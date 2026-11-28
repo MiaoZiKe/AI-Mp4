@@ -3,15 +3,15 @@
  "styleVersion": 3,
  "fps": 30,
  "timeline": "v2",
- "totalFrames": 1881,
- "totalSec": 62.7,
+ "totalFrames": 1943,
+ "totalSec": 64.77,
  "scenes": [
   {
    "id": "s1",
    "startFrame": 0,
-   "durationFrames": 180,
+   "durationFrames": 189,
    "startSec": 0,
-   "durationSec": 6,
+   "durationSec": 6.3,
    "component": "ThreeScene",
    "beat": "hook",
    "transition": {
@@ -20,25 +20,29 @@
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 9,
+    "endFrame": 163,
+    "pauseAfterSec": 0.6
+   },
    "cues": [
     {
      "id": "prev",
      "text": "前一集",
-     "frame": 0,
-     "sceneFrame": 0
+     "frame": 9,
+     "sceneFrame": 9
     },
     {
      "id": "q",
      "text": "在哪做",
-     "frame": 90,
-     "sceneFrame": 90
+     "frame": 91,
+     "sceneFrame": 91
     },
     {
      "id": "fab",
      "text": "另一種晶圓廠",
-     "frame": 126,
-     "sceneFrame": 126
+     "frame": 135,
+     "sceneFrame": 135
     }
    ],
    "stillFrame": 179,
@@ -47,30 +51,30 @@
      "zh": "前一集看完",
      "en": "Last time we finished",
      "startFrame": 0,
-     "endFrame": 26
+     "endFrame": 30
     },
     {
      "zh": "成熟製程代工",
      "en": "mature-node foundries.",
-     "startFrame": 26,
-     "endFrame": 62
+     "startFrame": 30,
+     "endFrame": 69
     },
     {
      "zh": "記憶體又在哪做？",
      "en": "So where is memory made?",
-     "startFrame": 62,
-     "endFrame": 104
+     "startFrame": 69,
+     "endFrame": 115
     },
     {
      "zh": "答案是",
      "en": "The answer:",
-     "startFrame": 104,
-     "endFrame": 122
+     "startFrame": 115,
+     "endFrame": 131
     },
     {
      "zh": "另一種晶圓廠",
      "en": "a different kind of fab.",
-     "startFrame": 122,
+     "startFrame": 131,
      "endFrame": 186
     }
    ],
@@ -78,641 +82,673 @@
   },
   {
    "id": "s2",
-   "startFrame": 180,
-   "durationFrames": 159,
-   "startSec": 6,
-   "durationSec": 5.3,
+   "startFrame": 179,
+   "durationFrames": 181,
+   "startSec": 5.97,
+   "durationSec": 6.03,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 189,
+    "endFrame": 333,
+    "pauseAfterSec": 0.6
+   },
    "cues": [
     {
      "id": "three",
      "text": "分三種",
-     "frame": 207,
-     "sceneFrame": 27
+     "frame": 202,
+     "sceneFrame": 23
     },
     {
      "id": "desk",
      "text": "書桌",
-     "frame": 261,
-     "sceneFrame": 81
+     "frame": 263,
+     "sceneFrame": 84
     },
     {
      "id": "off",
      "text": "斷電",
-     "frame": 291,
-     "sceneFrame": 111
+     "frame": 305,
+     "sceneFrame": 126
     }
    ],
-   "stillFrame": 338,
+   "stillFrame": 350,
    "subtitles": [
     {
      "zh": "記憶體分三種",
      "en": "Memory comes in three kinds.",
      "startFrame": 186,
-     "endFrame": 221
+     "endFrame": 228
     },
     {
      "zh": "動態記憶體像書桌",
      "en": "DRAM is like a desk:",
-     "startFrame": 221,
-     "endFrame": 269
+     "startFrame": 228,
+     "endFrame": 277
     },
     {
      "zh": "好拿 但斷電就清空",
      "en": "easy to reach, wiped when power goes.",
-     "startFrame": 269,
-     "endFrame": 345
+     "startFrame": 277,
+     "endFrame": 357
     }
    ],
    "narration": "記憶體分三種。動態記憶體像書桌，好拿，但斷電就清空。"
   },
   {
    "id": "s3",
-   "startFrame": 339,
-   "durationFrames": 213,
-   "startSec": 11.3,
-   "durationSec": 7.1,
+   "startFrame": 350,
+   "durationFrames": 236,
+   "startSec": 11.67,
+   "durationSec": 7.87,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 360,
+    "endFrame": 560,
+    "pauseAfterSec": 0.6
+   },
    "cues": [
     {
      "id": "flash",
      "text": "快閃記憶體",
-     "frame": 348,
-     "sceneFrame": 9
+     "frame": 360,
+     "sceneFrame": 10
     },
     {
      "id": "ware",
      "text": "倉庫",
-     "frame": 420,
-     "sceneFrame": 81
+     "frame": 430,
+     "sceneFrame": 80
     },
     {
      "id": "keep",
      "text": "不消失",
-     "frame": 444,
-     "sceneFrame": 105
+     "frame": 460,
+     "sceneFrame": 110
     },
     {
      "id": "note",
      "text": "便條紙",
-     "frame": 486,
-     "sceneFrame": 147
+     "frame": 508,
+     "sceneFrame": 158
     },
     {
      "id": "boot",
      "text": "開機",
-     "frame": 510,
-     "sceneFrame": 171
+     "frame": 538,
+     "sceneFrame": 188
     }
    ],
-   "stillFrame": 551,
+   "stillFrame": 576,
    "subtitles": [
     {
      "zh": "快閃記憶體有兩種",
      "en": "Flash comes in two kinds:",
-     "startFrame": 345,
-     "endFrame": 392
+     "startFrame": 357,
+     "endFrame": 405
     },
     {
      "zh": "儲存型像倉庫",
      "en": "NAND is like a warehouse,",
-     "startFrame": 392,
-     "endFrame": 428
+     "startFrame": 405,
+     "endFrame": 445
     },
     {
      "zh": "斷電不消失",
      "en": "data stays without power;",
-     "startFrame": 428,
-     "endFrame": 458
+     "startFrame": 445,
+     "endFrame": 483
     },
     {
      "zh": "編碼型像便條紙",
      "en": "NOR is like a sticky note,",
-     "startFrame": 458,
-     "endFrame": 500
+     "startFrame": 483,
+     "endFrame": 528
     },
     {
      "zh": "記開機指令",
      "en": "holding boot instructions.",
-     "startFrame": 500,
-     "endFrame": 558
+     "startFrame": 528,
+     "endFrame": 583
     }
    ],
    "narration": "快閃記憶體有兩種：儲存型像倉庫，斷電不消失；編碼型像便條紙，記開機指令。"
   },
   {
    "id": "s4",
-   "startFrame": 552,
-   "durationFrames": 189,
-   "startSec": 18.4,
-   "durationSec": 6.3,
+   "startFrame": 576,
+   "durationFrames": 191,
+   "startSec": 19.2,
+   "durationSec": 6.37,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 586,
+    "endFrame": 741,
+    "pauseAfterSec": 0.6
+   },
    "cues": [
     {
      "id": "cell",
      "text": "每一格",
-     "frame": 591,
-     "sceneFrame": 39
+     "frame": 610,
+     "sceneFrame": 34
     },
     {
      "id": "sw",
      "text": "開關",
-     "frame": 615,
-     "sceneFrame": 63
+     "frame": 630,
+     "sceneFrame": 54
     },
     {
      "id": "cap",
      "text": "又細又高",
-     "frame": 657,
-     "sceneFrame": 105
+     "frame": 679,
+     "sceneFrame": 103
     },
     {
      "id": "chop",
      "text": "筷子",
-     "frame": 699,
-     "sceneFrame": 147
+     "frame": 721,
+     "sceneFrame": 145
     }
    ],
-   "stillFrame": 740,
+   "stillFrame": 757,
    "subtitles": [
     {
      "zh": "動態記憶體每一格",
      "en": "Each DRAM cell is",
-     "startFrame": 558,
-     "endFrame": 605
+     "startFrame": 583,
+     "endFrame": 622
     },
     {
      "zh": "是開關配電容",
      "en": "a switch plus a capacitor;",
-     "startFrame": 605,
-     "endFrame": 641
+     "startFrame": 622,
+     "endFrame": 664
     },
     {
      "zh": "電容又細又高",
      "en": "the capacitors are thin and tall,",
-     "startFrame": 641,
-     "endFrame": 677
+     "startFrame": 664,
+     "endFrame": 701
     },
     {
      "zh": "像一排筷子站著",
      "en": "like chopsticks standing in a row.",
-     "startFrame": 677,
-     "endFrame": 747
+     "startFrame": 701,
+     "endFrame": 764
     }
    ],
    "narration": "動態記憶體每一格是開關配電容，電容又細又高，像一排筷子站著。"
   },
   {
    "id": "s5",
-   "startFrame": 741,
-   "durationFrames": 177,
-   "startSec": 24.7,
-   "durationSec": 5.9,
+   "startFrame": 757,
+   "durationFrames": 194,
+   "startSec": 25.23,
+   "durationSec": 6.47,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 767,
+    "endFrame": 925,
+    "pauseAfterSec": 0.6
+   },
    "cues": [
     {
      "id": "stack",
      "text": "則疊",
-     "frame": 768,
-     "sceneFrame": 27
+     "frame": 786,
+     "sceneFrame": 29
     },
     {
      "id": "n300",
      "text": "三百多層",
-     "frame": 780,
-     "sceneFrame": 39
+     "frame": 798,
+     "sceneFrame": 41
     },
     {
      "id": "drill",
      "text": "鑽深孔",
-     "frame": 834,
-     "sceneFrame": 93
+     "frame": 854,
+     "sceneFrame": 97
     },
     {
      "id": "straw",
      "text": "吸管",
-     "frame": 888,
-     "sceneFrame": 147
+     "frame": 915,
+     "sceneFrame": 158
     }
    ],
-   "stillFrame": 917,
+   "stillFrame": 941,
    "subtitles": [
     {
      "zh": "儲存型則疊",
      "en": "NAND stacks",
-     "startFrame": 747,
-     "endFrame": 776
+     "startFrame": 764,
+     "endFrame": 795
     },
     {
      "zh": "三百多層薄膜",
      "en": "over three hundred thin layers,",
-     "startFrame": 776,
-     "endFrame": 812
+     "startFrame": 795,
+     "endFrame": 831
     },
     {
      "zh": "再往下鑽深孔",
      "en": "then drills deep holes down,",
-     "startFrame": 812,
-     "endFrame": 848
+     "startFrame": 831,
+     "endFrame": 876
     },
     {
      "zh": "像千層蛋糕插吸管",
      "en": "like straws in a layer cake.",
-     "startFrame": 848,
-     "endFrame": 924
+     "startFrame": 876,
+     "endFrame": 948
     }
    ],
    "narration": "儲存型則疊三百多層薄膜，再往下鑽深孔，像千層蛋糕插吸管。"
   },
   {
    "id": "s6",
-   "startFrame": 918,
-   "durationFrames": 258,
-   "startSec": 30.6,
-   "durationSec": 8.6,
+   "startFrame": 941,
+   "durationFrames": 279,
+   "startSec": 31.37,
+   "durationSec": 9.3,
    "component": "ThreeScene",
    "beat": "twist",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 951,
+    "endFrame": 1193,
+    "pauseAfterSec": 0.6
+   },
    "cues": [
     {
      "id": "spec",
      "text": "做法特別",
-     "frame": 927,
-     "sceneFrame": 9
+     "frame": 951,
+     "sceneFrame": 10
     },
     {
      "id": "idm",
      "text": "自己設計",
-     "frame": 968,
-     "sceneFrame": 50
+     "frame": 994,
+     "sceneFrame": 53
     },
     {
      "id": "make",
      "text": "自己製造",
-     "frame": 992,
+     "frame": 1015,
      "sceneFrame": 74
     },
     {
      "id": "sam",
      "text": "三星",
-     "frame": 1016,
-     "sceneFrame": 98
+     "frame": 1047,
+     "sceneFrame": 106
     },
     {
      "id": "sk",
      "text": "海力士",
-     "frame": 1040,
-     "sceneFrame": 122
+     "frame": 1074,
+     "sceneFrame": 133
     },
     {
      "id": "mu",
      "text": "美光",
-     "frame": 1057,
-     "sceneFrame": 139
+     "frame": 1095,
+     "sceneFrame": 154
     },
     {
      "id": "tf",
      "text": "集邦",
-     "frame": 1075,
-     "sceneFrame": 157
+     "frame": 1120,
+     "sceneFrame": 179
     },
     {
      "id": "n90",
      "text": "近九成",
-     "frame": 1111,
-     "sceneFrame": 193
+     "frame": 1152,
+     "sceneFrame": 211
     }
    ],
-   "stillFrame": 1175,
+   "stillFrame": 1210,
    "subtitles": [
     {
      "zh": "做法特別",
      "en": "Because it's so specialized,",
-     "startFrame": 924,
-     "endFrame": 947
+     "startFrame": 948,
+     "endFrame": 975
     },
     {
      "zh": "大廠就自己設計",
      "en": "the big players design",
-     "startFrame": 947,
-     "endFrame": 988
+     "startFrame": 975,
+     "endFrame": 1012
     },
     {
      "zh": "自己製造",
      "en": "and manufacture it themselves.",
-     "startFrame": 988,
-     "endFrame": 1012
+     "startFrame": 1012,
+     "endFrame": 1043
     },
     {
      "zh": "三星 SK 海力士 美光",
      "en": "Samsung, SK hynix, Micron:",
-     "startFrame": 1012,
-     "endFrame": 1065
+     "startFrame": 1043,
+     "endFrame": 1110
     },
     {
      "zh": "據集邦統計",
      "en": "according to TrendForce,",
-     "startFrame": 1065,
-     "endFrame": 1095
+     "startFrame": 1110,
+     "endFrame": 1138
     },
     {
      "zh": "包辦近九成動態記憶體",
      "en": "nearly 90% of DRAM.",
-     "startFrame": 1095,
-     "endFrame": 1182
+     "startFrame": 1138,
+     "endFrame": 1217
     }
    ],
    "narration": "做法特別，大廠就自己設計自己製造。三星、SK 海力士、美光，據集邦統計包辦近九成動態記憶體。"
   },
   {
    "id": "s7",
-   "startFrame": 1176,
-   "durationFrames": 231,
-   "startSec": 39.2,
-   "durationSec": 7.7,
+   "startFrame": 1210,
+   "durationFrames": 254,
+   "startSec": 40.33,
+   "durationSec": 8.47,
    "component": "ThreeScene",
    "beat": "payoff",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1220,
+    "endFrame": 1436,
+    "pauseAfterSec": 0.7
+   },
    "cues": [
     {
      "id": "niche",
      "text": "利基型",
-     "frame": 1203,
-     "sceneFrame": 27
+     "frame": 1236,
+     "sceneFrame": 26
     },
     {
      "id": "spec",
      "text": "規格特別",
-     "frame": 1232,
-     "sceneFrame": 56
+     "frame": 1275,
+     "sceneFrame": 65
     },
     {
      "id": "nanya",
      "text": "南亞科",
-     "frame": 1256,
-     "sceneFrame": 80
+     "frame": 1307,
+     "sceneFrame": 97
     },
     {
      "id": "wb",
      "text": "華邦電",
-     "frame": 1309,
-     "sceneFrame": 133
+     "frame": 1358,
+     "sceneFrame": 148
     },
     {
      "id": "mx",
      "text": "旺宏",
-     "frame": 1351,
-     "sceneFrame": 175
+     "frame": 1402,
+     "sceneFrame": 192
     }
    ],
-   "stillFrame": 1406,
+   "stillFrame": 1454,
    "subtitles": [
     {
      "zh": "台灣走利基型",
      "en": "Taiwan goes niche:",
-     "startFrame": 1182,
-     "endFrame": 1216
+     "startFrame": 1217,
+     "endFrame": 1255
     },
     {
      "zh": "量小 規格特別",
      "en": "small volumes, special specs.",
-     "startFrame": 1216,
-     "endFrame": 1252
+     "startFrame": 1255,
+     "endFrame": 1303
     },
     {
      "zh": "南亞科做動態記憶體",
      "en": "Nanya makes DRAM,",
-     "startFrame": 1252,
-     "endFrame": 1305
+     "startFrame": 1303,
+     "endFrame": 1354
     },
     {
      "zh": "華邦電兩種都做",
      "en": "Winbond makes both,",
-     "startFrame": 1305,
-     "endFrame": 1347
+     "startFrame": 1354,
+     "endFrame": 1398
     },
     {
      "zh": "旺宏主攻快閃",
      "en": "Macronix focuses on flash.",
-     "startFrame": 1347,
-     "endFrame": 1413
+     "startFrame": 1398,
+     "endFrame": 1461
     }
    ],
    "narration": "台灣走利基型，量小、規格特別。南亞科做動態記憶體，華邦電兩種都做，旺宏主攻快閃。"
   },
   {
    "id": "s8",
-   "startFrame": 1407,
-   "durationFrames": 138,
-   "startSec": 46.9,
-   "durationSec": 4.6,
+   "startFrame": 1454,
+   "durationFrames": 150,
+   "startSec": 48.47,
+   "durationSec": 5,
    "component": "ThreeScene",
    "beat": "payoff",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1464,
+    "endFrame": 1578,
+    "pauseAfterSec": 0.6
+   },
    "cues": [
     {
      "id": "mu",
      "text": "美光",
-     "frame": 1416,
-     "sceneFrame": 9
+     "frame": 1464,
+     "sceneFrame": 10
     },
     {
      "id": "tc",
      "text": "台中",
-     "frame": 1435,
-     "sceneFrame": 28
+     "frame": 1479,
+     "sceneFrame": 25
     },
     {
      "id": "ty",
      "text": "桃園",
-     "frame": 1447,
-     "sceneFrame": 40
+     "frame": 1492,
+     "sceneFrame": 38
     },
     {
      "id": "hbm",
      "text": "高頻寬",
-     "frame": 1490,
-     "sceneFrame": 83
+     "frame": 1536,
+     "sceneFrame": 82
     }
    ],
-   "stillFrame": 1544,
+   "stillFrame": 1594,
    "subtitles": [
     {
      "zh": "美光在台中 桃園",
      "en": "Micron also has big fabs",
-     "startFrame": 1413,
-     "endFrame": 1455
+     "startFrame": 1461,
+     "endFrame": 1501
     },
     {
      "zh": "也有大廠",
      "en": "in Taichung and Taoyuan,",
-     "startFrame": 1455,
-     "endFrame": 1480
+     "startFrame": 1501,
+     "endFrame": 1526
     },
     {
      "zh": "做高頻寬記憶體",
      "en": "making high-bandwidth memory.",
-     "startFrame": 1480,
-     "endFrame": 1551
+     "startFrame": 1526,
+     "endFrame": 1601
     }
    ],
    "narration": "美光在台中、桃園也有大廠，做高頻寬記憶體。"
   },
   {
    "id": "s9",
-   "startFrame": 1545,
-   "durationFrames": 240,
-   "startSec": 51.5,
-   "durationSec": 8,
+   "startFrame": 1594,
+   "durationFrames": 263,
+   "startSec": 53.13,
+   "durationSec": 8.77,
    "component": "ThreeScene",
    "beat": "cta",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1604,
+    "endFrame": 1829,
+    "pauseAfterSec": null
+   },
    "cues": [
     {
      "id": "ev",
      "text": "電動車",
-     "frame": 1560,
-     "sceneFrame": 15
+     "frame": 1611,
+     "sceneFrame": 17
     },
     {
      "id": "si",
      "text": "撐不住",
-     "frame": 1619,
-     "sceneFrame": 74
+     "frame": 1672,
+     "sceneFrame": 78
     },
     {
      "id": "next",
      "text": "下一集",
-     "frame": 1637,
-     "sceneFrame": 92
+     "frame": 1699,
+     "sceneFrame": 105
     },
     {
      "id": "sic",
      "text": "碳化矽",
-     "frame": 1661,
-     "sceneFrame": 116
+     "frame": 1719,
+     "sceneFrame": 125
     },
     {
      "id": "kw",
      "text": "留言記憶體廠",
-     "frame": 1702,
-     "sceneFrame": 157
+     "frame": 1768,
+     "sceneFrame": 174
     }
    ],
-   "stillFrame": 1784,
+   "stillFrame": 1847,
    "subtitles": [
     {
      "zh": "但電動車要耐高壓",
      "en": "But EVs need high voltage,",
-     "startFrame": 1551,
-     "endFrame": 1597
+     "startFrame": 1601,
+     "endFrame": 1651
     },
     {
      "zh": "矽晶圓撐不住",
      "en": "and silicon wafers can't take it.",
-     "startFrame": 1597,
-     "endFrame": 1633
+     "startFrame": 1651,
+     "endFrame": 1696
     },
     {
      "zh": "下一集看",
      "en": "Next episode:",
-     "startFrame": 1633,
-     "endFrame": 1657
+     "startFrame": 1696,
+     "endFrame": 1715
     },
     {
      "zh": "碳化矽和氮化鎵",
      "en": "silicon carbide and gallium nitride.",
-     "startFrame": 1657,
-     "endFrame": 1698
+     "startFrame": 1715,
+     "endFrame": 1765
     },
     {
      "zh": "留言記憶體廠",
      "en": "Comment \"memory fab\"",
-     "startFrame": 1698,
-     "endFrame": 1733
+     "startFrame": 1765,
+     "endFrame": 1799
     },
     {
      "zh": "拿完整資料",
      "en": "for the full notes.",
-     "startFrame": 1733,
-     "endFrame": 1786
+     "startFrame": 1799,
+     "endFrame": 1857
     }
    ],
    "narration": "但電動車要耐高壓，矽晶圓撐不住。下一集看碳化矽和氮化鎵。留言記憶體廠，拿完整資料。"
   },
   {
    "id": "s10",
-   "startFrame": 1785,
+   "startFrame": 1847,
    "durationFrames": 96,
-   "startSec": 59.5,
+   "startSec": 61.57,
    "durationSec": 3.2,
    "component": "ThreeScene",
    "beat": "end",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
    "voice": null,
    "cues": [],
-   "stillFrame": 1869,
+   "stillFrame": 1931,
    "subtitles": []
   }
  ]
