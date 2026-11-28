@@ -149,7 +149,10 @@ jobs:
           ls public/tex/brand 2>/dev/null | head -30 || true
       - name: 渲染 ${{ matrix.ranges }}
         run: |
-          cp _tools/scripts/three/render-ranges.mjs scripts/three/
+          cp _tools/scripts/three/render-ranges.mjs _tools/scripts/three/torn-check.py scripts/three/
+          python3 -c "import numpy" 2>/dev/null || pip3 install -q --user numpy || sudo apt-get install -y -qq python3-numpy >/dev/null
+          # 撕裂幀根治（11-29，tech-andy-fixes 第 45 條）：舊 commit 的 lib.mjs 沒有這行，這裡也設
+          export DISABLE_FROM_SURFACE=1
           T0=$(date +%s)
           [ "${{ inputs.audio }}" = "asset" ] || [ -n "${{ inputs.range }}" ] || export CHUNK_AUDIO=1   # range 模式無聲
           THREE_CONCURRENCY=${{ inputs.conc }} RENDER_TIMEOUT_MS=180000 node scripts/three/render-ranges.mjs ${{ inputs.slug }} out/chunks ${{ matrix.ranges }}
@@ -180,6 +183,12 @@ jobs:
           sparse-checkout: |
             scripts
             videos/${{ inputs.slug }}
+      - name: 取 workflow 這一版的檢查腳本（torn-check.py，舊 commit 沒有）
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: scripts/three
+          path: _tools
       - uses: actions/download-artifact@v4
         with:
           pattern: chunk-*
@@ -222,8 +231,11 @@ jobs:
             if [ "${TR##*.}" = "wav" ]; then ACODEC="-c:a aac -b:a 192k"; else ACODEC="-c:a copy"; fi
             ffmpeg -loglevel error -y -i video.mp4 -i "$TR" -map 0:v -map 1:a -c:v copy $ACODEC -t $DUR renders/$S.$V.mp4
           fi
+          # 撕裂幀關卡（11-29，M6 v1 漏掉 4 幀）：成片逐幀查，>0 幀就失敗、不推素材分支
+          set +e; python3 _tools/scripts/three/torn-check.py renders/$S.$V.mp4 --json torn.json; TC=$?; set -e
+          [ $TC = 0 ] || { echo "::error::撕裂幀檢查沒過（exit $TC）：$(python3 -c "import json;d=json.load(open('torn.json'));print(d['torn'],'幀：',[t['frame'] for t in d['list']])" 2>/dev/null)"; exit 1; }
           SZ=$(stat -c %s renders/$S.$V.mp4); L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 renders/$S.$V.mp4)
-          echo "✔ renders/$S.$V.mp4｜$NV 幀｜片長 ${L}s｜$((SZ/1048576)) MB｜本機成品片長 $(python3 -c "import json;print(json.load(open('$D/meta.json')).get('localDuration',''))")"
+          echo "✔ renders/$S.$V.mp4｜$NV 幀｜撕裂幀 0｜片長 ${L}s｜$((SZ/1048576)) MB｜本機成品片長 $(python3 -c "import json;print(json.load(open('$D/meta.json')).get('localDuration',''))")"
           echo "file=renders/$S.$V.mp4" >> "$GITHUB_OUTPUT"; echo "size=$SZ" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
@@ -235,7 +247,7 @@ jobs:
           set -e
           [ "${{ steps.mux.outputs.size }}" -lt 99000000 ] || { echo "::warning::成品超過 99MB，不推 git（只留 artifact）"; exit 0; }
           git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          rm -rf _src chunks video.* voice.wav mix.wav
+          rm -rf _src _tools chunks video.* voice.wav mix.wav torn.json
           git add -f ${{ steps.mux.outputs.file }}
           git commit -q -m "成品：${{ inputs.slug }}.${{ inputs.ver }}（雲端分段渲染，run ${{ github.run_id }}）"
           for i in 1 2 3 4 5; do git push -q origin HEAD:${{ inputs.asset_branch }} && exit 0; git pull -q --rebase origin ${{ inputs.asset_branch }}; sleep 5; done
