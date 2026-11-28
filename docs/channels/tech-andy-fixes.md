@@ -237,4 +237,5 @@ Andy 2026/11/24 原話：「往後只要有修正，會被我點出來的地方�
    - 修法（根治，不是重渲碰運氣）：`scripts/lib.mjs` 一律設 `DISABLE_FROM_SURFACE=1`，Remotion 改用 `fromSurface:false`（渲染程序直接把整頁畫成一張圖，不經合成器 tile）；render-chunks.yml 的渲染步驟也設（舊 commit 的 lib.mjs 沒有這行）。本機實測和原本畫面一致（PSNR 52–58 dB）、速度不變。
    - 為何沒審到：審片與自查都是每 4～5 秒抽一格（grid）或抽 12～16 格（grid9、strip、加密格），撕裂只出現在零星單幀（1926 幀裡 4 幀），抽格抽不到；雲端分段渲染接段後只比對幀數，沒有逐幀自動檢查；selfcheck 的確定性檢查只渲同一幀兩次比對，也碰不到這種偶發錯誤。
    - 以後：成片一律逐幀跑 `python3 scripts/three/torn-check.py <mp4>`（每幀縮 270×480 灰階，拿頁首 LOGO 列當樣板，在同一幀 y60–430 找相似度 >0.8 的重複＝撕裂），撕裂幀 >0 就判失敗並列出幀號；交件報告附「撕裂幀 0」這個數字。
+   - 驗證：M6 v2（render-chunks run 46188884907）撕裂幀 0；和 v1 逐幀比對只有那 4 幀不同。
    - 擋：render-chunks.yml 每段渲完就查（render-ranges.mjs，有撕裂那台 job 失敗）、接段後成片再查一次（>0 不推素材分支）；make-tech.sh 第 4d 步、chunk-render.sh、`npm run selfcheck`（3D／HUD 片的 `torn=0` 關卡）都會擋。
