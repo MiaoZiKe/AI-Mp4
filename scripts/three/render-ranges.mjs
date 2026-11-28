@@ -23,6 +23,6 @@ for (const r of ranges) {
   // 撕裂幀檢查（11-29）：每段渲完逐幀查，有撕裂幀就整台 job 失敗（不默默重渲；根因已在 lib.mjs 用 DISABLE_FROM_SURFACE 處理）
   const tc = spawnSync("python3", [path.join(path.dirname(new URL(import.meta.url).pathname), "torn-check.py"), out, "--offset", String(a)], { encoding: "utf8" });
   process.stdout.write(tc.stdout ?? ""); process.stderr.write(tc.stderr ?? "");
-  if (tc.status !== 0) { console.log(`::error::撕裂幀：${out}（第 ${a}–${b} 幀）`); process.exitCode = 1; }
+  if (tc.status !== 0) { console.log(`::error::${tc.status === 1 ? "撕裂幀" : "撕裂幀檢查跑不起來（不是撕裂，是工具錯誤）"}：${out}（第 ${a}–${b} 幀）`); process.exitCode = 1; }
 }
-if (process.exitCode) throw new Error("有撕裂幀（見上方 ✘ 列表），這台 job 判失敗");
+if (process.exitCode) throw new Error("撕裂幀檢查沒過（見上方 ✘／✖），這台 job 判失敗");
