@@ -15,6 +15,7 @@ ffmpeg -loglevel error -y -f concat -safe 0 -i $D/list.txt -c copy out/$SLUG.vid
 # 音軌：沿用同一條時間軸的上一版成品音軌（AUDIO=檔案，wav 或 mp4 都可），不重混音
 OUT=out/$SLUG.$VER.mp4
 ffmpeg -loglevel error -y -i out/$SLUG.video.mp4 -i "$AUDIO" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest $OUT
+python3 scripts/three/torn-check.py $OUT || { echo "✖ 有撕裂幀（11-29 關卡），不交件"; exit 1; }
 G=out/$SLUG-make/g; rm -rf $G; mkdir -p $G
 ffmpeg -loglevel error -y -i $OUT -vf 'fps=1/4.5,scale=216:-1' $G/%03d.png
 ffmpeg -loglevel error -y -pattern_type glob -i "$G/*.png" -vf 'tile=6x3' -frames:v 1 out/$SLUG.$VER-grid.jpg

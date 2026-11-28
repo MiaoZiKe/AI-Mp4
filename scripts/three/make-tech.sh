@@ -102,6 +102,10 @@ run "4b 混音" env G=28 bash scripts/three/mix-endsting.sh $VID out/$SLUG.sting
 OUTMP4=out/$SLUG.$VER.mp4
 run "4c mux" ffmpeg -loglevel error -y -i $VID -i out/$SLUG.$VER.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t $DUR $OUTMP4
 
+# 4d. 撕裂幀（11-29：M6 v1 有 4 幀上下兩張畫面疊在一起，抽格抽不到）：成片逐幀查，>0 幀就停
+run "4d 撕裂幀檢查" python3 scripts/three/torn-check.py $OUTMP4 --json $LOGD/torn.json
+TORN=$(python3 -c "import json;print(json.load(open('$LOGD/torn.json'))['torn'])")
+
 # 5. 響度、抽格
 lufs() { ffmpeg -nostats -ss ${2:-0} -i "$1" -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}'; }
 L_ALL=$(ffmpeg -nostats -t $AT -i $OUTMP4 -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
@@ -109,4 +113,4 @@ L_END=$(lufs $OUTMP4 $AT)
 GRID=out/$SLUG.$VER-grid.jpg
 run "5 抽格拼圖" bash -c "rm -rf $LOGD/g && mkdir -p $LOGD/g && ffmpeg -loglevel error -y -i $OUTMP4 -vf 'fps=1/4.5,scale=216:-1' $LOGD/g/%03d.png && N=\$(ls $LOGD/g | wc -l) && ffmpeg -loglevel error -y -i $LOGD/g/%03d.png -vf \"tile=6x\$(( (N+5)/6 ))\" -frames:v 1 -q:v 3 $GRID"
 [ "$(nreq)" = "$REQ0" ] || { echo "✖ tts-requests.json 筆數變了（不該送請求）"; exit 1; }
-echo "✔ $OUTMP4｜片長 ${DUR}s｜正片 ${L_ALL} LUFS｜片尾 ${L_END} LUFS｜grid $GRID｜TTS 請求 0 次"
+echo "✔ $OUTMP4｜片長 ${DUR}s｜正片 ${L_ALL} LUFS｜片尾 ${L_END} LUFS｜撕裂幀 $TORN｜grid $GRID｜TTS 請求 0 次"

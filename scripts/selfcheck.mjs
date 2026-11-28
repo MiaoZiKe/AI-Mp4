@@ -90,6 +90,15 @@ report.pixel = px;
 Object.assign(report.gates, px.gates);
 if (py.status !== 0 && py.status !== 1) report.gates["selfcheck.py"] = false;
 
+// ⑦ 撕裂幀（11-29）：科技 3D／HUD 片逐幀查頁首是否在同一幀重複出現（抽格抽不到零星單幀），>0 幀判失敗
+if (script.stage === "three" || script.hud) {
+  const tj = path.join(odir, "torn.json");
+  const tc = spawnSync("python3", [path.join(ROOT, "scripts", "three", "torn-check.py"), video, "--json", tj], { stdio: "inherit" });
+  const t = fs.existsSync(tj) ? JSON.parse(fs.readFileSync(tj, "utf8")) : null;
+  report.torn = t ? { frames: t.frames, torn: t.torn, list: t.list.map((x) => x.frame) } : null;
+  report.gates["torn=0"] = tc.status === 0 && t?.torn === 0;
+}
+
 // ⑥ 六項評分（review.md）
 const ITEMS = ["前 2 秒抓人", "手機上看得清", "動作自然", "畫面變化", "構圖", "聲畫匹配"];
 const rv = path.join(vdir, "review.md");
