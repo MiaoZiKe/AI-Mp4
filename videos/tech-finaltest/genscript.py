@@ -111,7 +111,8 @@ VIS += [mv("carry", P2, P4, 10, dy=DN), mv("carry", Q1, FAR, 12, dy=DN), mv("car
 VIS += [mv(l, T0, "s3:fail-4", 22, dz=8.0) for l in ("bibOut", "bibBad")] + [mv(l, "s5:shoe+2", FAR, 26, dz=8.0) for l in ("bibOut", "bibBad")]
 vis("bibBad", [("s3:hrs+6", FAR)])   # 在爐裡跑的時候就壞（s3 念「好幾小時」），s5 拉出來時已經是紅的
 # ── 站 C：老化插座爆炸分解（s4）：開口前沿 y 軸拆開（壓蓋 → 晶片 → 插座本體，彈簧針留在板子上）→ 逐件標名 → 「蓋子一壓」反序組回 → 壓住、通電 ──
-VIS += [mv("cLid", "s4:start+0", "s4:lid+4", 10, dy=5.6), mv("cChip", "s4:start+4", "s4:lid-4", 10, dy=3.3)] + [mv(l, "s4:start+8", "s4:lid-12", 10, dy=1.5) for l in ("cBody", "cFront")]
+VIS += [mv("cLid", "s4:start+0", "s4:lid+6", 8, dy=5.6), mv("cChip", "s4:start+4", "s4:lid+0", 8, dy=3.3)] + [mv(l, "s4:start+8", "s4:lid-4", 8, dy=1.5) for l in ("cBody", "cFront")]
+VIS += [mv("cPins", "s4:lid+14", "s5:start", 6, dy=-0.07)]   # 壓下：彈簧針被壓縮一點，針頭剛好頂住錫球
 VIS += [hid("cFront", "s4:lid+16", "s5:start", 8, 0.18)]   # 組回壓下後前牆剖開（半透明），看得到錫球壓在彈簧針上
 # ── 站 G：AI 晶片：溫控頭往下壓到晶片頂 ──
 VIS += [mv("gHead", "s8:rep-6", FAR, 18, dy=-2.0)]
@@ -137,14 +138,14 @@ P["s3"] = {"zoom": [{"to": "oven", "at": CC, "dur": 1}],
  "run": [run("doorOpen", "start-8", "start-7", 20), run("doorClose", "fail+24", "fail+25", 22),
          run("heatGlow", "heat", "s4:start", 8), run("fanSpin", "heat", "s4:start", 10), run("fanSpin2", "heat", "s4:start", 10), run("hotAir", "heat+6", "s4:start", 6), run("bibLedAll", "volt", "s4:start", 6)],
  "labels": [lab("bib", "老化板（從推車推進爐裡）", "Burn-in board", "blue", "voice-2", "fail+20"),
-            lab("heater", "加熱管＋循環風扇", "Heaters & fans", "amber", "heat", "s4:start-2")],
+            lab("heater", "加熱管發熱＋熱風循環", "Heaters & hot air", "amber", "heat", "s4:start-2", xy=[400, 1000])],
  "overlay": [card("s3", "ft-burn", "老化測試：高溫加電壓", "JEDEC JESD22-A108", {"fail": "fail", "bi": "bi", "heat": "heat", "volt": "volt", "hrs": "hrs"})]}
 P["s4"] = {"zoom": [{"to": "sock", "at": CC, "dur": 1}],
  "shot": [shot(CC, INFO["CX"], 4.4, 52, 16, 1), shot("lid+10", INFO["CX"], 1.8, 26, 12, 30)],
  "run": [run("cPress", "lid+14", "s5:start", 6), run("cSig", "ball", "s5:start", 6), run("cSig2", "ball+4", "s5:start", 6)],
- "labels": [lab("cLid", "壓蓋（散熱鰭片）", "Lid with heat sink", "blue", "voice+6", "lid+6", xy=[740, 340]),
-            lab("cBody", "插座本體", "Socket body", "amber", "voice+6", "lid+6", xy=[260, 640]),
-            lab("cPins", "彈簧針", "Spring pins", "blue", "voice+6", "lid+6", xy=[820, 990]),
+ "labels": [lab("cLid", "壓蓋（散熱鰭片）", "Lid with heat sink", "blue", "voice+5", "voice+50", xy=[740, 340]),
+            lab("cBody", "插座本體", "Socket body", "amber", "voice+17", "voice+62", xy=[260, 640]),
+            lab("cPins", "彈簧針", "Spring pins", "blue", "voice+29", "voice+74", xy=[860, 660]),
             lab("contact", "錫球壓在彈簧針（剖開示意）", "Balls on spring pins (cutaway)", "amber", "ball-8", "s5:start-2", xy=[540, 340])],
  "overlay": [card("s4", "ft-sock", "老化插座剖面", "示意，不是量測", {"board": "board", "sock": "sock", "lid": "lid", "ball": "ball", "pin": "pin"})]}
 P["s5"] = {"zoom": [{"to": "oven", "at": CC, "dur": 1}],

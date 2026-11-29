@@ -292,30 +292,37 @@
      {
       "layer": "cLid",
       "at": "s4:start+0",
-      "until": "s4:lid+4",
-      "dur": 10,
+      "until": "s4:lid+6",
+      "dur": 8,
       "dy": 5.6
      },
      {
       "layer": "cChip",
       "at": "s4:start+4",
-      "until": "s4:lid-4",
-      "dur": 10,
+      "until": "s4:lid+0",
+      "dur": 8,
       "dy": 3.3
      },
      {
       "layer": "cBody",
       "at": "s4:start+8",
-      "until": "s4:lid-12",
-      "dur": 10,
+      "until": "s4:lid-4",
+      "dur": 8,
       "dy": 1.5
      },
      {
       "layer": "cFront",
       "at": "s4:start+8",
-      "until": "s4:lid-12",
-      "dur": 10,
+      "until": "s4:lid-4",
+      "dur": 8,
       "dy": 1.5
+     },
+     {
+      "layer": "cPins",
+      "at": "s4:lid+14",
+      "until": "s5:start",
+      "dur": 6,
+      "dy": -0.07
      },
      {
       "layer": "cFront",
@@ -734,12 +741,16 @@
      },
      {
       "part": "heater",
-      "text": "加熱管＋循環風扇",
-      "en": "Heaters & fans",
+      "text": "加熱管發熱＋熱風循環",
+      "en": "Heaters & hot air",
       "color": "amber",
       "at": "heat",
       "until": "s4:start-2",
-      "cut": true
+      "cut": true,
+      "xy": [
+       400,
+       1000
+      ]
      }
     ],
     "overlay": [
@@ -874,8 +885,8 @@
       "text": "壓蓋（散熱鰭片）",
       "en": "Lid with heat sink",
       "color": "blue",
-      "at": "voice+6",
-      "until": "lid+6",
+      "at": "voice+5",
+      "until": "voice+50",
       "cut": true,
       "xy": [
        740,
@@ -887,8 +898,8 @@
       "text": "插座本體",
       "en": "Socket body",
       "color": "amber",
-      "at": "voice+6",
-      "until": "lid+6",
+      "at": "voice+17",
+      "until": "voice+62",
       "cut": true,
       "xy": [
        260,
@@ -900,12 +911,12 @@
       "text": "彈簧針",
       "en": "Spring pins",
       "color": "blue",
-      "at": "voice+6",
-      "until": "lid+6",
+      "at": "voice+29",
+      "until": "voice+74",
       "cut": true,
       "xy": [
-       820,
-       990
+       860,
+       660
       ]
      },
      {

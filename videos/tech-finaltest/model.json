@@ -679,6 +679,15 @@
    "opacity": 0.1,
    "env": 0
   },
+  "pinTip": {
+   "kind": "std",
+   "color": "gold",
+   "rough": 0.2,
+   "metal": 0.9,
+   "env": 1,
+   "emissive": "gold",
+   "ei": 0.45
+  },
   "tapeB": {
    "kind": "std",
    "color": "reelC",
@@ -9349,6 +9358,76 @@
    "mat": "heater"
   },
   {
+   "id": "oHeatV",
+   "layer": "heater",
+   "shape": "cyl",
+   "size": [
+    0.13,
+    10.2
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    6.5,
+    3.6
+   ],
+   "at": [
+    [
+     36.6,
+     0,
+     0
+    ],
+    [
+     40.2,
+     0,
+     0
+    ]
+   ],
+   "mat": "heater"
+  },
+  {
+   "id": "oHeatVClip",
+   "layer": "heater",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.15,
+    0.3
+   ],
+   "pos": [
+    0,
+    0,
+    3.6
+   ],
+   "at": [
+    [
+     36.6,
+     1.6,
+     0
+    ],
+    [
+     36.6,
+     11.4,
+     0
+    ],
+    [
+     40.2,
+     1.6,
+     0
+    ],
+    [
+     40.2,
+     11.4,
+     0
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
    "id": "oFan",
    "layer": "oven",
    "shape": "tube",
@@ -15598,8 +15677,8 @@
    "shape": "cone",
    "size": [
     0.005,
-    0.05,
-    0.05
+    0.06,
+    0.07
    ],
    "rot": [
     90,
@@ -15608,7 +15687,7 @@
    ],
    "pos": [
     0,
-    2.1,
+    2.09,
     0
    ],
    "at": [
@@ -15858,7 +15937,7 @@
      1.5
     ]
    ],
-   "mat": "tip"
+   "mat": "pinTip"
   },
   {
    "id": "cWallL",
@@ -15926,7 +16005,7 @@
   },
   {
    "id": "cPlate",
-   "layer": "cBody",
+   "layer": "cFront",
    "shape": "box",
    "size": [
     4.6,
@@ -15942,7 +16021,7 @@
   },
   {
    "id": "cHole",
-   "layer": "cBody",
+   "layer": "cFront",
    "shape": "cyl",
    "size": [
     0.08,
@@ -22973,11 +23052,11 @@
    "dy": -100
   },
   "heater": {
-   "layer": "fan",
+   "layer": "heater",
    "p": [
-    36,
-    11.25,
-    -3.55
+    36.6,
+    4,
+    3.6
    ],
    "dx": -150,
    "dy": -90
@@ -23376,6 +23455,7 @@
    "type": "pulse",
    "parts": [
     "oHeat",
+    "oHeatV",
     "oMeterD"
    ],
    "color": "heaterC",
