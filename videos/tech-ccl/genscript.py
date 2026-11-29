@@ -1,5 +1,5 @@
 """tech-ccl 腳本產生器：python3 videos/tech-ccl/genscript.py → script.json（自動先跑 gen-model.mjs 產 model.json）
-PCB-1：銅箔基板（科技透明圈 系列 3 第 11 集；前一集 3-10 玻璃基板；下一集 3-12 銅箔與玻纖布）。念稿定稿於 script.md（一字不改；念稿「台耀」＝字幕「台燿」）。
+PCB-1：銅箔基板（科技透明圈 系列 3 第 11 集；前一集 IC 通路（發文順序 industry_map_order.md）；下一集 3-12 銅箔與玻纖布）。念稿定稿於 script.md（一字不改；念稿「台耀」＝字幕「台燿」）。
 2D 卡：src/components/three/HudCcl.tsx（ccl-*）。構造與物理：physics-spec.md；模組清單：visual-spec.md。"""
 import json, re, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -7,9 +7,9 @@ subprocess.run(["node", os.path.join(HERE, "gen-model.mjs")], check=True)
 MODEL = json.load(open(os.path.join(HERE, "model.json")))
 INFO = MODEL["info"]
 S = [
-("s1", "hook", "載板看完了，主機板又是什麼做的？前一集看玻璃基板，這集看最常見的銅箔基板。",
- ["載板看完了", "主機板又是什麼做的？", "前一集看玻璃基板", "這集看最常見的", "銅箔基板"], ["Done with substrates.", "So what is a motherboard made of?", "Last episode: glass substrates.", "This time, the most common one:", "copper-clad laminate."],
- [("sub", "載板"), ("q", "什麼做的"), ("prev", "前一集"), ("ccl", "銅箔基板")], ["主機板", "前一集", "銅箔基板"], ["示意動畫，不是量測"]),
+("s1", "hook", "主機板是什麼做的？前一集通路把晶片送進工廠，接著就要焊到主機板。這集看銅箔基板。",
+ ["主機板是什麼做的？", "前一集通路", "把晶片送進工廠", "接著就要焊到主機板", "這集看銅箔基板"], ["What is a motherboard made of?", "Last episode, distributors", "delivered chips to the factory;", "next, they get soldered onto the board.", "This time: copper-clad laminate."],
+ [("q", "什麼做的"), ("prev", "前一集"), ("sub", "焊到"), ("ccl", "銅箔基板")], ["主機板", "通路", "銅箔基板"], ["示意動畫，不是量測"]),
 ("s2", "mechanism", "它像夾心餅乾，中間是浸過樹脂的玻纖布，兩面貼銅箔。",
  ["它像夾心餅乾", "中間是浸過樹脂的", "玻纖布", "兩面貼銅箔"], ["It's like a sandwich cookie:", "in the middle, resin-soaked", "glass fabric,", "with copper foil on both sides."],
  [("cookie", "夾心餅乾"), ("fab", "玻纖布"), ("cu", "兩面貼銅箔")], ["夾心餅乾", "樹脂", "銅箔"], ["數位時代、專利 USPTO 4918812；示意（厚度放大）"]),
@@ -52,7 +52,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src) in enumerate(S):
     for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", ""), (sid, c)
     nch = len(re.sub(r"[，。？！、；：\s]", "", nar))
     head = 0.0 if sid == "s1" else 0.3
-    hold = 0.6   # 第 39 條：念完 0.6 秒換幕（＋下一幕開口前 0.3 秒＝無聲 0.9 秒）
+    hold = 0.4   # 11-29 v2：念完 0.4 秒換幕＋下一幕開口前 0.3 秒＝換幕無聲約 0.7 秒（交辦 0.6～0.8；v1 是 0.6＋0.3）
     dur = round(head + nch / 5.2 + 0.2 + hold, 1)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": TTS(nar),
           "subtitle": {"zh": "\n".join(zh), "en": " | ".join(en)},
@@ -64,7 +64,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src) in enumerate(S):
 md = open(os.path.join(HERE, "script.md")).read().split("---")[0].split("\n\n")[1:]
 paras = [p.strip() for p in md if p.strip()]
 assert [s["tts"] for s in scenes] == paras, ("念稿與 script.md 不同", [s["tts"] for s in scenes], paras)
-scenes[0]["props"]["hook"] = {"kicker": "接上集：電路板的原料", "title": "主機板是什麼做的？", "size": 92, "top": 236}
+scenes[0]["props"]["hook"] = {"kicker": "接上集：IC 通路", "title": "主機板是什麼做的？", "size": 92, "top": 236}
 scenes.append({"id": "s11", "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
                "props": {"endCard": {"next": "銅箔與玻纖布", "trail": ["銅箔基板：銅箔＋膠片＋銅箔"], "comment": "銅箔基板", "logoAnim": "transparent"}}})
 
@@ -143,7 +143,7 @@ drop("sLaneB", "s8:low", dy=1.2, dur=12, bounce=0.05); drop("sRxB", "s8:low", dy
 # ═════ 各幕（看向 x, y, 距離, 仰角）═════
 KV1 = (0.0, -0.6, 30, 38)     # 鉤子：做好的電路板
 KV2 = (1.6, 1.2, 38, 22)      # 夾心爆炸（低角度看分層）
-GV = (30.0, -1.2, 24, 46)      # 玻纖布織紋
+GV = (30.0, -1.15, 24, 46)      # 玻纖布織紋
 RV = (62.6, -1.9, 44, 12)
 RV2 = (66.4, 0.4, 28, 12)    # 念到「烘到半乾」推近：烘箱到裁刀      # 含浸線側面
 HV = (96.0, 2.6, 36, 8)       # 熱壓機
@@ -226,7 +226,7 @@ levels = [lv("start", "電路板（示意）", "CIRCUIT BOARD", "10 cm", "1 cm")
           lv("press", "熱壓機（示意）", "LAMINATION PRESS", "5 m", "1 m"), lv("etch", "蝕刻成線路（示意）", "ETCHING", "50 cm", "5 cm"),
           lv("loss", "損耗對照（示意）", "SIGNAL LOSS", "50 cm", "5 cm"), lv("co", "銅箔基板供應商", "SUPPLIERS", "100 cm", "10 cm"), lv("next", "銅箔與玻纖布（下一集）", "NEXT", "100 cm", "10 cm")]
 levels[0]["handoff3D"] = True
-out = {"slug": "tech-ccl", "prevEpisode": "3-10：玻璃基板", "title": "銅箔基板（科技透明圈）", "asOf": "2026/11/28", "styleVersion": 3, "stage": "three",
+out = {"slug": "tech-ccl", "prevEpisode": "IC 通路", "title": "銅箔基板（科技透明圈）", "asOf": "2026/11/28", "styleVersion": 3, "stage": "three",
        "channel": {"name": "科技透明圈", "tag": "代工的供應商", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "旁白金手指第三版；本支子聊天室不送 TTS，由頻道負責人配音"},
        "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意，非特定廠牌實機"}, "maxLabels": 4, "smallPx": 30, "layout": "fill", "scanBand": 0.3},

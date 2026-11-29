@@ -1,5 +1,5 @@
 // 2026/11/28 tech-ccl：銅箔基板 CCL（系列 3 第 11 集）的 2D 示意卡（overlay `section` 的 kind 以 "ccl-" 開頭，Hud.tsx 的 HudSection 轉過來）。寫法照 HudBt.tsx。
-//   ccl-hook 接前一集（載板→主機板）｜ccl-sand 夾心餅乾剖面｜ccl-fab 玻纖布＝紗窗｜ccl-pp 含浸：紙巾吸醬汁→半固化膠片｜ccl-press 熱壓：融了再變硬｜
+//   ccl-hook 接前一集（IC 通路→主機板）｜ccl-sand 夾心餅乾剖面｜ccl-fab 玻纖布＝紗窗｜ccl-pp 含浸：紙巾吸醬汁→半固化膠片｜ccl-press 熱壓：融了再變硬｜
 //   ccl-etch 銅蝕刻成線路（走線、銲墊、過孔）｜ccl-mud 一般材料吃掉訊號（泥巴路）｜ccl-track 低損耗：約十分之一（依材料與頻率而異）｜ccl-co 台灣三家｜ccl-next 下一集＋留言關鍵字。
 // 公司官方 LOGO 原檔抓不到（官網與 Wikimedia Commons 都連不到／沒有，同 tech-bt），用白底深色文字名牌（不仿商標）＋國旗，100% 不透明。
 import React from "react";
@@ -24,6 +24,7 @@ const Card: React.FC<{ o: Overlay3D; k: number; W: number; Hh: number; children:
 const on = (f: number, at: number, d = 10) => tween(f, at, d, EASE.enter);
 const cl01 = (x: number) => Math.min(1, Math.max(0, x));
 // 示意色（材料本身的顏色，不是頻道色票）：銅、膠片琥珀、玻纖白、綠漆、泥巴、跑道
+const BOXT = "#B8935A", BOXS = "#7E6230";   // IC 通路紙箱（ccl-hook）
 const RED = "#E0472F", OK = "#14A38B", BLUE = "#2F7FE0", CU = "#C77B3C", CUH = "#E39A68", PP = "#E0A43A", PPD = "#B9822A", CORE = "#9C7A3C",
   YARN = "#EEF2F6", YARND = "#B8C4D2", RESIN = "#E9B85A", PCB = "#1E6B4E", PCBD = "#16523B", PAD = "#E0B84E", SI = "#5E6B82",
   COOK = "#8A5A35", CREAM = "#F6EBD5", MUD = "#7A5C3C", MUDD = "#5B4329", TRACK = "#3D7BD9", HOT = "#E5602B", SIG = "#2FB8C8";
@@ -68,25 +69,29 @@ const MiniPcb: React.FC<{ x: number; y: number; w: number; h: number }> = ({ x, 
     <rect x={x + w * 0.3} y={y + h * 0.04} width={w * 0.34} height={h * 0.13} fill={SI} /></g>
 );
 
-// ── ccl-hook：載板看完了 → 主機板是什麼做的？ ──
+// ── ccl-hook：前一集 IC 通路把晶片送進工廠 → 焊到主機板 → 主機板是什麼做的？（11-29 v2 改接 IC 通路） ──
 const Hook: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, sb = on(f, T(o, "sub")), q = on(f, T(o, "q")), pv = on(f, T(o, "prev")), cc = on(f, T(o, "ccl"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <g opacity={0.4 + 0.6 * Math.max(sb, pv)}><rect x={30} y={CT + 92} width={96} height={20} fill={CORE} stroke={H.text2} strokeWidth={1.5} /><rect x={54} y={CT + 70} width={48} height={22} fill={SI} />
-      {Array.from({ length: 7 }, (_, j) => <circle key={j} cx={36 + j * 14} cy={CT + 118} r={4} fill="#B8BEC8" />)}</g>
-    <Cap x={78} y={CT + 160} t="載板" />
-    <Arr x1={136} y={CT + 100} x2={168} c={H.text2} />
+    <g opacity={0.4 + 0.6 * Math.max(sb, pv)}>
+      <rect x={30} y={CT + 64} width={96} height={64} fill={CORE} stroke={H.text2} strokeWidth={1.5} />
+      <path d={`M30,${CT + 64} L46,${CT + 46} L142,${CT + 46} L126,${CT + 64} Z`} fill={BOXT} stroke={H.text2} strokeWidth={1.5} />
+      <path d={`M126,${CT + 64} L142,${CT + 46} L142,${CT + 110} L126,${CT + 128} Z`} fill={BOXS} stroke={H.text2} strokeWidth={1.5} />
+      <rect x={60} y={CT + 80} width={36} height={30} fill={SI} />
+      {Array.from({ length: 5 }, (_, j) => <rect key={j} x={62 + j * 7} y={CT + 110} width={3} height={6} fill="#B8BEC8" />)}</g>
+    <Cap x={86} y={CT + 160} t="通路" />
+    <Arr x1={146} y={CT + 100} x2={172} c={H.text2} />
     <g opacity={0.4 + 0.6 * Math.max(q, cc)}><MiniPcb x={176} y={CT + 40} w={140} h={120} /></g>
     <g opacity={q * (1 - cc)}><circle cx={246} cy={CT + 98} r={46} fill="#FFFFFF" stroke={RED} strokeWidth={3} /><text x={246} y={CT + 118} textAnchor="middle" style={zh(56, RED, 900)}>？</text></g>
     <Cap x={246} y={CT + 196} t="主機板" />
     <Sep x={334} />
-    <Row x={360} y={CT + 48} t="載板看完了" c={H.text2} a={sb} />
-    <Row x={360} y={CT + 108} t="主機板是什麼做的？" c={BLUE} a={q} />
-    <Row x={360} y={CT + 168} t="前一集：玻璃基板" c={H.text2} a={pv} />
+    <Row x={360} y={CT + 48} t="主機板是什麼做的？" c={BLUE} a={q} />
+    <Row x={360} y={CT + 108} t="前一集：IC 通路" c={H.text2} a={pv} />
+    <Row x={360} y={CT + 168} t="晶片送進工廠→焊到板子" c={H.text2} a={sb} />
     <Row x={360} y={CT + 228} t="這集：銅箔基板" c={H.amber} a={cc} />
   </Sv></Card>);
 };
-// ── ccl-sand：夾心餅乾 ↔ 銅箔／膠片／銅箔 ──
+
 const Sand: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, ck = on(f, T(o, "cookie")), fb = on(f, T(o, "fab")), cu = on(f, T(o, "cu"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
