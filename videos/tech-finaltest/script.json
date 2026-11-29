@@ -1,0 +1,1672 @@
+{
+ "slug": "tech-finaltest",
+ "prevEpisode": "3-14：測試的三種機器",
+ "title": "最終測試：出貨前最後一關（科技透明圈）",
+ "asOf": "2026/11/29",
+ "styleVersion": 3,
+ "stage": "three",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "封測與下游",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指：依 docs/prompts/tech-旁白金手指.md"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "cell",
+    "label": "最終測試站（示意）",
+    "en": "FINAL TEST CELL",
+    "field": "2 m",
+    "ruler": "10 cm",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true,
+    "handoff3D": true
+   },
+   {
+    "id": "oven",
+    "label": "老化爐（示意）",
+    "en": "BURN-IN OVEN",
+    "field": "1.5 m",
+    "ruler": "10 cm",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   },
+   {
+    "id": "sock",
+    "label": "老化插座放大（示意）",
+    "en": "BURN-IN SOCKET",
+    "field": "5 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   },
+   {
+    "id": "map",
+    "label": "專業測試廠（示意位置）",
+    "en": "TEST HOUSES",
+    "field": "60000 m",
+    "ruler": "10000 m",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   },
+   {
+    "id": "ai",
+    "label": "AI 晶片測試（示意）",
+    "en": "AI CHIP TEST",
+    "field": "10 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   },
+   {
+    "id": "ship",
+    "label": "出貨包裝（示意）",
+    "en": "PACK & SHIP",
+    "field": "3 m",
+    "ruler": "50 cm",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意，非特定廠牌實機"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "最終測試",
+   "出貨前最後一關"
+  ],
+  "sub": "晶片要過哪幾關？",
+  "frame": 40
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "機器都齊了，晶片要過哪幾關？前一集，看了測試機、測試座和分選機。",
+   "tts": "機器都齊了，晶片要過哪幾關？前一集，看了測試機、測試座和分選機。",
+   "subtitle": {
+    "zh": "機器都齊了\n晶片要過哪幾關？\n前一集\n看了測試機\n測試座和分選機",
+    "en": "The machines are all here. | Which tests must a chip pass? | Last episode, | we saw the tester, | the socket and the handler."
+   },
+   "keywords": [
+    "哪幾關",
+    "測試機",
+    "分選機"
+   ],
+   "cues": [
+    {
+     "id": "q",
+     "text": "哪幾關"
+    },
+    {
+     "id": "prev",
+     "text": "前一集"
+    },
+    {
+     "id": "tst",
+     "text": "測試機"
+    },
+    {
+     "id": "sk",
+     "text": "測試座"
+    },
+    {
+     "id": "hd",
+     "text": "分選機"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫，不是量測"
+   ],
+   "props": {
+    "hook": {
+     "kicker": "接上集：測試的三種機器",
+     "title": "晶片要過哪幾關？",
+     "size": 108,
+     "top": 236
+    },
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 0.0,
+      "y": 3.2,
+      "d": 74,
+      "elev": 24
+     },
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 0.0,
+      "y": 3.2,
+      "d": 74,
+      "elev": 24
+     },
+     {
+      "at": "start+2",
+      "dur": 130,
+      "x": 0.0,
+      "y": 3.4,
+      "d": 66,
+      "elev": 26
+     }
+    ],
+    "shift": [
+     {
+      "layer": "pick",
+      "at": "s2:pkg-2",
+      "until": "s2:pkg+12",
+      "dur": 10,
+      "dy": -1.6
+     },
+     {
+      "layer": "pick",
+      "at": "s2:pkg+48",
+      "until": "s6:voice-10",
+      "dur": 12,
+      "dy": -1.6
+     },
+     {
+      "layer": "pick",
+      "at": "s6:speed",
+      "until": "s6:speed+16",
+      "dur": 12,
+      "dy": -1.6
+     },
+     {
+      "layer": "pick",
+      "at": "s2:pkg+22",
+      "until": "s6:voice+4",
+      "dur": 22,
+      "dx": 5.9
+     },
+     {
+      "layer": "pick",
+      "at": "s6:voice+4",
+      "until": "s10:start+400",
+      "dur": 22,
+      "dx": 10.6
+     },
+     {
+      "layer": "carry",
+      "at": "s2:pkg+12",
+      "until": "s2:pkg+48",
+      "dur": 10,
+      "dy": 1.6
+     },
+     {
+      "layer": "carry",
+      "at": "s6:voice-10",
+      "until": "s6:speed",
+      "dur": 12,
+      "dy": 1.6
+     },
+     {
+      "layer": "carry",
+      "at": "s2:pkg+22",
+      "until": "s6:voice+4",
+      "dur": 22,
+      "dx": 5.9
+     },
+     {
+      "layer": "carry",
+      "at": "s6:voice+4",
+      "until": "s10:start+400",
+      "dur": 22,
+      "dx": 10.6
+     },
+     {
+      "layer": "failC",
+      "at": "s1:start-40",
+      "until": "s6:bad+4",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "bibOut",
+      "at": "s1:start-40",
+      "until": "s3:fail-4",
+      "dur": 22,
+      "dz": 6.0
+     },
+     {
+      "layer": "bibOut",
+      "at": "s5:shoe+6",
+      "until": "s10:start+400",
+      "dur": 24,
+      "dz": 6.0
+     },
+     {
+      "layer": "bibBad",
+      "at": "s1:start-40",
+      "until": "s3:fail-4",
+      "dur": 22,
+      "dz": 6.0
+     },
+     {
+      "layer": "bibBad",
+      "at": "s5:shoe+6",
+      "until": "s10:start+400",
+      "dur": 24,
+      "dz": 6.0
+     },
+     {
+      "layer": "bibBad",
+      "at": "s1:start-40",
+      "until": "s5:glue+10",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cLid",
+      "at": "s4:start+0",
+      "until": "s4:lid+10",
+      "dur": 12,
+      "dy": 5.6
+     },
+     {
+      "layer": "cChip",
+      "at": "s4:start+5",
+      "until": "s4:lid",
+      "dur": 12,
+      "dy": 3.3
+     },
+     {
+      "layer": "cBody",
+      "at": "s4:start+10",
+      "until": "s4:lid-10",
+      "dur": 12,
+      "dy": 1.5
+     },
+     {
+      "layer": "gHead",
+      "at": "s8:rep-6",
+      "until": "s10:start+400",
+      "dur": 18,
+      "dy": -2.0
+     }
+    ],
+    "run": [
+     {
+      "id": "pickShuttle",
+      "at": "start-30",
+      "ramp": 6,
+      "until": "s2:pkg-14"
+     },
+     {
+      "id": "siteTest",
+      "at": "start-30",
+      "ramp": 6,
+      "until": "s2:pkg-14"
+     },
+     {
+      "id": "testerLed",
+      "at": "start-30",
+      "ramp": 6,
+      "until": "s10:start+400"
+     },
+     {
+      "id": "towerG",
+      "at": "start-30",
+      "ramp": 6,
+      "until": "s10:start+400"
+     }
+    ],
+    "labels": [
+     {
+      "part": "tester",
+      "text": "測試機",
+      "en": "Tester",
+      "color": "blue",
+      "at": "tst",
+      "until": "s2:voice-8",
+      "cut": true,
+      "xy": [
+       880,
+       530
+      ]
+     },
+     {
+      "part": "socket",
+      "text": "測試座",
+      "en": "Socket",
+      "color": "amber",
+      "at": "sk",
+      "until": "s2:voice-8",
+      "cut": true,
+      "xy": [
+       560,
+       960
+      ]
+     },
+     {
+      "part": "handler",
+      "text": "分選機的取放頭",
+      "en": "Handler pick head",
+      "color": "blue",
+      "at": "hd",
+      "until": "s2:voice-8",
+      "cut": true,
+      "xy": [
+       330,
+       530
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ft-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "系列 3・第 15 集",
+      "tag": "示意，非特定機型",
+      "t": {
+       "q": {
+        "at": "q"
+       },
+       "prev": {
+        "at": "prev"
+       },
+       "tst": {
+        "at": "tst"
+       },
+       "sk": {
+        "at": "sk"
+       },
+       "hd": {
+        "at": "hd"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.1,
+   "holdSec": 0.7,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s2",
+   "beat": "mechanism",
+   "para": 2,
+   "narration": "封好的晶片，再考一次，叫最終測試。像新車出廠先路試，晶片也要通電，每個功能跑一遍。",
+   "tts": "封好的晶片，再考一次，叫最終測試。像新車出廠先路試，晶片也要通電，每個功能跑一遍。",
+   "subtitle": {
+    "zh": "封好的晶片\n再考一次\n叫最終測試\n像新車出廠先路試\n晶片也要通電\n每個功能跑一遍",
+    "en": "A packaged chip | takes one more exam: | the final test. | Like a new car's road test, | the chip is powered up | and every function is run."
+   },
+   "keywords": [
+    "最終測試",
+    "路試",
+    "通電"
+   ],
+   "cues": [
+    {
+     "id": "pkg",
+     "text": "封好"
+    },
+    {
+     "id": "exam",
+     "text": "再考一次"
+    },
+    {
+     "id": "ft",
+     "text": "最終測試"
+    },
+    {
+     "id": "car",
+     "text": "路試"
+    },
+    {
+     "id": "pwr",
+     "text": "通電"
+    },
+    {
+     "id": "fn",
+     "text": "每個功能"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "鴻勁說法（數位時代）；Amkor 測試服務頁；示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "cell",
+      "at": "start-14",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-3",
+      "dur": 1,
+      "x": -3.0,
+      "y": 3.4,
+      "d": 32,
+      "elev": 32
+     },
+     {
+      "at": "exam+10",
+      "dur": 40,
+      "x": -1.5,
+      "y": 3.4,
+      "d": 27,
+      "elev": 34
+     }
+    ],
+    "run": [
+     {
+      "id": "siteTest",
+      "at": "pkg+50",
+      "ramp": 6,
+      "until": "s3:start"
+     },
+     {
+      "id": "sigUp",
+      "at": "pwr",
+      "ramp": 6,
+      "until": "s3:start"
+     },
+     {
+      "id": "sigBack",
+      "at": "pwr+10",
+      "ramp": 6,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "inTray",
+      "text": "待測晶片（進料托盤）",
+      "en": "Chips to test",
+      "color": "blue",
+      "at": "pkg",
+      "until": "pkg+45",
+      "cut": true,
+      "xy": [
+       360,
+       311
+      ]
+     },
+     {
+      "part": "socket",
+      "text": "壓進測試座",
+      "en": "Pressed into socket",
+      "color": "amber",
+      "at": "pkg+46",
+      "until": "car+10",
+      "cut": true
+     },
+     {
+      "part": "tester",
+      "text": "測試機送訊號、判讀",
+      "en": "Tester drives & checks",
+      "color": "blue",
+      "at": "pwr-2",
+      "until": "s3:voice-8",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ft-car",
+      "at": "voice-3",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "最終測試＝出廠前路試",
+      "tag": "示意",
+      "t": {
+       "pkg": {
+        "at": "pkg"
+       },
+       "exam": {
+        "at": "exam"
+       },
+       "ft": {
+        "at": "ft"
+       },
+       "car": {
+        "at": "car"
+       },
+       "pwr": {
+        "at": "pwr"
+       },
+       "fn": {
+        "at": "fn"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.8,
+   "holdSec": 0.7,
+   "headSec": 0.2,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s3",
+   "beat": "mechanism",
+   "para": 3,
+   "narration": "有的晶片用沒多久就壞，所以要老化測試，高溫加電壓，連跑好幾小時。",
+   "tts": "有的晶片用沒多久就壞，所以要老化測試，高溫加電壓，連跑好幾小時。",
+   "subtitle": {
+    "zh": "有的晶片\n用沒多久就壞\n所以要老化測試\n高溫加電壓\n連跑好幾小時",
+    "en": "Some chips | fail soon after use, | so there's burn-in: | heat plus extra voltage, | running for hours."
+   },
+   "keywords": [
+    "老化測試",
+    "高溫",
+    "電壓"
+   ],
+   "cues": [
+    {
+     "id": "fail",
+     "text": "就壞"
+    },
+    {
+     "id": "bi",
+     "text": "老化測試"
+    },
+    {
+     "id": "heat",
+     "text": "高溫"
+    },
+    {
+     "id": "volt",
+     "text": "電壓"
+    },
+    {
+     "id": "hrs",
+     "text": "好幾小時"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "JEDEC JESD22-A108；Winbond 品質報告"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "oven",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 40.2,
+      "y": 4.0,
+      "d": 58,
+      "elev": 14
+     },
+     {
+      "at": "bi",
+      "dur": 60,
+      "x": 40.2,
+      "y": 4.2,
+      "d": 52,
+      "elev": 16
+     }
+    ],
+    "run": [
+     {
+      "id": "doorOpen",
+      "at": "start-8",
+      "ramp": 20,
+      "until": "start-7"
+     },
+     {
+      "id": "doorClose",
+      "at": "fail+24",
+      "ramp": 22,
+      "until": "fail+25"
+     },
+     {
+      "id": "heatGlow",
+      "at": "heat",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "fanSpin",
+      "at": "heat",
+      "ramp": 10,
+      "until": "s4:start"
+     },
+     {
+      "id": "fanSpin2",
+      "at": "heat",
+      "ramp": 10,
+      "until": "s4:start"
+     },
+     {
+      "id": "hotAir",
+      "at": "heat+6",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "bibLedAll",
+      "at": "volt",
+      "ramp": 6,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "bib",
+      "text": "老化板（推進爐裡）",
+      "en": "Burn-in board",
+      "color": "blue",
+      "at": "start",
+      "until": "fail+40",
+      "cut": true
+     },
+     {
+      "part": "heater",
+      "text": "加熱管＋循環風扇",
+      "en": "Heaters & fans",
+      "color": "amber",
+      "at": "heat",
+      "until": "s4:start-2",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ft-burn",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "老化測試：高溫加電壓",
+      "tag": "JEDEC JESD22-A108",
+      "t": {
+       "fail": {
+        "at": "fail"
+       },
+       "bi": {
+        "at": "bi"
+       },
+       "heat": {
+        "at": "heat"
+       },
+       "volt": {
+        "at": "volt"
+       },
+       "hrs": {
+        "at": "hrs"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.2,
+   "holdSec": 0.4,
+   "headSec": 0.2,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s4",
+   "beat": "mechanism",
+   "para": 4,
+   "narration": "老化板一格格插座，蓋子一壓，錫球就碰到底下的彈簧針。",
+   "tts": "老化板一格格插座，蓋子一壓，錫球就碰到底下的彈簧針。",
+   "subtitle": {
+    "zh": "老化板\n一格格插座\n蓋子一壓\n錫球就碰到\n底下的彈簧針",
+    "en": "A burn-in board | has rows of sockets. | Press the lid, | and the solder balls touch | the spring pins below."
+   },
+   "keywords": [
+    "老化板",
+    "錫球",
+    "彈簧針"
+   ],
+   "cues": [
+    {
+     "id": "board",
+     "text": "老化板"
+    },
+    {
+     "id": "sock",
+     "text": "插座"
+    },
+    {
+     "id": "lid",
+     "text": "蓋子"
+    },
+    {
+     "id": "ball",
+     "text": "錫球"
+    },
+    {
+     "id": "pin",
+     "text": "彈簧針"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "USPTO 9082644（老化板測試座）；示意動畫，不是量測"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "sock",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 75,
+      "y": 4.0,
+      "d": 40,
+      "elev": 16
+     },
+     {
+      "at": "lid+30",
+      "dur": 40,
+      "x": 75,
+      "y": 2.0,
+      "d": 26,
+      "elev": 22
+     }
+    ],
+    "run": [
+     {
+      "id": "cPress",
+      "at": "lid+28",
+      "ramp": 6,
+      "until": "s5:start"
+     },
+     {
+      "id": "cSig",
+      "at": "pin",
+      "ramp": 6,
+      "until": "s5:start"
+     },
+     {
+      "id": "cSig2",
+      "at": "pin+8",
+      "ramp": 6,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "cLid",
+      "text": "壓蓋（散熱鰭片）",
+      "en": "Lid with heat sink",
+      "color": "blue",
+      "at": "start+14",
+      "until": "start+59",
+      "cut": true
+     },
+     {
+      "part": "cChip",
+      "text": "晶片底下的錫球",
+      "en": "Solder balls under the chip",
+      "color": "amber",
+      "at": "start+63",
+      "until": "start+107",
+      "cut": true,
+      "xy": [
+       345,
+       400
+      ]
+     },
+     {
+      "part": "cPins",
+      "text": "彈簧針",
+      "en": "Spring pins",
+      "color": "blue",
+      "at": "start+109",
+      "until": "start+153",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ft-sock",
+      "at": "voice-3",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "老化插座剖面",
+      "tag": "示意，不是量測",
+      "t": {
+       "board": {
+        "at": "board"
+       },
+       "sock": {
+        "at": "sock"
+       },
+       "lid": {
+        "at": "lid"
+       },
+       "ball": {
+        "at": "ball"
+       },
+       "pin": {
+        "at": "pin"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.1,
+   "holdSec": 0.9,
+   "headSec": 0.55,
+   "pauseAfter": 0.9
+  },
+  {
+   "id": "s5",
+   "beat": "twist",
+   "para": 5,
+   "narration": "像新鞋先穿著走一段，會脫膠的很快就脫；體質弱的晶片，也在爐裡先壞掉。",
+   "tts": "像新鞋先穿著走一段，會脫膠的很快就脫；體質弱的晶片，也在爐裡先壞掉。",
+   "subtitle": {
+    "zh": "像新鞋先穿著走一段\n會脫膠的很快就脫\n體質弱的晶片\n也在爐裡先壞掉",
+    "en": "Like breaking in new shoes: | bad glue gives way fast. | Weak chips | fail early in the oven, too."
+   },
+   "keywords": [
+    "新鞋",
+    "脫膠",
+    "先壞掉"
+   ],
+   "cues": [
+    {
+     "id": "shoe",
+     "text": "新鞋"
+    },
+    {
+     "id": "glue",
+     "text": "脫膠"
+    },
+    {
+     "id": "weak",
+     "text": "體質弱"
+    },
+    {
+     "id": "early",
+     "text": "先壞掉"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "JESD22-A108（早夭失效）；Keysight 5989-5560"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "oven",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 39.0,
+      "y": 3.0,
+      "d": 64,
+      "elev": 26
+     },
+     {
+      "at": "glue",
+      "dur": 40,
+      "x": 38.6,
+      "y": 3.0,
+      "d": 54,
+      "elev": 32
+     }
+    ],
+    "run": [
+     {
+      "id": "doorOpen2",
+      "at": "start-8",
+      "ramp": 18,
+      "until": "start-7"
+     },
+     {
+      "id": "bibLedAll",
+      "at": "start",
+      "ramp": 6,
+      "until": "s6:start"
+     },
+     {
+      "id": "badBlink",
+      "at": "glue+10",
+      "ramp": 6,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "bad",
+      "text": "體質弱：在爐裡先壞掉",
+      "en": "Weak ones fail early",
+      "color": "amber",
+      "at": "weak",
+      "until": "s6:voice-8",
+      "cut": true,
+      "xy": [
+       380,
+       990
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ft-shoe",
+      "at": "voice-3",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "像新鞋先穿一段路",
+      "tag": "可靠度浴缸曲線（示意）",
+      "t": {
+       "shoe": {
+        "at": "shoe"
+       },
+       "glue": {
+        "at": "glue"
+       },
+       "weak": {
+        "at": "weak"
+       },
+       "early": {
+        "at": "early"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.8,
+   "holdSec": 0.7,
+   "headSec": 0.1,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s6",
+   "beat": "payoff",
+   "para": 6,
+   "narration": "最後分等級，像水果照大小分箱；晶片照速度分，快的賣高價，壞的挑掉。",
+   "tts": "最後分等級，像水果照大小分箱；晶片照速度分，快的賣高價，壞的挑掉。",
+   "subtitle": {
+    "zh": "最後分等級\n像水果照大小分箱\n晶片照速度分\n快的賣高價\n壞的挑掉",
+    "en": "Finally, grading: | like fruit boxed by size, | chips are sorted by speed; | fast ones sell higher, | bad ones are pulled out."
+   },
+   "keywords": [
+    "分等級",
+    "速度",
+    "挑掉"
+   ],
+   "cues": [
+    {
+     "id": "grade",
+     "text": "分等級"
+    },
+    {
+     "id": "fruit",
+     "text": "水果"
+    },
+    {
+     "id": "speed",
+     "text": "速度"
+    },
+    {
+     "id": "fast",
+     "text": "高價"
+    },
+    {
+     "id": "bad",
+     "text": "挑掉"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "鴻勁說法（數位時代）；示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "cell",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 3.4,
+      "y": 3.4,
+      "d": 34,
+      "elev": 38
+     },
+     {
+      "at": "speed-20",
+      "dur": 50,
+      "x": 4.6,
+      "y": 3.5,
+      "d": 30,
+      "elev": 42
+     }
+    ],
+    "run": [],
+    "labels": [
+     {
+      "part": "bin1",
+      "text": "第一級：跑得快",
+      "en": "Bin 1: fastest",
+      "color": "blue",
+      "at": "speed+4",
+      "until": "bad-2",
+      "cut": true
+     },
+     {
+      "part": "fail",
+      "text": "不良品",
+      "en": "Rejects",
+      "color": "amber",
+      "at": "bad+6",
+      "until": "s7:voice-8",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ft-bin",
+      "at": "voice-3",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "像水果照大小分箱",
+      "tag": "示意",
+      "t": {
+       "grade": {
+        "at": "grade"
+       },
+       "fruit": {
+        "at": "fruit"
+       },
+       "speed": {
+        "at": "speed"
+       },
+       "fast": {
+        "at": "fast"
+       },
+       "bad": {
+        "at": "bad"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.5,
+   "holdSec": 0.7,
+   "headSec": 0.2,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s7",
+   "beat": "payoff",
+   "para": 7,
+   "narration": "台灣有京元電子，專門幫人測晶片；據報導，不少 AI 晶片在這測。還有欣銓、矽格，也專做測試。",
+   "tts": "台灣有京元電子，專門幫人測晶片；據報導，不少 AI 晶片在這測。還有欣銓、細格，也專做測試。",
+   "subtitle": {
+    "zh": "台灣有京元電子\n專門幫人測晶片\n據報導\n不少 AI 晶片在這測\n還有欣銓、矽格\n也專做測試",
+    "en": "Taiwan has KYEC, | which tests chips for others. | Reportedly, | many AI chips are tested here. | There are also Ardentec and Sigurd, | both focused on testing."
+   },
+   "keywords": [
+    "京元電子",
+    "欣銓",
+    "矽格"
+   ],
+   "cues": [
+    {
+     "id": "tw",
+     "text": "台灣"
+    },
+    {
+     "id": "ky",
+     "text": "京元電子"
+    },
+    {
+     "id": "rep",
+     "text": "據報導"
+    },
+    {
+     "id": "ai",
+     "text": "AI"
+    },
+    {
+     "id": "ar",
+     "text": "欣銓"
+    },
+    {
+     "id": "sg",
+     "text": "矽格"
+    },
+    {
+     "id": "only",
+     "text": "專做測試"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "中央社 2026/3/6、自由時報；鉅亨網"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "map",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 110.6,
+      "y": -0.4,
+      "d": 62,
+      "elev": 58
+     }
+    ],
+    "run": [
+     {
+      "id": "kyPin",
+      "at": "ky-4",
+      "ramp": 8,
+      "until": "s8:start"
+     },
+     {
+      "id": "arPin",
+      "at": "ar-4",
+      "ramp": 8,
+      "until": "s8:start"
+     },
+     {
+      "id": "sgPin",
+      "at": "sg-4",
+      "ramp": 8,
+      "until": "s8:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "kyFab",
+      "text": "京元電子",
+      "en": "KYEC",
+      "color": "amber",
+      "at": "ky",
+      "until": "s8:voice-12",
+      "cut": true,
+      "xy": [
+       300,
+       960
+      ],
+      "flag": "TW"
+     },
+     {
+      "part": "arFab",
+      "text": "欣銓",
+      "en": "Ardentec",
+      "color": "blue",
+      "at": "ar",
+      "until": "s8:voice-12",
+      "cut": true,
+      "xy": [
+       800,
+       330
+      ],
+      "flag": "TW"
+     },
+     {
+      "part": "sgFab",
+      "text": "矽格",
+      "en": "Sigurd",
+      "color": "blue",
+      "at": "sg",
+      "until": "s8:voice-12",
+      "cut": true,
+      "xy": [
+       820,
+       960
+      ],
+      "flag": "TW"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ft-co",
+      "at": "voice-3",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "台灣專業測試廠",
+      "tag": "媒體報導；公司資料",
+      "t": {
+       "tw": {
+        "at": "tw"
+       },
+       "ky": {
+        "at": "ky"
+       },
+       "rep": {
+        "at": "rep"
+       },
+       "ai": {
+        "at": "ai"
+       },
+       "ar": {
+        "at": "ar"
+       },
+       "sg": {
+        "at": "sg"
+       },
+       "only": {
+        "at": "only"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 8.2,
+   "holdSec": 0.7,
+   "headSec": 0.2,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s8",
+   "beat": "twist",
+   "para": 8,
+   "narration": "AI 晶片越大越燙，據報導，測一顆要花好幾倍時間。",
+   "tts": "AI 晶片越大越燙，據報導，測一顆要花好幾倍時間。",
+   "subtitle": {
+    "zh": "AI 晶片越大越燙\n據報導\n測一顆要花\n好幾倍時間",
+    "en": "AI chips get bigger and hotter; | reportedly, | testing one takes | several times longer."
+   },
+   "keywords": [
+    "越大",
+    "越燙",
+    "好幾倍"
+   ],
+   "cues": [
+    {
+     "id": "big",
+     "text": "越大"
+    },
+    {
+     "id": "hot",
+     "text": "越燙"
+    },
+    {
+     "id": "rep",
+     "text": "據報導"
+    },
+    {
+     "id": "x",
+     "text": "好幾倍"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Tom's Hardware 轉述 FT（愛德萬執行長）；示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "ai",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 144.4,
+      "y": 1.6,
+      "d": 36,
+      "elev": 30
+     },
+     {
+      "at": "hot",
+      "dur": 50,
+      "x": 144.2,
+      "y": 1.8,
+      "d": 32,
+      "elev": 32
+     }
+    ],
+    "run": [
+     {
+      "id": "gHotGlow",
+      "at": "hot",
+      "ramp": 8,
+      "until": "s9:start"
+     },
+     {
+      "id": "gCool",
+      "at": "rep+14",
+      "ramp": 6,
+      "until": "s9:start"
+     },
+     {
+      "id": "gHLed",
+      "at": "rep",
+      "ramp": 6,
+      "until": "s9:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "gPkg",
+      "text": "AI 晶片＋HBM",
+      "en": "AI chip with HBM",
+      "color": "blue",
+      "at": "big-4",
+      "until": "big+42",
+      "cut": true
+     },
+     {
+      "part": "gHead",
+      "text": "溫控頭壓下、帶走熱",
+      "en": "Thermal head",
+      "color": "amber",
+      "at": "rep+14",
+      "until": "s9:voice-8",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ft-ai",
+      "at": "voice-3",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "AI 晶片：測更久",
+      "tag": "媒體報導（FT 轉述）",
+      "t": {
+       "big": {
+        "at": "big"
+       },
+       "hot": {
+        "at": "hot"
+       },
+       "rep": {
+        "at": "rep"
+       },
+       "x": {
+        "at": "x"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.1,
+   "holdSec": 0.7,
+   "headSec": 0.2,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s9",
+   "beat": "cta",
+   "para": 9,
+   "narration": "測完的好晶片，怎麼送到工廠？下一集，看 IC 通路。留言最終測試，拿完整資料。",
+   "tts": "測完的好晶片，怎麼送到工廠？下一集，看 IC 通路。留言最終測試，拿完整資料。",
+   "subtitle": {
+    "zh": "測完的好晶片\n怎麼送到工廠？\n下一集\n看 IC 通路\n留言最終測試\n拿完整資料",
+    "en": "Good chips, once tested: | how do they reach factories? | Next episode: | IC distribution. | Comment \"final test\" | for the full notes."
+   },
+   "keywords": [
+    "好晶片",
+    "工廠",
+    "IC 通路"
+   ],
+   "cues": [
+    {
+     "id": "good",
+     "text": "好晶片"
+    },
+    {
+     "id": "fac",
+     "text": "工廠"
+    },
+    {
+     "id": "ep",
+     "text": "下一集"
+    },
+    {
+     "id": "ic",
+     "text": "IC 通路"
+    },
+    {
+     "id": "kw",
+     "text": "留言最終測試"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "TI SZZA021、Micron CSN-16（出貨包裝）；示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "ship",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 172.0,
+      "y": 1.4,
+      "d": 44,
+      "elev": 28
+     },
+     {
+      "at": "fac-6",
+      "dur": 60,
+      "x": 178.0,
+      "y": 1.5,
+      "d": 44,
+      "elev": 26
+     },
+     {
+      "at": "ic",
+      "dur": 70,
+      "x": 181.5,
+      "y": 1.8,
+      "d": 48,
+      "elev": 24
+     }
+    ],
+    "run": [
+     {
+      "id": "ship",
+      "at": "fac",
+      "ramp": 6,
+      "until": "s10:start+400"
+     }
+    ],
+    "labels": [
+     {
+      "part": "eTrays",
+      "text": "托盤包裝",
+      "en": "Trays",
+      "color": "blue",
+      "at": "good-4",
+      "until": "good+42",
+      "cut": true
+     },
+     {
+      "part": "eReel",
+      "text": "捲帶包裝",
+      "en": "Tape & reel",
+      "color": "blue",
+      "at": "good+43",
+      "until": "ep-2",
+      "cut": true
+     },
+     {
+      "part": "eTruck",
+      "text": "下一集：IC 通路",
+      "en": "Next: IC distribution",
+      "color": "amber",
+      "at": "ep",
+      "until": "kw+40",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ft-next",
+      "at": "voice-3",
+      "until": "s10:start",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "接下來",
+      "tag": "下一集預告",
+      "t": {
+       "good": {
+        "at": "good"
+       },
+       "fac": {
+        "at": "fac"
+       },
+       "ep": {
+        "at": "ep"
+       },
+       "ic": {
+        "at": "ic"
+       },
+       "kw": {
+        "at": "kw"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.1,
+   "holdSec": 0.7,
+   "headSec": 0.2
+  },
+  {
+   "id": "s10",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "next": "IC 通路",
+     "trail": [
+      "測完的晶片怎麼送到工廠"
+     ],
+     "comment": "最終測試",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}

@@ -63,6 +63,7 @@ import { AbfsubSection } from "./HudAbfsub";
 import { BtSection } from "./HudBt";
 import { CclSection } from "./HudCcl";
 import { IcdSection } from "./HudIcd";
+import { FinalSection } from "./HudFinal";
 import { CufoilSection } from "./HudCufoil";
 import { MemfabSection } from "./HudMemfab";
 import { CompoundSection } from "./HudCompound";
@@ -781,6 +782,7 @@ const HudSection: React.FC<{ o: Overlay3D; f: number; k: number; m: Model3D; s: 
   if (String((o as any).kind ?? "").startsWith("fa-")) return <FaSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/28 tech-fa（HudFa.tsx）
   if (String((o as any).kind ?? "").startsWith("ccl-")) return <CclSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/28 tech-ccl（HudCcl.tsx）
   if (String((o as any).kind ?? "").startsWith("icd-")) return <IcdSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/29 tech-icdist（HudIcd.tsx）
+  if (String((o as any).kind ?? "").startsWith("ft-")) return <FinalSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/29 tech-finaltest（HudFinal.tsx）
   if (String((o as any).kind ?? "").startsWith("cuf-")) return <CufoilSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/28 tech-cufoil（HudCufoil.tsx）
   if (String((o as any).kind ?? "").startsWith("glass-")) return <GlassSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/28 tech-glass（HudGlass.tsx）
   if (String((o as any).kind ?? "").startsWith("tester-")) return <TesterSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/29 tech-tester（HudTester.tsx）
