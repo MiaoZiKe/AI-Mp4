@@ -1,0 +1,68 @@
+{
+ "rule": "f0Median 120–135 Hz 才收下（基準 121.5 Hz＝光罩-1／光罩-2 實測），最多 3 次請求",
+ "runs": [
+  {
+   "startedAt": "2026-11-29T15:07:26.767431+00:00",
+   "attempts": [
+    {
+     "n": 1,
+     "at": "2026-11-29T15:07:26.767445+00:00",
+     "f0Median": 137.9,
+     "sec": 61.17,
+     "accepted": false,
+     "file": "out/tech-finaltest-take-reject-1.wav",
+     "note": "超出 115–135 Hz"
+    },
+    {
+     "n": 2,
+     "at": "2026-11-29T15:08:39.048792+00:00",
+     "f0Median": 140.4,
+     "sec": 65.73,
+     "accepted": false,
+     "file": "out/tech-finaltest-take-reject-2.wav",
+     "note": "超出 115–135 Hz"
+    },
+    {
+     "n": 3,
+     "at": "2026-11-29T15:09:23.777247+00:00",
+     "f0Median": 126.3,
+     "sec": 66.01,
+     "accepted": true,
+     "file": "out/tech-finaltest-take.orig.wav",
+     "note": "合格"
+    }
+   ],
+   "closed": true,
+   "chosen": "out/tech-finaltest-take.orig.wav",
+   "chosenF0": 126.3,
+   "status": "accepted"
+  },
+  {
+   "startedAt": "2026-11-29T15:31:39.817959+00:00",
+   "attempts": [
+    {
+     "n": 1,
+     "at": "2026-11-29T15:31:39.817978+00:00",
+     "f0Median": 136.4,
+     "sec": 68.57,
+     "accepted": false,
+     "file": "out/tech-finaltest-take-reject-1.wav",
+     "note": "超出 115–135 Hz"
+    },
+    {
+     "n": 2,
+     "at": "2026-11-29T15:32:28.331789+00:00",
+     "f0Median": 129.0,
+     "sec": 62.89,
+     "accepted": true,
+     "file": "out/tech-finaltest-take.orig.wav",
+     "note": "合格"
+    }
+   ],
+   "closed": true,
+   "chosen": "out/tech-finaltest-take.orig.wav",
+   "chosenF0": 129.0,
+   "status": "accepted"
+  }
+ ]
+}
