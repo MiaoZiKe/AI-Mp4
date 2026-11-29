@@ -91,10 +91,10 @@
    "id": "s1",
    "beat": "hook",
    "para": 1,
-   "narration": "前一集說晶片封好要先測，那誰來測？答案是三種機器。",
-   "tts": "前一集說晶片封好要先測，那誰來測？答案是三種機器。",
+   "narration": "前一集說晶片封好要先測，誰來測？答案是三種機器。",
+   "tts": "前一集說晶片封好要先測，誰來測？答案是三種機器。",
    "subtitle": {
-    "zh": "前一集說\n晶片封好要先測\n那誰來測？\n答案是三種機器",
+    "zh": "前一集說\n晶片封好要先測\n誰來測？\n答案是三種機器",
     "en": "Last episode: | packaged chips get tested first. | So who does the testing? | Three kinds of machines."
    },
    "keywords": [
@@ -214,115 +214,143 @@
      },
      {
       "layer": "sTip",
-      "at": "s3:ball+4",
+      "at": "s3:ball+2",
       "until": "s9:start+400",
-      "dur": 8,
-      "dy": -0.12
+      "dur": 10,
+      "dy": -0.35
      },
      {
       "layer": "sChip",
-      "at": "s3:ball+4",
+      "at": "s3:ball+2",
       "until": "s9:start+400",
-      "dur": 8,
-      "dy": -0.12
+      "dur": 10,
+      "dy": -0.35
      },
      {
       "layer": "sLid",
-      "at": "s3:ball+4",
+      "at": "s3:ball+2",
       "until": "s9:start+400",
-      "dur": 8,
-      "dy": -0.12
+      "dur": 10,
+      "dy": -0.35
+     },
+     {
+      "layer": "sChip",
+      "at": "s3:pin+10",
+      "until": "s3:ball",
+      "dur": 10,
+      "dy": 0.7
+     },
+     {
+      "layer": "sLid",
+      "at": "s3:pin+10",
+      "until": "s3:ball",
+      "dur": 10,
+      "dy": 0.7
      },
      {
       "layer": "hPick",
-      "at": "s4:pick-14",
-      "until": "s4:pick-2",
+      "at": "s4:hand+4",
+      "until": "s9:start+400",
       "dur": 8,
       "dy": -1.45
      },
      {
       "layer": "hPick",
-      "at": "s4:pick-2",
+      "at": "s4:hand+14",
       "until": "s9:start+400",
       "dur": 10,
       "dy": 2.4
      },
      {
       "layer": "hCarry",
-      "at": "s4:pick-2",
+      "at": "s4:hand+14",
       "until": "s9:start+400",
       "dur": 10,
       "dy": 2.4
      },
      {
       "layer": "hCarr",
-      "at": "s4:pick+10",
+      "at": "s4:hand+26",
       "until": "s9:start+400",
       "dur": 16,
       "dx": 6.4
      },
      {
       "layer": "hPick",
-      "at": "s4:pick+10",
+      "at": "s4:hand+26",
       "until": "s9:start+400",
       "dur": 16,
       "dx": 6.4
      },
      {
       "layer": "hCarry",
-      "at": "s4:pick+10",
+      "at": "s4:hand+26",
       "until": "s9:start+400",
       "dur": 16,
       "dx": 6.4
      },
      {
       "layer": "hPick",
-      "at": "s4:sock+2",
-      "until": "s4:done",
+      "at": "s4:sock-2",
+      "until": "s4:done+8",
       "dur": 10,
       "dy": -1.19
      },
      {
       "layer": "hCarry",
-      "at": "s4:sock+2",
-      "until": "s4:done",
+      "at": "s4:sock-2",
+      "until": "s4:done+8",
       "dur": 10,
       "dy": -1.19
      },
      {
       "layer": "hCarr",
-      "at": "s4:done+10",
+      "at": "s4:done+20",
       "until": "s9:start+400",
-      "dur": 16,
-      "dx": 9.8
+      "dur": 22,
+      "dx": 15.2
      },
      {
       "layer": "hPick",
-      "at": "s4:done+10",
+      "at": "s4:done+20",
       "until": "s9:start+400",
-      "dur": 16,
-      "dx": 9.8
+      "dur": 22,
+      "dx": 15.2
      },
      {
       "layer": "hCarry",
-      "at": "s4:done+10",
+      "at": "s4:done+20",
       "until": "s9:start+400",
-      "dur": 16,
-      "dx": 9.8
+      "dur": 22,
+      "dx": 15.2
      },
      {
       "layer": "hCarry",
-      "at": "s4:bin+4",
+      "at": "s4:bin+18",
       "until": "s9:start+400",
       "dur": 10,
-      "dy": -2.4
+      "dy": -1.75
      },
      {
       "layer": "hPick",
-      "at": "s4:bin+4",
-      "until": "s4:bin+16",
+      "at": "s4:bin+18",
+      "until": "s4:bin+30",
       "dur": 10,
-      "dy": -2.4
+      "dy": -1.75
+     },
+     {
+      "layer": "hCarr",
+      "at": "s4:mail+6",
+      "until": "s9:start+400",
+      "dur": 34,
+      "dx": -21.6
+     },
+     {
+      "layer": "hPick",
+      "at": "s4:mail+6",
+      "until": "s9:start+400",
+      "dur": 34,
+      "dx": -21.6
      },
      {
       "layer": "hPrCase",
@@ -348,14 +376,14 @@
      {
       "layer": "cAdv",
       "at": "s1:start-40",
-      "until": "s6:adv-8",
+      "until": "s6:big",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "cAdv",
       "at": "s1:start-40",
-      "until": "s6:adv-8",
+      "until": "s6:big",
       "dur": 14,
       "dy": 3.0,
       "fallIn": true,
@@ -382,14 +410,14 @@
      {
       "layer": "cTer",
       "at": "s1:start-40",
-      "until": "s6:ter-8",
+      "until": "s6:big+10",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "cTer",
       "at": "s1:start-40",
-      "until": "s6:ter-8",
+      "until": "s6:big+10",
       "dur": 14,
       "dy": 3.0,
       "fallIn": true,
@@ -480,6 +508,13 @@
       "fallIn": true,
       "bounce": 0.06,
       "opacity": 0
+     },
+     {
+      "layer": "cfTer",
+      "at": "s7:voice-6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
      },
      {
       "layer": "nStack",
@@ -501,14 +536,14 @@
      {
       "layer": "nBox",
       "at": "s1:start-40",
-      "until": "s8:ship-6",
+      "until": "s8:final-6",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "nBox",
       "at": "s1:start-40",
-      "until": "s8:ship-6",
+      "until": "s8:final-6",
       "dur": 12,
       "dy": 2.5,
       "fallIn": true,
@@ -1118,7 +1153,7 @@
      }
     ]
    },
-   "durationSec": 5.0,
+   "durationSec": 4.8,
    "holdSec": 0.6,
    "pauseAfter": 0.6
   },
@@ -1126,11 +1161,11 @@
    "id": "s2",
    "beat": "mechanism",
    "para": 2,
-   "narration": "第一種是測試機，像驗血機，一管血驗出很多數值；測試機也是送訊號進晶片，電壓不對，就判壞。",
-   "tts": "第一種是測試機，像驗血機，一管血驗出很多數值；測試機也是送訊號進晶片，電壓不對，就判壞。",
+   "narration": "第一種是測試機，像驗血機，一管血驗很多項，哪項超標就有問題；測試機也一次測很多項，電壓不對，就判壞。",
+   "tts": "第一種是測試機，像驗血機，一管血驗很多項，哪項超標就有問題；測試機也一次測很多項，電壓不對，就判壞。",
    "subtitle": {
-    "zh": "第一種是測試機\n像驗血機\n一管血驗出很多數值\n測試機也是\n送訊號進晶片\n電壓不對\n就判壞",
-    "en": "First: the tester, | like a blood analyzer: | one tube, many readings. | The tester likewise | sends signals into the chip; | if the voltage is off, | the chip is marked bad."
+    "zh": "第一種是測試機\n像驗血機\n一管血驗很多項\n哪項超標就有問題\n測試機也一次\n測很多項\n電壓不對\n就判壞",
+    "en": "First: the tester, | like a blood analyzer: | one tube, many tests; | anything out of range is a problem. | The tester likewise | checks many items at once; | if the voltage is off, | the chip is marked bad."
    },
    "keywords": [
     "測試機",
@@ -1148,11 +1183,15 @@
     },
     {
      "id": "many",
-     "text": "很多數值"
+     "text": "很多項"
+    },
+    {
+     "id": "over",
+     "text": "超標"
     },
     {
      "id": "sig",
-     "text": "送訊號"
+     "text": "一次"
     },
     {
      "id": "volt",
@@ -1243,9 +1282,13 @@
       "text": "判壞",
       "en": "Fail",
       "color": "amber",
-      "at": "volt",
+      "at": "bad-16",
       "until": "end",
-      "cut": true
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
      }
     ],
     "run": [
@@ -1291,6 +1334,9 @@
        "many": {
         "at": "many"
        },
+       "over": {
+        "at": "over"
+       },
        "sig": {
         "at": "sig"
        },
@@ -1305,7 +1351,7 @@
      }
     ]
    },
-   "durationSec": 8.3,
+   "durationSec": 9.2,
    "holdSec": 0.6,
    "headSec": 0.15,
    "pauseAfter": 0.6
@@ -1314,10 +1360,10 @@
    "id": "s3",
    "beat": "mechanism",
    "para": 3,
-   "narration": "第二種是測試座，一根根彈簧針頂住錫球。它像插座，本身不發電，只管接通；測試座也只讓訊號通過。",
-   "tts": "第二種是測試座，一根根彈簧針頂住錫球。它像插座，本身不發電，只管接通；測試座也只讓訊號通過。",
+   "narration": "第二種是測試座，一根根彈簧針頂住錫球。它像插座，本身不發電，只管接通；測試座也只讓訊號過。",
+   "tts": "第二種是測試座，一根根彈簧針頂住錫球。它像插座，本身不發電，只管接通；測試座也只讓訊號過。",
    "subtitle": {
-    "zh": "第二種是測試座\n一根根彈簧針\n頂住錫球\n它像插座\n本身不發電\n只管接通\n測試座也只讓\n訊號通過",
+    "zh": "第二種是測試座\n一根根彈簧針\n頂住錫球\n它像插座\n本身不發電\n只管接通\n測試座也只讓\n訊號過",
     "en": "Second: the test socket. | Rows of spring pins | press on the solder balls. | It's like a wall socket: | it makes no power, | it only connects. | The test socket likewise | just lets signals through."
    },
    "keywords": [
@@ -1352,7 +1398,7 @@
     },
     {
      "id": "pass",
-     "text": "訊號通過"
+     "text": "訊號過"
     }
    ],
    "component": "ThreeScene",
@@ -1447,7 +1493,7 @@
       ]
      },
      {
-      "part": "sBall",
+      "part": "sBall2",
       "text": "錫球",
       "en": "Solder balls",
       "color": "amber",
@@ -1477,7 +1523,7 @@
       "text": "訊號通過",
       "en": "Signal passes",
       "color": "amber",
-      "at": "pass-4",
+      "at": "pass-12",
       "until": "end",
       "cut": true,
       "xy": [
@@ -1540,7 +1586,7 @@
      }
     ]
    },
-   "durationSec": 8.6,
+   "durationSec": 8.4,
    "holdSec": 0.6,
    "headSec": 0.15,
    "pauseAfter": 0.6
@@ -1549,10 +1595,10 @@
    "id": "s4",
    "beat": "mechanism",
    "para": 4,
-   "narration": "第三種是分選機，把晶片夾進測試座，測完再分盤。像郵局分信，看地址丟格子；分選機看的是成績。",
-   "tts": "第三種是分選機，把晶片夾進測試座，測完再分盤。像郵局分信，看地址丟格子；分選機看的是成績。",
+   "narration": "第三種是分選機，把晶片夾進測試座，測完再分盤。像郵局分信，看地址丟格子；分選機看成績。",
+   "tts": "第三種是分選機，把晶片夾進測試座，測完再分盤。像郵局分信，看地址丟格子；分選機看成績。",
    "subtitle": {
-    "zh": "第三種是分選機\n把晶片夾進測試座\n測完再分盤\n像郵局分信\n看地址丟格子\n分選機看的是成績",
+    "zh": "第三種是分選機\n把晶片夾進測試座\n測完再分盤\n像郵局分信\n看地址丟格子\n分選機看成績",
     "en": "Third: the handler. | It puts chips into the socket, | then sorts them after the test. | Like a post office | sorting mail by address, | the handler sorts by score."
    },
    "keywords": [
@@ -1610,18 +1656,18 @@
      {
       "at": "voice-4",
       "dur": 1,
-      "x": 75.0,
-      "y": 3.0,
-      "d": 50,
-      "elev": 32
+      "x": 76.0,
+      "y": 2.6,
+      "d": 58,
+      "elev": 22
      },
      {
-      "at": "done",
-      "dur": 34,
-      "x": 85.0,
-      "y": 3.0,
-      "d": 52,
-      "elev": 32
+      "at": "done+16",
+      "dur": 40,
+      "x": 87.0,
+      "y": 2.6,
+      "d": 58,
+      "elev": 22
      }
     ],
     "labels": [
@@ -1631,7 +1677,7 @@
       "en": "Input tray",
       "color": "blue",
       "at": "hand-4",
-      "until": "pick+8",
+      "until": "hand+44",
       "cut": true
      },
      {
@@ -1639,7 +1685,7 @@
       "text": "取放頭",
       "en": "Pick head",
       "color": "amber",
-      "at": "pick-14",
+      "at": "hand",
       "until": "sock+20",
       "cut": true,
       "xy": [
@@ -1652,8 +1698,8 @@
       "text": "測試中",
       "en": "Testing",
       "color": "blue",
-      "at": "pick",
-      "until": "done+22",
+      "at": "sock-6",
+      "until": "done+24",
       "cut": true,
       "xy": [
        800,
@@ -1665,30 +1711,30 @@
       "text": "好盤",
       "en": "Good bin",
       "color": "blue",
-      "at": "bin+8",
+      "at": "addr-4",
       "until": "end",
-      "cut": true,
-      "xy": [
-       820,
-       330
-      ]
+      "cut": true
      },
      {
       "part": "hBad",
       "text": "壞盤",
       "en": "Bad bin",
       "color": "amber",
-      "at": "addr-4",
+      "at": "bin+6",
       "until": "end",
-      "cut": true
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
      }
     ],
     "run": [
      {
       "id": "hTestLed",
-      "at": "sock+12",
+      "at": "sock+8",
       "ramp": 4,
-      "until": "done"
+      "until": "done+8"
      }
     ],
     "overlay": [
@@ -1731,7 +1777,7 @@
      }
     ]
    },
-   "durationSec": 8.4,
+   "durationSec": 8.1,
    "holdSec": 0.6,
    "headSec": 0.15,
    "pauseAfter": 0.6
@@ -1851,7 +1897,7 @@
       "text": "加熱片",
       "en": "Heater",
       "color": "amber",
-      "at": "wrong-2",
+      "at": "warm-4",
       "until": "end",
       "cut": true,
       "xy": [
@@ -1882,19 +1928,19 @@
      },
      {
       "id": "hCoolIn",
-      "at": "drift",
+      "at": "cool-6",
       "ramp": 6,
       "until": "s6:start"
      },
      {
       "id": "hCoolOut",
-      "at": "drift+6",
+      "at": "cool",
       "ramp": 6,
       "until": "s6:start"
      },
      {
       "id": "hHeater",
-      "at": "wrong",
+      "at": "warm-4",
       "ramp": 6,
       "until": "s6:start"
      },
@@ -1989,7 +2035,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "公司官網、科技新報；截至 2026/11/29"
+    "科技新報、Seeking Alpha；截至 2026/11/29"
    ],
    "props": {
     "zoom": [
@@ -2003,9 +2049,9 @@
      {
       "at": "voice-4",
       "dur": 1,
-      "x": 111.4,
+      "x": 112.2,
       "y": 3.6,
-      "d": 48,
+      "d": 50,
       "elev": 10
      }
     ],
@@ -2043,7 +2089,7 @@
       "h": 330,
       "avoid": false,
       "title": "測試機的國際大廠",
-      "tag": "公司官網；截至 2026/11/29",
+      "tag": "截至 2026/11/29",
       "t": {
        "big": {
         "at": "big"
@@ -2163,7 +2209,7 @@
       "h": 330,
       "avoid": false,
       "title": "測試機的國際大廠",
-      "tag": "公司官網；截至 2026/11/29",
+      "tag": "截至 2026/11/29",
       "t": {
        "big": {
         "at": "s6:big"
@@ -2225,14 +2271,14 @@
    "id": "s8",
    "beat": "cta",
    "para": 8,
-   "narration": "三種合作，才知道哪顆能出貨。但出貨前還有一關，下一集看最終測試。留言 測試機，拿資料。",
-   "tts": "三種合作，才知道哪顆能出貨。但出貨前還有一關，下一集看最終測試。留言 測試機，拿資料。",
+   "narration": "三種合作，挑出好晶片。但有些晶片出貨前，還要加熱跑很久，下一集看最終測試。留言 測試機，拿資料。",
+   "tts": "三種合作，挑出好晶片。但有些晶片出貨前，還要加熱跑很久，下一集看最終測試。留言 測試機，拿資料。",
    "subtitle": {
-    "zh": "三種合作\n才知道哪顆能出貨\n但出貨前\n還有一關\n下一集\n看最終測試\n留言「測試機」\n拿資料",
-    "en": "Working together, | they tell which chips can ship. | But before shipping | there's one more gate. | Next episode: | final test. | Comment \"tester\" | for the notes."
+    "zh": "三種合作\n挑出好晶片\n但有些晶片\n出貨前\n還要加熱跑很久\n下一集\n看最終測試\n留言「測試機」\n拿資料",
+    "en": "Working together, | they pick out good chips. | But some chips, | before shipping, | must run hot for a long time. | Next episode: | final test. | Comment \"tester\" | for the notes."
    },
    "keywords": [
-    "出貨",
+    "好晶片",
     "最終測試",
     "留言"
    ],
@@ -2242,12 +2288,16 @@
      "text": "三種合作"
     },
     {
-     "id": "ship",
-     "text": "能出貨"
+     "id": "good",
+     "text": "好晶片"
     },
     {
-     "id": "gate",
-     "text": "還有一關"
+     "id": "ship",
+     "text": "出貨前"
+    },
+    {
+     "id": "burn",
+     "text": "加熱"
     },
     {
      "id": "next",
@@ -2278,17 +2328,17 @@
      {
       "at": "voice-4",
       "dur": 1,
-      "x": 160.5,
-      "y": 3.2,
-      "d": 40,
+      "x": 161.2,
+      "y": 2.4,
+      "d": 34,
       "elev": 20
      },
      {
       "at": "start",
       "dur": 120,
-      "x": 160.5,
-      "y": 3.4,
-      "d": 44,
+      "x": 161.2,
+      "y": 2.6,
+      "d": 37,
       "elev": 22
      }
     ],
@@ -2299,7 +2349,7 @@
       "en": "Good chips",
       "color": "blue",
       "at": "team+4",
-      "until": "gate",
+      "until": "burn",
       "cut": true
      },
      {
@@ -2307,7 +2357,7 @@
       "text": "出貨",
       "en": "Ship",
       "color": "blue",
-      "at": "ship+2",
+      "at": "final+2",
       "until": "end",
       "cut": true
      }
@@ -2329,11 +2379,14 @@
        "team": {
         "at": "team"
        },
+       "good": {
+        "at": "good"
+       },
        "ship": {
         "at": "ship"
        },
-       "gate": {
-        "at": "gate"
+       "burn": {
+        "at": "burn"
        },
        "next": {
         "at": "next"
@@ -2349,7 +2402,7 @@
      }
     ]
    },
-   "durationSec": 7.9,
+   "durationSec": 8.6,
    "holdSec": 0.6,
    "headSec": 0.15
   },

@@ -75,8 +75,8 @@ const Ate: React.FC<P> = ({ o, f, k }) => {
     </g>
     <g opacity={bd} transform={`rotate(-8 90 ${CT + 214})`}><rect x={30} y={CT + 192} width={120} height={46} fill="none" stroke={RED} strokeWidth={5} /><text x={90} y={CT + 226} textAnchor="middle" style={zh(30, RED, 900)}>判壞</text></g>
     <Sep x={334} />
-    <Row x={360} y={CT + 56} t="驗血機：一管血驗很多項" c={H.text2} a={Math.max(bl, mn)} />
-    <Row x={360} y={CT + 122} t="測試機：送訊號進晶片" c={BLUE} a={Math.max(at, sg)} />
+    <Row x={360} y={CT + 56} t="驗血機：哪項超標就有問題" c={H.text2} a={Math.max(bl, mn)} />
+    <Row x={360} y={CT + 122} t="測試機：一次測很多項" c={BLUE} a={Math.max(at, sg)} />
     <Row x={360} y={CT + 188} t="回來的電壓不對 → 判壞" c={RED} a={Math.max(vt, bd)} />
   </Sv></Card>);
 };
@@ -173,7 +173,7 @@ const Co: React.FC<P> = ({ o, f, k }) => {
 // ── tester-tw：穎崴（測試座）、鴻勁（分選機＋控溫）；台灣旗 ──
 const Tw: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, tw = on(f, T(o, "tw")), wi = on(f, T(o, "win")), ws = on(f, T(o, "wsk")), ho = on(f, T(o, "hon")), ct = on(f, T(o, "ctrl"));
-  const rows = [{ name: "穎崴", s: "測試座（含探針卡）", a: Math.max(wi, ws), ic: 0 }, { name: "鴻勁", s: "分選機＋控溫設備", a: Math.max(ho, ct), ic: 1 }];
+  const rows = [{ name: "穎崴", s: "測試座", a: Math.max(wi, ws), ic: 0 }, { name: "鴻勁", s: "分選機＋控溫設備", a: Math.max(ho, ct), ic: 1 }];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     {rows.map((r, i) => { const y = CT + 14 + i * 84; return (<g key={r.name}>
       <FlagBox code="TW" x={24} y={y + 6} a={Math.max(tw, r.a)} />
@@ -183,16 +183,16 @@ const Tw: React.FC<P> = ({ o, f, k }) => {
     <text x={24} y={CT + 248} style={zh(22, H.text2, 700)}>公司說法、媒體報導（數位時代、科技新報）</text>
   </Sv></Card>);
 };
-// ── tester-next：三種合作 → 知道哪顆能出貨 → 出貨前還有一關：最終測試；留言「測試機」──
+// ── tester-next：三種合作挑出好晶片 → 有些晶片出貨前還要加熱跑很久 → 下一集最終測試；留言「測試機」──
 const Next: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, tm = on(f, T(o, "team")), sp = on(f, T(o, "ship")), gt = on(f, T(o, "gate")), nx = on(f, T(o, "next")), fi = on(f, T(o, "final")), kw = on(f, T(o, "kw"));
+  const W = o.w ?? 952, Hh = o.h ?? 330, tm = on(f, T(o, "team")), gd = on(f, T(o, "good")), bu = on(f, T(o, "burn")), nx = on(f, T(o, "next")), fi = on(f, T(o, "final")), kw = on(f, T(o, "kw"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <g transform="scale(0.8)"><IcTester x={30} y={CT + 40} a={tm} /><IcSocket x={120} y={CT + 40} a={tm} /><IcHandler x={226} y={CT + 40} a={tm} /></g>
-    <g opacity={0.35 + 0.65 * Math.max(sp, gt)}><rect x={40} y={CT + 170} width={110} height={60} fill="#C9A66B" stroke="#8A6B3A" strokeWidth={2} /><text x={95} y={CT + 208} textAnchor="middle" style={zh(24, "#3A2A10", 900)}>出貨</text>
-      <rect x={196} y={CT + 160} width={14} height={80} fill={RED} opacity={gt} /><text x={250} y={CT + 208} textAnchor="middle" style={zh(24, RED, 900)} opacity={gt}>一關</text></g>
+    <g opacity={0.35 + 0.65 * bu}><rect x={40} y={CT + 170} width={150} height={64} fill="#3E4A60" /><rect x={52} y={CT + 182} width={126} height={40} fill="#E5602B" opacity={0.5 + 0.5 * Math.abs(Math.sin(f / 8)) * bu} />
+      <text x={115} y={CT + 210} textAnchor="middle" style={zh(22, "#FFFFFF", 900)}>加熱跑很久</text></g>
     <Sep x={334} />
-    <Row x={360} y={CT + 56} t="三種合作：知道哪顆能出貨" c={BLUE} a={Math.max(tm, sp)} />
-    <Row x={360} y={CT + 122} t="下一集：最終測試" c={RED} a={Math.max(gt, nx, fi)} />
+    <Row x={360} y={CT + 56} t="三種合作：挑出好晶片" c={BLUE} a={Math.max(tm, gd)} />
+    <Row x={360} y={CT + 122} t="下一集：最終測試" c={RED} a={Math.max(bu, nx, fi)} />
     <Row x={360} y={CT + 188} t="留言「測試機」拿資料" c={H.amber} a={kw} />
   </Sv></Card>);
 };

@@ -10,30 +10,30 @@ MODEL = json.load(open(os.path.join(HERE, "model.json")))
 INFO = MODEL["info"]
 ASOF = "2026/11/29"
 S = [
-("s1", "hook", "前一集說晶片封好要先測，那誰來測？答案是三種機器。",
- ["前一集說", "晶片封好要先測", "那誰來測？", "答案是三種機器"], ["Last episode:", "packaged chips get tested first.", "So who does the testing?", "Three kinds of machines."],
+("s1", "hook", "前一集說晶片封好要先測，誰來測？答案是三種機器。",
+ ["前一集說", "晶片封好要先測", "誰來測？", "答案是三種機器"], ["Last episode:", "packaged chips get tested first.", "So who does the testing?", "Three kinds of machines."],
  [("prev", "前一集"), ("test", "先測"), ("who", "誰來測"), ("three", "三種機器")], ["測試", "三種機器"], ["專利 US 10118200 等（final test 流程）；示意"], 0.0),
-("s2", "mechanism", "第一種是測試機，像驗血機，一管血驗出很多數值；測試機也是送訊號進晶片，電壓不對，就判壞。",
- ["第一種是測試機", "像驗血機", "一管血驗出很多數值", "測試機也是", "送訊號進晶片", "電壓不對", "就判壞"], ["First: the tester,", "like a blood analyzer:", "one tube, many readings.", "The tester likewise", "sends signals into the chip;", "if the voltage is off,", "the chip is marked bad."],
- [("ate", "測試機"), ("blood", "驗血機"), ("many", "很多數值"), ("sig", "送訊號"), ("volt", "電壓不對"), ("bad", "判壞")], ["測試機", "驗血機", "判壞"], ["專利 US 10118200、US 7043388；示意"], 0.15),
-("s3", "mechanism", "第二種是測試座，一根根彈簧針頂住錫球。它像插座，本身不發電，只管接通；測試座也只讓訊號通過。",
- ["第二種是測試座", "一根根彈簧針", "頂住錫球", "它像插座", "本身不發電", "只管接通", "測試座也只讓", "訊號通過"], ["Second: the test socket.", "Rows of spring pins", "press on the solder balls.", "It's like a wall socket:", "it makes no power,", "it only connects.", "The test socket likewise", "just lets signals through."],
- [("sock", "測試座"), ("pin", "彈簧針"), ("ball", "錫球"), ("plug", "插座"), ("nopow", "不發電"), ("conn", "接通"), ("pass", "訊號通過")], ["測試座", "彈簧針", "插座"], ["專利 US 11235355（彈簧針、負載板）；示意，不標針數"], 0.15),
-("s4", "mechanism", "第三種是分選機，把晶片夾進測試座，測完再分盤。像郵局分信，看地址丟格子；分選機看的是成績。",
- ["第三種是分選機", "把晶片夾進測試座", "測完再分盤", "像郵局分信", "看地址丟格子", "分選機看的是成績"], ["Third: the handler.", "It puts chips into the socket,", "then sorts them after the test.", "Like a post office", "sorting mail by address,", "the handler sorts by score."],
+("s2", "mechanism", "第一種是測試機，像驗血機，一管血驗很多項，哪項超標就有問題；測試機也一次測很多項，電壓不對，就判壞。",
+ ["第一種是測試機", "像驗血機", "一管血驗很多項", "哪項超標就有問題", "測試機也一次", "測很多項", "電壓不對", "就判壞"], ["First: the tester,", "like a blood analyzer:", "one tube, many tests;", "anything out of range is a problem.", "The tester likewise", "checks many items at once;", "if the voltage is off,", "the chip is marked bad."],
+ [("ate", "測試機"), ("blood", "驗血機"), ("many", "很多項"), ("over", "超標"), ("sig", "一次"), ("volt", "電壓不對"), ("bad", "判壞")], ["測試機", "驗血機", "判壞"], ["專利 US 10118200、US 7043388；示意"], 0.15),
+("s3", "mechanism", "第二種是測試座，一根根彈簧針頂住錫球。它像插座，本身不發電，只管接通；測試座也只讓訊號過。",
+ ["第二種是測試座", "一根根彈簧針", "頂住錫球", "它像插座", "本身不發電", "只管接通", "測試座也只讓", "訊號過"], ["Second: the test socket.", "Rows of spring pins", "press on the solder balls.", "It's like a wall socket:", "it makes no power,", "it only connects.", "The test socket likewise", "just lets signals through."],
+ [("sock", "測試座"), ("pin", "彈簧針"), ("ball", "錫球"), ("plug", "插座"), ("nopow", "不發電"), ("conn", "接通"), ("pass", "訊號過")], ["測試座", "彈簧針", "插座"], ["專利 US 11235355（彈簧針、負載板）；示意，不標針數"], 0.15),
+("s4", "mechanism", "第三種是分選機，把晶片夾進測試座，測完再分盤。像郵局分信，看地址丟格子；分選機看成績。",
+ ["第三種是分選機", "把晶片夾進測試座", "測完再分盤", "像郵局分信", "看地址丟格子", "分選機看成績"], ["Third: the handler.", "It puts chips into the socket,", "then sorts them after the test.", "Like a post office", "sorting mail by address,", "the handler sorts by score."],
  [("hand", "分選機"), ("pick", "夾進"), ("sock", "測試座"), ("done", "測完"), ("bin", "分盤"), ("mail", "郵局"), ("addr", "地址"), ("grade", "成績")], ["分選機", "分盤", "郵局"], ["專利 US 5290134、US 10118200；示意"], 0.15),
 ("s5", "twist", "但 AI 晶片又大又熱，溫度一飄，結果就不準。所以分選機要邊測邊控溫，熱了冷卻，冷了加熱。",
  ["但 AI 晶片", "又大又熱", "溫度一飄", "結果就不準", "所以分選機要", "邊測邊控溫", "熱了冷卻", "冷了加熱"], ["But AI chips", "are big and hot.", "If the temperature drifts,", "results go wrong.", "So the handler must", "control heat while testing:", "cool it when hot,", "heat it when cold."],
  [("ai", "AI"), ("hot", "又熱"), ("drift", "一飄"), ("wrong", "不準"), ("ctrl", "控溫"), ("cool", "熱了冷卻"), ("warm", "冷了加熱")], ["AI 晶片", "溫度", "控溫"], ["鴻勁法說會（數位時代）；示意，不標溫度"], 0.15),
 ("s6", "payoff", "測試機的國際大廠，有日本的愛德萬測試、美國的泰瑞達。",
  ["測試機的國際大廠", "有日本的愛德萬測試", "美國的泰瑞達"], ["Major tester makers include", "Japan's Advantest", "and America's Teradyne."],
- [("big", "國際大廠"), ("jp", "日本"), ("adv", "愛德萬"), ("us", "美國"), ("ter", "泰瑞達")], ["愛德萬", "泰瑞達", "測試機"], [f"公司官網、科技新報；截至 {ASOF}"], 0.15),
+ [("big", "國際大廠"), ("jp", "日本"), ("adv", "愛德萬"), ("us", "美國"), ("ter", "泰瑞達")], ["愛德萬", "泰瑞達", "測試機"], [f"科技新報、Seeking Alpha；截至 {ASOF}"], 0.15),
 ("s7", "payoff", "台灣有穎崴做測試座，鴻勁做分選機和控溫設備。",
  ["台灣有穎崴", "做測試座", "鴻勁做分選機", "和控溫設備"], ["In Taiwan, WinWay", "makes test sockets;", "Hon Precision makes handlers", "and thermal control gear."],
  [("tw", "台灣"), ("win", "穎崴"), ("wsk", "做測試座"), ("hon", "鴻勁"), ("ctrl", "控溫")], ["穎崴", "鴻勁", "控溫"], [f"數位時代、科技新報、聯合報；截至 {ASOF}"], 0.15),
-("s8", "cta", "三種合作，才知道哪顆能出貨。但出貨前還有一關，下一集看最終測試。留言 測試機，拿資料。",
- ["三種合作", "才知道哪顆能出貨", "但出貨前", "還有一關", "下一集", "看最終測試", "留言「測試機」", "拿資料"], ["Working together,", "they tell which chips can ship.", "But before shipping", "there's one more gate.", "Next episode:", "final test.", "Comment \"tester\"", "for the notes."],
- [("team", "三種合作"), ("ship", "能出貨"), ("gate", "還有一關"), ("next", "下一集"), ("final", "最終測試"), ("kw", "留言")], ["出貨", "最終測試", "留言"], [f"截至 {ASOF}；示意"], 0.15),
+("s8", "cta", "三種合作，挑出好晶片。但有些晶片出貨前，還要加熱跑很久，下一集看最終測試。留言 測試機，拿資料。",
+ ["三種合作", "挑出好晶片", "但有些晶片", "出貨前", "還要加熱跑很久", "下一集", "看最終測試", "留言「測試機」", "拿資料"], ["Working together,", "they pick out good chips.", "But some chips,", "before shipping,", "must run hot for a long time.", "Next episode:", "final test.", "Comment \"tester\"", "for the notes."],
+ [("team", "三種合作"), ("good", "好晶片"), ("ship", "出貨前"), ("burn", "加熱"), ("next", "下一集"), ("final", "最終測試"), ("kw", "留言")], ["好晶片", "最終測試", "留言"], [f"截至 {ASOF}；示意"], 0.15),
 ]
 HOLD = 0.6
 scenes = []
@@ -130,26 +130,31 @@ vis("tBad", [("s2:bad-4", FAR)], 2)
 # ── 站 S（s3）：測試座由下而上爆炸（壓頭、晶片、導引框、座體往上分開；針留在底板上）→ 合回 → 晶片壓下、針頭內縮 ──
 for lay, dy, k in (("sLid", 5.0, 0), ("sChip", 3.8, 2), ("sTop", 2.6, 4), ("sBody", 1.6, 6)):
     VIS.append(mv(lay, f"s3:sock{k:+d}", f"s3:ball{-14 + k:+d}", 18, dy=dy))
-VIS += [mv("sTip", "s3:ball+4", FAR, 8, dy=-0.12), mv("sChip", "s3:ball+4", FAR, 8, dy=-0.12), mv("sLid", "s3:ball+4", FAR, 8, dy=-0.12)]
+VIS += [mv("sTip", "s3:ball+2", FAR, 10, dy=-0.35), mv("sChip", "s3:ball+2", FAR, 10, dy=-0.35), mv("sLid", "s3:ball+2", FAR, 10, dy=-0.35)]
+VIS += [mv(l, "s3:pin+10", "s3:ball", 10, dy=0.7) for l in ("sChip", "sLid")]   # 先停在針頭正上方，念到「錫球」才壓下
 # ── 站 H（s4）：取放頭：下降吸住 → 抬起 → 移到測試座 A → 放下壓住（測試中）→ 抬起 → 移到好盤 → 放下 → 放開抬起 ──
 SA_DX = round(X["SOCK_A"] - X["PICK0"], 3); GD_DX = round(X["GOOD_X"] - X["SOCK_A"], 3)
 HEAD = ["hCarr", "hPick"]
-VIS.append(mv("hPick", "s4:pick-14", "s4:pick-2", 8, dy=-1.45))
-VIS += [mv(l, "s4:pick-2", FAR, 10, dy=2.4) for l in ("hPick", "hCarry")]
-VIS += [mv(l, "s4:pick+10", FAR, 16, dx=SA_DX) for l in HEAD + ["hCarry"]]
-VIS += [mv(l, "s4:sock+2", "s4:done", 10, dy=-1.19) for l in ("hPick", "hCarry")]
-VIS += [mv(l, "s4:done+10", FAR, 16, dx=GD_DX) for l in HEAD + ["hCarry"]]
-VIS += [mv("hCarry", "s4:bin+4", FAR, 10, dy=-2.4), mv("hPick", "s4:bin+4", "s4:bin+16", 10, dy=-2.4)]
+BD_DX = round(X["BAD_X"] - X["SOCK_A"], 3); BACK_DX = round(X["PICK0"] - X["BAD_X"], 3)
+# 吸嘴下降吸住（不回彈）→ 抬起（吸嘴與晶片一起）→ 平移到測試座 A（念「測試座」前到位）→ 下降壓住、測試中 → 抬起 → 平移到壞盤 → 放下、放開 → 空的取放頭回到進料盤
+VIS.append(mv("hPick", "s4:hand+4", FAR, 8, dy=-1.45))
+VIS += [mv(l, "s4:hand+14", FAR, 10, dy=2.4) for l in ("hPick", "hCarry")]
+VIS += [mv(l, "s4:hand+26", FAR, 16, dx=SA_DX) for l in HEAD + ["hCarry"]]
+VIS += [mv(l, "s4:sock-2", "s4:done+8", 10, dy=-1.19) for l in ("hPick", "hCarry")]
+VIS += [mv(l, "s4:done+20", FAR, 22, dx=BD_DX) for l in HEAD + ["hCarry"]]
+VIS += [mv("hCarry", "s4:bin+18", FAR, 10, dy=-1.75), mv("hPick", "s4:bin+18", "s4:bin+30", 10, dy=-1.75)]
+VIS += [mv(l, "s4:mail+6", FAR, 34, dx=BACK_DX) for l in HEAD]
 # ── 站 H（s5）：控溫壓頭爆炸（外殼、冷板、加熱片往上）→ 合回 → 熱往上、冷卻液進出、加熱片補熱 ──
 for lay, dy, k in (("hPrCase", 3.0, 0), ("hPrCold", 1.8, 4), ("hPrHeat", 0.9, 8)):
     VIS.append(mv(lay, f"s5:ai{4 + k:+d}", f"s5:wrong{-10 + k:+d}", 16, dy=dy))
 # ── 站 C（s6–s7）：念到才落下（愛德萬＋日本旗、泰瑞達＋美國旗、穎崴＋台灣旗、鴻勁＋台灣旗）──
-drop("cAdv", "s6:adv-8", 3.0, 14); drop("cfAdv", "s6:jp-2", 3.0, 14)
-drop("cTer", "s6:ter-8", 3.0, 14); drop("cfTer", "s6:us-2", 3.0, 14)
+drop("cAdv", "s6:big", 3.0, 14); drop("cfAdv", "s6:jp-2", 3.0, 14)
+drop("cTer", "s6:big+10", 3.0, 14); drop("cfTer", "s6:us-2", 3.0, 14)
 drop("cWin", "s7:win-8", 3.0, 14); drop("cfWin", "s7:tw-2", 3.0, 14)
 drop("cHon", "s7:hon-8", 3.0, 14); drop("cfHon", "s7:hon-2", 3.0, 14)
+VIS.append(hid("cfTer", "s7:voice-6", FAR, 1))
 # ── 站 N（s8）：疊好的好晶片料盤、裝箱、最終測試招牌 ──
-drop("nStack", "s8:team-6", 2.0, 12); drop("nBox", "s8:ship-6", 2.5, 12); drop("nSign", "s8:final-6", 3.0, 12)
+drop("nStack", "s8:team-6", 2.0, 12); drop("nBox", "s8:final-6", 2.5, 12); drop("nSign", "s8:final-6", 3.0, 12)
 
 def W(k): return f"s{k}:voice-6"
 def E(k): return f"s{k}:voice-1"
@@ -175,40 +180,40 @@ P["s1"] = {"zoom": [{"to": "cell", "at": "start-30", "dur": 1}],
 P["s2"] = {"zoom": [{"to": "cell", "at": "start-8", "dur": 1}],
  "shot": [shot(CC, TX - 2.0, 4.0, 36, 16, 1), shot("ate+4", TX - 2.0, 6.2, 44, 14, 24), shot("sig-12", TX - 4.0, 4.6, 54, 18, 26)],
  "labels": [lab("tCase", "機殼", "Cover", "blue", "ate+8", "many-8"), lab("tCards", "板卡", "Pin cards", "amber", "blood-2", "sig-8"),
-            lab("tLB", "負載板", "Load board", "blue", "many-4", "sig-2"), lab("tCable", "電纜", "Cables", "blue", "sig-4", "end"), lab("tBad", "判壞", "Fail", "amber", "volt", "end")],
+            lab("tLB", "負載板", "Load board", "blue", "many-4", "sig-2"), lab("tCable", "電纜", "Cables", "blue", "sig-4", "end"), lab("tBad", "判壞", "Fail", "amber", "bad-16", "end", xy=[820, 330])],
  "run": [run("tSigOut", "sig-6", "s3:start", 6), run("tSigBack", "sig+10", "s3:start", 6), run("tBadOn", "bad-4", "s3:start", 4)],
- "overlay": [card("s2", "tester-ate", "測試機：送訊號、看回應", "示意", {"ate": "ate", "blood": "blood", "many": "many", "sig": "sig", "volt": "volt", "bad": "bad"})]}
+ "overlay": [card("s2", "tester-ate", "測試機：送訊號、看回應", "示意", {"ate": "ate", "blood": "blood", "many": "many", "over": "over", "sig": "sig", "volt": "volt", "bad": "bad"})]}
 P["s3"] = {"zoom": [{"to": "socket", "at": CC, "dur": 1}],
  "shot": [shot(CC, SX, 2.6, 30, 22, 1), shot("sock", SX, 5.4, 46, 16, 24), shot("ball-14", SX, 2.6, 28, 14, 24)],
  "labels": [lab("sLid", "壓頭", "Pusher", "blue", "sock+12", "pin+22", xy=[260, 330]), lab("sChip", "晶片", "Chip", "blue", "sock+10", "ball+20", xy=[540, 330]),
             lab("sBody", "座體", "Housing", "blue", "sock+14", "ball-2", xy=[820, 330]), lab("sPinF", "彈簧針", "Spring pins", "amber", "pin+26", "nopow+6", xy=[260, 330]),
-            lab("sBall", "錫球", "Solder balls", "amber", "ball+6", "conn-4", xy=[820, 330]), lab("sLB", "負載板", "Load board", "blue", "conn-2", "end", xy=[820, 330]), lab("sTip", "訊號通過", "Signal passes", "amber", "pass-4", "end", xy=[290, 330])],
+            lab("sBall2", "錫球", "Solder balls", "amber", "ball+6", "conn-4", xy=[820, 330]), lab("sLB", "負載板", "Load board", "blue", "conn-2", "end", xy=[820, 330]), lab("sTip", "訊號通過", "Signal passes", "amber", "pass-12", "end", xy=[290, 330])],
  "run": [run("sSigUp", "conn-6", "s4:start", 6), run("sSigDn", "conn+6", "s4:start", 6)],
  "overlay": [card("s3", "tester-socket", "測試座：彈簧針頂住錫球", "示意，不標針數", {"sock": "sock", "pin": "pin", "ball": "ball", "plug": "plug", "nopow": "nopow", "conn": "conn", "pass": "pass"})]}
 P["s4"] = {"zoom": [{"to": "hand", "at": CC, "dur": 1}],
- "shot": [shot(CC, UX - 5.0, 3.0, 50, 32, 1), shot("done", UX + 5.0, 3.0, 52, 32, 34)],
- "labels": [lab("hIn", "進料盤", "Input tray", "blue", "hand-4", "pick+8"), lab("hPick", "取放頭", "Pick head", "amber", "pick-14", "sock+20", xy=[260, 330]),
-            lab("hSite", "測試中", "Testing", "blue", "pick", "done+22", xy=[800, 990]), lab("hGood", "好盤", "Good bin", "blue", "bin+8", "end", xy=[820, 330]), lab("hBad", "壞盤", "Bad bin", "amber", "addr-4", "end")],
- "run": [run("hTestLed", "sock+12", "done", 4)],
+ "shot": [shot(CC, UX - 4.0, 2.6, 58, 22, 1), shot("done+16", UX + 7.0, 2.6, 58, 22, 40)],
+ "labels": [lab("hIn", "進料盤", "Input tray", "blue", "hand-4", "hand+44"), lab("hPick", "取放頭", "Pick head", "amber", "hand", "sock+20", xy=[260, 330]),
+            lab("hSite", "測試中", "Testing", "blue", "sock-6", "done+24", xy=[800, 990]), lab("hGood", "好盤", "Good bin", "blue", "addr-4", "end"), lab("hBad", "壞盤", "Bad bin", "amber", "bin+6", "end", xy=[820, 330])],
+ "run": [run("hTestLed", "sock+8", "done+8", 4)],
  "overlay": [card("s4", "tester-hand", "分選機：夾、壓、分盤", "示意", {"hand": "hand", "pick": "pick", "done": "done", "bin": "bin", "mail": "mail", "addr": "addr", "grade": "grade"})]}
 P["s5"] = {"zoom": [{"to": "hand", "at": CC, "dur": 1}],
  "shot": [shot(CC, X["SOCK_B"], 5.0, 40, 14, 1), shot("ai", X["SOCK_B"], 5.0, 40, 14, 20), shot("wrong-16", X["SOCK_B"], 4.4, 33, 16, 22)],
  "labels": [lab("hPrCase", "控溫壓頭", "Thermal head", "blue", "ai+6", "drift+16", xy=[290, 330]), lab("hPrCold", "冷板", "Cold plate", "blue", "ai+12", "wrong-12", xy=[820, 330]),
-            lab("hPrHeat", "加熱片", "Heater", "amber", "wrong-2", "end", xy=[820, 330]), lab("hChipB", "AI 晶片", "AI chip", "amber", "drift+24", "end", xy=[260, 330])],
- "run": [run("hHeatUp", "hot-6", "s6:start", 6), run("hCoolIn", "drift", "s6:start", 6), run("hCoolOut", "drift+6", "s6:start", 6), run("hHeater", "wrong", "s6:start", 6), run("hTestLed", "start", "s6:start", 4)],
+            lab("hPrHeat", "加熱片", "Heater", "amber", "warm-4", "end", xy=[820, 330]), lab("hChipB", "AI 晶片", "AI chip", "amber", "drift+24", "end", xy=[260, 330])],
+ "run": [run("hHeatUp", "hot-6", "s6:start", 6), run("hCoolIn", "cool-6", "s6:start", 6), run("hCoolOut", "cool", "s6:start", 6), run("hHeater", "warm-4", "s6:start", 6), run("hTestLed", "start", "s6:start", 4)],
  "overlay": [card("s5", "tester-heat", "邊測邊控溫", "示意，不標溫度", {"ai": "ai", "hot": "hot", "drift": "drift", "wrong": "wrong", "ctrl": "ctrl", "cool": "cool", "warm": "warm"})]}
 P["s6"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
- "shot": [shot(CC, (CXS[0] + CXS[1]) / 2 - 0.6, 3.6, 48, 10, 1)],
+ "shot": [shot(CC, (CXS[0] + CXS[1]) / 2 + 0.2, 3.6, 50, 10, 1)],
  "labels": [lab("cAdv", "愛德萬測試", "Advantest", "blue", "jp", "end", flag="JP"), lab("cTer", "泰瑞達", "Teradyne", "blue", "us", "end", flag="US")],
- "overlay": [card("s6", "tester-co", "測試機的國際大廠", f"公司官網；截至 {ASOF}", {"big": "big", "jp": "jp", "adv": "adv", "us": "us", "ter": "ter"})]}
+ "overlay": [card("s6", "tester-co", "測試機的國際大廠", f"截至 {ASOF}", {"big": "big", "jp": "jp", "adv": "adv", "us": "us", "ter": "ter"})]}
 P["s7"] = {"zoom": [{"to": "co", "at": SC("s7"), "dur": 1}],
  "shot": [shot(SC("s7"), (CXS[2] + CXS[3]) / 2 + 0.6, 3.6, 48, 10, 1)],
  "labels": [lab("cWin", "穎崴", "WinWay", "blue", "win+4", "end", flag="TW"), lab("cHon", "鴻勁", "Hon Precision", "blue", "hon+4", "end", flag="TW")],
  "overlay": [card("s7", "tester-tw", "台灣廠商", f"公司說法、媒體報導；截至 {ASOF}", {"tw": "tw", "win": "win", "wsk": "wsk", "hon": "hon", "ctrl": "ctrl"})]}
 P["s8"] = {"zoom": [{"to": "co", "at": SC("s8"), "dur": 1}],
- "shot": [shot(SC("s8"), NX + 0.5, 3.2, 40, 20, 1), shot("start", NX + 0.5, 3.4, 44, 22, 120)],
- "labels": [lab("nStack", "好晶片", "Good chips", "blue", "team+4", "gate"), lab("nBox", "出貨", "Ship", "blue", "ship+2", "end")],
- "overlay": [card("s8", "tester-next", "下一集：最終測試", f"截至 {ASOF}", {"team": "team", "ship": "ship", "gate": "gate", "next": "next", "final": "final", "kw": "kw"})]}
+ "shot": [shot(SC("s8"), NX + 1.2, 2.4, 34, 20, 1), shot("start", NX + 1.2, 2.6, 37, 22, 120)],
+ "labels": [lab("nStack", "好晶片", "Good chips", "blue", "team+4", "burn"), lab("nBox", "出貨", "Ship", "blue", "final+2", "end")],
+ "overlay": [card("s8", "tester-next", "下一集：最終測試", f"截至 {ASOF}", {"team": "team", "good": "good", "ship": "ship", "burn": "burn", "next": "next", "final": "final", "kw": "kw"})]}
 for sid in EXTN:
     if EXTN[sid]: P[sid]["overlay"] = carry(sid) + P[sid]["overlay"]
 for sc in scenes:

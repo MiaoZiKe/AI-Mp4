@@ -189,6 +189,8 @@ const cardParts = (lay, xs) => {
   P({ id: `${lay}Ic`, layer: lay, shape: "box", size: [0.06, 0.42, 0.42], pos: [0.07, 0, 0], at: xs.flatMap((x) => [[x, 3.5, -1.3], [x, 3.5, 0], [x, 3.5, 1.3], [x, 4.4, -1.3], [x, 4.4, 1.3]]), mat: "die2" });
   P({ id: `${lay}Sink`, layer: lay, shape: "box", size: [0.16, 0.5, 0.05], pos: [0.12, 4.4, 0], at: xs.flatMap((x) => Array.from({ length: 6 }, (_, k) => [x, 0, R2(-0.38 + k * 0.15)])), mat: "alu" });
   P({ id: `${lay}Cap`, layer: lay, shape: "box", size: [0.05, 0.12, 0.2], pos: [0.065, 0, 0], at: xs.flatMap((x) => Array.from({ length: 6 }, (_, k) => [x, R2(3.0 + (k % 2) * 0.2), R2(-1.9 + k * 0.75)])), mat: "dark" });
+  P({ id: `${lay}Led`, layer: lay, shape: "sphere", size: [0.05], pos: [0, 0, 2.12], at: xs.flatMap((x) => [[x, 4.7, 0], [x, 4.55, 0]]), mat: "lampG" });
+  P({ id: `${lay}Conn`, layer: lay, shape: "box", size: [0.14, 0.5, 0.16], pos: [0, 3.6, 2.12], at: xs.map((x) => [x, 0, 0]), mat: "conn" });
   P({ id: `${lay}Eject`, layer: lay, shape: "box", size: [0.14, 0.3, 0.3], pos: [0, 5.0, 2.0], at: xs.map((x) => [x, 0, 0]), mat: "estop" });
 };
 LAY("tHdCardA", [5.6, 2.3, TX - 2, 4]); cardParts("tHdCardA", CARDX.filter((_, i) => i % 2 === 0));
@@ -226,7 +228,7 @@ P({ id: "tHandVent", layer: "tHand", shape: "box", size: [0.06, 1.6, 0.02], pos:
 P({ id: "tHandSeam", layer: "tHand", shape: "box", size: [0.05, 2.0, 0.05], pos: [0, 1.3, 3.22], at: [[TX + 1.8, 0, 0]], mat: "seam" });
 for (const q of parts) { if (q.layer === "tMain") { q.pos[0] = R2(q.pos[0] + 7); q.pos[2] = R2(q.pos[2] - 8); } if (q.layer === "tMan") q.pos[0] = R2(q.pos[0] + 1); }
 // 判壞時亮起的紅燈（主機螢幕旁）
-LAY("tBad", [1, 1, TX - 4, 6.6]); SPH("tBadLamp", "tBad", 0.24, TX - 4.1, 6.6, -4.85, "badLamp");
+LAY("tBad", [1, 1, TX - 4, 6.6]); SPH("tBadLamp", "tBad", 0.42, TX - 6.2, 8.4, -4.75, "badLamp"); BOX("tBadRim", "tBad", TX - 6.75, TX - 5.65, 7.85, 8.95, -5.0, -4.96, "dark"); 
 
 // ═════ 站 S：測試座爆炸（1＝1 mm）：負載板｜底板｜彈簧針（後排／前排剖開）｜針頭｜座體｜導引框｜晶片｜壓頭 ═════
 const SX = 40, PIT = 1.0, PG = [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5];
@@ -264,7 +266,7 @@ P({ id: "sBodyPost", layer: "sBody", shape: "box", size: [0.7, 1.8, 0.7], pos: [
 P({ id: "sBodyScrew", layer: "sBody", shape: "cyl", size: [0.18, 0.06], rot: V, pos: [0, 3.03, 0], at: [[SX - 3.45, 0, -3.45], [SX + 3.45, 0, -3.45], [SX - 3.45, 0, 3.45], [SX + 3.45, 0, 3.45]], mat: "steel" });
 P({ id: "sBodyHole", layer: "sBody", shape: "cyl", size: [0.2, 0.01], rot: V, pos: [0, 3.005, 0], at: PINS.map(([x, z]) => [x, 0, z]), mat: "hole" });
 LAY("sTop", [7.6, 0.5, SX, 3.25]);
-P({ id: "sTopBarX", layer: "sTop", shape: "box", size: [7.6, 0.5, 0.6], pos: [SX, 3.25, 0], at: [[0, 0, -3.5], [0, 0, 3.5]], mat: "dark" });
+P({ id: "sTopBarX", layer: "sTop", shape: "box", size: [7.6, 0.5, 0.6], pos: [SX, 3.25, 0], at: [[0, 0, -3.5]], mat: "dark" }); P({ id: "sTopBarXF", layer: "sTop", shape: "box", size: [7.6, 0.5, 0.6], pos: [SX, 3.25, 3.5], mat: "hous" });
 P({ id: "sTopBarZ", layer: "sTop", shape: "box", size: [0.6, 0.5, 6.4], pos: [0, 3.25, 0], at: [[SX - 3.5, 0, 0], [SX + 3.5, 0, 0]], mat: "dark" });
 P({ id: "sTopChamf", layer: "sTop", shape: "box", size: [6.4, 0.08, 0.12], pos: [SX, 3.48, 0], at: [[0, 0, -3.16], [0, 0, 3.16]], mat: "steel2" });
 P({ id: "sTopGuide", layer: "sTop", shape: "cyl", size: [0.16, 0.6], rot: V, pos: [0, 3.7, 0], at: [[SX - 3.5, 0, -3.5], [SX + 3.5, 0, 3.5]], mat: "steel2" });
@@ -337,6 +339,8 @@ BOX("hChipBSub", "hChipB", SOCK_B - 0.65, SOCK_B + 0.65, 2.21, 2.35, -0.65, 0.65
 LAY("hPrHeat", [2.4, 0.3, SOCK_B, 2.7]);
 BOX("hPrPad", "hPrHeat", SOCK_B - 0.5, SOCK_B + 0.5, 2.51, 2.66, -0.5, 0.5, "cu"); BOX("hPrHeatF", "hPrHeat", SOCK_B - 1.1, SOCK_B + 1.1, 2.66, 2.82, -1.1, 1.1, "heater");
 P({ id: "hPrHeatW", layer: "hPrHeat", shape: "box", size: [2.0, 0.02, 0.06], pos: [SOCK_B, 2.83, 0], at: Array.from({ length: 6 }, (_, i) => [0, 0, R2(-0.9 + i * 0.36)]), mat: "hot" });
+P({ id: "hPrHeatS", layer: "hPrHeat", shape: "box", size: [0.12, 0.05, 0.04], pos: [0, 2.74, 1.12], at: Array.from({ length: 8 }, (_, i) => [R2(SOCK_B - 0.95 + i * 0.27), R2(i % 2 ? 0.03 : -0.03), 0]), mat: "hot" });
+P({ id: "hPrHeatWire", layer: "hPrHeat", shape: "box", size: [0.05, 0.05, 1.0], pos: [0, 2.74, 1.6], at: [[R2(SOCK_B - 0.9), 0, 0], [R2(SOCK_B - 0.7), 0, 0]], mat: "lampR" });
 LAY("hPrCold", [2.6, 1.0, SOCK_B, 3.3]);
 BOX("hPrColdB", "hPrCold", SOCK_B - 1.2, SOCK_B + 1.2, 2.82, 3.7, -1.2, 1.2, "cold");
 P({ id: "hPrColdCh", layer: "hPrCold", shape: "box", size: [2.2, 0.12, 0.14], pos: [SOCK_B, 3.26, 1.205], at: [[0, -0.2, 0], [0, 0.1, 0], [0, 0.35, 0]], mat: "pocket" });
@@ -347,6 +351,10 @@ LAY("hPrCase", [3.2, 3.6, SOCK_B, 5.6]);
 BOX("hPrCaseB", "hPrCase", SOCK_B - 1.5, SOCK_B + 1.5, 3.9, 6.2, -1.5, 1.5, "alu"); BOX("hPrCaseBand", "hPrCase", SOCK_B - 1.52, SOCK_B + 1.52, 5.6, 5.8, -1.52, 1.52, "band");
 VC("hPrRod", "hPrCase", 0.3, 6.2, 9.4, "steel2", { x: SOCK_B, z: -1.0 }); BOX("hPrBeam", "hPrCase", SOCK_B - 0.5, SOCK_B + 0.5, 9.4, 9.8, -5.8, -0.6, "panel");
 P({ id: "hPrScrew", layer: "hPrCase", shape: "cyl", size: [0.08, 0.04], pos: [0, 0, 1.52], at: [[SOCK_B - 1.2, 4.2, 0], [SOCK_B + 1.2, 4.2, 0], [SOCK_B - 1.2, 5.9, 0], [SOCK_B + 1.2, 5.9, 0]], mat: "steel" });
+P({ id: "hPrFin", layer: "hPrCase", shape: "box", size: [0.08, 1.4, 2.9], pos: [0, 4.9, 0], at: Array.from({ length: 7 }, (_, i) => [R2(SOCK_B - 1.5 - 0.06), R2(0), 0]).map((p, i) => [R2(SOCK_B - 1.56 - 0.0), 0, 0]).slice(0, 1), mat: "alu" });
+P({ id: "hPrFinS", layer: "hPrCase", shape: "box", size: [0.3, 1.4, 0.07], pos: [0, 4.9, 0], at: Array.from({ length: 7 }, (_, i) => [R2(SOCK_B + 1.65), 0, R2(-1.2 + i * 0.4)]), mat: "alu" });
+P({ id: "hPrConn", layer: "hPrCase", shape: "cyl", size: [0.16, 0.3], rot: HX, pos: [0, 0, 0], at: [[R2(SOCK_B - 1.65), 5.9, 0.6], [R2(SOCK_B - 1.65), 5.9, -0.2]], mat: "steel" });
+PIPE("hPrCable", "hPrCase", [[SOCK_B - 1.8, 5.9, 0.6], [SOCK_B - 2.6, 5.9, 0.6], [SOCK_B - 2.6, 9.2, 0.6]], 0.08, "cable", { jmat: "cable" });
 BOX("hPrLed", "hPrCase", SOCK_B - 0.3, SOCK_B + 0.3, 5.0, 5.25, 1.5, 1.54, "lampG");
 // 溫度感測線（細線接到測試座邊）
 P({ id: "hPrSensor", layer: "hPrHeat", shape: "box", size: [0.06, 0.06, 1.2], pos: [SOCK_B + 1.0, 2.74, 1.6], mat: "cable" });
@@ -362,13 +370,17 @@ const MINI_TESTER = (lay, x) => { BOX(`${lay}M`, lay, x - 2.4, x - 0.4, 1.3, 4.0
 LAY("cAdv", [6, 6.6, CXS[0], 3.3]); PLINTH("cAdv", CXS[0]); MINI_TESTER("cAdv", CXS[0]); PLATE("cAdvS", "cAdv", "sign-advantest", 5.4, CXS[0], 5.4, -2.44);
 LAY("cTer", [6, 6.6, CXS[1], 3.3]); PLINTH("cTer", CXS[1]); MINI_TESTER("cTer", CXS[1]); PLATE("cTerS", "cTer", "sign-teradyne", 5.4, CXS[1], 5.4, -2.44);
 LAY("cWin", [6, 6.6, CXS[2], 3.3]); PLINTH("cWin", CXS[2]);
-BOX("cWinSk", "cWin", CXS[2] - 1.6, CXS[2] + 1.6, 1.3, 2.4, -1.6, 1.6, "dark"); BOX("cWinPk", "cWin", CXS[2] - 1.0, CXS[2] + 1.0, 2.4, 2.42, -1.0, 1.0, "pocket");
+BOX("cWinLB", "cWin", CXS[2] - 2.4, CXS[2] + 2.4, 1.3, 1.5, -1.9, 1.9, "pcbT"); P({ id: "cWinTr", layer: "cWin", shape: "box", size: [0.9, 0.01, 0.06], pos: [0, 1.505, 0], at: Array.from({ length: 6 }, (_, i) => [R2(CXS[2] + (i % 2 ? 1.95 : -1.95)), 0, R2(-1.2 + Math.floor(i / 2) * 1.2)]), mat: "padAu" });
+BOX("cWinSk", "cWin", CXS[2] - 1.5, CXS[2] + 1.5, 1.5, 2.4, -1.5, 1.5, "hous"); P({ id: "cWinPost", layer: "cWin", shape: "box", size: [0.3, 0.9, 0.3], pos: [0, 1.95, 0], at: [[CXS[2] - 1.35, 0, -1.35], [CXS[2] + 1.35, 0, -1.35], [CXS[2] - 1.35, 0, 1.35], [CXS[2] + 1.35, 0, 1.35]], mat: "dark" });
+P({ id: "cWinBar", layer: "cWin", shape: "box", size: [0.95, 0.05, 0.05], pos: [0, 1.95, 1.5], at: Array.from({ length: 6 }, (_, k) => [R2(CXS[2] - 0.75 + k * 0.3), 0, 0]), rot: [0, 0, 90], mat: "padAu" }); BOX("cWinPk", "cWin", CXS[2] - 1.0, CXS[2] + 1.0, 2.4, 2.42, -1.0, 1.0, "pocket");
 P({ id: "cWinPin", layer: "cWin", shape: "cyl", size: [0.07, 0.03], rot: V, pos: [0, 2.43, 0], at: Array.from({ length: 36 }, (_, k) => [R2(CXS[2] - 0.75 + (k % 6) * 0.3), 0, R2(-0.75 + Math.floor(k / 6) * 0.3)]), mat: "padAu" });
 P({ id: "cWinPinBig", layer: "cWin", shape: "cyl", size: [0.14, 2.0], rot: V, pos: [0, 2.3, 1.9], at: [[CXS[2] + 2.1, 0, 0], [CXS[2] + 2.5, 0, 0]], mat: "padAu" });
 PLATE("cWinS", "cWin", "sign-winway", 4.2, CXS[2], 5.4, -2.44);
 LAY("cHon", [6, 6.6, CXS[3], 3.3]); PLINTH("cHon", CXS[3]);
 BOX("cHonB", "cHon", CXS[3] - 2.4, CXS[3] + 2.4, 1.3, 2.6, -1.4, 1.4, "panel"); BOX("cHonU", "cHon", CXS[3] - 0.6, CXS[3] + 2.4, 2.6, 3.9, -1.4, 1.4, "panel");
-BOX("cHonW", "cHon", CXS[3] - 0.4, CXS[3] + 2.0, 2.9, 3.6, 1.4, 1.43, "window"); BOX("cHonCold", "cHon", CXS[3] - 2.0, CXS[3] - 1.0, 2.6, 3.4, -0.5, 0.5, "cold");
+BOX("cHonW", "cHon", CXS[3] - 0.4, CXS[3] + 2.0, 2.9, 3.6, 1.4, 1.43, "window"); BOX("cHonTray", "cHon", CXS[3] - 0.2, CXS[3] + 1.8, 2.62, 2.72, 0.2, 1.2, "tray");
+P({ id: "cHonDraw", layer: "cHon", shape: "box", size: [1.2, 0.8, 0.04], pos: [0, 1.9, 1.42], at: [[CXS[3] - 1.6, 0, 0], [CXS[3] - 0.2, 0, 0], [CXS[3] + 1.2, 0, 0]], mat: "panel2" }); P({ id: "cHonDrawH", layer: "cHon", shape: "box", size: [0.6, 0.08, 0.08], pos: [0, 2.15, 1.46], at: [[CXS[3] - 1.6, 0, 0], [CXS[3] - 0.2, 0, 0], [CXS[3] + 1.2, 0, 0]], mat: "steel2" });
+VC("cHonPole", "cHon", 0.05, 3.9, 4.6, "steel2", { x: CXS[3] + 2.1, z: -1.0 }); [["lampR", 4.6], ["lampY", 4.78], ["lampG", 4.96]].forEach(([mt, y], i) => VC(`cHonT${i}`, "cHon", 0.11, y, y + 0.17, mt, { x: CXS[3] + 2.1, z: -1.0 })); BOX("cHonCold", "cHon", CXS[3] - 2.0, CXS[3] - 1.0, 2.6, 3.4, -0.5, 0.5, "cold");
 PIPE("cHonHose", "cHon", [[CXS[3] - 1.5, 3.4, 0], [CXS[3] - 1.5, 4.0, 0], [CXS[3] - 0.6, 4.0, 0]], 0.1, "pipeBlue", { jmat: "pipeBlue" });
 PLATE("cHonS", "cHon", "sign-honprec", 4.2, CXS[3], 5.4, -2.44);
 const FLAG_AT = [["cfAdv", "JP", CXS[0] + 3.15], ["cfTer", "US", CXS[1] + 3.15], ["cfWin", "TW", CXS[2] + 3.15], ["cfHon", "TW", CXS[3] + 3.15]];
@@ -384,7 +396,8 @@ P({ id: "nTrLabel", layer: "nStack", shape: "box", size: [1.6, 0.3, 0.02], pos: 
 LAY("nBox", [5, 3, NX + 3.6, 1.8]);
 BOX("nBoxB", "nBox", NX + 1.2, NX + 6.0, 0.5, 3.0, -2.4, 2.4, "kraft"); BOX("nBoxIn", "nBox", NX + 1.4, NX + 5.8, 2.6, 3.02, -2.2, 2.2, "kraftD");
 P({ id: "nBoxFlap", layer: "nBox", shape: "box", size: [4.8, 0.06, 1.4], pos: [NX + 3.6, 3.5, 0], at: [[0, 0, 3.0], [0, 0, -3.0]], rot: [0, 0, 0], mat: "kraft" });
-BOX("nBoxTape", "nBox", NX + 1.18, NX + 6.02, 1.6, 1.9, 2.4, 2.43, "warnY");
+BOX("nBoxTape", "nBox", NX + 1.18, NX + 6.02, 1.6, 1.9, 2.4, 2.43, "warnY"); BOX("nBoxLabel", "nBox", NX + 2.0, NX + 3.6, 0.9, 1.5, 2.4, 2.44, "panel"); P({ id: "nBoxBar", layer: "nBox", shape: "box", size: [0.05, 0.4, 0.01], pos: [0, 1.2, 2.445], at: Array.from({ length: 10 }, (_, i) => [R2(NX + 2.15 + i * 0.13), 0, 0]), mat: "dark" });
+P({ id: "nBoxEdge", layer: "nBox", shape: "box", size: [0.05, 2.5, 0.05], pos: [0, 1.75, 0], at: [[NX + 1.2, 0, 2.4], [NX + 6.0, 0, 2.4]], mat: "kraftD" });
 LAY("nSign", [4, 2, NX + 5, 6]);
 BOX("nSignBg", "nSign", NX + 2.8, NX + 7.2, 4.8, 7.0, -3.6, -3.56, "panel"); PLATE("nSignS", "nSign", "sign-final", 4.0, NX + 5, 5.9, -3.55);
 VC("nSignP", "nSign", 0.08, 0.5, 4.8, "steel2", { x: NX + 5, z: -3.6 });
@@ -398,8 +411,8 @@ actions.tSigBack = { type: "flow", _說明: "晶片的回應原路回到主機�
 actions.tBadOn = { type: "pulse", _說明: "回來的電壓不對 → 判壞（紅燈）", parts: ["tBadLamp", "tMainT0"], color: "badC", glow: 1.2, freq: 2, halo: 0.5 };
 actions.tFan = { type: "rotate", parts: ["tMainFanHub"], axis: [1, 0, 0], pivot: [TX - 2.97, 4.25, -8], rps: 0.01 };
 // 站 S：訊號沿前排彈簧針上下通過（黃往上、青往下）
-actions.sSigUp = { type: "flow", _說明: "訊號從負載板經彈簧針到錫球（彈簧針只負責接通）", layer: "sPinF", path: [[SX - 2.5, 0.85, 2.8], [SX - 2.5, 3.45, 2.8]], n: 3, lanes: 6, laneDir: [1, 0, 0], laneGap: 1.0, size: 0.09, shape: "dot", rate: 0.9, color: "powC", track: false, free: true };
-actions.sSigDn = { type: "flow", layer: "sPinF", path: [[SX - 2.35, 3.45, 2.8], [SX - 2.35, 0.85, 2.8]], n: 3, lanes: 6, laneDir: [1, 0, 0], laneGap: 1.0, size: 0.09, shape: "dot", rate: 0.9, phase: 0.5, color: "sig2C", track: false, free: true };
+actions.sSigUp = { type: "flow", _說明: "訊號從負載板經彈簧針到錫球（彈簧針只負責接通）", layer: "sPinF", path: [[SX, 0.85, 2.5], [SX, 3.3, 2.5]], n: 3, lanes: 6, laneDir: [1, 0, 0], laneGap: 1.0, size: 0.09, shape: "dot", rate: 0.9, color: "powC", track: false, free: true };
+actions.sSigDn = { type: "flow", layer: "sPinF", path: [[SX + 0.15, 3.3, 2.5], [SX + 0.15, 0.85, 2.5]], n: 3, lanes: 6, laneDir: [1, 0, 0], laneGap: 1.0, size: 0.09, shape: "dot", rate: 0.9, phase: 0.5, color: "sig2C", track: false, free: true };
 // 站 H：控溫：晶片發熱往上（紅點）、冷卻液進（藍）出（橙）、加熱片在冷的時候補熱（脈衝）
 actions.hHeatUp = { type: "flow", _說明: "測試中晶片發熱，熱往上傳到冷板", layer: "hChipB", path: [[SOCK_B, 2.5, 1.3], [SOCK_B, 3.6, 1.3]], n: 3, lanes: 5, laneDir: [1, 0, 0], laneGap: 0.45, size: 0.09, shape: "dot", rate: 0.9, phase: -2, color: "heatC", track: false, free: true, jitter: 0.03 };
 actions.hCoolIn = { type: "flow", _說明: "冷卻液流進冷板，把熱帶走", layer: "hPrCold", path: [...COOL_IN].reverse(), n: 8, size: 0.11, shape: "dot", rate: 0.6, color: "chillC", track: false, free: true };
@@ -411,12 +424,12 @@ actions.hTestLed = { type: "pulse", parts: ["hPrLed", "hPickLed"], color: "lampG
 Object.assign(anchors, {
   tMain: A("tMain", [TX - 6.5, 9.0, -5.0], -120, -110), tHead: A("tHdCase", [TX - 2.0, 5.6, 2.8], 80, -130), tHand: A("tHand", [TX + 6.0, 7.0, 3.2], 120, -110),
   tSock: A("tHand", [TX - 2.0, 2.0, 3.2], -60, 140), tCase: A("tHdCase", [TX + 1.2, 5.6, 2.8], 140, -100), tCards: A("tHdCardB", [TX - 0.0, 4.8, 2.1], 150, -40), tLB: A("tHdBase", [TX + 0.9, 2.84, 2.5], 150, 80),
-  tCable: A("tCable", [TX - 4.6, 6.0, -3.4], -130, -60), tBad: A("tBad", [TX - 4.1, 6.6, -4.8], -120, 120),
+  tCable: A("tCable", [TX - 4.6, 6.0, -3.4], -130, -60), tBad: A("tBad", [TX - 6.2, 8.4, -4.8], -120, 120),
   sLid: A("sLid", [SX - 3.4, 5.2, 3.4], -160, -40), sChip: A("sChip", [SX, 3.7, 3.0], 0, -120), sTop: A("sTop", [SX + 3.8, 3.3, 3.8], 160, 0), sBody: A("sBody", [SX + 3.8, 2.4, 3.8], 160, 10),
-  sPinF: A("sPinF", [SX - 2.5, 2.2, 2.7], -160, 20), sTip: A("sTip", [SX - 1.5, 3.2, 2.6], -160, -60), sRet: A("sRet", [SX + 3.8, 1.0, 3.8], 150, 60), sLB: A("sLB", [SX + 5.5, 0.8, 5.0], 140, 90),
-  sBall: A("sChip", [SX + 2.5, 3.25, 2.6], 160, -10),
+  sPinF: A("sPinF", [SX - 2.5, 2.2, 2.7], -160, 20), sTip: A("sTip", [SX - 1.5, 3.2, 2.6], -160, -60), sRet: A("sRet", [SX + 3.8, 1.0, 3.8], 150, 60), sLB: A("sLB", [SX + 3.6, 0.8, 4.6], 140, 90),
+  sBall2: A("sChip", [SX + 1.5, 3.42, 2.5], 160, -10),
   hPick: A("hPick", [PICK0, 3.0, 0.5], -120, -100), hIn: A("hIn", [IN_X - 2.5, 1.1, 4.6], -120, 90), hSite: A("hSite", [SOCK_A, 2.2, 1.4], -100, 110), hGood: A("hGood", [GOOD_X, 1.1, 4.6], 60, 110), hBad: A("hBad", [BAD_X, 1.6, 2.4], 130, 60),
-  hPrCase: A("hPrCase", [SOCK_B - 1.5, 5.4, 1.5], -160, -90), hPrCold: A("hPrCold", [SOCK_B, 3.6, 1.2], 0, -120), hPrHeat: A("hPrHeat", [SOCK_B + 1.1, 2.75, 1.1], 160, 70), hChipB: A("hChipB", [SOCK_B - 0.6, 2.4, 0.65], -160, 60),
+  hPrCase: A("hPrCase", [SOCK_B - 1.5, 5.4, 1.5], -160, -90), hPrCold: A("hPrCold", [SOCK_B, 3.6, 1.2], 0, -120), hPrHeat: A("hPrHeat", [SOCK_B + 1.1, 2.75, 1.1], 160, 70), hChipB: A("hChipB", [SOCK_B - 0.65, 2.28, 0.4], -160, 60),
   hCoolIn: A("hPrCold", [SOCK_B - 0.6, 6.0, 0.4], -150, -60),
   cAdv: A("cAdv", [CXS[0], 4.0, 1.2], -60, -120), cTer: A("cTer", [CXS[1], 4.0, 1.2], 60, -120), cWin: A("cWin", [CXS[2], 2.4, 1.6], -60, -120), cHon: A("cHon", [CXS[3], 3.9, 1.4], 60, -120),
   nStack: A("nStack", [NX - 3.2, 2.4, 3.2], -120, -100), nBox: A("nBox", [NX + 3.6, 3.0, 2.4], 120, -100), nSign: A("nSign", [NX + 5, 7.0, -3.5], 100, -100),
