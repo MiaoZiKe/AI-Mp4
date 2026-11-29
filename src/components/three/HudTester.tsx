@@ -129,7 +129,7 @@ const Hand: React.FC<P> = ({ o, f, k }) => {
 };
 // ── tester-heat：AI 晶片又大又熱 → 溫度一飄結果不準 → 邊測邊控溫（溫度線從亂飄到貼住設定值）──
 const Heat: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, ai = on(f, T(o, "ai")), ht = on(f, T(o, "hot")), dr = on(f, T(o, "drift"), 14), wr = on(f, T(o, "wrong")), ct = on(f, T(o, "ctrl"), 20);
+  const W = o.w ?? 952, Hh = o.h ?? 330, ai = on(f, T(o, "ai")), ht = on(f, T(o, "hot")), dr = on(f, T(o, "drift"), 14), wr = on(f, T(o, "wrong")), ct = on(f, T(o, "ctrl"), 20), cl = on(f, T(o, "cool")), wm = on(f, T(o, "warm"));
   const y0 = CT + 120, amp = 34 * dr * (1 - 0.85 * ct);
   const pts = Array.from({ length: 27 }, (_, i) => { const x = 30 + i * 10; const y = y0 - amp * Math.sin(i * 0.9 + f / 6) * (0.6 + 0.4 * Math.sin(i * 0.37)); return `${x},${y.toFixed(1)}`; }).join(" ");
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
@@ -142,7 +142,7 @@ const Heat: React.FC<P> = ({ o, f, k }) => {
     <Sep x={334} />
     <Row x={360} y={CT + 56} t="AI 晶片又大又熱" c={HOT} a={Math.max(ai, ht)} />
     <Row x={360} y={CT + 122} t="溫度一飄，結果就不準" c={RED} a={Math.max(dr, wr)} />
-    <Row x={360} y={CT + 188} t="分選機：邊測邊控溫" c={BLUE} a={ct} />
+    <Row x={360} y={CT + 188} t="邊測邊控溫：熱了冷卻、冷了加熱" c={BLUE} a={Math.max(ct, cl, wm)} px={28} />
   </Sv></Card>);
 };
 const LogoPlate: React.FC<{ id: string; x: number; y: number; w: number; h: number; a: number; lh: number }> = ({ id, x, y, w, h, a, lh }) => (
@@ -156,27 +156,23 @@ const NamePlate: React.FC<{ x: number; y: number; w: number; h: number; t: strin
 const FlagBox: React.FC<{ code: string; x: number; y: number; a: number }> = ({ code, x, y, a }) => (
   <g><rect x={x} y={y} width={62} height={44} fill="#FFFFFF" stroke={a > 0.5 ? H.amber : H.lineSoft} strokeWidth={a > 0.5 ? 4 : 1.5} /><Flag code={code} h={34} x={x + 5} y={y + 5} asSvg /></g>
 );
-// ── tester-co：愛德萬測試（日本）、泰瑞達（美國）；兩家合計超過八成（分析估計）──
+// ── tester-co：測試機的國際大廠：愛德萬測試（日本）、泰瑞達（美國）（頻道規則：市占不寫）──
 const Co: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, jp = on(f, T(o, "jp")), ad = on(f, T(o, "adv")), us = on(f, T(o, "us")), te = on(f, T(o, "ter")), es = on(f, T(o, "est")), sh = on(f, T(o, "share"), 20);
+  const W = o.w ?? 952, Hh = o.h ?? 330, bg = on(f, T(o, "big")), jp = on(f, T(o, "jp")), ad = on(f, T(o, "adv")), us = on(f, T(o, "us")), te = on(f, T(o, "ter"));
   const rows = [{ c: "JP", id: "advantest", name: "愛德萬測試", s: "日本：測試機", a: Math.max(jp, ad), lh: 24 }, { c: "US", id: "teradyne", name: "泰瑞達", s: "美國：測試機", a: Math.max(us, te), lh: 26 }];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    {rows.map((r, i) => { const y = CT + 14 + i * 74; return (<g key={r.id}>
+    {rows.map((r, i) => { const y = CT + 24 + i * 84; return (<g key={r.id}>
       <FlagBox code={r.c} x={24} y={y + 4} a={r.a} />
       <LogoPlate id={r.id} x={104} y={y} w={230} h={54} a={r.a} lh={r.lh} />
       <text x={354} y={y + 38} style={zh(30, H.text, 900)} opacity={0.4 + 0.6 * r.a}>{r.name}</text>
       <text x={560} y={y + 38} style={zh(28, H.text2, 800)} opacity={0.4 + 0.6 * r.a}>{r.s}</text></g>); })}
-    <g opacity={0.35 + 0.65 * Math.max(es, sh)}>
-      <rect x={24} y={CT + 172} width={600} height={34} fill="#E2E8F0" /><rect x={24} y={CT + 172} width={600 * 0.8 * sh} height={34} fill={BLUE} />
-      <line x1={24 + 480} y1={CT + 164} x2={24 + 480} y2={CT + 214} stroke={RED} strokeWidth={4} />
-      <text x={650} y={CT + 200} style={zh(30, H.text, 900)}>兩家合計超過八成</text>
-      <text x={24} y={CT + 246} style={zh(24, H.text2, 700)}>分析估計（2023 約八成、2025 約九成，來源算法不同）</text>
-    </g>
+    <g transform="translate(800,170) scale(0.9)"><IcTester x={0} y={0} a={bg} /></g>
+    <text x={24} y={CT + 232} style={zh(24, H.text2, 700)}>示意：迷你機台非實際機型</text>
   </Sv></Card>);
 };
 // ── tester-tw：穎崴（測試座）、鴻勁（分選機＋控溫）；台灣旗 ──
 const Tw: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, tw = on(f, T(o, "tw")), wi = on(f, T(o, "win")), ws = on(f, T(o, "wsk")), ho = on(f, T(o, "hon")), ct = on(f, T(o, "ctrl")), ai = on(f, T(o, "ai"));
+  const W = o.w ?? 952, Hh = o.h ?? 330, tw = on(f, T(o, "tw")), wi = on(f, T(o, "win")), ws = on(f, T(o, "wsk")), ho = on(f, T(o, "hon")), ct = on(f, T(o, "ctrl"));
   const rows = [{ name: "穎崴", s: "測試座（含探針卡）", a: Math.max(wi, ws), ic: 0 }, { name: "鴻勁", s: "分選機＋控溫設備", a: Math.max(ho, ct), ic: 1 }];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     {rows.map((r, i) => { const y = CT + 14 + i * 84; return (<g key={r.name}>
@@ -184,7 +180,6 @@ const Tw: React.FC<P> = ({ o, f, k }) => {
       <NamePlate x={104} y={y} w={170} h={58} t={r.name} a={r.a} px={32} />
       <text x={300} y={y + 40} style={zh(30, H.text, 900)} opacity={0.4 + 0.6 * r.a}>{r.s}</text>
       <g transform={`translate(760,${y - 26}) scale(0.8)`}>{r.ic === 0 ? <IcSocket x={0} y={0} a={r.a} /> : <IcHandler x={0} y={0} a={r.a} />}</g></g>); })}
-    <text x={24} y={CT + 220} style={zh(30, H.amber, 900)} opacity={0.35 + 0.65 * ai}>AI 晶片測試都用得到</text>
     <text x={24} y={CT + 248} style={zh(22, H.text2, 700)}>公司說法、媒體報導（數位時代、科技新報）</text>
   </Sv></Card>);
 };

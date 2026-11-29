@@ -1740,11 +1740,11 @@
    "id": "s5",
    "beat": "twist",
    "para": 5,
-   "narration": "但 AI 晶片又大又熱，溫度一飄，結果就不準，所以分選機要邊測邊控溫。",
-   "tts": "但 A I 晶片又大又熱，溫度一飄，結果就不準，所以分選機要邊測邊控溫。",
+   "narration": "但 AI 晶片又大又熱，溫度一飄，結果就不準。所以分選機要邊測邊控溫，熱了冷卻，冷了加熱。",
+   "tts": "但 A I 晶片又大又熱，溫度一飄，結果就不準。所以分選機要邊測邊控溫，熱了冷卻，冷了加熱。",
    "subtitle": {
-    "zh": "但 AI 晶片\n又大又熱\n溫度一飄\n結果就不準\n所以分選機要\n邊測邊控溫",
-    "en": "But AI chips | are big and hot. | If the temperature drifts, | results go wrong, | so the handler must | control heat while testing."
+    "zh": "但 AI 晶片\n又大又熱\n溫度一飄\n結果就不準\n所以分選機要\n邊測邊控溫\n熱了冷卻\n冷了加熱",
+    "en": "But AI chips | are big and hot. | If the temperature drifts, | results go wrong. | So the handler must | control heat while testing: | cool it when hot, | heat it when cold."
    },
    "keywords": [
     "AI 晶片",
@@ -1771,6 +1771,14 @@
     {
      "id": "ctrl",
      "text": "控溫"
+    },
+    {
+     "id": "cool",
+     "text": "熱了冷卻"
+    },
+    {
+     "id": "warm",
+     "text": "冷了加熱"
     }
    ],
    "component": "ThreeScene",
@@ -1925,13 +1933,19 @@
        },
        "ctrl": {
         "at": "ctrl"
+       },
+       "cool": {
+        "at": "cool"
+       },
+       "warm": {
+        "at": "warm"
        }
       },
       "cut": true
      }
     ]
    },
-   "durationSec": 6.5,
+   "durationSec": 8.1,
    "holdSec": 0.6,
    "headSec": 0.15,
    "pauseAfter": 0.6
@@ -1940,18 +1954,22 @@
    "id": "s6",
    "beat": "payoff",
    "para": 6,
-   "narration": "測試機主要靠日本的愛德萬測試、美國的泰瑞達，分析估計合計超過八成。",
-   "tts": "測試機主要靠日本的愛德萬測試、美國的泰瑞達，分析估計合計超過八成。",
+   "narration": "測試機的國際大廠，有日本的愛德萬測試、美國的泰瑞達。",
+   "tts": "測試機的國際大廠，有日本的愛德萬測試、美國的泰瑞達。",
    "subtitle": {
-    "zh": "測試機主要靠\n日本的愛德萬測試\n美國的泰瑞達\n分析估計\n合計超過八成",
-    "en": "Testers mainly come from | Japan's Advantest | and America's Teradyne; | analysts estimate | over 80% combined."
+    "zh": "測試機的國際大廠\n有日本的愛德萬測試\n美國的泰瑞達",
+    "en": "Major tester makers include | Japan's Advantest | and America's Teradyne."
    },
    "keywords": [
     "愛德萬",
     "泰瑞達",
-    "八成"
+    "測試機"
    ],
    "cues": [
+    {
+     "id": "big",
+     "text": "國際大廠"
+    },
     {
      "id": "jp",
      "text": "日本"
@@ -1967,19 +1985,11 @@
     {
      "id": "ter",
      "text": "泰瑞達"
-    },
-    {
-     "id": "est",
-     "text": "分析估計"
-    },
-    {
-     "id": "share",
-     "text": "八成"
     }
    ],
    "component": "ThreeScene",
    "sources": [
-    "日經、Seeking Alpha；分析估計，截至 2026/11/29"
+    "公司官網、科技新報；截至 2026/11/29"
    ],
    "props": {
     "zoom": [
@@ -2005,7 +2015,7 @@
       "text": "愛德萬測試",
       "en": "Advantest",
       "color": "blue",
-      "at": "adv+4",
+      "at": "jp",
       "until": "end",
       "cut": true,
       "flag": "JP"
@@ -2015,7 +2025,7 @@
       "text": "泰瑞達",
       "en": "Teradyne",
       "color": "blue",
-      "at": "ter+4",
+      "at": "us",
       "until": "end",
       "cut": true,
       "flag": "US"
@@ -2032,9 +2042,12 @@
       "w": 952,
       "h": 330,
       "avoid": false,
-      "title": "測試機：兩家為主",
-      "tag": "分析估計；截至 2026/11/29",
+      "title": "測試機的國際大廠",
+      "tag": "公司官網；截至 2026/11/29",
       "t": {
+       "big": {
+        "at": "big"
+       },
        "jp": {
         "at": "jp"
        },
@@ -2046,19 +2059,13 @@
        },
        "ter": {
         "at": "ter"
-       },
-       "est": {
-        "at": "est"
-       },
-       "share": {
-        "at": "share"
        }
       },
       "cut": true
      }
     ]
    },
-   "durationSec": 6.7,
+   "durationSec": 5.4,
    "holdSec": 0.6,
    "headSec": 0.15,
    "pauseAfter": 0.6
@@ -2067,11 +2074,11 @@
    "id": "s7",
    "beat": "payoff",
    "para": 7,
-   "narration": "台灣有穎崴做測試座，鴻勁做分選機和控溫，AI 晶片都用得到。",
-   "tts": "台灣有穎崴做測試座，鴻勁做分選機和控溫，A I 晶片都用得到。",
+   "narration": "台灣有穎崴做測試座，鴻勁做分選機和控溫設備。",
+   "tts": "台灣有穎崴做測試座，鴻勁做分選機和控溫設備。",
    "subtitle": {
-    "zh": "台灣有穎崴\n做測試座\n鴻勁做分選機\n和控溫\nAI 晶片都用得到",
-    "en": "In Taiwan, WinWay | makes test sockets; | Hon Precision makes handlers | and thermal control. | AI chips need them all."
+    "zh": "台灣有穎崴\n做測試座\n鴻勁做分選機\n和控溫設備",
+    "en": "In Taiwan, WinWay | makes test sockets; | Hon Precision makes handlers | and thermal control gear."
    },
    "keywords": [
     "穎崴",
@@ -2098,10 +2105,6 @@
     {
      "id": "ctrl",
      "text": "控溫"
-    },
-    {
-     "id": "ai",
-     "text": "用得到"
     }
    ],
    "component": "ThreeScene",
@@ -2112,13 +2115,13 @@
     "zoom": [
      {
       "to": "co",
-      "at": "voice-4",
+      "at": "voice+9",
       "dur": 1
      }
     ],
     "shot": [
      {
-      "at": "voice-4",
+      "at": "voice+9",
       "dur": 1,
       "x": 128.6,
       "y": 3.6,
@@ -2151,8 +2154,39 @@
     "overlay": [
      {
       "type": "section",
-      "kind": "tester-tw",
+      "kind": "tester-co",
       "at": "voice-3",
+      "until": "voice+10",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "測試機的國際大廠",
+      "tag": "公司官網；截至 2026/11/29",
+      "t": {
+       "big": {
+        "at": "s6:big"
+       },
+       "jp": {
+        "at": "s6:jp"
+       },
+       "adv": {
+        "at": "s6:adv"
+       },
+       "us": {
+        "at": "s6:us"
+       },
+       "ter": {
+        "at": "s6:ter"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "tester-tw",
+      "at": "voice+10",
       "until": "s8:voice-3",
       "x": 64,
       "y": 1066,
@@ -2176,16 +2210,13 @@
        },
        "ctrl": {
         "at": "ctrl"
-       },
-       "ai": {
-        "at": "ai"
        }
       },
       "cut": true
      }
     ]
    },
-   "durationSec": 5.9,
+   "durationSec": 4.8,
    "holdSec": 0.6,
    "headSec": 0.15,
    "pauseAfter": 0.6
