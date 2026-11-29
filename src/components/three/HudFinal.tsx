@@ -79,7 +79,7 @@ const Car: React.FC<P> = ({ o, f, k }) => {
         <Sep x={300} />
         <Row x={L3} y={CT + 56} t="封好的晶片，再考一次" c={H.text2} a={pk} />
         <Row x={L3} y={CT + 122} t="像新車出廠：先開一圈路試" c={BLUE} a={car} />
-        <Row x={L3} y={CT + 188} t="晶片通電：每個功能跑一遍" c={OK} a={Math.max(pw, fn)} />
+        <Row x={L3} y={CT + 188} t="晶片通電：功能都跑一遍" c={OK} a={Math.max(pw, fn)} />
         <Row x={L3} y={CT + 246} t="這一關叫最終測試" c={H.amber} a={ft} />
       </svg>
     </Card>
@@ -203,7 +203,7 @@ const Co: React.FC<P> = ({ o, f, k }) => {
         <Row x={L3} y={CT + 56} t="京元電子：專門幫人測晶片" c={H.amber} a={ky} />
         <Row x={L3} y={CT + 122} t="媒體報導：不少 AI 晶片在這測" c={BLUE} a={Math.max(rp, ai)} />
         <Row x={L3} y={CT + 188} t="欣銓（湖口）、矽格（竹東）" c={OK} a={Math.max(ar, sg)} />
-        <Row x={L3} y={CT + 246} t="矽格：封裝＋測試，以測試為主" c={H.text2} a={only} />
+        <Row x={L3} y={CT + 246} t="都以測試為主" c={H.text2} a={only} />
       </svg>
     </Card>
   );

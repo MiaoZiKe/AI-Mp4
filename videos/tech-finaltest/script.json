@@ -291,24 +291,38 @@
      },
      {
       "layer": "cLid",
-      "at": "s4:voice+0",
-      "until": "s4:pin+12",
+      "at": "s4:start+0",
+      "until": "s4:lid+4",
       "dur": 10,
       "dy": 5.6
      },
      {
       "layer": "cChip",
-      "at": "s4:voice+12",
-      "until": "s4:pin+6",
+      "at": "s4:start+4",
+      "until": "s4:lid-4",
       "dur": 10,
       "dy": 3.3
      },
      {
       "layer": "cBody",
-      "at": "s4:voice+24",
-      "until": "s4:pin+0",
+      "at": "s4:start+8",
+      "until": "s4:lid-12",
       "dur": 10,
       "dy": 1.5
+     },
+     {
+      "layer": "cFront",
+      "at": "s4:start+8",
+      "until": "s4:lid-12",
+      "dur": 10,
+      "dy": 1.5
+     },
+     {
+      "layer": "cFront",
+      "at": "s4:lid+16",
+      "until": "s5:start",
+      "opacity": 0.18,
+      "dur": 8
      },
      {
       "layer": "gHead",
@@ -427,11 +441,11 @@
    "id": "s2",
    "beat": "mechanism",
    "para": 2,
-   "narration": "封好的晶片，再考一次，叫最終測試。像新車出廠先路試，晶片也要通電，每個功能跑一遍。",
-   "tts": "封好的晶片，再考一次，叫最終測試。像新車出廠先路試，晶片也要通電，每個功能跑一遍。",
+   "narration": "封好的晶片，再考一次，叫最終測試。像新車出廠先路試，晶片也要通電，功能都跑一遍。",
+   "tts": "封好的晶片，再考一次，叫最終測試。像新車出廠先路試，晶片也要通電，功能都跑一遍。",
    "subtitle": {
-    "zh": "封好的晶片\n再考一次\n叫最終測試\n像新車出廠先路試\n晶片也要通電\n每個功能跑一遍",
-    "en": "A packaged chip | takes one more exam: | the final test. | Like a new car's road test, | the chip is powered up | and every function is run."
+    "zh": "封好的晶片\n再考一次\n叫最終測試\n像新車出廠先路試\n晶片也要通電\n功能都跑一遍",
+    "en": "A packaged chip | takes one more exam: | the final test. | Like a new car's road test, | the chip is powered up | and every function gets run."
    },
    "keywords": [
     "最終測試",
@@ -461,7 +475,7 @@
     },
     {
      "id": "fn",
-     "text": "每個功能"
+     "text": "功能都跑"
     }
    ],
    "component": "ThreeScene",
@@ -584,7 +598,7 @@
      }
     ]
    },
-   "durationSec": 7.6,
+   "durationSec": 7.4,
    "holdSec": 0.5,
    "headSec": 0.2,
    "pauseAfter": 0.5
@@ -821,43 +835,35 @@
       "at": "voice-4",
       "dur": 1,
       "x": 75,
-      "y": 3.4,
-      "d": 46,
+      "y": 4.4,
+      "d": 52,
       "elev": 16
      },
      {
-      "at": "voice+56",
+      "at": "lid+10",
       "dur": 30,
       "x": 75,
-      "y": 3.0,
-      "d": 44,
-      "elev": 8
-     },
-     {
-      "at": "voice+104",
-      "dur": 30,
-      "x": 75,
-      "y": 2.6,
-      "d": 42,
-      "elev": 18
+      "y": 1.8,
+      "d": 26,
+      "elev": 12
      }
     ],
     "run": [
      {
       "id": "cPress",
-      "at": "pin+22",
+      "at": "lid+14",
       "ramp": 6,
       "until": "s5:start"
      },
      {
       "id": "cSig",
-      "at": "pin+22",
+      "at": "ball",
       "ramp": 6,
       "until": "s5:start"
      },
      {
       "id": "cSig2",
-      "at": "pin+26",
+      "at": "ball+4",
       "ramp": 6,
       "until": "s5:start"
      }
@@ -868,33 +874,50 @@
       "text": "壓蓋（散熱鰭片）",
       "en": "Lid with heat sink",
       "color": "blue",
-      "at": "voice+14",
-      "until": "voice+58",
-      "cut": true
-     },
-     {
-      "part": "cChip",
-      "text": "晶片底下的錫球",
-      "en": "Solder balls under the chip",
-      "color": "amber",
-      "at": "voice+60",
-      "until": "voice+104",
+      "at": "voice+6",
+      "until": "lid+6",
       "cut": true,
       "xy": [
-       345,
+       740,
        340
       ]
      },
      {
+      "part": "cBody",
+      "text": "插座本體",
+      "en": "Socket body",
+      "color": "amber",
+      "at": "voice+6",
+      "until": "lid+6",
+      "cut": true,
+      "xy": [
+       260,
+       640
+      ]
+     },
+     {
       "part": "cPins",
-      "text": "插座本體與彈簧針",
-      "en": "Socket body & spring pins",
+      "text": "彈簧針",
+      "en": "Spring pins",
       "color": "blue",
-      "at": "voice+106",
+      "at": "voice+6",
+      "until": "lid+6",
+      "cut": true,
+      "xy": [
+       820,
+       990
+      ]
+     },
+     {
+      "part": "contact",
+      "text": "錫球壓在彈簧針（剖開示意）",
+      "en": "Balls on spring pins (cutaway)",
+      "color": "amber",
+      "at": "ball-8",
       "until": "s5:start-2",
       "cut": true,
       "xy": [
-       740,
+       540,
        340
       ]
      }
@@ -1203,11 +1226,11 @@
    "id": "s7",
    "beat": "payoff",
    "para": 7,
-   "narration": "台灣有京元電子，專門幫人測晶片；據報導，不少 AI 晶片在這測。還有欣銓、矽格，也專做測試。",
-   "tts": "台灣有京元電子，專門幫人測晶片；據報導，不少 AI 晶片在這測。還有欣銓、細格，也專做測試。",
+   "narration": "台灣有京元電子，專門幫人測晶片；據報導，不少 AI 晶片在這測。還有欣銓、矽格，也以測試為主。",
+   "tts": "台灣有京元電子，專門幫人測晶片；據報導，不少 AI 晶片在這測。還有欣銓、細格，也以測試為主。",
    "subtitle": {
-    "zh": "台灣有京元電子\n專門幫人測晶片\n據報導\n不少 AI 晶片在這測\n還有欣銓、矽格\n也專做測試",
-    "en": "Taiwan has KYEC, | which tests chips for others. | Reportedly, | many AI chips are tested here. | There are also Ardentec and Sigurd, | both focused on testing."
+    "zh": "台灣有京元電子\n專門幫人測晶片\n據報導\n不少 AI 晶片在這測\n還有欣銓、矽格\n也以測試為主",
+    "en": "Taiwan has KYEC, | which tests chips for others. | Reportedly, | many AI chips are tested here. | There are also Ardentec and Sigurd, | both mainly in testing."
    },
    "keywords": [
     "京元電子",
@@ -1241,7 +1264,7 @@
     },
     {
      "id": "only",
-     "text": "專做測試"
+     "text": "以測試為主"
     }
    ],
    "component": "ThreeScene",
@@ -1370,7 +1393,7 @@
      }
     ]
    },
-   "durationSec": 8.0,
+   "durationSec": 8.2,
    "holdSec": 0.5,
    "headSec": 0.2,
    "pauseAfter": 0.5

@@ -12,9 +12,9 @@ S = [
 ("s1", "hook", "機器都齊了，晶片要過哪幾關？前一集，看了測試機、測試座和分選機。",
  ["機器都齊了", "晶片要過哪幾關？", "前一集", "看了測試機", "測試座和分選機"], ["The machines are all here.", "Which tests must a chip pass?", "Last episode,", "we saw the tester,", "the socket and the handler."],
  [("q", "哪幾關"), ("prev", "前一集"), ("tst", "測試機"), ("sk", "測試座"), ("hd", "分選機")], ["哪幾關", "測試機", "分選機"], ["示意動畫，不是量測"], 0, 0.0, 0.5),
-("s2", "mechanism", "封好的晶片，再考一次，叫最終測試。像新車出廠先路試，晶片也要通電，每個功能跑一遍。",
- ["封好的晶片", "再考一次", "叫最終測試", "像新車出廠先路試", "晶片也要通電", "每個功能跑一遍"], ["A packaged chip", "takes one more exam:", "the final test.", "Like a new car's road test,", "the chip is powered up", "and every function is run."],
- [("pkg", "封好"), ("exam", "再考一次"), ("ft", "最終測試"), ("car", "路試"), ("pwr", "通電"), ("fn", "每個功能")], ["最終測試", "路試", "通電"], ["鴻勁說法（數位時代）；Amkor 測試服務頁；示意動畫"], 0, 0.2, 0.5),
+("s2", "mechanism", "封好的晶片，再考一次，叫最終測試。像新車出廠先路試，晶片也要通電，功能都跑一遍。",
+ ["封好的晶片", "再考一次", "叫最終測試", "像新車出廠先路試", "晶片也要通電", "功能都跑一遍"], ["A packaged chip", "takes one more exam:", "the final test.", "Like a new car's road test,", "the chip is powered up", "and every function gets run."],
+ [("pkg", "封好"), ("exam", "再考一次"), ("ft", "最終測試"), ("car", "路試"), ("pwr", "通電"), ("fn", "功能都跑")], ["最終測試", "路試", "通電"], ["鴻勁說法（數位時代）；Amkor 測試服務頁；示意動畫"], 0, 0.2, 0.5),
 ("s3", "mechanism", "有的晶片用沒多久就壞，所以要老化測試，高溫加電壓，連跑好幾小時。",
  ["有的晶片", "用沒多久就壞", "所以要老化測試", "高溫加電壓", "連跑好幾小時"], ["Some chips", "fail soon after use,", "so there's burn-in:", "heat plus extra voltage,", "running for hours."],
  [("fail", "就壞"), ("bi", "老化測試"), ("heat", "高溫"), ("volt", "電壓"), ("hrs", "好幾小時")], ["老化測試", "高溫", "電壓"], ["JEDEC JESD22-A108；Winbond 品質報告"], 0, 0.2, 0.4),
@@ -27,9 +27,9 @@ S = [
 ("s6", "payoff", "最後分等級，像水果照大小分箱；晶片照速度分，快的賣高價，壞的挑掉。",
  ["最後分等級", "像水果照大小分箱", "晶片照速度分", "快的賣高價", "壞的挑掉"], ["Finally, grading:", "like fruit boxed by size,", "chips are sorted by speed;", "fast ones sell higher,", "bad ones are pulled out."],
  [("grade", "分等級"), ("fruit", "水果"), ("speed", "速度"), ("fast", "高價"), ("bad", "挑掉")], ["分等級", "速度", "挑掉"], ["鴻勁說法（數位時代）；示意動畫"], 0, 0.2, 0.5),
-("s7", "payoff", "台灣有京元電子，專門幫人測晶片；據報導，不少 AI 晶片在這測。還有欣銓、矽格，也專做測試。",
- ["台灣有京元電子", "專門幫人測晶片", "據報導", "不少 AI 晶片在這測", "還有欣銓、矽格", "也專做測試"], ["Taiwan has KYEC,", "which tests chips for others.", "Reportedly,", "many AI chips are tested here.", "There are also Ardentec and Sigurd,", "both focused on testing."],
- [("tw", "台灣"), ("ky", "京元電子"), ("rep", "據報導"), ("ai", "AI"), ("ar", "欣銓"), ("sg", "矽格"), ("only", "專做測試")], ["京元電子", "欣銓", "矽格"], ["自由時報、Digitimes（客戶報導）；鉅亨網（公司資料）"], 0, 0.2, 0.5),
+("s7", "payoff", "台灣有京元電子，專門幫人測晶片；據報導，不少 AI 晶片在這測。還有欣銓、矽格，也以測試為主。",
+ ["台灣有京元電子", "專門幫人測晶片", "據報導", "不少 AI 晶片在這測", "還有欣銓、矽格", "也以測試為主"], ["Taiwan has KYEC,", "which tests chips for others.", "Reportedly,", "many AI chips are tested here.", "There are also Ardentec and Sigurd,", "both mainly in testing."],
+ [("tw", "台灣"), ("ky", "京元電子"), ("rep", "據報導"), ("ai", "AI"), ("ar", "欣銓"), ("sg", "矽格"), ("only", "以測試為主")], ["京元電子", "欣銓", "矽格"], ["自由時報、Digitimes（客戶報導）；鉅亨網（公司資料）"], 0, 0.2, 0.5),
 ("s8", "twist", "AI 晶片越大越燙，據報導，測一顆要花好幾倍時間。",
  ["AI 晶片越大越燙", "據報導", "測一顆要花", "好幾倍時間"], ["AI chips get bigger and hotter;", "reportedly,", "testing one takes", "several times longer."],
  [("big", "越大"), ("hot", "越燙"), ("rep", "據報導"), ("x", "好幾倍")], ["越大", "越燙", "好幾倍"], ["Tom's Hardware 轉述 FT（愛德萬執行長）；示意動畫"], 0, 0.2, 0.5),
@@ -111,7 +111,8 @@ VIS += [mv("carry", P2, P4, 10, dy=DN), mv("carry", Q1, FAR, 12, dy=DN), mv("car
 VIS += [mv(l, T0, "s3:fail-4", 22, dz=8.0) for l in ("bibOut", "bibBad")] + [mv(l, "s5:shoe+2", FAR, 26, dz=8.0) for l in ("bibOut", "bibBad")]
 vis("bibBad", [("s3:hrs+6", FAR)])   # 在爐裡跑的時候就壞（s3 念「好幾小時」），s5 拉出來時已經是紅的
 # ── 站 C：老化插座爆炸分解（s4）：開口前沿 y 軸拆開（壓蓋 → 晶片 → 插座本體，彈簧針留在板子上）→ 逐件標名 → 「蓋子一壓」反序組回 → 壓住、通電 ──
-VIS += [mv("cLid", "s4:voice+0", "s4:pin+12", 10, dy=5.6), mv("cChip", "s4:voice+12", "s4:pin+6", 10, dy=3.3), mv("cBody", "s4:voice+24", "s4:pin+0", 10, dy=1.5)]
+VIS += [mv("cLid", "s4:start+0", "s4:lid+4", 10, dy=5.6), mv("cChip", "s4:start+4", "s4:lid-4", 10, dy=3.3)] + [mv(l, "s4:start+8", "s4:lid-12", 10, dy=1.5) for l in ("cBody", "cFront")]
+VIS += [hid("cFront", "s4:lid+16", "s5:start", 8, 0.18)]   # 組回壓下後前牆剖開（半透明），看得到錫球壓在彈簧針上
 # ── 站 G：AI 晶片：溫控頭往下壓到晶片頂 ──
 VIS += [mv("gHead", "s8:rep-6", FAR, 18, dy=-2.0)]
 
@@ -139,11 +140,12 @@ P["s3"] = {"zoom": [{"to": "oven", "at": CC, "dur": 1}],
             lab("heater", "加熱管＋循環風扇", "Heaters & fans", "amber", "heat", "s4:start-2")],
  "overlay": [card("s3", "ft-burn", "老化測試：高溫加電壓", "JEDEC JESD22-A108", {"fail": "fail", "bi": "bi", "heat": "heat", "volt": "volt", "hrs": "hrs"})]}
 P["s4"] = {"zoom": [{"to": "sock", "at": CC, "dur": 1}],
- "shot": [shot(CC, INFO["CX"], 3.4, 46, 16, 1), shot("voice+56", INFO["CX"], 3.0, 44, 8, 30), shot("voice+104", INFO["CX"], 2.6, 42, 18, 30)],
- "run": [run("cPress", "pin+22", "s5:start", 6), run("cSig", "pin+22", "s5:start", 6), run("cSig2", "pin+26", "s5:start", 6)],
- "labels": [lab("cLid", "壓蓋（散熱鰭片）", "Lid with heat sink", "blue", "voice+14", "voice+58"),
-            lab("cChip", "晶片底下的錫球", "Solder balls under the chip", "amber", "voice+60", "voice+104", xy=[345, 340]),
-            lab("cPins", "插座本體與彈簧針", "Socket body & spring pins", "blue", "voice+106", "s5:start-2", xy=[740, 340])],
+ "shot": [shot(CC, INFO["CX"], 4.4, 52, 16, 1), shot("lid+10", INFO["CX"], 1.8, 26, 12, 30)],
+ "run": [run("cPress", "lid+14", "s5:start", 6), run("cSig", "ball", "s5:start", 6), run("cSig2", "ball+4", "s5:start", 6)],
+ "labels": [lab("cLid", "壓蓋（散熱鰭片）", "Lid with heat sink", "blue", "voice+6", "lid+6", xy=[740, 340]),
+            lab("cBody", "插座本體", "Socket body", "amber", "voice+6", "lid+6", xy=[260, 640]),
+            lab("cPins", "彈簧針", "Spring pins", "blue", "voice+6", "lid+6", xy=[820, 990]),
+            lab("contact", "錫球壓在彈簧針（剖開示意）", "Balls on spring pins (cutaway)", "amber", "ball-8", "s5:start-2", xy=[540, 340])],
  "overlay": [card("s4", "ft-sock", "老化插座剖面", "示意，不是量測", {"board": "board", "sock": "sock", "lid": "lid", "ball": "ball", "pin": "pin"})]}
 P["s5"] = {"zoom": [{"to": "oven", "at": CC, "dur": 1}],
  "shot": [shot(CC, 39.0, 3.0, 64, 26, 1), shot("glue", 38.6, 3.0, 54, 32, 40)],
