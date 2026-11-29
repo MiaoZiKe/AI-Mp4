@@ -113,7 +113,7 @@ vis("bibBad", [("s3:hrs+6", FAR)])   # 在爐裡跑的時候就壞（s3 念「�
 # ── 站 C：老化插座爆炸分解（s4）：開口前沿 y 軸拆開（壓蓋 → 晶片 → 插座本體，彈簧針留在板子上）→ 逐件標名 → 「蓋子一壓」反序組回 → 壓住、通電 ──
 VIS += [mv("cLid", "s4:start+0", "s4:lid+6", 8, dy=5.6), mv("cChip", "s4:start+4", "s4:lid+0", 8, dy=3.3)] + [mv(l, "s4:start+8", "s4:lid-4", 8, dy=1.5) for l in ("cBody", "cFront")]
 VIS += [mv("cPins", "s4:lid+14", "s5:start", 6, dy=-0.07)]   # 壓下：彈簧針被壓縮一點，針頭剛好頂住錫球
-VIS += [hid("cFront", "s4:lid+16", "s5:start", 8, 0.18)]   # 組回壓下後前牆剖開（半透明），看得到錫球壓在彈簧針上
+VIS += [hid("cFront", "s4:lid+4", "s5:start", 6, 0.18)]   # 組回壓下後前牆剖開（半透明），看得到錫球壓在彈簧針上
 # ── 站 G：AI 晶片：溫控頭往下壓到晶片頂 ──
 VIS += [mv("gHead", "s8:rep-6", FAR, 18, dy=-2.0)]
 
