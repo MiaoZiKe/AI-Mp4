@@ -2,1201 +2,3526 @@
  "version": 2,
  "slug": "tech-finaltest",
  "fps": 30,
- "totalFrames": 1893,
- "totalSec": 63.1,
- "gapSec": 0,
- "transitionFrames": 0,
- "silent": true,
- "_說明": "無聲時間軸（scripts/three/silent-timeline.mjs 依 durationSec 估算，字平均排開）；有配音後 tts-take → align 會覆蓋",
+ "totalFrames": 2005,
+ "totalSec": 66.83,
+ "gapSec": 0.15,
+ "transitionFrames": 10,
  "scenes": [
   {
    "id": "s1",
-   "audio": null,
-   "audioFrame": 0,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
+   "audio": "audio/tech-finaltest/01-s1.wav",
+   "audioFrame": 8,
+   "audioSec": 6.73,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
    "startFrame": 0,
-   "durationFrames": 183,
+   "durationFrames": 230,
    "transitionFrames": 0,
    "transition": null,
-   "voiceStartFrame": 0,
-   "voiceEndFrame": 162,
-   "stillFrame": 182,
+   "voiceStartFrame": 9,
+   "voiceEndFrame": 209,
+   "stillFrame": 220,
    "subtitleWindow": [
     0,
-    186
+    227
    ],
    "sourceWindow": [
     0,
-    183
+    225
    ],
+   "pauseAfter": 0.5,
    "lines": [
     {
      "text": "機器都齊了",
      "start": 0,
      "chars": [
-      0,
-      4,
-      10,
-      16,
-      22
+      7,
+      12,
+      17,
+      23,
+      29
      ]
     },
     {
      "text": "晶片要過哪幾關？",
-     "start": 26,
+     "start": 41,
      "chars": [
-      28,
-      34,
-      40,
-      46,
-      52,
-      58,
-      64,
-      64
+      43,
+      48,
+      55,
+      60,
+      67,
+      71,
+      76,
+      76
      ]
     },
     {
      "text": "前一集",
-     "start": 68,
+     "start": 94,
      "chars": [
-      70,
-      76,
-      82
+      97,
+      103,
+      106
      ]
     },
     {
      "text": "看了測試機",
-     "start": 86,
+     "start": 119,
      "chars": [
-      88,
-      94,
-      100,
-      106,
-      112
+      121,
+      127,
+      134,
+      140,
+      145
      ]
     },
     {
      "text": "測試座和分選機",
-     "start": 116,
+     "start": 157,
      "chars": [
-      118,
-      124,
-      130,
-      136,
-      142,
-      148,
-      154
+      159,
+      166,
+      169,
+      183,
+      191,
+      196,
+      202
      ]
     }
    ],
    "keywords": [
     {
      "text": "哪幾關",
-     "start": 52
+     "start": 67
     },
     {
      "text": "測試機",
-     "start": 100
+     "start": 134
     },
     {
      "text": "分選機",
-     "start": 142
+     "start": 191
     }
    ],
    "cues": [
     {
      "id": "q",
      "text": "哪幾關",
-     "frame": 54
+     "frame": 68,
+     "early": 0
     },
     {
      "id": "prev",
      "text": "前一集",
-     "frame": 72
+     "frame": 98,
+     "early": 0
     },
     {
      "id": "tst",
      "text": "測試機",
-     "frame": 102
+     "frame": 135,
+     "early": 0
     },
     {
      "id": "sk",
      "text": "測試座",
-     "frame": 120
+     "frame": 160,
+     "early": 0
     },
     {
      "id": "hd",
      "text": "分選機",
-     "frame": 144
+     "frame": 192,
+     "early": 0
     }
    ],
+   "hash": "2956fe1560b2-03cdef2b17",
    "sub": "機器都齊了\n晶片要過哪幾關？\n前一集\n看了測試機\n測試座和分選機",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.94,
+    "minScore": 0.199,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 20,
+    "onsetCheck": [
+     {
+      "onset": 1.23,
+      "start": 1.22,
+      "ch": "晶",
+      "errMs": -10
+     },
+     {
+      "onset": 3.02,
+      "start": 3,
+      "ch": "前",
+      "errMs": -20
+     },
+     {
+      "onset": 3.83,
+      "start": 3.82,
+      "ch": "看",
+      "errMs": -10
+     },
+     {
+      "onset": 5.09,
+      "start": 5.08,
+      "ch": "測",
+      "errMs": -10
+     },
+     {
+      "onset": 5.9,
+      "start": 5.88,
+      "ch": "和",
+      "errMs": -20
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "機",
+     "start": 0.02,
+     "end": 0.1,
+     "score": 0.99
+    },
+    {
+     "text": "器",
+     "start": 0.18,
+     "end": 0.28,
+     "score": 0.992
+    },
+    {
+     "text": "都",
+     "start": 0.36,
+     "end": 0.48,
+     "score": 0.998
+    },
+    {
+     "text": "齊",
+     "start": 0.54,
+     "end": 0.68,
+     "score": 0.999
+    },
+    {
+     "text": "了",
+     "start": 0.76,
+     "end": 0.84,
+     "score": 0.997
+    },
+    {
+     "text": "晶",
+     "start": 1.22,
+     "end": 1.36,
+     "score": 0.924
+    },
+    {
+     "text": "片",
+     "start": 1.38,
+     "end": 1.54,
+     "score": 0.989
+    },
+    {
+     "text": "要",
+     "start": 1.6,
+     "end": 1.74,
+     "score": 0.999
+    },
+    {
+     "text": "過",
+     "start": 1.78,
+     "end": 1.88,
+     "score": 0.981
+    },
+    {
+     "text": "哪",
+     "start": 2,
+     "end": 2.08,
+     "score": 0.999
+    },
+    {
+     "text": "幾",
+     "start": 2.16,
+     "end": 2.24,
+     "score": 1
+    },
+    {
+     "text": "關",
+     "start": 2.3,
+     "end": 2.48,
+     "score": 0.999
+    },
+    {
+     "text": "前",
+     "start": 3,
+     "end": 3.18,
+     "score": 0.991
+    },
+    {
+     "text": "一",
+     "start": 3.2,
+     "end": 3.26,
+     "score": 0.199
+    },
+    {
+     "text": "集",
+     "start": 3.32,
+     "end": 3.42,
+     "score": 0.997
+    },
+    {
+     "text": "看",
+     "start": 3.82,
+     "end": 4,
+     "score": 0.9
+    },
+    {
+     "text": "了",
+     "start": 4.02,
+     "end": 4.1,
+     "score": 0.999
+    },
+    {
+     "text": "測",
+     "start": 4.24,
+     "end": 4.36,
+     "score": 0.998
+    },
+    {
+     "text": "試",
+     "start": 4.44,
+     "end": 4.52,
+     "score": 0.968
+    },
+    {
+     "text": "機",
+     "start": 4.6,
+     "end": 4.7,
+     "score": 0.997
+    },
+    {
+     "text": "測",
+     "start": 5.08,
+     "end": 5.2,
+     "score": 0.999
+    },
+    {
+     "text": "試",
+     "start": 5.3,
+     "end": 5.38,
+     "score": 0.997
+    },
+    {
+     "text": "座",
+     "start": 5.42,
+     "end": 5.54,
+     "score": 0.981
+    },
+    {
+     "text": "和",
+     "start": 5.88,
+     "end": 5.96,
+     "score": 0.499
+    },
+    {
+     "text": "分",
+     "start": 6.14,
+     "end": 6.26,
+     "score": 0.999
+    },
+    {
+     "text": "選",
+     "start": 6.3,
+     "end": 6.46,
+     "score": 0.997
+    },
+    {
+     "text": "機",
+     "start": 6.5,
+     "end": 6.6,
+     "score": 0.998
+    }
+   ],
+   "charTimes": [
+    0.02,
+    0.18,
+    0.36,
+    0.54,
+    0.76,
+    1.22,
+    1.38,
+    1.6,
+    1.78,
+    2,
+    2.16,
+    2.3,
+    3,
+    3.2,
+    3.32,
+    3.82,
+    4.02,
+    4.24,
+    4.44,
+    4.6,
+    5.08,
+    5.3,
+    5.42,
+    5.88,
+    6.14,
+    6.3,
+    6.5
+   ]
   },
   {
    "id": "s2",
-   "audio": null,
-   "audioFrame": 189,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 183,
-   "durationFrames": 234,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 189,
-   "voiceEndFrame": 396,
-   "stillFrame": 416,
+   "audio": "audio/tech-finaltest/02-s2.wav",
+   "audioFrame": 229,
+   "audioSec": 8.09,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 220,
+   "durationFrames": 271,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 230,
+   "voiceEndFrame": 471,
+   "stillFrame": 481,
    "subtitleWindow": [
-    186,
-    420
+    227,
+    488
    ],
    "sourceWindow": [
-    183,
-    417
+    225,
+    486
    ],
+   "pauseAfter": 0.5,
    "lines": [
     {
      "text": "封好的晶片",
-     "start": 186,
+     "start": 227,
      "chars": [
-      187,
-      193,
-      199,
-      205,
-      211
+      229,
+      235,
+      240,
+      243,
+      247
      ]
     },
     {
      "text": "再考一次",
-     "start": 215,
+     "start": 260,
      "chars": [
-      217,
-      222,
-      228,
-      234
+      262,
+      268,
+      273,
+      277
      ]
     },
     {
      "text": "叫最終測試",
-     "start": 238,
+     "start": 290,
      "chars": [
-      240,
-      246,
-      252,
-      258,
-      264
+      292,
+      300,
+      306,
+      310,
+      317
      ]
     },
     {
      "text": "像新車出廠先路試",
-     "start": 268,
+     "start": 336,
      "chars": [
-      270,
-      276,
-      282,
-      288,
-      293,
-      299,
-      305,
-      311
+      339,
+      346,
+      351,
+      356,
+      361,
+      367,
+      373,
+      379
      ]
     },
     {
      "text": "晶片也要通電",
-     "start": 315,
+     "start": 391,
      "chars": [
-      317,
-      323,
-      329,
-      335,
-      341,
-      347
+      393,
+      399,
+      408,
+      412,
+      416,
+      421
      ]
     },
     {
      "text": "每個功能跑一遍",
-     "start": 351,
+     "start": 434,
      "chars": [
-      353,
-      359,
-      364,
-      370,
-      376,
-      382,
-      388
+      436,
+      441,
+      444,
+      449,
+      454,
+      460,
+      463
      ]
     }
    ],
    "keywords": [
     {
      "text": "最終測試",
-     "start": 246
+     "start": 300
     },
     {
      "text": "路試",
-     "start": 305
+     "start": 373
     },
     {
      "text": "通電",
-     "start": 341
+     "start": 416
     }
    ],
    "cues": [
     {
      "id": "pkg",
      "text": "封好",
-     "frame": 189
+     "frame": 231,
+     "early": 0
     },
     {
      "id": "exam",
      "text": "再考一次",
-     "frame": 219
+     "frame": 263,
+     "early": 0
     },
     {
      "id": "ft",
      "text": "最終測試",
-     "frame": 248
+     "frame": 301,
+     "early": 0
     },
     {
      "id": "car",
      "text": "路試",
-     "frame": 307
+     "frame": 374,
+     "early": 0
     },
     {
      "id": "pwr",
      "text": "通電",
-     "frame": 343
+     "frame": 417,
+     "early": 0
     },
     {
      "id": "fn",
      "text": "每個功能",
-     "frame": 355
+     "frame": 438,
+     "early": 0
     }
    ],
+   "hash": "00e4c2646a53-03cdef2b17",
    "sub": "封好的晶片\n再考一次\n叫最終測試\n像新車出廠先路試\n晶片也要通電\n每個功能跑一遍",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.925,
+    "minScore": 0.055,
+    "onsetMedianMs": 15,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 1.15,
+      "start": 1.14,
+      "ch": "再",
+      "errMs": -10
+     },
+     {
+      "onset": 2.15,
+      "start": 2.14,
+      "ch": "叫",
+      "errMs": -10
+     },
+     {
+      "onset": 3.67,
+      "start": 3.7,
+      "ch": "像",
+      "errMs": 30
+     },
+     {
+      "onset": 5.54,
+      "start": 5.52,
+      "ch": "晶",
+      "errMs": -20
+     },
+     {
+      "onset": 6.03,
+      "start": 6,
+      "ch": "也",
+      "errMs": -30
+     },
+     {
+      "onset": 6.96,
+      "start": 6.96,
+      "ch": "每",
+      "errMs": 0
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "封",
+     "start": 0.06,
+     "end": 0.22,
+     "score": 0.904
+    },
+    {
+     "text": "好",
+     "start": 0.26,
+     "end": 0.38,
+     "score": 0.997
+    },
+    {
+     "text": "的",
+     "start": 0.4,
+     "end": 0.46,
+     "score": 0.997
+    },
+    {
+     "text": "晶",
+     "start": 0.5,
+     "end": 0.64,
+     "score": 0.946
+    },
+    {
+     "text": "片",
+     "start": 0.66,
+     "end": 0.86,
+     "score": 0.999
+    },
+    {
+     "text": "再",
+     "start": 1.14,
+     "end": 1.3,
+     "score": 1
+    },
+    {
+     "text": "考",
+     "start": 1.34,
+     "end": 1.5,
+     "score": 0.998
+    },
+    {
+     "text": "一",
+     "start": 1.52,
+     "end": 1.56,
+     "score": 0.055
+    },
+    {
+     "text": "次",
+     "start": 1.64,
+     "end": 1.76,
+     "score": 0.998
+    },
+    {
+     "text": "叫",
+     "start": 2.14,
+     "end": 2.34,
+     "score": 0.946
+    },
+    {
+     "text": "最",
+     "start": 2.4,
+     "end": 2.54,
+     "score": 0.999
+    },
+    {
+     "text": "終",
+     "start": 2.6,
+     "end": 2.72,
+     "score": 0.999
+    },
+    {
+     "text": "測",
+     "start": 2.76,
+     "end": 2.86,
+     "score": 0.999
+    },
+    {
+     "text": "試",
+     "start": 2.98,
+     "end": 3.08,
+     "score": 0.982
+    },
+    {
+     "text": "像",
+     "start": 3.7,
+     "end": 3.9,
+     "score": 0.995
+    },
+    {
+     "text": "新",
+     "start": 3.94,
+     "end": 4.06,
+     "score": 1
+    },
+    {
+     "text": "車",
+     "start": 4.1,
+     "end": 4.2,
+     "score": 0.995
+    },
+    {
+     "text": "出",
+     "start": 4.28,
+     "end": 4.36,
+     "score": 0.906
+    },
+    {
+     "text": "廠",
+     "start": 4.44,
+     "end": 4.62,
+     "score": 0.928
+    },
+    {
+     "text": "先",
+     "start": 4.66,
+     "end": 4.8,
+     "score": 0.971
+    },
+    {
+     "text": "路",
+     "start": 4.84,
+     "end": 4.92,
+     "score": 0.999
+    },
+    {
+     "text": "試",
+     "start": 5.04,
+     "end": 5.14,
+     "score": 0.885
+    },
+    {
+     "text": "晶",
+     "start": 5.52,
+     "end": 5.68,
+     "score": 0.924
+    },
+    {
+     "text": "片",
+     "start": 5.7,
+     "end": 5.88,
+     "score": 0.999
+    },
+    {
+     "text": "也",
+     "start": 6,
+     "end": 6.08,
+     "score": 0.999
+    },
+    {
+     "text": "要",
+     "start": 6.14,
+     "end": 6.26,
+     "score": 0.998
+    },
+    {
+     "text": "通",
+     "start": 6.28,
+     "end": 6.42,
+     "score": 0.973
+    },
+    {
+     "text": "電",
+     "start": 6.44,
+     "end": 6.62,
+     "score": 0.98
+    },
+    {
+     "text": "每",
+     "start": 6.96,
+     "end": 7.08,
+     "score": 1
+    },
+    {
+     "text": "個",
+     "start": 7.12,
+     "end": 7.18,
+     "score": 0.999
+    },
+    {
+     "text": "功",
+     "start": 7.22,
+     "end": 7.36,
+     "score": 0.937
+    },
+    {
+     "text": "能",
+     "start": 7.38,
+     "end": 7.52,
+     "score": 0.998
+    },
+    {
+     "text": "跑",
+     "start": 7.56,
+     "end": 7.72,
+     "score": 0.997
+    },
+    {
+     "text": "一",
+     "start": 7.74,
+     "end": 7.78,
+     "score": 0.068
+    },
+    {
+     "text": "遍",
+     "start": 7.84,
+     "end": 8.02,
+     "score": 0.994
+    }
+   ],
+   "charTimes": [
+    0.06,
+    0.26,
+    0.4,
+    0.5,
+    0.66,
+    1.14,
+    1.34,
+    1.52,
+    1.64,
+    2.14,
+    2.4,
+    2.6,
+    2.76,
+    2.98,
+    3.7,
+    3.94,
+    4.1,
+    4.28,
+    4.44,
+    4.66,
+    4.84,
+    5.04,
+    5.52,
+    5.7,
+    6,
+    6.14,
+    6.28,
+    6.44,
+    6.96,
+    7.12,
+    7.22,
+    7.38,
+    7.56,
+    7.74,
+    7.84
+   ]
   },
   {
    "id": "s3",
-   "audio": null,
-   "audioFrame": 423,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 417,
-   "durationFrames": 186,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 423,
-   "voiceEndFrame": 591,
-   "stillFrame": 602,
+   "audio": "audio/tech-finaltest/03-s3.wav",
+   "audioFrame": 490,
+   "audioSec": 5.67,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 481,
+   "durationFrames": 199,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 491,
+   "voiceEndFrame": 659,
+   "stillFrame": 670,
    "subtitleWindow": [
-    420,
-    617
+    488,
+    677
    ],
    "sourceWindow": [
-    417,
-    603
+    486,
+    675
    ],
+   "pauseAfter": 0.4,
    "lines": [
     {
      "text": "有的晶片",
-     "start": 420,
+     "start": 488,
      "chars": [
-      421,
-      427,
-      433,
-      439
+      490,
+      493,
+      496,
+      501
      ]
     },
     {
      "text": "用沒多久就壞",
-     "start": 443,
+     "start": 506,
      "chars": [
-      445,
-      451,
-      457,
-      463,
-      469,
-      475
+      508,
+      512,
+      516,
+      520,
+      525,
+      529
      ]
     },
     {
      "text": "所以要老化測試",
-     "start": 479,
+     "start": 543,
      "chars": [
-      481,
-      487,
-      493,
-      499,
-      505,
-      511,
-      517
+      545,
+      550,
+      553,
+      559,
+      564,
+      569,
+      576
      ]
     },
     {
      "text": "高溫加電壓",
-     "start": 521,
+     "start": 588,
      "chars": [
-      523,
-      529,
-      535,
-      541,
-      547
+      591,
+      596,
+      601,
+      606,
+      612
      ]
     },
     {
      "text": "連跑好幾小時",
-     "start": 551,
+     "start": 623,
      "chars": [
-      553,
-      559,
-      565,
-      571,
-      577,
-      583
+      625,
+      631,
+      637,
+      642,
+      645,
+      652
      ]
     }
    ],
    "keywords": [
     {
      "text": "老化測試",
-     "start": 499
+     "start": 559
     },
     {
      "text": "高溫",
-     "start": 523
+     "start": 591
     },
     {
      "text": "電壓",
-     "start": 541
+     "start": 606
     }
    ],
    "cues": [
     {
      "id": "fail",
      "text": "就壞",
-     "frame": 471
+     "frame": 527,
+     "early": 0
     },
     {
      "id": "bi",
      "text": "老化測試",
-     "frame": 501
+     "frame": 560,
+     "early": 0
     },
     {
      "id": "heat",
      "text": "高溫",
-     "frame": 525
+     "frame": 592,
+     "early": 0
     },
     {
      "id": "volt",
      "text": "電壓",
-     "frame": 543
+     "frame": 608,
+     "early": 0
     },
     {
      "id": "hrs",
      "text": "好幾小時",
-     "frame": 567
+     "frame": 638,
+     "early": 0
     }
    ],
+   "hash": "5bff4df18d3b-03cdef2b17",
    "sub": "有的晶片\n用沒多久就壞\n所以要老化測試\n高溫加電壓\n連跑好幾小時",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.962,
+    "minScore": 0.74,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 1.85,
+      "start": 1.88,
+      "ch": "所",
+      "errMs": 30
+     },
+     {
+      "onset": 3.41,
+      "start": 3.4,
+      "ch": "高",
+      "errMs": -10
+     },
+     {
+      "onset": 4.56,
+      "start": 4.56,
+      "ch": "連",
+      "errMs": 0
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "有",
+     "start": 0.04,
+     "end": 0.14,
+     "score": 1
+    },
+    {
+     "text": "的",
+     "start": 0.16,
+     "end": 0.22,
+     "score": 0.997
+    },
+    {
+     "text": "晶",
+     "start": 0.26,
+     "end": 0.4,
+     "score": 0.911
+    },
+    {
+     "text": "片",
+     "start": 0.42,
+     "end": 0.6,
+     "score": 0.898
+    },
+    {
+     "text": "用",
+     "start": 0.64,
+     "end": 0.76,
+     "score": 0.999
+    },
+    {
+     "text": "沒",
+     "start": 0.78,
+     "end": 0.88,
+     "score": 0.995
+    },
+    {
+     "text": "多",
+     "start": 0.92,
+     "end": 1,
+     "score": 0.998
+    },
+    {
+     "text": "久",
+     "start": 1.06,
+     "end": 1.16,
+     "score": 0.958
+    },
+    {
+     "text": "就",
+     "start": 1.22,
+     "end": 1.3,
+     "score": 0.959
+    },
+    {
+     "text": "壞",
+     "start": 1.36,
+     "end": 1.54,
+     "score": 0.949
+    },
+    {
+     "text": "所",
+     "start": 1.88,
+     "end": 1.98,
+     "score": 0.878
+    },
+    {
+     "text": "以",
+     "start": 2.04,
+     "end": 2.08,
+     "score": 0.921
+    },
+    {
+     "text": "要",
+     "start": 2.16,
+     "end": 2.3,
+     "score": 0.991
+    },
+    {
+     "text": "老",
+     "start": 2.34,
+     "end": 2.48,
+     "score": 0.977
+    },
+    {
+     "text": "化",
+     "start": 2.5,
+     "end": 2.6,
+     "score": 0.999
+    },
+    {
+     "text": "測",
+     "start": 2.68,
+     "end": 2.78,
+     "score": 0.998
+    },
+    {
+     "text": "試",
+     "start": 2.9,
+     "end": 3,
+     "score": 0.928
+    },
+    {
+     "text": "高",
+     "start": 3.4,
+     "end": 3.54,
+     "score": 0.998
+    },
+    {
+     "text": "溫",
+     "start": 3.58,
+     "end": 3.7,
+     "score": 0.993
+    },
+    {
+     "text": "加",
+     "start": 3.76,
+     "end": 3.86,
+     "score": 0.993
+    },
+    {
+     "text": "電",
+     "start": 3.92,
+     "end": 4.06,
+     "score": 0.972
+    },
+    {
+     "text": "壓",
+     "start": 4.1,
+     "end": 4.2,
+     "score": 0.999
+    },
+    {
+     "text": "連",
+     "start": 4.56,
+     "end": 4.7,
+     "score": 0.996
+    },
+    {
+     "text": "跑",
+     "start": 4.74,
+     "end": 4.9,
+     "score": 0.995
+    },
+    {
+     "text": "好",
+     "start": 4.94,
+     "end": 5.08,
+     "score": 0.996
+    },
+    {
+     "text": "幾",
+     "start": 5.1,
+     "end": 5.18,
+     "score": 0.74
+    },
+    {
+     "text": "小",
+     "start": 5.22,
+     "end": 5.38,
+     "score": 0.977
+    },
+    {
+     "text": "時",
+     "start": 5.44,
+     "end": 5.54,
+     "score": 0.929
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.16,
+    0.26,
+    0.42,
+    0.64,
+    0.78,
+    0.92,
+    1.06,
+    1.22,
+    1.36,
+    1.88,
+    2.04,
+    2.16,
+    2.34,
+    2.5,
+    2.68,
+    2.9,
+    3.4,
+    3.58,
+    3.76,
+    3.92,
+    4.1,
+    4.56,
+    4.74,
+    4.94,
+    5.1,
+    5.22,
+    5.44
+   ]
   },
   {
    "id": "s4",
-   "audio": null,
-   "audioFrame": 620,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 603,
-   "durationFrames": 183,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 620,
-   "voiceEndFrame": 759,
-   "stillFrame": 785,
+   "audio": "audio/tech-finaltest/04-s4.wav",
+   "audioFrame": 679,
+   "audioSec": 4.63,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 670,
+   "durationFrames": 167,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 680,
+   "voiceEndFrame": 817,
+   "stillFrame": 827,
    "subtitleWindow": [
-    617,
-    787
+    677,
+    834
    ],
    "sourceWindow": [
-    603,
-    786
+    675,
+    832
    ],
+   "pauseAfter": 0.6,
    "lines": [
     {
      "text": "老化板",
-     "start": 617,
+     "start": 677,
      "chars": [
-      618,
-      624,
-      630
+      679,
+      684,
+      690
      ]
     },
     {
      "text": "一格格插座",
-     "start": 634,
+     "start": 695,
      "chars": [
-      636,
-      642,
-      648,
-      654,
-      660
+      697,
+      702,
+      706,
+      711,
+      717
      ]
     },
     {
      "text": "蓋子一壓",
-     "start": 664,
+     "start": 729,
      "chars": [
-      666,
-      672,
-      678,
-      684
+      732,
+      737,
+      741,
+      745
      ]
     },
     {
      "text": "錫球就碰到",
-     "start": 689,
+     "start": 760,
      "chars": [
-      691,
-      697,
-      703,
-      709,
-      715
+      762,
+      767,
+      772,
+      777,
+      781
      ]
     },
     {
      "text": "底下的彈簧針",
-     "start": 719,
+     "start": 784,
      "chars": [
-      721,
-      727,
-      733,
-      739,
-      745,
-      751
+      786,
+      791,
+      795,
+      798,
+      803,
+      808
      ]
     }
    ],
    "keywords": [
     {
      "text": "老化板",
-     "start": 618
+     "start": 679
     },
     {
      "text": "錫球",
-     "start": 691
+     "start": 762
     },
     {
      "text": "彈簧針",
-     "start": 739
+     "start": 798
     }
    ],
    "cues": [
     {
      "id": "board",
      "text": "老化板",
-     "frame": 620
+     "frame": 680,
+     "early": 0
     },
     {
      "id": "sock",
      "text": "插座",
-     "frame": 656
+     "frame": 712,
+     "early": 0
     },
     {
      "id": "lid",
      "text": "蓋子",
-     "frame": 668
+     "frame": 733,
+     "early": 0
     },
     {
      "id": "ball",
      "text": "錫球",
-     "frame": 693
+     "frame": 764,
+     "early": 0
     },
     {
      "id": "pin",
      "text": "彈簧針",
-     "frame": 741
+     "frame": 800,
+     "early": 0
     }
    ],
+   "hash": "ef82cf47b4f0-03cdef2b17",
    "sub": "老化板\n一格格插座\n蓋子一壓\n錫球就碰到\n底下的彈簧針",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.857,
+    "minScore": 0.063,
+    "onsetMedianMs": 30,
+    "onsetMaxMs": 40,
+    "onsetCheck": [
+     {
+      "onset": 1.82,
+      "start": 1.8,
+      "ch": "蓋",
+      "errMs": -20
+     },
+     {
+      "onset": 2.78,
+      "start": 2.82,
+      "ch": "錫",
+      "errMs": 40
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "老",
+     "start": 0.04,
+     "end": 0.18,
+     "score": 0.985
+    },
+    {
+     "text": "化",
+     "start": 0.22,
+     "end": 0.32,
+     "score": 0.999
+    },
+    {
+     "text": "板",
+     "start": 0.4,
+     "end": 0.54,
+     "score": 0.997
+    },
+    {
+     "text": "一",
+     "start": 0.66,
+     "end": 0.72,
+     "score": 0.063
+    },
+    {
+     "text": "格",
+     "start": 0.8,
+     "end": 0.88,
+     "score": 0.998
+    },
+    {
+     "text": "格",
+     "start": 0.96,
+     "end": 1.04,
+     "score": 0.997
+    },
+    {
+     "text": "插",
+     "start": 1.1,
+     "end": 1.22,
+     "score": 0.704
+    },
+    {
+     "text": "座",
+     "start": 1.3,
+     "end": 1.4,
+     "score": 0.93
+    },
+    {
+     "text": "蓋",
+     "start": 1.8,
+     "end": 1.94,
+     "score": 1
+    },
+    {
+     "text": "子",
+     "start": 1.98,
+     "end": 2.06,
+     "score": 0.996
+    },
+    {
+     "text": "一",
+     "start": 2.12,
+     "end": 2.18,
+     "score": 0.318
+    },
+    {
+     "text": "壓",
+     "start": 2.26,
+     "end": 2.36,
+     "score": 0.998
+    },
+    {
+     "text": "錫",
+     "start": 2.82,
+     "end": 2.9,
+     "score": 0.998
+    },
+    {
+     "text": "球",
+     "start": 2.98,
+     "end": 3.12,
+     "score": 0.997
+    },
+    {
+     "text": "就",
+     "start": 3.16,
+     "end": 3.26,
+     "score": 0.979
+    },
+    {
+     "text": "碰",
+     "start": 3.3,
+     "end": 3.44,
+     "score": 0.697
+    },
+    {
+     "text": "到",
+     "start": 3.46,
+     "end": 3.58,
+     "score": 0.997
+    },
+    {
+     "text": "底",
+     "start": 3.62,
+     "end": 3.7,
+     "score": 0.931
+    },
+    {
+     "text": "下",
+     "start": 3.78,
+     "end": 3.86,
+     "score": 0.998
+    },
+    {
+     "text": "的",
+     "start": 3.92,
+     "end": 3.98,
+     "score": 0.501
+    },
+    {
+     "text": "彈",
+     "start": 4.02,
+     "end": 4.14,
+     "score": 0.662
+    },
+    {
+     "text": "簧",
+     "start": 4.18,
+     "end": 4.34,
+     "score": 0.967
+    },
+    {
+     "text": "針",
+     "start": 4.36,
+     "end": 4.52,
+     "score": 0.992
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.22,
+    0.4,
+    0.66,
+    0.8,
+    0.96,
+    1.1,
+    1.3,
+    1.8,
+    1.98,
+    2.12,
+    2.26,
+    2.82,
+    2.98,
+    3.16,
+    3.3,
+    3.46,
+    3.62,
+    3.78,
+    3.92,
+    4.02,
+    4.18,
+    4.36
+   ]
   },
   {
    "id": "s5",
-   "audio": null,
-   "audioFrame": 790,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 786,
-   "durationFrames": 204,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 790,
-   "voiceEndFrame": 969,
-   "stillFrame": 989,
+   "audio": "audio/tech-finaltest/05-s5.wav",
+   "audioFrame": 836,
+   "audioSec": 5.99,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 827,
+   "durationFrames": 208,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 837,
+   "voiceEndFrame": 1015,
+   "stillFrame": 1025,
    "subtitleWindow": [
-    787,
-    993
+    834,
+    1032
    ],
    "sourceWindow": [
-    786,
-    990
+    832,
+    1030
    ],
+   "pauseAfter": 0.5,
    "lines": [
     {
      "text": "像新鞋先穿著走一段",
-     "start": 787,
+     "start": 834,
      "chars": [
-      788,
-      794,
-      800,
-      806,
-      812,
-      818,
-      824,
-      830,
-      836
+      836,
+      844,
+      849,
+      856,
+      862,
+      867,
+      871,
+      875,
+      878
      ]
     },
     {
      "text": "會脫膠的很快就脫",
-     "start": 840,
+     "start": 889,
      "chars": [
-      842,
-      848,
-      854,
-      860,
-      866,
-      872,
-      878,
-      883
+      891,
+      896,
+      902,
+      907,
+      913,
+      917,
+      923,
+      927
      ]
     },
     {
      "text": "體質弱的晶片",
-     "start": 887,
+     "start": 942,
      "chars": [
-      889,
-      895,
-      901,
-      907,
-      913,
-      919
+      944,
+      949,
+      954,
+      958,
+      962,
+      966
      ]
     },
     {
      "text": "也在爐裡先壞掉",
-     "start": 923,
+     "start": 976,
      "chars": [
-      925,
-      931,
-      937,
-      943,
-      949,
-      955,
-      961
+      978,
+      982,
+      987,
+      991,
+      997,
+      1001,
+      1007
      ]
     }
    ],
    "keywords": [
     {
      "text": "新鞋",
-     "start": 794
+     "start": 844
     },
     {
      "text": "脫膠",
-     "start": 848
+     "start": 896
     },
     {
      "text": "先壞掉",
-     "start": 949
+     "start": 997
     }
    ],
    "cues": [
     {
      "id": "shoe",
      "text": "新鞋",
-     "frame": 796
+     "frame": 845,
+     "early": 0
     },
     {
      "id": "glue",
      "text": "脫膠",
-     "frame": 850
+     "frame": 898,
+     "early": 0
     },
     {
      "id": "weak",
      "text": "體質弱",
-     "frame": 891
+     "frame": 945,
+     "early": 0
     },
     {
      "id": "early",
      "text": "先壞掉",
-     "frame": 951
+     "frame": 998,
+     "early": 0
     }
    ],
+   "hash": "ca1b0833b92b-03cdef2b17",
    "sub": "像新鞋先穿著走一段\n會脫膠的很快就脫\n體質弱的晶片\n也在爐裡先壞掉",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.931,
+    "minScore": 0.039,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 10,
+    "onsetCheck": [
+     {
+      "onset": 1.91,
+      "start": 1.9,
+      "ch": "會",
+      "errMs": -10
+     },
+     {
+      "onset": 3.64,
+      "start": 3.64,
+      "ch": "體",
+      "errMs": 0
+     },
+     {
+      "onset": 4.79,
+      "start": 4.78,
+      "ch": "也",
+      "errMs": -10
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "像",
+     "start": 0.06,
+     "end": 0.26,
+     "score": 0.995
+    },
+    {
+     "text": "新",
+     "start": 0.3,
+     "end": 0.42,
+     "score": 1
+    },
+    {
+     "text": "鞋",
+     "start": 0.48,
+     "end": 0.6,
+     "score": 0.998
+    },
+    {
+     "text": "先",
+     "start": 0.72,
+     "end": 0.86,
+     "score": 0.998
+    },
+    {
+     "text": "穿",
+     "start": 0.9,
+     "end": 1.06,
+     "score": 0.988
+    },
+    {
+     "text": "著",
+     "start": 1.08,
+     "end": 1.16,
+     "score": 0.664
+    },
+    {
+     "text": "走",
+     "start": 1.2,
+     "end": 1.3,
+     "score": 0.751
+    },
+    {
+     "text": "一",
+     "start": 1.34,
+     "end": 1.38,
+     "score": 0.039
+    },
+    {
+     "text": "段",
+     "start": 1.44,
+     "end": 1.6,
+     "score": 0.97
+    },
+    {
+     "text": "會",
+     "start": 1.9,
+     "end": 2.02,
+     "score": 0.996
+    },
+    {
+     "text": "脫",
+     "start": 2.06,
+     "end": 2.16,
+     "score": 0.985
+    },
+    {
+     "text": "膠",
+     "start": 2.24,
+     "end": 2.4,
+     "score": 0.947
+    },
+    {
+     "text": "的",
+     "start": 2.42,
+     "end": 2.5,
+     "score": 0.998
+    },
+    {
+     "text": "很",
+     "start": 2.62,
+     "end": 2.72,
+     "score": 0.998
+    },
+    {
+     "text": "快",
+     "start": 2.76,
+     "end": 2.9,
+     "score": 0.957
+    },
+    {
+     "text": "就",
+     "start": 2.94,
+     "end": 3.04,
+     "score": 0.982
+    },
+    {
+     "text": "脫",
+     "start": 3.08,
+     "end": 3.2,
+     "score": 0.939
+    },
+    {
+     "text": "體",
+     "start": 3.64,
+     "end": 3.72,
+     "score": 0.999
+    },
+    {
+     "text": "質",
+     "start": 3.82,
+     "end": 3.9,
+     "score": 0.992
+    },
+    {
+     "text": "弱",
+     "start": 3.98,
+     "end": 4.06,
+     "score": 0.905
+    },
+    {
+     "text": "的",
+     "start": 4.12,
+     "end": 4.18,
+     "score": 0.999
+    },
+    {
+     "text": "晶",
+     "start": 4.24,
+     "end": 4.36,
+     "score": 0.959
+    },
+    {
+     "text": "片",
+     "start": 4.38,
+     "end": 4.56,
+     "score": 0.999
+    },
+    {
+     "text": "也",
+     "start": 4.78,
+     "end": 4.86,
+     "score": 1
+    },
+    {
+     "text": "在",
+     "start": 4.92,
+     "end": 5.04,
+     "score": 1
+    },
+    {
+     "text": "爐",
+     "start": 5.08,
+     "end": 5.16,
+     "score": 0.991
+    },
+    {
+     "text": "裡",
+     "start": 5.22,
+     "end": 5.3,
+     "score": 0.999
+    },
+    {
+     "text": "先",
+     "start": 5.4,
+     "end": 5.52,
+     "score": 0.99
+    },
+    {
+     "text": "壞",
+     "start": 5.56,
+     "end": 5.7,
+     "score": 0.983
+    },
+    {
+     "text": "掉",
+     "start": 5.74,
+     "end": 5.92,
+     "score": 0.919
+    }
+   ],
+   "charTimes": [
+    0.06,
+    0.3,
+    0.48,
+    0.72,
+    0.9,
+    1.08,
+    1.2,
+    1.34,
+    1.44,
+    1.9,
+    2.06,
+    2.24,
+    2.42,
+    2.62,
+    2.76,
+    2.94,
+    3.08,
+    3.64,
+    3.82,
+    3.98,
+    4.12,
+    4.24,
+    4.38,
+    4.78,
+    4.92,
+    5.08,
+    5.22,
+    5.4,
+    5.56,
+    5.74
+   ]
   },
   {
    "id": "s6",
-   "audio": null,
-   "audioFrame": 996,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 990,
-   "durationFrames": 195,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 996,
-   "voiceEndFrame": 1164,
-   "stillFrame": 1184,
+   "audio": "audio/tech-finaltest/06-s6.wav",
+   "audioFrame": 1034,
+   "audioSec": 6.53,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1025,
+   "durationFrames": 225,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1035,
+   "voiceEndFrame": 1229,
+   "stillFrame": 1240,
    "subtitleWindow": [
-    993,
-    1188
+    1032,
+    1247
    ],
    "sourceWindow": [
-    990,
-    1185
+    1030,
+    1245
    ],
+   "pauseAfter": 0.5,
    "lines": [
     {
      "text": "最後分等級",
-     "start": 993,
+     "start": 1032,
      "chars": [
-      994,
-      1000,
-      1006,
-      1012,
-      1018
+      1034,
+      1039,
+      1044,
+      1048,
+      1053
      ]
     },
     {
      "text": "像水果照大小分箱",
-     "start": 1022,
-     "chars": [
-      1024,
-      1030,
-      1036,
-      1042,
-      1048,
-      1054,
-      1060,
-      1066
-     ]
-    },
-    {
-     "text": "晶片照速度分",
      "start": 1070,
      "chars": [
       1072,
       1078,
       1084,
       1090,
-      1096,
-      1102
+      1095,
+      1100,
+      1105,
+      1110
+     ]
+    },
+    {
+     "text": "晶片照速度分",
+     "start": 1126,
+     "chars": [
+      1129,
+      1133,
+      1141,
+      1146,
+      1151,
+      1156
      ]
     },
     {
      "text": "快的賣高價",
-     "start": 1106,
+     "start": 1168,
      "chars": [
-      1108,
-      1114,
-      1120,
-      1126,
-      1132
+      1170,
+      1177,
+      1181,
+      1186,
+      1191
      ]
     },
     {
      "text": "壞的挑掉",
-     "start": 1136,
+     "start": 1204,
      "chars": [
-      1138,
-      1144,
-      1150,
-      1156
+      1206,
+      1212,
+      1215,
+      1220
      ]
     }
    ],
    "keywords": [
     {
      "text": "分等級",
-     "start": 1006
+     "start": 1044
     },
     {
      "text": "速度",
-     "start": 1090
+     "start": 1146
     },
     {
      "text": "挑掉",
-     "start": 1150
+     "start": 1215
     }
    ],
    "cues": [
     {
      "id": "grade",
      "text": "分等級",
-     "frame": 1008
+     "frame": 1045,
+     "early": 0
     },
     {
      "id": "fruit",
      "text": "水果",
-     "frame": 1032
+     "frame": 1080,
+     "early": 0
     },
     {
      "id": "speed",
      "text": "速度",
-     "frame": 1092
+     "frame": 1147,
+     "early": 0
     },
     {
      "id": "fast",
      "text": "高價",
-     "frame": 1128
+     "frame": 1187,
+     "early": 0
     },
     {
      "id": "bad",
      "text": "挑掉",
-     "frame": 1152
+     "frame": 1216,
+     "early": 0
     }
    ],
+   "hash": "ec01f2856ec7-03cdef2b17",
    "sub": "最後分等級\n像水果照大小分箱\n晶片照速度分\n快的賣高價\n壞的挑掉",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.986,
+    "minScore": 0.918,
+    "onsetMedianMs": 20,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 1.29,
+      "start": 1.32,
+      "ch": "像",
+      "errMs": 30
+     },
+     {
+      "onset": 3.22,
+      "start": 3.2,
+      "ch": "晶",
+      "errMs": -20
+     },
+     {
+      "onset": 4.6,
+      "start": 4.58,
+      "ch": "快",
+      "errMs": -20
+     },
+     {
+      "onset": 5.78,
+      "start": 5.78,
+      "ch": "壞",
+      "errMs": 0
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "最",
+     "start": 0.04,
+     "end": 0.16,
+     "score": 0.975
+    },
+    {
+     "text": "後",
+     "start": 0.22,
+     "end": 0.34,
+     "score": 1
+    },
+    {
+     "text": "分",
+     "start": 0.38,
+     "end": 0.48,
+     "score": 0.999
+    },
+    {
+     "text": "等",
+     "start": 0.52,
+     "end": 0.66,
+     "score": 0.988
+    },
+    {
+     "text": "級",
+     "start": 0.7,
+     "end": 0.8,
+     "score": 0.979
+    },
+    {
+     "text": "像",
+     "start": 1.32,
+     "end": 1.5,
+     "score": 0.979
+    },
+    {
+     "text": "水",
+     "start": 1.52,
+     "end": 1.64,
+     "score": 0.997
+    },
+    {
+     "text": "果",
+     "start": 1.7,
+     "end": 1.78,
+     "score": 0.945
+    },
+    {
+     "text": "照",
+     "start": 1.92,
+     "end": 2.06,
+     "score": 0.997
+    },
+    {
+     "text": "大",
+     "start": 2.08,
+     "end": 2.16,
+     "score": 0.999
+    },
+    {
+     "text": "小",
+     "start": 2.26,
+     "end": 2.4,
+     "score": 0.998
+    },
+    {
+     "text": "分",
+     "start": 2.42,
+     "end": 2.54,
+     "score": 0.999
+    },
+    {
+     "text": "箱",
+     "start": 2.58,
+     "end": 2.78,
+     "score": 1
+    },
+    {
+     "text": "晶",
+     "start": 3.2,
+     "end": 3.34,
+     "score": 0.939
+    },
+    {
+     "text": "片",
+     "start": 3.36,
+     "end": 3.54,
+     "score": 0.997
+    },
+    {
+     "text": "照",
+     "start": 3.6,
+     "end": 3.76,
+     "score": 0.936
+    },
+    {
+     "text": "速",
+     "start": 3.78,
+     "end": 3.88,
+     "score": 0.998
+    },
+    {
+     "text": "度",
+     "start": 3.94,
+     "end": 4.02,
+     "score": 0.995
+    },
+    {
+     "text": "分",
+     "start": 4.1,
+     "end": 4.26,
+     "score": 0.999
+    },
+    {
+     "text": "快",
+     "start": 4.58,
+     "end": 4.76,
+     "score": 0.918
+    },
+    {
+     "text": "的",
+     "start": 4.8,
+     "end": 4.88,
+     "score": 0.999
+    },
+    {
+     "text": "賣",
+     "start": 4.96,
+     "end": 5.08,
+     "score": 0.999
+    },
+    {
+     "text": "高",
+     "start": 5.1,
+     "end": 5.24,
+     "score": 0.999
+    },
+    {
+     "text": "價",
+     "start": 5.28,
+     "end": 5.38,
+     "score": 0.991
+    },
+    {
+     "text": "壞",
+     "start": 5.78,
+     "end": 5.94,
+     "score": 0.998
+    },
+    {
+     "text": "的",
+     "start": 5.98,
+     "end": 6.04,
+     "score": 0.998
+    },
+    {
+     "text": "挑",
+     "start": 6.08,
+     "end": 6.24,
+     "score": 0.997
+    },
+    {
+     "text": "掉",
+     "start": 6.26,
+     "end": 6.44,
+     "score": 0.994
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.22,
+    0.38,
+    0.52,
+    0.7,
+    1.32,
+    1.52,
+    1.7,
+    1.92,
+    2.08,
+    2.26,
+    2.42,
+    2.58,
+    3.2,
+    3.36,
+    3.6,
+    3.78,
+    3.94,
+    4.1,
+    4.58,
+    4.8,
+    4.96,
+    5.1,
+    5.28,
+    5.78,
+    5.98,
+    6.08,
+    6.26
+   ]
   },
   {
    "id": "s7",
-   "audio": null,
-   "audioFrame": 1191,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 1185,
-   "durationFrames": 246,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1191,
-   "voiceEndFrame": 1410,
-   "stillFrame": 1430,
+   "audio": "audio/tech-finaltest/07-s7.wav",
+   "audioFrame": 1249,
+   "audioSec": 8.81,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1240,
+   "durationFrames": 293,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1250,
+   "voiceEndFrame": 1513,
+   "stillFrame": 1523,
    "subtitleWindow": [
-    1188,
-    1434
+    1247,
+    1530
    ],
    "sourceWindow": [
-    1185,
-    1431
+    1245,
+    1528
    ],
+   "pauseAfter": 0.5,
    "lines": [
     {
      "text": "台灣有京元電子",
-     "start": 1188,
+     "start": 1247,
      "chars": [
-      1189,
-      1195,
-      1201,
-      1207,
-      1213,
-      1219,
-      1225
+      1249,
+      1255,
+      1260,
+      1266,
+      1272,
+      1276,
+      1283
      ]
     },
     {
      "text": "專門幫人測晶片",
-     "start": 1228,
+     "start": 1293,
      "chars": [
-      1230,
-      1236,
-      1242,
-      1248,
-      1254,
-      1260,
-      1266
+      1296,
+      1301,
+      1306,
+      1311,
+      1317,
+      1322,
+      1327
      ]
     },
     {
      "text": "據報導",
-     "start": 1270,
+     "start": 1344,
      "chars": [
-      1272,
-      1278,
-      1284
+      1346,
+      1351,
+      1356
      ]
     },
     {
      "text": "不少 AI 晶片在這測",
-     "start": 1288,
+     "start": 1368,
      "chars": [
-      1290,
-      1296,
-      1296,
-      1301,
-      1307,
-      1307,
-      1313,
-      1319,
-      1325,
-      1331,
-      1337
+      1370,
+      1375,
+      1375,
+      1382,
+      1386,
+      1386,
+      1390,
+      1395,
+      1403,
+      1407,
+      1413
      ]
     },
     {
      "text": "還有欣銓、",
-     "start": 1341,
+     "start": 1430,
      "chars": [
-      1343,
-      1349,
-      1355,
-      1361,
-      1361
+      1432,
+      1437,
+      1441,
+      1446,
+      1446
      ]
     },
     {
      "text": "矽格也專做測試",
-     "start": 1365,
+     "start": 1458,
      "chars": [
-      1367,
-      1372,
-      1378,
-      1384,
-      1390,
-      1396,
-      1402
+      1460,
+      1468,
+      1485,
+      1489,
+      1494,
+      1499,
+      1505
      ]
     }
    ],
    "keywords": [
     {
      "text": "京元電子",
-     "start": 1207
+     "start": 1266
     },
     {
      "text": "欣銓",
-     "start": 1355
+     "start": 1441
     },
     {
      "text": "矽格",
-     "start": 1367
+     "start": 1460
     }
    ],
    "cues": [
     {
      "id": "tw",
      "text": "台灣",
-     "frame": 1191
+     "frame": 1250,
+     "early": 0
     },
     {
      "id": "ky",
      "text": "京元電子",
-     "frame": 1209
+     "frame": 1268,
+     "early": 0
     },
     {
      "id": "rep",
      "text": "據報導",
-     "frame": 1274
+     "frame": 1347,
+     "early": 0
     },
     {
      "id": "ai",
      "text": "AI",
-     "frame": 1303
+     "frame": 1383,
+     "early": 0
     },
     {
      "id": "ar",
      "text": "欣銓",
-     "frame": 1357
+     "frame": 1442,
+     "early": 0
     },
     {
      "id": "sg",
      "text": "矽格",
-     "frame": 1369
+     "frame": 1462,
+     "early": 0
     },
     {
      "id": "only",
      "text": "專做測試",
-     "frame": 1386
+     "frame": 1491,
+     "early": 0
     }
    ],
+   "hash": "fd39ddb26dbf-03cdef2b17",
    "sub": "台灣有京元電子\n專門幫人測晶片\n據報導\n不少 AI 晶片在這測\n還有欣銓、矽格\n也專做測試",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.942,
+    "minScore": 0.024,
+    "onsetMedianMs": 20,
+    "onsetMaxMs": 40,
+    "onsetCheck": [
+     {
+      "onset": 1.62,
+      "start": 1.6,
+      "ch": "專",
+      "errMs": -20
+     },
+     {
+      "onset": 3.3,
+      "start": 3.28,
+      "ch": "據",
+      "errMs": -20
+     },
+     {
+      "onset": 4.12,
+      "start": 4.08,
+      "ch": "不",
+      "errMs": -40
+     },
+     {
+      "onset": 6.17,
+      "start": 6.16,
+      "ch": "還",
+      "errMs": -10
+     },
+     {
+      "onset": 7.12,
+      "start": 7.16,
+      "ch": "細",
+      "errMs": 40
+     },
+     {
+      "onset": 7.91,
+      "start": 7.9,
+      "ch": "也",
+      "errMs": -10
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "台",
+     "start": 0.04,
+     "end": 0.18,
+     "score": 0.995
+    },
+    {
+     "text": "灣",
+     "start": 0.24,
+     "end": 0.36,
+     "score": 0.997
+    },
+    {
+     "text": "有",
+     "start": 0.42,
+     "end": 0.56,
+     "score": 0.999
+    },
+    {
+     "text": "京",
+     "start": 0.62,
+     "end": 0.78,
+     "score": 0.944
+    },
+    {
+     "text": "元",
+     "start": 0.8,
+     "end": 0.94,
+     "score": 0.993
+    },
+    {
+     "text": "電",
+     "start": 0.96,
+     "end": 1.1,
+     "score": 0.984
+    },
+    {
+     "text": "子",
+     "start": 1.18,
+     "end": 1.26,
+     "score": 0.992
+    },
+    {
+     "text": "專",
+     "start": 1.6,
+     "end": 1.74,
+     "score": 0.996
+    },
+    {
+     "text": "門",
+     "start": 1.78,
+     "end": 1.9,
+     "score": 0.991
+    },
+    {
+     "text": "幫",
+     "start": 1.94,
+     "end": 2.08,
+     "score": 0.965
+    },
+    {
+     "text": "人",
+     "start": 2.1,
+     "end": 2.24,
+     "score": 1
+    },
+    {
+     "text": "測",
+     "start": 2.3,
+     "end": 2.4,
+     "score": 0.999
+    },
+    {
+     "text": "晶",
+     "start": 2.48,
+     "end": 2.6,
+     "score": 0.949
+    },
+    {
+     "text": "片",
+     "start": 2.64,
+     "end": 2.84,
+     "score": 0.999
+    },
+    {
+     "text": "據",
+     "start": 3.28,
+     "end": 3.38,
+     "score": 1
+    },
+    {
+     "text": "報",
+     "start": 3.44,
+     "end": 3.56,
+     "score": 0.999
+    },
+    {
+     "text": "導",
+     "start": 3.6,
+     "end": 3.76,
+     "score": 0.999
+    },
+    {
+     "text": "不",
+     "start": 4.08,
+     "end": 4.16,
+     "score": 1
+    },
+    {
+     "text": "少",
+     "start": 4.24,
+     "end": 4.38,
+     "score": 0.995
+    },
+    {
+     "text": "A",
+     "start": 4.48,
+     "end": 4.54,
+     "score": 0.024
+    },
+    {
+     "text": "I",
+     "start": 4.62,
+     "end": 4.7,
+     "score": 0.488
+    },
+    {
+     "text": "晶",
+     "start": 4.74,
+     "end": 4.88,
+     "score": 0.97
+    },
+    {
+     "text": "片",
+     "start": 4.9,
+     "end": 5.1,
+     "score": 0.999
+    },
+    {
+     "text": "在",
+     "start": 5.18,
+     "end": 5.3,
+     "score": 0.999
+    },
+    {
+     "text": "這",
+     "start": 5.32,
+     "end": 5.42,
+     "score": 0.885
+    },
+    {
+     "text": "測",
+     "start": 5.52,
+     "end": 5.64,
+     "score": 0.999
+    },
+    {
+     "text": "還",
+     "start": 6.16,
+     "end": 6.28,
+     "score": 0.934
+    },
+    {
+     "text": "有",
+     "start": 6.3,
+     "end": 6.4,
+     "score": 1
+    },
+    {
+     "text": "欣",
+     "start": 6.44,
+     "end": 6.56,
+     "score": 1
+    },
+    {
+     "text": "銓",
+     "start": 6.62,
+     "end": 6.84,
+     "score": 0.999
+    },
+    {
+     "text": "細",
+     "start": 7.16,
+     "end": 7.26,
+     "score": 0.999
+    },
+    {
+     "text": "格",
+     "start": 7.34,
+     "end": 7.44,
+     "score": 0.999
+    },
+    {
+     "text": "也",
+     "start": 7.9,
+     "end": 7.98,
+     "score": 0.999
+    },
+    {
+     "text": "專",
+     "start": 8.06,
+     "end": 8.2,
+     "score": 0.878
+    },
+    {
+     "text": "做",
+     "start": 8.22,
+     "end": 8.3,
+     "score": 0.998
+    },
+    {
+     "text": "測",
+     "start": 8.38,
+     "end": 8.48,
+     "score": 0.894
+    },
+    {
+     "text": "試",
+     "start": 8.58,
+     "end": 8.68,
+     "score": 0.978
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.24,
+    0.42,
+    0.62,
+    0.8,
+    0.96,
+    1.18,
+    1.6,
+    1.78,
+    1.94,
+    2.1,
+    2.3,
+    2.48,
+    2.64,
+    3.28,
+    3.44,
+    3.6,
+    4.08,
+    4.24,
+    4.48,
+    4.62,
+    4.74,
+    4.9,
+    5.18,
+    5.32,
+    5.52,
+    6.16,
+    6.3,
+    6.44,
+    6.62,
+    7.09,
+    7.34,
+    7.9,
+    8.06,
+    8.22,
+    8.38,
+    8.58
+   ]
   },
   {
    "id": "s8",
-   "audio": null,
-   "audioFrame": 1437,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 1431,
-   "durationFrames": 153,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1437,
-   "voiceEndFrame": 1563,
-   "stillFrame": 1583,
+   "audio": "audio/tech-finaltest/08-s8.wav",
+   "audioFrame": 1532,
+   "audioSec": 4.38,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1523,
+   "durationFrames": 160,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1533,
+   "voiceEndFrame": 1663,
+   "stillFrame": 1673,
    "subtitleWindow": [
-    1434,
-    1587
+    1530,
+    1680
    ],
    "sourceWindow": [
-    1431,
-    1584
+    1528,
+    1678
    ],
+   "pauseAfter": 0.5,
    "lines": [
     {
      "text": "AI 晶片越大越燙",
-     "start": 1434,
+     "start": 1530,
      "chars": [
-      1435,
-      1441,
-      1441,
-      1447,
-      1453,
-      1459,
-      1465,
-      1471,
-      1477
+      1532,
+      1537,
+      1537,
+      1540,
+      1545,
+      1552,
+      1557,
+      1562,
+      1567
      ]
     },
     {
      "text": "據報導",
-     "start": 1481,
+     "start": 1580,
      "chars": [
-      1483,
-      1489,
-      1495
+      1582,
+      1586,
+      1591
      ]
     },
     {
      "text": "測一顆要花",
-     "start": 1499,
+     "start": 1604,
      "chars": [
-      1501,
-      1507,
-      1513,
-      1519,
-      1525
+      1606,
+      1612,
+      1616,
+      1625,
+      1630
      ]
     },
     {
      "text": "好幾倍時間",
-     "start": 1529,
+     "start": 1633,
      "chars": [
-      1531,
-      1537,
-      1543,
-      1549,
-      1555
+      1635,
+      1640,
+      1645,
+      1650,
+      1654
      ]
     }
    ],
    "keywords": [
     {
      "text": "越大",
-     "start": 1459
+     "start": 1552
     },
     {
      "text": "越燙",
-     "start": 1471
+     "start": 1562
     },
     {
      "text": "好幾倍",
-     "start": 1531
+     "start": 1635
     }
    ],
    "cues": [
     {
      "id": "big",
      "text": "越大",
-     "frame": 1461
+     "frame": 1554,
+     "early": 0
     },
     {
      "id": "hot",
      "text": "越燙",
-     "frame": 1473
+     "frame": 1564,
+     "early": 0
     },
     {
      "id": "rep",
      "text": "據報導",
-     "frame": 1485
+     "frame": 1584,
+     "early": 0
     },
     {
      "id": "x",
      "text": "好幾倍",
-     "frame": 1533
+     "frame": 1636,
+     "early": 0
     }
    ],
+   "hash": "90b56c19088c-03cdef2b17",
    "sub": "AI 晶片越大越燙\n據報導\n測一顆要花\n好幾倍時間",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.956,
+    "minScore": 0.583,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 10,
+    "onsetCheck": [
+     {
+      "onset": 1.73,
+      "start": 1.72,
+      "ch": "據",
+      "errMs": -10
+     },
+     {
+      "onset": 2.51,
+      "start": 2.52,
+      "ch": "測",
+      "errMs": 10
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "A",
+     "start": 0.06,
+     "end": 0.12,
+     "score": 0.583
+    },
+    {
+     "text": "I",
+     "start": 0.2,
+     "end": 0.28,
+     "score": 0.923
+    },
+    {
+     "text": "晶",
+     "start": 0.32,
+     "end": 0.46,
+     "score": 0.83
+    },
+    {
+     "text": "片",
+     "start": 0.48,
+     "end": 0.66,
+     "score": 0.993
+    },
+    {
+     "text": "越",
+     "start": 0.72,
+     "end": 0.8,
+     "score": 0.989
+    },
+    {
+     "text": "大",
+     "start": 0.88,
+     "end": 0.96,
+     "score": 0.999
+    },
+    {
+     "text": "越",
+     "start": 1.06,
+     "end": 1.14,
+     "score": 0.995
+    },
+    {
+     "text": "燙",
+     "start": 1.2,
+     "end": 1.42,
+     "score": 0.945
+    },
+    {
+     "text": "據",
+     "start": 1.72,
+     "end": 1.8,
+     "score": 0.999
+    },
+    {
+     "text": "報",
+     "start": 1.86,
+     "end": 2,
+     "score": 0.998
+    },
+    {
+     "text": "導",
+     "start": 2.02,
+     "end": 2.18,
+     "score": 0.999
+    },
+    {
+     "text": "測",
+     "start": 2.52,
+     "end": 2.64,
+     "score": 0.996
+    },
+    {
+     "text": "一",
+     "start": 2.72,
+     "end": 2.76,
+     "score": 0.917
+    },
+    {
+     "text": "顆",
+     "start": 2.84,
+     "end": 2.98,
+     "score": 0.999
+    },
+    {
+     "text": "要",
+     "start": 3.14,
+     "end": 3.28,
+     "score": 0.999
+    },
+    {
+     "text": "花",
+     "start": 3.3,
+     "end": 3.4,
+     "score": 0.998
+    },
+    {
+     "text": "好",
+     "start": 3.48,
+     "end": 3.62,
+     "score": 0.997
+    },
+    {
+     "text": "幾",
+     "start": 3.66,
+     "end": 3.74,
+     "score": 0.999
+    },
+    {
+     "text": "倍",
+     "start": 3.8,
+     "end": 3.92,
+     "score": 0.998
+    },
+    {
+     "text": "時",
+     "start": 3.98,
+     "end": 4.08,
+     "score": 0.967
+    },
+    {
+     "text": "間",
+     "start": 4.12,
+     "end": 4.3,
+     "score": 0.946
+    }
+   ],
+   "charTimes": [
+    0.06,
+    0.2,
+    0.32,
+    0.48,
+    0.72,
+    0.88,
+    1.06,
+    1.2,
+    1.72,
+    1.86,
+    2.02,
+    2.52,
+    2.72,
+    2.84,
+    3.14,
+    3.3,
+    3.48,
+    3.66,
+    3.8,
+    3.98,
+    4.12
+   ]
   },
   {
    "id": "s9",
-   "audio": null,
-   "audioFrame": 1590,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 1584,
-   "durationFrames": 213,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1590,
-   "voiceEndFrame": 1776,
-   "stillFrame": 1796,
+   "audio": "audio/tech-finaltest/09-s9.wav",
+   "audioFrame": 1682,
+   "audioSec": 6.88,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1673,
+   "durationFrames": 246,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1683,
+   "voiceEndFrame": 1888,
+   "stillFrame": 1909,
    "subtitleWindow": [
-    1587,
-    1798
+    1680,
+    1919
    ],
    "sourceWindow": [
-    1584,
-    1797
+    1678,
+    1914
    ],
    "lines": [
     {
      "text": "測完的好晶片",
-     "start": 1587,
+     "start": 1680,
      "chars": [
-      1588,
-      1594,
-      1600,
-      1606,
-      1612,
-      1618
+      1682,
+      1689,
+      1693,
+      1697,
+      1701,
+      1706
      ]
     },
     {
      "text": "怎麼送到工廠？",
-     "start": 1622,
+     "start": 1717,
      "chars": [
-      1624,
-      1630,
-      1636,
-      1642,
-      1648,
-      1654,
-      1654
+      1719,
+      1723,
+      1726,
+      1730,
+      1734,
+      1739,
+      1739
      ]
     },
     {
      "text": "下一集",
-     "start": 1658,
+     "start": 1755,
      "chars": [
-      1660,
-      1666,
-      1672
+      1757,
+      1762,
+      1766
      ]
     },
     {
      "text": "看 IC 通路",
-     "start": 1676,
+     "start": 1779,
      "chars": [
-      1678,
-      1678,
-      1684,
-      1690,
-      1690,
-      1696,
-      1702
+      1781,
+      1781,
+      1790,
+      1794,
+      1794,
+      1798,
+      1803
      ]
     },
     {
      "text": "留言最終測試",
-     "start": 1706,
+     "start": 1818,
      "chars": [
-      1708,
-      1714,
-      1720,
-      1726,
-      1732,
-      1738
+      1820,
+      1826,
+      1832,
+      1837,
+      1842,
+      1847
      ]
     },
     {
      "text": "拿完整資料",
-     "start": 1742,
+     "start": 1857,
      "chars": [
-      1744,
-      1750,
-      1756,
-      1762,
-      1768
+      1859,
+      1865,
+      1870,
+      1875,
+      1879
      ]
     }
    ],
    "keywords": [
     {
      "text": "好晶片",
-     "start": 1606
+     "start": 1697
     },
     {
      "text": "工廠",
-     "start": 1648
+     "start": 1734
     },
     {
      "text": "IC 通路",
-     "start": 1684
+     "start": 1790
     }
    ],
    "cues": [
     {
      "id": "good",
      "text": "好晶片",
-     "frame": 1608
+     "frame": 1698,
+     "early": 0
     },
     {
      "id": "fac",
      "text": "工廠",
-     "frame": 1650
+     "frame": 1735,
+     "early": 0
     },
     {
      "id": "ep",
      "text": "下一集",
-     "frame": 1662
+     "frame": 1758,
+     "early": 0
     },
     {
      "id": "ic",
      "text": "IC 通路",
-     "frame": 1686
+     "frame": 1791,
+     "early": 0
     },
     {
      "id": "kw",
      "text": "留言最終測試",
-     "frame": 1710
+     "frame": 1822,
+     "early": 0
     }
    ],
+   "hash": "e66348f85e48-03cdef2b17",
    "sub": "測完的好晶片\n怎麼送到工廠？\n下一集\n看 IC 通路\n留言最終測試\n拿完整資料",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.937,
+    "minScore": 0.341,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 1.28,
+      "start": 1.28,
+      "ch": "怎",
+      "errMs": 0
+     },
+     {
+      "onset": 2.51,
+      "start": 2.54,
+      "ch": "下",
+      "errMs": 30
+     },
+     {
+      "onset": 3.36,
+      "start": 3.34,
+      "ch": "看",
+      "errMs": -20
+     },
+     {
+      "onset": 4.66,
+      "start": 4.66,
+      "ch": "留",
+      "errMs": 0
+     },
+     {
+      "onset": 5.95,
+      "start": 5.96,
+      "ch": "拿",
+      "errMs": 10
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "測",
+     "start": 0.06,
+     "end": 0.18,
+     "score": 0.997
+    },
+    {
+     "text": "完",
+     "start": 0.28,
+     "end": 0.4,
+     "score": 0.998
+    },
+    {
+     "text": "的",
+     "start": 0.42,
+     "end": 0.48,
+     "score": 0.998
+    },
+    {
+     "text": "好",
+     "start": 0.54,
+     "end": 0.68,
+     "score": 0.999
+    },
+    {
+     "text": "晶",
+     "start": 0.7,
+     "end": 0.84,
+     "score": 0.901
+    },
+    {
+     "text": "片",
+     "start": 0.86,
+     "end": 1.06,
+     "score": 0.994
+    },
+    {
+     "text": "怎",
+     "start": 1.28,
+     "end": 1.4,
+     "score": 0.886
+    },
+    {
+     "text": "麼",
+     "start": 1.42,
+     "end": 1.46,
+     "score": 0.999
+    },
+    {
+     "text": "送",
+     "start": 1.52,
+     "end": 1.64,
+     "score": 0.927
+    },
+    {
+     "text": "到",
+     "start": 1.64,
+     "end": 1.76,
+     "score": 0.992
+    },
+    {
+     "text": "工",
+     "start": 1.78,
+     "end": 1.92,
+     "score": 0.917
+    },
+    {
+     "text": "廠",
+     "start": 1.94,
+     "end": 2.14,
+     "score": 0.989
+    },
+    {
+     "text": "下",
+     "start": 2.54,
+     "end": 2.66,
+     "score": 0.999
+    },
+    {
+     "text": "一",
+     "start": 2.72,
+     "end": 2.76,
+     "score": 0.341
+    },
+    {
+     "text": "集",
+     "start": 2.84,
+     "end": 2.94,
+     "score": 0.996
+    },
+    {
+     "text": "看",
+     "start": 3.34,
+     "end": 3.52,
+     "score": 0.999
+    },
+    {
+     "text": "I",
+     "start": 3.64,
+     "end": 3.72,
+     "score": 0.984
+    },
+    {
+     "text": "C",
+     "start": 3.78,
+     "end": 3.86,
+     "score": 0.761
+    },
+    {
+     "text": "通",
+     "start": 3.9,
+     "end": 4.06,
+     "score": 0.979
+    },
+    {
+     "text": "路",
+     "start": 4.08,
+     "end": 4.18,
+     "score": 0.997
+    },
+    {
+     "text": "留",
+     "start": 4.66,
+     "end": 4.8,
+     "score": 0.999
+    },
+    {
+     "text": "言",
+     "start": 4.84,
+     "end": 4.98,
+     "score": 0.998
+    },
+    {
+     "text": "最",
+     "start": 5.04,
+     "end": 5.16,
+     "score": 0.999
+    },
+    {
+     "text": "終",
+     "start": 5.2,
+     "end": 5.34,
+     "score": 0.994
+    },
+    {
+     "text": "測",
+     "start": 5.38,
+     "end": 5.46,
+     "score": 0.5
+    },
+    {
+     "text": "試",
+     "start": 5.56,
+     "end": 5.66,
+     "score": 0.985
+    },
+    {
+     "text": "拿",
+     "start": 5.96,
+     "end": 6.04,
+     "score": 0.999
+    },
+    {
+     "text": "完",
+     "start": 6.16,
+     "end": 6.28,
+     "score": 0.999
+    },
+    {
+     "text": "整",
+     "start": 6.32,
+     "end": 6.46,
+     "score": 0.923
+    },
+    {
+     "text": "資",
+     "start": 6.48,
+     "end": 6.56,
+     "score": 0.999
+    },
+    {
+     "text": "料",
+     "start": 6.6,
+     "end": 6.78,
+     "score": 0.988
+    }
+   ],
+   "charTimes": [
+    0.06,
+    0.28,
+    0.42,
+    0.54,
+    0.7,
+    0.86,
+    1.28,
+    1.42,
+    1.52,
+    1.64,
+    1.78,
+    1.94,
+    2.54,
+    2.72,
+    2.84,
+    3.34,
+    3.64,
+    3.78,
+    3.9,
+    4.08,
+    4.66,
+    4.84,
+    5.04,
+    5.2,
+    5.38,
+    5.56,
+    5.96,
+    6.16,
+    6.32,
+    6.48,
+    6.6
+   ]
   },
   {
    "id": "s10",
    "audio": null,
-   "audioFrame": 1801,
+   "audioFrame": 1909,
    "audioSec": 0,
    "headSilSec": 0,
    "tailSilSec": 0,
-   "startFrame": 1797,
+   "startFrame": 1909,
    "durationFrames": 96,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1801,
-   "voiceEndFrame": 1883,
-   "stillFrame": 1881,
-   "subtitleWindow": [
-    1798,
-    1893
-   ],
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1919,
+   "voiceEndFrame": 1919,
+   "stillFrame": 1993,
+   "silent": true,
+   "subtitleWindow": null,
    "sourceWindow": [
-    1797,
-    1893
+    1914,
+    2005
    ],
    "lines": [],
    "keywords": [],
    "cues": [],
-   "sub": "",
-   "silentEstimate": true
+   "sub": ""
   }
- ]
+ ],
+ "voice": {
+  "file": "audio/tech-finaltest/voice.wav",
+  "lufsIn": -19.07,
+  "lufs": -16,
+  "sec": 66.833
+ }
 }

@@ -200,10 +200,10 @@
      },
      {
       "layer": "pick",
-      "at": "s6:speed",
-      "until": "s6:speed+16",
+      "at": "s6:bad-6",
+      "until": "s6:bad+10",
       "dur": 12,
-      "dy": -1.6
+      "dy": -1.82
      },
      {
       "layer": "pick",
@@ -217,7 +217,7 @@
       "at": "s6:voice+4",
       "until": "s10:start+400",
       "dur": 22,
-      "dx": 10.6
+      "dx": 16.0
      },
      {
       "layer": "carry",
@@ -229,9 +229,16 @@
      {
       "layer": "carry",
       "at": "s6:voice-10",
-      "until": "s6:speed",
+      "until": "s10:start+400",
       "dur": 12,
       "dy": 1.6
+     },
+     {
+      "layer": "carry",
+      "at": "s6:bad-6",
+      "until": "s10:start+400",
+      "dur": 12,
+      "dy": -1.82
      },
      {
       "layer": "carry",
@@ -245,69 +252,62 @@
       "at": "s6:voice+4",
       "until": "s10:start+400",
       "dur": 22,
-      "dx": 10.6
-     },
-     {
-      "layer": "failC",
-      "at": "s1:start-40",
-      "until": "s6:bad+4",
-      "opacity": 0,
-      "dur": 3
+      "dx": 16.0
      },
      {
       "layer": "bibOut",
       "at": "s1:start-40",
       "until": "s3:fail-4",
       "dur": 22,
-      "dz": 6.0
-     },
-     {
-      "layer": "bibOut",
-      "at": "s5:shoe+6",
-      "until": "s10:start+400",
-      "dur": 24,
-      "dz": 6.0
+      "dz": 8.0
      },
      {
       "layer": "bibBad",
       "at": "s1:start-40",
       "until": "s3:fail-4",
       "dur": 22,
-      "dz": 6.0
+      "dz": 8.0
+     },
+     {
+      "layer": "bibOut",
+      "at": "s5:shoe+2",
+      "until": "s10:start+400",
+      "dur": 26,
+      "dz": 8.0
      },
      {
       "layer": "bibBad",
-      "at": "s5:shoe+6",
+      "at": "s5:shoe+2",
       "until": "s10:start+400",
-      "dur": 24,
-      "dz": 6.0
+      "dur": 26,
+      "dz": 8.0
      },
      {
       "layer": "bibBad",
       "at": "s1:start-40",
-      "until": "s5:glue+10",
+      "until": "s3:hrs+6",
       "opacity": 0,
       "dur": 3
      },
      {
       "layer": "cLid",
-      "at": "s4:start+0",
-      "until": "s4:lid+10",
-      "dur": 12,
+      "at": "s4:voice+0",
+      "until": "s4:pin+12",
+      "dur": 10,
       "dy": 5.6
      },
      {
       "layer": "cChip",
-      "at": "s4:start+5",
-      "until": "s4:lid",
-      "dur": 12,
+      "at": "s4:voice+12",
+      "until": "s4:pin+6",
+      "dur": 10,
       "dy": 3.3
      },
      {
       "layer": "cBody",
-      "at": "s4:start+10",
-      "until": "s4:lid-10",
-      "dur": 12,
+      "at": "s4:voice+24",
+      "until": "s4:pin+0",
+      "dur": 10,
       "dy": 1.5
      },
      {
@@ -351,7 +351,7 @@
       "en": "Tester",
       "color": "blue",
       "at": "tst",
-      "until": "s2:voice-8",
+      "until": "s2:start-4",
       "cut": true,
       "xy": [
        880,
@@ -364,11 +364,11 @@
       "en": "Socket",
       "color": "amber",
       "at": "sk",
-      "until": "s2:voice-8",
+      "until": "s2:start-4",
       "cut": true,
       "xy": [
-       560,
-       960
+       720,
+       990
       ]
      },
      {
@@ -377,11 +377,11 @@
       "en": "Handler pick head",
       "color": "blue",
       "at": "hd",
-      "until": "s2:voice-8",
+      "until": "s2:start-4",
       "cut": true,
       "xy": [
-       330,
-       530
+       300,
+       1000
       ]
      }
     ],
@@ -419,9 +419,9 @@
      }
     ]
    },
-   "durationSec": 6.1,
-   "holdSec": 0.7,
-   "pauseAfter": 0.7
+   "durationSec": 5.9,
+   "holdSec": 0.5,
+   "pauseAfter": 0.5
   },
   {
    "id": "s2",
@@ -481,17 +481,17 @@
       "at": "voice-3",
       "dur": 1,
       "x": -3.0,
-      "y": 3.4,
+      "y": 3.2,
       "d": 32,
-      "elev": 32
+      "elev": 38
      },
      {
       "at": "exam+10",
       "dur": 40,
       "x": -1.5,
-      "y": 3.4,
+      "y": 3.2,
       "d": 27,
-      "elev": 34
+      "elev": 40
      }
     ],
     "run": [
@@ -584,10 +584,10 @@
      }
     ]
    },
-   "durationSec": 7.8,
-   "holdSec": 0.7,
+   "durationSec": 7.6,
+   "holdSec": 0.5,
    "headSec": 0.2,
-   "pauseAfter": 0.7
+   "pauseAfter": 0.5
   },
   {
    "id": "s3",
@@ -644,16 +644,24 @@
       "dur": 1,
       "x": 40.2,
       "y": 4.0,
-      "d": 58,
-      "elev": 14
+      "d": 62,
+      "elev": 16
      },
      {
       "at": "bi",
-      "dur": 60,
+      "dur": 50,
       "x": 40.2,
       "y": 4.2,
-      "d": 52,
+      "d": 54,
       "elev": 16
+     },
+     {
+      "at": "heat-4",
+      "dur": 40,
+      "x": 39.4,
+      "y": 4.6,
+      "d": 44,
+      "elev": 18
      }
     ],
     "run": [
@@ -703,11 +711,11 @@
     "labels": [
      {
       "part": "bib",
-      "text": "老化板（推進爐裡）",
+      "text": "老化板（從推車推進爐裡）",
       "en": "Burn-in board",
       "color": "blue",
-      "at": "start",
-      "until": "fail+40",
+      "at": "voice-2",
+      "until": "fail+20",
       "cut": true
      },
      {
@@ -813,35 +821,43 @@
       "at": "voice-4",
       "dur": 1,
       "x": 75,
-      "y": 4.0,
-      "d": 40,
+      "y": 3.4,
+      "d": 46,
       "elev": 16
      },
      {
-      "at": "lid+30",
-      "dur": 40,
+      "at": "voice+56",
+      "dur": 30,
       "x": 75,
-      "y": 2.0,
-      "d": 26,
-      "elev": 22
+      "y": 3.0,
+      "d": 44,
+      "elev": 8
+     },
+     {
+      "at": "voice+104",
+      "dur": 30,
+      "x": 75,
+      "y": 2.6,
+      "d": 42,
+      "elev": 18
      }
     ],
     "run": [
      {
       "id": "cPress",
-      "at": "lid+28",
+      "at": "pin+22",
       "ramp": 6,
       "until": "s5:start"
      },
      {
       "id": "cSig",
-      "at": "pin",
+      "at": "pin+22",
       "ramp": 6,
       "until": "s5:start"
      },
      {
       "id": "cSig2",
-      "at": "pin+8",
+      "at": "pin+26",
       "ramp": 6,
       "until": "s5:start"
      }
@@ -852,8 +868,8 @@
       "text": "壓蓋（散熱鰭片）",
       "en": "Lid with heat sink",
       "color": "blue",
-      "at": "start+14",
-      "until": "start+59",
+      "at": "voice+14",
+      "until": "voice+58",
       "cut": true
      },
      {
@@ -861,22 +877,26 @@
       "text": "晶片底下的錫球",
       "en": "Solder balls under the chip",
       "color": "amber",
-      "at": "start+63",
-      "until": "start+107",
+      "at": "voice+60",
+      "until": "voice+104",
       "cut": true,
       "xy": [
        345,
-       400
+       340
       ]
      },
      {
       "part": "cPins",
-      "text": "彈簧針",
-      "en": "Spring pins",
+      "text": "插座本體與彈簧針",
+      "en": "Socket body & spring pins",
       "color": "blue",
-      "at": "start+109",
-      "until": "start+153",
-      "cut": true
+      "at": "voice+106",
+      "until": "s5:start-2",
+      "cut": true,
+      "xy": [
+       740,
+       340
+      ]
      }
     ],
     "overlay": [
@@ -913,10 +933,10 @@
      }
     ]
    },
-   "durationSec": 6.1,
-   "holdSec": 0.9,
-   "headSec": 0.55,
-   "pauseAfter": 0.9
+   "durationSec": 5.5,
+   "holdSec": 0.6,
+   "headSec": 0.3,
+   "pauseAfter": 0.6
   },
   {
    "id": "s5",
@@ -996,7 +1016,7 @@
      },
      {
       "id": "badBlink",
-      "at": "glue+10",
+      "at": "shoe",
       "ramp": 6,
       "until": "s6:start"
      }
@@ -1047,10 +1067,10 @@
      }
     ]
    },
-   "durationSec": 6.8,
-   "holdSec": 0.7,
+   "durationSec": 6.6,
+   "holdSec": 0.5,
    "headSec": 0.1,
-   "pauseAfter": 0.7
+   "pauseAfter": 0.5
   },
   {
    "id": "s6",
@@ -1107,16 +1127,16 @@
       "dur": 1,
       "x": 3.4,
       "y": 3.4,
-      "d": 34,
-      "elev": 38
+      "d": 36,
+      "elev": 40
      },
      {
       "at": "speed-20",
       "dur": 50,
-      "x": 4.6,
-      "y": 3.5,
-      "d": 30,
-      "elev": 42
+      "x": 6.4,
+      "y": 3.4,
+      "d": 34,
+      "elev": 46
      }
     ],
     "run": [],
@@ -1126,16 +1146,16 @@
       "text": "第一級：跑得快",
       "en": "Bin 1: fastest",
       "color": "blue",
-      "at": "speed+4",
-      "until": "bad-2",
+      "at": "speed",
+      "until": "bad-22",
       "cut": true
      },
      {
       "part": "fail",
-      "text": "不良品",
-      "en": "Rejects",
+      "text": "不良品盒",
+      "en": "Reject bin",
       "color": "amber",
-      "at": "bad+6",
+      "at": "bad-20",
       "until": "s7:voice-8",
       "cut": true
      }
@@ -1174,10 +1194,10 @@
      }
     ]
    },
-   "durationSec": 6.5,
-   "holdSec": 0.7,
+   "durationSec": 6.3,
+   "holdSec": 0.5,
    "headSec": 0.2,
-   "pauseAfter": 0.7
+   "pauseAfter": 0.5
   },
   {
    "id": "s7",
@@ -1226,7 +1246,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "中央社 2026/3/6、自由時報；鉅亨網"
+    "自由時報、Digitimes（客戶報導）；鉅亨網（公司資料）"
    ],
    "props": {
     "zoom": [
@@ -1350,10 +1370,10 @@
      }
     ]
    },
-   "durationSec": 8.2,
-   "holdSec": 0.7,
+   "durationSec": 8.0,
+   "holdSec": 0.5,
    "headSec": 0.2,
-   "pauseAfter": 0.7
+   "pauseAfter": 0.5
   },
   {
    "id": "s8",
@@ -1432,6 +1452,12 @@
       "until": "s9:start"
      },
      {
+      "id": "gCoolOut",
+      "at": "rep+20",
+      "ramp": 6,
+      "until": "s9:start"
+     },
+     {
       "id": "gHLed",
       "at": "rep",
       "ramp": 6,
@@ -1489,10 +1515,10 @@
      }
     ]
    },
-   "durationSec": 5.1,
-   "holdSec": 0.7,
+   "durationSec": 4.9,
+   "holdSec": 0.5,
    "headSec": 0.2,
-   "pauseAfter": 0.7
+   "pauseAfter": 0.5
   },
   {
    "id": "s9",
@@ -1563,9 +1589,9 @@
      {
       "at": "ic",
       "dur": 70,
-      "x": 181.5,
+      "x": 183.0,
       "y": 1.8,
-      "d": 48,
+      "d": 54,
       "elev": 24
      }
     ],
@@ -1592,7 +1618,7 @@
       "text": "捲帶包裝",
       "en": "Tape & reel",
       "color": "blue",
-      "at": "good+43",
+      "at": "good+48",
       "until": "ep-2",
       "cut": true
      },

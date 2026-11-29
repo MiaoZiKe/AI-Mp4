@@ -11,28 +11,28 @@ INFO = MODEL["info"]
 S = [
 ("s1", "hook", "機器都齊了，晶片要過哪幾關？前一集，看了測試機、測試座和分選機。",
  ["機器都齊了", "晶片要過哪幾關？", "前一集", "看了測試機", "測試座和分選機"], ["The machines are all here.", "Which tests must a chip pass?", "Last episode,", "we saw the tester,", "the socket and the handler."],
- [("q", "哪幾關"), ("prev", "前一集"), ("tst", "測試機"), ("sk", "測試座"), ("hd", "分選機")], ["哪幾關", "測試機", "分選機"], ["示意動畫，不是量測"], 0, 0.0, 0.7),
+ [("q", "哪幾關"), ("prev", "前一集"), ("tst", "測試機"), ("sk", "測試座"), ("hd", "分選機")], ["哪幾關", "測試機", "分選機"], ["示意動畫，不是量測"], 0, 0.0, 0.5),
 ("s2", "mechanism", "封好的晶片，再考一次，叫最終測試。像新車出廠先路試，晶片也要通電，每個功能跑一遍。",
  ["封好的晶片", "再考一次", "叫最終測試", "像新車出廠先路試", "晶片也要通電", "每個功能跑一遍"], ["A packaged chip", "takes one more exam:", "the final test.", "Like a new car's road test,", "the chip is powered up", "and every function is run."],
- [("pkg", "封好"), ("exam", "再考一次"), ("ft", "最終測試"), ("car", "路試"), ("pwr", "通電"), ("fn", "每個功能")], ["最終測試", "路試", "通電"], ["鴻勁說法（數位時代）；Amkor 測試服務頁；示意動畫"], 0, 0.2, 0.7),
+ [("pkg", "封好"), ("exam", "再考一次"), ("ft", "最終測試"), ("car", "路試"), ("pwr", "通電"), ("fn", "每個功能")], ["最終測試", "路試", "通電"], ["鴻勁說法（數位時代）；Amkor 測試服務頁；示意動畫"], 0, 0.2, 0.5),
 ("s3", "mechanism", "有的晶片用沒多久就壞，所以要老化測試，高溫加電壓，連跑好幾小時。",
  ["有的晶片", "用沒多久就壞", "所以要老化測試", "高溫加電壓", "連跑好幾小時"], ["Some chips", "fail soon after use,", "so there's burn-in:", "heat plus extra voltage,", "running for hours."],
  [("fail", "就壞"), ("bi", "老化測試"), ("heat", "高溫"), ("volt", "電壓"), ("hrs", "好幾小時")], ["老化測試", "高溫", "電壓"], ["JEDEC JESD22-A108；Winbond 品質報告"], 0, 0.2, 0.4),
 ("s4", "mechanism", "老化板一格格插座，蓋子一壓，錫球就碰到底下的彈簧針。",
  ["老化板", "一格格插座", "蓋子一壓", "錫球就碰到", "底下的彈簧針"], ["A burn-in board", "has rows of sockets.", "Press the lid,", "and the solder balls touch", "the spring pins below."],
- [("board", "老化板"), ("sock", "插座"), ("lid", "蓋子"), ("ball", "錫球"), ("pin", "彈簧針")], ["老化板", "錫球", "彈簧針"], ["USPTO 9082644（老化板測試座）；示意動畫，不是量測"], 0, 0.55, 0.9),
+ [("board", "老化板"), ("sock", "插座"), ("lid", "蓋子"), ("ball", "錫球"), ("pin", "彈簧針")], ["老化板", "錫球", "彈簧針"], ["USPTO 9082644（老化板測試座）；示意動畫，不是量測"], 0, 0.3, 0.6),
 ("s5", "twist", "像新鞋先穿著走一段，會脫膠的很快就脫；體質弱的晶片，也在爐裡先壞掉。",
  ["像新鞋先穿著走一段", "會脫膠的很快就脫", "體質弱的晶片", "也在爐裡先壞掉"], ["Like breaking in new shoes:", "bad glue gives way fast.", "Weak chips", "fail early in the oven, too."],
- [("shoe", "新鞋"), ("glue", "脫膠"), ("weak", "體質弱"), ("early", "先壞掉")], ["新鞋", "脫膠", "先壞掉"], ["JESD22-A108（早夭失效）；Keysight 5989-5560"], 0, 0.1, 0.7),
+ [("shoe", "新鞋"), ("glue", "脫膠"), ("weak", "體質弱"), ("early", "先壞掉")], ["新鞋", "脫膠", "先壞掉"], ["JESD22-A108（早夭失效）；Keysight 5989-5560"], 0, 0.1, 0.5),
 ("s6", "payoff", "最後分等級，像水果照大小分箱；晶片照速度分，快的賣高價，壞的挑掉。",
  ["最後分等級", "像水果照大小分箱", "晶片照速度分", "快的賣高價", "壞的挑掉"], ["Finally, grading:", "like fruit boxed by size,", "chips are sorted by speed;", "fast ones sell higher,", "bad ones are pulled out."],
- [("grade", "分等級"), ("fruit", "水果"), ("speed", "速度"), ("fast", "高價"), ("bad", "挑掉")], ["分等級", "速度", "挑掉"], ["鴻勁說法（數位時代）；示意動畫"], 0, 0.2, 0.7),
+ [("grade", "分等級"), ("fruit", "水果"), ("speed", "速度"), ("fast", "高價"), ("bad", "挑掉")], ["分等級", "速度", "挑掉"], ["鴻勁說法（數位時代）；示意動畫"], 0, 0.2, 0.5),
 ("s7", "payoff", "台灣有京元電子，專門幫人測晶片；據報導，不少 AI 晶片在這測。還有欣銓、矽格，也專做測試。",
  ["台灣有京元電子", "專門幫人測晶片", "據報導", "不少 AI 晶片在這測", "還有欣銓、矽格", "也專做測試"], ["Taiwan has KYEC,", "which tests chips for others.", "Reportedly,", "many AI chips are tested here.", "There are also Ardentec and Sigurd,", "both focused on testing."],
- [("tw", "台灣"), ("ky", "京元電子"), ("rep", "據報導"), ("ai", "AI"), ("ar", "欣銓"), ("sg", "矽格"), ("only", "專做測試")], ["京元電子", "欣銓", "矽格"], ["中央社 2026/3/6、自由時報；鉅亨網"], 0, 0.2, 0.7),
+ [("tw", "台灣"), ("ky", "京元電子"), ("rep", "據報導"), ("ai", "AI"), ("ar", "欣銓"), ("sg", "矽格"), ("only", "專做測試")], ["京元電子", "欣銓", "矽格"], ["自由時報、Digitimes（客戶報導）；鉅亨網（公司資料）"], 0, 0.2, 0.5),
 ("s8", "twist", "AI 晶片越大越燙，據報導，測一顆要花好幾倍時間。",
  ["AI 晶片越大越燙", "據報導", "測一顆要花", "好幾倍時間"], ["AI chips get bigger and hotter;", "reportedly,", "testing one takes", "several times longer."],
- [("big", "越大"), ("hot", "越燙"), ("rep", "據報導"), ("x", "好幾倍")], ["越大", "越燙", "好幾倍"], ["Tom's Hardware 轉述 FT（愛德萬執行長）；示意動畫"], 0, 0.2, 0.7),
+ [("big", "越大"), ("hot", "越燙"), ("rep", "據報導"), ("x", "好幾倍")], ["越大", "越燙", "好幾倍"], ["Tom's Hardware 轉述 FT（愛德萬執行長）；示意動畫"], 0, 0.2, 0.5),
 ("s9", "cta", "測完的好晶片，怎麼送到工廠？下一集，看 IC 通路。留言最終測試，拿完整資料。",
  ["測完的好晶片", "怎麼送到工廠？", "下一集", "看 IC 通路", "留言最終測試", "拿完整資料"], ["Good chips, once tested:", "how do they reach factories?", "Next episode:", "IC distribution.", "Comment \"final test\"", "for the full notes."],
  [("good", "好晶片"), ("fac", "工廠"), ("ep", "下一集"), ("ic", "IC 通路"), ("kw", "留言最終測試")], ["好晶片", "工廠", "IC 通路"], ["TI SZZA021、Micron CSN-16（出貨包裝）；示意動畫"], 0, 0.2, 0.7),
@@ -100,20 +100,18 @@ def nxt(sid): return f"s{int(sid[1:]) + 1}:voice-3"
 def card(sid, kind, title, tag, t=None, **kw): return sec(kind, C, nxt(sid), title, tag, t, cut=True, **kw)
 
 # ── 站 A：取放頭搬一顆晶片：進料托盤 → 測試座（s2，壓著測到 s6）→ 第一級托盤（s6）──
-DX1 = round(0 - INFO["PICK0"][0], 3); DX2 = round(INFO["DROP"][0] - INFO["PICK0"][0], 3); DN = 1.6
+DX1 = round(0 - INFO["PICK0"][0], 3); DX2 = round(INFO["DROP"][0] - INFO["PICK0"][0], 3); DN = 1.6; DNF = round(DN + INFO["PF"] - INFO["DECK"] - 0.08, 3)   # 不良品盒底比托盤凹槽低
 P1, P2, P3, P4 = "s2:pkg-2", "s2:pkg+12", "s2:pkg+22", "s2:pkg+48"      # 下去吸 → 吸起 → 橫移到測試座 → 放進測試座（壓著）
-Q1, Q3, Q4, Q5 = "s6:voice-10", "s6:voice+4", "s6:speed", "s6:speed+16"  # 吸起 → 橫移到第一級托盤 → 放下 → 放開、抬起
-VIS += [mv("pick", P1, P2, 10, dy=-DN), mv("pick", P4, Q1, 12, dy=-DN), mv("pick", Q4, Q5, 12, dy=-DN),
+Q1, Q3, Q4, Q5 = "s6:voice-10", "s6:voice+4", "s6:bad-6", "s6:bad+10"  # 吸起 → 橫移到第一級托盤 → 放下 → 放開、抬起
+VIS += [mv("pick", P1, P2, 10, dy=-DN), mv("pick", P4, Q1, 12, dy=-DN), mv("pick", Q4, Q5, 12, dy=-DNF),
         mv("pick", P3, Q3, 22, dx=DX1), mv("pick", Q3, FAR, 22, dx=DX2)]
-VIS += [mv("carry", P2, P4, 10, dy=DN), mv("carry", Q1, Q4, 12, dy=DN),
+VIS += [mv("carry", P2, P4, 10, dy=DN), mv("carry", Q1, FAR, 12, dy=DN), mv("carry", Q4, FAR, 12, dy=-DNF),
         mv("carry", P3, Q3, 22, dx=DX1), mv("carry", Q3, FAR, 22, dx=DX2)]
-vis("failC", [("s6:bad+4", FAR)])
 # ── 站 B：老化爐：s3 開門 → 老化板推進去 → 關門 → 加熱、熱風循環；s5 再開門、那片拉出來，兩格燈轉紅 ──
-VIS += [mv("bibOut", T0, "s3:fail-4", 22, dz=6.0), mv("bibOut", "s5:shoe+6", FAR, 24, dz=6.0), mv("bibBad", T0, "s3:fail-4", 22, dz=6.0), mv("bibBad", "s5:shoe+6", FAR, 24, dz=6.0)]
-vis("bibBad", [("s5:glue+10", FAR)])
+VIS += [mv(l, T0, "s3:fail-4", 22, dz=8.0) for l in ("bibOut", "bibBad")] + [mv(l, "s5:shoe+2", FAR, 26, dz=8.0) for l in ("bibOut", "bibBad")]
+vis("bibBad", [("s3:hrs+6", FAR)])   # 在爐裡跑的時候就壞（s3 念「好幾小時」），s5 拉出來時已經是紅的
 # ── 站 C：老化插座爆炸分解（s4）：開口前沿 y 軸拆開（壓蓋 → 晶片 → 插座本體，彈簧針留在板子上）→ 逐件標名 → 「蓋子一壓」反序組回 → 壓住、通電 ──
-E0 = "s4:start"
-VIS += [mv("cLid", E0 + "+0", "s4:lid+10", 12, dy=5.6), mv("cChip", E0 + "+5", "s4:lid", 12, dy=3.3), mv("cBody", E0 + "+10", "s4:lid-10", 12, dy=1.5)]
+VIS += [mv("cLid", "s4:voice+0", "s4:pin+12", 10, dy=5.6), mv("cChip", "s4:voice+12", "s4:pin+6", 10, dy=3.3), mv("cBody", "s4:voice+24", "s4:pin+0", 10, dy=1.5)]
 # ── 站 G：AI 晶片：溫控頭往下壓到晶片頂 ──
 VIS += [mv("gHead", "s8:rep-6", FAR, 18, dy=-2.0)]
 
@@ -122,41 +120,41 @@ P = {}
 P["s1"] = {"shot": [shot("start-30", 0.0, 3.2, 74, 24, 1, yaw=0.0), shot("start", 0.0, 3.2, 74, 24, 1), shot("start+2", 0.0, 3.4, 66, 26, 130)],
  "shift": VIS,
  "run": [run("pickShuttle", "start-30", "s2:pkg-14", 6), run("siteTest", "start-30", "s2:pkg-14", 6), run("testerLed", "start-30", FAR, 6), run("towerG", "start-30", FAR, 6)],
- "labels": [lab("tester", "測試機", "Tester", "blue", "tst", "s2:voice-8", xy=[880, 530]),
-            lab("socket", "測試座", "Socket", "amber", "sk", "s2:voice-8", xy=[560, 960]),
-            lab("handler", "分選機的取放頭", "Handler pick head", "blue", "hd", "s2:voice-8", xy=[330, 530])],
+ "labels": [lab("tester", "測試機", "Tester", "blue", "tst", "s2:start-4", xy=[880, 530]),
+            lab("socket", "測試座", "Socket", "amber", "sk", "s2:start-4", xy=[720, 990]),
+            lab("handler", "分選機的取放頭", "Handler pick head", "blue", "hd", "s2:start-4", xy=[300, 1000])],
  "overlay": [sec("ft-hook", "start", nxt("s1"), "系列 3・第 15 集", "示意，非特定機型", {"q": "q", "prev": "prev", "tst": "tst", "sk": "sk", "hd": "hd"}, cut=True)]}
 P["s2"] = {"zoom": [{"to": "cell", "at": "start-14", "dur": 1}],
- "shot": [shot(C, -3.0, 3.4, 32, 32, 1), shot("exam+10", -1.5, 3.4, 27, 34, 40)],
+ "shot": [shot(C, -3.0, 3.2, 32, 38, 1), shot("exam+10", -1.5, 3.2, 27, 40, 40)],
  "run": [run("siteTest", "pkg+50", "s3:start", 6), run("sigUp", "pwr", "s3:start", 6), run("sigBack", "pwr+10", "s3:start", 6)],
  "labels": [lab("inTray", "待測晶片（進料托盤）", "Chips to test", "blue", "pkg", "pkg+45", xy=[360, 311]),
             lab("socket", "壓進測試座", "Pressed into socket", "amber", "pkg+46", "car+10"),
             lab("tester", "測試機送訊號、判讀", "Tester drives & checks", "blue", "pwr-2", "s3:voice-8")],
  "overlay": [card("s2", "ft-car", "最終測試＝出廠前路試", "示意", {"pkg": "pkg", "exam": "exam", "ft": "ft", "car": "car", "pwr": "pwr", "fn": "fn"})]}
 P["s3"] = {"zoom": [{"to": "oven", "at": CC, "dur": 1}],
- "shot": [shot(CC, 40.2, 4.0, 58, 14, 1), shot("bi", 40.2, 4.2, 52, 16, 60)],
+ "shot": [shot(CC, 40.2, 4.0, 62, 16, 1), shot("bi", 40.2, 4.2, 54, 16, 50), shot("heat-4", 39.4, 4.6, 44, 18, 40)],
  "run": [run("doorOpen", "start-8", "start-7", 20), run("doorClose", "fail+24", "fail+25", 22),
          run("heatGlow", "heat", "s4:start", 8), run("fanSpin", "heat", "s4:start", 10), run("fanSpin2", "heat", "s4:start", 10), run("hotAir", "heat+6", "s4:start", 6), run("bibLedAll", "volt", "s4:start", 6)],
- "labels": [lab("bib", "老化板（推進爐裡）", "Burn-in board", "blue", "start", "fail+40"),
+ "labels": [lab("bib", "老化板（從推車推進爐裡）", "Burn-in board", "blue", "voice-2", "fail+20"),
             lab("heater", "加熱管＋循環風扇", "Heaters & fans", "amber", "heat", "s4:start-2")],
  "overlay": [card("s3", "ft-burn", "老化測試：高溫加電壓", "JEDEC JESD22-A108", {"fail": "fail", "bi": "bi", "heat": "heat", "volt": "volt", "hrs": "hrs"})]}
 P["s4"] = {"zoom": [{"to": "sock", "at": CC, "dur": 1}],
- "shot": [shot(CC, INFO["CX"], 4.0, 40, 16, 1), shot("lid+30", INFO["CX"], 2.0, 26, 22, 40)],
- "run": [run("cPress", "lid+28", "s5:start", 6), run("cSig", "pin", "s5:start", 6), run("cSig2", "pin+8", "s5:start", 6)],
- "labels": [lab("cLid", "壓蓋（散熱鰭片）", "Lid with heat sink", "blue", "start+14", "start+59"),
-            lab("cChip", "晶片底下的錫球", "Solder balls under the chip", "amber", "start+63", "start+107", xy=[345, 400]),
-            lab("cPins", "彈簧針", "Spring pins", "blue", "start+109", "start+153")],
+ "shot": [shot(CC, INFO["CX"], 3.4, 46, 16, 1), shot("voice+56", INFO["CX"], 3.0, 44, 8, 30), shot("voice+104", INFO["CX"], 2.6, 42, 18, 30)],
+ "run": [run("cPress", "pin+22", "s5:start", 6), run("cSig", "pin+22", "s5:start", 6), run("cSig2", "pin+26", "s5:start", 6)],
+ "labels": [lab("cLid", "壓蓋（散熱鰭片）", "Lid with heat sink", "blue", "voice+14", "voice+58"),
+            lab("cChip", "晶片底下的錫球", "Solder balls under the chip", "amber", "voice+60", "voice+104", xy=[345, 340]),
+            lab("cPins", "插座本體與彈簧針", "Socket body & spring pins", "blue", "voice+106", "s5:start-2", xy=[740, 340])],
  "overlay": [card("s4", "ft-sock", "老化插座剖面", "示意，不是量測", {"board": "board", "sock": "sock", "lid": "lid", "ball": "ball", "pin": "pin"})]}
 P["s5"] = {"zoom": [{"to": "oven", "at": CC, "dur": 1}],
  "shot": [shot(CC, 39.0, 3.0, 64, 26, 1), shot("glue", 38.6, 3.0, 54, 32, 40)],
- "run": [run("doorOpen2", "start-8", "start-7", 18), run("bibLedAll", "start", "s6:start", 6), run("badBlink", "glue+10", "s6:start", 6)],
+ "run": [run("doorOpen2", "start-8", "start-7", 18), run("bibLedAll", "start", "s6:start", 6), run("badBlink", "shoe", "s6:start", 6)],
  "labels": [lab("bad", "體質弱：在爐裡先壞掉", "Weak ones fail early", "amber", "weak", "s6:voice-8", xy=[380, 990])],
  "overlay": [card("s5", "ft-shoe", "像新鞋先穿一段路", "可靠度浴缸曲線（示意）", {"shoe": "shoe", "glue": "glue", "weak": "weak", "early": "early"})]}
 P["s6"] = {"zoom": [{"to": "cell", "at": CC, "dur": 1}],
- "shot": [shot(CC, 3.4, 3.4, 34, 38, 1), shot("speed-20", 4.6, 3.5, 30, 42, 50)],
+ "shot": [shot(CC, 3.4, 3.4, 36, 40, 1), shot("speed-20", 6.4, 3.4, 34, 46, 50)],
  "run": [],
- "labels": [lab("bin1", "第一級：跑得快", "Bin 1: fastest", "blue", "speed+4", "bad-2"),
-            lab("fail", "不良品", "Rejects", "amber", "bad+6", "s7:voice-8")],
+ "labels": [lab("bin1", "第一級：跑得快", "Bin 1: fastest", "blue", "speed", "bad-22"),
+            lab("fail", "不良品盒", "Reject bin", "amber", "bad-20", "s7:voice-8")],
  "overlay": [card("s6", "ft-bin", "像水果照大小分箱", "示意", {"grade": "grade", "fruit": "fruit", "speed": "speed", "fast": "fast", "bad": "bad"})]}
 P["s7"] = {"zoom": [{"to": "map", "at": CC, "dur": 1}],
  "shot": [shot(CC, INFO["TX"] + 0.6, -0.4, 62, 58, 1)],   # 第 40 條：公司卡亮著時鏡頭不動
@@ -167,15 +165,15 @@ P["s7"] = {"zoom": [{"to": "map", "at": CC, "dur": 1}],
  "overlay": [card("s7", "ft-co", "台灣專業測試廠", "媒體報導；公司資料", {"tw": "tw", "ky": "ky", "rep": "rep", "ai": "ai", "ar": "ar", "sg": "sg", "only": "only"})]}
 P["s8"] = {"zoom": [{"to": "ai", "at": CC, "dur": 1}],
  "shot": [shot(CC, INFO["GX"] - 0.6, 1.6, 36, 30, 1), shot("hot", INFO["GX"] - 0.8, 1.8, 32, 32, 50)],
- "run": [run("gHotGlow", "hot", "s9:start", 8), run("gCool", "rep+14", "s9:start", 6), run("gHLed", "rep", "s9:start", 6)],
+ "run": [run("gHotGlow", "hot", "s9:start", 8), run("gCool", "rep+14", "s9:start", 6), run("gCoolOut", "rep+20", "s9:start", 6), run("gHLed", "rep", "s9:start", 6)],
  "labels": [lab("gPkg", "AI 晶片＋HBM", "AI chip with HBM", "blue", "big-4", "big+42"),
             lab("gHead", "溫控頭壓下、帶走熱", "Thermal head", "amber", "rep+14", "s9:voice-8")],
  "overlay": [card("s8", "ft-ai", "AI 晶片：測更久", "媒體報導（FT 轉述）", {"big": "big", "hot": "hot", "rep": "rep", "x": "x"})]}
 P["s9"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],
- "shot": [shot(CC, INFO["EX"] - 3.0, 1.4, 44, 28, 1), shot("fac-6", INFO["EX"] + 3.0, 1.5, 44, 26, 60), shot("ic", INFO["EX"] + 6.5, 1.8, 48, 24, 70)],
+ "shot": [shot(CC, INFO["EX"] - 3.0, 1.4, 44, 28, 1), shot("fac-6", INFO["EX"] + 3.0, 1.5, 44, 26, 60), shot("ic", INFO["EX"] + 8.0, 1.8, 54, 24, 70)],
  "run": [run("ship", "fac", FAR, 6)],
  "labels": [lab("eTrays", "托盤包裝", "Trays", "blue", "good-4", "good+42"),
-            lab("eReel", "捲帶包裝", "Tape & reel", "blue", "good+43", "ep-2"),
+            lab("eReel", "捲帶包裝", "Tape & reel", "blue", "good+48", "ep-2"),
             lab("eTruck", "下一集：IC 通路", "Next: IC distribution", "amber", "ep", "kw+40")],
  "overlay": [sec("ft-next", C, "s10:start", "接下來", "下一集預告", {"good": "good", "fac": "fac", "ep": "ep", "ic": "ic", "kw": "kw"}, cut=True)]}
 for sc in scenes:

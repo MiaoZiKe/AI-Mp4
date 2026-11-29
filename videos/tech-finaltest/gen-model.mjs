@@ -99,6 +99,7 @@ Object.assign(materials, {
   reel: M("std", "reelC", { rough: 0.4, metal: 0, env: 0.3 }), tapeW: M("std", "tapeW", { rough: 0.5, metal: 0 }), tire: M("std", "tireC", { rough: 0.9, metal: 0 }),
   truck: M("std", "truckC", { rough: 0.4, metal: 0.1, env: 0.4 }), ovenIn: M("std", "ovenIn", { rough: 0.35, metal: 0.8, env: 0.5, tex: "brushed", texScale: 2 }),
   bin1: glowM("bin1C", 0.95, 0.5), bin2: glowM("bin2C", 0.95, 0.5), fail: M("std", "failC", { rough: 0.5, metal: 0, emissive: "failC", ei: 0.25 }),
+  ovenGlass: M("std", "glassC", { rough: 0.9, metal: 0, opacity: 0.1, env: 0 }),
   tapeB: M("std", "reelC", { rough: 0.5, metal: 0 }),
   heater: M("std", "heaterC", { emissive: "heaterC", ei: 0.35, rough: 0.5, metal: 0.2 }), hose: M("std", "hoseC", { rough: 0.7, metal: 0.1 }),
 });
@@ -149,17 +150,14 @@ for (let i = 0; i < 7; i++) BOX(`hVent${i}`, "handler", 7.0, 9.6, 0.9 + i * 0.16
 BOX("hName", "handler", -11.6, -9.2, 3.1, 3.55, 6.06, 6.09, "label"); BOX("hWarn", "handler", -8.6, -7.9, 3.05, 3.6, 6.06, 6.09, "warnY");
 VC("hEstop", "handler", 0.25, 3.7, 3.9, "estop", { x: 11.6, z: 5.7 }); VC("hEstopB", "handler", 0.33, 3.62, 3.7, "warnY", { x: 11.6, z: 5.7 });
 P({ id: "hFoot", layer: "handler", shape: "cyl", size: [0.3, 0.35], rot: V, pos: [0, 0.17, 0], at: [[-12, 0, -5.5], [12, 0, -5.5], [-12, 0, 5.5], [12, 0, 5.5]], mat: "rubber" });
-P({ id: "hPost", layer: "handler", shape: "box", size: [0.5, 5.2, 0.5], pos: [0, R2(DECK + 2.6), 0], at: [[-12.2, 0, -5.7], [12.2, 0, -5.7], [-12.2, 0, 5.7], [12.2, 0, 5.7]], mat: "steel2" });
-BOX("hTopF", "handler", -12.45, 12.45, DECK + 5.2, DECK + 5.55, 5.45, 5.95, "steel2"); BOX("hTopB", "handler", -12.45, 12.45, DECK + 5.2, DECK + 5.55, -5.95, -5.45, "steel2");
-BOX("hTopL", "handler", -12.45, -11.95, DECK + 5.2, DECK + 5.55, -5.95, 5.95, "steel2"); BOX("hTopR", "handler", 11.95, 12.45, DECK + 5.2, DECK + 5.55, -5.95, 5.95, "steel2");
-BOX("hBack", "handler", -12, 12, DECK, DECK + 5.2, -5.95, -5.85, "panel2");
-P({ id: "hBackSeam", layer: "handler", shape: "box", size: [0.05, 5.1, 0.03], pos: [0, R2(DECK + 2.6), -5.83], at: [-6, 0, 6].map((x) => [x, 0, 0]), mat: "seam" });
+BOX("hBack", "handler", -12, 12, DECK, DECK + 2.0, -5.95, -5.85, "panel2");   // 前窗、頂框拿掉（示意），後板只留到 2.0 讓後方測試機露出
+P({ id: "hBackSeam", layer: "handler", shape: "box", size: [0.05, 1.9, 0.03], pos: [0, R2(DECK + 1.0), -5.83], at: [-6, 0, 6].map((x) => [x, 0, 0]), mat: "seam" });
 BOX("hSideL", "handler", -12.1, -11.95, DECK, DECK + 2.0, -5.7, 5.7, "panel2"); BOX("hSideR", "handler", 11.95, 12.1, DECK, DECK + 2.0, -5.7, 5.7, "panel2");
 screws("hDeckScr", "handler", [[-12.2, 0, -5.8], [12.2, 0, -5.8], [-12.2, 0, 5.8], [12.2, 0, 5.8], [0, 0, 5.8], [0, 0, -5.8]], DECK + 0.02);
 // 檯面上的分區線（黃色安全線）、軌道
 P({ id: "hZone", layer: "handler", shape: "box", size: [0.08, 0.01, 10.5], pos: [0, R2(DECK + 0.005), 0], at: [[-3.6, 0, 0], [3.6, 0, 0]], mat: "warnY" });
 // 三色燈塔＋操作螢幕（懸臂）＋鍵盤托盤
-VC("hTowerPole", "handler", 0.1, DECK + 5.55, DECK + 6.4, "steel2", { x: 11.4, z: -5.2 });
+VC("hTowerPole", "handler", 0.1, DECK + 2.0, DECK + 6.4, "steel2", { x: 11.4, z: -5.2 });
 [["lampR", 0], ["lampY", 0.36], ["lampG", 0.72]].forEach(([mt, dy], i) => VC(`hTower${i}`, "handler", 0.24, DECK + 6.4 + dy, DECK + 6.74 + dy, mt, { x: 11.4, z: -5.2 }));
 VC("hTowerCap", "handler", 0.25, DECK + 7.48, DECK + 7.58, "dark", { x: 11.4, z: -5.2 });
 VC("hMonPole", "handler", 0.09, DECK, DECK + 3.6, "steel2", { x: -12.9, z: 5.2 }); BOX("hMonArm", "handler", -12.95, -11.6, DECK + 3.5, DECK + 3.65, 5.1, 5.3, "steel2");
@@ -175,8 +173,8 @@ BOX("tScr", "tester", -5.4, -2.4, 4.6, 6.6, -8.18, -8.12, "screen"); BOX("tScrF"
 P({ id: "tLed", layer: "tester", shape: "sphere", size: [0.12], pos: [2.4, 7.4, -8.12], at: [[0, 0, 0], [0.45, 0, 0], [0.9, 0, 0], [1.35, 0, 0]], mat: "lampG" });
 BOX("tName", "tester", 2.2, 5.4, 6.0, 6.8, -8.18, -8.14, "label");
 faceScrews("tScrw", "tester", [[-5.8, 0.3, 0], [5.8, 0.3, 0], [-5.8, 8.3, 0], [5.8, 8.3, 0]], -8.13);
-P({ id: "tCable", layer: "tester", shape: "box", size: [0.5, 0.5, 2.4], pos: [0, 2.4, -7.0], at: [[-2.2, 0, 0], [-0.7, 0, 0], [0.8, 0, 0], [2.3, 0, 0]], mat: "cable" });
-P({ id: "tCableUp", layer: "tester", shape: "box", size: [0.5, 1.9, 0.5], pos: [0, 3.15, -5.95], at: [[-2.2, 0, 0], [-0.7, 0, 0], [0.8, 0, 0], [2.3, 0, 0]], mat: "cable" });
+for (const [i, cx] of [-2.2, -0.7, 0.8, 2.3].entries()) { PIPE(`tCable${i}`, "tester", [[cx, 5.2, -8.2], [cx, 5.2, -7.2], [cx, 3.7, -7.2], [cx, 3.7, -6.0]], 0.22, "cable"); P({ id: `tPlug${i}`, layer: "tester", shape: "box", size: [0.6, 0.6, 0.3], pos: [cx, 5.2, -8.3], mat: "steel2" }); }
+BOX("tHeadArm", "tester", -3.4, 3.4, 2.7, 3.5, -8.2, -6.0, "dark"); BOX("tHead", "tester", -3.6, 3.6, 2.4, 3.95, -6.0, -4.2, "panel2"); BOX("tHeadBand", "tester", -3.6, 3.6, 3.75, 3.95, -4.22, -4.18, "band");
 // 測試區：負載板（綠色電路板、走線、銲墊、被動元件、連接器）＋測試座（深色座體、導位銷、凹槽、彈簧針格）
 LAY("site", [6.4, 1.2, 0, 4.6]);
 BOX("lbPcb", "site", -3.2, 3.2, DECK, DECK + 0.15, -3.2, 3.2, "pcb");
@@ -200,21 +198,24 @@ chips("inC", "inTray", INP.filter(([x, z]) => !(Math.abs(x - PICK0[0]) < 0.01 &&
 // 分級托盤（右）：第一級（綠標）、第二級（黃標）、紅色不良品盒；各級的晶片依 cue 一列列出現（binA*／binB*／failC 層）
 LAY("outTray", [9, 1, 8, 4.5]);
 const BAP = tray("ba", "outTray", 5.6, -0.9, 2, 2, 1.8, DECK, PF - 0.02);   // 第一級（跑得快）：取放頭只在 z＝0 那排放片
-const BBP = tray("bb", "outTray", 10.0, -0.9, 2, 2, 1.8, DECK, PF - 0.02);  // 第二級
-BOX("baTag", "outTray", 3.7, 7.5, PF + 0.02, PF + 0.04, -3.45, -3.15, "bin1"); BOX("bbTag", "outTray", 8.1, 11.9, PF + 0.02, PF + 0.04, -3.45, -3.15, "bin2");
-BOX("fbF", "outTray", 8.6, 11.6, DECK, DECK + 1.1, 3.85, 4.0, "fail"); BOX("fbB", "outTray", 8.6, 11.6, DECK, DECK + 1.1, 1.85, 2.0, "fail");
-BOX("fbL", "outTray", 8.6, 8.75, DECK, DECK + 1.1, 2.0, 3.85, "fail"); BOX("fbR", "outTray", 11.45, 11.6, DECK, DECK + 1.1, 2.0, 3.85, "fail"); BOX("fbFl", "outTray", 8.75, 11.45, DECK, DECK + 0.08, 2.0, 3.85, "dark");
-BOX("fbTag", "outTray", 9.2, 11.0, DECK + 0.6, DECK + 0.95, 4.0, 4.03, "label");
-const BIN1 = BAP, BIN2 = BBP, DROP = BAP[1];   // DROP＝(4.7, 0)：這次測的那顆放進第一級
-LAY("binA", [4, 0.5, 5.6, 4.6]); chips("bA", "binA", BAP.filter((_, i) => i !== 1), PF);
-LAY("binB", [4, 0.5, 10.0, 4.6]); chips("bB", "binB", BBP.slice(0, 3), PF);
-LAY("failC", [2, 0.5, 10.1, 4.6]); chips("fC", "failC", [[10.1, 2.9]], DECK + 0.08);
+const BBP = tray("bb", "outTray", 10.0, 3.2, 2, 1, 1.8, DECK, PF - 0.02);  // 第二級（前排）
+BOX("baTag", "outTray", 3.7, 7.5, PF + 0.02, PF + 0.04, -3.45, -3.15, "bin1"); BOX("bbTag", "outTray", 8.1, 11.9, PF + 0.02, PF + 0.04, 4.6, 4.9, "bin2");
+BOX("fbF", "outTray", 8.6, 11.6, DECK, DECK + 1.1, 1.0, 1.15, "fail"); BOX("fbB", "outTray", 8.6, 11.6, DECK, DECK + 1.1, -1.15, -1.0, "fail");
+BOX("fbL", "outTray", 8.6, 8.75, DECK, DECK + 1.1, -1.0, 1.0, "fail"); BOX("fbR", "outTray", 11.45, 11.6, DECK, DECK + 1.1, -1.0, 1.0, "fail"); BOX("fbFl", "outTray", 8.75, 11.45, DECK, DECK + 0.08, -1.0, 1.0, "dark");
+BOX("fbTag", "outTray", 9.2, 11.0, DECK + 0.6, DECK + 0.95, 1.15, 1.18, "label");
+const BIN1 = BAP, BIN2 = BBP, DROP = [10.1, 0];   // DROP：這次測的那顆是壞的 → 放進不良品盒
+LAY("binA", [4, 0.5, 5.6, 4.6]); chips("bA", "binA", BAP, PF);
+LAY("binB", [4, 0.5, 10.0, 4.6]); chips("bB", "binB", BBP.slice(0, 1), PF);
+LAY("failC", [2, 0.5, 10.1, 4.6]); chips("fC", "failC", [[9.4, -0.4]], DECK + 0.08);   // 之前挑掉的一顆
 // 取放龍門：後方橫樑（滾珠螺桿、線軌、拖鏈）＋滑座＋取放頭（直立桿、真空吸嘴、真空管）
 LAY("gantry", [24, 1, 0, 9.0], true);
 const GY = DECK + 4.4;
 BOX("gBeam", "gantry", -11.9, 11.9, GY, GY + 0.7, -1.95, -1.15, "band"); BOX("gRail", "gantry", -11.6, 11.6, GY + 0.12, GY + 0.34, -1.15, -1.0, "steel2");
 P({ id: "gScrew", layer: "gantry", shape: "cyl", size: [0.08, 23.0], rot: HX, pos: [0, R2(GY + 0.5), -1.05], mat: "steel" });
 P({ id: "gChain", layer: "gantry", shape: "box", size: [0.3, 0.12, 0.3], pos: [0, R2(GY + 0.82), -1.6], at: Array.from({ length: 30 }, (_, i) => [R2(-11 + i * 0.4), 0, 0]), mat: "black" });
+P({ id: "gCol", layer: "gantry", shape: "box", size: [0.7, R2(GY - DECK), 0.9], pos: [0, R2((GY + DECK) / 2), -1.55], at: [[-12.05, 0, 0], [12.05, 0, 0]], mat: "steel2" });
+P({ id: "gColFoot", layer: "gantry", shape: "box", size: [1.2, 0.12, 1.4], pos: [0, R2(DECK + 0.06), -1.55], at: [[-12.05, 0, 0], [12.05, 0, 0]], mat: "dark" });
+screws("gColScr", "gantry", [[-12.45, 0, -1.0], [-11.65, 0, -2.1], [11.65, 0, -1.0], [12.45, 0, -2.1]], DECK + 0.13);
 BOX("gMotor", "gantry", 11.2, 12.2, GY - 0.1, GY + 0.8, -2.0, -0.9, "dark"); BOX("gMotorC", "gantry", 11.0, 11.2, GY + 0.1, GY + 0.6, -1.7, -1.2, "steel");
 LAY("pick", [2.4, 4, PICK0[0], 6.5]);
 const NZ0 = PF + 0.38 + 1.6;   // 取放頭在「上位」時吸嘴底的高度（往下 1.6 碰到晶片上蓋）
@@ -223,6 +224,8 @@ BOX("pArm", "pick", PICK0[0] - 0.35, PICK0[0] + 0.35, GY + 0.1, GY + 0.5, -0.4, 
 VC("pRod", "pick", 0.16, NZ0 + 0.35, GY + 0.4, "steel", { x: PICK0[0], z: 0 }); VC("pCyl", "pick", 0.3, NZ0 + 1.6, NZ0 + 2.6, "panel2", { x: PICK0[0], z: 0 });
 VC("pHead", "pick", 0.42, NZ0 + 0.12, NZ0 + 0.35, "dark", { x: PICK0[0], z: 0 }); VC("pCup", "pick", 0.3, NZ0, NZ0 + 0.12, "rubber", { x: PICK0[0], z: 0 });
 PIPE("pHose", "pick", [[PICK0[0] + 0.3, NZ0 + 2.2, 0.0], [PICK0[0] + 0.3, NZ0 + 2.2, -0.5], [PICK0[0] + 0.3, GY + 0.6, -0.5]], 0.05, "hose");
+BOX("pZRail", "pick", PICK0[0] - 0.62, PICK0[0] - 0.5, NZ0 + 0.6, GY + 0.1, -0.36, -0.24, "steel2"); VC("pZScrew", "pick", 0.05, NZ0 + 0.6, GY + 0.1, "steel", { x: PICK0[0] + 0.45, z: -0.3 });
+BOX("pZMotor", "pick", PICK0[0] + 0.2, PICK0[0] + 0.7, GY + 0.75, GY + 1.45, -0.55, -0.05, "dark"); BOX("pVac", "pick", PICK0[0] - 0.75, PICK0[0] - 0.35, NZ0 + 1.8, NZ0 + 2.3, -0.2, 0.25, "panel2");
 SPH("pLed", "pick", 0.08, PICK0[0] - 0.35, NZ0 + 2.2, 0.3, "lampG");
 // 被搬的晶片（carry）：在進料托盤右排中間
 LAY("carry", [1.6, 0.5, PICK0[0], 4.6]); chips("cC", "carry", [PICK0], PF);
@@ -232,7 +235,8 @@ LAY("siteLed", [1, 0.3, 0, 4.9]); P({ id: "sLed", layer: "siteLed", shape: "sphe
 // ═════ 站 B：老化爐（burn-in oven）═════
 const BX = 40, BIB_Y = [2.0, 3.65, 5.3, 6.95, 8.6, 10.25], OUT_K = 2;   // 第 3 層（y 5.3）那片會被拉出來
 LAY("oven", [14, 13, BX + 1, 6.5], true);
-BOX("oBody", "oven", BX - 6.4, BX + 6.6, 0.4, 12.6, -4.4, 4.0, "panel"); BOX("oKick", "oven", BX - 6.2, BX + 6.4, 0, 0.4, -4.2, 3.8, "band");
+BOX("oWallL", "oven", BX - 6.4, BX - 5.85, 0.4, 12.6, -4.4, 4.0, "panel"); BOX("oWallR", "oven", BX + 2.65, BX + 6.6, 0.4, 12.6, -4.4, 4.0, "panel");
+BOX("oWallT", "oven", BX - 5.85, BX + 2.65, 12.05, 12.6, -4.4, 4.0, "panel"); BOX("oWallBt", "oven", BX - 5.85, BX + 2.65, 0.4, 0.85, -4.4, 4.0, "panel"); BOX("oWallBk", "oven", BX - 5.85, BX + 2.65, 0.85, 12.05, -4.4, -4.0, "panel"); BOX("oKick", "oven", BX - 6.2, BX + 6.4, 0, 0.4, -4.2, 3.8, "band");
 BOX("oTop", "oven", BX - 6.5, BX + 6.7, 12.6, 12.9, -4.5, 4.1, "band");
 // 爐腔（開口與內壁：不鏽鋼髮絲紋）
 BOX("oInB", "oven", BX - 5.8, BX + 2.6, 0.9, 12.0, -4.0, -3.7, "ovenIn"); BOX("oInL", "oven", BX - 5.85, BX - 5.6, 0.9, 12.0, -3.7, 4.02, "ovenIn"); BOX("oInR", "oven", BX + 2.4, BX + 2.65, 0.9, 12.0, -3.7, 4.02, "ovenIn");
@@ -259,13 +263,27 @@ VC("oTowerPole", "oven", 0.1, 12.9, 13.6, "steel2", { x: BX + 5.6, z: -3.0 });
 VC("oTowerCap", "oven", 0.25, 14.68, 14.78, "dark", { x: BX + 5.6, z: -3.0 });
 P({ id: "oHinge", layer: "oven", shape: "cyl", size: [0.12, 0.9], rot: V, pos: [R2(BX - 5.95), 0, 4.1], at: [[0, 2.2, 0], [0, 6.5, 0], [0, 10.8, 0]], mat: "steel" });
 faceScrews("oScrw", "oven", [[BX - 6.2, 0.6, 0], [BX + 6.4, 0.6, 0], [BX - 6.2, 12.4, 0], [BX + 6.4, 12.4, 0]], 4.02);
+// 老化板推車（爐前，與第 3 層同高）：兩根導軌＋車架＋四根立柱＋腳輪＋推把（板子拉出時放在車上的導軌）
+LAY("cart", [8, 6, BX - 1.6, 3], true);
+const CY = BIB_Y[OUT_K] - 0.12, CZ0 = 4.4, CZ1 = 12.6;
+P({ id: "cRail", layer: "cart", shape: "box", size: [0.25, 0.12, R2(CZ1 - CZ0)], pos: [0, CY, R2((CZ0 + CZ1) / 2)], at: [[BX - 5.5, 0, 0], [BX + 2.3, 0, 0]], mat: "steel2" });
+P({ id: "cRailB", layer: "cart", shape: "box", size: [0.3, 0.3, R2(CZ1 - CZ0)], pos: [0, R2(CY - 0.2), R2((CZ0 + CZ1) / 2)], at: [[BX - 5.5, 0, 0], [BX + 2.3, 0, 0]], mat: "dark" });
+P({ id: "cLeg", layer: "cart", shape: "box", size: [0.3, R2(CY - 0.9), 0.3], pos: [0, R2((CY + 0.9) / 2 - 0.1), 0], at: [[BX - 5.5, 0, CZ0 + 0.4], [BX + 2.3, 0, CZ0 + 0.4], [BX - 5.5, 0, CZ1 - 0.4], [BX + 2.3, 0, CZ1 - 0.4]], mat: "steel2" });
+P({ id: "cBase", layer: "cart", shape: "box", size: [8.4, 0.25, R2(CZ1 - CZ0)], pos: [R2(BX - 1.6), 0.75, R2((CZ0 + CZ1) / 2)], mat: "band" });
+P({ id: "cWheel", layer: "cart", shape: "cyl", size: [0.3, 0.2], rot: HX, pos: [0, 0.3, 0], at: [[BX - 5.4, 0, CZ0 + 0.5], [BX + 2.2, 0, CZ0 + 0.5], [BX - 5.4, 0, CZ1 - 0.5], [BX + 2.2, 0, CZ1 - 0.5]], mat: "rubber" });
+P({ id: "cCaster", layer: "cart", shape: "box", size: [0.35, 0.3, 0.35], pos: [0, 0.6, 0], at: [[BX - 5.4, 0, CZ0 + 0.5], [BX + 2.2, 0, CZ0 + 0.5], [BX - 5.4, 0, CZ1 - 0.5], [BX + 2.2, 0, CZ1 - 0.5]], mat: "steel" });
+P({ id: "cHandle", layer: "cart", shape: "cyl", size: [0.09, 7.8], rot: HX, pos: [R2(BX - 1.6), R2(CY + 1.4), R2(CZ1 - 0.1)], mat: "steel2" });
+P({ id: "cHandleP", layer: "cart", shape: "box", size: [0.15, 1.5, 0.15], pos: [0, R2(CY + 0.7), R2(CZ1 - 0.1)], at: [[BX - 5.5, 0, 0], [BX + 2.3, 0, 0]], mat: "steel2" });
+BOX("cartTag", "cart", BX - 2.4, BX - 0.8, 1.0, 1.6, CZ1, CZ1 + 0.03, "label");
 // 爐門（左邊鉸鏈，往外開約 100 度）：門板、觀察窗、門把、密封條、門閂
 LAY("door", [8.6, 11.4, BX - 1.6, 6.5]);
 const DZ = 4.12, DX0 = BX - 5.95;
-BOX("dPanel", "door", DX0, BX + 2.75, 0.85, 12.1, DZ, DZ + 0.3, "panel2");
-BOX("dWin", "door", BX - 4.6, BX + 1.4, 4.0, 9.6, DZ + 0.3, DZ + 0.34, "window"); BOX("dWinF", "door", BX - 4.8, BX + 1.6, 3.8, 9.8, DZ + 0.28, DZ + 0.31, "dark");
+BOX("dPanelL", "door", DX0, BX - 4.6, 0.85, 12.1, DZ, DZ + 0.3, "panel2"); BOX("dPanelR", "door", BX + 1.4, BX + 2.75, 0.85, 12.1, DZ, DZ + 0.3, "panel2");
+BOX("dPanelT", "door", BX - 4.6, BX + 1.4, 9.6, 12.1, DZ, DZ + 0.3, "panel2"); BOX("dPanelB", "door", BX - 4.6, BX + 1.4, 0.85, 4.0, DZ, DZ + 0.3, "panel2");
+BOX("dWin", "door", BX - 4.6, BX + 1.4, 4.0, 9.6, DZ + 0.3, DZ + 0.32, "ovenGlass"); BOX("dWinT", "door", BX - 4.8, BX + 1.6, 9.6, 9.8, DZ + 0.28, DZ + 0.36, "dark"); BOX("dWinB", "door", BX - 4.8, BX + 1.6, 3.8, 4.0, DZ + 0.28, DZ + 0.36, "dark"); BOX("dWinL", "door", BX - 4.8, BX - 4.6, 4.0, 9.6, DZ + 0.28, DZ + 0.36, "dark"); BOX("dWinR", "door", BX + 1.4, BX + 1.6, 4.0, 9.6, DZ + 0.28, DZ + 0.36, "dark");
 BOX("dHdl", "door", BX + 2.0, BX + 2.3, 5.0, 8.0, DZ + 0.3, DZ + 0.75, "steel2"); BOX("dLatch", "door", BX + 1.9, BX + 2.4, 9.0, 9.6, DZ + 0.3, DZ + 0.5, "dark");
-BOX("dSeal", "door", DX0 + 0.1, BX + 2.65, 0.95, 12.0, DZ - 0.04, DZ, "rubber");
+BOX("dSealT", "door", DX0 + 0.1, BX + 2.65, 11.75, 12.0, DZ - 0.04, DZ, "rubber"); BOX("dSealB", "door", DX0 + 0.1, BX + 2.65, 0.95, 1.2, DZ - 0.04, DZ, "rubber");
+BOX("dSealL", "door", DX0 + 0.1, DX0 + 0.35, 1.2, 11.75, DZ - 0.04, DZ, "rubber"); BOX("dSealR", "door", BX + 2.4, BX + 2.65, 1.2, 11.75, DZ - 0.04, DZ, "rubber");
 BOX("dLabel", "door", BX - 4.4, BX - 2.4, 2.0, 2.8, DZ + 0.3, DZ + 0.33, "warnY");
 // 老化板（burn-in board）：每層一片綠色電路板＋4×3 個插座（深色座＋淺灰壓蓋＋扣環）＋每格一顆狀態燈＋後緣金手指＋前緣拉把
 const BIBX0 = BX - 5.3, BIBX1 = BX + 2.1, BZ0 = -3.4, BZ1 = 3.3;
@@ -286,7 +304,7 @@ const bib = (pid, lay, y, led = true) => {
 LAY("bibs", [8, 10, BX - 1.6, 6.5]); BIB_Y.forEach((y, k) => { if (k !== OUT_K) bib(`b${k}`, "bibs", y); });
 LAY("bibOut", [8, 0.8, BX - 1.6, 5.6]); const OUTP = bib("bo", "bibOut", BIB_Y[OUT_K]);
 // 拉出來那片上「體質弱、在爐裡先壞掉」的兩格：狀態燈轉紅（s5）
-const BAD = [OUTP[4], OUTP[9]];
+const BAD = [OUTP[5], OUTP[10]];   // 前兩排的格子（拉出 8 之後完全在爐外的推車上）
 LAY("bibBad", [6, 0.5, BX - 1.6, 5.6]); P({ id: "boBad", layer: "bibBad", shape: "sphere", size: [0.11], pos: [0, R2(BIB_Y[OUT_K] + 0.15), 0], at: BAD.map(([x, z]) => [R2(x - 0.78), 0, R2(z + 0.5)]), mat: "bad" });
 P({ id: "boBadRing", layer: "bibBad", shape: "tube", size: [0.75, 0.66, 0.04], rot: V, pos: [0, R2(BIB_Y[OUT_K] + 0.56), 0], at: BAD.map(([x, z]) => [x, 0, z]), mat: "bad" });
 
@@ -403,6 +421,10 @@ P({ id: "gCapB", layer: "gBoard", shape: "box", size: [0.3, 0.12, 0.16], pos: [0
 P({ id: "gIc", layer: "gBoard", shape: "box", size: [0.9, 0.1, 0.9], pos: [0, R2(GD + 0.35), 0], at: [[GX - 5, 0, -2.5], [GX + 5, 0, 2.5], [GX + 5, 0, -2.5]], mat: "ic" });
 BOX("gSkL", "gBoard", GX - 3.8, GX - 3.2, GD + 0.3, GD + 1.0, -3.8, 3.8, "dark"); BOX("gSkR", "gBoard", GX + 3.2, GX + 3.8, GD + 0.3, GD + 1.0, -3.8, 3.8, "dark");
 BOX("gSkF", "gBoard", GX - 3.2, GX + 3.2, GD + 0.3, GD + 1.0, 3.2, 3.8, "dark"); BOX("gSkB", "gBoard", GX - 3.2, GX + 3.2, GD + 0.3, GD + 1.0, -3.8, -3.2, "dark");
+P({ id: "gSkGuide", layer: "gBoard", shape: "cyl", size: [0.14, 0.6], rot: V, pos: [0, R2(GD + 1.3), 0], at: [[GX - 3.5, 0, -3.5], [GX + 3.5, 0, 3.5]], mat: "steel2" });
+P({ id: "gSkHinge", layer: "gBoard", shape: "cyl", size: [0.18, 0.9], rot: [0, 0, 0], pos: [R2(GX - 3.95), R2(GD + 0.9), 0], at: [[0, 0, -2.2], [0, 0, 2.2]], mat: "steel" });
+BOX("gSkLatch", "gBoard", GX + 3.8, GX + 4.15, GD + 0.4, GD + 1.2, -0.6, 0.6, "steel"); BOX("gSkLatchT", "gBoard", GX + 3.55, GX + 4.15, GD + 1.05, GD + 1.2, -0.6, 0.6, "steel");
+screws("gSkScr", "gBoard", [[GX - 3.5, 0, 3.5], [GX + 3.5, 0, -3.5], [GX, 0, 3.5], [GX, 0, -3.5]], GD + 1.02, 0.1);
 LAY("gPkg", [6, 1, GX, GD + 1.2]);
 const GS0 = GD + 0.6, GS1 = GS0 + 0.3;
 BOX("gSub", "gPkg", GX - 3.1, GX + 3.1, GS0, GS1, -3.1, 3.1, "sub");
@@ -415,10 +437,15 @@ LAY("gHead", [6, 4, GX, GD + 4]);
 const GH0 = GS1 + 0.45 + 2.0;   // 溫控頭在上位時的底面（往下 2.0 壓到晶片）
 BOX("gHPlate", "gHead", GX - 2.6, GX + 2.6, GH0, GH0 + 0.4, -2.6, 2.6, "steel");
 BOX("gHBody", "gHead", GX - 2.2, GX + 2.2, GH0 + 0.4, GH0 + 1.6, -2.2, 2.2, "panel2");
-P({ id: "gHFin", layer: "gHead", shape: "box", size: [4.6, 0.8, 0.1], pos: [GX, R2(GH0 + 2.0), 0], at: Array.from({ length: 13 }, (_, i) => [0, 0, R2(-2.1 + i * 0.35)]), mat: "lid" });
-VC("gHRod", "gHead", 0.35, GH0 + 2.4, GH0 + 5.2, "steel2", { x: GX, z: 0 });
-PIPE("gHoseIn", "gHead", [[GX - 2.2, GH0 + 1.0, 1.2], [GX - 4.2, GH0 + 1.0, 1.2], [GX - 4.2, GH0 + 5.0, 1.2]], 0.16, "hose");
-PIPE("gHoseOut", "gHead", [[GX - 2.2, GH0 + 1.0, -1.2], [GX - 4.2, GH0 + 1.0, -1.2], [GX - 4.2, GH0 + 5.0, -1.2]], 0.16, "hose");
+VC("gHRod", "gHead", 0.35, GH0 + 1.6, GH0 + 2.6, "steel2", { x: GX, z: 0 });
+BOX("gAtc", "gHead", GX - 2.4, GX + 2.4, GH0 + 2.6, GH0 + 4.0, -1.6, 1.6, "panel"); BOX("gAtcScr", "gHead", GX - 1.0, GX + 0.6, GH0 + 3.1, GH0 + 3.7, 1.6, 1.63, "screen");
+for (let i = 0; i < 6; i++) BOX(`gAtcVent${i}`, "gHead", GX + 0.9, GX + 2.1, GH0 + 2.85 + i * 0.18, GH0 + 2.92 + i * 0.18, 1.6, 1.63, "dark");
+P({ id: "gQc", layer: "gHead", shape: "cyl", size: [0.2, 0.4], rot: HX, pos: [R2(GX - 2.4), R2(GH0 + 1.0), 0], at: [[0, 0, 1.2], [0, 0, -1.2]], mat: "gold" });
+PIPE("gHoseIn", "gHead", [[GX - 2.6, GH0 + 1.0, 1.2], [GX - 3.3, GH0 + 1.0, 1.2], [GX - 3.3, GH0 + 3.3, 1.2], [GX - 2.4, GH0 + 3.3, 1.2]], 0.16, "hose");
+PIPE("gHoseOut", "gHead", [[GX - 2.6, GH0 + 1.0, -1.2], [GX - 3.3, GH0 + 1.0, -1.2], [GX - 3.3, GH0 + 3.3, -1.2], [GX - 2.4, GH0 + 3.3, -1.2]], 0.16, "hose");
+// 支架：溫控頭沿兩根導柱上下（導柱固定在底座，頭上的滑套跟著動）
+LAY("gFrame", [10, 8, GX, 5], true); P({ id: "gPost", layer: "gFrame", shape: "cyl", size: [0.22, R2(GH0 + 5 - GD)], rot: V, pos: [0, R2((GH0 + 5 + GD) / 2), 0], at: [[GX + 4.8, 0, -3.0], [GX + 4.8, 0, 3.0]], mat: "steel2" }); BOX("gTopBar", "gFrame", GX + 4.4, GX + 5.2, GH0 + 5, GH0 + 5.4, -3.4, 3.4, "band");
+P({ id: "gSleeve", layer: "gHead", shape: "tube", size: [0.42, 0.24, 0.8], rot: V, pos: [0, R2(GH0 + 1.0), 0], at: [[GX + 4.8, 0, -3.0], [GX + 4.8, 0, 3.0]], mat: "dark" }); P({ id: "gArmH", layer: "gHead", shape: "box", size: [2.4, 0.4, 0.5], pos: [R2(GX + 3.4), R2(GH0 + 1.0), 0], at: [[0, 0, -2.6], [0, 0, 2.6]], mat: "steel" });
 SPH("gHLed", "gHead", 0.12, GX + 2.25, GH0 + 1.2, 1.6, "lampG");
 BOX("gHLabel", "gHead", GX - 1.2, GX + 1.2, GH0 + 0.7, GH0 + 1.2, 2.2, 2.23, "label");
 LAY("gHot", [2.4, 0.3, GX, GS1 + 0.5]); BOX("gHotP", "gHot", GX - 0.95, GX + 0.95, GS1 + 0.46, GS1 + 0.48, -1.35, 1.35, "heater");
@@ -438,8 +465,11 @@ P({ id: "eReelTape", layer: "eReel", shape: "tube", size: [1.45, 0.55, 0.82], po
 P({ id: "eReelWin", layer: "eReel", shape: "cyl", size: [0.26, 0.02], pos: [0, 0, 0.5], at: Array.from({ length: 6 }, (_, i) => [R2(EX - 3.6 + 1.05 * Math.cos(i * 60 * D2R)), R2(2.5 + 1.05 * Math.sin(i * 60 * D2R)), 0]), mat: "dark" });
 BOX("eReelLbl", "eReel", EX - 2.75, EX - 2.15, 2.2, 2.8, 0.5, 0.52, "label");
 BOX("eReelStd", "eReel", EX - 4.4, EX - 2.8, 0.5, 0.62, -0.8, 0.8, "steel2");
-LAY("eBag", [3, 0.5, EX - 0.4, 0.8]); P({ id: "eBagB", layer: "eBag", shape: "slab", size: [2.6, 0.35, 3.0], r: 0.15, pos: [R2(EX - 0.4), 0.68, 0], mat: "bag" });
-BOX("eBagLbl", "eBag", EX - 1.1, EX + 0.3, 0.86, 0.88, -0.6, 0.4, "label"); BOX("eBagWarn", "eBag", EX - 1.0, EX - 0.4, 0.88, 0.9, 0.6, 1.1, "warnY");
+LAY("eBag", [3, 0.5, EX - 0.4, 0.8]); P({ id: "eBagB", layer: "eBag", shape: "sphere", size: [1], scale: [1.3, 0.22, 1.45], pos: [R2(EX - 0.4), 0.72, 0], mat: "bag" }); BOX("eBagSeal", "eBag", EX - 1.7, EX + 0.9, 0.5, 0.58, 1.35, 1.75, "bag");
+P({ id: "eBagSealL", layer: "eBag", shape: "box", size: [2.5, 0.012, 0.05], pos: [R2(EX - 0.4), 0.585, 0], at: [[0, 0, 1.45], [0, 0, 1.6]], mat: "steel" });
+BOX("eHic", "eBag", EX + 1.1, EX + 1.8, 0.5, 0.53, 0.4, 1.3, "label"); P({ id: "eHicDot", layer: "eBag", shape: "cyl", size: [0.1, 0.01], rot: V, pos: [0, 0.54, 0], at: [[EX + 1.45, 0, 0.6], [EX + 1.45, 0, 0.85], [EX + 1.45, 0, 1.1]], mat: "reel" });
+BOX("eDes", "eBag", EX + 1.1, EX + 1.9, 0.5, 0.62, -1.1, -0.2, "tapeW"); BOX("eDesTxt", "eBag", EX + 1.25, EX + 1.75, 0.62, 0.63, -0.9, -0.4, "dark");
+BOX("eBagLbl", "eBag", EX - 1.1, EX + 0.3, 0.9, 0.92, -0.6, 0.4, "label"); BOX("eBagWarn", "eBag", EX - 1.0, EX - 0.4, 0.9, 0.92, 0.6, 1.1, "warnY");
 LAY("eBox", [4, 3, EX + 3.4, 1.6]);
 BOX("eCarton", "eBox", EX + 1.8, EX + 5.0, 0.5, 3.0, -1.8, 1.8, "box"); BOX("eTape", "eBox", EX + 3.2, EX + 3.6, 3.0, 3.02, -1.8, 1.8, "tapeB");
 BOX("eLbl", "eBox", EX + 2.2, EX + 4.0, 1.2, 2.3, 1.8, 1.82, "label"); BOX("eLblBar", "eBox", EX + 2.4, EX + 3.8, 1.35, 1.6, 1.82, 1.83, "black");
@@ -450,7 +480,10 @@ BOX("trBox", "eTruck", TRX - 3.0, TRX + 3.4, 1.2, 5.2, -2.0, 2.0, "truck"); BOX(
 BOX("trWin", "eTruck", TRX + 4.6, TRX + 5.62, 2.8, 3.8, -1.7, 1.7, "win"); BOX("trChassis", "eTruck", TRX - 3.0, TRX + 5.6, 0.8, 1.2, -1.8, 1.8, "dark");
 P({ id: "trWheel", layer: "eTruck", shape: "cyl", size: [0.7, 0.5], pos: [0, 0.7, 0], at: [[TRX - 1.8, 0, 1.75], [TRX + 4.4, 0, 1.75], [TRX - 1.8, 0, -1.75], [TRX + 4.4, 0, -1.75]], mat: "tire" });
 P({ id: "trHub", layer: "eTruck", shape: "cyl", size: [0.3, 0.52], pos: [0, 0.7, 0], at: [[TRX - 1.8, 0, 1.76], [TRX + 4.4, 0, 1.76]], mat: "steel2" });
-BOX("trDoor", "eTruck", TRX - 3.05, TRX - 2.98, 1.4, 5.0, -1.8, 1.8, "panel2"); BOX("trStripe", "eTruck", TRX - 3.0, TRX + 3.4, 2.4, 2.7, 2.0, 2.02, "tapeB");
+BOX("trIn", "eTruck", TRX - 2.9, TRX - 2.85, 1.3, 5.1, -1.9, 1.9, "dark"); BOX("trFloor", "eTruck", TRX - 3.0, TRX + 3.3, 1.2, 1.3, -1.9, 1.9, "steel");
+BOX("trDoorL", "eTruck", TRX - 3.1, TRX - 3.02, 1.4, 5.0, 2.0, 3.8, "panel2"); BOX("trDoorR", "eTruck", TRX - 3.1, TRX - 3.02, 1.4, 5.0, -3.8, -2.0, "panel2");
+P({ id: "trHingeP", layer: "eTruck", shape: "cyl", size: [0.08, 0.4], rot: V, pos: [R2(TRX - 3.06), 0, 0], at: [[0, 2.0, 2.0], [0, 4.4, 2.0], [0, 2.0, -2.0], [0, 4.4, -2.0]], mat: "steel" });
+BOX("trBumper", "eTruck", TRX - 3.4, TRX - 3.0, 0.7, 1.0, -1.9, 1.9, "dark"); BOX("trStripe", "eTruck", TRX - 3.0, TRX + 3.4, 2.4, 2.7, 2.0, 2.02, "tapeB");
 SPH("trLamp", "eTruck", 0.18, TRX + 5.62, 1.6, 1.4, "lampY");
 
 // ═════ 動作 ═════
@@ -470,12 +503,13 @@ actions.hotAir = { type: "flow", _說明: "熱風：加熱管加熱、風扇把�
 actions.bibLedAll = { type: "pulse", parts: idsOf("bibs").filter((i) => i.endsWith("Led")).concat(["boLed"]), color: "okC", glow: 0.8, freq: 1.2, halo: 0 };
 actions.badBlink = { type: "pulse", parts: ["boBad", "boBadRing"], color: "badC", glow: 1, freq: 1.8, halo: 0.4 };
 actions.cPress = { type: "vibrate", _說明: "壓蓋往下壓：彈簧針被壓縮一點（示意），錫球與針頭接觸", parts: [...idsOf("cLid"), ...idsOf("cChip")], axis: [0, 1, 0], amp: 0.03, freq: 1.2 };
-actions.cSig = { type: "flow", _說明: "通電：電路板走線→彈簧針→錫球→晶片", layer: "cBoard", path: [[CX - 4.6, CB1 + 0.02, P0 + PP], [CX + P0, CB1 + 0.02, P0 + PP], [CX + P0, PIN1 + 0.1, P0 + PP]], n: 4, lanes: 5, laneDir: [0, 0, 1], laneGap: PP, size: 0.08, shape: "dot", rate: 0.9, color: "sigC", track: false, free: true };
-actions.cSig2 = { type: "flow", layer: "cBoard", path: [[CX + 4.6, CB1 + 0.02, P0 + PP], [CX - P0, CB1 + 0.02, P0 + PP], [CX - P0, PIN1 + 0.1, P0 + PP]], n: 4, lanes: 5, laneDir: [0, 0, 1], laneGap: PP, size: 0.08, shape: "dot", rate: 0.9, phase: 0.5, color: "sigC", track: false, free: true };
+actions.cSig = { type: "flow", _說明: "通電：電路板走線→彈簧針→錫球→晶片", layer: "cBoard", path: [[CX - 4.6, CB1 + 0.02, P0 + PP], [CX + P0, CB1 + 0.02, P0 + PP], [CX + P0, PIN1 + 0.1, P0 + PP]], n: 4, lanes: 5, laneDir: [0, 0, 1], laneGap: PP, size: 0.08, shape: "dot", rate: 0.9, color: "sigC", track: false, free: true, depth: true };
+actions.cSig2 = { type: "flow", layer: "cBoard", path: [[CX + 4.6, CB1 + 0.02, P0 + PP], [CX - P0, CB1 + 0.02, P0 + PP], [CX - P0, PIN1 + 0.1, P0 + PP]], n: 4, lanes: 5, laneDir: [0, 0, 1], laneGap: PP, size: 0.08, shape: "dot", rate: 0.9, phase: 0.5, color: "sigC", track: false, free: true, depth: true };
 actions.gHotGlow = { type: "pulse", _說明: "AI 晶片運算時發熱（示意）", parts: ["gHotP", "gDie"], color: "hotC", glow: 1, freq: 1.0, halo: 0.6 };
-actions.gCool = { type: "flow", _說明: "冷卻液從溫控頭一側流進、一側流出，把熱帶走", layer: "gHead", path: [[GX - 4.2, GH0 + 5.0, 1.2], [GX - 4.2, GH0 + 1.0, 1.2], [GX - 2.2, GH0 + 1.0, 1.2], [GX - 2.2, GH0 + 1.0, -1.2], [GX - 4.2, GH0 + 1.0, -1.2], [GX - 4.2, GH0 + 5.0, -1.2]], n: 8, size: 0.12, shape: "dot", rate: 0.4, color: "chillC", track: false, free: true };
+actions.gCool = { type: "flow", _說明: "進水（藍）：溫控模組 → 進水軟管 → 冷板（貼著晶片）", layer: "gHead", path: [[GX - 2.4, GH0 + 3.3, 1.2], [GX - 3.3, GH0 + 3.3, 1.2], [GX - 3.3, GH0 + 1.0, 1.2], [GX - 1.5, GH0 + 0.2, 1.2]], n: 5, size: 0.12, shape: "dot", rate: 0.4, color: "chillC", track: false, free: true };
+actions.gCoolOut = { type: "flow", _說明: "出水（橘）：從冷板帶著熱流回溫控模組", layer: "gHead", path: [[GX - 1.5, GH0 + 0.2, -1.2], [GX - 3.3, GH0 + 1.0, -1.2], [GX - 3.3, GH0 + 3.3, -1.2], [GX - 2.4, GH0 + 3.3, -1.2]], n: 5, size: 0.13, shape: "dot", rate: 0.5, color: "heatC", track: false, free: true };
 actions.gHLed = { type: "pulse", parts: ["gHLed"], color: "lampG", glow: 1, freq: 2, halo: 0.3 };
-actions.ship = { type: "flow", _說明: "裝箱後送到貨車（下一集：IC 通路）", layer: "eBox", path: [[EX + 5.2, 2.0, 2.3], [EX + 7.8, 2.0, 2.3]], n: 4, size: 0.14, shape: "arrow", rate: 0.7, color: "routeC", track: false, free: true };
+actions.ship = { type: "flow", _說明: "裝箱後從貨車後門送進車廂（下一集：IC 通路）", layer: "eBox", path: [[EX + 5.2, 2.0, 0], [EX + 9.0, 2.0, 0]], n: 4, size: 0.14, shape: "arrow", rate: 0.7, color: "routeC", track: false, free: true };
 actions.kyPin = { type: "pulse", parts: ["tPKRing", "tPKHead"], color: "pinR", glow: 1, freq: 1.4, halo: 0.5 };
 actions.arPin = { type: "pulse", parts: ["tPARing", "tPAHead"], color: "pinR", glow: 1, freq: 1.4, halo: 0.5 };
 actions.sgPin = { type: "pulse", parts: ["tPSRing", "tPSHead"], color: "pinR", glow: 1, freq: 1.4, halo: 0.5 };
@@ -483,7 +517,7 @@ actions.sgPin = { type: "pulse", parts: ["tPSRing", "tPSHead"], color: "pinR", g
 // ═════ 標註點 ═════
 Object.assign(anchors, {
   handler: A("pick", [PICK0[0] - 0.3, NZ0 + 2.6, 0], -150, -110), socket: A("site", [-1.1, DECK + 0.75, 1.2], -160, 110), tester: A("tester", [3.6, 7.2, -8.2], 160, -100),
-  inTray: A("inTray", [-9.6, PF, 2.2], -120, -150), bin1: A("outTray", [5.6, PF, -3.2], -150, -100), bin2: A("outTray", [10.0, PF, -3.2], 150, -100), fail: A("failC", [10.1, DECK + 0.5, 2.9], 150, 100),
+  inTray: A("inTray", [PICK0[0] - 2.1, PF + 0.3, 0], -120, -150), bin1: A("outTray", [5.6, PF, -3.2], -150, -100), bin2: A("outTray", [10.0, PF, 4.4], 150, 100), fail: A("outTray", [11.6, DECK + 1.1, 0.0], 150, 100),
   door: A("door", [BX + 2.2, 9.0, DZ + 0.4], 150, -100), bib: A("bibOut", [BX - 2.6, BIB_Y[OUT_K] + 0.5, 1.9], -150, -100), heater: A("heater", [BX - 3.4, BIB_Y[3] + 0.75, -3.6], -150, -90),
   bad: A("bibBad", [BAD[0][0], BIB_Y[OUT_K] + 0.6, BAD[0][1]], -160, -150),
   cLid: A("cLid", [CX + 2.0, SKT + 1.7, 1.5], 150, -100), cChip: A("cChip", [CX - 1.6, SPL1 + 0.1, 1.6], -200, 30), cPins: A("cPins", [CX + 1.5, PIN1, 1.5], 150, 90), cBody: A("cBody", [CX - 2.6, SKT, 2.6], -150, -90),

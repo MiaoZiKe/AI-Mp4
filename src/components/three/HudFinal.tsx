@@ -100,7 +100,7 @@ const Burn: React.FC<P> = ({ o, f, k }) => {
         <rect x={214} y={CT + 26} width={22} height={170} rx={11} fill="#FFFFFF" stroke={H.text2} strokeWidth={3} />
         <rect x={219} y={CT + 26 + 165 * (1 - 0.85 * lvl)} width={12} height={165 * 0.85 * lvl} fill={RED} />
         <circle cx={225} cy={CT + 206} r={18} fill={RED} />
-        <text x={30} y={CT + 254} style={zh(30, RED, 900)} opacity={ht}>約 125°C</text>
+        <text x={30} y={CT + 254} style={zh(30, RED, 900)} opacity={ht}>接面約 125°C</text>
         <Sep x={300} />
         <Row x={L3} y={CT + 56} t="有的晶片用沒多久就壞" c={RED} a={fa} />
         <Row x={L3} y={CT + 122} t="老化測試：放進高溫爐" c={H.amber} a={Math.max(bi, ht)} />
@@ -159,7 +159,7 @@ const Shoe: React.FC<P> = ({ o, f, k }) => {
         <Sep x={300} />
         <Row x={L3} y={CT + 56} t="新鞋先穿著走一段路" c={BLUE} a={sh} />
         <Row x={L3} y={CT + 122} t="會脫膠的，很快就脫" c={RED} a={gl} />
-        <Row x={L3} y={CT + 188} t="體質弱的晶片：高溫高壓下" c={H.amber} a={wk} />
+        <Row x={L3} y={CT + 188} t="故障率曲線左段：體質弱的晶片" c={H.amber} a={wk} />
         <Row x={L3} y={CT + 246} t="先壞在爐裡，不會出貨" c={OK} a={er} />
       </svg>
     </Card>
@@ -180,7 +180,7 @@ const Bin: React.FC<P> = ({ o, f, k }) => {
           <text x={x + 38} y={CT + 252} textAnchor="middle" style={zh(30, i === 2 ? RED : H.text, 900)}>{t}</text></g>)}
         <Sep x={300} />
         <Row x={L3} y={CT + 56} t="最後分等級" c={H.text2} a={gr} />
-        <Row x={L3} y={CT + 122} t="像水果照大小分箱" c={BLUE} a={fr} />
+        <Row x={L3} y={CT + 122} t="像水果照大小分箱，大的賣較貴" c={BLUE} a={fr} />
         <Row x={L3} y={CT + 188} t="晶片照速度分：快的賣高價" c={OK} a={Math.max(sp, fa)} />
         <Row x={L3} y={CT + 246} t="壞的挑掉" c={RED} a={bd} />
       </svg>
@@ -202,8 +202,8 @@ const Co: React.FC<P> = ({ o, f, k }) => {
         <Sep x={300} />
         <Row x={L3} y={CT + 56} t="京元電子：專門幫人測晶片" c={H.amber} a={ky} />
         <Row x={L3} y={CT + 122} t="媒體報導：不少 AI 晶片在這測" c={BLUE} a={Math.max(rp, ai)} />
-        <Row x={L3} y={CT + 188} t="欣銓（湖口）・矽格（竹東）" c={OK} a={Math.max(ar, sg)} />
-        <Row x={L3} y={CT + 246} t="都是專做測試的公司" c={H.text2} a={only} />
+        <Row x={L3} y={CT + 188} t="欣銓（湖口）、矽格（竹東）" c={OK} a={Math.max(ar, sg)} />
+        <Row x={L3} y={CT + 246} t="矽格：封裝＋測試，以測試為主" c={H.text2} a={only} />
       </svg>
     </Card>
   );
@@ -218,14 +218,14 @@ const Ai: React.FC<P> = ({ o, f, k }) => {
       <svg width={W} height={Hh} style={{ position: "absolute", inset: 0 }}>
         <rect x={30} y={by - 40} width={bx * 0.33} height={30} fill={GRY} opacity={0.4 + 0.6 * rp} />
         <text x={30} y={by - 52} style={zh(30, H.text2, 800)} opacity={0.4 + 0.6 * rp}>前一代</text>
-        <rect x={30} y={by + 10} width={bx * 0.33 + (bx * 1.7 - bx * 0.33) * g} height={30} fill={RED} opacity={0.4 + 0.6 * x} />
+        <rect x={30} y={by + 10} width={bx * 0.33 * (1 + 2.5 * g)} height={30} fill={RED} opacity={0.4 + 0.6 * x} />
                 <text x={30} y={by + 80} style={zh(30, RED, 900)} opacity={x}>新一代：3～4 倍</text>
         <g opacity={0.4 + 0.6 * Math.max(bg, ht)}><rect x={150} y={CT + 14} width={110} height={100} fill={SUB} /><rect x={172} y={CT + 34} width={66} height={60} fill="#3B4C6E" />
           {[0, 1].map((i) => <rect key={i} x={156 + i * 86} y={CT + 34} width={12} height={60} fill="#5E6673" />)}
           <rect x={172} y={CT + 34} width={66} height={60} fill={RED} opacity={ht * (0.35 + 0.25 * Math.sin(f * 0.25))} /></g>
         <Sep x={300} />
         <Row x={L3} y={CT + 56} t="AI 晶片越做越大" c={BLUE} a={bg} />
-        <Row x={L3} y={CT + 122} t="越燙，要邊測邊散熱" c={RED} a={ht} />
+        <Row x={L3} y={CT + 122} t="越燙：冷卻液藍進、橘出" c={RED} a={ht} />
         <Row x={L3} y={CT + 188} t="媒體報導：測一顆要更久" c={H.amber} a={rp} />
         <Row x={L3} y={CT + 246} t="變成好幾倍時間" c={OK} a={x} />
       </svg>
