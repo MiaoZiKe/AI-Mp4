@@ -182,7 +182,7 @@ P["s9"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
 
-lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": "查證截至 2026/11/29", "noteAlways": True}
+lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": ""}   # 2026/11/29 Andy：查證日期框拿掉（日期留在 research.md）
 levels = [lv("cell", "最終測試站（示意）", "FINAL TEST CELL", "2 m", "10 cm"), lv("oven", "老化爐（示意）", "BURN-IN OVEN", "1.5 m", "10 cm"),
           lv("sock", "老化插座放大（示意）", "BURN-IN SOCKET", "5 cm", "1 cm"), lv("map", "專業測試廠（示意位置）", "TEST HOUSES", "60000 m", "10000 m"),
           lv("ai", "AI 晶片測試（示意）", "AI CHIP TEST", "10 cm", "1 cm"), lv("ship", "出貨包裝（示意）", "PACK & SHIP", "3 m", "50 cm")]
