@@ -1,0 +1,14381 @@
+{
+ "name": "示意 測試的三種機器：測試區（測試機主機、電纜、測試頭爆炸：機殼／板卡／負載板、分選機）、測試座爆炸（壓頭、晶片錫球、導引框、座體、彈簧針剖面、底板、負載板）、分選機內部（進料盤、取放頭、測試座、控溫壓頭爆炸：外殼／冷板／加熱片、好壞分盤）、愛德萬測試／泰瑞達／穎崴／鴻勁、裝箱與最終測試預告（示意，非特定廠牌／型號）",
+ "unit": "示意",
+ "size": {
+  "w": 40,
+  "h": 18,
+  "r": 0.6,
+  "t": 30
+ },
+ "palette": {
+  "floorC": "#C9D2DE",
+  "panel": "#F3F5F8",
+  "panel2": "#E2E8F0",
+  "extC": "#D9DEE6",
+  "seam": "#8E9BB0",
+  "band": "#24324C",
+  "steel": "#7D8CA6",
+  "steel2": "#A9B5C7",
+  "dark": "#3E4A60",
+  "glassC": "#BFD3F2",
+  "lampY": "#F2B632",
+  "lampG": "#2FBF71",
+  "lampR": "#E5484D",
+  "screen": "#5B8DEF",
+  "rubber": "#2B2F36",
+  "gold": "#C9A24A",
+  "estop": "#D93A2B",
+  "frpC": "#3F7FC4",
+  "carbonC": "#4A4F58",
+  "roC": "#F4F6F8",
+  "waterC": "#4FA3E8",
+  "upwC": "#BFE9FF",
+  "rawC": "#C9B27A",
+  "impC": "#D9822B",
+  "ionC": "#E5484D",
+  "orgC": "#7A5A3A",
+  "bactC": "#3FBF4F",
+  "uvC": "#9B7CFF",
+  "quartzC": "#E6F2F6",
+  "beadA": "#E8A33C",
+  "beadB": "#B8562E",
+  "motorR": "#C8443A",
+  "motorB": "#3E7BD6",
+  "pipeW": "#E9EEF4",
+  "pipeCl": "#CFE7FA",
+  "gasPipe": "#D7DEE8",
+  "cableO": "#E8862B",
+  "powC": "#FFD34D",
+  "battC": "#2E3440",
+  "battG": "#3FD07A",
+  "porcC": "#8A4B2E",
+  "transC": "#6F8197",
+  "upsC": "#4A5468",
+  "aluC": "#C8CED8",
+  "lnC": "#F4F7FA",
+  "frostC": "#FFFFFF",
+  "n2C": "#7FE3E8",
+  "liqC": "#3A7BD5",
+  "soilC": "#B7946A",
+  "markY": "#F2B632",
+  "warnY": "#F2B632",
+  "chillC": "#3B8FE0",
+  "condC": "#E8743B",
+  "plumeC": "#FFFFFF",
+  "heatC": "#E5602B",
+  "pcbC": "#2F7A4A",
+  "ceramC": "#E8E2D4",
+  "siC": "#5E6B82",
+  "dieC": "#8D9BB5",
+  "padAu": "#D8B04A",
+  "needleC": "#D9DEE6",
+  "roofC": "#B9C2CF",
+  "grateC": "#9AA6B8",
+  "ffuC": "#F7FAFF",
+  "towerC": "#DCE3EC",
+  "markC": "#E8613C",
+  "insulC": "#D5DBE3",
+  "soilD": "#8B6B45",
+  "tankC": "#B9C9D8",
+  "n2wC": "#1F6A78",
+  "abfC": "#EFE4C8",
+  "abfCureC": "#D9C79A",
+  "siO2C": "#FFFFFF",
+  "cuC": "#C8743A",
+  "cuBrightC": "#E39A5C",
+  "coreC": "#C9C08A",
+  "fiberC": "#A89F68",
+  "smC": "#2E6B47",
+  "pcbC2": "#2F7A4A",
+  "resistC": "#3E6FD8",
+  "petC": "#D6ECF7",
+  "coverC": "#9FD0EE",
+  "laserC": "#FF3B30",
+  "plumeC2": "#B7B7B7",
+  "hbmC": "#5D6A80",
+  "dieC2": "#3B4658",
+  "interC": "#8D97A8",
+  "solderC": "#C9CDD4",
+  "ionC2": "#E39A5C",
+  "heaterC": "#F07A2B",
+  "etchC": "#7FD1C7",
+  "glassCoreC": "#A8DCD4",
+  "glassEdgeC": "#6FB8AE",
+  "modC": "#9FE8FF",
+  "kraftC": "#C9A66B",
+  "trayC": "#262B36",
+  "pocketC": "#151922",
+  "housC": "#3A4150",
+  "peiC": "#D8C49A",
+  "okC": "#2FBF71",
+  "badC": "#E5484D",
+  "sig2C": "#4FD8F0",
+  "lidC": "#B9C2CF",
+  "coldC": "#3B8FE0"
+ },
+ "materials": {
+  "floor": {
+   "kind": "std",
+   "color": "floorC",
+   "rough": 0.7,
+   "metal": 0.3,
+   "tex": "brushed",
+   "texScale": 3
+  },
+  "panel": {
+   "kind": "std",
+   "color": "panel",
+   "rough": 0.55,
+   "metal": 0.05,
+   "env": 0.25
+  },
+  "panel2": {
+   "kind": "std",
+   "color": "panel2",
+   "rough": 0.6,
+   "metal": 0.05,
+   "env": 0.2
+  },
+  "ext": {
+   "kind": "std",
+   "color": "extC",
+   "rough": 0.6,
+   "metal": 0.1,
+   "env": 0.25
+  },
+  "seam": {
+   "kind": "std",
+   "color": "seam",
+   "rough": 0.6,
+   "metal": 0.3
+  },
+  "band": {
+   "kind": "std",
+   "color": "band",
+   "rough": 0.4,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "steel": {
+   "kind": "std",
+   "color": "steel",
+   "rough": 0.35,
+   "metal": 0.85,
+   "env": 0.5
+  },
+  "steel2": {
+   "kind": "std",
+   "color": "steel2",
+   "rough": 0.3,
+   "metal": 0.8,
+   "env": 0.6,
+   "tex": "brushed",
+   "texScale": 2
+  },
+  "steelCut": {
+   "kind": "phys",
+   "color": "steel2",
+   "rough": 0.3,
+   "metal": 0.6,
+   "opacity": 0.42,
+   "env": 0.6
+  },
+  "dark": {
+   "kind": "std",
+   "color": "dark",
+   "rough": 0.5,
+   "metal": 0.4,
+   "env": 0.3
+  },
+  "rubber": {
+   "kind": "std",
+   "color": "rubber",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "gold": {
+   "kind": "std",
+   "color": "gold",
+   "rough": 0.3,
+   "metal": 0.9,
+   "env": 0.8
+  },
+  "window": {
+   "kind": "phys",
+   "color": "glassC",
+   "rough": 0.05,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.3,
+   "env": 0.6
+  },
+  "glassDark": {
+   "kind": "std",
+   "color": "band",
+   "rough": 0.1,
+   "metal": 0.4,
+   "env": 0.9
+  },
+  "lampY": {
+   "kind": "std",
+   "color": "lampY",
+   "emissive": "lampY",
+   "ei": 0.4,
+   "rough": 0.4,
+   "metal": 0
+  },
+  "lampG": {
+   "kind": "std",
+   "color": "lampG",
+   "emissive": "lampG",
+   "ei": 0.5,
+   "rough": 0.4,
+   "metal": 0
+  },
+  "lampR": {
+   "kind": "std",
+   "color": "lampR",
+   "emissive": "lampR",
+   "ei": 0.9,
+   "rough": 0.4,
+   "metal": 0
+  },
+  "lampOff": {
+   "kind": "std",
+   "color": "seam",
+   "rough": 0.4,
+   "metal": 0.1
+  },
+  "estop": {
+   "kind": "std",
+   "color": "estop",
+   "rough": 0.4,
+   "metal": 0,
+   "emissive": "estop",
+   "ei": 0.15
+  },
+  "screen": {
+   "kind": "std",
+   "color": "screen",
+   "emissive": "screen",
+   "ei": 0.5,
+   "rough": 0.3,
+   "metal": 0
+  },
+  "frp": {
+   "kind": "std",
+   "color": "frpC",
+   "rough": 0.45,
+   "metal": 0.05,
+   "env": 0.35
+  },
+  "carbon": {
+   "kind": "std",
+   "color": "carbonC",
+   "rough": 0.6,
+   "metal": 0.2
+  },
+  "ro": {
+   "kind": "std",
+   "color": "roC",
+   "rough": 0.4,
+   "metal": 0.05,
+   "env": 0.3
+  },
+  "pipeW": {
+   "kind": "std",
+   "color": "pipeW",
+   "rough": 0.35,
+   "metal": 0.05,
+   "env": 0.3
+  },
+  "pipeCl": {
+   "kind": "phys",
+   "color": "pipeCl",
+   "rough": 0.1,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.4,
+   "env": 0.6
+  },
+  "gasPipe": {
+   "kind": "phys",
+   "color": "gasPipe",
+   "rough": 0.2,
+   "metal": 0.6,
+   "clearcoat": 0.6,
+   "opacity": 0.45,
+   "env": 0.8
+  },
+  "pipeBlue": {
+   "kind": "std",
+   "color": "frpC",
+   "rough": 0.35,
+   "metal": 0.4,
+   "env": 0.4
+  },
+  "pipeGreen": {
+   "kind": "std",
+   "color": "pcbC",
+   "rough": 0.35,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "water": {
+   "kind": "phys",
+   "color": "waterC",
+   "rough": 0.05,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.45,
+   "env": 0.6
+  },
+  "upwDot": {
+   "kind": "std",
+   "color": "upwC",
+   "emissive": "upwC",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "rawDot": {
+   "kind": "std",
+   "color": "rawC",
+   "emissive": "rawC",
+   "ei": 0.4,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "impDot": {
+   "kind": "std",
+   "color": "impC",
+   "emissive": "impC",
+   "ei": 0.6,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "ionDot": {
+   "kind": "std",
+   "color": "ionC",
+   "emissive": "ionC",
+   "ei": 0.6,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "orgDot": {
+   "kind": "std",
+   "color": "orgC",
+   "emissive": "orgC",
+   "ei": 0.3,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "bact": {
+   "kind": "std",
+   "color": "bactC",
+   "emissive": "bactC",
+   "ei": 0.6,
+   "rough": 0.8,
+   "metal": 0
+  },
+  "uv": {
+   "kind": "std",
+   "color": "uvC",
+   "emissive": "uvC",
+   "ei": 1.2,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "quartz": {
+   "kind": "phys",
+   "color": "quartzC",
+   "rough": 0.05,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.55,
+   "env": 0.8
+  },
+  "beadA": {
+   "kind": "std",
+   "color": "beadA",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "beadB": {
+   "kind": "std",
+   "color": "beadB",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "motorR": {
+   "kind": "std",
+   "color": "motorR",
+   "rough": 0.4,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "motorB": {
+   "kind": "std",
+   "color": "motorB",
+   "rough": 0.4,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "cable": {
+   "kind": "std",
+   "color": "cableO",
+   "rough": 0.5,
+   "metal": 0.1
+  },
+  "powDot": {
+   "kind": "std",
+   "color": "powC",
+   "emissive": "powC",
+   "ei": 1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "battDot": {
+   "kind": "std",
+   "color": "battG",
+   "emissive": "battG",
+   "ei": 1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "porc": {
+   "kind": "std",
+   "color": "porcC",
+   "rough": 0.25,
+   "metal": 0,
+   "env": 0.6
+  },
+  "trans": {
+   "kind": "std",
+   "color": "transC",
+   "rough": 0.45,
+   "metal": 0.4,
+   "env": 0.4
+  },
+  "ups": {
+   "kind": "std",
+   "color": "upsC",
+   "rough": 0.5,
+   "metal": 0.3,
+   "env": 0.3
+  },
+  "batt": {
+   "kind": "std",
+   "color": "battC",
+   "rough": 0.7,
+   "metal": 0.1
+  },
+  "alu": {
+   "kind": "std",
+   "color": "aluC",
+   "rough": 0.3,
+   "metal": 0.8,
+   "env": 0.6,
+   "tex": "brushed",
+   "texScale": 2
+  },
+  "aluCut": {
+   "kind": "phys",
+   "color": "aluC",
+   "rough": 0.3,
+   "metal": 0.5,
+   "opacity": 0.32,
+   "env": 0.6
+  },
+  "ln": {
+   "kind": "std",
+   "color": "lnC",
+   "rough": 0.35,
+   "metal": 0.2,
+   "env": 0.5
+  },
+  "frost": {
+   "kind": "std",
+   "color": "frostC",
+   "rough": 1,
+   "metal": 0,
+   "opacity": 0.85
+  },
+  "n2Dot": {
+   "kind": "std",
+   "color": "n2C",
+   "emissive": "n2C",
+   "ei": 0.8,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "liqDot": {
+   "kind": "std",
+   "color": "liqC",
+   "emissive": "liqC",
+   "ei": 0.6,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "soil": {
+   "kind": "phys",
+   "color": "soilC",
+   "rough": 0.9,
+   "metal": 0,
+   "opacity": 0.42
+  },
+  "soilD": {
+   "kind": "std",
+   "color": "soilD",
+   "rough": 0.95,
+   "metal": 0
+  },
+  "chill": {
+   "kind": "std",
+   "color": "chillC",
+   "rough": 0.4,
+   "metal": 0.4,
+   "env": 0.4
+  },
+  "cond": {
+   "kind": "std",
+   "color": "condC",
+   "rough": 0.4,
+   "metal": 0.4,
+   "env": 0.4
+  },
+  "insul": {
+   "kind": "std",
+   "color": "insulC",
+   "rough": 0.5,
+   "metal": 0.6,
+   "env": 0.6
+  },
+  "plume": {
+   "kind": "std",
+   "color": "plumeC",
+   "emissive": "plumeC",
+   "ei": 0.2,
+   "opacity": 0.75,
+   "rough": 1,
+   "metal": 0
+  },
+  "chillDot": {
+   "kind": "std",
+   "color": "chillC",
+   "emissive": "chillC",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "condDot": {
+   "kind": "std",
+   "color": "condC",
+   "emissive": "condC",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "heat": {
+   "kind": "std",
+   "color": "heatC",
+   "emissive": "heatC",
+   "ei": 0.9,
+   "opacity": 0.9,
+   "rough": 1,
+   "metal": 0
+  },
+  "pcb": {
+   "kind": "std",
+   "color": "pcbC",
+   "rough": 0.5,
+   "metal": 0.1
+  },
+  "ceram": {
+   "kind": "std",
+   "color": "ceramC",
+   "rough": 0.5,
+   "metal": 0
+  },
+  "si": {
+   "kind": "std",
+   "color": "siC",
+   "rough": 0.35,
+   "metal": 0.55,
+   "env": 0.7
+  },
+  "die": {
+   "kind": "std",
+   "color": "dieC",
+   "rough": 0.3,
+   "metal": 0.5,
+   "env": 0.7
+  },
+  "padAu": {
+   "kind": "std",
+   "color": "padAu",
+   "rough": 0.3,
+   "metal": 0.9,
+   "env": 0.8
+  },
+  "needle": {
+   "kind": "std",
+   "color": "needleC",
+   "rough": 0.2,
+   "metal": 0.95,
+   "env": 0.9
+  },
+  "roof": {
+   "kind": "std",
+   "color": "roofC",
+   "rough": 0.7,
+   "metal": 0.1
+  },
+  "grate": {
+   "kind": "std",
+   "color": "grateC",
+   "rough": 0.5,
+   "metal": 0.6,
+   "env": 0.4
+  },
+  "ffu": {
+   "kind": "std",
+   "color": "ffuC",
+   "rough": 0.4,
+   "metal": 0,
+   "emissive": "ffuC",
+   "ei": 0.15
+  },
+  "tankP": {
+   "kind": "std",
+   "color": "tankC",
+   "rough": 0.45,
+   "metal": 0.35,
+   "env": 0.45
+  },
+  "tower": {
+   "kind": "std",
+   "color": "towerC",
+   "rough": 0.6,
+   "metal": 0.05,
+   "env": 0.25
+  },
+  "mark": {
+   "kind": "std",
+   "color": "markC",
+   "rough": 0.5,
+   "metal": 0,
+   "emissive": "markC",
+   "ei": 0.25
+  },
+  "warnY": {
+   "kind": "std",
+   "color": "warnY",
+   "rough": 0.5,
+   "metal": 0,
+   "emissive": "warnY",
+   "ei": 0.2
+  },
+  "airDot": {
+   "kind": "std",
+   "color": "upwC",
+   "emissive": "upwC",
+   "ei": 0.5,
+   "opacity": 0.85,
+   "rough": 1,
+   "metal": 0
+  },
+  "edge": {
+   "kind": "std",
+   "color": "ffuC",
+   "emissive": "ffuC",
+   "ei": 0.5,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "abf": {
+   "kind": "std",
+   "color": "abfC",
+   "rough": 0.8,
+   "metal": 0,
+   "env": 0.15
+  },
+  "abfCure": {
+   "kind": "std",
+   "color": "abfCureC",
+   "rough": 0.7,
+   "metal": 0,
+   "env": 0.2
+  },
+  "siO2": {
+   "kind": "std",
+   "color": "siO2C",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "cu": {
+   "kind": "std",
+   "color": "cuC",
+   "rough": 0.3,
+   "metal": 0.9,
+   "env": 0.8
+  },
+  "cuB": {
+   "kind": "std",
+   "color": "cuBrightC",
+   "rough": 0.25,
+   "metal": 0.9,
+   "env": 0.9,
+   "emissive": "cuBrightC",
+   "ei": 0.15
+  },
+  "core": {
+   "kind": "std",
+   "color": "coreC",
+   "rough": 0.7,
+   "metal": 0,
+   "env": 0.15
+  },
+  "fiber": {
+   "kind": "std",
+   "color": "fiberC",
+   "rough": 0.6,
+   "metal": 0,
+   "env": 0.2
+  },
+  "sm": {
+   "kind": "std",
+   "color": "smC",
+   "rough": 0.4,
+   "metal": 0.05,
+   "env": 0.4
+  },
+  "resist": {
+   "kind": "std",
+   "color": "resistC",
+   "rough": 0.5,
+   "metal": 0,
+   "env": 0.3
+  },
+  "pet": {
+   "kind": "phys",
+   "color": "petC",
+   "rough": 0.05,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.45,
+   "env": 0.7
+  },
+  "cover": {
+   "kind": "phys",
+   "color": "coverC",
+   "rough": 0.1,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.6,
+   "env": 0.6
+  },
+  "laser": {
+   "kind": "std",
+   "color": "laserC",
+   "emissive": "laserC",
+   "ei": 1.4,
+   "rough": 1,
+   "metal": 0,
+   "opacity": 0.8
+  },
+  "laserDot": {
+   "kind": "std",
+   "color": "laserC",
+   "emissive": "laserC",
+   "ei": 1.2,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "plumeDot": {
+   "kind": "std",
+   "color": "plumeC2",
+   "emissive": "plumeC2",
+   "ei": 0.2,
+   "opacity": 0.8,
+   "rough": 1,
+   "metal": 0
+  },
+  "hbm": {
+   "kind": "std",
+   "color": "hbmC",
+   "rough": 0.4,
+   "metal": 0.5,
+   "env": 0.5
+  },
+  "die2": {
+   "kind": "std",
+   "color": "dieC2",
+   "rough": 0.3,
+   "metal": 0.6,
+   "env": 0.7
+  },
+  "inter": {
+   "kind": "std",
+   "color": "interC",
+   "rough": 0.35,
+   "metal": 0.6,
+   "env": 0.6
+  },
+  "solder": {
+   "kind": "std",
+   "color": "solderC",
+   "rough": 0.25,
+   "metal": 0.95,
+   "env": 0.9
+  },
+  "ionDot2": {
+   "kind": "std",
+   "color": "ionC2",
+   "emissive": "ionC2",
+   "ei": 0.8,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "heater": {
+   "kind": "std",
+   "color": "heaterC",
+   "emissive": "heaterC",
+   "ei": 0.5,
+   "rough": 0.5,
+   "metal": 0
+  },
+  "etchDot": {
+   "kind": "std",
+   "color": "etchC",
+   "emissive": "etchC",
+   "ei": 0.6,
+   "opacity": 0.9,
+   "rough": 1,
+   "metal": 0
+  },
+  "etchFilm": {
+   "kind": "std",
+   "color": "etchC",
+   "emissive": "etchC",
+   "ei": 0.3,
+   "opacity": 0.35,
+   "rough": 1,
+   "metal": 0
+  },
+  "kraft": {
+   "kind": "std",
+   "color": "kraftC",
+   "rough": 0.85,
+   "metal": 0
+  },
+  "glassCore": {
+   "kind": "phys",
+   "color": "glassCoreC",
+   "rough": 0.04,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.5,
+   "env": 0.9
+  },
+  "glassEdge": {
+   "kind": "std",
+   "color": "glassEdgeC",
+   "rough": 0.1,
+   "metal": 0,
+   "env": 0.8,
+   "opacity": 0.85
+  },
+  "modDot": {
+   "kind": "std",
+   "color": "modC",
+   "emissive": "modC",
+   "ei": 1.2,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "crack": {
+   "kind": "std",
+   "color": "laserC",
+   "emissive": "laserC",
+   "ei": 0.6,
+   "rough": 0.6,
+   "metal": 0
+  },
+  "hot": {
+   "kind": "std",
+   "color": "heaterC",
+   "emissive": "heaterC",
+   "ei": 0.9,
+   "opacity": 0.9,
+   "rough": 1,
+   "metal": 0
+  },
+  "coolDot": {
+   "kind": "std",
+   "color": "chillC",
+   "emissive": "chillC",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "sigDot": {
+   "kind": "std",
+   "color": "powC",
+   "emissive": "powC",
+   "ei": 1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "hole": {
+   "kind": "std",
+   "color": "rubber",
+   "rough": 1,
+   "metal": 0
+  },
+  "tray": {
+   "kind": "std",
+   "color": "trayC",
+   "rough": 0.7,
+   "metal": 0.05
+  },
+  "pocket": {
+   "kind": "std",
+   "color": "pocketC",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "hous": {
+   "kind": "phys",
+   "color": "housC",
+   "rough": 0.3,
+   "metal": 0.1,
+   "clearcoat": 0.6,
+   "opacity": 0.36,
+   "env": 0.6
+  },
+  "pei": {
+   "kind": "std",
+   "color": "peiC",
+   "rough": 0.55,
+   "metal": 0,
+   "env": 0.2
+  },
+  "barrelCut": {
+   "kind": "phys",
+   "color": "padAu",
+   "rough": 0.25,
+   "metal": 0.7,
+   "opacity": 0.4,
+   "env": 0.8
+  },
+  "okLamp": {
+   "kind": "std",
+   "color": "okC",
+   "emissive": "okC",
+   "ei": 0.6,
+   "rough": 0.4,
+   "metal": 0
+  },
+  "badLamp": {
+   "kind": "std",
+   "color": "badC",
+   "emissive": "badC",
+   "ei": 0.6,
+   "rough": 0.4,
+   "metal": 0
+  },
+  "sig2Dot": {
+   "kind": "std",
+   "color": "sig2C",
+   "emissive": "sig2C",
+   "ei": 1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "lid": {
+   "kind": "std",
+   "color": "lidC",
+   "rough": 0.3,
+   "metal": 0.85,
+   "env": 0.7,
+   "tex": "brushed",
+   "texScale": 1
+  },
+  "conn": {
+   "kind": "std",
+   "color": "rubber",
+   "rough": 0.6,
+   "metal": 0.1
+  },
+  "kraftD": {
+   "kind": "std",
+   "color": "kraftC",
+   "rough": 0.95,
+   "metal": 0,
+   "emissive": "kraftC",
+   "ei": 0
+  },
+  "cold": {
+   "kind": "std",
+   "color": "coldC",
+   "rough": 0.35,
+   "metal": 0.6,
+   "env": 0.6
+  },
+  "pcbT": {
+   "kind": "std",
+   "color": "pcbC",
+   "rough": 0.5,
+   "metal": 0.1,
+   "tex": "traces",
+   "texScale": 2
+  },
+  "t_sign-good": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/sign-good.png"
+  },
+  "t_sign-bad": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/sign-bad.png"
+  },
+  "t_sign-advantest": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/sign-advantest.png"
+  },
+  "t_sign-teradyne": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/sign-teradyne.png"
+  },
+  "t_sign-winway": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/sign-winway.png"
+  },
+  "t_sign-honprec": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/sign-honprec.png"
+  },
+  "t_flag-JP": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/flag-JP.png"
+  },
+  "t_flag-US": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/flag-US.png"
+  },
+  "t_flag-TW": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/flag-TW.png"
+  },
+  "t_sign-final": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/sign-final.png"
+  }
+ },
+ "partNames": {},
+ "layers": [
+  {
+   "id": "floor",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    260,
+    2,
+    80,
+    0
+   ],
+   "bg": true
+  },
+  {
+   "id": "tMain",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    7,
+    9.5,
+    -6.5,
+    4.75
+   ]
+  },
+  {
+   "id": "tCable",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2,
+    4,
+    -4,
+    5.5
+   ]
+  },
+  {
+   "id": "tMan",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    4,
+    8,
+    -1,
+    4
+   ]
+  },
+  {
+   "id": "tHdBase",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6.4,
+    0.6,
+    -2,
+    2.6
+   ]
+  },
+  {
+   "id": "tHdCardA",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    5.6,
+    2.3,
+    -2,
+    4
+   ]
+  },
+  {
+   "id": "tHdCardB",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    5.6,
+    2.3,
+    -2,
+    4
+   ]
+  },
+  {
+   "id": "tHdCase",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6.4,
+    3,
+    -2,
+    4.2
+   ]
+  },
+  {
+   "id": "tHand",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    14,
+    7,
+    1.5,
+    3.5
+   ]
+  },
+  {
+   "id": "tBad",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1,
+    1,
+    -4,
+    6.6
+   ]
+  },
+  {
+   "id": "sLB",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    13,
+    0.8,
+    40,
+    0.4
+   ]
+  },
+  {
+   "id": "sRet",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    7.6,
+    0.4,
+    40,
+    1
+   ]
+  },
+  {
+   "id": "sPin",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    2,
+    40,
+    2
+   ]
+  },
+  {
+   "id": "sPinF",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    2,
+    40,
+    2
+   ]
+  },
+  {
+   "id": "sTip",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    0.6,
+    40,
+    3
+   ]
+  },
+  {
+   "id": "sBody",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    7.6,
+    1.8,
+    40,
+    2.1
+   ]
+  },
+  {
+   "id": "sTop",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    7.6,
+    0.5,
+    40,
+    3.25
+   ]
+  },
+  {
+   "id": "sChip",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    1.2,
+    40,
+    3.9
+   ]
+  },
+  {
+   "id": "sLid",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    7,
+    3.5,
+    40,
+    5.8
+   ]
+  },
+  {
+   "id": "hDeck",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    30,
+    1,
+    80,
+    0.3
+   ],
+   "bg": true
+  },
+  {
+   "id": "hIn",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    0.6,
+    70,
+    0.9
+   ]
+  },
+  {
+   "id": "hGood",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    0.6,
+    88,
+    0.9
+   ]
+  },
+  {
+   "id": "hBad",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    3,
+    0.6,
+    93.4,
+    0.9
+   ]
+  },
+  {
+   "id": "hSigns",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    9,
+    2,
+    90.7,
+    3
+   ]
+  },
+  {
+   "id": "hSite",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    9,
+    1.6,
+    80,
+    1.2
+   ]
+  },
+  {
+   "id": "hCarr",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2,
+    2,
+    71.8,
+    9.5
+   ]
+  },
+  {
+   "id": "hPick",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.6,
+    7,
+    71.8,
+    6
+   ]
+  },
+  {
+   "id": "hCarry",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.4,
+    0.4,
+    71.8,
+    1.2
+   ]
+  },
+  {
+   "id": "hChipB",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.4,
+    0.4,
+    81.8,
+    2.4
+   ]
+  },
+  {
+   "id": "hPrHeat",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2.4,
+    0.3,
+    81.8,
+    2.7
+   ]
+  },
+  {
+   "id": "hPrCold",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2.6,
+    1,
+    81.8,
+    3.3
+   ]
+  },
+  {
+   "id": "hPrCase",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    3.2,
+    3.6,
+    81.8,
+    5.6
+   ]
+  },
+  {
+   "id": "cAdv",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    6.6,
+    108,
+    3.3
+   ]
+  },
+  {
+   "id": "cTer",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    6.6,
+    116,
+    3.3
+   ]
+  },
+  {
+   "id": "cWin",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    6.6,
+    124,
+    3.3
+   ]
+  },
+  {
+   "id": "cHon",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    6.6,
+    132,
+    3.3
+   ]
+  },
+  {
+   "id": "cfAdv",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2,
+    6,
+    111.95,
+    3
+   ]
+  },
+  {
+   "id": "cfTer",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2,
+    6,
+    119.95,
+    3
+   ]
+  },
+  {
+   "id": "cfWin",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2,
+    6,
+    127.95,
+    3
+   ]
+  },
+  {
+   "id": "cfHon",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2,
+    6,
+    135.95000000000002,
+    3
+   ]
+  },
+  {
+   "id": "nBase",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    14,
+    0.5,
+    160,
+    0.25
+   ]
+  },
+  {
+   "id": "nStack",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    2,
+    157,
+    1.4
+   ]
+  },
+  {
+   "id": "nBox",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    5,
+    1.6,
+    163.6,
+    1.3
+   ]
+  },
+  {
+   "id": "nOven",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    5,
+    5.2,
+    163.1,
+    3
+   ]
+  },
+  {
+   "id": "nSign",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    4,
+    2,
+    156.8,
+    6
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "floor",
+   "layer": "floor",
+   "shape": "slab",
+   "size": [
+    280,
+    0.5,
+    60
+   ],
+   "r": 0.2,
+   "pos": [
+    80,
+    -0.25,
+    0
+   ],
+   "mat": "floor"
+  },
+  {
+   "id": "floorSeam",
+   "layer": "floor",
+   "shape": "slab",
+   "size": [
+    280,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    80,
+    0.01,
+    0
+   ],
+   "at": [
+    [
+     0,
+     0,
+     -20
+    ],
+    [
+     0,
+     0,
+     -15
+    ],
+    [
+     0,
+     0,
+     -10
+    ],
+    [
+     0,
+     0,
+     -5
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     5
+    ],
+    [
+     0,
+     0,
+     10
+    ],
+    [
+     0,
+     0,
+     15
+    ],
+    [
+     0,
+     0,
+     20
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "tMainB",
+   "layer": "tMain",
+   "shape": "box",
+   "size": [
+    7,
+    8.6,
+    6
+   ],
+   "pos": [
+    -6.5,
+    4.7,
+    -8
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "tMainPl",
+   "layer": "tMain",
+   "shape": "box",
+   "size": [
+    7.2,
+    0.4,
+    6.2
+   ],
+   "pos": [
+    -6.5,
+    0.2,
+    -8
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tMainTop",
+   "layer": "tMain",
+   "shape": "box",
+   "size": [
+    7.1,
+    0.5,
+    6.1
+   ],
+   "pos": [
+    -6.5,
+    9.25,
+    -8
+   ],
+   "mat": "band"
+  },
+  {
+   "id": "tMainDL",
+   "layer": "tMain",
+   "shape": "box",
+   "size": [
+    3.2,
+    8.2,
+    0.06
+   ],
+   "pos": [
+    -8.2,
+    4.7,
+    -4.97
+   ],
+   "mat": "panel2"
+  },
+  {
+   "id": "tMainDR",
+   "layer": "tMain",
+   "shape": "box",
+   "size": [
+    3.2,
+    8.2,
+    0.06
+   ],
+   "pos": [
+    -4.8,
+    4.7,
+    -4.97
+   ],
+   "mat": "panel2"
+  },
+  {
+   "id": "tMainHdl",
+   "layer": "tMain",
+   "shape": "box",
+   "size": [
+    0.14,
+    1.2,
+    0.16
+   ],
+   "pos": [
+    7,
+    4.6,
+    -4.88
+   ],
+   "at": [
+    [
+     -13.85,
+     0,
+     0
+    ],
+    [
+     -13.15,
+     0,
+     0
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "tMainVent",
+   "layer": "tMain",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.1,
+    0.03
+   ],
+   "pos": [
+    7,
+    0,
+    -4.92
+   ],
+   "at": [
+    [
+     -11.8,
+     1,
+     0
+    ],
+    [
+     -11.8,
+     1.28,
+     0
+    ],
+    [
+     -11.8,
+     1.56,
+     0
+    ],
+    [
+     -11.8,
+     1.84,
+     0
+    ],
+    [
+     -11.8,
+     2.12,
+     0
+    ],
+    [
+     -11.8,
+     2.4,
+     0
+    ],
+    [
+     -11.8,
+     2.68,
+     0
+    ],
+    [
+     -11.8,
+     2.96,
+     0
+    ],
+    [
+     -11.8,
+     3.24,
+     0
+    ],
+    [
+     -11.8,
+     3.52,
+     0
+    ],
+    [
+     -15.2,
+     1,
+     0
+    ],
+    [
+     -15.2,
+     1.28,
+     0
+    ],
+    [
+     -15.2,
+     1.56,
+     0
+    ],
+    [
+     -15.2,
+     1.84,
+     0
+    ],
+    [
+     -15.2,
+     2.12,
+     0
+    ],
+    [
+     -15.2,
+     2.4,
+     0
+    ],
+    [
+     -15.2,
+     2.68,
+     0
+    ],
+    [
+     -15.2,
+     2.96,
+     0
+    ],
+    [
+     -15.2,
+     3.24,
+     0
+    ],
+    [
+     -15.2,
+     3.52,
+     0
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tMainScrF",
+   "layer": "tMain",
+   "shape": "box",
+   "size": [
+    2.4,
+    1.9,
+    0.03
+   ],
+   "pos": [
+    -8.2,
+    6.95,
+    -4.925
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tMainScr",
+   "layer": "tMain",
+   "shape": "box",
+   "size": [
+    2.1,
+    1.6,
+    0.02
+   ],
+   "pos": [
+    -8.2,
+    6.95,
+    -4.9
+   ],
+   "mat": "screen"
+  },
+  {
+   "id": "tMainWave",
+   "layer": "tMain",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.5,
+    0.01
+   ],
+   "pos": [
+    7,
+    0,
+    -4.88
+   ],
+   "at": [
+    [
+     -15.95,
+     6.8,
+     0
+    ],
+    [
+     -15.7,
+     7.15,
+     0
+    ],
+    [
+     -15.45,
+     6.8,
+     0
+    ],
+    [
+     -15.2,
+     7.15,
+     0
+    ],
+    [
+     -14.95,
+     6.8,
+     0
+    ],
+    [
+     -14.7,
+     7.15,
+     0
+    ],
+    [
+     -14.45,
+     6.8,
+     0
+    ],
+    [
+     -14.2,
+     7.15,
+     0
+    ]
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tMainLed",
+   "layer": "tMain",
+   "shape": "sphere",
+   "size": [
+    0.12
+   ],
+   "pos": [
+    7,
+    7.6,
+    -4.9
+   ],
+   "at": [
+    [
+     -12.6,
+     0,
+     0
+    ],
+    [
+     -12.1,
+     0,
+     0
+    ],
+    [
+     -11.6,
+     0,
+     0
+    ]
+   ],
+   "mat": "lampG"
+  },
+  {
+   "id": "tMainTag",
+   "layer": "tMain",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.6,
+    0.03
+   ],
+   "pos": [
+    -4.85,
+    6.7,
+    -4.925
+   ],
+   "mat": "warnY"
+  },
+  {
+   "id": "tMainScrew",
+   "layer": "tMain",
+   "shape": "cyl",
+   "size": [
+    0.07,
+    0.04
+   ],
+   "pos": [
+    7,
+    0,
+    -4.92
+   ],
+   "at": [
+    [
+     -16.6,
+     8.6,
+     0
+    ],
+    [
+     -10.4,
+     8.6,
+     0
+    ],
+    [
+     -16.6,
+     0.8,
+     0
+    ],
+    [
+     -10.4,
+     0.8,
+     0
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "tMainPole",
+   "layer": "tMain",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    1.1
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    -4,
+    10.05,
+    -10
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "tMainT0",
+   "layer": "tMain",
+   "shape": "cyl",
+   "size": [
+    0.22,
+    0.33
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    -4,
+    10.765,
+    -10
+   ],
+   "mat": "lampR"
+  },
+  {
+   "id": "tMainT1",
+   "layer": "tMain",
+   "shape": "cyl",
+   "size": [
+    0.22,
+    0.33
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    -4,
+    11.115,
+    -10
+   ],
+   "mat": "lampY"
+  },
+  {
+   "id": "tMainT2",
+   "layer": "tMain",
+   "shape": "cyl",
+   "size": [
+    0.22,
+    0.33
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    -4,
+    11.465,
+    -10
+   ],
+   "mat": "lampG"
+  },
+  {
+   "id": "tMainTCap",
+   "layer": "tMain",
+   "shape": "cyl",
+   "size": [
+    0.23,
+    0.07
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    -4,
+    11.665,
+    -10
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tMainFan",
+   "layer": "tMain",
+   "shape": "tube",
+   "size": [
+    0.7,
+    0.55,
+    0.06
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "pos": [
+    -2.97,
+    0,
+    -8
+   ],
+   "at": [
+    [
+     0,
+     3,
+     -1.5
+    ],
+    [
+     0,
+     3,
+     1.5
+    ],
+    [
+     0,
+     5.5,
+     -1.5
+    ],
+    [
+     0,
+     5.5,
+     1.5
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tMainFanHub",
+   "layer": "tMain",
+   "shape": "cyl",
+   "size": [
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "pos": [
+    -2.97,
+    0,
+    -8
+   ],
+   "at": [
+    [
+     0,
+     3,
+     -1.5
+    ],
+    [
+     0,
+     3,
+     1.5
+    ],
+    [
+     0,
+     5.5,
+     -1.5
+    ],
+    [
+     0,
+     5.5,
+     1.5
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "tCab10",
+   "layer": "tCable",
+   "shape": "cyl",
+   "size": [
+    0.34,
+    1.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    -4.6,
+    7.2,
+    -4.3
+   ],
+   "mat": "rubber",
+   "jmat": "rubber"
+  },
+  {
+   "id": "tCab11",
+   "layer": "tCable",
+   "shape": "cyl",
+   "size": [
+    0.34,
+    2.8
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    -4.6,
+    5.8,
+    -3.6
+   ],
+   "mat": "rubber",
+   "jmat": "rubber"
+  },
+  {
+   "id": "tCab1J1",
+   "layer": "tCable",
+   "shape": "sphere",
+   "size": [
+    0.4012
+   ],
+   "pos": [
+    -4.6,
+    7.2,
+    -3.6
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "tCab12",
+   "layer": "tCable",
+   "shape": "cyl",
+   "size": [
+    0.34,
+    0.75
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    -4.6,
+    4.4,
+    -3.225
+   ],
+   "mat": "rubber",
+   "jmat": "rubber"
+  },
+  {
+   "id": "tCab1J2",
+   "layer": "tCable",
+   "shape": "sphere",
+   "size": [
+    0.4012
+   ],
+   "pos": [
+    -4.6,
+    4.4,
+    -3.6
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "tCab20",
+   "layer": "tCable",
+   "shape": "cyl",
+   "size": [
+    0.34,
+    1.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    -3.6,
+    6.6,
+    -4.15
+   ],
+   "mat": "rubber",
+   "jmat": "rubber"
+  },
+  {
+   "id": "tCab21",
+   "layer": "tCable",
+   "shape": "cyl",
+   "size": [
+    0.34,
+    2.6
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    -3.6,
+    5.3,
+    -3.3
+   ],
+   "mat": "rubber",
+   "jmat": "rubber"
+  },
+  {
+   "id": "tCab2J1",
+   "layer": "tCable",
+   "shape": "sphere",
+   "size": [
+    0.4012
+   ],
+   "pos": [
+    -3.6,
+    6.6,
+    -3.3
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "tCab22",
+   "layer": "tCable",
+   "shape": "cyl",
+   "size": [
+    0.34,
+    0.45
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    -3.6,
+    4,
+    -3.075
+   ],
+   "mat": "rubber",
+   "jmat": "rubber"
+  },
+  {
+   "id": "tCab2J2",
+   "layer": "tCable",
+   "shape": "sphere",
+   "size": [
+    0.4012
+   ],
+   "pos": [
+    -3.6,
+    4,
+    -3.3
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "tCabC1y",
+   "layer": "tCable",
+   "shape": "tube",
+   "size": [
+    0.4590000000000001,
+    0.323,
+    0.08
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -4.6,
+     6.267,
+     -3.6
+    ],
+    [
+     -4.6,
+     5.333,
+     -3.6
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tCabC1z",
+   "layer": "tCable",
+   "shape": "tube",
+   "size": [
+    0.4590000000000001,
+    0.323,
+    0.08
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -4.6,
+     7.2,
+     -4.3
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tCabC2y",
+   "layer": "tCable",
+   "shape": "tube",
+   "size": [
+    0.4590000000000001,
+    0.323,
+    0.08
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -3.6,
+     5.3,
+     -3.3
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tCabC2z",
+   "layer": "tCable",
+   "shape": "tube",
+   "size": [
+    0.4590000000000001,
+    0.323,
+    0.08
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -3.6,
+     6.6,
+     -4.15
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tManFoot",
+   "layer": "tMan",
+   "shape": "box",
+   "size": [
+    4,
+    0.4,
+    3
+   ],
+   "pos": [
+    -1,
+    0.2,
+    -5.1
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tManCol",
+   "layer": "tMan",
+   "shape": "box",
+   "size": [
+    2,
+    7.6,
+    1.4
+   ],
+   "pos": [
+    -1,
+    4.2,
+    -5.1
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "tManCw",
+   "layer": "tMan",
+   "shape": "box",
+   "size": [
+    2.4,
+    1.6,
+    0.6
+   ],
+   "pos": [
+    -1,
+    6.8,
+    -6.1
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tManArm",
+   "layer": "tMan",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.6,
+    1.6
+   ],
+   "pos": [
+    -1,
+    3,
+    -3.6
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "tManBolt",
+   "layer": "tMan",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    0.05
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    1,
+    0.42,
+    0
+   ],
+   "at": [
+    [
+     -3.6,
+     0,
+     -6.2
+    ],
+    [
+     -0.4,
+     0,
+     -6.2
+    ],
+    [
+     -3.6,
+     0,
+     -4
+    ],
+    [
+     -0.4,
+     0,
+     -4
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "tManRail",
+   "layer": "tMan",
+   "shape": "box",
+   "size": [
+    0.2,
+    6.6,
+    0.1
+   ],
+   "pos": [
+    1,
+    4.4,
+    -4.36
+   ],
+   "at": [
+    [
+     -2.7,
+     0,
+     0
+    ],
+    [
+     -1.3,
+     0,
+     0
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "tHdDock",
+   "layer": "tHdBase",
+   "shape": "box",
+   "size": [
+    6.4,
+    0.3,
+    5.6
+   ],
+   "pos": [
+    -2,
+    2.55,
+    0
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "tHdLB",
+   "layer": "tHdBase",
+   "shape": "box",
+   "size": [
+    5.8,
+    0.14,
+    5
+   ],
+   "pos": [
+    -2,
+    2.77,
+    0
+   ],
+   "mat": "pcbT"
+  },
+  {
+   "id": "tHdLBPad",
+   "layer": "tHdBase",
+   "shape": "cyl",
+   "size": [
+    0.07,
+    0.02
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    2.85,
+    0
+   ],
+   "at": [
+    [
+     -4.3,
+     0,
+     -1.8
+    ],
+    [
+     -4.3,
+     0,
+     -1.2
+    ],
+    [
+     -4.3,
+     0,
+     -0.6
+    ],
+    [
+     -4.3,
+     0,
+     0
+    ],
+    [
+     -4.3,
+     0,
+     0.6
+    ],
+    [
+     -4.3,
+     0,
+     1.2
+    ],
+    [
+     -4.3,
+     0,
+     1.8
+    ],
+    [
+     -3.68,
+     0,
+     -1.8
+    ],
+    [
+     -3.68,
+     0,
+     -1.2
+    ],
+    [
+     -3.68,
+     0,
+     -0.6
+    ],
+    [
+     -3.68,
+     0,
+     0
+    ],
+    [
+     -3.68,
+     0,
+     0.6
+    ],
+    [
+     -3.68,
+     0,
+     1.2
+    ],
+    [
+     -3.68,
+     0,
+     1.8
+    ],
+    [
+     -3.06,
+     0,
+     -1.8
+    ],
+    [
+     -3.06,
+     0,
+     -1.2
+    ],
+    [
+     -3.06,
+     0,
+     -0.6
+    ],
+    [
+     -3.06,
+     0,
+     0
+    ],
+    [
+     -3.06,
+     0,
+     0.6
+    ],
+    [
+     -3.06,
+     0,
+     1.2
+    ],
+    [
+     -3.06,
+     0,
+     1.8
+    ],
+    [
+     -2.44,
+     0,
+     -1.8
+    ],
+    [
+     -2.44,
+     0,
+     -1.2
+    ],
+    [
+     -2.44,
+     0,
+     -0.6
+    ],
+    [
+     -2.44,
+     0,
+     0
+    ],
+    [
+     -2.44,
+     0,
+     0.6
+    ],
+    [
+     -2.44,
+     0,
+     1.2
+    ],
+    [
+     -2.44,
+     0,
+     1.8
+    ],
+    [
+     -1.82,
+     0,
+     -1.8
+    ],
+    [
+     -1.82,
+     0,
+     -1.2
+    ],
+    [
+     -1.82,
+     0,
+     -0.6
+    ],
+    [
+     -1.82,
+     0,
+     0
+    ],
+    [
+     -1.82,
+     0,
+     0.6
+    ],
+    [
+     -1.82,
+     0,
+     1.2
+    ],
+    [
+     -1.82,
+     0,
+     1.8
+    ],
+    [
+     -1.2,
+     0,
+     -1.8
+    ],
+    [
+     -1.2,
+     0,
+     -1.2
+    ],
+    [
+     -1.2,
+     0,
+     -0.6
+    ],
+    [
+     -1.2,
+     0,
+     0
+    ],
+    [
+     -1.2,
+     0,
+     0.6
+    ],
+    [
+     -1.2,
+     0,
+     1.2
+    ],
+    [
+     -1.2,
+     0,
+     1.8
+    ],
+    [
+     -0.58,
+     0,
+     -1.8
+    ],
+    [
+     -0.58,
+     0,
+     -1.2
+    ],
+    [
+     -0.58,
+     0,
+     -0.6
+    ],
+    [
+     -0.58,
+     0,
+     0
+    ],
+    [
+     -0.58,
+     0,
+     0.6
+    ],
+    [
+     -0.58,
+     0,
+     1.2
+    ],
+    [
+     -0.58,
+     0,
+     1.8
+    ],
+    [
+     0.04,
+     0,
+     -1.8
+    ],
+    [
+     0.04,
+     0,
+     -1.2
+    ],
+    [
+     0.04,
+     0,
+     -0.6
+    ],
+    [
+     0.04,
+     0,
+     0
+    ],
+    [
+     0.04,
+     0,
+     0.6
+    ],
+    [
+     0.04,
+     0,
+     1.2
+    ],
+    [
+     0.04,
+     0,
+     1.8
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tHdCam",
+   "layer": "tHdBase",
+   "shape": "cyl",
+   "size": [
+    0.22,
+    0.3
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    2.85,
+    0
+   ],
+   "at": [
+    [
+     -4.9,
+     0,
+     -2.5
+    ],
+    [
+     0.9,
+     0,
+     -2.5
+    ],
+    [
+     -4.9,
+     0,
+     2.5
+    ],
+    [
+     0.9,
+     0,
+     2.5
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "tHdCardAB",
+   "layer": "tHdCardA",
+   "shape": "box",
+   "size": [
+    0.08,
+    2.2,
+    4.2
+   ],
+   "pos": [
+    0,
+    4,
+    0
+   ],
+   "at": [
+    [
+     -4.3,
+     0,
+     0
+    ],
+    [
+     -3.06,
+     0,
+     0
+    ],
+    [
+     -1.82,
+     0,
+     0
+    ],
+    [
+     -0.58,
+     0,
+     0
+    ]
+   ],
+   "mat": "pcbT"
+  },
+  {
+   "id": "tHdCardAEdge",
+   "layer": "tHdCardA",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.1,
+    3.6
+   ],
+   "pos": [
+    0,
+    2.95,
+    0
+   ],
+   "at": [
+    [
+     -4.3,
+     0,
+     0
+    ],
+    [
+     -3.06,
+     0,
+     0
+    ],
+    [
+     -1.82,
+     0,
+     0
+    ],
+    [
+     -0.58,
+     0,
+     0
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tHdCardAIc",
+   "layer": "tHdCardA",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.42,
+    0.42
+   ],
+   "pos": [
+    0.07,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -4.3,
+     3.5,
+     -1.3
+    ],
+    [
+     -4.3,
+     3.5,
+     0
+    ],
+    [
+     -4.3,
+     3.5,
+     1.3
+    ],
+    [
+     -4.3,
+     4.4,
+     -1.3
+    ],
+    [
+     -4.3,
+     4.4,
+     1.3
+    ],
+    [
+     -3.06,
+     3.5,
+     -1.3
+    ],
+    [
+     -3.06,
+     3.5,
+     0
+    ],
+    [
+     -3.06,
+     3.5,
+     1.3
+    ],
+    [
+     -3.06,
+     4.4,
+     -1.3
+    ],
+    [
+     -3.06,
+     4.4,
+     1.3
+    ],
+    [
+     -1.82,
+     3.5,
+     -1.3
+    ],
+    [
+     -1.82,
+     3.5,
+     0
+    ],
+    [
+     -1.82,
+     3.5,
+     1.3
+    ],
+    [
+     -1.82,
+     4.4,
+     -1.3
+    ],
+    [
+     -1.82,
+     4.4,
+     1.3
+    ],
+    [
+     -0.58,
+     3.5,
+     -1.3
+    ],
+    [
+     -0.58,
+     3.5,
+     0
+    ],
+    [
+     -0.58,
+     3.5,
+     1.3
+    ],
+    [
+     -0.58,
+     4.4,
+     -1.3
+    ],
+    [
+     -0.58,
+     4.4,
+     1.3
+    ]
+   ],
+   "mat": "die2"
+  },
+  {
+   "id": "tHdCardASink",
+   "layer": "tHdCardA",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.5,
+    0.05
+   ],
+   "pos": [
+    0.12,
+    4.4,
+    0
+   ],
+   "at": [
+    [
+     -4.3,
+     0,
+     -0.38
+    ],
+    [
+     -4.3,
+     0,
+     -0.23
+    ],
+    [
+     -4.3,
+     0,
+     -0.08
+    ],
+    [
+     -4.3,
+     0,
+     0.07
+    ],
+    [
+     -4.3,
+     0,
+     0.22
+    ],
+    [
+     -4.3,
+     0,
+     0.37
+    ],
+    [
+     -3.06,
+     0,
+     -0.38
+    ],
+    [
+     -3.06,
+     0,
+     -0.23
+    ],
+    [
+     -3.06,
+     0,
+     -0.08
+    ],
+    [
+     -3.06,
+     0,
+     0.07
+    ],
+    [
+     -3.06,
+     0,
+     0.22
+    ],
+    [
+     -3.06,
+     0,
+     0.37
+    ],
+    [
+     -1.82,
+     0,
+     -0.38
+    ],
+    [
+     -1.82,
+     0,
+     -0.23
+    ],
+    [
+     -1.82,
+     0,
+     -0.08
+    ],
+    [
+     -1.82,
+     0,
+     0.07
+    ],
+    [
+     -1.82,
+     0,
+     0.22
+    ],
+    [
+     -1.82,
+     0,
+     0.37
+    ],
+    [
+     -0.58,
+     0,
+     -0.38
+    ],
+    [
+     -0.58,
+     0,
+     -0.23
+    ],
+    [
+     -0.58,
+     0,
+     -0.08
+    ],
+    [
+     -0.58,
+     0,
+     0.07
+    ],
+    [
+     -0.58,
+     0,
+     0.22
+    ],
+    [
+     -0.58,
+     0,
+     0.37
+    ]
+   ],
+   "mat": "alu"
+  },
+  {
+   "id": "tHdCardACap",
+   "layer": "tHdCardA",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.12,
+    0.2
+   ],
+   "pos": [
+    0.065,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -4.3,
+     3,
+     -1.9
+    ],
+    [
+     -4.3,
+     3.2,
+     -1.15
+    ],
+    [
+     -4.3,
+     3,
+     -0.4
+    ],
+    [
+     -4.3,
+     3.2,
+     0.35
+    ],
+    [
+     -4.3,
+     3,
+     1.1
+    ],
+    [
+     -4.3,
+     3.2,
+     1.85
+    ],
+    [
+     -3.06,
+     3,
+     -1.9
+    ],
+    [
+     -3.06,
+     3.2,
+     -1.15
+    ],
+    [
+     -3.06,
+     3,
+     -0.4
+    ],
+    [
+     -3.06,
+     3.2,
+     0.35
+    ],
+    [
+     -3.06,
+     3,
+     1.1
+    ],
+    [
+     -3.06,
+     3.2,
+     1.85
+    ],
+    [
+     -1.82,
+     3,
+     -1.9
+    ],
+    [
+     -1.82,
+     3.2,
+     -1.15
+    ],
+    [
+     -1.82,
+     3,
+     -0.4
+    ],
+    [
+     -1.82,
+     3.2,
+     0.35
+    ],
+    [
+     -1.82,
+     3,
+     1.1
+    ],
+    [
+     -1.82,
+     3.2,
+     1.85
+    ],
+    [
+     -0.58,
+     3,
+     -1.9
+    ],
+    [
+     -0.58,
+     3.2,
+     -1.15
+    ],
+    [
+     -0.58,
+     3,
+     -0.4
+    ],
+    [
+     -0.58,
+     3.2,
+     0.35
+    ],
+    [
+     -0.58,
+     3,
+     1.1
+    ],
+    [
+     -0.58,
+     3.2,
+     1.85
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tHdCardALed",
+   "layer": "tHdCardA",
+   "shape": "sphere",
+   "size": [
+    0.05
+   ],
+   "pos": [
+    0,
+    0,
+    2.12
+   ],
+   "at": [
+    [
+     -4.3,
+     4.7,
+     0
+    ],
+    [
+     -4.3,
+     4.55,
+     0
+    ],
+    [
+     -3.06,
+     4.7,
+     0
+    ],
+    [
+     -3.06,
+     4.55,
+     0
+    ],
+    [
+     -1.82,
+     4.7,
+     0
+    ],
+    [
+     -1.82,
+     4.55,
+     0
+    ],
+    [
+     -0.58,
+     4.7,
+     0
+    ],
+    [
+     -0.58,
+     4.55,
+     0
+    ]
+   ],
+   "mat": "lampG"
+  },
+  {
+   "id": "tHdCardAConn",
+   "layer": "tHdCardA",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.5,
+    0.16
+   ],
+   "pos": [
+    0,
+    3.6,
+    2.12
+   ],
+   "at": [
+    [
+     -4.3,
+     0,
+     0
+    ],
+    [
+     -3.06,
+     0,
+     0
+    ],
+    [
+     -1.82,
+     0,
+     0
+    ],
+    [
+     -0.58,
+     0,
+     0
+    ]
+   ],
+   "mat": "conn"
+  },
+  {
+   "id": "tHdCardAEject",
+   "layer": "tHdCardA",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.3,
+    0.3
+   ],
+   "pos": [
+    0,
+    5,
+    2
+   ],
+   "at": [
+    [
+     -4.3,
+     0,
+     0
+    ],
+    [
+     -3.06,
+     0,
+     0
+    ],
+    [
+     -1.82,
+     0,
+     0
+    ],
+    [
+     -0.58,
+     0,
+     0
+    ]
+   ],
+   "mat": "estop"
+  },
+  {
+   "id": "tHdCardBB",
+   "layer": "tHdCardB",
+   "shape": "box",
+   "size": [
+    0.08,
+    2.2,
+    4.2
+   ],
+   "pos": [
+    0,
+    4,
+    0
+   ],
+   "at": [
+    [
+     -3.68,
+     0,
+     0
+    ],
+    [
+     -2.44,
+     0,
+     0
+    ],
+    [
+     -1.2,
+     0,
+     0
+    ],
+    [
+     0.04,
+     0,
+     0
+    ]
+   ],
+   "mat": "pcbT"
+  },
+  {
+   "id": "tHdCardBEdge",
+   "layer": "tHdCardB",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.1,
+    3.6
+   ],
+   "pos": [
+    0,
+    2.95,
+    0
+   ],
+   "at": [
+    [
+     -3.68,
+     0,
+     0
+    ],
+    [
+     -2.44,
+     0,
+     0
+    ],
+    [
+     -1.2,
+     0,
+     0
+    ],
+    [
+     0.04,
+     0,
+     0
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tHdCardBIc",
+   "layer": "tHdCardB",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.42,
+    0.42
+   ],
+   "pos": [
+    0.07,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -3.68,
+     3.5,
+     -1.3
+    ],
+    [
+     -3.68,
+     3.5,
+     0
+    ],
+    [
+     -3.68,
+     3.5,
+     1.3
+    ],
+    [
+     -3.68,
+     4.4,
+     -1.3
+    ],
+    [
+     -3.68,
+     4.4,
+     1.3
+    ],
+    [
+     -2.44,
+     3.5,
+     -1.3
+    ],
+    [
+     -2.44,
+     3.5,
+     0
+    ],
+    [
+     -2.44,
+     3.5,
+     1.3
+    ],
+    [
+     -2.44,
+     4.4,
+     -1.3
+    ],
+    [
+     -2.44,
+     4.4,
+     1.3
+    ],
+    [
+     -1.2,
+     3.5,
+     -1.3
+    ],
+    [
+     -1.2,
+     3.5,
+     0
+    ],
+    [
+     -1.2,
+     3.5,
+     1.3
+    ],
+    [
+     -1.2,
+     4.4,
+     -1.3
+    ],
+    [
+     -1.2,
+     4.4,
+     1.3
+    ],
+    [
+     0.04,
+     3.5,
+     -1.3
+    ],
+    [
+     0.04,
+     3.5,
+     0
+    ],
+    [
+     0.04,
+     3.5,
+     1.3
+    ],
+    [
+     0.04,
+     4.4,
+     -1.3
+    ],
+    [
+     0.04,
+     4.4,
+     1.3
+    ]
+   ],
+   "mat": "die2"
+  },
+  {
+   "id": "tHdCardBSink",
+   "layer": "tHdCardB",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.5,
+    0.05
+   ],
+   "pos": [
+    0.12,
+    4.4,
+    0
+   ],
+   "at": [
+    [
+     -3.68,
+     0,
+     -0.38
+    ],
+    [
+     -3.68,
+     0,
+     -0.23
+    ],
+    [
+     -3.68,
+     0,
+     -0.08
+    ],
+    [
+     -3.68,
+     0,
+     0.07
+    ],
+    [
+     -3.68,
+     0,
+     0.22
+    ],
+    [
+     -3.68,
+     0,
+     0.37
+    ],
+    [
+     -2.44,
+     0,
+     -0.38
+    ],
+    [
+     -2.44,
+     0,
+     -0.23
+    ],
+    [
+     -2.44,
+     0,
+     -0.08
+    ],
+    [
+     -2.44,
+     0,
+     0.07
+    ],
+    [
+     -2.44,
+     0,
+     0.22
+    ],
+    [
+     -2.44,
+     0,
+     0.37
+    ],
+    [
+     -1.2,
+     0,
+     -0.38
+    ],
+    [
+     -1.2,
+     0,
+     -0.23
+    ],
+    [
+     -1.2,
+     0,
+     -0.08
+    ],
+    [
+     -1.2,
+     0,
+     0.07
+    ],
+    [
+     -1.2,
+     0,
+     0.22
+    ],
+    [
+     -1.2,
+     0,
+     0.37
+    ],
+    [
+     0.04,
+     0,
+     -0.38
+    ],
+    [
+     0.04,
+     0,
+     -0.23
+    ],
+    [
+     0.04,
+     0,
+     -0.08
+    ],
+    [
+     0.04,
+     0,
+     0.07
+    ],
+    [
+     0.04,
+     0,
+     0.22
+    ],
+    [
+     0.04,
+     0,
+     0.37
+    ]
+   ],
+   "mat": "alu"
+  },
+  {
+   "id": "tHdCardBCap",
+   "layer": "tHdCardB",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.12,
+    0.2
+   ],
+   "pos": [
+    0.065,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -3.68,
+     3,
+     -1.9
+    ],
+    [
+     -3.68,
+     3.2,
+     -1.15
+    ],
+    [
+     -3.68,
+     3,
+     -0.4
+    ],
+    [
+     -3.68,
+     3.2,
+     0.35
+    ],
+    [
+     -3.68,
+     3,
+     1.1
+    ],
+    [
+     -3.68,
+     3.2,
+     1.85
+    ],
+    [
+     -2.44,
+     3,
+     -1.9
+    ],
+    [
+     -2.44,
+     3.2,
+     -1.15
+    ],
+    [
+     -2.44,
+     3,
+     -0.4
+    ],
+    [
+     -2.44,
+     3.2,
+     0.35
+    ],
+    [
+     -2.44,
+     3,
+     1.1
+    ],
+    [
+     -2.44,
+     3.2,
+     1.85
+    ],
+    [
+     -1.2,
+     3,
+     -1.9
+    ],
+    [
+     -1.2,
+     3.2,
+     -1.15
+    ],
+    [
+     -1.2,
+     3,
+     -0.4
+    ],
+    [
+     -1.2,
+     3.2,
+     0.35
+    ],
+    [
+     -1.2,
+     3,
+     1.1
+    ],
+    [
+     -1.2,
+     3.2,
+     1.85
+    ],
+    [
+     0.04,
+     3,
+     -1.9
+    ],
+    [
+     0.04,
+     3.2,
+     -1.15
+    ],
+    [
+     0.04,
+     3,
+     -0.4
+    ],
+    [
+     0.04,
+     3.2,
+     0.35
+    ],
+    [
+     0.04,
+     3,
+     1.1
+    ],
+    [
+     0.04,
+     3.2,
+     1.85
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tHdCardBLed",
+   "layer": "tHdCardB",
+   "shape": "sphere",
+   "size": [
+    0.05
+   ],
+   "pos": [
+    0,
+    0,
+    2.12
+   ],
+   "at": [
+    [
+     -3.68,
+     4.7,
+     0
+    ],
+    [
+     -3.68,
+     4.55,
+     0
+    ],
+    [
+     -2.44,
+     4.7,
+     0
+    ],
+    [
+     -2.44,
+     4.55,
+     0
+    ],
+    [
+     -1.2,
+     4.7,
+     0
+    ],
+    [
+     -1.2,
+     4.55,
+     0
+    ],
+    [
+     0.04,
+     4.7,
+     0
+    ],
+    [
+     0.04,
+     4.55,
+     0
+    ]
+   ],
+   "mat": "lampG"
+  },
+  {
+   "id": "tHdCardBConn",
+   "layer": "tHdCardB",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.5,
+    0.16
+   ],
+   "pos": [
+    0,
+    3.6,
+    2.12
+   ],
+   "at": [
+    [
+     -3.68,
+     0,
+     0
+    ],
+    [
+     -2.44,
+     0,
+     0
+    ],
+    [
+     -1.2,
+     0,
+     0
+    ],
+    [
+     0.04,
+     0,
+     0
+    ]
+   ],
+   "mat": "conn"
+  },
+  {
+   "id": "tHdCardBEject",
+   "layer": "tHdCardB",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.3,
+    0.3
+   ],
+   "pos": [
+    0,
+    5,
+    2
+   ],
+   "at": [
+    [
+     -3.68,
+     0,
+     0
+    ],
+    [
+     -2.44,
+     0,
+     0
+    ],
+    [
+     -1.2,
+     0,
+     0
+    ],
+    [
+     0.04,
+     0,
+     0
+    ]
+   ],
+   "mat": "estop"
+  },
+  {
+   "id": "tHdTop",
+   "layer": "tHdCase",
+   "shape": "box",
+   "size": [
+    6.4,
+    0.3,
+    5.6
+   ],
+   "pos": [
+    -2,
+    5.45,
+    0
+   ],
+   "mat": "panel2"
+  },
+  {
+   "id": "tHdWF",
+   "layer": "tHdCase",
+   "shape": "box",
+   "size": [
+    6.4,
+    2.6,
+    0.1
+   ],
+   "pos": [
+    -2,
+    4,
+    2.75
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "tHdWB",
+   "layer": "tHdCase",
+   "shape": "box",
+   "size": [
+    6.4,
+    2.6,
+    0.1
+   ],
+   "pos": [
+    -2,
+    4,
+    -2.75
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "tHdWL",
+   "layer": "tHdCase",
+   "shape": "box",
+   "size": [
+    0.1,
+    2.6,
+    5.4
+   ],
+   "pos": [
+    -5.15,
+    4,
+    0
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "tHdWR",
+   "layer": "tHdCase",
+   "shape": "box",
+   "size": [
+    0.1,
+    2.6,
+    5.4
+   ],
+   "pos": [
+    1.15,
+    4,
+    0
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "tHdBand",
+   "layer": "tHdCase",
+   "shape": "box",
+   "size": [
+    6.4,
+    0.2,
+    0.03
+   ],
+   "pos": [
+    -2,
+    5,
+    2.815
+   ],
+   "mat": "band"
+  },
+  {
+   "id": "tHdFan",
+   "layer": "tHdCase",
+   "shape": "tube",
+   "size": [
+    0.6,
+    0.48,
+    0.05
+   ],
+   "pos": [
+    0,
+    3.9,
+    2.83
+   ],
+   "at": [
+    [
+     -3.8,
+     0,
+     0
+    ],
+    [
+     -2.2,
+     0,
+     0
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tHdFanHub",
+   "layer": "tHdCase",
+   "shape": "cyl",
+   "size": [
+    0.16,
+    0.05
+   ],
+   "pos": [
+    0,
+    3.9,
+    2.83
+   ],
+   "at": [
+    [
+     -3.8,
+     0,
+     0
+    ],
+    [
+     -2.2,
+     0,
+     0
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "tHdVent",
+   "layer": "tHdCase",
+   "shape": "box",
+   "size": [
+    0.08,
+    1.4,
+    0.02
+   ],
+   "pos": [
+    0,
+    3.9,
+    2.82
+   ],
+   "at": [
+    [
+     -0.9,
+     0,
+     0
+    ],
+    [
+     -0.6,
+     0,
+     0
+    ],
+    [
+     -0.3,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.3,
+     0,
+     0
+    ],
+    [
+     0.6,
+     0,
+     0
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tHdHdl",
+   "layer": "tHdCase",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.14,
+    0.14
+   ],
+   "pos": [
+    0,
+    5.75,
+    0
+   ],
+   "at": [
+    [
+     -3.8,
+     0,
+     -1.6
+    ],
+    [
+     -0.6,
+     0,
+     1.6
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "tHdScrew",
+   "layer": "tHdCase",
+   "shape": "cyl",
+   "size": [
+    0.06,
+    0.04
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    5.61,
+    0
+   ],
+   "at": [
+    [
+     -5,
+     0,
+     -2.6
+    ],
+    [
+     1,
+     0,
+     -2.6
+    ],
+    [
+     -5,
+     0,
+     2.6
+    ],
+    [
+     1,
+     0,
+     2.6
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "tHdTag",
+   "layer": "tHdCase",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.4,
+    0.03
+   ],
+   "pos": [
+    -4.4,
+    4.6,
+    2.815
+   ],
+   "mat": "warnY"
+  },
+  {
+   "id": "tHandLo",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    14.1,
+    2.1,
+    6.4
+   ],
+   "pos": [
+    1.45,
+    1.35,
+    0
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "tHandPl",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    14.3,
+    0.3,
+    6.6
+   ],
+   "pos": [
+    1.45,
+    0.15,
+    0
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tHandUp",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    6.9,
+    4.6,
+    6.4
+   ],
+   "pos": [
+    5.05,
+    4.7,
+    0
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "tHandTop",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    7,
+    0.3,
+    6.5
+   ],
+   "pos": [
+    5.05,
+    6.85,
+    0
+   ],
+   "mat": "band"
+  },
+  {
+   "id": "tHandWin",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    4,
+    3,
+    0.04
+   ],
+   "pos": [
+    4.3,
+    4.8,
+    3.22
+   ],
+   "mat": "window"
+  },
+  {
+   "id": "tHandWinF",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    4.3,
+    3.3,
+    0.03
+   ],
+   "pos": [
+    4.3,
+    4.8,
+    3.185
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tHandTray",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.2,
+    2.4
+   ],
+   "pos": [
+    4.3,
+    3.6,
+    1.6
+   ],
+   "mat": "tray"
+  },
+  {
+   "id": "tHandChip",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.14,
+    0.5
+   ],
+   "pos": [
+    0,
+    3.77,
+    0
+   ],
+   "at": [
+    [
+     3,
+     0,
+     0.9
+    ],
+    [
+     3,
+     0,
+     1.65
+    ],
+    [
+     3,
+     0,
+     2.4
+    ],
+    [
+     3.65,
+     0,
+     0.9
+    ],
+    [
+     3.65,
+     0,
+     1.65
+    ],
+    [
+     3.65,
+     0,
+     2.4
+    ],
+    [
+     4.3,
+     0,
+     0.9
+    ],
+    [
+     4.3,
+     0,
+     1.65
+    ],
+    [
+     4.3,
+     0,
+     2.4
+    ],
+    [
+     4.95,
+     0,
+     0.9
+    ],
+    [
+     4.95,
+     0,
+     1.65
+    ],
+    [
+     4.95,
+     0,
+     2.4
+    ],
+    [
+     5.6,
+     0,
+     0.9
+    ],
+    [
+     5.6,
+     0,
+     1.65
+    ],
+    [
+     5.6,
+     0,
+     2.4
+    ]
+   ],
+   "mat": "die2"
+  },
+  {
+   "id": "tHandSiteW",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    5.4,
+    1.5,
+    0.04
+   ],
+   "pos": [
+    -1.9,
+    1.35,
+    3.22
+   ],
+   "mat": "window"
+  },
+  {
+   "id": "tHandSiteF",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    5.7,
+    1.8,
+    0.03
+   ],
+   "pos": [
+    -1.9,
+    1.35,
+    3.185
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tHandSock",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    2,
+    0.5,
+    1.8
+   ],
+   "pos": [
+    -2,
+    1.75,
+    1.5
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tHandSockChip",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.2,
+    1
+   ],
+   "pos": [
+    -2,
+    2.1,
+    1.5
+   ],
+   "mat": "sm"
+  },
+  {
+   "id": "tHandSockPin",
+   "layer": "tHand",
+   "shape": "cyl",
+   "size": [
+    0.05,
+    0.04
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    2,
+    0
+   ],
+   "at": [
+    [
+     -2.8,
+     0,
+     0.8
+    ],
+    [
+     -1.2,
+     0,
+     0.8
+    ],
+    [
+     -2.8,
+     0,
+     2.2
+    ],
+    [
+     -1.2,
+     0,
+     2.2
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tHandDraw",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    1.9,
+    1.6,
+    0.06
+   ],
+   "pos": [
+    0,
+    1.3,
+    3.23
+   ],
+   "at": [
+    [
+     2.9,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     7.1,
+     0,
+     0
+    ]
+   ],
+   "mat": "panel2"
+  },
+  {
+   "id": "tHandDrawH",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    1,
+    0.14,
+    0.16
+   ],
+   "pos": [
+    0,
+    1.75,
+    3.3
+   ],
+   "at": [
+    [
+     2.9,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     7.1,
+     0,
+     0
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "tHandDrawL",
+   "layer": "tHand",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "pos": [
+    0,
+    0.8,
+    3.27
+   ],
+   "at": [
+    [
+     3.6,
+     0,
+     0
+    ],
+    [
+     5.7,
+     0,
+     0
+    ],
+    [
+     7.8,
+     0,
+     0
+    ]
+   ],
+   "mat": "lampG"
+  },
+  {
+   "id": "tHandStop",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.6,
+    0.15
+   ],
+   "pos": [
+    7.3,
+    4.7,
+    3.275
+   ],
+   "mat": "estop"
+  },
+  {
+   "id": "tHandWarn",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.6,
+    0.03
+   ],
+   "pos": [
+    7.45,
+    5.7,
+    3.215
+   ],
+   "mat": "warnY"
+  },
+  {
+   "id": "tHandMonP",
+   "layer": "tHand",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    1.4
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    7.8,
+    7.7,
+    2.4
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "tHandMon",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    2,
+    1.3,
+    0.12
+   ],
+   "pos": [
+    7.6,
+    8.9,
+    2.6
+   ],
+   "rot": [
+    -10,
+    -20,
+    0
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tHandMonS",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    1.8,
+    1.1,
+    0.02
+   ],
+   "pos": [
+    7.62,
+    8.9,
+    2.67
+   ],
+   "rot": [
+    -10,
+    -20,
+    0
+   ],
+   "mat": "screen"
+  },
+  {
+   "id": "tHandPole",
+   "layer": "tHand",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    1
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    4,
+    7.5,
+    -2.4
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "tHandT0",
+   "layer": "tHand",
+   "shape": "cyl",
+   "size": [
+    0.2,
+    0.3
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    4,
+    8.15,
+    -2.4
+   ],
+   "mat": "lampR"
+  },
+  {
+   "id": "tHandT1",
+   "layer": "tHand",
+   "shape": "cyl",
+   "size": [
+    0.2,
+    0.3
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    4,
+    8.48,
+    -2.4
+   ],
+   "mat": "lampY"
+  },
+  {
+   "id": "tHandT2",
+   "layer": "tHand",
+   "shape": "cyl",
+   "size": [
+    0.2,
+    0.3
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    4,
+    8.81,
+    -2.4
+   ],
+   "mat": "lampG"
+  },
+  {
+   "id": "tHandTCap",
+   "layer": "tHand",
+   "shape": "cyl",
+   "size": [
+    0.21,
+    0.07
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    4,
+    8.995,
+    -2.4
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tHandVent",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    0.06,
+    1.6,
+    0.02
+   ],
+   "pos": [
+    0,
+    4.8,
+    -3.22
+   ],
+   "at": [
+    [
+     2.3,
+     0,
+     0
+    ],
+    [
+     2.9,
+     0,
+     0
+    ],
+    [
+     3.5,
+     0,
+     0
+    ],
+    [
+     4.1,
+     0,
+     0
+    ],
+    [
+     4.7,
+     0,
+     0
+    ],
+    [
+     5.3,
+     0,
+     0
+    ],
+    [
+     5.9,
+     0,
+     0
+    ],
+    [
+     6.5,
+     0,
+     0
+    ],
+    [
+     7.1,
+     0,
+     0
+    ],
+    [
+     7.7,
+     0,
+     0
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tHandSeam",
+   "layer": "tHand",
+   "shape": "box",
+   "size": [
+    0.05,
+    2,
+    0.05
+   ],
+   "pos": [
+    0,
+    1.3,
+    3.22
+   ],
+   "at": [
+    [
+     1.8,
+     0,
+     0
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "tBadLamp",
+   "layer": "tBad",
+   "shape": "sphere",
+   "size": [
+    0.42
+   ],
+   "pos": [
+    -6.2,
+    8.4,
+    -4.75
+   ],
+   "mat": "badLamp"
+  },
+  {
+   "id": "tBadRim",
+   "layer": "tBad",
+   "shape": "box",
+   "size": [
+    1.1,
+    1.1,
+    0.04
+   ],
+   "pos": [
+    -6.2,
+    8.4,
+    -4.98
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "sLBB",
+   "layer": "sLB",
+   "shape": "box",
+   "size": [
+    13,
+    0.8,
+    11
+   ],
+   "pos": [
+    40,
+    0.4,
+    0
+   ],
+   "mat": "pcbT"
+  },
+  {
+   "id": "sLBTr",
+   "layer": "sLB",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.012,
+    0.12
+   ],
+   "pos": [
+    0,
+    0.806,
+    0
+   ],
+   "at": [
+    [
+     34.8,
+     0,
+     -4.5
+    ],
+    [
+     45.2,
+     0,
+     -4.5
+    ],
+    [
+     34.8,
+     0,
+     -2.7
+    ],
+    [
+     45.2,
+     0,
+     -2.7
+    ],
+    [
+     34.8,
+     0,
+     -0.9
+    ],
+    [
+     45.2,
+     0,
+     -0.9
+    ],
+    [
+     34.8,
+     0,
+     0.9
+    ],
+    [
+     45.2,
+     0,
+     0.9
+    ],
+    [
+     34.8,
+     0,
+     2.7
+    ],
+    [
+     45.2,
+     0,
+     2.7
+    ],
+    [
+     34.8,
+     0,
+     4.5
+    ],
+    [
+     45.2,
+     0,
+     4.5
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "sLBTrZ",
+   "layer": "sLB",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.012,
+    1.4
+   ],
+   "pos": [
+    0,
+    0.806,
+    0
+   ],
+   "at": [
+    [
+     36.5,
+     0,
+     -4.7
+    ],
+    [
+     37.5,
+     0,
+     -4.7
+    ],
+    [
+     38.5,
+     0,
+     -4.7
+    ],
+    [
+     39.5,
+     0,
+     -4.7
+    ],
+    [
+     40.5,
+     0,
+     -4.7
+    ],
+    [
+     41.5,
+     0,
+     -4.7
+    ],
+    [
+     42.5,
+     0,
+     -4.7
+    ],
+    [
+     43.5,
+     0,
+     -4.7
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "sLBVia",
+   "layer": "sLB",
+   "shape": "cyl",
+   "size": [
+    0.12,
+    0.02
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    0.81,
+    0
+   ],
+   "at": [
+    [
+     39.513,
+     0,
+     4.951
+    ],
+    [
+     44.049,
+     0,
+     4.849
+    ],
+    [
+     40.668,
+     0,
+     -4.885
+    ],
+    [
+     40.798,
+     0,
+     -4.743
+    ],
+    [
+     35.988,
+     0,
+     4.262
+    ],
+    [
+     35.375,
+     0,
+     -5.119
+    ],
+    [
+     45.703,
+     0,
+     -4.371
+    ],
+    [
+     44.76,
+     0,
+     -5.215
+    ],
+    [
+     43.857,
+     0,
+     4.211
+    ],
+    [
+     39.212,
+     0,
+     4.283
+    ],
+    [
+     36.971,
+     0,
+     -4.639
+    ],
+    [
+     38.829,
+     0,
+     -4.927
+    ],
+    [
+     44.228,
+     0,
+     5.124
+    ],
+    [
+     38.747,
+     0,
+     -4.206
+    ],
+    [
+     45.545,
+     0,
+     -4.583
+    ],
+    [
+     42.59,
+     0,
+     -4.273
+    ],
+    [
+     42.493,
+     0,
+     -4.394
+    ],
+    [
+     45.534,
+     0,
+     -4.744
+    ],
+    [
+     43.902,
+     0,
+     4.686
+    ],
+    [
+     35.762,
+     0,
+     4.779
+    ],
+    [
+     40.36,
+     0,
+     -4.781
+    ],
+    [
+     40.132,
+     0,
+     -4.569
+    ],
+    [
+     34.354,
+     0,
+     4.221
+    ],
+    [
+     35.934,
+     0,
+     -4.829
+    ]
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "sLBCap",
+   "layer": "sLB",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.3,
+    0.3
+   ],
+   "pos": [
+    0,
+    0.95,
+    0
+   ],
+   "at": [
+    [
+     38.2,
+     0,
+     4.5
+    ],
+    [
+     39,
+     0,
+     4.5
+    ],
+    [
+     39.8,
+     0,
+     4.5
+    ],
+    [
+     40.6,
+     0,
+     4.5
+    ],
+    [
+     41.4,
+     0,
+     4.5
+    ],
+    [
+     38.2,
+     0,
+     5
+    ],
+    [
+     39,
+     0,
+     5
+    ],
+    [
+     39.8,
+     0,
+     5
+    ],
+    [
+     40.6,
+     0,
+     5
+    ],
+    [
+     41.4,
+     0,
+     5
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "sLBConn",
+   "layer": "sLB",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.6,
+    0.8
+   ],
+   "pos": [
+    0,
+    1.1,
+    0
+   ],
+   "at": [
+    [
+     34.6,
+     0,
+     4.6
+    ],
+    [
+     45.4,
+     0,
+     4.6
+    ]
+   ],
+   "mat": "conn"
+  },
+  {
+   "id": "sLBPad",
+   "layer": "sLB",
+   "shape": "cyl",
+   "size": [
+    0.3,
+    0.02
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    0.81,
+    0
+   ],
+   "at": [
+    [
+     37.5,
+     0,
+     -2.5
+    ],
+    [
+     37.5,
+     0,
+     -1.5
+    ],
+    [
+     37.5,
+     0,
+     -0.5
+    ],
+    [
+     37.5,
+     0,
+     0.5
+    ],
+    [
+     37.5,
+     0,
+     1.5
+    ],
+    [
+     37.5,
+     0,
+     2.5
+    ],
+    [
+     38.5,
+     0,
+     -2.5
+    ],
+    [
+     38.5,
+     0,
+     -1.5
+    ],
+    [
+     38.5,
+     0,
+     -0.5
+    ],
+    [
+     38.5,
+     0,
+     0.5
+    ],
+    [
+     38.5,
+     0,
+     1.5
+    ],
+    [
+     38.5,
+     0,
+     2.5
+    ],
+    [
+     39.5,
+     0,
+     -2.5
+    ],
+    [
+     39.5,
+     0,
+     -1.5
+    ],
+    [
+     39.5,
+     0,
+     -0.5
+    ],
+    [
+     39.5,
+     0,
+     0.5
+    ],
+    [
+     39.5,
+     0,
+     1.5
+    ],
+    [
+     39.5,
+     0,
+     2.5
+    ],
+    [
+     40.5,
+     0,
+     -2.5
+    ],
+    [
+     40.5,
+     0,
+     -1.5
+    ],
+    [
+     40.5,
+     0,
+     -0.5
+    ],
+    [
+     40.5,
+     0,
+     0.5
+    ],
+    [
+     40.5,
+     0,
+     1.5
+    ],
+    [
+     40.5,
+     0,
+     2.5
+    ],
+    [
+     41.5,
+     0,
+     -2.5
+    ],
+    [
+     41.5,
+     0,
+     -1.5
+    ],
+    [
+     41.5,
+     0,
+     -0.5
+    ],
+    [
+     41.5,
+     0,
+     0.5
+    ],
+    [
+     41.5,
+     0,
+     1.5
+    ],
+    [
+     41.5,
+     0,
+     2.5
+    ],
+    [
+     42.5,
+     0,
+     -2.5
+    ],
+    [
+     42.5,
+     0,
+     -1.5
+    ],
+    [
+     42.5,
+     0,
+     -0.5
+    ],
+    [
+     42.5,
+     0,
+     0.5
+    ],
+    [
+     42.5,
+     0,
+     1.5
+    ],
+    [
+     42.5,
+     0,
+     2.5
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "sLBScrew",
+   "layer": "sLB",
+   "shape": "cyl",
+   "size": [
+    0.22,
+    0.12
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    0.86,
+    0
+   ],
+   "at": [
+    [
+     35.6,
+     0,
+     -4.4
+    ],
+    [
+     44.4,
+     0,
+     -4.4
+    ],
+    [
+     35.6,
+     0,
+     4.4
+    ],
+    [
+     44.4,
+     0,
+     4.4
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "sRetB",
+   "layer": "sRet",
+   "shape": "box",
+   "size": [
+    7.6,
+    0.4,
+    7.6
+   ],
+   "pos": [
+    40,
+    1,
+    0
+   ],
+   "mat": "pei"
+  },
+  {
+   "id": "sRetHole",
+   "layer": "sRet",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    0.01
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    1.205,
+    0
+   ],
+   "at": [
+    [
+     37.5,
+     0,
+     -2.5
+    ],
+    [
+     37.5,
+     0,
+     -1.5
+    ],
+    [
+     37.5,
+     0,
+     -0.5
+    ],
+    [
+     37.5,
+     0,
+     0.5
+    ],
+    [
+     37.5,
+     0,
+     1.5
+    ],
+    [
+     37.5,
+     0,
+     2.5
+    ],
+    [
+     38.5,
+     0,
+     -2.5
+    ],
+    [
+     38.5,
+     0,
+     -1.5
+    ],
+    [
+     38.5,
+     0,
+     -0.5
+    ],
+    [
+     38.5,
+     0,
+     0.5
+    ],
+    [
+     38.5,
+     0,
+     1.5
+    ],
+    [
+     38.5,
+     0,
+     2.5
+    ],
+    [
+     39.5,
+     0,
+     -2.5
+    ],
+    [
+     39.5,
+     0,
+     -1.5
+    ],
+    [
+     39.5,
+     0,
+     -0.5
+    ],
+    [
+     39.5,
+     0,
+     0.5
+    ],
+    [
+     39.5,
+     0,
+     1.5
+    ],
+    [
+     39.5,
+     0,
+     2.5
+    ],
+    [
+     40.5,
+     0,
+     -2.5
+    ],
+    [
+     40.5,
+     0,
+     -1.5
+    ],
+    [
+     40.5,
+     0,
+     -0.5
+    ],
+    [
+     40.5,
+     0,
+     0.5
+    ],
+    [
+     40.5,
+     0,
+     1.5
+    ],
+    [
+     40.5,
+     0,
+     2.5
+    ],
+    [
+     41.5,
+     0,
+     -2.5
+    ],
+    [
+     41.5,
+     0,
+     -1.5
+    ],
+    [
+     41.5,
+     0,
+     -0.5
+    ],
+    [
+     41.5,
+     0,
+     0.5
+    ],
+    [
+     41.5,
+     0,
+     1.5
+    ],
+    [
+     41.5,
+     0,
+     2.5
+    ],
+    [
+     42.5,
+     0,
+     -2.5
+    ],
+    [
+     42.5,
+     0,
+     -1.5
+    ],
+    [
+     42.5,
+     0,
+     -0.5
+    ],
+    [
+     42.5,
+     0,
+     0.5
+    ],
+    [
+     42.5,
+     0,
+     1.5
+    ],
+    [
+     42.5,
+     0,
+     2.5
+    ]
+   ],
+   "mat": "hole"
+  },
+  {
+   "id": "sRetPin",
+   "layer": "sRet",
+   "shape": "cyl",
+   "size": [
+    0.16,
+    0.5
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    1.4,
+    0
+   ],
+   "at": [
+    [
+     36.7,
+     0,
+     -3.3
+    ],
+    [
+     43.3,
+     0,
+     3.3
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "sPinLo",
+   "layer": "sPin",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    0.5
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    1.15,
+    0
+   ],
+   "at": [
+    [
+     37.5,
+     0,
+     -2.5
+    ],
+    [
+     37.5,
+     0,
+     -1.5
+    ],
+    [
+     37.5,
+     0,
+     -0.5
+    ],
+    [
+     37.5,
+     0,
+     0.5
+    ],
+    [
+     37.5,
+     0,
+     1.5
+    ],
+    [
+     38.5,
+     0,
+     -2.5
+    ],
+    [
+     38.5,
+     0,
+     -1.5
+    ],
+    [
+     38.5,
+     0,
+     -0.5
+    ],
+    [
+     38.5,
+     0,
+     0.5
+    ],
+    [
+     38.5,
+     0,
+     1.5
+    ],
+    [
+     39.5,
+     0,
+     -2.5
+    ],
+    [
+     39.5,
+     0,
+     -1.5
+    ],
+    [
+     39.5,
+     0,
+     -0.5
+    ],
+    [
+     39.5,
+     0,
+     0.5
+    ],
+    [
+     39.5,
+     0,
+     1.5
+    ],
+    [
+     40.5,
+     0,
+     -2.5
+    ],
+    [
+     40.5,
+     0,
+     -1.5
+    ],
+    [
+     40.5,
+     0,
+     -0.5
+    ],
+    [
+     40.5,
+     0,
+     0.5
+    ],
+    [
+     40.5,
+     0,
+     1.5
+    ],
+    [
+     41.5,
+     0,
+     -2.5
+    ],
+    [
+     41.5,
+     0,
+     -1.5
+    ],
+    [
+     41.5,
+     0,
+     -0.5
+    ],
+    [
+     41.5,
+     0,
+     0.5
+    ],
+    [
+     41.5,
+     0,
+     1.5
+    ],
+    [
+     42.5,
+     0,
+     -2.5
+    ],
+    [
+     42.5,
+     0,
+     -1.5
+    ],
+    [
+     42.5,
+     0,
+     -0.5
+    ],
+    [
+     42.5,
+     0,
+     0.5
+    ],
+    [
+     42.5,
+     0,
+     1.5
+    ]
+   ],
+   "mat": "needle"
+  },
+  {
+   "id": "sPinBar",
+   "layer": "sPin",
+   "shape": "cyl",
+   "size": [
+    0.17,
+    1.3
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    2.05,
+    0
+   ],
+   "at": [
+    [
+     37.5,
+     0,
+     -2.5
+    ],
+    [
+     37.5,
+     0,
+     -1.5
+    ],
+    [
+     37.5,
+     0,
+     -0.5
+    ],
+    [
+     37.5,
+     0,
+     0.5
+    ],
+    [
+     37.5,
+     0,
+     1.5
+    ],
+    [
+     38.5,
+     0,
+     -2.5
+    ],
+    [
+     38.5,
+     0,
+     -1.5
+    ],
+    [
+     38.5,
+     0,
+     -0.5
+    ],
+    [
+     38.5,
+     0,
+     0.5
+    ],
+    [
+     38.5,
+     0,
+     1.5
+    ],
+    [
+     39.5,
+     0,
+     -2.5
+    ],
+    [
+     39.5,
+     0,
+     -1.5
+    ],
+    [
+     39.5,
+     0,
+     -0.5
+    ],
+    [
+     39.5,
+     0,
+     0.5
+    ],
+    [
+     39.5,
+     0,
+     1.5
+    ],
+    [
+     40.5,
+     0,
+     -2.5
+    ],
+    [
+     40.5,
+     0,
+     -1.5
+    ],
+    [
+     40.5,
+     0,
+     -0.5
+    ],
+    [
+     40.5,
+     0,
+     0.5
+    ],
+    [
+     40.5,
+     0,
+     1.5
+    ],
+    [
+     41.5,
+     0,
+     -2.5
+    ],
+    [
+     41.5,
+     0,
+     -1.5
+    ],
+    [
+     41.5,
+     0,
+     -0.5
+    ],
+    [
+     41.5,
+     0,
+     0.5
+    ],
+    [
+     41.5,
+     0,
+     1.5
+    ],
+    [
+     42.5,
+     0,
+     -2.5
+    ],
+    [
+     42.5,
+     0,
+     -1.5
+    ],
+    [
+     42.5,
+     0,
+     -0.5
+    ],
+    [
+     42.5,
+     0,
+     0.5
+    ],
+    [
+     42.5,
+     0,
+     1.5
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "sPinRim",
+   "layer": "sPin",
+   "shape": "tube",
+   "size": [
+    0.2,
+    0.15,
+    0.06
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    2.68,
+    0
+   ],
+   "at": [
+    [
+     37.5,
+     0,
+     -2.5
+    ],
+    [
+     37.5,
+     0,
+     -1.5
+    ],
+    [
+     37.5,
+     0,
+     -0.5
+    ],
+    [
+     37.5,
+     0,
+     0.5
+    ],
+    [
+     37.5,
+     0,
+     1.5
+    ],
+    [
+     38.5,
+     0,
+     -2.5
+    ],
+    [
+     38.5,
+     0,
+     -1.5
+    ],
+    [
+     38.5,
+     0,
+     -0.5
+    ],
+    [
+     38.5,
+     0,
+     0.5
+    ],
+    [
+     38.5,
+     0,
+     1.5
+    ],
+    [
+     39.5,
+     0,
+     -2.5
+    ],
+    [
+     39.5,
+     0,
+     -1.5
+    ],
+    [
+     39.5,
+     0,
+     -0.5
+    ],
+    [
+     39.5,
+     0,
+     0.5
+    ],
+    [
+     39.5,
+     0,
+     1.5
+    ],
+    [
+     40.5,
+     0,
+     -2.5
+    ],
+    [
+     40.5,
+     0,
+     -1.5
+    ],
+    [
+     40.5,
+     0,
+     -0.5
+    ],
+    [
+     40.5,
+     0,
+     0.5
+    ],
+    [
+     40.5,
+     0,
+     1.5
+    ],
+    [
+     41.5,
+     0,
+     -2.5
+    ],
+    [
+     41.5,
+     0,
+     -1.5
+    ],
+    [
+     41.5,
+     0,
+     -0.5
+    ],
+    [
+     41.5,
+     0,
+     0.5
+    ],
+    [
+     41.5,
+     0,
+     1.5
+    ],
+    [
+     42.5,
+     0,
+     -2.5
+    ],
+    [
+     42.5,
+     0,
+     -1.5
+    ],
+    [
+     42.5,
+     0,
+     -0.5
+    ],
+    [
+     42.5,
+     0,
+     0.5
+    ],
+    [
+     42.5,
+     0,
+     1.5
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "sPinFLo",
+   "layer": "sPinF",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    0.5
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    1.15,
+    0
+   ],
+   "at": [
+    [
+     37.5,
+     0,
+     2.5
+    ],
+    [
+     38.5,
+     0,
+     2.5
+    ],
+    [
+     39.5,
+     0,
+     2.5
+    ],
+    [
+     40.5,
+     0,
+     2.5
+    ],
+    [
+     41.5,
+     0,
+     2.5
+    ],
+    [
+     42.5,
+     0,
+     2.5
+    ]
+   ],
+   "mat": "needle"
+  },
+  {
+   "id": "sPinFBar",
+   "layer": "sPinF",
+   "shape": "cyl",
+   "size": [
+    0.17,
+    1.3
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    2.05,
+    0
+   ],
+   "at": [
+    [
+     37.5,
+     0,
+     2.5
+    ],
+    [
+     38.5,
+     0,
+     2.5
+    ],
+    [
+     39.5,
+     0,
+     2.5
+    ],
+    [
+     40.5,
+     0,
+     2.5
+    ],
+    [
+     41.5,
+     0,
+     2.5
+    ],
+    [
+     42.5,
+     0,
+     2.5
+    ]
+   ],
+   "mat": "barrelCut"
+  },
+  {
+   "id": "sPinFRim",
+   "layer": "sPinF",
+   "shape": "tube",
+   "size": [
+    0.2,
+    0.15,
+    0.06
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    2.68,
+    0
+   ],
+   "at": [
+    [
+     37.5,
+     0,
+     2.5
+    ],
+    [
+     38.5,
+     0,
+     2.5
+    ],
+    [
+     39.5,
+     0,
+     2.5
+    ],
+    [
+     40.5,
+     0,
+     2.5
+    ],
+    [
+     41.5,
+     0,
+     2.5
+    ],
+    [
+     42.5,
+     0,
+     2.5
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "sPinFSpr",
+   "layer": "sPinF",
+   "shape": "tube",
+   "size": [
+    0.13,
+    0.09,
+    0.05
+   ],
+   "rot": [
+    80,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     37.5,
+     1.5,
+     2.5
+    ],
+    [
+     37.5,
+     1.62,
+     2.5
+    ],
+    [
+     37.5,
+     1.74,
+     2.5
+    ],
+    [
+     37.5,
+     1.86,
+     2.5
+    ],
+    [
+     37.5,
+     1.98,
+     2.5
+    ],
+    [
+     37.5,
+     2.1,
+     2.5
+    ],
+    [
+     37.5,
+     2.22,
+     2.5
+    ],
+    [
+     37.5,
+     2.34,
+     2.5
+    ],
+    [
+     37.5,
+     2.46,
+     2.5
+    ],
+    [
+     38.5,
+     1.5,
+     2.5
+    ],
+    [
+     38.5,
+     1.62,
+     2.5
+    ],
+    [
+     38.5,
+     1.74,
+     2.5
+    ],
+    [
+     38.5,
+     1.86,
+     2.5
+    ],
+    [
+     38.5,
+     1.98,
+     2.5
+    ],
+    [
+     38.5,
+     2.1,
+     2.5
+    ],
+    [
+     38.5,
+     2.22,
+     2.5
+    ],
+    [
+     38.5,
+     2.34,
+     2.5
+    ],
+    [
+     38.5,
+     2.46,
+     2.5
+    ],
+    [
+     39.5,
+     1.5,
+     2.5
+    ],
+    [
+     39.5,
+     1.62,
+     2.5
+    ],
+    [
+     39.5,
+     1.74,
+     2.5
+    ],
+    [
+     39.5,
+     1.86,
+     2.5
+    ],
+    [
+     39.5,
+     1.98,
+     2.5
+    ],
+    [
+     39.5,
+     2.1,
+     2.5
+    ],
+    [
+     39.5,
+     2.22,
+     2.5
+    ],
+    [
+     39.5,
+     2.34,
+     2.5
+    ],
+    [
+     39.5,
+     2.46,
+     2.5
+    ],
+    [
+     40.5,
+     1.5,
+     2.5
+    ],
+    [
+     40.5,
+     1.62,
+     2.5
+    ],
+    [
+     40.5,
+     1.74,
+     2.5
+    ],
+    [
+     40.5,
+     1.86,
+     2.5
+    ],
+    [
+     40.5,
+     1.98,
+     2.5
+    ],
+    [
+     40.5,
+     2.1,
+     2.5
+    ],
+    [
+     40.5,
+     2.22,
+     2.5
+    ],
+    [
+     40.5,
+     2.34,
+     2.5
+    ],
+    [
+     40.5,
+     2.46,
+     2.5
+    ],
+    [
+     41.5,
+     1.5,
+     2.5
+    ],
+    [
+     41.5,
+     1.62,
+     2.5
+    ],
+    [
+     41.5,
+     1.74,
+     2.5
+    ],
+    [
+     41.5,
+     1.86,
+     2.5
+    ],
+    [
+     41.5,
+     1.98,
+     2.5
+    ],
+    [
+     41.5,
+     2.1,
+     2.5
+    ],
+    [
+     41.5,
+     2.22,
+     2.5
+    ],
+    [
+     41.5,
+     2.34,
+     2.5
+    ],
+    [
+     41.5,
+     2.46,
+     2.5
+    ],
+    [
+     42.5,
+     1.5,
+     2.5
+    ],
+    [
+     42.5,
+     1.62,
+     2.5
+    ],
+    [
+     42.5,
+     1.74,
+     2.5
+    ],
+    [
+     42.5,
+     1.86,
+     2.5
+    ],
+    [
+     42.5,
+     1.98,
+     2.5
+    ],
+    [
+     42.5,
+     2.1,
+     2.5
+    ],
+    [
+     42.5,
+     2.22,
+     2.5
+    ],
+    [
+     42.5,
+     2.34,
+     2.5
+    ],
+    [
+     42.5,
+     2.46,
+     2.5
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "sTipRod",
+   "layer": "sTip",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    0.5
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    2.85,
+    0
+   ],
+   "at": [
+    [
+     37.5,
+     0,
+     -2.5
+    ],
+    [
+     37.5,
+     0,
+     -1.5
+    ],
+    [
+     37.5,
+     0,
+     -0.5
+    ],
+    [
+     37.5,
+     0,
+     0.5
+    ],
+    [
+     37.5,
+     0,
+     1.5
+    ],
+    [
+     37.5,
+     0,
+     2.5
+    ],
+    [
+     38.5,
+     0,
+     -2.5
+    ],
+    [
+     38.5,
+     0,
+     -1.5
+    ],
+    [
+     38.5,
+     0,
+     -0.5
+    ],
+    [
+     38.5,
+     0,
+     0.5
+    ],
+    [
+     38.5,
+     0,
+     1.5
+    ],
+    [
+     38.5,
+     0,
+     2.5
+    ],
+    [
+     39.5,
+     0,
+     -2.5
+    ],
+    [
+     39.5,
+     0,
+     -1.5
+    ],
+    [
+     39.5,
+     0,
+     -0.5
+    ],
+    [
+     39.5,
+     0,
+     0.5
+    ],
+    [
+     39.5,
+     0,
+     1.5
+    ],
+    [
+     39.5,
+     0,
+     2.5
+    ],
+    [
+     40.5,
+     0,
+     -2.5
+    ],
+    [
+     40.5,
+     0,
+     -1.5
+    ],
+    [
+     40.5,
+     0,
+     -0.5
+    ],
+    [
+     40.5,
+     0,
+     0.5
+    ],
+    [
+     40.5,
+     0,
+     1.5
+    ],
+    [
+     40.5,
+     0,
+     2.5
+    ],
+    [
+     41.5,
+     0,
+     -2.5
+    ],
+    [
+     41.5,
+     0,
+     -1.5
+    ],
+    [
+     41.5,
+     0,
+     -0.5
+    ],
+    [
+     41.5,
+     0,
+     0.5
+    ],
+    [
+     41.5,
+     0,
+     1.5
+    ],
+    [
+     41.5,
+     0,
+     2.5
+    ],
+    [
+     42.5,
+     0,
+     -2.5
+    ],
+    [
+     42.5,
+     0,
+     -1.5
+    ],
+    [
+     42.5,
+     0,
+     -0.5
+    ],
+    [
+     42.5,
+     0,
+     0.5
+    ],
+    [
+     42.5,
+     0,
+     1.5
+    ],
+    [
+     42.5,
+     0,
+     2.5
+    ]
+   ],
+   "mat": "needle"
+  },
+  {
+   "id": "sTipCrown",
+   "layer": "sTip",
+   "shape": "cone",
+   "size": [
+    0.03,
+    0.11,
+    0.16
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    3.18,
+    0
+   ],
+   "at": [
+    [
+     37.5,
+     0,
+     -2.5
+    ],
+    [
+     37.5,
+     0,
+     -1.5
+    ],
+    [
+     37.5,
+     0,
+     -0.5
+    ],
+    [
+     37.5,
+     0,
+     0.5
+    ],
+    [
+     37.5,
+     0,
+     1.5
+    ],
+    [
+     37.5,
+     0,
+     2.5
+    ],
+    [
+     38.5,
+     0,
+     -2.5
+    ],
+    [
+     38.5,
+     0,
+     -1.5
+    ],
+    [
+     38.5,
+     0,
+     -0.5
+    ],
+    [
+     38.5,
+     0,
+     0.5
+    ],
+    [
+     38.5,
+     0,
+     1.5
+    ],
+    [
+     38.5,
+     0,
+     2.5
+    ],
+    [
+     39.5,
+     0,
+     -2.5
+    ],
+    [
+     39.5,
+     0,
+     -1.5
+    ],
+    [
+     39.5,
+     0,
+     -0.5
+    ],
+    [
+     39.5,
+     0,
+     0.5
+    ],
+    [
+     39.5,
+     0,
+     1.5
+    ],
+    [
+     39.5,
+     0,
+     2.5
+    ],
+    [
+     40.5,
+     0,
+     -2.5
+    ],
+    [
+     40.5,
+     0,
+     -1.5
+    ],
+    [
+     40.5,
+     0,
+     -0.5
+    ],
+    [
+     40.5,
+     0,
+     0.5
+    ],
+    [
+     40.5,
+     0,
+     1.5
+    ],
+    [
+     40.5,
+     0,
+     2.5
+    ],
+    [
+     41.5,
+     0,
+     -2.5
+    ],
+    [
+     41.5,
+     0,
+     -1.5
+    ],
+    [
+     41.5,
+     0,
+     -0.5
+    ],
+    [
+     41.5,
+     0,
+     0.5
+    ],
+    [
+     41.5,
+     0,
+     1.5
+    ],
+    [
+     41.5,
+     0,
+     2.5
+    ],
+    [
+     42.5,
+     0,
+     -2.5
+    ],
+    [
+     42.5,
+     0,
+     -1.5
+    ],
+    [
+     42.5,
+     0,
+     -0.5
+    ],
+    [
+     42.5,
+     0,
+     0.5
+    ],
+    [
+     42.5,
+     0,
+     1.5
+    ],
+    [
+     42.5,
+     0,
+     2.5
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "sBodyB",
+   "layer": "sBody",
+   "shape": "box",
+   "size": [
+    7.6,
+    1.8,
+    7.6
+   ],
+   "pos": [
+    40,
+    2.1,
+    0
+   ],
+   "mat": "hous"
+  },
+  {
+   "id": "sBodyPost",
+   "layer": "sBody",
+   "shape": "box",
+   "size": [
+    0.7,
+    1.8,
+    0.7
+   ],
+   "pos": [
+    0,
+    2.1,
+    0
+   ],
+   "at": [
+    [
+     36.55,
+     0,
+     -3.45
+    ],
+    [
+     43.45,
+     0,
+     -3.45
+    ],
+    [
+     36.55,
+     0,
+     3.45
+    ],
+    [
+     43.45,
+     0,
+     3.45
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "sBodyScrew",
+   "layer": "sBody",
+   "shape": "cyl",
+   "size": [
+    0.18,
+    0.06
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    3.03,
+    0
+   ],
+   "at": [
+    [
+     36.55,
+     0,
+     -3.45
+    ],
+    [
+     43.45,
+     0,
+     -3.45
+    ],
+    [
+     36.55,
+     0,
+     3.45
+    ],
+    [
+     43.45,
+     0,
+     3.45
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "sBodyHole",
+   "layer": "sBody",
+   "shape": "cyl",
+   "size": [
+    0.2,
+    0.01
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    3.005,
+    0
+   ],
+   "at": [
+    [
+     37.5,
+     0,
+     -2.5
+    ],
+    [
+     37.5,
+     0,
+     -1.5
+    ],
+    [
+     37.5,
+     0,
+     -0.5
+    ],
+    [
+     37.5,
+     0,
+     0.5
+    ],
+    [
+     37.5,
+     0,
+     1.5
+    ],
+    [
+     37.5,
+     0,
+     2.5
+    ],
+    [
+     38.5,
+     0,
+     -2.5
+    ],
+    [
+     38.5,
+     0,
+     -1.5
+    ],
+    [
+     38.5,
+     0,
+     -0.5
+    ],
+    [
+     38.5,
+     0,
+     0.5
+    ],
+    [
+     38.5,
+     0,
+     1.5
+    ],
+    [
+     38.5,
+     0,
+     2.5
+    ],
+    [
+     39.5,
+     0,
+     -2.5
+    ],
+    [
+     39.5,
+     0,
+     -1.5
+    ],
+    [
+     39.5,
+     0,
+     -0.5
+    ],
+    [
+     39.5,
+     0,
+     0.5
+    ],
+    [
+     39.5,
+     0,
+     1.5
+    ],
+    [
+     39.5,
+     0,
+     2.5
+    ],
+    [
+     40.5,
+     0,
+     -2.5
+    ],
+    [
+     40.5,
+     0,
+     -1.5
+    ],
+    [
+     40.5,
+     0,
+     -0.5
+    ],
+    [
+     40.5,
+     0,
+     0.5
+    ],
+    [
+     40.5,
+     0,
+     1.5
+    ],
+    [
+     40.5,
+     0,
+     2.5
+    ],
+    [
+     41.5,
+     0,
+     -2.5
+    ],
+    [
+     41.5,
+     0,
+     -1.5
+    ],
+    [
+     41.5,
+     0,
+     -0.5
+    ],
+    [
+     41.5,
+     0,
+     0.5
+    ],
+    [
+     41.5,
+     0,
+     1.5
+    ],
+    [
+     41.5,
+     0,
+     2.5
+    ],
+    [
+     42.5,
+     0,
+     -2.5
+    ],
+    [
+     42.5,
+     0,
+     -1.5
+    ],
+    [
+     42.5,
+     0,
+     -0.5
+    ],
+    [
+     42.5,
+     0,
+     0.5
+    ],
+    [
+     42.5,
+     0,
+     1.5
+    ],
+    [
+     42.5,
+     0,
+     2.5
+    ]
+   ],
+   "mat": "hole"
+  },
+  {
+   "id": "sTopBarX",
+   "layer": "sTop",
+   "shape": "box",
+   "size": [
+    7.6,
+    0.5,
+    0.6
+   ],
+   "pos": [
+    40,
+    3.25,
+    0
+   ],
+   "at": [
+    [
+     0,
+     0,
+     -3.5
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "sTopBarXF",
+   "layer": "sTop",
+   "shape": "box",
+   "size": [
+    7.6,
+    0.5,
+    0.6
+   ],
+   "pos": [
+    40,
+    3.25,
+    3.5
+   ],
+   "mat": "hous"
+  },
+  {
+   "id": "sTopBarZ",
+   "layer": "sTop",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.5,
+    6.4
+   ],
+   "pos": [
+    0,
+    3.25,
+    0
+   ],
+   "at": [
+    [
+     36.5,
+     0,
+     0
+    ],
+    [
+     43.5,
+     0,
+     0
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "sTopChamf",
+   "layer": "sTop",
+   "shape": "box",
+   "size": [
+    6.4,
+    0.08,
+    0.12
+   ],
+   "pos": [
+    40,
+    3.48,
+    0
+   ],
+   "at": [
+    [
+     0,
+     0,
+     -3.16
+    ],
+    [
+     0,
+     0,
+     3.16
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "sTopGuide",
+   "layer": "sTop",
+   "shape": "cyl",
+   "size": [
+    0.16,
+    0.6
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    3.7,
+    0
+   ],
+   "at": [
+    [
+     36.5,
+     0,
+     -3.5
+    ],
+    [
+     43.5,
+     0,
+     3.5
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "sChipSub",
+   "layer": "sChip",
+   "shape": "box",
+   "size": [
+    6,
+    0.3,
+    6
+   ],
+   "pos": [
+    40,
+    3.7,
+    0
+   ],
+   "mat": "sm"
+  },
+  {
+   "id": "sChipBall",
+   "layer": "sChip",
+   "shape": "sphere",
+   "size": [
+    0.22
+   ],
+   "pos": [
+    0,
+    3.42,
+    0
+   ],
+   "at": [
+    [
+     37.5,
+     0,
+     -2.5
+    ],
+    [
+     37.5,
+     0,
+     -1.5
+    ],
+    [
+     37.5,
+     0,
+     -0.5
+    ],
+    [
+     37.5,
+     0,
+     0.5
+    ],
+    [
+     37.5,
+     0,
+     1.5
+    ],
+    [
+     37.5,
+     0,
+     2.5
+    ],
+    [
+     38.5,
+     0,
+     -2.5
+    ],
+    [
+     38.5,
+     0,
+     -1.5
+    ],
+    [
+     38.5,
+     0,
+     -0.5
+    ],
+    [
+     38.5,
+     0,
+     0.5
+    ],
+    [
+     38.5,
+     0,
+     1.5
+    ],
+    [
+     38.5,
+     0,
+     2.5
+    ],
+    [
+     39.5,
+     0,
+     -2.5
+    ],
+    [
+     39.5,
+     0,
+     -1.5
+    ],
+    [
+     39.5,
+     0,
+     -0.5
+    ],
+    [
+     39.5,
+     0,
+     0.5
+    ],
+    [
+     39.5,
+     0,
+     1.5
+    ],
+    [
+     39.5,
+     0,
+     2.5
+    ],
+    [
+     40.5,
+     0,
+     -2.5
+    ],
+    [
+     40.5,
+     0,
+     -1.5
+    ],
+    [
+     40.5,
+     0,
+     -0.5
+    ],
+    [
+     40.5,
+     0,
+     0.5
+    ],
+    [
+     40.5,
+     0,
+     1.5
+    ],
+    [
+     40.5,
+     0,
+     2.5
+    ],
+    [
+     41.5,
+     0,
+     -2.5
+    ],
+    [
+     41.5,
+     0,
+     -1.5
+    ],
+    [
+     41.5,
+     0,
+     -0.5
+    ],
+    [
+     41.5,
+     0,
+     0.5
+    ],
+    [
+     41.5,
+     0,
+     1.5
+    ],
+    [
+     41.5,
+     0,
+     2.5
+    ],
+    [
+     42.5,
+     0,
+     -2.5
+    ],
+    [
+     42.5,
+     0,
+     -1.5
+    ],
+    [
+     42.5,
+     0,
+     -0.5
+    ],
+    [
+     42.5,
+     0,
+     0.5
+    ],
+    [
+     42.5,
+     0,
+     1.5
+    ],
+    [
+     42.5,
+     0,
+     2.5
+    ]
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "sChipLid",
+   "layer": "sChip",
+   "shape": "box",
+   "size": [
+    4.6,
+    0.45,
+    4.6
+   ],
+   "pos": [
+    40,
+    4.075,
+    0
+   ],
+   "mat": "lid"
+  },
+  {
+   "id": "sChipLidT",
+   "layer": "sChip",
+   "shape": "box",
+   "size": [
+    4.2,
+    0.02,
+    4.2
+   ],
+   "pos": [
+    40,
+    4.31,
+    0
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "sChipCap",
+   "layer": "sChip",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.12,
+    0.18
+   ],
+   "pos": [
+    0,
+    3.91,
+    0
+   ],
+   "at": [
+    [
+     37.6,
+     0,
+     2.65
+    ],
+    [
+     38.56,
+     0,
+     2.65
+    ],
+    [
+     39.52,
+     0,
+     2.65
+    ],
+    [
+     40.48,
+     0,
+     2.65
+    ],
+    [
+     41.44,
+     0,
+     2.65
+    ],
+    [
+     42.4,
+     0,
+     2.65
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "sLidPad",
+   "layer": "sLid",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.28,
+    4.8
+   ],
+   "pos": [
+    40,
+    4.46,
+    0
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "sLidB",
+   "layer": "sLid",
+   "shape": "box",
+   "size": [
+    6.8,
+    1.2,
+    6.8
+   ],
+   "pos": [
+    40,
+    5.2,
+    0
+   ],
+   "mat": "alu"
+  },
+  {
+   "id": "sLidFin",
+   "layer": "sLid",
+   "shape": "box",
+   "size": [
+    6.6,
+    0.8,
+    0.14
+   ],
+   "pos": [
+    40,
+    6.2,
+    0
+   ],
+   "at": [
+    [
+     0,
+     0,
+     -3
+    ],
+    [
+     0,
+     0,
+     -2.25
+    ],
+    [
+     0,
+     0,
+     -1.5
+    ],
+    [
+     0,
+     0,
+     -0.75
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0.75
+    ],
+    [
+     0,
+     0,
+     1.5
+    ],
+    [
+     0,
+     0,
+     2.25
+    ],
+    [
+     0,
+     0,
+     3
+    ]
+   ],
+   "mat": "alu"
+  },
+  {
+   "id": "sLidRod",
+   "layer": "sLid",
+   "shape": "cyl",
+   "size": [
+    0.5,
+    1
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    40,
+    7.1,
+    0
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "hDeckB",
+   "layer": "hDeck",
+   "shape": "box",
+   "size": [
+    30,
+    0.6,
+    18
+   ],
+   "pos": [
+    80,
+    0.3,
+    0
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "hDeckEdge",
+   "layer": "hDeck",
+   "shape": "box",
+   "size": [
+    30.2,
+    0.17,
+    0.2
+   ],
+   "pos": [
+    80,
+    0.535,
+    9
+   ],
+   "mat": "band"
+  },
+  {
+   "id": "hDeckBolt",
+   "layer": "hDeck",
+   "shape": "cyl",
+   "size": [
+    0.12,
+    0.04
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    0.62,
+    0
+   ],
+   "at": [
+    [
+     66,
+     0,
+     8.4
+    ],
+    [
+     68.55,
+     0,
+     8.4
+    ],
+    [
+     71.1,
+     0,
+     8.4
+    ],
+    [
+     73.65,
+     0,
+     8.4
+    ],
+    [
+     76.2,
+     0,
+     8.4
+    ],
+    [
+     78.75,
+     0,
+     8.4
+    ],
+    [
+     81.3,
+     0,
+     8.4
+    ],
+    [
+     83.85,
+     0,
+     8.4
+    ],
+    [
+     86.4,
+     0,
+     8.4
+    ],
+    [
+     88.95,
+     0,
+     8.4
+    ],
+    [
+     91.5,
+     0,
+     8.4
+    ],
+    [
+     94.05,
+     0,
+     8.4
+    ],
+    [
+     66,
+     0,
+     -8.4
+    ],
+    [
+     68.55,
+     0,
+     -8.4
+    ],
+    [
+     71.1,
+     0,
+     -8.4
+    ],
+    [
+     73.65,
+     0,
+     -8.4
+    ],
+    [
+     76.2,
+     0,
+     -8.4
+    ],
+    [
+     78.75,
+     0,
+     -8.4
+    ],
+    [
+     81.3,
+     0,
+     -8.4
+    ],
+    [
+     83.85,
+     0,
+     -8.4
+    ],
+    [
+     86.4,
+     0,
+     -8.4
+    ],
+    [
+     88.95,
+     0,
+     -8.4
+    ],
+    [
+     91.5,
+     0,
+     -8.4
+    ],
+    [
+     94.05,
+     0,
+     -8.4
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "hRail",
+   "layer": "hDeck",
+   "shape": "box",
+   "size": [
+    29,
+    0.6,
+    1
+   ],
+   "pos": [
+    80,
+    9.7,
+    -6.3
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "hRailT",
+   "layer": "hDeck",
+   "shape": "box",
+   "size": [
+    28.6,
+    0.12,
+    0.4
+   ],
+   "pos": [
+    80,
+    10.06,
+    -6.3
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "hRailPost",
+   "layer": "hDeck",
+   "shape": "box",
+   "size": [
+    1,
+    8.8,
+    1
+   ],
+   "pos": [
+    0,
+    5,
+    -6.3
+   ],
+   "at": [
+    [
+     66,
+     0,
+     0
+    ],
+    [
+     94,
+     0,
+     0
+    ]
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "hChain",
+   "layer": "hDeck",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.4,
+    0.6
+   ],
+   "pos": [
+    0,
+    10.4,
+    -6.3
+   ],
+   "at": [
+    [
+     67,
+     0,
+     0
+    ],
+    [
+     67.8,
+     0,
+     0
+    ],
+    [
+     68.6,
+     0,
+     0
+    ],
+    [
+     69.4,
+     0,
+     0
+    ],
+    [
+     70.2,
+     0,
+     0
+    ],
+    [
+     71,
+     0,
+     0
+    ],
+    [
+     71.8,
+     0,
+     0
+    ],
+    [
+     72.6,
+     0,
+     0
+    ],
+    [
+     73.4,
+     0,
+     0
+    ],
+    [
+     74.2,
+     0,
+     0
+    ],
+    [
+     75,
+     0,
+     0
+    ],
+    [
+     75.8,
+     0,
+     0
+    ],
+    [
+     76.6,
+     0,
+     0
+    ],
+    [
+     77.4,
+     0,
+     0
+    ],
+    [
+     78.2,
+     0,
+     0
+    ],
+    [
+     79,
+     0,
+     0
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "hInB",
+   "layer": "hIn",
+   "shape": "box",
+   "size": [
+    6,
+    0.4,
+    9.2
+   ],
+   "pos": [
+    70,
+    0.8,
+    0
+   ],
+   "mat": "tray"
+  },
+  {
+   "id": "hInRib",
+   "layer": "hIn",
+   "shape": "box",
+   "size": [
+    6,
+    0.08,
+    0.1
+   ],
+   "pos": [
+    70,
+    1.02,
+    0
+   ],
+   "at": [
+    [
+     0,
+     0,
+     -4.5
+    ],
+    [
+     0,
+     0,
+     -2.7
+    ],
+    [
+     0,
+     0,
+     -0.9
+    ],
+    [
+     0,
+     0,
+     0.9
+    ],
+    [
+     0,
+     0,
+     2.7
+    ],
+    [
+     0,
+     0,
+     4.5
+    ]
+   ],
+   "mat": "pocket"
+  },
+  {
+   "id": "hInPk",
+   "layer": "hIn",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.02,
+    1.5
+   ],
+   "pos": [
+    0,
+    1.005,
+    0
+   ],
+   "at": [
+    [
+     68.2,
+     0,
+     -3.6
+    ],
+    [
+     68.2,
+     0,
+     -1.8
+    ],
+    [
+     68.2,
+     0,
+     0
+    ],
+    [
+     68.2,
+     0,
+     1.8
+    ],
+    [
+     68.2,
+     0,
+     3.6
+    ],
+    [
+     70,
+     0,
+     -3.6
+    ],
+    [
+     70,
+     0,
+     -1.8
+    ],
+    [
+     70,
+     0,
+     0
+    ],
+    [
+     70,
+     0,
+     1.8
+    ],
+    [
+     70,
+     0,
+     3.6
+    ],
+    [
+     71.8,
+     0,
+     -3.6
+    ],
+    [
+     71.8,
+     0,
+     -1.8
+    ],
+    [
+     71.8,
+     0,
+     0
+    ],
+    [
+     71.8,
+     0,
+     1.8
+    ],
+    [
+     71.8,
+     0,
+     3.6
+    ]
+   ],
+   "mat": "pocket"
+  },
+  {
+   "id": "hInSub",
+   "layer": "hIn",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.14,
+    1.3
+   ],
+   "pos": [
+    0,
+    1.08,
+    0
+   ],
+   "at": [
+    [
+     68.2,
+     0,
+     -3.6
+    ],
+    [
+     68.2,
+     0,
+     -1.8
+    ],
+    [
+     68.2,
+     0,
+     0
+    ],
+    [
+     68.2,
+     0,
+     1.8
+    ],
+    [
+     68.2,
+     0,
+     3.6
+    ],
+    [
+     70,
+     0,
+     -3.6
+    ],
+    [
+     70,
+     0,
+     -1.8
+    ],
+    [
+     70,
+     0,
+     0
+    ],
+    [
+     70,
+     0,
+     1.8
+    ],
+    [
+     70,
+     0,
+     3.6
+    ],
+    [
+     71.8,
+     0,
+     -3.6
+    ],
+    [
+     71.8,
+     0,
+     -1.8
+    ],
+    [
+     71.8,
+     0,
+     1.8
+    ],
+    [
+     71.8,
+     0,
+     3.6
+    ]
+   ],
+   "mat": "sm"
+  },
+  {
+   "id": "hInLid",
+   "layer": "hIn",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.16,
+    0.9
+   ],
+   "pos": [
+    0,
+    1.23,
+    0
+   ],
+   "at": [
+    [
+     68.2,
+     0,
+     -3.6
+    ],
+    [
+     68.2,
+     0,
+     -1.8
+    ],
+    [
+     68.2,
+     0,
+     0
+    ],
+    [
+     68.2,
+     0,
+     1.8
+    ],
+    [
+     68.2,
+     0,
+     3.6
+    ],
+    [
+     70,
+     0,
+     -3.6
+    ],
+    [
+     70,
+     0,
+     -1.8
+    ],
+    [
+     70,
+     0,
+     0
+    ],
+    [
+     70,
+     0,
+     1.8
+    ],
+    [
+     70,
+     0,
+     3.6
+    ],
+    [
+     71.8,
+     0,
+     -3.6
+    ],
+    [
+     71.8,
+     0,
+     -1.8
+    ],
+    [
+     71.8,
+     0,
+     1.8
+    ],
+    [
+     71.8,
+     0,
+     3.6
+    ]
+   ],
+   "mat": "lid"
+  },
+  {
+   "id": "hGoodB",
+   "layer": "hGood",
+   "shape": "box",
+   "size": [
+    6,
+    0.4,
+    9.2
+   ],
+   "pos": [
+    88,
+    0.8,
+    0
+   ],
+   "mat": "tray"
+  },
+  {
+   "id": "hGoodRib",
+   "layer": "hGood",
+   "shape": "box",
+   "size": [
+    6,
+    0.08,
+    0.1
+   ],
+   "pos": [
+    88,
+    1.02,
+    0
+   ],
+   "at": [
+    [
+     0,
+     0,
+     -4.5
+    ],
+    [
+     0,
+     0,
+     -2.7
+    ],
+    [
+     0,
+     0,
+     -0.9
+    ],
+    [
+     0,
+     0,
+     0.9
+    ],
+    [
+     0,
+     0,
+     2.7
+    ],
+    [
+     0,
+     0,
+     4.5
+    ]
+   ],
+   "mat": "pocket"
+  },
+  {
+   "id": "hGoodPk",
+   "layer": "hGood",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.02,
+    1.5
+   ],
+   "pos": [
+    0,
+    1.005,
+    0
+   ],
+   "at": [
+    [
+     86.2,
+     0,
+     -3.6
+    ],
+    [
+     86.2,
+     0,
+     -1.8
+    ],
+    [
+     86.2,
+     0,
+     0
+    ],
+    [
+     86.2,
+     0,
+     1.8
+    ],
+    [
+     86.2,
+     0,
+     3.6
+    ],
+    [
+     88,
+     0,
+     -3.6
+    ],
+    [
+     88,
+     0,
+     -1.8
+    ],
+    [
+     88,
+     0,
+     0
+    ],
+    [
+     88,
+     0,
+     1.8
+    ],
+    [
+     88,
+     0,
+     3.6
+    ],
+    [
+     89.8,
+     0,
+     -3.6
+    ],
+    [
+     89.8,
+     0,
+     -1.8
+    ],
+    [
+     89.8,
+     0,
+     0
+    ],
+    [
+     89.8,
+     0,
+     1.8
+    ],
+    [
+     89.8,
+     0,
+     3.6
+    ]
+   ],
+   "mat": "pocket"
+  },
+  {
+   "id": "hGoodSub",
+   "layer": "hGood",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.14,
+    1.3
+   ],
+   "pos": [
+    0,
+    1.08,
+    0
+   ],
+   "at": [
+    [
+     86.2,
+     0,
+     -3.6
+    ],
+    [
+     86.2,
+     0,
+     -1.8
+    ],
+    [
+     86.2,
+     0,
+     0
+    ],
+    [
+     86.2,
+     0,
+     1.8
+    ]
+   ],
+   "mat": "sm"
+  },
+  {
+   "id": "hGoodLid",
+   "layer": "hGood",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.16,
+    0.9
+   ],
+   "pos": [
+    0,
+    1.23,
+    0
+   ],
+   "at": [
+    [
+     86.2,
+     0,
+     -3.6
+    ],
+    [
+     86.2,
+     0,
+     -1.8
+    ],
+    [
+     86.2,
+     0,
+     0
+    ],
+    [
+     86.2,
+     0,
+     1.8
+    ]
+   ],
+   "mat": "lid"
+  },
+  {
+   "id": "hBadB",
+   "layer": "hBad",
+   "shape": "box",
+   "size": [
+    2.8,
+    1,
+    4.8
+   ],
+   "pos": [
+    93.4,
+    1.1,
+    0
+   ],
+   "mat": "tray"
+  },
+  {
+   "id": "hBadIn",
+   "layer": "hBad",
+   "shape": "box",
+   "size": [
+    2.4,
+    0.42,
+    4.4
+   ],
+   "pos": [
+    93.4,
+    1.41,
+    0
+   ],
+   "mat": "pocket"
+  },
+  {
+   "id": "hBadStripe",
+   "layer": "hBad",
+   "shape": "box",
+   "size": [
+    2.84,
+    0.2,
+    0.03
+   ],
+   "pos": [
+    93.4,
+    1.4,
+    2.415
+   ],
+   "mat": "badLamp"
+  },
+  {
+   "id": "hBadChip",
+   "layer": "hBad",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.14,
+    1.3
+   ],
+   "pos": [
+    93.4,
+    1.3,
+    0
+   ],
+   "at": [
+    [
+     0,
+     0,
+     -1.2
+    ],
+    [
+     0.1,
+     0.06,
+     -1
+    ]
+   ],
+   "rot": [
+    0,
+    12,
+    0
+   ],
+   "mat": "sm"
+  },
+  {
+   "id": "hSignPost",
+   "layer": "hSigns",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    2.2
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    1.7,
+    -5.4
+   ],
+   "at": [
+    [
+     88,
+     0,
+     0
+    ],
+    [
+     93.4,
+     0,
+     0
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "hSignGBg",
+   "layer": "hSigns",
+   "shape": "box",
+   "size": [
+    2.6,
+    1.2,
+    0.04
+   ],
+   "pos": [
+    88,
+    3,
+    -5.34
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "hSignG",
+   "layer": "hSigns",
+   "shape": "plane",
+   "size": [
+    2.4,
+    1.011
+   ],
+   "pos": [
+    88,
+    3,
+    -5.3
+   ],
+   "uv01": true,
+   "shadow": false,
+   "mat": "t_sign-good"
+  },
+  {
+   "id": "hSignBBg",
+   "layer": "hSigns",
+   "shape": "box",
+   "size": [
+    2.6,
+    1.2,
+    0.04
+   ],
+   "pos": [
+    93.4,
+    3,
+    -5.34
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "hSignB",
+   "layer": "hSigns",
+   "shape": "plane",
+   "size": [
+    2.4,
+    1.011
+   ],
+   "pos": [
+    93.4,
+    3,
+    -5.3
+   ],
+   "uv01": true,
+   "shadow": false,
+   "mat": "t_sign-bad"
+  },
+  {
+   "id": "hSiteLB",
+   "layer": "hSite",
+   "shape": "box",
+   "size": [
+    9.2,
+    0.4,
+    6.4
+   ],
+   "pos": [
+    80,
+    0.8,
+    0
+   ],
+   "mat": "pcbT"
+  },
+  {
+   "id": "hSiteSock",
+   "layer": "hSite",
+   "shape": "box",
+   "size": [
+    2.8,
+    1.2,
+    2.8
+   ],
+   "pos": [
+    0,
+    1.6,
+    0
+   ],
+   "at": [
+    [
+     78.2,
+     0,
+     0
+    ],
+    [
+     81.8,
+     0,
+     0
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "hSitePk",
+   "layer": "hSite",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.02,
+    1.6
+   ],
+   "pos": [
+    0,
+    2.21,
+    0
+   ],
+   "at": [
+    [
+     78.2,
+     0,
+     0
+    ],
+    [
+     81.8,
+     0,
+     0
+    ]
+   ],
+   "mat": "pocket"
+  },
+  {
+   "id": "hSitePin",
+   "layer": "hSite",
+   "shape": "cyl",
+   "size": [
+    0.06,
+    0.02
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    2.225,
+    0
+   ],
+   "at": [
+    [
+     77.6,
+     0,
+     -0.6
+    ],
+    [
+     77.9,
+     0,
+     -0.6
+    ],
+    [
+     78.2,
+     0,
+     -0.6
+    ],
+    [
+     78.5,
+     0,
+     -0.6
+    ],
+    [
+     78.8,
+     0,
+     -0.6
+    ],
+    [
+     77.6,
+     0,
+     -0.3
+    ],
+    [
+     77.9,
+     0,
+     -0.3
+    ],
+    [
+     78.2,
+     0,
+     -0.3
+    ],
+    [
+     78.5,
+     0,
+     -0.3
+    ],
+    [
+     78.8,
+     0,
+     -0.3
+    ],
+    [
+     77.6,
+     0,
+     0
+    ],
+    [
+     77.9,
+     0,
+     0
+    ],
+    [
+     78.2,
+     0,
+     0
+    ],
+    [
+     78.5,
+     0,
+     0
+    ],
+    [
+     78.8,
+     0,
+     0
+    ],
+    [
+     77.6,
+     0,
+     0.3
+    ],
+    [
+     77.9,
+     0,
+     0.3
+    ],
+    [
+     78.2,
+     0,
+     0.3
+    ],
+    [
+     78.5,
+     0,
+     0.3
+    ],
+    [
+     78.8,
+     0,
+     0.3
+    ],
+    [
+     77.6,
+     0,
+     0.6
+    ],
+    [
+     77.9,
+     0,
+     0.6
+    ],
+    [
+     78.2,
+     0,
+     0.6
+    ],
+    [
+     78.5,
+     0,
+     0.6
+    ],
+    [
+     78.8,
+     0,
+     0.6
+    ],
+    [
+     81.2,
+     0,
+     -0.6
+    ],
+    [
+     81.5,
+     0,
+     -0.6
+    ],
+    [
+     81.8,
+     0,
+     -0.6
+    ],
+    [
+     82.1,
+     0,
+     -0.6
+    ],
+    [
+     82.4,
+     0,
+     -0.6
+    ],
+    [
+     81.2,
+     0,
+     -0.3
+    ],
+    [
+     81.5,
+     0,
+     -0.3
+    ],
+    [
+     81.8,
+     0,
+     -0.3
+    ],
+    [
+     82.1,
+     0,
+     -0.3
+    ],
+    [
+     82.4,
+     0,
+     -0.3
+    ],
+    [
+     81.2,
+     0,
+     0
+    ],
+    [
+     81.5,
+     0,
+     0
+    ],
+    [
+     81.8,
+     0,
+     0
+    ],
+    [
+     82.1,
+     0,
+     0
+    ],
+    [
+     82.4,
+     0,
+     0
+    ],
+    [
+     81.2,
+     0,
+     0.3
+    ],
+    [
+     81.5,
+     0,
+     0.3
+    ],
+    [
+     81.8,
+     0,
+     0.3
+    ],
+    [
+     82.1,
+     0,
+     0.3
+    ],
+    [
+     82.4,
+     0,
+     0.3
+    ],
+    [
+     81.2,
+     0,
+     0.6
+    ],
+    [
+     81.5,
+     0,
+     0.6
+    ],
+    [
+     81.8,
+     0,
+     0.6
+    ],
+    [
+     82.1,
+     0,
+     0.6
+    ],
+    [
+     82.4,
+     0,
+     0.6
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "hSiteScrew",
+   "layer": "hSite",
+   "shape": "cyl",
+   "size": [
+    0.1,
+    0.05
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    2.22,
+    0
+   ],
+   "at": [
+    [
+     77,
+     0,
+     -1.2
+    ],
+    [
+     79.4,
+     0,
+     1.2
+    ],
+    [
+     80.6,
+     0,
+     -1.2
+    ],
+    [
+     83,
+     0,
+     1.2
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "hSiteCap",
+   "layer": "hSite",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.16,
+    0.2
+   ],
+   "pos": [
+    0,
+    1.08,
+    0
+   ],
+   "at": [
+    [
+     76,
+     0,
+     2.7
+    ],
+    [
+     76.9,
+     0,
+     2.7
+    ],
+    [
+     77.8,
+     0,
+     2.7
+    ],
+    [
+     78.7,
+     0,
+     2.7
+    ],
+    [
+     79.6,
+     0,
+     2.7
+    ],
+    [
+     80.5,
+     0,
+     2.7
+    ],
+    [
+     81.4,
+     0,
+     2.7
+    ],
+    [
+     82.3,
+     0,
+     2.7
+    ],
+    [
+     83.2,
+     0,
+     2.7
+    ],
+    [
+     84.1,
+     0,
+     2.7
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "hCarrB",
+   "layer": "hCarr",
+   "shape": "box",
+   "size": [
+    2,
+    1.6,
+    1.5
+   ],
+   "pos": [
+    71.8,
+    9.8,
+    -6.25
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "hCarrArm",
+   "layer": "hCarr",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.5,
+    6.1
+   ],
+   "pos": [
+    71.8,
+    9.45,
+    -2.45
+   ],
+   "mat": "alu"
+  },
+  {
+   "id": "hCarrMotor",
+   "layer": "hCarr",
+   "shape": "box",
+   "size": [
+    1,
+    1,
+    0.7
+   ],
+   "pos": [
+    71.8,
+    11.1,
+    -6.25
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "hCarrHose",
+   "layer": "hCarr",
+   "shape": "box",
+   "size": [
+    0.15,
+    0.15,
+    5.9
+   ],
+   "pos": [
+    72.325,
+    9.475,
+    -2.55
+   ],
+   "mat": "cable"
+  },
+  {
+   "id": "hPickZ",
+   "layer": "hPick",
+   "shape": "box",
+   "size": [
+    1.4,
+    2.6,
+    1.4
+   ],
+   "pos": [
+    71.8,
+    7.9,
+    0
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "hPickRailZ",
+   "layer": "hPick",
+   "shape": "box",
+   "size": [
+    0.36,
+    2.6,
+    0.08
+   ],
+   "pos": [
+    71.8,
+    7.9,
+    0.74
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "hPickRod",
+   "layer": "hPick",
+   "shape": "cyl",
+   "size": [
+    0.22,
+    3.2
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    71.8,
+    5,
+    0
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "hPickCupT",
+   "layer": "hPick",
+   "shape": "cyl",
+   "size": [
+    0.42,
+    0.3
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    71.8,
+    3.25,
+    0
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "hPickCup",
+   "layer": "hPick",
+   "shape": "cone",
+   "size": [
+    0.5,
+    0.3,
+    0.32
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    71.8,
+    2.94,
+    0
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "hPickLed",
+   "layer": "hPick",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.2,
+    0.04
+   ],
+   "pos": [
+    71.8,
+    8.7,
+    0.72
+   ],
+   "mat": "lampG"
+  },
+  {
+   "id": "hCarrySub",
+   "layer": "hCarry",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.14,
+    1.3
+   ],
+   "pos": [
+    71.8,
+    1.08,
+    0
+   ],
+   "mat": "sm"
+  },
+  {
+   "id": "hCarryLid",
+   "layer": "hCarry",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.16,
+    0.9
+   ],
+   "pos": [
+    71.8,
+    1.23,
+    0
+   ],
+   "mat": "lid"
+  },
+  {
+   "id": "hChipBSub",
+   "layer": "hChipB",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.14,
+    1.3
+   ],
+   "pos": [
+    81.8,
+    2.28,
+    0
+   ],
+   "mat": "sm"
+  },
+  {
+   "id": "hChipBLid",
+   "layer": "hChipB",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.16,
+    0.9
+   ],
+   "pos": [
+    81.8,
+    2.43,
+    0
+   ],
+   "mat": "lid"
+  },
+  {
+   "id": "hPrPad",
+   "layer": "hPrHeat",
+   "shape": "box",
+   "size": [
+    1,
+    0.15,
+    1
+   ],
+   "pos": [
+    81.8,
+    2.585,
+    0
+   ],
+   "mat": "cu"
+  },
+  {
+   "id": "hPrHeatF",
+   "layer": "hPrHeat",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.16,
+    2.2
+   ],
+   "pos": [
+    81.8,
+    2.74,
+    0
+   ],
+   "mat": "heater"
+  },
+  {
+   "id": "hPrHeatW",
+   "layer": "hPrHeat",
+   "shape": "box",
+   "size": [
+    2,
+    0.02,
+    0.06
+   ],
+   "pos": [
+    81.8,
+    2.83,
+    0
+   ],
+   "at": [
+    [
+     0,
+     0,
+     -0.9
+    ],
+    [
+     0,
+     0,
+     -0.54
+    ],
+    [
+     0,
+     0,
+     -0.18
+    ],
+    [
+     0,
+     0,
+     0.18
+    ],
+    [
+     0,
+     0,
+     0.54
+    ],
+    [
+     0,
+     0,
+     0.9
+    ]
+   ],
+   "mat": "hot"
+  },
+  {
+   "id": "hPrHeatS",
+   "layer": "hPrHeat",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.05,
+    0.04
+   ],
+   "pos": [
+    0,
+    2.74,
+    1.12
+   ],
+   "at": [
+    [
+     80.85,
+     -0.03,
+     0
+    ],
+    [
+     81.12,
+     0.03,
+     0
+    ],
+    [
+     81.39,
+     -0.03,
+     0
+    ],
+    [
+     81.66,
+     0.03,
+     0
+    ],
+    [
+     81.93,
+     -0.03,
+     0
+    ],
+    [
+     82.2,
+     0.03,
+     0
+    ],
+    [
+     82.47,
+     -0.03,
+     0
+    ],
+    [
+     82.74,
+     0.03,
+     0
+    ]
+   ],
+   "mat": "hot"
+  },
+  {
+   "id": "hPrHeatWire",
+   "layer": "hPrHeat",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.05,
+    1
+   ],
+   "pos": [
+    0,
+    2.74,
+    1.6
+   ],
+   "at": [
+    [
+     80.9,
+     0,
+     0
+    ],
+    [
+     81.1,
+     0,
+     0
+    ]
+   ],
+   "mat": "lampR"
+  },
+  {
+   "id": "hPrColdB",
+   "layer": "hPrCold",
+   "shape": "box",
+   "size": [
+    2.4,
+    0.88,
+    2.4
+   ],
+   "pos": [
+    81.8,
+    3.26,
+    0
+   ],
+   "mat": "cold"
+  },
+  {
+   "id": "hPrColdCh",
+   "layer": "hPrCold",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.12,
+    0.14
+   ],
+   "pos": [
+    81.8,
+    3.26,
+    1.205
+   ],
+   "at": [
+    [
+     0,
+     -0.2,
+     0
+    ],
+    [
+     0,
+     0.1,
+     0
+    ],
+    [
+     0,
+     0.35,
+     0
+    ]
+   ],
+   "mat": "pocket"
+  },
+  {
+   "id": "hPrIn0",
+   "layer": "hPrCold",
+   "shape": "cyl",
+   "size": [
+    0.16,
+    3.5
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    81.2,
+    5.45,
+    0.4
+   ],
+   "mat": "pipeBlue",
+   "jmat": "pipeBlue"
+  },
+  {
+   "id": "hPrIn1",
+   "layer": "hPrCold",
+   "shape": "cyl",
+   "size": [
+    0.16,
+    5.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    81.2,
+    7.2,
+    -2.2
+   ],
+   "mat": "pipeBlue",
+   "jmat": "pipeBlue"
+  },
+  {
+   "id": "hPrInJ1",
+   "layer": "hPrCold",
+   "shape": "sphere",
+   "size": [
+    0.1888
+   ],
+   "pos": [
+    81.2,
+    7.2,
+    0.4
+   ],
+   "mat": "pipeBlue"
+  },
+  {
+   "id": "hPrOut0",
+   "layer": "hPrCold",
+   "shape": "cyl",
+   "size": [
+    0.16,
+    5.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    82.4,
+    7.2,
+    -2.2
+   ],
+   "mat": "cond",
+   "jmat": "cond"
+  },
+  {
+   "id": "hPrOut1",
+   "layer": "hPrCold",
+   "shape": "cyl",
+   "size": [
+    0.16,
+    3.5
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    82.4,
+    5.45,
+    0.4
+   ],
+   "mat": "cond",
+   "jmat": "cond"
+  },
+  {
+   "id": "hPrOutJ1",
+   "layer": "hPrCold",
+   "shape": "sphere",
+   "size": [
+    0.1888
+   ],
+   "pos": [
+    82.39999999999999,
+    7.2,
+    0.4
+   ],
+   "mat": "cond"
+  },
+  {
+   "id": "hPrFit",
+   "layer": "hPrCold",
+   "shape": "cyl",
+   "size": [
+    0.24,
+    0.2
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    3.8,
+    0.4
+   ],
+   "at": [
+    [
+     81.2,
+     0,
+     0
+    ],
+    [
+     82.39999999999999,
+     0,
+     0
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "hPrCaseB",
+   "layer": "hPrCase",
+   "shape": "box",
+   "size": [
+    3,
+    2.3,
+    3
+   ],
+   "pos": [
+    81.8,
+    5.05,
+    0
+   ],
+   "mat": "alu"
+  },
+  {
+   "id": "hPrCaseBand",
+   "layer": "hPrCase",
+   "shape": "box",
+   "size": [
+    3.04,
+    0.2,
+    3.04
+   ],
+   "pos": [
+    81.8,
+    5.7,
+    0
+   ],
+   "mat": "band"
+  },
+  {
+   "id": "hPrRod",
+   "layer": "hPrCase",
+   "shape": "cyl",
+   "size": [
+    0.3,
+    3.2
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    81.8,
+    7.8,
+    -1
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "hPrBeam",
+   "layer": "hPrCase",
+   "shape": "box",
+   "size": [
+    1,
+    0.4,
+    5.2
+   ],
+   "pos": [
+    81.8,
+    9.6,
+    -3.2
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "hPrScrew",
+   "layer": "hPrCase",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    0.04
+   ],
+   "pos": [
+    0,
+    0,
+    1.52
+   ],
+   "at": [
+    [
+     80.6,
+     4.2,
+     0
+    ],
+    [
+     83,
+     4.2,
+     0
+    ],
+    [
+     80.6,
+     5.9,
+     0
+    ],
+    [
+     83,
+     5.9,
+     0
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "hPrFin",
+   "layer": "hPrCase",
+   "shape": "box",
+   "size": [
+    0.08,
+    1.4,
+    2.9
+   ],
+   "pos": [
+    0,
+    4.9,
+    0
+   ],
+   "at": [
+    [
+     80.24,
+     0,
+     0
+    ]
+   ],
+   "mat": "alu"
+  },
+  {
+   "id": "hPrFinS",
+   "layer": "hPrCase",
+   "shape": "box",
+   "size": [
+    0.3,
+    1.4,
+    0.07
+   ],
+   "pos": [
+    0,
+    4.9,
+    0
+   ],
+   "at": [
+    [
+     83.45,
+     0,
+     -1.2
+    ],
+    [
+     83.45,
+     0,
+     -0.8
+    ],
+    [
+     83.45,
+     0,
+     -0.4
+    ],
+    [
+     83.45,
+     0,
+     0
+    ],
+    [
+     83.45,
+     0,
+     0.4
+    ],
+    [
+     83.45,
+     0,
+     0.8
+    ],
+    [
+     83.45,
+     0,
+     1.2
+    ]
+   ],
+   "mat": "alu"
+  },
+  {
+   "id": "hPrConn",
+   "layer": "hPrCase",
+   "shape": "cyl",
+   "size": [
+    0.16,
+    0.3
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     80.15,
+     5.9,
+     0.6
+    ],
+    [
+     80.15,
+     5.9,
+     -0.2
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "hPrCable0",
+   "layer": "hPrCase",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    0.8
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "pos": [
+    79.6,
+    5.9,
+    0.6
+   ],
+   "mat": "cable",
+   "jmat": "cable"
+  },
+  {
+   "id": "hPrCable1",
+   "layer": "hPrCase",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    3.3
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    79.2,
+    7.55,
+    0.6
+   ],
+   "mat": "cable",
+   "jmat": "cable"
+  },
+  {
+   "id": "hPrCableJ1",
+   "layer": "hPrCase",
+   "shape": "sphere",
+   "size": [
+    0.0944
+   ],
+   "pos": [
+    79.2,
+    5.9,
+    0.6
+   ],
+   "mat": "cable"
+  },
+  {
+   "id": "hPrLed",
+   "layer": "hPrCase",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.25,
+    0.04
+   ],
+   "pos": [
+    81.8,
+    5.125,
+    1.52
+   ],
+   "mat": "lampG"
+  },
+  {
+   "id": "hPrSensor",
+   "layer": "hPrHeat",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    1.2
+   ],
+   "pos": [
+    82.8,
+    2.74,
+    1.6
+   ],
+   "mat": "cable"
+  },
+  {
+   "id": "cAdvPl",
+   "layer": "cAdv",
+   "shape": "box",
+   "size": [
+    6,
+    1.2,
+    4.8
+   ],
+   "pos": [
+    108,
+    0.6,
+    0
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cAdvPlT",
+   "layer": "cAdv",
+   "shape": "box",
+   "size": [
+    6.1,
+    0.1,
+    4.9
+   ],
+   "pos": [
+    108,
+    1.25,
+    0
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cAdvBd",
+   "layer": "cAdv",
+   "shape": "box",
+   "size": [
+    6,
+    2.4,
+    0.15
+   ],
+   "pos": [
+    108,
+    5.4,
+    -2.525
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cAdvBdP",
+   "layer": "cAdv",
+   "shape": "box",
+   "size": [
+    0.16,
+    3,
+    0.16
+   ],
+   "pos": [
+    0,
+    2.8,
+    -2.52
+   ],
+   "at": [
+    [
+     105.4,
+     0,
+     0
+    ],
+    [
+     110.6,
+     0,
+     0
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cAdvM",
+   "layer": "cAdv",
+   "shape": "box",
+   "size": [
+    2,
+    2.7,
+    2.4
+   ],
+   "pos": [
+    106.6,
+    2.65,
+    0
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cAdvMS",
+   "layer": "cAdv",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.7,
+    0.03
+   ],
+   "pos": [
+    106.6,
+    3.35,
+    1.215
+   ],
+   "mat": "screen"
+  },
+  {
+   "id": "cAdvMB",
+   "layer": "cAdv",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.25,
+    2.5
+   ],
+   "pos": [
+    106.6,
+    3.925,
+    0
+   ],
+   "mat": "band"
+  },
+  {
+   "id": "cAdvH",
+   "layer": "cAdv",
+   "shape": "box",
+   "size": [
+    2.2,
+    1.2,
+    2
+   ],
+   "pos": [
+    109.3,
+    3,
+    0
+   ],
+   "mat": "panel2"
+  },
+  {
+   "id": "cAdvC0",
+   "layer": "cAdv",
+   "shape": "cyl",
+   "size": [
+    0.16,
+    0.6
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "pos": [
+    107.9,
+    3.2,
+    0.3
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "cAdvHB",
+   "layer": "cAdv",
+   "shape": "box",
+   "size": [
+    2.2,
+    1.1,
+    1.6
+   ],
+   "pos": [
+    109.3,
+    1.85,
+    0
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cAdvV",
+   "layer": "cAdv",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.06,
+    0.02
+   ],
+   "pos": [
+    106.6,
+    0,
+    1.22
+   ],
+   "at": [
+    [
+     0,
+     1.6,
+     0
+    ],
+    [
+     0,
+     1.82,
+     0
+    ],
+    [
+     0,
+     2.04,
+     0
+    ],
+    [
+     0,
+     2.26,
+     0
+    ],
+    [
+     0,
+     2.48,
+     0
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cAdvS",
+   "layer": "cAdv",
+   "shape": "plane",
+   "size": [
+    5.4,
+    1.239
+   ],
+   "pos": [
+    108,
+    5.4,
+    -2.44
+   ],
+   "uv01": true,
+   "shadow": false,
+   "mat": "t_sign-advantest"
+  },
+  {
+   "id": "cTerPl",
+   "layer": "cTer",
+   "shape": "box",
+   "size": [
+    6,
+    1.2,
+    4.8
+   ],
+   "pos": [
+    116,
+    0.6,
+    0
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cTerPlT",
+   "layer": "cTer",
+   "shape": "box",
+   "size": [
+    6.1,
+    0.1,
+    4.9
+   ],
+   "pos": [
+    116,
+    1.25,
+    0
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cTerBd",
+   "layer": "cTer",
+   "shape": "box",
+   "size": [
+    6,
+    2.4,
+    0.15
+   ],
+   "pos": [
+    116,
+    5.4,
+    -2.525
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cTerBdP",
+   "layer": "cTer",
+   "shape": "box",
+   "size": [
+    0.16,
+    3,
+    0.16
+   ],
+   "pos": [
+    0,
+    2.8,
+    -2.52
+   ],
+   "at": [
+    [
+     113.4,
+     0,
+     0
+    ],
+    [
+     118.6,
+     0,
+     0
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cTerM",
+   "layer": "cTer",
+   "shape": "box",
+   "size": [
+    2,
+    2.7,
+    2.4
+   ],
+   "pos": [
+    114.6,
+    2.65,
+    0
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cTerMS",
+   "layer": "cTer",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.7,
+    0.03
+   ],
+   "pos": [
+    114.6,
+    3.35,
+    1.215
+   ],
+   "mat": "screen"
+  },
+  {
+   "id": "cTerMB",
+   "layer": "cTer",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.25,
+    2.5
+   ],
+   "pos": [
+    114.6,
+    3.925,
+    0
+   ],
+   "mat": "band"
+  },
+  {
+   "id": "cTerH",
+   "layer": "cTer",
+   "shape": "box",
+   "size": [
+    2.2,
+    1.2,
+    2
+   ],
+   "pos": [
+    117.3,
+    3,
+    0
+   ],
+   "mat": "panel2"
+  },
+  {
+   "id": "cTerC0",
+   "layer": "cTer",
+   "shape": "cyl",
+   "size": [
+    0.16,
+    0.6
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "pos": [
+    115.9,
+    3.2,
+    0.3
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "cTerHB",
+   "layer": "cTer",
+   "shape": "box",
+   "size": [
+    2.2,
+    1.1,
+    1.6
+   ],
+   "pos": [
+    117.3,
+    1.85,
+    0
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cTerV",
+   "layer": "cTer",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.06,
+    0.02
+   ],
+   "pos": [
+    114.6,
+    0,
+    1.22
+   ],
+   "at": [
+    [
+     0,
+     1.6,
+     0
+    ],
+    [
+     0,
+     1.82,
+     0
+    ],
+    [
+     0,
+     2.04,
+     0
+    ],
+    [
+     0,
+     2.26,
+     0
+    ],
+    [
+     0,
+     2.48,
+     0
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cTerS",
+   "layer": "cTer",
+   "shape": "plane",
+   "size": [
+    5.4,
+    1.355
+   ],
+   "pos": [
+    116,
+    5.4,
+    -2.44
+   ],
+   "uv01": true,
+   "shadow": false,
+   "mat": "t_sign-teradyne"
+  },
+  {
+   "id": "cWinPl",
+   "layer": "cWin",
+   "shape": "box",
+   "size": [
+    6,
+    1.2,
+    4.8
+   ],
+   "pos": [
+    124,
+    0.6,
+    0
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cWinPlT",
+   "layer": "cWin",
+   "shape": "box",
+   "size": [
+    6.1,
+    0.1,
+    4.9
+   ],
+   "pos": [
+    124,
+    1.25,
+    0
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cWinBd",
+   "layer": "cWin",
+   "shape": "box",
+   "size": [
+    6,
+    2.4,
+    0.15
+   ],
+   "pos": [
+    124,
+    5.4,
+    -2.525
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cWinBdP",
+   "layer": "cWin",
+   "shape": "box",
+   "size": [
+    0.16,
+    3,
+    0.16
+   ],
+   "pos": [
+    0,
+    2.8,
+    -2.52
+   ],
+   "at": [
+    [
+     121.4,
+     0,
+     0
+    ],
+    [
+     126.6,
+     0,
+     0
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cWinLB",
+   "layer": "cWin",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.2,
+    3.8
+   ],
+   "pos": [
+    124,
+    1.4,
+    0
+   ],
+   "mat": "pcbT"
+  },
+  {
+   "id": "cWinTr",
+   "layer": "cWin",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.01,
+    0.06
+   ],
+   "pos": [
+    0,
+    1.505,
+    0
+   ],
+   "at": [
+    [
+     122.05,
+     0,
+     -1.2
+    ],
+    [
+     125.95,
+     0,
+     -1.2
+    ],
+    [
+     122.05,
+     0,
+     0
+    ],
+    [
+     125.95,
+     0,
+     0
+    ],
+    [
+     122.05,
+     0,
+     1.2
+    ],
+    [
+     125.95,
+     0,
+     1.2
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "cWinSk",
+   "layer": "cWin",
+   "shape": "box",
+   "size": [
+    3,
+    0.9,
+    3
+   ],
+   "pos": [
+    124,
+    1.95,
+    0
+   ],
+   "mat": "hous"
+  },
+  {
+   "id": "cWinPost",
+   "layer": "cWin",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.9,
+    0.3
+   ],
+   "pos": [
+    0,
+    1.95,
+    0
+   ],
+   "at": [
+    [
+     122.65,
+     0,
+     -1.35
+    ],
+    [
+     125.35,
+     0,
+     -1.35
+    ],
+    [
+     122.65,
+     0,
+     1.35
+    ],
+    [
+     125.35,
+     0,
+     1.35
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cWinBar",
+   "layer": "cWin",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    0,
+    1.95,
+    1.5
+   ],
+   "at": [
+    [
+     123.25,
+     0,
+     0
+    ],
+    [
+     123.55,
+     0,
+     0
+    ],
+    [
+     123.85,
+     0,
+     0
+    ],
+    [
+     124.15,
+     0,
+     0
+    ],
+    [
+     124.45,
+     0,
+     0
+    ],
+    [
+     124.75,
+     0,
+     0
+    ]
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "cWinPk",
+   "layer": "cWin",
+   "shape": "box",
+   "size": [
+    2,
+    0.02,
+    2
+   ],
+   "pos": [
+    124,
+    2.41,
+    0
+   ],
+   "mat": "pocket"
+  },
+  {
+   "id": "cWinPin",
+   "layer": "cWin",
+   "shape": "cyl",
+   "size": [
+    0.07,
+    0.03
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    2.43,
+    0
+   ],
+   "at": [
+    [
+     123.25,
+     0,
+     -0.75
+    ],
+    [
+     123.55,
+     0,
+     -0.75
+    ],
+    [
+     123.85,
+     0,
+     -0.75
+    ],
+    [
+     124.15,
+     0,
+     -0.75
+    ],
+    [
+     124.45,
+     0,
+     -0.75
+    ],
+    [
+     124.75,
+     0,
+     -0.75
+    ],
+    [
+     123.25,
+     0,
+     -0.45
+    ],
+    [
+     123.55,
+     0,
+     -0.45
+    ],
+    [
+     123.85,
+     0,
+     -0.45
+    ],
+    [
+     124.15,
+     0,
+     -0.45
+    ],
+    [
+     124.45,
+     0,
+     -0.45
+    ],
+    [
+     124.75,
+     0,
+     -0.45
+    ],
+    [
+     123.25,
+     0,
+     -0.15
+    ],
+    [
+     123.55,
+     0,
+     -0.15
+    ],
+    [
+     123.85,
+     0,
+     -0.15
+    ],
+    [
+     124.15,
+     0,
+     -0.15
+    ],
+    [
+     124.45,
+     0,
+     -0.15
+    ],
+    [
+     124.75,
+     0,
+     -0.15
+    ],
+    [
+     123.25,
+     0,
+     0.15
+    ],
+    [
+     123.55,
+     0,
+     0.15
+    ],
+    [
+     123.85,
+     0,
+     0.15
+    ],
+    [
+     124.15,
+     0,
+     0.15
+    ],
+    [
+     124.45,
+     0,
+     0.15
+    ],
+    [
+     124.75,
+     0,
+     0.15
+    ],
+    [
+     123.25,
+     0,
+     0.45
+    ],
+    [
+     123.55,
+     0,
+     0.45
+    ],
+    [
+     123.85,
+     0,
+     0.45
+    ],
+    [
+     124.15,
+     0,
+     0.45
+    ],
+    [
+     124.45,
+     0,
+     0.45
+    ],
+    [
+     124.75,
+     0,
+     0.45
+    ],
+    [
+     123.25,
+     0,
+     0.75
+    ],
+    [
+     123.55,
+     0,
+     0.75
+    ],
+    [
+     123.85,
+     0,
+     0.75
+    ],
+    [
+     124.15,
+     0,
+     0.75
+    ],
+    [
+     124.45,
+     0,
+     0.75
+    ],
+    [
+     124.75,
+     0,
+     0.75
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "cWinPinBig",
+   "layer": "cWin",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    2
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    0,
+    2.3,
+    1.9
+   ],
+   "at": [
+    [
+     126.1,
+     0,
+     0
+    ],
+    [
+     126.5,
+     0,
+     0
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "cWinS",
+   "layer": "cWin",
+   "shape": "plane",
+   "size": [
+    4.2,
+    1.768
+   ],
+   "pos": [
+    124,
+    5.4,
+    -2.44
+   ],
+   "uv01": true,
+   "shadow": false,
+   "mat": "t_sign-winway"
+  },
+  {
+   "id": "cHonPl",
+   "layer": "cHon",
+   "shape": "box",
+   "size": [
+    6,
+    1.2,
+    4.8
+   ],
+   "pos": [
+    132,
+    0.6,
+    0
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cHonPlT",
+   "layer": "cHon",
+   "shape": "box",
+   "size": [
+    6.1,
+    0.1,
+    4.9
+   ],
+   "pos": [
+    132,
+    1.25,
+    0
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cHonBd",
+   "layer": "cHon",
+   "shape": "box",
+   "size": [
+    6,
+    2.4,
+    0.15
+   ],
+   "pos": [
+    132,
+    5.4,
+    -2.525
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cHonBdP",
+   "layer": "cHon",
+   "shape": "box",
+   "size": [
+    0.16,
+    3,
+    0.16
+   ],
+   "pos": [
+    0,
+    2.8,
+    -2.52
+   ],
+   "at": [
+    [
+     129.4,
+     0,
+     0
+    ],
+    [
+     134.6,
+     0,
+     0
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cHonB",
+   "layer": "cHon",
+   "shape": "box",
+   "size": [
+    4.8,
+    1.3,
+    2.8
+   ],
+   "pos": [
+    132,
+    1.95,
+    0
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cHonU",
+   "layer": "cHon",
+   "shape": "box",
+   "size": [
+    3,
+    1.3,
+    2.8
+   ],
+   "pos": [
+    132.9,
+    3.25,
+    0
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cHonW",
+   "layer": "cHon",
+   "shape": "box",
+   "size": [
+    2.4,
+    0.7,
+    0.03
+   ],
+   "pos": [
+    132.8,
+    3.25,
+    1.415
+   ],
+   "mat": "window"
+  },
+  {
+   "id": "cHonTray",
+   "layer": "cHon",
+   "shape": "box",
+   "size": [
+    2,
+    0.1,
+    1
+   ],
+   "pos": [
+    132.8,
+    2.67,
+    0.7
+   ],
+   "mat": "tray"
+  },
+  {
+   "id": "cHonDraw",
+   "layer": "cHon",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.8,
+    0.04
+   ],
+   "pos": [
+    0,
+    1.9,
+    1.42
+   ],
+   "at": [
+    [
+     130.4,
+     0,
+     0
+    ],
+    [
+     131.8,
+     0,
+     0
+    ],
+    [
+     133.2,
+     0,
+     0
+    ]
+   ],
+   "mat": "panel2"
+  },
+  {
+   "id": "cHonDrawH",
+   "layer": "cHon",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.08,
+    0.08
+   ],
+   "pos": [
+    0,
+    2.15,
+    1.46
+   ],
+   "at": [
+    [
+     130.4,
+     0,
+     0
+    ],
+    [
+     131.8,
+     0,
+     0
+    ],
+    [
+     133.2,
+     0,
+     0
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cHonPole",
+   "layer": "cHon",
+   "shape": "cyl",
+   "size": [
+    0.05,
+    0.7
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    134.1,
+    4.25,
+    -1
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cHonT0",
+   "layer": "cHon",
+   "shape": "cyl",
+   "size": [
+    0.11,
+    0.17
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    134.1,
+    4.685,
+    -1
+   ],
+   "mat": "lampR"
+  },
+  {
+   "id": "cHonT1",
+   "layer": "cHon",
+   "shape": "cyl",
+   "size": [
+    0.11,
+    0.17
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    134.1,
+    4.865,
+    -1
+   ],
+   "mat": "lampY"
+  },
+  {
+   "id": "cHonT2",
+   "layer": "cHon",
+   "shape": "cyl",
+   "size": [
+    0.11,
+    0.17
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    134.1,
+    5.045,
+    -1
+   ],
+   "mat": "lampG"
+  },
+  {
+   "id": "cHonCold",
+   "layer": "cHon",
+   "shape": "box",
+   "size": [
+    1,
+    0.8,
+    1
+   ],
+   "pos": [
+    130.5,
+    3,
+    0
+   ],
+   "mat": "cold"
+  },
+  {
+   "id": "cHonHose0",
+   "layer": "cHon",
+   "shape": "cyl",
+   "size": [
+    0.1,
+    0.6
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    130.5,
+    3.7,
+    0
+   ],
+   "mat": "pipeBlue",
+   "jmat": "pipeBlue"
+  },
+  {
+   "id": "cHonHose1",
+   "layer": "cHon",
+   "shape": "cyl",
+   "size": [
+    0.1,
+    0.9
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "pos": [
+    130.95,
+    4,
+    0
+   ],
+   "mat": "pipeBlue",
+   "jmat": "pipeBlue"
+  },
+  {
+   "id": "cHonHoseJ1",
+   "layer": "cHon",
+   "shape": "sphere",
+   "size": [
+    0.118
+   ],
+   "pos": [
+    130.5,
+    4,
+    0
+   ],
+   "mat": "pipeBlue"
+  },
+  {
+   "id": "cHonS",
+   "layer": "cHon",
+   "shape": "plane",
+   "size": [
+    4.2,
+    1.768
+   ],
+   "pos": [
+    132,
+    5.4,
+    -2.44
+   ],
+   "uv01": true,
+   "shadow": false,
+   "mat": "t_sign-honprec"
+  },
+  {
+   "id": "cfAdvBase",
+   "layer": "cfAdv",
+   "shape": "cyl",
+   "size": [
+    0.3,
+    0.25
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    111.15,
+    0.125,
+    -2
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cfAdvPole",
+   "layer": "cfAdv",
+   "shape": "cyl",
+   "size": [
+    0.05,
+    6.15
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    111.15,
+    3.325,
+    -2
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cfAdvBall",
+   "layer": "cfAdv",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "pos": [
+    111.15,
+    6.45,
+    -2
+   ],
+   "mat": "gold"
+  },
+  {
+   "id": "cfAdvFlag",
+   "layer": "cfAdv",
+   "shape": "plane",
+   "size": [
+    1.5,
+    1
+   ],
+   "pos": [
+    111.96,
+    5.8,
+    -2
+   ],
+   "uv01": true,
+   "shadow": false,
+   "mat": "t_flag-JP"
+  },
+  {
+   "id": "cfTerBase",
+   "layer": "cfTer",
+   "shape": "cyl",
+   "size": [
+    0.3,
+    0.25
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    119.15,
+    0.125,
+    -2
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cfTerPole",
+   "layer": "cfTer",
+   "shape": "cyl",
+   "size": [
+    0.05,
+    6.15
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    119.15,
+    3.325,
+    -2
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cfTerBall",
+   "layer": "cfTer",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "pos": [
+    119.15,
+    6.45,
+    -2
+   ],
+   "mat": "gold"
+  },
+  {
+   "id": "cfTerFlag",
+   "layer": "cfTer",
+   "shape": "plane",
+   "size": [
+    1.5,
+    0.79
+   ],
+   "pos": [
+    119.96,
+    5.905,
+    -2
+   ],
+   "uv01": true,
+   "shadow": false,
+   "mat": "t_flag-US"
+  },
+  {
+   "id": "cfWinBase",
+   "layer": "cfWin",
+   "shape": "cyl",
+   "size": [
+    0.3,
+    0.25
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    127.15,
+    0.125,
+    -2
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cfWinPole",
+   "layer": "cfWin",
+   "shape": "cyl",
+   "size": [
+    0.05,
+    6.15
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    127.15,
+    3.325,
+    -2
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cfWinBall",
+   "layer": "cfWin",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "pos": [
+    127.15,
+    6.45,
+    -2
+   ],
+   "mat": "gold"
+  },
+  {
+   "id": "cfWinFlag",
+   "layer": "cfWin",
+   "shape": "plane",
+   "size": [
+    1.5,
+    1
+   ],
+   "pos": [
+    127.96,
+    5.8,
+    -2
+   ],
+   "uv01": true,
+   "shadow": false,
+   "mat": "t_flag-TW"
+  },
+  {
+   "id": "cfHonBase",
+   "layer": "cfHon",
+   "shape": "cyl",
+   "size": [
+    0.3,
+    0.25
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    135.15,
+    0.125,
+    -2
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cfHonPole",
+   "layer": "cfHon",
+   "shape": "cyl",
+   "size": [
+    0.05,
+    6.15
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    135.15,
+    3.325,
+    -2
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cfHonBall",
+   "layer": "cfHon",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "pos": [
+    135.15,
+    6.45,
+    -2
+   ],
+   "mat": "gold"
+  },
+  {
+   "id": "cfHonFlag",
+   "layer": "cfHon",
+   "shape": "plane",
+   "size": [
+    1.5,
+    1
+   ],
+   "pos": [
+    135.96,
+    5.8,
+    -2
+   ],
+   "uv01": true,
+   "shadow": false,
+   "mat": "t_flag-TW"
+  },
+  {
+   "id": "nPl",
+   "layer": "nBase",
+   "shape": "box",
+   "size": [
+    14,
+    0.5,
+    8
+   ],
+   "pos": [
+    160,
+    0.25,
+    0
+   ],
+   "mat": "band"
+  },
+  {
+   "id": "nTr0",
+   "layer": "nStack",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.4,
+    6.4
+   ],
+   "pos": [
+    156.8,
+    0.7,
+    0
+   ],
+   "mat": "tray"
+  },
+  {
+   "id": "nTrC0",
+   "layer": "nStack",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.1,
+    1.1
+   ],
+   "pos": [
+    0,
+    0.95,
+    0
+   ],
+   "at": [
+    [
+     155,
+     0,
+     -2.2
+    ],
+    [
+     156.25,
+     0,
+     -2.2
+    ],
+    [
+     157.5,
+     0,
+     -2.2
+    ],
+    [
+     158.75,
+     0,
+     -2.2
+    ],
+    [
+     155,
+     0,
+     0
+    ],
+    [
+     156.25,
+     0,
+     0
+    ],
+    [
+     157.5,
+     0,
+     0
+    ],
+    [
+     158.75,
+     0,
+     0
+    ],
+    [
+     155,
+     0,
+     2.2
+    ],
+    [
+     156.25,
+     0,
+     2.2
+    ],
+    [
+     157.5,
+     0,
+     2.2
+    ],
+    [
+     158.75,
+     0,
+     2.2
+    ]
+   ],
+   "mat": "sm"
+  },
+  {
+   "id": "nTr1",
+   "layer": "nStack",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.4,
+    6.4
+   ],
+   "pos": [
+    156.8,
+    1.2,
+    0
+   ],
+   "mat": "tray"
+  },
+  {
+   "id": "nTrC1",
+   "layer": "nStack",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.1,
+    1.1
+   ],
+   "pos": [
+    0,
+    1.45,
+    0
+   ],
+   "at": [
+    [
+     155,
+     0,
+     -2.2
+    ],
+    [
+     156.25,
+     0,
+     -2.2
+    ],
+    [
+     157.5,
+     0,
+     -2.2
+    ],
+    [
+     158.75,
+     0,
+     -2.2
+    ],
+    [
+     155,
+     0,
+     0
+    ],
+    [
+     156.25,
+     0,
+     0
+    ],
+    [
+     157.5,
+     0,
+     0
+    ],
+    [
+     158.75,
+     0,
+     0
+    ],
+    [
+     155,
+     0,
+     2.2
+    ],
+    [
+     156.25,
+     0,
+     2.2
+    ],
+    [
+     157.5,
+     0,
+     2.2
+    ],
+    [
+     158.75,
+     0,
+     2.2
+    ]
+   ],
+   "mat": "sm"
+  },
+  {
+   "id": "nTr2",
+   "layer": "nStack",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.4,
+    6.4
+   ],
+   "pos": [
+    156.8,
+    1.7,
+    0
+   ],
+   "mat": "tray"
+  },
+  {
+   "id": "nTrC2",
+   "layer": "nStack",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.1,
+    1.1
+   ],
+   "pos": [
+    0,
+    1.95,
+    0
+   ],
+   "at": [
+    [
+     155,
+     0,
+     -2.2
+    ],
+    [
+     156.25,
+     0,
+     -2.2
+    ],
+    [
+     157.5,
+     0,
+     -2.2
+    ],
+    [
+     158.75,
+     0,
+     -2.2
+    ],
+    [
+     155,
+     0,
+     0
+    ],
+    [
+     156.25,
+     0,
+     0
+    ],
+    [
+     157.5,
+     0,
+     0
+    ],
+    [
+     158.75,
+     0,
+     0
+    ],
+    [
+     155,
+     0,
+     2.2
+    ],
+    [
+     156.25,
+     0,
+     2.2
+    ],
+    [
+     157.5,
+     0,
+     2.2
+    ],
+    [
+     158.75,
+     0,
+     2.2
+    ]
+   ],
+   "mat": "sm"
+  },
+  {
+   "id": "nTr3",
+   "layer": "nStack",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.4,
+    6.4
+   ],
+   "pos": [
+    156.8,
+    2.2,
+    0
+   ],
+   "mat": "tray"
+  },
+  {
+   "id": "nTrC3",
+   "layer": "nStack",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.1,
+    1.1
+   ],
+   "pos": [
+    0,
+    2.45,
+    0
+   ],
+   "at": [
+    [
+     155,
+     0,
+     -2.2
+    ],
+    [
+     156.25,
+     0,
+     -2.2
+    ],
+    [
+     157.5,
+     0,
+     -2.2
+    ],
+    [
+     158.75,
+     0,
+     -2.2
+    ],
+    [
+     155,
+     0,
+     0
+    ],
+    [
+     156.25,
+     0,
+     0
+    ],
+    [
+     157.5,
+     0,
+     0
+    ],
+    [
+     158.75,
+     0,
+     0
+    ],
+    [
+     155,
+     0,
+     2.2
+    ],
+    [
+     156.25,
+     0,
+     2.2
+    ],
+    [
+     157.5,
+     0,
+     2.2
+    ],
+    [
+     158.75,
+     0,
+     2.2
+    ]
+   ],
+   "mat": "sm"
+  },
+  {
+   "id": "nTrLabel",
+   "layer": "nStack",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.3,
+    0.02
+   ],
+   "pos": [
+    156.8,
+    0,
+    3.21
+   ],
+   "at": [
+    [
+     0,
+     0.7,
+     0
+    ],
+    [
+     0,
+     1.2,
+     0
+    ],
+    [
+     0,
+     1.7,
+     0
+    ],
+    [
+     0,
+     2.2,
+     0
+    ]
+   ],
+   "mat": "okLamp"
+  },
+  {
+   "id": "nBoxB",
+   "layer": "nBox",
+   "shape": "box",
+   "size": [
+    4.8,
+    1.5,
+    3
+   ],
+   "pos": [
+    162.6,
+    1.25,
+    1.7
+   ],
+   "mat": "kraft"
+  },
+  {
+   "id": "nBoxIn",
+   "layer": "nBox",
+   "shape": "box",
+   "size": [
+    4.4,
+    0.42,
+    2.6
+   ],
+   "pos": [
+    162.6,
+    1.81,
+    1.7
+   ],
+   "mat": "kraftD"
+  },
+  {
+   "id": "nBoxFlap",
+   "layer": "nBox",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.06,
+    1
+   ],
+   "pos": [
+    162.6,
+    2,
+    0.8
+   ],
+   "at": [
+    [
+     0,
+     0,
+     2.9
+    ]
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "mat": "kraft"
+  },
+  {
+   "id": "nBoxTape",
+   "layer": "nBox",
+   "shape": "box",
+   "size": [
+    4.84,
+    0.2,
+    0.03
+   ],
+   "pos": [
+    162.6,
+    1.55,
+    3.215
+   ],
+   "mat": "warnY"
+  },
+  {
+   "id": "nBoxLabel",
+   "layer": "nBox",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.55,
+    0.04
+   ],
+   "pos": [
+    161.8,
+    1.025,
+    3.22
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "nBoxBar",
+   "layer": "nBox",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.36,
+    0.01
+   ],
+   "pos": [
+    -1,
+    1.02,
+    3.245
+   ],
+   "at": [
+    [
+     162.15,
+     0,
+     0
+    ],
+    [
+     162.28,
+     0,
+     0
+    ],
+    [
+     162.41,
+     0,
+     0
+    ],
+    [
+     162.54,
+     0,
+     0
+    ],
+    [
+     162.67,
+     0,
+     0
+    ],
+    [
+     162.8,
+     0,
+     0
+    ],
+    [
+     162.93,
+     0,
+     0
+    ],
+    [
+     163.06,
+     0,
+     0
+    ],
+    [
+     163.19,
+     0,
+     0
+    ],
+    [
+     163.32,
+     0,
+     0
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "nBoxEdge",
+   "layer": "nBox",
+   "shape": "box",
+   "size": [
+    0.05,
+    1.5,
+    0.05
+   ],
+   "pos": [
+    -1,
+    1.25,
+    0.8
+   ],
+   "at": [
+    [
+     161.2,
+     0,
+     2.4
+    ],
+    [
+     166,
+     0,
+     2.4
+    ]
+   ],
+   "mat": "kraftD"
+  },
+  {
+   "id": "nOvenB",
+   "layer": "nOven",
+   "shape": "box",
+   "size": [
+    5,
+    5.1,
+    2.1
+   ],
+   "pos": [
+    163.1,
+    3.05,
+    -2.35
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "nOvenTop",
+   "layer": "nOven",
+   "shape": "box",
+   "size": [
+    5.1,
+    0.25,
+    2.2
+   ],
+   "pos": [
+    163.1,
+    5.525,
+    -2.35
+   ],
+   "mat": "band"
+  },
+  {
+   "id": "nOvenWinF",
+   "layer": "nOven",
+   "shape": "box",
+   "size": [
+    3.4,
+    2.9,
+    0.04
+   ],
+   "pos": [
+    162.7,
+    3.75,
+    -1.28
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "nOvenWin",
+   "layer": "nOven",
+   "shape": "box",
+   "size": [
+    3.2,
+    2.7,
+    0.04
+   ],
+   "pos": [
+    162.7,
+    3.75,
+    -0.8
+   ],
+   "mat": "window"
+  },
+  {
+   "id": "nOvenFrm",
+   "layer": "nOven",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    162.7,
+    0,
+    -1.04
+   ],
+   "at": [
+    [
+     0,
+     2.32,
+     0
+    ],
+    [
+     0,
+     5.18,
+     0
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "nOvenFrmV",
+   "layer": "nOven",
+   "shape": "box",
+   "size": [
+    0.12,
+    2.98,
+    0.5
+   ],
+   "pos": [
+    0,
+    3.75,
+    -1.04
+   ],
+   "at": [
+    [
+     161.04,
+     0,
+     0
+    ],
+    [
+     164.36,
+     0,
+     0
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "nOvenBd",
+   "layer": "nOven",
+   "shape": "box",
+   "size": [
+    3,
+    0.08,
+    0.36
+   ],
+   "pos": [
+    162.7,
+    0,
+    -1.08
+   ],
+   "at": [
+    [
+     0,
+     2.6,
+     0
+    ],
+    [
+     0,
+     3.2,
+     0
+    ],
+    [
+     0,
+     3.8,
+     0
+    ],
+    [
+     0,
+     4.4,
+     0
+    ]
+   ],
+   "mat": "pcbT"
+  },
+  {
+   "id": "nOvenSk",
+   "layer": "nOven",
+   "shape": "box",
+   "size": [
+    0.26,
+    0.12,
+    0.2
+   ],
+   "pos": [
+    0,
+    0,
+    -1.04
+   ],
+   "at": [
+    [
+     161.45,
+     2.7,
+     0
+    ],
+    [
+     161.95,
+     2.7,
+     0
+    ],
+    [
+     162.45,
+     2.7,
+     0
+    ],
+    [
+     162.95,
+     2.7,
+     0
+    ],
+    [
+     163.45,
+     2.7,
+     0
+    ],
+    [
+     163.95,
+     2.7,
+     0
+    ],
+    [
+     161.45,
+     3.3,
+     0
+    ],
+    [
+     161.95,
+     3.3,
+     0
+    ],
+    [
+     162.45,
+     3.3,
+     0
+    ],
+    [
+     162.95,
+     3.3,
+     0
+    ],
+    [
+     163.45,
+     3.3,
+     0
+    ],
+    [
+     163.95,
+     3.3,
+     0
+    ],
+    [
+     161.45,
+     3.9,
+     0
+    ],
+    [
+     161.95,
+     3.9,
+     0
+    ],
+    [
+     162.45,
+     3.9,
+     0
+    ],
+    [
+     162.95,
+     3.9,
+     0
+    ],
+    [
+     163.45,
+     3.9,
+     0
+    ],
+    [
+     163.95,
+     3.9,
+     0
+    ],
+    [
+     161.45,
+     4.5,
+     0
+    ],
+    [
+     161.95,
+     4.5,
+     0
+    ],
+    [
+     162.45,
+     4.5,
+     0
+    ],
+    [
+     162.95,
+     4.5,
+     0
+    ],
+    [
+     163.45,
+     4.5,
+     0
+    ],
+    [
+     163.95,
+     4.5,
+     0
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "nOvenHeat",
+   "layer": "nOven",
+   "shape": "box",
+   "size": [
+    3,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    162.7,
+    0,
+    -0.9
+   ],
+   "at": [
+    [
+     0,
+     2.9,
+     0
+    ],
+    [
+     0,
+     3.5,
+     0
+    ],
+    [
+     0,
+     4.1,
+     0
+    ],
+    [
+     0,
+     4.7,
+     0
+    ]
+   ],
+   "mat": "hot"
+  },
+  {
+   "id": "nOvenScr",
+   "layer": "nOven",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.8,
+    0.04
+   ],
+   "pos": [
+    165,
+    4.2,
+    -1.28
+   ],
+   "mat": "screen"
+  },
+  {
+   "id": "nOvenBtn",
+   "layer": "nOven",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "pos": [
+    0,
+    3.4,
+    -1.26
+   ],
+   "at": [
+    [
+     164.75,
+     0,
+     0
+    ],
+    [
+     165,
+     0,
+     0
+    ],
+    [
+     165.25,
+     0,
+     0
+    ]
+   ],
+   "mat": "lampG"
+  },
+  {
+   "id": "nOvenVent",
+   "layer": "nOven",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.06,
+    0.02
+   ],
+   "pos": [
+    165,
+    0,
+    -1.27
+   ],
+   "at": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1.25,
+     0
+    ],
+    [
+     0,
+     1.5,
+     0
+    ],
+    [
+     0,
+     1.75,
+     0
+    ],
+    [
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     2.25,
+     0
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "nOvenHdl",
+   "layer": "nOven",
+   "shape": "box",
+   "size": [
+    0.12,
+    1.4,
+    0.14
+   ],
+   "pos": [
+    164.5,
+    3.4,
+    -1.18
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "nOvenPole",
+   "layer": "nOven",
+   "shape": "cyl",
+   "size": [
+    0.06,
+    0.65
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    165.2,
+    5.975,
+    -3
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "nOvenT0",
+   "layer": "nOven",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    0.2
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    165.2,
+    6.4,
+    -3
+   ],
+   "mat": "lampR"
+  },
+  {
+   "id": "nOvenT1",
+   "layer": "nOven",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    0.2
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    165.2,
+    6.62,
+    -3
+   ],
+   "mat": "lampY"
+  },
+  {
+   "id": "nOvenT2",
+   "layer": "nOven",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    0.2
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    165.2,
+    6.84,
+    -3
+   ],
+   "mat": "lampG"
+  },
+  {
+   "id": "nSignBg",
+   "layer": "nSign",
+   "shape": "box",
+   "size": [
+    4.4,
+    2.2,
+    0.04
+   ],
+   "pos": [
+    156.8,
+    5.9,
+    -3.58
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "nSignS",
+   "layer": "nSign",
+   "shape": "plane",
+   "size": [
+    4,
+    1.684
+   ],
+   "pos": [
+    156.8,
+    5.9,
+    -3.55
+   ],
+   "uv01": true,
+   "shadow": false,
+   "mat": "t_sign-final"
+  },
+  {
+   "id": "nSignP",
+   "layer": "nSign",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    4.3
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    156.8,
+    2.65,
+    -3.6
+   ],
+   "mat": "steel2"
+  }
+ ],
+ "anchors": {
+  "tMain": {
+   "layer": "tMain",
+   "p": [
+    -6.5,
+    9,
+    -5
+   ],
+   "dx": -120,
+   "dy": -110
+  },
+  "tHead": {
+   "layer": "tHdCase",
+   "p": [
+    -2,
+    5.6,
+    2.8
+   ],
+   "dx": 80,
+   "dy": -130
+  },
+  "tHand": {
+   "layer": "tHand",
+   "p": [
+    6,
+    7,
+    3.2
+   ],
+   "dx": 120,
+   "dy": -110
+  },
+  "tSock": {
+   "layer": "tHand",
+   "p": [
+    -2,
+    2,
+    3.2
+   ],
+   "dx": -60,
+   "dy": 140
+  },
+  "tCase": {
+   "layer": "tHdCase",
+   "p": [
+    1.2,
+    5.6,
+    2.8
+   ],
+   "dx": 140,
+   "dy": -100
+  },
+  "tCards": {
+   "layer": "tHdCardB",
+   "p": [
+    0,
+    4.8,
+    2.1
+   ],
+   "dx": 150,
+   "dy": -40
+  },
+  "tLB": {
+   "layer": "tHdBase",
+   "p": [
+    0.9,
+    2.84,
+    2.5
+   ],
+   "dx": 150,
+   "dy": 80
+  },
+  "tCable": {
+   "layer": "tCable",
+   "p": [
+    -4.6,
+    6,
+    -3.4
+   ],
+   "dx": -130,
+   "dy": -60
+  },
+  "tBad": {
+   "layer": "tBad",
+   "p": [
+    -6.2,
+    8.4,
+    -4.8
+   ],
+   "dx": -120,
+   "dy": 120
+  },
+  "sLid": {
+   "layer": "sLid",
+   "p": [
+    36.6,
+    5.2,
+    3.4
+   ],
+   "dx": -160,
+   "dy": -40
+  },
+  "sChip": {
+   "layer": "sChip",
+   "p": [
+    40,
+    3.7,
+    3
+   ],
+   "dx": 0,
+   "dy": -120
+  },
+  "sTop": {
+   "layer": "sTop",
+   "p": [
+    43.8,
+    3.3,
+    3.8
+   ],
+   "dx": 160,
+   "dy": 0
+  },
+  "sBody": {
+   "layer": "sBody",
+   "p": [
+    43.8,
+    2.4,
+    3.8
+   ],
+   "dx": 160,
+   "dy": 10
+  },
+  "sPinF": {
+   "layer": "sPinF",
+   "p": [
+    37.5,
+    2.2,
+    2.7
+   ],
+   "dx": -160,
+   "dy": 20
+  },
+  "sTip": {
+   "layer": "sTip",
+   "p": [
+    38.5,
+    3.2,
+    2.6
+   ],
+   "dx": -160,
+   "dy": -60
+  },
+  "sRet": {
+   "layer": "sRet",
+   "p": [
+    43.8,
+    1,
+    3.8
+   ],
+   "dx": 150,
+   "dy": 60
+  },
+  "sLB": {
+   "layer": "sLB",
+   "p": [
+    43.6,
+    0.8,
+    4.6
+   ],
+   "dx": 140,
+   "dy": 90
+  },
+  "sBall2": {
+   "layer": "sChip",
+   "p": [
+    41.5,
+    3.42,
+    2.5
+   ],
+   "dx": 160,
+   "dy": -10
+  },
+  "hPick": {
+   "layer": "hPick",
+   "p": [
+    71.8,
+    3,
+    0.5
+   ],
+   "dx": -120,
+   "dy": -100
+  },
+  "hIn": {
+   "layer": "hIn",
+   "p": [
+    67.5,
+    1.1,
+    4.6
+   ],
+   "dx": -120,
+   "dy": 90
+  },
+  "hSite": {
+   "layer": "hSite",
+   "p": [
+    78.2,
+    2.2,
+    1.4
+   ],
+   "dx": -100,
+   "dy": 110
+  },
+  "hGood": {
+   "layer": "hGood",
+   "p": [
+    88,
+    1.1,
+    4.6
+   ],
+   "dx": 60,
+   "dy": 110
+  },
+  "hBad": {
+   "layer": "hBad",
+   "p": [
+    93.4,
+    1.6,
+    2.4
+   ],
+   "dx": 130,
+   "dy": 60
+  },
+  "hPrCase": {
+   "layer": "hPrCase",
+   "p": [
+    80.3,
+    5.4,
+    1.5
+   ],
+   "dx": -160,
+   "dy": -90
+  },
+  "hPrCold": {
+   "layer": "hPrCold",
+   "p": [
+    81.8,
+    3.6,
+    1.2
+   ],
+   "dx": 0,
+   "dy": -120
+  },
+  "hPrHeat": {
+   "layer": "hPrHeat",
+   "p": [
+    82.89999999999999,
+    2.75,
+    1.1
+   ],
+   "dx": 160,
+   "dy": 70
+  },
+  "hChipB": {
+   "layer": "hChipB",
+   "p": [
+    81.14999999999999,
+    2.28,
+    0.4
+   ],
+   "dx": -160,
+   "dy": 60
+  },
+  "hCoolIn": {
+   "layer": "hPrCold",
+   "p": [
+    81.2,
+    6,
+    0.4
+   ],
+   "dx": -150,
+   "dy": -60
+  },
+  "cAdv": {
+   "layer": "cAdv",
+   "p": [
+    108,
+    4,
+    1.2
+   ],
+   "dx": -60,
+   "dy": -120
+  },
+  "cTer": {
+   "layer": "cTer",
+   "p": [
+    116,
+    4,
+    1.2
+   ],
+   "dx": 60,
+   "dy": -120
+  },
+  "cWin": {
+   "layer": "cWin",
+   "p": [
+    124,
+    2.4,
+    1.6
+   ],
+   "dx": -60,
+   "dy": -120
+  },
+  "cHon": {
+   "layer": "cHon",
+   "p": [
+    132,
+    3.9,
+    1.4
+   ],
+   "dx": 60,
+   "dy": -120
+  },
+  "nStack": {
+   "layer": "nStack",
+   "p": [
+    156.8,
+    2.4,
+    3.2
+   ],
+   "dx": -120,
+   "dy": -100
+  },
+  "nBox": {
+   "layer": "nBox",
+   "p": [
+    162.6,
+    2,
+    3.2
+   ],
+   "dx": 120,
+   "dy": -100
+  },
+  "nSign": {
+   "layer": "nSign",
+   "p": [
+    156.8,
+    7,
+    -3.5
+   ],
+   "dx": 100,
+   "dy": -100
+  },
+  "nOven": {
+   "layer": "nOven",
+   "p": [
+    164.4,
+    5,
+    -1.2
+   ],
+   "dx": 140,
+   "dy": -100
+  }
+ },
+ "actions": {
+  "tSigOut": {
+   "type": "flow",
+   "_說明": "測試機送訊號：主機 → 電纜 → 測試頭板卡 → 負載板 → 測試座裡的晶片",
+   "layer": "tCable",
+   "path": [
+    [
+     -6.6,
+     7.2,
+     -4.9
+    ],
+    [
+     -4.6,
+     7.2,
+     -4.9
+    ],
+    [
+     -4.6,
+     7.2,
+     -3.2
+    ],
+    [
+     -4.6,
+     4.4,
+     -3.2
+    ],
+    [
+     -4.6,
+     4.4,
+     -2.45
+    ],
+    [
+     -3,
+     3.4,
+     0
+    ],
+    [
+     -2.2,
+     2.85,
+     1.2
+    ],
+    [
+     -2,
+     2.1,
+     1.6
+    ]
+   ],
+   "n": 9,
+   "size": 0.16,
+   "shape": "dot",
+   "rate": 0.55,
+   "color": "powC",
+   "track": false,
+   "free": true
+  },
+  "tSigBack": {
+   "type": "flow",
+   "_說明": "晶片的回應原路回到主機比對",
+   "layer": "tCable",
+   "path": [
+    [
+     -1.6,
+     2.1,
+     1.6
+    ],
+    [
+     -1.8,
+     2.85,
+     1.2
+    ],
+    [
+     -2.6,
+     3.4,
+     0
+    ],
+    [
+     -3.6,
+     4,
+     -2.45
+    ],
+    [
+     -3.6,
+     4,
+     -2.9
+    ],
+    [
+     -3.6,
+     6.6,
+     -2.9
+    ],
+    [
+     -3.6,
+     6.6,
+     -4.6
+    ],
+    [
+     -6.6,
+     6.6,
+     -4.9
+    ]
+   ],
+   "n": 9,
+   "size": 0.16,
+   "shape": "dot",
+   "rate": 0.55,
+   "phase": 0.4,
+   "color": "sig2C",
+   "track": false,
+   "free": true
+  },
+  "tBadOn": {
+   "type": "pulse",
+   "_說明": "回來的電壓不對 → 判壞（紅燈）",
+   "parts": [
+    "tBadLamp",
+    "tMainT0"
+   ],
+   "color": "badC",
+   "glow": 1.2,
+   "freq": 2,
+   "halo": 0.5
+  },
+  "tFan": {
+   "type": "rotate",
+   "parts": [
+    "tMainFanHub"
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "pivot": [
+    -2.97,
+    4.25,
+    -8
+   ],
+   "rps": 0.01
+  },
+  "sSigUp": {
+   "type": "flow",
+   "_說明": "訊號從負載板經彈簧針到錫球（彈簧針只負責接通）",
+   "layer": "sPinF",
+   "path": [
+    [
+     40,
+     0.85,
+     2.5
+    ],
+    [
+     40,
+     3.3,
+     2.5
+    ]
+   ],
+   "n": 3,
+   "lanes": 6,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "laneGap": 1,
+   "size": 0.09,
+   "shape": "dot",
+   "rate": 0.9,
+   "color": "powC",
+   "track": false,
+   "free": true
+  },
+  "sSigDn": {
+   "type": "flow",
+   "layer": "sPinF",
+   "path": [
+    [
+     40.15,
+     3.3,
+     2.5
+    ],
+    [
+     40.15,
+     0.85,
+     2.5
+    ]
+   ],
+   "n": 3,
+   "lanes": 6,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "laneGap": 1,
+   "size": 0.09,
+   "shape": "dot",
+   "rate": 0.9,
+   "phase": 0.5,
+   "color": "sig2C",
+   "track": false,
+   "free": true
+  },
+  "hHeatUp": {
+   "type": "flow",
+   "_說明": "測試中晶片發熱，熱往上傳到冷板",
+   "layer": "hChipB",
+   "path": [
+    [
+     81.8,
+     2.5,
+     1.3
+    ],
+    [
+     81.8,
+     3.6,
+     1.3
+    ]
+   ],
+   "n": 3,
+   "lanes": 5,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "laneGap": 0.45,
+   "size": 0.09,
+   "shape": "dot",
+   "rate": 0.9,
+   "phase": -2,
+   "color": "heatC",
+   "track": false,
+   "free": true,
+   "jitter": 0.03
+  },
+  "hCoolIn": {
+   "type": "flow",
+   "_說明": "冷卻液流進冷板，把熱帶走",
+   "layer": "hPrCold",
+   "path": [
+    [
+     81.2,
+     7.2,
+     -4.8
+    ],
+    [
+     81.2,
+     7.2,
+     0.4
+    ],
+    [
+     81.2,
+     3.7,
+     0.4
+    ]
+   ],
+   "n": 8,
+   "size": 0.11,
+   "shape": "dot",
+   "rate": 0.6,
+   "color": "chillC",
+   "track": false,
+   "free": true
+  },
+  "hCoolOut": {
+   "type": "flow",
+   "layer": "hPrCold",
+   "path": [
+    [
+     82.39999999999999,
+     3.7,
+     0.4
+    ],
+    [
+     82.39999999999999,
+     7.2,
+     0.4
+    ],
+    [
+     82.39999999999999,
+     7.2,
+     -4.8
+    ]
+   ],
+   "n": 8,
+   "size": 0.11,
+   "shape": "dot",
+   "rate": 0.6,
+   "phase": 0.3,
+   "color": "heatC",
+   "track": false,
+   "free": true
+  },
+  "hHeater": {
+   "type": "pulse",
+   "_說明": "加熱片：溫度掉下來時補熱，維持設定溫度",
+   "parts": [
+    "hPrHeatW"
+   ],
+   "color": "heaterC",
+   "glow": 1,
+   "freq": 1.2,
+   "halo": 0.3
+  },
+  "nOvenHot": {
+   "type": "pulse",
+   "_說明": "老化爐加熱條（示意，不標溫度、時數）",
+   "parts": [
+    "nOvenHeat",
+    "nOvenT0"
+   ],
+   "color": "heaterC",
+   "glow": 1,
+   "freq": 0.8,
+   "halo": 0.4
+  },
+  "hTestLed": {
+   "type": "pulse",
+   "parts": [
+    "hPrLed",
+    "hPickLed"
+   ],
+   "color": "lampG",
+   "glow": 1,
+   "freq": 2,
+   "halo": 0.3
+  }
+ },
+ "pose": {
+  "yaw0": 0,
+  "yawIso": 0,
+  "drift": 0
+ },
+ "camera": {
+  "stand": {
+   "d": 70,
+   "elev": 24,
+   "y": 4
+  }
+ },
+ "fx": {
+  "dpr": 1,
+  "srcPx": 30,
+  "shadows": 0,
+  "fog": false,
+  "dust": false,
+  "vaporSprites": false,
+  "shimmer": false
+ },
+ "info": {
+  "TX": 0,
+  "SX": 40,
+  "UX": 80,
+  "CX": 120,
+  "NX": 160,
+  "CXS": [
+   108,
+   116,
+   124,
+   132
+  ],
+  "PICK0": 71.8,
+  "IN_X": 70,
+  "SOCK_A": 78.2,
+  "SOCK_B": 81.8,
+  "GOOD_X": 88,
+  "BAD_X": 93.4
+ }
+}

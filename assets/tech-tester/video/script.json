@@ -1,0 +1,2487 @@
+{
+ "slug": "tech-tester",
+ "prevEpisode": "3-10：玻璃基板",
+ "title": "測試的三種機器（科技透明圈）",
+ "asOf": "2026/11/29",
+ "styleVersion": 3,
+ "stage": "three",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "晶片往下游走",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指第三版（tech-andy-fixes 第 34 條）；第 43 條 API 配音由 tts-pitch-take.sh"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "cell",
+    "label": "測試區（示意）",
+    "en": "TEST CELL",
+    "field": "2 m",
+    "ruler": "50 cm",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true,
+    "handoff3D": true
+   },
+   {
+    "id": "socket",
+    "label": "測試座剖面（示意）",
+    "en": "TEST SOCKET",
+    "field": "10 mm",
+    "ruler": "1 mm",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   },
+   {
+    "id": "hand",
+    "label": "分選機內部（示意）",
+    "en": "HANDLER INSIDE",
+    "field": "30 cm",
+    "ruler": "5 cm",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   },
+   {
+    "id": "co",
+    "label": "產業（示意）",
+    "en": "INDUSTRY",
+    "field": "10 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意，非特定廠牌實機"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "測試的",
+   "三種機器"
+  ],
+  "sub": "測試機・測試座・分選機",
+  "frame": 40
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "前一集說晶片封好要先測，誰來測？答案是三種機器。",
+   "tts": "前一集說晶片封好要先測，誰來測？答案是三種機器。",
+   "subtitle": {
+    "zh": "前一集說\n晶片封好要先測\n誰來測？\n答案是三種機器",
+    "en": "Last episode: | packaged chips get tested first. | So who does the testing? | Three kinds of machines."
+   },
+   "keywords": [
+    "測試",
+    "三種機器"
+   ],
+   "cues": [
+    {
+     "id": "prev",
+     "text": "前一集"
+    },
+    {
+     "id": "test",
+     "text": "先測"
+    },
+    {
+     "id": "who",
+     "text": "誰來測"
+    },
+    {
+     "id": "three",
+     "text": "三種機器"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "專利 US 10118200 等（final test 流程）；示意"
+   ],
+   "props": {
+    "hook": {
+     "kicker": "接上集：玻璃基板",
+     "title": "誰來測晶片？",
+     "size": 120,
+     "top": 272
+    },
+    "zoom": [
+     {
+      "to": "cell",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": -0.8,
+      "y": 6.8,
+      "d": 84,
+      "elev": 20
+     },
+     {
+      "at": "start",
+      "dur": 90,
+      "x": -0.8,
+      "y": 6.4,
+      "d": 78,
+      "elev": 18
+     }
+    ],
+    "shift": [
+     {
+      "layer": "tHdCase",
+      "at": "s2:ate+4",
+      "until": "s2:sig-12",
+      "dur": 18,
+      "dy": 5.2
+     },
+     {
+      "layer": "tHdCardB",
+      "at": "s2:ate+10",
+      "until": "s2:sig-14",
+      "dur": 18,
+      "dy": 2.4
+     },
+     {
+      "layer": "tHdCardA",
+      "at": "s2:ate+14",
+      "until": "s2:sig-16",
+      "dur": 18,
+      "dy": 1.4
+     },
+     {
+      "layer": "tBad",
+      "at": "s1:start-40",
+      "until": "s2:bad-4",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "sLid",
+      "at": "s3:sock+0",
+      "until": "s3:ball-14",
+      "dur": 18,
+      "dy": 5.0
+     },
+     {
+      "layer": "sChip",
+      "at": "s3:sock+2",
+      "until": "s3:ball-12",
+      "dur": 18,
+      "dy": 3.8
+     },
+     {
+      "layer": "sTop",
+      "at": "s3:sock+4",
+      "until": "s3:ball-10",
+      "dur": 18,
+      "dy": 2.6
+     },
+     {
+      "layer": "sBody",
+      "at": "s3:sock+6",
+      "until": "s3:ball-8",
+      "dur": 18,
+      "dy": 1.6
+     },
+     {
+      "layer": "sTip",
+      "at": "s3:ball+2",
+      "until": "s9:start+400",
+      "dur": 10,
+      "dy": -0.35
+     },
+     {
+      "layer": "sChip",
+      "at": "s3:ball+2",
+      "until": "s9:start+400",
+      "dur": 10,
+      "dy": -0.35
+     },
+     {
+      "layer": "sLid",
+      "at": "s3:ball+2",
+      "until": "s9:start+400",
+      "dur": 10,
+      "dy": -0.35
+     },
+     {
+      "layer": "sChip",
+      "at": "s3:pin+10",
+      "until": "s3:ball",
+      "dur": 10,
+      "dy": 0.7
+     },
+     {
+      "layer": "sLid",
+      "at": "s3:pin+10",
+      "until": "s3:ball",
+      "dur": 10,
+      "dy": 0.7
+     },
+     {
+      "layer": "hPick",
+      "at": "s4:hand+4",
+      "until": "s9:start+400",
+      "dur": 8,
+      "dy": -1.45
+     },
+     {
+      "layer": "hPick",
+      "at": "s4:hand+14",
+      "until": "s9:start+400",
+      "dur": 10,
+      "dy": 2.4
+     },
+     {
+      "layer": "hCarry",
+      "at": "s4:hand+14",
+      "until": "s9:start+400",
+      "dur": 10,
+      "dy": 2.4
+     },
+     {
+      "layer": "hCarr",
+      "at": "s4:hand+26",
+      "until": "s9:start+400",
+      "dur": 16,
+      "dx": 6.4
+     },
+     {
+      "layer": "hPick",
+      "at": "s4:hand+26",
+      "until": "s9:start+400",
+      "dur": 16,
+      "dx": 6.4
+     },
+     {
+      "layer": "hCarry",
+      "at": "s4:hand+26",
+      "until": "s9:start+400",
+      "dur": 16,
+      "dx": 6.4
+     },
+     {
+      "layer": "hPick",
+      "at": "s4:sock-2",
+      "until": "s4:done+8",
+      "dur": 10,
+      "dy": -1.19
+     },
+     {
+      "layer": "hCarry",
+      "at": "s4:sock-2",
+      "until": "s4:done+8",
+      "dur": 10,
+      "dy": -1.19
+     },
+     {
+      "layer": "hCarr",
+      "at": "s4:done+20",
+      "until": "s9:start+400",
+      "dur": 22,
+      "dx": 15.2
+     },
+     {
+      "layer": "hPick",
+      "at": "s4:done+20",
+      "until": "s9:start+400",
+      "dur": 22,
+      "dx": 15.2
+     },
+     {
+      "layer": "hCarry",
+      "at": "s4:done+20",
+      "until": "s9:start+400",
+      "dur": 22,
+      "dx": 15.2
+     },
+     {
+      "layer": "hCarry",
+      "at": "s4:bin+18",
+      "until": "s9:start+400",
+      "dur": 10,
+      "dy": -1.75
+     },
+     {
+      "layer": "hPick",
+      "at": "s4:bin+18",
+      "until": "s4:bin+30",
+      "dur": 10,
+      "dy": -1.75
+     },
+     {
+      "layer": "hCarr",
+      "at": "s4:mail+6",
+      "until": "s9:start+400",
+      "dur": 34,
+      "dx": -21.6
+     },
+     {
+      "layer": "hPick",
+      "at": "s4:mail+6",
+      "until": "s9:start+400",
+      "dur": 34,
+      "dx": -21.6
+     },
+     {
+      "layer": "hPrCase",
+      "at": "s5:ai+4",
+      "until": "s5:wrong-10",
+      "dur": 16,
+      "dy": 3.0
+     },
+     {
+      "layer": "hPrCold",
+      "at": "s5:ai+8",
+      "until": "s5:wrong-6",
+      "dur": 16,
+      "dy": 1.8
+     },
+     {
+      "layer": "hPrHeat",
+      "at": "s5:ai+12",
+      "until": "s5:wrong-2",
+      "dur": 16,
+      "dy": 0.9
+     },
+     {
+      "layer": "cAdv",
+      "at": "s1:start-40",
+      "until": "s6:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cAdv",
+      "at": "s1:start-40",
+      "until": "s6:big",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "cfAdv",
+      "at": "s1:start-40",
+      "until": "s6:jp-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cfAdv",
+      "at": "s1:start-40",
+      "until": "s6:jp-2",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "cTer",
+      "at": "s1:start-40",
+      "until": "s6:big+10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTer",
+      "at": "s1:start-40",
+      "until": "s6:big+10",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "cfTer",
+      "at": "s1:start-40",
+      "until": "s6:us-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cfTer",
+      "at": "s1:start-40",
+      "until": "s6:us-2",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "cWin",
+      "at": "s1:start-40",
+      "until": "s7:win-8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cWin",
+      "at": "s1:start-40",
+      "until": "s7:win-8",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "cfWin",
+      "at": "s1:start-40",
+      "until": "s7:tw-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cfWin",
+      "at": "s1:start-40",
+      "until": "s7:tw-2",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "cHon",
+      "at": "s1:start-40",
+      "until": "s7:hon-8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cHon",
+      "at": "s1:start-40",
+      "until": "s7:hon-8",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "cfHon",
+      "at": "s1:start-40",
+      "until": "s7:hon-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cfHon",
+      "at": "s1:start-40",
+      "until": "s7:hon-2",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "cfTer",
+      "at": "s7:voice-6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nStack",
+      "at": "s1:start-40",
+      "until": "s8:team-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nStack",
+      "at": "s1:start-40",
+      "until": "s8:team-6",
+      "dur": 12,
+      "dy": 2.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "nBox",
+      "at": "s1:start-40",
+      "until": "s8:ship-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nBox",
+      "at": "s1:start-40",
+      "until": "s8:ship-6",
+      "dur": 12,
+      "dy": 2.5,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "nOven",
+      "at": "s1:start-40",
+      "until": "s8:burn-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nOven",
+      "at": "s1:start-40",
+      "until": "s8:burn-6",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "nSign",
+      "at": "s1:start-40",
+      "until": "s8:final-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nSign",
+      "at": "s1:start-40",
+      "until": "s8:final-6",
+      "dur": 12,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "tMain",
+      "at": "s3:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCable",
+      "at": "s3:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tMan",
+      "at": "s3:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tHdBase",
+      "at": "s3:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tHdCardA",
+      "at": "s3:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tHdCardB",
+      "at": "s3:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tHdCase",
+      "at": "s3:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tHand",
+      "at": "s3:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBad",
+      "at": "s3:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sLB",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sLB",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sRet",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sRet",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sPin",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sPin",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sPinF",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sPinF",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sTip",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sTip",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sBody",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sBody",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sTop",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sTop",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sChip",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sChip",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sLid",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sLid",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hDeck",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hDeck",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hIn",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hIn",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hGood",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hGood",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hBad",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hBad",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hSigns",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hSigns",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hSite",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hSite",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCarr",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCarr",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hPick",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hPick",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCarry",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCarry",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hChipB",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hChipB",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hPrHeat",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hPrHeat",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hPrCold",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hPrCold",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hPrCase",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hPrCase",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cAdv",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cAdv",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTer",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTer",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cWin",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cWin",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cHon",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cHon",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cfAdv",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cfAdv",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cfTer",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cfTer",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cfWin",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cfWin",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cfHon",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cfHon",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nBase",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nStack",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nBox",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nOven",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nSign",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     }
+    ],
+    "run": [
+     {
+      "id": "tSigOut",
+      "at": "start-30",
+      "ramp": 8,
+      "until": "s2:ate"
+     },
+     {
+      "id": "tSigBack",
+      "at": "start-30",
+      "ramp": 8,
+      "until": "s2:ate"
+     }
+    ],
+    "labels": [
+     {
+      "part": "tMain",
+      "text": "測試機",
+      "en": "Tester",
+      "color": "blue",
+      "at": "test-4",
+      "until": "end",
+      "cut": true
+     },
+     {
+      "part": "tHand",
+      "text": "分選機",
+      "en": "Handler",
+      "color": "blue",
+      "at": "who-2",
+      "until": "end",
+      "cut": true
+     },
+     {
+      "part": "tSock",
+      "text": "測試座",
+      "en": "Test socket",
+      "color": "amber",
+      "at": "three-10",
+      "until": "end",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tester-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "系列 3・測試",
+      "tag": "示意，非特定廠牌",
+      "t": {
+       "prev": {
+        "at": "prev"
+       },
+       "test": {
+        "at": "test"
+       },
+       "who": {
+        "at": "who"
+       },
+       "three": {
+        "at": "three"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.7,
+   "holdSec": 0.47,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s2",
+   "beat": "mechanism",
+   "para": 2,
+   "narration": "第一種是測試機，像驗血機，一管血驗很多項，哪項超標就有問題；測試機也一次測很多項，電壓不對，就判壞。",
+   "tts": "第一種是測試機，像驗血機，一管血驗很多項，哪項超標就有問題；測試機也一次測很多項，電壓不對，就判壞。",
+   "subtitle": {
+    "zh": "第一種是測試機\n像驗血機\n一管血驗很多項\n哪項超標就有問題\n測試機也一次\n測很多項\n電壓不對\n就判壞",
+    "en": "First: the tester, | like a blood analyzer: | one tube, many tests; | anything out of range is a problem. | The tester likewise | checks many items at once; | if the voltage is off, | the chip is marked bad."
+   },
+   "keywords": [
+    "測試機",
+    "驗血機",
+    "判壞"
+   ],
+   "cues": [
+    {
+     "id": "ate",
+     "text": "測試機"
+    },
+    {
+     "id": "blood",
+     "text": "驗血機"
+    },
+    {
+     "id": "many",
+     "text": "很多項"
+    },
+    {
+     "id": "over",
+     "text": "超標"
+    },
+    {
+     "id": "sig",
+     "text": "一次"
+    },
+    {
+     "id": "volt",
+     "text": "電壓不對"
+    },
+    {
+     "id": "bad",
+     "text": "判壞"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "專利 US 10118200、US 7043388；示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "cell",
+      "at": "start-8",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": -2.0,
+      "y": 4.0,
+      "d": 36,
+      "elev": 16
+     },
+     {
+      "at": "ate+4",
+      "dur": 24,
+      "x": -2.0,
+      "y": 6.2,
+      "d": 44,
+      "elev": 14
+     },
+     {
+      "at": "sig-12",
+      "dur": 26,
+      "x": -4.0,
+      "y": 4.6,
+      "d": 54,
+      "elev": 18
+     }
+    ],
+    "labels": [
+     {
+      "part": "tCase",
+      "text": "機殼",
+      "en": "Cover",
+      "color": "blue",
+      "at": "ate+8",
+      "until": "many-8",
+      "cut": true
+     },
+     {
+      "part": "tCards",
+      "text": "板卡",
+      "en": "Pin cards",
+      "color": "amber",
+      "at": "blood-2",
+      "until": "sig-8",
+      "cut": true
+     },
+     {
+      "part": "tLB",
+      "text": "負載板",
+      "en": "Load board",
+      "color": "blue",
+      "at": "many-4",
+      "until": "sig-2",
+      "cut": true
+     },
+     {
+      "part": "tCable",
+      "text": "電纜",
+      "en": "Cables",
+      "color": "blue",
+      "at": "sig-4",
+      "until": "end",
+      "cut": true
+     },
+     {
+      "part": "tBad",
+      "text": "判壞",
+      "en": "Fail",
+      "color": "amber",
+      "at": "bad-16",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "tSigOut",
+      "at": "sig-6",
+      "ramp": 6,
+      "until": "s3:start"
+     },
+     {
+      "id": "tSigBack",
+      "at": "sig+10",
+      "ramp": 6,
+      "until": "s3:start"
+     },
+     {
+      "id": "tBadOn",
+      "at": "bad-4",
+      "ramp": 4,
+      "until": "s3:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tester-ate",
+      "at": "voice-3",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "測試機：送訊號、看回應",
+      "tag": "示意",
+      "t": {
+       "ate": {
+        "at": "ate"
+       },
+       "blood": {
+        "at": "blood"
+       },
+       "many": {
+        "at": "many"
+       },
+       "over": {
+        "at": "over"
+       },
+       "sig": {
+        "at": "sig"
+       },
+       "volt": {
+        "at": "volt"
+       },
+       "bad": {
+        "at": "bad"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 9.1,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s3",
+   "beat": "mechanism",
+   "para": 3,
+   "narration": "第二種是測試座，一根根彈簧針頂住錫球。它像插座，本身不發電，只管接通；測試座也只讓訊號過。",
+   "tts": "第二種是測試座，一根根彈簧針頂住錫球。它像插座，本身不發電，只管接通；測試座也只讓訊號過。",
+   "subtitle": {
+    "zh": "第二種是測試座\n一根根彈簧針\n頂住錫球\n它像插座\n本身不發電\n只管接通\n測試座也只讓\n訊號過",
+    "en": "Second: the test socket. | Rows of spring pins | press on the solder balls. | It's like a wall socket: | it makes no power, | it only connects. | The test socket likewise | just lets signals through."
+   },
+   "keywords": [
+    "測試座",
+    "彈簧針",
+    "插座"
+   ],
+   "cues": [
+    {
+     "id": "sock",
+     "text": "測試座"
+    },
+    {
+     "id": "pin",
+     "text": "彈簧針"
+    },
+    {
+     "id": "ball",
+     "text": "錫球"
+    },
+    {
+     "id": "plug",
+     "text": "插座"
+    },
+    {
+     "id": "nopow",
+     "text": "不發電"
+    },
+    {
+     "id": "conn",
+     "text": "接通"
+    },
+    {
+     "id": "pass",
+     "text": "訊號過"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "專利 US 11235355（彈簧針、負載板）；示意，不標針數"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "socket",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 40,
+      "y": 2.6,
+      "d": 30,
+      "elev": 22
+     },
+     {
+      "at": "sock",
+      "dur": 24,
+      "x": 40,
+      "y": 5.4,
+      "d": 46,
+      "elev": 16
+     },
+     {
+      "at": "ball-14",
+      "dur": 24,
+      "x": 40,
+      "y": 2.6,
+      "d": 28,
+      "elev": 14
+     }
+    ],
+    "labels": [
+     {
+      "part": "sLid",
+      "text": "壓頭",
+      "en": "Pusher",
+      "color": "blue",
+      "at": "sock+12",
+      "until": "pin+22",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     },
+     {
+      "part": "sChip",
+      "text": "晶片",
+      "en": "Chip",
+      "color": "blue",
+      "at": "sock+10",
+      "until": "ball+20",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "sBody",
+      "text": "座體",
+      "en": "Housing",
+      "color": "blue",
+      "at": "sock+14",
+      "until": "ball-2",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     },
+     {
+      "part": "sPinF",
+      "text": "彈簧針",
+      "en": "Spring pins",
+      "color": "amber",
+      "at": "pin+26",
+      "until": "nopow+6",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     },
+     {
+      "part": "sBall2",
+      "text": "錫球",
+      "en": "Solder balls",
+      "color": "amber",
+      "at": "ball+6",
+      "until": "conn-4",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     },
+     {
+      "part": "sLB",
+      "text": "負載板",
+      "en": "Load board",
+      "color": "blue",
+      "at": "conn-2",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     },
+     {
+      "part": "sTip",
+      "text": "訊號通過",
+      "en": "Signal passes",
+      "color": "amber",
+      "at": "pass-12",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       290,
+       330
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "sSigUp",
+      "at": "conn-6",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "sSigDn",
+      "at": "conn+6",
+      "ramp": 6,
+      "until": "s4:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tester-socket",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "測試座：彈簧針頂住錫球",
+      "tag": "示意，不標針數",
+      "t": {
+       "sock": {
+        "at": "sock"
+       },
+       "pin": {
+        "at": "pin"
+       },
+       "ball": {
+        "at": "ball"
+       },
+       "plug": {
+        "at": "plug"
+       },
+       "nopow": {
+        "at": "nopow"
+       },
+       "conn": {
+        "at": "conn"
+       },
+       "pass": {
+        "at": "pass"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 8.3,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s4",
+   "beat": "mechanism",
+   "para": 4,
+   "narration": "第三種是分選機，把晶片夾進測試座，測完再分盤。像郵局分信，看地址丟格子；分選機看成績。",
+   "tts": "第三種是分選機，把晶片夾進測試座，測完再分盤。像郵局分信，看地址丟格子；分選機看成績。",
+   "subtitle": {
+    "zh": "第三種是分選機\n把晶片夾進測試座\n測完再分盤\n像郵局分信\n看地址丟格子\n分選機看成績",
+    "en": "Third: the handler. | It puts chips into the socket, | then sorts them after the test. | Like a post office | sorting mail by address, | the handler sorts by score."
+   },
+   "keywords": [
+    "分選機",
+    "分盤",
+    "郵局"
+   ],
+   "cues": [
+    {
+     "id": "hand",
+     "text": "分選機"
+    },
+    {
+     "id": "pick",
+     "text": "夾進"
+    },
+    {
+     "id": "sock",
+     "text": "測試座"
+    },
+    {
+     "id": "done",
+     "text": "測完"
+    },
+    {
+     "id": "bin",
+     "text": "分盤"
+    },
+    {
+     "id": "mail",
+     "text": "郵局"
+    },
+    {
+     "id": "addr",
+     "text": "地址"
+    },
+    {
+     "id": "grade",
+     "text": "成績"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "專利 US 5290134、US 10118200；示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "hand",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 76.0,
+      "y": 2.6,
+      "d": 58,
+      "elev": 22
+     },
+     {
+      "at": "done+16",
+      "dur": 40,
+      "x": 87.0,
+      "y": 2.6,
+      "d": 58,
+      "elev": 22
+     }
+    ],
+    "labels": [
+     {
+      "part": "hIn",
+      "text": "進料盤",
+      "en": "Input tray",
+      "color": "blue",
+      "at": "hand-4",
+      "until": "hand+44",
+      "cut": true
+     },
+     {
+      "part": "hPick",
+      "text": "取放頭",
+      "en": "Pick head",
+      "color": "amber",
+      "at": "hand",
+      "until": "sock+20",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     },
+     {
+      "part": "hSite",
+      "text": "測試中",
+      "en": "Testing",
+      "color": "blue",
+      "at": "sock-6",
+      "until": "done+24",
+      "cut": true,
+      "xy": [
+       800,
+       990
+      ]
+     },
+     {
+      "part": "hGood",
+      "text": "好盤",
+      "en": "Good bin",
+      "color": "blue",
+      "at": "addr-4",
+      "until": "end",
+      "cut": true
+     },
+     {
+      "part": "hBad",
+      "text": "壞盤",
+      "en": "Bad bin",
+      "color": "amber",
+      "at": "bin+6",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "hTestLed",
+      "at": "sock+8",
+      "ramp": 4,
+      "until": "done+8"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tester-hand",
+      "at": "voice-3",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "分選機：夾、壓、分盤",
+      "tag": "示意",
+      "t": {
+       "hand": {
+        "at": "hand"
+       },
+       "pick": {
+        "at": "pick"
+       },
+       "done": {
+        "at": "done"
+       },
+       "bin": {
+        "at": "bin"
+       },
+       "mail": {
+        "at": "mail"
+       },
+       "addr": {
+        "at": "addr"
+       },
+       "grade": {
+        "at": "grade"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.9,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s5",
+   "beat": "twist",
+   "para": 5,
+   "narration": "但 AI 晶片又大又熱，溫度一飄，結果就不準。所以分選機要邊測邊控溫，熱了冷卻，冷了加熱。",
+   "tts": "但 A I 晶片又大又熱，溫度一飄，結果就不準。所以分選機要邊測邊控溫，熱了冷卻，冷了加熱。",
+   "subtitle": {
+    "zh": "但 AI 晶片\n又大又熱\n溫度一飄\n結果就不準\n所以分選機要\n邊測邊控溫\n熱了冷卻\n冷了加熱",
+    "en": "But AI chips | are big and hot. | If the temperature drifts, | results go wrong. | So the handler must | control heat while testing: | cool it when hot, | heat it when cold."
+   },
+   "keywords": [
+    "AI 晶片",
+    "溫度",
+    "控溫"
+   ],
+   "cues": [
+    {
+     "id": "ai",
+     "text": "AI"
+    },
+    {
+     "id": "hot",
+     "text": "又熱"
+    },
+    {
+     "id": "drift",
+     "text": "一飄"
+    },
+    {
+     "id": "wrong",
+     "text": "不準"
+    },
+    {
+     "id": "ctrl",
+     "text": "控溫"
+    },
+    {
+     "id": "cool",
+     "text": "熱了冷卻"
+    },
+    {
+     "id": "warm",
+     "text": "冷了加熱"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "鴻勁法說會（數位時代）；示意，不標溫度"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "hand",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 81.8,
+      "y": 5.0,
+      "d": 40,
+      "elev": 14
+     },
+     {
+      "at": "ai",
+      "dur": 20,
+      "x": 81.8,
+      "y": 5.0,
+      "d": 40,
+      "elev": 14
+     },
+     {
+      "at": "wrong-16",
+      "dur": 22,
+      "x": 81.8,
+      "y": 4.4,
+      "d": 33,
+      "elev": 16
+     }
+    ],
+    "labels": [
+     {
+      "part": "hPrCase",
+      "text": "控溫壓頭",
+      "en": "Thermal head",
+      "color": "blue",
+      "at": "ai+6",
+      "until": "drift+16",
+      "cut": true,
+      "xy": [
+       290,
+       330
+      ]
+     },
+     {
+      "part": "hPrCold",
+      "text": "冷板",
+      "en": "Cold plate",
+      "color": "blue",
+      "at": "ai+12",
+      "until": "wrong-12",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     },
+     {
+      "part": "hPrHeat",
+      "text": "加熱片",
+      "en": "Heater",
+      "color": "amber",
+      "at": "warm-8",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     },
+     {
+      "part": "hChipB",
+      "text": "AI 晶片",
+      "en": "AI chip",
+      "color": "amber",
+      "at": "drift+24",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "hHeatUp",
+      "at": "hot-6",
+      "ramp": 6,
+      "until": "s6:start"
+     },
+     {
+      "id": "hCoolIn",
+      "at": "cool-6",
+      "ramp": 6,
+      "until": "s6:start"
+     },
+     {
+      "id": "hCoolOut",
+      "at": "cool",
+      "ramp": 6,
+      "until": "s6:start"
+     },
+     {
+      "id": "hHeater",
+      "at": "warm-4",
+      "ramp": 6,
+      "until": "s6:start"
+     },
+     {
+      "id": "hTestLed",
+      "at": "start",
+      "ramp": 4,
+      "until": "s6:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tester-heat",
+      "at": "voice-3",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "邊測邊控溫",
+      "tag": "示意，不標溫度",
+      "t": {
+       "ai": {
+        "at": "ai"
+       },
+       "hot": {
+        "at": "hot"
+       },
+       "drift": {
+        "at": "drift"
+       },
+       "wrong": {
+        "at": "wrong"
+       },
+       "ctrl": {
+        "at": "ctrl"
+       },
+       "cool": {
+        "at": "cool"
+       },
+       "warm": {
+        "at": "warm"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.9,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s6",
+   "beat": "payoff",
+   "para": 6,
+   "narration": "測試機的國際大廠，有日本的愛德萬測試、美國的泰瑞達。",
+   "tts": "測試機的國際大廠，有日本的愛德萬測試、美國的泰瑞達。",
+   "subtitle": {
+    "zh": "測試機的國際大廠\n有日本的愛德萬測試\n美國的泰瑞達",
+    "en": "Major tester makers include | Japan's Advantest | and America's Teradyne."
+   },
+   "keywords": [
+    "愛德萬",
+    "泰瑞達",
+    "測試機"
+   ],
+   "cues": [
+    {
+     "id": "big",
+     "text": "國際大廠"
+    },
+    {
+     "id": "jp",
+     "text": "日本"
+    },
+    {
+     "id": "adv",
+     "text": "愛德萬"
+    },
+    {
+     "id": "us",
+     "text": "美國"
+    },
+    {
+     "id": "ter",
+     "text": "泰瑞達"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "科技新報、Seeking Alpha；截至 2026/11/29"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "co",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 112.2,
+      "y": 3.6,
+      "d": 50,
+      "elev": 10
+     }
+    ],
+    "labels": [
+     {
+      "part": "cAdv",
+      "text": "愛德萬測試",
+      "en": "Advantest",
+      "color": "blue",
+      "at": "jp",
+      "until": "end",
+      "cut": true,
+      "flag": "JP"
+     },
+     {
+      "part": "cTer",
+      "text": "泰瑞達",
+      "en": "Teradyne",
+      "color": "blue",
+      "at": "us",
+      "until": "end",
+      "cut": true,
+      "flag": "US"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tester-co",
+      "at": "voice-3",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "測試機的國際大廠",
+      "tag": "截至 2026/11/29",
+      "t": {
+       "big": {
+        "at": "big"
+       },
+       "jp": {
+        "at": "jp"
+       },
+       "adv": {
+        "at": "adv"
+       },
+       "us": {
+        "at": "us"
+       },
+       "ter": {
+        "at": "ter"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.2,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s7",
+   "beat": "payoff",
+   "para": 7,
+   "narration": "台灣有穎崴做測試座，鴻勁做分選機和控溫設備。",
+   "tts": "台灣有穎崴做測試座，鴻勁做分選機和控溫設備。",
+   "subtitle": {
+    "zh": "台灣有穎崴\n做測試座\n鴻勁做分選機\n和控溫設備",
+    "en": "In Taiwan, WinWay | makes test sockets; | Hon Precision makes handlers | and thermal control gear."
+   },
+   "keywords": [
+    "穎崴",
+    "鴻勁",
+    "控溫"
+   ],
+   "cues": [
+    {
+     "id": "tw",
+     "text": "台灣"
+    },
+    {
+     "id": "win",
+     "text": "穎崴"
+    },
+    {
+     "id": "wsk",
+     "text": "做測試座"
+    },
+    {
+     "id": "hon",
+     "text": "鴻勁"
+    },
+    {
+     "id": "ctrl",
+     "text": "控溫"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "數位時代、科技新報、聯合報；截至 2026/11/29"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "co",
+      "at": "voice+16",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice+16",
+      "dur": 1,
+      "x": 128.6,
+      "y": 3.6,
+      "d": 48,
+      "elev": 10
+     }
+    ],
+    "labels": [
+     {
+      "part": "cWin",
+      "text": "穎崴",
+      "en": "WinWay",
+      "color": "blue",
+      "at": "win+4",
+      "until": "end",
+      "cut": true,
+      "flag": "TW"
+     },
+     {
+      "part": "cHon",
+      "text": "鴻勁",
+      "en": "Hon Precision",
+      "color": "blue",
+      "at": "hon+4",
+      "until": "end",
+      "cut": true,
+      "flag": "TW"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tester-co",
+      "at": "voice-3",
+      "until": "voice+17",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "測試機的國際大廠",
+      "tag": "截至 2026/11/29",
+      "t": {
+       "big": {
+        "at": "s6:big"
+       },
+       "jp": {
+        "at": "s6:jp"
+       },
+       "adv": {
+        "at": "s6:adv"
+       },
+       "us": {
+        "at": "s6:us"
+       },
+       "ter": {
+        "at": "s6:ter"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "tester-tw",
+      "at": "voice+17",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "台灣廠商",
+      "tag": "公司說法、媒體報導；截至 2026/11/29",
+      "t": {
+       "tw": {
+        "at": "tw"
+       },
+       "win": {
+        "at": "win"
+       },
+       "wsk": {
+        "at": "wsk"
+       },
+       "hon": {
+        "at": "hon"
+       },
+       "ctrl": {
+        "at": "ctrl"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.7,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s8",
+   "beat": "cta",
+   "para": 8,
+   "narration": "三種合作，挑出好晶片。但有些晶片出貨前，還要加熱跑很久，下一集看最終測試。留言 測試機，拿資料。",
+   "tts": "三種合作，挑出好晶片。但有些晶片出貨前，還要加熱跑很久，下一集看最終測試。留言 測試機，拿資料。",
+   "subtitle": {
+    "zh": "三種合作\n挑出好晶片\n但有些晶片\n出貨前\n還要加熱跑很久\n下一集\n看最終測試\n留言「測試機」\n拿資料",
+    "en": "Working together, | they pick out good chips. | But some chips, | before shipping, | must run hot for a long time. | Next episode: | final test. | Comment \"tester\" | for the notes."
+   },
+   "keywords": [
+    "好晶片",
+    "最終測試",
+    "留言"
+   ],
+   "cues": [
+    {
+     "id": "team",
+     "text": "三種合作"
+    },
+    {
+     "id": "good",
+     "text": "好晶片"
+    },
+    {
+     "id": "ship",
+     "text": "出貨前"
+    },
+    {
+     "id": "burn",
+     "text": "加熱"
+    },
+    {
+     "id": "next",
+     "text": "下一集"
+    },
+    {
+     "id": "final",
+     "text": "最終測試"
+    },
+    {
+     "id": "kw",
+     "text": "留言"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "截至 2026/11/29；示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "co",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 159.6,
+      "y": 2.6,
+      "d": 38,
+      "elev": 18
+     },
+     {
+      "at": "start",
+      "dur": 120,
+      "x": 159.6,
+      "y": 2.8,
+      "d": 41,
+      "elev": 20
+     }
+    ],
+    "labels": [
+     {
+      "part": "nStack",
+      "text": "好晶片",
+      "en": "Good chips",
+      "color": "blue",
+      "at": "team+4",
+      "until": "burn",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     },
+     {
+      "part": "nBox",
+      "text": "出貨",
+      "en": "Ship",
+      "color": "blue",
+      "at": "ship+2",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "nOven",
+      "text": "老化爐",
+      "en": "Burn-in oven",
+      "color": "amber",
+      "at": "burn",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       840,
+       330
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "nOvenHot",
+      "at": "burn",
+      "ramp": 6,
+      "until": "s9:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tester-next",
+      "at": "voice-3",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "下一集：最終測試",
+      "tag": "截至 2026/11/29",
+      "t": {
+       "team": {
+        "at": "team"
+       },
+       "good": {
+        "at": "good"
+       },
+       "ship": {
+        "at": "ship"
+       },
+       "burn": {
+        "at": "burn"
+       },
+       "next": {
+        "at": "next"
+       },
+       "final": {
+        "at": "final"
+       },
+       "kw": {
+        "at": "kw"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 8.5,
+   "holdSec": 0.47,
+   "headSec": 0.15
+  },
+  {
+   "id": "s9",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "next": "最終測試",
+     "trail": [
+      "出貨前最後一關"
+     ],
+     "comment": "測試機",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}
