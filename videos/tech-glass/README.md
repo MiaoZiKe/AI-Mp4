@@ -4,3 +4,9 @@
 - 產生：`python3 videos/tech-glass/genscript.py` → `node scripts/three/silent-timeline.mjs tech-glass` → 再跑一次 genscript。2D 卡 `src/components/three/HudGlass.tsx`。
 - 第 38 條：不加運作音效。第 39 條：每幕念完留 0.6 秒＋下一幕開口前 0.3 秒＝0.9 秒。第 40 條：s6 公司卡 3 家需 5.1 秒（自動延長機制 EXTN 保留）。第 27 條⑤：公司卡最多 3 家（頻道負責人 11/28 不開例外）——英特爾、三星電機、Absolics；台灣只寫不具名「台灣廠商：送樣中（媒體報導，截至 2026/11/28）」，欣興、群創不上卡，3D 實驗室招牌也改成「台灣廠商」。
 - 配音：`NODE_USE_ENV_PROXY=1 bash scripts/three/tts-pitch-take.sh tech-glass`（第 43 條）。
+
+## v2：片尾改預告 3-14（2026/11/29，頻道負責人轉達 Andy：v1 OK，只改片尾）
+- s8 念稿改成「所以主角還是樹脂芯板。但晶片封好要先測，下一集看測試的三種機器。留言 玻璃基板，拿資料。」（全片仍 260 字；無比喻）。3-14＝測試的三種機器（測試機、測試座、分選機；tw-rotation series_plan 系列 3）。
+- 站 N 3D 由銅箔基板一疊改成測試站（負載板＋測試座彈簧針＋後方測試機＋分選機取放頭把封好的玻璃基板晶片放進座）；招牌 sign-test（make-brand-tex `text:test=三種測試機|下一集`）；2D 卡 glass-next 改畫晶片放進測試座；片尾卡 next＝測試的三種機器。
+- 換幕停頓：headSec 0.3→0.15（換幕停 0.73–0.80 秒，規定 0.6–0.8）。
+- 配音：API 3 次（151.9、137.1 不合格；第 3 次 121.8 Hz、起伏 58.7 收下）、atempo 1.0、含停頓 4.11 字/秒。

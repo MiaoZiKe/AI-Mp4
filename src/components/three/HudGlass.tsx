@@ -1,6 +1,6 @@
 // 2026/11/28 tech-glass：玻璃基板（系列 3 第 10 集）的 2D 示意卡（overlay `section` 的 kind 以 "glass-" 開頭，Hud.tsx 的 HudSection 轉過來）。寫法照 HudBt.tsx。
 //   glass-hook 接前一集｜glass-swap 芯板換成玻璃｜glass-cookie 樹脂受熱翹（餅乾）｜glass-tile 地磚對地毯＋英特爾說十倍｜glass-tgv 雷射改質→蝕刻→鍍銅、會裂｜
-//   glass-co 五家公司（英特爾、三星電機官方 LOGO 原檔；Absolics、欣興、群創抓不到原檔→白底文字名牌）＋國旗｜glass-road 量產時程（分析預期，尚未確定）｜glass-next 下一集銅箔基板＋留言關鍵字。
+//   glass-co 五家公司（英特爾、三星電機官方 LOGO 原檔；Absolics、欣興、群創抓不到原檔→白底文字名牌）＋國旗｜glass-road 量產時程（分析預期，尚未確定）｜glass-next 下一集測試的三種機器（3-14）＋留言關鍵字。
 // LOGO、國旗 100% 不透明（未輪到用細灰框）。
 import React from "react";
 import { FONT_ZH } from "../../theme";
@@ -182,19 +182,28 @@ const Road: React.FC<P> = ({ o, f, k }) => {
       <text x={690} y={CT + 232} textAnchor="middle" style={zh(32, RED, 900)}>截至 11/28 尚未確定</text></g>
   </Sv></Card>);
 };
-// ── glass-next：現在主角還是樹脂芯板 → 下一集銅箔基板；留言「玻璃基板」 ──
+// ── glass-next：現在主角還是樹脂芯板 → 封好要先測過 → 下一集測試的三種機器；留言「玻璃基板」（2026-11-29 改預告 3-14）──
 const Next: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, nw = on(f, T(o, "now")), nx = on(f, T(o, "next")), cc = on(f, T(o, "ccl")), kw = on(f, T(o, "kw"));
+  const W = o.w ?? 952, Hh = o.h ?? 330, nw = on(f, T(o, "now")), tt = on(f, T(o, "test"), 14), nx = on(f, T(o, "next")), th = on(f, T(o, "three")), kw = on(f, T(o, "kw"));
+  const py = CT + 96 - (1 - tt) * 40;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <g opacity={0.45 + 0.55 * Math.max(nx, cc)}>
-      <rect x={40} y={CT + 44} width={240} height={12} fill={CU} />
-      <rect x={40} y={CT + 56} width={240} height={108} fill={PREPREG} stroke={H.text2} strokeWidth={1.5} />
-      {[0, 1, 2].map((i) => <g key={i}>{Array.from({ length: 10 }, (_, j) => <ellipse key={j} cx={52 + j * 24} cy={CT + 74 + i * 36} rx={8} ry={5} fill={CLOTH} />)}</g>)}
-      <rect x={40} y={CT + 164} width={240} height={12} fill={CU} /></g>
-    <text x={160} y={CT + 220} textAnchor="middle" style={zh(24, H.text2, 800)}>銅箔／浸樹脂玻纖布／銅箔</text>
+    <g>
+      <rect x={60} y={CT + 116} width={200} height={14} fill={SI} />
+      <rect x={60} y={CT + 130} width={200} height={40} fill={H.text2} />
+      <rect x={60} y={CT + 92} width={22} height={38} fill={H.text2} /><rect x={238} y={CT + 92} width={22} height={38} fill={H.text2} />
+      {Array.from({ length: 8 }, (_, j) => <rect key={j} x={94 + j * 18} y={CT + 106} width={6} height={10} fill={CU} />)}
+      <rect x={20} y={CT + 170} width={280} height={10} fill={ABF} />
+    </g>
+    <g>
+      <rect x={154} y={CT + 12} width={12} height={py - CT - 52} fill={H.lineSoft} />
+      <rect x={110} y={py - 40} width={100} height={22} fill={SI} />
+      <rect x={92} y={py - 4} width={136} height={10} fill={GLASS} stroke={GLASSD} strokeWidth={1.5} />
+      <rect x={128} y={py - 18} width={64} height={14} fill={H.text} />
+    </g>
+    <text x={160} y={CT + 222} textAnchor="middle" style={zh(24, H.text2, 800)}>晶片放進測試座</text>
     <Sep x={334} />
     <Row x={360} y={CT + 56} t="現在主角：樹脂芯板" c={H.text2} a={nw} />
-    <Row x={360} y={CT + 122} t="下一集：銅箔基板" c={BLUE} a={Math.max(nx, cc)} />
+    <Row x={360} y={CT + 122} t="下一集：測試的三種機器" c={BLUE} a={Math.max(nx, th)} />
     <Row x={360} y={CT + 188} t="留言「玻璃基板」拿資料" c={H.amber} a={kw} />
   </Sv></Card>);
 };

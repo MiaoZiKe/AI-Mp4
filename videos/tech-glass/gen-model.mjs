@@ -357,19 +357,34 @@ SPH("qTestStop", "qTest", 0.13, QX + 4.4, 0.8, 3.64, "lampR"); VC("qTestPort", "
 BOX("qTestScreen", "qTest", QX + 4.15, QX + 4.65, 1.4, 2.1, 3.6, 3.63, "screen");
 LAY("qUnk", [3.6, 2.4, QX + 5.6, 1.4]); VC("qUnkP", "qUnk", 0.06, 0, 1.0, "steel2", { x: QX + 5.6, z: 4.0 }); BOX("qUnkBg", "qUnk", QX + 3.8, QX + 7.4, 1.0, 2.4, 4.0, 4.04, "panel"); PLATE("qUnkS", "qUnk", "sign-unk", 3.5, QX + 5.6, 1.7, 4.05);
 
-// ═════ 站 N：下一集（銅箔基板：銅箔／浸樹脂玻纖布／銅箔，疊成一疊）═════
+// ═════ 站 N：下一集（測試的三種機器：測試機、測試座、分選機的取放頭；封好的玻璃基板晶片放進測試座）═════
+// 2026-11-29 片尾改預告 3-14：原本的銅箔基板一疊換成測試站（Andy：v1 OK，只改片尾）。
 const NX = 150;
 LAY("nBase", [12, 0.6, NX, 0.3]); BOX("nPl", "nBase", NX - 6, NX + 6, 0, 0.6, -4, 4, "band");
 LAY("nStack", [10, 0.8, NX, 1.0]);
-for (let i = 0; i < 4; i++) { const y = R2(0.6 + i * 0.22); BOX(`nCuB${i}`, "nStack", NX - 5, NX + 5, y, R2(y + 0.03), -3.5, 3.5, "cu"); BOX(`nPp${i}`, "nStack", NX - 5, NX + 5, R2(y + 0.03), R2(y + 0.17), -3.5, 3.5, "core"); BOX(`nCuT${i}`, "nStack", NX - 5, NX + 5, R2(y + 0.17), R2(y + 0.2), -3.5, 3.5, "cu"); }
-for (let i = 0; i < 4; i++) WEAVE(`nWv${i}`, "nStack", NX - 4.95, NX + 4.95, R2(0.6 + i * 0.22 + 0.1), 3.514, 0.2);
-P({ id: "nTopBrush", layer: "nTop", shape: "box", size: [9.8, 0.004, 0.03], pos: [NX, 2.383, 0], at: Array.from({ length: 22 }, (_, i) => [0, 0, R2(-3.3 + i * 0.31)]), mat: "steel" });
-WEAVE("nTopWv", "nTop", NX - 4.95, NX + 4.95, 2.02, 3.514, 0.2);
-P({ id: "nFib", layer: "nStack", shape: "cyl", size: [0.035, 0.02], pos: [0, 0, 3.51], at: Array.from({ length: 160 }, (_, i) => [R2(NX - 4.9 + (i % 40) * 0.25), R2(0.7 + Math.floor(i / 40) * 0.22), 0]), mat: "fiber" });
+// 負載板（綠色電路板＋金色走線＋銲墊）
+BOX("nLB", "nStack", NX - 5, NX + 5, 0.6, 0.78, -3.4, 3.4, "pcb");
+P({ id: "nLBTr", layer: "nStack", shape: "box", size: [3.0, 0.012, 0.05], pos: [0, 0.786, 0], at: Array.from({ length: 24 }, (_, i) => [R2(NX + (i % 2 ? 3.4 : -3.4)), 0, R2(-2.9 + Math.floor(i / 2) * 0.5)]), mat: "padAu" });
+P({ id: "nLBPad", layer: "nStack", shape: "box", size: [0.16, 0.014, 0.16], pos: [0, 0.787, 0], at: Array.from({ length: 24 }, (_, i) => [R2(NX + (i % 2 ? 1.85 : -1.85)), 0, R2(-2.9 + Math.floor(i / 2) * 0.5)]), mat: "padAu" });
+// 測試座：深色座體＋中間凹槽＋一格格彈簧針
+BOX("nSkL", "nStack", NX - 1.7, NX - 1.25, 0.78, 1.3, -1.7, 1.7, "dark"); BOX("nSkR", "nStack", NX + 1.25, NX + 1.7, 0.78, 1.3, -1.7, 1.7, "dark");
+BOX("nSkF", "nStack", NX - 1.25, NX + 1.25, 0.78, 1.3, 1.25, 1.7, "dark"); BOX("nSkB", "nStack", NX - 1.25, NX + 1.25, 0.78, 1.3, -1.7, -1.25, "dark");
+BOX("nSkFl", "nStack", NX - 1.25, NX + 1.25, 0.78, 0.92, -1.25, 1.25, "dark");
+P({ id: "nPogo", layer: "nStack", shape: "cyl", size: [0.045, 0.1], rot: V, pos: [0, 0.97, 0], at: Array.from({ length: 64 }, (_, i) => [R2(NX - 0.98 + (i % 8) * 0.28), 0, R2(-0.98 + Math.floor(i / 8) * 0.28)]), mat: "padAu" });
+BOX("nSkScrew", "nStack", NX - 1.6, NX - 1.4, 1.3, 1.34, 1.4, 1.6, "steel2"); BOX("nSkScrew2", "nStack", NX + 1.4, NX + 1.6, 1.3, 1.34, -1.6, -1.4, "steel2");
+// 後方測試機：機殼＋螢幕＋狀態燈＋接到負載板的排線
+BOX("nTst", "nStack", NX - 4.6, NX + 4.6, 0.78, 3.4, -3.4, -2.4, "panel"); BOX("nTstBand", "nStack", NX - 4.6, NX + 4.6, 3.1, 3.4, -2.4, -2.38, "band");
+BOX("nTstScr", "nStack", NX - 3.9, NX - 1.4, 1.5, 2.8, -2.4, -2.36, "screen");
+P({ id: "nTstVent", layer: "nStack", shape: "box", size: [0.05, 1.0, 0.02], pos: [0, 2.0, -2.37], at: Array.from({ length: 10 }, (_, i) => [R2(NX + 1.2 + i * 0.3), 0, 0]), mat: "dark" });
+SPH("nLampG", "nStack", 0.12, NX + 3.9, 2.85, -2.3, "lampG"); SPH("nLampY", "nStack", 0.12, NX + 3.5, 2.85, -2.3, "lampY");
+P({ id: "nCable", layer: "nStack", shape: "box", size: [0.3, 0.05, 0.9], pos: [0, 0.81, -1.95], at: [[NX - 3.0, 0, 0], [NX, 0, 0], [NX + 3.0, 0, 0]], mat: "cable" });
+// 封好的晶片（玻璃芯板＋晶片）與分選機的取放頭，念到「先測過」才放進測試座
 LAY("nTop", [10, 0.6, NX, 2.0]);
-BOX("nTopCuB", "nTop", NX - 5, NX + 5, 1.7, 1.73, -3.5, 3.5, "cu"); BOX("nTopPp", "nTop", NX - 5, NX + 5, 1.95, 2.09, -3.5, 3.5, "core"); BOX("nTopCuT", "nTop", NX - 5, NX + 5, 2.35, 2.38, -3.5, 3.5, "cuB");
-P({ id: "nTopFib", layer: "nTop", shape: "box", size: [0.04, 0.005, 6.9], pos: [0, 2.095, 0], at: Array.from({ length: 30 }, (_, i) => [R2(NX - 4.8 + i * 0.33), 0, 0]), mat: "fiber" });
-LAY("nSign", [3, 1.4, NX + 6.5, 1.4]); BOX("nSignBg", "nSign", NX + 4.9, NX + 8.1, 0.6, 2.2, 3.0, 3.04, "panel"); PLATE("nSignS", "nSign", "sign-ccl", 2.9, NX + 6.5, 1.4, 3.05);
+BOX("nPkgG", "nTop", NX - 1.15, NX + 1.15, 1.02, 1.16, -1.15, 1.15, "glassCore"); BOX("nPkgCu", "nTop", NX - 1.15, NX + 1.15, 1.16, 1.19, -1.15, 1.15, "padAu");
+BOX("nPkgDie", "nTop", NX - 0.6, NX + 0.6, 1.19, 1.35, -0.6, 0.6, "die"); BOX("nPkgHbm", "nTop", NX + 0.68, NX + 1.0, 1.19, 1.33, -0.55, 0.55, "si"); BOX("nPkgHbm2", "nTop", NX - 1.0, NX - 0.68, 1.19, 1.33, -0.55, 0.55, "si");
+BOX("nPick", "nTop", NX - 1.2, NX + 1.2, 1.5, 1.8, -1.2, 1.2, "steel"); BOX("nPickPad", "nTop", NX - 0.7, NX + 0.7, 1.35, 1.5, -0.7, 0.7, "rubber");
+VC("nPickRod", "nTop", 0.22, 1.8, 4.6, "steel2", { x: NX, z: 0 }); BOX("nPickArm", "nTop", NX - 3.2, NX + 0.4, 4.6, 4.95, -0.35, 0.35, "band");
+LAY("nSign", [3, 1.4, NX + 6.5, 1.4]); BOX("nSignBg", "nSign", NX + 4.9, NX + 8.1, 0.6, 2.2, 3.0, 3.04, "panel"); PLATE("nSignS", "nSign", "sign-test", 2.9, NX + 6.5, 1.4, 3.05);
 VC("nSignP", "nSign", 0.06, 0, 0.6, "steel2", { x: NX + 6.5, z: 3.02 });
 
 // ═════ 動作 ═════
@@ -411,11 +426,11 @@ Object.assign(anchors, {
   tGalvo: A("tHead", [TX + 0.7, 5.3, 0.6], 150, -90), tBarrel: A("tHeadB", [TX + 0.28, 4.0, 0.2], 150, 0), tLens: A("tHeadL", [TX + 0.3, 3.36, 0.2], 150, 80), tNo: A("tNo", [TXS[3], TG1 + 0.35, 2.56], -140, -110),
   tDrillH: A("tDrill", [CPX + 0.55, CPY + 2.6, CPZ + 0.45], 140, -100), kB2: A("kB2", [KX + 4.6, R2(ky0 + 2 * BU + 0.1), 3.5], 150, 90), kBalls: A("kBalls", [KX + 3.0, 0.6, 4.5], 150, 100), kT2: A("kT2", [KX + 4.6, R2(kc1 + BU + 0.1), 3.5], 150, -90),
   qGoal: A("qGoal", [QX + 1.9, 5.6, 0.02], 120, -100), qUnk: A("qUnk", [QX + 5.6, 1.7, 4.05], -120, -100),
-  nStack: A("nTop", [NX + 3.5, 2.38, 2.0], 140, -110),
+  nStack: A("nStack", [NX + 1.5, 1.3, 1.5], 140, -110), nTst: A("nStack", [NX - 2.6, 2.8, -2.36], -140, -110),
 });
 
 const model = {
-  name: "示意 玻璃基板：AI 晶片封裝與載板爆炸剖面（樹脂芯板換成玻璃芯板）、加熱台上樹脂芯板翹與玻璃芯板平、玻璃穿孔（雷射改質、蝕刻開孔、鍍銅）與機械鑽玻璃會裂、英特爾／三星電機／Absolics／欣興／群創、量產時程路標、銅箔基板（示意，非特定廠牌／型號）",
+  name: "示意 玻璃基板：AI 晶片封裝與載板爆炸剖面（樹脂芯板換成玻璃芯板）、加熱台上樹脂芯板翹與玻璃芯板平、玻璃穿孔（雷射改質、蝕刻開孔、鍍銅）與機械鑽玻璃會裂、英特爾／三星電機／Absolics／欣興／群創、量產時程路標、測試座與測試機（下一集預告；示意，非特定廠牌／型號）",
   unit: "示意", size: { w: 40, h: 18, r: 0.6, t: 30 }, palette, materials, partNames: {},
   layers, parts, anchors, actions,
   pose: { yaw0: 0, yawIso: 0, drift: 0 }, camera: { stand: { d: 70, elev: 24, y: 4 } },

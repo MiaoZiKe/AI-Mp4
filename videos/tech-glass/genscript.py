@@ -1,5 +1,5 @@
 """tech-glass 腳本產生器：python3 videos/tech-glass/genscript.py → script.json（自動先跑 gen-model.mjs 產 model.json）
-3-10：玻璃基板（科技透明圈 系列 3 第 10 集；前一集 3-9：BT 載板；下一集 3-11：銅箔基板）。念稿定稿於 script.md（頻道負責人 2026/11/27 定稿，一字不改）。
+3-10：玻璃基板（科技透明圈 系列 3 第 10 集；前一集 3-9：BT 載板；下一集 3-14：測試的三種機器；2026/11/29 片尾改預告 3-14）。念稿定稿於 script.md（頻道負責人 2026/11/27 定稿，一字不改）。
 產生：python3 videos/tech-glass/genscript.py → node scripts/three/silent-timeline.mjs tech-glass → 再跑一次本檔（cue 來自 timeline.json）。
 2D 卡：src/components/three/HudGlass.tsx（glass-*）。構造與物理：physics-spec.md；來源：research.md。寫法照 tech-bt/genscript.py。
 Andy 規則：第 38 條不加運作音效；第 39 條旁白間無聲 ≤1 秒（念完留 0.6 秒）；第 40 條公司卡 ≥1.2 秒×家數＋1.5、念完最後一家後 ≥1 秒才換幕（不足就把卡片延到下一幕開頭）。"""
@@ -16,25 +16,25 @@ S = [
  [("still", "還是會脹"), ("glass", "整片換玻璃"), ("gs", "玻璃基板")], ["玻璃", "載板"], ["Intel 新聞稿 2023/9/18；示意"], 0.0),
 ("s2", "you", "載板中間有塊芯板，平常是玻纖布泡樹脂做的。玻璃基板，就是把這塊換成一片玻璃。",
  ["載板中間有塊芯板", "平常是玻纖布", "泡樹脂做的", "玻璃基板", "就是把這塊", "換成一片玻璃"], ["In the middle of a substrate is a core,", "usually glass-fiber cloth", "soaked in resin.", "A glass substrate", "simply swaps that piece", "for a sheet of glass."],
- [("core", "芯板"), ("cloth", "玻纖布"), ("resin", "泡樹脂"), ("gs", "玻璃基板"), ("swap", "換成一片玻璃")], ["芯板", "玻纖布", "玻璃"], ["Intel 新聞稿 2023/9/18；示意"], 0.3),
+ [("core", "芯板"), ("cloth", "玻纖布"), ("resin", "泡樹脂"), ("gs", "玻璃基板"), ("swap", "換成一片玻璃")], ["芯板", "玻纖布", "玻璃"], ["Intel 新聞稿 2023/9/18；示意"], 0.15),
 ("s3", "mechanism", "樹脂一受熱就會翹，像餅乾烤過邊會捲起來。晶片越大越翹，線就拉不細。",
  ["樹脂一受熱", "就會翹", "像餅乾烤過", "邊會捲起來", "晶片越大越翹", "線就拉不細"], ["Heat the resin", "and it warps,", "like a cookie after baking:", "its edges curl up.", "The bigger the chip, the worse,", "so lines can't get finer."],
- [("heat", "受熱"), ("warp", "就會翹"), ("cookie", "餅乾"), ("curl", "捲起來"), ("big", "晶片越大"), ("line", "拉不細")], ["受熱", "翹", "餅乾"], ["Intel 新聞稿 2023/9/18；示意，誇大"], 0.3),
+ [("heat", "受熱"), ("warp", "就會翹"), ("cookie", "餅乾"), ("curl", "捲起來"), ("big", "晶片越大"), ("line", "拉不細")], ["受熱", "翹", "餅乾"], ["Intel 新聞稿 2023/9/18；示意，誇大"], 0.15),
 ("s4", "mechanism", "玻璃很平，受熱也不太變形，像在平的地磚上畫線，比地毯上細。英特爾說，線路密度可到十倍。",
  ["玻璃很平", "受熱也不太變形", "像在平的地磚上畫線", "比地毯上細", "英特爾說", "線路密度可到十倍"], ["Glass is flat", "and barely deforms when heated,", "like drawing lines on flat tiles:", "finer than on a carpet.", "Intel says", "wiring density can reach 10x."],
- [("flat", "很平"), ("heat", "受熱"), ("tile", "地磚"), ("carpet", "地毯"), ("intel", "英特爾"), ("ten", "十倍")], ["很平", "地磚", "十倍"], ["Intel 新聞稿 2023/9/18（英特爾自己的說法）；示意"], 0.3),
+ [("flat", "很平"), ("heat", "受熱"), ("tile", "地磚"), ("carpet", "地毯"), ("intel", "英特爾"), ("ten", "十倍")], ["很平", "地磚", "十倍"], ["Intel 新聞稿 2023/9/18（英特爾自己的說法）；示意"], 0.15),
 ("s5", "twist", "但玻璃不導電，上下要接通，得打很多穿孔再鍍銅，像在玻璃窗上鑽洞，玻璃脆，一不小心就裂。",
  ["但玻璃不導電", "上下要接通", "得打很多穿孔", "再鍍銅", "像在玻璃窗上鑽洞", "玻璃脆", "一不小心就裂"], ["But glass doesn't conduct.", "To connect top and bottom,", "you make many through-holes", "and plate them with copper,", "like drilling a window pane.", "Glass is brittle:", "one slip and it cracks."],
- [("ins", "不導電"), ("conn", "接通"), ("hole", "穿孔"), ("cu", "鍍銅"), ("window", "玻璃窗"), ("brittle", "玻璃脆"), ("crack", "就裂")], ["穿孔", "鍍銅", "裂"], ["LPKF（LIDE）；MDPI Micromachines 2023；示意"], 0.3),
+ [("ins", "不導電"), ("conn", "接通"), ("hole", "穿孔"), ("cu", "鍍銅"), ("window", "玻璃窗"), ("brittle", "玻璃脆"), ("crack", "就裂")], ["穿孔", "鍍銅", "裂"], ["LPKF（LIDE）；MDPI Micromachines 2023；示意"], 0.15),
 ("s6", "payoff", "英特爾、三星電機都在做，還有一家南韓公司在美國蓋了專廠，台灣也有廠商在送樣。",
  ["英特爾、三星電機", "都在做", "還有一家南韓公司", "在美國蓋了專廠", "台灣也有廠商", "在送樣"], ["Intel and Samsung Electro-Mechanics", "are both working on it.", "A South Korean company", "built a dedicated plant in the US,", "and Taiwanese makers", "are sending samples."],
- [("intel", "英特爾"), ("sem", "三星電機"), ("kr", "南韓"), ("us", "美國"), ("tw", "台灣"), ("sample", "送樣")], ["英特爾", "三星電機", "送樣"], [f"Intel；科技新報；集邦；數位時代；截至 {ASOF}"], 0.3),
+ [("intel", "英特爾"), ("sem", "三星電機"), ("kr", "南韓"), ("us", "美國"), ("tw", "台灣"), ("sample", "送樣")], ["英特爾", "三星電機", "送樣"], [f"Intel；科技新報；集邦；數位時代；截至 {ASOF}"], 0.15),
 ("s7", "payoff", "可是量產一延再延，多數說最快二零二七年以後，截至十一月底還沒確定。",
  ["可是量產", "一延再延", "多數說最快", "2027 年以後", "截至十一月底", "還沒確定"], ["But mass production", "keeps slipping.", "Most say the earliest", "is 2027 or later;", "as of late November,", "nothing is confirmed."],
- [("mass", "量產"), ("delay", "一延再延"), ("most", "多數"), ("early", "最快"), ("asof", "截至"), ("unk", "還沒確定")], ["量產", "一延再延", "還沒確定"], [f"TrendForce；科技新報；分析預期，截至 {ASOF}"], 0.3),
-("s8", "cta", "所以現在主角還是樹脂芯板。下一集，看電路板最常見的銅箔基板。留言 玻璃基板，拿完整資料。",
- ["所以現在主角", "還是樹脂芯板", "下一集", "看電路板最常見的", "銅箔基板", "留言「玻璃基板」", "拿完整資料"], ["So for now, the star", "is still the resin core.", "Next episode:", "the most common circuit-board material,", "copper-clad laminate.", "Comment \"glass substrate\"", "for the full notes."],
- [("now", "主角"), ("resin", "樹脂芯板"), ("next", "下一集"), ("pcb", "電路板"), ("ccl", "銅箔基板"), ("kw", "留言")], ["樹脂芯板", "銅箔基板", "留言"], [f"截至 {ASOF}；示意"], 0.3),
+ [("mass", "量產"), ("delay", "一延再延"), ("most", "多數"), ("early", "最快"), ("asof", "截至"), ("unk", "還沒確定")], ["量產", "一延再延", "還沒確定"], [f"TrendForce；科技新報；分析預期，截至 {ASOF}"], 0.15),
+("s8", "cta", "所以主角還是樹脂芯板。但晶片封好要先測，下一集看測試的三種機器。留言 玻璃基板，拿資料。",
+ ["所以主角", "還是樹脂芯板", "但晶片封好", "要先測", "下一集", "看測試的三種機器", "留言「玻璃基板」", "拿資料"], ["So the star", "is still the resin core.", "But packaged chips", "must be tested first.", "Next episode:", "the three kinds of test machines.", "Comment \"glass substrate\"", "for the notes."],
+ [("now", "主角"), ("resin", "樹脂芯板"), ("test", "先測"), ("next", "下一集"), ("three", "三種機器"), ("kw", "留言")], ["樹脂芯板", "三種機器", "留言"], [f"截至 {ASOF}；示意"], 0.15),
 ]
 HOLD = 0.6          # 念完後只有畫面的秒數（＋下一幕 headSec 0.2～0.3 ≤ 1.0；第 39 條）
 scenes = []
@@ -56,7 +56,7 @@ md = open(os.path.join(HERE, "script.md")).read()
 for s in scenes: assert s["tts"] in md, ("念稿和 script.md 不一致", s["id"])
 scenes[0]["props"]["hook"] = {"kicker": "接上集：BT 載板", "title": "整片換成玻璃？", "size": 120, "top": 272}
 scenes.append({"id": "s9", "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
-               "props": {"endCard": {"next": "銅箔基板", "trail": ["電路板最常見的材料"], "comment": "玻璃基板", "logoAnim": "transparent"}}})
+               "props": {"endCard": {"next": "測試的三種機器", "trail": ["測試機・測試座・分選機"], "comment": "玻璃基板", "logoAnim": "transparent"}}})
 
 # ═════════ 工具（照 tech-bt）═════════
 FAR = "s9:start+400"
@@ -159,8 +159,8 @@ VIS += [mv("cBoxU", "s6:sample+8", FAR, 26, dz=2.2), mv("cBoxI", "s6:sample+12",
 # ── 站 Q（s7）：推車往 2027 推（量產）→ 被推回（一延再延）→ 2028 以後路標落下；冷熱循環一直跑；「尚未確定」牌念到才落下 ──
 VIS += [mv("qCart", T0, FAR, 1, dx=2.6), mv("qGoal", T0, "s7:delay+2", 16, dx=-3.9), mv("qGoal", "s7:early-2", FAR, 16, dx=2.6)]
 drop("qP28", "s7:most-4", 1.2, 12); drop("qUnk", "s7:unk-6", 3.0, 12)
-# ── 站 N（s8）：銅箔基板一疊，最上面一組念「銅箔基板」才蓋上；招牌念到才落下 ──
-drop("nTop", "s8:ccl-6", 2.0, 14); drop("nSign", "s8:ccl", 3.0, 12)
+# ── 站 N（s8）：封好的晶片被取放頭放進測試座（念「先測過」）；「三種測試機」招牌念到才落下 ──
+drop("nTop", "s8:test-8", 2.0, 14); drop("nSign", "s8:three-4", 3.0, 12)
 
 # ── 每一站只在用到它的幕出現 ──
 def W(k): return f"s{k}:voice-6"
@@ -218,8 +218,8 @@ P["s7"] = {"zoom": [{"to": "co", "at": SC("s7"), "dur": 1}],
  "overlay": [card("s7", "glass-road", "量產一延再延", f"分析預期；截至 {ASOF} 尚未確定", {"mass": "mass", "delay": "delay", "most": "most", "early": "early", "unk": "unk"})]}
 P["s8"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
  "shot": [shot(CC, X["NX"] + 1.6, -0.2, 42, 26, 1), shot("start", X["NX"] + 1.6, -0.2, 46, 28, 120)],
- "labels": [lab("nStack", "銅箔基板（下一集）", "Copper-clad laminate (next)", "blue", "ccl-2", "end")],
- "overlay": [card("s8", "glass-next", "下一集：銅箔基板", f"截至 {ASOF}", {"now": "now", "next": "next", "ccl": "ccl", "kw": "kw"})]}
+ "labels": [lab("nStack", "測試座（下一集）", "Test socket (next)", "blue", "test+6", "end")],
+ "overlay": [card("s8", "glass-next", "下一集：測試的三種機器", f"截至 {ASOF}", {"now": "now", "test": "test", "next": "next", "three": "three", "kw": "kw"})]}
 for sid in EXTN:
     if EXTN[sid]: P[sid]["overlay"] = carry(sid) + P[sid]["overlay"]
 for sc in scenes:
