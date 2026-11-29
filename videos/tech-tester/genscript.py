@@ -220,7 +220,7 @@ for sid in EXTN:
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
 
-lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": f"查證截至 {ASOF}", "noteAlways": True}
+lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": ""}
 levels = [lv("cell", "測試區（示意）", "TEST CELL", "2 m", "50 cm"), lv("socket", "測試座剖面（示意）", "TEST SOCKET", "10 mm", "1 mm"),
           lv("hand", "分選機內部（示意）", "HANDLER INSIDE", "30 cm", "5 cm"), lv("co", "產業（示意）", "INDUSTRY", "10 m", "1 m")]
 levels[0]["handoff3D"] = True
