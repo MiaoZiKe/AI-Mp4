@@ -159,7 +159,7 @@ DV2 = (INFO["DX"] - 0.4, 1.35, 9, 46)
 EV = (INFO["EX"], 2.0, 52, 22)
 FV = (INFO["FX"] - 0.4, 1.6, 30, 20)
 VV = (INFO["VX"], 1.3, 27, 20)
-NV = (INFO["NX"] - 3.6, 0.0, 31, 32)
+NV = (INFO["NX"] - 4.2, 0.0, 32, 32)
 def S_(at, v, dur=30, yaw=None): return shot(at, v[0], v[1], v[2], v[3], dur, yaw)
 P = {}
 P["s1"] = {"shot": [S_("start-30", QV, 1, yaw=0.0)], "shift": VIS,

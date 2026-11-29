@@ -4,4 +4,4 @@
 - 產生：`python3 videos/tech-icdist/genscript.py`（自動跑 gen-model.mjs）→ align 後再跑一次 genscript（公司卡 CO_N 依 timeline 算）。
 - 2D 卡：`src/components/three/HudIcd.tsx`（icd-*）。
 - 配音：API 1 次（Iapetus＋tech-b），原始 64.69 秒、f0 中位 124.4 Hz；atempo 1.05 後 voice.wav 124.7 Hz／起伏 47.0；人聲跨度 62.3 秒＝含停頓 4.17 字／秒；換幕無聲 0.67～0.77 秒。
-- 檢查：precheck／validate／layout-check／card-overlap／kinematics／flow 0 error。
+- 檢查：precheck／validate／layout-check／card-overlap／kinematics／flow 0 error。雙審：機構 8.0、元件細節 8.0（第三輪）、物理與事實 8.3（第二輪）。
