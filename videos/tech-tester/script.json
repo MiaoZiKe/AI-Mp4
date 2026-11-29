@@ -536,16 +536,33 @@
      {
       "layer": "nBox",
       "at": "s1:start-40",
-      "until": "s8:final-6",
+      "until": "s8:ship-6",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "nBox",
       "at": "s1:start-40",
-      "until": "s8:final-6",
+      "until": "s8:ship-6",
       "dur": 12,
       "dy": 2.5,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "nOven",
+      "at": "s1:start-40",
+      "until": "s8:burn-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nOven",
+      "at": "s1:start-40",
+      "until": "s8:burn-6",
+      "dur": 14,
+      "dy": 3.0,
       "fallIn": true,
       "bounce": 0.06,
       "opacity": 0
@@ -1066,6 +1083,13 @@
      },
      {
       "layer": "nBox",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nOven",
       "at": "s1:start-40",
       "until": "s8:voice-6",
       "opacity": 0,
@@ -2328,18 +2352,18 @@
      {
       "at": "voice-4",
       "dur": 1,
-      "x": 161.2,
-      "y": 2.4,
-      "d": 34,
-      "elev": 20
+      "x": 159.6,
+      "y": 2.6,
+      "d": 38,
+      "elev": 18
      },
      {
       "at": "start",
       "dur": 120,
-      "x": 161.2,
-      "y": 2.6,
-      "d": 37,
-      "elev": 22
+      "x": 159.6,
+      "y": 2.8,
+      "d": 41,
+      "elev": 20
      }
     ],
     "labels": [
@@ -2350,16 +2374,45 @@
       "color": "blue",
       "at": "team+4",
       "until": "burn",
-      "cut": true
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
      },
      {
       "part": "nBox",
       "text": "出貨",
       "en": "Ship",
       "color": "blue",
-      "at": "final+2",
+      "at": "ship+2",
       "until": "end",
-      "cut": true
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "nOven",
+      "text": "老化爐",
+      "en": "Burn-in oven",
+      "color": "amber",
+      "at": "burn",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       840,
+       330
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "nOvenHot",
+      "at": "burn",
+      "ramp": 6,
+      "until": "s9:start"
      }
     ],
     "overlay": [

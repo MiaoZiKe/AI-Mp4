@@ -393,14 +393,25 @@ LAY("nStack", [6, 2, NX - 3, 1.4]);
 for (let k = 0; k < 4; k++) { BOX(`nTr${k}`, "nStack", NX - 6, NX - 0.4, R2(0.5 + k * 0.5), R2(0.9 + k * 0.5), -3.2, 3.2, "tray");
   P({ id: `nTrC${k}`, layer: "nStack", shape: "box", size: [1.1, 0.1, 1.1], pos: [0, R2(0.95 + k * 0.5), 0], at: Array.from({ length: 12 }, (_, i) => [R2(NX - 5.0 + (i % 4) * 1.25), 0, R2(-2.2 + Math.floor(i / 4) * 2.2)]), mat: "sm" }); }
 P({ id: "nTrLabel", layer: "nStack", shape: "box", size: [1.6, 0.3, 0.02], pos: [NX - 3.2, 0, 3.21], at: [0, 1, 2, 3].map((k) => [0, R2(0.7 + k * 0.5), 0]), mat: "okLamp" });
-LAY("nBox", [5, 3, NX + 3.6, 1.8]);
-BOX("nBoxB", "nBox", NX + 1.2, NX + 6.0, 0.5, 3.0, -2.4, 2.4, "kraft"); BOX("nBoxIn", "nBox", NX + 1.4, NX + 5.8, 2.6, 3.02, -2.2, 2.2, "kraftD");
-P({ id: "nBoxFlap", layer: "nBox", shape: "box", size: [4.8, 0.06, 1.4], pos: [NX + 3.6, 3.5, 0], at: [[0, 0, 3.0], [0, 0, -3.0]], rot: [0, 0, 0], mat: "kraft" });
-BOX("nBoxTape", "nBox", NX + 1.18, NX + 6.02, 1.6, 1.9, 2.4, 2.43, "warnY"); BOX("nBoxLabel", "nBox", NX + 2.0, NX + 3.6, 0.9, 1.5, 2.4, 2.44, "panel"); P({ id: "nBoxBar", layer: "nBox", shape: "box", size: [0.05, 0.4, 0.01], pos: [0, 1.2, 2.445], at: Array.from({ length: 10 }, (_, i) => [R2(NX + 2.15 + i * 0.13), 0, 0]), mat: "dark" });
-P({ id: "nBoxEdge", layer: "nBox", shape: "box", size: [0.05, 2.5, 0.05], pos: [0, 1.75, 0], at: [[NX + 1.2, 0, 2.4], [NX + 6.0, 0, 2.4]], mat: "kraftD" });
-LAY("nSign", [4, 2, NX + 5, 6]);
-BOX("nSignBg", "nSign", NX + 2.8, NX + 7.2, 4.8, 7.0, -3.6, -3.56, "panel"); PLATE("nSignS", "nSign", "sign-final", 4.0, NX + 5, 5.9, -3.55);
-VC("nSignP", "nSign", 0.08, 0.5, 4.8, "steel2", { x: NX + 5, z: -3.6 });
+LAY("nBox", [5, 1.6, NX + 3.6, 1.3]);
+BOX("nBoxB", "nBox", NX + 1.2, NX + 6.0, 0.5, 2.0, -0.6, 2.4, "kraft"); BOX("nBoxIn", "nBox", NX + 1.4, NX + 5.8, 1.6, 2.02, -0.4, 2.2, "kraftD");
+P({ id: "nBoxFlap", layer: "nBox", shape: "box", size: [4.8, 0.06, 1.0], pos: [NX + 3.6, 2.0, 0], at: [[0, 0, 2.9]], rot: [0, 0, 0], mat: "kraft" });
+BOX("nBoxTape", "nBox", NX + 1.18, NX + 6.02, 1.45, 1.65, 2.4, 2.43, "warnY"); BOX("nBoxLabel", "nBox", NX + 2.0, NX + 3.6, 0.75, 1.3, 2.4, 2.44, "panel"); P({ id: "nBoxBar", layer: "nBox", shape: "box", size: [0.05, 0.36, 0.01], pos: [0, 1.02, 2.445], at: Array.from({ length: 10 }, (_, i) => [R2(NX + 2.15 + i * 0.13), 0, 0]), mat: "dark" });
+P({ id: "nBoxEdge", layer: "nBox", shape: "box", size: [0.05, 1.5, 0.05], pos: [0, 1.25, 0], at: [[NX + 1.2, 0, 2.4], [NX + 6.0, 0, 2.4]], mat: "kraftD" });
+// 老化爐（下一集預告：有些晶片出貨前要加熱跑很久）：櫃體、前窗、裡面一排插滿晶片的老化板、加熱條、操作螢幕、燈塔
+LAY("nOven", [5, 5.2, NX + 3.1, 3]);
+BOX("nOvenB", "nOven", NX + 0.6, NX + 5.6, 0.5, 5.6, -3.4, -1.3, "panel"); BOX("nOvenTop", "nOven", NX + 0.55, NX + 5.65, 5.4, 5.65, -3.45, -1.25, "band");
+BOX("nOvenWinF", "nOven", NX + 1.0, NX + 4.4, 2.3, 5.2, -1.3, -1.26, "dark"); BOX("nOvenWin", "nOven", NX + 1.1, NX + 4.3, 2.4, 5.1, -0.82, -0.78, "window"); P({ id: "nOvenFrm", layer: "nOven", shape: "box", size: [3.4, 0.12, 0.5], pos: [NX + 2.7, 0, -1.04], at: [[0, 2.32, 0], [0, 5.18, 0]], mat: "steel2" }); P({ id: "nOvenFrmV", layer: "nOven", shape: "box", size: [0.12, 2.98, 0.5], pos: [0, 3.75, -1.04], at: [[NX + 1.04, 0, 0], [NX + 4.36, 0, 0]], mat: "steel2" });
+P({ id: "nOvenBd", layer: "nOven", shape: "box", size: [3.0, 0.08, 0.36], pos: [NX + 2.7, 0, -1.08], at: [2.6, 3.2, 3.8, 4.4].map((y) => [0, y, 0]), mat: "pcbT" });
+P({ id: "nOvenSk", layer: "nOven", shape: "box", size: [0.26, 0.12, 0.2], pos: [0, 0, -1.04], at: [2.6, 3.2, 3.8, 4.4].flatMap((y) => Array.from({ length: 6 }, (_, i) => [R2(NX + 1.45 + i * 0.5), R2(y + 0.1), 0])), mat: "dark" });
+P({ id: "nOvenHeat", layer: "nOven", shape: "box", size: [3.0, 0.06, 0.06], pos: [NX + 2.7, 0, -0.9], at: [2.9, 3.5, 4.1, 4.7].map((y) => [0, y, 0]), mat: "hot" });
+BOX("nOvenScr", "nOven", NX + 4.6, NX + 5.4, 3.8, 4.6, -1.3, -1.26, "screen"); P({ id: "nOvenBtn", layer: "nOven", shape: "sphere", size: [0.09], pos: [0, 3.4, -1.26], at: [[NX + 4.75, 0, 0], [NX + 5.0, 0, 0], [NX + 5.25, 0, 0]], mat: "lampG" });
+P({ id: "nOvenVent", layer: "nOven", shape: "box", size: [0.7, 0.06, 0.02], pos: [NX + 5.0, 0, -1.27], at: Array.from({ length: 6 }, (_, i) => [0, R2(1.0 + i * 0.25), 0]), mat: "dark" });
+P({ id: "nOvenHdl", layer: "nOven", shape: "box", size: [0.12, 1.4, 0.14], pos: [NX + 4.5, 3.4, -1.18], mat: "steel2" });
+VC("nOvenPole", "nOven", 0.06, 5.65, 6.3, "steel2", { x: NX + 5.2, z: -3.0 }); [["lampR", 6.3], ["lampY", 6.52], ["lampG", 6.74]].forEach(([mt, y], i) => VC(`nOvenT${i}`, "nOven", 0.14, y, y + 0.2, mt, { x: NX + 5.2, z: -3.0 }));
+LAY("nSign", [4, 2, NX - 3.2, 6]);
+BOX("nSignBg", "nSign", NX - 5.4, NX - 1.0, 4.8, 7.0, -3.6, -3.56, "panel"); PLATE("nSignS", "nSign", "sign-final", 4.0, NX - 3.2, 5.9, -3.55);
+VC("nSignP", "nSign", 0.08, 0.5, 4.8, "steel2", { x: NX - 3.2, z: -3.6 });
 
 // ═════ 動作 ═════
 // 站 T：訊號去程（黃，主機→電纜→測試頭→測試座的晶片）、回程（青，晶片→測試頭→電纜→主機）；判壞紅燈；板卡散熱風扇
@@ -418,6 +429,7 @@ actions.hHeatUp = { type: "flow", _說明: "測試中晶片發熱，熱往上傳
 actions.hCoolIn = { type: "flow", _說明: "冷卻液流進冷板，把熱帶走", layer: "hPrCold", path: [...COOL_IN].reverse(), n: 8, size: 0.11, shape: "dot", rate: 0.6, color: "chillC", track: false, free: true };
 actions.hCoolOut = { type: "flow", layer: "hPrCold", path: COOL_OUT.slice().reverse(), n: 8, size: 0.11, shape: "dot", rate: 0.6, phase: 0.3, color: "heatC", track: false, free: true };
 actions.hHeater = { type: "pulse", _說明: "加熱片：溫度掉下來時補熱，維持設定溫度", parts: ["hPrHeatW"], color: "heaterC", glow: 1.0, freq: 1.2, halo: 0.3 };
+actions.nOvenHot = { type: "pulse", _說明: "老化爐加熱條（示意，不標溫度、時數）", parts: ["nOvenHeat", "nOvenT0"], color: "heaterC", glow: 1.0, freq: 0.8, halo: 0.4 };
 actions.hTestLed = { type: "pulse", parts: ["hPrLed", "hPickLed"], color: "lampG", glow: 1.0, freq: 2, halo: 0.3 };
 
 // 標註點
@@ -432,7 +444,7 @@ Object.assign(anchors, {
   hPrCase: A("hPrCase", [SOCK_B - 1.5, 5.4, 1.5], -160, -90), hPrCold: A("hPrCold", [SOCK_B, 3.6, 1.2], 0, -120), hPrHeat: A("hPrHeat", [SOCK_B + 1.1, 2.75, 1.1], 160, 70), hChipB: A("hChipB", [SOCK_B - 0.65, 2.28, 0.4], -160, 60),
   hCoolIn: A("hPrCold", [SOCK_B - 0.6, 6.0, 0.4], -150, -60),
   cAdv: A("cAdv", [CXS[0], 4.0, 1.2], -60, -120), cTer: A("cTer", [CXS[1], 4.0, 1.2], 60, -120), cWin: A("cWin", [CXS[2], 2.4, 1.6], -60, -120), cHon: A("cHon", [CXS[3], 3.9, 1.4], 60, -120),
-  nStack: A("nStack", [NX - 3.2, 2.4, 3.2], -120, -100), nBox: A("nBox", [NX + 3.6, 3.0, 2.4], 120, -100), nSign: A("nSign", [NX + 5, 7.0, -3.5], 100, -100),
+  nStack: A("nStack", [NX - 3.2, 2.4, 3.2], -120, -100), nBox: A("nBox", [NX + 3.6, 3.0, 2.4], 120, -100), nSign: A("nSign", [NX - 3.2, 7.0, -3.5], 100, -100), nOven: A("nOven", [NX + 4.4, 5.0, -1.2], 140, -100),
 });
 
 const model = {

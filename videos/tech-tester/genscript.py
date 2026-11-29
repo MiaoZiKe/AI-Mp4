@@ -154,7 +154,7 @@ drop("cWin", "s7:win-8", 3.0, 14); drop("cfWin", "s7:tw-2", 3.0, 14)
 drop("cHon", "s7:hon-8", 3.0, 14); drop("cfHon", "s7:hon-2", 3.0, 14)
 VIS.append(hid("cfTer", "s7:voice-6", FAR, 1))
 # ── 站 N（s8）：疊好的好晶片料盤、裝箱、最終測試招牌 ──
-drop("nStack", "s8:team-6", 2.0, 12); drop("nBox", "s8:final-6", 2.5, 12); drop("nSign", "s8:final-6", 3.0, 12)
+drop("nStack", "s8:team-6", 2.0, 12); drop("nBox", "s8:ship-6", 2.5, 12); drop("nOven", "s8:burn-6", 3.0, 14); drop("nSign", "s8:final-6", 3.0, 12)
 
 def W(k): return f"s{k}:voice-6"
 def E(k): return f"s{k}:voice-1"
@@ -211,8 +211,9 @@ P["s7"] = {"zoom": [{"to": "co", "at": SC("s7"), "dur": 1}],
  "labels": [lab("cWin", "穎崴", "WinWay", "blue", "win+4", "end", flag="TW"), lab("cHon", "鴻勁", "Hon Precision", "blue", "hon+4", "end", flag="TW")],
  "overlay": [card("s7", "tester-tw", "台灣廠商", f"公司說法、媒體報導；截至 {ASOF}", {"tw": "tw", "win": "win", "wsk": "wsk", "hon": "hon", "ctrl": "ctrl"})]}
 P["s8"] = {"zoom": [{"to": "co", "at": SC("s8"), "dur": 1}],
- "shot": [shot(SC("s8"), NX + 1.2, 2.4, 34, 20, 1), shot("start", NX + 1.2, 2.6, 37, 22, 120)],
- "labels": [lab("nStack", "好晶片", "Good chips", "blue", "team+4", "burn"), lab("nBox", "出貨", "Ship", "blue", "final+2", "end")],
+ "shot": [shot(SC("s8"), NX - 0.4, 2.6, 38, 18, 1), shot("start", NX - 0.4, 2.8, 41, 20, 120)],
+ "labels": [lab("nStack", "好晶片", "Good chips", "blue", "team+4", "burn", xy=[260, 330]), lab("nBox", "出貨", "Ship", "blue", "ship+2", "end", xy=[540, 330]), lab("nOven", "老化爐", "Burn-in oven", "amber", "burn", "end", xy=[840, 330])],
+ "run": [run("nOvenHot", "burn", "s9:start", 6)],
  "overlay": [card("s8", "tester-next", "下一集：最終測試", f"截至 {ASOF}", {"team": "team", "good": "good", "ship": "ship", "burn": "burn", "next": "next", "final": "final", "kw": "kw"})]}
 for sid in EXTN:
     if EXTN[sid]: P[sid]["overlay"] = carry(sid) + P[sid]["overlay"]
