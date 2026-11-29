@@ -27,13 +27,13 @@ S = [
  [("ai", "AI"), ("hot", "又熱"), ("drift", "一飄"), ("wrong", "不準"), ("ctrl", "控溫"), ("cool", "熱了冷卻"), ("warm", "冷了加熱")], ["AI 晶片", "溫度", "控溫"], ["鴻勁法說會（數位時代）；示意，不標溫度"], 0.15),
 ("s6", "payoff", "測試機的國際大廠，有日本的愛德萬測試、美國的泰瑞達。",
  ["測試機的國際大廠", "有日本的愛德萬測試", "美國的泰瑞達"], ["Major tester makers include", "Japan's Advantest", "and America's Teradyne."],
- [("big", "國際大廠"), ("jp", "日本"), ("adv", "愛德萬"), ("us", "美國"), ("ter", "泰瑞達")], ["愛德萬", "泰瑞達", "測試機"], [f"科技新報、Seeking Alpha；截至 {ASOF}"], 0.15),
+ [("big", "國際大廠"), ("jp", "日本"), ("adv", "愛德萬"), ("us", "美國"), ("ter", "泰瑞達")], ["愛德萬", "泰瑞達", "測試機"], ["科技新報、Seeking Alpha"], 0.15),
 ("s7", "payoff", "台灣有穎崴做測試座，鴻勁做分選機和控溫設備。",
  ["台灣有穎崴", "做測試座", "鴻勁做分選機", "和控溫設備"], ["In Taiwan, WinWay", "makes test sockets;", "Hon Precision makes handlers", "and thermal control gear."],
- [("tw", "台灣"), ("win", "穎崴"), ("wsk", "做測試座"), ("hon", "鴻勁"), ("ctrl", "控溫")], ["穎崴", "鴻勁", "控溫"], [f"數位時代、科技新報、聯合報；截至 {ASOF}"], 0.15),
+ [("tw", "台灣"), ("win", "穎崴"), ("wsk", "做測試座"), ("hon", "鴻勁"), ("ctrl", "控溫")], ["穎崴", "鴻勁", "控溫"], ["數位時代、科技新報、聯合報"], 0.15),
 ("s8", "cta", "三種合作，挑出好晶片。但有些晶片出貨前，還要加熱跑很久，下一集看最終測試。留言 測試機，拿資料。",
  ["三種合作", "挑出好晶片", "但有些晶片", "出貨前", "還要加熱跑很久", "下一集", "看最終測試", "留言「測試機」", "拿資料"], ["Working together,", "they pick out good chips.", "But some chips,", "before shipping,", "must run hot for a long time.", "Next episode:", "final test.", "Comment \"tester\"", "for the notes."],
- [("team", "三種合作"), ("good", "好晶片"), ("ship", "出貨前"), ("burn", "加熱"), ("next", "下一集"), ("final", "最終測試"), ("kw", "留言")], ["好晶片", "最終測試", "留言"], [f"截至 {ASOF}；示意"], 0.15),
+ [("team", "三種合作"), ("good", "好晶片"), ("ship", "出貨前"), ("burn", "加熱"), ("next", "下一集"), ("final", "最終測試"), ("kw", "留言")], ["好晶片", "最終測試", "留言"], ["示意"], 0.15),
 ]
 HOLD = 0.47
 scenes = []
@@ -205,16 +205,16 @@ P["s5"] = {"zoom": [{"to": "hand", "at": CC, "dur": 1}],
 P["s6"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
  "shot": [shot(CC, (CXS[0] + CXS[1]) / 2 + 0.2, 3.6, 50, 10, 1)],
  "labels": [lab("cAdv", "愛德萬測試", "Advantest", "blue", "jp", "end", flag="JP"), lab("cTer", "泰瑞達", "Teradyne", "blue", "us", "end", flag="US")],
- "overlay": [card("s6", "tester-co", "測試機的國際大廠", f"截至 {ASOF}", {"big": "big", "jp": "jp", "adv": "adv", "us": "us", "ter": "ter"})]}
+ "overlay": [card("s6", "tester-co", "測試機的國際大廠", "示意", {"big": "big", "jp": "jp", "adv": "adv", "us": "us", "ter": "ter"})]}
 P["s7"] = {"zoom": [{"to": "co", "at": SC("s7"), "dur": 1}],
  "shot": [shot(SC("s7"), (CXS[2] + CXS[3]) / 2 + 0.6, 3.6, 48, 10, 1)],
  "labels": [lab("cWin", "穎崴", "WinWay", "blue", "win+4", "end", flag="TW"), lab("cHon", "鴻勁", "Hon Precision", "blue", "hon+4", "end", flag="TW")],
- "overlay": [card("s7", "tester-tw", "台灣廠商", f"公司說法、媒體報導；截至 {ASOF}", {"tw": "tw", "win": "win", "wsk": "wsk", "hon": "hon", "ctrl": "ctrl"})]}
+ "overlay": [card("s7", "tester-tw", "台灣廠商", "公司說法、媒體報導", {"tw": "tw", "win": "win", "wsk": "wsk", "hon": "hon", "ctrl": "ctrl"})]}
 P["s8"] = {"zoom": [{"to": "co", "at": SC("s8"), "dur": 1}],
  "shot": [shot(SC("s8"), NX - 0.4, 2.6, 38, 18, 1), shot("start", NX - 0.4, 2.8, 41, 20, 120)],
  "labels": [lab("nStack", "好晶片", "Good chips", "blue", "team+4", "burn", xy=[260, 330]), lab("nBox", "出貨", "Ship", "blue", "ship+2", "end", xy=[540, 330]), lab("nOven", "老化爐", "Burn-in oven", "amber", "burn", "end", xy=[840, 330])],
  "run": [run("nOvenHot", "burn", "s9:start", 6)],
- "overlay": [card("s8", "tester-next", "下一集：最終測試", f"截至 {ASOF}", {"team": "team", "good": "good", "ship": "ship", "burn": "burn", "next": "next", "final": "final", "kw": "kw"})]}
+ "overlay": [card("s8", "tester-next", "下一集：最終測試", "示意", {"team": "team", "good": "good", "ship": "ship", "burn": "burn", "next": "next", "final": "final", "kw": "kw"})]}
 for sid in EXTN:
     if EXTN[sid]: P[sid]["overlay"] = carry(sid) + P[sid]["overlay"]
 for sc in scenes:
