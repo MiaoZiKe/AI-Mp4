@@ -119,7 +119,7 @@ const Hand: React.FC<P> = ({ o, f, k }) => {
     <g opacity={0.35 + 0.65 * Math.max(hd, pk, dn, bn, gr)}>
       <rect x={40} y={CT + 196} width={110} height={40} fill="none" stroke={GREEN} strokeWidth={4} /><text x={95} y={CT + 226} textAnchor="middle" style={zh(24, GREEN, 900)}>好</text>
       <rect x={180} y={CT + 196} width={110} height={40} fill="none" stroke={RED} strokeWidth={4} /><text x={235} y={CT + 226} textAnchor="middle" style={zh(24, RED, 900)}>壞</text>
-      <g transform={`translate(${150 - 80 * bn},${CT + 160 + 20 * bn})`}><Chip x={0} y={0} w={34} /></g>
+      <g transform={`translate(${130 + 88 * bn},${CT + 160 + 20 * bn})`}><Chip x={0} y={0} w={34} /></g>
     </g>
     <Sep x={334} />
     <Row x={360} y={CT + 56} t="把晶片夾進測試座、壓住" c={BLUE} a={Math.max(hd, pk)} />
