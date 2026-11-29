@@ -21,3 +21,9 @@
 ## 已知限制
 - 公司 LOGO：三家官網被環境擋、Commons 限流 → 文字名牌＋國旗。
 - s4 拆開到組回只有約 50 幀（換幕停頓 0.6～0.8 秒上限卡住 head），三張拆解標籤錯開但有約 21 幀同時在畫面上（機構評審接受）。
+
+## 成片 v1（11-29）
+- 素材分支 renders/series2 `renders/tech-finaltest.v1.mp4`；render-chunks run 46282629725（程式碼 692b347，jobs 8，DISABLE_FROM_SURFACE 由 lib.mjs 預設）。
+- 67.23 秒、1080×1920 H.264 30fps、2017 幀；整片 −15.6 LUFS；成片人聲 128.3 Hz／起伏 54.9。
+- torn-check 撕裂 0 幀（逐幀 2017）；silencedetect（−40dB、1.0 秒）0 段；audio-check 0／0／0。
+- 11-29 Andy 新規：「查證截至」框拿掉（levels note:""），2D 卡無日期小字。
