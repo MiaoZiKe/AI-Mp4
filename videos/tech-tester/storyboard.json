@@ -3,15 +3,15 @@
  "styleVersion": 3,
  "fps": 30,
  "timeline": "v2",
- "totalFrames": 1818,
- "totalSec": 60.6,
+ "totalFrames": 2007,
+ "totalSec": 66.9,
  "scenes": [
   {
    "id": "s1",
    "startFrame": 0,
-   "durationFrames": 144,
+   "durationFrames": 170,
    "startSec": 0,
-   "durationSec": 4.8,
+   "durationSec": 5.67,
    "component": "ThreeScene",
    "beat": "hook",
    "transition": {
@@ -20,785 +20,817 @@
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 9,
+    "endFrame": 152,
+    "pauseAfterSec": 0.47
+   },
    "cues": [
     {
      "id": "prev",
      "text": "前一集",
-     "frame": 0,
-     "sceneFrame": 0
+     "frame": 9,
+     "sceneFrame": 9
     },
     {
      "id": "test",
      "text": "先測",
-     "frame": 54,
-     "sceneFrame": 54
+     "frame": 60,
+     "sceneFrame": 60
     },
     {
      "id": "who",
      "text": "誰來測",
-     "frame": 66,
-     "sceneFrame": 66
+     "frame": 83,
+     "sceneFrame": 83
     },
     {
      "id": "three",
      "text": "三種機器",
-     "frame": 102,
-     "sceneFrame": 102
+     "frame": 131,
+     "sceneFrame": 131
     }
    ],
-   "stillFrame": 143,
+   "stillFrame": 160,
    "subtitles": [
     {
      "zh": "前一集說",
      "en": "Last episode:",
      "startFrame": 0,
-     "endFrame": 20
+     "endFrame": 28
     },
     {
      "zh": "晶片封好要先測",
      "en": "packaged chips get tested first.",
-     "startFrame": 20,
-     "endFrame": 62
+     "startFrame": 28,
+     "endFrame": 79
     },
     {
      "zh": "誰來測？",
      "en": "So who does the testing?",
-     "startFrame": 62,
-     "endFrame": 80
+     "startFrame": 79,
+     "endFrame": 108
     },
     {
      "zh": "答案是三種機器",
      "en": "Three kinds of machines.",
-     "startFrame": 80,
-     "endFrame": 146
+     "startFrame": 108,
+     "endFrame": 167
     }
    ],
    "narration": "前一集說晶片封好要先測，誰來測？答案是三種機器。"
   },
   {
    "id": "s2",
-   "startFrame": 144,
-   "durationFrames": 276,
-   "startSec": 4.8,
-   "durationSec": 9.2,
+   "startFrame": 160,
+   "durationFrames": 322,
+   "startSec": 5.33,
+   "durationSec": 10.73,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 170,
+    "endFrame": 462,
+    "pauseAfterSec": 0.47
+   },
    "cues": [
     {
      "id": "ate",
      "text": "測試機",
-     "frame": 173,
-     "sceneFrame": 29
+     "frame": 192,
+     "sceneFrame": 32
     },
     {
      "id": "blood",
      "text": "驗血機",
-     "frame": 196,
-     "sceneFrame": 52
+     "frame": 225,
+     "sceneFrame": 65
     },
     {
      "id": "many",
      "text": "很多項",
-     "frame": 237,
-     "sceneFrame": 93
+     "frame": 278,
+     "sceneFrame": 118
     },
     {
      "id": "over",
      "text": "超標",
-     "frame": 267,
-     "sceneFrame": 123
+     "frame": 312,
+     "sceneFrame": 152
     },
     {
      "id": "sig",
      "text": "一次",
-     "frame": 326,
-     "sceneFrame": 182
+     "frame": 382,
+     "sceneFrame": 222
     },
     {
      "id": "volt",
      "text": "電壓不對",
-     "frame": 361,
-     "sceneFrame": 217
+     "frame": 422,
+     "sceneFrame": 262
     },
     {
      "id": "bad",
      "text": "判壞",
-     "frame": 390,
-     "sceneFrame": 246
+     "frame": 449,
+     "sceneFrame": 289
     }
    ],
-   "stillFrame": 419,
+   "stillFrame": 472,
    "subtitles": [
     {
      "zh": "第一種是測試機",
      "en": "First: the tester,",
-     "startFrame": 146,
-     "endFrame": 186
+     "startFrame": 167,
+     "endFrame": 215
     },
     {
      "zh": "像驗血機",
      "en": "like a blood analyzer:",
-     "startFrame": 186,
-     "endFrame": 210
+     "startFrame": 215,
+     "endFrame": 252
     },
     {
      "zh": "一管血驗很多項",
      "en": "one tube, many tests;",
-     "startFrame": 210,
-     "endFrame": 251
+     "startFrame": 252,
+     "endFrame": 299
     },
     {
      "zh": "哪項超標就有問題",
      "en": "anything out of range is a problem.",
-     "startFrame": 251,
-     "endFrame": 298
+     "startFrame": 299,
+     "endFrame": 354
     },
     {
      "zh": "測試機也一次",
      "en": "The tester likewise",
-     "startFrame": 298,
-     "endFrame": 333
+     "startFrame": 354,
+     "endFrame": 388
     },
     {
      "zh": "測很多項",
      "en": "checks many items at once;",
-     "startFrame": 333,
-     "endFrame": 357
+     "startFrame": 388,
+     "endFrame": 418
     },
     {
      "zh": "電壓不對",
      "en": "if the voltage is off,",
-     "startFrame": 357,
-     "endFrame": 380
+     "startFrame": 418,
+     "endFrame": 441
     },
     {
      "zh": "就判壞",
      "en": "the chip is marked bad.",
-     "startFrame": 380,
-     "endFrame": 422
+     "startFrame": 441,
+     "endFrame": 479
     }
    ],
    "narration": "第一種是測試機，像驗血機，一管血驗很多項，哪項超標就有問題；測試機也一次測很多項，電壓不對，就判壞。"
   },
   {
    "id": "s3",
-   "startFrame": 420,
-   "durationFrames": 252,
-   "startSec": 14,
-   "durationSec": 8.4,
+   "startFrame": 472,
+   "durationFrames": 292,
+   "startSec": 15.73,
+   "durationSec": 9.73,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 482,
+    "endFrame": 745,
+    "pauseAfterSec": 0.47
+   },
    "cues": [
     {
      "id": "sock",
      "text": "測試座",
-     "frame": 448,
-     "sceneFrame": 28
+     "frame": 502,
+     "sceneFrame": 30
     },
     {
      "id": "pin",
      "text": "彈簧針",
-     "frame": 484,
-     "sceneFrame": 64
+     "frame": 540,
+     "sceneFrame": 68
     },
     {
      "id": "ball",
      "text": "錫球",
-     "frame": 513,
-     "sceneFrame": 93
+     "frame": 573,
+     "sceneFrame": 101
     },
     {
      "id": "plug",
      "text": "插座",
-     "frame": 537,
-     "sceneFrame": 117
+     "frame": 610,
+     "sceneFrame": 138
     },
     {
      "id": "nopow",
      "text": "不發電",
-     "frame": 560,
-     "sceneFrame": 140
+     "frame": 639,
+     "sceneFrame": 167
     },
     {
      "id": "conn",
      "text": "接通",
-     "frame": 589,
-     "sceneFrame": 169
+     "frame": 671,
+     "sceneFrame": 199
     },
     {
      "id": "pass",
      "text": "訊號過",
-     "frame": 636,
-     "sceneFrame": 216
+     "frame": 729,
+     "sceneFrame": 257
     }
    ],
-   "stillFrame": 671,
+   "stillFrame": 754,
    "subtitles": [
     {
      "zh": "第二種是測試座",
      "en": "Second: the test socket.",
-     "startFrame": 422,
-     "endFrame": 462
+     "startFrame": 479,
+     "endFrame": 524
     },
     {
      "zh": "一根根彈簧針",
      "en": "Rows of spring pins",
-     "startFrame": 462,
-     "endFrame": 497
+     "startFrame": 524,
+     "endFrame": 558
     },
     {
      "zh": "頂住錫球",
      "en": "press on the solder balls.",
-     "startFrame": 497,
-     "endFrame": 521
+     "startFrame": 558,
+     "endFrame": 596
     },
     {
      "zh": "它像插座",
      "en": "It's like a wall socket:",
-     "startFrame": 521,
-     "endFrame": 544
+     "startFrame": 596,
+     "endFrame": 626
     },
     {
      "zh": "本身不發電",
      "en": "it makes no power,",
-     "startFrame": 544,
-     "endFrame": 574
+     "startFrame": 626,
+     "endFrame": 656
     },
     {
      "zh": "只管接通",
      "en": "it only connects.",
-     "startFrame": 574,
-     "endFrame": 597
+     "startFrame": 656,
+     "endFrame": 693
     },
     {
      "zh": "測試座也只讓",
      "en": "The test socket likewise",
-     "startFrame": 597,
-     "endFrame": 632
+     "startFrame": 693,
+     "endFrame": 726
     },
     {
      "zh": "訊號過",
      "en": "just lets signals through.",
-     "startFrame": 632,
-     "endFrame": 674
+     "startFrame": 726,
+     "endFrame": 761
     }
    ],
    "narration": "第二種是測試座，一根根彈簧針頂住錫球。它像插座，本身不發電，只管接通；測試座也只讓訊號過。"
   },
   {
    "id": "s4",
-   "startFrame": 672,
-   "durationFrames": 243,
-   "startSec": 22.4,
-   "durationSec": 8.1,
+   "startFrame": 754,
+   "durationFrames": 296,
+   "startSec": 25.13,
+   "durationSec": 9.87,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 764,
+    "endFrame": 1031,
+    "pauseAfterSec": 0.47
+   },
    "cues": [
     {
      "id": "hand",
      "text": "分選機",
-     "frame": 701,
-     "sceneFrame": 29
+     "frame": 795,
+     "sceneFrame": 41
     },
     {
      "id": "pick",
      "text": "夾進",
-     "frame": 736,
-     "sceneFrame": 64
+     "frame": 841,
+     "sceneFrame": 87
     },
     {
      "id": "sock",
      "text": "測試座",
-     "frame": 748,
-     "sceneFrame": 76
+     "frame": 852,
+     "sceneFrame": 98
     },
     {
      "id": "done",
      "text": "測完",
-     "frame": 766,
-     "sceneFrame": 94
+     "frame": 875,
+     "sceneFrame": 121
     },
     {
      "id": "bin",
      "text": "分盤",
-     "frame": 784,
-     "sceneFrame": 112
+     "frame": 893,
+     "sceneFrame": 139
     },
     {
      "id": "mail",
      "text": "郵局",
-     "frame": 802,
-     "sceneFrame": 130
+     "frame": 924,
+     "sceneFrame": 170
     },
     {
      "id": "addr",
      "text": "地址",
-     "frame": 832,
-     "sceneFrame": 160
+     "frame": 960,
+     "sceneFrame": 206
     },
     {
      "id": "grade",
      "text": "成績",
-     "frame": 885,
-     "sceneFrame": 213
+     "frame": 1019,
+     "sceneFrame": 265
     }
    ],
-   "stillFrame": 914,
+   "stillFrame": 1040,
    "subtitles": [
     {
      "zh": "第三種是分選機",
      "en": "Third: the handler.",
-     "startFrame": 674,
-     "endFrame": 715
+     "startFrame": 761,
+     "endFrame": 821
     },
     {
      "zh": "把晶片夾進測試座",
      "en": "It puts chips into the socket,",
-     "startFrame": 715,
-     "endFrame": 762
+     "startFrame": 821,
+     "endFrame": 872
     },
     {
      "zh": "測完再分盤",
      "en": "then sorts them after the test.",
-     "startFrame": 762,
-     "endFrame": 792
+     "startFrame": 872,
+     "endFrame": 915
     },
     {
      "zh": "像郵局分信",
      "en": "Like a post office",
-     "startFrame": 792,
-     "endFrame": 822
+     "startFrame": 915,
+     "endFrame": 950
     },
     {
      "zh": "看地址丟格子",
      "en": "sorting mail by address,",
-     "startFrame": 822,
-     "endFrame": 857
+     "startFrame": 950,
+     "endFrame": 993
     },
     {
      "zh": "分選機看成績",
      "en": "the handler sorts by score.",
-     "startFrame": 857,
-     "endFrame": 917
+     "startFrame": 993,
+     "endFrame": 1047
     }
    ],
    "narration": "第三種是分選機，把晶片夾進測試座，測完再分盤。像郵局分信，看地址丟格子；分選機看成績。"
   },
   {
    "id": "s5",
-   "startFrame": 915,
-   "durationFrames": 243,
-   "startSec": 30.5,
-   "durationSec": 8.1,
+   "startFrame": 1040,
+   "durationFrames": 274,
+   "startSec": 34.67,
+   "durationSec": 9.13,
    "component": "ThreeScene",
    "beat": "twist",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1050,
+    "endFrame": 1296,
+    "pauseAfterSec": 0.47
+   },
    "cues": [
     {
      "id": "ai",
      "text": "AI",
-     "frame": 926,
-     "sceneFrame": 11
+     "frame": 1060,
+     "sceneFrame": 20
     },
     {
      "id": "hot",
      "text": "又熱",
-     "frame": 962,
-     "sceneFrame": 47
+     "frame": 1095,
+     "sceneFrame": 55
     },
     {
      "id": "drift",
      "text": "一飄",
-     "frame": 985,
-     "sceneFrame": 70
+     "frame": 1123,
+     "sceneFrame": 83
     },
     {
      "id": "wrong",
      "text": "不準",
-     "frame": 1015,
-     "sceneFrame": 100
+     "frame": 1153,
+     "sceneFrame": 113
     },
     {
      "id": "ctrl",
      "text": "控溫",
-     "frame": 1081,
-     "sceneFrame": 166
+     "frame": 1222,
+     "sceneFrame": 182
     },
     {
      "id": "cool",
      "text": "熱了冷卻",
-     "frame": 1092,
-     "sceneFrame": 177
+     "frame": 1245,
+     "sceneFrame": 205
     },
     {
      "id": "warm",
      "text": "冷了加熱",
-     "frame": 1116,
-     "sceneFrame": 201
+     "frame": 1276,
+     "sceneFrame": 236
     }
    ],
-   "stillFrame": 1157,
+   "stillFrame": 1304,
    "subtitles": [
     {
      "zh": "但 AI 晶片",
      "en": "But AI chips",
-     "startFrame": 917,
-     "endFrame": 946
+     "startFrame": 1047,
+     "endFrame": 1080
     },
     {
      "zh": "又大又熱",
      "en": "are big and hot.",
-     "startFrame": 946,
-     "endFrame": 970
+     "startFrame": 1080,
+     "endFrame": 1111
     },
     {
      "zh": "溫度一飄",
      "en": "If the temperature drifts,",
-     "startFrame": 970,
-     "endFrame": 993
+     "startFrame": 1111,
+     "endFrame": 1135
     },
     {
      "zh": "結果就不準",
      "en": "results go wrong.",
-     "startFrame": 993,
-     "endFrame": 1023
+     "startFrame": 1135,
+     "endFrame": 1172
     },
     {
      "zh": "所以分選機要",
      "en": "So the handler must",
-     "startFrame": 1023,
-     "endFrame": 1059
+     "startFrame": 1172,
+     "endFrame": 1200
     },
     {
      "zh": "邊測邊控溫",
      "en": "control heat while testing:",
-     "startFrame": 1059,
-     "endFrame": 1088
+     "startFrame": 1200,
+     "endFrame": 1242
     },
     {
      "zh": "熱了冷卻",
      "en": "cool it when hot,",
-     "startFrame": 1088,
-     "endFrame": 1112
+     "startFrame": 1242,
+     "endFrame": 1272
     },
     {
      "zh": "冷了加熱",
      "en": "heat it when cold.",
-     "startFrame": 1112,
-     "endFrame": 1160
+     "startFrame": 1272,
+     "endFrame": 1311
     }
    ],
    "narration": "但 AI 晶片又大又熱，溫度一飄，結果就不準。所以分選機要邊測邊控溫，熱了冷卻，冷了加熱。"
   },
   {
    "id": "s6",
-   "startFrame": 1158,
-   "durationFrames": 162,
-   "startSec": 38.6,
-   "durationSec": 5.4,
+   "startFrame": 1304,
+   "durationFrames": 160,
+   "startSec": 43.47,
+   "durationSec": 5.33,
    "component": "ThreeScene",
    "beat": "payoff",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1314,
+    "endFrame": 1446,
+    "pauseAfterSec": 0.47
+   },
    "cues": [
     {
      "id": "big",
      "text": "國際大廠",
-     "frame": 1187,
-     "sceneFrame": 29
+     "frame": 1342,
+     "sceneFrame": 38
     },
     {
      "id": "jp",
      "text": "日本",
-     "frame": 1217,
-     "sceneFrame": 59
+     "frame": 1374,
+     "sceneFrame": 70
     },
     {
      "id": "adv",
      "text": "愛德萬",
-     "frame": 1236,
-     "sceneFrame": 78
+     "frame": 1386,
+     "sceneFrame": 82
     },
     {
      "id": "us",
      "text": "美國",
-     "frame": 1266,
-     "sceneFrame": 108
+     "frame": 1417,
+     "sceneFrame": 113
     },
     {
      "id": "ter",
      "text": "泰瑞達",
-     "frame": 1284,
+     "frame": 1430,
      "sceneFrame": 126
     }
    ],
-   "stillFrame": 1319,
+   "stillFrame": 1454,
    "subtitles": [
     {
      "zh": "測試機的國際大廠",
      "en": "Major tester makers include",
-     "startFrame": 1160,
-     "endFrame": 1207
+     "startFrame": 1311,
+     "endFrame": 1365
     },
     {
      "zh": "有日本的愛德萬測試",
      "en": "Japan's Advantest",
-     "startFrame": 1207,
-     "endFrame": 1262
+     "startFrame": 1365,
+     "endFrame": 1414
     },
     {
      "zh": "美國的泰瑞達",
      "en": "and America's Teradyne.",
-     "startFrame": 1262,
-     "endFrame": 1322
+     "startFrame": 1414,
+     "endFrame": 1461
     }
    ],
    "narration": "測試機的國際大廠，有日本的愛德萬測試、美國的泰瑞達。"
   },
   {
    "id": "s7",
-   "startFrame": 1320,
-   "durationFrames": 144,
-   "startSec": 44,
-   "durationSec": 4.8,
+   "startFrame": 1454,
+   "durationFrames": 149,
+   "startSec": 48.47,
+   "durationSec": 4.97,
    "component": "ThreeScene",
    "beat": "payoff",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1464,
+    "endFrame": 1584,
+    "pauseAfterSec": 0.47
+   },
    "cues": [
     {
      "id": "tw",
      "text": "台灣",
-     "frame": 1325,
-     "sceneFrame": 5
+     "frame": 1465,
+     "sceneFrame": 11
     },
     {
      "id": "win",
      "text": "穎崴",
-     "frame": 1343,
-     "sceneFrame": 23
+     "frame": 1480,
+     "sceneFrame": 26
     },
     {
      "id": "wsk",
      "text": "做測試座",
-     "frame": 1355,
-     "sceneFrame": 35
+     "frame": 1494,
+     "sceneFrame": 40
     },
     {
      "id": "hon",
      "text": "鴻勁",
-     "frame": 1379,
-     "sceneFrame": 59
+     "frame": 1522,
+     "sceneFrame": 68
     },
     {
      "id": "ctrl",
      "text": "控溫",
-     "frame": 1422,
-     "sceneFrame": 102
+     "frame": 1565,
+     "sceneFrame": 111
     }
    ],
-   "stillFrame": 1463,
+   "stillFrame": 1593,
    "subtitles": [
     {
      "zh": "台灣有穎崴",
      "en": "In Taiwan, WinWay",
-     "startFrame": 1322,
-     "endFrame": 1351
+     "startFrame": 1461,
+     "endFrame": 1490
     },
     {
      "zh": "做測試座",
      "en": "makes test sockets;",
-     "startFrame": 1351,
-     "endFrame": 1375
+     "startFrame": 1490,
+     "endFrame": 1519
     },
     {
      "zh": "鴻勁做分選機",
      "en": "Hon Precision makes handlers",
-     "startFrame": 1375,
-     "endFrame": 1412
+     "startFrame": 1519,
+     "endFrame": 1556
     },
     {
      "zh": "和控溫設備",
      "en": "and thermal control gear.",
-     "startFrame": 1412,
-     "endFrame": 1466
+     "startFrame": 1556,
+     "endFrame": 1600
     }
    ],
    "narration": "台灣有穎崴做測試座，鴻勁做分選機和控溫設備。"
   },
   {
    "id": "s8",
-   "startFrame": 1464,
-   "durationFrames": 258,
-   "startSec": 48.8,
-   "durationSec": 8.6,
+   "startFrame": 1593,
+   "durationFrames": 328,
+   "startSec": 53.1,
+   "durationSec": 10.93,
    "component": "ThreeScene",
    "beat": "cta",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1603,
+    "endFrame": 1897,
+    "pauseAfterSec": null
+   },
    "cues": [
     {
      "id": "team",
      "text": "三種合作",
-     "frame": 1469,
-     "sceneFrame": 5
+     "frame": 1612,
+     "sceneFrame": 19
     },
     {
      "id": "good",
      "text": "好晶片",
-     "frame": 1504,
-     "sceneFrame": 40
+     "frame": 1651,
+     "sceneFrame": 58
     },
     {
      "id": "ship",
      "text": "出貨前",
-     "frame": 1551,
-     "sceneFrame": 87
+     "frame": 1711,
+     "sceneFrame": 118
     },
     {
      "id": "burn",
      "text": "加熱",
-     "frame": 1581,
-     "sceneFrame": 117
+     "frame": 1741,
+     "sceneFrame": 148
     },
     {
      "id": "next",
      "text": "下一集",
-     "frame": 1610,
-     "sceneFrame": 146
+     "frame": 1782,
+     "sceneFrame": 189
     },
     {
      "id": "final",
      "text": "最終測試",
-     "frame": 1634,
-     "sceneFrame": 170
+     "frame": 1804,
+     "sceneFrame": 211
     },
     {
      "id": "kw",
      "text": "留言",
-     "frame": 1657,
-     "sceneFrame": 193
+     "frame": 1846,
+     "sceneFrame": 253
     }
    ],
-   "stillFrame": 1721,
+   "stillFrame": 1911,
    "subtitles": [
     {
      "zh": "三種合作",
      "en": "Working together,",
-     "startFrame": 1466,
-     "endFrame": 1489
+     "startFrame": 1600,
+     "endFrame": 1635
     },
     {
      "zh": "挑出好晶片",
      "en": "they pick out good chips.",
-     "startFrame": 1489,
-     "endFrame": 1518
+     "startFrame": 1635,
+     "endFrame": 1681
     },
     {
      "zh": "但有些晶片",
      "en": "But some chips,",
-     "startFrame": 1518,
-     "endFrame": 1547
+     "startFrame": 1681,
+     "endFrame": 1708
     },
     {
      "zh": "出貨前",
      "en": "before shipping,",
-     "startFrame": 1547,
-     "endFrame": 1565
+     "startFrame": 1708,
+     "endFrame": 1729
     },
     {
      "zh": "還要加熱跑很久",
      "en": "must run hot for a long time.",
-     "startFrame": 1565,
-     "endFrame": 1606
+     "startFrame": 1729,
+     "endFrame": 1778
     },
     {
      "zh": "下一集",
      "en": "Next episode:",
-     "startFrame": 1606,
-     "endFrame": 1624
+     "startFrame": 1778,
+     "endFrame": 1792
     },
     {
      "zh": "看最終測試",
      "en": "final test.",
-     "startFrame": 1624,
-     "endFrame": 1653
+     "startFrame": 1792,
+     "endFrame": 1843
     },
     {
      "zh": "留言「測試機」",
      "en": "Comment \"tester\"",
-     "startFrame": 1653,
-     "endFrame": 1682
+     "startFrame": 1843,
+     "endFrame": 1877
     },
     {
      "zh": "拿資料",
      "en": "for the notes.",
-     "startFrame": 1682,
-     "endFrame": 1723
+     "startFrame": 1877,
+     "endFrame": 1921
     }
    ],
    "narration": "三種合作，挑出好晶片。但有些晶片出貨前，還要加熱跑很久，下一集看最終測試。留言 測試機，拿資料。"
   },
   {
    "id": "s9",
-   "startFrame": 1722,
+   "startFrame": 1911,
    "durationFrames": 96,
-   "startSec": 57.4,
+   "startSec": 63.7,
    "durationSec": 3.2,
    "component": "ThreeScene",
    "beat": "end",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
    "voice": null,
    "cues": [],
-   "stillFrame": 1806,
+   "stillFrame": 1995,
    "subtitles": []
   }
  ]

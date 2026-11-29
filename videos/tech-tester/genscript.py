@@ -35,7 +35,7 @@ S = [
  ["三種合作", "挑出好晶片", "但有些晶片", "出貨前", "還要加熱跑很久", "下一集", "看最終測試", "留言「測試機」", "拿資料"], ["Working together,", "they pick out good chips.", "But some chips,", "before shipping,", "must run hot for a long time.", "Next episode:", "final test.", "Comment \"tester\"", "for the notes."],
  [("team", "三種合作"), ("good", "好晶片"), ("ship", "出貨前"), ("burn", "加熱"), ("next", "下一集"), ("final", "最終測試"), ("kw", "留言")], ["好晶片", "最終測試", "留言"], [f"截至 {ASOF}；示意"], 0.15),
 ]
-HOLD = 0.6
+HOLD = 0.47
 scenes = []
 for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     assert len(zh) == len(en), (sid, len(zh), len(en))
@@ -199,7 +199,7 @@ P["s4"] = {"zoom": [{"to": "hand", "at": CC, "dur": 1}],
 P["s5"] = {"zoom": [{"to": "hand", "at": CC, "dur": 1}],
  "shot": [shot(CC, X["SOCK_B"], 5.0, 40, 14, 1), shot("ai", X["SOCK_B"], 5.0, 40, 14, 20), shot("wrong-16", X["SOCK_B"], 4.4, 33, 16, 22)],
  "labels": [lab("hPrCase", "控溫壓頭", "Thermal head", "blue", "ai+6", "drift+16", xy=[290, 330]), lab("hPrCold", "冷板", "Cold plate", "blue", "ai+12", "wrong-12", xy=[820, 330]),
-            lab("hPrHeat", "加熱片", "Heater", "amber", "warm-4", "end", xy=[820, 330]), lab("hChipB", "AI 晶片", "AI chip", "amber", "drift+24", "end", xy=[260, 330])],
+            lab("hPrHeat", "加熱片", "Heater", "amber", "warm-8", "end", xy=[820, 330]), lab("hChipB", "AI 晶片", "AI chip", "amber", "drift+24", "end", xy=[260, 330])],
  "run": [run("hHeatUp", "hot-6", "s6:start", 6), run("hCoolIn", "cool-6", "s6:start", 6), run("hCoolOut", "cool", "s6:start", 6), run("hHeater", "warm-4", "s6:start", 6), run("hTestLed", "start", "s6:start", 4)],
  "overlay": [card("s5", "tester-heat", "邊測邊控溫", "示意，不標溫度", {"ai": "ai", "hot": "hot", "drift": "drift", "wrong": "wrong", "ctrl": "ctrl", "cool": "cool", "warm": "warm"})]}
 P["s6"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],

@@ -444,9 +444,10 @@ Object.assign(anchors, {
   hPrCase: A("hPrCase", [SOCK_B - 1.5, 5.4, 1.5], -160, -90), hPrCold: A("hPrCold", [SOCK_B, 3.6, 1.2], 0, -120), hPrHeat: A("hPrHeat", [SOCK_B + 1.1, 2.75, 1.1], 160, 70), hChipB: A("hChipB", [SOCK_B - 0.65, 2.28, 0.4], -160, 60),
   hCoolIn: A("hPrCold", [SOCK_B - 0.6, 6.0, 0.4], -150, -60),
   cAdv: A("cAdv", [CXS[0], 4.0, 1.2], -60, -120), cTer: A("cTer", [CXS[1], 4.0, 1.2], 60, -120), cWin: A("cWin", [CXS[2], 2.4, 1.6], -60, -120), cHon: A("cHon", [CXS[3], 3.9, 1.4], 60, -120),
-  nStack: A("nStack", [NX - 3.2, 2.4, 3.2], -120, -100), nBox: A("nBox", [NX + 3.6, 3.0, 2.4], 120, -100), nSign: A("nSign", [NX - 3.2, 7.0, -3.5], 100, -100), nOven: A("nOven", [NX + 4.4, 5.0, -1.2], 140, -100),
+  nStack: A("nStack", [NX - 3.2, 2.4, 3.2], -120, -100), nBox: A("nBox", [NX + 2.6, 2.0, 3.2], 120, -100), nSign: A("nSign", [NX - 3.2, 7.0, -3.5], 100, -100), nOven: A("nOven", [NX + 4.4, 5.0, -1.2], 140, -100),
 });
 
+for (const q of parts) if (q.layer === "nBox") { q.pos[0] = R2(q.pos[0] - 1.0); q.pos[2] = R2(q.pos[2] + 0.8); }   // 機構 r2 建議：紙箱往左前移，不擋老化爐
 const model = {
   name: "示意 測試的三種機器：測試區（測試機主機、電纜、測試頭爆炸：機殼／板卡／負載板、分選機）、測試座爆炸（壓頭、晶片錫球、導引框、座體、彈簧針剖面、底板、負載板）、分選機內部（進料盤、取放頭、測試座、控溫壓頭爆炸：外殼／冷板／加熱片、好壞分盤）、愛德萬測試／泰瑞達／穎崴／鴻勁、裝箱與最終測試預告（示意，非特定廠牌／型號）",
   unit: "示意", size: { w: 40, h: 18, r: 0.6, t: 30 }, palette, materials, partNames: {},
