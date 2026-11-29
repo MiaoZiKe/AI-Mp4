@@ -13,6 +13,9 @@ import { Img, staticFile } from "remotion";
 export type LogoSpec = { file: string; w: number; h: number; name: string; source: string; bg?: string; /** 方形、字在圖下方的 LOGO（例如 Photronics）在標籤裡要放大才看得清：標籤用這個高度（沒寫＝46） */ labelH?: number };
 /** 公司 LOGO 表（w:h＝原檔 viewBox 比例） */
 export const LOGOS: Record<string, LogoSpec> = {
+  // 2026/11/29 tech-tester（3-14 測試的三種機器）：Commons 原檔由 Wikimedia 自己轉出的 960px PNG（thumb.php；SVG 原檔被限流），未重畫、未改色
+  advantest: { file: "logos/advantest.png", w: 960, h: 122, name: "愛德萬測試 Advantest", source: "https://commons.wikimedia.org/wiki/File:ADVANTEST_company_logos.svg（Commons 960px PNG 轉檔）" },
+  teradyne: { file: "logos/teradyne.png", w: 960, h: 145, name: "泰瑞達 Teradyne", source: "https://commons.wikimedia.org/wiki/File:Teradyne_logo_2014.svg（Commons 960px PNG 轉檔）" },
   // 2026/11/28 tech-mature（中游補充篇 M1）：Commons 原檔，未重畫、未改色（UMC＝原檔 SVG；世界先進＝Commons 自己轉出的 960px PNG，upload 伺服器限流抓不到 SVG）
   umc: { file: "logos/umc.svg", w: 814.96063, h: 184.60629, name: "聯電 UMC", source: "https://commons.wikimedia.org/wiki/File:UMC-Logo.svg" },
   psmc: { file: "logos/psmc.png", w: 960, h: 240, name: "力積電 PSMC", source: "https://commons.wikimedia.org/wiki/File:PSMC_logo.svg（Commons 自己轉出的 960px PNG）" },

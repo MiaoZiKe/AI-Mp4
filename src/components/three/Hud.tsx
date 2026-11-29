@@ -69,6 +69,7 @@ import { ReclaimSection } from "./HudReclaim";
 import { CarrierSection } from "./HudCarrier";
 import { FaSection } from "./HudFa";
 import { GlassSection } from "./HudGlass";
+import { TesterSection } from "./HudTester";
 import { MatureSection } from "./HudMature";
 import { PartsSection } from "./HudParts";
 import { FanoutSection } from "./HudFanout";
@@ -780,6 +781,7 @@ const HudSection: React.FC<{ o: Overlay3D; f: number; k: number; m: Model3D; s: 
   if (String((o as any).kind ?? "").startsWith("ccl-")) return <CclSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/28 tech-ccl（HudCcl.tsx）
   if (String((o as any).kind ?? "").startsWith("cuf-")) return <CufoilSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/28 tech-cufoil（HudCufoil.tsx）
   if (String((o as any).kind ?? "").startsWith("glass-")) return <GlassSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/28 tech-glass（HudGlass.tsx）
+  if (String((o as any).kind ?? "").startsWith("tester-")) return <TesterSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/29 tech-tester（HudTester.tsx）
   if (String((o as any).kind ?? "").startsWith("mature-")) return <MatureSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/28 tech-mature（HudMature.tsx）
   if (String((o as any).kind ?? "").startsWith("target-")) return <TargetSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/27 tech-target（HudTarget.tsx）
   if (String((o as any).kind ?? "").startsWith("twequip-")) return <TwequipSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/27 tech-twequip（HudTwequip.tsx）
