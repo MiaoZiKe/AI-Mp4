@@ -207,7 +207,7 @@ P["s7"] = {"zoom": [{"to": "co", "at": SC("s7"), "dur": 1}],
  "overlay": [card("s7", "tester-tw", "台灣廠商", f"公司說法、媒體報導；截至 {ASOF}", {"tw": "tw", "win": "win", "wsk": "wsk", "hon": "hon", "ctrl": "ctrl", "ai": "ai"})]}
 P["s8"] = {"zoom": [{"to": "co", "at": SC("s8"), "dur": 1}],
  "shot": [shot(SC("s8"), NX + 0.5, 3.2, 40, 20, 1), shot("start", NX + 0.5, 3.4, 44, 22, 120)],
- "labels": [lab("nStack", "好晶片", "Good chips", "blue", "team+4", "gate"), lab("nBox", "出貨", "Ship", "blue", "ship+2", "end"), lab("nSign", "最終測試", "Final test", "amber", "final", "end")],
+ "labels": [lab("nStack", "好晶片", "Good chips", "blue", "team+4", "gate"), lab("nBox", "出貨", "Ship", "blue", "ship+2", "end")],
  "overlay": [card("s8", "tester-next", "下一集：最終測試", f"截至 {ASOF}", {"team": "team", "ship": "ship", "gate": "gate", "next": "next", "final": "final", "kw": "kw"})]}
 for sid in EXTN:
     if EXTN[sid]: P[sid]["overlay"] = carry(sid) + P[sid]["overlay"]
