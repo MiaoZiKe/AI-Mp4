@@ -5,6 +5,9 @@
 - 配音：`NODE_USE_ENV_PROXY=1 bash scripts/three/tts-pitch-take.sh tech-tester` → API 1 次，原始錄音 f0 中位 124.4 Hz、起伏（IQR）76.3、69.85 秒；`bash scripts/three/make-tech.sh tech-tester --take=out/tech-tester-take.orig.wav --atempo=1.12 --dry`；HOLD 0.47 → 換幕停 0.60–0.80 秒；人聲段 63.73 秒，含停頓 4.08 字／秒（atempo 已到上限 1.12，換幕停已到下限 0.6，差 0.02 未達 4.1）。
 - 雙審：物理 r1 8.5（docs/reviews/2026-11-29-tester-physics.md）、機構 r2 8.0／元件細節 8.1（-mech.md）。六項檢查 0 error。
 
+## v2（2026/11/29，頻道負責人轉達 Andy：查證日期全部拿掉）
+- 2D 卡右上與出處列的「截至 2026/11/29」拿掉（出處名稱保留）；renders/series2 `renders/tech-tester.v2.mp4`（66.9 秒、2007 幀；撕裂 0；>1 秒無聲 0）。v1 保留。字／秒 4.08 頻道負責人接受，不重配。
+
 ## 已知問題
 - 含停頓 4.08 字／秒，略低於 4.1–4.2（見上）。
 - 穎崴、鴻勁官網在本環境連不上、Commons 無原檔 → 文字名牌（assets.md）。
