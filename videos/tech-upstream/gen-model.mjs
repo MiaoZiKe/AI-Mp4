@@ -129,7 +129,7 @@ const SPIRAL = (a0, cx, y, r0, r1, turns = 1.1) => Array.from({ length: 12 }, (_
 
 // ── 貼圖：國旗、台積電 LOGO（原檔）、沒有原檔可用的公司用白底深色字名牌、電阻率表頭 ──
 const TEX = ["flag:US", "flag:DE", "flag:TW", "logo:synopsys", "logo:cadence", "logo:siemens", "logo:mediatek", "logo:realtek", "logo:novatek",
-  "text:ememory=力旺|矽智財", "text:guc=創意電子|設計服務", "text:alchip=世芯|設計服務", "text:tools=賣工具和服務|軟體・矽智財・設計服務", "text:chips=賣晶片|照用途分六類", "text:pphone=手機|Phone", "text:pai=AI 加速|AI", "text:pmem=記憶體|Memory", "text:ppow=電源|Power", "text:pdisp=螢幕驅動|Display", "text:pnet=網路|Network", "text:next=投片|下一集"];
+  "text:ememory=力旺|矽智財", "text:guc=創意電子|設計服務", "text:alchip=世芯|設計服務", "text:tools=賣工具和服務|軟體・矽智財・服務", "text:chips=賣晶片|照用途分六類", "text:pphone=手機|Phone", "text:pai=AI 加速|AI", "text:pmem=記憶體|Memory", "text:ppow=電源|Power", "text:pdisp=螢幕驅動|Display", "text:pnet=網路|Network", "text:next=投片|下一集"];
 { const r = spawnSync("node", [path.join(HERE, "..", "..", "scripts", "three", "make-brand-tex.mjs"), "tech-upstream", ...TEX], { encoding: "utf8" }); if (r.status !== 0) { console.error(r.stdout, r.stderr); process.exit(1); } }
 const SIGN = JSON.parse(fs.readFileSync(path.join(HERE, "..", "..", "public", "tex", "brand", "meta.json"), "utf8"));
 const TEXMAT = (name) => { materials[`t_${name}`] = { kind: "unlit", color: "#FFFFFF", img: `tex/brand/${name}.png` }; return `t_${name}`; };
@@ -278,8 +278,8 @@ for (let k = 0; k < 3; k++) for (let s = 0; s < 3; s++) { const cx = SX + 3.2 + 
   if (k === 2 && s !== 1) P({ id: `sTrC${s}_${k}`, layer: "sChip", shape: "box", size: [0.7, 0.14, 0.7], pos: [0, R2(y + 0.39), 0], at: Array.from({ length: 8 }, (_, i) => [R2(cx - 0.5 + (i % 2) * 1.0), 0, R2(-1.8 + Math.floor(i / 2) * 1.2)]), mat: s === 1 ? "sm" : "dram" }); }
 CHIP("sBig", "sChip", SX + 6.1, 2.75, 0, 2.4, 2.4, { lid: 0.72, lt: 0.2, nb: 7 });
 LAY("sSigns", [20, 2, SX, 7]);
-PLATE("sSignT", "sSigns", "sign-tools", 7.0, SX - 6, 5.9, -3.4); PLATE("sSignC", "sSigns", "sign-chips", 7.0, SX + 6, 5.9, -3.4);
-P({ id: "sSignP", layer: "sSigns", shape: "cyl", size: [0.07, 4.6], pos: [0, 2.3, -3.45], at: [[SX - 9.2, 0, 0], [SX - 2.8, 0, 0], [SX + 2.8, 0, 0], [SX + 9.2, 0, 0]], mat: "steel2" });
+PLATE("sSignT", "sSigns", "sign-tools", 6.4, SX - 5.6, 6.9, -3.4); PLATE("sSignC", "sSigns", "sign-chips", 6.4, SX + 5.6, 6.9, -3.4);
+P({ id: "sSignP", layer: "sSigns", shape: "cyl", size: [0.07, 5.6], pos: [0, 2.8, -3.45], at: [[SX - 8.6, 0, 0], [SX - 2.6, 0, 0], [SX + 2.6, 0, 0], [SX + 8.6, 0, 0]], mat: "steel2" });
 
 // ═════ 站 E：設計軟體（工作桌、雙螢幕、主機、鍵盤滑鼠；桌面浮出房子線框→晶片版圖→掃描驗證；牆面三家外商 LOGO）═════
 const EX = 80;
@@ -402,7 +402,10 @@ LAY("dfA", [2, 6, DX + 7.3, 3]); FLAGPOLE("dfA", "dfA", "TW", DX + 7.3, -2.6, 8.
 const PX = 200, PXS = [-5.4, -5.4, 5.4, 0, 0, 5.4].map((d) => R2(PX + d)), PZS = [3.2, -3.2, -3.2, 3.2, -3.2, 3.2], PH = 1.6;
 const PL = ["pPhone", "pAi", "pMem", "pPow", "pDisp", "pNet"];
 const PNAME = ["phone", "ai", "mem", "pow", "disp", "net"];
-PL.forEach((ly, i) => { LAY(ly, [4.2, 4, PXS[i], 2.5]); PED(ly, ly, PXS[i], PZS[i]); PLATE(`${ly}_pedName`, ly, `sign-p${PNAME[i]}`, 2.6, PXS[i], 0.85, R2(PZS[i] + 2.13)); });
+const BACKY = [0, 5.2, 4.6, 0, 6.2, 0];   // 後排名牌高度（立在台後、高過前排與物件）
+PL.forEach((ly, i) => { LAY(ly, [4.2, 4, PXS[i], 2.5]); PED(ly, ly, PXS[i], PZS[i]);
+  if (PZS[i] > 0) PLATE(`${ly}_pedName`, ly, `sign-p${PNAME[i]}`, 2.6, PXS[i], 0.85, R2(PZS[i] + 2.13));
+  else SIGNPOST(`${ly}_pedName`, ly, `sign-p${PNAME[i]}`, PXS[i], R2(PZS[i] - 2.3), BACKY[i], 2.4); });
 // 手機：背蓋拆開，看到主板、主晶片（屏蔽罩）、電池、鏡頭模組
 { const x = PXS[0], y = PH + 0.12;
   BOX("pPhBody", "pPhone", x - 1.0, x + 1.0, y, y + 0.25, -1.9, 1.9, "dark"); BOX("pPhBd", "pPhone", x - 0.85, x + 0.85, y + 0.25, y + 0.3, -1.75, -0.1, "pcbT");
@@ -440,12 +443,12 @@ DIMM("pMemD", "pMem", PXS[2], PH + 0.12, 0, 3.6, 1.6);
   BOX("pNetPsu", "pNet", x + 1.1, x + 1.7, y + 0.15, y + 0.5, -1.53, -1.5, "rubber"); P({ id: "pNetFanG", layer: "pNet", shape: "tube", size: [0.22, 0.18, 0.03], rot: V, pos: [0, y + 0.33, -1.52], at: [[x - 1.2, 0, 0], [x - 0.6, 0, 0]], mat: "steel2" }); }
 for (const q of parts) { const i = PL.indexOf(q.layer); if (i < 0 || q.id.includes("_ped")) continue; q.pos[2] = R2(q.pos[2] + PZS[i]); if (q.at && !q.id.endsWith("Ball")) {} }
 // LOGO 名牌（s7 才落下）＋國旗
-LAY("pCoMt", [3, 1.5, PXS[0] - 2.6, 4]); SIGNPOST("pCoMt", "pCoMt", "sign-mediatek", R2(PXS[0] - 0.4), R2(PZS[0] - 2.5), 4.1, 2.8);
+LAY("pCoMt", [3, 1.5, PXS[0] - 2.6, 4]); SIGNPOST("pCoMt", "pCoMt", "sign-mediatek", R2(PXS[0] - 2.7), R2(PZS[0] - 0.6), 4.1, 2.6);
 LAY("pCoRt", [3, 1.5, PXS[5], 4]); SIGNPOST("pCoRt", "pCoRt", "sign-realtek", R2(PXS[5] + 0.4), R2(PZS[5] - 2.5), 4.1, 2.8);
-LAY("pCoNv", [3, 1.5, PXS[4], 6.6]); SIGNPOST("pCoNv", "pCoNv", "sign-novatek", PXS[4], R2(PZS[4] - 2.4), 6.6, 3.0);
-LAY("pfMt", [1.5, 6, PXS[0] - 3, 3]); FLAGPOLE("pfMt", "pfMt", "TW", R2(PXS[0] - 2.9), R2(PZS[0] + 1.6), 4.6, 1.0);
+LAY("pCoNv", [3, 1.5, PXS[4], 6.6]); SIGNPOST("pCoNv", "pCoNv", "sign-novatek", PXS[4], R2(PZS[4] - 2.6), 7.9, 3.0);
+LAY("pfMt", [1.5, 6, PXS[0] - 3, 3]); FLAGPOLE("pfMt", "pfMt", "TW", R2(PXS[0] - 3.6), R2(PZS[0] + 1.6), 3.2, 0.9);
 LAY("pfRt", [1.5, 6, PXS[5] + 3, 3]); FLAGPOLE("pfRt", "pfRt", "TW", R2(PXS[5] + 2.5), R2(PZS[5] + 1.6), 4.6, 1.0);
-LAY("pfNv", [1.5, 6, PXS[4] + 2, 3]); FLAGPOLE("pfNv", "pfNv", "TW", R2(PXS[4] + 2.4), R2(PZS[4] - 2.4), 7.6, 1.0);
+LAY("pfNv", [1.5, 6, PXS[4] + 2, 3]); FLAGPOLE("pfNv", "pfNv", "TW", R2(PXS[4] + 2.4), R2(PZS[4] - 2.6), 8.6, 1.0);
 
 // ═════ 站 N：下一集（規格書→版圖→光罩→工廠；一路有資料流）═════
 const NX = 240;

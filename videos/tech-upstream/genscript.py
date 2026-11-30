@@ -205,11 +205,11 @@ P["s6"] = {"zoom": [{"to": "prod", "at": SC("s6"), "dur": 1}],
          run("pDispGlow", "disp", "s8:start", 4), run("pDispScan", "disp", "s8:start", 6), run("pNetGlow", "net", "s8:start", 4), run("pNetPkt", "net", "s8:start", 6), run("pNetPkt2", "net+8", "s8:start", 6)],
  "overlay": [card("s6", "up-prod", "賣晶片：照用途分", "示意", {"sell": "sell", "ph": "ph", "ai": "ai", "mem": "mem", "pow": "pow", "disp": "disp", "net": "net", "spec": "spec"})]}
 P["s7"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
- "shot": [shot(CC, PX, -1.5, 46, 12, 1)],
+ "shot": [shot(CC, PX - 1.6, -1.5, 46, 12, 1)],
  
  "overlay": [card("s7", "up-tw", "台灣：做什麼不同", "公司官網、媒體報導", {"tw": "mt", "mt": "mt", "soc": "soc", "rt": "rt", "net": "net", "nv": "nv", "drv": "drv"})]}
 P["s8"] = {"zoom": [{"to": "next", "at": SC("s8"), "dur": 1}],
- "shot": [shot(SC("s8"), NX + 1.0, 1.0, 46, 20, 1), shot("spec", NX + 1.0, 1.2, 44, 22, 90)],
+ "shot": [shot(SC("s8"), NX + 4.5, 1.0, 46, 20, 1), shot("spec", NX + 4.5, 1.2, 44, 22, 90)],
  "labels": [lab("nSpec", "規格", "Spec", "blue", "spec+2", "fab-12", xy=[260, 330]), lab("nMask", "光罩", "Photomask", "blue", "fab-8", "tape-4", xy=[540, 330]), lab("nFab", "晶圓廠", "Fab", "amber", "tape+2", "end", xy=[820, 330])],
  "run": [run("nData", "start", "s9:start", 6)],
  "overlay": [card("s8", "up-next", "下一集：從規格到投片", "示意", {"spec": "spec", "fab": "fab", "steps": "steps", "next": "next", "tape": "tape", "kw": "kw"})]}
@@ -219,7 +219,7 @@ for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
 
 # ── 鏡頭高度與距離：由 rect-probe 調校（主素材框落在 y≈380–1060，中央一半不碰頁首讀數與下方示意卡），數值見 README ──
-SHOT_TUNE = {"s1#0": [-2.28, 79.09], "s1#1": [-1.44, 73.0], "s1#2": [-0.56, 52.28], "s2#0": [-2.48, 74.06], "s2#1": [2.6, 52], "s3#0": [3.48, 52.9], "s3#1": [3.74, 50.46], "s3#2": [3.36, 50.6], "s4#0": [-1.4, 50.26], "s4#1": [1.24, 39.81], "s5#0": [1.24, 50.6], "s5#1": [3.31, 52.9], "s6#0": [1.0, 50], "s7#0": [1.6, 56], "s8#0": [-1.59, 69.95], "s8#1": [1.6, 54]}
+SHOT_TUNE = {"s1#0": [-2.28, 79.09], "s1#1": [-1.44, 73.0], "s1#2": [-0.56, 52.28], "s2#0": [-2.48, 74.06], "s2#1": [3.0, 64], "s3#0": [3.48, 52.9], "s3#1": [3.74, 50.46], "s3#2": [3.36, 50.6], "s4#0": [-1.4, 50.26], "s4#1": [1.24, 39.81], "s5#0": [1.24, 50.6], "s5#1": [3.31, 52.9], "s6#0": [1.8, 58], "s7#0": [2.0, 60], "s8#0": [-1.59, 69.95], "s8#1": [1.8, 60]}
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):
         k = f"{sc['id']}#{i}"
