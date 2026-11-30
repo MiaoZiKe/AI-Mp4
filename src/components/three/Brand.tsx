@@ -13,6 +13,13 @@ import { Img, staticFile } from "remotion";
 export type LogoSpec = { file: string; w: number; h: number; name: string; source: string; bg?: string; /** 方形、字在圖下方的 LOGO（例如 Photronics）在標籤裡要放大才看得清：標籤用這個高度（沒寫＝46） */ labelH?: number };
 /** 公司 LOGO 表（w:h＝原檔 viewBox 比例） */
 export const LOGOS: Record<string, LogoSpec> = {
+  // 2026/11/30 tech-upstream（上游總覽）：Commons 原檔由 Wikimedia 自己轉出的 960px PNG（thumb.php），未重畫、未改色
+  mediatek: { file: "logos/mediatek.png", w: 960, h: 252, name: "聯發科 MediaTek", source: "https://commons.wikimedia.org/wiki/File:MediaTek_logo.svg（Commons 960px PNG 轉檔）" },
+  realtek: { file: "logos/realtek.png", w: 960, h: 191, name: "瑞昱 Realtek", source: "https://commons.wikimedia.org/wiki/File:Realtek_logotype.svg（Commons 960px PNG 轉檔）" },
+  novatek: { file: "logos/novatek.png", w: 960, h: 275, name: "聯詠 Novatek", source: "https://commons.wikimedia.org/wiki/File:Novatek_logo.svg（Commons 960px PNG 轉檔）" },
+  synopsys: { file: "logos/synopsys.png", w: 960, h: 218, name: "新思 Synopsys", source: "https://commons.wikimedia.org/wiki/File:Synopsys_Logo.svg（Commons 960px PNG 轉檔）" },
+  cadence: { file: "logos/cadence.png", w: 960, h: 182, name: "益華 Cadence", source: "https://commons.wikimedia.org/wiki/File:Cadence-Logo.svg（Commons 960px PNG 轉檔）" },
+  siemens: { file: "logos/siemens.png", w: 960, h: 229, name: "西門子 Siemens", source: "https://commons.wikimedia.org/wiki/File:Siemens-logo.svg（Commons 960px PNG 轉檔）" },
   // 2026/11/29 tech-tester（3-14 測試的三種機器）：Commons 原檔由 Wikimedia 自己轉出的 960px PNG（thumb.php；SVG 原檔被限流），未重畫、未改色
   advantest: { file: "logos/advantest.png", w: 960, h: 122, name: "愛德萬測試 Advantest", source: "https://commons.wikimedia.org/wiki/File:ADVANTEST_company_logos.svg（Commons 960px PNG 轉檔）" },
   teradyne: { file: "logos/teradyne.png", w: 960, h: 145, name: "泰瑞達 Teradyne", source: "https://commons.wikimedia.org/wiki/File:Teradyne_logo_2014.svg（Commons 960px PNG 轉檔）" },
