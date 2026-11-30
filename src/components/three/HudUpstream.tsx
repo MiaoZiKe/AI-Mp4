@@ -131,8 +131,8 @@ const Ip: React.FC<P> = ({ o, f, k }) => {
     </g>
     <line x1={590} y1={CT + 10} x2={590} y2={CT + 200} stroke={H.lineSoft} strokeWidth={3} />
     <FlagBox code="TW" x={614} y={CT + 24} a={Math.max(em, ky)} /><NamePlate x={690} y={CT + 18} w={150} h={56} t="力旺" a={Math.max(em, ky)} px={32} />
-    <text x={614} y={CT + 112} style={zh(24, H.text, 900)} opacity={al(ky)}>嵌入式記憶體矽智財</text>
-    <text x={614} y={CT + 150} style={zh(24, H.text, 900)} opacity={al(ky)}>存金鑰、設定（黃色區塊）</text>
+    <text x={614} y={CT + 112} style={zh(24, H.text, 900)} opacity={al(ky)}>斷電也記得住的記憶區塊</text>
+    <text x={614} y={CT + 150} style={zh(24, H.text, 900)} opacity={al(on(f, T(o, "pw")))}>用途：存密碼、設定</text>
     <text x={30} y={CT + 244} style={zh(22, H.text2, 700)}>公司說法；出處：Design &amp; Reuse、力旺法說報導</text>
   </Sv></Card>);
 };
