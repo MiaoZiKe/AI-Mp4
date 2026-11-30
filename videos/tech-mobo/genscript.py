@@ -169,7 +169,7 @@ P["s2"] = {"zoom": [{"to": "stack", "at": CC, "dur": 1}],
  "run": [run("bHeat", "press+14", "s3:start", 8), run("bPPHot", "press+24", "s3:start", 8)],
  "labels": [lab("bCoreA", "芯板：各有走線", "Core: its own traces", "amber", "core-4", "pp-6"),
             lab("bPPA", "膠片：隔開又黏牢", "Prepreg: separates and bonds", "blue", "pp-4", "press+6"),
-            lab("bTopA", "熱壓：黏成一塊", "Heat + pressure: one board", "amber", "press+12", "one+40", xy=[540, 990])],
+            lab("bTopA", "熱壓：黏成一塊", "Heat + pressure: one board", "amber", "press+12", "one+30", xy=[540, 300])],
  "overlay": [card("s2", "mobo-bld", "像蓋大樓：芯板＝樓層、膠片＝樓板", "示意（厚度放大）", {"bld": "bld", "core": "core", "pp": "pp", "press": "press", "one": "one"})]}
 P["s3"] = {"zoom": [{"to": "via", "at": CC, "dur": 1}],
  "shot": [S_(CC, DV, 1), S_("plate+16", DV2, 24)],

@@ -306,7 +306,10 @@ BOX("rTrEx", "rBoard", RX0 + RHW, RX0 + 3.9, R2(REY - 0.018), R2(REY + 0.005), -
 LAY("rBit", [1.2, 2.9, RX0, 1.45]);
 VC("rbMotor", "rBit", 0.42, 0.55, 1.75, "steel", { x: RX0, z: -0.3 }); VC("rbCollet", "rBit", 0.22, 1.75, 2.05, "steel2", { x: RX0, z: -0.3 });
 P({ id: "rbFin", layer: "rBit", shape: "tube", size: [0.45, 0.42, 0.05], rot: V, pos: [RX0, 0, -0.3], at: [0.8, 1.1, 1.4].map((y) => [0, y, 0]), mat: "darker" });
-BOX("rbBase", "rBit", RX0 - 0.6, RX0 + 0.6, 0.0, 0.55, -0.9, 0.3, "dark"); SEG3("rbCable", "rBit", [RX0 + 0.45, 0.9, -0.3], [RX0 + 1.6, 0.05, -0.6], 0.05, "rubber");
+BOX("rbBase", "rFix", RX0 - 0.6, RX0 + 0.6, 0.0, 0.3, -0.9, 0.3, "dark");
+for (const sx of [-1, 1]) BOX(`rbRail${sx}`, "rFix", R2(RX0 + sx * 0.55 - 0.05), R2(RX0 + sx * 0.55 + 0.05), 0.3, 2.9, -0.75, -0.65, "steel2");   // 滑軌：主軸沿著往上
+SEG3("rbCable0", "rFix", [RX0 + 0.6, 0.15, -0.3], [RX0 + 1.2, 0.15, -0.3], 0.05, "rubber"); SEG3("rbCable1", "rFix", [RX0 + 1.2, 0.15, -0.3], [RX0 + 1.6, 0.05, -0.9], 0.05, "rubber");
+BOX("rbSlide", "rBit", RX0 - 0.6, RX0 + 0.6, 0.3, 0.55, -0.8, -0.6, "dark");   // 滑座（跟主軸一起走）
 VC("rbBit", "rBit", 0.28, 2.05, 2.75, "steel2", { x: RX0, z: -0.3 }); P({ id: "rbFlute", layer: "rBit", shape: "box", size: [0.08, 0.2, 0.05], pos: [0, 0, 0], at: Array.from({ length: 10 }, (_, i) => { const a = i * 0.9; return [R2(RX0 + 0.27 * Math.cos(a)), R2(2.12 + i * 0.065), R2(-0.3 + 0.27 * Math.sin(a))]; }), rot: [0, 0, 35], mat: "dark" });
 P({ id: "rbTip", layer: "rBit", shape: "cone", size: [0.01, 0.28, 0.2], rot: [-90, 0, 0], pos: [RX0, 2.85, -0.3], mat: "steel2" });
 
