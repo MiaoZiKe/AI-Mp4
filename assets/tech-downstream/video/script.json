@@ -1481,7 +1481,7 @@
      {
       "layer": "coWpg",
       "at": "s1:start-40",
-      "until": "s10:voice+31",
+      "until": "s10:voice-4",
       "dur": 14,
       "dy": 3.0,
       "fallIn": true,
@@ -2829,13 +2829,13 @@
     "zoom": [
      {
       "to": "co",
-      "at": "voice+29",
+      "at": "voice-4",
       "dur": 1
      }
     ],
     "shot": [
      {
-      "at": "voice+29",
+      "at": "voice-4",
       "dur": 1,
       "x": 1230.0,
       "y": 3.8,
@@ -2846,20 +2846,17 @@
     "overlay": [
      {
       "type": "section",
-      "kind": "dsn-co2",
+      "kind": "dsn-co3",
       "at": "voice-3",
-      "until": "voice+30",
+      "until": "s11:voice-3",
       "x": 64,
       "y": 1066,
       "w": 952,
       "h": 330,
       "avoid": false,
-      "title": "台灣誰在做：載板、測試",
+      "title": "台灣誰在做：載板、測試、通路",
       "tag": "公司說法、媒體報導",
       "t": {
-       "sub": {
-        "at": "s9:sub"
-       },
        "uni": {
         "at": "s9:uni"
        },
@@ -2872,25 +2869,6 @@
        "kyec": {
         "at": "s9:kyec"
        },
-       "only": {
-        "at": "s9:only"
-       }
-      },
-      "cut": true
-     },
-     {
-      "type": "section",
-      "kind": "dsn-co3",
-      "at": "voice+30",
-      "until": "s11:voice-3",
-      "x": 64,
-      "y": 1066,
-      "w": 952,
-      "h": 330,
-      "avoid": false,
-      "title": "台灣誰在做：通路",
-      "tag": "公司說法、媒體報導",
-      "t": {
        "dist": {
         "at": "dist"
        },
@@ -3019,9 +2997,21 @@
       "w": 952,
       "h": 330,
       "avoid": false,
-      "title": "台灣誰在做：通路",
+      "title": "台灣誰在做：載板、測試、通路",
       "tag": "公司說法、媒體報導",
       "t": {
+       "uni": {
+        "at": "s9:uni"
+       },
+       "nya": {
+        "at": "s9:nya"
+       },
+       "kin": {
+        "at": "s9:kin"
+       },
+       "kyec": {
+        "at": "s9:kyec"
+       },
        "dist": {
         "at": "s10:dist"
        },
