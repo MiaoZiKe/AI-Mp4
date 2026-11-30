@@ -46,6 +46,7 @@ run "2a tts-take --resplit" node scripts/tts-take.mjs "$SLUG" --resplit
 run "2b align --force" npm run align "$SLUG" -- --force
 run "2c validate" npm run validate "$SLUG"
 run "2d layout-check" node scripts/three/layout-check.mjs "$SLUG"
+run "2e 語速關卡" python3 scripts/three/pace-check.py "$SLUG" --atempo=$ATEMPO
 grep -E "error|warning" "$LOG" | tail -3
 
 # 片尾音參數（以 storyboard 為準）
