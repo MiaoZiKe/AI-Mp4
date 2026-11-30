@@ -1,0 +1,2874 @@
+{
+ "slug": "tech-upstream",
+ "prevEpisode": "3-13：伺服器主機板",
+ "title": "上游總覽：晶片設計公司有哪幾類（科技透明圈）",
+ "asOf": "2026/11/30",
+ "styleVersion": 3,
+ "stage": "three",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "上游：晶片設計",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指第三版（tech-andy-fixes 第 34 條）；第 43 條 API 配音由 tts-pitch-take.sh"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "board",
+    "label": "伺服器主機板（示意）",
+    "en": "SERVER BOARD",
+    "field": "30 cm",
+    "ruler": "5 cm",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "map",
+    "label": "上游分兩類（示意）",
+    "en": "TWO KINDS",
+    "field": "1 m",
+    "ruler": "20 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "eda",
+    "label": "設計軟體（示意）",
+    "en": "EDA",
+    "field": "1 m",
+    "ruler": "20 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "ip",
+    "label": "矽智財（示意）",
+    "en": "SILICON IP",
+    "field": "10 mm",
+    "ruler": "2 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "svc",
+    "label": "設計服務（示意）",
+    "en": "DESIGN SERVICE",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "prod",
+    "label": "產品別（示意）",
+    "en": "BY PRODUCT",
+    "field": "1 m",
+    "ruler": "20 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "next",
+    "label": "下一集（示意）",
+    "en": "NEXT",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意，非特定廠牌實機"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "晶片設計",
+   "有哪幾類"
+  ],
+  "sub": "工具・服務・產品",
+  "frame": 40
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "前一集的主機板塞滿晶片，是誰設計的？",
+   "tts": "前一集的主機板塞滿晶片，是誰設計的？",
+   "subtitle": {
+    "zh": "前一集的主機板\n塞滿晶片\n是誰設計的？",
+    "en": "Last episode's motherboard | was packed with chips— | who designed them?"
+   },
+   "keywords": [
+    "主機板",
+    "晶片",
+    "設計"
+   ],
+   "cues": [
+    {
+     "id": "prev",
+     "text": "前一集"
+    },
+    {
+     "id": "full",
+     "text": "塞滿"
+    },
+    {
+     "id": "who",
+     "text": "誰設計"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意，非特定機型"
+   ],
+   "props": {
+    "hook": {
+     "kicker": "接上集：伺服器主機板",
+     "title": "晶片誰設計的？",
+     "size": 120,
+     "top": 272
+    },
+    "zoom": [
+     {
+      "to": "board",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": -0.5,
+      "y": -2.28,
+      "d": 79.09,
+      "elev": 40
+     },
+     {
+      "at": "start",
+      "dur": 60,
+      "x": -0.5,
+      "y": -1.44,
+      "d": 73.0,
+      "elev": 36
+     },
+     {
+      "at": "who-10",
+      "dur": 24,
+      "x": -3.0,
+      "y": -0.56,
+      "d": 52.28,
+      "elev": 30
+     }
+    ],
+    "shift": [
+     {
+      "layer": "bAcc",
+      "at": "s1:full-2",
+      "until": "s1:full+14",
+      "dur": 8,
+      "dy": 0.9
+     },
+     {
+      "layer": "bCpu",
+      "at": "s1:full+2",
+      "until": "s1:full+18",
+      "dur": 8,
+      "dy": 0.9
+     },
+     {
+      "layer": "bMem",
+      "at": "s1:full+6",
+      "until": "s1:full+22",
+      "dur": 8,
+      "dy": 0.9
+     },
+     {
+      "layer": "bPwr",
+      "at": "s1:full+10",
+      "until": "s1:full+26",
+      "dur": 8,
+      "dy": 0.9
+     },
+     {
+      "layer": "bNet",
+      "at": "s1:full+14",
+      "until": "s1:full+30",
+      "dur": 8,
+      "dy": 0.9
+     },
+     {
+      "layer": "bPrint",
+      "at": "s1:start-40",
+      "until": "s1:who-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPrint",
+      "at": "s1:start-40",
+      "until": "s1:who-6",
+      "dur": 18,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "bAcc",
+      "at": "s2:cplx+0",
+      "until": "s2:all+0",
+      "dur": 8,
+      "dy": 0.7
+     },
+     {
+      "layer": "bCpu",
+      "at": "s2:cplx+2",
+      "until": "s2:all+2",
+      "dur": 8,
+      "dy": 0.7
+     },
+     {
+      "layer": "bMem",
+      "at": "s2:cplx+4",
+      "until": "s2:all+4",
+      "dur": 8,
+      "dy": 0.7
+     },
+     {
+      "layer": "bPwr",
+      "at": "s2:cplx+6",
+      "until": "s2:all+6",
+      "dur": 8,
+      "dy": 0.7
+     },
+     {
+      "layer": "bNet",
+      "at": "s2:cplx+8",
+      "until": "s2:all+8",
+      "dur": 8,
+      "dy": 0.7
+     },
+     {
+      "layer": "bBmc",
+      "at": "s2:cplx+10",
+      "until": "s2:all+10",
+      "dur": 8,
+      "dy": 0.7
+     },
+     {
+      "layer": "bSlot",
+      "at": "s2:cplx+12",
+      "until": "s2:all+12",
+      "dur": 8,
+      "dy": 0.7
+     },
+     {
+      "layer": "sSigns",
+      "at": "s1:start-40",
+      "until": "s2:two-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sSigns",
+      "at": "s1:start-40",
+      "until": "s2:two-6",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "sTool",
+      "at": "s1:start-40",
+      "until": "s2:tool-8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sTool",
+      "at": "s1:start-40",
+      "until": "s2:tool-8",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "sChip",
+      "at": "s1:start-40",
+      "until": "s2:chip-8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sChip",
+      "at": "s1:start-40",
+      "until": "s2:chip-8",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "eHolo1",
+      "at": "s1:start-40",
+      "until": "s3:house-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eHolo1",
+      "at": "s1:start-40",
+      "until": "s3:house-6",
+      "dur": 16,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "eHolo2",
+      "at": "s1:start-40",
+      "until": "s3:chipsw-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eHolo2",
+      "at": "s1:start-40",
+      "until": "s3:chipsw-6",
+      "dur": 16,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "eScan",
+      "at": "s1:start-40",
+      "until": "s3:verify-14",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "eScan",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "eScan",
+      "at": "s3:verify-12",
+      "until": "s9:start+400",
+      "dur": 36,
+      "dx": 4.2
+     },
+     {
+      "layer": "eLogos",
+      "at": "s1:start-40",
+      "until": "s3:foreign-8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eLogos",
+      "at": "s1:start-40",
+      "until": "s3:foreign-8",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "iCpu",
+      "at": "s1:start-40",
+      "until": "s4:lego-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iCpu",
+      "at": "s1:start-40",
+      "until": "s4:lego-2",
+      "dur": 16,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.08,
+      "opacity": 0
+     },
+     {
+      "layer": "iIo",
+      "at": "s1:start-40",
+      "until": "s4:snap",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iIo",
+      "at": "s1:start-40",
+      "until": "s4:snap",
+      "dur": 16,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.08,
+      "opacity": 0
+     },
+     {
+      "layer": "iMc",
+      "at": "s1:start-40",
+      "until": "s4:blk",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iMc",
+      "at": "s1:start-40",
+      "until": "s4:blk",
+      "dur": 16,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.08,
+      "opacity": 0
+     },
+     {
+      "layer": "iSec",
+      "at": "s1:start-40",
+      "until": "s4:em-8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSec",
+      "at": "s1:start-40",
+      "until": "s4:em-8",
+      "dur": 16,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.08,
+      "opacity": 0
+     },
+     {
+      "layer": "iCo",
+      "at": "s1:start-40",
+      "until": "s4:em-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iCo",
+      "at": "s1:start-40",
+      "until": "s4:em-2",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "ifEm",
+      "at": "s1:start-40",
+      "until": "s4:em+4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "ifEm",
+      "at": "s1:start-40",
+      "until": "s4:em+4",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "dSpec",
+      "at": "s1:start-40",
+      "until": "s5:gc-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dSpec",
+      "at": "s1:start-40",
+      "until": "s5:gc-4",
+      "dur": 12,
+      "dy": 2.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "dLay",
+      "at": "s1:start-40",
+      "until": "s5:own-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLay",
+      "at": "s1:start-40",
+      "until": "s5:own-4",
+      "dur": 12,
+      "dy": 2.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "dWafer",
+      "at": "s1:start-40",
+      "until": "s5:done-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dWafer",
+      "at": "s1:start-40",
+      "until": "s5:done-4",
+      "dur": 12,
+      "dy": 2.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "dPkg",
+      "at": "s1:start-40",
+      "until": "s5:spec-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dPkg",
+      "at": "s1:start-40",
+      "until": "s5:spec-4",
+      "dur": 12,
+      "dy": 2.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "dBox",
+      "at": "s1:start-40",
+      "until": "s5:mass-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBox",
+      "at": "s1:start-40",
+      "until": "s5:mass-4",
+      "dur": 12,
+      "dy": 2.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "dAi",
+      "at": "s1:start-40",
+      "until": "s5:guc-10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dAi",
+      "at": "s1:start-40",
+      "until": "s5:guc-10",
+      "dur": 16,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "dCoG",
+      "at": "s1:start-40",
+      "until": "s5:guc-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dCoG",
+      "at": "s1:start-40",
+      "until": "s5:guc-2",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "dfG",
+      "at": "s1:start-40",
+      "until": "s5:guc+2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dfG",
+      "at": "s1:start-40",
+      "until": "s5:guc+2",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "dCoA",
+      "at": "s1:start-40",
+      "until": "s5:alc-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dCoA",
+      "at": "s1:start-40",
+      "until": "s5:alc-2",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "dfA",
+      "at": "s1:start-40",
+      "until": "s5:alc+2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dfA",
+      "at": "s1:start-40",
+      "until": "s5:alc+2",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "pCoMt",
+      "at": "s1:start-40",
+      "until": "s7:mt-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pCoMt",
+      "at": "s1:start-40",
+      "until": "s7:mt-6",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "pfMt",
+      "at": "s1:start-40",
+      "until": "s7:mt-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pfMt",
+      "at": "s1:start-40",
+      "until": "s7:mt-2",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "pCoRt",
+      "at": "s1:start-40",
+      "until": "s7:rt-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pCoRt",
+      "at": "s1:start-40",
+      "until": "s7:rt-6",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "pfRt",
+      "at": "s1:start-40",
+      "until": "s7:rt-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pfRt",
+      "at": "s1:start-40",
+      "until": "s7:rt-2",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "pCoNv",
+      "at": "s1:start-40",
+      "until": "s7:nv-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pCoNv",
+      "at": "s1:start-40",
+      "until": "s7:nv-6",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "pfNv",
+      "at": "s1:start-40",
+      "until": "s7:nv-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pfNv",
+      "at": "s1:start-40",
+      "until": "s7:nv-2",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "nSpec",
+      "at": "s1:start-40",
+      "until": "s8:spec-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nSpec",
+      "at": "s1:start-40",
+      "until": "s8:spec-6",
+      "dur": 12,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "nLay",
+      "at": "s1:start-40",
+      "until": "s8:spec+12",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nLay",
+      "at": "s1:start-40",
+      "until": "s8:spec+12",
+      "dur": 12,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "nMask",
+      "at": "s1:start-40",
+      "until": "s8:fab-14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nMask",
+      "at": "s1:start-40",
+      "until": "s8:fab-14",
+      "dur": 12,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "nFab",
+      "at": "s1:start-40",
+      "until": "s8:fab-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nFab",
+      "at": "s1:start-40",
+      "until": "s8:fab-4",
+      "dur": 14,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "nSign",
+      "at": "s1:start-40",
+      "until": "s8:tape-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nSign",
+      "at": "s1:start-40",
+      "until": "s8:tape-6",
+      "dur": 12,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "bBoard",
+      "at": "s2:two-6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bAcc",
+      "at": "s2:two-6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bCpu",
+      "at": "s2:two-6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMem",
+      "at": "s2:two-6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPwr",
+      "at": "s2:two-6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bNet",
+      "at": "s2:two-6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBmc",
+      "at": "s2:two-6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bSlot",
+      "at": "s2:two-6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPrint",
+      "at": "s2:two-6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sTool",
+      "at": "s1:start-40",
+      "until": "s2:two-8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sTool",
+      "at": "s3:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sChip",
+      "at": "s1:start-40",
+      "until": "s2:two-8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sChip",
+      "at": "s3:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sSigns",
+      "at": "s1:start-40",
+      "until": "s2:two-8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sSigns",
+      "at": "s3:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eDesk",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eDesk",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eMonA",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eMonA",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eMonB",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eMonB",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "ePc",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "ePc",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eHolo1",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eHolo1",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eHolo2",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eHolo2",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eScan",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eScan",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eWall",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eWall",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eLogos",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eLogos",
+      "at": "s4:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iBase",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iBase",
+      "at": "s5:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iOwn",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iOwn",
+      "at": "s5:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iCpu",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iCpu",
+      "at": "s5:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iIo",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iIo",
+      "at": "s5:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iMc",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iMc",
+      "at": "s5:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSec",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSec",
+      "at": "s5:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iBin",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iBin",
+      "at": "s5:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iCo",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iCo",
+      "at": "s5:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "ifEm",
+      "at": "s1:start-40",
+      "until": "s4:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "ifEm",
+      "at": "s5:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLine",
+      "at": "s1:start-40",
+      "until": "s5:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLine",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dSpec",
+      "at": "s1:start-40",
+      "until": "s5:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dSpec",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLay",
+      "at": "s1:start-40",
+      "until": "s5:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLay",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dWafer",
+      "at": "s1:start-40",
+      "until": "s5:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dWafer",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dPkg",
+      "at": "s1:start-40",
+      "until": "s5:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dPkg",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBox",
+      "at": "s1:start-40",
+      "until": "s5:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBox",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dAi",
+      "at": "s1:start-40",
+      "until": "s5:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dAi",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dCoG",
+      "at": "s1:start-40",
+      "until": "s5:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dCoG",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dCoA",
+      "at": "s1:start-40",
+      "until": "s5:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dCoA",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dfG",
+      "at": "s1:start-40",
+      "until": "s5:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dfG",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dfA",
+      "at": "s1:start-40",
+      "until": "s5:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dfA",
+      "at": "s6:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pPhone",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pPhone",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pAi",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pAi",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pMem",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pMem",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pPow",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pPow",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pDisp",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pDisp",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pNet",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pNet",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pCoMt",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pCoMt",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pCoRt",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pCoRt",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pCoNv",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pCoNv",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pfMt",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pfMt",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pfRt",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pfRt",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pfNv",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pfNv",
+      "at": "s8:voice-1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nBase",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nSpec",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nLay",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nMask",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nFab",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nSign",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     }
+    ],
+    "run": [
+     {
+      "id": "bTraffic",
+      "at": "start-30",
+      "ramp": 8,
+      "until": "s2:two-6"
+     },
+     {
+      "id": "bTraffic2",
+      "at": "start-30",
+      "ramp": 8,
+      "until": "s2:two-6"
+     },
+     {
+      "id": "bPrintGlow",
+      "at": "who",
+      "ramp": 6,
+      "until": "s2:two-6"
+     }
+    ],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "up-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "系列 4・上游",
+      "tag": "示意，非特定機型",
+      "t": {
+       "prev": {
+        "at": "prev"
+       },
+       "full": {
+        "at": "full"
+       },
+       "these": {
+        "at": "full"
+       },
+       "who": {
+        "at": "who"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 3.7,
+   "holdSec": 0.47,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s2",
+   "beat": "mechanism",
+   "para": 2,
+   "narration": "晶片太複雜，很少一家全包，所以分兩類，賣工具服務，和賣晶片。",
+   "tts": "晶片太複雜，很少一家全包，所以分兩類，賣工具服務，和賣晶片。",
+   "subtitle": {
+    "zh": "晶片太複雜\n很少一家全包\n所以分兩類\n賣工具服務\n和賣晶片",
+    "en": "Chips are too complex | for one company to do it all, | so there are two kinds: | those selling tools and services, | and those selling chips."
+   },
+   "keywords": [
+    "兩類",
+    "工具",
+    "晶片"
+   ],
+   "cues": [
+    {
+     "id": "cplx",
+     "text": "太複雜"
+    },
+    {
+     "id": "all",
+     "text": "全包"
+    },
+    {
+     "id": "two",
+     "text": "兩類"
+    },
+    {
+     "id": "tool",
+     "text": "賣工具服務"
+    },
+    {
+     "id": "chip",
+     "text": "賣晶片"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "數位時代（ASIC 設計服務說明）；示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "board",
+      "at": "start-8",
+      "dur": 1
+     },
+     {
+      "to": "map",
+      "at": "two-8",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 0,
+      "y": -2.48,
+      "d": 74.06,
+      "elev": 46
+     },
+     {
+      "at": "two-8",
+      "dur": 1,
+      "x": 40,
+      "y": 3.0,
+      "d": 64,
+      "elev": 16
+     }
+    ],
+    "labels": [
+     {
+      "part": "bAcc",
+      "text": "AI 加速器",
+      "en": "AI accelerator",
+      "color": "blue",
+      "at": "cplx",
+      "until": "two-10",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     },
+     {
+      "part": "sTool",
+      "text": "賣工具服務",
+      "en": "Tools & services",
+      "color": "blue",
+      "at": "two",
+      "until": "chip-8",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     },
+     {
+      "part": "sChip",
+      "text": "賣晶片",
+      "en": "Chips",
+      "color": "amber",
+      "at": "chip-8",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "up-two",
+      "at": "voice-3",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "設計分兩類",
+      "tag": "示意",
+      "t": {
+       "cplx": {
+        "at": "cplx"
+       },
+       "all": {
+        "at": "all"
+       },
+       "two": {
+        "at": "two"
+       },
+       "tool": {
+        "at": "tool"
+       },
+       "chip": {
+        "at": "chip"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.6,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s3",
+   "beat": "mechanism",
+   "para": 3,
+   "narration": "第一種是設計軟體，像建築師的繪圖軟體，房子先畫好再蓋；晶片也先在軟體裡畫好、驗過，這類軟體多是外商。",
+   "tts": "第一種是設計軟體，像建築師的繪圖軟體，房子先畫好再蓋；晶片也先在軟體裡畫好、驗過，這類軟體多是外商。",
+   "subtitle": {
+    "zh": "第一種是設計軟體\n像建築師的繪圖軟體\n房子先畫好再蓋\n晶片也先在軟體裡\n畫好 驗過\n這類軟體多是外商",
+    "en": "First: design software, | like an architect's drafting software: | a house is drawn before it's built. | Chips, too, are first | drawn and verified in software. | This software is mostly foreign-made."
+   },
+   "keywords": [
+    "設計軟體",
+    "繪圖軟體",
+    "外商"
+   ],
+   "cues": [
+    {
+     "id": "eda",
+     "text": "設計軟體"
+    },
+    {
+     "id": "arch",
+     "text": "建築師"
+    },
+    {
+     "id": "house",
+     "text": "房子"
+    },
+    {
+     "id": "chipsw",
+     "text": "晶片也先"
+    },
+    {
+     "id": "verify",
+     "text": "驗過"
+    },
+    {
+     "id": "foreign",
+     "text": "外商"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "工商時報、Synopsys／Siemens 官網"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "eda",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 80,
+      "y": 3.48,
+      "d": 52.9,
+      "elev": 14
+     },
+     {
+      "at": "chipsw-8",
+      "dur": 24,
+      "x": 81.0,
+      "y": 3.74,
+      "d": 50.46,
+      "elev": 22
+     },
+     {
+      "at": "foreign-10",
+      "dur": 24,
+      "x": 80,
+      "y": 3.36,
+      "d": 50.6,
+      "elev": 8
+     }
+    ],
+    "labels": [
+     {
+      "part": "eMonA",
+      "text": "繪圖軟體",
+      "en": "Drafting software",
+      "color": "blue",
+      "at": "arch",
+      "until": "house",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     },
+     {
+      "part": "eHolo1",
+      "text": "房子設計圖",
+      "en": "House plan",
+      "color": "blue",
+      "at": "house+2",
+      "until": "chipsw+2",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     },
+     {
+      "part": "eHolo2",
+      "text": "晶片版圖",
+      "en": "Chip layout",
+      "color": "amber",
+      "at": "chipsw+8",
+      "until": "foreign-20",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     },
+     {
+      "part": "eLogos",
+      "text": "外商",
+      "en": "Foreign vendors",
+      "color": "blue",
+      "at": "foreign-16",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "eTyping",
+      "at": "start",
+      "ramp": 4,
+      "until": "s4:start"
+     },
+     {
+      "id": "eSig",
+      "at": "chipsw+6",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "eOk",
+      "at": "verify+6",
+      "ramp": 4,
+      "until": "s4:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "up-eda",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "設計軟體：先畫好、驗過",
+      "tag": "示意",
+      "t": {
+       "eda": {
+        "at": "eda"
+       },
+       "arch": {
+        "at": "arch"
+       },
+       "house": {
+        "at": "house"
+       },
+       "chipsw": {
+        "at": "chipsw"
+       },
+       "verify": {
+        "at": "verify"
+       },
+       "foreign": {
+        "at": "foreign"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 9.3,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s4",
+   "beat": "mechanism",
+   "para": 4,
+   "narration": "第二種是矽智財，像樂高積木，現成的拿來拼；常用電路，付費就能用。台灣力旺，專做斷電也記得住的區塊，存密碼、設定。",
+   "tts": "第二種是細智財，像樂高積木，現成的拿來拼；常用電路，付費就能用。台灣力旺，專做斷電也記得住的區塊，存密碼、設定。",
+   "subtitle": {
+    "zh": "第二種是矽智財\n像樂高積木\n現成的拿來拼\n常用電路\n付費就能用\n台灣力旺\n專做斷電也記得住的區塊\n存密碼 設定",
+    "en": "Two: silicon IP, | like Lego bricks— | ready-made, just snap them in. | Common circuits | can be licensed for a fee. | Taiwan's eMemory | makes memory blocks that keep data without power, | for keys and settings."
+   },
+   "keywords": [
+    "矽智財",
+    "樂高",
+    "力旺"
+   ],
+   "cues": [
+    {
+     "id": "ip",
+     "text": "矽智財"
+    },
+    {
+     "id": "lego",
+     "text": "樂高"
+    },
+    {
+     "id": "snap",
+     "text": "拿來拼"
+    },
+    {
+     "id": "blk",
+     "text": "常用電路"
+    },
+    {
+     "id": "fee",
+     "text": "付費"
+    },
+    {
+     "id": "em",
+     "text": "力旺"
+    },
+    {
+     "id": "key",
+     "text": "斷電"
+    },
+    {
+     "id": "pw",
+     "text": "存密碼"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Design & Reuse、力旺法說報導"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "ip",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 118.5,
+      "y": -1.4,
+      "d": 50.26,
+      "elev": 40
+     },
+     {
+      "at": "em-10",
+      "dur": 24,
+      "x": 124.5,
+      "y": 1.24,
+      "d": 39.81,
+      "elev": 24
+     }
+    ],
+    "labels": [
+     {
+      "part": "iBin",
+      "text": "現成積木",
+      "en": "Ready-made",
+      "color": "blue",
+      "at": "lego+4",
+      "until": "snap+20",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     },
+     {
+      "part": "iIo",
+      "text": "高速介面",
+      "en": "I/O block",
+      "color": "blue",
+      "at": "snap+26",
+      "until": "em-12",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     },
+     {
+      "part": "iSec",
+      "text": "斷電記憶區塊",
+      "en": "Non-volatile memory",
+      "color": "amber",
+      "at": "key-4",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       290,
+       330
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "iSlotGlow",
+      "at": "start",
+      "ramp": 4,
+      "until": "lego+10"
+     },
+     {
+      "id": "iSecGlow",
+      "at": "key-4",
+      "ramp": 4,
+      "until": "s5:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "up-ip",
+      "at": "voice-3",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "矽智財：現成的電路區塊",
+      "tag": "公司說法",
+      "t": {
+       "ip": {
+        "at": "ip"
+       },
+       "lego": {
+        "at": "lego"
+       },
+       "snap": {
+        "at": "snap"
+       },
+       "blk": {
+        "at": "blk"
+       },
+       "fee": {
+        "at": "fee"
+       },
+       "em": {
+        "at": "em"
+       },
+       "key": {
+        "at": "key"
+       },
+       "pw": {
+        "at": "pw"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 9.9,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s5",
+   "beat": "mechanism",
+   "para": 5,
+   "narration": "第三種是設計服務，像裝潢統包，屋主開需求，統包做到完工；客戶開規格，它找工廠顧到量產。創意電子和世芯，幫雲端大廠做 AI 晶片。",
+   "tts": "第三種是設計服務，像裝潢統包，屋主開需求，統包做到完工；客戶開規格，它找工廠顧到量產。創意電子和世芯，幫雲端大廠做 A I 晶片。",
+   "subtitle": {
+    "zh": "第三種是設計服務\n像裝潢統包\n屋主開需求\n統包做到完工\n客戶開規格\n它找工廠\n顧到量產\n創意電子和世芯\n幫雲端大廠\n做 AI 晶片",
+    "en": "Third: design services, | like a renovation contractor: | the owner states the needs, | the contractor finishes the job. | The customer gives a spec; | they line up the factories | and see it through to volume. | GUC and Alchip | help cloud giants | build AI chips."
+   },
+   "keywords": [
+    "設計服務",
+    "統包",
+    "AI 晶片"
+   ],
+   "cues": [
+    {
+     "id": "svc",
+     "text": "設計服務"
+    },
+    {
+     "id": "gc",
+     "text": "統包"
+    },
+    {
+     "id": "own",
+     "text": "屋主"
+    },
+    {
+     "id": "done",
+     "text": "完工"
+    },
+    {
+     "id": "spec",
+     "text": "開規格"
+    },
+    {
+     "id": "fab",
+     "text": "找工廠"
+    },
+    {
+     "id": "mass",
+     "text": "量產"
+    },
+    {
+     "id": "guc",
+     "text": "創意電子"
+    },
+    {
+     "id": "alc",
+     "text": "世芯"
+    },
+    {
+     "id": "ai",
+     "text": "AI"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "台積電 OIP、Taiwan News、數位時代"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "svc",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 160,
+      "y": 1.24,
+      "d": 50.6,
+      "elev": 22
+     },
+     {
+      "at": "guc-2",
+      "dur": 24,
+      "x": 160,
+      "y": 3.31,
+      "d": 52.9,
+      "elev": 10
+     }
+    ],
+    "labels": [
+     {
+      "part": "dSpec",
+      "text": "規格",
+      "en": "Spec",
+      "color": "blue",
+      "at": "gc",
+      "until": "done",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     },
+     {
+      "part": "dWafer",
+      "text": "晶圓廠代工",
+      "en": "Foundry makes wafers",
+      "color": "blue",
+      "at": "done+2",
+      "until": "spec+16",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "dBox",
+      "text": "封測後量產",
+      "en": "Packaged, shipped",
+      "color": "amber",
+      "at": "spec+18",
+      "until": "guc-4",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     },
+     {
+      "part": "dAi",
+      "text": "客製 AI 晶片",
+      "en": "Custom AI chip",
+      "color": "amber",
+      "at": "ai-14",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "dBelt",
+      "at": "start",
+      "ramp": 6,
+      "until": "s6:start"
+     },
+     {
+      "id": "dRoll",
+      "at": "start",
+      "ramp": 6,
+      "until": "s6:start"
+     },
+     {
+      "id": "dLamp0",
+      "at": "gc",
+      "ramp": 4,
+      "until": "s6:start"
+     },
+     {
+      "id": "dLamp1",
+      "at": "own",
+      "ramp": 4,
+      "until": "s6:start"
+     },
+     {
+      "id": "dLamp2",
+      "at": "done",
+      "ramp": 4,
+      "until": "s6:start"
+     },
+     {
+      "id": "dLamp3",
+      "at": "spec",
+      "ramp": 4,
+      "until": "s6:start"
+     },
+     {
+      "id": "dLamp4",
+      "at": "mass",
+      "ramp": 4,
+      "until": "s6:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "up-svc",
+      "at": "voice-3",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "設計服務：從規格做到量產",
+      "tag": "公司說法、媒體報導",
+      "t": {
+       "svc": {
+        "at": "svc"
+       },
+       "gc": {
+        "at": "gc"
+       },
+       "own": {
+        "at": "own"
+       },
+       "done": {
+        "at": "done"
+       },
+       "spec": {
+        "at": "spec"
+       },
+       "fab": {
+        "at": "fab"
+       },
+       "mass": {
+        "at": "mass"
+       },
+       "guc": {
+        "at": "guc"
+       },
+       "alc": {
+        "at": "alc"
+       },
+       "ai": {
+        "at": "ai"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 11.2,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s6",
+   "beat": "payoff",
+   "para": 6,
+   "narration": "另一類賣晶片，手機、AI、記憶體、電源、螢幕、網路，各有專門公司。",
+   "tts": "另一類賣晶片，手機、A I、記憶體、電源、螢幕、網路，各有專門公司。",
+   "subtitle": {
+    "zh": "另一類賣晶片\n手機 AI\n記憶體 電源\n螢幕 網路\n各有專門公司",
+    "en": "The other kind sells chips: | phones, AI, | memory, power, | displays, networking— | each has specialist companies."
+   },
+   "keywords": [
+    "賣晶片",
+    "用途"
+   ],
+   "cues": [
+    {
+     "id": "sell",
+     "text": "賣晶片"
+    },
+    {
+     "id": "ph",
+     "text": "手機"
+    },
+    {
+     "id": "ai",
+     "text": "AI"
+    },
+    {
+     "id": "mem",
+     "text": "記憶體"
+    },
+    {
+     "id": "pow",
+     "text": "電源"
+    },
+    {
+     "id": "disp",
+     "text": "螢幕"
+    },
+    {
+     "id": "net",
+     "text": "網路"
+    },
+    {
+     "id": "spec",
+     "text": "專門公司"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "各公司官網產品頁；示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "prod",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 200,
+      "y": 1.8,
+      "d": 58,
+      "elev": 16
+     }
+    ],
+    "run": [
+     {
+      "id": "pPhGlow",
+      "at": "ph",
+      "ramp": 4,
+      "until": "s8:start"
+     },
+     {
+      "id": "pAiGlow",
+      "at": "ai",
+      "ramp": 4,
+      "until": "s7:start"
+     },
+     {
+      "id": "pMemGlow",
+      "at": "mem",
+      "ramp": 4,
+      "until": "s7:start"
+     },
+     {
+      "id": "pPowGlow",
+      "at": "pow",
+      "ramp": 4,
+      "until": "s7:start"
+     },
+     {
+      "id": "pDispGlow",
+      "at": "disp",
+      "ramp": 4,
+      "until": "s8:start"
+     },
+     {
+      "id": "pDispScan",
+      "at": "disp",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "pNetGlow",
+      "at": "net",
+      "ramp": 4,
+      "until": "s8:start"
+     },
+     {
+      "id": "pNetPkt",
+      "at": "net",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "pNetPkt2",
+      "at": "net+8",
+      "ramp": 6,
+      "until": "s8:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "up-prod",
+      "at": "voice-3",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "賣晶片：照用途分",
+      "tag": "示意",
+      "t": {
+       "sell": {
+        "at": "sell"
+       },
+       "ph": {
+        "at": "ph"
+       },
+       "ai": {
+        "at": "ai"
+       },
+       "mem": {
+        "at": "mem"
+       },
+       "pow": {
+        "at": "pow"
+       },
+       "disp": {
+        "at": "disp"
+       },
+       "net": {
+        "at": "net"
+       },
+       "spec": {
+        "at": "spec"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.6,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s7",
+   "beat": "payoff",
+   "para": 7,
+   "narration": "聯發科做手機主晶片，瑞昱做網路晶片，聯詠做螢幕驅動晶片。",
+   "tts": "聯發科做手機主晶片，瑞昱做網路晶片，聯詠做螢幕驅動晶片。",
+   "subtitle": {
+    "zh": "聯發科\n做手機主晶片\n瑞昱做網路晶片\n聯詠做螢幕驅動晶片",
+    "en": "MediaTek | makes phone processors, | Realtek makes networking chips, | Novatek makes display driver chips."
+   },
+   "keywords": [
+    "聯發科",
+    "瑞昱",
+    "聯詠"
+   ],
+   "cues": [
+    {
+     "id": "mt",
+     "text": "聯發科"
+    },
+    {
+     "id": "soc",
+     "text": "手機主晶片"
+    },
+    {
+     "id": "rt",
+     "text": "瑞昱"
+    },
+    {
+     "id": "net",
+     "text": "網路晶片"
+    },
+    {
+     "id": "nv",
+     "text": "聯詠"
+    },
+    {
+     "id": "drv",
+     "text": "驅動"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "各公司官網、數位時代、GlobalData"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "prod",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 198.4,
+      "y": 2.0,
+      "d": 60,
+      "elev": 12
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "up-tw",
+      "at": "voice-3",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "台灣：做什麼不同",
+      "tag": "公司官網、媒體報導",
+      "t": {
+       "tw": {
+        "at": "mt"
+       },
+       "mt": {
+        "at": "mt"
+       },
+       "soc": {
+        "at": "soc"
+       },
+       "rt": {
+        "at": "rt"
+       },
+       "net": {
+        "at": "net"
+       },
+       "nv": {
+        "at": "nv"
+       },
+       "drv": {
+        "at": "drv"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.6,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s8",
+   "beat": "cta",
+   "para": 8,
+   "narration": "但規格怎麼交到工廠？下一集看投片。留言 設計公司，拿資料。",
+   "tts": "但規格怎麼交到工廠？下一集看投片。留言 設計公司，拿資料。",
+   "subtitle": {
+    "zh": "但規格\n怎麼交到工廠？\n下一集看投片\n留言「設計公司」\n拿資料",
+    "en": "But how does a spec | reach the factory? | Next: tape-out. | Comment \"design company\" | for the notes."
+   },
+   "keywords": [
+    "規格",
+    "投片",
+    "留言"
+   ],
+   "cues": [
+    {
+     "id": "spec",
+     "text": "規格"
+    },
+    {
+     "id": "fab",
+     "text": "工廠"
+    },
+    {
+     "id": "steps",
+     "text": "怎麼交"
+    },
+    {
+     "id": "next",
+     "text": "下一集"
+    },
+    {
+     "id": "tape",
+     "text": "投片"
+    },
+    {
+     "id": "kw",
+     "text": "留言"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "next",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 244.5,
+      "y": -1.59,
+      "d": 69.95,
+      "elev": 20
+     },
+     {
+      "at": "spec",
+      "dur": 90,
+      "x": 244.5,
+      "y": 1.8,
+      "d": 60,
+      "elev": 22
+     }
+    ],
+    "labels": [
+     {
+      "part": "nMask",
+      "text": "光罩",
+      "en": "Photomask",
+      "color": "blue",
+      "at": "spec-10",
+      "until": "fab+12",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "nFab",
+      "text": "晶圓廠",
+      "en": "Fab",
+      "color": "amber",
+      "at": "fab+14",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "nData",
+      "at": "start",
+      "ramp": 6,
+      "until": "s9:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "up-next",
+      "at": "voice-3",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "下一集：從規格到投片",
+      "tag": "示意",
+      "t": {
+       "spec": {
+        "at": "spec"
+       },
+       "fab": {
+        "at": "fab"
+       },
+       "steps": {
+        "at": "steps"
+       },
+       "next": {
+        "at": "next"
+       },
+       "tape": {
+        "at": "tape"
+       },
+       "kw": {
+        "at": "kw"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.4,
+   "holdSec": 0.47,
+   "headSec": 0.15
+  },
+  {
+   "id": "s9",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "next": "從規格到投片",
+     "trail": [
+      "一顆晶片怎麼交給工廠"
+     ],
+     "comment": "設計公司",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}
