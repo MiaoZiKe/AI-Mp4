@@ -44,7 +44,7 @@ S = [
  ["一片晶圓怎麼切？", "下一集看", "晶圓切割與薄化", "留言「下游」", "拿資料"], ["How do you cut a wafer?", "Next episode:", "wafer dicing and thinning.", "Comment \"downstream\"", "for the full notes."],
  [("how", "怎麼切"), ("next", "下一集"), ("dice", "切割"), ("kw", "留言")], ["晶圓切割", "下游", "留言"], ["示意動畫，不是量測"], 0.15),
 ]
-HOLD = 0.5
+HOLD = 0.32  # 2026/11/30 新規格：幕間停頓句號後 0.45 秒（量到的人聲間隔＝hold＋約 0.13）
 TTS_SUB = {"文曄": "文葉"}
 scenes = []
 for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
@@ -54,7 +54,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     for z in zh[:-1]: assert len(re.sub(r"[ ，。？、「」]", "", z)) >= 3, ("字幕短語 <3 字", sid, z)
     for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", "").replace("　", ""), (sid, c)
     nch = len(re.sub(r"[，。？！、；：\s]", "", nar))
-    hold = 0.47 if sid == "s10" else HOLD; dur = round(0.2 + head + nch / 5.2 + hold, 1)
+    hold = HOLD; dur = round(0.2 + head + nch / 5.2 + hold, 1)
     tts = nar
     for a, b in TTS_SUB.items(): tts = tts.replace(a, b)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": tts,
