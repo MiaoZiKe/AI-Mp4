@@ -206,12 +206,12 @@ const FlagBox: React.FC<{ x: number; y: number; a: number; h?: number }> = ({ x,
 );
 type CoRow = { name: string; role: string; at: string };
 const CoRows: React.FC<P & { rows: CoRow[]; foot: string }> = ({ o, f, k, rows, foot }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, n = rows.length, gap = n > 4 ? 40 : n > 3 ? 58 : n > 2 ? 62 : 84, ph = n > 4 ? 34 : n > 3 ? 48 : n > 2 ? 52 : 58, px = n > 4 ? 24 : 30, fh = n > 4 ? 30 : 44;
+  const W = o.w ?? 952, Hh = o.h ?? 330, n = rows.length, gap = n > 4 ? 42 : n > 3 ? 58 : n > 2 ? 62 : 84, ph = n > 4 ? 38 : n > 3 ? 48 : n > 2 ? 52 : 58, px = n > 4 ? 28 : 30, fh = n > 4 ? 32 : 44;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     {rows.map((r, i) => { const a = on(f, T(o, r.at)), y = CT + 14 + i * gap; return (<g key={r.name}>
       <FlagBox x={24} y={y + (ph - fh) / 2} a={a} h={fh} />
       <NamePlate x={104} y={y} w={230} h={ph} t={r.name} a={a} px={px} />
-      <text x={358} y={y + ph / 2 + px * 0.34} style={zh(px - 1, H.text, 900)} opacity={0.4 + 0.6 * a}>{r.role}</text></g>); })}
+      <text x={n > 4 ? 400 : 358} y={y + ph / 2 + px * 0.34} style={zh(px - 1, H.text, 900)} opacity={0.4 + 0.6 * a}>{r.role}</text></g>); })}
     {n <= 3 && foot ? <text x={24} y={Hh - 18} style={zh(22, H.text2, 700)}>{foot}</text> : null}
   </Sv></Card>);
 };
