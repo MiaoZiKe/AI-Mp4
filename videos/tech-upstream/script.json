@@ -1,6 +1,7 @@
 {
  "slug": "tech-upstream",
- "prevEpisode": "3-13：伺服器主機板",
+ "seriesFirst": true,
+ "_開場豁免": "Andy 2026/11/30：總覽片「上游需要獨立，不用說明上集提到這類言論，直接說明整個流程」→ 不接前一集、kicker 不寫「接上集」（validate-three 開場銜接檢查以 seriesFirst 豁免；仍保留 3 秒內問句鉤子）",
  "title": "上游總覽：晶片設計公司有哪幾類（科技透明圈）",
  "asOf": "2026/11/30",
  "styleVersion": 3,
@@ -117,11 +118,11 @@
    "id": "s1",
    "beat": "hook",
    "para": 1,
-   "narration": "前一集的主機板塞滿晶片，是誰設計的？",
-   "tts": "前一集的主機板塞滿晶片，是誰設計的？",
+   "narration": "晶片交給工廠之前，誰在設計？",
+   "tts": "晶片交給工廠之前，誰在設計？",
    "subtitle": {
-    "zh": "前一集的主機板\n塞滿晶片\n是誰設計的？",
-    "en": "Last episode's motherboard | was packed with chips— | who designed them?"
+    "zh": "晶片交給工廠之前\n誰在設計？",
+    "en": "Before a chip reaches the factory, | who designs it?"
    },
    "keywords": [
     "主機板",
@@ -131,15 +132,15 @@
    "cues": [
     {
      "id": "prev",
-     "text": "前一集"
+     "text": "晶片"
     },
     {
      "id": "full",
-     "text": "塞滿"
+     "text": "工廠"
     },
     {
      "id": "who",
-     "text": "誰設計"
+     "text": "誰在設計"
     }
    ],
    "component": "ThreeScene",
@@ -148,7 +149,7 @@
    ],
    "props": {
     "hook": {
-     "kicker": "接上集：伺服器主機板",
+     "kicker": "上游總覽",
      "title": "晶片誰設計的？",
      "size": 120,
      "top": 272
@@ -1624,7 +1625,7 @@
       "w": 952,
       "h": 330,
       "avoid": false,
-      "title": "系列 4・上游",
+      "title": "上游總覽",
       "tag": "示意，非特定機型",
       "t": {
        "prev": {
@@ -1644,7 +1645,7 @@
      }
     ]
    },
-   "durationSec": 3.7,
+   "durationSec": 3.0,
    "holdSec": 0.47,
    "pauseAfter": 0.47
   },

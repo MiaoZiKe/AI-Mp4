@@ -10,9 +10,9 @@ MODEL = json.load(open(os.path.join(HERE, "model.json")))
 INFO = MODEL["info"]
 ASOF = "2026/11/30"
 S = [
-("s1", "hook", "前一集的主機板塞滿晶片，是誰設計的？",
- ["前一集的主機板", "塞滿晶片", "是誰設計的？"], ["Last episode's motherboard", "was packed with chips—", "who designed them?"],
- [("prev", "前一集"), ("full", "塞滿"), ("who", "誰設計")], ["主機板", "晶片", "設計"], ["示意，非特定機型"], 0.0),
+("s1", "hook", "晶片交給工廠之前，誰在設計？",
+ ["晶片交給工廠之前", "誰在設計？"], ["Before a chip reaches the factory,", "who designs it?"],
+ [("prev", "晶片"), ("full", "工廠"), ("who", "誰在設計")], ["主機板", "晶片", "設計"], ["示意，非特定機型"], 0.0),
 ("s2", "mechanism", "晶片太複雜，很少一家全包，所以分兩類，賣工具服務，和賣晶片。",
  ["晶片太複雜", "很少一家全包", "所以分兩類", "賣工具服務", "和賣晶片"], ["Chips are too complex", "for one company to do it all,", "so there are two kinds:", "those selling tools and services,", "and those selling chips."],
  [("cplx", "太複雜"), ("all", "全包"), ("two", "兩類"), ("tool", "賣工具服務"), ("chip", "賣晶片")], ["兩類", "工具", "晶片"], ["數位時代（ASIC 設計服務說明）；示意"], 0.15),
@@ -57,7 +57,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     scenes.append(sc)
 md = open(os.path.join(HERE, "script.md")).read()
 for s in scenes: assert s["narration"] in md, ("念稿和 script.md 不一致", s["id"])
-scenes[0]["props"]["hook"] = {"kicker": "接上集：伺服器主機板", "title": "晶片誰設計的？", "size": 120, "top": 272}
+scenes[0]["props"]["hook"] = {"kicker": "上游總覽", "title": "晶片誰設計的？", "size": 120, "top": 272}
 scenes.append({"id": "s9", "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
                "props": {"endCard": {"next": "從規格到投片", "trail": ["一顆晶片怎麼交給工廠"], "comment": "設計公司", "logoAnim": "transparent"}}})
 
@@ -177,7 +177,7 @@ P["s1"] = {"zoom": [{"to": "board", "at": "start-30", "dur": 1}],
  "shift": VIS,
  "run": [run("bTraffic", "start-30", "s2:two-6", 8), run("bTraffic2", "start-30", "s2:two-6", 8), run("bPrintGlow", "who", "s2:two-6", 6)],
  "labels": [],
- "overlay": [sec("up-hook", "start", nxt("s1"), "系列 4・上游", "示意，非特定機型", {"prev": "prev", "full": "full", "these": "full", "who": "who"}, cut=True)]}
+ "overlay": [sec("up-hook", "start", nxt("s1"), "上游總覽", "示意，非特定機型", {"prev": "prev", "full": "full", "these": "full", "who": "who"}, cut=True)]}
 P["s2"] = {"zoom": [{"to": "board", "at": "start-8", "dur": 1}, {"to": "map", "at": "two-8", "dur": 1}],
  "shot": [shot(CC, BX, -2.0, 56, 46, 1), shot("two-8", SX, -0.8, 48, 16, 1)],
  "labels": [lab("bAcc", "AI 加速器", "AI accelerator", "blue", "cplx", "two-10", xy=[260, 330]), lab("sTool", "賣工具服務", "Tools & services", "blue", "two", "chip-8", xy=[260, 330]), lab("sChip", "賣晶片", "Chips", "amber", "chip-8", "end", xy=[820, 330])],
@@ -229,7 +229,7 @@ levels = [lv("board", "伺服器主機板（示意）", "SERVER BOARD", "30 cm",
           lv("eda", "設計軟體（示意）", "EDA", "1 m", "20 cm"), lv("ip", "矽智財（示意）", "SILICON IP", "10 mm", "2 mm"),
           lv("svc", "設計服務（示意）", "DESIGN SERVICE", "5 m", "1 m"), lv("prod", "產品別（示意）", "BY PRODUCT", "1 m", "20 cm"), lv("next", "下一集（示意）", "NEXT", "5 m", "1 m")]
 levels[0]["handoff3D"] = True
-out = {"slug": "tech-upstream", "prevEpisode": "3-13：伺服器主機板", "title": "上游總覽：晶片設計公司有哪幾類（科技透明圈）", "asOf": ASOF, "styleVersion": 3, "stage": "three",
+out = {"slug": "tech-upstream", "seriesFirst": True, "_開場豁免": "Andy 2026/11/30：總覽片「上游需要獨立，不用說明上集提到這類言論，直接說明整個流程」→ 不接前一集、kicker 不寫「接上集」（validate-three 開場銜接檢查以 seriesFirst 豁免；仍保留 3 秒內問句鉤子）", "title": "上游總覽：晶片設計公司有哪幾類（科技透明圈）", "asOf": ASOF, "styleVersion": 3, "stage": "three",
        "channel": {"name": "科技透明圈", "tag": "上游：晶片設計", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b",
                  "_說明": "旁白金手指第三版（tech-andy-fixes 第 34 條）；第 43 條 API 配音由 tts-pitch-take.sh"},

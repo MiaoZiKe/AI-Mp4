@@ -62,16 +62,16 @@ const MiniBoard: React.FC<{ x: number; y: number; a: number; q?: number }> = ({ 
   {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={x + 14 + i * 22} y={y + 118} width={14} height={14} fill="#59606C" />)}
 </g>);
 
-// ── up-hook：前一集的主機板塞滿晶片 → 這些晶片是誰設計的？──
+// ── up-hook：晶片交給工廠之前，誰在設計？（Andy 11/30：總覽片獨立，不接前一集）──
 const Hook: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, pv = on(f, T(o, "prev")), fu = on(f, T(o, "full")), th = on(f, T(o, "these")), wh = on(f, T(o, "who"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <MiniBoard x={36} y={CT + 40} a={Math.max(pv, fu)} q={fu * (1 - wh)} />
     <g opacity={wh}><rect x={60} y={CT + 8} width={100} height={26} fill="none" stroke="#3D8BFF" strokeWidth={3} strokeDasharray="8 5" /><text x={180} y={CT + 30} style={zh(24, BLUE, 900)}>設計圖？</text></g>
     <Sep x={334} />
-    <Row x={360} y={CT + 56} t="前一集：伺服器主機板" c={H.text2} a={pv} />
-    <Row x={360} y={CT + 122} t="板子塞滿各種晶片" c={BLUE} a={Math.max(fu, th)} />
-    <Row x={360} y={CT + 188} t="這些晶片，是誰設計的？" c={H.amber} a={wh} />
+    <Row x={360} y={CT + 56} t="主機板裡的每顆晶片" c={H.text2} a={pv} />
+    <Row x={360} y={CT + 122} t="交給工廠之前" c={BLUE} a={Math.max(fu, th)} />
+    <Row x={360} y={CT + 188} t="是誰在設計？" c={H.amber} a={wh} />
   </Sv></Card>);
 };
 // ── up-two：晶片太複雜，很少一家全包 → 分兩類：賣工具、賣晶片 ──
