@@ -6,6 +6,8 @@
 - 站別：B 伺服器主機板＋浮出設計圖｜S 兩類（賣工具和服務／賣晶片）｜E 設計軟體工作站（房子線框→晶片版圖→掃描驗證；牆面三家外商 LOGO）｜I 矽智財積木拼入晶片底板（力旺）｜D 設計服務輸送線（規格→設計→晶圓廠代工→封測→量產；創意電子、世芯）｜P 六座產品展示台（3×2；聯發科、瑞昱、聯詠）｜N 規格→版圖→光罩→工廠。
 - 鏡頭高度與距離由 rect-probe 調校，寫在 genscript.py 的 SHOT_TUNE（主素材框 y≈380–1060）。
 - 雙審：機構 r1 元件擬真度 8／元件細節 8（docs/reviews/2026-11-30-upstream-mech.md）；物理 r2 8.3（-physics.md）。六項檢查 0 error（validate、layout-check、card-overlap、kinematics、flow、precheck）。
+- 成片 v1（2026/11/30）：renders/series2 `renders/tech-upstream.v1.mp4`（render-chunks run 46345301676；66.07 秒、1982 幀、1080×1920 H.264、−15.6 LUFS；torn-check 撕裂 0 幀；silencedetect −40dB／1.0 秒 0 段）；原始配音 `renders/tech-upstream-take.orig.wav`。
+- 配音：`NODE_USE_ENV_PROXY=1 bash scripts/three/tts-pitch-take.sh tech-upstream` → 第 1 版收下（f0 中位 126.3 Hz、起伏 IQR 61.2；規格 andy-fixes 第 41 條 115–135／≥38），原始 62.25 秒；tts-requests.json 記 3 筆（前 2 筆失敗重送）。`make-tech.sh --atempo=1.0`；人聲段 62.1 秒、260 字 → 含停頓 4.19 字／秒；換幕停 0.60–0.63 秒。
 
 ## 已知問題
 - 創意電子、世芯、力旺沒有 Commons 原檔 LOGO → 文字名牌。
