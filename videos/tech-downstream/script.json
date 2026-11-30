@@ -1,0 +1,3123 @@
+{
+ "slug": "tech-downstream",
+ "prevEpisode": "M6：材料分析與故障分析",
+ "title": "下游總覽：晶片做好之後還要經過哪幾關（科技透明圈）",
+ "asOf": "2026/11/30",
+ "styleVersion": 3,
+ "stage": "three",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "晶片往下游走",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指第三版（tech-andy-fixes 第 34 條）；第 43 條 API 配音由 tts-pitch-take.sh"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "cut",
+    "label": "切割機（示意）",
+    "en": "DICING SAW",
+    "field": "60 cm",
+    "ruler": "10 cm",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "stack",
+    "label": "晶片・載板・主機板（示意）",
+    "en": "CHIP STACK",
+    "field": "30 mm",
+    "ruler": "5 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "pkg",
+    "label": "導線架上的晶片（示意）",
+    "en": "WIRE BOND",
+    "field": "20 mm",
+    "ruler": "1 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "test",
+    "label": "測試區（示意）",
+    "en": "TEST CELL",
+    "field": "2 m",
+    "ruler": "50 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "dist",
+    "label": "通路倉庫（示意）",
+    "en": "WAREHOUSE",
+    "field": "10 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "board",
+    "label": "主機板（示意）",
+    "en": "BOARD",
+    "field": "50 cm",
+    "ruler": "5 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "co",
+    "label": "台灣公司（示意）",
+    "en": "TAIWAN",
+    "field": "10 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意，非特定廠牌實機"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "晶片做好後",
+   "還要過幾關"
+  ],
+  "sub": "切割・封裝・測試・通路",
+  "frame": 40
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "前一集說要切晶圓，切完就能用嗎？還不行，先看整個下游。",
+   "tts": "前一集說要切晶圓，切完就能用嗎？還不行，先看整個下游。",
+   "subtitle": {
+    "zh": "前一集說要切晶圓\n切完就能用嗎？\n還不行\n先看整個下游",
+    "en": "Last time: dice the wafer. | Is a chip ready once it's cut? | Not yet. | First, the whole downstream."
+   },
+   "keywords": [
+    "切晶圓",
+    "下游"
+   ],
+   "cues": [
+    {
+     "id": "prev",
+     "text": "前一集"
+    },
+    {
+     "id": "cut",
+     "text": "切晶圓"
+    },
+    {
+     "id": "use",
+     "text": "能用嗎"
+    },
+    {
+     "id": "no",
+     "text": "還不行"
+    },
+    {
+     "id": "down",
+     "text": "下游"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意"
+   ],
+   "props": {
+    "hook": {
+     "kicker": "接上集：材料分析與故障分析",
+     "title": "切完就能用嗎？",
+     "size": 120,
+     "top": 272
+    },
+    "zoom": [
+     {
+      "to": "cut",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 1.0,
+      "y": 9.0,
+      "d": 109,
+      "elev": 30
+     },
+     {
+      "at": "start",
+      "dur": 150,
+      "x": 1.0,
+      "y": 9.0,
+      "d": 101,
+      "elev": 28
+     }
+    ],
+    "shift": [
+     {
+      "layer": "dcBase",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcBase",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcCol",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcCol",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcSpindle",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcSpindle",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcFlangeR",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcFlangeR",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcBlade",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcBlade",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcFlangeF",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcFlangeF",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcNut",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcNut",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcCover",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcCover",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcChuck",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcChuck",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcClamp0",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcClamp0",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcClamp1",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcClamp1",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcClamp2",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcClamp2",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcClamp3",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcClamp3",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcFrame",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcFrame",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcTape",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcTape",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcWafer",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcWafer",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcKerf0",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcKerf0",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcKerf1",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcKerf1",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcKerf2",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcKerf2",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcKerf3",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcKerf3",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcKerf4",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcKerf4",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcKerf5",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dcKerf5",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fldc",
+      "at": "s2:voice-4",
+      "until": "s3:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fldc",
+      "at": "s4:voice-4",
+      "until": "s11:voice+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbMb",
+      "at": "s1:start-40",
+      "until": "s2:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbMb",
+      "at": "s3:voice-4",
+      "until": "s5:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbMb",
+      "at": "s6:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbBalls",
+      "at": "s1:start-40",
+      "until": "s2:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbBalls",
+      "at": "s3:voice-4",
+      "until": "s5:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbBalls",
+      "at": "s6:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbSub",
+      "at": "s1:start-40",
+      "until": "s2:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbSub",
+      "at": "s3:voice-4",
+      "until": "s5:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbSub",
+      "at": "s6:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbChip",
+      "at": "s1:start-40",
+      "until": "s2:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbChip",
+      "at": "s3:voice-4",
+      "until": "s5:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbChip",
+      "at": "s6:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbBumps",
+      "at": "s1:start-40",
+      "until": "s2:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbBumps",
+      "at": "s3:voice-4",
+      "until": "s5:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbBumps",
+      "at": "s6:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbChipGlow",
+      "at": "s1:start-40",
+      "until": "s2:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbChipGlow",
+      "at": "s3:voice-4",
+      "until": "s5:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbChipGlow",
+      "at": "s6:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbLfA",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbLfA",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbDieA",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbDieA",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbPadGlowA",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbPadGlowA",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbLeadGlowA",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbLeadGlowA",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA0",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA0",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA1",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA1",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA2",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA2",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA3",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA3",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA4",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA4",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA5",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA5",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA6",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA6",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA7",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA7",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA8",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA8",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA9",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA9",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA10",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA10",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA11",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA11",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA12",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA12",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA13",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbWA13",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbMoldA",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbMoldA",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbBallsA",
+      "at": "s1:start-40",
+      "until": "s4:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "wbBallsA",
+      "at": "s5:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTMain",
+      "at": "s1:start-40",
+      "until": "s6:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTMain",
+      "at": "s7:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTCable",
+      "at": "s1:start-40",
+      "until": "s6:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTCable",
+      "at": "s7:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTMan",
+      "at": "s1:start-40",
+      "until": "s6:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTMan",
+      "at": "s7:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTHdBase",
+      "at": "s1:start-40",
+      "until": "s6:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTHdBase",
+      "at": "s7:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTHdCardA",
+      "at": "s1:start-40",
+      "until": "s6:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTHdCardA",
+      "at": "s7:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTHdCardB",
+      "at": "s1:start-40",
+      "until": "s6:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTHdCardB",
+      "at": "s7:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTHdCase",
+      "at": "s1:start-40",
+      "until": "s6:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTHdCase",
+      "at": "s7:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTHand",
+      "at": "s1:start-40",
+      "until": "s6:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tsTHand",
+      "at": "s7:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "flts",
+      "at": "s1:start-40",
+      "until": "s6:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "flts",
+      "at": "s7:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCRack",
+      "at": "s1:start-40",
+      "until": "s7:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCRack",
+      "at": "s7:last-2",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCLine",
+      "at": "s1:start-40",
+      "until": "s7:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCLine",
+      "at": "s7:last-2",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCShelf",
+      "at": "s1:start-40",
+      "until": "s7:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCShelf",
+      "at": "s7:last-2",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCSB0",
+      "at": "s1:start-40",
+      "until": "s7:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCSB0",
+      "at": "s7:last-2",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCSB1",
+      "at": "s1:start-40",
+      "until": "s7:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCSB1",
+      "at": "s7:last-2",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCSB2",
+      "at": "s1:start-40",
+      "until": "s7:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCSB2",
+      "at": "s7:last-2",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCSB3",
+      "at": "s1:start-40",
+      "until": "s7:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCSB3",
+      "at": "s7:last-2",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCCart",
+      "at": "s1:start-40",
+      "until": "s7:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCCart",
+      "at": "s7:last-2",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCLoad",
+      "at": "s1:start-40",
+      "until": "s7:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCLoad",
+      "at": "s7:last-2",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCRoad",
+      "at": "s1:start-40",
+      "until": "s7:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "irCRoad",
+      "at": "s7:last-2",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "flir",
+      "at": "s1:start-40",
+      "until": "s7:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "flir",
+      "at": "s7:last-2",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "inNPCB",
+      "at": "s1:start-40",
+      "until": "s7:last-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "inNPCB",
+      "at": "s8:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "inNChip",
+      "at": "s1:start-40",
+      "until": "s7:last-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "inNChip",
+      "at": "s8:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "inNEdge",
+      "at": "s1:start-40",
+      "until": "s7:last-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "inNEdge",
+      "at": "s8:voice-4",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coAse",
+      "at": "s1:start-40",
+      "until": "s8:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coAse",
+      "at": "s11:voice+14",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coPti",
+      "at": "s1:start-40",
+      "until": "s8:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coPti",
+      "at": "s11:voice+14",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coUnimicron",
+      "at": "s1:start-40",
+      "until": "s8:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coUnimicron",
+      "at": "s11:voice+14",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coNanyapcb",
+      "at": "s1:start-40",
+      "until": "s8:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coNanyapcb",
+      "at": "s11:voice+14",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coKinsus",
+      "at": "s1:start-40",
+      "until": "s8:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coKinsus",
+      "at": "s11:voice+14",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coKyec",
+      "at": "s1:start-40",
+      "until": "s8:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coKyec",
+      "at": "s11:voice+14",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coWpg",
+      "at": "s1:start-40",
+      "until": "s8:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coWpg",
+      "at": "s11:voice+14",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coWt",
+      "at": "s1:start-40",
+      "until": "s8:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coWt",
+      "at": "s11:voice+14",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "flco",
+      "at": "s1:start-40",
+      "until": "s8:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "flco",
+      "at": "s11:voice+14",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbSub",
+      "at": "s2:start-2",
+      "until": "s5:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbBalls",
+      "at": "s2:start-2",
+      "until": "s5:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbMb",
+      "at": "s2:start-2",
+      "until": "s5:voice-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kbChip",
+      "at": "s5:sub+4",
+      "until": "s5:mb+30",
+      "dur": 18,
+      "dy": 2.4
+     },
+     {
+      "layer": "kbBumps",
+      "at": "s5:sub+4",
+      "until": "s5:mb+30",
+      "dur": 18,
+      "dy": 2.4
+     },
+     {
+      "layer": "kbChipGlow",
+      "at": "s5:sub+4",
+      "until": "s5:mb+30",
+      "dur": 18,
+      "dy": 2.4
+     },
+     {
+      "layer": "kbMb",
+      "at": "s5:sub+8",
+      "until": "s5:mb+30",
+      "dur": 18,
+      "dy": -2.0
+     },
+     {
+      "layer": "wbMoldA",
+      "at": "s1:start-40",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "coAse",
+      "at": "s1:start-40",
+      "until": "s8:ase-6",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "coPti",
+      "at": "s1:start-40",
+      "until": "s8:pti-6",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "coUnimicron",
+      "at": "s1:start-40",
+      "until": "s9:uni-6",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "coNanyapcb",
+      "at": "s1:start-40",
+      "until": "s9:nya-6",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "coKinsus",
+      "at": "s1:start-40",
+      "until": "s9:kin-6",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "coKyec",
+      "at": "s1:start-40",
+      "until": "s9:kyec-6",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "coWpg",
+      "at": "s1:start-40",
+      "until": "s10:wpg-6",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "coWt",
+      "at": "s1:start-40",
+      "until": "s10:wt-6",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     }
+    ],
+    "run": [
+     {
+      "id": "dcTableFeed",
+      "at": "start-30",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "dcBladeSpin",
+      "at": "start-30",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "dcWater",
+      "at": "start-30",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "dcWater2",
+      "at": "start-30",
+      "ramp": 6,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "dcWafer",
+      "text": "晶圓",
+      "en": "Wafer",
+      "color": "blue",
+      "at": "cut-4",
+      "until": "end",
+      "cut": true
+     },
+     {
+      "part": "dcBlade",
+      "text": "切割刀片",
+      "en": "Dicing blade",
+      "color": "amber",
+      "at": "use-4",
+      "until": "end",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "dsn-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "系列 3・下游總覽",
+      "tag": "示意",
+      "t": {
+       "prev": {
+        "at": "prev"
+       },
+       "use": {
+        "at": "use"
+       },
+       "no": {
+        "at": "no"
+       },
+       "down": {
+        "at": "down"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.1,
+   "holdSec": 0.47,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s2",
+   "beat": "you",
+   "para": 2,
+   "narration": "晶片又小又脆，像蛋糕，要裝盒才帶得走；晶片也得包好。",
+   "tts": "晶片又小又脆，像蛋糕，要裝盒才帶得走；晶片也得包好。",
+   "subtitle": {
+    "zh": "晶片又小又脆\n像蛋糕\n要裝盒才帶得走\n晶片也得包好",
+    "en": "Chips are tiny and fragile, | like a cake: | it needs a box to travel. | Chips must be packaged too."
+   },
+   "keywords": [
+    "又小又脆",
+    "蛋糕",
+    "包好"
+   ],
+   "cues": [
+    {
+     "id": "tiny",
+     "text": "又小"
+    },
+    {
+     "id": "frag",
+     "text": "又脆"
+    },
+    {
+     "id": "cake",
+     "text": "蛋糕"
+    },
+    {
+     "id": "box",
+     "text": "裝盒"
+    },
+    {
+     "id": "pack",
+     "text": "包好"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "stack",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 200,
+      "y": 0.6,
+      "d": 30,
+      "elev": 30
+     },
+     {
+      "at": "start",
+      "dur": 120,
+      "x": 200,
+      "y": 0.4,
+      "d": 26,
+      "elev": 28
+     }
+    ],
+    "labels": [
+     {
+      "part": "kbChip",
+      "text": "裸晶片",
+      "en": "Bare die",
+      "color": "amber",
+      "at": "tiny",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "kbChipGlow",
+      "at": "frag",
+      "ramp": 6,
+      "until": "s3:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "dsn-why",
+      "at": "voice-3",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "為什麼要有下游",
+      "tag": "示意",
+      "t": {
+       "tiny": {
+        "at": "tiny"
+       },
+       "frag": {
+        "at": "frag"
+       },
+       "cake": {
+        "at": "cake"
+       },
+       "box": {
+        "at": "box"
+       },
+       "pack": {
+        "at": "pack"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.1,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s3",
+   "beat": "mechanism",
+   "para": 3,
+   "narration": "第一關切割，晶圓磨薄，再沿格線切開。",
+   "tts": "第一關切割，晶圓磨薄，再沿格線切開。",
+   "subtitle": {
+    "zh": "第一關切割\n晶圓磨薄\n再沿格線切開",
+    "en": "Stage one: dicing. | Grind the wafer thin, | then cut along the grid."
+   },
+   "keywords": [
+    "切割",
+    "磨薄",
+    "格線"
+   ],
+   "cues": [
+    {
+     "id": "cut",
+     "text": "切割"
+    },
+    {
+     "id": "thin",
+     "text": "磨薄"
+    },
+    {
+     "id": "grid",
+     "text": "格線"
+    },
+    {
+     "id": "dice",
+     "text": "切開"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "DISCO 官方應用說明（研磨、切割）；示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "cut",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 0.4,
+      "y": 9.82,
+      "d": 58,
+      "elev": 6,
+      "yaw": -0.75
+     },
+     {
+      "at": "thin",
+      "dur": 40,
+      "x": 0.4,
+      "y": 9.62,
+      "d": 58,
+      "elev": 6
+     },
+     {
+      "at": "grid",
+      "dur": 24,
+      "x": 1.0,
+      "y": 9.02,
+      "d": 56,
+      "elev": 8,
+      "yaw": 0.4
+     }
+    ],
+    "labels": [
+     {
+      "part": "dcBlade",
+      "text": "鑽石刀片",
+      "en": "Diamond blade",
+      "color": "amber",
+      "at": "cut+4",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     },
+     {
+      "part": "dcNozzle",
+      "text": "冷卻水",
+      "en": "Coolant",
+      "color": "blue",
+      "at": "grid-14",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     },
+     {
+      "part": "dcWafer",
+      "text": "晶圓",
+      "en": "Wafer",
+      "color": "blue",
+      "at": "cut+10",
+      "until": "grid-16",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "dcBladeSpin",
+      "at": "start",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "dcWater",
+      "at": "start",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "dcWater2",
+      "at": "start",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "dcSawDust",
+      "at": "grid",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "dcTableFeed",
+      "at": "grid",
+      "ramp": 6,
+      "until": "s4:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "dsn-cut",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "第一關：切割與薄化",
+      "tag": "示意",
+      "t": {
+       "cut": {
+        "at": "cut"
+       },
+       "thin": {
+        "at": "thin"
+       },
+       "grid": {
+        "at": "grid"
+       },
+       "dice": {
+        "at": "dice"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 3.7,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s4",
+   "beat": "mechanism",
+   "para": 4,
+   "narration": "第二關封裝，替晶片接線、包好：打線、覆晶、扇出和先進封裝。",
+   "tts": "第二關封裝，替晶片接線、包好：打線、覆晶、扇出和先進封裝。",
+   "subtitle": {
+    "zh": "第二關封裝\n替晶片接線、包好\n打線、覆晶\n扇出和先進封裝",
+    "en": "Stage two: packaging, | wiring the chip and sealing it: | wire bond, flip chip, | fan-out and advanced packaging."
+   },
+   "keywords": [
+    "封裝",
+    "打線",
+    "覆晶"
+   ],
+   "cues": [
+    {
+     "id": "pkg",
+     "text": "封裝"
+    },
+    {
+     "id": "wire",
+     "text": "接線"
+    },
+    {
+     "id": "seal",
+     "text": "包好"
+    },
+    {
+     "id": "wb",
+     "text": "打線"
+    },
+    {
+     "id": "fc",
+     "text": "覆晶"
+    },
+    {
+     "id": "fo",
+     "text": "扇出"
+    },
+    {
+     "id": "adv",
+     "text": "先進封裝"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "日月光官網（覆晶、扇出）；示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "pkg",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 400,
+      "y": -4.0,
+      "d": 62,
+      "elev": 42,
+      "yaw": 0.35
+     },
+     {
+      "at": "pkg",
+      "dur": 60,
+      "x": 400,
+      "y": -4.0,
+      "d": 56,
+      "elev": 40
+     },
+     {
+      "at": "wb-6",
+      "dur": 50,
+      "x": 401.0,
+      "y": -3.0,
+      "d": 46,
+      "elev": 46
+     }
+    ],
+    "labels": [
+     {
+      "part": "wbDieA",
+      "text": "晶片",
+      "en": "Die",
+      "color": "blue",
+      "at": "pkg",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     },
+     {
+      "part": "wbWireA",
+      "text": "金線（打線）",
+      "en": "Bond wires",
+      "color": "amber",
+      "at": "wire",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       780,
+       330
+      ]
+     },
+     {
+      "part": "wbPadA",
+      "text": "焊墊",
+      "en": "Bond pads",
+      "color": "blue",
+      "at": "seal",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       780,
+       990
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "wbPadPulseA",
+      "at": "wire-6",
+      "ramp": 6,
+      "until": "s5:start"
+     },
+     {
+      "id": "wbLeadPulseA",
+      "at": "wire",
+      "ramp": 6,
+      "until": "s5:start"
+     },
+     {
+      "id": "wbCurrentA",
+      "at": "wb-4",
+      "ramp": 6,
+      "until": "s5:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "dsn-pkg",
+      "at": "voice-3",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "第二關：封裝的四種接法",
+      "tag": "示意",
+      "t": {
+       "pkg": {
+        "at": "pkg"
+       },
+       "wire": {
+        "at": "wire"
+       },
+       "seal": {
+        "at": "seal"
+       },
+       "wb": {
+        "at": "wb"
+       },
+       "fc": {
+        "at": "fc"
+       },
+       "fo": {
+        "at": "fo"
+       },
+       "adv": {
+        "at": "adv"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.2,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s5",
+   "beat": "mechanism",
+   "para": 5,
+   "narration": "封裝底下墊著載板，像轉接頭讓粗細兩頭接起來，把細接點放寬給主機板。",
+   "tts": "封裝底下墊著載板，像轉接頭讓粗細兩頭接起來，把細接點放寬給主機板。",
+   "subtitle": {
+    "zh": "封裝底下墊著載板\n像轉接頭\n讓粗細兩頭接起來\n把細接點\n放寬給主機板",
+    "en": "Under the package sits a substrate, | like an adapter | joining a fine end to a coarse one: | it takes the chip's tiny contacts | and spreads them out for the board."
+   },
+   "keywords": [
+    "載板",
+    "轉接頭",
+    "主機板"
+   ],
+   "cues": [
+    {
+     "id": "sub",
+     "text": "載板"
+    },
+    {
+     "id": "adp",
+     "text": "轉接頭"
+    },
+    {
+     "id": "two",
+     "text": "兩頭"
+    },
+    {
+     "id": "fine",
+     "text": "細接點"
+    },
+    {
+     "id": "wide",
+     "text": "放寬"
+    },
+    {
+     "id": "mb",
+     "text": "給主機板"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "專利 US 8993378、ECTC 2023；示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "stack",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 200,
+      "y": 0.0,
+      "d": 56,
+      "elev": 18
+     },
+     {
+      "at": "sub",
+      "dur": 40,
+      "x": 200,
+      "y": -0.6,
+      "d": 52,
+      "elev": 16
+     }
+    ],
+    "labels": [
+     {
+      "part": "kbChip",
+      "text": "晶片",
+      "en": "Chip",
+      "color": "blue",
+      "at": "sub+8",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       260,
+       330
+      ]
+     },
+     {
+      "part": "kbSub",
+      "text": "載板",
+      "en": "Substrate",
+      "color": "amber",
+      "at": "sub+12",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       820,
+       330
+      ]
+     },
+     {
+      "part": "kbBalls",
+      "text": "大顆錫球",
+      "en": "Solder balls",
+      "color": "blue",
+      "at": "fine",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       260,
+       990
+      ]
+     },
+     {
+      "part": "kbMb",
+      "text": "主機板",
+      "en": "Motherboard",
+      "color": "blue",
+      "at": "wide",
+      "until": "end",
+      "cut": true,
+      "xy": [
+       820,
+       990
+      ]
+     }
+    ],
+    "run": [
+     {
+      "id": "kbChipGlow",
+      "at": "fine",
+      "ramp": 6,
+      "until": "s6:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "dsn-sub",
+      "at": "voice-3",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "載板：晶片底下的轉接頭",
+      "tag": "示意",
+      "t": {
+       "sub": {
+        "at": "sub"
+       },
+       "adp": {
+        "at": "adp"
+       },
+       "two": {
+        "at": "two"
+       },
+       "fine": {
+        "at": "fine"
+       },
+       "wide": {
+        "at": "wide"
+       },
+       "mb": {
+        "at": "mb"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.6,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s6",
+   "beat": "mechanism",
+   "para": 6,
+   "narration": "第三關測試，像體檢一項項驗，不合格不放行；晶片也是，壞的挑掉。",
+   "tts": "第三關測試，像體檢一項項驗，不合格不放行；晶片也是，壞的挑掉。",
+   "subtitle": {
+    "zh": "第三關測試\n像體檢一項項驗\n不合格不放行\n晶片也是\n壞的挑掉",
+    "en": "Stage three: testing. | Like a checkup, item by item: | fail and you don't pass. | Chips are the same: | bad ones are picked out."
+   },
+   "keywords": [
+    "測試",
+    "體檢",
+    "挑掉"
+   ],
+   "cues": [
+    {
+     "id": "test",
+     "text": "測試"
+    },
+    {
+     "id": "check",
+     "text": "體檢"
+    },
+    {
+     "id": "item",
+     "text": "一項項"
+    },
+    {
+     "id": "fail",
+     "text": "不合格"
+    },
+    {
+     "id": "chip",
+     "text": "晶片也是"
+    },
+    {
+     "id": "bad",
+     "text": "壞的"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "專利 US 10118200；示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "test",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 599.2,
+      "y": 6.8,
+      "d": 84,
+      "elev": 20
+     },
+     {
+      "at": "test",
+      "dur": 90,
+      "x": 599.2,
+      "y": 6.4,
+      "d": 78,
+      "elev": 18
+     }
+    ],
+    "labels": [
+     {
+      "part": "tsTMain",
+      "text": "測試機",
+      "en": "Tester",
+      "color": "blue",
+      "at": "test",
+      "until": "end",
+      "cut": true
+     },
+     {
+      "part": "tsTHand",
+      "text": "分選機",
+      "en": "Handler",
+      "color": "blue",
+      "at": "item",
+      "until": "end",
+      "cut": true
+     },
+     {
+      "part": "tsTSock",
+      "text": "測試座",
+      "en": "Test socket",
+      "color": "amber",
+      "at": "chip",
+      "until": "end",
+      "cut": true
+     }
+    ],
+    "run": [
+     {
+      "id": "tsTSigOut",
+      "at": "check",
+      "ramp": 8,
+      "until": "s7:start"
+     },
+     {
+      "id": "tsTSigBack",
+      "at": "item",
+      "ramp": 8,
+      "until": "s7:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "dsn-test",
+      "at": "voice-3",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "第三關：測試",
+      "tag": "示意",
+      "t": {
+       "test": {
+        "at": "test"
+       },
+       "check": {
+        "at": "check"
+       },
+       "item": {
+        "at": "item"
+       },
+       "fail": {
+        "at": "fail"
+       },
+       "chip": {
+        "at": "chip"
+       },
+       "bad": {
+        "at": "bad"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.8,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s7",
+   "beat": "twist",
+   "para": 7,
+   "narration": "第四關通路，像批發商整批買、拆小量賣，分給工廠。最後焊到主機板。",
+   "tts": "第四關通路，像批發商整批買、拆小量賣，分給工廠。最後焊到主機板。",
+   "subtitle": {
+    "zh": "第四關通路\n像批發商\n整批買、拆小量賣\n分給工廠\n最後焊到主機板",
+    "en": "Stage four: distribution, | like a wholesaler: | buy in bulk, sell in small lots, | handing chips out to factories. | Finally, they're soldered to boards."
+   },
+   "keywords": [
+    "通路",
+    "批發商",
+    "主機板"
+   ],
+   "cues": [
+    {
+     "id": "dist",
+     "text": "通路"
+    },
+    {
+     "id": "whole",
+     "text": "批發商"
+    },
+    {
+     "id": "bulk",
+     "text": "整批買"
+    },
+    {
+     "id": "small",
+     "text": "拆小量"
+    },
+    {
+     "id": "fab",
+     "text": "分給工廠"
+    },
+    {
+     "id": "last",
+     "text": "最後"
+    },
+    {
+     "id": "solder",
+     "text": "焊到"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "TechNews、經濟日報；示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "dist",
+      "at": "voice-4",
+      "dur": 1
+     },
+     {
+      "to": "board",
+      "at": "last-2",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 800.9,
+      "y": 2.2,
+      "d": 47,
+      "elev": 18
+     },
+     {
+      "at": "bulk",
+      "dur": 60,
+      "x": 800.9,
+      "y": 2.0,
+      "d": 44,
+      "elev": 18
+     },
+     {
+      "at": "last-2",
+      "dur": 1,
+      "x": 999.8,
+      "y": 0.0,
+      "d": 32,
+      "elev": 32
+     }
+    ],
+    "labels": [
+     {
+      "part": "irCRackA",
+      "text": "通路倉庫",
+      "en": "Warehouse",
+      "color": "blue",
+      "at": "dist",
+      "until": "last-8",
+      "cut": true,
+      "xy": [
+       300,
+       330
+      ]
+     },
+     {
+      "part": "irCShelfA",
+      "text": "分批送到工廠",
+      "en": "To factories",
+      "color": "amber",
+      "at": "small",
+      "until": "last-8",
+      "cut": true,
+      "xy": [
+       780,
+       330
+      ]
+     },
+     {
+      "part": "inNChipA",
+      "text": "晶片焊到主機板",
+      "en": "Soldered to the board",
+      "color": "amber",
+      "at": "last+4",
+      "until": "end",
+      "cut": true
+     }
+    ],
+    "run": [
+     {
+      "id": "irCGo",
+      "at": "small",
+      "ramp": 6,
+      "until": "s7:last"
+     },
+     {
+      "id": "inNSig",
+      "at": "solder",
+      "ramp": 6,
+      "until": "s8:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "dsn-dist",
+      "at": "voice-3",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "第四關：通路，最後焊到主機板",
+      "tag": "示意",
+      "t": {
+       "dist": {
+        "at": "dist"
+       },
+       "whole": {
+        "at": "whole"
+       },
+       "bulk": {
+        "at": "bulk"
+       },
+       "small": {
+        "at": "small"
+       },
+       "fab": {
+        "at": "fab"
+       },
+       "last": {
+        "at": "last"
+       },
+       "solder": {
+        "at": "solder"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.0,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s8",
+   "beat": "payoff",
+   "para": 8,
+   "narration": "台灣誰在做？日月光投控，打線到先進封裝都做；力成記憶體封測起家，也做扇出。",
+   "tts": "台灣誰在做？日月光投控，打線到先進封裝都做；力成記憶體封測起家，也做扇出。",
+   "subtitle": {
+    "zh": "台灣誰在做？\n日月光投控\n打線到先進封裝都做\n力成記憶體封測起家\n也做扇出",
+    "en": "Who does it in Taiwan? | ASE Technology Holding | does wire bond through advanced packaging; | Powertech started in memory packaging and test | and is also working on fan-out."
+   },
+   "keywords": [
+    "日月光投控",
+    "力成",
+    "扇出"
+   ],
+   "cues": [
+    {
+     "id": "tw",
+     "text": "台灣"
+    },
+    {
+     "id": "ase",
+     "text": "日月光"
+    },
+    {
+     "id": "all",
+     "text": "都做"
+    },
+    {
+     "id": "pti",
+     "text": "力成"
+    },
+    {
+     "id": "mem",
+     "text": "記憶體"
+    },
+    {
+     "id": "fo",
+     "text": "扇出"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "日月光官網、工商時報、TechNews"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "co",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 1170.0,
+      "y": 3.8,
+      "d": 47,
+      "elev": 10
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "dsn-co1",
+      "at": "voice-3",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "台灣誰在做：封裝",
+      "tag": "公司說法、媒體報導",
+      "t": {
+       "tw": {
+        "at": "tw"
+       },
+       "ase": {
+        "at": "ase"
+       },
+       "all": {
+        "at": "all"
+       },
+       "pti": {
+        "at": "pti"
+       },
+       "mem": {
+        "at": "mem"
+       },
+       "fo": {
+        "at": "fo"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.0,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s9",
+   "beat": "payoff",
+   "para": 9,
+   "narration": "載板有欣興、南電、景碩；測試有京元電子，專門測晶片。",
+   "tts": "載板有欣興、南電、景碩；測試有京元電子，專門測晶片。",
+   "subtitle": {
+    "zh": "載板有欣興\n南電、景碩\n測試有京元電子\n專門測晶片",
+    "en": "Substrates: Unimicron, | Nan Ya PCB and Kinsus. | Testing: King Yuan Electronics, | a dedicated chip tester."
+   },
+   "keywords": [
+    "欣興",
+    "南電",
+    "京元電子"
+   ],
+   "cues": [
+    {
+     "id": "sub",
+     "text": "載板"
+    },
+    {
+     "id": "uni",
+     "text": "欣興"
+    },
+    {
+     "id": "nya",
+     "text": "南電"
+    },
+    {
+     "id": "kin",
+     "text": "景碩"
+    },
+    {
+     "id": "kyec",
+     "text": "京元"
+    },
+    {
+     "id": "only",
+     "text": "專門測"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "TrendForce、經濟日報、中央社"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "co",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 1200.0,
+      "y": 3.6,
+      "d": 74,
+      "elev": 11
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "dsn-co2",
+      "at": "voice-3",
+      "until": "s10:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "台灣誰在做：載板、測試",
+      "tag": "公司說法、媒體報導",
+      "t": {
+       "sub": {
+        "at": "sub"
+       },
+       "uni": {
+        "at": "uni"
+       },
+       "nya": {
+        "at": "nya"
+       },
+       "kin": {
+        "at": "kin"
+       },
+       "kyec": {
+        "at": "kyec"
+       },
+       "only": {
+        "at": "only"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.9,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s10",
+   "beat": "payoff",
+   "para": 10,
+   "narration": "通路有大聯大、文曄，代理很多原廠。",
+   "tts": "通路有大聯大、文葉，代理很多原廠。",
+   "subtitle": {
+    "zh": "通路有大聯大、文曄\n代理很多原廠",
+    "en": "Distribution: WPG and WT Microelectronics, | agents for many chipmakers."
+   },
+   "keywords": [
+    "大聯大",
+    "文曄",
+    "通路"
+   ],
+   "cues": [
+    {
+     "id": "dist",
+     "text": "通路"
+    },
+    {
+     "id": "wpg",
+     "text": "大聯大"
+    },
+    {
+     "id": "wt",
+     "text": "文曄"
+    },
+    {
+     "id": "agent",
+     "text": "代理"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "TechNews、經濟日報、文曄官網"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "co",
+      "at": "voice+44",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice+44",
+      "dur": 1,
+      "x": 1230.0,
+      "y": 3.8,
+      "d": 47,
+      "elev": 10
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "dsn-co2",
+      "at": "voice-3",
+      "until": "voice+45",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "台灣誰在做：載板、測試",
+      "tag": "公司說法、媒體報導",
+      "t": {
+       "sub": {
+        "at": "s9:sub"
+       },
+       "uni": {
+        "at": "s9:uni"
+       },
+       "nya": {
+        "at": "s9:nya"
+       },
+       "kin": {
+        "at": "s9:kin"
+       },
+       "kyec": {
+        "at": "s9:kyec"
+       },
+       "only": {
+        "at": "s9:only"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "dsn-co3",
+      "at": "voice+45",
+      "until": "s11:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "台灣誰在做：通路",
+      "tag": "公司說法、媒體報導",
+      "t": {
+       "dist": {
+        "at": "dist"
+       },
+       "wpg": {
+        "at": "wpg"
+       },
+       "wt": {
+        "at": "wt"
+       },
+       "agent": {
+        "at": "agent"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 3.5,
+   "holdSec": 0.47,
+   "headSec": 0.15,
+   "pauseAfter": 0.47
+  },
+  {
+   "id": "s11",
+   "beat": "cta",
+   "para": 11,
+   "narration": "一片晶圓怎麼切？下一集看晶圓切割與薄化。留言下游，拿資料。",
+   "tts": "一片晶圓怎麼切？下一集看晶圓切割與薄化。留言下游，拿資料。",
+   "subtitle": {
+    "zh": "一片晶圓怎麼切？\n下一集看\n晶圓切割與薄化\n留言「下游」\n拿資料",
+    "en": "How do you cut a wafer? | Next episode: | wafer dicing and thinning. | Comment \"downstream\" | for the full notes."
+   },
+   "keywords": [
+    "晶圓切割",
+    "下游",
+    "留言"
+   ],
+   "cues": [
+    {
+     "id": "how",
+     "text": "怎麼切"
+    },
+    {
+     "id": "next",
+     "text": "下一集"
+    },
+    {
+     "id": "dice",
+     "text": "切割"
+    },
+    {
+     "id": "kw",
+     "text": "留言"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "cut",
+      "at": "voice+14",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice+14",
+      "dur": 1,
+      "x": 1.0,
+      "y": 9.0,
+      "d": 101,
+      "elev": 28
+     },
+     {
+      "at": "next",
+      "dur": 90,
+      "x": 0.4,
+      "y": 9.6,
+      "d": 70,
+      "elev": 12,
+      "yaw": -0.5
+     }
+    ],
+    "labels": [
+     {
+      "part": "dcWafer",
+      "text": "下一集：晶圓切割",
+      "en": "Next: wafer dicing",
+      "color": "amber",
+      "at": "next",
+      "until": "end",
+      "cut": true
+     }
+    ],
+    "run": [
+     {
+      "id": "dcBladeSpin",
+      "at": "start",
+      "ramp": 6,
+      "until": "s12:start"
+     },
+     {
+      "id": "dcWater",
+      "at": "how",
+      "ramp": 6,
+      "until": "s12:start"
+     },
+     {
+      "id": "dcTableFeed",
+      "at": "how",
+      "ramp": 6,
+      "until": "s12:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "dsn-co2",
+      "at": "voice-3",
+      "until": "voice+15",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "台灣誰在做：載板、測試",
+      "tag": "公司說法、媒體報導",
+      "t": {
+       "sub": {
+        "at": "s9:sub"
+       },
+       "uni": {
+        "at": "s9:uni"
+       },
+       "nya": {
+        "at": "s9:nya"
+       },
+       "kin": {
+        "at": "s9:kin"
+       },
+       "kyec": {
+        "at": "s9:kyec"
+       },
+       "only": {
+        "at": "s9:only"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "dsn-next",
+      "at": "voice+15",
+      "until": "s12:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "下一集：晶圓切割與薄化",
+      "tag": "示意",
+      "t": {
+       "how": {
+        "at": "how"
+       },
+       "next": {
+        "at": "next"
+       },
+       "dice": {
+        "at": "dice"
+       },
+       "kw": {
+        "at": "kw"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.6,
+   "holdSec": 0.47,
+   "headSec": 0.15
+  },
+  {
+   "id": "s12",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "next": "晶圓切割與薄化",
+     "trail": [
+      "下游第一關"
+     ],
+     "comment": "下游",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}
