@@ -3330,6 +3330,38 @@
       "y": 2.39,
       "d": 48,
       "elev": 26
+     },
+     {
+      "at": "far-4",
+      "dur": 18,
+      "x": 202.7,
+      "y": 1.0,
+      "d": 30,
+      "elev": 30
+     },
+     {
+      "at": "am",
+      "dur": 18,
+      "x": 202.7,
+      "y": 1.0,
+      "d": 44,
+      "elev": 26
+     },
+     {
+      "at": "box",
+      "dur": 18,
+      "x": 202.7,
+      "y": 1.0,
+      "d": 30,
+      "elev": 34
+     },
+     {
+      "at": "rk-2",
+      "dur": 18,
+      "x": 202.7,
+      "y": 1.0,
+      "d": 44,
+      "elev": 26
      }
     ],
     "run": [
@@ -3346,6 +3378,12 @@
       "until": "s11:start"
      },
      {
+      "id": "pHsSig2",
+      "at": "far+12",
+      "ramp": 6,
+      "until": "s11:start"
+     },
+     {
       "id": "pPowGlow",
       "at": "pmic",
       "ramp": 4,
@@ -3353,7 +3391,13 @@
      },
      {
       "id": "pPowFlow",
-      "at": "volt-6",
+      "at": "box",
+      "ramp": 6,
+      "until": "s11:start"
+     },
+     {
+      "id": "pPowOut",
+      "at": "volt-8",
       "ramp": 6,
       "until": "s11:start"
      }

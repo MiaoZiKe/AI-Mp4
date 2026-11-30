@@ -22699,24 +22699,17 @@
    "path": [
     [
      201.35,
-     2.1,
+     2.2,
      2
     ],
     [
      201.35,
-     2.1,
+     2.2,
      4.4
     ]
    ],
    "n": 4,
-   "lanes": 4,
-   "laneDir": [
-    1,
-    0,
-    0
-   ],
-   "laneGap": 0,
-   "size": 0.09,
+   "size": 0.11,
    "shape": "dot",
    "rate": 0.7,
    "color": "powC",
@@ -22746,7 +22739,7 @@
     1
    ],
    "laneGap": 0.7,
-   "size": 0.08,
+   "size": 0.11,
    "shape": "dot",
    "rate": 0.8,
    "color": "sig2C",
@@ -22871,14 +22864,7 @@
     ]
    ],
    "n": 5,
-   "lanes": 2,
-   "laneDir": [
-    0,
-    1,
-    0
-   ],
-   "laneGap": 0,
-   "size": 0.09,
+   "size": 0.11,
    "shape": "dot",
    "rate": 0.9,
    "color": "powC",
@@ -22887,6 +22873,7 @@
   },
   "pHsSig2": {
    "type": "flow",
+   "_說明": "分出去的第二、三路（不同顏色）",
    "layer": "pHs",
    "path": [
     [
@@ -22901,10 +22888,17 @@
     ]
    ],
    "n": 3,
-   "size": 0.09,
+   "lanes": 2,
+   "laneDir": [
+    0,
+    -1,
+    0
+   ],
+   "laneGap": 0.55,
+   "size": 0.11,
    "shape": "dot",
    "rate": 0.9,
-   "color": "powC",
+   "color": "sig2C",
    "track": false,
    "free": true
   },
