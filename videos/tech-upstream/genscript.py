@@ -62,7 +62,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     for z in zh[:-1]: assert len(re.sub(r"[ ，。？]", "", z)) >= 3, ("字幕短語 <3 字", sid, z)
     for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", ""), (sid, c)
     nch = len(re.sub(r"[，。？！、；：\s]", "", nar))
-    hold = 0.78 if nar.endswith("？") else 0.70   # 新配音規格（audio_diag_20261130 第六節）：幕間停頓 句號後 0.45、問句後 0.60（實測換幕停≈hold＋0.14）
+    hold = 0.35   # tech-andy-fixes 第 47 條：HOLD 0.35、ALIGN_GAP_MAX=0.5（念完到下一幕開口 0.30–0.80）   # 新配音規格（audio_diag_20261130 第六節）：幕間停頓 句號後 0.45、問句後 0.60（實測換幕停≈hold＋0.14）
     dur = round(0.2 + head + nch / 5.2 + hold, 1)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": nar.replace("AI", "A I").replace("矽", "細").replace("聯詠", "聯永"),
           "subtitle": {"zh": "\n".join(zh), "en": " | ".join(en)},
@@ -196,12 +196,12 @@ P["s1"] = {"zoom": [{"to": "board", "at": "start-30", "dur": 1}],
  "overlay": [sec("up-hook", "start", nxt("s1"), "上游總覽", "示意，非特定機型", {"prev": "prev", "full": "full", "these": "full", "who": "who"}, cut=True)]}
 P["s2"] = {"zoom": [{"to": "board", "at": "start-8", "dur": 1}, {"to": "map", "at": "two-8", "dur": 1}],
  "shot": [shot(CC, BX, -2.0, 56, 46, 1), shot("two-8", SX, -0.8, 48, 16, 1)],
- "labels": [lab("bAcc", "AI 加速器", "AI accelerator", "blue", "cplx", "two-10", xy=[260, 330]), lab("sTool", "賣工具服務", "Tools & services", "blue", "two", "chip-12", xy=[260, 330]), lab("sChip", "賣晶片", "Chips", "amber", "chip-12", "end", xy=[820, 330])],
+ "labels": [lab("bAcc", "AI 加速器", "AI accelerator", "blue", "cplx", "two-10", xy=[260, 330]), lab("sTool", "賣工具服務", "Tools & services", "blue", "two", "chip-16", xy=[260, 330]), lab("sChip", "賣晶片", "Chips", "amber", "chip-16", "end", xy=[820, 330])],
  "overlay": [card("s2", "up-two", "設計分兩類", "示意", {"cplx": "cplx", "all": "all", "two": "two", "tool": "tool", "chip": "chip"})]}
 P["s3"] = {"zoom": [{"to": "eda", "at": CC, "dur": 1}],
  "shot": [shot(CC, EX, 0.3, 40, 14, 1), shot("chipsw-8", EX + 1.0, -0.8, 38, 22, 24), shot("foreign-10", EX, 2.2, 44, 8, 24)],
  "labels": [lab("eMonA", "繪圖軟體", "Drafting software", "blue", "arch", "house", xy=[260, 330]), lab("eHolo1", "房子設計圖", "House plan", "blue", "house+2", "chipsw+2", xy=[260, 330]),
-            lab("eHolo2", "晶片版圖", "Chip layout", "amber", "chipsw+8", "foreign-20", xy=[820, 330]), lab("eLogos", "外商", "Foreign vendors", "blue", "foreign-16", "end", xy=[540, 330])],
+            lab("eHolo2", "晶片版圖", "Chip layout", "amber", "chipsw+8", "foreign-24", xy=[820, 330]), lab("eLogos", "外商", "Foreign vendors", "blue", "foreign-20", "end", xy=[540, 330])],
  "run": [run("eTyping", "start", "s4:start", 4), run("eSig", "chipsw+6", "s4:start", 6), run("eOk", "verify+6", "s4:start", 4)],
  "overlay": [card("s3", "up-eda", "設計軟體：先畫好、驗過", "示意", {"eda": "eda", "arch": "arch", "house": "house", "chipsw": "chipsw", "verify": "verify", "foreign": "foreign"})]}
 P["s4"] = {"zoom": [{"to": "ip", "at": CC, "dur": 1}],
