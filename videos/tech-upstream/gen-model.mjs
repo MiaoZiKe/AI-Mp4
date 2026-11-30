@@ -129,7 +129,7 @@ const SPIRAL = (a0, cx, y, r0, r1, turns = 1.1) => Array.from({ length: 12 }, (_
 
 // ── 貼圖：國旗、台積電 LOGO（原檔）、沒有原檔可用的公司用白底深色字名牌、電阻率表頭 ──
 const TEX = ["flag:US", "flag:DE", "flag:TW", "logo:synopsys", "logo:cadence", "logo:siemens", "logo:mediatek", "logo:realtek", "logo:novatek",
-  "text:ememory=力旺|矽智財", "text:guc=創意電子|設計服務", "text:alchip=世芯|設計服務", "text:tools=賣工具和服務|軟體・矽智財・服務", "text:chips=賣晶片|照用途分六類", "text:pphone=手機|Phone", "text:pai=AI 加速|AI", "text:pmem=記憶體|Memory", "text:ppow=電源|Power", "text:pdisp=螢幕驅動|Display", "text:pnet=網路|Network", "text:next=投片|下一集"];
+  "text:ememory=力旺|矽智財", "text:guc=創意電子|設計服務", "text:alchip=世芯|設計服務", "text:tools=賣工具和服務|軟體・矽智財・服務", "text:chips=賣晶片|照用途分六類", "text:pphone=手機主晶片|Phone SoC", "text:pai=AI 加速|AI", "text:pmem=記憶體|Memory", "text:ppow=電源管理|PMIC", "text:pdisp=顯示驅動|Display driver", "text:pnet=網通|Network", "text:pssd=SSD 控制|SSD controller", "text:pbmc=伺服器管理|BMC", "text:phs=高速介面|PCIe／Retimer", "text:ptouch=觸控|Touch", "text:pmcu=微控制器|MCU", "text:popt=光學感測|Optical sensor", "logo:phison", "logo:siliconmotion", "logo:nuvoton", "logo:winbond", "logo:macronix", "text:himax=奇景|顯示驅動", "text:elan=義隆|觸控", "text:aspeed=信驊|伺服器管理", "text:asmedia=祥碩|高速介面", "text:richtek=立錡|電源管理", "text:pixart=原相|光學感測", "text:nanya=南亞科|記憶體", "text:next=晶圓代工|下一步"];
 { const r = spawnSync("node", [path.join(HERE, "..", "..", "scripts", "three", "make-brand-tex.mjs"), "tech-upstream", ...TEX], { encoding: "utf8" }); if (r.status !== 0) { console.error(r.stdout, r.stderr); process.exit(1); } }
 const SIGN = JSON.parse(fs.readFileSync(path.join(HERE, "..", "..", "public", "tex", "brand", "meta.json"), "utf8"));
 const TEXMAT = (name) => { materials[`t_${name}`] = { kind: "unlit", color: "#FFFFFF", img: `tex/brand/${name}.png` }; return `t_${name}`; };
@@ -397,15 +397,16 @@ LAY("dCoA", [4, 8, DX + 4.6, 4]); SIGNPOST("dCoA", "dCoA", "sign-alchip", DX + 4
 LAY("dfG", [2, 6, DX - 8.0, 3]); FLAGPOLE("dfG", "dfG", "TW", DX - 8.0, -2.6, 8.4, 1.4);
 LAY("dfA", [2, 6, DX + 7.3, 3]); FLAGPOLE("dfA", "dfA", "TW", DX + 7.3, -2.6, 8.4, 1.4);
 
-// ═════ 站 P：產品別（六座展示台：手機、AI 加速卡、記憶體、電源模組、螢幕＋驅動晶片、網通交換器）═════
-// 兩排：前排（z＋3.2）手機、電源、網通（扁的）｜後排（z−3.2）AI 加速卡、螢幕、記憶體（高的）
-const PX = 200, PXS = [-5.4, -5.4, 5.4, 0, 0, 5.4].map((d) => R2(PX + d)), PZS = [3.2, -3.2, -3.2, 3.2, -3.2, 3.2], PH = 1.6;
-const PL = ["pPhone", "pAi", "pMem", "pPow", "pDisp", "pNet"];
-const PNAME = ["phone", "ai", "mem", "pow", "disp", "net"];
-const BACKY = [0, 5.2, 4.6, 0, 6.2, 0];   // 後排名牌高度（立在台後、高過前排與物件）
+// ═════ 站 P：產品地圖（12 格，六欄兩排；鏡頭沿 x 一欄一欄移；每格一座展示台＋台面名牌；念到發光、公司看板落在該欄後方）═════
+//   欄 0 手機（後）網通（前）｜欄 1 顯示驅動／觸控｜欄 2 SSD 控制／伺服器管理｜欄 3 高速介面／電源管理｜欄 4 微控制器／光學感測｜欄 5 AI 加速（後）記憶體（前）
+const PX = 200, PH = 1.6;
+const PL = ["pPhone", "pAi", "pMem", "pPow", "pDisp", "pNet", "pSsd", "pBmc", "pHs", "pTouch", "pMcu", "pOpt"];
+const PNAME = ["phone", "ai", "mem", "pow", "disp", "net", "ssd", "bmc", "hs", "touch", "mcu", "opt"];
+const COLX = [-13.5, -8.1, -2.7, 2.7, 8.1, 13.5].map((d) => R2(PX + d));
+const PCOL = [0, 5, 5, 3, 1, 0, 2, 2, 3, 1, 4, 4], PZS = [-3.2, -3.2, 3.2, 3.2, -3.2, 3.2, -3.2, 3.2, -3.2, 3.2, -3.2, 3.2];
+const PXS = PCOL.map((c) => COLX[c]);
 PL.forEach((ly, i) => { LAY(ly, [4.2, 4, PXS[i], 2.5]); PED(ly, ly, PXS[i], PZS[i]);
-  if (PZS[i] > 0) PLATE(`${ly}_pedName`, ly, `sign-p${PNAME[i]}`, 2.6, PXS[i], 0.85, R2(PZS[i] + 2.13));
-  else SIGNPOST(`${ly}_pedName`, ly, `sign-p${PNAME[i]}`, PXS[i], R2(PZS[i] - 2.3), BACKY[i], 2.4); });
+  PLATE(`${ly}_pedName`, ly, `sign-p${PNAME[i]}`, 2.4, PXS[i], R2(PH + 0.32), R2(PZS[i] + 1.72), { rot: [-58, 0, 0] }); });
 // 手機：背蓋拆開，看到主板、主晶片（屏蔽罩）、電池、鏡頭模組
 { const x = PXS[0], y = PH + 0.12;
   BOX("pPhBody", "pPhone", x - 1.0, x + 1.0, y, y + 0.25, -1.9, 1.9, "dark"); BOX("pPhBd", "pPhone", x - 0.85, x + 0.85, y + 0.25, y + 0.3, -1.75, -0.1, "pcbT");
@@ -441,14 +442,67 @@ DIMM("pMemD", "pMem", PXS[2], PH + 0.12, 0, 3.6, 1.6);
   CHIP("pNetChip", "pNet", x - 0.3, y + 0.62, -0.3, 1.0, 1.0, { lid: 0.85, lt: 0.1, nb: 5, caps: false });
   P({ id: "pNetFin", layer: "pNet", shape: "box", size: [0.05, 0.35, 0.8], pos: [0, y + 1.12, -0.3], at: Array.from({ length: 8 }, (_, i) => [R2(x - 0.65 + i * 0.1), 0, 0]), mat: "alu" });
   BOX("pNetPsu", "pNet", x + 1.1, x + 1.7, y + 0.15, y + 0.5, -1.53, -1.5, "rubber"); P({ id: "pNetFanG", layer: "pNet", shape: "tube", size: [0.22, 0.18, 0.03], rot: V, pos: [0, y + 0.33, -1.52], at: [[x - 1.2, 0, 0], [x - 0.6, 0, 0]], mat: "steel2" }); }
-for (const q of parts) { const i = PL.indexOf(q.layer); if (i < 0 || q.id.includes("_ped")) continue; q.pos[2] = R2(q.pos[2] + PZS[i]); if (q.at && !q.id.endsWith("Ball")) {} }
-// LOGO 名牌（s7 才落下）＋國旗
-LAY("pCoMt", [3, 1.5, PXS[0] - 2.6, 4]); SIGNPOST("pCoMt", "pCoMt", "sign-mediatek", R2(PXS[0] - 2.7), R2(PZS[0] - 0.6), 4.1, 2.6);
-LAY("pCoRt", [3, 1.5, PXS[5], 4]); SIGNPOST("pCoRt", "pCoRt", "sign-realtek", R2(PXS[5] + 0.4), R2(PZS[5] - 2.5), 4.1, 2.8);
-LAY("pCoNv", [3, 1.5, PXS[4], 6.6]); SIGNPOST("pCoNv", "pCoNv", "sign-novatek", PXS[4], R2(PZS[4] - 2.6), 7.9, 3.0);
-LAY("pfMt", [1.5, 6, PXS[0] - 3, 3]); FLAGPOLE("pfMt", "pfMt", "TW", R2(PXS[0] - 3.6), R2(PZS[0] + 1.6), 3.2, 0.9);
-LAY("pfRt", [1.5, 6, PXS[5] + 3, 3]); FLAGPOLE("pfRt", "pfRt", "TW", R2(PXS[5] + 2.5), R2(PZS[5] + 1.6), 4.6, 1.0);
-LAY("pfNv", [1.5, 6, PXS[4] + 2, 3]); FLAGPOLE("pfNv", "pfNv", "TW", R2(PXS[4] + 2.4), R2(PZS[4] - 2.6), 8.6, 1.0);
+// 新增六格的產品
+const POS = (k) => [PXS[k], PH + 0.12];
+// SSD（M.2 固態硬碟）：細長板、控制晶片、兩顆快閃記憶體、金手指、固定缺口
+{ const [x, y] = POS(6);
+  BOX("pSsdBd", "pSsd", x - 0.55, x + 0.55, y, y + 0.08, -1.9, 1.9, "pcbT"); BOX("pSsdAu", "pSsd", x - 0.5, x + 0.5, y + 0.01, y + 0.09, 1.65, 1.9, "padAu");
+  CHIP("pSsdCtl", "pSsd", x, y + 0.08, 1.0, 0.6, 0.6, { lid: 0.9, lt: 0.06, lmat: "dram", nb: 5, caps: false });
+  P({ id: "pSsdNand", layer: "pSsd", shape: "box", size: [0.8, 0.1, 0.95], pos: [x, y + 0.13, 0], at: [[0, 0, 0], [0, 0, -1.15]], mat: "dram" });
+  P({ id: "pSsdNandL", layer: "pSsd", shape: "box", size: [0.5, 0.01, 0.2], pos: [x, y + 0.185, 0], at: [[0, 0, 0], [0, 0, -1.15]], mat: "silk" });
+  BOX("pSsdLbl", "pSsd", x - 0.4, x + 0.4, y + 0.08, y + 0.09, -1.85, -1.7, "warnY"); }
+// 伺服器管理（BMC）模組：小板、管理晶片、記憶體、快閃、網路孔、排針
+{ const [x, y] = POS(7);
+  BOX("pBmcBd", "pBmc", x - 1.4, x + 1.4, y, y + 0.1, -1.3, 1.3, "pcbT");
+  CHIP("pBmcChip", "pBmc", x - 0.3, y + 0.1, -0.2, 1.0, 1.0, { lid: 0.85, lt: 0.08, lmat: "dram", nb: 6, caps: false });
+  BOX("pBmcRam", "pBmc", x + 0.5, x + 1.1, y + 0.1, y + 0.2, -0.6, 0.2, "dram"); BOX("pBmcFl", "pBmc", x - 1.1, x - 0.7, y + 0.1, y + 0.18, 0.6, 1.0, "dram");
+  BOX("pBmcRj", "pBmc", x + 0.4, x + 1.3, y + 0.1, y + 0.75, 0.5, 1.3, "steel2"); BOX("pBmcRjH", "pBmc", x + 0.55, x + 1.15, y + 0.25, y + 0.6, 1.3, 1.32, "rubber");
+  P({ id: "pBmcPin", layer: "pBmc", shape: "box", size: [0.06, 0.3, 0.06], pos: [0, y + 0.25, -1.1], at: Array.from({ length: 10 }, (_, i) => [R2(x - 1.1 + i * 0.2), 0, 0]), mat: "padAu" });
+  SPH("pBmcLed", "pBmc", 0.06, x + 1.2, y + 0.16, -1.1, "lampG"); }
+// 高速介面（PCIe 轉接卡＋重定時晶片）：插槽、直立卡、晶片＋小散熱片、金手指
+{ const [x, y] = POS(8);
+  BOX("pHsSlot", "pHs", x - 1.6, x + 1.6, y, y + 0.35, -0.25, 0.25, "dark"); BOX("pHsBd", "pHs", x - 1.5, x + 1.5, y + 0.3, y + 2.2, -0.04, 0.04, "pcbT");
+  BOX("pHsAu", "pHs", x - 1.2, x + 1.2, y + 0.3, y + 0.45, -0.05, 0.05, "padAu");
+  CHIP("pHsChip", "pHs", x - 0.3, y + 1.25, 0.05, 0.8, 0.8, { lid: 0.8, lt: 0.06, lmat: "dram", nb: 5, caps: false }); P({ id: "pHsChip_x", layer: "pHs", shape: "box", size: [0.01, 0.01, 0.01], pos: [x, y + 1.2, 0.1], mat: "seam" });
+  P({ id: "pHsFin", layer: "pHs", shape: "box", size: [0.05, 0.6, 0.3], pos: [0, y + 1.3, 0.25], at: Array.from({ length: 7 }, (_, i) => [R2(x - 0.6 + i * 0.1), 0, 0]), mat: "alu" });
+  P({ id: "pHsCon", layer: "pHs", shape: "box", size: [0.5, 0.35, 0.3], pos: [0, y + 1.9, 0.18], at: [[x + 0.8, 0, 0], [x + 1.3, 0, 0]], mat: "steel2" });
+  BOX("pHsBr", "pHs", x + 1.45, x + 1.55, y + 0.3, y + 2.3, -0.4, 0.4, "steel2"); }
+// 觸控板：玻璃面板抬起一點，下面看得到感測走線板與觸控晶片
+{ const [x, y] = POS(9);
+  BOX("pTouchPcb", "pTouch", x - 1.6, x + 1.6, y, y + 0.08, -1.1, 1.1, "pcbT");
+  P({ id: "pTouchGrid", layer: "pTouch", shape: "box", size: [3.0, 0.01, 0.03], pos: [x, y + 0.085, 0], at: Array.from({ length: 8 }, (_, i) => [0, 0, R2(-0.95 + i * 0.27)]), mat: "padAu" });
+  CHIP("pTouchChip", "pTouch", x + 1.05, y + 0.08, 0.7, 0.5, 0.5, { lid: 0.9, lt: 0.06, lmat: "dram", nb: 4, caps: false });
+  BOX("pTouchGlass", "pTouch", x - 1.7, x + 1.7, y + 0.5, y + 0.58, -1.2, 1.2, "window");
+  P({ id: "pTouchPost", layer: "pTouch", shape: "cyl", size: [0.06, 0.42], pos: [0, y + 0.29, 0], at: [[x - 1.5, 0, -1.0], [x + 1.5, 0, -1.0], [x - 1.5, 0, 1.0], [x + 1.5, 0, 1.0]], mat: "steel2" });
+  SPH("pTouchFinger", "pTouch", 0.22, x - 0.4, y + 0.82, 0.2, "kraft"); }
+// 微控制器（MCU）小板：方形晶片四邊接腳、石英振盪器、按鍵、指示燈、排針
+{ const [x, y] = POS(10);
+  BOX("pMcuBd", "pMcu", x - 1.4, x + 1.4, y, y + 0.1, -1.0, 1.0, "pcbT");
+  BOX("pMcuChip", "pMcu", x - 0.45, x + 0.45, y + 0.1, y + 0.2, -0.45, 0.45, "dram");
+  P({ id: "pMcuPinX", layer: "pMcu", shape: "box", size: [0.04, 0.03, 0.14], pos: [0, y + 0.12, 0], at: Array.from({ length: 16 }, (_, i) => [R2(x - 0.35 + (i % 8) * 0.1), 0, i < 8 ? -0.52 : 0.52]), mat: "padAu" });
+  P({ id: "pMcuPinZ", layer: "pMcu", shape: "box", size: [0.14, 0.03, 0.04], pos: [0, y + 0.12, 0], at: Array.from({ length: 16 }, (_, i) => [i < 8 ? R2(x - 0.52) : R2(x + 0.52), 0, R2(-0.35 + (i % 8) * 0.1)]), mat: "padAu" });
+  BOX("pMcuXtal", "pMcu", x + 0.7, x + 1.1, y + 0.1, y + 0.25, -0.7, -0.5, "steel2");
+  P({ id: "pMcuBtn", layer: "pMcu", shape: "cyl", size: [0.12, 0.1], pos: [0, y + 0.15, 0.7], at: [[x + 0.7, 0, 0], [x + 1.1, 0, 0]], mat: "rubber" });
+  SPH("pMcuLed", "pMcu", 0.06, x - 1.1, y + 0.16, 0.7, "lampG");
+  P({ id: "pMcuHdr", layer: "pMcu", shape: "box", size: [0.06, 0.3, 0.06], pos: [0, y + 0.25, -0.85], at: Array.from({ length: 8 }, (_, i) => [R2(x - 1.2 + i * 0.15), 0, 0]), mat: "padAu" }); }
+// 光學感測（滑鼠剖開）：半透明外殼、底板、感測晶片、透鏡、光源
+{ const [x, y] = POS(11);
+  BOX("pOptBase", "pOpt", x - 0.8, x + 0.8, y, y + 0.12, -1.3, 1.3, "dark"); BOX("pOptPcb", "pOpt", x - 0.65, x + 0.65, y + 0.25, y + 0.3, -1.0, 0.8, "pcbT");
+  CHIP("pOptChip", "pOpt", x, y + 0.3, 0.1, 0.5, 0.5, { lid: 0.9, lt: 0.08, lmat: "dram", nb: 4, caps: false });
+  VC("pOptLens", "pOpt", 0.18, y + 0.12, y + 0.25, "quartz", { x, z: 0.1 }); SPH("pOptLed", "pOpt", 0.08, x - 0.35, y + 0.18, 0.4, "lampR");
+  P({ id: "pOptShell", layer: "pOpt", shape: "slab", size: [1.7, 0.9, 2.7], r: 0.35, pos: [x, y + 0.55, 0], mat: "hous" });
+  P({ id: "pOptWheel", layer: "pOpt", shape: "cyl", size: [0.14, 0.12], rot: HX, pos: [x, y + 0.85, -0.9], mat: "rubber" }); }
+for (const q of parts) { const i = PL.indexOf(q.layer); if (i < 0 || q.id.includes("_ped")) continue; q.pos[2] = R2(q.pos[2] + PZS[i]); }
+// 公司看板（念到才落下，左上角貼國旗）：看板的背板、立柱都落地
+const COBOARD = (id, name, x, z, y, w = 2.6) => { LAY(id, [w, 1.5, x, y]); SIGNPOST(id, id, name, x, z, y, w);
+  const s = SIGN[name], h = R2(w / s.aspect); PLATE(`${id}Fl`, id, "flag-TW", 0.5, R2(x - w / 2 + 0.2), R2(y + h / 2 + 0.05), R2(z + 0.02)); };
+const CB = (c, n, name, y, dx = 0) => COBOARD(`pCo${n}`, name, R2(COLX[c] + dx), -5.6, y, 2.4);   // 看板都立在該欄後排台座後方
+CB(0, "Mt", "sign-mediatek", 4.4, -1.3); CB(0, "Rt", "sign-realtek", 4.4, 1.3);
+CB(1, "Nv", "sign-novatek", 6.5, -1.3); CB(1, "Hx", "sign-himax", 6.5, 1.3); CB(1, "El", "sign-elan", 7.8, 0);
+CB(2, "Ph", "sign-phison", 4.4, -1.3); CB(2, "Sm", "sign-siliconmotion", 4.4, 1.3); CB(2, "As", "sign-aspeed", 5.7, 0);
+CB(3, "Am", "sign-asmedia", 5.2, -1.3); CB(3, "Rk", "sign-richtek", 5.2, 1.3);
+CB(4, "Nu", "sign-nuvoton", 4.4, -1.3); CB(4, "Px", "sign-pixart", 4.4, 1.3);
+CB(5, "Na", "sign-nanya", 5.4, -1.3); CB(5, "Wb", "sign-winbond", 5.4, 1.3); CB(5, "Mx", "sign-macronix", 6.7, 0);
 
 // ═════ 站 N：下一集（規格書→版圖→光罩→工廠；一路有資料流）═════
 const NX = 240;
@@ -499,6 +553,15 @@ actions.pNetGlow = { type: "pulse", parts: ["pNetChipLid", "pNetLed"], color: "p
 actions.pDispScan = { type: "flow", _說明: "驅動晶片把訊號送進面板（一行行點亮）", layer: "pDisp", path: [[PXS[4], PH + 0.9, PZS[4] + 0.12], [PXS[4], PH + 3.4, PZS[4] + 0.12]], n: 3, lanes: 3, laneDir: [1, 0, 0], laneGap: 1.2, size: 0.1, shape: "dot", rate: 0.9, color: "powC", track: false, free: true };
 actions.pNetPkt = { type: "flow", _說明: "封包從網路孔進出晶片", layer: "pNet", path: [[PXS[5] - 1.4, PH + 0.75, PZS[5] + 1.5], [PXS[5] - 0.3, PH + 0.75, PZS[5] + 1.5], [PXS[5] - 0.3, PH + 0.75, PZS[5] + 0.3]], n: 4, lanes: 3, laneDir: [1, 0, 0], laneGap: 0.5, size: 0.08, shape: "dot", rate: 0.8, color: "sig2C", track: false, free: true };
 actions.pNetPkt2 = { type: "flow", layer: "pNet", path: [[PXS[5] - 0.1, PH + 0.75, PZS[5] + 0.3], [PXS[5] - 0.1, PH + 0.75, PZS[5] + 1.5], [PXS[5] + 1.2, PH + 0.75, PZS[5] + 1.5]], n: 4, lanes: 3, laneDir: [1, 0, 0], laneGap: 0.5, size: 0.08, shape: "dot", rate: 0.8, color: "powC", track: false, free: true };
+actions.pSsdGlow = { type: "pulse", parts: ["pSsdCtlLid"], color: "powC", glow: 1.6, freq: 1.2, halo: 0.9 };
+actions.pSsdData = { type: "flow", _說明: "控制晶片決定資料放到哪顆快閃記憶體", layer: "pSsd", path: [[PXS[6], PH + 0.36, PZS[6] + 1.0], [PXS[6], PH + 0.36, PZS[6] - 1.3]], n: 4, lanes: 2, laneDir: [1, 0, 0], laneGap: 0.3, size: 0.09, shape: "dot", rate: 0.8, color: "powC", track: false, free: true };
+actions.pBmcGlow = { type: "pulse", parts: ["pBmcChipLid", "pBmcLed"], color: "powC", glow: 1.6, freq: 1.2, halo: 0.9 };
+actions.pBmcNet = { type: "flow", _說明: "管理晶片經網路孔把溫度、狀態回報給遠端", layer: "pBmc", path: [[PXS[7] - 0.3, PH + 0.4, PZS[7] - 0.2], [PXS[7] + 0.85, PH + 0.4, PZS[7] - 0.2], [PXS[7] + 0.85, PH + 0.5, PZS[7] + 1.6]], n: 4, size: 0.09, shape: "dot", rate: 0.7, color: "sig2C", track: false, free: true };
+actions.pHsGlow = { type: "pulse", parts: ["pHsChipLid"], color: "powC", glow: 1.6, freq: 1.2, halo: 0.9 };
+actions.pHsSig = { type: "flow", _說明: "高速訊號經重定時晶片整理後再送出去", layer: "pHs", path: [[PXS[8] - 1.3, PH + 0.6, PZS[8] + 0.1], [PXS[8] - 0.3, PH + 1.6, PZS[8] + 0.1], [PXS[8] + 1.0, PH + 2.0, PZS[8] + 0.1]], n: 5, size: 0.09, shape: "dot", rate: 0.9, color: "powC", track: false, free: true };
+actions.pTouchGlow = { type: "pulse", parts: ["pTouchChipLid", "pTouchGrid"], color: "powC", glow: 1.4, freq: 1.2, halo: 0.6 };
+actions.pMcuGlow = { type: "pulse", parts: ["pMcuChip", "pMcuLed"], color: "powC", glow: 1.6, freq: 1.2, halo: 0.9 };
+actions.pOptGlow = { type: "pulse", parts: ["pOptChipLid", "pOptLed"], color: "lampR", glow: 1.4, freq: 1.2, halo: 0.6 };
 actions.nData = { type: "flow", _說明: "設計資料一路交到工廠（示意）", layer: "nBase", path: [[NX - 8, 0.7, 2.2], [NX - 3, 0.9, 2.2], [NX + 2.5, 0.9, 2.2], [NX + 7.8, 0.9, 2.2], [NX + 7.8, 0.9, 1.7]], n: 10, size: 0.16, shape: "arrow", rate: 0.4, color: "powC", track: false, free: true };
 
 // 標註點
@@ -510,8 +573,9 @@ Object.assign(anchors, {
   eLogos: A("eLogos", [EX, 8.9, -4.9], 0, -100),
   iCpu: A("iCpu", [IX - 3.5, 1.9, -1.6], -140, -90), iIo: A("iIo", [IX + 4.0, 1.6, -3.4], 140, -90), iMc: A("iMc", [IX + 0.65, 1.7, 3.3], -100, 90), iSec: A("iSec", [IX + 3.9, 1.6, 2.5], 140, 80), iOwn: A("iOwn", [IX - 3.6, 1.5, 3.7], -140, 80), iBin: A("iBin", [IX - 8.8, 2.0, 1.5], -100, 90),
   dSpec: A("dSpec", [DST[0], BELT + 0.1, 1.2], -60, 110), dLay: A("dLay", [DST[1], BELT + 0.2, 1.0], -40, 120), dWafer: A("dWafer", [DST[2], BELT + 0.1, 1.3], 0, 120), dPkg: A("dPkg", [DST[3], BELT + 0.6, 0.9], 40, 120), dBox: A("dBox", [DST[4], BELT + 1.4, 1.1], 60, 110), dAi: A("dAi", [DX, 6.2, 1.3], 0, 100),
-  pPhone: A("pPhone", [PXS[0], PH + 0.6, PZS[0] - 1.0], -60, -120), pAi: A("pAi", [PXS[1], PH + 2.7, PZS[1]], -40, -120), pMem: A("pMem", [PXS[2], PH + 2.2, PZS[2]], -20, -120), pPow: A("pPow", [PXS[3], PH + 0.9, PZS[3]], 20, -120),
-  pDisp: A("pDisp", [PXS[4], PH + 3.8, PZS[4]], 40, -120), pNet: A("pNet", [PXS[5], PH + 1.0, PZS[5]], 60, -120),
+  pPhone: A("pPhone", [PXS[0], PH + 0.6, PZS[0]], -60, -120), pAi: A("pAi", [PXS[1], PH + 2.7, PZS[1]], 60, -120), pMem: A("pMem", [PXS[2], PH + 2.2, PZS[2]], 60, -120), pPow: A("pPow", [PXS[3], PH + 0.9, PZS[3]], 60, -120),
+  pDisp: A("pDisp", [PXS[4], PH + 3.8, PZS[4]], -60, -120), pNet: A("pNet", [PXS[5], PH + 1.0, PZS[5]], 0, -120), pSsd: A("pSsd", [PXS[6], PH + 0.4, PZS[6]], 60, -120), pBmc: A("pBmc", [PXS[7], PH + 0.6, PZS[7]], -60, -120),
+  pHs: A("pHs", [PXS[8], PH + 2.3, PZS[8]], 0, -120), pTouch: A("pTouch", [PXS[9], PH + 0.8, PZS[9]], 0, -120), pMcu: A("pMcu", [PXS[10], PH + 0.4, PZS[10]], -60, -120), pOpt: A("pOpt", [PXS[11], PH + 1.0, PZS[11]], 0, -120),
   nSpec: A("nSpec", [NX - 8, 0.6, 1.5], -60, 110), nLay: A("nLay", [NX - 3, 0.8, 1.4], -20, 120), nMask: A("nMask", [NX + 2.5, 3.5, 0], 20, -120), nFab: A("nFab", [NX + 8.5, 4.5, 1.6], 80, -110),
 });
 
@@ -521,7 +585,7 @@ const model = {
   layers, parts, anchors, actions,
   pose: { yaw0: 0, yawIso: 0, drift: 0 }, camera: { stand: { d: 60, elev: 24, y: 3 } },
   fx: { dpr: 1, srcPx: 30, shadows: 0, fog: false, dust: false, vaporSprites: false, shimmer: false },
-  info: { BX, SX, EX, IX, DX, PX, NX, DST, PXS, PZS, BY },
+  info: { BX, SX, EX, IX, DX, PX, NX, DST, PXS, PZS, COLX, BY },
 };
 fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model, null, 1) + "\n");
 console.log(`model.json：${parts.length} 個零件、${layers.length} 層、${Object.keys(actions).length} 個動作`);

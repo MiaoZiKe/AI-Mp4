@@ -199,7 +199,7 @@ const Tw: React.FC<P> = ({ o, f, k }) => {
 // ── up-next：從規格到交給工廠要走哪幾步？下一集：投片；留言「設計公司」──
 const Next: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, sp = on(f, T(o, "spec")), fb = on(f, T(o, "fab")), st = on(f, T(o, "steps")), nx = on(f, T(o, "next")), tp = on(f, T(o, "tape")), kw = on(f, T(o, "kw"));
-  const steps = ["規格", "版圖", "光罩", "工廠"];
+  const steps = ["設計", "光罩", "晶圓", "代工"];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     {steps.map((t, i) => { const a = i === 0 ? sp : i === 3 ? fb : Math.max(sp, fb) * 0.6; return (<g key={t} opacity={al(a)}>
       <rect x={30 + i * 76} y={CT + 30} width={60} height={44} fill={i === 3 ? H.amber : "#FFFFFF"} stroke={SI} strokeWidth={1.5} />
@@ -207,14 +207,32 @@ const Next: React.FC<P> = ({ o, f, k }) => {
       {i < 3 ? <Arr x1={92 + i * 76} y={CT + 52} x2={104 + i * 76} c={SI} w={3} /> : null}</g>); })}
     <text x={160} y={CT + 130} textAnchor="middle" style={zh(40, RED, 900)} opacity={st}>？</text>
     <Sep x={334} />
-    <Row x={360} y={CT + 56} t="規格怎麼交到工廠？" c={H.text2} a={Math.max(sp, fb, st)} />
-    <Row x={360} y={CT + 122} t="下一集：從規格到投片" c={RED} a={Math.max(nx, tp)} />
+    <Row x={360} y={CT + 56} t="設計好的檔案交給晶圓代工" c={H.text2} a={Math.max(sp, fb, st)} />
+    <Row x={360} y={CT + 122} t="接著看晶圓一關關做出來" c={RED} a={Math.max(nx, tp)} />
     <Row x={360} y={CT + 188} t="留言「設計公司」拿資料" c={H.amber} a={kw} />
+  </Sv></Card>);
+};
+// ── up-map：產品地圖（Andy 11/30：越完整越好）5×3 格；本幕念到的格亮橘框、其他格照樣清楚可讀；類比（致新）、USB（威鋒）只放小字 ──
+const MAPC: { k: string; n: string; co: string }[] = [
+  { k: "phone", n: "手機主晶片", co: "聯發科" }, { k: "net", n: "網通", co: "瑞昱" }, { k: "disp", n: "顯示驅動", co: "聯詠・奇景" }, { k: "touch", n: "觸控", co: "義隆" }, { k: "ssd", n: "SSD 控制", co: "群聯・慧榮" },
+  { k: "bmc", n: "伺服器管理", co: "信驊" }, { k: "hs", n: "高速介面", co: "祥碩" }, { k: "pow", n: "電源管理", co: "立錡" }, { k: "mcu", n: "微控制器", co: "新唐" }, { k: "opt", n: "光學感測", co: "原相" },
+  { k: "mem", n: "記憶體*", co: "南亞科・華邦電・旺宏" }, { k: "ai", n: "AI 客製", co: "創意・世芯" }, { k: "ip", n: "矽智財", co: "力旺" }, { k: "analog", n: "類比", co: "致新" }, { k: "usb", n: "USB 控制", co: "威鋒" },
+];
+const MapCard: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 330, hl: string[] = (o as any).hl ?? [];
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    {MAPC.map((c, i) => { const x = 19 + (i % 5) * 184, y = CT + 4 + Math.floor(i / 5) * 77, on1 = hl.includes(c.k), a = on1 ? on(f, T(o, c.k)) : 0, lit = a > 0.5;
+      const coA = on1 ? Math.max(...Object.keys((o as any).t ?? {}).filter((n) => !MAPC.some((m) => m.k === n)).map((n) => on(f, T(o, n))), 0) : 1;
+      return (<g key={c.k}>
+        <rect x={x} y={y} width={178} height={70} fill={lit ? "#FFF4DC" : "#FFFFFF"} stroke={lit ? H.amber : H.lineSoft} strokeWidth={lit ? 4 : 1.5} />
+        <text x={x + 10} y={y + 28} style={zh(c.n.length > 5 ? 20 : 22, H.text, 900)}>{c.n}</text>
+        <text x={x + 10} y={y + 56} style={zh(c.co.length > 7 ? 15 : 18, lit ? H.text : H.text2, 800)} opacity={on1 ? 0.55 + 0.45 * coA : 1}>{c.co}</text></g>); })}
+    <text x={19} y={CT + 249} style={zh(18, H.text2, 700)}>＊記憶體三家自己設計也自己製造；類比、USB 片中未念</text>
   </Sv></Card>);
 };
 
 export const UpstreamSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
-  const M: Record<string, React.FC<P>> = { "up-hook": Hook, "up-two": Two, "up-eda": Eda, "up-ip": Ip, "up-svc": Svc, "up-prod": Prod, "up-tw": Tw, "up-next": Next };
+  const M: Record<string, React.FC<P>> = { "up-hook": Hook, "up-two": Two, "up-eda": Eda, "up-ip": Ip, "up-svc": Svc, "up-prod": Prod, "up-tw": Tw, "up-next": Next, "up-map": MapCard };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };
