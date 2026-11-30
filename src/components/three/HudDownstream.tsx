@@ -53,7 +53,8 @@ const NAMES = ["切割", "封裝", "測試", "通路", "主機板"];
 const Hook: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, pv = on(f, T(o, "prev")), us = on(f, T(o, "use")), no = on(f, T(o, "no")), dn = on(f, T(o, "down"), 30);
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    {ICONS.map((Ic, i) => { const x = 30 + i * 182, a = i === 0 ? Math.max(pv, dn) : Math.min(1, Math.max(0, dn * 5 - i)); return (<g key={i} opacity={0.3 + 0.7 * a}>
+    {ICONS.map((Ic, i) => { const x = 30 + i * 182, a = Math.min(1, Math.max(0, dn * 5 - i)); return (<g key={i}>
+      <rect x={x - 10} y={CT + 10} width={80} height={120} fill="none" stroke={H.amber} strokeWidth={4} opacity={a * (1 - Math.min(1, Math.max(0, dn * 5 - i - 1)))} />
       <Ic x={x} y={CT + 20} /><text x={x + 30} y={CT + 118} textAnchor="middle" style={zh(28, H.text, 900)}>{NAMES[i]}</text>
       {i < 4 ? <Arr x1={x + 84} y={CT + 52} x2={x + 162} c={H.amber} /> : null}</g>); })}
     <Row x={30} y={CT + 190} t="前一集：晶圓要切開" c={H.text2} a={pv} />
