@@ -69,7 +69,7 @@ const Hook: React.FC<P> = ({ o, f, k }) => {
     <MiniBoard x={36} y={CT + 40} a={Math.max(pv, fu)} q={fu * (1 - wh)} />
     <g opacity={wh}><rect x={60} y={CT + 8} width={100} height={26} fill="none" stroke="#3D8BFF" strokeWidth={3} strokeDasharray="8 5" /><text x={180} y={CT + 30} style={zh(24, BLUE, 900)}>設計圖？</text></g>
     <Sep x={334} />
-    <Row x={360} y={CT + 56} t="主機板裡的每顆晶片" c={H.text2} a={pv} />
+    <Row x={360} y={CT + 56} t="每顆晶片" c={H.text2} a={pv} />
     <Row x={360} y={CT + 122} t="交給工廠之前" c={BLUE} a={Math.max(fu, th)} />
     <Row x={360} y={CT + 188} t="是誰在設計？" c={H.amber} a={wh} />
   </Sv></Card>);
