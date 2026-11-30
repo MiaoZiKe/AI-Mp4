@@ -44,7 +44,7 @@ S = [
  ["一片晶圓怎麼切？", "下一集看", "晶圓切割與薄化", "留言「下游」", "拿資料"], ["How do you cut a wafer?", "Next episode:", "wafer dicing and thinning.", "Comment \"downstream\"", "for the full notes."],
  [("how", "怎麼切"), ("next", "下一集"), ("dice", "切割"), ("kw", "留言")], ["晶圓切割", "下游", "留言"], ["示意動畫，不是量測"], 0.15),
 ]
-HOLD = 0.47
+HOLD = 0.5
 TTS_SUB = {"文曄": "文葉"}
 scenes = []
 for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
@@ -54,7 +54,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     for z in zh[:-1]: assert len(re.sub(r"[ ，。？、「」]", "", z)) >= 3, ("字幕短語 <3 字", sid, z)
     for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", ""), (sid, c)
     nch = len(re.sub(r"[，。？！、；：\s]", "", nar))
-    hold = HOLD; dur = round(0.2 + head + nch / 5.2 + hold, 1)
+    hold = 0.47 if sid == "s10" else HOLD; dur = round(0.2 + head + nch / 5.2 + hold, 1)
     tts = nar
     for a, b in TTS_SUB.items(): tts = tts.replace(a, b)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": tts,
@@ -179,7 +179,7 @@ P["s2"] = {"zoom": [{"to": "stack", "at": CC, "dur": 1}],
  "overlay": [card("s2", "dsn-why", "為什麼要有下游", "示意", {"tiny": "tiny", "frag": "frag", "egg": "egg", "box": "box", "pack": "pack"})]}
 P["s3"] = {"zoom": [{"to": "cut", "at": CC, "dur": 1}],
  "shot": [shot(CC, D0 + 0.4, 9.82, 58, 6, 1, yaw=-0.75), shot("thin", D0 + 0.4, 9.62, 58, 6, 40, yaw=-0.75), shot("grid", D0 + 1.0, 9.02, 56, 8, 24, yaw=-0.35)],
- "labels": [lab("dcBlade", "鑽石刀片", "Diamond blade", "amber", "cut+4", "end", xy=[260, 330]), lab("dcNozzle", "冷卻水", "Coolant", "blue", "grid-14", "end", xy=[820, 330]), lab("dcWafer", "晶圓", "Wafer", "blue", "cut+10", "grid-16", xy=[820, 330])],
+ "labels": [lab("dcBlade", "鑽石刀片", "Diamond blade", "amber", "cut+4", "end", xy=[260, 330]), lab("dcNozzle", "冷卻水", "Coolant", "blue", "grid-12", "end", xy=[820, 330]), lab("dcWafer", "晶圓", "Wafer", "blue", "cut+4", "grid-14", xy=[820, 330])],
  "run": [run("dcBladeSpin", "start", "s4:start", 6), run("dcWater", "start", "s4:start", 6), run("dcWater2", "start", "s4:start", 6), run("dcSawDust", "grid", "s4:start", 6), run("dcTableFeed", "grid", "s4:start", 6)],
  "overlay": [card("s3", "dsn-cut", "第一關：切割與薄化", "示意", {"cut": "cut", "thin": "thin", "grid": "grid", "dice": "dice"})]}
 P["s4"] = {"zoom": [{"to": "pkg", "at": CC, "dur": 1}],
