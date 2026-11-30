@@ -24,7 +24,7 @@ S = [
  ["第二種是矽智財", "像樂高積木", "現成的拿來拼", "常用電路", "付費就能用", "台灣力旺", "專做斷電也記得住的區塊", "存密碼 設定"],
  ["Two: silicon IP,", "like Lego bricks—", "ready-made, just snap them in.", "Common circuits", "can be licensed for a fee.", "Taiwan's eMemory", "makes memory blocks that keep data without power,", "for keys and settings."],
  [("ip", "矽智財"), ("lego", "樂高"), ("snap", "拿來拼"), ("blk", "常用電路"), ("fee", "付費"), ("em", "力旺"), ("key", "斷電"), ("pw", "存密碼")], ["矽智財", "樂高", "力旺"], ["Design & Reuse、力旺法說報導"], 0.15),
-("s5", "mechanism", "第三種是設計服務，像裝潢統包，屋主開需求，統包做到完工；客戶開規格，它找工廠顧到出貨。創意電子和世芯，幫雲端大廠做 AI 晶片。",
+("s5", "mechanism", "第三種是設計服務，像裝潢統包，屋主開需求，統包做到完工。客戶開規格，它找工廠顧到出貨。創意電子和世芯，幫雲端大廠做 AI 晶片。",
  ["第三種是設計服務", "像裝潢統包", "屋主開需求", "統包做到完工", "客戶開規格", "它找工廠", "顧到出貨", "創意電子和世芯", "幫雲端大廠", "做 AI 晶片"],
  ["Third: design services,", "like a renovation contractor:", "the owner states the needs,", "the contractor finishes the job.", "The customer gives a spec;", "they line up the factories", "and see it through to delivery.", "GUC and Alchip", "help cloud giants", "build AI chips."],
  [("svc", "設計服務"), ("gc", "統包"), ("own", "屋主"), ("done", "完工"), ("spec", "開規格"), ("fab", "找工廠"), ("mass", "出貨"), ("guc", "創意電子"), ("alc", "世芯"), ("ai", "AI")], ["設計服務", "統包", "AI 晶片"], ["台積電 OIP、Taiwan News、數位時代"], 0.15),
@@ -62,7 +62,8 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     for z in zh[:-1]: assert len(re.sub(r"[ ，。？]", "", z)) >= 3, ("字幕短語 <3 字", sid, z)
     for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", ""), (sid, c)
     nch = len(re.sub(r"[，。？！、；：\s]", "", nar))
-    hold = HOLD; dur = round(0.2 + head + nch / 5.2 + hold, 1)
+    hold = 0.46 if nar.endswith("？") else 0.31   # 新配音規格（audio_diag_20261130 第六節）：幕間停頓 句號後 0.45、問句後 0.60（實測換幕停≈hold＋0.14）
+    dur = round(0.2 + head + nch / 5.2 + hold, 1)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": nar.replace("AI", "A I").replace("矽", "細").replace("聯詠", "聯永"),
           "subtitle": {"zh": "\n".join(zh), "en": " | ".join(en)},
           "keywords": kws, "cues": [{"id": a, "text": b} for a, b in cues],
