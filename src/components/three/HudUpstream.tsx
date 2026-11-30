@@ -82,7 +82,7 @@ const Two: React.FC<P> = ({ o, f, k }) => {
     <text x={30} y={CT + 40} style={zh(28, H.text, 900)} opacity={al(Math.max(cp, aa))}>晶片太複雜 → 很少一家全包，所以分兩類</text>
     <g opacity={al(Math.max(tw, to))}>
       <rect x={30} y={CT + 64} width={430} height={180} fill="#FFFFFF" stroke={to > 0.5 ? H.amber : H.lineSoft} strokeWidth={to > 0.5 ? 4 : 2} />
-      <text x={50} y={CT + 104} style={zh(30, BLUE, 900)}>賣工具</text>
+      <text x={50} y={CT + 104} style={zh(30, BLUE, 900)}>賣工具和服務</text>
       {tools.map((t, i) => <g key={t}><rect x={50 + i * 136} y={CT + 130} width={124} height={86} fill="#EEF3FA" stroke={SI} strokeWidth={1.5} /><text x={112 + i * 136} y={CT + 182} textAnchor="middle" style={zh(24, H.text, 900)}>{t}</text></g>)}
     </g>
     <g opacity={al(Math.max(tw, ch))}>
@@ -139,7 +139,7 @@ const Ip: React.FC<P> = ({ o, f, k }) => {
 // ── up-svc：裝潢統包（屋主開需求→統包做到完工）↔ 設計服務（客戶開規格→做到量產）；創意電子、世芯：幫雲端大廠做 AI 晶片 ──
 const Svc: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, sv = on(f, T(o, "svc")), gc = on(f, T(o, "gc")), ow = on(f, T(o, "own")), dn = on(f, T(o, "done")), sp = on(f, T(o, "spec")), ms = on(f, T(o, "mass")), gu = on(f, T(o, "guc")), ac = on(f, T(o, "alc")), ai = on(f, T(o, "ai"));
-  const steps = ["規格", "版圖", "晶圓", "封裝", "量產"], prog = Math.min(1, sp * 0.4 + ms * 0.6);
+  const steps = ["規格", "設計", "晶圓廠", "封測廠", "量產"], prog = Math.min(1, sp * 0.3 + on(f, T(o, "fab")) * 0.3 + ms * 0.4);
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <g opacity={al(Math.max(gc, ow, dn))}>
       <text x={30} y={CT + 40} style={zh(24, H.text2, 900)}>統包：</text>
@@ -149,9 +149,10 @@ const Svc: React.FC<P> = ({ o, f, k }) => {
     </g>
     <g opacity={al(Math.max(sv, sp, ms))}>
       <text x={30} y={CT + 104} style={zh(24, BLUE, 900)}>設計服務：</text>
+      <text x={160} y={CT + 150} style={zh(20, H.text2, 800)}>晶圓、封測找工廠代工</text>
       {steps.map((t, i) => { const lit = prog * 5 > i + 0.2; return (<g key={t}>
-        <rect x={160 + i * 64} y={CT + 78} width={56} height={40} fill={lit ? (i === 4 ? H.amber : BLUE) : "#FFFFFF"} stroke={SI} strokeWidth={1.5} />
-        <text x={188 + i * 64} y={CT + 106} textAnchor="middle" style={zh(20, lit ? "#FFFFFF" : H.text, 900)}>{t}</text></g>); })}
+        <rect x={160 + i * 64} y={CT + 78} width={60} height={40} fill={lit ? (i === 4 ? H.amber : BLUE) : "#FFFFFF"} stroke={SI} strokeWidth={1.5} />
+        <text x={190 + i * 64} y={CT + 106} textAnchor="middle" style={zh(t.length > 2 ? 17 : 20, lit ? "#FFFFFF" : H.text, 900)}>{t}</text></g>); })}
     </g>
     <line x1={500} y1={CT + 10} x2={500} y2={CT + 200} stroke={H.lineSoft} strokeWidth={3} />
     {[{ n: "創意電子", a: gu }, { n: "世芯", a: ac }].map((r, i) => { const y = CT + 14 + i * 70; return (<g key={r.n}>
@@ -206,7 +207,7 @@ const Next: React.FC<P> = ({ o, f, k }) => {
       {i < 3 ? <Arr x1={92 + i * 76} y={CT + 52} x2={104 + i * 76} c={SI} w={3} /> : null}</g>); })}
     <text x={160} y={CT + 130} textAnchor="middle" style={zh(40, RED, 900)} opacity={st}>？</text>
     <Sep x={334} />
-    <Row x={360} y={CT + 56} t="規格到工廠，要走哪幾步？" c={H.text2} a={Math.max(sp, fb, st)} />
+    <Row x={360} y={CT + 56} t="規格怎麼交到工廠？" c={H.text2} a={Math.max(sp, fb, st)} />
     <Row x={360} y={CT + 122} t="下一集：從規格到投片" c={RED} a={Math.max(nx, tp)} />
     <Row x={360} y={CT + 188} t="留言「設計公司」拿資料" c={H.amber} a={kw} />
   </Sv></Card>);

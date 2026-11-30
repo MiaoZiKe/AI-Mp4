@@ -129,7 +129,7 @@ const SPIRAL = (a0, cx, y, r0, r1, turns = 1.1) => Array.from({ length: 12 }, (_
 
 // ── 貼圖：國旗、台積電 LOGO（原檔）、沒有原檔可用的公司用白底深色字名牌、電阻率表頭 ──
 const TEX = ["flag:US", "flag:DE", "flag:TW", "logo:synopsys", "logo:cadence", "logo:siemens", "logo:mediatek", "logo:realtek", "logo:novatek",
-  "text:ememory=力旺|矽智財", "text:guc=創意電子|設計服務", "text:alchip=世芯|設計服務", "text:tools=賣工具|設計軟體・矽智財・設計服務", "text:chips=賣晶片|手機・AI・記憶體・電源・螢幕・網路", "text:next=投片|下一集"];
+  "text:ememory=力旺|矽智財", "text:guc=創意電子|設計服務", "text:alchip=世芯|設計服務", "text:tools=賣工具和服務|軟體・矽智財・設計服務", "text:chips=賣晶片|照用途分六類", "text:pphone=手機|Phone", "text:pai=AI 加速|AI", "text:pmem=記憶體|Memory", "text:ppow=電源|Power", "text:pdisp=螢幕驅動|Display", "text:pnet=網路|Network", "text:next=投片|下一集"];
 { const r = spawnSync("node", [path.join(HERE, "..", "..", "scripts", "three", "make-brand-tex.mjs"), "tech-upstream", ...TEX], { encoding: "utf8" }); if (r.status !== 0) { console.error(r.stdout, r.stderr); process.exit(1); } }
 const SIGN = JSON.parse(fs.readFileSync(path.join(HERE, "..", "..", "public", "tex", "brand", "meta.json"), "utf8"));
 const TEXMAT = (name) => { materials[`t_${name}`] = { kind: "unlit", color: "#FFFFFF", img: `tex/brand/${name}.png` }; return `t_${name}`; };
@@ -191,10 +191,17 @@ const VOUT = (id, layer, x0, x1, y0, y1, z, t, mat) => {   // 直立線框（螢
   P({ id: `${id}V`, layer, shape: "box", size: [t, R2(y1 - y0), t], pos: [0, R2((y0 + y1) / 2), z], at: [[x0, 0, 0], [x1, 0, 0]], mat });
 };
 const PED = (id, layer, x, z, w = 4.2, h = 1.6) => {   // 展示台：台座、頂板、前緣色條、腳墊
-  BOX(`${id}Pd`, layer, x - w / 2, x + w / 2, 0, h, z - w / 2, z + w / 2, "panel"); BOX(`${id}Pt`, layer, x - w / 2 - 0.1, x + w / 2 + 0.1, h, h + 0.12, z - w / 2 - 0.1, z + w / 2 + 0.1, "band");
-  BOX(`${id}Pc`, layer, x - w / 2, x + w / 2, h - 0.4, h - 0.25, z + w / 2, z + w / 2 + 0.02, "mark");
-  P({ id: `${id}Pf`, layer, shape: "box", size: [0.4, 0.06, 0.4], pos: [0, 0.03, 0], at: [[x - w / 2 + 0.3, 0, z - w / 2 + 0.3], [x + w / 2 - 0.3, 0, z - w / 2 + 0.3], [x - w / 2 + 0.3, 0, z + w / 2 - 0.3], [x + w / 2 - 0.3, 0, z + w / 2 - 0.3]], mat: "rubber" });
+  BOX(`${id}_pedPd`, layer, x - w / 2, x + w / 2, 0, h, z - w / 2, z + w / 2, "panel"); BOX(`${id}_pedPt`, layer, x - w / 2 - 0.1, x + w / 2 + 0.1, h, h + 0.12, z - w / 2 - 0.1, z + w / 2 + 0.1, "band");
+  BOX(`${id}_pedPc`, layer, x - w / 2, x + w / 2, h - 0.4, h - 0.25, z + w / 2, z + w / 2 + 0.02, "mark");
+  P({ id: `${id}_pedPf`, layer, shape: "box", size: [0.4, 0.06, 0.4], pos: [0, 0.03, 0], at: [[x - w / 2 + 0.3, 0, z - w / 2 + 0.3], [x + w / 2 - 0.3, 0, z - w / 2 + 0.3], [x - w / 2 + 0.3, 0, z + w / 2 - 0.3], [x + w / 2 - 0.3, 0, z + w / 2 - 0.3]], mat: "rubber" });
 };
+
+// 公司名牌：立在展示台後緣的看板（背板＋兩根立桿＋底座），LOGO 貼正面；國旗用旗桿（台座旁地面）
+const SIGNPOST = (id, layer, name, x, z, y, w = 3.2) => { const s = SIGN[name], h = R2(w / s.aspect);
+  BOX(`${id}Bk`, layer, x - w / 2 - 0.15, x + w / 2 + 0.15, y - h / 2 - 0.15, y + h / 2 + 0.15, z - 0.08, z, "panel2");
+  P({ id: `${id}Post`, layer, shape: "box", size: [0.12, y - h / 2 - 0.15, 0.12], pos: [0, R2((y - h / 2 - 0.15) / 2), R2(z - 0.04)], at: [[R2(x - w / 2 + 0.2), 0, 0], [R2(x + w / 2 - 0.2), 0, 0]], mat: "steel2" });
+  P({ id: `${id}Foot`, layer, shape: "box", size: [0.5, 0.08, 0.5], pos: [0, 0.04, R2(z - 0.04)], at: [[R2(x - w / 2 + 0.2), 0, 0], [R2(x + w / 2 - 0.2), 0, 0]], mat: "dark" });
+  PLATE(`${id}S`, layer, name, w, x, y, R2(z + 0.01)); };
 
 // ═════ 地板 ═════
 LAY("floor", [300, 2, 120, 0], true);
@@ -260,12 +267,16 @@ for (const [ly, cx] of [["sTool", SX - 6], ["sChip", SX + 6]]) {
 BOX("sToolMon", "sTool", SX - 9.6, SX - 5.6, 3.0, 5.6, -2.0, -1.8, "dark"); BOX("sToolScr", "sTool", SX - 9.4, SX - 5.8, 3.2, 5.4, -1.8, -1.78, "panelD");
 VOUT("sToolLay", "sTool", SX - 9.0, SX - 6.2, 3.6, 5.0, -1.76, 0.06, "bp"); VC("sToolNeck", "sTool", 0.12, 1.55, 3.0, "steel2", { x: SX - 7.6, z: -1.9 }); BOX("sToolFoot", "sTool", SX - 8.4, SX - 6.8, 1.55, 1.65, -2.4, -1.4, "steel2");
 BLOCK("sToolBk1", "sTool", SX - 4.6, 1.55, -0.6, 1.6, 1.6, 0.6, "legoB"); BLOCK("sToolBk2", "sTool", SX - 3.2, 1.55, 0.6, 1.6, 0.8, 0.6, "legoY"); BLOCK("sToolBk3", "sTool", SX - 4.6, 2.15, -0.6, 0.8, 0.8, 0.6, "legoT");
-BOX("sToolBox", "sTool", SX - 9.5, SX - 6.5, 1.55, 2.6, 0.6, 2.6, "motorR"); BOX("sToolBoxL", "sTool", SX - 9.55, SX - 6.45, 2.6, 2.75, 0.55, 2.65, "dark"); BOX("sToolBoxH", "sTool", SX - 8.4, SX - 7.6, 2.75, 3.0, 1.5, 1.7, "steel2");
+BOX("sToolBox", "sTool", SX - 9.5, SX - 6.5, 1.55, 2.6, 0.6, 2.6, "motorR"); BOX("sToolBoxL", "sTool", SX - 9.55, SX - 6.45, 2.6, 2.75, 0.55, 2.65, "dark"); BOX("sToolBoxH", "sTool", SX - 8.4, SX - 7.6, 2.95, 3.05, 1.55, 1.65, "steel2"); P({ id: "sToolBoxHp", layer: "sTool", shape: "box", size: [0.08, 0.25, 0.1], pos: [0, 2.85, 1.6], at: [[SX - 8.4, 0, 0], [SX - 7.6, 0, 0]], mat: "steel2" });
+P({ id: "sToolBoxLt", layer: "sTool", shape: "box", size: [0.3, 0.35, 0.06], pos: [0, 2.55, 2.63], at: [[SX - 9.0, 0, 0], [SX - 7.0, 0, 0]], mat: "steel" }); BOX("sToolBoxHg", "sTool", SX - 9.4, SX - 6.6, 2.6, 2.7, 0.5, 0.58, "steel");
+BOX("sToolBoxLb", "sTool", SX - 8.6, SX - 7.4, 1.9, 2.3, 2.6, 2.63, "warnY");
 // 賣晶片台：三疊料盤＋盤裡晶片
 for (let k = 0; k < 3; k++) for (let s = 0; s < 3; s++) { const cx = SX + 3.2 + s * 2.9, y = R2(1.55 + k * 0.42);
   BOX(`sTr${s}_${k}`, "sChip", cx - 1.3, cx + 1.3, y, y + 0.32, -2.4, 2.4, "tray");
-  if (k === 2 - (s % 2)) P({ id: `sTrC${s}_${k}`, layer: "sChip", shape: "box", size: [0.7, 0.14, 0.7], pos: [0, R2(y + 0.39), 0], at: Array.from({ length: 8 }, (_, i) => [R2(cx - 0.5 + (i % 2) * 1.0), 0, R2(-1.8 + Math.floor(i / 2) * 1.2)]), mat: s === 1 ? "sm" : "dram" }); }
-CHIP("sBig", "sChip", SX + 6.1, 2.95, 0, 2.4, 2.4, { lid: 0.72, lt: 0.2, nb: 7 });
+  P({ id: `sTrP${s}_${k}`, layer: "sChip", shape: "box", size: [0.82, 0.02, 0.82], pos: [0, R2(y + 0.325), 0], at: Array.from({ length: 8 }, (_, i) => [R2(cx - 0.5 + (i % 2) * 1.0), 0, R2(-1.8 + Math.floor(i / 2) * 1.2)]), mat: "pocket" });
+  BOX(`sTrE${s}_${k}`, "sChip", cx - 1.32, cx + 1.32, y + 0.12, y + 0.16, 2.4, 2.42, "seam");
+  if (k === 2 && s !== 1) P({ id: `sTrC${s}_${k}`, layer: "sChip", shape: "box", size: [0.7, 0.14, 0.7], pos: [0, R2(y + 0.39), 0], at: Array.from({ length: 8 }, (_, i) => [R2(cx - 0.5 + (i % 2) * 1.0), 0, R2(-1.8 + Math.floor(i / 2) * 1.2)]), mat: s === 1 ? "sm" : "dram" }); }
+CHIP("sBig", "sChip", SX + 6.1, 2.75, 0, 2.4, 2.4, { lid: 0.72, lt: 0.2, nb: 7 });
 LAY("sSigns", [20, 2, SX, 7]);
 PLATE("sSignT", "sSigns", "sign-tools", 7.0, SX - 6, 5.9, -3.4); PLATE("sSignC", "sSigns", "sign-chips", 7.0, SX + 6, 5.9, -3.4);
 P({ id: "sSignP", layer: "sSigns", shape: "cyl", size: [0.07, 4.6], pos: [0, 2.3, -3.45], at: [[SX - 9.2, 0, 0], [SX - 2.8, 0, 0], [SX + 2.8, 0, 0], [SX + 9.2, 0, 0]], mat: "steel2" });
@@ -355,7 +366,10 @@ P({ id: "dRoller", layer: "dLine", shape: "cyl", size: [0.28, 3.0], pos: [0, BEL
 P({ id: "dLeg", layer: "dLine", shape: "box", size: [0.3, BELT - 0.5, 0.3], pos: [0, (BELT - 0.5) / 2, 0], at: [-8, -4, 0, 4, 8].flatMap((d) => [[DX + d, 0, -1.4], [DX + d, 0, 1.4]]), mat: "dark" });
 BOX("dMotor", "dLine", DX + 8.4, DX + 9.4, BELT - 1.2, BELT - 0.1, -0.6, 0.6, "motorB");
 for (let i = 0; i < 5; i++) { const x = DST[i];
-  P({ id: `dArch${i}`, layer: "dLine", shape: "box", size: [0.18, 2.6, 0.18], pos: [0, BELT + 1.3, 0], at: [[x, 0, -1.8], [x, 0, 1.8]], mat: "steel2" });
+  P({ id: `dArch${i}`, layer: "dLine", shape: "box", size: [0.18, BELT + 2.6, 0.18], pos: [0, R2((BELT + 2.6) / 2), 0], at: [[x, 0, -1.8], [x, 0, 1.8]], mat: "steel2" });
+  P({ id: `dArchF${i}`, layer: "dLine", shape: "box", size: [0.45, 0.06, 0.45], pos: [0, 0.03, 0], at: [[x, 0, -1.8], [x, 0, 1.8]], mat: "rubber" });
+  P({ id: `dArchK${i}`, layer: "dLine", shape: "box", size: [0.14, 0.14, 0.26], pos: [0, BELT - 0.35, 0], at: [[x, 0, -1.68], [x, 0, 1.68]], mat: "steel" });
+  BOX(`dArchS${i}`, "dLine", x - 0.25, x + 0.25, BELT + 1.6, BELT + 2.2, 1.6, 1.75, "dark"); SPH(`dArchSL${i}`, "dLine", 0.06, x, BELT + 1.9, 1.78, "lampG");
   BOX(`dArchT${i}`, "dLine", x - 0.3, x + 0.3, BELT + 2.6, BELT + 2.9, -1.9, 1.9, "band"); SPH(`dLamp${i}`, "dLine", 0.13, x, BELT + 3.05, 0, "lampOff"); }
 // 五站的東西
 LAY("dSpec", [2, 1, DST[0], 2.3]);
@@ -378,8 +392,8 @@ BOX("dBoxL", "dBox", DST[4] - 0.7, DST[4] + 0.3, BELT + 0.2, BELT + 0.5, 1.1, 1.
 LAY("dAi", [3, 1, DX, 6.0]);
 CHIP("dAi", "dAi", DX, 5.6, -0.2, 3.0, 3.0, { lid: 0.7, lt: 0.3, nb: 8 });
 P({ id: "dAiHbm", layer: "dAi", shape: "box", size: [0.5, 0.3, 0.9], pos: [0, 6.03, 0], at: [[DX - 1.25, 0, -0.75], [DX - 1.25, 0, 0.35], [DX + 1.25, 0, -0.75], [DX + 1.25, 0, 0.35]], mat: "hbm" });
-LAY("dCoG", [4, 2, DX - 4.6, 7.5]); BOX("dCoGB", "dCoG", DX - 6.9, DX - 2.3, 6.4, 8.6, -2.6, -2.5, "panel2"); PLATE("dCoGS", "dCoG", "sign-guc", 4.3, DX - 4.6, 7.5, -2.48);
-LAY("dCoA", [4, 2, DX + 4.6, 7.5]); BOX("dCoAB", "dCoA", DX + 2.3, DX + 6.9, 6.4, 8.6, -2.6, -2.5, "panel2"); PLATE("dCoAS", "dCoA", "sign-alchip", 4.3, DX + 4.6, 7.5, -2.48);
+LAY("dCoG", [4, 8, DX - 4.6, 4]); SIGNPOST("dCoG", "dCoG", "sign-guc", DX - 4.6, -2.5, 7.4, 4.0);
+LAY("dCoA", [4, 8, DX + 4.6, 4]); SIGNPOST("dCoA", "dCoA", "sign-alchip", DX + 4.6, -2.5, 7.4, 4.0);
 LAY("dfG", [2, 6, DX - 8.0, 3]); FLAGPOLE("dfG", "dfG", "TW", DX - 8.0, -2.6, 8.4, 1.4);
 LAY("dfA", [2, 6, DX + 7.3, 3]); FLAGPOLE("dfA", "dfA", "TW", DX + 7.3, -2.6, 8.4, 1.4);
 
@@ -387,7 +401,8 @@ LAY("dfA", [2, 6, DX + 7.3, 3]); FLAGPOLE("dfA", "dfA", "TW", DX + 7.3, -2.6, 8.
 // 兩排：前排（z＋3.2）手機、電源、網通（扁的）｜後排（z−3.2）AI 加速卡、螢幕、記憶體（高的）
 const PX = 200, PXS = [-5.4, -5.4, 5.4, 0, 0, 5.4].map((d) => R2(PX + d)), PZS = [3.2, -3.2, -3.2, 3.2, -3.2, 3.2], PH = 1.6;
 const PL = ["pPhone", "pAi", "pMem", "pPow", "pDisp", "pNet"];
-PL.forEach((ly, i) => { LAY(ly, [4.2, 4, PXS[i], 2.5]); PED(ly, ly, PXS[i], PZS[i]); });
+const PNAME = ["phone", "ai", "mem", "pow", "disp", "net"];
+PL.forEach((ly, i) => { LAY(ly, [4.2, 4, PXS[i], 2.5]); PED(ly, ly, PXS[i], PZS[i]); PLATE(`${ly}_pedName`, ly, `sign-p${PNAME[i]}`, 2.6, PXS[i], 0.85, R2(PZS[i] + 2.13)); });
 // 手機：背蓋拆開，看到主板、主晶片（屏蔽罩）、電池、鏡頭模組
 { const x = PXS[0], y = PH + 0.12;
   BOX("pPhBody", "pPhone", x - 1.0, x + 1.0, y, y + 0.25, -1.9, 1.9, "dark"); BOX("pPhBd", "pPhone", x - 0.85, x + 0.85, y + 0.25, y + 0.3, -1.75, -0.1, "pcbT");
@@ -398,9 +413,9 @@ PL.forEach((ly, i) => { LAY(ly, [4.2, 4, PXS[i], 2.5]); PED(ly, ly, PXS[i], PZS[
 { const x = PXS[1], y = PH + 0.12;
   BOX("pAiBd", "pAi", x - 1.9, x + 1.9, y + 0.3, y + 2.5, -0.05, 0.05, "pcbT"); BOX("pAiAu", "pAi", x - 1.4, x + 1.4, y + 0.1, y + 0.3, -0.06, 0.06, "padAu");
   BOX("pAiBr", "pAi", x - 1.9, x - 1.8, y + 0.1, y + 2.6, -0.6, 0.6, "steel2");
-  CHIP("pAiChip", "pAi", x, y + 1.4, 0.06, 1.4, 1.4, { lid: 0.6, lt: 0.12, nb: 6, caps: false }); P({ id: "pAiChip_r", layer: "pAi", shape: "box", size: [0.01, 0.01, 0.01], pos: [x, y + 1.4, 0.1], mat: "seam" });
+  CHIP("pAiChip", "pAi", x, y + 1.4, 0.06, 1.4, 1.4, { lid: 0.6, lt: 0.12, nb: 6, caps: false }); BOX("pAiShroud", "pAi", x - 1.9, x + 1.9, y + 2.4, y + 2.5, 0.05, 0.85, "dark"); VT("pAiFan", "pAi", 0.45, 0.38, 0.84, 0.9, "steel2", { x: x + 1.0, z: 0.0 });
   P({ id: "pAiHbm", layer: "pAi", shape: "box", size: [0.3, 0.45, 0.14], pos: [0, 0, 0.14], at: [[x - 0.95, y + 1.65, 0], [x - 0.95, y + 1.15, 0], [x + 0.95, y + 1.65, 0], [x + 0.95, y + 1.15, 0]], mat: "hbm" });
-  P({ id: "pAiFin", layer: "pAi", shape: "box", size: [0.06, 2.0, 0.9], pos: [0, y + 1.4, -0.55], at: Array.from({ length: 18 }, (_, i) => [R2(x - 1.7 + i * 0.2), 0, 0]), mat: "alu" }); }
+  P({ id: "pAiFin", layer: "pAi", shape: "box", size: [0.06, 2.0, 0.5], pos: [0, y + 1.4, 0.55], at: Array.from({ length: 18 }, (_, i) => [R2(x - 1.7 + i * 0.2), 0, 0]), mat: "alu" }); }
 // 記憶體條（直立，兩面顆粒）
 DIMM("pMemD", "pMem", PXS[2], PH + 0.12, 0, 3.6, 1.6);
 // 電源模組：小板、四顆電感、功率級晶片、電容、接線端子
@@ -422,15 +437,15 @@ DIMM("pMemD", "pMem", PXS[2], PH + 0.12, 0, 3.6, 1.6);
   P({ id: "pNetLed", layer: "pNet", shape: "sphere", size: [0.05], pos: [0, y + 0.52, 1.52], at: Array.from({ length: 6 }, (_, i) => [R2(x - 1.4 + i * 0.5), 0, 0]), mat: "lampG" });
   CHIP("pNetChip", "pNet", x - 0.3, y + 0.62, -0.3, 1.0, 1.0, { lid: 0.85, lt: 0.1, nb: 5, caps: false });
   P({ id: "pNetFin", layer: "pNet", shape: "box", size: [0.05, 0.35, 0.8], pos: [0, y + 1.12, -0.3], at: Array.from({ length: 8 }, (_, i) => [R2(x - 0.65 + i * 0.1), 0, 0]), mat: "alu" });
-  P({ id: "pNetAnt", layer: "pNet", shape: "cyl", size: [0.08, 1.6], pos: [0, y + 1.4, -1.3], at: [[x - 1.5, 0, 0], [x + 1.5, 0, 0]], mat: "dark" }); }
-for (const q of parts) { const i = PL.indexOf(q.layer); if (i < 0 || q.id.startsWith(PL[i] + "P")) continue; q.pos[2] = R2(q.pos[2] + PZS[i]); if (q.at && !q.id.endsWith("Ball")) {} }
+  BOX("pNetPsu", "pNet", x + 1.1, x + 1.7, y + 0.15, y + 0.5, -1.53, -1.5, "rubber"); P({ id: "pNetFanG", layer: "pNet", shape: "tube", size: [0.22, 0.18, 0.03], rot: V, pos: [0, y + 0.33, -1.52], at: [[x - 1.2, 0, 0], [x - 0.6, 0, 0]], mat: "steel2" }); }
+for (const q of parts) { const i = PL.indexOf(q.layer); if (i < 0 || q.id.includes("_ped")) continue; q.pos[2] = R2(q.pos[2] + PZS[i]); if (q.at && !q.id.endsWith("Ball")) {} }
 // LOGO 名牌（s7 才落下）＋國旗
-LAY("pCoMt", [3, 1.5, PXS[0], 6]); PLATE("pCoMtS", "pCoMt", "sign-mediatek", 3.4, PXS[0], 4.6, PZS[0] - 1.6);
-LAY("pCoRt", [3, 1.5, PXS[5], 6]); PLATE("pCoRtS", "pCoRt", "sign-realtek", 3.4, PXS[5], 4.6, PZS[5] - 1.6);
-LAY("pCoNv", [3, 1.5, PXS[4], 6.6]); PLATE("pCoNvS", "pCoNv", "sign-novatek", 3.4, PXS[4], 7.2, PZS[4] - 0.8);
-LAY("pfMt", [1.5, 1, PXS[0] - 1, 7.5]); PLATE("pfMtF", "pfMt", "flag-TW", 1.1, PXS[0], 5.9, PZS[0] - 1.6);
-LAY("pfRt", [1.5, 1, PXS[5] - 1, 7.5]); PLATE("pfRtF", "pfRt", "flag-TW", 1.1, PXS[5], 5.9, PZS[5] - 1.6);
-LAY("pfNv", [1.5, 1, PXS[4] - 1, 8.1]); PLATE("pfNvF", "pfNv", "flag-TW", 1.1, PXS[4], 8.5, PZS[4] - 0.8);
+LAY("pCoMt", [3, 1.5, PXS[0] - 2.6, 4]); SIGNPOST("pCoMt", "pCoMt", "sign-mediatek", R2(PXS[0] - 0.4), R2(PZS[0] - 2.5), 4.1, 2.8);
+LAY("pCoRt", [3, 1.5, PXS[5], 4]); SIGNPOST("pCoRt", "pCoRt", "sign-realtek", R2(PXS[5] + 0.4), R2(PZS[5] - 2.5), 4.1, 2.8);
+LAY("pCoNv", [3, 1.5, PXS[4], 6.6]); SIGNPOST("pCoNv", "pCoNv", "sign-novatek", PXS[4], R2(PZS[4] - 2.4), 6.6, 3.0);
+LAY("pfMt", [1.5, 6, PXS[0] - 3, 3]); FLAGPOLE("pfMt", "pfMt", "TW", R2(PXS[0] - 2.9), R2(PZS[0] + 1.6), 4.6, 1.0);
+LAY("pfRt", [1.5, 6, PXS[5] + 3, 3]); FLAGPOLE("pfRt", "pfRt", "TW", R2(PXS[5] + 2.5), R2(PZS[5] + 1.6), 4.6, 1.0);
+LAY("pfNv", [1.5, 6, PXS[4] + 2, 3]); FLAGPOLE("pfNv", "pfNv", "TW", R2(PXS[4] + 2.4), R2(PZS[4] - 2.4), 7.6, 1.0);
 
 // ═════ 站 N：下一集（規格書→版圖→光罩→工廠；一路有資料流）═════
 const NX = 240;
@@ -440,13 +455,23 @@ P({ id: "nSpecL", layer: "nSpec", shape: "box", size: [1.8, 0.01, 0.06], pos: [N
 LAY("nLay", [3, 1, NX - 3, 1]); BOX("nLayD", "nLay", NX - 4.4, NX - 1.6, 0.5, 0.7, -1.4, 1.4, "si");
 P({ id: "nLayB", layer: "nLay", shape: "box", size: [0.9, 0.06, 0.9], pos: [0, 0.73, 0], at: [[-0.6, 0, -0.6], [0.6, 0, -0.6], [-0.6, 0, 0.6], [0.6, 0, 0.6]].map(([x, y, z]) => [NX - 3 + x, y, z]), mat: "bpSoft" });
 LAY("nMask", [3, 3, NX + 2.5, 2]);
-BOX("nMaskP", "nMask", NX + 1.0, NX + 4.0, 0.5, 3.5, -0.08, 0.08, "mask"); P({ id: "nMaskPat", layer: "nMask", shape: "box", size: [0.5, 0.06, 0.02], pos: [0, 0, 0.1], at: Array.from({ length: 12 }, (_, i) => [R2(NX + 1.6 + (i % 3) * 0.9), R2(1.0 + Math.floor(i / 3) * 0.6), 0]), mat: "chrome" });
-BOX("nMaskStand", "nMask", NX + 0.8, NX + 4.2, 0.5, 0.75, -0.5, 0.5, "steel2");
+BOX("nMaskP", "nMask", NX + 1.0, NX + 4.0, 0.75, 3.75, -0.06, 0.06, "quartz"); P({ id: "nMaskPat", layer: "nMask", shape: "box", size: [0.34, 0.12, 0.02], pos: [0, 0, 0.07], at: Array.from({ length: 30 }, (_, i) => [R2(NX + 1.5 + (i % 6) * 0.4), R2(1.4 + Math.floor(i / 6) * 0.38), 0]), mat: "chrome" });
+P({ id: "nMaskPat2", layer: "nMask", shape: "box", size: [0.06, 1.7, 0.02], pos: [0, 2.2, 0.07], at: [[NX + 1.35, 0, 0], [NX + 3.65, 0, 0]], mat: "chrome" });
+VOUT("nPelF", "nMask", NX + 1.2, NX + 3.8, 1.05, 3.45, 0.16, 0.08, "alu");
+P({ id: "nMaskMk", layer: "nMask", shape: "box", size: [0.22, 0.04, 0.02], pos: [0, 0, 0.07], at: [[NX + 1.2, 3.55, 0], [NX + 3.8, 3.55, 0], [NX + 1.2, 0.95, 0], [NX + 3.8, 0.95, 0]], mat: "chrome" });
+P({ id: "nMaskMk2", layer: "nMask", shape: "box", size: [0.04, 0.22, 0.02], pos: [0, 0, 0.07], at: [[NX + 1.2, 3.55, 0], [NX + 3.8, 3.55, 0], [NX + 1.2, 0.95, 0], [NX + 3.8, 0.95, 0]], mat: "chrome" });
+BOX("nMaskStand", "nMask", NX + 0.8, NX + 4.2, 0.5, 0.75, -0.5, 0.5, "steel2"); P({ id: "nMaskClip", layer: "nMask", shape: "box", size: [0.2, 0.3, 0.3], pos: [0, 0.85, 0], at: [[NX + 1.2, 0, 0], [NX + 3.8, 0, 0]], mat: "dark" });
 LAY("nFab", [6, 5, NX + 8.5, 2.5]);
 BOX("nFabB", "nFab", NX + 5.8, NX + 11.2, 0.5, 4.2, -3.0, 1.6, "fab"); BOX("nFabRoof", "nFab", NX + 5.7, NX + 11.3, 4.2, 4.5, -3.1, 1.7, "roof");
 BOX("nFabDoor", "nFab", NX + 7.0, NX + 8.6, 0.5, 2.4, 1.6, 1.64, "dark"); P({ id: "nFabWin", layer: "nFab", shape: "box", size: [0.8, 0.5, 0.03], pos: [0, 3.2, 1.63], at: [[NX + 7.0, 0, 0], [NX + 8.2, 0, 0], [NX + 9.4, 0, 0], [NX + 10.4, 0, 0]], mat: "window" });
 P({ id: "nFabUnit", layer: "nFab", shape: "box", size: [1.0, 0.6, 1.0], pos: [0, 4.8, -1], at: [[NX + 6.8, 0, 0], [NX + 8.4, 0, 0], [NX + 10, 0, 0]], mat: "steel2" });
 VC("nFabStack", "nFab", 0.3, 4.5, 6.4, "steel2", { x: NX + 10.6, z: -2.4 });
+P({ id: "nFabSeam", layer: "nFab", shape: "box", size: [0.04, 3.7, 0.02], pos: [0, 2.35, 1.62], at: [6.4, 7.6, 8.8, 10.0].map((x) => [NX + x, 0, 0]), mat: "seam" });
+BOX("nFabBand", "nFab", NX + 5.8, NX + 11.2, 2.9, 3.5, 1.6, 1.63, "glassDark");
+P({ id: "nFabRoll", layer: "nFab", shape: "box", size: [1.5, 0.05, 0.03], pos: [NX + 10.0, 0, 1.65], at: Array.from({ length: 9 }, (_, i) => [0, R2(0.65 + i * 0.2), 0]), mat: "steel2" });
+P({ id: "nFabDuct", layer: "nFab", shape: "cyl", size: [0.15, 4.4], rot: [0, 0, 90], pos: [NX + 8.4, 5.2, -1], mat: "steel" });
+VC("nFabTower", "nFab", 0.8, 0.5, 2.6, "panel2", { x: NX + 12.6, z: -2.0 }); VT("nFabTowerT", "nFab", 0.82, 0.6, 2.6, 2.9, "dark", { x: NX + 12.6, z: -2.0 }); VC("nFabFan", "nFab", 0.5, 2.85, 2.95, "steel", { x: NX + 12.6, z: -2.0 });
+P({ id: "nFabLouv", layer: "nFab", shape: "box", size: [0.9, 0.04, 0.02], pos: [NX + 6.6, 0, 1.64], at: Array.from({ length: 5 }, (_, i) => [0, R2(1.0 + i * 0.18), 0]), mat: "dark" });
 LAY("nSign", [5, 2, NX, 6.5]); BOX("nSignBg", "nSign", NX - 2.6, NX + 2.6, 5.4, 7.6, -3.6, -3.5, "panel"); PLATE("nSignS", "nSign", "sign-next", 4.6, NX, 6.5, -3.48);
 VC("nSignP", "nSign", 0.08, 0.5, 5.4, "steel2", { x: NX, z: -3.6 });
 
@@ -462,20 +487,21 @@ actions.iSlotGlow = { type: "pulse", parts: ["iSlotAX", "iSlotAZ", "iSlotBX", "i
 actions.dBelt = { type: "flow", _說明: "輸送線往右走：規格→版圖→晶圓→封裝→量產", layer: "dLine", path: [[DX - 8, BELT + 0.04, 1.2], [DX + 8, BELT + 0.04, 1.2]], n: 10, size: 0.12, shape: "arrow", rate: 0.35, color: "powC", track: false, free: true };
 actions.dRoll = { type: "rotate", parts: ["dRoller"], axis: [0, 0, 1], rps: 0.6 };
 for (let i = 0; i < 5; i++) actions[`dLamp${i}`] = { type: "pulse", parts: [`dLamp${i}`], color: "okC2", glow: 1.2, freq: 0.01, halo: 0.5, steady: true };
-actions.pPhGlow = { type: "pulse", parts: ["pPhSocLid"], color: "powC", glow: 1.0, freq: 1.2, halo: 0.5 };
-actions.pAiGlow = { type: "pulse", parts: ["pAiChipLid", "pAiHbm"], color: "powC", glow: 1.0, freq: 1.2, halo: 0.5 };
-actions.pMemGlow = { type: "pulse", parts: ["pMemDIc"], color: "powC", glow: 1.0, freq: 1.2, halo: 0.5 };
-actions.pPowGlow = { type: "pulse", parts: ["pPowQ0", "pPowQ1", "pPowQ2", "pPowQ3"], color: "powC", glow: 1.0, freq: 1.2, halo: 0.5 };
-actions.pDispGlow = { type: "pulse", parts: ["pDispIc"], color: "powC", glow: 1.2, freq: 1.2, halo: 0.6 };
-actions.pNetGlow = { type: "pulse", parts: ["pNetChipLid", "pNetLed"], color: "powC", glow: 1.0, freq: 1.2, halo: 0.5 };
+actions.pPhGlow = { type: "pulse", parts: ["pPhSocLid"], color: "powC", glow: 1.6, freq: 1.2, halo: 0.9 };
+actions.pAiGlow = { type: "pulse", parts: ["pAiChipLid", "pAiHbm"], color: "powC", glow: 1.6, freq: 1.2, halo: 0.9 };
+actions.pMemGlow = { type: "pulse", parts: ["pMemDIc"], color: "powC", glow: 1.6, freq: 1.2, halo: 0.9 };
+actions.pPowGlow = { type: "pulse", parts: ["pPowQ0", "pPowQ1", "pPowQ2", "pPowQ3"], color: "powC", glow: 1.6, freq: 1.2, halo: 0.9 };
+actions.pDispGlow = { type: "pulse", parts: ["pDispIc"], color: "powC", glow: 1.6, freq: 1.2, halo: 0.9 };
+actions.pNetGlow = { type: "pulse", parts: ["pNetChipLid", "pNetLed"], color: "powC", glow: 1.6, freq: 1.2, halo: 0.9 };
 actions.pDispScan = { type: "flow", _說明: "驅動晶片把訊號送進面板（一行行點亮）", layer: "pDisp", path: [[PXS[4], PH + 0.9, PZS[4] + 0.12], [PXS[4], PH + 3.4, PZS[4] + 0.12]], n: 3, lanes: 3, laneDir: [1, 0, 0], laneGap: 1.2, size: 0.1, shape: "dot", rate: 0.9, color: "powC", track: false, free: true };
 actions.pNetPkt = { type: "flow", _說明: "封包從網路孔進出晶片", layer: "pNet", path: [[PXS[5] - 1.4, PH + 0.75, PZS[5] + 1.5], [PXS[5] - 0.3, PH + 0.75, PZS[5] + 1.5], [PXS[5] - 0.3, PH + 0.75, PZS[5] + 0.3]], n: 4, lanes: 3, laneDir: [1, 0, 0], laneGap: 0.5, size: 0.08, shape: "dot", rate: 0.8, color: "sig2C", track: false, free: true };
+actions.pNetPkt2 = { type: "flow", layer: "pNet", path: [[PXS[5] - 0.1, PH + 0.75, PZS[5] + 0.3], [PXS[5] - 0.1, PH + 0.75, PZS[5] + 1.5], [PXS[5] + 1.2, PH + 0.75, PZS[5] + 1.5]], n: 4, lanes: 3, laneDir: [1, 0, 0], laneGap: 0.5, size: 0.08, shape: "dot", rate: 0.8, color: "powC", track: false, free: true };
 actions.nData = { type: "flow", _說明: "設計資料一路交到工廠（示意）", layer: "nBase", path: [[NX - 8, 0.7, 2.2], [NX - 3, 0.9, 2.2], [NX + 2.5, 0.9, 2.2], [NX + 7.8, 0.9, 2.2], [NX + 7.8, 0.9, 1.7]], n: 10, size: 0.16, shape: "arrow", rate: 0.4, color: "powC", track: false, free: true };
 
 // 標註點
 Object.assign(anchors, {
   bAcc: A("bAcc", [BX - 4, BY + 0.9, -1], -120, -120), bCpu: A("bCpu", [BX + 5, BY + 0.8, -1], 100, -130), bMem: A("bMem", [BX + 10.5, BY + 2.1, -3], 140, -90),
-  bPwr: A("bPwr", [BX - 9.7, BY + 1.0, -3], -150, -60), bNet: A("bNet", [BX - 4, BY + 1.0, 5.6], -120, 80), bPrint: A("bPrint", [BX - 4, PY, -4.3], 100, -110),
+  bPwr: A("bPwr", [BX - 10.85, BY + 0.16, -2.6], -150, -60), bNet: A("bNet", [BX - 4, BY + 1.0, 5.6], -120, 80), bPrint: A("bPrint", [BX - 4, PY, -4.3], 100, -110),
   sTool: A("sTool", [SX - 6, 3.0, 2.0], -60, 120), sChip: A("sChip", [SX + 6, 3.0, 2.0], 60, 120),
   eMonA: A("eMonA", [EX - 2.6, 6.4, -1.7], -120, -100), eMonB: A("eMonB", [EX + 2.6, 6.4, -1.7], 120, -100), eHolo1: A("eHolo1", [EX - 3.2, 6.3, 0.7], -100, -80), eHolo2: A("eHolo2", [EX + 3.1, 4.1, 1.8], 120, 90),
   eLogos: A("eLogos", [EX, 8.9, -4.9], 0, -100),
