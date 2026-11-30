@@ -236,8 +236,8 @@ P["s9"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
  "run": [run("pBmcGlow", "bmc", "s10:start", 4), run("pBmcNet", "temp", "s10:start", 6)],
  "overlay": [mapcard("s9", "伺服器管理晶片", {"bmc": "bmc", "as": "as"}, ["bmc"])]}
 P["s10"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
- "shot": [colshot(3, CC, dur=1), shot("far-4", COLX[3], 1.0, 30, 30, 18), shot("am", COLX[3], 1.0, 44, 26, 18), shot("box", COLX[3], 1.0, 30, 34, 18), shot("rk-2", COLX[3], 1.0, 44, 26, 18)],
- "run": [run("pHsGlow", "hs", "s11:start", 4), run("pHsSig", "far", "s11:start", 6), run("pHsSig2", "far+12", "s11:start", 6), run("pPowGlow", "pmic", "s11:start", 4), run("pPowFlow", "box", "s11:start", 6), run("pPowOut", "volt-8", "s11:start", 6)],
+ "shot": [colshot(3, CC, dur=1), shot("far-4", COLX[3], 1.0, 30, 30, 18), shot("am", COLX[3], 1.0, 44, 26, 18), shot("box", COLX[3], 1.0, 30, 34, 18), shot("rk+24", COLX[3], 1.0, 44, 26, 8)],
+ "run": [run("pHsGlow", "hs", "s11:start", 4), run("pHsSig", "far", "s11:start", 6), run("pHsSig2", "far+12", "s11:start", 6), run("pPowGlow", "pmic", "s11:start", 4), run("pPowFlow", "box", "s11:start", 6), run("pPowOut", "box+20", "s11:start", 6)],
  "overlay": [mapcard("s10", "高速介面、電源管理", {"hs": "hs", "pow": "pmic", "am": "am", "rk": "rk"}, ["hs", "pow"])]}
 P["s11"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
  "shot": [colshot(4, CC, dur=1)],
