@@ -180,12 +180,12 @@ P["s1"] = {"zoom": [{"to": "board", "at": "start-30", "dur": 1}],
  "overlay": [sec("up-hook", "start", nxt("s1"), "系列 4・上游", "示意，非特定機型", {"prev": "prev", "full": "full", "these": "full", "who": "who"}, cut=True)]}
 P["s2"] = {"zoom": [{"to": "board", "at": "start-8", "dur": 1}, {"to": "map", "at": "two-8", "dur": 1}],
  "shot": [shot(CC, BX, -2.0, 56, 46, 1), shot("two-8", SX, -0.8, 48, 16, 1)],
- "labels": [lab("bAcc", "AI 加速器", "AI accelerator", "blue", "cplx", "two-10", xy=[260, 330]), lab("sTool", "賣工具服務", "Tools & services", "blue", "tool", "chip-4", xy=[260, 330]), lab("sChip", "賣晶片", "Chips", "amber", "chip", "end", xy=[820, 330])],
+ "labels": [lab("bAcc", "AI 加速器", "AI accelerator", "blue", "cplx", "two-10", xy=[260, 330]), lab("sTool", "賣工具服務", "Tools & services", "blue", "two", "chip-8", xy=[260, 330]), lab("sChip", "賣晶片", "Chips", "amber", "chip-8", "end", xy=[820, 330])],
  "overlay": [card("s2", "up-two", "設計分兩類", "示意", {"cplx": "cplx", "all": "all", "two": "two", "tool": "tool", "chip": "chip"})]}
 P["s3"] = {"zoom": [{"to": "eda", "at": CC, "dur": 1}],
  "shot": [shot(CC, EX, 0.3, 40, 14, 1), shot("chipsw-8", EX + 1.0, -0.8, 38, 22, 24), shot("foreign-10", EX, 2.2, 44, 8, 24)],
- "labels": [lab("eMonA", "繪圖軟體", "Drafting software", "blue", "arch", "house", xy=[260, 330]), lab("eHolo1", "房子設計圖", "House plan", "blue", "house+8", "chipsw-4", xy=[260, 330]),
-            lab("eHolo2", "晶片版圖", "Chip layout", "amber", "chipsw+4", "foreign-12", xy=[820, 330]), lab("eLogos", "外商", "Foreign vendors", "blue", "foreign+4", "end", xy=[540, 330])],
+ "labels": [lab("eMonA", "繪圖軟體", "Drafting software", "blue", "arch", "house", xy=[260, 330]), lab("eHolo1", "房子設計圖", "House plan", "blue", "house+2", "chipsw+2", xy=[260, 330]),
+            lab("eHolo2", "晶片版圖", "Chip layout", "amber", "chipsw+8", "foreign-20", xy=[820, 330]), lab("eLogos", "外商", "Foreign vendors", "blue", "foreign-16", "end", xy=[540, 330])],
  "run": [run("eTyping", "start", "s4:start", 4), run("eSig", "chipsw+6", "s4:start", 6), run("eOk", "verify+6", "s4:start", 4)],
  "overlay": [card("s3", "up-eda", "設計軟體：先畫好、驗過", "示意", {"eda": "eda", "arch": "arch", "house": "house", "chipsw": "chipsw", "verify": "verify", "foreign": "foreign"})]}
 P["s4"] = {"zoom": [{"to": "ip", "at": CC, "dur": 1}],
@@ -195,8 +195,8 @@ P["s4"] = {"zoom": [{"to": "ip", "at": CC, "dur": 1}],
  "run": [run("iSlotGlow", "start", "lego+10", 4), run("iSecGlow", "key-4", "s5:start", 4)],
  "overlay": [card("s4", "up-ip", "矽智財：現成的電路區塊", "公司說法", {"ip": "ip", "lego": "lego", "snap": "snap", "blk": "blk", "fee": "fee", "em": "em", "key": "key", "pw": "pw"})]}
 P["s5"] = {"zoom": [{"to": "svc", "at": CC, "dur": 1}],
- "shot": [shot(CC, DX, -2.0, 44, 22, 1), shot("guc-14", DX, 0.5, 40, 10, 24)],
- "labels": [lab("dSpec", "規格", "Spec", "blue", "gc", "spec", xy=[260, 330]), lab("dWafer", "晶圓廠代工", "Foundry makes wafers", "blue", "fab-4", "mass-2", xy=[540, 330]), lab("dBox", "封測後量產", "Packaged, shipped", "amber", "mass", "guc-14", xy=[820, 330]), lab("dAi", "客製 AI 晶片", "Custom AI chip", "amber", "ai-4", "end", xy=[540, 330])],
+ "shot": [shot(CC, DX, -2.0, 44, 22, 1), shot("guc-2", DX, 0.5, 40, 10, 24)],
+ "labels": [lab("dSpec", "規格", "Spec", "blue", "gc", "done", xy=[260, 330]), lab("dWafer", "晶圓廠代工", "Foundry makes wafers", "blue", "done+2", "spec+16", xy=[540, 330]), lab("dBox", "封測後量產", "Packaged, shipped", "amber", "spec+18", "guc-4", xy=[820, 330]), lab("dAi", "客製 AI 晶片", "Custom AI chip", "amber", "ai-14", "end", xy=[540, 330])],
  "run": [run("dBelt", "start", "s6:start", 6), run("dRoll", "start", "s6:start", 6)] + [run(f"dLamp{i}", f"{c}", "s6:start", 4) for i, c in enumerate(["gc", "own", "done", "spec", "mass"])],
  "overlay": [card("s5", "up-svc", "設計服務：從規格做到量產", "公司說法、媒體報導", {"svc": "svc", "gc": "gc", "own": "own", "done": "done", "spec": "spec", "fab": "fab", "mass": "mass", "guc": "guc", "alc": "alc", "ai": "ai"})]}
 P["s6"] = {"zoom": [{"to": "prod", "at": SC("s6"), "dur": 1}],
@@ -210,7 +210,7 @@ P["s7"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
  "overlay": [card("s7", "up-tw", "台灣：做什麼不同", "公司官網、媒體報導", {"tw": "mt", "mt": "mt", "soc": "soc", "rt": "rt", "net": "net", "nv": "nv", "drv": "drv"})]}
 P["s8"] = {"zoom": [{"to": "next", "at": SC("s8"), "dur": 1}],
  "shot": [shot(SC("s8"), NX + 4.5, 1.0, 46, 20, 1), shot("spec", NX + 4.5, 1.2, 44, 22, 90)],
- "labels": [lab("nSpec", "規格", "Spec", "blue", "spec+2", "fab-12", xy=[260, 330]), lab("nMask", "光罩", "Photomask", "blue", "fab-8", "tape-4", xy=[540, 330]), lab("nFab", "晶圓廠", "Fab", "amber", "tape+2", "end", xy=[820, 330])],
+ "labels": [lab("nMask", "光罩", "Photomask", "blue", "spec-10", "fab+12", xy=[540, 330]), lab("nFab", "晶圓廠", "Fab", "amber", "fab+14", "end", xy=[820, 330])],
  "run": [run("nData", "start", "s9:start", 6)],
  "overlay": [card("s8", "up-next", "下一集：從規格到投片", "示意", {"spec": "spec", "fab": "fab", "steps": "steps", "next": "next", "tape": "tape", "kw": "kw"})]}
 for sid in EXTN:

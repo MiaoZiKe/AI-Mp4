@@ -1739,8 +1739,8 @@
       "text": "賣工具服務",
       "en": "Tools & services",
       "color": "blue",
-      "at": "tool",
-      "until": "chip-4",
+      "at": "two",
+      "until": "chip-8",
       "cut": true,
       "xy": [
        260,
@@ -1752,7 +1752,7 @@
       "text": "賣晶片",
       "en": "Chips",
       "color": "amber",
-      "at": "chip",
+      "at": "chip-8",
       "until": "end",
       "cut": true,
       "xy": [
@@ -1898,8 +1898,8 @@
       "text": "房子設計圖",
       "en": "House plan",
       "color": "blue",
-      "at": "house+8",
-      "until": "chipsw-4",
+      "at": "house+2",
+      "until": "chipsw+2",
       "cut": true,
       "xy": [
        260,
@@ -1911,8 +1911,8 @@
       "text": "晶片版圖",
       "en": "Chip layout",
       "color": "amber",
-      "at": "chipsw+4",
-      "until": "foreign-12",
+      "at": "chipsw+8",
+      "until": "foreign-20",
       "cut": true,
       "xy": [
        820,
@@ -1924,7 +1924,7 @@
       "text": "外商",
       "en": "Foreign vendors",
       "color": "blue",
-      "at": "foreign+4",
+      "at": "foreign-16",
       "until": "end",
       "cut": true,
       "xy": [
@@ -2256,7 +2256,7 @@
       "elev": 22
      },
      {
-      "at": "guc-14",
+      "at": "guc-2",
       "dur": 24,
       "x": 160,
       "y": 3.31,
@@ -2271,7 +2271,7 @@
       "en": "Spec",
       "color": "blue",
       "at": "gc",
-      "until": "spec",
+      "until": "done",
       "cut": true,
       "xy": [
        260,
@@ -2283,8 +2283,8 @@
       "text": "晶圓廠代工",
       "en": "Foundry makes wafers",
       "color": "blue",
-      "at": "fab-4",
-      "until": "mass-2",
+      "at": "done+2",
+      "until": "spec+16",
       "cut": true,
       "xy": [
        540,
@@ -2296,8 +2296,8 @@
       "text": "封測後量產",
       "en": "Packaged, shipped",
       "color": "amber",
-      "at": "mass",
-      "until": "guc-14",
+      "at": "spec+18",
+      "until": "guc-4",
       "cut": true,
       "xy": [
        820,
@@ -2309,7 +2309,7 @@
       "text": "客製 AI 晶片",
       "en": "Custom AI chip",
       "color": "amber",
-      "at": "ai-4",
+      "at": "ai-14",
       "until": "end",
       "cut": true,
       "xy": [
@@ -2771,25 +2771,12 @@
     ],
     "labels": [
      {
-      "part": "nSpec",
-      "text": "規格",
-      "en": "Spec",
-      "color": "blue",
-      "at": "spec+2",
-      "until": "fab-12",
-      "cut": true,
-      "xy": [
-       260,
-       330
-      ]
-     },
-     {
       "part": "nMask",
       "text": "光罩",
       "en": "Photomask",
       "color": "blue",
-      "at": "fab-8",
-      "until": "tape-4",
+      "at": "spec-10",
+      "until": "fab+12",
       "cut": true,
       "xy": [
        540,
@@ -2801,7 +2788,7 @@
       "text": "晶圓廠",
       "en": "Fab",
       "color": "amber",
-      "at": "tape+2",
+      "at": "fab+14",
       "until": "end",
       "cut": true,
       "xy": [
