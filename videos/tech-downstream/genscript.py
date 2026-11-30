@@ -44,7 +44,7 @@ S = [
  ["一片晶圓怎麼切？", "下一集看", "晶圓切割與薄化", "留言「下游」", "拿資料"], ["How do you cut a wafer?", "Next episode:", "wafer dicing and thinning.", "Comment \"downstream\"", "for the full notes."],
  [("how", "怎麼切"), ("next", "下一集"), ("dice", "切割"), ("kw", "留言")], ["晶圓切割", "下游", "留言"], ["示意動畫，不是量測"], 0.15),
 ]
-HOLD = 0.32  # 2026/11/30 新規格：幕間停頓句號後 0.45 秒（量到的人聲間隔＝hold＋約 0.13）
+HOLD = 0.12  # 2026/11/30 v2：幕間停頓由 ALIGN_GAP_MAX=0.45 封頂（新規格句號後 0.45 秒）；hold 只補不足
 TTS_SUB = {"文曄": "文葉"}
 scenes = []
 for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
@@ -201,7 +201,7 @@ P["s6"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
 P["s7"] = {"zoom": [{"to": "dist", "at": CC, "dur": 1}, {"to": "board", "at": "last-2", "dur": 1}],
  "shot": [shot(CC, R0 - 1.5, 2.2, 49, 18, 1), shot("bulk", R0 - 1.5, 2.0, 46, 18, 60), shot("last-2", N0 - 0.2, 0.0, 32, 32, 1)],
  "labels": [lab("irCRackA", "通路倉庫", "Warehouse", "blue", "dist", "last-8", xy=[300, 330]), lab("irCShelfA", "分批送到工廠", "To factories", "amber", "small", "last-8", xy=[780, 330]),
-            lab("inNChipA", "晶片焊到主機板", "Soldered to the board", "amber", "last+4", "end")],
+            lab("inNChipA", "晶片焊到主機板", "Soldered to the board", "amber", "last", "end")],
  "run": [run("irCGo", "small", "s7:last", 6), run("inNSig", "solder", "s8:start", 6)],
  "overlay": [card("s7", "dsn-dist", "第四關：通路，最後焊到主機板", "示意", {"dist": "dist", "whole": "whole", "bulk": "bulk", "small": "small", "fab": "fab", "last": "last", "solder": "solder"})]}
 G = INFO["CO"]
