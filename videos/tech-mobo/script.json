@@ -1,0 +1,1823 @@
+{
+ "slug": "tech-mobo",
+ "prevEpisode": "3-12：銅箔與玻纖布",
+ "title": "AI 伺服器主機板（科技透明圈）",
+ "asOf": "2026/11/30",
+ "styleVersion": 3,
+ "stage": "three",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "晶片往下游",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指第三版"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "start",
+    "label": "AI 伺服器主機板（示意）",
+    "en": "AI SERVER BOARD",
+    "field": "30 cm",
+    "ruler": "3 cm",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "stack",
+    "label": "多層疊構（示意，厚度放大）",
+    "en": "LAYER STACK-UP",
+    "field": "10 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "via",
+    "label": "鑽孔與鍍銅（剖面示意）",
+    "en": "PLATED THROUGH-HOLE",
+    "field": "5 mm",
+    "ruler": "0.5 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "pin",
+    "label": "接腳逃線（示意）",
+    "en": "BREAKOUT ROUTING",
+    "field": "5 cm",
+    "ruler": "5 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "gnd",
+    "label": "接地層（示意）",
+    "en": "GROUND PLANE",
+    "field": "5 mm",
+    "ruler": "0.5 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "count",
+    "label": "層數對照（示意）",
+    "en": "LAYER COUNT",
+    "field": "10 mm",
+    "ruler": "1 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "back",
+    "label": "背鑽（剖面示意）",
+    "en": "BACK-DRILLING",
+    "field": "5 mm",
+    "ruler": "0.5 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "co",
+    "label": "高層數板（台灣）",
+    "en": "SUPPLIERS",
+    "field": "100 cm",
+    "ruler": "10 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "next",
+    "label": "晶片設計（下一集）",
+    "en": "NEXT",
+    "field": "50 cm",
+    "ruler": "5 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意，非特定廠牌實機"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "AI 伺服器主機板",
+   "為什麼越疊越多層"
+  ],
+  "sub": "芯板＋膠片疊成大樓",
+  "frame": 40
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "主機板為什麼越疊越多層？前一集布和銅升級好，這集來疊。",
+   "tts": "主機板為什麼越疊越多層？前一集布和銅升級好，這集來疊。",
+   "subtitle": {
+    "zh": "主機板為什麼\n越疊越多層？\n前一集布和銅升級好\n這集來疊",
+    "en": "Why do motherboards | keep adding layers? | Last time, cloth and copper got upgraded; | now we stack them."
+   },
+   "keywords": [
+    "主機板",
+    "多層"
+   ],
+   "cues": [
+    {
+     "id": "q",
+     "text": "越疊越多層"
+    },
+    {
+     "id": "prev",
+     "text": "布和銅升級好"
+    },
+    {
+     "id": "stack",
+     "text": "這集來疊"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫，不是量測"
+   ],
+   "props": {
+    "hook": {
+     "kicker": "接上集：布和銅升級好了",
+     "title": "主機板越疊越多層？",
+     "size": 100,
+     "top": 236
+    },
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 0.0,
+      "y": -1.0,
+      "d": 40,
+      "elev": 40
+     },
+     {
+      "at": "q-6",
+      "dur": 24,
+      "x": 3.0,
+      "y": -0.4,
+      "d": 26,
+      "elev": 30
+     }
+    ],
+    "shift": [
+     {
+      "layer": "kSl0",
+      "at": "s1:q-4",
+      "until": "s2:voice",
+      "dur": 16,
+      "dy": 1.0
+     },
+     {
+      "layer": "kSl1",
+      "at": "s1:q-4",
+      "until": "s2:voice",
+      "dur": 16,
+      "dy": 1.16
+     },
+     {
+      "layer": "kSl2",
+      "at": "s1:q-4",
+      "until": "s2:voice",
+      "dur": 16,
+      "dy": 1.32
+     },
+     {
+      "layer": "kSl3",
+      "at": "s1:q-4",
+      "until": "s2:voice",
+      "dur": 16,
+      "dy": 1.48
+     },
+     {
+      "layer": "kSl4",
+      "at": "s1:q-4",
+      "until": "s2:voice",
+      "dur": 16,
+      "dy": 1.64
+     },
+     {
+      "layer": "kSl5",
+      "at": "s1:q-4",
+      "until": "s2:voice",
+      "dur": 16,
+      "dy": 1.8
+     },
+     {
+      "layer": "kSl6",
+      "at": "s1:q-4",
+      "until": "s2:voice",
+      "dur": 16,
+      "dy": 1.96
+     },
+     {
+      "layer": "kSl7",
+      "at": "s1:q-4",
+      "until": "s2:voice",
+      "dur": 16,
+      "dy": 2.12
+     },
+     {
+      "layer": "kSl8",
+      "at": "s1:q-4",
+      "until": "s2:voice",
+      "dur": 16,
+      "dy": 2.28
+     },
+     {
+      "layer": "kSl9",
+      "at": "s1:q-4",
+      "until": "s2:voice",
+      "dur": 16,
+      "dy": 2.44
+     },
+     {
+      "layer": "kSl10",
+      "at": "s1:q-4",
+      "until": "s2:voice",
+      "dur": 16,
+      "dy": 2.6
+     },
+     {
+      "layer": "kSl11",
+      "at": "s1:q-4",
+      "until": "s2:voice",
+      "dur": 16,
+      "dy": 2.76
+     },
+     {
+      "layer": "bL0",
+      "at": "s1:start-40",
+      "until": "s2:press+0",
+      "dur": 14,
+      "dy": 0.0
+     },
+     {
+      "layer": "bL1",
+      "at": "s1:start-40",
+      "until": "s2:press+2",
+      "dur": 14,
+      "dy": 0.5
+     },
+     {
+      "layer": "bL2",
+      "at": "s1:start-40",
+      "until": "s2:press+4",
+      "dur": 14,
+      "dy": 1.0
+     },
+     {
+      "layer": "bL3",
+      "at": "s1:start-40",
+      "until": "s2:press+6",
+      "dur": 14,
+      "dy": 1.5
+     },
+     {
+      "layer": "bL4",
+      "at": "s1:start-40",
+      "until": "s2:press+8",
+      "dur": 14,
+      "dy": 2.0
+     },
+     {
+      "layer": "bL5",
+      "at": "s1:start-40",
+      "until": "s2:press+10",
+      "dur": 14,
+      "dy": 2.5
+     },
+     {
+      "layer": "bL6",
+      "at": "s1:start-40",
+      "until": "s2:press+12",
+      "dur": 14,
+      "dy": 3.0
+     },
+     {
+      "layer": "bL7",
+      "at": "s1:start-40",
+      "until": "s2:press+14",
+      "dur": 14,
+      "dy": 3.5
+     },
+     {
+      "layer": "bL8",
+      "at": "s1:start-40",
+      "until": "s2:press+16",
+      "dur": 14,
+      "dy": 4.0
+     },
+     {
+      "layer": "bBld1",
+      "at": "s1:start-40",
+      "until": "s2:bld+2",
+      "dur": 10,
+      "dy": 1.4,
+      "fallIn": true,
+      "bounce": 0.05,
+      "opacity": 0
+     },
+     {
+      "layer": "bBld2",
+      "at": "s1:start-40",
+      "until": "s2:bld+8",
+      "dur": 10,
+      "dy": 1.4,
+      "fallIn": true,
+      "bounce": 0.05,
+      "opacity": 0
+     },
+     {
+      "layer": "bBld3",
+      "at": "s1:start-40",
+      "until": "s2:bld+14",
+      "dur": 10,
+      "dy": 1.4,
+      "fallIn": true,
+      "bounce": 0.05,
+      "opacity": 0
+     },
+     {
+      "layer": "bBld4",
+      "at": "s1:start-40",
+      "until": "s2:bld+20",
+      "dur": 10,
+      "dy": 1.4,
+      "fallIn": true,
+      "bounce": 0.05,
+      "opacity": 0
+     },
+     {
+      "layer": "bBld5",
+      "at": "s1:start-40",
+      "until": "s2:bld+26",
+      "dur": 10,
+      "dy": 1.4,
+      "fallIn": true,
+      "bounce": 0.05,
+      "opacity": 0
+     },
+     {
+      "layer": "bTop",
+      "at": "s2:press+18",
+      "until": "s10:start+400",
+      "dur": 16,
+      "dy": -3.59
+     },
+     {
+      "layer": "dHead",
+      "at": "s3:drill-2",
+      "until": "s3:drill+40",
+      "dur": 16,
+      "dy": -1.45
+     },
+     {
+      "layer": "dPlug0",
+      "at": "s3:drill+12",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "dPlug1",
+      "at": "s3:drill+11",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "dPlug2",
+      "at": "s3:drill+9",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "dPlug3",
+      "at": "s3:drill+8",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "dPlug4",
+      "at": "s3:drill+7",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "dPlug5",
+      "at": "s3:drill+6",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "dPlug6",
+      "at": "s3:drill+4",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "dPlug7",
+      "at": "s3:drill+3",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "dPlug8",
+      "at": "s3:drill+2",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "dPlug9",
+      "at": "s3:drill+0",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "dPlate",
+      "at": "s1:start-40",
+      "until": "s3:plate-4",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dHead",
+      "at": "s3:plate-16",
+      "until": "s10:start+400",
+      "dur": 14,
+      "dx": -7.0
+     },
+     {
+      "layer": "dHead",
+      "at": "s3:plate-4",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "cT0",
+      "at": "s1:start-40",
+      "until": "s4:own-4",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "cL1",
+      "at": "s1:start-40",
+      "until": "s4:more+2",
+      "dur": 10,
+      "dy": 1.0,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "cT1",
+      "at": "s1:start-40",
+      "until": "s4:more+10",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "cL2",
+      "at": "s1:start-40",
+      "until": "s4:more+10",
+      "dur": 10,
+      "dy": 1.0,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "cT2",
+      "at": "s1:start-40",
+      "until": "s4:more+18",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "cL3",
+      "at": "s1:start-40",
+      "until": "s4:more+18",
+      "dur": 10,
+      "dy": 1.0,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "cT3",
+      "at": "s1:start-40",
+      "until": "s4:more+26",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "gPlane",
+      "at": "s1:start-40",
+      "until": "s5:gnd+4",
+      "dur": 20,
+      "dx": 11.0
+     },
+     {
+      "layer": "lNorm",
+      "at": "s1:start-40",
+      "until": "s6:norm",
+      "dur": 12,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.05,
+      "opacity": 0
+     },
+     {
+      "layer": "lAI",
+      "at": "s1:start-40",
+      "until": "s6:ai",
+      "dur": 12,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.05,
+      "opacity": 0
+     },
+     {
+      "layer": "rBit",
+      "at": "s7:back-2",
+      "until": "s7:back+44",
+      "dur": 18,
+      "dy": 1.6
+     },
+     {
+      "layer": "rStub0",
+      "at": "s7:back+5",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "rStub1",
+      "at": "s7:back+8",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "rStub2",
+      "at": "s7:back+10",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "rStub3",
+      "at": "s7:back+13",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "rStub4",
+      "at": "s7:back+16",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "rBack",
+      "at": "s1:start-40",
+      "until": "s7:back+2",
+      "opacity": 0,
+      "dur": 4
+     }
+    ],
+    "run": [
+     {
+      "id": "kSig",
+      "at": "start-30",
+      "ramp": 4,
+      "until": "s2:start"
+     },
+     {
+      "id": "kSig2",
+      "at": "start-30",
+      "ramp": 4,
+      "until": "s2:start"
+     },
+     {
+      "id": "kDie",
+      "at": "start-30",
+      "ramp": 6,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "kSliceA",
+      "text": "切開看：一層層銅",
+      "en": "Cut open: copper layers",
+      "color": "amber",
+      "at": "q+10",
+      "until": "stack+20",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mobo-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "系列 3・第 13 集",
+      "tag": "示意",
+      "t": {
+       "q": {
+        "at": "q"
+       },
+       "prev": {
+        "at": "prev"
+       },
+       "stack": {
+        "at": "stack"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.2,
+   "holdSec": 0.4,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s2",
+   "beat": "mechanism",
+   "para": 2,
+   "narration": "多層板像蓋大樓，芯板是各層樓，各有走線，膠片當樓板隔開，熱壓黏成一塊。",
+   "tts": "多層板像蓋大樓，芯板是各層樓，各有走線，膠片當樓板隔開，熱壓黏成一塊。",
+   "subtitle": {
+    "zh": "多層板像蓋大樓\n芯板是各層樓\n各有走線\n膠片當樓板隔開\n熱壓黏成一塊",
+    "en": "A multilayer board is like a building: | each core is a floor | with its own traces; | prepreg is the slab between floors, | and heat and pressure bond it all."
+   },
+   "keywords": [
+    "大樓",
+    "芯板",
+    "膠片"
+   ],
+   "cues": [
+    {
+     "id": "bld",
+     "text": "蓋大樓"
+    },
+    {
+     "id": "core",
+     "text": "芯板"
+    },
+    {
+     "id": "trace",
+     "text": "各有走線"
+    },
+    {
+     "id": "pp",
+     "text": "膠片當樓板"
+    },
+    {
+     "id": "press",
+     "text": "熱壓"
+    },
+    {
+     "id": "one",
+     "text": "黏成一塊"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Altium、JLCPCB 多層板製程技術文章；示意（厚度放大）"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "stack",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 27.6,
+      "y": 1.6,
+      "d": 50,
+      "elev": 14
+     }
+    ],
+    "run": [
+     {
+      "id": "bHeat",
+      "at": "press+14",
+      "ramp": 8,
+      "until": "s3:start"
+     },
+     {
+      "id": "bPPHot",
+      "at": "press+24",
+      "ramp": 8,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "bCoreA",
+      "text": "芯板：各有走線",
+      "en": "Core: its own traces",
+      "color": "amber",
+      "at": "core-4",
+      "until": "trace+30",
+      "cut": true
+     },
+     {
+      "part": "bPPA",
+      "text": "膠片：隔開又黏牢",
+      "en": "Prepreg: separates and bonds",
+      "color": "blue",
+      "at": "pp-4",
+      "until": "press+6",
+      "cut": true
+     },
+     {
+      "part": "bTopA",
+      "text": "熱壓：黏成一塊",
+      "en": "Heat + pressure: one board",
+      "color": "amber",
+      "at": "press+12",
+      "until": "one+40",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mobo-bld",
+      "at": "voice-3",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "像蓋大樓：芯板＝樓層、膠片＝樓板",
+      "tag": "示意（厚度放大）",
+      "t": {
+       "bld": {
+        "at": "bld"
+       },
+       "core": {
+        "at": "core"
+       },
+       "pp": {
+        "at": "pp"
+       },
+       "press": {
+        "at": "press"
+       },
+       "one": {
+        "at": "one"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.7,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s3",
+   "beat": "mechanism",
+   "para": 3,
+   "narration": "層和層怎麼連？鑽孔把孔壁鍍銅，像電梯井，訊號搭電梯換樓層。",
+   "tts": "層和層怎麼連？鑽孔把孔壁鍍銅，像電梯井，訊號搭電梯換樓層。",
+   "subtitle": {
+    "zh": "層和層怎麼連？\n鑽孔把孔壁鍍銅\n像電梯井\n訊號搭電梯換樓層",
+    "en": "How do layers connect? | Drill a hole and plate its wall with copper — | like an elevator shaft: | signals ride it to change floors."
+   },
+   "keywords": [
+    "鑽孔",
+    "鍍銅",
+    "電梯井"
+   ],
+   "cues": [
+    {
+     "id": "q",
+     "text": "怎麼連"
+    },
+    {
+     "id": "drill",
+     "text": "鑽孔"
+    },
+    {
+     "id": "plate",
+     "text": "孔壁鍍銅"
+    },
+    {
+     "id": "lift",
+     "text": "電梯井"
+    },
+    {
+     "id": "ride",
+     "text": "換樓層"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Altium、JLCPCB 多層板製程技術文章；示意（剖面）"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "via",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 60.0,
+      "y": 1.0,
+      "d": 30,
+      "elev": 10
+     },
+     {
+      "at": "plate-10",
+      "dur": 24,
+      "x": 60.0,
+      "y": 1.0,
+      "d": 26,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "dSpin",
+      "at": "start-20",
+      "ramp": 10,
+      "until": "s4:start"
+     },
+     {
+      "id": "dChips",
+      "at": "drill+2",
+      "ramp": 4,
+      "until": "drill+22"
+     },
+     {
+      "id": "dPlateGlow",
+      "at": "plate",
+      "ramp": 6,
+      "until": "lift+20"
+     },
+     {
+      "id": "dSig",
+      "at": "ride-12",
+      "ramp": 4,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "dBitA",
+      "text": "鑽頭打穿整疊",
+      "en": "Drill through the stack",
+      "color": "amber",
+      "at": "drill-4",
+      "until": "plate-6",
+      "cut": true
+     },
+     {
+      "part": "dPlateA",
+      "text": "孔壁鍍銅",
+      "en": "Copper-plated hole wall",
+      "color": "blue",
+      "at": "plate-4",
+      "until": "ride-14",
+      "cut": true
+     },
+     {
+      "part": "dTrA",
+      "text": "訊號換到第 4 層",
+      "en": "Signal changes layers",
+      "color": "amber",
+      "at": "ride-10",
+      "until": "end-6",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mobo-via",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "鍍銅孔：像電梯井",
+      "tag": "示意（剖面）",
+      "t": {
+       "drill": {
+        "at": "drill"
+       },
+       "plate": {
+        "at": "plate"
+       },
+       "lift": {
+        "at": "lift"
+       },
+       "ride": {
+        "at": "ride"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.7,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s4",
+   "beat": "mechanism",
+   "para": 4,
+   "narration": "人工智慧晶片接腳太多，每條訊號要自己的路，一層擺不下，只好多蓋幾層。",
+   "tts": "人工智慧晶片接腳太多，每條訊號要自己的路，一層擺不下，只好多蓋幾層。",
+   "subtitle": {
+    "zh": "人工智慧晶片接腳太多\n每條訊號要自己的路\n一層擺不下\n只好多蓋幾層",
+    "en": "AI chips have so many pins, | and every signal needs its own path; | one layer can't hold them all, | so more floors get built."
+   },
+   "keywords": [
+    "接腳",
+    "一層擺不下",
+    "多蓋幾層"
+   ],
+   "cues": [
+    {
+     "id": "pin",
+     "text": "接腳太多"
+    },
+    {
+     "id": "own",
+     "text": "自己的路"
+    },
+    {
+     "id": "full",
+     "text": "一層擺不下"
+    },
+    {
+     "id": "more",
+     "text": "多蓋幾層"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Altium、Cadence 疊構與逃線技術文章；示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "pin",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 90.0,
+      "y": 0.6,
+      "d": 36,
+      "elev": 30
+     }
+    ],
+    "run": [
+     {
+      "id": "cBall",
+      "at": "pin-4",
+      "ramp": 6,
+      "until": "own+20"
+     }
+    ],
+    "labels": [
+     {
+      "part": "cBallA",
+      "text": "底下錫球＝接腳",
+      "en": "Solder balls = pins",
+      "color": "amber",
+      "at": "pin-4",
+      "until": "own-6",
+      "cut": true
+     },
+     {
+      "part": "cL0A",
+      "text": "外圈在表層拉出去",
+      "en": "Outer rows escape on top",
+      "color": "blue",
+      "at": "own-4",
+      "until": "more+4",
+      "cut": true
+     },
+     {
+      "part": "cL3A",
+      "text": "內圈換到更深的層",
+      "en": "Inner rows go deeper",
+      "color": "amber",
+      "at": "more+8",
+      "until": "end-6",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mobo-pin",
+      "at": "voice-3",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "接腳太多：一層擺不下",
+      "tag": "示意（逃線）",
+      "t": {
+       "pin": {
+        "at": "pin"
+       },
+       "own": {
+        "at": "own"
+       },
+       "full": {
+        "at": "full"
+       },
+       "more": {
+        "at": "more"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.7,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s5",
+   "beat": "mechanism",
+   "para": 5,
+   "narration": "快的訊號旁要夾整片銅當接地層，像隔音樓板，擋住隔壁雜訊。",
+   "tts": "快的訊號旁要夾整片銅當接地層，像隔音樓板，擋住隔壁雜訊。",
+   "subtitle": {
+    "zh": "快的訊號旁\n要夾整片銅\n當接地層\n像隔音樓板\n擋住隔壁雜訊",
+    "en": "Fast signals need | a full sheet of copper beside them | as a ground plane — | like a soundproof floor, | blocking noise from next door."
+   },
+   "keywords": [
+    "接地層",
+    "隔音樓板",
+    "雜訊"
+   ],
+   "cues": [
+    {
+     "id": "fast",
+     "text": "快的訊號"
+    },
+    {
+     "id": "cu",
+     "text": "整片銅"
+    },
+    {
+     "id": "gnd",
+     "text": "接地層"
+    },
+    {
+     "id": "wall",
+     "text": "隔音樓板"
+    },
+    {
+     "id": "block",
+     "text": "擋住"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "iConnect007、Cadence 技術文章；波形是示意，不是量測"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "gnd",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 120.0,
+      "y": 0.4,
+      "d": 30,
+      "elev": 14
+     }
+    ],
+    "run": [
+     {
+      "id": "gSigT",
+      "at": "start-20",
+      "ramp": 4,
+      "until": "s6:start"
+     },
+     {
+      "id": "gNoise",
+      "at": "start-20",
+      "ramp": 6,
+      "until": "gnd+8"
+     },
+     {
+      "id": "gNoise2",
+      "at": "start-20",
+      "ramp": 6,
+      "until": "gnd+8"
+     },
+     {
+      "id": "gVicT",
+      "at": "start-20",
+      "ramp": 6,
+      "until": "gnd+10"
+     },
+     {
+      "id": "gLedBad",
+      "at": "start-20",
+      "ramp": 4,
+      "until": "gnd+10"
+     },
+     {
+      "id": "gBlocked",
+      "at": "gnd+8",
+      "ramp": 6,
+      "until": "s6:start"
+     },
+     {
+      "id": "gVicOK",
+      "at": "gnd+10",
+      "ramp": 6,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "gTopA",
+      "text": "快的訊號",
+      "en": "Fast signal",
+      "color": "amber",
+      "at": "fast-4",
+      "until": "cu-4",
+      "cut": true
+     },
+     {
+      "part": "gPlaneA",
+      "text": "接地層：整片銅",
+      "en": "Ground plane: solid copper",
+      "color": "blue",
+      "at": "gnd-2",
+      "until": "block-4",
+      "cut": true
+     },
+     {
+      "part": "gBotA",
+      "text": "雜訊被擋住了",
+      "en": "Noise blocked",
+      "color": "amber",
+      "at": "block-2",
+      "until": "block+44",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mobo-gnd",
+      "at": "voice-3",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "接地層：像隔音樓板",
+      "tag": "波形是示意，不是量測",
+      "t": {
+       "fast": {
+        "at": "fast"
+       },
+       "gnd": {
+        "at": "gnd"
+       },
+       "wall": {
+        "at": "wall"
+       },
+       "block": {
+        "at": "block"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.7,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s6",
+   "beat": "payoff",
+   "para": 6,
+   "narration": "所以一般主機板約十幾層，加速器底板常見二十多層。",
+   "tts": "所以一般主機板約十幾層，加速器底板常見二十多層。",
+   "subtitle": {
+    "zh": "所以一般主機板\n約十幾層\n加速器底板\n常見二十多層",
+    "en": "So a typical motherboard | has a dozen-plus layers, | while AI accelerator baseboards | often have twenty-plus."
+   },
+   "keywords": [
+    "十幾層",
+    "二十多層"
+   ],
+   "cues": [
+    {
+     "id": "norm",
+     "text": "一般主機板"
+    },
+    {
+     "id": "ten",
+     "text": "十幾層"
+    },
+    {
+     "id": "ai",
+     "text": "加速器底板"
+    },
+    {
+     "id": "many",
+     "text": "二十多層"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "TrendForce、科技新報、工商時報；層數為估算"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "count",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 150.0,
+      "y": -0.6,
+      "d": 34,
+      "elev": 14
+     }
+    ],
+    "labels": [
+     {
+      "part": "lNormA",
+      "text": "一般主機板（示意）",
+      "en": "Typical motherboard",
+      "color": "amber",
+      "at": "norm+4",
+      "until": "ai-4",
+      "cut": true
+     },
+     {
+      "part": "lAIA",
+      "text": "加速器底板（示意）",
+      "en": "AI accelerator baseboard",
+      "color": "blue",
+      "at": "ai+4",
+      "until": "end-6",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mobo-count",
+      "at": "voice-3",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "層數對照（估算）",
+      "tag": "媒體報導；依產品而異",
+      "t": {
+       "norm": {
+        "at": "norm"
+       },
+       "ten": {
+        "at": "ten"
+       },
+       "ai": {
+        "at": "ai"
+       },
+       "many": {
+        "at": "many"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.1,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s7",
+   "beat": "twist",
+   "para": 7,
+   "narration": "但電梯井太長，訊號只到中間，多的那段像死巷，訊號會彈回來，所以從背面鑽掉。",
+   "tts": "但電梯井太長，訊號只到中間，多的那段像死巷，訊號會彈回來，所以從背面鑽掉。",
+   "subtitle": {
+    "zh": "但電梯井太長\n訊號只到中間\n多的那段像死巷\n訊號會彈回來\n所以從背面鑽掉",
+    "en": "But the shaft gets long: | the signal only goes halfway, | and the extra part is a dead end | where signals bounce back — | so it's drilled out from the back."
+   },
+   "keywords": [
+    "死巷",
+    "彈回來",
+    "背面鑽掉"
+   ],
+   "cues": [
+    {
+     "id": "long",
+     "text": "電梯井太長"
+    },
+    {
+     "id": "mid",
+     "text": "只到中間"
+    },
+    {
+     "id": "dead",
+     "text": "死巷"
+    },
+    {
+     "id": "bounce",
+     "text": "彈回來"
+    },
+    {
+     "id": "back",
+     "text": "背面鑽掉"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Altium 背鑽文件、JLCPCB 技術文章；示意"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "back",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 180.0,
+      "y": 0.8,
+      "d": 24,
+      "elev": 6
+     }
+    ],
+    "run": [
+     {
+      "id": "rSig",
+      "at": "start-20",
+      "ramp": 4,
+      "until": "s8:start"
+     },
+     {
+      "id": "rRefl",
+      "at": "mid-4",
+      "ramp": 4,
+      "until": "back+30"
+     },
+     {
+      "id": "rSpin",
+      "at": "start-20",
+      "ramp": 10,
+      "until": "s8:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "rExA",
+      "text": "訊號在這層就出去",
+      "en": "Signal exits here",
+      "color": "amber",
+      "at": "mid-4",
+      "until": "dead-6",
+      "cut": true
+     },
+     {
+      "part": "rStubA",
+      "text": "多的一段：殘段",
+      "en": "Extra length: stub",
+      "color": "blue",
+      "at": "dead-4",
+      "until": "back-6",
+      "cut": true
+     },
+     {
+      "part": "rBitA",
+      "text": "背鑽：從背面鑽掉",
+      "en": "Back-drill from below",
+      "color": "amber",
+      "at": "back-4",
+      "until": "end-6",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mobo-back",
+      "at": "voice-3",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "背鑽：把死巷挖掉",
+      "tag": "示意（剖面）",
+      "t": {
+       "long": {
+        "at": "long"
+       },
+       "dead": {
+        "at": "dead"
+       },
+       "bounce": {
+        "at": "bounce"
+       },
+       "back": {
+        "at": "back"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.1,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s8",
+   "beat": "payoff",
+   "para": 8,
+   "narration": "金像電做伺服器與交換器的高層數板；臻鼎在泰國蓋廠擴產。",
+   "tts": "金像電做伺服器與交換器的高層數板；臻鼎在泰國蓋廠擴產。",
+   "subtitle": {
+    "zh": "金像電做伺服器\n與交換器的\n高層數板\n臻鼎在泰國\n蓋廠擴產",
+    "en": "Gold Circuit makes, for servers | and switches, | high-layer-count boards; | Zhen Ding is building in Thailand | to expand capacity."
+   },
+   "keywords": [
+    "金像電",
+    "臻鼎",
+    "高層數板"
+   ],
+   "cues": [
+    {
+     "id": "gce",
+     "text": "金像電"
+    },
+    {
+     "id": "srv",
+     "text": "伺服器與交換器"
+    },
+    {
+     "id": "hlc",
+     "text": "高層數板"
+    },
+    {
+     "id": "zdt",
+     "text": "臻鼎"
+    },
+    {
+     "id": "th",
+     "text": "泰國蓋廠"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "經濟日報、工商時報、iConnect007 報導"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "co",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 210.0,
+      "y": -0.4,
+      "d": 32,
+      "elev": 18
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mobo-co",
+      "at": "voice-3",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1000,
+      "w": 952,
+      "h": 392,
+      "avoid": false,
+      "title": "高層數板（台灣）",
+      "tag": "媒體報導",
+      "t": {
+       "gce": {
+        "at": "gce"
+       },
+       "srv": {
+        "at": "srv"
+       },
+       "zdt": {
+        "at": "zdt"
+       },
+       "th": {
+        "at": "th"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.7,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s9",
+   "beat": "cta",
+   "para": 9,
+   "narration": "板子做好，晶片才有地方放。下一集開新系列，看晶片設計公司有哪幾類、台灣各家做什麼。留言主機板，拿完整資料。",
+   "tts": "板子做好，晶片才有地方放。下一集開新系列，看晶片設計公司有哪幾類、台灣各家做什麼。留言主機板，拿完整資料。",
+   "subtitle": {
+    "zh": "板子做好\n晶片才有地方放\n下一集開新系列\n看晶片設計公司\n有哪幾類\n台灣各家做什麼\n留言主機板\n拿完整資料",
+    "en": "Once the board is done, | chips have a place to sit. | Next: a new series — | chip design companies: | what kinds there are, | and what Taiwan's firms do. | Comment \"motherboard\" | for the full notes."
+   },
+   "keywords": [
+    "主機板",
+    "晶片設計"
+   ],
+   "cues": [
+    {
+     "id": "done",
+     "text": "板子做好"
+    },
+    {
+     "id": "place",
+     "text": "地方放"
+    },
+    {
+     "id": "next",
+     "text": "下一集"
+    },
+    {
+     "id": "des",
+     "text": "晶片設計公司"
+    },
+    {
+     "id": "tw",
+     "text": "台灣各家"
+    },
+    {
+     "id": "kw",
+     "text": "留言主機板"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫，不是量測"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "next",
+      "at": "voice+8",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice+8",
+      "dur": 1,
+      "x": 240.0,
+      "y": 0.6,
+      "d": 34,
+      "elev": 22
+     }
+    ],
+    "run": [
+     {
+      "id": "nScr",
+      "at": "voice+9",
+      "ramp": 8,
+      "until": "s10:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "nMonA",
+      "text": "晶片設計：先畫平面圖",
+      "en": "Chip design: floorplan",
+      "color": "blue",
+      "at": "des-4",
+      "until": "des+41",
+      "cut": true
+     },
+     {
+      "part": "nChipA",
+      "text": "設計好才交給代工",
+      "en": "Then sent to the foundry",
+      "color": "amber",
+      "at": "des+43",
+      "until": "kw+10",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mobo-co",
+      "at": "voice-3",
+      "until": "voice+9",
+      "x": 64,
+      "y": 1000,
+      "w": 952,
+      "h": 392,
+      "avoid": false,
+      "title": "高層數板（台灣）",
+      "tag": "媒體報導",
+      "t": {
+       "gce": {
+        "at": "s8:gce"
+       },
+       "srv": {
+        "at": "s8:srv"
+       },
+       "zdt": {
+        "at": "s8:zdt"
+       },
+       "th": {
+        "at": "s8:th"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "mobo-next",
+      "at": "voice+9",
+      "until": "s10:start",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "下一集：晶片設計公司",
+      "tag": "留言「主機板」",
+      "t": {
+       "done": {
+        "at": "done"
+       },
+       "next": {
+        "at": "next"
+       },
+       "des": {
+        "at": "des"
+       },
+       "tw": {
+        "at": "tw"
+       },
+       "kw": {
+        "at": "kw"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 9.7,
+   "holdSec": 0.4,
+   "headSec": 0.3
+  },
+  {
+   "id": "s10",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "next": "晶片設計公司有哪幾類",
+     "trail": [
+      "疊成大樓、電梯井換層、隔音樓板、背鑽"
+     ],
+     "comment": "主機板",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}
