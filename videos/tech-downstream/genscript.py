@@ -44,7 +44,7 @@ S = [
  ["一片晶圓怎麼切？", "下一集看", "晶圓切割與薄化", "留言「下游」", "拿資料"], ["How do you cut a wafer?", "Next episode:", "wafer dicing and thinning.", "Comment \"downstream\"", "for the full notes."],
  [("how", "怎麼切"), ("next", "下一集"), ("dice", "切割"), ("kw", "留言")], ["晶圓切割", "下游", "留言"], ["示意動畫，不是量測"], 0.15),
 ]
-HOLD = 0.12  # 2026/11/30 v2：幕間停頓由 ALIGN_GAP_MAX=0.45 封頂（新規格句號後 0.45 秒）；hold 只補不足
+HOLD = 0.8  # 2026/11/30 v2：幕間停頓由 ALIGN_GAP_MAX=0.45 封頂（新規格句號後 0.45 秒）；hold 只補不足
 TTS_SUB = {"文曄": "文葉"}
 scenes = []
 for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):

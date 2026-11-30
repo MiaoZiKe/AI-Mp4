@@ -184,7 +184,7 @@ const Dist: React.FC<P> = ({ o, f, k }) => {
       <text x={75} y={CT + 146} textAnchor="middle" style={zh(22, H.text2, 800)}>整批</text>
       {[0, 1, 2].map((i) => { const u = Math.min(1, Math.max(0, sm * 3 - i)); const v = fb; return (<g key={i} transform={`translate(${140 + 60 * u + 40 * v},${CT + 30 + i * 36})`} opacity={0.3 + 0.7 * u}>
         <rect x={0} y={0} width={34} height={26} fill={KRAFT} /><rect x={0} y={10} width={34} height={4} fill={RED} /></g>); })}
-      <text x={240} y={CT + 146} textAnchor="middle" style={zh(22, H.text2, 800)}>拆小量 → 工廠</text>
+      <text x={240} y={CT + 154} textAnchor="middle" style={zh(22, H.text2, 800)}>拆小量 → 工廠</text>
     </g>
     <g opacity={0.35 + 0.65 * Math.max(ls, sd)}>
       <rect x={40} y={CT + 214} width={260} height={22} fill={PCB} />{[0, 1, 2, 3].map((i) => <line key={i} x1={50} y1={CT + 219 + i * 4.5} x2={290} y2={CT + 219 + i * 4.5} stroke={GOLD} strokeWidth={1} />)}
