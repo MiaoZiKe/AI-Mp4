@@ -23,7 +23,7 @@ const Card: React.FC<{ o: Overlay3D; k: number; W: number; Hh: number; children:
   </div>
 );
 const on = (f: number, at: number, d = 10) => tween(f, at, d, EASE.enter);
-const RED = "#E0472F", BLUE = "#2F7FE0", GREEN = "#2FA864", SI = "#5E6B82", GOLD = "#C9A24A", PCB = "#2F7A4A", SM = "#2E6B47", LID = "#B9C2CF", KRAFT = "#C9A66B", CREAM = "#F6E7C8", PINK = "#E89AA6";
+const RED = "#E0472F", BLUE = "#2F7FE0", GREEN = "#2FA864", SI = "#5E6B82", GOLD = "#C9A24A", PCB = "#2F7A4A", SM = "#2E6B47", LID = "#B9C2CF", KRAFT = "#C9A66B", CREAM = "#F6E7C8";
 const Sep: React.FC<{ x: number }> = ({ x }) => <line x1={x} y1={CT + 4} x2={x} y2={316} stroke={H.lineSoft} strokeWidth={3} />;
 const Row: React.FC<{ x: number; y: number; t: string; c: string; a: number; px?: number }> = ({ x, y, t, c, a, px = 30 }) => (
   <g opacity={0.35 + 0.65 * a}><rect x={x} y={y - px * 0.72} width={12} height={px * 0.72} fill={c} /><text x={x + 24} y={y} style={zh(px, H.text, 900)}>{t}</text></g>
@@ -54,7 +54,7 @@ const Hook: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, pv = on(f, T(o, "prev")), us = on(f, T(o, "use")), no = on(f, T(o, "no")), dn = on(f, T(o, "down"), 30);
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     {ICONS.map((Ic, i) => { const x = 30 + i * 182, a = Math.min(1, Math.max(0, dn * 5 - i)); return (<g key={i}>
-      <rect x={x - 10} y={CT + 10} width={80} height={120} fill="none" stroke={H.amber} strokeWidth={4} opacity={a * (1 - Math.min(1, Math.max(0, dn * 5 - i - 1)))} />
+      <rect x={x - 22} y={CT + 6} width={104} height={136} fill="none" stroke={H.amber} strokeWidth={4} opacity={a * (1 - Math.min(1, Math.max(0, dn * 5 - i - 1)))} />
       <Ic x={x} y={CT + 20} /><text x={x + 30} y={CT + 118} textAnchor="middle" style={zh(28, H.text, 900)}>{NAMES[i]}</text>
       {i < 4 ? <Arr x1={x + 84} y={CT + 52} x2={x + 162} c={H.amber} /> : null}</g>); })}
     <Row x={30} y={CT + 190} t="前一集：晶圓要切開" c={H.text2} a={pv} />
@@ -62,16 +62,16 @@ const Hook: React.FC<P> = ({ o, f, k }) => {
     <text x={30} y={CT + 240} style={zh(26, H.text2, 800)} opacity={0.4 + 0.6 * dn}>下游：晶片做好之後的每一關（示意）</text>
   </Sv></Card>);
 };
-// ── dsn-why：晶片又小又脆 ↔ 蛋糕要裝盒才帶得走 → 晶片也得包好 ──
+// ── dsn-why：晶片又小又脆 ↔ 雞蛋殼薄易碎、要裝蛋盒才帶得走 → 晶片也得包好 ──
 const Why: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, ti = on(f, T(o, "tiny")), fr = on(f, T(o, "frag")), ck = on(f, T(o, "cake")), bx = on(f, T(o, "box"), 16), pk = on(f, T(o, "pack"), 16);
-  const lid = 1 - bx;
+  const W = o.w ?? 952, Hh = o.h ?? 330, ti = on(f, T(o, "tiny")), fr = on(f, T(o, "frag")), eg = on(f, T(o, "egg")), bx = on(f, T(o, "box"), 16), pk = on(f, T(o, "pack"), 16);
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <g opacity={0.35 + 0.65 * Math.max(ck, bx)}>
-      <rect x={40} y={CT + 70} width={110} height={56} rx={8} fill={CREAM} stroke="#C9A66B" strokeWidth={2} /><rect x={40} y={CT + 62} width={110} height={14} rx={6} fill={PINK} />
-      {[0, 1, 2].map((i) => <circle key={i} cx={66 + i * 30} cy={CT + 58} r={7} fill={RED} />)}
-      <g opacity={bx}><rect x={28} y={CT + 40} width={134} height={98} fill="none" stroke={KRAFT} strokeWidth={6} /><rect x={28} y={CT + 26 - 30 * lid} width={134} height={16} fill={KRAFT} /></g>
-      <text x={95} y={CT + 168} textAnchor="middle" style={zh(24, H.text2, 800)}>蛋糕要裝盒</text>
+    <g opacity={0.35 + 0.65 * Math.max(eg, bx)}>
+      <path d={`M24,${CT + 96} L170,${CT + 96} L160,${CT + 132} L34,${CT + 132} Z`} fill="#D9C7A0" stroke={KRAFT} strokeWidth={2} opacity={bx} />
+      {[0, 1, 2, 3].map((i) => <g key={i}><ellipse cx={46 + i * 34} cy={CT + 84 + (1 - bx) * -10} rx={14} ry={18} fill="#FFF7EA" stroke="#C9A66B" strokeWidth={2} />
+        {i === 1 ? <path d={`M${74},${CT + 72} l6,8 l-5,6 l7,7`} stroke={RED} strokeWidth={2.5} fill="none" opacity={(1 - bx) * eg} /> : null}</g>)}
+      {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={30 + i * 34} y1={CT + 100} x2={30 + i * 34} y2={CT + 128} stroke={KRAFT} strokeWidth={2} opacity={bx} />)}
+      <text x={97} y={CT + 168} textAnchor="middle" style={zh(24, H.text2, 800)}>雞蛋要裝蛋盒</text>
     </g>
     <g opacity={0.35 + 0.65 * Math.max(ti, fr, pk)}>
       <g opacity={1 - pk}><Die x={214} y={CT + 80} w={40} />
@@ -81,7 +81,7 @@ const Why: React.FC<P> = ({ o, f, k }) => {
     </g>
     <Sep x={334} />
     <Row x={360} y={CT + 56} t="晶片又小又脆" c={RED} a={Math.max(ti, fr)} />
-    <Row x={360} y={CT + 122} t="蛋糕：要裝盒才帶得走" c={H.text2} a={Math.max(ck, bx)} />
+    <Row x={360} y={CT + 122} t="雞蛋：殼薄易碎，要裝盒才帶得走" c={H.text2} a={Math.max(eg, bx)} px={28} />
     <Row x={360} y={CT + 188} t="晶片：也得先包好" c={H.amber} a={pk} />
   </Sv></Card>);
 };
@@ -147,7 +147,7 @@ const Sub: React.FC<P> = ({ o, f, k }) => {
       <text x={175} y={CT + 246} textAnchor="middle" style={zh(22, H.text2, 800)}>晶片｜載板｜主機板（示意）</text>
     </g>
     <Sep x={350} />
-    <Row x={376} y={CT + 56} t="封裝底下墊著載板" c={BLUE} a={sb} />
+    <Row x={376} y={CT + 56} t="很多封裝底下墊著載板" c={BLUE} a={sb} />
     <Row x={376} y={CT + 122} t="轉接頭：粗細兩頭接起來" c={H.text2} a={Math.max(ap, tw)} />
     <Row x={376} y={CT + 188} t="載板：細接點放寬給主機板" c={H.amber} a={Math.max(fi, wd, mb)} px={28} />
   </Sv></Card>);

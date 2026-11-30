@@ -151,7 +151,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "示意"
+    "示意動畫，不是量測"
    ],
    "props": {
     "hook": {
@@ -1386,30 +1386,30 @@
      {
       "layer": "kbChip",
       "at": "s5:sub+4",
-      "until": "s5:mb+30",
+      "until": "s5:mb+4",
       "dur": 18,
       "dy": 2.4
      },
      {
       "layer": "kbBumps",
       "at": "s5:sub+4",
-      "until": "s5:mb+30",
+      "until": "s5:mb+4",
       "dur": 18,
       "dy": 2.4
      },
      {
       "layer": "kbChipGlow",
       "at": "s5:sub+4",
-      "until": "s5:mb+30",
+      "until": "s5:mb+4",
       "dur": 18,
       "dy": 2.4
      },
      {
       "layer": "kbMb",
       "at": "s5:sub+8",
-      "until": "s5:mb+30",
+      "until": "s5:mb+4",
       "dur": 18,
-      "dy": -2.0
+      "dy": -3.0
      },
      {
       "layer": "wbMoldA",
@@ -1421,7 +1421,7 @@
      {
       "layer": "coAse",
       "at": "s1:start-40",
-      "until": "s8:ase-6",
+      "until": "s8:voice-4",
       "dur": 14,
       "dy": 3.0,
       "fallIn": true,
@@ -1441,7 +1441,7 @@
      {
       "layer": "coUnimicron",
       "at": "s1:start-40",
-      "until": "s9:uni-6",
+      "until": "s9:voice-4",
       "dur": 14,
       "dy": 3.0,
       "fallIn": true,
@@ -1584,15 +1584,15 @@
    "id": "s2",
    "beat": "you",
    "para": 2,
-   "narration": "晶片又小又脆，像蛋糕，要裝盒才帶得走；晶片也得包好。",
-   "tts": "晶片又小又脆，像蛋糕，要裝盒才帶得走；晶片也得包好。",
+   "narration": "晶片又小又脆，像雞蛋，要裝盒才帶得走；晶片也得包好。",
+   "tts": "晶片又小又脆，像雞蛋，要裝盒才帶得走；晶片也得包好。",
    "subtitle": {
-    "zh": "晶片又小又脆\n像蛋糕\n要裝盒才帶得走\n晶片也得包好",
-    "en": "Chips are tiny and fragile, | like a cake: | it needs a box to travel. | Chips must be packaged too."
+    "zh": "晶片又小又脆\n像雞蛋\n要裝盒才帶得走\n晶片也得包好",
+    "en": "Chips are tiny and fragile, | like an egg: | it needs a carton to travel. | Chips must be packaged too."
    },
    "keywords": [
     "又小又脆",
-    "蛋糕",
+    "雞蛋",
     "包好"
    ],
    "cues": [
@@ -1605,8 +1605,8 @@
      "text": "又脆"
     },
     {
-     "id": "cake",
-     "text": "蛋糕"
+     "id": "egg",
+     "text": "雞蛋"
     },
     {
      "id": "box",
@@ -1619,7 +1619,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "示意"
+    "示意動畫，不是量測"
    ],
    "props": {
     "zoom": [
@@ -1634,7 +1634,7 @@
       "at": "voice-4",
       "dur": 1,
       "x": 200,
-      "y": 0.6,
+      "y": 1.2,
       "d": 30,
       "elev": 30
      },
@@ -1642,7 +1642,7 @@
       "at": "start",
       "dur": 120,
       "x": 200,
-      "y": 0.4,
+      "y": 1.0,
       "d": 26,
       "elev": 28
      }
@@ -1690,8 +1690,8 @@
        "frag": {
         "at": "frag"
        },
-       "cake": {
-        "at": "cake"
+       "egg": {
+        "at": "egg"
        },
        "box": {
         "at": "box"
@@ -2085,11 +2085,11 @@
    "id": "s5",
    "beat": "mechanism",
    "para": 5,
-   "narration": "封裝底下墊著載板，像轉接頭讓粗細兩頭接起來，把細接點放寬給主機板。",
-   "tts": "封裝底下墊著載板，像轉接頭讓粗細兩頭接起來，把細接點放寬給主機板。",
+   "narration": "很多封裝底下墊著載板，像轉接頭讓粗細兩頭接起來，把細接點放寬給主機板。",
+   "tts": "很多封裝底下墊著載板，像轉接頭讓粗細兩頭接起來，把細接點放寬給主機板。",
    "subtitle": {
-    "zh": "封裝底下墊著載板\n像轉接頭\n讓粗細兩頭接起來\n把細接點\n放寬給主機板",
-    "en": "Under the package sits a substrate, | like an adapter | joining a fine end to a coarse one: | it takes the chip's tiny contacts | and spreads them out for the board."
+    "zh": "很多封裝底下\n墊著載板\n像轉接頭\n讓粗細兩頭接起來\n把細接點\n放寬給主機板",
+    "en": "Under many packages | sits a substrate, | like an adapter | joining a fine end to a coarse one: | it takes the chip's tiny contacts | and spreads them out for the board."
    },
    "keywords": [
     "載板",
@@ -2141,7 +2141,7 @@
       "x": 200,
       "y": 0.0,
       "d": 56,
-      "elev": 18
+      "elev": 22
      },
      {
       "at": "sub",
@@ -2149,7 +2149,7 @@
       "x": 200,
       "y": -0.6,
       "d": 52,
-      "elev": 16
+      "elev": 22
      }
     ],
     "labels": [
@@ -2177,32 +2177,6 @@
       "xy": [
        820,
        330
-      ]
-     },
-     {
-      "part": "kbBalls",
-      "text": "大顆錫球",
-      "en": "Solder balls",
-      "color": "blue",
-      "at": "fine",
-      "until": "end",
-      "cut": true,
-      "xy": [
-       260,
-       990
-      ]
-     },
-     {
-      "part": "kbMb",
-      "text": "主機板",
-      "en": "Motherboard",
-      "color": "blue",
-      "at": "wide",
-      "until": "end",
-      "cut": true,
-      "xy": [
-       820,
-       990
       ]
      }
     ],
@@ -2251,7 +2225,7 @@
      }
     ]
    },
-   "durationSec": 6.6,
+   "durationSec": 7.0,
    "holdSec": 0.47,
    "headSec": 0.15,
    "pauseAfter": 0.47
@@ -2314,16 +2288,16 @@
       "at": "voice-4",
       "dur": 1,
       "x": 599.2,
-      "y": 6.8,
-      "d": 84,
+      "y": 6.4,
+      "d": 70,
       "elev": 20
      },
      {
       "at": "test",
       "dur": 90,
       "x": 599.2,
-      "y": 6.4,
-      "d": 78,
+      "y": 6.0,
+      "d": 64,
       "elev": 18
      }
     ],
@@ -2478,17 +2452,17 @@
      {
       "at": "voice-4",
       "dur": 1,
-      "x": 800.9,
+      "x": 798.5,
       "y": 2.2,
-      "d": 47,
+      "d": 49,
       "elev": 18
      },
      {
       "at": "bulk",
       "dur": 60,
-      "x": 800.9,
+      "x": 798.5,
       "y": 2.0,
-      "d": 44,
+      "d": 46,
       "elev": 18
      },
      {
@@ -2758,9 +2732,17 @@
      {
       "at": "voice-4",
       "dur": 1,
-      "x": 1200.0,
+      "x": 1196.3,
       "y": 3.6,
-      "d": 74,
+      "d": 68,
+      "elev": 11
+     },
+     {
+      "at": "kyec-10",
+      "dur": 20,
+      "x": 1206.7,
+      "y": 3.6,
+      "d": 46,
       "elev": 11
      }
     ],
@@ -2966,7 +2948,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "示意"
+    "示意動畫，不是量測"
    ],
    "props": {
     "zoom": [
@@ -3029,7 +3011,7 @@
     "overlay": [
      {
       "type": "section",
-      "kind": "dsn-co2",
+      "kind": "dsn-co3",
       "at": "voice-3",
       "until": "voice+15",
       "x": 64,
@@ -3037,26 +3019,20 @@
       "w": 952,
       "h": 330,
       "avoid": false,
-      "title": "台灣誰在做：載板、測試",
+      "title": "台灣誰在做：通路",
       "tag": "公司說法、媒體報導",
       "t": {
-       "sub": {
-        "at": "s9:sub"
+       "dist": {
+        "at": "s10:dist"
        },
-       "uni": {
-        "at": "s9:uni"
+       "wpg": {
+        "at": "s10:wpg"
        },
-       "nya": {
-        "at": "s9:nya"
+       "wt": {
+        "at": "s10:wt"
        },
-       "kin": {
-        "at": "s9:kin"
-       },
-       "kyec": {
-        "at": "s9:kyec"
-       },
-       "only": {
-        "at": "s9:only"
+       "agent": {
+        "at": "s10:agent"
        }
       },
       "cut": true

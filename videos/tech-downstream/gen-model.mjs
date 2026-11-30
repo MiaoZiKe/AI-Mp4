@@ -85,7 +85,7 @@ Object.assign(materials, {
   pcbT: M("std", "pcbC", { rough: 0.5, metal: 0.1, tex: "traces", texScale: 2 }), sm: M("std", "smC", { rough: 0.4, metal: 0.05, env: 0.4 }),
   die2: M("std", "dieC2", { rough: 0.3, metal: 0.6, env: 0.7 }), solder: M("std", "solderC", { rough: 0.25, metal: 0.95, env: 0.9 }), cu: M("std", "cuC", { rough: 0.3, metal: 0.9, env: 0.8 }),
   lid: M("std", "lidC", { rough: 0.3, metal: 0.85, env: 0.7, tex: "brushed", texScale: 1 }), kraft: M("std", "kraftC", { rough: 0.85, metal: 0 }), tray: M("std", "trayC", { rough: 0.7, metal: 0.05 }),
-  abf: M("std", "abfC", { rough: 0.8, metal: 0, env: 0.15 }), mark: M("std", "markC", { rough: 0.5, metal: 0, emissive: "markC", ei: 0.25 }), screen: M("std", "screen", { emissive: "screen", ei: 0.5, rough: 0.3, metal: 0 }),
+  abf: M("std", "abfC", { rough: 0.8, metal: 0, env: 0.15 }), tapeM: M("std", "markC", { rough: 0.35, metal: 0, env: 0.3 }), labelW: M("std", "panel", { rough: 0.6, metal: 0 }), mark: M("std", "markC", { rough: 0.5, metal: 0, emissive: "markC", ei: 0.25 }), screen: M("std", "screen", { emissive: "screen", ei: 0.5, rough: 0.3, metal: 0 }),
 });
 const LAY = (id, outline, bg) => layers.push({ id, z: 0, k: 0, outline, ...(bg ? { bg: true } : {}) });
 const Pp = (o) => { parts.push(o); return o; };
@@ -124,23 +124,47 @@ GROUPS.forEach((g, gi) => g.forEach((name, i) => {
   const fx = x + 2.2, fz = -1.1; VC(`${lay}FB`, lay, 0.18, 0.62, 0.8, "dark", { x: fx, z: fz }); VC(`${lay}FP`, lay, 0.04, 0.8, 7.6, "steel2", { x: fx, z: fz }); SPH(`${lay}FBall`, lay, 0.08, fx, 7.65, fz, "gold");
   const s = SIGN["flag-TW"], fw = 1.5, fh = R2(fw / s.aspect); PLATE(`${lay}Flag`, lay, "flag-TW", fw, R2(fx + fw / 2 + 0.05), R2(7.5 - fh / 2), fz);
   // 代表物（放在台座前緣）
-  const px = x - 0.6, pz = 0.6, y0 = 0.62, k = PROP[name];
+  const px = x - 0.4, pz = 0.5, y0 = 0.62, k = PROP[name], S = 1.6;
   if (k === "chip") {
-    BOX(`${lay}PkS`, lay, px - 1.2, px + 1.2, y0 + 0.2, y0 + 0.38, pz - 0.6, pz + 0.6, "sm"); BOX(`${lay}PkL`, lay, px - 0.8, px + 0.8, y0 + 0.38, y0 + 0.62, pz - 0.42, pz + 0.42, "lid");
-    Pp({ id: `${lay}PkB`, layer: lay, shape: "sphere", size: [0.08], pos: [0, y0 + 0.11, 0], at: Array.from({ length: 6 }, (_, a) => Array.from({ length: 3 }, (_, b) => [R2(px - 1.0 + a * 0.4), 0, R2(pz - 0.4 + b * 0.4)])).flat(), mat: "solder" });
-    Pp({ id: `${lay}PkC`, layer: lay, shape: "box", size: [0.14, 0.06, 0.08], pos: [0, y0 + 0.41, 0], at: Array.from({ length: 4 }, (_, a) => [R2(px - 1.05 + a * 0.7), 0, R2(pz + 0.5)]), mat: "dark" });
+    // 封裝好的晶片放大 1.6 倍，墊在小展示座上（綠色載板、銀色上蓋、底面錫球、邊緣被動元件、上蓋刻字條）
+    BOX(`${lay}PkStd`, lay, px - 2.1, px + 2.1, y0, y0 + 0.35, pz - 1.1, pz + 1.1, "dark");
+    const yb = y0 + 0.35;
+    BOX(`${lay}PkS`, lay, px - 1.2 * S, px + 1.2 * S, yb + 0.22, yb + 0.48, pz - 0.6 * S, pz + 0.6 * S, "sm"); BOX(`${lay}PkL`, lay, px - 0.8 * S, px + 0.8 * S, yb + 0.48, yb + 0.86, pz - 0.42 * S, pz + 0.42 * S, "lid");
+    BOX(`${lay}PkMk`, lay, px - 0.5 * S, px + 0.3 * S, yb + 0.86, yb + 0.88, pz - 0.1, pz + 0.05, "dark");
+    Pp({ id: `${lay}PkB`, layer: lay, shape: "sphere", size: [0.12], pos: [0, yb + 0.12, 0], at: Array.from({ length: 8 }, (_, a) => Array.from({ length: 4 }, (_, b) => [R2(px - 1.6 + a * 0.46), 0, R2(pz - 0.75 + b * 0.5)])).flat(), mat: "solder" });
+    Pp({ id: `${lay}PkC`, layer: lay, shape: "box", size: [0.2, 0.1, 0.12], pos: [0, yb + 0.53, 0], at: Array.from({ length: 6 }, (_, a) => [R2(px - 1.6 + a * 0.64), 0, R2(pz + 0.85)]), mat: "dark" });
+    Pp({ id: `${lay}PkTr`, layer: lay, shape: "box", size: [0.5, 0.012, 0.03], pos: [0, yb + 0.49, 0], at: Array.from({ length: 6 }, (_, a) => [R2(px + (a % 2 ? 1.55 : -1.55)), 0, R2(pz - 0.7 + Math.floor(a / 2) * 0.7)]), mat: "cu" });
   } else if (k === "sub") {
-    BOX(`${lay}SbC`, lay, px - 1.4, px + 1.4, y0 + 0.05, y0 + 0.3, pz - 0.8, pz + 0.8, "abf"); BOX(`${lay}SbT`, lay, px - 1.4, px + 1.4, y0 + 0.3, y0 + 0.36, pz - 0.8, pz + 0.8, "sm");
-    Pp({ id: `${lay}SbTr`, layer: lay, shape: "box", size: [0.9, 0.012, 0.04], pos: [0, y0 + 0.37, 0], at: Array.from({ length: 8 }, (_, a) => [R2(px + (a % 2 ? 0.75 : -0.75)), 0, R2(pz - 0.6 + Math.floor(a / 2) * 0.4)]), mat: "cu" });
-    Pp({ id: `${lay}SbPad`, layer: lay, shape: "cyl", size: [0.05, 0.02], rot: V, pos: [0, y0 + 0.37, 0], at: Array.from({ length: 4 }, (_, a) => Array.from({ length: 4 }, (_, b) => [R2(px - 0.24 + a * 0.16), 0, R2(pz - 0.24 + b * 0.16)])).flat(), mat: "gold" });
-    Pp({ id: `${lay}SbVia`, layer: lay, shape: "cyl", size: [0.05, 0.02], rot: V, pos: [0, y0 + 0.37, 0], at: Array.from({ length: 10 }, (_, a) => [R2(px - 1.2 + (a % 5) * 0.6), 0, R2(pz + (a < 5 ? -0.7 : 0.7))]), mat: "cu" });
+    // 載板放大、斜靠在小支架（看得到頂面走線、銲墊陣列、過孔與底面錫球）
+    BOX(`${lay}SbStd`, lay, px - 2.0, px + 2.0, y0, y0 + 0.3, pz - 0.9, pz + 0.9, "dark");
+    const yb = y0 + 0.3, rot = [-25, 0, 0], g = (dx, dy, dz) => [R2(px + dx), R2(yb + 0.9 + dy * Math.cos(25 * Math.PI / 180) + dz * Math.sin(25 * Math.PI / 180)), R2(pz + dz * Math.cos(25 * Math.PI / 180) - dy * Math.sin(25 * Math.PI / 180))];
+    Pp({ id: `${lay}SbC`, layer: lay, shape: "box", size: [3.6, 0.3, 1.8], pos: g(0, 0, 0), rot, mat: "abf" });
+    Pp({ id: `${lay}SbT`, layer: lay, shape: "box", size: [3.6, 0.06, 1.8], pos: g(0, 0.18, 0), rot, mat: "sm" });
+    for (let a = 0; a < 8; a++) Pp({ id: `${lay}SbTr${a}`, layer: lay, shape: "box", size: [1.0, 0.012, 0.05], pos: g(a % 2 ? 1.1 : -1.1, 0.215, -0.7 + Math.floor(a / 2) * 0.46), rot, mat: "cu" });
+    for (let a = 0; a < 5; a++) for (let b = 0; b < 4; b++) Pp({ id: `${lay}SbPad${a}${b}`, layer: lay, shape: "box", size: [0.08, 0.02, 0.08], pos: g(-0.32 + a * 0.16, 0.22, -0.24 + b * 0.16), rot, mat: "gold" });
+    for (let a = 0; a < 10; a++) Pp({ id: `${lay}SbVia${a}`, layer: lay, shape: "box", size: [0.09, 0.02, 0.09], pos: g(-1.5 + (a % 5) * 0.75, 0.22, a < 5 ? -0.8 : 0.8), rot, mat: "cu" });
+    BOX(`${lay}SbLeg`, lay, px - 1.4, px + 1.4, yb, yb + 0.5, pz - 0.95, pz - 0.75, "steel");
   } else if (k === "tester") {
-    BOX(`${lay}TsB`, lay, px - 1.0, px + 1.0, y0, y0 + 2.4, pz - 0.6, pz + 0.6, "panel"); BOX(`${lay}TsS`, lay, px - 0.7, px + 0.7, y0 + 1.5, y0 + 2.1, pz + 0.6, pz + 0.63, "screen");
-    Pp({ id: `${lay}TsV`, layer: lay, shape: "box", size: [1.2, 0.05, 0.02], pos: [0, 0, pz + 0.62], at: Array.from({ length: 5 }, (_, a) => [px, R2(y0 + 0.3 + a * 0.18), 0]), mat: "dark" });
-    BOX(`${lay}TsTop`, lay, px - 1.05, px + 1.05, y0 + 2.4, y0 + 2.55, pz - 0.65, pz + 0.65, "band");
+    // 迷你測試機：主機（螢幕、百葉、門縫）＋電纜＋測試頭（風扇）＋燈塔
+    BOX(`${lay}TsB`, lay, px - 1.0, px + 0.4, y0, y0 + 2.6, pz - 0.6, pz + 0.6, "panel"); BOX(`${lay}TsS`, lay, px - 0.8, px + 0.2, y0 + 1.7, y0 + 2.3, pz + 0.6, pz + 0.63, "screen");
+    Pp({ id: `${lay}TsV`, layer: lay, shape: "box", size: [1.0, 0.05, 0.02], pos: [0, 0, pz + 0.62], at: Array.from({ length: 5 }, (_, a) => [R2(px - 0.3), R2(y0 + 0.3 + a * 0.18), 0]), mat: "dark" });
+    BOX(`${lay}TsSeam`, lay, px - 0.32, px - 0.28, y0 + 0.1, y0 + 1.4, pz + 0.6, pz + 0.63, "dark");
+    BOX(`${lay}TsTop`, lay, px - 1.05, px + 0.45, y0 + 2.6, y0 + 2.72, pz - 0.65, pz + 0.65, "band");
+    BOX(`${lay}TsHd`, lay, px + 0.9, px + 2.1, y0 + 0.9, y0 + 1.6, pz - 0.55, pz + 0.55, "panel"); BOX(`${lay}TsHdB`, lay, px + 0.9, px + 2.1, y0 + 0.75, y0 + 0.9, pz - 0.55, pz + 0.55, "pcbT");
+    Pp({ id: `${lay}TsFan`, layer: lay, shape: "tube", size: [0.2, 0.15, 0.03], pos: [0, y0 + 1.25, pz + 0.56], at: [[px + 1.2, 0, 0], [px + 1.8, 0, 0]], mat: "dark" });
+    BOX(`${lay}TsCab`, lay, px + 0.4, px + 0.9, y0 + 1.1, y0 + 1.25, pz - 0.2, pz - 0.05, "dark"); BOX(`${lay}TsLeg`, lay, px + 1.4, px + 1.6, y0, y0 + 0.75, pz - 0.2, pz + 0.2, "steel");
+    VC(`${lay}TsPole`, lay, 0.04, y0 + 2.72, y0 + 3.3, "steel2", { x: px - 0.8, z: pz - 0.4 });
+    [["mark", 3.3], ["screen", 3.48]].forEach(([mt, y], i) => VC(`${lay}TsT${i}`, lay, 0.1, y0 + y, y0 + y + 0.16, mt, { x: px - 0.8, z: pz - 0.4 }));
   } else {
-    BOX(`${lay}Bx`, lay, px - 1.1, px + 1.1, y0, y0 + 1.4, pz - 0.7, pz + 0.7, "kraft"); BOX(`${lay}BxT`, lay, px - 1.12, px + 1.12, y0 + 0.62, y0 + 0.78, pz - 0.72, pz + 0.72, "mark");
-    BOX(`${lay}Bx2`, lay, px - 0.8, px + 0.8, y0 + 1.4, y0 + 2.4, pz - 0.5, pz + 0.5, "kraft"); BOX(`${lay}Bx2T`, lay, px - 0.82, px + 0.82, y0 + 1.85, y0 + 1.95, pz - 0.52, pz + 0.52, "mark");
+    // 紙箱：兩箱疊放、封箱膠帶（十字）、出貨標籤＋條碼、上箱開口露出料盤
+    BOX(`${lay}Bx`, lay, px - 1.1, px + 1.1, y0, y0 + 1.4, pz - 0.7, pz + 0.7, "kraft"); BOX(`${lay}BxT`, lay, px - 0.15, px + 0.15, y0, y0 + 1.42, pz - 0.72, pz + 0.72, "tapeM");
+    BOX(`${lay}BxLb`, lay, px - 0.95, px - 0.25, y0 + 0.5, y0 + 1.1, pz + 0.7, pz + 0.72, "labelW");
+    Pp({ id: `${lay}BxBc`, layer: lay, shape: "box", size: [0.03, 0.22, 0.01], pos: [0, y0 + 0.66, pz + 0.725], at: Array.from({ length: 9 }, (_, a) => [R2(px - 0.88 + a * 0.065 + (a % 3) * 0.01), 0, 0]), mat: "dark" });
+    BOX(`${lay}Bx2`, lay, px - 0.8, px + 0.8, y0 + 1.4, y0 + 2.2, pz - 0.5, pz + 0.5, "kraft");
+    BOX(`${lay}Bx2T`, lay, px - 0.82, px + 0.82, y0 + 1.75, y0 + 1.85, pz - 0.52, pz + 0.52, "tapeM");
+    BOX(`${lay}Bx2Tray`, lay, px - 0.7, px + 0.7, y0 + 2.2, y0 + 2.32, pz - 0.4, pz + 0.4, "tray");
+    Pp({ id: `${lay}Bx2Chip`, layer: lay, shape: "box", size: [0.22, 0.05, 0.22], pos: [0, y0 + 2.35, 0], at: Array.from({ length: 4 }, (_, a) => Array.from({ length: 2 }, (_, b) => [R2(px - 0.5 + a * 0.33), 0, R2(pz - 0.18 + b * 0.36)])).flat(), mat: "sm" });
+    Pp({ id: `${lay}Bx2Flap`, layer: lay, shape: "box", size: [1.6, 0.04, 0.5], pos: [px, y0 + 2.4, pz - 0.72], rot: [-55, 0, 0], mat: "kraft" });
   }
 }));
 

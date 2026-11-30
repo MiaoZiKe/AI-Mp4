@@ -12,18 +12,18 @@ ASOF = "2026/11/30"
 S = [
 ("s1", "hook", "前一集說要切晶圓，切完就能用嗎？還不行，先看整個下游。",
  ["前一集說要切晶圓", "切完就能用嗎？", "還不行", "先看整個下游"], ["Last time: dice the wafer.", "Is a chip ready once it's cut?", "Not yet.", "First, the whole downstream."],
- [("prev", "前一集"), ("cut", "切晶圓"), ("use", "能用嗎"), ("no", "還不行"), ("down", "下游")], ["切晶圓", "下游"], ["示意"], 0.0),
-("s2", "you", "晶片又小又脆，像蛋糕，要裝盒才帶得走；晶片也得包好。",
- ["晶片又小又脆", "像蛋糕", "要裝盒才帶得走", "晶片也得包好"], ["Chips are tiny and fragile,", "like a cake:", "it needs a box to travel.", "Chips must be packaged too."],
- [("tiny", "又小"), ("frag", "又脆"), ("cake", "蛋糕"), ("box", "裝盒"), ("pack", "包好")], ["又小又脆", "蛋糕", "包好"], ["示意"], 0.15),
+ [("prev", "前一集"), ("cut", "切晶圓"), ("use", "能用嗎"), ("no", "還不行"), ("down", "下游")], ["切晶圓", "下游"], ["示意動畫，不是量測"], 0.0),
+("s2", "you", "晶片又小又脆，像雞蛋，要裝盒才帶得走；晶片也得包好。",
+ ["晶片又小又脆", "像雞蛋", "要裝盒才帶得走", "晶片也得包好"], ["Chips are tiny and fragile,", "like an egg:", "it needs a carton to travel.", "Chips must be packaged too."],
+ [("tiny", "又小"), ("frag", "又脆"), ("egg", "雞蛋"), ("box", "裝盒"), ("pack", "包好")], ["又小又脆", "雞蛋", "包好"], ["示意動畫，不是量測"], 0.15),
 ("s3", "mechanism", "第一關切割，晶圓磨薄，再沿格線切開。",
  ["第一關切割", "晶圓磨薄", "再沿格線切開"], ["Stage one: dicing.", "Grind the wafer thin,", "then cut along the grid."],
  [("cut", "切割"), ("thin", "磨薄"), ("grid", "格線"), ("dice", "切開")], ["切割", "磨薄", "格線"], ["DISCO 官方應用說明（研磨、切割）；示意"], 0.15),
 ("s4", "mechanism", "第二關封裝，替晶片接線、包好：打線、覆晶、扇出和先進封裝。",
  ["第二關封裝", "替晶片接線、包好", "打線、覆晶", "扇出和先進封裝"], ["Stage two: packaging,", "wiring the chip and sealing it:", "wire bond, flip chip,", "fan-out and advanced packaging."],
  [("pkg", "封裝"), ("wire", "接線"), ("seal", "包好"), ("wb", "打線"), ("fc", "覆晶"), ("fo", "扇出"), ("adv", "先進封裝")], ["封裝", "打線", "覆晶"], ["日月光官網（覆晶、扇出）；示意"], 0.15),
-("s5", "mechanism", "封裝底下墊著載板，像轉接頭讓粗細兩頭接起來，把細接點放寬給主機板。",
- ["封裝底下墊著載板", "像轉接頭", "讓粗細兩頭接起來", "把細接點", "放寬給主機板"], ["Under the package sits a substrate,", "like an adapter", "joining a fine end to a coarse one:", "it takes the chip's tiny contacts", "and spreads them out for the board."],
+("s5", "mechanism", "很多封裝底下墊著載板，像轉接頭讓粗細兩頭接起來，把細接點放寬給主機板。",
+ ["很多封裝底下", "墊著載板", "像轉接頭", "讓粗細兩頭接起來", "把細接點", "放寬給主機板"], ["Under many packages", "sits a substrate,", "like an adapter", "joining a fine end to a coarse one:", "it takes the chip's tiny contacts", "and spreads them out for the board."],
  [("sub", "載板"), ("adp", "轉接頭"), ("two", "兩頭"), ("fine", "細接點"), ("wide", "放寬"), ("mb", "給主機板")], ["載板", "轉接頭", "主機板"], ["專利 US 8993378、ECTC 2023；示意"], 0.15),
 ("s6", "mechanism", "第三關測試，像體檢一項項驗，不合格不放行；晶片也是，壞的挑掉。",
  ["第三關測試", "像體檢一項項驗", "不合格不放行", "晶片也是", "壞的挑掉"], ["Stage three: testing.", "Like a checkup, item by item:", "fail and you don't pass.", "Chips are the same:", "bad ones are picked out."],
@@ -42,7 +42,7 @@ S = [
  [("dist", "通路"), ("wpg", "大聯大"), ("wt", "文曄"), ("agent", "代理")], ["大聯大", "文曄", "通路"], ["TechNews、經濟日報、文曄官網"], 0.15),
 ("s11", "cta", "一片晶圓怎麼切？下一集看晶圓切割與薄化。留言下游，拿資料。",
  ["一片晶圓怎麼切？", "下一集看", "晶圓切割與薄化", "留言「下游」", "拿資料"], ["How do you cut a wafer?", "Next episode:", "wafer dicing and thinning.", "Comment \"downstream\"", "for the full notes."],
- [("how", "怎麼切"), ("next", "下一集"), ("dice", "切割"), ("kw", "留言")], ["晶圓切割", "下游", "留言"], ["示意"], 0.15),
+ [("how", "怎麼切"), ("next", "下一集"), ("dice", "切割"), ("kw", "留言")], ["晶圓切割", "下游", "留言"], ["示意動畫，不是量測"], 0.15),
 ]
 HOLD = 0.47
 TTS_SUB = {"文曄": "文葉"}
@@ -124,7 +124,7 @@ def card(sid, kind, title, tag, t=None, **kw):
     return sec(kind, SA(sid), nxt(sid), title, tag, t, cut=True, **kw)
 def carry(sid):
     if not EXTN.get(sid): return []
-    pv = f"s{int(sid[1:]) - 1}"; o = json.loads(json.dumps(next(x for x in P[pv]["overlay"] if x.get("type") == "section")))
+    pv = f"s{int(sid[1:]) - 1}"; o = json.loads(json.dumps(next(x for x in OWN[pv]["overlay"] if x.get("type") == "section")))
     o["at"], o["until"] = C, SA(sid)
     if "t" in o: o["t"] = {k: {"at": (v["at"] if ":" in v["at"] else f"{pv}:{v['at']}")} for k, v in o["t"].items()}
     return [o]
@@ -152,11 +152,11 @@ for g, wins in WIN.items():
 
 # ── 站 K：s2 只看裸晶片（載板、錫球、主機板先藏起來）→ s5 三層爆炸（晶片往上、載板中間、主機板往下）→ 組回 ──
 for l in ("kbSub", "kbBalls", "kbMb"): VIS.append(hid(l, "s2:start-2", "s5:voice-4", 1))
-VIS += [mv("kbChip", "s5:sub+4", "s5:mb+30", 18, dy=2.4), mv("kbBumps", "s5:sub+4", "s5:mb+30", 18, dy=2.4), mv("kbChipGlow", "s5:sub+4", "s5:mb+30", 18, dy=2.4),
-        mv("kbMb", "s5:sub+8", "s5:mb+30", 18, dy=-2.0)]
+VIS += [mv("kbChip", "s5:sub+4", "s5:mb+4", 18, dy=2.4), mv("kbBumps", "s5:sub+4", "s5:mb+4", 18, dy=2.4), mv("kbChipGlow", "s5:sub+4", "s5:mb+4", 18, dy=2.4),
+        mv("kbMb", "s5:sub+8", "s5:mb+4", 18, dy=-3.0)]
 VIS.append(hid("wbMoldA", T0, FAR, 1))
 # ── 站 C：念到才落下（名牌台）──
-CO = {"ase": "s8:ase-6", "pti": "s8:pti-6", "unimicron": "s9:uni-6", "nanyapcb": "s9:nya-6", "kinsus": "s9:kin-6", "kyec": "s9:kyec-6", "wpg": "s10:wpg-6", "wt": "s10:wt-6"}
+CO = {"ase": "s8:voice-4", "pti": "s8:pti-6", "unimicron": "s9:voice-4", "nanyapcb": "s9:nya-6", "kinsus": "s9:kin-6", "kyec": "s9:kyec-6", "wpg": "s10:wpg-6", "wt": "s10:wt-6"}
 for name, at in CO.items():
     drop(f"co{name[0].toUpperCase() if False else name[0].upper()}{name[1:]}", at, 3.0, 14)
 
@@ -173,10 +173,10 @@ P["s1"] = {"zoom": [{"to": "cut", "at": "start-30", "dur": 1}],
  "labels": [lab("dcWafer", "晶圓", "Wafer", "blue", "cut-4", "end"), lab("dcBlade", "切割刀片", "Dicing blade", "amber", "use-4", "end")],
  "overlay": [sec("dsn-hook", "start", nxt("s1"), "系列 3・下游總覽", "示意", {"prev": "prev", "use": "use", "no": "no", "down": "down"}, cut=True)]}
 P["s2"] = {"zoom": [{"to": "stack", "at": CC, "dur": 1}],
- "shot": [shot(CC, K0, 0.6, 30, 30, 1), shot("start", K0, 0.4, 26, 28, 120)],
+ "shot": [shot(CC, K0, 1.2, 30, 30, 1), shot("start", K0, 1.0, 26, 28, 120)],
  "labels": [lab("kbChip", "裸晶片", "Bare die", "amber", "tiny", "end", xy=[260, 330])],
  "run": [run("kbChipGlow", "frag", "s3:start", 6)],
- "overlay": [card("s2", "dsn-why", "為什麼要有下游", "示意", {"tiny": "tiny", "frag": "frag", "cake": "cake", "box": "box", "pack": "pack"})]}
+ "overlay": [card("s2", "dsn-why", "為什麼要有下游", "示意", {"tiny": "tiny", "frag": "frag", "egg": "egg", "box": "box", "pack": "pack"})]}
 P["s3"] = {"zoom": [{"to": "cut", "at": CC, "dur": 1}],
  "shot": [shot(CC, D0 + 0.4, 9.82, 58, 6, 1, yaw=-0.75), shot("thin", D0 + 0.4, 9.62, 58, 6, 40, yaw=-0.75), shot("grid", D0 + 1.0, 9.02, 56, 8, 24, yaw=-0.35)],
  "labels": [lab("dcBlade", "鑽石刀片", "Diamond blade", "amber", "cut+4", "end", xy=[260, 330]), lab("dcNozzle", "冷卻水", "Coolant", "blue", "grid-14", "end", xy=[820, 330]), lab("dcWafer", "晶圓", "Wafer", "blue", "cut+10", "grid-16", xy=[820, 330])],
@@ -188,17 +188,17 @@ P["s4"] = {"zoom": [{"to": "pkg", "at": CC, "dur": 1}],
  "run": [run("wbPadPulseA", "wire-6", "s5:start", 6), run("wbLeadPulseA", "wire", "s5:start", 6), run("wbCurrentA", "wb-4", "s5:start", 6)],
  "overlay": [card("s4", "dsn-pkg", "第二關：封裝的四種接法", "示意", {"pkg": "pkg", "wire": "wire", "seal": "seal", "wb": "wb", "fc": "fc", "fo": "fo", "adv": "adv"})]}
 P["s5"] = {"zoom": [{"to": "stack", "at": CC, "dur": 1}],
- "shot": [shot(CC, K0, 0.0, 56, 18, 1), shot("sub", K0, -0.6, 52, 16, 40)],
- "labels": [lab("kbChip", "晶片", "Chip", "blue", "sub+8", "end", xy=[260, 330]), lab("kbSub", "載板", "Substrate", "amber", "sub+12", "end", xy=[820, 330]), lab("kbBalls", "大顆錫球", "Solder balls", "blue", "fine", "end", xy=[260, 990]), lab("kbMb", "主機板", "Motherboard", "blue", "wide", "end", xy=[820, 990])],
+ "shot": [shot(CC, K0, 0.0, 56, 22, 1), shot("sub", K0, -0.6, 52, 22, 40)],
+ "labels": [lab("kbChip", "晶片", "Chip", "blue", "sub+8", "end", xy=[260, 330]), lab("kbSub", "載板", "Substrate", "amber", "sub+12", "end", xy=[820, 330])],
  "run": [run("kbChipGlow", "fine", "s6:start", 6)],
  "overlay": [card("s5", "dsn-sub", "載板：晶片底下的轉接頭", "示意", {"sub": "sub", "adp": "adp", "two": "two", "fine": "fine", "wide": "wide", "mb": "mb"})]}
 P["s6"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
- "shot": [shot(CC, T0X - 0.8, 6.8, 84, 20, 1), shot("test", T0X - 0.8, 6.4, 78, 18, 90)],
+ "shot": [shot(CC, T0X - 0.8, 6.4, 70, 20, 1), shot("test", T0X - 0.8, 6.0, 64, 18, 90)],
  "labels": [lab("tsTMain", "測試機", "Tester", "blue", "test", "end"), lab("tsTHand", "分選機", "Handler", "blue", "item", "end"), lab("tsTSock", "測試座", "Test socket", "amber", "chip", "end")],
  "run": [run("tsTSigOut", "check", "s7:start", 8), run("tsTSigBack", "item", "s7:start", 8)],
  "overlay": [card("s6", "dsn-test", "第三關：測試", "示意", {"test": "test", "check": "check", "item": "item", "fail": "fail", "chip": "chip", "bad": "bad"})]}
 P["s7"] = {"zoom": [{"to": "dist", "at": CC, "dur": 1}, {"to": "board", "at": "last-2", "dur": 1}],
- "shot": [shot(CC, R0 + 0.9, 2.2, 47, 18, 1), shot("bulk", R0 + 0.9, 2.0, 44, 18, 60), shot("last-2", N0 - 0.2, 0.0, 32, 32, 1)],
+ "shot": [shot(CC, R0 - 1.5, 2.2, 49, 18, 1), shot("bulk", R0 - 1.5, 2.0, 46, 18, 60), shot("last-2", N0 - 0.2, 0.0, 32, 32, 1)],
  "labels": [lab("irCRackA", "通路倉庫", "Warehouse", "blue", "dist", "last-8", xy=[300, 330]), lab("irCShelfA", "分批送到工廠", "To factories", "amber", "small", "last-8", xy=[780, 330]),
             lab("inNChipA", "晶片焊到主機板", "Soldered to the board", "amber", "last+4", "end")],
  "run": [run("irCGo", "small", "s7:last", 6), run("inNSig", "solder", "s8:start", 6)],
@@ -209,7 +209,7 @@ P["s8"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
  "shot": [shot(CC, gx(["ase", "pti"]), 3.8, 47, 10, 1)],
  "overlay": [card("s8", "dsn-co1", "台灣誰在做：封裝", "公司說法、媒體報導", {"tw": "tw", "ase": "ase", "all": "all", "pti": "pti", "mem": "mem", "fo": "fo"})]}
 P["s9"] = {"zoom": [{"to": "co", "at": SC("s9"), "dur": 1}],
- "shot": [shot(SC("s9"), (G["unimicron"] + G["kyec"]) / 2, 3.6, 74, 11, 1)],
+ "shot": [shot(SC("s9"), G["nanyapcb"], 3.6, 68, 11, 1), shot("kyec-10", G["kinsus"] + 3.0, 3.6, 46, 11, 20)],
  "overlay": [card("s9", "dsn-co2", "台灣誰在做：載板、測試", "公司說法、媒體報導", {"sub": "sub", "uni": "uni", "nya": "nya", "kin": "kin", "kyec": "kyec", "only": "only"})]}
 P["s10"] = {"zoom": [{"to": "co", "at": SC("s10"), "dur": 1}],
  "shot": [shot(SC("s10"), gx(["wpg", "wt"]), 3.8, 47, 10, 1)],
@@ -219,6 +219,7 @@ P["s11"] = {"zoom": [{"to": "cut", "at": SC("s11"), "dur": 1}],
  "labels": [lab("dcWafer", "下一集：晶圓切割", "Next: wafer dicing", "amber", "next", "end")],
  "run": [run("dcBladeSpin", "start", f"{END}:start", 6), run("dcWater", "how", f"{END}:start", 6), run("dcTableFeed", "how", f"{END}:start", 6)],
  "overlay": [card("s11", "dsn-next", "下一集：晶圓切割與薄化", "示意", {"how": "how", "next": "next", "dice": "dice", "kw": "kw"})]}
+OWN = {k: json.loads(json.dumps(v)) for k, v in P.items()}
 for sid in EXTN:
     if EXTN[sid]: P[sid]["overlay"] = carry(sid) + P[sid]["overlay"]
 for sc in scenes:
