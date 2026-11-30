@@ -201,23 +201,24 @@ const NamePlate: React.FC<{ x: number; y: number; w: number; h: number; t: strin
   <g><rect x={x} y={y} width={w} height={h} fill="#FFFFFF" stroke={a > 0.5 ? H.amber : H.lineSoft} strokeWidth={a > 0.5 ? 4 : 1.5} />
     <text x={x + w / 2} y={y + h / 2 + px * 0.34} textAnchor="middle" style={zh(px, "#1F3A5F", 900)}>{t}</text></g>
 );
-const FlagBox: React.FC<{ x: number; y: number; a: number }> = ({ x, y, a }) => (
-  <g><rect x={x} y={y} width={62} height={44} fill="#FFFFFF" stroke={a > 0.5 ? H.amber : H.lineSoft} strokeWidth={a > 0.5 ? 4 : 1.5} /><Flag code="TW" h={34} x={x + 5} y={y + 5} asSvg /></g>
+const FlagBox: React.FC<{ x: number; y: number; a: number; h?: number }> = ({ x, y, a, h = 44 }) => (
+  <g><rect x={x} y={y} width={h * 1.41} height={h} fill="#FFFFFF" stroke={a > 0.5 ? H.amber : H.lineSoft} strokeWidth={a > 0.5 ? 4 : 1.5} /><Flag code="TW" h={h - 10} x={x + 5} y={y + 5} asSvg /></g>
 );
 type CoRow = { name: string; role: string; at: string };
 const CoRows: React.FC<P & { rows: CoRow[]; foot: string }> = ({ o, f, k, rows, foot }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, n = rows.length, gap = n > 3 ? 58 : n > 2 ? 62 : 84, ph = n > 3 ? 48 : n > 2 ? 52 : 58;
+  const W = o.w ?? 952, Hh = o.h ?? 330, n = rows.length, gap = n > 4 ? 40 : n > 3 ? 58 : n > 2 ? 62 : 84, ph = n > 4 ? 34 : n > 3 ? 48 : n > 2 ? 52 : 58, px = n > 4 ? 24 : 30, fh = n > 4 ? 30 : 44;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     {rows.map((r, i) => { const a = on(f, T(o, r.at)), y = CT + 14 + i * gap; return (<g key={r.name}>
-      <FlagBox x={24} y={y + (ph - 44) / 2} a={a} />
-      <NamePlate x={104} y={y} w={230} h={ph} t={r.name} a={a} px={30} />
-      <text x={358} y={y + ph / 2 + 10} style={zh(29, H.text, 900)} opacity={0.4 + 0.6 * a}>{r.role}</text></g>); })}
-    {n <= 3 ? <text x={24} y={Hh - 18} style={zh(22, H.text2, 700)}>{foot}</text> : null}
+      <FlagBox x={24} y={y + (ph - fh) / 2} a={a} h={fh} />
+      <NamePlate x={104} y={y} w={230} h={ph} t={r.name} a={a} px={px} />
+      <text x={358} y={y + ph / 2 + px * 0.34} style={zh(px - 1, H.text, 900)} opacity={0.4 + 0.6 * a}>{r.role}</text></g>); })}
+    {n <= 3 && foot ? <text x={24} y={Hh - 18} style={zh(22, H.text2, 700)}>{foot}</text> : null}
   </Sv></Card>);
 };
 const Co1: React.FC<P> = (p) => <CoRows {...p} rows={[{ name: "日月光投控", role: "封裝：打線、覆晶到先進封裝", at: "ase" }, { name: "力成", role: "記憶體封測起家，也做扇出", at: "pti" }]} foot="公司說法、媒體報導（日月光官網、工商時報、TechNews）" />;
 const Co2: React.FC<P> = (p) => <CoRows {...p} rows={[{ name: "欣興", role: "載板", at: "uni" }, { name: "南電", role: "載板", at: "nya" }, { name: "景碩", role: "載板", at: "kin" }, { name: "京元電子", role: "測試：專門測晶片", at: "kyec" }]} foot="公司說法、媒體報導（TrendForce、經濟日報、中央社）" />;
-const Co3: React.FC<P> = (p) => <CoRows {...p} rows={[{ name: "大聯大", role: "通路：代理很多原廠", at: "wpg" }, { name: "文曄", role: "通路：代理很多原廠", at: "wt" }]} foot="公司說法、媒體報導（TechNews、經濟日報、文曄官網）" />;
+// v2（11/30 頻道負責人：0:55 畫面晚 1.1 秒才換到通路）：s10 一開口就換到通路站；為了第 40 條（s9 四家要顯示 ≥6.3 秒），通路卡保留 s9 四家（已念到＝亮）再加大聯大、文曄
+const Co3: React.FC<P> = (p) => <CoRows {...p} rows={[{ name: "欣興", role: "載板", at: "uni" }, { name: "南電", role: "載板", at: "nya" }, { name: "景碩", role: "載板", at: "kin" }, { name: "京元電子", role: "測試：專門測晶片", at: "kyec" }, { name: "大聯大", role: "通路：代理很多原廠", at: "wpg" }, { name: "文曄", role: "通路：代理很多原廠", at: "wt" }]} foot="" />;
 // ── dsn-next：一片晶圓怎麼切？→ 下一集晶圓切割與薄化；留言「下游」──
 const Next: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, hw = on(f, T(o, "how")), nx = on(f, T(o, "next")), dc = on(f, T(o, "dice")), kw = on(f, T(o, "kw"));

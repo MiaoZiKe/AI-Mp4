@@ -115,7 +115,8 @@ def ext_frames(sid, n, last_cue, name_len):
     lc = next((c["frame"] for c in _tl[sid]["cues"] if c["id"] == last_cue), c0)
     need = round(max(3.5, 1.2 * n + 1.5) * 30) + 6
     return max(0, need - (c1 - c0), (lc + name_len * 6 + 30 + 3) - c1)
-EXTN = {"s9": ext_frames("s8", 2, "pti", 2), "s10": ext_frames("s9", 4, "kyec", 4), "s11": ext_frames("s10", 2, "wt", 2)}
+# v2：s10 不再延長 s9 的卡（s10 一開口就換到通路站），改由 s10 的卡保留 s9 四家（第 40 條：四家顯示 ≥6.3 秒）
+EXTN = {"s9": ext_frames("s8", 2, "pti", 2), "s10": 0, "s11": ext_frames("s10", 2, "wt", 2)}
 def SA(sid):
     n = EXTN.get(sid, 0); return f"voice{n - 3:+d}" if n else C
 def SC(sid):
@@ -156,7 +157,7 @@ VIS += [mv("kbChip", "s5:sub+4", "s5:mb+4", 18, dy=2.4), mv("kbBumps", "s5:sub+4
         mv("kbMb", "s5:sub+8", "s5:mb+4", 18, dy=-3.0)]
 VIS.append(hid("wbMoldA", T0, FAR, 1))
 # ── 站 C：念到才落下（名牌台）──
-CO = {"ase": "s8:voice-4", "pti": "s8:pti-6", "unimicron": "s9:voice-4", "nanyapcb": "s9:nya-6", "kinsus": "s9:kin-6", "kyec": "s9:kyec-6", "wpg": "s10:voice+31", "wt": "s10:wt-6"}
+CO = {"ase": "s8:voice-4", "pti": "s8:pti-6", "unimicron": "s9:voice-4", "nanyapcb": "s9:nya-6", "kinsus": "s9:kin-6", "kyec": "s9:kyec-6", "wpg": "s10:voice-4", "wt": "s10:wt-6"}
 for name, at in CO.items():
     drop(f"co{name[0].toUpperCase() if False else name[0].upper()}{name[1:]}", at, 3.0, 14)
 
@@ -213,7 +214,7 @@ P["s9"] = {"zoom": [{"to": "co", "at": SC("s9"), "dur": 1}],
  "overlay": [card("s9", "dsn-co2", "台灣誰在做：載板、測試", "公司說法、媒體報導", {"sub": "sub", "uni": "uni", "nya": "nya", "kin": "kin", "kyec": "kyec", "only": "only"})]}
 P["s10"] = {"zoom": [{"to": "co", "at": SC("s10"), "dur": 1}],
  "shot": [shot(SC("s10"), gx(["wpg", "wt"]), 3.8, 47, 10, 1)],
- "overlay": [card("s10", "dsn-co3", "台灣誰在做：通路", "公司說法、媒體報導", {"dist": "dist", "wpg": "wpg", "wt": "wt", "agent": "agent"})]}
+ "overlay": [card("s10", "dsn-co3", "台灣誰在做：載板、測試、通路", "公司說法、媒體報導", {"uni": "s9:uni", "nya": "s9:nya", "kin": "s9:kin", "kyec": "s9:kyec", "dist": "dist", "wpg": "wpg", "wt": "wt", "agent": "agent"})]}
 P["s11"] = {"zoom": [{"to": "cut", "at": SC("s11"), "dur": 1}],
  "shot": [shot(SC("s11"), D0 + 1.0, 9.0, 101, 28, 1), shot("next", D0 + 0.4, 9.6, 70, 12, 90, yaw=-0.5)],
  "labels": [lab("dcWafer", "下一集：晶圓切割", "Next: wafer dicing", "amber", "next", "end")],
