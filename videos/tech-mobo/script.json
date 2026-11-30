@@ -1294,28 +1294,28 @@
    "id": "s6",
    "beat": "payoff",
    "para": 6,
-   "narration": "所以一般主機板約十幾層，加速器底板常見二十多層。",
-   "tts": "所以一般主機板約十幾層，加速器底板常見二十多層。",
+   "narration": "所以加速器底板比一般主機板多出一截，常見二十多層。",
+   "tts": "所以加速器底板比一般主機板多出一截，常見二十多層。",
    "subtitle": {
-    "zh": "所以一般主機板\n約十幾層\n加速器底板\n常見二十多層",
-    "en": "So a typical motherboard | has a dozen-plus layers, | while AI accelerator baseboards | often have twenty-plus."
+    "zh": "所以加速器底板\n比一般主機板\n多出一截\n常見二十多層",
+    "en": "So AI accelerator baseboards | are a good stretch thicker | than a typical motherboard — | often twenty-plus layers."
    },
    "keywords": [
-    "十幾層",
+    "加速器底板",
     "二十多層"
    ],
    "cues": [
+    {
+     "id": "ai",
+     "text": "加速器底板"
+    },
     {
      "id": "norm",
      "text": "一般主機板"
     },
     {
      "id": "ten",
-     "text": "十幾層"
-    },
-    {
-     "id": "ai",
-     "text": "加速器底板"
+     "text": "多出一截"
     },
     {
      "id": "many",
@@ -1324,7 +1324,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "TrendForce、科技新報、工商時報；層數為估算"
+    "TrendForce、科技新報、工商時報；估算"
    ],
    "props": {
     "zoom": [
@@ -1346,20 +1346,20 @@
     ],
     "labels": [
      {
-      "part": "lNormA",
-      "text": "一般主機板（示意）",
-      "en": "Typical motherboard",
-      "color": "amber",
-      "at": "norm+4",
-      "until": "ai-4",
-      "cut": true
-     },
-     {
       "part": "lAIA",
       "text": "加速器底板（示意）",
       "en": "AI accelerator baseboard",
       "color": "blue",
       "at": "ai+4",
+      "until": "norm-4",
+      "cut": true
+     },
+     {
+      "part": "lNormA",
+      "text": "一般主機板（示意）",
+      "en": "Typical motherboard",
+      "color": "amber",
+      "at": "norm+4",
       "until": "end-6",
       "cut": true
      }
@@ -1395,7 +1395,7 @@
      }
     ]
    },
-   "durationSec": 5.1,
+   "durationSec": 5.3,
    "holdSec": 0.4,
    "headSec": 0.3,
    "pauseAfter": 0.4

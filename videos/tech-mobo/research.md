@@ -20,7 +20,7 @@
      - TrendForce 2023/7/31（英文）：GPU 板組（GPU board）層數可能到 20 層以上，層數越多良率越低。
      - 科技新報 2023/8（LINE TODAY 轉載）：以 DGX A100 為例，CPU 主板 12–14 層；SXM 版 OAM 約 20 層（四階 HDI）；UBB 26 層通孔板。
      - 工商時報 2025/11/21（摘要）：AWS Trainium 平台的 UBB 為 26 層設計。
-     → 「十幾層」只有科技新報一個具體數字（CPU 主板 12–14），一般主機板屬估算，畫面與出處列標「估算」；「二十多層」TrendForce＋科技新報＋工商時報三源一致。
+     → 「十幾層」只有科技新報一個具體數字（CPU 主板 12–14），找不到第二個獨立來源（11/30 再查：Whitley 平台 12–14 層的說法查不到可引用原文）→ 旁白不念一般主機板層數，改「比一般主機板多出一截」；「二十多層」TrendForce＋科技新報＋工商時報三源一致。
    - AI 加速器底板「二十多層」：TrendForce 2023/7/31（GPU 板組可到 20 層以上）https://www.trendforce.com/news/2023/07/31/high-tech-pcb-manufacturers-poised-to-gain-from-remarkable-increase-in-ai-server-pcb-revenue/ ；科技新報 2023/8（OAM 約 20 層、UBB 26 層）；工商時報 2025/11/21（Trainium 平台 UBB 26 層）https://www.ctee.com.tw/news/20251121700064-439901 （摘要）。兩源以上一致 → 旁白「常見二十多層」。
 
 ## §3 層數多的難題

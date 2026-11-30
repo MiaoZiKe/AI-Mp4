@@ -162,9 +162,9 @@ const Count: React.FC<P> = ({ o, f, k }) => {
     <g opacity={0.4 + 0.6 * ai}>{Array.from({ length: nB }, (_, i) => <rect key={i} x={190} y={CT + 222 - i * 8} width={110} height={6} fill={i % 2 ? PP : CU} />)}</g>
     <Cap x={245} y={CT + 258} t="加速器" c={H.amber} />
     <Sep x={334} />
-    <Row x={360} y={CT + 48} t="一般主機板" c={H.text2} a={nm} />
-    <Row x={360} y={CT + 104} t="約十幾層" c={CU} a={te} />
-    <Row x={360} y={CT + 160} t="人工智慧加速器底板" c={BLUE} a={ai} />
+    <Row x={360} y={CT + 48} t="人工智慧加速器底板" c={BLUE} a={ai} />
+    <Row x={360} y={CT + 104} t="比一般主機板" c={H.text2} a={nm} />
+    <Row x={360} y={CT + 160} t="多出一截" c={CU} a={te} />
     <Row x={360} y={CT + 216} t="常見二十多層（估算）" c={H.amber} a={ma} />
   </Sv></Card>);
 };
