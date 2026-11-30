@@ -116,19 +116,20 @@ for i in range(INFO["KSL"]):
     VIS.append(mv(f"kSl{i}", "s1:q-4", "s2:voice", 16, dy=round(1.0 + i * 0.16, 3)))
 # ── 站 B：一開始九張分開浮著（大樓一層層），念到「熱壓」由下往上疊回，上熱板壓下 ──
 for i in range(9):
-    VIS.append(mv(f"bL{i}", T0, f"s2:press+{2 * i}", 14, dy=round(0.5 * i, 3)))
+    VIS.append(mv(f"bL{i}", T0, f"s2:press+{2 * i}", 14, dy=round(0.42 * i, 3)))
 for f in range(5): drop(f"bBld{f + 1}", f"s2:bld+{2 + 6 * f}", dy=1.4, dur=10, bounce=0.05)
 BPRESS = round(6.0 - INFO["BTOP"] - 0.02, 3)
 VIS.append(mv("bTop", "s2:press+18", FAR, 16, dy=-BPRESS))
 # ── 站 D：鑽頭往下（鑽到底再抬起），洞一層層打穿；念到「孔壁鍍銅」鍍層出現 ──
-DROP = round(2.4 - 0.95, 3)
+DROP = round(2.4 - (INFO["DY0"] - 0.03), 3)
+VIS.append(mv("dFoot", "s3:q-6", "s3:drill+4", 10, dy=-1.2))   # 壓力腳先壓住蓋板，鑽完一起抬起
 VIS.append(mv("dHead", "s3:q", "s3:drill+2", 14, dy=-DROP))   # 念到「怎麼連」開始下鑽（加減速）、到底停一下、念到「鑽孔」後垂直退刀
 for i in range(INFO["DN"]):
-    top = 1.0 + (i + 1) * INFO["DT"]
+    top = INFO["DY0"] + (i + 1) * INFO["DT"]
     k = round(max(0, 2.4 - top) / DROP * 14)
     vis(f"dPlug{i}", [(T0, f"s3:q{k:+d}")], 2)
 vis("dPlate", [("s3:plate-4", FAR)], 6)
-VIS.append(mv("dHead", "s3:drill+18", FAR, 14, dx=-7.0)); vis("dHead", [(T0, "s3:plate+14")], 4)   # 垂直退刀完才沿橫樑滑開，推近孔口時不入鏡
+VIS.append(mv("dHead", "s3:drill+18", FAR, 14, dx=-7.0)); vis("dHead", [(T0, "s3:plate+14")], 4); VIS.append(mv("dFoot", "s3:drill+18", FAR, 14, dx=-7.0)); vis("dFoot", [(T0, "s3:plate+14")], 4)   # 垂直退刀完才沿橫樑滑開，推近孔口時不入鏡
 # ── 站 C：念到「多蓋幾層」第 2～4 層才落下來，走線一層層長出 ──
 vis("cT0", [("s4:own-4", FAR)], 6)
 for L in (1, 2, 3):
@@ -139,22 +140,22 @@ VIS.append(mv("gPlane", T0, "s5:gnd+4", 20, dx=11.0))
 # ── 站 L：一般板先落、加速器底板念到才落 ──
 drop("lNorm", "s6:norm", dy=1.2, dur=12, bounce=0.05); drop("lAI", "s6:ai", dy=1.6, dur=12, bounce=0.05)
 # ── 站 R：念到「背面鑽掉」鑽頭從下往上，殘段一截截被挖掉 ──
-RUP = round(INFO["REY"] - 0.1 - 1.7, 3)
+RUP = round(INFO["REY"] - 0.1 - INFO["RTIP"], 3)
 VIS.append(mv("rBit", "s7:back-2", "s7:back+44", 18, dy=RUP))
 for k in range(INFO["RSN"]):
-    yk = 2.2 + (k + 0.5) * (INFO["REY"] - 2.2) / INFO["RSN"]
-    fr = round((yk - 1.7) / RUP * 18) - 2
+    yk = INFO["RY0"] + (k + 0.5) * (INFO["REY"] - INFO["RY0"]) / INFO["RSN"]
+    fr = round((yk - INFO["RTIP"]) / RUP * 18) - 2
     vis(f"rStub{k}", [(T0, f"s7:back{fr:+d}")], 2)
 vis("rBack", [("s7:back+2", FAR)], 4)
 
 # ═════ 各幕（看向 x, y, 距離, 仰角）═════
 KV = (0.0, -1.0, 40, 40); KV2 = (3.0, -0.4, 26, 30)
-BV = (27.6, 1.6, 50, 14)
+BV = (27.6, 4.2, 58, 12)
 DV = (60.0, 1.0, 30, 10); DV2 = (60.0, 1.0, 26, 8)
-CV = (90.0, 0.6, 36, 30)
+CV = (90.0, 0.8, 30, 40)
 GV = (120.0, 0.4, 30, 14)
 LV = (150.0, -0.6, 34, 14)
-RV = (180.0, 0.8, 24, 6)
+RV = (180.0, 1.8, 24, 6)
 VV = (210.0, -0.4, 32, 18)
 NV = (240.0, 0.6, 34, 22)
 def S_(at, v, dur=30, yaw=None): return shot(at, v[0], v[1], v[2], v[3], dur, yaw)
@@ -166,9 +167,9 @@ P["s1"] = {"shot": [S_("start-30", KV, 1, yaw=0.0), S_("q-6", KV2, 24)], "shift"
 P["s2"] = {"zoom": [{"to": "stack", "at": CC, "dur": 1}],
  "shot": [S_(CC, BV, 1)],
  "run": [run("bHeat", "press+14", "s3:start", 8), run("bPPHot", "press+24", "s3:start", 8)],
- "labels": [lab("bCoreA", "芯板：各有走線", "Core: its own traces", "amber", "core-4", "trace+30"),
+ "labels": [lab("bCoreA", "芯板：各有走線", "Core: its own traces", "amber", "core-4", "pp-6"),
             lab("bPPA", "膠片：隔開又黏牢", "Prepreg: separates and bonds", "blue", "pp-4", "press+6"),
-            lab("bTopA", "熱壓：黏成一塊", "Heat + pressure: one board", "amber", "press+12", "one+40")],
+            lab("bTopA", "熱壓：黏成一塊", "Heat + pressure: one board", "amber", "press+12", "one+40", xy=[540, 990])],
  "overlay": [card("s2", "mobo-bld", "像蓋大樓：芯板＝樓層、膠片＝樓板", "示意（厚度放大）", {"bld": "bld", "core": "core", "pp": "pp", "press": "press", "one": "one"})]}
 P["s3"] = {"zoom": [{"to": "via", "at": CC, "dur": 1}],
  "shot": [S_(CC, DV, 1), S_("plate+16", DV2, 24)],
@@ -199,7 +200,7 @@ P["s6"] = {"zoom": [{"to": "count", "at": CC, "dur": 1}],
  "overlay": [card("s6", "mobo-count", "層數對照（估算）", "媒體報導；依產品而異", {"norm": "norm", "ten": "ten", "ai": "ai", "many": "many"})]}
 P["s7"] = {"zoom": [{"to": "back", "at": CC, "dur": 1}],
  "shot": [S_(CC, RV, 1)],
- "run": [run("rSig", "start-20", "s8:start", 4), run("rRefl", "mid-4", "back+14", 4), run("rSpin", "start-20", "s8:start", 10)],
+ "run": [run("rSig", "start-20", "s8:start", 4), run("rRefl", "mid-4", "back+16", 4), run("rSpin", "start-20", "s8:start", 10)],
  "labels": [lab("rExA", "訊號在這層就出去", "Signal exits here", "amber", "mid-4", "dead-6"),
             lab("rStubA", "多的一段：殘段", "Extra length: stub", "blue", "dead-4", "back-6"),
             lab("rBitA", "背鑽：從背面鑽掉", "Back-drill from below", "amber", "back-4", "end-6")],

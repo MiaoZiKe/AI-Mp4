@@ -73,6 +73,7 @@ Object.assign(materials, {
   fpC: M("std", "fpC", { emissive: "fpC", ei: 0.4, rough: 0.4, metal: 0 }), fpD: M("std", "fpD", { emissive: "fpD", ei: 0.4, rough: 0.4, metal: 0 }),
   bld: M("std", "bldC", { rough: 0.6, metal: 0.1, env: 0.3 }), win: M("std", "winC", { rough: 0.15, metal: 0.3, env: 0.9 }),
 });
+materials.substG = M("std", "substC", { rough: 0.4, metal: 0.1, opacity: 0.45 }); materials.ppG = M("std", "ppC", { rough: 0.3, metal: 0, opacity: 0.35 });
 const ann = (id, layer, xc, y, zc, R, r, mat) => P({ id, layer, shape: "tube", size: [R, r, 0.03], rot: V, pos: [xc, y, zc], mat });
 
 // ═════ 地板 ═════
@@ -86,12 +87,16 @@ BOX("kPlinth", "kBase", -7.2, 7.2, 0, 0.8, -5, 5, "band"); BOX("kPlinthTop", "kB
 P({ id: "kBolt", layer: "kBase", shape: "cyl", size: [0.12, 0.05], rot: V, pos: [0, 0.86, 0], at: [[-6.8, 0, -4.6], [6.8, 0, -4.6], [-6.8, 0, 4.6], [6.8, 0, 4.6]], mat: "steel" });
 const KB0 = 0.85, KBT = 0.56, KBY = KB0 + KBT;   // 板厚放大
 LAY("kBoard", [12, 1, 0, 1.3]);
-BOX("kbCore", "kBoard", -6, 6, KB0, KBY - 0.02, -4, 4, "core");
-BOX("kbMask", "kBoard", -6, 6, KBY - 0.02, KBY, -4, 4, "pcb");
+const KSL = 12, KSX = 5.3, KSZ = 3.45, KSH = R2(KBT / KSL);   // 切塊：x 4.6–6.0、z 2.9–4.0，12 層填滿板厚（板邊也是 12 道）
+BOX("kbCore", "kBoard", -6, 4.6, KB0, KBY - 0.02, -4, 4, "core"); BOX("kbCore2", "kBoard", 4.6, 6, KB0, KBY - 0.02, -4, 2.9, "core");
+BOX("kbMask", "kBoard", -6, 4.6, KBY - 0.02, KBY, -4, 4, "pcb"); BOX("kbMask2", "kBoard", 4.6, 6, KBY - 0.02, KBY, -4, 2.9, "pcb");
+
 // 前緣與右緣：22 道銅層（看得出越疊越多層）
-P({ id: "kbEdgeF", layer: "kBoard", shape: "box", size: [12, 0.011, 0.012], pos: [0, 0, 4.002], at: Array.from({ length: 22 }, (_, i) => [0, R2(KB0 + 0.02 + i * 0.024), 0]), mat: "cuHi" });
-P({ id: "kbEdgeR", layer: "kBoard", shape: "box", size: [0.012, 0.011, 8], pos: [6.002, 0, 0], at: Array.from({ length: 22 }, (_, i) => [0, R2(KB0 + 0.02 + i * 0.024), 0]), mat: "cuHi" });
-P({ id: "kbHole", layer: "kBoard", shape: "tube", size: [0.26, 0.16, 0.02], rot: V, pos: [0, R2(KBY + 0.005), 0], at: [[-5.5, 0, -3.5], [5.5, 0, -3.5], [-5.5, 0, 3.5], [5.5, 0, 3.5], [0, 0, -3.5], [0, 0, 3.5]], mat: "padGold" });
+P({ id: "kbEdgeF", layer: "kBoard", shape: "box", size: [10.6, 0.011, 0.012], pos: [-0.7, 0, 4.002], at: Array.from({ length: KSL - 1 }, (_, i) => [0, R2(KB0 + (i + 1) * KSH - 0.006), 0]), mat: "cuHi" });
+P({ id: "kbNotchX", layer: "kBoard", shape: "box", size: [0.012, 0.011, 1.1], pos: [4.598, 0, 3.45], at: Array.from({ length: KSL - 1 }, (_, i) => [0, R2(KB0 + (i + 1) * KSH - 0.006), 0]), mat: "cuHi" });
+P({ id: "kbNotchZ", layer: "kBoard", shape: "box", size: [1.4, 0.011, 0.012], pos: [5.3, 0, 2.898], at: Array.from({ length: KSL - 1 }, (_, i) => [0, R2(KB0 + (i + 1) * KSH - 0.006), 0]), mat: "cuHi" });
+P({ id: "kbEdgeR", layer: "kBoard", shape: "box", size: [0.012, 0.011, 6.9], pos: [6.002, 0, -0.55], at: Array.from({ length: KSL - 1 }, (_, i) => [0, R2(KB0 + (i + 1) * KSH - 0.006), 0]), mat: "cuHi" });
+P({ id: "kbHole", layer: "kBoard", shape: "tube", size: [0.26, 0.16, 0.02], rot: V, pos: [0, R2(KBY + 0.005), 0], at: [[-5.5, 0, -3.5], [5.5, 0, -3.5], [-5.5, 0, 3.5], [0, 0, -3.5], [0, 0, 3.5]], mat: "padGold" });
 // 兩顆加速器封裝
 for (const [n, cx] of [["A", -2.7], ["B", 2.7]]) {
   const cz = -0.6, y0 = KBY;
@@ -106,7 +111,7 @@ for (const [n, cx] of [["A", -2.7], ["B", 2.7]]) {
 P({ id: "kInd", layer: "kBoard", shape: "box", size: [0.5, 0.36, 0.5], pos: [0, R2(KBY + 0.18), 2.0], at: Array.from({ length: 12 }, (_, i) => [R2(-5.0 + i * 0.9), 0, 0]), mat: "ind" });
 P({ id: "kIndT", layer: "kBoard", shape: "box", size: [0.36, 0.01, 0.12], pos: [0, R2(KBY + 0.365), 2.0], at: Array.from({ length: 12 }, (_, i) => [R2(-5.0 + i * 0.9), 0, 0]), mat: "silk" });
 P({ id: "kCapE", layer: "kBoard", shape: "cyl", size: [0.16, 0.42], rot: V, pos: [0, R2(KBY + 0.21), 2.9], at: Array.from({ length: 10 }, (_, i) => [R2(-4.6 + i * 1.0), 0, 0]), mat: "steel2" });
-P({ id: "kCapS", layer: "kBoard", shape: "box", size: [0.16, 0.06, 0.09], pos: [0, R2(KBY + 0.03), 3.4], at: Array.from({ length: 24 }, (_, i) => [R2(-5.4 + i * 0.47), 0, 0]), mat: "cap" });
+P({ id: "kCapS", layer: "kBoard", shape: "box", size: [0.16, 0.06, 0.09], pos: [0, R2(KBY + 0.03), 3.4], at: Array.from({ length: 21 }, (_, i) => [R2(-5.4 + i * 0.47), 0, 0]), mat: "cap" });
 // 高速連接器（後緣）
 P({ id: "kConn", layer: "kBoard", shape: "box", size: [1.8, 0.5, 0.6], pos: [0, R2(KBY + 0.25), -3.4], at: [-4.5, -1.5, 1.5, 4.5].map((x) => [x, 0, 0]), mat: "conn" });
 P({ id: "kConnPin", layer: "kBoard", shape: "box", size: [0.05, 0.02, 0.05], pos: [0, R2(KBY + 0.505), -3.4], at: [-4.5, -1.5, 1.5, 4.5].flatMap((x) => Array.from({ length: 24 }, (_, i) => [R2(x - 0.8 + (i % 12) * 0.145), 0, i < 12 ? -0.12 : 0.12])), mat: "padGold" });
@@ -117,10 +122,13 @@ KTR.forEach((pts, k) => { for (let i = 0; i < pts.length - 1; i++) { const [x0, 
   P({ id: `kT${k}_${i}`, layer: "kBoard", shape: "box", size: [R2(L + 0.06), 0.012, 0.06], pos: [R2((x0 + x1) / 2), R2(KBY + 0.006), R2((z0 + z1) / 2)], rot: [0, R2(ang), 0], mat: "padGold" }); } });
 P({ id: "kVia", layer: "kBoard", shape: "cyl", size: [0.05, 0.015], rot: V, pos: [0, R2(KBY + 0.008), 0], at: Array.from({ length: 30 }, (_, i) => [R2(-5.6 + (i % 15) * 0.8), 0, i < 15 ? 1.3 : -2.0]), mat: "padGold" });
 // 角落切一小塊出來（念到「越疊越多層」抬起、各層散開）
-const KSL = 12, KSX = 5.0, KSZ = 3.2;
-for (let i = 0; i < KSL; i++) { const id = `kSl${i}`, y0 = R2(KB0 + 0.04 + i * 0.045); LAY(id, [1.4, 0.1, KSX, y0]);
-  BOX(`${id}c`, id, KSX - 0.7, KSX + 0.7, y0, R2(y0 + 0.03), KSZ - 0.55, KSZ + 0.55, i % 2 ? "pp" : "core");
-  BOX(`${id}u`, id, KSX - 0.7, KSX + 0.7, R2(y0 + 0.03), R2(y0 + 0.042), KSZ - 0.55, KSZ + 0.55, "cuHi"); }
+for (let i = 0; i < KSL; i++) { const id = `kSl${i}`, y0 = R2(KB0 + i * KSH); LAY(id, [1.4, 0.1, KSX, y0]);
+  BOX(`${id}c`, id, KSX - 0.7, KSX + 0.7, y0, R2(y0 + KSH * 0.7), KSZ - 0.55, KSZ + 0.55, i % 2 ? "pp" : "core");
+  BOX(`${id}u`, id, KSX - 0.7, KSX + 0.7, R2(y0 + KSH * 0.7), R2(y0 + KSH), KSZ - 0.55, KSZ + 0.55, i === KSL - 1 ? "pcb" : "cuHi"); }
+// 切下來那塊頂面的元件（跟著抬起）：鎖孔、三顆貼片電容、走線
+P({ id: "kSlCap", layer: `kSl${KSL - 1}`, shape: "box", size: [0.16, 0.06, 0.09], pos: [0, R2(KBY + 0.03), 3.4], at: [4.9, 5.3, 5.7].map((x) => [x, 0, 0]), mat: "cap" });
+ann("kSlHole", `kSl${KSL - 1}`, 5.5, R2(KBY + 0.005), 3.75, 0.2, 0.12, "padGold");
+BOX("kSlTr", `kSl${KSL - 1}`, 4.65, 5.95, KBY, R2(KBY + 0.012), 3.05, 3.1, "padGold");
 
 // ═════ 站 B：多層板爆炸＝蓋大樓（x 30）：銅箔／膠片／芯板（各有走線）交錯 9 張；旁邊一棟小樓；上下熱板壓合 ═════
 const BX = 30, BW = 3.4, BZ = 2.4;
@@ -128,8 +136,14 @@ LAY("bBase", [10, 1, BX, 0.4]); BOX("bTable", "bBase", BX - 4.6, BX + 4.6, 0, 0.
 // 下熱板（固定）＋上熱板（可動，在 bTop 層）
 BOX("bPlB", "bBase", BX - 3.8, BX + 3.8, 0.85, 1.15, -2.8, 2.8, "steel"); P({ id: "bPlBH", layer: "bBase", shape: "cyl", size: [0.07, 0.05], pos: [0, 1.0, 2.82], at: Array.from({ length: 7 }, (_, i) => [R2(BX - 3.0 + i), 0, 0]), mat: "heat" });
 for (const [x, z] of [[-4.2, -2.8], [4.2, -2.8], [-4.2, 2.8], [4.2, 2.8]]) VC(`bPost${x}${z}`, "bBase", 0.16, 0.85, 7.4, "steel2", { x: BX + x, z });
-BOX("bCrown", "bBase", BX - 4.6, BX + 4.6, 7.4, 7.9, -3.2, 3.2, "band"); VC("bCyl", "bBase", 0.6, 7.9, 8.9, "steel", { x: BX });
-LAY("bTop", [7.6, 1, BX, 6.4]); BOX("btPl", "bTop", BX - 3.8, BX + 3.8, 6.0, 6.3, -2.8, 2.8, "steel"); VC("btRod", "bTop", 0.3, 6.3, 8.6, "steel2", { x: BX });
+BOX("bCrown", "bBase", BX - 4.6, BX + 4.6, 7.4, 7.9, -3.2, 3.2, "band"); VC("bCyl", "bBase", 0.6, 7.9, 12.4, "steel", { x: BX }); VC("bCylCap", "bBase", 0.66, 12.4, 12.6, "dark", { x: BX });
+VC("bHose", "bBase", 0.07, 8.3, 11.6, "rubber", { x: BX + 1.0 }); SEG3("bHose2", "bBase", [BX + 1.0, 8.3, 0], [BX + 5.4, 4.0, 0], 0.07, "rubber");
+BOX("bNamePl", "bBase", BX - 1.2, BX + 1.2, 7.5, 7.8, 3.2, 3.24, "gold");
+BOX("bCab", "bBase", BX + 5.0, BX + 6.4, 0, 4.0, -1.0, 1.0, "panel"); BOX("bCabScr", "bBase", BX + 5.2, BX + 6.2, 2.8, 3.6, 1.0, 1.02, "screen");
+P({ id: "bCabLamp", layer: "bBase", shape: "sphere", size: [0.11], pos: [0, 2.3, 1.05], at: [[BX + 5.4, 0, 0], [BX + 5.7, 0, 0], [BX + 6.0, 0, 0]], mat: "lampG" });
+LAY("bTop", [7.6, 1, BX, 6.4]); BOX("btPl", "bTop", BX - 3.8, BX + 3.8, 6.0, 6.3, -2.8, 2.8, "steel"); VC("btRod", "bTop", 0.3, 6.3, 12.0, "steel2", { x: BX });
+for (const [x, z] of [[-4.2, -2.8], [4.2, -2.8], [-4.2, 2.8], [4.2, 2.8]]) { BOX(`btEar${x}${z}`, "bTop", R2(BX + Math.min(3.8 * Math.sign(x), 4.5 * Math.sign(x))), R2(BX + Math.max(3.8 * Math.sign(x), 4.5 * Math.sign(x))), 6.0, 6.3, R2(z - 0.35), R2(z + 0.35), "steel");
+  P({ id: `btBush${x}${z}`, layer: "bTop", shape: "tube", size: [0.3, 0.18, 0.5], rot: V, pos: [R2(BX + x), 6.15, z], mat: "gold" }); }
 P({ id: "btH", layer: "bTop", shape: "cyl", size: [0.07, 0.05], pos: [0, 6.15, 2.82], at: Array.from({ length: 7 }, (_, i) => [R2(BX - 3.0 + i), 0, 0]), mat: "heat" });
 const BSEQ = ["cu", "pp", "core", "pp", "core", "pp", "core", "pp", "cu"];
 const BTH = { cu: 0.04, pp: 0.14, core: 0.2 };
@@ -146,6 +160,7 @@ BSEQ.forEach((k, i) => { const id = `bL${i}`, t = BTH[k]; LAY(id, [6.8, 0.2, BX,
     P({ id: `${id}d`, layer: id, shape: "cyl", size: [0.1, 0.014], rot: V, pos: [BX, ty, 0], at: Array.from({ length: 12 }, (_, j) => (rot ? [R2(-BW + 0.5 + j * 0.55), 0, R2(BZ - 0.2)] : [R2(BW - 0.2), 0, R2(-BZ + 0.4 + j * 0.37)])), mat: "padGold" }); }
   by += t; });
 const BTOP = by;
+BOX("bL0m", "bL0", BX - BW - 0.1, BX + BW + 0.1, 1.09, 1.15, -BZ - 0.1, BZ + 0.1, "mirror"); BOX("bL8m", "bL8", BX - BW - 0.1, BX + BW + 0.1, R2(BTOP), R2(BTOP + 0.06), -BZ - 0.1, BZ + 0.1, "mirror");
 // 旁邊一棟小樓（比喻）：五層樓板＋柱子＋窗
 const BBX = BX - 7.2;
 LAY("bBld0", [3, 0.2, BBX, 0.1]); BOX("bbFound", "bBld0", BBX - 1.5, BBX + 1.5, 0, 0.2, -1.5, 1.5, "dark");
@@ -156,7 +171,7 @@ for (let f = 0; f < 5; f++) { const id = `bBld${f + 1}`, y = R2(0.2 + f * 0.9); 
   P({ id: `${id}r`, layer: id, shape: "box", size: [2.4, 0.03, 0.05], pos: [BBX, R2(y + 0.25), 1.3], mat: "cuHi" }); }
 
 // ═════ 站 D：鑽孔＋孔壁鍍銅（x 60；剖面看：板子前面切開，z＝0 是剖面） ═════
-const DX = 60, DN = 10, DT = 0.12, DY0 = 1.0, DHW = 0.22;   // 10 層，每層 0.12；孔寬 0.44
+const DX = 60, DN = 10, DT = 0.12, DY0 = 1.08, DHW = 0.22;   // 10 層，每層 0.12；孔寬 0.44
 LAY("dBase", [10, 1.2, DX, 0.5]);
 BOX("dTable", "dBase", DX - 5, DX + 5, 0, 0.9, -3, 1.2, "darker"); BOX("dTableTop", "dBase", DX - 5, DX + 5, 0.9, 1.0, -3, 1.2, "steel");
 for (const x of [-4.6, 4.6]) BOX(`dPost${x}`, "dBase", R2(DX + x - 0.3), R2(DX + x + 0.3), 1.0, 7.2, -2.8, -2.2, "panel");
@@ -166,6 +181,7 @@ BOX("dPanelBox", "dBase", DX + 5.2, DX + 6.6, 0, 3.6, -1.0, 0.6, "panel"); BOX("
 P({ id: "dLamp", layer: "dBase", shape: "sphere", size: [0.1], pos: [0, 1.9, 0.65], at: [[DX + 5.6, 0, 0], [DX + 5.9, 0, 0], [DX + 6.2, 0, 0]], mat: "lampG" });
 // 板子（剖面）：每層＝介電＋銅
 const DTOP = DY0 + DN * DT;
+BOX("dBackup", "dBase", DX - 3.2, DX + 3.2, 1.0, DY0, -2.1, 0, "panel2");
 LAY("dBoard", [6, 1.2, DX, R2(DY0 + DN * DT / 2)]);
 for (let i = 0; i < DN; i++) { const y0 = R2(DY0 + i * DT);
   for (const [s, a, b] of [["L", DX - 3, DX - DHW], ["R", DX + DHW, DX + 3]]) { BOX(`dD${i}${s}`, "dBoard", a, b, y0, R2(y0 + DT - 0.02), -2, 0, i % 2 ? "pp" : "core"); BOX(`dC${i}${s}`, "dBoard", a, b, R2(y0 + DT - 0.02), R2(y0 + DT), -2, 0, "cuHi"); }
@@ -180,31 +196,38 @@ BOX("dpL", "dPlate", R2(DX - DHW), R2(DX - DHW + 0.04), DY0 - 0.02, R2(DTOP + 0.
 BOX("dpB", "dPlate", DX - DHW, DX + DHW, DY0 - 0.02, R2(DTOP + 0.02), -0.5, -0.46, "plate");
 for (const [n, y] of [["T", DTOP], ["Bt", DY0 - 0.03]]) for (const s of [-1, 1]) BOX(`dpRing${n}${s}`, "dPlate", R2(DX + s * DHW - (s > 0 ? 0 : 0.18)), R2(DX + s * DHW + (s > 0 ? 0.18 : 0)), R2(y), R2(y + 0.03), -0.7, 0, "plate");
 // 表層走線（左，從板邊到孔）＋內層走線（右，在第 4 層剖面）
-BOX("dTrTop", "dBoard", DX - 2.9, DX - DHW, R2(DTOP), R2(DTOP + 0.03), -0.35, -0.15, "cuHi");
+BOX("dTrTop", "dBoard", DX - 2.9, DX - DHW, R2(DTOP), R2(DTOP + 0.035), -0.35, -0.15, "cuHi");
+for (const [a, b] of [[DX - 3.1, DX - DHW], [DX + DHW, DX + 3.1]]) BOX(`dEntry${a > DX ? "R" : "L"}`, "dBoard", R2(a), R2(b), R2(DTOP), R2(DTOP + 0.03), -2, 0, "steel2");
+BOX("dEntryK", "dBoard", DX - DHW, DX + DHW, R2(DTOP), R2(DTOP + 0.03), -2, -0.5, "steel2");
 const DIN = 3; BOX("dTrIn", "dBoard", DX + DHW, DX + 2.9, R2(DY0 + DIN * DT + DT - 0.02), R2(DY0 + DIN * DT + DT + 0.005), -0.08, 0.005, "gold");
 // 鑽頭與主軸（dHead 整組往下）
 LAY("dHead", [1.6, 4, DX, 4.6]);
 BOX("dhCar", "dHead", DX - 0.8, DX + 0.8, 4.8, 6.6, -2.1, -1.3, "panel2"); BOX("dhCarB", "dHead", DX - 0.85, DX + 0.85, 6.2, 6.6, -2.15, -1.25, "band");
 VC("dhMotor", "dHead", 0.5, 4.2, 5.6, "steel", { x: DX, z: -0.3 }); VC("dhMotorCap", "dHead", 0.54, 5.6, 5.75, "dark", { x: DX, z: -0.3 });
 BOX("dhArm", "dHead", DX - 0.3, DX + 0.3, 5.0, 5.4, -1.3, -0.3, "steel2");
+// 壓力腳（套在鑽頭外，先壓住蓋板）：dFoot 層
+LAY("dFoot", [1.2, 1.6, DX, 3.4]);
+P({ id: "dfRing", layer: "dFoot", shape: "tube", size: [0.45, 0.3, 0.18], rot: V, pos: [DX, R2(DTOP + 0.03 + 0.09 + 1.2), -0.3], mat: "steel" });
+for (const sx of [-1, 1]) VC(`dfRod${sx}`, "dFoot", 0.05, R2(DTOP + 0.03 + 0.18 + 1.2), 4.8, "steel2", { x: R2(DX + sx * 0.38), z: -0.3 });
 P({ id: "dhFin", layer: "dHead", shape: "tube", size: [0.53, 0.5, 0.05], rot: V, pos: [DX, 0, -0.3], at: [4.5, 4.8, 5.1, 5.4].map((y) => [0, y, 0]), mat: "darker" });
 VC("dhCollet", "dHead", 0.2, 3.85, 4.2, "steel2", { x: DX, z: -0.3 });
-VC("dhBit", "dHead", 0.16, 2.6, 3.85, "steel2", { x: DX, z: -0.3 });
-P({ id: "dhFlute", layer: "dHead", shape: "tube", size: [0.17, 0.15, 0.04], rot: V, pos: [DX, 0, -0.3], at: Array.from({ length: 8 }, (_, i) => [0, R2(2.7 + i * 0.15), 0]), mat: "dark" });
-P({ id: "dhTip", layer: "dHead", shape: "cone", size: [0.16, 0.01, 0.2], rot: [-90, 0, 0], pos: [DX, 2.5, -0.3], mat: "steel2" });
+VC("dhBit", "dHead", 0.21, 2.6, 3.85, "steel2", { x: DX, z: -0.3 }); VC("dhRing", "dHead", 0.22, 3.6, 3.66, "mark", { x: DX, z: -0.3 });
+P({ id: "dhFlute", layer: "dHead", shape: "box", size: [0.07, 0.2, 0.05], pos: [0, 0, 0], at: Array.from({ length: 14 }, (_, i) => { const a = i * 0.9; return [R2(DX + 0.2 * Math.cos(a)), R2(2.7 + i * 0.065), R2(-0.3 + 0.2 * Math.sin(a))]; }), rot: [0, 0, 35], mat: "dark" });
+P({ id: "dhTip", layer: "dHead", shape: "cone", size: [0.21, 0.01, 0.2], rot: [-90, 0, 0], pos: [DX, 2.5, -0.3], mat: "steel2" });
 
 // ═════ 站 C：晶片接腳太多 → 一層擺不下（x 90）：封裝浮在上方、底下 10×10 錫球；四層訊號層分開，外圈在表層拉出去、越內圈越深層 ═════
 const CX = 90, CN = 10, CPI = 0.34, CH = (CN - 1) * CPI / 2, CW = 3.4, CLY = [4.2, 3.2, 2.2, 1.2];
 LAY("cBase", [9, 1, CX, 0.4]); BOX("cTable", "cBase", CX - 4.4, CX + 4.4, 0, 0.6, -4.4, 4.4, "band"); BOX("cTableTop", "cBase", CX - 4.4, CX + 4.4, 0.6, 0.65, -4.4, 4.4, "panel2");
 for (const [x, z] of [[-3.6, -3.6], [3.6, -3.6], [-3.6, 3.6], [3.6, 3.6]]) VC(`cPost${x}${z}`, "cBase", 0.08, 0.65, 4.3, "steel2", { x: CX + x, z });
 LAY("cPkg", [3.8, 1, CX, 5.6]);
-BOX("cpSub", "cPkg", CX - 1.9, CX + 1.9, 5.3, 5.5, -1.9, 1.9, "subst"); BOX("cpDie", "cPkg", CX - 0.7, CX + 0.7, 5.5, 5.66, -0.8, 0.8, "chip"); BOX("cpDieT", "cPkg", CX - 0.66, CX + 0.66, 5.66, 5.665, -0.76, 0.76, "chipTop");
+BOX("cpSub", "cPkg", CX - 1.9, CX + 1.9, 5.3, 5.5, -1.9, 1.9, "substG"); BOX("cpDie", "cPkg", CX - 0.7, CX + 0.7, 5.5, 5.66, -0.8, 0.8, "chip"); BOX("cpDieT", "cPkg", CX - 0.66, CX + 0.66, 5.66, 5.665, -0.76, 0.76, "chipTop");
 P({ id: "cpHbm", layer: "cPkg", shape: "box", size: [0.46, 0.28, 0.66], pos: [0, 5.64, 0], at: [[-1.2, -0.42], [-1.2, 0.42], [1.2, -0.42], [1.2, 0.42]].map(([x, z]) => [R2(CX + x), 0, z]), mat: "hbm" });
 P({ id: "cpBall", layer: "cPkg", shape: "sphere", size: [0.1], pos: [0, 5.22, 0], at: Array.from({ length: CN * CN }, (_, k) => [R2(CX - CH + (k % CN) * CPI), 0, R2(-CH + Math.floor(k / CN) * CPI)]), mat: "padGold" });
 const ring = (i, j) => Math.min(i, j, CN - 1 - i, CN - 1 - j);   // 0＝最外圈
 CLY.forEach((y, L) => { const id = `cL${L}`; LAY(id, [7, 0.2, CX, y]);
-  BOX(`${id}b`, id, CX - CW, CX + CW, R2(y - 0.1), R2(y - 0.01), -CW, CW, L % 2 ? "pp" : "core");
-  BOX(`${id}e`, id, CX - CW, CX + CW, R2(y - 0.11), R2(y - 0.1), -CW, CW, "gnd"); });
+  BOX(`${id}b`, id, CX - CW, CX + CW, R2(y - 0.1), R2(y - 0.01), -CW, CW, "ppG");
+  P({ id: `${id}e`, layer: id, shape: "box", size: [R2(2 * CW), 0.02, 0.03], pos: [CX, R2(y - 0.1), 0], at: [[0, 0, -CW], [0, 0, CW]], mat: "cuHi" });
+  P({ id: `${id}k`, layer: id, shape: "box", size: [0.4, 0.06, 0.4], pos: [0, R2(y - 0.08), 0], at: [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => [R2(CX + a * 3.55), 0, R2(b * 3.55)]), mat: "steel" }); });
 // 每層的走線：第 L 層負責 ring L（表層另外多帶 ring 0）；四個方向直直拉到板邊
 const CRINGS = [[0, 1], [2], [3], [4]];
 CRINGS.forEach((rs, L) => { const id = `cT${L}`, y = R2(CLY[L] + 0.0); LAY(id, [7, 0.1, CX, y]);
@@ -233,6 +256,11 @@ LAY("gBotL", [8.4, 0.3, GX, GYB]); BOX("gbB", "gBotL", GX - GW, GX + GW, GYB - 0
 P({ id: "gbTr", layer: "gBotL", shape: "box", size: [R2(2 * GW - 1.2), 0.03, 0.09], pos: [GX, R2(GYB - 0.005), 0], at: [[0, 0, -0.35], [0, 0, 0.35], [0, 0, -1.4], [0, 0, 1.4]], mat: "cuHi" });
 for (const [n, y] of [["t", GYT], ["b", GYB]]) for (const s of [-1, 1]) { BOX(`g${n}Chip${s}`, n === "t" ? "gTopL" : "gBotL", R2(GX + s * (GW - 0.3) - 0.45), R2(GX + s * (GW - 0.3) + 0.45), R2(y), R2(y + 0.3), -1.0, 1.0, "chip");
   BOX(`g${n}ChipT${s}`, n === "t" ? "gTopL" : "gBotL", R2(GX + s * (GW - 0.3) - 0.4), R2(GX + s * (GW - 0.3) + 0.4), R2(y + 0.3), R2(y + 0.305), -0.95, 0.95, "chipTop"); }
+for (const [n, y, lay] of [["t", GYT, "gTopL"], ["b", GYB, "gBotL"]]) {
+  P({ id: `g${n}Pin`, layer: lay, shape: "box", size: [0.06, 0.04, 0.18], pos: [0, R2(y + 0.02), 0], at: [-1, 1].flatMap((s) => Array.from({ length: 8 }, (_, i) => [[R2(GX + s * (GW - 0.3) - 0.35 + i * 0.1), 0, -1.08], [R2(GX + s * (GW - 0.3) - 0.35 + i * 0.1), 0, 1.08]]).flat()), mat: "padGold" });
+  P({ id: `g${n}Pad`, layer: lay, shape: "cyl", size: [0.07, 0.02], rot: V, pos: [0, R2(y + 0.005), 0], at: [-1, 1].flatMap((s) => [-1.4, -0.35, 0.35, 1.4].map((z) => [R2(GX + s * (GW - 0.6)), 0, z])), mat: "padGold" });
+  P({ id: `g${n}Via`, layer: lay, shape: "cyl", size: [0.05, 0.022], rot: V, pos: [0, R2(y + 0.006), 0], at: [-1.4, -0.35, 0.35, 1.4].map((z, i) => [R2(GX - 1.2 + i * 0.8), 0, z]), mat: "plate" });
+  P({ id: `g${n}Brk`, layer: lay, shape: "box", size: [0.4, 0.06, 0.4], pos: [0, R2(y - 0.12), 0], at: [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => [R2(GX + a * 4.35), 0, R2(b * 2.55)]), mat: "steel" }); }
 LAY("gVLed", [0.3, 0.3, GX + GW - 0.3, GYB + 0.45]); SPH("gvLed", "gVLed", 0.12, GX + GW - 0.3, GYB + 0.42, 1.15, "lampY");
 LAY("gPlane", [8.4, 0.1, GX, GYM]); BOX("gpB", "gPlane", GX - GW, GX + GW, GYM - 0.05, GYM + 0.05, -GZ, GZ, "gnd");
 P({ id: "gpVia", layer: "gPlane", shape: "cyl", size: [0.07, 0.11], rot: V, pos: [0, GYM, 0], at: Array.from({ length: 14 }, (_, i) => [R2(GX - GW + 0.4 + (i % 7) * 1.25), 0, i < 7 ? -2.1 : 2.1]), mat: "padGold" });
@@ -250,10 +278,10 @@ BOX("laSub", "lAI", LX + 1.9, LX + 4.1, R2(laT + 0.03), R2(laT + 0.15), -1.1, 1.
 P({ id: "laHbm", layer: "lAI", shape: "box", size: [0.3, 0.2, 0.45], pos: [0, R2(laT + 0.24), 0], at: [[LX + 2.15, 0, -0.35], [LX + 2.15, 0, 0.35], [LX + 3.85, 0, -0.35], [LX + 3.85, 0, 0.35]], mat: "hbm" });
 
 // ═════ 站 R：背鑽（x 180；剖面）：16 層板架在治具，通孔只在第 5 層接出去，下面多一段殘段；從背面用稍大的鑽頭鑽掉 ═════
-const RX0 = 180, RN = 16, RT = 0.1, RY0 = 2.2, RHW = 0.2, REX = 11;   // REX：從底數第 11 層（上面第 5 層）接出去
+const RX0 = 180, RN = 16, RT = 0.1, RY0 = 3.0, RHW = 0.2, REX = 11;   // REX：從底數第 11 層（上面第 5 層）接出去
 const RTOP = R2(RY0 + RN * RT), REY = R2(RY0 + REX * RT + RT);
 LAY("rFix", [10, 2.2, RX0, 1.1]);
-BOX("rfBed", "rFix", RX0 - 5, RX0 + 5, 0, 0.5, -2.6, 1.0, "darker");
+BOX("rfBedL", "rFix", RX0 - 5, RX0 - 0.9, 0, 0.5, -2.6, 1.0, "darker"); BOX("rfBedR", "rFix", RX0 + 0.9, RX0 + 5, 0, 0.5, -2.6, 1.0, "darker");
 for (const x of [-4.2, 4.2]) BOX(`rfBlk${x}`, "rFix", R2(RX0 + x - 0.5), R2(RX0 + x + 0.5), 0.5, RY0, -2.4, 0.8, "steel");
 P({ id: "rfClamp", layer: "rFix", shape: "box", size: [0.8, 0.25, 0.6], pos: [0, R2(RTOP + 0.13), -1.2], at: [[RX0 - 4.2, 0, 0], [RX0 + 4.2, 0, 0]], mat: "dark" });
 LAY("rBoard", [8, 1.6, RX0, R2((RY0 + RTOP) / 2)]);
@@ -275,10 +303,12 @@ LAY("rBack", [0.6, 1.1, RX0, R2((RY0 + REY) / 2)]); BOX("rbHole", "rBack", RX0 -
 BOX("rTrTop", "rBoard", RX0 - 3.9, RX0 - RHW, RTOP, R2(RTOP + 0.03), -0.35, -0.15, "cuHi");
 BOX("rTrEx", "rBoard", RX0 + RHW, RX0 + 3.9, R2(REY - 0.018), R2(REY + 0.005), -0.08, 0.005, "gold");
 // 背鑽鑽頭（從下面往上）
-LAY("rBit", [1, 2, RX0, 1.0]);
-VC("rbMotor", "rBit", 0.42, -1.4, 0.0, "steel", { x: RX0, z: -0.3 }); VC("rbCollet", "rBit", 0.2, 0.0, 0.3, "steel2", { x: RX0, z: -0.3 });
-VC("rbBit", "rBit", 0.2, 0.3, 1.5, "steel2", { x: RX0, z: -0.3 }); P({ id: "rbFlute", layer: "rBit", shape: "tube", size: [0.21, 0.19, 0.04], rot: V, pos: [RX0, 0, -0.3], at: Array.from({ length: 7 }, (_, i) => [0, R2(0.4 + i * 0.15), 0]), mat: "dark" });
-P({ id: "rbTip", layer: "rBit", shape: "cone", size: [0.01, 0.2, 0.2], rot: [-90, 0, 0], pos: [RX0, 1.6, -0.3], mat: "steel2" });
+LAY("rBit", [1.2, 2.9, RX0, 1.45]);
+VC("rbMotor", "rBit", 0.42, 0.55, 1.75, "steel", { x: RX0, z: -0.3 }); VC("rbCollet", "rBit", 0.22, 1.75, 2.05, "steel2", { x: RX0, z: -0.3 });
+P({ id: "rbFin", layer: "rBit", shape: "tube", size: [0.45, 0.42, 0.05], rot: V, pos: [RX0, 0, -0.3], at: [0.8, 1.1, 1.4].map((y) => [0, y, 0]), mat: "darker" });
+BOX("rbBase", "rBit", RX0 - 0.6, RX0 + 0.6, 0.0, 0.55, -0.9, 0.3, "dark"); SEG3("rbCable", "rBit", [RX0 + 0.45, 0.9, -0.3], [RX0 + 1.6, 0.05, -0.6], 0.05, "rubber");
+VC("rbBit", "rBit", 0.28, 2.05, 2.75, "steel2", { x: RX0, z: -0.3 }); P({ id: "rbFlute", layer: "rBit", shape: "box", size: [0.08, 0.2, 0.05], pos: [0, 0, 0], at: Array.from({ length: 10 }, (_, i) => { const a = i * 0.9; return [R2(RX0 + 0.27 * Math.cos(a)), R2(2.12 + i * 0.065), R2(-0.3 + 0.27 * Math.sin(a))]; }), rot: [0, 0, 35], mat: "dark" });
+P({ id: "rbTip", layer: "rBit", shape: "cone", size: [0.01, 0.28, 0.2], rot: [-90, 0, 0], pos: [RX0, 2.85, -0.3], mat: "steel2" });
 
 // ═════ 站 V：台灣公司展示台（x 210）：兩座台，名牌＋國旗；一疊高層數板（側面一道道銅）＋立起的加速器板樣品 ═════
 const VX = 210;
@@ -349,12 +379,12 @@ actions.nScr = { type: "pulse", _說明: "螢幕上的晶片平面圖亮著", pa
 // 標註點
 Object.assign(anchors, {
   kGpuA: A("kBoard", [-2.7, R2(KBY + 0.3), -0.6], -150, -100), kEdgeA: A("kBoard", [3.0, R2(KB0 + 0.3), 4.0], 150, 100), kSliceA: A("kSl11", [KSX, R2(KB0 + 0.6), KSZ], 150, -100),
-  bCoreA: A("bL4", [R2(BX + BW), R2((BY[4][0] + BY[4][1]) / 2), BZ], 150, -100), bPPA: A("bL3", [R2(BX - BW), R2((BY[3][0] + BY[3][1]) / 2), BZ], -150, 100), bBldA: A("bBld5", [BBX, 4.6, 1.4], -150, -100), bTopA: A("bTop", [R2(BX + 3.8), 6.15, 2.8], 150, -100),
+  bCuA: A("bL8", [R2(BX - BW), R2(BY[8][1]), BZ], -150, -100), bCoreA: A("bL4", [R2(BX + BW), R2((BY[4][0] + BY[4][1]) / 2), BZ], 150, -100), bPPA: A("bL3", [R2(BX - BW), R2((BY[3][0] + BY[3][1]) / 2), BZ], -150, 100), bBldA: A("bBld5", [BBX, 4.6, 1.4], -150, -100), bTopA: A("bTop", [R2(BX + 3.8), 6.15, 2.8], 150, -100),
   dBitA: A("dHead", [DX + 0.2, 3.3, -0.3], 150, -100), dPlateA: A("dPlate", [DX + DHW, R2(DY0 + 0.6), 0], 150, 100), dTrA: A("dBoard", [DX + 2.2, R2(DY0 + DIN * DT + DT), 0], 150, 100),
   cBallA: A("cPkg", [R2(CX + CH), 5.2, R2(CH)], 150, -100), cL0A: A("cT0", [R2(CX - CW + 0.4), CLY[0], R2(CW - 0.4)], -150, -100), cL3A: A("cT3", [R2(CX + 2 * CPI - CH), R2((CLY[0] + CLY[3]) / 2), R2(2 * CPI - CH)], 150, 100),
   gTopA: A("gTopL", [R2(GX - 2), GYT, -0.35], -150, -100), gPlaneA: A("gPlane", [R2(GX + GW), GYM, GZ], 150, 100), gBotA: A("gBotL", [R2(GX + 2), GYB, 0.35], 150, 100),
   lNormA: A("lNorm", [LX - 3, 2.1, 1.6], -150, -100), lAIA: A("lAI", [LX + 3, 3.2, 1.6], 150, -100),
-  rStubA: A("rStub1", [R2(RX0 + RHW), R2(RY0 + 0.4), 0], 150, 100), rExA: A("rBoard", [RX0 + 2.5, REY, 0], 150, -100), rBitA: A("rBit", [RX0 + 0.2, 1.0, -0.3], 150, 100),
+  rStubA: A("rStub1", [R2(RX0 + RHW), R2(RY0 + 0.4), 0], 150, 100), rExA: A("rBoard", [RX0 + 2.5, REY, 0], 150, -100), rBitA: A("rBit", [RX0 + 0.3, 2.4, -0.3], 150, 100),
   vA0: A("vP0", [VX - 2.6, 2.2, 1.2], -150, -100), vA1: A("vP1", [VX + 2.6, 2.2, 1.2], 150, -100),
   nMonA: A("nMon", [NX - 1.8, 5.3, -1.6], -150, -100), nChipA: A("nChip", [NX + 2.9, 2.13, 0], 150, -100),
 });
@@ -369,7 +399,7 @@ const model = {
   pose: { yaw0: 0, yawIso: 0, drift: 0 },
   camera: { stand: { d: 70, elev: 24, y: 4 } },
   fx: { dpr: 1, srcPx: 30, shadows: 0, fog: false, dust: false, vaporSprites: false, shimmer: false },
-  info: { BX, DX, CX, GX, LX, RX0, VX, NX, BTOP: R2(BTOP), DTOP: R2(DTOP), DT, DN, RTOP, REY, RSN, CLY, KSL },
+  info: { BX, DX, CX, GX, LX, RX0, VX, NX, BTOP: R2(BTOP), DTOP: R2(DTOP), DT, DN, RTOP, REY, RSN, CLY, KSL, DY0, RY0, RTIP: 2.95, DTOP: R2(DTOP) },
 };
 fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model, null, 1) + "\n");
 console.log(`✔ model.json：${parts.length} 個零件、${parts.reduce((a, p) => a + Math.max(1, p.at?.length ?? 0), 0)} 個實體、${layers.length} 層`);

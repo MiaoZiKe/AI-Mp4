@@ -287,56 +287,56 @@
       "at": "s1:start-40",
       "until": "s2:press+2",
       "dur": 14,
-      "dy": 0.5
+      "dy": 0.42
      },
      {
       "layer": "bL2",
       "at": "s1:start-40",
       "until": "s2:press+4",
       "dur": 14,
-      "dy": 1.0
+      "dy": 0.84
      },
      {
       "layer": "bL3",
       "at": "s1:start-40",
       "until": "s2:press+6",
       "dur": 14,
-      "dy": 1.5
+      "dy": 1.26
      },
      {
       "layer": "bL4",
       "at": "s1:start-40",
       "until": "s2:press+8",
       "dur": 14,
-      "dy": 2.0
+      "dy": 1.68
      },
      {
       "layer": "bL5",
       "at": "s1:start-40",
       "until": "s2:press+10",
       "dur": 14,
-      "dy": 2.5
+      "dy": 2.1
      },
      {
       "layer": "bL6",
       "at": "s1:start-40",
       "until": "s2:press+12",
       "dur": 14,
-      "dy": 3.0
+      "dy": 2.52
      },
      {
       "layer": "bL7",
       "at": "s1:start-40",
       "until": "s2:press+14",
       "dur": 14,
-      "dy": 3.5
+      "dy": 2.94
      },
      {
       "layer": "bL8",
       "at": "s1:start-40",
       "until": "s2:press+16",
       "dur": 14,
-      "dy": 4.0
+      "dy": 3.36
      },
      {
       "layer": "bBld1",
@@ -396,11 +396,18 @@
       "dy": -3.59
      },
      {
+      "layer": "dFoot",
+      "at": "s3:q-6",
+      "until": "s3:drill+4",
+      "dur": 10,
+      "dy": -1.2
+     },
+     {
       "layer": "dHead",
       "at": "s3:q",
       "until": "s3:drill+2",
       "dur": 14,
-      "dy": -1.45
+      "dy": -1.35
      },
      {
       "layer": "dPlug0",
@@ -432,14 +439,14 @@
      },
      {
       "layer": "dPlug4",
-      "at": "s3:q+8",
+      "at": "s3:q+7",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "dPlug5",
-      "at": "s3:q+7",
+      "at": "s3:q+6",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
@@ -460,14 +467,14 @@
      },
      {
       "layer": "dPlug8",
-      "at": "s3:q+3",
+      "at": "s3:q+2",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "dPlug9",
-      "at": "s3:q+2",
+      "at": "s3:q+1",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
@@ -488,6 +495,20 @@
      },
      {
       "layer": "dHead",
+      "at": "s3:plate+14",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "dFoot",
+      "at": "s3:drill+18",
+      "until": "s10:start+400",
+      "dur": 14,
+      "dx": -7.0
+     },
+     {
+      "layer": "dFoot",
       "at": "s3:plate+14",
       "until": "s10:start+400",
       "opacity": 0,
@@ -583,32 +604,32 @@
       "at": "s7:back-2",
       "until": "s7:back+44",
       "dur": 18,
-      "dy": 1.6
+      "dy": 1.15
      },
      {
       "layer": "rStub0",
-      "at": "s7:back+5",
+      "at": "s7:back+1",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "rStub1",
-      "at": "s7:back+8",
+      "at": "s7:back+4",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "rStub2",
-      "at": "s7:back+10",
+      "at": "s7:back+8",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "rStub3",
-      "at": "s7:back+13",
+      "at": "s7:back+12",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
@@ -749,9 +770,9 @@
       "at": "voice-4",
       "dur": 1,
       "x": 27.6,
-      "y": 1.6,
-      "d": 50,
-      "elev": 14
+      "y": 4.2,
+      "d": 58,
+      "elev": 12
      }
     ],
     "run": [
@@ -775,7 +796,7 @@
       "en": "Core: its own traces",
       "color": "amber",
       "at": "core-4",
-      "until": "trace+30",
+      "until": "pp-6",
       "cut": true
      },
      {
@@ -794,7 +815,11 @@
       "color": "amber",
       "at": "press+12",
       "until": "one+40",
-      "cut": true
+      "cut": true,
+      "xy": [
+       540,
+       990
+      ]
      }
     ],
     "overlay": [
@@ -1044,9 +1069,9 @@
       "at": "voice-4",
       "dur": 1,
       "x": 90.0,
-      "y": 0.6,
-      "d": 36,
-      "elev": 30
+      "y": 0.8,
+      "d": 30,
+      "elev": 40
      }
     ],
     "run": [
@@ -1454,7 +1479,7 @@
       "at": "voice-4",
       "dur": 1,
       "x": 180.0,
-      "y": 0.8,
+      "y": 1.8,
       "d": 24,
       "elev": 6
      }
@@ -1470,7 +1495,7 @@
       "id": "rRefl",
       "at": "mid-4",
       "ramp": 4,
-      "until": "back+14"
+      "until": "back+16"
      },
      {
       "id": "rSpin",
