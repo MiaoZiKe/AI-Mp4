@@ -248,7 +248,7 @@ P["s12"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
  "run": [run("pMemGlow", "mem", "s13:start", 4)],
  "overlay": [mapcard("s12", "記憶體：自己設計也自己製造", {"mem": "mem", "na": "na", "wb": "wb", "mx": "mx"}, ["mem"])]}
 P["s13"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
- "shot": [shot(CC, NX + 4.5, 1.0, 46, 20, 1), shot("spec", NX + 4.5, 1.2, 44, 22, 90)],
+ "shot": [shot(CC, NX + 2.0, 1.0, 46, 20, 1), shot("spec", NX + 2.0, 1.2, 44, 22, 90)],
  "labels": [lab("nMask", "光罩", "Photomask", "blue", "spec", "fab+12", xy=[540, 330]), lab("nFab", "晶圓代工廠", "Foundry", "amber", "fab+14", "end", xy=[820, 330])],
  "run": [run("nData", "start", "s14:start", 6)],
  "overlay": [card("s13", "up-next", "接著：晶圓代工流程", "示意", {"spec": "spec", "fab": "fab", "steps": "steps", "next": "next", "tape": "tape", "kw": "kw"})]}
