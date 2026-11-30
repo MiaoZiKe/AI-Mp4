@@ -219,7 +219,7 @@ CRINGS.forEach((rs, L) => { const id = `cT${L}`, y = R2(CLY[L] + 0.0); LAY(id, [
   }
   P({ id: `${id}Pad`, layer: id, shape: "cyl", size: [0.07, 0.016], rot: V, pos: [0, y, 0], at: pads, mat: "padGold" });
   // 換層的過孔（從表層到這層的小銅柱）
-  if (L > 0) P({ id: `${id}Via`, layer: id, shape: "cyl", size: [0.03, R2(CLY[0] - y)], rot: V, pos: [0, R2((CLY[0] + y) / 2), 0], at: pads.map(([x, , z]) => [x, 0, z]), mat: "plate" });
+  if (L > 0) P({ id: `${id}Via`, layer: id, shape: "cyl", size: [0.045, R2(CLY[0] - y)], rot: V, pos: [0, R2((CLY[0] + y) / 2), 0], at: pads.map(([x, , z]) => [x, 0, z]), mat: "plate" });
 });
 
 // ═════ 站 G：接地層＝隔音樓板（x 120）：上層走線（吵的）、下層走線（被吵的）；中間滑進一整片銅 ═════
@@ -351,7 +351,7 @@ Object.assign(anchors, {
   kGpuA: A("kBoard", [-2.7, R2(KBY + 0.3), -0.6], -150, -100), kEdgeA: A("kBoard", [3.0, R2(KB0 + 0.3), 4.0], 150, 100), kSliceA: A("kSl11", [KSX, R2(KB0 + 0.6), KSZ], 150, -100),
   bCoreA: A("bL4", [R2(BX + BW), R2((BY[4][0] + BY[4][1]) / 2), BZ], 150, -100), bPPA: A("bL3", [R2(BX - BW), R2((BY[3][0] + BY[3][1]) / 2), BZ], -150, 100), bBldA: A("bBld5", [BBX, 4.6, 1.4], -150, -100), bTopA: A("bTop", [R2(BX + 3.8), 6.15, 2.8], 150, -100),
   dBitA: A("dHead", [DX + 0.2, 3.3, -0.3], 150, -100), dPlateA: A("dPlate", [DX + DHW, R2(DY0 + 0.6), 0], 150, 100), dTrA: A("dBoard", [DX + 2.2, R2(DY0 + DIN * DT + DT), 0], 150, 100),
-  cBallA: A("cPkg", [R2(CX + CH), 5.2, R2(CH)], 150, -100), cL0A: A("cT0", [R2(CX - CW + 0.4), CLY[0], R2(CW - 0.4)], -150, -100), cL3A: A("cL3", [R2(CX + CW), CLY[3], R2(CW)], 150, 100),
+  cBallA: A("cPkg", [R2(CX + CH), 5.2, R2(CH)], 150, -100), cL0A: A("cT0", [R2(CX - CW + 0.4), CLY[0], R2(CW - 0.4)], -150, -100), cL3A: A("cT3", [R2(CX + 2 * CPI - CH), R2((CLY[0] + CLY[3]) / 2), R2(2 * CPI - CH)], 150, 100),
   gTopA: A("gTopL", [R2(GX - 2), GYT, -0.35], -150, -100), gPlaneA: A("gPlane", [R2(GX + GW), GYM, GZ], 150, 100), gBotA: A("gBotL", [R2(GX + 2), GYB, 0.35], 150, 100),
   lNormA: A("lNorm", [LX - 3, 2.1, 1.6], -150, -100), lAIA: A("lAI", [LX + 3, 3.2, 1.6], 150, -100),
   rStubA: A("rStub1", [R2(RX0 + RHW), R2(RY0 + 0.4), 0], 150, 100), rExA: A("rBoard", [RX0 + 2.5, REY, 0], 150, -100), rBitA: A("rBit", [RX0 + 0.2, 1.0, -0.3], 150, 100),

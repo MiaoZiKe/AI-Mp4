@@ -23,9 +23,9 @@ S = [
 ("s5", "mechanism", "快的訊號旁要夾整片銅當接地層，像隔音樓板，擋住隔壁雜訊。",
  ["快的訊號旁", "要夾整片銅", "當接地層", "像隔音樓板", "擋住隔壁雜訊"], ["Fast signals need", "a full sheet of copper beside them", "as a ground plane —", "like a soundproof floor,", "blocking noise from next door."],
  [("fast", "快的訊號"), ("cu", "整片銅"), ("gnd", "接地層"), ("wall", "隔音樓板"), ("block", "擋住")], ["接地層", "隔音樓板", "雜訊"], ["iConnect007、Cadence 技術文章；波形是示意，不是量測"]),
-("s6", "payoff", "所以加速器底板比一般主機板多出一截，常見二十多層。",
- ["所以加速器底板", "比一般主機板", "多出一截", "常見二十多層"], ["So AI accelerator baseboards", "are a good stretch thicker", "than a typical motherboard —", "often twenty-plus layers."],
- [("ai", "加速器底板"), ("norm", "一般主機板"), ("ten", "多出一截"), ("many", "二十多層")], ["加速器底板", "二十多層"], ["TrendForce、科技新報、工商時報；估算"]),
+("s6", "payoff", "所以加速器底板比一般伺服器板多一截，常見二十多層。",
+ ["所以加速器底板", "比一般伺服器板", "多一截", "常見二十多層"], ["So AI accelerator baseboards", "are a good stretch thicker", "than a typical server board —", "often twenty-plus layers."],
+ [("ai", "加速器底板"), ("norm", "一般伺服器板"), ("ten", "多一截"), ("many", "二十多層")], ["加速器底板", "二十多層"], ["TrendForce、科技新報、工商時報；估算"]),
 ("s7", "twist", "但電梯井太長，訊號只到中間，多的那段像死巷，訊號會彈回來，所以從背面鑽掉。",
  ["但電梯井太長", "訊號只到中間", "多的那段像死巷", "訊號會彈回來", "所以從背面鑽掉"], ["But the shaft gets long:", "the signal only goes halfway,", "and the extra part is a dead end", "where signals bounce back —", "so it's drilled out from the back."],
  [("long", "電梯井太長"), ("mid", "只到中間"), ("dead", "死巷"), ("bounce", "彈回來"), ("back", "背面鑽掉")], ["死巷", "彈回來", "背面鑽掉"], ["Altium 背鑽文件、JLCPCB 技術文章；示意"]),
@@ -122,13 +122,13 @@ BPRESS = round(6.0 - INFO["BTOP"] - 0.02, 3)
 VIS.append(mv("bTop", "s2:press+18", FAR, 16, dy=-BPRESS))
 # ── 站 D：鑽頭往下（鑽到底再抬起），洞一層層打穿；念到「孔壁鍍銅」鍍層出現 ──
 DROP = round(2.4 - 0.95, 3)
-VIS.append(mv("dHead", "s3:drill-2", "s3:drill+40", 16, dy=-DROP))
+VIS.append(mv("dHead", "s3:q", "s3:drill+2", 14, dy=-DROP))   # 念到「怎麼連」開始下鑽（加減速）、到底停一下、念到「鑽孔」後垂直退刀
 for i in range(INFO["DN"]):
     top = 1.0 + (i + 1) * INFO["DT"]
-    k = round(max(0, 2.4 - top) / DROP * 16) - 2
-    vis(f"dPlug{i}", [(T0, f"s3:drill{k:+d}")], 2)
+    k = round(max(0, 2.4 - top) / DROP * 14)
+    vis(f"dPlug{i}", [(T0, f"s3:q{k:+d}")], 2)
 vis("dPlate", [("s3:plate-4", FAR)], 6)
-VIS.append(mv("dHead", "s3:plate-16", FAR, 14, dx=-7.0)); vis("dHead", [(T0, "s3:plate-4")], 4)   # 鍍銅前鑽孔頭沿橫樑滑開，推近孔口時不入鏡
+VIS.append(mv("dHead", "s3:drill+18", FAR, 14, dx=-7.0)); vis("dHead", [(T0, "s3:plate+14")], 4)   # 垂直退刀完才沿橫樑滑開，推近孔口時不入鏡
 # ── 站 C：念到「多蓋幾層」第 2～4 層才落下來，走線一層層長出 ──
 vis("cT0", [("s4:own-4", FAR)], 6)
 for L in (1, 2, 3):
@@ -171,18 +171,18 @@ P["s2"] = {"zoom": [{"to": "stack", "at": CC, "dur": 1}],
             lab("bTopA", "熱壓：黏成一塊", "Heat + pressure: one board", "amber", "press+12", "one+40")],
  "overlay": [card("s2", "mobo-bld", "像蓋大樓：芯板＝樓層、膠片＝樓板", "示意（厚度放大）", {"bld": "bld", "core": "core", "pp": "pp", "press": "press", "one": "one"})]}
 P["s3"] = {"zoom": [{"to": "via", "at": CC, "dur": 1}],
- "shot": [S_(CC, DV, 1), S_("plate-10", DV2, 24)],
- "run": [run("dSpin", "start-20", "s4:start", 10), run("dChips", "drill+2", "drill+22", 4), run("dPlateGlow", "plate", "lift+20", 6), run("dSig", "ride-12", "s4:start", 4)],
- "labels": [lab("dBitA", "鑽頭打穿整疊", "Drill through the stack", "amber", "drill-4", "plate-6"),
+ "shot": [S_(CC, DV, 1), S_("plate+16", DV2, 24)],
+ "run": [run("dSpin", "start-20", "s4:start", 10), run("dChips", "q+6", "drill+2", 4), run("dPlateGlow", "plate", "lift+20", 6), run("dSig", "ride-12", "s4:start", 4)],
+ "labels": [lab("dBitA", "鑽頭打穿整疊", "Drill through the stack", "amber", "q+4", "plate-6"),
             lab("dPlateA", "孔壁鍍銅", "Copper-plated hole wall", "blue", "plate-4", "ride-14"),
-            lab("dTrA", "訊號換到第 4 層", "Signal changes layers", "amber", "ride-10", "end-6")],
+            lab("dTrA", "換到內層走線", "Signal moves to an inner layer", "amber", "ride-10", "end-6")],
  "overlay": [card("s3", "mobo-via", "鍍銅孔：像電梯井", "示意（剖面）", {"drill": "drill", "plate": "plate", "lift": "lift", "ride": "ride"})]}
 P["s4"] = {"zoom": [{"to": "pin", "at": CC, "dur": 1}],
  "shot": [S_(CC, CV, 1)],
  "run": [run("cBall", "pin-4", "own+20", 6)],
  "labels": [lab("cBallA", "底下錫球＝接腳", "Solder balls = pins", "amber", "pin-4", "own-6"),
-            lab("cL0A", "外圈在表層拉出去", "Outer rows escape on top", "blue", "own-4", "more+4"),
-            lab("cL3A", "內圈換到更深的層", "Inner rows go deeper", "amber", "more+8", "end-6")],
+            lab("cL0A", "外圈在表層拉出去", "Outer rows escape on top", "blue", "own-4", "full-2"),
+            lab("cL3A", "內圈從孔往下換層", "Inner rows drop through vias", "amber", "full+2", "end-6")],
  "overlay": [card("s4", "mobo-pin", "接腳太多：一層擺不下", "示意（逃線）", {"pin": "pin", "own": "own", "full": "full", "more": "more"})]}
 P["s5"] = {"zoom": [{"to": "gnd", "at": CC, "dur": 1}],
  "shot": [S_(CC, GV, 1)],
@@ -195,11 +195,11 @@ P["s5"] = {"zoom": [{"to": "gnd", "at": CC, "dur": 1}],
 P["s6"] = {"zoom": [{"to": "count", "at": CC, "dur": 1}],
  "shot": [S_(CC, LV, 1)],
  "labels": [lab("lAIA", "加速器底板（示意）", "AI accelerator baseboard", "blue", "ai+4", "norm-4"),
-            lab("lNormA", "一般主機板（示意）", "Typical motherboard", "amber", "norm+4", "end-6")],
+            lab("lNormA", "一般伺服器板（示意）", "Typical server board", "amber", "norm+4", "end-6")],
  "overlay": [card("s6", "mobo-count", "層數對照（估算）", "媒體報導；依產品而異", {"norm": "norm", "ten": "ten", "ai": "ai", "many": "many"})]}
 P["s7"] = {"zoom": [{"to": "back", "at": CC, "dur": 1}],
  "shot": [S_(CC, RV, 1)],
- "run": [run("rSig", "start-20", "s8:start", 4), run("rRefl", "mid-4", "back+30", 4), run("rSpin", "start-20", "s8:start", 10)],
+ "run": [run("rSig", "start-20", "s8:start", 4), run("rRefl", "mid-4", "back+14", 4), run("rSpin", "start-20", "s8:start", 10)],
  "labels": [lab("rExA", "訊號在這層就出去", "Signal exits here", "amber", "mid-4", "dead-6"),
             lab("rStubA", "多的一段：殘段", "Extra length: stub", "blue", "dead-4", "back-6"),
             lab("rBitA", "背鑽：從背面鑽掉", "Back-drill from below", "amber", "back-4", "end-6")],

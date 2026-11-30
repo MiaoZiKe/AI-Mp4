@@ -397,77 +397,77 @@
      },
      {
       "layer": "dHead",
-      "at": "s3:drill-2",
-      "until": "s3:drill+40",
-      "dur": 16,
+      "at": "s3:q",
+      "until": "s3:drill+2",
+      "dur": 14,
       "dy": -1.45
      },
      {
       "layer": "dPlug0",
-      "at": "s3:drill+12",
+      "at": "s3:q+12",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "dPlug1",
-      "at": "s3:drill+11",
+      "at": "s3:q+11",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "dPlug2",
-      "at": "s3:drill+9",
+      "at": "s3:q+10",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "dPlug3",
-      "at": "s3:drill+8",
+      "at": "s3:q+9",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "dPlug4",
-      "at": "s3:drill+7",
+      "at": "s3:q+8",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "dPlug5",
-      "at": "s3:drill+6",
+      "at": "s3:q+7",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "dPlug6",
-      "at": "s3:drill+4",
+      "at": "s3:q+5",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "dPlug7",
-      "at": "s3:drill+3",
+      "at": "s3:q+4",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "dPlug8",
-      "at": "s3:drill+2",
+      "at": "s3:q+3",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "dPlug9",
-      "at": "s3:drill+0",
+      "at": "s3:q+2",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
@@ -481,14 +481,14 @@
      },
      {
       "layer": "dHead",
-      "at": "s3:plate-16",
+      "at": "s3:drill+18",
       "until": "s10:start+400",
       "dur": 14,
       "dx": -7.0
      },
      {
       "layer": "dHead",
-      "at": "s3:plate-4",
+      "at": "s3:plate+14",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 4
@@ -895,7 +895,7 @@
       "elev": 10
      },
      {
-      "at": "plate-10",
+      "at": "plate+16",
       "dur": 24,
       "x": 60.0,
       "y": 1.0,
@@ -912,9 +912,9 @@
      },
      {
       "id": "dChips",
-      "at": "drill+2",
+      "at": "q+6",
       "ramp": 4,
-      "until": "drill+22"
+      "until": "drill+2"
      },
      {
       "id": "dPlateGlow",
@@ -935,7 +935,7 @@
       "text": "鑽頭打穿整疊",
       "en": "Drill through the stack",
       "color": "amber",
-      "at": "drill-4",
+      "at": "q+4",
       "until": "plate-6",
       "cut": true
      },
@@ -950,8 +950,8 @@
      },
      {
       "part": "dTrA",
-      "text": "訊號換到第 4 層",
-      "en": "Signal changes layers",
+      "text": "換到內層走線",
+      "en": "Signal moves to an inner layer",
       "color": "amber",
       "at": "ride-10",
       "until": "end-6",
@@ -1073,15 +1073,15 @@
       "en": "Outer rows escape on top",
       "color": "blue",
       "at": "own-4",
-      "until": "more+4",
+      "until": "full-2",
       "cut": true
      },
      {
       "part": "cL3A",
-      "text": "內圈換到更深的層",
-      "en": "Inner rows go deeper",
+      "text": "內圈從孔往下換層",
+      "en": "Inner rows drop through vias",
       "color": "amber",
-      "at": "more+8",
+      "at": "full+2",
       "until": "end-6",
       "cut": true
      }
@@ -1294,11 +1294,11 @@
    "id": "s6",
    "beat": "payoff",
    "para": 6,
-   "narration": "所以加速器底板比一般主機板多出一截，常見二十多層。",
-   "tts": "所以加速器底板比一般主機板多出一截，常見二十多層。",
+   "narration": "所以加速器底板比一般伺服器板多一截，常見二十多層。",
+   "tts": "所以加速器底板比一般伺服器板多一截，常見二十多層。",
    "subtitle": {
-    "zh": "所以加速器底板\n比一般主機板\n多出一截\n常見二十多層",
-    "en": "So AI accelerator baseboards | are a good stretch thicker | than a typical motherboard — | often twenty-plus layers."
+    "zh": "所以加速器底板\n比一般伺服器板\n多一截\n常見二十多層",
+    "en": "So AI accelerator baseboards | are a good stretch thicker | than a typical server board — | often twenty-plus layers."
    },
    "keywords": [
     "加速器底板",
@@ -1311,11 +1311,11 @@
     },
     {
      "id": "norm",
-     "text": "一般主機板"
+     "text": "一般伺服器板"
     },
     {
      "id": "ten",
-     "text": "多出一截"
+     "text": "多一截"
     },
     {
      "id": "many",
@@ -1356,8 +1356,8 @@
      },
      {
       "part": "lNormA",
-      "text": "一般主機板（示意）",
-      "en": "Typical motherboard",
+      "text": "一般伺服器板（示意）",
+      "en": "Typical server board",
       "color": "amber",
       "at": "norm+4",
       "until": "end-6",
@@ -1470,7 +1470,7 @@
       "id": "rRefl",
       "at": "mid-4",
       "ramp": 4,
-      "until": "back+30"
+      "until": "back+14"
      },
      {
       "id": "rSpin",
