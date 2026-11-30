@@ -137,13 +137,13 @@ GROUPS.forEach((g, gi) => g.forEach((name, i) => {
   } else if (k === "sub") {
     // 載板放大、斜靠在小支架（看得到頂面走線、銲墊陣列、過孔與底面錫球）
     BOX(`${lay}SbStd`, lay, px - 2.0, px + 2.0, y0, y0 + 0.3, pz - 0.9, pz + 0.9, "dark");
-    const yb = y0 + 0.3, rot = [-25, 0, 0], g = (dx, dy, dz) => [R2(px + dx), R2(yb + 0.9 + dy * Math.cos(25 * Math.PI / 180) + dz * Math.sin(25 * Math.PI / 180)), R2(pz + dz * Math.cos(25 * Math.PI / 180) - dy * Math.sin(25 * Math.PI / 180))];
+    const yb = y0 + 0.3, rot = [35, 0, 0], C35 = Math.cos(35 * Math.PI / 180), S35 = Math.sin(35 * Math.PI / 180), g = (dx, dy, dz) => [R2(px + dx), R2(yb + 0.9 + dy * C35 - dz * S35), R2(pz + dy * S35 + dz * C35)];
     Pp({ id: `${lay}SbC`, layer: lay, shape: "box", size: [3.6, 0.3, 1.8], pos: g(0, 0, 0), rot, mat: "abf" });
     Pp({ id: `${lay}SbT`, layer: lay, shape: "box", size: [3.6, 0.06, 1.8], pos: g(0, 0.18, 0), rot, mat: "sm" });
-    for (let a = 0; a < 8; a++) Pp({ id: `${lay}SbTr${a}`, layer: lay, shape: "box", size: [1.0, 0.012, 0.05], pos: g(a % 2 ? 1.1 : -1.1, 0.215, -0.7 + Math.floor(a / 2) * 0.46), rot, mat: "cu" });
-    for (let a = 0; a < 5; a++) for (let b = 0; b < 4; b++) Pp({ id: `${lay}SbPad${a}${b}`, layer: lay, shape: "box", size: [0.08, 0.02, 0.08], pos: g(-0.32 + a * 0.16, 0.22, -0.24 + b * 0.16), rot, mat: "gold" });
+    for (let a = 0; a < 8; a++) Pp({ id: `${lay}SbTr${a}`, layer: lay, shape: "box", size: [1.0, 0.014, 0.08], pos: g(a % 2 ? 1.1 : -1.1, 0.215, -0.7 + Math.floor(a / 2) * 0.46), rot, mat: "cu" });
+    for (let a = 0; a < 5; a++) for (let b = 0; b < 4; b++) Pp({ id: `${lay}SbPad${a}${b}`, layer: lay, shape: "box", size: [0.12, 0.02, 0.12], pos: g(-0.4 + a * 0.2, 0.22, -0.3 + b * 0.2), rot, mat: "gold" });
     for (let a = 0; a < 10; a++) Pp({ id: `${lay}SbVia${a}`, layer: lay, shape: "box", size: [0.09, 0.02, 0.09], pos: g(-1.5 + (a % 5) * 0.75, 0.22, a < 5 ? -0.8 : 0.8), rot, mat: "cu" });
-    BOX(`${lay}SbLeg`, lay, px - 1.4, px + 1.4, yb, yb + 0.5, pz - 0.95, pz - 0.75, "steel");
+    BOX(`${lay}SbLeg`, lay, px - 1.4, px + 1.4, yb, yb + 1.25, pz - 0.95, pz - 0.8, "steel"); BOX(`${lay}SbLip`, lay, px - 1.4, px + 1.4, yb, yb + 0.2, pz + 0.85, pz + 1.0, "steel");
   } else if (k === "tester") {
     // 迷你測試機：主機（螢幕、百葉、門縫）＋電纜＋測試頭（風扇）＋燈塔
     BOX(`${lay}TsB`, lay, px - 1.0, px + 0.4, y0, y0 + 2.6, pz - 0.6, pz + 0.6, "panel"); BOX(`${lay}TsS`, lay, px - 0.8, px + 0.2, y0 + 1.7, y0 + 2.3, pz + 0.6, pz + 0.63, "screen");

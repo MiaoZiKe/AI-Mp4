@@ -20,7 +20,7 @@ S = [
  ["第一關切割", "晶圓磨薄", "再沿格線切開"], ["Stage one: dicing.", "Grind the wafer thin,", "then cut along the grid."],
  [("cut", "切割"), ("thin", "磨薄"), ("grid", "格線"), ("dice", "切開")], ["切割", "磨薄", "格線"], ["DISCO 官方應用說明（研磨、切割）；示意"], 0.15),
 ("s4", "mechanism", "第二關封裝，替晶片接線、包好：打線、覆晶、扇出和先進封裝。",
- ["第二關封裝", "替晶片接線、包好", "打線、覆晶", "扇出和先進封裝"], ["Stage two: packaging,", "wiring the chip and sealing it:", "wire bond, flip chip,", "fan-out and advanced packaging."],
+ ["第二關封裝", "替晶片接線　包好", "打線　覆晶", "扇出和先進封裝"], ["Stage two: packaging,", "wiring the chip and sealing it:", "wire bond, flip chip,", "fan-out and advanced packaging."],
  [("pkg", "封裝"), ("wire", "接線"), ("seal", "包好"), ("wb", "打線"), ("fc", "覆晶"), ("fo", "扇出"), ("adv", "先進封裝")], ["封裝", "打線", "覆晶"], ["日月光官網（覆晶、扇出）；示意"], 0.15),
 ("s5", "mechanism", "很多封裝底下墊著載板，像轉接頭讓粗細兩頭接起來，把細接點放寬給主機板。",
  ["很多封裝底下", "墊著載板", "像轉接頭", "讓粗細兩頭接起來", "把細接點", "放寬給主機板"], ["Under many packages", "sits a substrate,", "like an adapter", "joining a fine end to a coarse one:", "it takes the chip's tiny contacts", "and spreads them out for the board."],
@@ -29,16 +29,16 @@ S = [
  ["第三關測試", "像體檢一項項驗", "不合格不放行", "晶片也是", "壞的挑掉"], ["Stage three: testing.", "Like a checkup, item by item:", "fail and you don't pass.", "Chips are the same:", "bad ones are picked out."],
  [("test", "測試"), ("check", "體檢"), ("item", "一項項"), ("fail", "不合格"), ("chip", "晶片也是"), ("bad", "壞的")], ["測試", "體檢", "挑掉"], ["專利 US 10118200；示意"], 0.15),
 ("s7", "twist", "第四關通路，像批發商整批買、拆小量賣，分給工廠。最後焊到主機板。",
- ["第四關通路", "像批發商", "整批買、拆小量賣", "分給工廠", "最後焊到主機板"], ["Stage four: distribution,", "like a wholesaler:", "buy in bulk, sell in small lots,", "handing chips out to factories.", "Finally, they're soldered to boards."],
+ ["第四關通路", "像批發商", "整批買　拆小量賣", "分給工廠", "最後焊到主機板"], ["Stage four: distribution,", "like a wholesaler:", "buy in bulk, sell in small lots,", "handing chips out to factories.", "Finally, they're soldered to boards."],
  [("dist", "通路"), ("whole", "批發商"), ("bulk", "整批買"), ("small", "拆小量"), ("fab", "分給工廠"), ("last", "最後"), ("solder", "焊到")], ["通路", "批發商", "主機板"], ["TechNews、經濟日報；示意"], 0.15),
 ("s8", "payoff", "台灣誰在做？日月光投控，打線到先進封裝都做；力成記憶體封測起家，也做扇出。",
  ["台灣誰在做？", "日月光投控", "打線到先進封裝都做", "力成記憶體封測起家", "也做扇出"], ["Who does it in Taiwan?", "ASE Technology Holding", "does wire bond through advanced packaging;", "Powertech started in memory packaging and test", "and is also working on fan-out."],
  [("tw", "台灣"), ("ase", "日月光"), ("all", "都做"), ("pti", "力成"), ("mem", "記憶體"), ("fo", "扇出")], ["日月光投控", "力成", "扇出"], ["日月光官網、工商時報、TechNews"], 0.15),
 ("s9", "payoff", "載板有欣興、南電、景碩；測試有京元電子，專門測晶片。",
- ["載板有欣興", "南電、景碩", "測試有京元電子", "專門測晶片"], ["Substrates: Unimicron,", "Nan Ya PCB and Kinsus.", "Testing: King Yuan Electronics,", "a dedicated chip tester."],
+ ["載板有欣興", "南電　景碩", "測試有京元電子", "專門測晶片"], ["Substrates: Unimicron,", "Nan Ya PCB and Kinsus.", "Testing: King Yuan Electronics,", "a dedicated chip tester."],
  [("sub", "載板"), ("uni", "欣興"), ("nya", "南電"), ("kin", "景碩"), ("kyec", "京元"), ("only", "專門測")], ["欣興", "南電", "京元電子"], ["TrendForce、經濟日報、中央社"], 0.15),
 ("s10", "payoff", "通路有大聯大、文曄，代理很多原廠。",
- ["通路有大聯大、文曄", "代理很多原廠"], ["Distribution: WPG and WT Microelectronics,", "agents for many chipmakers."],
+ ["通路有大聯大　文曄", "代理很多原廠"], ["Distribution: WPG and WT Microelectronics,", "agents for many chipmakers."],
  [("dist", "通路"), ("wpg", "大聯大"), ("wt", "文曄"), ("agent", "代理")], ["大聯大", "文曄", "通路"], ["TechNews、經濟日報、文曄官網"], 0.15),
 ("s11", "cta", "一片晶圓怎麼切？下一集看晶圓切割與薄化。留言下游，拿資料。",
  ["一片晶圓怎麼切？", "下一集看", "晶圓切割與薄化", "留言「下游」", "拿資料"], ["How do you cut a wafer?", "Next episode:", "wafer dicing and thinning.", "Comment \"downstream\"", "for the full notes."],
@@ -50,9 +50,9 @@ scenes = []
 for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     assert len(zh) == len(en), (sid, len(zh), len(en))
     assert "上" not in nar and "量測" not in nar and "矽" not in nar, ("念稿禁字", sid)
-    for z in zh: assert len(re.sub(r"[ ，。？「」、]", "", z)) <= 11, (sid, z)
+    for z in zh: assert len(re.sub(r"[ 　，。？「」、]", "", z)) <= 11, (sid, z)
     for z in zh[:-1]: assert len(re.sub(r"[ ，。？、「」]", "", z)) >= 3, ("字幕短語 <3 字", sid, z)
-    for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", ""), (sid, c)
+    for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", "").replace("　", ""), (sid, c)
     nch = len(re.sub(r"[，。？！、；：\s]", "", nar))
     hold = 0.47 if sid == "s10" else HOLD; dur = round(0.2 + head + nch / 5.2 + hold, 1)
     tts = nar
@@ -156,7 +156,7 @@ VIS += [mv("kbChip", "s5:sub+4", "s5:mb+4", 18, dy=2.4), mv("kbBumps", "s5:sub+4
         mv("kbMb", "s5:sub+8", "s5:mb+4", 18, dy=-3.0)]
 VIS.append(hid("wbMoldA", T0, FAR, 1))
 # ── 站 C：念到才落下（名牌台）──
-CO = {"ase": "s8:voice-4", "pti": "s8:pti-6", "unimicron": "s9:voice-4", "nanyapcb": "s9:nya-6", "kinsus": "s9:kin-6", "kyec": "s9:kyec-6", "wpg": "s10:wpg-6", "wt": "s10:wt-6"}
+CO = {"ase": "s8:voice-4", "pti": "s8:pti-6", "unimicron": "s9:voice-4", "nanyapcb": "s9:nya-6", "kinsus": "s9:kin-6", "kyec": "s9:kyec-6", "wpg": "s10:voice+31", "wt": "s10:wt-6"}
 for name, at in CO.items():
     drop(f"co{name[0].toUpperCase() if False else name[0].upper()}{name[1:]}", at, 3.0, 14)
 
