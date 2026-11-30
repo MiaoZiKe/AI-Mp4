@@ -62,7 +62,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     for z in zh[:-1]: assert len(re.sub(r"[ ，。？]", "", z)) >= 3, ("字幕短語 <3 字", sid, z)
     for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", ""), (sid, c)
     nch = len(re.sub(r"[，。？！、；：\s]", "", nar))
-    hold = 0.30 if nar.endswith("？") else 0.15   # 新配音規格（audio_diag_20261130 第六節）：幕間停頓 句號後 0.45、問句後 0.60（實測換幕停≈hold＋0.14）
+    hold = 1.0 if nar.endswith("？") else 0.85   # 新配音規格（audio_diag_20261130 第六節）：幕間停頓 句號後 0.45、問句後 0.60（實測換幕停≈hold＋0.14）
     dur = round(0.2 + head + nch / 5.2 + hold, 1)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": nar.replace("AI", "A I").replace("矽", "細").replace("聯詠", "聯永"),
           "subtitle": {"zh": "\n".join(zh), "en": " | ".join(en)},
