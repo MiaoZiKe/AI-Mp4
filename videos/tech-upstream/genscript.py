@@ -1,5 +1,5 @@
 """tech-upstream 腳本產生器：python3 videos/tech-upstream/genscript.py → script.json（自動先跑 gen-model.mjs 產 model.json）
-系列 4 開頭：上游總覽（晶片設計公司有哪幾類、台灣各家做什麼）。前一集 3-13 伺服器主機板；下一集 4-01 一顆晶片從規格到投片。念稿定稿於 script.md。
+上游總覽（晶片設計公司有哪幾類、台灣各家做什麼）。Andy 11/30：開場獨立、不接前一集；片尾銜接晶圓代工流程（tech-waferflow）。念稿定稿於 script.md。
 產生：python3 videos/tech-upstream/genscript.py → node scripts/three/silent-timeline.mjs tech-upstream → 再跑一次本檔（cue 來自 timeline.json）。配音後 align 再跑一次本檔。
 2D 卡：src/components/three/HudUpstream.tsx（up-*）。來源：research.md。寫法照 tech-tester/genscript.py。
 Andy 規則：第 38 條不加運作音效；第 39 條旁白間無聲 ≤1 秒；第 40 條公司卡 ≥1.2 秒×家數＋1.5、念完最後一家後 ≥1 秒才換幕；第 14、21 條念稿不用「上」；lessons 101 畫面不放查證日期。"""
@@ -40,9 +40,9 @@ S = [
 ("s9", "payoff", "伺服器的管理晶片，像大樓管理員，遠端顧溫度和開關機，信驊在做。",
  ["伺服器的管理晶片", "像大樓管理員", "遠端顧溫度", "和開關機", "信驊在做"], ["A server's management chip", "is like a building manager,", "watching temperature remotely", "and switching it on and off—", "ASPEED makes those."],
  [("bmc", "管理晶片"), ("bld", "大樓"), ("temp", "溫度"), ("pw", "開關機"), ("as", "信驊")], ["BMC", "大樓管理員", "信驊"], ["iThome、T 客邦"], 0.15),
-("s10", "payoff", "高速介面晶片讓訊號跑遠不走樣，祥碩在做；電源管理晶片像配電箱，立錡在做。",
- ["高速介面晶片", "讓訊號跑遠不走樣", "祥碩在做", "電源管理晶片", "像配電箱", "立錡在做"], ["High-speed interface chips", "keep signals clean over distance—", "ASMedia makes those;", "power-management chips", "work like a fuse box—", "Richtek makes those."],
- [("hs", "高速介面"), ("far", "跑遠"), ("am", "祥碩"), ("pmic", "電源管理"), ("box", "配電箱"), ("rk", "立錡")], ["高速介面", "電源管理", "配電箱"], ["工商時報、Wikipedia、立錡官網、WPG"], 0.15),
+("s10", "payoff", "高速介面晶片把一條通道分給好幾個裝置，祥碩在做；電源管理晶片像配電箱，把電分成各零件要的電壓，立錡在做。",
+ ["高速介面晶片", "把一條通道", "分給好幾個裝置", "祥碩在做", "電源管理晶片", "像配電箱", "把電分成", "各零件要的電壓", "立錡在做"], ["High-speed interface chips", "split one link", "across several devices—", "ASMedia makes those;", "power-management chips", "work like a fuse box,", "dividing incoming power", "into the voltage each part needs—", "Richtek makes those."],
+ [("hs", "高速介面"), ("far", "一條通道"), ("am", "祥碩"), ("pmic", "電源管理"), ("box", "配電箱"), ("volt", "電壓"), ("rk", "立錡")], ["高速介面", "電源管理", "配電箱"], ["工商時報、Wikipedia、立錡官網、WPG"], 0.15),
 ("s11", "payoff", "家電裡的小電腦叫微控制器，新唐在做；滑鼠的光學感測，原相在做。",
  ["家電裡的小電腦", "叫微控制器", "新唐在做", "滑鼠的光學感測", "原相在做"], ["The little computer inside appliances", "is called a microcontroller—", "Nuvoton makes those;", "the optical sensor in a mouse—", "PixArt makes those."],
  [("mcu", "微控制器"), ("nu", "新唐"), ("opt", "光學感測"), ("px", "原相")], ["微控制器", "光學感測", "新唐"], ["DIGITIMES、聯合報、天下雜誌、優分析"], 0.15),
@@ -170,7 +170,7 @@ COB = [("pCoMt", "s6:mt"), ("pCoRt", "s6:rt"), ("pCoNv", "s7:nv"), ("pCoHx", "s7
        ("pCoAs", "s9:as"), ("pCoAm", "s10:am"), ("pCoRk", "s10:rk"), ("pCoNu", "s11:nu"), ("pCoPx", "s11:px"), ("pCoNa", "s12:na"), ("pCoWb", "s12:wb"), ("pCoMx", "s12:mx")]
 for lay, cue in COB: drop(lay, f"{cue}-6", 1.6, 14)
 # ── 站 N（s8）：規格書→版圖→光罩→工廠依序出現；投片招牌 ──
-drop("nSpec", "s13:spec-6", 1.6, 12); drop("nLay", "s13:spec+12", 1.6, 12); drop("nMask", "s13:fab-14", 1.6, 12); drop("nFab", "s13:fab-4", 1.6, 14); drop("nSign", "s13:steps-6", 1.6, 12)
+drop("nSpec", "s13:voice-14", 1.6, 10); drop("nLay", "s13:voice-10", 1.6, 10); drop("nMask", "s13:voice-6", 1.6, 10); drop("nFab", "s13:fab-4", 1.6, 14); drop("nSign", "s13:steps-6", 1.6, 12)
 
 def W(k): return f"s{k}:voice-6"
 def E(k): return f"s{k}:voice-1"
@@ -237,7 +237,7 @@ P["s9"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
  "overlay": [mapcard("s9", "伺服器管理晶片", {"bmc": "bmc", "as": "as"}, ["bmc"])]}
 P["s10"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
  "shot": [colshot(3, CC, dur=1)],
- "run": [run("pHsGlow", "hs", "s11:start", 4), run("pHsSig", "far", "s11:start", 6), run("pPowGlow", "pmic", "s11:start", 4)],
+ "run": [run("pHsGlow", "hs", "s11:start", 4), run("pHsSig", "far", "s11:start", 6), run("pPowGlow", "pmic", "s11:start", 4), run("pPowFlow", "volt-6", "s11:start", 6)],
  "overlay": [mapcard("s10", "高速介面、電源管理", {"hs": "hs", "pow": "pmic", "am": "am", "rk": "rk"}, ["hs", "pow"])]}
 P["s11"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
  "shot": [colshot(4, CC, dur=1)],
@@ -249,7 +249,7 @@ P["s12"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
  "overlay": [mapcard("s12", "記憶體：自己設計也自己製造", {"mem": "mem", "na": "na", "wb": "wb", "mx": "mx"}, ["mem"])]}
 P["s13"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
  "shot": [shot(CC, NX + 4.5, 1.0, 46, 20, 1), shot("spec", NX + 4.5, 1.2, 44, 22, 90)],
- "labels": [lab("nMask", "光罩", "Photomask", "blue", "spec-10", "fab+12", xy=[540, 330]), lab("nFab", "晶圓代工廠", "Foundry", "amber", "fab+14", "end", xy=[820, 330])],
+ "labels": [lab("nMask", "光罩", "Photomask", "blue", "spec", "fab+12", xy=[540, 330]), lab("nFab", "晶圓代工廠", "Foundry", "amber", "fab+14", "end", xy=[820, 330])],
  "run": [run("nData", "start", "s14:start", 6)],
  "overlay": [card("s13", "up-next", "接著：晶圓代工流程", "示意", {"spec": "spec", "fab": "fab", "steps": "steps", "next": "next", "tape": "tape", "kw": "kw"})]}
 for sid in EXTN:
@@ -264,7 +264,7 @@ for sc in scenes:
         k = f"{sc['id']}#{i}"
         if k in SHOT_TUNE: o["y"], o["d"] = SHOT_TUNE[k]
 lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": ""}
-levels = [lv("board", "伺服器主機板（示意）", "SERVER BOARD", "30 cm", "5 cm"), lv("map", "上游分兩類（示意）", "TWO KINDS", "1 m", "20 cm"),
+levels = [lv("board", "晶片從哪來（示意）", "WHERE CHIPS COME FROM", "30 cm", "5 cm"), lv("map", "上游分兩類（示意）", "TWO KINDS", "1 m", "20 cm"),
           lv("eda", "設計軟體（示意）", "EDA", "1 m", "20 cm"), lv("ip", "矽智財（示意）", "SILICON IP", "10 mm", "2 mm"),
           lv("svc", "設計服務（示意）", "DESIGN SERVICE", "5 m", "1 m"), lv("prod", "產品地圖（示意）", "PRODUCT MAP", "1 m", "20 cm"), lv("next", "交給晶圓代工（示意）", "TO FOUNDRY", "5 m", "1 m")]
 levels[0]["handoff3D"] = True

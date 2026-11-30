@@ -24,8 +24,8 @@
   "levels": [
    {
     "id": "board",
-    "label": "伺服器主機板（示意）",
-    "en": "SERVER BOARD",
+    "label": "晶片從哪來（示意）",
+    "en": "WHERE CHIPS COME FROM",
     "field": "30 cm",
     "ruler": "5 cm",
     "art": "none",
@@ -942,15 +942,15 @@
      {
       "layer": "nSpec",
       "at": "s1:start-40",
-      "until": "s13:spec-6",
+      "until": "s13:voice-14",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "nSpec",
       "at": "s1:start-40",
-      "until": "s13:spec-6",
-      "dur": 12,
+      "until": "s13:voice-14",
+      "dur": 10,
       "dy": 1.6,
       "fallIn": true,
       "bounce": 0.06,
@@ -959,15 +959,15 @@
      {
       "layer": "nLay",
       "at": "s1:start-40",
-      "until": "s13:spec+12",
+      "until": "s13:voice-10",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "nLay",
       "at": "s1:start-40",
-      "until": "s13:spec+12",
-      "dur": 12,
+      "until": "s13:voice-10",
+      "dur": 10,
       "dy": 1.6,
       "fallIn": true,
       "bounce": 0.06,
@@ -976,15 +976,15 @@
      {
       "layer": "nMask",
       "at": "s1:start-40",
-      "until": "s13:fab-14",
+      "until": "s13:voice-6",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "nMask",
       "at": "s1:start-40",
-      "until": "s13:fab-14",
-      "dur": 12,
+      "until": "s13:voice-6",
+      "dur": 10,
       "dy": 1.6,
       "fallIn": true,
       "bounce": 0.06,
@@ -3269,11 +3269,11 @@
    "id": "s10",
    "beat": "payoff",
    "para": 10,
-   "narration": "高速介面晶片讓訊號跑遠不走樣，祥碩在做；電源管理晶片像配電箱，立錡在做。",
-   "tts": "高速介面晶片讓訊號跑遠不走樣，祥碩在做；電源管理晶片像配電箱，立錡在做。",
+   "narration": "高速介面晶片把一條通道分給好幾個裝置，祥碩在做；電源管理晶片像配電箱，把電分成各零件要的電壓，立錡在做。",
+   "tts": "高速介面晶片把一條通道分給好幾個裝置，祥碩在做；電源管理晶片像配電箱，把電分成各零件要的電壓，立錡在做。",
    "subtitle": {
-    "zh": "高速介面晶片\n讓訊號跑遠不走樣\n祥碩在做\n電源管理晶片\n像配電箱\n立錡在做",
-    "en": "High-speed interface chips | keep signals clean over distance— | ASMedia makes those; | power-management chips | work like a fuse box— | Richtek makes those."
+    "zh": "高速介面晶片\n把一條通道\n分給好幾個裝置\n祥碩在做\n電源管理晶片\n像配電箱\n把電分成\n各零件要的電壓\n立錡在做",
+    "en": "High-speed interface chips | split one link | across several devices— | ASMedia makes those; | power-management chips | work like a fuse box, | dividing incoming power | into the voltage each part needs— | Richtek makes those."
    },
    "keywords": [
     "高速介面",
@@ -3287,7 +3287,7 @@
     },
     {
      "id": "far",
-     "text": "跑遠"
+     "text": "一條通道"
     },
     {
      "id": "am",
@@ -3300,6 +3300,10 @@
     {
      "id": "box",
      "text": "配電箱"
+    },
+    {
+     "id": "volt",
+     "text": "電壓"
     },
     {
      "id": "rk",
@@ -3346,6 +3350,12 @@
       "at": "pmic",
       "ramp": 4,
       "until": "s11:start"
+     },
+     {
+      "id": "pPowFlow",
+      "at": "volt-6",
+      "ramp": 6,
+      "until": "s11:start"
      }
     ],
     "overlay": [
@@ -3383,7 +3393,7 @@
      }
     ]
    },
-   "durationSec": 6.8,
+   "durationSec": 9.7,
    "holdSec": 0.31,
    "headSec": 0.15,
    "pauseAfter": 0.31
@@ -3688,7 +3698,7 @@
       "text": "光罩",
       "en": "Photomask",
       "color": "blue",
-      "at": "spec-10",
+      "at": "spec",
       "until": "fab+12",
       "cut": true,
       "xy": [
