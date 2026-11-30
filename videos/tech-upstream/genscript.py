@@ -48,7 +48,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", ""), (sid, c)
     nch = len(re.sub(r"[，。？！、；：\s]", "", nar))
     hold = HOLD; dur = round(0.2 + head + nch / 5.2 + hold, 1)
-    sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": nar.replace("AI", "A I").replace("矽", "細"),
+    sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": nar.replace("AI", "A I").replace("矽", "細").replace("聯詠", "聯永"),
           "subtitle": {"zh": "\n".join(zh), "en": " | ".join(en)},
           "keywords": kws, "cues": [{"id": a, "text": b} for a, b in cues],
           "component": "ThreeScene", "sources": src, "props": {}, "durationSec": dur, "holdSec": hold}

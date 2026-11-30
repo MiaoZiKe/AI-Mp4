@@ -239,3 +239,9 @@ Andy 2026/11/24 原話：「往後只要有修正，會被我點出來的地方�
    - 以後：成片一律逐幀跑 `python3 scripts/three/torn-check.py <mp4>`（每幀縮 270×480 灰階，拿頁首 LOGO 列當樣板，在同一幀 y60–430 找相似度 >0.8 的重複＝撕裂），撕裂幀 >0 就判失敗並列出幀號；交件報告附「撕裂幀 0」這個數字。
    - 驗證：M6 v2（render-chunks run 46188884907）撕裂幀 0；和 v1 逐幀比對只有那 4 幀不同。
    - 擋：render-chunks.yml 每段渲完就查（render-ranges.mjs，有撕裂那台 job 失敗）、接段後成片再查一次（>0 不推素材分支）；make-tech.sh 第 4d 步、chunk-render.sh、`npm run selfcheck`（3D／HUD 片的 `torn=0` 關卡）都會擋。
+46. **「聯詠」念錯、「量產」念成「量慘」**（11-30，Andy 聽 tech-upstream v1，頻道②負責人轉達）
+   - 原話（轉達）：「聯詠」的「詠」念同音「永」（ㄩㄥˇ）；「量產」被念成「量慘」，「產」是捲舌 ㄔㄢˇ，要念清楚。
+   - 原因：TTS 對公司名多音字與捲舌音不穩；念稿沒有替身字、verify4 沒專抓。
+   - 以後：① 念稿版「聯詠」寫「聯永」（scripts/three/tts-subst.json，validate 擋原字）；② 「量產」優先改說法避開，非用不可要在交件前聽；③ 讀音表在 docs/prompts/tech-旁白金手指.md。
+   - 擋：validate（tts-subst）；verify4.py 聽感提示專抓這兩個詞。
+
