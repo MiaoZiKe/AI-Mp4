@@ -189,11 +189,11 @@ const PED = (id, layer, x, z, w = 4.2, h = 1.6) => {   // 展示台：台座、�
 
 
 // ═════ 本片材質 ═════
-Object.assign(palette, { dashOC: "#F08A00", dashOF: "#FFE2B0", rackC: "#23272F", bezelC: "#2E333C", meshC: "#59606C", ledBC: "#3D8BFF", bpPaperC: "#1F4FA8", bpInkC: "#EAF2FF", woodC: "#B98A55", woodD: "#8E6638",
+Object.assign(palette, { dashOC: "#FF990D", dashOK: "#000000", dashOF: "#FFE2B0", rackC: "#23272F", bezelC: "#2E333C", meshC: "#59606C", ledBC: "#3D8BFF", bpPaperC: "#1F4FA8", bpInkC: "#EAF2FF", woodC: "#B98A55", woodD: "#8E6638",
   tileC: "#E7E1D6", wallC: "#F2EEE6", plasterC: "#D9D2C5", ssC: "#C5CCD4", dashC: "#38D9FF", decorC: "#C9A27A", nvC: "#76B900", nvSoftC: "#8FB36A", gunmC: "#5C6676", thumbC: "#9AA3B0", cableBC: "#2F6FD6", cableYC: "#E8C23A",
   drinkR: "#D9483B", drinkB: "#2F7FE0", screenD: "#1D2433", gasC: "#E2B23A", hoseC: "#5C6470", pinC: "#D8B04A" });
 Object.assign(materials, {
-  dashO: M("std", "dashOC", { rough: 0.6, metal: 0, emissive: "dashOC", ei: 0.3 }), dashOF: M("std", "dashOF", { rough: 0.8, metal: 0 }),
+  dashO: M("std", "dashOK", { rough: 1, metal: 0, emissive: "dashOC", ei: 1.0 }), dashOF: M("std", "dashOF", { rough: 0.8, metal: 0, emissive: "dashOF", ei: 0.5 }),
   rack: M("std", "rackC", { rough: 0.55, metal: 0.5, env: 0.35 }), bezel: M("std", "bezelC", { rough: 0.5, metal: 0.4, env: 0.3 }), mesh: M("std", "meshC", { rough: 0.45, metal: 0.7, env: 0.4 }),
   ledB: M("std", "ledBC", { emissive: "ledBC", ei: 0.9, rough: 0.4, metal: 0 }), bpPaper: M("std", "bpPaperC", { rough: 0.85, metal: 0, emissive: "bpPaperC", ei: 0.25 }),
   bpInk: M("std", "bpInkC", { rough: 0.8, metal: 0, emissive: "bpInkC", ei: 0.55 }), wood: M("std", "woodC", { rough: 0.8, metal: 0 }), woodD: M("std", "woodD", { rough: 0.85, metal: 0 }),
@@ -888,7 +888,7 @@ LAY("lMain", [6, 4, LX, 2.6]);
 BOX("lMainPcb", "lMain", R2(lx0 + 0.15), R2(lx1 - 0.15), R2(L1Y + 0.08), R2(L1Y + 0.16), R2(lzb + 1.7), R2(LZF - 1.0), "pcbT");
 [-1.8, -0.6, 0.6, 1.8].forEach((dx, i) => { BOX(`lMainHs${i}`, "lMain", R2(LX + dx - 0.5), R2(LX + dx + 0.5), R2(L1Y + 0.16), R2(L1Y + 1.0), R2(lzb + 1.9), R2(lzb + 3.4), "alu"); BOX(`lMainHsB${i}`, "lMain", R2(LX + dx - 0.5), R2(LX + dx + 0.5), R2(L1Y + 0.16), R2(L1Y + 0.3), R2(lzb + 1.9), R2(lzb + 3.4), "cu"); });
 [-1.7, 0, 1.7].forEach((dx, i) => BOX(`lMainPsu${i}`, "lMain", R2(LX + dx - 0.7), R2(LX + dx + 0.7), R2(L1Y + 0.08), R2(L1Y + 1.0), R2(lzb + 0.1), R2(lzb + 1.6), "steel2"));
-const NF = (id, x0, x1, z0, z1) => { BOX(`${id}F`, "lNext", x0, x1, R2(L1Y + 0.16), R2(L1Y + 0.2), z0, z1, "dashOF"); DASHRECT(id, "lNext", x0, x1, z0, z1, R2(L1Y + 0.24), 0.14, 0.26, 0.14, "dashO"); };
+const NF = (id, x0, x1, z0, z1) => { BOX(`${id}F`, "lNext", x0, x1, R2(L1Y + 0.16), R2(L1Y + 0.2), z0, z1, "dashOF"); DASHRECT(`${id}Ol`, "lNext", x0, x1, z0, z1, R2(L1Y + 0.205), 0.24, 0.26, 0.14, "band"); DASHRECT(id, "lNext", x0, x1, z0, z1, R2(L1Y + 0.29), 0.14, 0.26, 0.14, "dashO"); };
 NF("lNextCpu", R2(LX - 1.95), R2(LX - 0.45), R2(LZF - 4.3), R2(LZF - 2.5));
 [0, 1, 2].forEach((i) => NF(`lNextD${i}`, R2(LX + 0.1 + i * 0.7), R2(LX + 0.6 + i * 0.7), R2(LZF - 4.6), R2(LZF - 1.6)));
 LAY("lOut", [6, 4, LX, 3]);
