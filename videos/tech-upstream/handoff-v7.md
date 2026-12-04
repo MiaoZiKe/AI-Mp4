@@ -1,0 +1,22 @@
+# 上游總覽 v7 重配 聊天室交接（2026-12-04，session_018gakVSR3R7tx8fQqyijuSw）
+
+上級：②主對話 session_018gakVTjKYJQPQXVGG4Uvzy（回報用 send_message）。
+
+## 已拍板／核准
+- 「義隆」維持替身「益隆」；「種」三句照原稿「第一種／第二種／第三種」。
+- Andy 已授權自行調整「聲音怪怪的」；Andy：「有額度就配音，沒額度先做其他 Reels」。
+- 今日額度（台北 16:00 重置後）：上游 6 次（試聽樣本 1＋整支 ≤5），系統廠 1 次（等上游同步參數後才送）。
+
+## 已完成
+- AI-Mp4 分支 claude/tech-upstream-v7（從 190b73f）；.venv 已建、對齊模型已下載；tone-check 對 v6 驗通（益隆不過，與 Andy 一致）。
+- 基準實量（40 毫秒窗、能量 > −35 dBFS）：v5 f0 117.6／IQR 51.5／重心 1353 Hz；v6 118.8／51.4／1651 Hz。量測腳本放暫存區 cent.py，基準音檔取自 renders/series2。
+- 試配與正式差異：音色、模型、提示詞相同；試配稿是候選字輪念、短檔硬切無淡入淡出無 loudnorm。
+
+## 進行中
+- 子 agent：genscript hl／co、s3 外商句與外商卡、TECH_HOLD／ALIGN_TRANS／TECH_RAMP、run-v7.sh（本地 commit）。
+- 子 agent：系統廠 S-03 配音前準備，分支 claude/tech-system-l6、工作樹 /home/user/ai-mp4-s03。
+
+## 待辦
+1. 16:07 起：s7 整句試聽樣本 1 次 → 正式後處理（loudnorm＋20 毫秒淡入淡出）→ 量 f0／IQR／重心 → 決定是否拿掉「語速稍快」→ 同步系統廠第二棒 session_018gakVUDQjeqbCX7fFzd1h8。
+2. 整支 ≤5 抽，每抽 tone-check（exit 3 棄抽）＋ --clips 剪益隆／益華／三個種短檔交上級轉 Andy；點頭才 --ear-pass。
+3. render-chunks → art-director 每 0.5 秒逐幀審 → 換 tw-rotation queue 20270117_upstream mp4／cover（分支 claude/tc-upstream-v6）。status draft、排程 2027-01-23 18:00 不改。
