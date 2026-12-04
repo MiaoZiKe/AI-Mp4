@@ -208,7 +208,7 @@
       "at": "start-30",
       "dur": 1,
       "x": 1.5,
-      "y": 12.6,
+      "y": 13.4,
       "d": 66.0,
       "elev": 16,
       "yaw": -0.42
@@ -217,7 +217,7 @@
       "at": "box-4",
       "dur": 30,
       "x": 0.5,
-      "y": 13.2,
+      "y": 14.0,
       "d": 64.0,
       "elev": 16,
       "yaw": 0.12
@@ -226,7 +226,7 @@
       "at": "lc-4",
       "dur": 30,
       "x": 0.0,
-      "y": 13.2,
+      "y": 14.0,
       "d": 73.6,
       "elev": 14,
       "yaw": 0.12
@@ -235,7 +235,7 @@
       "at": "whole-6",
       "dur": 30,
       "x": 0.0,
-      "y": 13.2,
+      "y": 14.0,
       "d": 63.84,
       "elev": 12
      }
@@ -1542,62 +1542,62 @@
      {
       "id": "bTick",
       "at": "unit",
-      "ramp": 10,
-      "until": "s4:start"
+      "ramp": 2,
+      "until": "s3:enough-2"
      },
      {
       "id": "bLamp",
       "at": "all",
-      "ramp": 20,
-      "until": "s4:start"
+      "ramp": 2,
+      "until": "s3:enough-2"
      },
      {
       "id": "bWater0",
       "at": "all+0",
-      "ramp": 8,
-      "until": "s4:start"
+      "ramp": 2,
+      "until": "s3:enough-2"
      },
      {
       "id": "bWater1",
       "at": "all+2",
-      "ramp": 8,
-      "until": "s4:start"
+      "ramp": 2,
+      "until": "s3:enough-2"
      },
      {
       "id": "bWater2",
       "at": "all+4",
-      "ramp": 8,
-      "until": "s4:start"
+      "ramp": 2,
+      "until": "s3:enough-2"
      },
      {
       "id": "bWater3",
       "at": "all+6",
-      "ramp": 8,
-      "until": "s4:start"
+      "ramp": 2,
+      "until": "s3:enough-2"
      },
      {
       "id": "bWater4",
       "at": "all+8",
-      "ramp": 8,
-      "until": "s4:start"
+      "ramp": 2,
+      "until": "s3:enough-2"
      },
      {
       "id": "bWater5",
       "at": "all+10",
-      "ramp": 8,
-      "until": "s4:start"
+      "ramp": 2,
+      "until": "s3:enough-2"
      },
      {
       "id": "bMainFlow",
       "at": "all",
-      "ramp": 12,
-      "until": "s4:start"
+      "ramp": 2,
+      "until": "s3:enough-2"
      },
      {
       "id": "bPowFlow",
       "at": "all",
-      "ramp": 12,
-      "until": "s4:start"
+      "ramp": 2,
+      "until": "s3:enough-2"
      },
      {
       "id": "bGwNdl",
@@ -1741,7 +1741,7 @@
      {
       "id": "rLedOn",
       "at": "start",
-      "ramp": 1,
+      "ramp": 3,
       "until": "s5:cyc"
      },
      {
@@ -1972,15 +1972,75 @@
     ],
     "run": [
      {
-      "id": "rLedCycle",
-      "at": "cyc",
-      "ramp": 8,
-      "until": "us"
+      "id": "rLedG0",
+      "at": "cyc+6",
+      "ramp": 3,
+      "until": "cyc+36"
      },
      {
-      "id": "rLedOn",
-      "at": "load",
-      "ramp": 8,
+      "id": "rLedG1",
+      "at": "cyc+9",
+      "ramp": 3,
+      "until": "cyc+36"
+     },
+     {
+      "id": "rLedG2",
+      "at": "cyc+12",
+      "ramp": 3,
+      "until": "cyc+36"
+     },
+     {
+      "id": "rLedG3",
+      "at": "cyc+15",
+      "ramp": 3,
+      "until": "cyc+36"
+     },
+     {
+      "id": "rLedG4",
+      "at": "cyc+18",
+      "ramp": 3,
+      "until": "cyc+36"
+     },
+     {
+      "id": "rLedG5",
+      "at": "cyc+21",
+      "ramp": 3,
+      "until": "cyc+36"
+     },
+     {
+      "id": "rLedG0",
+      "at": "cyc+42",
+      "ramp": 3,
+      "until": "s6:start"
+     },
+     {
+      "id": "rLedG1",
+      "at": "cyc+45",
+      "ramp": 3,
+      "until": "s6:start"
+     },
+     {
+      "id": "rLedG2",
+      "at": "cyc+48",
+      "ramp": 3,
+      "until": "s6:start"
+     },
+     {
+      "id": "rLedG3",
+      "at": "cyc+51",
+      "ramp": 3,
+      "until": "s6:start"
+     },
+     {
+      "id": "rLedG4",
+      "at": "cyc+54",
+      "ramp": 3,
+      "until": "s6:start"
+     },
+     {
+      "id": "rLedG5",
+      "at": "cyc+57",
+      "ramp": 3,
       "until": "s6:start"
      },
      {
@@ -2015,7 +2075,7 @@
       "cut": true,
       "xy": [
        260,
-       400
+       360
       ]
      },
      {

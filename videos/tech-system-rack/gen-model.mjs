@@ -321,11 +321,11 @@ DOOR("rDoorF", rx0, rz1 + 0.12, 112);
 DOOR("rDoorR", rx0, rz0 - 0.12, -112);
 // 右側板：s2 從後緣鉸鏈往外掀開（rSidePanel 動作），之後保持打開
 LAY("rSideR", [1, 22, rx1, 11]);
-BOX("rSideRP", "rSideR", rx1, rx1 + 0.06, YB, YB + RH, rz0 + 0.2, rz1 - 0.2, "rack");
+BOX("rSideRP", "rSideR", rx1, rx1 + 0.06, YB, YB + RH, rz0 + 0.2, rz1 - 0.2, "gunm");
 BOX("rSideRLatch", "rSideR", rx1 + 0.06, rx1 + 0.12, YB + 11, YB + 11.8, rz1 - 1.4, rz1 - 1.1, "chrome");
 BOX("rSideRRib", "rSideR", rx1 + 0.06, rx1 + 0.09, YB + 0.4, YB + RH - 0.4, -0.05, 0.05, "seam");
 BOX("rSideRSeam", "rSideR", rx1 + 0.06, rx1 + 0.08, YB + RH / 2 - 0.02, YB + RH / 2 + 0.02, rz0 + 0.3, rz1 - 0.3, "seam");
-const SVENT = [3, 5, 7, 15, 17, 19].map((y, i) => P({ id: `rSideRVent${i}`, layer: "rSideR", shape: "box", size: [0.02, 0.06, 3.2], pos: [R2(rx1 + 0.07), R2(YB + y), 0], mat: "pocket" }).id);
+const SVENT = [2.5, 4, 5.5, 7, 15, 16.5, 18, 19.5].map((y, i) => P({ id: `rSideRVent${i}`, layer: "rSideR", shape: "box", size: [0.03, 0.2, 4.0], pos: [R2(rx1 + 0.075), R2(YB + y), 0], mat: "pocket" }).id);
 const SCR = [2, 6, 10, 14, 18].flatMap((y) => [[rx1 + 0.08, YB + y, rz0 + 0.5], [rx1 + 0.08, YB + y, rz1 - 0.5]]).map((q, i) => P({ id: `rSideRScr${i}`, layer: "rSideR", shape: "cyl", size: [0.06, 0.04], rot: HX, pos: q.map(R2), mat: "chrome" }).id);
 P({ id: "rSideRHinge", layer: "rSideR", shape: "cyl", size: [0.07, 0.6], rot: V, pos: [0, 0, 0], at: [3, 11, 19].map((y) => [rx1 + 0.09, YB + y, rz0 + 0.25]), mat: "chrome" });
 
@@ -359,7 +359,7 @@ const TRAYGROUP = (lay, us, kind) => {
     PA(`${lay}AcDc`, lay, "box", [0.16, 0.05, 0.02], at((y) => PX.map((x) => [x + 0.12, y + 0.08, TZF + 0.145])), "seam");
   }
   // 指示燈（綠＝狀態、藍＝識別）
-  const led = PA(`${lay}Led`, lay, "box", [0.09, 0.08, 0.02], kind === "pwr" ? at((y) => Array.from({ length: 6 }, (_, i) => [-2.1 + i * 0.84 + 0.12, y + 0.32, TZF + 0.15])) : Y.map((y) => [kind === "sw" ? -2.05 : -1.45, y + 0.32, TZF + 0.12]), "okLamp");
+  const led = PA(`${lay}Led`, lay, "box", [0.16, 0.12, 0.02], kind === "pwr" ? at((y) => Array.from({ length: 6 }, (_, i) => [-2.1 + i * 0.84 + 0.12, y + 0.32, TZF + 0.15])) : Y.map((y) => [kind === "sw" ? -2.05 : -1.45, y + 0.32, TZF + 0.12]), "okLamp");
   if (kind !== "pwr") PA(`${lay}LedB`, lay, "box", [0.05, 0.05, 0.02], Y.map((y) => [kind === "sw" ? -1.92 : -1.33, y + 0.32, TZF + 0.12]), "ledB");
   // 背面：銅排夾（電源層較大）、銅線束接頭、托盤水管（公端快接頭）
   PA(`${lay}Clip`, lay, "box", kind === "pwr" ? [0.6, 0.3, 1.75] : [0.32, 0.2, 1.75], Y.map((y) => [0, y + TH / 2, -4.52]), "dark");
@@ -553,6 +553,10 @@ PA("qTagTxt", "qMan", "box", [1.8, 0.12, 0.02], [4.55, 4.85, 5.15].map((y) => [Q
 P({ id: "qPort", layer: "qMan", shape: "cyl", size: [0.95, 2.2], rot: HX, pos: [R2(QX - 3.1), QY, 0], mat: "ss" });
 P({ id: "qBody", layer: "qMan", shape: "cyl", size: [1.2, 3.5], rot: HX, pos: [R2(QX - 0.25), QY, 0], mat: "lidClear" });   // 剖開示意：本體透明，看得到彈簧與閥芯
 PA("qBodyRim", "qMan", "tube", [1.22, 1.12, 0.12], [[QX - 1.95, QY, 0], [QX + 1.45, QY, 0]], "steel2", { rot: HX });
+// 剖開示意（art r3）：母端縱向剖半，剖切面＝上下兩條壁厚（淺灰）＋45 度斜線；後半內壁深色襯底，彈簧與閥芯在裡面看得清楚
+PA("qCutWall", "qMan", "box", [3.4, 0.24, 0.04], [[QX - 0.25, QY + 1.06, 0.02], [QX - 0.25, QY - 1.06, 0.02]], "plate");
+PA("qCutHatch", "qMan", "box", [0.04, 0.32, 0.02], [QY + 1.06, QY - 1.06].flatMap((y) => Array.from({ length: 14 }, (_, i) => [QX - 1.85 + i * 0.24, y, 0.05])), "dark", { rot: [0, 0, 45] });
+BOX("qCutBack", "qMan", QX - 1.95, QX + 1.45, QY - 0.94, QY + 0.94, -0.7, -0.66, "pocket");
 P({ id: "qLip", layer: "qMan", shape: "tube", size: [1.22, 0.85, 0.3], rot: HX, pos: [R2(QX + 1.35), QY, 0], mat: "steel2" });
 // 機構 M9：彈簧 7 圈從後座排到閥芯背面（頂住），閥芯被推回時各圈依比例壓縮（qSp0 固定、qSp6 跟閥芯走）
 for (let i = 0; i < 7; i++) { LAY(`qSp${i}`, [1, 1, QX, QY]); P({ id: `qSpring${i}`, layer: `qSp${i}`, shape: "tube", size: [0.62, 0.52, 0.1], rot: HX, pos: [R2(QX - 1.6 + i * 0.36), QY, 0], mat: "steel" }); }
@@ -588,10 +592,13 @@ const TK = { z0: -2.2, z1: 4.2 };
 BOX("tChassis", "tTruck", TXc - 13, TXc + 12, 1.6, 2.3, TK.z0 + 0.6, TK.z1 - 0.6, "dark");
 BOX("tDeck", "tTruck", TXc - 13, TXc + 5, 2.3, 2.7, TK.z0, TK.z1, "steel");
 PA("tDeckRail", "tTruck", "box", [18, 0.3, 0.12], [[TXc - 4, 2.9, TK.z0], [TXc - 4, 2.9, TK.z1]], "warnY");
-BOX("tCab", "tTruck", TXc + 5.4, TXc + 12, 2.3, 10.5, TK.z0, TK.z1, "cab");
+BOX("tCab", "tTruck", TXc + 5.4, TXc + 12, 2.3, 6.3, TK.z0, TK.z1, "cab");
+BOX("tCabUp", "tTruck", TXc + 5.4, TXc + 10.8, 6.3, 10.5, TK.z0, TK.z1, "cab");
 BOX("tCabWin", "tTruck", TXc + 9.0, TXc + 12.02, 6.5, 9.8, TK.z0 + 0.3, TK.z1 - 0.3, "glassDark");
 BOX("tCabSide", "tTruck", TXc + 6.0, TXc + 9.0, 6.3, 9.6, TK.z1, TK.z1 + 0.02, "glassDark");
-P({ id: "tCabWs", layer: "tTruck", shape: "box", size: [0.12, 3.6, R2(TK.z1 - TK.z0 - 0.6)], rot: [0, 0, 14], pos: [R2(TXc + 11.75), 8.1, R2((TK.z0 + TK.z1) / 2)], mat: "glassDark" });
+P({ id: "tCabWs", layer: "tTruck", shape: "box", size: [0.14, 4.37, R2(TK.z1 - TK.z0)], rot: [0, 0, 16], pos: [R2(TXc + 11.4), 8.4, R2((TK.z0 + TK.z1) / 2)], mat: "glassDark" });   // 擋風玻璃後傾
+P({ id: "tCabWsF", layer: "tTruck", shape: "box", size: [0.5, 4.4, 0.16], rot: [0, 0, 16], pos: [R2(TXc + 11.35), 8.4, R2(TK.z1 - 0.08)], mat: "cab" });
+PA("tHeadL", "tTruck", "box", [0.8, 0.7, 0.3], [[TXc + 11.7, 4.6, TK.z1 - 0.1], [TXc + 11.7, 4.6, TK.z0 + 0.1]], "lampW");
 BOX("tBumper", "tTruck", TXc + 11.9, TXc + 12.5, 1.9, 2.8, TK.z0 - 0.1, TK.z1 + 0.1, "dark");
 BOX("tCabDoor", "tTruck", TXc + 6.2, TXc + 6.28, 3.0, 9.4, TK.z1, TK.z1 + 0.03, "seam");
 BOX("tStep", "tTruck", TXc + 6.4, TXc + 8.6, 2.0, 2.25, TK.z1, TK.z1 + 0.5, "steel");
@@ -601,7 +608,8 @@ BOX("tCabFair", "tTruck", TXc + 5.6, TXc + 8.2, 11.3, 12.6, TK.z0 + 0.4, TK.z1 -
 BOX("tCabRoof", "tTruck", TXc + 5.6, TXc + 9.6, 10.5, 11.3, TK.z0 + 0.2, TK.z1 - 0.2, "cab");
 BOX("tCabGrill", "tTruck", TXc + 12, TXc + 12.1, 3.0, 5.5, TK.z0 + 0.5, TK.z1 - 0.5, "mesh");
 PA("tLight", "tTruck", "box", [0.12, 0.6, 1.0], [[TXc + 12.1, 3.4, TK.z0 + 0.6], [TXc + 12.1, 3.4, TK.z1 - 0.6]], "lampW");
-PA("tMirror", "tTruck", "box", [0.3, 1.3, 0.12], [[TXc + 10.5, 8.2, TK.z1 + 0.6]], "dark");
+PA("tMirror", "tTruck", "box", [0.35, 1.6, 0.6], [[TXc + 10.9, 8.0, TK.z1 + 0.9]], "dark");
+PA("tMirrorArm", "tTruck", "box", [0.1, 0.1, 0.9], [[TXc + 10.9, 8.6, TK.z1 + 0.45], [TXc + 10.9, 7.4, TK.z1 + 0.45]], "steel");
 // 貨台上：棧板＋包膜的整櫃（裡面看得到機櫃正面托盤線條）＋綑綁帶
 BOX("tPallet", "tTruck", TXc - 6.4, TXc - 3.6, 2.7, 3.2, -1.3, 3.3, "crate");   // 機構 M10：整櫃 0.6×1.2×2.2 m
 BOX("tRack", "tTruck", TXc - 6, TXc - 4, 3.2, 10.5, -1, 3, "rack");
@@ -662,7 +670,7 @@ for (const [x, mt, k] of [[DSX, "sup", "S"], [DRX, "ret", "R"]]) {
 // 一次側（機房冰水，綠）：從 CDU 背面上方接出、沿後牆進牆（看得到管子；art r2：綠點不能飄在地磚上）
 const DP1 = [[CX1 - 1.0, 18.0, -6.0], [CX1 - 1.0, 18.0, -9.0], [CX1 + 4.0, 18.0, -9.0], [CX1 + 4.0, 18.0, -10.0]];
 const DP2 = [[CX1 + 4.0, 16.8, -10.0], [CX1 + 4.0, 16.8, -9.0], [CX1 - 2.2, 16.8, -9.0], [CX1 - 2.2, 16.8, -6.0]];
-PIPEA("dPrim", "dUnder", DP1, 0.22, "prim", { jmat: "prim" }); PIPEA("dPrim2", "dUnder", DP2, 0.22, "prim", { jmat: "prim" });
+PIPEA("dPrim", "dUnder", DP1, 0.35, "prim", { jmat: "prim" }); PIPEA("dPrim2", "dUnder", DP2, 0.35, "prim", { jmat: "prim" });
 // 地板母端快接頭：念到「接上電和水」由地坑往上升 0.45 套住櫃底公端（機構 N2），到位小回彈
 LAY("dHose", [5, 1, DXc, 0.5]);
 for (const [x, mt, k] of [[DSX, "sup", "S"], [DRX, "ret", "R"]]) {
@@ -717,6 +725,7 @@ anchors.hCold = A("hTray", [HX0 + 1.2, HBY + 0.25, 1.8], 120, -60);
 
 // ═════ 動作 ═════
 actions.rLedOn = { type: "pulse", _說明: "整櫃通電：托盤、交換器、電源層燈號亮起（光有光暈、亮度跟著 run 的 ramp 漸升）", parts: LEDS, color: "okC", glow: 1.0, freq: 0.01, halo: 0.25, steady: true };
+["rPwrT", "rHero", "rCmpT", "rSw", "rCmpB", "rPwrB"].forEach((lay, k) => { actions[`rLedG${k}`] = { type: "pulse", _說明: "開關機：由上往下逐層亮起（一層一組）", parts: LEDS.filter((id) => id.startsWith(lay)), color: "okC", glow: 1.6, freq: 0.01, halo: 0.9, steady: true }; });
 actions.rLedCycle = { type: "pulse", _說明: "反覆開關機：燈號規律全滅再亮（示意）", parts: LEDS, color: "okC", glow: 1.6, freq: 0.8, halo: 0.7 };
 actions.yLed = { type: "pulse", _說明: "推車上托盤已單台測過（亮綠燈）", parts: LEDS.filter((id) => !id.startsWith("rPwr")), color: "okC", glow: 1.0, freq: 0.01, halo: 0.25, steady: true };
 actions.rCmpHi = { type: "pulse", parts: ["rCmpTBezel", "rCmpBBezel", "rHeroBezel"], color: "lampY", glow: 0.9, freq: 0.01, halo: 0.2, steady: true };
@@ -773,7 +782,7 @@ Object.assign(anchors, {
   rMan: A("rMan", [MX, UY(16), MZ], 120, -40),
   rBus: A("rBus", [0.11, UY(8), BZ], 120, 40),
   rHero: A("rHero", [1.2, HYP + 0.1, 1.8], 100, -80),
-  qBody: A("qMan", [QX - 0.5, QY + 1.2, 0], -80, -120), qRing: A("qRing", [QX + 0.85, QY + 1.45, 0], 60, -120),
+  qBody: A("qMan", [QX - 0.25, QY, 0.05], -80, -120), qRing: A("qRing", [QX + 0.85, QY + 1.45, 0], 60, -120),
   dCdu: A("dCdu", [CX1 - 0.3, 0.6 + RH, 6], 80, -80), dHose: A("dHose", [DSX, 0.9, 5.6], -100, 60), dWhip: A("dWhip", [DXc + 1.2, 25, 4.6], -100, -40),
   nRow: A("nRow", [0, 25.6, 1.2], 0, -100),
 });

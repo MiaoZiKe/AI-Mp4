@@ -163,20 +163,20 @@ P["s2"] = {"zoom": [{"to": "rack", "at": CC, "dur": 1}],
  "overlay": [card("s2", "rk-ladder", "這一層：整櫃（L11）", "常見分法，各廠不同", {"layer": "layer", "host": "host", "sw": "sw", "box": "box", "cu": "cu", "pipe": "pipe", "bus": "bus"})]}
 P["s3"] = {"zoom": [{"to": "bldg", "at": CC, "dur": 1}],
  "shot": [shot("start", BX, 8.6, 62.0, 14, 1, yaw=0.0), shot("all-6", BX, 8.6, 56.0, 10, 30), shot("enough-2", BX + 20.0, 2.4, 24.0, 4, 1)],
- "run": [run("bTick", "unit", "s4:start", 10), run("bLamp", "all", "s4:start", 20), *[run(f"bWater{f}", f"all+{f * 2}", "s4:start", 8) for f in range(6)],
-         run("bMainFlow", "all", "s4:start", 12), run("bPowFlow", "all", "s4:start", 12), run("bGwNdl", "pres", "s4:start", 30), run("bGeNdl", "amp", "s4:start", 30)],
+ "run": [run("bTick", "unit", "s3:enough-2", 2), run("bLamp", "all", "s3:enough-2", 2), *[run(f"bWater{f}", f"all+{f * 2}", "s3:enough-2", 2) for f in range(6)],
+         run("bMainFlow", "all", "s3:enough-2", 2), run("bPowFlow", "all", "s3:enough-2", 2), run("bGwNdl", "pres", "s4:start", 30), run("bGeNdl", "amp", "s4:start", 30)],
  "labels": [],
  "overlay": [card("s3", "rk-bldg", "比喻：整棟水電一起驗收", "我們的比喻", {"bldg": "bldg", "unit": "unit", "all": "all", "pres": "pres", "amp": "amp", "enough": "enough", "try": "try"})]}
 P["s4"] = {"zoom": [{"to": "flow", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", RX, YF, DF, 10, PAN), shot("data-4", RX, 11.0, 88.0, 14, 40, yaw=2.84)],
- "run": [run("rLedOn", "start", "s5:cyc", 1), run("rDataB", "data", "s5:start", 10), run("rData2B", "data+4", "s5:start", 10), run("rPowB", "elec", "s5:start", 10), run("rPow2B", "elec+4", "s5:start", 10),
+ "run": [run("rLedOn", "start", "s5:cyc", 3), run("rDataB", "data", "s5:start", 10), run("rData2B", "data+4", "s5:start", 10), run("rPowB", "elec", "s5:start", 10), run("rPow2B", "elec+4", "s5:start", 10),
          run("rSupB", "cool", "s5:start", 10), run("rRetB", "cool+4", "s5:start", 10), run("rSup", "s5:start", "s6:start", 10), run("rRet", "s5:start", "s6:start", 10), run("rHeroS", "cool", "s5:start", 10), run("rHeroR", "cool+6", "s5:start", 10)],
  "labels": [lab("rGpu", "72 顆 GPU", "72 GPUs", "blue", "gpu", "data-6", xy=[760, 420])],
  "overlay": [card("s4", "rk-flow", "整櫃一起跑", "示意", {"rack": "rack", "gpu": "gpu", "data": "data", "elec": "elec", "cool": "cool", "run": "run", "hold": "hold"})]}
 P["s5"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
  "shot": [shot(CC, RX, YF, DF, 12, 40, yaw=0.0), shot("link-2", RX, YF, DF, 10, 40, yaw=-0.3), shot("cyc-2", RX, YF, DF, 12, 40, yaw=0.0), shot(f"us{PAN0 + 14:+d}", QX + 1.0, 7.8, 30.0, 12, PAN)],
- "run": [run("rLedCycle", "cyc", "us", 8), run("rLedOn", "load", "s6:start", 8), run("rSup", "load", "us+20", 8, speed=1.6), run("rRet", "load", "us+20", 8, speed=1.6), run("qFlow", "lc+18", "s6:start", 10)],
- "labels": [lab("qBody", "剖開示意", "Cutaway view", "blue", "us+24", "s6:voice-16", xy=[260, 400]), lab("qRing", "快接頭", "Quick disconnect", "blue", "lc", "s6:voice-16", xy=[760, 400])],
+ "run": [*[run(f"rLedG{k}", f"cyc+{6 + 3 * k}", "cyc+36", 3) for k in range(6)], *[run(f"rLedG{k}", f"cyc+{42 + 3 * k}", "s6:start", 3) for k in range(6)], run("rSup", "load", "us+20", 8, speed=1.6), run("rRet", "load", "us+20", 8, speed=1.6), run("qFlow", "lc+18", "s6:start", 10)],
+ "labels": [lab("qBody", "剖開示意", "Cutaway view", "blue", "us+24", "s6:voice-16", xy=[260, 360]), lab("qRing", "快接頭", "Quick disconnect", "blue", "lc", "s6:voice-16", xy=[760, 400])],
  "overlay": [card("s5", "rk-asus", "華碩：新一代機櫃驗證", "公司公布", {"asus": "asus", "link": "link", "pwr": "pwr", "cyc": "cyc", "load": "load"}, until="s5:smc"),
              card("s5", "rk-smci", "美超微：每櫃連水冷一起測", "公司公布", {"smc": "smc", "lc": "lc"}, at="smc")]}
 # 快接頭：公端先對準（離開 4.5 cm）→ 念到「水冷」推入（緩起緩停）→ 卡榫環先退再回彈 → 閉合閥被頂開（之後才有水流）
@@ -216,7 +216,7 @@ for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
 _stp = os.path.join(HERE, "shot_tune.json")
 ZOOM = {"s1#1": 0.8, "s1#2": 0.8, "s1#3": 0.76, "s2#0": 0.8, "s2#2": 0.82, "s4#0": 0.8, "s4#1": 0.62, "s5#0": 0.78, "s5#1": 0.78, "s5#2": 0.78}   # art-director r2：shot-tune 把開著的門算進框，機櫃只佔 45–55%，推近
-YOFF = {"s1#0": 1.6, "s1#1": 1.6, "s1#2": 1.6, "s1#3": 1.6}   # art r2：機櫃頂被鉤子標題框蓋住
+YOFF = {"s1#0": 2.4, "s1#1": 2.4, "s1#2": 2.4, "s1#3": 2.4}   # art r2：機櫃頂被鉤子標題框蓋住
 FIXED = {"s6#0", "s3#2"}   # 推近特寫與移動中鏡頭：手調，不讓 shot-tune 拉回全景   # 卡車移動中，shot-tune 取的那一幀車還沒到位，手調
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 for sc in scenes:
