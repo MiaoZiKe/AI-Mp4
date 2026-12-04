@@ -93,7 +93,7 @@ const Name: React.FC<P> = ({ o, f, k }) => {
     <Row x={30} y={CT + 116} t="業界常見分法" c={BLUE} a={cm} />
     <Row x={30} y={CT + 172} t="各家說法不完全相同" c={BLUE} a={df} />
     <line x1={520} y1={CT + 4} x2={520} y2={CT + 216} stroke={H.lineSoft} strokeWidth={3} />
-    <LogoPlate id="gigabyte" x={560} y={CT + 20} w={340} h={110} a={gb} lh={42} />
+    <g opacity={al(gb)}><rect x={560} y={CT + 20} width={340} height={110} fill="#FFFFFF" stroke={gb > 0.5 ? H.amber : H.lineSoft} strokeWidth={gb > 0.5 ? 4 : 1.5} /><text x={730} y={CT + 88} textAnchor="middle" style={zh(44, H.text, 900)}>準系統分類</text></g>
     <text x={730} y={CT + 176} textAnchor="middle" style={zh(30, H.text, 900)} opacity={al(gb)}>技嘉</text>
     <text x={730} y={CT + 212} textAnchor="middle" style={zh(24, H.text2, 800)} opacity={al(gb)}>官網有準系統分類</text>
   </Sv></Card>);
@@ -113,15 +113,15 @@ const Hgx: React.FC<P> = ({ o, f, k }) => {
 };
 // ── l6-why：為什麼先停在這（我們的整理）──
 const Why: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, wy = on(f, T(o, "why")), sp = on(f, T(o, "spec")), cu = on(f, T(o, "cust")), kp = on(f, T(o, "keep")), hs = on(f, T(o, "house")), pk = on(f, T(o, "pick"));
+  const W = o.w ?? 952, Hh = o.h ?? 330, wy = on(f, T(o, "why")), sp = on(f, T(o, "spec")), cu = on(f, T(o, "cust")), kp = on(f, T(o, "keep"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <Part x={30} y={CT + 20} w={150} h={64} t="處理器" a={Math.max(wy, sp)} done={false} px={26} /><Part x={196} y={CT + 20} w={150} h={64} t="記憶體" a={Math.max(wy, sp)} done={false} px={26} />
     <Row x={30} y={CT + 128} t="規格可以等買方決定" c={BLUE} a={cu} px={28} />
     <Row x={30} y={CT + 184} t="先不裝才好改" c={H.amber} a={kp} px={28} />
     <line x1={490} y1={CT + 4} x2={490} y2={CT + 216} stroke={H.lineSoft} strokeWidth={3} />
-    <g opacity={al(hs)}><path d={`M520,${CT + 80} L610,${CT + 24} L700,${CT + 80} V${CT + 160} H520 Z`} fill="#F2EEE6" stroke={DARK} strokeWidth={3} /></g>
-    <text x={730} y={CT + 70} style={zh(26, H.text, 900)} opacity={al(hs)}>毛胚屋</text>
-    <text x={730} y={CT + 112} style={zh(26, H.amber, 900)} opacity={al(pk)}>家具屋主挑</text>
+    <Part x={530} y={CT + 40} w={180} h={80} t="買方決定" a={cu} done={false} px={32} />
+    <Arr x1={718} y={CT + 80} x2={768} c={BLUE} />
+    <Part x={778} y={CT + 40} w={150} h={80} t="再裝" a={kp} done px={32} />
   </Sv></Card>);
 };
 // ── l6-next：下一集，第二層 ──
