@@ -403,7 +403,7 @@ LAY("hFloor", [60, 2, H0 - 4, 0], true);
 BOX("hFloorS", "hFloor", H0 - 50, H0 + 30, -0.05, 0, -14, 16, "epoxy");
 PA("hFloorLine", "hFloor", "box", [80, 0.01, 0.25], [[H0 - 10, 0.005, 5.5], [H0 - 10, 0.005, -3.5]], "warnY");
 BOX("hWall", "hFloor", H0 - 50, H0 + 30, 0, 32, -14.4, -14, "wall");
-LAY("hLine", [44, 9, H0 - 18, 4.5]);
+LAY("hLine", [44, 9, H0 - 18, 4.5], true);
 BOX("hBeltFr", "hLine", BLX0, BLX1, BELT_Y - 0.55, BELT_Y - 0.25, -2.0, 2.0, "steel2");
 PA("hBeltSide", "hLine", "box", [BLX1 - BLX0, 0.5, 0.12], [[(BLX0 + BLX1) / 2, BELT_Y - 0.2, -2.05], [(BLX0 + BLX1) / 2, BELT_Y - 0.2, 2.05]], "steel");
 const ROLL = []; const RR = 0.2;
@@ -428,8 +428,8 @@ for (const [k, xx] of [[0, -12], [1, -4]]) {
 }
 // 一排同型號筆電（間距 4.4）：hero 在 x −4（念到「一台筆電」時從 x −9 沿輸送帶進來停定）
 const LAPX = [-48.4, -44, -39.6, -35.2, -30.8, -26.4, -22, -17.6, -13.2, -8.8, -4.4];
-LAY("hLaps", [44, 4, H0 - 18, BELT_Y + 1]);
-LAPX.forEach((xx, i) => LAPTOP(`hLap${i}`, "hLaps", R2(H0 + xx + 0.4), BELT_Y, -0.2, 108));
+LAY("hLaps", [4, 4, H0 - 4, BELT_Y + 1]); LAY("hRow", [40, 4, H0 - 26, BELT_Y + 1], true);   // hLaps＝主角那台（主素材）；hRow＝其他同型號（背景，位移與主角同步）
+LAPX.forEach((xx, i) => LAPTOP(`hLap${i}`, i === LAPX.length - 1 ? "hLaps" : "hRow", R2(H0 + xx + 0.4), BELT_Y, -0.2, 108));
 info.H_HERO = [R2(H0 - 4), BELT_Y, -0.2];
 // 整櫃 AI 伺服器坐在推車上（推進來停在 x 14）：推車平台、把手、四輪；機櫃整組一層 hRack
 LAY("hRack", [8, 24, H0 + 14, 12]);
@@ -509,7 +509,7 @@ BOX("tFloor", "tShop", TX - 22, TX + 22, -0.05, 0, -12, 14, "epoxy");
 BOX("tWall", "tShop", TX - 22, TX + 22, 0, 30, -12.4, -12, "plaster");
 PA("tWin", "tShop", "box", [5, 6, 0.05], [[TX - 14, 16, -11.97], [TX - 7, 16, -11.97]], "glassB");
 // 裁布台：檯面、桌腳、下層布捲
-LAY("tTable", [20, 8, TX - 8, 4]);
+LAY("tTable", [20, 8, TX - 8, 4], true);
 const TT = 7.5, TX0 = TX - 18, TX1 = TX + 1;
 BOX("tTop", "tTable", TX0, TX1, TT - 0.35, TT, -4, 4, "tableT");
 PA("tTLeg", "tTable", "box", [0.4, TT - 0.35, 0.4], [[TX0 + 0.5, (TT - 0.35) / 2, -3.5], [TX1 - 0.5, (TT - 0.35) / 2, -3.5], [TX0 + 0.5, (TT - 0.35) / 2, 3.5], [TX1 - 0.5, (TT - 0.35) / 2, 3.5], [(TX0 + TX1) / 2, (TT - 0.35) / 2, 3.5], [(TX0 + TX1) / 2, (TT - 0.35) / 2, -3.5]], "steel");
@@ -631,7 +631,7 @@ P({ id: "sTapeCase", layer: "sTape", shape: "cyl", size: [0.45, 0.3], pos: [R2(S
 P({ id: "sTape2S", layer: "sTape2", shape: "box", size: [0.28, 5.2, 0.04], pos: [R2(SX + 3.05), R2(FY - 0.4), 0.68], rot: [0, 0, 10], mat: "tape" });
 PA("sTape2Tk", "sTape2", "box", [0.12, 0.03, 0.05], Array.from({ length: 24 }, (_, i) => { const t = -2.4 + i * 0.2; return [SX + 3.05 - Math.sin(10 * D2R) * t, FY - 0.4 + Math.cos(10 * D2R) * t, 0.71]; }), "dark", { rot: [0, 0, 10] });
 // 工作桌（右）：剪刀、粉餅、針插（細節）
-LAY("sDesk", [8, 8, SX + 9, 4]);
+LAY("sDesk", [8, 8, SX + 9, 4], true);
 BOX("sDeskT", "sDesk", SX + 5, SX + 13, 7, 7.4, -3, 3, "wood");
 PA("sDeskL", "sDesk", "box", [0.35, 7, 0.35], [[SX + 5.4, 3.5, -2.6], [SX + 12.6, 3.5, -2.6], [SX + 5.4, 3.5, 2.6], [SX + 12.6, 3.5, 2.6]], "woodD");
 PA("sScis", "sDesk", "box", [2.0, 0.08, 0.18], [[SX + 8, 7.45, 0.6]], "chrome", { rot: [0, 18, 0] });
@@ -649,7 +649,7 @@ BOX("gFloor", "gRoom", GX - 18, GX + 18, -0.05, 0, -10, 14, "epoxy");
 BOX("gWall", "gRoom", GX - 18, GX + 18, 0, 30, -10.4, -10, "wall");
 PA("gShelf", "gRoom", "box", [10, 0.2, 1.6], [[GX - 10, 16, -9.2], [GX + 10, 16, -9.2]], "steel2");
 PA("gTube", "gRoom", "cyl", [0.35, 1.5], Array.from({ length: 6 }, (_, i) => [GX - 13 + i * 1.1, 16.45, -9.0]), "bp2", { rot: HX });
-LAY("gTable", [18, 9, GX, 4]);
+LAY("gTable", [18, 9, GX, 4], true);
 BOX("gTop", "gTable", GX - 9, GX + 9, GT - 0.3, GT, -5, 5, "board");
 PA("gLeg", "gTable", "box", [0.35, GT - 0.3, 0.35], [[GX - 8.5, (GT - 0.3) / 2, -4.5], [GX + 8.5, (GT - 0.3) / 2, -4.5], [GX - 8.5, (GT - 0.3) / 2, 4.5], [GX + 8.5, (GT - 0.3) / 2, 4.5]], "steel");
 PA("gRuler", "gTable", "box", [0.25, 0.06, 9], [[GX + 7.8, GT + 0.04, 0]], "steel2");
@@ -820,7 +820,7 @@ actions.hLed = { type: "pulse", parts: HR.leds, color: "okC", glow: 1.0, freq: 0
 actions.hDollyRoll = { type: "rotate", _說明: "推車輪子：往左推 22 單位，轉角＝位移÷輪半徑（與推車同一段緩動；開場前先轉到起點角度，推進時轉回 0）", parts: HDW, axis: [0, 0, 1], angle: R2(-(22 / HDR) * 180 / Math.PI), hold: false, pivots: WHEEL(HDW) };
 
 Object.assign(anchors, {
-  hLap: A("hLaps", [H0 - 4, BELT_Y + 2.2, -0.6], -120, -160), hRack: A("hRack", [H0 + 14, 23.2, 4.5], 80, -120), hLine: A("hLaps", [H0 - 13, BELT_Y + 2.2, -0.6], -60, -160),
+  hLap: A("hLaps", [H0 - 4, BELT_Y + 2.2, -0.6], -120, -160), hRack: A("hRack", [H0 + 14, 23.2, 4.5], 80, -120), hLine: A("hRow", [H0 - 13, BELT_Y + 2.2, -0.6], -60, -160),
   bCard: A("bCard", [CXc, CYc + CH / 2, CZ], 0, -120),
   tStack: A("tStack", [TX - 13, TT + 0.6, 3.1], -60, 120), tRail: A("tRail", [SHX[1], RYr + 0.4, 0], -60, -140), tPick: A("tPick", [SHX[3], RYr + 0.3, 0], 80, -140),
   sSuit: A("sSuit", [SX - 2.6, FY + 2.6, 1.0], -140, -120), sTape: A("sTape", [SX + 2.8, FY + 2.9, 0.75], 120, -120),

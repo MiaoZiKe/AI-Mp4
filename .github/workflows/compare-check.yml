@@ -12,7 +12,7 @@ on:
       scale: { description: "抽格畫布倍率", required: false, default: "0.5" }
       extra: { description: "另外抽的幀（逗號分隔，全尺寸）", required: false, default: "" }
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: compare-check
   cancel-in-progress: true
@@ -134,6 +134,27 @@ jobs:
           pip install -q pillow
           python3 videos/$SLUG/contact-sheet.py dl sheets
           ls sheets | head -50
+      - name: 總表、LOGO、檢查紀錄推回 ci/frames/compare-<run>（本機抓不到 artifact）
+        run: |
+          set -e
+          B=ci/frames/compare-${{ github.run_number }}
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q -b $B
+          mkdir -p ci-frames && python3 -c "
+          import glob,os
+          from PIL import Image
+          for p in glob.glob('sheets/*.png'):
+              Image.open(p).convert('RGB').save('ci-frames/'+os.path.basename(p)[:-4]+'.jpg', quality=72)
+          "
+          cp dl/compare-prep/out/tech-system-compare/*.log ci-frames/ 2>/dev/null || true
+          cp dl/compare-prep/out/tech-system-compare/logos.json ci-frames/ 2>/dev/null || true
+          cp dl/compare-prep/out/tech-system-compare-*.log ci-frames/ 2>/dev/null || true
+          cp dl/compare-prep/public/logos/compal.* public/logos/ 2>/dev/null || true
+          cp dl/compare-prep/src/components/three/Brand.tsx src/components/three/Brand.tsx 2>/dev/null || true
+          cp dl/compare-prep/videos/tech-system-compare/shot_tune.json videos/tech-system-compare/ 2>/dev/null || true
+          mkdir -p ci-frames/full && cp dl/compare-frames-*/full/*.png ci-frames/full/ 2>/dev/null || true
+          git add -f ci-frames public/logos src/components/three/Brand.tsx videos/tech-system-compare/shot_tune.json
+          git commit -qm "compare-check 抽格總表 run ${{ github.run_number }} [skip ci]" && git push -q origin $B
       - uses: actions/upload-artifact@v4
         with:
           name: compare-check

@@ -170,7 +170,7 @@
     "hook": {
      "kicker": "系統廠收尾",
      "title": "筆電和 AI 伺服器，組法差在哪？",
-     "size": 70,
+     "size": 58,
      "top": 196
     },
     "zoom": [
@@ -185,24 +185,24 @@
       "at": "start-30",
       "dur": 1,
       "x": -4,
-      "y": 9.6,
-      "d": 16.0,
+      "y": 8.73,
+      "d": 22.06,
       "elev": 16
      },
      {
       "at": "start",
       "dur": 70,
       "x": -4,
-      "y": 9.6,
-      "d": 13.5,
+      "y": 8.76,
+      "d": 21.83,
       "elev": 16
      },
      {
       "at": "rack",
       "dur": 30,
       "x": 6.5,
-      "y": 12.0,
-      "d": 118.0,
+      "y": 8.68,
+      "d": 118.92,
       "elev": 10
      }
     ],
@@ -234,11 +234,7 @@
       "color": "blue",
       "at": "nb+4",
       "until": "s2:voice-12",
-      "cut": true,
-      "xy": [
-       300,
-       560
-      ]
+      "cut": true
      },
      {
       "part": "hRack",
@@ -247,11 +243,7 @@
       "color": "amber",
       "at": "rack+40",
       "until": "s2:voice-12",
-      "cut": true,
-      "xy": [
-       760,
-       600
-      ]
+      "cut": true
      }
     ],
     "overlay": [
@@ -346,6 +338,27 @@
       "dur": 1
      },
      {
+      "layer": "hRow",
+      "at": "s2:start",
+      "until": "s2:model",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hRow",
+      "at": "s3:start",
+      "until": "s3:qty",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hRow",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "hRack",
       "at": "s2:start",
       "until": "s2:model",
@@ -367,6 +380,160 @@
       "dur": 1
      },
      {
+      "layer": "tTable",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tTable",
+      "at": "s3:size",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tStack",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tStack",
+      "at": "s3:size",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPiece",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPiece",
+      "at": "s3:size",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tKnife",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tKnife",
+      "at": "s3:size",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tRail",
+      "at": "s1:start-40",
+      "until": "s3:size",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tRail",
+      "at": "s3:qty",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPick",
+      "at": "s1:start-40",
+      "until": "s3:size",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPick",
+      "at": "s3:qty",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLine",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLine",
+      "at": "s5:ai",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap0",
+      "at": "s5:ai",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap1",
+      "at": "s5:ai",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap2",
+      "at": "s5:ai",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pShip",
+      "at": "s1:start-40",
+      "until": "s5:ai",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pShip",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "bShop",
       "at": "s1:start-40",
       "until": "s2:start",
@@ -403,90 +570,6 @@
      },
      {
       "layer": "tShop",
-      "at": "s3:qty",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "tTable",
-      "at": "s1:start-40",
-      "until": "s3:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "tTable",
-      "at": "s3:qty",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "tStack",
-      "at": "s1:start-40",
-      "until": "s3:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "tStack",
-      "at": "s3:qty",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "tPiece",
-      "at": "s1:start-40",
-      "until": "s3:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "tPiece",
-      "at": "s3:qty",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "tKnife",
-      "at": "s1:start-40",
-      "until": "s3:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "tKnife",
-      "at": "s3:qty",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "tRail",
-      "at": "s1:start-40",
-      "until": "s3:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "tRail",
-      "at": "s3:qty",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "tPick",
-      "at": "s1:start-40",
-      "until": "s3:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "tPick",
       "at": "s3:qty",
       "until": "s9:start+400",
       "opacity": 0,
@@ -711,76 +794,6 @@
      },
      {
       "layer": "pDock",
-      "at": "s6:start",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pLine",
-      "at": "s1:start-40",
-      "until": "s5:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pLine",
-      "at": "s6:start",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pLap0",
-      "at": "s1:start-40",
-      "until": "s5:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pLap0",
-      "at": "s6:start",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pLap1",
-      "at": "s1:start-40",
-      "until": "s5:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pLap1",
-      "at": "s6:start",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pLap2",
-      "at": "s1:start-40",
-      "until": "s5:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pLap2",
-      "at": "s6:start",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pShip",
-      "at": "s1:start-40",
-      "until": "s5:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pShip",
       "at": "s6:start",
       "until": "s9:start+400",
       "opacity": 0,
@@ -843,6 +856,20 @@
       "dx": -0.04
      },
      {
+      "layer": "hRow",
+      "at": "s1:start-40",
+      "until": "s1:nb-6",
+      "dur": 40,
+      "dx": -4.4
+     },
+     {
+      "layer": "hRow",
+      "at": "s1:nb+33",
+      "until": "s1:nb+36",
+      "dur": 3,
+      "dx": -0.04
+     },
+     {
       "layer": "hRack",
       "at": "s1:start-40",
       "until": "s1:rack+4",
@@ -858,6 +885,13 @@
      },
      {
       "layer": "hLaps",
+      "at": "s2:model+6",
+      "until": "s9:start+400",
+      "dur": 80,
+      "dx": 4.4
+     },
+     {
+      "layer": "hRow",
       "at": "s2:model+6",
       "until": "s9:start+400",
       "dur": 80,
@@ -944,8 +978,8 @@
       "layer": "rHose",
       "at": "s1:start-40",
       "until": "s4:cool+2",
-      "dur": 14,
-      "dy": 12,
+      "dur": 10,
+      "dy": 4,
       "fallIn": true,
       "bounce": 0.02
      },
@@ -1051,8 +1085,8 @@
       "layer": "cVar1",
       "at": "s1:start-40",
       "until": "s6:each+10",
-      "dur": 14,
-      "dy": 12,
+      "dur": 10,
+      "dy": 4,
       "fallIn": true,
       "bounce": 0.02
      },
@@ -1128,18 +1162,18 @@
     "shot": [
      {
       "at": "start",
-      "dur": 30,
+      "dur": 1,
       "x": 66.5,
-      "y": 11.6,
-      "d": 16.0,
+      "y": 11.42,
+      "d": 22.15,
       "elev": 6
      },
      {
       "at": "model",
-      "dur": 30,
+      "dur": 1,
       "x": -8.0,
-      "y": 9.4,
-      "d": 26.0,
+      "y": 8.77,
+      "d": 23.4,
       "elev": 22
      }
     ],
@@ -1164,11 +1198,7 @@
       "color": "amber",
       "at": "recipe",
       "until": "s2:model-4",
-      "cut": true,
-      "xy": [
-       540,
-       330
-      ]
+      "cut": true
      },
      {
       "part": "hLine",
@@ -1177,11 +1207,7 @@
       "color": "blue",
       "at": "model+20",
       "until": "s3:voice-12",
-      "cut": true,
-      "xy": [
-       300,
-       420
-      ]
+      "cut": true
      }
     ],
     "overlay": [
@@ -1301,26 +1327,26 @@
     "shot": [
      {
       "at": "start",
-      "dur": 30,
+      "dur": 1,
       "x": 110.0,
-      "y": 8.6,
-      "d": 24.0,
+      "y": 11.35,
+      "d": 62.41,
       "elev": 24
      },
      {
       "at": "size",
-      "dur": 30,
+      "dur": 1,
       "x": 132.0,
-      "y": 12.0,
-      "d": 46.0,
+      "y": 6.86,
+      "d": 87.21,
       "elev": 8
      },
      {
       "at": "qty",
-      "dur": 30,
+      "dur": 1,
       "x": -6.0,
-      "y": 9.4,
-      "d": 26.0,
+      "y": 8.77,
+      "d": 23.4,
       "elev": 22
      }
     ],
@@ -1340,11 +1366,7 @@
       "color": "amber",
       "at": "pattern",
       "until": "s3:size-4",
-      "cut": true,
-      "xy": [
-       300,
-       900
-      ]
+      "cut": true
      },
      {
       "part": "tRail",
@@ -1353,11 +1375,7 @@
       "color": "blue",
       "at": "size+8",
       "until": "s3:qty-4",
-      "cut": true,
-      "xy": [
-       300,
-       360
-      ]
+      "cut": true
      }
     ],
     "overlay": [
@@ -1527,26 +1545,26 @@
     "shot": [
      {
       "at": "start",
-      "dur": 30,
+      "dur": 1,
       "x": 180.5,
-      "y": 12.0,
-      "d": 32.0,
+      "y": 5.86,
+      "d": 92.71,
       "elev": 8
      },
      {
       "at": "nv",
-      "dur": 30,
+      "dur": 1,
       "x": 240,
-      "y": 8.0,
-      "d": 25.0,
+      "y": 5.82,
+      "d": 36.15,
       "elev": 62
      },
      {
       "at": "sys",
-      "dur": 30,
+      "dur": 1,
       "x": 297.5,
-      "y": 15.0,
-      "d": 64.0,
+      "y": 8.71,
+      "d": 115.14,
       "elev": 10
      }
     ],
@@ -1619,25 +1637,8 @@
       "en": "Base pattern",
       "color": "blue",
       "at": "base",
-      "until": "s4:nv-4",
-      "cut": true,
-      "xy": [
-       280,
-       380
-      ]
-     },
-     {
-      "part": "sTape",
-      "text": "照身材修改",
-      "en": "Alter to fit",
-      "color": "amber",
-      "at": "fit+4",
-      "until": "s4:nv-4",
-      "cut": true,
-      "xy": [
-       790,
-       380
-      ]
+      "until": "s4:nv-2",
+      "cut": true
      },
      {
       "part": "gChip",
@@ -1646,11 +1647,7 @@
       "color": "blue",
       "at": "ref",
       "until": "s4:sys-4",
-      "cut": true,
-      "xy": [
-       300,
-       380
-      ]
+      "cut": true
      }
     ],
     "overlay": [
@@ -1804,18 +1801,18 @@
     "shot": [
      {
       "at": "start",
-      "dur": 30,
+      "dur": 1,
       "x": 352.0,
-      "y": 6.4,
-      "d": 30.0,
+      "y": 2.66,
+      "d": 51.83,
       "elev": 65
      },
      {
       "at": "ai",
-      "dur": 30,
+      "dur": 1,
       "x": 368.0,
-      "y": 12.0,
-      "d": 96.0,
+      "y": 8.96,
+      "d": 119.26,
       "elev": 10
      }
     ],
@@ -1839,11 +1836,7 @@
       "color": "blue",
       "at": "nb",
       "until": "s5:ai-4",
-      "cut": true,
-      "xy": [
-       300,
-       380
-      ]
+      "cut": true
      },
      {
       "part": "pShip",
@@ -1852,11 +1845,7 @@
       "color": "amber",
       "at": "ai+10",
       "until": "s6:voice-12",
-      "cut": true,
-      "xy": [
-       760,
-       330
-      ]
+      "cut": true
      }
     ],
     "overlay": [
@@ -1962,10 +1951,10 @@
     "shot": [
      {
       "at": "start",
-      "dur": 30,
+      "dur": 1,
       "x": 423.0,
-      "y": 12.5,
-      "d": 150.0,
+      "y": 8.8,
+      "d": 114.21,
       "elev": 8
      }
     ],
@@ -1995,34 +1984,7 @@
       "until": "s9:end"
      }
     ],
-    "labels": [
-     {
-      "part": "cLaps",
-      "text": "同一款 × 很多台",
-      "en": "Same model × many",
-      "color": "blue",
-      "at": "nb",
-      "until": "s7:start-2",
-      "cut": true,
-      "xy": [
-       290,
-       380
-      ]
-     },
-     {
-      "part": "cRacks",
-      "text": "每一櫃 × 量身",
-      "en": "Each rack × fitted",
-      "color": "amber",
-      "at": "each",
-      "until": "s7:start-2",
-      "cut": true,
-      "xy": [
-       790,
-       330
-      ]
-     }
-    ],
+    "labels": [],
     "overlay": [
      {
       "type": "section",
@@ -2122,7 +2084,7 @@
       "dur": 150,
       "x": 423.0,
       "y": 12.5,
-      "d": 165.0,
+      "d": 165,
       "elev": 9
      }
     ],
@@ -2207,7 +2169,7 @@
       "dur": 1,
       "x": 423.0,
       "y": 12.5,
-      "d": 165.0,
+      "d": 165,
       "elev": 9
      }
     ],
