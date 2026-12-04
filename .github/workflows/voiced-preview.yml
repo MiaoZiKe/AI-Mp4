@@ -52,16 +52,17 @@ jobs:
       - name: 切幕、對齊、時間軸
         id: p
         run: |
+          set +e
           S=$(sed -n 1p ci-job.txt); TAKE=$(sed -n 2p ci-job.txt); RUN=$(sed -n 3p ci-job.txt)
           [ -n "$RUN" ] && eval "$(grep -E '^export ' "$RUN")"
           export ALIGN_PROVIDER=fa
           mkdir -p out-preview; L=out-preview/$S-prep.log; : > $L
           step() { echo "== $*" | tee -a $L; "$@" >> $L 2>&1; local e=$?; echo "exit $e" | tee -a $L; [ $e = 0 ] || tail -40 $L; return $e; }
-          [ -f videos/$S/genscript.py ] && step python3 videos/$S/genscript.py
+          [ -f videos/$S/genscript.py ] && { step python3 videos/$S/genscript.py || exit 1; }
           RAW=public/$(node scripts/tts-take.mjs $S --hash); mkdir -p "$(dirname "$RAW")"; cp "$TAKE" "$RAW"; echo "原始錄音 → $RAW" | tee -a $L
-          step node scripts/tts-take.mjs $S --resplit
-          step npm run align $S -- --force
-          [ -f videos/$S/genscript.py ] && step python3 videos/$S/genscript.py
+          step node scripts/tts-take.mjs $S --resplit || exit 1
+          step npm run align $S -- --force || { echo "fa 失敗，改 auto 再試" | tee -a $L; ALIGN_PROVIDER=auto step npm run align $S -- --force || exit 1; }
+          [ -f videos/$S/genscript.py ] && { step python3 videos/$S/genscript.py || exit 1; }
           step npm run validate $S || true
           step python3 scripts/three/pace-check.py $S ${PACE_PROFILE:+--profile=$PACE_PROFILE} || true
           N=$(python3 -c "import json;print(json.load(open('videos/$S/storyboard.json'))['totalFrames'])")
