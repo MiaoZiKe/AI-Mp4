@@ -25,14 +25,24 @@ if PROFILE == "v7":
         # hl／co／minSec 以 script.json 為準（舊 storyboard 沒帶旗標也能量；新版 align／subs 會帶）
         fl = {c["id"]: c for c in next((x for x in sc["scenes"] if x["id"] == s0["id"]), {}).get("cues", [])}
         cs = [{**fl.get(c["id"], {}), **c} for c in s0.get("cues", []) if c.get("sceneFrame") is not None]
-        shots = [c for c in cs if not c.get("hl")]
-        ts = [0.0] + [c["sceneFrame"] / fps for c in shots]; end = s0["durationFrames"] / fps
-        need = [SHOT_MIN] + [c.get("minSec") or (SHOT_MIN_CO if c.get("co") else SHOT_MIN) for c in shots]
-        for i, t in enumerate(ts):
-            ln = (ts[i + 1] if i + 1 < len(ts) else end) - t
-            if ln < need[i] - 1e-6: short.append(f"{s0['id']}@{t:.2f}={ln:.2f}<{need[i]}")
+        # 12-05 ②主控裁示：與 genscript 鏡頭檢查同口徑——
+        #  ① 幕首到第一個換鏡 cue 不足 1.5 秒＝同機位（轉場進來後第一個動作），與該 cue 合併計算，不單獨算一段；
+        #  ② co 公司卡不打斷換鏡序列，另量「卡出現到幕尾」≥ minSec 或 2.0 秒（外商 2.5 用 minSec 指定）；
+        #  ③ 其後兩個換鏡 cue 相距不足 1.5 秒仍算不足（該改 hl 或挪錨點）。
+        end = s0["durationFrames"] / fps; last = 0.0; ts = []; head = True
+        for c in [c for c in cs if not c.get("hl") and not c.get("co")]:
+            t = c["sceneFrame"] / fps
+            if head and t < SHOT_MIN: last = t; head = False; continue   # ①
+            ln = t - last
+            if ln < SHOT_MIN - 1e-6 and not head: short.append(f"{s0['id']}@{last:.2f}={ln:.2f}<{SHOT_MIN}")
+            ts.append(last); last = t; head = False
+        ts.append(last)
+        if end - last < SHOT_MIN - 1e-6: short.append(f"{s0['id']}@{last:.2f}={end - last:.2f}<{SHOT_MIN}（末段）")
+        for c in [c for c in cs if c.get("co")]:   # ②
+            t = c["sceneFrame"] / fps; need = c.get("minSec") or SHOT_MIN_CO
+            if end - t < need - 1e-6: short.append(f"{s0['id']}@{t:.2f}={end - t:.2f}<{need}（公司卡到幕尾）")
         nshot += len(ts)
-    print(f"  鏡頭（非 hl 的 cue＋幕首）共 {nshot} 段")
+    print(f"  鏡頭（非 hl／co 的 cue＋幕首，幕首 <1.5 秒併入）共 {nshot} 段")
     if short: fails.append(f"鏡頭停留不足（一般 ≥{SHOT_MIN}、公司卡 ≥{SHOT_MIN_CO} 秒）{len(short)} 處：{short[:12]}")
 print(("✔" if not fails else "✖") + f" 語速 {slug}：含停頓 {cps:.2f} 字/秒；念完到換幕 {min(tails):.2f}–{max(tails):.2f} 秒（中位 {sorted(tails)[len(tails)//2]:.2f}）；atempo {at}", *fails, sep="\n  " if fails else "")
 sys.exit(3 if fails else 0)
