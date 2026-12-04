@@ -161,7 +161,7 @@ P["s2"] = {"zoom": [{"to": "rack", "at": CC, "dur": 1}],
             lab("rBus", "銅排", "Busbar", "amber", "bus", "s3:start-4", xy=[820, 960])],
  "overlay": [card("s2", "rk-ladder", "這一層：整櫃（L11）", "常見分法，各廠不同", {"layer": "layer", "host": "host", "sw": "sw", "box": "box", "cu": "cu", "pipe": "pipe", "bus": "bus"})]}
 P["s3"] = {"zoom": [{"to": "bldg", "at": CC, "dur": 1}],
- "shot": [shot("start", BX, 8.6, 62.0, 14, 1, yaw=0.0), shot("all-6", BX, 8.6, 56.0, 10, 30), shot("enough-6", BX + 20.0, 2.75, 11.0, 4, 30)],
+ "shot": [shot("start", BX, 8.6, 62.0, 14, 1, yaw=0.0), shot("all-6", BX, 8.6, 56.0, 10, 30), shot("enough-6", BX + 20.0, 2.75, 16.0, 4, 30)],
  "run": [run("bTick", "unit", "s4:start", 10), run("bLamp", "all", "s4:start", 20), *[run(f"bWater{f}", f"all+{f * 2}", "s4:start", 8) for f in range(6)],
          run("bMainFlow", "all", "s4:start", 12), run("bPowFlow", "all", "s4:start", 12), run("bGwNdl", "pres", "s4:start", 30), run("bGeNdl", "amp", "s4:start", 30)],
  "labels": [],
@@ -173,7 +173,7 @@ P["s4"] = {"zoom": [{"to": "flow", "at": CC, "dur": 1}],
  "labels": [lab("rGpu", "72 顆 GPU", "72 GPUs", "blue", "gpu", "data-6", xy=[760, 420])],
  "overlay": [card("s4", "rk-flow", "整櫃一起跑", "示意", {"rack": "rack", "gpu": "gpu", "data": "data", "elec": "elec", "cool": "cool", "run": "run", "hold": "hold"})]}
 P["s5"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
- "shot": [shot(CC, RX, YF, DF, 12, 40, yaw=0.0), shot("link-2", RX, YF, DF, 10, 40, yaw=-0.45), shot("cyc-2", RX, YF, DF, 12, 40, yaw=0.0), shot(f"us{PAN0 + 14:+d}", QX + 1.0, 7.8, 30.0, 12, PAN)],
+ "shot": [shot(CC, RX, YF, DF, 12, 40, yaw=0.0), shot("link-2", RX, YF, DF, 10, 40, yaw=-0.3), shot("cyc-2", RX, YF, DF, 12, 40, yaw=0.0), shot(f"us{PAN0 + 14:+d}", QX + 1.0, 7.8, 30.0, 12, PAN)],
  "run": [run("rLedCycle", "cyc", "us", 8), run("rLedOn", "load", "s6:start", 8), run("rSup", "load", "us+20", 8, speed=1.6), run("rRet", "load", "us+20", 8, speed=1.6), run("qFlow", "lc+18", "s6:start", 10)],
  "labels": [lab("qRing", "快接頭", "Quick disconnect", "blue", "lc", "s6:voice-16", xy=[760, 400])],
  "overlay": [card("s5", "rk-asus", "華碩：新一代機櫃驗證", "公司公布", {"asus": "asus", "link": "link", "pwr": "pwr", "cyc": "cyc", "load": "load"}, until="s5:smc"),
@@ -186,11 +186,12 @@ for i in range(1, 7): move(f"qSp{i}", "s5:lc+10", FAR, 6, dx=round(-0.76 * i / 6
 P["s6"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", TX - 1.0, 6.2, 96.0, 6, PAN), shot("hall-14", DX + 3.5, 12.0, 84.0, 12, PAN)],
  "run": [run("tRoll", "voice-26", None, 66), run("dLedOn", "plug+12", "s7:start", 18), run("dSup", "use", "s7:start", 10), run("dRet", "use+4", "s7:start", 10), run("dPow", "plug+10", "s7:start", 10), run("dPump", "use", "s7:start", 10), run("dPrim", "qnt", "s7:start", 10), run("dPrim2", "qnt+6", "s7:start", 10)],
- "labels": [lab("dCdu", "冷卻液分配裝置", "CDU", "blue", "use", "s7:voice-16", xy=[880, 330])],
+ "labels": [lab("dCdu", "冷卻液分配裝置", "CDU", "blue", "use", "s7:voice-16", xy=[700, 330])],
  "overlay": [card("s6", "rk-ship", "測完出貨到機房", "廠商說", {"say": "say", "ship": "ship", "hall": "hall", "plug": "plug", "use": "use"}, until="s6:qnt"),
              card("s6", "rk-qct", "廣達旗下雲達", "公司公布", {"qnt": "qnt", "qct": "qct", "test": "test"}, at="qnt")]}
 VIS.append({"layer": "tTruck", "at": T0, "until": "s6:voice-26", "dur": 66, "dx": -18.0})   # 物理 P1：18 單位、66 幀，輪子轉角同一個數
-vis("rSideR", [(T0, "s3:start")])   # 右側板掀開後拆下（幕 3 換站時），幕 4 起看背面不被擋
+vis("rSideR", [(T0, "s3:start")])
+for _l in ["bBldg", "bPipe", "bLamp", "bTick"]: vis(_l, [(T0, "s3:enough+30")])   # 錶特寫到位後大樓已在畫面外，不再算進主素材框   # 右側板掀開後拆下（幕 3 換站時），幕 4 起看背面不被擋
 plug("dHose", "s6:plug", 1.6, 10); plug("dWhip", "s6:plug+6", 2.0, 10)
 P["s7"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", RX, 13.0, 150.0, 16, PAN), shot("next-6", RX, 13.0, 138.0, 16, 40)],

@@ -702,8 +702,8 @@ actions.rBusHi = { type: "pulse", parts: ["rBusBar"], color: "powC", glow: 0.9, 
 actions.rSideOpen = { type: "rotate", _說明: "右側板沿後緣鉸鏈往外掀開（緩起緩停），之後保持打開", parts: ["rSideRP", "rSideRLatch", "rSideRRib", "rSideRSeam", ...SCR], axis: [0, 1, 0], angle: 100, hold: true,
   pivots: Object.fromEntries(["rSideRP", "rSideRLatch", "rSideRRib", "rSideRSeam", ...SCR].map((id) => [id, [rx1 + 0.09, 11.5, rz0 + 0.25]])) };   // 機構 M6
 // 管內水流：泵浦推動、沿管彎轉向；供水藍往上、回水紅往下；電流沿銅排；資料沿銅線束（三者路徑不交疊）
-actions.rSup = { type: "flow", layer: "rMan", path: [[-MX, 0.05, -6.25], [-MX, 0.7, -6.25], [-MX, 0.7, MZ], [-MX, MY1 - 0.3, MZ]], n: 14, size: 0.13, shape: "dot", rate: 0.35, color: "supDC", track: false };
-actions.rRet = { type: "flow", layer: "rMan", path: [[MX, MY1 - 0.3, MZ], [MX, 0.7, MZ], [MX, 0.7, -6.25], [MX, 0.05, -6.25]], n: 14, size: 0.13, shape: "dot", rate: 0.35, color: "retDC", track: false };
+actions.rSup = { type: "flow", layer: "rMan", path: [[-MX, 0.05, -5.6], [-MX, 0.7, -5.6], [-MX, 0.7, MZ], [-MX, MY1 - 0.3, MZ]], n: 14, size: 0.13, shape: "dot", rate: 0.35, color: "supDC", track: false };
+actions.rRet = { type: "flow", layer: "rMan", path: [[MX, MY1 - 0.3, MZ], [MX, 0.7, MZ], [MX, 0.7, -5.6], [MX, 0.05, -5.6]], n: 14, size: 0.13, shape: "dot", rate: 0.35, color: "retDC", track: false };
 actions.rHeroS = { type: "flow", layer: "rHero", path: [[-MX, HYH, -4.86], [-MX, HYH, -4.2], [-1.9, HYH, -4.2], [-1.9, HYH, 3.6], [-1.2, HYH, 3.6], [-1.2, HYH, -1.2], [0, HYH, -1.2]], n: 9, size: 0.1, shape: "dot", rate: 0.4, color: "supDC", track: false };
 actions.rHeroR = { type: "flow", layer: "rHero", path: [[0, HYH, -1.2], [1.2, HYH, -1.2], [1.2, HYH, 3.6], [1.9, HYH, 3.6], [1.9, HYH, -4.2], [MX, HYH, -4.2], [MX, HYH, -4.86]], n: 9, size: 0.1, shape: "dot", rate: 0.4, color: "retDC", track: false };
 actions.rData = { type: "flow", _說明: "資料：運算托盤經銅線束到交換器（上下兩段，示意）", layer: "rCbl", path: [[-1.2, UY(28), CZ + 0.18], [-1.2, UY(13), CZ + 0.18]], n: 7, lanes: 4, laneDir: [1, 0, 0], laneGap: 0.8, size: 0.09, shape: "dot", rate: 0.9, color: "dataC", track: false };
