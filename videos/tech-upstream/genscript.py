@@ -35,7 +35,7 @@ S = [
  [("sell", "賣晶片"), ("ph", "手機"), ("mt", "聯發科"), ("net", "網通"), ("rt", "瑞昱")], ["賣晶片", "聯發科", "瑞昱"], ["聯發科官網、數位時代、Wikipedia"], 0.15),
 ("s7", "payoff", "螢幕每個點亮多少，靠驅動晶片，聯詠、奇景在做；觸控晶片判斷手指在哪，義隆在做。",
  ["螢幕每個點亮多少", "靠驅動晶片", "聯詠 奇景在做", "觸控晶片", "判斷手指在哪", "義隆在做"], ["How bright each pixel glows", "is set by driver chips—", "Novatek and Himax make those;", "touch chips", "find where your finger is—", "Elan makes those."],
- [("disp", "驅動晶片"), ("nv", "聯詠"), ("hx", "奇景"), ("touch", "觸控"), ("fing", "手指"), ("el", "義隆")], ["驅動晶片", "觸控", "聯詠"], ["聯合報、SEC 20-F、優分析、數位時代"], 0.15),
+ [("disp", "驅動晶片"), ("nv", "聯詠"), ("hx", "奇景"), ("touch", "觸控"), ("fing", "手指"), ("el", "哪")], ["驅動晶片", "觸控", "聯詠"], ["聯合報、SEC 20-F、優分析、數位時代"], 0.15),
 ("s8", "payoff", "固態硬碟的控制晶片，像倉庫管理員，決定資料放哪格，群聯、慧榮在做。",
  ["固態硬碟的控制晶片", "像倉庫管理員", "決定資料放哪格", "群聯 慧榮在做"], ["An SSD's controller chip", "is like a warehouse keeper,", "deciding which slot data goes in—", "Phison and Silicon Motion make those."],
  [("ssd", "固態硬碟"), ("wh", "倉庫"), ("slot", "放哪格"), ("ph", "群聯"), ("sm", "慧榮")], ["SSD", "倉庫管理員", "群聯"], ["T 客邦、SEC 20-F、旺得富"], 0.15),
@@ -50,7 +50,7 @@ S = [
  [("mcu", "微控制器"), ("nu", "新唐"), ("opt", "光學感測"), ("px", "原相")], ["微控制器", "光學感測", "新唐"], ["DIGITIMES、聯合報、天下雜誌、優分析"], 0.15),
 ("s12", "payoff", "記憶體比較特別，南亞科、華邦電、旺宏自己設計，也自己有工廠。",
  ["記憶體比較特別", "南亞科 華邦電 旺宏", "自己設計", "也自己有工廠"], ["Memory is different:", "Nanya, Winbond and Macronix", "design their own chips", "and also run their own fabs."],
- [("mem", "記憶體"), ("na", "南亞科"), ("wb", "華邦電"), ("mx", "旺宏"), ("fab", "工廠")], ["記憶體", "南亞科", "自己有工廠"], ["數位時代、Taipei Times、口袋學堂"], 0.15),
+ [("mem", "記憶體"), ("na", "南亞科"), ("wb", "華邦電"), ("mx", "旺宏"), ("fab", "自己有工廠")], ["記憶體", "南亞科", "自己有工廠"], ["數位時代、Taipei Times、口袋學堂"], 0.15),
 ("s13", "cta", "整理一下，晶片設計分兩類：賣工具服務的，有設計軟體、矽智財、設計服務；賣晶片的，照用途分，從手機、螢幕到伺服器、記憶體，台灣都有公司在做。留言 設計公司，拿資料。",
  ["整理一下", "晶片設計分兩類", "賣工具服務的", "有設計軟體", "矽智財 設計服務", "賣晶片的 照用途分", "從手機 螢幕", "到伺服器 記憶體", "台灣都有公司在做", "留言「設計公司」", "拿資料"],
  ["To sum up,", "chip design comes in two kinds:", "tools and services—", "design software,", "silicon IP, design services;", "and chips, sorted by use,", "from phones and screens", "to servers and memory—", "Taiwan has companies in each.", "Comment \"design company\"", "for the notes."],
@@ -79,6 +79,9 @@ CUE_FLAGS = {
  "s13": {"sum": "hl", "tool": "hl", "use": "hl"},
 }
 CUE_MIN = {("s3", "foreign"): 2.5}
+# 12-05 正式片前修鏡頭停留（pace-check v7 不足 2 處）：停留＝幕尾減 cue 起點，幕尾由配音決定、不能延，只能把 cue 起點前移到念前一點。
+#   s7 el（義隆公司卡，要 ≥2.0）：錨點「義隆」6.74→「哪」（手指在哪）約 −0.33 秒 → 停留約 2.07；前一鏡 touch 約 1.60（≥1.5）。公司卡 3D 標誌落下動畫約 0.5 秒，落定時正好念到義隆。
+#   s12 fab（工廠鏡頭，要 ≥1.5）：錨點「工廠」→「自己有工廠」約 −0.43 秒 → 停留約 1.70。
 def cue_obj(sid, a, b):
     d = {"id": a, "text": b}; fl = CUE_FLAGS.get(sid, {}).get(a)
     if fl == "hl": d["hl"] = True
