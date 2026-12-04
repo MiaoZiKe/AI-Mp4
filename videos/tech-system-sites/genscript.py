@@ -170,10 +170,10 @@ def gwin(lay, start):   # 地圖站的層：從 start 起才出現（之後跟�
     VIS.append(hid(lay, T0, start, 6))
     vis(lay, wins)
 HI_W = {   # Andy 12-04 退件：念到哪亮哪、維持到換幕（地圖站時間窗內）
- "Tw": [("s1:line", "s2:start"), ("s6:land", "s6:mkt+12")],
+ "Tw": [("s1:line", "s2:start"), ("s6:start", "s6:mkt")],
  "Mx": [("s1:mx", "s2:start"), ("s4:start", "s4:asm"), ("s6:tariff", "s7:start"), ("s7:start", "s7:next")],
  "Tx": [("s1:tx", "s2:start"), ("s5:start", "s5:wis2"), ("s7:start", "s7:next")],
- "Us": [("s6:start", "s6:land"), ("s6:mkt+12", "s7:start")],
+ "Us": [("s6:mkt", "s7:start")],
 }
 for k, wins in HI_W.items():
     for lay in (f"g{k}Hi", f"gOut{k}"):
@@ -181,7 +181,7 @@ for k, wins in HI_W.items():
             VIS[:] = [v for v in VIS if v.get("layer") != lay]
             vis(lay, wins, 4)
 PIN_W = {   # art-director r2 必改 A：沒念到的定位點不出現，念到的才出現（高對比紅＋白色脈衝圈）
- "gPinTw": [("s1:line", "s2:start"), ("s6:land", "s6:mkt+12")],
+ "gPinTw": [("s1:line", "s2:start"), ("s6:start", "s6:mkt")],
  "gPinGdl": [("s1:mx", "s2:start"), ("s4:start", "s4:asm"), ("s6:tariff", "s7:start"), ("s7:start", "s7:next")],
  "gPinFw": [("s1:tx", "s2:start"), ("s5:wis-5", "s5:wis2"), ("s7:start", "s7:next")],
  "gPinHou": [("s5:fox", "s5:wis2")],
@@ -265,9 +265,9 @@ P["s5"] = {"zoom": [{"to": "tx", "at": CC, "dur": 1}],
              sec("sites-fw", "s5:wis2", "s5:nv2", "德州：緯創沃斯堡新廠", "", {"wis": "wis2", "fw": "fw", "open": "open"}, cut=True),
              sec("sites-mod", "s5:nv2", nxt("s5"), "德州：做運算模組", "", {"nv": "nvsay", "mod": "mod"}, cut=True)]}
 P["s6"] = {"zoom": [{"to": "why", "at": CC, "dur": 1}],
- "shot": [S_("mxus", "start"), S_("tok", "land", 24), S_("mxus", "mkt+12")],
+ "shot": [S_("tok", "start"), S_("mxus", "mkt")],   # 機構 r3：念到「市場在美國」當下切到美國
  "run": [run("gDashHi", "tariff", "s7:start", 6)],
- "labels": [lab("gUsPin", "美國", "U.S.", "blue", "start+6", "s6:land-1", xy=[850, 760], flag="US"), lab("gPinTw", "台灣", "Taiwan", "mint", "land", "s6:mkt+9", xy=[240, 420], flag="TW"), lab("gUsPin", "美國", "U.S.", "blue", "mkt+10", "end", xy=[850, 760], flag="US"), lab("gPinGdl", "墨西哥", "Mexico", "amber", "tariff", "end", xy=[800, 960], flag="MX")],
+ "labels": [lab("gPinTw", "台灣", "Taiwan", "mint", "start+6", "s6:mkt-3", xy=[240, 420], flag="TW"), lab("gUsPin", "美國", "U.S.", "blue", "mkt+2", "end", xy=[850, 760], flag="US"), lab("gPinGdl", "墨西哥", "Mexico", "amber", "tariff", "end", xy=[800, 960], flag="MX")],
  "overlay": [sec("sites-why", C, "s6:land", "緯創董事長提到三點", "限緯創", {"why": "why", "wis": "wis", "land": "land", "mkt": "mkt", "tariff": "tariff"}, cut=True),
              sec("sites-why", "s6:land", nxt("s6"), "緯創董事長提到三點", "限緯創", {"why": "land", "wis": "land", "land": "land", "mkt": "mkt", "tariff": "tariff"}, cut=True, noLogo=True)]}   # 鏡頭開始移動後，卡片不再放 LOGO（公司卡期間單一靜止鏡頭）
 P["s7"] = {"zoom": [{"to": "you", "at": CC, "dur": 1}],

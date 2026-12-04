@@ -110,7 +110,7 @@ LAY("gLand", [R3(u1 - u0), 0.3, GX + (u0 + u1) / 2, 0.1])
 n = 0
 for f in load("ne_50m_land.geojson") if os.path.exists(os.path.join(NE, "ne_50m_land.geojson")) else []:
     for ring in rings(f["geometry"]):
-        for r in preps(ring, 0.18, 0.6): polypart(f"gLand{n}", "gLand", r, 0.12, "gLand"); n += 1
+        for r in preps(ring, 0.07, 0.6): polypart(f"gLand{n}", "gLand", r, 0.12, "gLand"); n += 1
 C = {f["properties"]["ADMIN"]: f for f in load("countries.geojson")}
 def biggest(name, k=1, eps=0.06):
     rs = sorted((prep(r, eps, 0.02) for r in rings(C[name]["geometry"])), key=lambda r: -abs(area(r)) if r else 0)
