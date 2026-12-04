@@ -323,7 +323,7 @@ BOX("rSideRP", "rSideR", rx1, rx1 + 0.06, YB, YB + RH, rz0 + 0.2, rz1 - 0.2, "ra
 BOX("rSideRLatch", "rSideR", rx1 + 0.06, rx1 + 0.12, YB + 11, YB + 11.8, rz1 - 1.4, rz1 - 1.1, "chrome");
 BOX("rSideRRib", "rSideR", rx1 + 0.06, rx1 + 0.09, YB + 0.4, YB + RH - 0.4, -0.05, 0.05, "seam");
 BOX("rSideRSeam", "rSideR", rx1 + 0.06, rx1 + 0.08, YB + RH / 2 - 0.02, YB + RH / 2 + 0.02, rz0 + 0.3, rz1 - 0.3, "seam");
-P({ id: "rSideRScr", layer: "rSideR", shape: "cyl", size: [0.06, 0.04], rot: HX, pos: [0, 0, 0], at: [2, 6, 10, 14, 18].flatMap((y) => [[rx1 + 0.08, YB + y, rz0 + 0.5], [rx1 + 0.08, YB + y, rz1 - 0.5]]), mat: "chrome" });
+const SCR = [2, 6, 10, 14, 18].flatMap((y) => [[rx1 + 0.08, YB + y, rz0 + 0.5], [rx1 + 0.08, YB + y, rz1 - 0.5]]).map((q, i) => P({ id: `rSideRScr${i}`, layer: "rSideR", shape: "cyl", size: [0.06, 0.04], rot: HX, pos: q.map(R2), mat: "chrome" }).id);
 P({ id: "rSideRHinge", layer: "rSideR", shape: "cyl", size: [0.07, 0.6], rot: V, pos: [0, 0, 0], at: [3, 11, 19].map((y) => [rx1 + 0.09, YB + y, rz0 + 0.25]), mat: "chrome" });
 
 // ── 2 運算托盤／3 交換器托盤／9 電源層（正面細節＋背面接點）──
@@ -380,7 +380,7 @@ LAY("rCmpT", [6, 4, 0, UY(25)]); LEDS.push(TRAYGROUP("rCmpT", U_CMPT, "cmp"));
 LAY("rPwrT", [6, 1.5, 0, UY(31)]); LEDS.push(TRAYGROUP("rPwrT", U_PWRT, "pwr"));
 // 主角托盤（最上一層運算托盤）：同樣的正面，上蓋透明，看得見冷板與水管
 LAY("rHero", [6, 0.6, 0, UY(29)]); LEDS.push(TRAYGROUP("rHero", [U_HERO], "cmp"));
-const HY0 = UY(U_HERO), HYP = R2(HY0 + 0.08), HYH = R2(HY0 + 0.24);
+const HY0 = UY(U_HERO), HYP = R2(HY0 + 0.08), HYH = R2(HY0 + 0.2);   // 物理 P5：和托盤外軟管同高
 parts.find((q) => q.id === "rHeroBody").mat = "hous";
 BOX("rHeroFloor", "rHero", -2.5, 2.5, HY0 + 0.01, HY0 + 0.05, TZB + 0.1, TZF - 0.1, "tray");
 BOX("rHeroBoard", "rHero", -2.3, 2.3, HY0 + 0.05, HY0 + 0.09, -3.2, 4.6, "pcbT");
@@ -423,16 +423,17 @@ LAY("rMan", [6, 21, 0, 11]);
 const MY1 = UY(U_PWRT[2]) + 0.6;
 for (const [s, mt, k] of [[-1, "sup", "S"], [1, "ret", "R"]]) {
   const x = s * MX;
-  PIPEA(`rMan${k}`, "rMan", [[x, 0.02, -6.25], [x, 0.7, -6.25], [x, 0.7, MZ], [x, MY1, MZ]], MR, mt, { jmat: mt });
+  PIPEA(`rMan${k}`, "rMan", [[x, 0.02, -5.6], [x, 0.7, -5.6], [x, 0.7, MZ], [x, MY1, MZ]], MR, mt, { jmat: mt });   // 機構 M1：下彎點在機櫃內，從底座穿出
   SPH(`rMan${k}Cap`, "rMan", MR * 1.1, x, MY1, MZ, mt);
   PA(`rMan${k}Port`, "rMan", "cyl", [0.07, 0.2], TRY.map((y) => [x, y, -4.86]), mt);
   PA(`rMan${k}Qf`, "rMan", "cyl", [0.095, 0.28], TRY.map((y) => [x, y, -4.62]), "steel2");
   PA(`rMan${k}Ring`, "rMan", "tube", [0.118, 0.095, 0.07], TRY.map((y) => [x, y, -4.53]), mt);
-  PA(`rMan${k}Clamp`, "rMan", "tube", [0.2, MR, 0.12], Array.from({ length: 7 }, (_, i) => [x, 1.8 + i * 3, MZ]), "dark", { rot: V });
-  PA(`rMan${k}Brk`, "rMan", "box", [0.5, 0.12, 0.08], Array.from({ length: 7 }, (_, i) => [x + s * 0.32, 1.8 + i * 3, MZ - 0.16]), "steel");
-  PA(`rMan${k}Valve`, "rMan", "box", [0.5, 0.06, 0.1], [[x, 0.7, -5.9]], "warnY");
+  PA(`rMan${k}Clamp`, "rMan", "tube", [0.2, MR, 0.12], Array.from({ length: 5 }, (_, i) => [x, 1.8 + i * 3, MZ]), "dark", { rot: V });
+  PA(`rMan${k}Brk`, "rMan", "box", [0.33, 0.12, 0.08], Array.from({ length: 5 }, (_, i) => [s * 2.405, 1.8 + i * 3, MZ - 0.16]), "steel");
+  PA(`rMan${k}Seat`, "rFrame", "box", [0.12, 0.24, 0.12], Array.from({ length: 5 }, (_, i) => [s * 2.63, 1.8 + i * 3, MZ - 0.24]), "steel");   // 機構 M3：立軌上的固定座（不動）
+  PA(`rMan${k}Valve`, "rMan", "box", [0.5, 0.06, 0.1], [[x, 0.89, -5.35]], "warnY");
 }
-P({ id: "rFloorGrom", layer: "rFrame", shape: "tube", size: [0.3, 0.17, 0.04], rot: V, pos: [0, 0.02, 0], at: [[-MX, 0, -6.25], [MX, 0, -6.25]], mat: "dark" });
+P({ id: "rFloorGrom", layer: "rFrame", shape: "tube", size: [0.3, 0.17, 0.04], rot: V, pos: [0, 0.02, 0], at: [[-MX, 0.5, -5.6], [MX, 0.5, -5.6]], mat: "dark" });   // 底座穿管護圈
 
 // ── 8 銅排（直立金屬條、絕緣護蓋、每層接點夾、反光金屬）──
 LAY("rBus", [1, 16, 0, 9]);
@@ -445,13 +446,13 @@ PA("rBusBrk", "rBus", "box", [0.6, 0.14, 0.3], [[0, BY0 - 0.1, BZ], [0, BY1 + 0.
 // ── s1 托盤推車：正面一座高架推車，托盤先擺在上面（亮綠燈），再沿 -z 推進機櫃 ──
 const DZ = 10.6;   // 托盤在推車上時的 z 位移
 LAY("yDolly", [7, 22, 0, 11]);
-const YZ0 = TZB + DZ + 0.3, YZ1 = TZF + DZ - 0.6;
+const YZ0 = TZB + DZ + 0.3, YZ1 = TZF + DZ + 0.95;   // 機構 M7
 PA("yDollyPost", "yDolly", "box", [0.16, 16.2, 0.16], [[-2.95, 0.6 + 8.1, YZ0], [2.95, 0.6 + 8.1, YZ0], [-2.95, 0.6 + 8.1, YZ1], [2.95, 0.6 + 8.1, YZ1]], "steel2");
 BOX("yDollyBase", "yDolly", -3.1, 3.1, 0.45, 0.6, YZ0 - 0.2, YZ1 + 0.2, "steel");
 PA("yDollyRail", "yDolly", "box", [0.08, 0.06, R2(YZ1 - YZ0)], [...U_PWRB, ...U_CMPB, ...U_SW, ...U_CMPT, U_HERO, ...U_PWRT].flatMap((u) => [[-2.62, UY(u) + 0.03, (YZ0 + YZ1) / 2], [2.62, UY(u) + 0.03, (YZ0 + YZ1) / 2]]), "steel2");
 PA("yDollyBr", "yDolly", "box", [0.1, 0.1, R2(YZ1 - YZ0)], [[-2.95, 16.8, (YZ0 + YZ1) / 2], [2.95, 16.8, (YZ0 + YZ1) / 2]], "steel2");
-P({ id: "yDollyPush", layer: "yDolly", shape: "cyl", size: [0.07, 5.9], rot: HX, pos: [0, 10, R2(YZ1 + 0.5)], mat: "rubber" });
-PA("yDollyPushA", "yDolly", "box", [0.08, 0.08, 0.5], [[-2.95, 10, YZ1 + 0.25], [2.95, 10, YZ1 + 0.25]], "steel2");
+P({ id: "yDollyPush", layer: "yDolly", shape: "cyl", size: [0.07, 5.9], rot: HX, pos: [0, 10, 16.9], mat: "rubber" });
+PA("yDollyPushA", "yDolly", "box", [0.08, 0.08, R2(16.9 - YZ1)], [[-2.95, 10, (16.9 + YZ1) / 2], [2.95, 10, (16.9 + YZ1) / 2]], "steel2");
 const YW = []; const YWR = 0.22;
 [[-2.6, YZ0], [2.6, YZ0], [-2.6, YZ1], [2.6, YZ1]].forEach(([x, z], i) => { YW.push(P({ id: `yDollyW${i}`, layer: "yDolly", shape: "cyl", size: [YWR, 0.14], pos: [x, YWR, z], mat: "rubber" }).id);
   YW.push(P({ id: `yDollyWm${i}`, layer: "yDolly", shape: "box", size: [0.06, 0.18, 0.15], pos: [x, R2(YWR * 1.6), z], mat: "warnY" }).id); });
@@ -495,31 +496,36 @@ const bTk = [PA("bTickA", "bTick", "box", [0.16, 0.45, 0.06], UNITS.map(({ f, x 
   PA("bTickB", "bTick", "box", [0.16, 0.85, 0.06], UNITS.map(({ f, x }) => [x + 2.2, f * FH + 2.05, 1.6]), "tick", { rot: [0, 0, -35] }).id];
 // 總水管立管（右後角）＋各層支管（藍），總電線管（左後角）＋各層支線（黃）
 LAY("bPipe", [20, 18, BXc, 9]);
-PIPEA("bRiser", "bPipe", [[bx1 + 3.5, 0.6, -2.4], [bx1 - 0.6, 0.6, -2.4], [bx1 - 0.6, NF * FH - 0.3, -2.4]], 0.2, "sup", { jmat: "sup" });
+PIPEA("bRiser", "bPipe", [[bx1 + 11, 0.6, -2.4], [bx1 - 0.6, 0.6, -2.4], [bx1 - 0.6, NF * FH - 0.3, -2.4]], 0.2, "sup", { jmat: "sup" });
 PA("bBranch", "bPipe", "cyl", [0.12, BW - 1.4], Array.from({ length: NF }, (_, f) => [BXc + 0.1, f * FH + FH - 0.45, -2.4]), "sup", { rot: HX });
 PA("bDrop", "bPipe", "cyl", [0.08, 1.0], UNITS.map(({ f, x }) => [x - 1.4, f * FH + FH - 0.95, -2.4]), "sup", { rot: V });
+PA("bFeed", "bPipe", "cyl", [0.07, 2.55], UNITS.map(({ f, x }) => [x - 1.4, f * FH + FH - 1.45, -1.125]), "sup");   // 物理 P6：每戶支管接到水龍頭
+PA("bFeedJ", "bPipe", "sphere", [0.085], UNITS.flatMap(({ f, x }) => [[x - 1.4, f * FH + FH - 1.45, -2.4], [x - 1.4, f * FH + FH - 1.45, 0.15]]), "sup");
+PA("bFeedV", "bPipe", "cyl", [0.06, 0.18], UNITS.map(({ f, x }) => [x - 1.4, f * FH + FH - 1.04, 0.15]), "sup", { rot: V });
 PIPEA("bCond", "bPipe", [[bx0 - 3.2, 1.4, -2.6], [bx0 + 0.5, 1.4, -2.6], [bx0 + 0.5, NF * FH - 0.3, -2.6]], 0.12, "cableY", { jmat: "cableY" });
 PA("bCondB", "bPipe", "cyl", [0.07, BW - 1.4], Array.from({ length: NF }, (_, f) => [BXc - 0.1, f * FH + FH - 0.25, -2.6]), "cableY", { rot: HX });
 // 總水管壓力表（右側地面）、總電箱與電表（左側地面）：錶面、外圈、刻度、指針（只動、不標數字）
 LAY("bMeter", [30, 6, BXc, 2]);
-const GAUGE = (id, cx, cy, cz, rr) => {
+const GAUGE = (id, cx, cy, cz, rr, stop) => {   // stop＝指針停的角度（綠區放在這裡，物理 P7）
   P({ id: `${id}Face`, layer: "bMeter", shape: "cyl", size: [rr, 0.12], pos: [cx, cy, cz], mat: "dial" });
   P({ id: `${id}Rim`, layer: "bMeter", shape: "tube", size: [rr * 1.12, rr * 0.98, 0.22], pos: [cx, cy, cz + 0.02], mat: "chrome" });
   PA(`${id}Tick`, "bMeter", "box", [0.05, rr * 0.2, 0.02], Array.from({ length: 9 }, (_, i) => { const a = (225 - i * 33.75) * D2R; return [cx + Math.cos(a) * rr * 0.78, cy + Math.sin(a) * rr * 0.78, cz + 0.07]; }), "dark");
-  PA(`${id}Band`, "bMeter", "box", [rr * 0.5, 0.07, 0.02], [[cx + rr * 0.42, cy - rr * 0.48, cz + 0.07]], "okLamp");
+  PA(`${id}Band`, "bMeter", "box", [rr * 0.42, 0.08, 0.02], [[cx + Math.cos(stop * D2R) * rr * 0.62, cy + Math.sin(stop * D2R) * rr * 0.62, cz + 0.07]], "okLamp", { rot: [0, 0, stop - 90] });
   const n = P({ id: `${id}Ndl`, layer: "bMeter", shape: "box", size: [0.07, R2(rr * 0.72), 0.03], rot: [0, 0, 135], pos: [R2(cx - Math.sin(-135 * D2R) * 0), cy, R2(cz + 0.1)], mat: "needle" });
   // 指針以錶心為軸：box 中心放在錶心往指向方向半長處（起始 135 度＝指向左下）
   const half = rr * 0.36, a0 = (135 + 90) * D2R; n.pos = [R2(cx + Math.cos(a0) * half), R2(cy + Math.sin(a0) * half), R2(cz + 0.1)];
   P({ id: `${id}Hub`, layer: "bMeter", shape: "cyl", size: [0.1, 0.06], pos: [cx, cy, R2(cz + 0.13)], mat: "dark" });
   return { ndl: n.id, piv: [cx, cy, R2(cz + 0.1)] };
 };
-PIPEA("bMain", "bMeter", [[bx1 + 3.5, 0.6, -2.4], [bx1 + 3.5, 0.6, 1.2], [bx1 + 3.5, 1.6, 1.2]], 0.2, "sup", { jmat: "sup" });
-const GW = GAUGE("bGw", bx1 + 3.5, 2.75, 1.45, 0.95);
-VC("bGwStem", "bMeter", 0.08, 1.6, 1.8, "chrome", { x: bx1 + 3.5, z: 1.2 });
+PIPEA("bMain", "bMeter", [[bx1 + 16, 0.6, 1.2], [bx1 + 11, 0.6, 1.2], [bx1 + 11, 0.6, -2.4]], 0.2, "sup", { jmat: "sup" });   // 物理 P6：街道總管（水源）→ 壓力表 → 立管
+PIPEA("bMainT", "bMeter", [[bx1 + 11, 0.6, 1.2], [bx1 + 11, 1.6, 1.2]], 0.12, "sup");
+BOX("bStreet", "bMeter", bx1 + 15.6, bx1 + 16.4, 0.0, 0.25, 0.4, 2.0, "conc");
+const GW = GAUGE("bGw", bx1 + 11, 2.75, 1.45, 0.95, 75);
+VC("bGwStem", "bMeter", 0.08, 1.6, 1.8, "chrome", { x: bx1 + 11, z: 1.2 });
 BOX("bEbox", "bMeter", bx0 - 4.4, bx0 - 2.0, 0.2, 3.6, -1.0, 0.0, "panel2");
 BOX("bEboxD", "bMeter", bx0 - 4.3, bx0 - 2.1, 0.3, 3.5, 0.0, 0.05, "panel");
 PA("bEboxL", "bMeter", "box", [0.08, 0.5, 0.06], [[bx0 - 2.3, 1.9, 0.08]], "dark");
-const GE = GAUGE("bGe", bx0 - 3.2, 2.5, 0.12, 0.75);
+const GE = GAUGE("bGe", bx0 - 3.2, 2.5, 0.12, 0.75, 85);
 PA("bBrk", "bMeter", "box", [0.25, 0.5, 0.06], Array.from({ length: 6 }, (_, i) => [bx0 - 4.0 + i * 0.32, 1.0, 0.08]), "dark");
 
 // ═════ 站 Q：快接頭特寫（x 120；1 單位≈1 cm）═════
@@ -535,7 +541,8 @@ PA("qTagTxt", "qMan", "box", [1.8, 0.12, 0.02], [4.55, 4.85, 5.15].map((y) => [Q
 P({ id: "qPort", layer: "qMan", shape: "cyl", size: [0.95, 2.2], rot: HX, pos: [R2(QX - 3.1), QY, 0], mat: "ss" });
 P({ id: "qBody", layer: "qMan", shape: "cyl", size: [1.2, 3.5], rot: HX, pos: [R2(QX - 0.25), QY, 0], mat: "steelCut" });
 P({ id: "qLip", layer: "qMan", shape: "tube", size: [1.22, 0.85, 0.3], rot: HX, pos: [R2(QX + 1.35), QY, 0], mat: "steel2" });
-PA("qSpring", "qMan", "tube", [0.62, 0.52, 0.1], Array.from({ length: 7 }, (_, i) => [QX - 1.6 + i * 0.28, QY, 0]), "steel", { rot: HX });
+// 機構 M9：彈簧 7 圈從後座排到閥芯背面（頂住），閥芯被推回時各圈依比例壓縮（qSp0 固定、qSp6 跟閥芯走）
+for (let i = 0; i < 7; i++) { LAY(`qSp${i}`, [1, 1, QX, QY]); P({ id: `qSpring${i}`, layer: `qSp${i}`, shape: "tube", size: [0.62, 0.52, 0.1], rot: HX, pos: [R2(QX - 1.6 + i * 0.36), QY, 0], mat: "steel" }); }
 LAY("qRing", [3, 3, QX + 0.9, QY]);
 P({ id: "qRingB", layer: "qRing", shape: "tube", size: [1.42, 1.2, 0.8], rot: HX, pos: [R2(QX + 0.85), QY, 0], mat: "sup" });
 PA("qKnurl", "qRing", "box", [0.7, 0.08, 0.08], Array.from({ length: 20 }, (_, i) => { const a = (i * 18) * D2R; return [QX + 0.85, QY + Math.cos(a) * 1.45, Math.sin(a) * 1.45]; }), "dark");
@@ -543,9 +550,10 @@ LAY("qPop", [2, 2, QX, QY]);
 P({ id: "qPoppet", layer: "qPop", shape: "cyl", size: [0.72, 0.6], rot: HX, pos: [R2(QX + 0.9), QY, 0], mat: "dark" });
 P({ id: "qPopSeal", layer: "qPop", shape: "tube", size: [0.78, 0.66, 0.12], rot: HX, pos: [R2(QX + 1.2), QY, 0], mat: "rubber" });
 P({ id: "qPopStem", layer: "qPop", shape: "cyl", size: [0.18, 1.6], rot: HX, pos: [R2(QX - 0.1), QY, 0], mat: "chrome" });
+BOX("qSeatB", "qMan", QX - 1.75, QX - 1.65, QY - 0.65, QY + 0.65, -0.65, 0.65, "steel");   // 彈簧後座
 LAY("qMale", [10, 8, QX + 6, 9]);
 P({ id: "qNose", layer: "qMale", shape: "cyl", size: [0.8, 2.2], rot: HX, pos: [R2(QX + 1.0 + 1.1 - 0.5), QY, 0], mat: "chrome" });
-P({ id: "qNoseGroove", layer: "qMale", shape: "tube", size: [0.82, 0.7, 0.14], rot: HX, pos: [R2(QX + 2.2), QY, 0], mat: "dark" });
+P({ id: "qNoseGroove", layer: "qMale", shape: "tube", size: [0.82, 0.7, 0.14], rot: HX, pos: [R2(QX + 0.95), QY, 0], mat: "dark" });   // 機構 M8
 P({ id: "qMBody", layer: "qMale", shape: "cyl", size: [1.15, 1.8], rot: HX, pos: [R2(QX + 3.6), QY, 0], mat: "steel2" });
 PA("qMHex", "qMale", "box", [1.6, 0.12, 2.4], [[QX + 3.6, QY + 1.12, 0], [QX + 3.6, QY - 1.12, 0]], "steel2");
 P({ id: "qBarb", layer: "qMale", shape: "cyl", size: [0.7, 1.2], rot: HX, pos: [R2(QX + 5.1), QY, 0], mat: "chrome" });
@@ -579,13 +587,13 @@ BOX("tCabGrill", "tTruck", TXc + 12, TXc + 12.1, 3.0, 5.5, TK.z0 + 0.5, TK.z1 - 
 PA("tLight", "tTruck", "box", [0.12, 0.6, 1.0], [[TXc + 12.1, 3.4, TK.z0 + 0.6], [TXc + 12.1, 3.4, TK.z1 - 0.6]], "lampW");
 PA("tMirror", "tTruck", "box", [0.3, 1.3, 0.12], [[TXc + 10.5, 8.2, TK.z1 + 0.6]], "dark");
 // 貨台上：棧板＋包膜的整櫃（裡面看得到機櫃正面托盤線條）＋綑綁帶
-BOX("tPallet", "tTruck", TXc - 9, TXc - 1, 2.7, 3.2, TK.z0 + 0.4, TK.z1 - 0.4, "crate");
-BOX("tRack", "tTruck", TXc - 8.2, TXc - 1.8, 3.2, 11.0, TK.z0 + 0.8, TK.z1 - 1.0, "rack");
-PA("tRackLine", "tTruck", "box", [0.03, 0.08, 4.1], Array.from({ length: 30 }, (_, i) => [TXc - 1.78, 4.0 + i * 0.22, (TK.z0 + TK.z1) / 2 - 0.1]), "steel2");
-PA("tRackDoor", "tTruck", "box", [0.03, 7.6, 4.3], [[TXc - 1.76, 7.1, (TK.z0 + TK.z1) / 2 - 0.1]], "doorMesh");
-BOX("tWrap", "tTruck", TXc - 8.5, TXc - 1.5, 3.2, 11.3, TK.z0 + 0.5, TK.z1 - 0.7, "glassB");   // 拉伸膜：透明，看得到裡面的機櫃
-PA("tStrap", "tTruck", "box", [0.12, 8.4, 0.08], [TXc - 7, TXc - 3].flatMap((x) => [[x, 7.1, TK.z1 - 0.66], [x, 7.1, TK.z0 + 0.46]]), "cableY");
-PA("tStrapT", "tTruck", "box", [0.12, 0.08, 5.1], [TXc - 7, TXc - 3].map((x) => [x, 11.34, (TK.z0 + TK.z1) / 2 - 0.1]), "cableY");
+BOX("tPallet", "tTruck", TXc - 6.4, TXc - 3.6, 2.7, 3.2, -1.3, 3.3, "crate");   // 機構 M10：整櫃 0.6×1.2×2.2 m
+BOX("tRack", "tTruck", TXc - 6, TXc - 4, 3.2, 10.5, -1, 3, "rack");
+PA("tRackLine", "tTruck", "box", [1.8, 0.07, 0.03], Array.from({ length: 28 }, (_, i) => [TXc - 5, 3.8 + i * 0.22, 3.02]), "steel2");
+PA("tRackDot", "tTruck", "box", [0.12, 0.12, 0.02], Array.from({ length: 5 * 22 }, (_, k) => [TXc - 5.7 + (k % 5) * 0.35, 3.7 + Math.floor(k / 5) * 0.3, 3.05]), "pocket");
+BOX("tWrap", "tTruck", TXc - 6.2, TXc - 3.8, 3.2, 10.7, -1.2, 3.2, "glassB");   // 拉伸膜：透明，看得到裡面的機櫃
+PA("tStrap", "tTruck", "box", [0.12, 7.6, 0.08], [TXc - 5.5, TXc - 4.5].flatMap((x) => [[x, 6.95, 3.24], [x, 6.95, -1.24]]), "cableY");
+PA("tStrapT", "tTruck", "box", [0.12, 0.08, 4.5], [TXc - 5.5, TXc - 4.5].map((x) => [x, 10.74, 1]), "cableY");
 const TWR = 1.25, TW_ = [];
 [TXc - 10, TXc - 7.2, TXc + 9].forEach((x, i) => [TK.z0 + 0.4, TK.z1 - 0.4].forEach((z, j) => {
   TW_.push(P({ id: `tWh${i}${j}`, layer: "tTruck", shape: "cyl", size: [TWR, 0.7], pos: [x, TWR, z], mat: "rubber" }).id);
@@ -595,7 +603,7 @@ const TWR = 1.25, TW_ = [];
 PA("tFender", "tTruck", "box", [3.2, 0.2, 0.9], [TXc - 8.6, TXc + 9].flatMap((x) => [[x, 2.9, TK.z0 + 0.4], [x, 2.9, TK.z1 - 0.4]]), "dark");
 
 // ═════ 站 D：機房（x 240；1 單位≈10 cm）═════
-const DXc = 240;
+const DXc = 240, DY = 0.6;
 LAY("dHall", [44, 30, DXc + 4, 14], true);
 BOX("dFloor", "dHall", DXc - 20, DXc + 26, 0, 0.6, -10, 6, "tileF");
 PA("dFloorSeam", "dHall", "box", [46, 0.02, 0.05], Array.from({ length: 6 }, (_, i) => [DXc + 3, 0.61, -9.5 + i * 3]), "seam");
@@ -624,48 +632,63 @@ BOX("dCduTag", "dCdu", CX0 + 3.4, CX0 + 5.2, 4.4, 5.2, 6.0, 6.06, "plate");
 PA("dCduVent", "dCdu", "box", [4.6, 0.05, 0.02], Array.from({ length: 10 }, (_, i) => [CX0 + 2.9, 1.5 + i * 0.35, 6.04]), "pocket");
 // 11 機房端接點：地板開口內的供回水管與快接頭（固定），櫃底軟管（落下對準鎖上），上方電源匯流排與接頭（落下插上），接上後指示燈
 LAY("dUnder", [24, 2, DXc + 4, 0.3]);
-BOX("dPit", "dUnder", DXc - 3, CX1, 0.15, 0.62, 6.0, 9.0, "pocket");
-for (const [s, mt, k] of [[-1, "sup", "S"], [1, "ret", "R"]]) {
-  const x = DXc + s * 1.6, zz = 7.4 + (s < 0 ? 0 : 0.9);
-  PIPEA(`dU${k}`, "dUnder", [[x, 0.4, zz], [CX0 + 2 + (s < 0 ? 0 : 1.2), 0.4, zz], [CX0 + 2 + (s < 0 ? 0 : 1.2), 0.4, 5.2], [CX0 + 2 + (s < 0 ? 0 : 1.2), 1.2, 5.2]], 0.2, mt, { jmat: mt });
-  P({ id: `dUQ${k}`, layer: "dUnder", shape: "cyl", size: [0.26, 0.6], rot: V, pos: [x, 0.7, zz], mat: "steel2" });
-  P({ id: `dUQR${k}`, layer: "dUnder", shape: "tube", size: [0.3, 0.26, 0.12], rot: V, pos: [x, 0.95, zz], mat: mt });
+BOX("dPit", "dUnder", DXc - 3.2, CX1, 0.15, 0.62, 4.9, 7.3, "pocket");
+const DSX = DXc + MX, DRX = DXc - MX, CSX = CX0 + 2, CRX = CX0 + 3.2;
+const D_SUP = [[CSX, 1.2, 5.2], [CSX, 0.4, 5.2], [CSX, 0.4, 6.4], [DSX, 0.4, 6.4], [DSX, 0.4, 5.6], [DSX, 0.45, 5.6]];
+const D_RET = [[DRX, 0.45, 5.6], [DRX, 0.4, 5.6], [DRX, 0.4, 6.9], [CRX, 0.4, 6.9], [CRX, 0.4, 5.2], [CRX, 1.2, 5.2]];
+PIPEA("dUS", "dUnder", D_SUP.slice(0, 5), 0.18, "sup", { jmat: "sup" }); PIPEA("dUR", "dUnder", D_RET.slice(1), 0.18, "ret", { jmat: "ret" });
+for (const [x, mt, k] of [[DSX, "sup", "S"], [DRX, "ret", "R"]]) {
+  P({ id: `dUQ${k}`, layer: "dUnder", shape: "cyl", size: [0.24, 0.3], rot: V, pos: [x, 0.42, 5.6], mat: "steel2" });   // 地板下母端快接頭（固定）
+  P({ id: `dUQR${k}`, layer: "dUnder", shape: "tube", size: [0.28, 0.24, 0.08], rot: V, pos: [x, 0.55, 5.6], mat: mt });
 }
 PIPEA("dPrim", "dUnder", [[CX1 - 1, 0.35, 4.5], [CX1 + 4, 0.35, 4.5], [CX1 + 4, 0.35, -9.6]], 0.22, "prim", { jmat: "prim" });
 PIPEA("dPrim2", "dUnder", [[CX1 - 1, 0.35, 3.2], [CX1 + 3, 0.35, 3.2], [CX1 + 3, 0.35, -9.6]], 0.22, "prim", { jmat: "prim" });
-LAY("dHose", [4, 3, DXc, 2]);
-for (const [s, mt, k] of [[-1, "sup", "S"], [1, "ret", "R"]]) {
-  const x = DXc + s * 1.6, zz = 7.4 + (s < 0 ? 0 : 0.9);
-  PIPEA(`dH${k}`, "dHose", [[x, 1.05, zz], [x, 2.2, zz], [x, 2.2, 6.1]], 0.14, "hose", { jmat: "hose" });
-  P({ id: `dHQ${k}`, layer: "dHose", shape: "cyl", size: [0.2, 0.3], rot: V, pos: [x, 1.15, zz], mat: "chrome" });
-  P({ id: `dHB${k}`, layer: "dHose", shape: "tube", size: [0.24, 0.14, 0.12], rot: V, pos: [x, 1.4, zz], mat: mt });
+// 櫃底公端套管：念到「接上電和水」從上方落下、對準插進地板下的母端
+LAY("dHose", [5, 1, DXc, 0.8]);
+for (const [x, mt, k] of [[DSX, "sup", "S"], [DRX, "ret", "R"]]) {
+  P({ id: `dHQ${k}`, layer: "dHose", shape: "cyl", size: [0.19, 0.5], rot: V, pos: [x, 0.78, 5.6], mat: "chrome" });
+  P({ id: `dHB${k}`, layer: "dHose", shape: "tube", size: [0.23, 0.19, 0.1], rot: V, pos: [x, 0.95, 5.6], mat: mt });
 }
 LAY("dBus", [30, 2, DXc + 3, 28]);
-BOX("dBusway", "dBus", DXc - 18, DXc + 24, 28.2, 29.2, -1.2, 0.4, "cableY");
-BOX("dTap", "dBus", DXc - 1.0, DXc + 1.0, 26.6, 28.2, -1.0, 0.2, "dark");
-const dTapLed = P({ id: "dTapLed", layer: "dBus", shape: "box", size: [0.25, 0.25, 0.03], pos: [DXc + 0.5, 27.6, 0.22], mat: "okLamp" });
-LAY("dWhip", [2, 4, DXc, 25]);
-PIPEA("dWhipC", "dWhip", [[DXc - 0.4, 26.6, -0.4], [DXc - 0.4, YB + RH + 0.9, -0.4]], 0.13, "rubber");
-BOX("dWhipPlug", "dWhip", DXc - 0.75, DXc - 0.05, YB + RH + 0.6, YB + RH + 1.0, -0.75, -0.05, "cableY");
-BOX("dRackInlet", "dRack", DXc - 0.8, DXc, YB + RH + 0.1, YB + RH + 0.62, -0.8, 0, "dark");
+BOX("dBusway", "dBus", DXc - 18, DXc + 24, 28.2, 29.2, 3.9, 5.3, "cableY");
+BOX("dTap", "dBus", DXc + 0.2, DXc + 2.2, 26.6, 28.2, 3.9, 5.3, "dark");
+const dTapLed = P({ id: "dTapLed", layer: "dBus", shape: "box", size: [0.25, 0.25, 0.03], pos: [DXc + 1.7, 27.6, 5.32], mat: "okLamp" });
+const DTOP = DY + YB + RH + 0.12;   // 機構 M5：頂板上緣（架高後）
+BOX("dRackInlet", "dRack", DXc + 0.85, DXc + 1.55, DTOP, DTOP + 0.52, 4.25, 4.95, "dark");
+LAY("dWhip", [2, 4, DXc + 1.2, 25]);
+PIPEA("dWhipC", "dWhip", [[DXc + 1.2, 26.6, 4.6], [DXc + 1.2, DTOP + 0.92, 4.6]], 0.13, "rubber");
+BOX("dWhipPlug", "dWhip", DXc + 0.9, DXc + 1.5, DTOP + 0.52, DTOP + 0.92, 4.3, 4.9, "cableY");
 
-// D 站機櫃＝R 站同一座整櫃的複本（art-director r2：不要另一個簡化方塊），整座平移到機房、坐在架高地板上，前門關上
-const DCOPY = ["rFrame", "rSideR", "rPwrB", "rCmpB", "rSw", "rCmpT", "rHero", "rPwrT", "rCbl", "rMan", "rBus"];
-const dLedIds = [];
-for (const q of parts.slice()) {
-  if (!DCOPY.includes(q.layer) || q.id.startsWith("rDoor") || q.id === "rFloorGrom") continue;
-  const c = JSON.parse(JSON.stringify(q)); c.id = "d_" + q.id; c.layer = "dRack";
-  const sh = ([x, y, z]) => [R2(x + DXc), R2(y + 0.6), z];
-  if (c.at) c.at = c.at.map((p) => sh([p[0], p[1], p[2] ?? 0])); else c.pos = sh(c.pos);
-  if (c.at) c.pos = [c.pos[0], c.pos[1], c.pos[2]];
-  if (c.mat === "hous") c.mat = "tray";
-  parts.push(c); if (/Led$/.test(q.id) && c.mat === "okLamp") dLedIds.push(c.id);
-}
-BOX("dRackDoor", "dRack", DXc - 2.95, DXc + 2.95, 0.6 + YB, 0.6 + YB + RH, 6.1, 6.13, "doorMesh");
-PA("dRackDoorFr", "dRack", "box", [6, 0.16, 0.08], [[DXc, 0.6 + YB + 0.08, 6.12], [DXc, 0.6 + YB + RH - 0.08, 6.12]], "rack");
-PA("dRackDoorFs", "dRack", "box", [0.16, RH, 0.08], [[DXc - 2.95, 0.6 + YB + RH / 2, 6.12], [DXc + 2.95, 0.6 + YB + RH / 2, 6.12]], "rack");
-PA("dRackDoorDot", "dRack", "box", [0.3, 0.3, 0.02], Array.from({ length: 9 * 34 }, (_, k) => [DXc - 2.32 + (k % 9) * 0.58, 0.6 + YB + 0.9 + Math.floor(k / 9) * 0.6, 6.15]), "pocket");
-BOX("dRackHdl", "dRack", DXc + 2.4, DXc + 2.5, 0.6 + YB + 9, 0.6 + YB + 13, 6.13, 6.3, "chrome");
+// 複製 R 站某些層的零件到別處：f(x,y,z) 回傳新座標；flipY180＝整座繞 y 轉 180 度（45 度彎折段的 rx 跟著反號）
+const CLONE = (layers, newLayer, pre, f, o = {}) => {
+  const out = [];
+  for (const q of parts.slice()) {
+    if (!layers.includes(q.layer) || (o.skip && o.skip(q))) continue;
+    const c = JSON.parse(JSON.stringify(q)); c.id = pre + q.id; c.layer = newLayer;
+    const pos = q.pos ?? [0, 0, 0];
+    if (c.at) { c.at = c.at.map((p) => f([p[0] + pos[0], p[1] + pos[1], (p[2] ?? 0) + pos[2]])); c.pos = [0, 0, 0]; } else c.pos = f(pos);
+    if (o.flip && c.rot && c.rot[0] && c.rot[0] !== 90) c.rot = [-c.rot[0], c.rot[1], c.rot[2]];
+    if (o.mat) c.mat = o.mat(c) ?? c.mat;
+    parts.push(c); out.push(c);
+  }
+  return out;
+};
+// D 站機櫃＝R 站同一座整櫃（art-director r2）；機構 M4：整座轉 180 度、背面朝鏡頭，總水管底部接地板下的供回水管，前門（關）在背後
+
+const dLedIds = CLONE(["rFrame", "rSideR", "rPwrB", "rCmpB", "rSw", "rCmpT", "rHero", "rPwrT", "rCbl", "rMan", "rBus"], "dRack", "d_",
+  ([x, y, z]) => [R2(DXc - x), R2(y + DY), R2(-z)], { flip: true, skip: (q) => q.id.startsWith("rDoor") || q.id === "rFloorGrom", mat: (c) => (c.mat === "hous" ? "tray" : null) })
+  .filter((c) => /Led$/.test(c.id) && c.mat === "okLamp").map((c) => c.id);
+BOX("dRackDoor", "dRack", DXc - 2.95, DXc + 2.95, DY + YB, DY + YB + RH, -6.13, -6.1, "doorMesh");
+P({ id: "dFloorGrom", layer: "dRack", shape: "tube", size: [0.3, 0.17, 0.04], rot: V, pos: [0, DY + 0.01, 0], at: [[DXc - MX, 0, 5.6], [DXc + MX, 0, 5.6]], mat: "dark" });
+
+// ═════ 站 H：主角托盤特寫（x 300；art-director r2：幕 2 要看得到冷板、鰭片、螺絲；整櫃推近會超出主素材框，改成獨立特寫站硬切進出）═════
+const HX0 = 300, HBY = 3.0;
+LAY("hBench", [8, 4, HX0, 1.5]);
+BOX("hBenchTop", "hBench", HX0 - 4, HX0 + 4, HBY - 0.3, HBY, -5.5, 7.2, "panel2");
+PA("hBenchLeg", "hBench", "box", [0.3, HBY - 0.3, 0.3], [[-3.7, -5.2], [3.7, -5.2], [-3.7, 6.9], [3.7, 6.9]].map(([x, z]) => [HX0 + x, (HBY - 0.3) / 2, z]), "steel");
+PA("hBenchMat", "hBench", "box", [7.4, 0.02, 12.2], [[HX0, HBY + 0.01, 0.85]], "rubber");
+CLONE(["rHero"], "hTray", "h_", ([x, y, z]) => [R2(x + HX0), R2(y - HY0 + HBY + 0.02), z]);
+anchors.hCold = A("hTray", [HX0 + 1.2, HBY + 0.25, 1.8], 120, -60);
 
 // ═════ 動作 ═════
 actions.rLedOn = { type: "pulse", _說明: "整櫃通電：托盤、交換器、電源層燈號亮起（光有光暈、亮度跟著 run 的 ramp 漸升）", parts: LEDS, color: "okC", glow: 1.0, freq: 0.01, halo: 0.25, steady: true };
@@ -676,19 +699,19 @@ actions.rSwHi = { type: "pulse", parts: ["rSwBezel"], color: "lampY", glow: 0.9,
 actions.rCblHi = { type: "pulse", _說明: "念到銅線：銅線束高亮", parts: ["rCblS", "rCblBd", "rCblBo"], color: "cuBrightC", glow: 1.0, freq: 0.01, halo: 0.3, steady: true };
 actions.rManHi = { type: "pulse", parts: ["rManS0", "rManS1", "rManS2", "rManR0", "rManR1", "rManR2"], color: "supDC", glow: 0.7, freq: 0.01, halo: 0.3, steady: true };
 actions.rBusHi = { type: "pulse", parts: ["rBusBar"], color: "powC", glow: 0.9, freq: 0.01, halo: 0.3, steady: true };
-actions.rSideOpen = { type: "rotate", _說明: "右側板沿後緣鉸鏈往外掀開（緩起緩停），之後保持打開", parts: ["rSideRP", "rSideRLatch", "rSideRRib", "rSideRSeam"], axis: [0, 1, 0], angle: 100, hold: true,
-  pivots: Object.fromEntries(["rSideRP", "rSideRLatch", "rSideRRib", "rSideRSeam"].map((id) => [id, [rx1 + 0.03, 11.5, rz0 + 0.2]])) };
+actions.rSideOpen = { type: "rotate", _說明: "右側板沿後緣鉸鏈往外掀開（緩起緩停），之後保持打開", parts: ["rSideRP", "rSideRLatch", "rSideRRib", "rSideRSeam", ...SCR], axis: [0, 1, 0], angle: 100, hold: true,
+  pivots: Object.fromEntries(["rSideRP", "rSideRLatch", "rSideRRib", "rSideRSeam", ...SCR].map((id) => [id, [rx1 + 0.09, 11.5, rz0 + 0.25]])) };   // 機構 M6
 // 管內水流：泵浦推動、沿管彎轉向；供水藍往上、回水紅往下；電流沿銅排；資料沿銅線束（三者路徑不交疊）
 actions.rSup = { type: "flow", layer: "rMan", path: [[-MX, 0.05, -6.25], [-MX, 0.7, -6.25], [-MX, 0.7, MZ], [-MX, MY1 - 0.3, MZ]], n: 14, size: 0.13, shape: "dot", rate: 0.35, color: "supDC", track: false };
 actions.rRet = { type: "flow", layer: "rMan", path: [[MX, MY1 - 0.3, MZ], [MX, 0.7, MZ], [MX, 0.7, -6.25], [MX, 0.05, -6.25]], n: 14, size: 0.13, shape: "dot", rate: 0.35, color: "retDC", track: false };
-actions.rHeroS = { type: "flow", layer: "rHero", path: [[-1.9, HYH + 0.1, TZB], [-1.9, HYH + 0.1, 3.6], [-1.2, HYH + 0.1, 3.6], [-1.2, HYH + 0.1, -1.2], [0, HYH + 0.1, -1.2]], n: 9, size: 0.1, shape: "dot", rate: 0.4, color: "supDC", track: false };
-actions.rHeroR = { type: "flow", layer: "rHero", path: [[0, HYH + 0.1, -1.2], [1.2, HYH + 0.1, -1.2], [1.2, HYH + 0.1, 3.6], [1.9, HYH + 0.1, 3.6], [1.9, HYH + 0.1, TZB]], n: 9, size: 0.1, shape: "dot", rate: 0.4, color: "retDC", track: false };
+actions.rHeroS = { type: "flow", layer: "rHero", path: [[-MX, HYH, -4.86], [-MX, HYH, -4.2], [-1.9, HYH, -4.2], [-1.9, HYH, 3.6], [-1.2, HYH, 3.6], [-1.2, HYH, -1.2], [0, HYH, -1.2]], n: 9, size: 0.1, shape: "dot", rate: 0.4, color: "supDC", track: false };
+actions.rHeroR = { type: "flow", layer: "rHero", path: [[0, HYH, -1.2], [1.2, HYH, -1.2], [1.2, HYH, 3.6], [1.9, HYH, 3.6], [1.9, HYH, -4.2], [MX, HYH, -4.2], [MX, HYH, -4.86]], n: 9, size: 0.1, shape: "dot", rate: 0.4, color: "retDC", track: false };
 actions.rData = { type: "flow", _說明: "資料：運算托盤經銅線束到交換器（上下兩段，示意）", layer: "rCbl", path: [[-1.2, UY(28), CZ + 0.18], [-1.2, UY(13), CZ + 0.18]], n: 7, lanes: 4, laneDir: [1, 0, 0], laneGap: 0.8, size: 0.09, shape: "dot", rate: 0.9, color: "dataC", track: false };
 actions.rData2 = { type: "flow", layer: "rCbl", path: [[-1.2, UY(4), CZ + 0.18], [-1.2, UY(19), CZ + 0.18]], n: 7, lanes: 4, laneDir: [1, 0, 0], laneGap: 0.8, size: 0.09, shape: "dot", rate: 0.9, color: "dataC", track: false };
 actions.rPow = { type: "flow", _說明: "電流：電源層→銅排→各托盤（上段往下、下段往上）", layer: "rBus", path: [[0, UY(31), BZ - 0.2], [0, UY(17), BZ - 0.2]], n: 8, size: 0.12, shape: "arrow", rate: 0.6, color: "powC", track: false };
 actions.rPow2 = { type: "flow", layer: "rBus", path: [[0, UY(1), BZ - 0.2], [0, UY(15), BZ - 0.2]], n: 8, size: 0.12, shape: "arrow", rate: 0.6, color: "powC", track: false };
 for (const k of ["rSup", "rRet", "rData", "rData2", "rPow", "rPow2"]) actions[`${k}B`] = { ...actions[k], size: R2(actions[k].size * 1.7), track: true, _說明: "幕 4 背面正視用：光點加大、畫出軌道線（art-director r2：路徑線太細看不出流向）" };
-actions.yRoll = { type: "rotate", _說明: "推車輪子：轉角＝位移÷輪半徑，跟推車同一段緩動，推完停住", parts: YW, axis: [0, 0, 1], angle: R2(-(24 / YWR) * 180 / Math.PI), hold: true,
+actions.yRoll = { type: "rotate", _說明: "推車輪子：轉角＝位移÷輪半徑，跟推車同一段緩動，推完停住", parts: YW, axis: [0, 0, 1], angle: R2(-(16 / YWR) * 180 / Math.PI), hold: true,   // 物理 P2：與位移同一個數（16）
   pivots: Object.fromEntries(YW.map((id) => { const q = parts.find((p) => p.id === id); return [id, [q.pos[0], YWR, q.pos[2]]]; })) };
 actions.nLed = { type: "pulse", parts: [nLed.id], color: "okC", glow: 1.0, freq: 0.01, halo: 0.2, steady: true };
 actions.nLink = { type: "flow", _說明: "多櫃之間經頂部線槽互傳資料（示意）", layer: "nRow", path: [[-29, 25.9, 0], [29, 25.9, 0]], n: 16, lanes: 2, laneDir: [0, 0, 1], laneGap: 0.6, size: 0.18, shape: "dot", rate: 0.35, color: "dataC", track: false };
@@ -697,24 +720,26 @@ actions.bTick = { type: "pulse", _說明: "每戶單獨驗過（亮勾）", part
 actions.bLamp = { type: "pulse", _說明: "全棟燈同時開：亮度漸升、有光暈", parts: [bLamp.id], color: "lampWC", glow: 1.2, freq: 0.01, halo: 0.6, steady: true };
 for (let f = 0; f < NF; f++) actions[`bWater${f}`] = { type: "flow", _說明: "水龍頭出水：先往前再受重力往下彎（三戶同一條路徑，lanes 間隔 6）", path: [[BXc - 1.4, f * FH + 1.68, 0.6], [BXc - 1.4, f * FH + 1.6, 0.72], [BXc - 1.4, f * FH + 1.42, 0.78], [BXc - 1.4, f * FH + 1.17, 0.8]],
   n: 6, lanes: 3, laneDir: [1, 0, 0], laneGap: 6, size: 0.09, shape: "dot", rate: 1.4, color: "waterFC", track: false };
-actions.bMainFlow = { type: "flow", path: [[bx1 + 3.5, 0.6, 1.2], [bx1 + 3.5, 0.6, -2.4], [bx1 - 0.6, 0.6, -2.4], [bx1 - 0.6, NF * FH - 0.4, -2.4]], n: 14, size: 0.16, shape: "dot", rate: 0.45, color: "supDC", track: false };
+actions.bMainFlow = { type: "flow", path: [[bx1 + 16, 0.6, 1.2], [bx1 + 11, 0.6, 1.2], [bx1 + 11, 0.6, -2.4], [bx1 - 0.6, 0.6, -2.4], [bx1 - 0.6, NF * FH - 0.4, -2.4]], n: 14, size: 0.16, shape: "dot", rate: 0.45, color: "supDC", track: false };
 actions.bPowFlow = { type: "flow", path: [[bx0 - 3.2, 1.4, -2.6], [bx0 + 0.5, 1.4, -2.6], [bx0 + 0.5, NF * FH - 0.4, -2.6]], n: 12, size: 0.13, shape: "arrow", rate: 0.5, color: "powC", track: false };
 actions.bGwNdl = { type: "rotate", _說明: "總水壓表：指針先升再穩（緩動到定位、不抖）", parts: [GW.ndl], axis: [0, 0, 1], angle: -150, hold: true, pivots: { [GW.ndl]: GW.piv } };
 actions.bGeNdl = { type: "rotate", parts: [GE.ndl], axis: [0, 0, 1], angle: -140, hold: true, pivots: { [GE.ndl]: GE.piv } };
 // 站 Q
 actions.qFlow = { type: "flow", _說明: "接上後閥門打開才有水流過（斷開時不滴水）", path: [[QX - 6, 1.5, 0], [QX - 6, QY, 0], [QX + 8.6, QY, 0], [QX + 8.6, QY + 6.3, 0]], n: 12, size: 0.35, shape: "dot", rate: 0.45, color: "supDC", track: false };
 // 站 T
-actions.tRoll = { type: "rotate", _說明: "卡車輪子：轉角＝行駛距離÷輪半徑，起步加速、到站減速", parts: TW_, axis: [0, 0, 1], angle: R2(-(40 / TWR) * 180 / Math.PI), hold: true,
+actions.tRoll = { type: "rotate", _說明: "卡車輪子：轉角＝行駛距離÷輪半徑，起步加速、到站減速", parts: TW_, axis: [0, 0, 1], angle: R2(-(18 / TWR) * 180 / Math.PI), hold: true,   // 物理 P1：與位移同一個數（18）
   pivots: Object.fromEntries(TW_.map((id) => { const q = parts.find((p) => p.id === id); return [id, [q.pos[0], TWR, q.pos[2]]]; })) };
 // 站 D
 actions.dLedOn = { type: "pulse", _說明: "接上電和水後燈號亮起（漸亮、有光暈）", parts: [...dLedIds, dCduLed.id, dTapLed.id], color: "okC", glow: 1.0, freq: 0.01, halo: 0.3, steady: true };
-actions.dSup = { type: "flow", layer: "dUnder", path: [[CX0 + 2, 1.2, 5.2], [CX0 + 2, 0.4, 5.2], [CX0 + 2, 0.4, 7.4], [DXc - 1.6, 0.4, 7.4], [DXc - 1.6, 2.2, 7.4], [DXc - 1.6, 2.2, 6.1]], n: 10, size: 0.16, shape: "dot", rate: 0.4, color: "supDC", track: false };
-actions.dRet = { type: "flow", layer: "dUnder", path: [[DXc + 1.6, 2.2, 6.1], [DXc + 1.6, 2.2, 8.3], [DXc + 1.6, 0.4, 8.3], [CX0 + 3.2, 0.4, 8.3], [CX0 + 3.2, 0.4, 5.2], [CX0 + 3.2, 1.2, 5.2]], n: 10, size: 0.16, shape: "dot", rate: 0.4, color: "retDC", track: false };
-actions.dPow = { type: "flow", path: [[DXc - 0.4, 28.2, -0.4], [DXc - 0.4, YB + RH + 1.0, -0.4]], n: 6, size: 0.16, shape: "arrow", rate: 0.6, color: "powC", track: false };
+actions.dSup = { type: "flow", _說明: "二次側供水：CDU→地板下→櫃底快接頭→總水管往上", layer: "dUnder", path: [...D_SUP, [DSX, 0.62, 5.6], [DSX, DY + 0.7, 5.6], [DSX, DY + 0.7, -MZ], [DSX, DY + MY1 - 0.3, -MZ]], n: 14, size: 0.18, shape: "dot", rate: 0.35, color: "supDC", track: false };
+actions.dRet = { type: "flow", layer: "dUnder", path: [[DRX, DY + MY1 - 0.3, -MZ], [DRX, DY + 0.7, -MZ], [DRX, DY + 0.7, 5.6], [DRX, 0.62, 5.6], ...D_RET], n: 14, size: 0.18, shape: "dot", rate: 0.35, color: "retDC", track: false };
+actions.dPow = { type: "flow", path: [[DXc + 1.2, 28.2, 4.6], [DXc + 1.2, DTOP + 0.9, 4.6]], n: 6, size: 0.18, shape: "arrow", rate: 0.6, color: "powC", track: false };
 actions.dPrim = { type: "flow", _說明: "CDU 一次側（機房冰水，綠）：從地板下進出 CDU，與二次側（藍紅）在板式熱交換器分開不混", path: [[CX1 + 3, 0.35, -9.6], [CX1 + 3, 0.35, 3.2], [CX1 - 1, 0.35, 3.2]], n: 8, size: 0.2, shape: "dot", rate: 0.35, color: "primC", track: false };
 actions.dPrim2 = { type: "flow", path: [[CX1 - 1, 0.35, 4.5], [CX1 + 4, 0.35, 4.5], [CX1 + 4, 0.35, -9.6]], n: 8, size: 0.2, shape: "dot", rate: 0.35, color: "primC", track: false };
 actions.dPump = { type: "pulse", parts: ["dCduPump"], color: "supDC", glow: 0.5, freq: 1.2, halo: 0.3 };
 
+actions.hHeroS = { ...actions.rHeroS, layer: "hTray", path: actions.rHeroS.path.slice(3).map(([x, y, z]) => [R2(x + HX0), R2(y - HY0 + HBY + 0.02), z]) };
+actions.hHeroR = { ...actions.rHeroR, layer: "hTray", path: actions.rHeroR.path.slice(0, -3).map(([x, y, z]) => [R2(x + HX0), R2(y - HY0 + HBY + 0.02), z]) };
 Object.assign(anchors, {
   rRack: A("rFrame", [0, YB + RH + 0.3, 0], 0, -120),
   rGpu: A("rCmpT", [2.0, UY(25) + 0.2, TZF + 0.2], 120, -60),
@@ -724,7 +749,7 @@ Object.assign(anchors, {
   rBus: A("rBus", [0.11, UY(8), BZ], 120, 40),
   rHero: A("rHero", [1.2, HYP + 0.1, 1.8], 100, -80),
   qBody: A("qMan", [QX - 0.5, QY + 1.2, 0], -80, -120), qRing: A("qRing", [QX + 0.85, QY + 1.45, 0], 60, -120),
-  dCdu: A("dCdu", [CX1 - 0.5, 0.6 + RH, 6], 80, -80), dHose: A("dHose", [DXc - 1.6, 2.2, 6.6], -100, 60), dWhip: A("dWhip", [DXc - 0.4, 25, -0.4], -100, -40),
+  dCdu: A("dCdu", [CX1 - 0.3, 0.6 + RH, 6], 80, -80), dHose: A("dHose", [DSX, 0.9, 5.6], -100, 60), dWhip: A("dWhip", [DXc + 1.2, 25, 4.6], -100, -40),
   nRow: A("nRow", [0, 25.6, 1.2], 0, -100),
 });
 
@@ -734,7 +759,7 @@ const model = {
   layers, parts, anchors, actions,
   pose: { yaw0: 0, yawIso: 0, drift: 0 }, camera: { stand: { d: 70, elev: 20, y: 11 } },
   fx: { dpr: 1, srcPx: 30, shadows: 0, fog: false, dust: false, vaporSprites: false, shimmer: false },
-  info: { RX: 0, BX: BXc, QX, TX: TXc, DX: DXc, DZ, UY_HERO: HY0, YTOP: YB + RH, MY1 },
+  info: { RX: 0, BX: BXc, QX, TX: TXc, DX: DXc, HX0, DZ, UY_HERO: HY0, YTOP: YB + RH, MY1 },
 };
 fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model, null, 1) + "\n");
 console.log(`model.json：${parts.length} 個零件、${layers.length} 層、${Object.keys(actions).length} 個動作`);
