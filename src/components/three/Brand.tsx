@@ -13,6 +13,10 @@ import { Img, staticFile } from "remotion";
 export type LogoSpec = { file: string; w: number; h: number; name: string; source: string; bg?: string; /** 方形、字在圖下方的 LOGO（例如 Photronics）在標籤裡要放大才看得清：標籤用這個高度（沒寫＝46） */ labelH?: number };
 /** 公司 LOGO 表（w:h＝原檔 viewBox 比例） */
 export const LOGOS: Record<string, LogoSpec> = {
+  // 2026/12/04 tech-system-overview（S-01 系統廠總覽）：Commons 原檔由 Wikimedia 自己轉出的 960px PNG（thumb.php；upload 伺服器限流 429），未重畫、未改色、不變形
+  quanta: { file: "logos/quanta.png", w: 960, h: 272, name: "廣達 Quanta Computer", source: "https://commons.wikimedia.org/wiki/File:Quanta_Computer.svg（Commons 960px PNG 轉檔）" },
+  compal: { file: "logos/compal.png", w: 960, h: 191, name: "仁寶 Compal", source: "https://commons.wikimedia.org/wiki/File:Compal_Electronics_logo.svg（Commons 960px PNG 轉檔）" },
+  foxconn: { file: "logos/foxconn.png", w: 960, h: 113, name: "鴻海 Foxconn", source: "https://commons.wikimedia.org/wiki/File:Foxconn_Logo.svg（Commons 960px PNG 轉檔）" },
   // 2026/11/30 tech-upstream（上游總覽）：Commons 原檔由 Wikimedia 自己轉出的 960px PNG（thumb.php），未重畫、未改色
   mediatek: { file: "logos/mediatek.png", w: 960, h: 252, name: "聯發科 MediaTek", source: "https://commons.wikimedia.org/wiki/File:MediaTek_logo.svg（Commons 960px PNG 轉檔）" },
   realtek: { file: "logos/realtek.png", w: 960, h: 191, name: "瑞昱 Realtek", source: "https://commons.wikimedia.org/wiki/File:Realtek_logotype.svg（Commons 960px PNG 轉檔）" },

@@ -75,6 +75,7 @@ import { GlassSection } from "./HudGlass";
 import { TesterSection } from "./HudTester";
 import { DownstreamSection } from "./HudDownstream";
 import { UpstreamSection } from "./HudUpstream";
+import { SystemSection } from "./HudSystem";
 import { MatureSection } from "./HudMature";
 import { PartsSection } from "./HudParts";
 import { FanoutSection } from "./HudFanout";
@@ -789,6 +790,7 @@ const HudSection: React.FC<{ o: Overlay3D; f: number; k: number; m: Model3D; s: 
   if (String((o as any).kind ?? "").startsWith("mobo-")) return <MoboSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/30 tech-mobo（HudMobo.tsx）
   if (String((o as any).kind ?? "").startsWith("cuf-")) return <CufoilSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/28 tech-cufoil（HudCufoil.tsx）
   if (String((o as any).kind ?? "").startsWith("glass-")) return <GlassSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/28 tech-glass（HudGlass.tsx）
+  if (String((o as any).kind ?? "").startsWith("sys-")) return <SystemSection o={o} f={f} k={k} m={m} s={s} />; // 2026/12/04 tech-system-overview（HudSystem.tsx）
   if (String((o as any).kind ?? "").startsWith("up-")) return <UpstreamSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/30 tech-upstream（HudUpstream.tsx）
   if (String((o as any).kind ?? "").startsWith("tester-")) return <TesterSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/29 tech-tester（HudTester.tsx）
   if (String((o as any).kind ?? "").startsWith("dsn-")) return <DownstreamSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/30 tech-downstream（HudDownstream.tsx）
