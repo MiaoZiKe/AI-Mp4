@@ -1,6 +1,6 @@
 // 2026/11/30 tech-upstream：上游總覽（系列 4 開頭）的 2D 示意卡（overlay `section` 的 kind 以 "up-" 開頭，Hud.tsx 的 HudSection 轉過來）。寫法照 HudTester.tsx。
 //   up-hook 接前一集主機板→誰設計｜up-two 太複雜→分兩類（賣工具／賣晶片）｜up-eda 繪圖軟體↔設計軟體＋三家外商 LOGO｜up-ip 樂高↔矽智財＋力旺（文字名牌）｜
-//   up-svc 統包↔設計服務（規格→量產）＋創意電子、世芯（文字名牌）｜up-prod 六種用途｜up-tw 聯發科、瑞昱、聯詠（Commons 原檔 LOGO）＋台灣旗｜up-next 規格→版圖→光罩→工廠；留言關鍵字。
+//   up-svc 統包↔設計服務（規格→量產）＋創意電子、世芯（文字名牌）｜up-prod 六種用途｜up-tw 聯發科、瑞昱、聯詠（Commons 原檔 LOGO）＋台灣旗｜up-next 片尾回顧（賣工具服務／賣晶片）；留言關鍵字（v6 12/04）。
 // LOGO、國旗 100% 不透明（未輪到用細灰框）。畫面不放查證日期（lessons 101）。
 import React from "react";
 import { FONT_ZH } from "../../theme";
@@ -136,7 +136,7 @@ const Ip: React.FC<P> = ({ o, f, k }) => {
     <text x={30} y={CT + 244} style={zh(22, H.text2, 700)}>公司說法；出處：Design &amp; Reuse、力旺法說報導</text>
   </Sv></Card>);
 };
-// ── up-svc：裝潢統包（屋主開需求→統包做到完工）↔ 設計服務（客戶開規格→做到量產）；創意電子、世芯：幫雲端大廠做 AI 晶片 ──
+// ── up-svc：裝潢統包（屋主開需求→統包做到完工）↔ 設計服務（客戶開規格→做到量產）；創意電子、世芯：幫客戶做客製 AI 晶片（v6 12/04 刪禁用字）──
 const Svc: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, sv = on(f, T(o, "svc")), gc = on(f, T(o, "gc")), ow = on(f, T(o, "own")), dn = on(f, T(o, "done")), sp = on(f, T(o, "spec")), ms = on(f, T(o, "mass")), gu = on(f, T(o, "guc")), ac = on(f, T(o, "alc")), ai = on(f, T(o, "ai"));
   const steps = ["規格", "設計", "晶圓廠", "封測廠", "量產"], prog = Math.min(1, sp * 0.3 + on(f, T(o, "fab")) * 0.3 + ms * 0.4);
@@ -158,7 +158,7 @@ const Svc: React.FC<P> = ({ o, f, k }) => {
     {[{ n: "創意電子", a: gu }, { n: "世芯", a: ac }].map((r, i) => { const y = CT + 14 + i * 70; return (<g key={r.n}>
       <FlagBox code="TW" x={522} y={y + 6} a={r.a} /><NamePlate x={598} y={y} w={180} h={56} t={r.n} a={r.a} px={30} /></g>); })}
     <g opacity={al(ai)}><Chip x={800} y={CT + 70} c={PCB} w={110} /><text x={855} y={CT + 120} textAnchor="middle" style={zh(22, H.text, 900)}>AI 晶片</text></g>
-    <text x={522} y={CT + 180} style={zh(24, H.text, 900)} opacity={al(ai)}>幫雲端大廠做客製 AI 晶片</text>
+    <text x={522} y={CT + 180} style={zh(24, H.text, 900)} opacity={al(ai)}>幫客戶做客製 AI 晶片</text>
     <text x={30} y={CT + 244} style={zh(22, H.text2, 700)}>公司說法、媒體報導；出處：台積電 OIP、Taiwan News</text>
   </Sv></Card>);
 };
@@ -196,20 +196,27 @@ const Tw: React.FC<P> = ({ o, f, k }) => {
       <g transform={`translate(800,${y}) scale(0.82)`} opacity={al(r.a)}><ProdIcon i={r.ic} x={0} y={0} /></g></g>); })}
   </Sv></Card>);
 };
-// ── up-next：從規格到交給工廠要走哪幾步？下一集：投片；留言「設計公司」──
+// ── up-next（v6 12/04 改）：上游是最後一支總覽，片尾回顧兩類與各環節；不放「下一集／接著看晶圓」；留言「設計公司」──
 const Next: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, sp = on(f, T(o, "spec")), fb = on(f, T(o, "fab")), st = on(f, T(o, "steps")), nx = on(f, T(o, "next")), tp = on(f, T(o, "tape")), kw = on(f, T(o, "kw"));
-  const steps = ["設計", "光罩", "代工"];
+  const W = o.w ?? 952, Hh = o.h ?? 330, sm = on(f, T(o, "sum")), tw2 = on(f, T(o, "two")), tl = on(f, T(o, "tool")), sw = on(f, T(o, "sw")), ch = on(f, T(o, "chip")), us = on(f, T(o, "use")), tw = on(f, T(o, "tw")), kw = on(f, T(o, "kw"));
+  const tools = ["設計軟體", "矽智財", "設計服務"], uses = ["手機", "螢幕", "硬碟", "伺服器", "記憶體"];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    {steps.map((t, i) => { const a = i === 0 ? sp : i === 2 ? fb : Math.max(sp, fb) * 0.6; return (<g key={t} opacity={al(a)}>
-      <rect x={30 + i * 76} y={CT + 30} width={60} height={44} fill={i === 2 ? H.amber : "#FFFFFF"} stroke={SI} strokeWidth={1.5} />
-      <text x={60 + i * 76} y={CT + 60} textAnchor="middle" style={zh(22, i === 2 ? "#FFFFFF" : H.text, 900)}>{t}</text>
-      {i < 2 ? <Arr x1={92 + i * 76} y={CT + 52} x2={104 + i * 76} c={SI} w={3} /> : null}</g>); })}
-    <text x={160} y={CT + 130} textAnchor="middle" style={zh(40, RED, 900)} opacity={st}>？</text>
-    <Sep x={334} />
-    <Row x={360} y={CT + 56} t="設計好的檔案交給晶圓代工" c={H.text2} a={Math.max(sp, fb, st)} />
-    <Row x={360} y={CT + 122} t="接著看晶圓一關關做出來" c={RED} a={Math.max(nx, tp)} />
-    <Row x={360} y={CT + 188} t="留言「設計公司」拿資料" c={H.amber} a={kw} />
+    <text x={30} y={CT + 40} style={zh(24, H.text2, 900)} opacity={al(Math.max(sm, tw2))}>晶片設計分兩類</text>
+    <g opacity={al(tl)}>
+      <text x={30} y={CT + 92} style={zh(26, BLUE, 900)}>賣工具服務</text>
+      {tools.map((t, i) => (<g key={t} opacity={al(i === 0 ? Math.max(tl, sw) : sw)}>
+        <rect x={30 + i * 136} y={CT + 108} width={126} height={44} fill="#FFFFFF" stroke={BLUE} strokeWidth={2} />
+        <text x={93 + i * 136} y={CT + 138} textAnchor="middle" style={zh(22, H.text, 900)}>{t}</text></g>))}
+    </g>
+    <line x1={448} y1={CT + 60} x2={448} y2={CT + 160} stroke={H.lineSoft} strokeWidth={3} />
+    <g opacity={al(ch)}>
+      <text x={470} y={CT + 92} style={zh(26, H.amber, 900)}>賣晶片（照用途分）</text>
+      {uses.map((t, i) => (<g key={t} opacity={al(us)}>
+        <rect x={470 + i * 92} y={CT + 108} width={84} height={44} fill={tw > 0.5 ? "#FFF4DC" : "#FFFFFF"} stroke={H.amber} strokeWidth={2} />
+        <text x={512 + i * 92} y={CT + 138} textAnchor="middle" style={zh(t.length > 2 ? 18 : 22, H.text, 900)}>{t}</text></g>))}
+    </g>
+    <Row x={30} y={CT + 200} t="台灣都有公司在做" c={H.text2} a={tw} />
+    <Row x={470} y={CT + 200} t="留言「設計公司」拿資料" c={H.amber} a={kw} />
   </Sv></Card>);
 };
 // ── up-map：產品地圖（Andy 11/30：越完整越好）5×3 格；本幕念到的格亮橘框、其他格照樣清楚可讀；類比（致新）、USB（威鋒）只放小字 ──

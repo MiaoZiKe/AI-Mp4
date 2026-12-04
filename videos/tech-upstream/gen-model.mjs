@@ -4,7 +4,7 @@
 //   B 伺服器主機板（加速器、CPU、記憶體條、供電、網路晶片、管理晶片、擴充槽；念到「誰設計」時加速器正上方浮出設計圖）（x 0）
 //   S 兩類（賣工具台：工作站＋積木＋統包工具箱｜賣晶片台：晶片料盤疊）（x 40）｜E 設計軟體（桌、雙螢幕、主機、鍵盤；房子線框→晶片版圖→掃描驗證；牆面新思、益華、西門子）（x 80）
 //   I 矽智財（晶片底板＋插槽，帶凸點的積木區塊落下拼入；力旺名牌）（x 120）｜D 設計服務（輸送線：規格書→版圖→晶圓→封好的晶片→裝箱量產；創意電子、世芯名牌）（x 160）
-//   P 產品別（六座展示台：手機、AI 加速卡、記憶體、電源模組、螢幕驅動、網通交換器；聯發科、瑞昱、聯詠 LOGO）（x 200）｜N 下一集（規格書→版圖→光罩→工廠）（x 240）
+//   P 產品別（六座展示台：手機、AI 加速卡、記憶體、電源模組、螢幕驅動、網通交換器；聯發科、瑞昱、聯詠 LOGO）（x 200）｜N 交給工廠（規格書→版圖→光罩→工廠；v6 12/04 起片中不出現）（x 240）
 //   示意，非特定廠牌／型號（LOGO 只用 Commons 原檔）。
 import fs from "node:fs";
 import path from "node:path";
@@ -129,7 +129,7 @@ const SPIRAL = (a0, cx, y, r0, r1, turns = 1.1) => Array.from({ length: 12 }, (_
 
 // ── 貼圖：國旗、台積電 LOGO（原檔）、沒有原檔可用的公司用白底深色字名牌、電阻率表頭 ──
 const TEX = ["flag:US", "flag:DE", "flag:TW", "logo:synopsys", "logo:cadence", "logo:siemens", "logo:mediatek", "logo:realtek", "logo:novatek",
-  "text:ememory=力旺|矽智財", "text:guc=創意電子|設計服務", "text:alchip=世芯|設計服務", "text:tools=賣工具和服務|軟體・矽智財・服務", "text:chips=賣晶片|照用途分六類", "text:pphone=手機主晶片|Phone SoC", "text:pai=AI 加速|AI", "text:pmem=記憶體|Memory", "text:ppow=電源管理|PMIC", "text:pdisp=顯示驅動|Display driver", "text:pnet=網通|Network", "text:pssd=SSD 控制|SSD controller", "text:pbmc=伺服器管理|BMC", "text:phs=高速介面|USB／PCIe", "text:ptouch=觸控|Touch", "text:pmcu=微控制器|MCU", "text:popt=光學感測|Optical sensor", "logo:phison", "logo:siliconmotion", "logo:nuvoton", "logo:winbond", "logo:macronix", "text:himax=奇景|顯示驅動", "text:elan=義隆|觸控", "text:aspeed=信驊|伺服器管理", "text:asmedia=祥碩|高速介面", "text:richtek=立錡|電源管理", "text:pixart=原相|光學感測", "text:nanya=南亞科|記憶體", "text:next=晶圓代工|下一步"];
+  "text:ememory=力旺|矽智財", "text:guc=創意電子|設計服務", "text:alchip=世芯|設計服務", "text:tools=賣工具和服務|軟體・矽智財・服務", "text:chips=賣晶片|照用途分六類", "text:pphone=手機主晶片|Phone SoC", "text:pai=AI 加速|AI", "text:pmem=記憶體|Memory", "text:ppow=電源管理|PMIC", "text:pdisp=顯示驅動|Display driver", "text:pnet=網通|Network", "text:pssd=SSD 控制|SSD controller", "text:pbmc=伺服器管理|BMC", "text:phs=高速介面|USB／PCIe", "text:ptouch=觸控|Touch", "text:pmcu=微控制器|MCU", "text:popt=光學感測|Optical sensor", "logo:phison", "logo:siliconmotion", "logo:nuvoton", "logo:winbond", "logo:macronix", "text:himax=奇景|顯示驅動", "text:elan=義隆|觸控", "text:aspeed=信驊|伺服器管理", "text:asmedia=祥碩|高速介面", "text:richtek=立錡|電源管理", "text:pixart=原相|光學感測", "text:nanya=南亞科|記憶體", "text:next=晶圓代工|交給工廠"];
 { const r = spawnSync("node", [path.join(HERE, "..", "..", "scripts", "three", "make-brand-tex.mjs"), "tech-upstream", ...TEX], { encoding: "utf8" }); if (r.status !== 0) { console.error(r.stdout, r.stderr); process.exit(1); } }
 const SIGN = JSON.parse(fs.readFileSync(path.join(HERE, "..", "..", "public", "tex", "brand", "meta.json"), "utf8"));
 const TEXMAT = (name) => { materials[`t_${name}`] = { kind: "unlit", color: "#FFFFFF", img: `tex/brand/${name}.png` }; return `t_${name}`; };
@@ -505,7 +505,7 @@ CB(3, "Am", "sign-asmedia", 5.2, -1.45); CB(3, "Rk", "sign-richtek", 5.2, 1.45);
 CB(4, "Nu", "sign-nuvoton", 4.4, -1.45); CB(4, "Px", "sign-pixart", 4.4, 1.45);
 CB(5, "Na", "sign-nanya", 5.6, -1.45); CB(5, "Wb", "sign-winbond", 5.6, 1.45); CB(5, "Mx", "sign-macronix", 6.9, 0, -1.0);
 
-// ═════ 站 N：下一集（規格書→版圖→光罩→工廠；一路有資料流）═════
+// ═════ 站 N（v6 起不出現）：交給工廠（規格書→版圖→光罩→工廠；一路有資料流）═════
 const NX = 240;
 LAY("nBase", [22, 0.5, NX, 0.25]); BOX("nPl", "nBase", NX - 11, NX + 11, 0, 0.5, -4, 4, "band");
 LAY("nSpec", [2, 1, NX - 8, 1]); BOX("nSpecP", "nSpec", NX - 9.2, NX - 6.8, 0.5, 0.55, -1.5, 1.5, "paper");
@@ -584,7 +584,7 @@ Object.assign(anchors, {
 });
 
 const model = {
-  name: "示意 上游總覽：伺服器主機板、兩類（工具／晶片）、設計軟體工作站、矽智財積木、設計服務輸送線、產品展示台、下一集（規格→版圖→光罩→工廠）",
+  name: "示意 上游總覽：伺服器主機板、兩類（工具／晶片）、設計軟體工作站、矽智財積木、設計服務輸送線、產品展示台、交給工廠（規格→版圖→光罩→工廠，v6 起不出現）",
   unit: "示意", size: { w: 40, h: 18, r: 0.6, t: 30 }, palette, materials, partNames: {},
   layers, parts, anchors, actions,
   pose: { yaw0: 0, yawIso: 0, drift: 0 }, camera: { stand: { d: 60, elev: 24, y: 3 } },

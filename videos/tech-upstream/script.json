@@ -85,10 +85,10 @@
    },
    {
     "id": "next",
-    "label": "交給晶圓代工（示意）",
-    "en": "TO FOUNDRY",
-    "field": "5 m",
-    "ruler": "1 m",
+    "label": "上游回顧（示意）",
+    "en": "RECAP",
+    "field": "1 m",
+    "ruler": "20 cm",
     "art": "none",
     "readout": false,
     "note": ""
@@ -940,91 +940,6 @@
       "opacity": 0
      },
      {
-      "layer": "nSpec",
-      "at": "s1:start-40",
-      "until": "s13:voice-14",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "nSpec",
-      "at": "s1:start-40",
-      "until": "s13:voice-14",
-      "dur": 10,
-      "dy": 1.6,
-      "fallIn": true,
-      "bounce": 0.06,
-      "opacity": 0
-     },
-     {
-      "layer": "nLay",
-      "at": "s1:start-40",
-      "until": "s13:voice-10",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "nLay",
-      "at": "s1:start-40",
-      "until": "s13:voice-10",
-      "dur": 10,
-      "dy": 1.6,
-      "fallIn": true,
-      "bounce": 0.06,
-      "opacity": 0
-     },
-     {
-      "layer": "nMask",
-      "at": "s1:start-40",
-      "until": "s13:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "nMask",
-      "at": "s1:start-40",
-      "until": "s13:voice-6",
-      "dur": 10,
-      "dy": 1.6,
-      "fallIn": true,
-      "bounce": 0.06,
-      "opacity": 0
-     },
-     {
-      "layer": "nFab",
-      "at": "s1:start-40",
-      "until": "s13:fab-4",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "nFab",
-      "at": "s1:start-40",
-      "until": "s13:fab-4",
-      "dur": 14,
-      "dy": 1.6,
-      "fallIn": true,
-      "bounce": 0.06,
-      "opacity": 0
-     },
-     {
-      "layer": "nSign",
-      "at": "s1:start-40",
-      "until": "s13:steps-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "nSign",
-      "at": "s1:start-40",
-      "until": "s13:steps-6",
-      "dur": 12,
-      "dy": 1.6,
-      "fallIn": true,
-      "bounce": 0.06,
-      "opacity": 0
-     },
-     {
       "layer": "bBoard",
       "at": "s2:two-6",
       "until": "s14:start+400",
@@ -1543,23 +1458,9 @@
       "dur": 1
      },
      {
-      "layer": "pPhone",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pAi",
       "at": "s1:start-40",
       "until": "s6:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pAi",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1571,23 +1472,9 @@
       "dur": 1
      },
      {
-      "layer": "pMem",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pPow",
       "at": "s1:start-40",
       "until": "s6:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pPow",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1599,23 +1486,9 @@
       "dur": 1
      },
      {
-      "layer": "pDisp",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pNet",
       "at": "s1:start-40",
       "until": "s6:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pNet",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1627,23 +1500,9 @@
       "dur": 1
      },
      {
-      "layer": "pSsd",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pBmc",
       "at": "s1:start-40",
       "until": "s6:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pBmc",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1655,23 +1514,9 @@
       "dur": 1
      },
      {
-      "layer": "pHs",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pTouch",
       "at": "s1:start-40",
       "until": "s6:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pTouch",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1683,23 +1528,9 @@
       "dur": 1
      },
      {
-      "layer": "pMcu",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pOpt",
       "at": "s1:start-40",
       "until": "s6:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pOpt",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1711,23 +1542,9 @@
       "dur": 1
      },
      {
-      "layer": "pCoMt",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pCoRt",
       "at": "s1:start-40",
       "until": "s6:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pCoRt",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1739,23 +1556,9 @@
       "dur": 1
      },
      {
-      "layer": "pCoNv",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pCoHx",
       "at": "s1:start-40",
       "until": "s6:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pCoHx",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1767,23 +1570,9 @@
       "dur": 1
      },
      {
-      "layer": "pCoEl",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pCoPh",
       "at": "s1:start-40",
       "until": "s6:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pCoPh",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1795,23 +1584,9 @@
       "dur": 1
      },
      {
-      "layer": "pCoSm",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pCoAs",
       "at": "s1:start-40",
       "until": "s6:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pCoAs",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1823,23 +1598,9 @@
       "dur": 1
      },
      {
-      "layer": "pCoAm",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pCoRk",
       "at": "s1:start-40",
       "until": "s6:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pCoRk",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1851,23 +1612,9 @@
       "dur": 1
      },
      {
-      "layer": "pCoNu",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pCoPx",
       "at": "s1:start-40",
       "until": "s6:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pCoPx",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1879,13 +1626,6 @@
       "dur": 1
      },
      {
-      "layer": "pCoNa",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pCoWb",
       "at": "s1:start-40",
       "until": "s6:voice-6",
@@ -1893,65 +1633,51 @@
       "dur": 1
      },
      {
-      "layer": "pCoWb",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "pCoMx",
       "at": "s1:start-40",
       "until": "s6:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pCoMx",
-      "at": "s13:voice-1",
-      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "nBase",
       "at": "s1:start-40",
-      "until": "s13:voice-6",
+      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "nSpec",
       "at": "s1:start-40",
-      "until": "s13:voice-6",
+      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "nLay",
       "at": "s1:start-40",
-      "until": "s13:voice-6",
+      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "nMask",
       "at": "s1:start-40",
-      "until": "s13:voice-6",
+      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "nFab",
       "at": "s1:start-40",
-      "until": "s13:voice-6",
+      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "nSign",
       "at": "s1:start-40",
-      "until": "s13:voice-6",
+      "until": "s14:start+400",
       "opacity": 0,
       "dur": 1
      }
@@ -2545,11 +2271,11 @@
    "id": "s5",
    "beat": "mechanism",
    "para": 5,
-   "narration": "第三種是設計服務，像裝潢統包，屋主開需求，統包做到完工。客戶開規格，它找工廠顧到出貨。創意電子和世芯，幫雲端大廠做 AI 晶片。",
-   "tts": "第三種是設計服務，像裝潢統包，屋主開需求，統包做到完工。客戶開規格，它找工廠顧到出貨。創意電子和世芯，幫雲端大廠做 A I 晶片。",
+   "narration": "第三種是設計服務，像裝潢統包，屋主開需求，統包做到完工。客戶開規格，它找工廠顧到出貨。創意電子和世芯，幫客戶做客製 AI 晶片。",
+   "tts": "第三種是設計服務，像裝潢統包，屋主開需求，統包做到完工。客戶開規格，它找工廠顧到出貨。創意電子和世芯，幫客戶做客製 A I 晶片。",
    "subtitle": {
-    "zh": "第三種是設計服務\n像裝潢統包\n屋主開需求\n統包做到完工\n客戶開規格\n它找工廠\n顧到出貨\n創意電子和世芯\n幫雲端大廠\n做 AI 晶片",
-    "en": "Third: design services, | like a renovation contractor: | the owner states the needs, | the contractor finishes the job. | The customer gives a spec; | they line up the factories | and see it through to delivery. | GUC and Alchip | help cloud giants | build AI chips."
+    "zh": "第三種是設計服務\n像裝潢統包\n屋主開需求\n統包做到完工\n客戶開規格\n它找工廠\n顧到出貨\n創意電子和世芯\n幫客戶做\n客製 AI 晶片",
+    "en": "Third: design services, | like a renovation contractor: | the owner states the needs, | the contractor finishes the job. | The customer gives a spec; | they line up the factories | and see it through to delivery. | GUC and Alchip | build custom AI chips | for their customers."
    },
    "keywords": [
     "設計服務",
@@ -2921,7 +2647,7 @@
    "beat": "payoff",
    "para": 7,
    "narration": "螢幕每個點亮多少，靠驅動晶片，聯詠、奇景在做；觸控晶片判斷手指在哪，義隆在做。",
-   "tts": "螢幕每個點亮多少，靠驅動晶片，聯永、奇景在做；觸控晶片判斷手指在哪，義隆在做。",
+   "tts": "螢幕每個點亮多少，靠驅動晶片，聯永、奇景在做；觸控晶片判斷手指在哪，益隆在做。",
    "subtitle": {
     "zh": "螢幕每個點亮多少\n靠驅動晶片\n聯詠 奇景在做\n觸控晶片\n判斷手指在哪\n義隆在做",
     "en": "How bright each pixel glows | is set by driver chips— | Novatek and Himax make those; | touch chips | find where your finger is— | Elan makes those."
@@ -3669,37 +3395,45 @@
    "id": "s13",
    "beat": "cta",
    "para": 13,
-   "narration": "設計好的檔案交給晶圓代工，接著看晶圓怎麼一關關做出來。留言 設計公司，拿資料。",
-   "tts": "設計好的檔案交給晶圓代工，接著看晶圓怎麼一關關做出來。留言 設計公司，拿資料。",
+   "narration": "整理一下，晶片設計分兩類：賣工具服務的，有設計軟體、矽智財、設計服務；賣晶片的，照用途分，從手機、螢幕到伺服器、記憶體，台灣都有公司在做。留言 設計公司，拿資料。",
+   "tts": "整理一下，晶片設計分兩類：賣工具服務的，有設計軟體、細智財、設計服務；賣晶片的，照用途分，從手機、螢幕到伺服器、記憶體，台灣都有公司在做。留言 設計公司，拿資料。",
    "subtitle": {
-    "zh": "設計好的檔案\n交給晶圓代工\n接著看晶圓\n怎麼一關關做出來\n留言「設計公司」\n拿資料",
-    "en": "The finished design files | go to the foundry. | Next, see how a wafer | is made step by step. | Comment \"design company\" | for the notes."
+    "zh": "整理一下\n晶片設計分兩類\n賣工具服務的\n有設計軟體\n矽智財 設計服務\n賣晶片的 照用途分\n從手機 螢幕\n到伺服器 記憶體\n台灣都有公司在做\n留言「設計公司」\n拿資料",
+    "en": "To sum up, | chip design comes in two kinds: | tools and services— | design software, | silicon IP, design services; | and chips, sorted by use, | from phones and screens | to servers and memory— | Taiwan has companies in each. | Comment \"design company\" | for the notes."
    },
    "keywords": [
-    "晶圓代工",
-    "一關關",
-    "留言"
+    "兩類",
+    "工具服務",
+    "賣晶片"
    ],
    "cues": [
     {
-     "id": "spec",
-     "text": "設計好的檔案"
+     "id": "sum",
+     "text": "整理一下"
     },
     {
-     "id": "fab",
-     "text": "晶圓代工"
+     "id": "two",
+     "text": "兩類"
     },
     {
-     "id": "steps",
-     "text": "一關關"
+     "id": "tool",
+     "text": "賣工具服務"
     },
     {
-     "id": "next",
-     "text": "接著看"
+     "id": "sw",
+     "text": "設計軟體"
     },
     {
-     "id": "tape",
-     "text": "做出來"
+     "id": "chip",
+     "text": "賣晶片"
+    },
+    {
+     "id": "use",
+     "text": "照用途分"
+    },
+    {
+     "id": "tw",
+     "text": "台灣都有公司"
     },
     {
      "id": "kw",
@@ -3713,7 +3447,7 @@
    "props": {
     "zoom": [
      {
-      "to": "next",
+      "to": "prod",
       "at": "voice-4",
       "dur": 1
      }
@@ -3722,53 +3456,43 @@
      {
       "at": "voice-4",
       "dur": 1,
-      "x": 242.0,
-      "y": 1.0,
-      "d": 60,
-      "elev": 20
+      "x": 200,
+      "y": 1.69,
+      "d": 80.5,
+      "elev": 30
      },
      {
-      "at": "spec",
-      "dur": 90,
-      "x": 242.0,
-      "y": 1.8,
-      "d": 60,
-      "elev": 22
-     }
-    ],
-    "labels": [
-     {
-      "part": "nMask",
-      "text": "光罩",
-      "en": "Photomask",
-      "color": "blue",
-      "at": "spec",
-      "until": "fab+12",
-      "cut": true,
-      "xy": [
-       540,
-       330
-      ]
-     },
-     {
-      "part": "nFab",
-      "text": "晶圓代工廠",
-      "en": "Foundry",
-      "color": "amber",
-      "at": "fab+14",
-      "until": "end",
-      "cut": true,
-      "xy": [
-       820,
-       330
-      ]
+      "at": "chip-8",
+      "dur": 30,
+      "x": 200,
+      "y": 1.69,
+      "d": 80.5,
+      "elev": 30
      }
     ],
     "run": [
      {
-      "id": "nData",
-      "at": "start",
-      "ramp": 6,
+      "id": "pPhGlow",
+      "at": "chip",
+      "ramp": 4,
+      "until": "s14:start"
+     },
+     {
+      "id": "pDispGlow",
+      "at": "use",
+      "ramp": 4,
+      "until": "s14:start"
+     },
+     {
+      "id": "pBmcGlow",
+      "at": "tw-20",
+      "ramp": 4,
+      "until": "s14:start"
+     },
+     {
+      "id": "pMemGlow",
+      "at": "tw-20",
+      "ramp": 4,
       "until": "s14:start"
      }
     ],
@@ -3783,23 +3507,29 @@
       "w": 952,
       "h": 330,
       "avoid": false,
-      "title": "接著：晶圓代工流程",
+      "title": "整理：上游兩類",
       "tag": "示意",
       "t": {
-       "spec": {
-        "at": "spec"
+       "sum": {
+        "at": "sum"
        },
-       "fab": {
-        "at": "fab"
+       "two": {
+        "at": "two"
        },
-       "steps": {
-        "at": "steps"
+       "tool": {
+        "at": "tool"
        },
-       "next": {
-        "at": "next"
+       "sw": {
+        "at": "sw"
        },
-       "tape": {
-        "at": "tape"
+       "chip": {
+        "at": "chip"
+       },
+       "use": {
+        "at": "use"
+       },
+       "tw": {
+        "at": "tw"
        },
        "kw": {
         "at": "kw"
@@ -3809,7 +3539,7 @@
      }
     ]
    },
-   "durationSec": 7.2,
+   "durationSec": 13.4,
    "holdSec": 0.35,
    "headSec": 0.15
   },
@@ -3828,9 +3558,9 @@
    "sources": [],
    "props": {
     "endCard": {
-     "next": "晶圓怎麼一關關做出來",
      "trail": [
-      "設計交給晶圓代工之後"
+      "賣工具服務",
+      "賣晶片"
      ],
      "comment": "設計公司",
      "logoAnim": "transparent"

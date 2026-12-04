@@ -1,5 +1,6 @@
 """tech-upstream 腳本產生器：python3 videos/tech-upstream/genscript.py → script.json（自動先跑 gen-model.mjs 產 model.json）
-上游總覽（晶片設計公司有哪幾類、台灣各家做什麼）。Andy 11/30：開場獨立、不接前一集；片尾銜接晶圓代工流程（tech-waferflow）。念稿定稿於 script.md。
+上游總覽（晶片設計公司有哪幾類、台灣各家做什麼）。Andy 11/30：開場獨立、不接前一集；片尾銜接晶圓代工流程（tech-waferflow）。
+v6（Andy 12/04）：發文順序中游→下游→上游，上游是最後一支總覽 → 片尾改回顧整個上游，不再導向晶圓／下一集；s5 刪禁用字「雲端大廠」；tts 替身字一律套 scripts/three/tts-subst.json（v5 只寫死三條，漏了義隆→益隆）。念稿定稿於 script.md。
 產生：python3 videos/tech-upstream/genscript.py → node scripts/three/silent-timeline.mjs tech-upstream → 再跑一次本檔（cue 來自 timeline.json）。配音後 align 再跑一次本檔。
 2D 卡：src/components/three/HudUpstream.tsx（up-*）。來源：research.md。寫法照 tech-tester/genscript.py。
 Andy 規則：第 38 條不加運作音效；第 39 條旁白間無聲 ≤1 秒；第 40 條公司卡 ≥1.2 秒×家數＋1.5、念完最後一家後 ≥1 秒才換幕；第 14、21 條念稿不用「上」；lessons 101 畫面不放查證日期。"""
@@ -24,9 +25,9 @@ S = [
  ["第二種是矽智財", "像樂高積木", "現成的拿來拼", "常用電路", "付費就能用", "台灣的力旺", "做斷電也記得住的區塊", "存密碼 設定"],
  ["Two: silicon IP,", "like Lego bricks—", "ready-made, just snap them in.", "Common circuits", "can be licensed for a fee.", "Taiwan's eMemory", "makes memory blocks that keep data without power,", "for keys and settings."],
  [("ip", "矽智財"), ("lego", "樂高"), ("snap", "拿來拼"), ("blk", "常用電路"), ("fee", "付費"), ("em", "力旺"), ("key", "斷電"), ("pw", "存密碼")], ["矽智財", "樂高", "力旺"], ["Design & Reuse、力旺法說報導"], 0.15),
-("s5", "mechanism", "第三種是設計服務，像裝潢統包，屋主開需求，統包做到完工。客戶開規格，它找工廠顧到出貨。創意電子和世芯，幫雲端大廠做 AI 晶片。",
- ["第三種是設計服務", "像裝潢統包", "屋主開需求", "統包做到完工", "客戶開規格", "它找工廠", "顧到出貨", "創意電子和世芯", "幫雲端大廠", "做 AI 晶片"],
- ["Third: design services,", "like a renovation contractor:", "the owner states the needs,", "the contractor finishes the job.", "The customer gives a spec;", "they line up the factories", "and see it through to delivery.", "GUC and Alchip", "help cloud giants", "build AI chips."],
+("s5", "mechanism", "第三種是設計服務，像裝潢統包，屋主開需求，統包做到完工。客戶開規格，它找工廠顧到出貨。創意電子和世芯，幫客戶做客製 AI 晶片。",
+ ["第三種是設計服務", "像裝潢統包", "屋主開需求", "統包做到完工", "客戶開規格", "它找工廠", "顧到出貨", "創意電子和世芯", "幫客戶做", "客製 AI 晶片"],
+ ["Third: design services,", "like a renovation contractor:", "the owner states the needs,", "the contractor finishes the job.", "The customer gives a spec;", "they line up the factories", "and see it through to delivery.", "GUC and Alchip", "build custom AI chips", "for their customers."],
  [("svc", "設計服務"), ("gc", "統包"), ("own", "屋主"), ("done", "完工"), ("spec", "開規格"), ("fab", "找工廠"), ("mass", "出貨"), ("guc", "創意電子"), ("alc", "世芯"), ("ai", "AI")], ["設計服務", "統包", "AI 晶片"], ["台積電 OIP、Taiwan News、數位時代"], 0.15),
 ("s6", "payoff", "另一類賣晶片。手機的大腦是主晶片，聯發科在做；連網路靠網通晶片，瑞昱在做。",
  ["另一類賣晶片", "手機的大腦是主晶片", "聯發科在做", "連網路靠網通晶片", "瑞昱在做"], ["The other kind sells chips.", "A phone's brain is its main chip—", "MediaTek makes those;", "networking chips get you online—", "Realtek makes those."],
@@ -49,11 +50,18 @@ S = [
 ("s12", "payoff", "記憶體比較特別，南亞科、華邦電、旺宏自己設計，也自己有工廠。",
  ["記憶體比較特別", "南亞科 華邦電 旺宏", "自己設計", "也自己有工廠"], ["Memory is different:", "Nanya, Winbond and Macronix", "design their own chips", "and also run their own fabs."],
  [("mem", "記憶體"), ("na", "南亞科"), ("wb", "華邦電"), ("mx", "旺宏"), ("fab", "工廠")], ["記憶體", "南亞科", "自己有工廠"], ["數位時代、Taipei Times、口袋學堂"], 0.15),
-("s13", "cta", "設計好的檔案交給晶圓代工，接著看晶圓怎麼一關關做出來。留言 設計公司，拿資料。",
- ["設計好的檔案", "交給晶圓代工", "接著看晶圓", "怎麼一關關做出來", "留言「設計公司」", "拿資料"], ["The finished design files", "go to the foundry.", "Next, see how a wafer", "is made step by step.", "Comment \"design company\"", "for the notes."],
- [("spec", "設計好的檔案"), ("fab", "晶圓代工"), ("steps", "一關關"), ("next", "接著看"), ("tape", "做出來"), ("kw", "留言")], ["晶圓代工", "一關關", "留言"], ["示意"], 0.15),
+("s13", "cta", "整理一下，晶片設計分兩類：賣工具服務的，有設計軟體、矽智財、設計服務；賣晶片的，照用途分，從手機、螢幕到伺服器、記憶體，台灣都有公司在做。留言 設計公司，拿資料。",
+ ["整理一下", "晶片設計分兩類", "賣工具服務的", "有設計軟體", "矽智財 設計服務", "賣晶片的 照用途分", "從手機 螢幕", "到伺服器 記憶體", "台灣都有公司在做", "留言「設計公司」", "拿資料"],
+ ["To sum up,", "chip design comes in two kinds:", "tools and services—", "design software,", "silicon IP, design services;", "and chips, sorted by use,", "from phones and screens", "to servers and memory—", "Taiwan has companies in each.", "Comment \"design company\"", "for the notes."],
+ [("sum", "整理一下"), ("two", "兩類"), ("tool", "賣工具服務"), ("sw", "設計軟體"), ("chip", "賣晶片"), ("use", "照用途分"), ("tw", "台灣都有公司"), ("kw", "留言")], ["兩類", "工具服務", "賣晶片"], ["示意"], 0.15),
 ]
 HOLD = 0.47
+# 念稿替身字：一律讀 scripts/three/tts-subst.json 全表套用（v6 12/04：v5 寫死三條、漏了義隆→益隆）；字幕、narration 維持原字
+SUBST = json.load(open(os.path.join(HERE, "..", "..", "scripts", "three", "tts-subst.json")))["subst"]
+def tts_of(nar):
+    t = nar.replace("AI", "A I")
+    for r in SUBST: t = t.replace(r["from"], r["to"])
+    return t
 scenes = []
 for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     assert len(zh) == len(en), (sid, len(zh), len(en))
@@ -64,7 +72,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     nch = len(re.sub(r"[，。？！、；：\s]", "", nar))
     hold = 0.35   # tech-andy-fixes 第 47 條：HOLD 0.35、ALIGN_GAP_MAX=0.5（念完到下一幕開口 0.30–0.80）   # 新配音規格（audio_diag_20261130 第六節）：幕間停頓 句號後 0.45、問句後 0.60（實測換幕停≈hold＋0.14）
     dur = round(0.2 + head + nch / 5.2 + hold, 1)
-    sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": nar.replace("AI", "A I").replace("矽", "細").replace("聯詠", "聯永"),
+    sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": tts_of(nar),
           "subtitle": {"zh": "\n".join(zh), "en": " | ".join(en)},
           "keywords": kws, "cues": [{"id": a, "text": b} for a, b in cues],
           "component": "ThreeScene", "sources": src, "props": {}, "durationSec": dur, "holdSec": hold}
@@ -75,7 +83,7 @@ md = open(os.path.join(HERE, "script.md")).read()
 for s in scenes: assert s["narration"] in md, ("念稿和 script.md 不一致", s["id"])
 scenes[0]["props"]["hook"] = {"kicker": "上游總覽", "title": "晶片誰設計的？", "size": 120, "top": 272}
 scenes.append({"id": "s14", "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
-               "props": {"endCard": {"next": "晶圓怎麼一關關做出來", "trail": ["設計交給晶圓代工之後"], "comment": "設計公司", "logoAnim": "transparent"}}})
+               "props": {"endCard": {"trail": ["賣工具服務", "賣晶片"], "comment": "設計公司", "logoAnim": "transparent"}}})   # v6：上游是最後一支總覽，片尾卡不放「下一支」
 
 # ═════ 工具（照 tech-tester）═════
 FAR = "s14:start+400"
@@ -170,16 +178,17 @@ COB = [("pCoMt", "s6:mt"), ("pCoRt", "s6:rt"), ("pCoNv", "s7:nv"), ("pCoHx", "s7
        ("pCoAs", "s9:as"), ("pCoAm", "s10:am"), ("pCoRk", "s10:rk"), ("pCoNu", "s11:nu"), ("pCoPx", "s11:px"), ("pCoNa", "s12:na"), ("pCoWb", "s12:wb"), ("pCoMx", "s12:mx")]
 for lay, cue in COB: drop(lay, f"{cue}-6", 1.6, 14)
 # ── 站 N（s8）：規格書→版圖→光罩→工廠依序出現；投片招牌 ──
-drop("nSpec", "s13:voice-14", 1.6, 10); drop("nLay", "s13:voice-10", 1.6, 10); drop("nMask", "s13:voice-6", 1.6, 10); drop("nFab", "s13:fab-4", 1.6, 14); drop("nSign", "s13:steps-6", 1.6, 12)
+# v6（12/04）：片尾不再導向晶圓代工，站 N（規格→版圖→光罩→工廠、「晶圓代工｜下一步」招牌）整段不出現；s13 留在產品展示台拉遠回顧
 
 def W(k): return f"s{k}:voice-6"
 def E(k): return f"s{k}:voice-1"
 STA = {"b": [(T0, "s2:two-6")], "s": [("s2:two-8", E(3))], "e": [(W(3), E(4))], "i": [(W(4), E(5))], "d": [(W(5), ENDV("s5"))],
-       "p": [(W(6) if not EXTN.get("s6") else f"s6:voice{EXTN['s6'] - 1:+d}", E(13))], "n": [(W(13), FAR)]}
+       "p": [(W(6) if not EXTN.get("s6") else f"s6:voice{EXTN['s6'] - 1:+d}", FAR)], "n": []}
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
         if re.match(rf"^{pre}[A-Z0-9]", l) or re.match(rf"^{pre}f[A-Z]", l):
             prev = T0
+            if not wins: VIS.append(hid(l, T0, FAR, 1)); continue
             for a, b in wins:
                 if a != T0: VIS.append(hid(l, prev, a, 1))
                 prev = b
@@ -247,18 +256,17 @@ P["s12"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
  "shot": [colshot(5, CC, dur=1), shot("fab-8", PX, 2.0, 70, 30, 30)],
  "run": [run("pMemGlow", "mem", "s13:start", 4)],
  "overlay": [mapcard("s12", "記憶體：自己設計也自己製造", {"mem": "mem", "na": "na", "wb": "wb", "mx": "mx"}, ["mem"])]}
-P["s13"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
- "shot": [shot(CC, NX + 2.0, 1.0, 46, 20, 1), shot("spec", NX + 2.0, 1.2, 44, 22, 90)],
- "labels": [lab("nMask", "光罩", "Photomask", "blue", "spec", "fab+12", xy=[540, 330]), lab("nFab", "晶圓代工廠", "Foundry", "amber", "fab+14", "end", xy=[820, 330])],
- "run": [run("nData", "start", "s14:start", 6)],
- "overlay": [card("s13", "up-next", "接著：晶圓代工流程", "示意", {"spec": "spec", "fab": "fab", "steps": "steps", "next": "next", "tape": "tape", "kw": "kw"})]}
+P["s13"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
+ "shot": [shot(CC, PX, 2.0, 70, 30, 1), shot("chip-8", PX, 2.0, 70, 30, 30)],
+ "run": [run("pPhGlow", "chip", "s14:start", 4), run("pDispGlow", "use", "s14:start", 4), run("pBmcGlow", "tw-20", "s14:start", 4), run("pMemGlow", "tw-20", "s14:start", 4)],
+ "overlay": [card("s13", "up-next", "整理：上游兩類", "示意", {"sum": "sum", "two": "two", "tool": "tool", "sw": "sw", "chip": "chip", "use": "use", "tw": "tw", "kw": "kw"})]}
 for sid in EXTN:
     if EXTN[sid]: P[sid]["overlay"] = carry(sid) + P[sid]["overlay"]
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
 
 # ── 鏡頭高度與距離：由 rect-probe 調校（主素材框落在 y≈380–1060，中央一半不碰頁首讀數與下方示意卡），數值見 README ──
-SHOT_TUNE = {"s1#0": [-2.28, 79.09], "s1#1": [-1.44, 73.0], "s1#2": [-0.56, 52.28], "s2#0": [-2.48, 74.06], "s2#1": [3.0, 64], "s3#0": [3.48, 52.9], "s3#1": [3.74, 50.46], "s3#2": [3.36, 50.6], "s4#0": [-1.4, 50.26], "s4#1": [1.24, 39.81], "s5#0": [1.24, 50.6], "s5#1": [3.31, 52.9], "s8#1": [1.8, 60], "s6#0": [-0.33, 92.57], "s6#1": [0.75, 48], "s7#0": [0.75, 48], "s7#1": [1.67, 48], "s8#0": [2.39, 48], "s9#0": [2.33, 48], "s10#0": [2.39, 48], "s11#0": [1.36, 48], "s12#0": [1.12, 48], "s12#1": [1.69, 80.5], "s13#0": [1.0, 60], "s13#1": [1.8, 60]}
+SHOT_TUNE = {"s1#0": [-2.28, 79.09], "s1#1": [-1.44, 73.0], "s1#2": [-0.56, 52.28], "s2#0": [-2.48, 74.06], "s2#1": [3.0, 64], "s3#0": [3.48, 52.9], "s3#1": [3.74, 50.46], "s3#2": [3.36, 50.6], "s4#0": [-1.4, 50.26], "s4#1": [1.24, 39.81], "s5#0": [1.24, 50.6], "s5#1": [3.31, 52.9], "s8#1": [1.8, 60], "s6#0": [-0.33, 92.57], "s6#1": [0.75, 48], "s7#0": [0.75, 48], "s7#1": [1.67, 48], "s8#0": [2.39, 48], "s9#0": [2.33, 48], "s10#0": [2.39, 48], "s11#0": [1.36, 48], "s12#0": [1.12, 48], "s12#1": [1.69, 80.5], "s13#0": [1.69, 80.5], "s13#1": [1.69, 80.5]}
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):
         k = f"{sc['id']}#{i}"
@@ -266,7 +274,7 @@ for sc in scenes:
 lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": ""}
 levels = [lv("board", "晶片從哪來（示意）", "WHERE CHIPS COME FROM", "30 cm", "5 cm"), lv("map", "上游分兩類（示意）", "TWO KINDS", "1 m", "20 cm"),
           lv("eda", "設計軟體（示意）", "EDA", "1 m", "20 cm"), lv("ip", "矽智財（示意）", "SILICON IP", "10 mm", "2 mm"),
-          lv("svc", "設計服務（示意）", "DESIGN SERVICE", "5 m", "1 m"), lv("prod", "產品地圖（示意）", "PRODUCT MAP", "1 m", "20 cm"), lv("next", "交給晶圓代工（示意）", "TO FOUNDRY", "5 m", "1 m")]
+          lv("svc", "設計服務（示意）", "DESIGN SERVICE", "5 m", "1 m"), lv("prod", "產品地圖（示意）", "PRODUCT MAP", "1 m", "20 cm"), lv("next", "上游回顧（示意）", "RECAP", "1 m", "20 cm")]
 levels[0]["handoff3D"] = True
 out = {"slug": "tech-upstream", "seriesFirst": True, "_開場豁免": "Andy 2026/11/30：總覽片「上游需要獨立，不用說明上集提到這類言論，直接說明整個流程」→ 不接前一集、kicker 不寫「接上集」（validate-three 開場銜接檢查以 seriesFirst 豁免；仍保留 3 秒內問句鉤子）", "title": "上游總覽：晶片設計公司有哪幾類（科技透明圈）", "asOf": ASOF, "styleVersion": 3, "stage": "three",
        "channel": {"name": "科技透明圈", "tag": "上游：晶片設計", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
