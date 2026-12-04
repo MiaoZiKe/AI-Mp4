@@ -701,8 +701,9 @@ CHIP("mCpuC", "mCpu", CPUX, R2(MB + 0.2), CPUZ, 3.0, 3.4, { lid: 0.82, lt: 0.25,
 BOX("mCpuHb", "mCpu", CPUX - 1.3, CPUX + 1.3, MB + 0.45, MB + 0.68, CPUZ - 1.5, CPUZ + 1.5, "cu");   // 12-04 r2：散熱器銅底座＋固定架＋四顆彈簧螺絲
 P({ id: "mCpuHk", layer: "mCpu", shape: "box", size: [3.2, 0.12, 0.3], pos: [CPUX, R2(MB + 0.6), 0], at: [[0, 0, R2(CPUZ - 1.65)], [0, 0, R2(CPUZ + 1.65)]], mat: "steel" });
 P({ id: "mCpuHsc", layer: "mCpu", shape: "cyl", size: [0.13, 0.4], rot: V, pos: [0, R2(MB + 0.75), 0], at: [[-1.45, -1.65], [1.45, -1.65], [-1.45, 1.65], [1.45, 1.65]].map(([a, b]) => [R2(CPUX + a), 0, R2(CPUZ + b)]), mat: "chrome" });
-P({ id: "mCpuHs", layer: "mCpu", shape: "box", size: [2.6, 0.06, 3.0], pos: [CPUX, 0, CPUZ], at: Array.from({ length: 8 }, (_, k) => [0, R2(MB + 0.75 + k * 0.16), 0]), mat: "alu" });
-P({ id: "mCpuHp", layer: "mCpu", shape: "cyl", size: [0.12, 2.8], rot: V, pos: [0, R2(MB + 1.3), 0], at: [[CPUX - 0.6, 0, CPUZ - 0.6], [CPUX + 0.6, 0, CPUZ + 0.6]].map(([x, y, z]) => [R2(x), y, R2(z)]), mat: "cu" });
+// S-04 機構 r2 必改 3：散熱器改成直立鋁鰭片（沿前後方向，配合風扇吹的方向）＋頂部壓條，四角彈簧螺絲沿用 mCpuHsc
+P({ id: "mCpuHs", layer: "mCpu", shape: "box", size: [0.05, 1.3, 2.9], pos: [0, R2(MB + 1.35), CPUZ], at: Array.from({ length: 13 }, (_, k) => [R2(CPUX - 1.2 + k * 0.2), 0, 0]), mat: "alu" });
+P({ id: "mCpuHt", layer: "mCpu", shape: "box", size: [2.6, 0.05, 0.18], pos: [CPUX, R2(MB + 2.02), 0], at: [[0, 0, R2(CPUZ - 1.3)], [0, 0, R2(CPUZ + 1.3)]], mat: "steel" });
 LAY("mDpu", [1, 3, DPX, 2.2]);
 BOX("mDpuPcb", "mDpu", DPX - 0.03, DPX + 0.03, MB + 0.42, MB + 3.2, NZ0, NZ1, "pcbT");
 BOX("mDpuAu", "mDpu", DPX - 0.04, DPX + 0.04, MB + 0.3, MB + 0.52, NZ0 + 0.55, NZ1 - 0.3, "padAu");
@@ -727,6 +728,14 @@ P({ id: "mWallBox", layer: "mWall", shape: "box", size: [4.8, 2.6, 0.3], pos: [0
 P({ id: "mWallIn", layer: "mWall", shape: "box", size: [4.4, 2.2, 0.05], pos: [0, 0, 0.18], at: WAT, mat: "panel2" });
 P({ id: "mWallMod", layer: "mWall", shape: "box", size: [0.9, 0.7, 0.06], pos: [0, 0, 0.22], at: WAT.flatMap(([x, y, z], i) => Array.from({ length: 1 + (i * 7) % 4 }, (_, k) => [R2(x - 1.6 + k * 1.05), R2(y + ((i + k) % 2 ? 0.45 : -0.45)), z])), mat: "thumb" });
 
+
+// S-04 機構 r2 必改 2：2U 上蓋（裝完零件後蓋上：從上方放下、往前推到卡榫、上蓋接縫與前段通風孔、後緣兩顆手轉螺絲）
+LAY("mLid", [22, 1, MX, MY + MH]);
+BOX("mLidP", "mLid", mx0, mx1, MY + MH, MY + MH + 0.1, mz0, mz1 - 0.3, "steel2");
+P({ id: "mLidS", layer: "mLid", shape: "box", size: [R2(MW - 0.2), 0.02, 0.06], pos: [MX, R2(MY + MH + 0.11), 0], at: [-6, 3].map((z) => [0, 0, z]), mat: "seam" });
+P({ id: "mLidV", layer: "mLid", shape: "box", size: [1.6, 0.02, 0.18], pos: [0, R2(MY + MH + 0.11), 0], at: Array.from({ length: 10 * 3 }, (_, i) => [R2(mx0 + 2 + (i % 10) * 1.9), 0, R2(mz1 - 2 - Math.floor(i / 10) * 0.45)]), mat: "pocket" });
+P({ id: "mLidScr", layer: "mLid", shape: "cyl", size: [0.25, 0.2], rot: V, pos: [0, R2(MY + MH + 0.2), R2(mz0 + 0.8)], at: [[R2(MX - 6), 0, 0], [R2(MX + 6), 0, 0]], mat: "chrome" });
+P({ id: "mLidTabF", layer: "mLid", shape: "box", size: [2.0, 0.08, 0.5], pos: [MX, R2(MY + MH + 0.14), R2(mz0 + 1.6)], mat: "rubber" });
 // ═════ 站 H：八顆繪圖晶片主板（1 單位≈2 cm）═════
 const GX = 180, HB = 1.2;
 LAY("hBoard", [24, 2, GX, 1.5]);
@@ -1103,8 +1112,9 @@ LAY("bSrv", [5, 1.2, BBX - 0.6, BTY + 0.5]);
 const B_SRV = SRV2U("bSv", "bSrv", BBX - 0.6, BTY, 3.3, { d: 6.4 });
 // 電源線（黑）從背面電源到排插、網路線（藍）從背面網路孔到交換器
 LAY("bCbl", [8, 1, BX - 7, 8.6]);
-PIPE("bCblP", "bCbl", [[R2(BBX + 1.1), R2(BTY + 0.3), -3.15], [R2(BBX + 1.1), R2(BTY + 0.15), -2.9], [R2(BBX - 1.6), R2(BTY + 0.12), -2.7], [R2(BBX - 1.6), R2(BTY + 0.25), R2(BZ0 + 0.7)]], 0.06, "rubber", { jmat: "rubber" });
-PIPE("bCblN", "bCbl", [[R2(BBX - 2.0), R2(BTY + 0.5), -3.15], [R2(BBX - 2.0), R2(BTY + 0.12), -2.95], [R2(BBX + 3.0), R2(BTY + 0.12), -2.95], [R2(BBX + 3.0), R2(BTY + 0.22), R2(BZ0 + 2.5)]], 0.05, "cableB", { jmat: "cableB" });
+PIPE("bCblP", "bCbl", [[R2(BBX - 2.5), R2(BTY + 0.3), -3.15], [R2(BBX - 3.3), R2(BTY + 0.08), -3.0], [R2(BBX - 3.35), R2(BTY + 0.08), -2.55], [R2(BBX - 3.35), R2(BTY + 0.23), R2(BZ0 + 0.62)]], 0.06, "rubber", { jmat: "rubber" });   // 機構 r2 必改 4：電源線從背面繞左側插進排插（看得見）
+PIPE("bCblN", "bCbl", [[R2(BBX + 1.3), R2(BTY + 0.5), -3.15], [R2(BBX + 2.0), R2(BTY + 0.08), -3.0], [R2(BBX + 2.0), R2(BTY + 0.08), -0.45], [R2(BBX + 2.85), R2(BTY + 0.08), -0.45], [R2(BBX + 2.85), R2(BTY + 0.22), R2(BZ0 + 2.5)]], 0.05, "cableB", { jmat: "cableB" });   // 網路線從背面繞右側插進交換器正面
+P({ id: "bSwLed", layer: "bBench", shape: "box", size: [0.08, 0.05, 0.03], pos: [0, R2(BTY + 0.38), R2(BZ0 + 2.48)], at: Array.from({ length: 12 }, (_, i) => [R2(BBX + 2.7 + i * 0.3), 0, 0]), mat: "lampOff" });
 // 螢幕（支架在檯面左後）、鍵盤
 LAY("bMon", [6, 4, BBX - 4.2, BTY + 2.6]);
 const MONX = R2(BBX - 4.4), MONY = R2(BTY + 3.2), MONZ = -1.2;
@@ -1232,11 +1242,12 @@ WHEEL_ACT("bBoxWhl", B_BOXC, CART_D.bBox);
 WHEEL_ACT("qSofaWhl", Q_CS, CART_D.qSofa); WHEEL_ACT("qFrgWhl", Q_CF, CART_D.qFrg);
 
 // ── S-04 動作 ──
-actions.mCpuIn = { type: "pulse", _說明: "s1 念到處理器：處理器散熱器亮", parts: ["mCpuHb", "mCpuHs"], color: "lampY", glow: 1.2, freq: 1.2, halo: 0.6 };
+actions.mCpuIn = { type: "pulse", _說明: "s1 念到處理器：處理器散熱器亮", parts: ["mCpuHb", "mCpuHt"], color: "lampY", glow: 1.2, freq: 1.2, halo: 0.6 };
 actions.mMemIn = { type: "pulse", _說明: "s1 念到記憶體：記憶體條亮", parts: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => `mDm${i}Bd`), color: "lampY", glow: 1.2, freq: 1.2, halo: 0.6 };
 actions.mBareHi = { type: "pulse", _說明: "s2 念到機殼：已裝好的機殼邊、風扇、電源亮一下", parts: ["mWallL", "mWallR", "mWallB", "mPsuR", "mFanCg"], color: "lampY", glow: 0.6, freq: 1.0, halo: 0.3 };
 actions.bPwr = { type: "pulse", _說明: "開機：電源燈恆亮綠", parts: B_SRV.pwr, color: "okC", glow: 1.4, freq: 0.01, halo: 0.6, steady: true };
 actions.bNic = { type: "pulse", _說明: "網路測試：網路燈閃（兩組頻率不同＝錯開）", parts: B_SRV.nic, color: "okC", glow: 2.2, freq: 3.2, halo: 0.8 };
+actions.bSwLed = { type: "pulse", _說明: "交換器埠燈跟著網路測試閃", parts: ["bSwLed"], color: "okC", glow: 2.0, freq: 3.0, halo: 0.6 };
 actions.bNic2 = { type: "pulse", parts: B_SRV.nic2, color: "okC", glow: 2.2, freq: 2.1, halo: 0.8 };
 actions.bSsd = { type: "pulse", _說明: "硬碟測試：抽取盒燈閃（讀寫；奇偶兩組錯開）", parts: B_SRV.ssd, color: "ledBC", glow: 2.2, freq: 4.0, halo: 0.8 };
 actions.bSsd2 = { type: "pulse", parts: B_SRV.ssd2, color: "ledBC", glow: 2.2, freq: 2.7, halo: 0.8 };
@@ -1253,7 +1264,7 @@ actions.qSwK = { type: "pulse", parts: ["qSwK0", "qSwK1"], color: "lampY", glow:
 actions.qSk = { type: "pulse", parts: ["qSkL0", "qSkL1", "qSkL2"], color: "okC", glow: 1.4, freq: 0.01, halo: 0.5, steady: true };
 actions.qFlr = { type: "pulse", _說明: "落地燈插在插座上，插座通電後亮", parts: ["qFlrBulb"], color: "lampY", glow: 2.0, freq: 0.01, halo: 1.2, steady: true };
 Object.assign(anchors, {
-  mCpuC: A("mCpu", [CPUX, R2(MB + 2.6), CPUZ], 0, -120), mMemA: A("mMem", [R2(CPUX + 3.0), R2(MB + 1.6), R2(CPUZ + 2.4)], 0, -120),
+  mCpuC: A("mCpu", [CPUX, R2(MB + 2.1), CPUZ], 0, -120), mMemA: A("mMem", [R2(CPUX + 3.0), R2(MB + 1.6), R2(CPUZ + 2.4)], 0, -120),
   mGpuA: A("mG1", [R2((GPUC[1][0] + GPUC[1][1]) / 2), R2(MB + 1.9), R2(GPUC[1][2] + 1.5)], 0, -120),
   mSsdA: A("mSsd", [R2(mx0 + 4.0), R2(MY + 3.9), R2(mz1 + 0.1)], 0, 120), mNicA: A("mDpu", [DPX, R2(MB + 3.2), R2(mz0 + 2.5)], 0, -120),
   bSrvA: A("bSrv", [R2(BBX - 0.6), R2(BTY + 0.9), 3.3], 0, -100), bMonA: A("bMon", [MONX, R2(MONY + 1.4), MONZ], 0, -100),

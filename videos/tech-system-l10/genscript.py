@@ -148,11 +148,15 @@ never("mWall", "rPrint", "rPrintOk")
 # 站 M：s1 是「裝好」的樣子；離開後（機殼已不在畫面）零件拿掉，s3 念到才裝：處理器、繪圖晶片、記憶體、網路卡從上方畫面外落下插入，硬碟抽取盒從前方畫面外推入
 GAP = "s1:room+8"
 away("mCpu", GAP, "s3:cpu", 15, dy=18.0, fallIn=True, bounce=0.04)
-for k, lay in enumerate(["mG0", "mG1", "mG2", "mG3"]): away(lay, GAP, f"s3:gpu{k * 3:+d}", 15, dy=18.0, fallIn=True, bounce=0.04)
+for k, lay in enumerate(["mG0", "mG1", "mG2", "mG3"]): away(lay, GAP, f"s3:gpu{k * 3:+d}", 13, dy=11.0, fallIn=True, bounce=0.04)
 away("mMem", GAP, "s3:mem", 15, dy=18.0, fallIn=True, bounce=0.04)
 away("mSsd", GAP, "s3:ssd", 12, dz=12.0)
 away("mDpu", GAP, "s3:nic", 11, dy=6.0, fallIn=True, bounce=0.04)   # 網路卡：此時鏡頭是前面板低視角，從高處落下會被上方讀數帶擋住（layout-check），改從插槽上方約一張卡高處放下
-vis("mGrid", [(W(2), "s3:nic+14")], 3)   # 位置格：s2 起看得到（準系統上的空位），全部裝完後淡掉
+vis("mGrid", [(W(2), "s3:nic+14")], 3)
+# 機構 r2 必改 2：裝完零件蓋上上蓋——s1 開蓋（看得到內部），s3 念完網路卡後從上方放下、再往前推 2.5 到卡榫
+VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+10", "dur": 10, "dy": 8.0, "fallIn": True, "bounce": 0.02})
+VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+8", "dur": 2, "opacity": 0})
+VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+21", "dur": 10, "dz": -2.5})   # 位置格：s2 起看得到（準系統上的空位），全部裝完後淡掉
 # 站 R：推車從左側畫面外推向機櫃，停在機櫃前（s1「能直接送機房嗎？」）；輪子照推進距離÷半徑轉
 RDUR = 34
 slide("rCart", "s1:room-10", RDUR, dx=float(X["CART_D"]["rCart"]))
@@ -185,7 +189,7 @@ for pre, wins in STA.items():
 # ═════ 各幕（鏡頭 y、d 由 shot-tune 解到主素材框 y≈395–1040，存 shot_tune.json）═════
 P = {}
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}, {"to": "room", "at": "room-14", "dur": 1}, {"to": "fac", "at": "fac-14", "dur": 1}], "shift": VIS,
- "shot": [shot("start-30", MX, 1.2, 60, 54, 1, yaw=0.0), shot("start", MX + 0.6, 1.2, 60, 50, 130), shot("room-14", RX - 3.4, -2.0, 70, 22, PAN), shot("fac-14", BBX - 2.2, 9.1, 44, 18, PAN)],
+ "shot": [shot("start-30", MX, 1.2, 60, 54, 1, yaw=0.0), shot("start", MX + 0.6, 1.2, 60, 50, 130), shot("room-14", RX - 3.4, -2.0, 70, 22, PAN), shot("fac-14", BBX - 1.4, 9.0, 32, 16, PAN)],
  "run": [run("mCpuIn", "cpu", "room", 6), run("mMemIn", "mem", "room", 6), run("rLed", "room-14", "s1:fac+5", 6), run("rFanSpin", "room-14", "s1:fac+5", 12), run("rCartWhl", "room-10", "s1:fac+5", RDUR),
          run("bPwr", "fac+10", E(2), 4), run("bStrip", "fac-14", E(2), 4), run("bSsd", "test", E(2), 4), run("bSsd2", "test+3", E(2), 4), run("bNic", "test+6", E(2), 4), run("bNic2", "test+8", E(2), 4)],
  "labels": [],   # 鉤子大字在 y272，標籤帶 y330 會疊到大字（S-03 layout-check 抓到過），本幕不放 3D 標籤
@@ -208,9 +212,9 @@ P["s4"] = {"zoom": [{"to": "house", "at": CC, "dur": 1}],
  "labels": [],
  "overlay": [card("s4", "l10-house", "比喻：新房子交屋前", "我們的比喻", {"house": "house", "furn": "furn", "power": "power", "sw": "sw", "sock": "sock", "use": "use", "know": "know"})]}
 P["s5"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
- "shot": [shot(f"voice{PAN0:+d}", BBX - 2.2, 9.1, 44, 18, PAN), shot("fw-6", BBX - 3.2, 9.6, 36, 12, 30), shot("burn-6", BBX - 2.0, 9.2, 40, 20, 30)],
+ "shot": [shot(f"voice{PAN0:+d}", BBX - 1.2, 9.0, 31, 16, PAN), shot("fw-6", BBX - 2.6, 9.5, 30, 12, 30), shot("burn-6", BBX - 1.0, 9.1, 30, 20, 30)],
  "run": [run("bStrip", "start", FAR, 4), run("bPwr", "boot", "s6:done-2", 4), run("bRow0", "parts", FAR, 4), run("bRow1", "fw", FAR, 4),
-         run("bNic", "net", "s6:done-2", 4), run("bNic2", "net+4", "s6:done-2", 4), run("bSsd", "disk", "s6:done-2", 4), run("bSsd2", "disk+3", "s6:done-2", 4), run("bRow2", "disk+4", FAR, 4), run("bBar", "burn", "hold", 8), run("bRow3", "hold", FAR, 4), run("bRow4", "hold+6", FAR, 4)],
+         run("bNic", "net", "s6:done-2", 4), run("bSwLed", "net", "s6:done-2", 4), run("bNic2", "net+4", "s6:done-2", 4), run("bSsd", "disk", "s6:done-2", 4), run("bSsd2", "disk+3", "s6:done-2", 4), run("bRow2", "disk+4", FAR, 4), run("bBar", "burn", "hold", 8), run("bRow3", "hold", FAR, 4), run("bRow4", "hold+6", FAR, 4)],
  "labels": [lab("bSrvA", "受測的伺服器", "Server under test", "blue", "boot", "fw-14", xy=[300, 330])],
  "overlay": [card("s5", "l10-test", "開機，全部測一遍", "示意", {"boot": "boot", "parts": "parts", "fw": "fw", "net": "net", "disk": "disk", "burn": "burn", "cpu": "cpu", "gpu": "gpu", "mem": "mem", "psu": "psu", "hold": "hold"})]}
 P["s6"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],

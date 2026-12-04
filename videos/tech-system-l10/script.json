@@ -259,8 +259,8 @@
       "layer": "mG0",
       "at": "s1:room+8",
       "until": "s3:gpu+0",
-      "dur": 15,
-      "dy": 18.0,
+      "dur": 13,
+      "dy": 11.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -275,8 +275,8 @@
       "layer": "mG1",
       "at": "s1:room+8",
       "until": "s3:gpu+3",
-      "dur": 15,
-      "dy": 18.0,
+      "dur": 13,
+      "dy": 11.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -291,8 +291,8 @@
       "layer": "mG2",
       "at": "s1:room+8",
       "until": "s3:gpu+6",
-      "dur": 15,
-      "dy": 18.0,
+      "dur": 13,
+      "dy": 11.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -307,8 +307,8 @@
       "layer": "mG3",
       "at": "s1:room+8",
       "until": "s3:gpu+9",
-      "dur": 15,
-      "dy": 18.0,
+      "dur": 13,
+      "dy": 11.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -378,6 +378,29 @@
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
+     },
+     {
+      "layer": "mLid",
+      "at": "s1:start-40",
+      "until": "s3:nic+10",
+      "dur": 10,
+      "dy": 8.0,
+      "fallIn": true,
+      "bounce": 0.02
+     },
+     {
+      "layer": "mLid",
+      "at": "s1:start-40",
+      "until": "s3:nic+8",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "mLid",
+      "at": "s1:start-40",
+      "until": "s3:nic+21",
+      "dur": 10,
+      "dz": -2.5
      },
      {
       "layer": "rCart",
@@ -1153,6 +1176,20 @@
       "dur": 1
      },
      {
+      "layer": "mLid",
+      "at": "s1:room+5",
+      "until": "s2:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mLid",
+      "at": "s4:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "mMem",
       "at": "s1:room+5",
       "until": "s2:voice-16",
@@ -1629,10 +1666,10 @@
      {
       "at": "fac-14",
       "dur": 18,
-      "x": 410.8,
-      "y": 9.1,
-      "d": 44,
-      "elev": 18
+      "x": 411.6,
+      "y": 9.0,
+      "d": 32,
+      "elev": 16
      }
     ],
     "run": [
@@ -2302,25 +2339,25 @@
      {
       "at": "voice-14",
       "dur": 18,
-      "x": 410.8,
-      "y": 9.1,
-      "d": 44,
-      "elev": 18
+      "x": 411.8,
+      "y": 9.0,
+      "d": 31,
+      "elev": 16
      },
      {
       "at": "fw-6",
       "dur": 30,
-      "x": 409.8,
-      "y": 9.6,
-      "d": 36,
+      "x": 410.4,
+      "y": 9.5,
+      "d": 30,
       "elev": 12
      },
      {
       "at": "burn-6",
       "dur": 30,
-      "x": 411.0,
-      "y": 9.2,
-      "d": 40,
+      "x": 412.0,
+      "y": 9.1,
+      "d": 30,
       "elev": 20
      }
     ],
@@ -2351,6 +2388,12 @@
      },
      {
       "id": "bNic",
+      "at": "net",
+      "ramp": 4,
+      "until": "s6:done-2"
+     },
+     {
+      "id": "bSwLed",
       "at": "net",
       "ramp": 4,
       "until": "s6:done-2"
