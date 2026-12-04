@@ -1,0 +1,38 @@
+[
+ {
+  "at": "2026-12-04T18:34:05.269Z",
+  "purpose": "audition:full-take1",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Iapetus",
+  "languageCode": "cmn-TW",
+  "status": 400,
+  "error": "{ \"error\": { \"code\": 400, \"message\": \"API key not valid. Please pass a valid API key.\", \"status\": \"INVALID_ARGUMENT\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\", \"reason\": \"API_KEY_INVALID\", \"domain\": \"googleapis.com\", \"metadata\": { \"service\": \"generativelanguage.googleapis.c"
+ },
+ {
+  "at": "2026-12-04T18:34:44.921Z",
+  "purpose": "audition:full-take1",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Iapetus",
+  "languageCode": "cmn-TW",
+  "status": 200,
+  "usage": {
+   "promptTokenCount": 318,
+   "candidatesTokenCount": 1552,
+   "totalTokenCount": 1870,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 318
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1552
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "audio": true
+ }
+]
