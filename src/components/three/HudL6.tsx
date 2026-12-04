@@ -1,6 +1,6 @@
 // 2026/12/04 tech-system-l6：系統廠系列第 3 集「第一層：準系統（L6）」的 2D 示意卡（overlay `section` 的 kind 以 "l6-" 開頭，Hud.tsx 轉過來）。寫法照 HudRefdesign.tsx。
 //   l6-hook 先裝的是處理器嗎｜l6-shell 毛胚屋（格局、水電先做好，家具還沒搬進來）｜l6-bare 已裝好 vs 還沒裝（準系統）｜
-//   l6-name 技嘉 LOGO＋業界常見分法、各家不同｜l6-hgx 輝達 LOGO＋繪圖晶片基板一起裝好｜l6-why 為什麼先停在這（我們的整理）｜
+//   l6-name 準系統、基本測試、常見分法各家不同｜l6-hgx 輝達 LOGO＋繪圖晶片基板（有些機型規格就搭載）｜l6-why 為什麼先停在這（我們的整理）｜
 //   l6-next 下一集：第二層｜l6-cta 留言「準系統」。
 // LOGO 卡只放 LOGO＋公司名；畫面不放「無合作關係」聲明、不放查證日期；數字：只有「第一層、第二層」兩個序數，畫面不出現 L6 以外的數字。
 import React from "react";
@@ -87,28 +87,27 @@ const Bare: React.FC<P> = ({ o, f, k }) => {
 };
 // ── l6-name：技嘉官網也叫準系統｜常見分法、各家不同 ──
 const Name: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, nm = on(f, T(o, "name")), cm = on(f, T(o, "common")), df = on(f, T(o, "diff")), gb = on(f, T(o, "gb"));
+  const W = o.w ?? 952, Hh = o.h ?? 330, nm = on(f, T(o, "name")), ts = on(f, T(o, "test")), cm = on(f, T(o, "common")), df = on(f, T(o, "diff")), al2 = on(f, T(o, "alias"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <Row x={30} y={CT + 56} t="這一層叫「準系統」" c={H.amber} a={nm} px={34} />
-    <Row x={30} y={CT + 116} t="業界常見分法" c={BLUE} a={cm} />
-    <Row x={30} y={CT + 172} t="各家說法不完全相同" c={BLUE} a={df} />
+    <Row x={30} y={CT + 116} t="裝好通常先做基本測試" c={BLUE} a={ts} />
     <line x1={520} y1={CT + 4} x2={520} y2={CT + 216} stroke={H.lineSoft} strokeWidth={3} />
-    <g opacity={al(gb)}><rect x={560} y={CT + 20} width={340} height={110} fill="#FFFFFF" stroke={gb > 0.5 ? H.amber : H.lineSoft} strokeWidth={gb > 0.5 ? 4 : 1.5} /><text x={730} y={CT + 88} textAnchor="middle" style={zh(44, H.text, 900)}>準系統分類</text></g>
-    <text x={730} y={CT + 176} textAnchor="middle" style={zh(30, H.text, 900)} opacity={al(gb)}>技嘉</text>
-    <text x={730} y={CT + 212} textAnchor="middle" style={zh(24, H.text2, 800)} opacity={al(gb)}>官網有準系統分類</text>
+    <g opacity={al(cm)}><rect x={560} y={CT + 20} width={340} height={80} fill="#FFFFFF" stroke={cm > 0.5 ? H.amber : H.lineSoft} strokeWidth={cm > 0.5 ? 4 : 1.5} /><text x={730} y={CT + 72} textAnchor="middle" style={zh(38, H.text, 900)}>常見分法</text></g>
+    <Row x={560} y={CT + 150} t="各家切法不同" c={BLUE} a={df} px={30} />
+    <Row x={560} y={CT + 196} t="叫法也不一定一樣" c={BLUE} a={al2} px={30} />
   </Sv></Card>);
 };
 // ── l6-hgx：輝達那塊裝滿繪圖晶片的主板→固定在機殼→接電源、風扇 ──
 const Hgx: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, sh = on(f, T(o, "ship")), nv = on(f, T(o, "nv")), gp = on(f, T(o, "gpu")), tg = on(f, T(o, "tog"));
+  const W = o.w ?? 952, Hh = o.h ?? 330, sm = on(f, T(o, "some")), nv = on(f, T(o, "nv")), gp = on(f, T(o, "gpu"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <LogoPlate id="nvidia" x={24} y={CT + 14} w={230} h={80} a={nv} lh={36} />
     <text x={139} y={CT + 128} textAnchor="middle" style={zh(28, H.text, 900)} opacity={al(nv)}>輝達</text>
-    <text x={139} y={CT + 168} textAnchor="middle" style={zh(22, H.text2, 800)} opacity={al(sh)}>AI 伺服器出貨前</text>
+    <text x={139} y={CT + 168} textAnchor="middle" style={zh(22, H.text2, 800)} opacity={al(sm)}>有些 AI 伺服器機型</text>
     <g opacity={al(gp)}><Board8 x={330} y={CT + 30} /></g>
     <text x={330} y={CT + 216} style={zh(26, H.text, 900)} opacity={al(gp)}>繪圖晶片基板</text>
     <Arr x1={580} y={CT + 105} x2={640} c={BLUE} />
-    <Part x={650} y={CT + 60} w={260} h={90} t="一起裝好" a={tg} done px={34} />
+    <Part x={650} y={CT + 60} w={260} h={90} t="規格就搭載" a={gp} done px={34} />
   </Sv></Card>);
 };
 // ── l6-why：為什麼先停在這（我們的整理）──

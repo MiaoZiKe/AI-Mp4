@@ -814,7 +814,9 @@ LAY("hPwr", [24, 3, GX, 2]);
 PIPE("hPwrCb0", "hPwr", [[GX + 2.6, 1.7, -14.4], [GX + 2.6, 3.0, -13.9], [GX + 9.6, 3.0, -13.9], [GX + 9.6, HB + 0.75, -12.5]], 0.24, "cableB", { jmat: "cableB" });
 PIPE("hPwrCb1", "hPwr", [[GX + 6.0, 1.7, -14.4], [GX + 6.0, 3.4, -13.8], [GX - 9.6, 3.4, -13.8], [GX - 9.6, HB + 0.75, -12.5]], 0.24, "cableY", { jmat: "cableY" });
 for (const [k, x] of [["a", 2.6], ["b", 6.0]]) BOX(`hPwrPlS${k}`, "hPwr", R2(GX + x - 0.55), R2(GX + x + 0.55), 1.2, 2.0, -14.7, -14.2, "dark");
-for (const [k, x] of [["a", 9.6], ["b", -9.6]]) BOX(`hPwrPlB${k}`, "hPwr", R2(GX + x - 0.6), R2(GX + x + 0.6), HB + 0.5, HB + 1.1, -13.0, -12.1, "dark");
+for (const [k, x] of [["a", 9.6], ["b", -9.6]]) { BOX(`hPwrPlB${k}`, "hPwr", R2(GX + x - 0.8), R2(GX + x + 0.8), HB + 0.2, HB + 1.5, -13.4, -11.9, "dark"); BOX(`hPwrBr${k}`, "hPwr", R2(GX + x - 0.9), R2(GX + x + 0.9), HB + 1.5, HB + 1.62, -13.5, -11.8, "steel"); }
+// 電纜托架：三根立柱把橫過後緣的電纜撐在托盤上（物理複審：匯流排不再像懸空）
+for (const [k, x, y] of [["a", 8.0, 3.0], ["b", 0.0, 3.4], ["c", -5.5, 3.4]]) { BOX(`hPwrPost${k}`, "hPwr", R2(GX + x - 0.15), R2(GX + x + 0.15), 0.45, R2(y - 0.2), -14.0, -13.7, "dark"); BOX(`hPwrClip${k}`, "hPwr", R2(GX + x - 0.4), R2(GX + x + 0.4), R2(y - 0.3), R2(y - 0.1), -14.1, -13.6, "steel"); }
 LAY("hFan", [24, 4, GX, 2.5]);
 const H_FAN = [];
 for (let i = 0; i < 6; i++) H_FAN.push(...FAN(`hFan${i}`, "hFan", R2(GX - 10.25 + i * 4.1), 2.2, 14.6, 3.9));
@@ -844,17 +846,17 @@ const DIML = (id, layer, cx, y, cz, len, wd) => {
 };
 const DIMX = [16.7, 18.5, 20.3];   // 三格記憶體（長邊 5.6、寬 1.4）
 DIMX.forEach((xo, i) => { POCKET(`hWaitPk${i}`, WX(xo - 0.85), WX(xo + 0.85), -3.7, 2.1); DIML(`hWaitD${i}`, "hWait", WX(xo), 0.5, -0.8, 5.6, 1.4); });
-POCKET("hWaitPkC", WX(21.5), WX(24.9), -3.2, 1.6);
-CHIP("hWaitCpu", "hWait", WX(23.2), 0.5, -0.8, 3.2, 4.4, { lid: 0.78, lt: 0.35, nb: 10 });
+POCKET("hWaitPkC", WX(21.5), WX(25.3), -2.5, 0.9);
+CHIP("hWaitCpu", "hWait", WX(23.4), 0.5, -0.8, 3.6, 3.0, { lid: 0.78, lt: 0.35, nb: 10 });
 DASHRECT("hWaitFr", "hWait", WX(15.1), WX(25.4), -4.7, 3.1, 0.34, 0.08, 0.6, 0.35);
 // 空插槽示意板：三條空記憶體槽（深色長槽＋兩端卡榫＋槽內一條金色接點）、一座空的處理器座（鋼框＋接點陣列＋壓桿，沒有晶片）
 BOX("hWaitBd", "hWait", WX(15.1), WX(25.4), 0.3, 0.4, -11.1, -5.5, "pcbT");
 DIMX.forEach((xo, i) => { BOX(`hWaitSl${i}`, "hWait", WX(xo - 0.28), WX(xo + 0.28), 0.4, 0.75, -10.6, -5.9, "dark"); BOX(`hWaitSlAu${i}`, "hWait", WX(xo - 0.06), WX(xo + 0.06), 0.75, 0.79, -10.3, -6.2, "padAu");
   BOX(`hWaitSlLt${i}`, "hWait", WX(xo - 0.2), WX(xo + 0.2), 0.4, 0.95, -10.95, -10.6, "steel2"); BOX(`hWaitSlLb${i}`, "hWait", WX(xo - 0.2), WX(xo + 0.2), 0.4, 0.95, -5.9, -5.55, "steel2"); });
-BOX("hWaitSkFr", "hWait", WX(21.5), WX(25.1), 0.4, 0.8, -10.9, -5.7, "steel");
-BOX("hWaitSkIn", "hWait", WX(21.9), WX(24.7), 0.65, 0.82, -10.45, -6.15, "dark");
-P({ id: "hWaitSkPin", layer: "hWait", shape: "box", size: [0.1, 0.05, 0.1], pos: [0, 0.85, 0], at: Array.from({ length: 56 }, (_, i) => [WX(22.2 + (i % 7) * 0.4), 0, R2(-10.15 + Math.floor(i / 7) * 0.5)]), mat: "padAu" });
-P({ id: "hWaitSkLv", layer: "hWait", shape: "cyl", size: [0.07, 4.2], pos: [WX(25.3), 0.9, -8.3], mat: "chrome" });
+BOX("hWaitSkFr", "hWait", WX(21.5), WX(25.3), 0.4, 0.8, -10.3, -6.3, "steel");
+BOX("hWaitSkIn", "hWait", WX(21.9), WX(24.9), 0.65, 0.82, -9.9, -6.7, "dark");
+P({ id: "hWaitSkPin", layer: "hWait", shape: "box", size: [0.1, 0.05, 0.1], pos: [0, 0.85, 0], at: Array.from({ length: 56 }, (_, i) => [WX(22.2 + (i % 8) * 0.4), 0, R2(-9.65 + Math.floor(i / 8) * 0.4)]), mat: "padAu" });
+P({ id: "hWaitSkLv", layer: "hWait", shape: "cyl", size: [0.07, 4.2], pos: [WX(25.5), 0.9, -8.3], mat: "chrome" });
 
 // ═════ 站 V：兩台示意伺服器（1 單位≈10 cm；左 10U、右 8U；機身不印品牌字樣）═════
 const VX = 300;   // 12-04 r2：站序改成 R→T→M→H→K→V→L 各相隔 60（換站用 18 幀平移帶過，途中不經過別站）
@@ -1014,7 +1016,7 @@ Object.assign(anchors, {
   mGpu: A("mGrid", [R2((GPUC[0][0] + GPUC[0][1]) / 2), R2(MB + 1.9), R2(GPUC[0][2] + 1.5)], 0, -120), mCpu: A("mGrid", [R2(CPUC[0] + 0.3), R2(MB + 1.9), R2(CPUC[3] - 0.6)], 0, -120), mDpu: A("mGrid", [R2(DPUC[1] - 0.2), R2(MB + 1.1), R2(DPUC[2] + 1.0)], 0, -120),
   mWall: A("mWall", [MX, 19.8, WZ - 0.3], 0, -80),
   hCaseTop: A("hCaseB", [GX - 5, hcH, hcz0 + 0.4], 0, -100),
-  hWaitCpu: A("hWait", [GX + 24.8, 1.3, -0.8], 80, 0), hWaitMem: A("hWait", [GX + 20.3, 0.75, 2.0], 80, 60),
+  hWaitCpu: A("hWait", [GX + 25.0, 1.3, -0.8], 80, 0), hWaitMem: A("hWait", [GX + 20.3, 0.75, 2.0], 80, 60),
   hGpu: A("hSw", [R2(GX - 5.2), R2(HB + 0.15), 0], 0, -120), hLink: A("hSw", [HSW[1], HB + 1.2, 0], 0, -120),
   hCase: A("hCaseL", [hcx0, hcH, -4], -80, -100), hPsu: A("hPsu", [GX + 6, 2.3, -16.6], 0, -100), hFan: A("hFan", [GX + 8.2, 2.2, 14.9], 60, 0),
   lCase: A("lCase", [lx0, L1Y + 0.1, LZF - 2], -80, -60), lPsu: A("lPsu", [LX + 1.95, L1Y + 1.0, LZF - 0.3], 80, -80), lFan: A("lFan", [LX - 1.5, L1Y + L1H - 0.2, LZF - 0.1], 0, -80),

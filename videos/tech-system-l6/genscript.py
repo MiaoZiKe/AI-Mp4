@@ -3,7 +3,7 @@
 念稿：本資料夾 script.md（旁白一字不改；主控另有 tw-rotation social/tc/queue 版時，配音前以該版為準並同步本檔 S 與 script.md）。
 產生：python3 videos/tech-system-l6/genscript.py → node scripts/three/silent-timeline.mjs tech-system-l6 → 再跑一次本檔（cue 來自 timeline.json）。配音後 align 再跑一次本檔。
 2D 卡：src/components/three/HudL6.tsx（l6-*）。來源：plan.md。
-步調（v7，lessons 123 第 4 點）：換幕停頓 1.2 秒＝hold 1.05＋下一幕 headSec 0.15（環境變數 TECH_HOLD 可改，預設 1.05）；段內字速 SPEED 估 4.6 字／秒（S-01 4.65、S-02 4.56 實測）；
+步調（v7，lessons 123 第 4 點）：換幕停頓 1.1 秒＝hold 0.95＋下一幕 headSec 0.15（環境變數 TECH_HOLD 可改，預設 1.05）；段內字速 SPEED 估 4.6 字／秒（S-01 4.65、S-02 4.56 實測）；
 鏡頭：cue 加 hl＝同卡高亮跟讀（不換鏡）、co＝公司卡；本檔結尾以 timeline.json 驗「換鏡 ≥1.5 秒、公司卡 ≥2.0 秒、外商卡 ≥2.5 秒」。
 Andy 規則：第 38 條不加運作音效；#116 LOGO 照放（Commons 原檔）；#121 不加無合作關係聲明、示意動畫越像越好；#122 tts 逐條套 tts-subst.json；
 lessons 123：外商念名、替身字量聲調、步調放慢；12-04 S-02 r4 建議：「電源」「風扇」牌不早於念到的那一幀、「機殼」引線不貼左立柱。"""
@@ -12,14 +12,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 subprocess.run(["node", os.path.join(HERE, "gen-model.mjs")], check=True)
 MODEL = json.load(open(os.path.join(HERE, "model.json")))
 INFO = MODEL["info"]
-HOLD_SEC = float(os.environ.get("TECH_HOLD", "1.05"))
+HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.95"))
 SPEED = float(os.environ.get("TECH_SPEED", "4.6"))
 # 幕格式：(id, beat, 念稿, 中文字幕短語, 英文字幕, cues[(id, 字, 旗標)], 畫面關鍵詞, 出處, headSec)；旗標 "" 換鏡｜"hl" 同卡高亮｜"co" 公司卡
 S = [
-("s1", "hook", "AI 伺服器出廠前，最先裝進去的，是處理器嗎？其實不是，先裝的是機殼、電源和風扇。",
- ["AI 伺服器出廠前", "最先裝進去的", "是處理器嗎？", "其實不是", "先裝的是", "機殼 電源和風扇。"],
- ["Before an AI server leaves the factory,", "is the first part installed", "the processor?", "Actually, no.", "What goes in first is", "the chassis, power and fans."],
- [("cpu", "處理器", ""), ("no", "其實不是", "hl"), ("case", "機殼", ""), ("psu", "電源", "hl"), ("fan", "風扇", "hl")], ["準系統", "AI 伺服器"], ["技嘉官網、準系統通則"], 0.0),
+("s1", "hook", "上集說，輝達先畫好藍圖，系統廠照圖選配。AI 伺服器出廠前，最先裝進去的，是處理器嗎？其實不是，先裝的是機殼、電源和風扇。",
+ ["上集說輝達先畫好藍圖", "系統廠照圖選配。", "AI 伺服器出廠前", "最先裝進去的", "是處理器嗎？", "其實不是", "先裝的是", "機殼 電源和風扇。"],
+ ["Last episode: NVIDIA drew the blueprint,", "system makers build to it.", "Before an AI server leaves the factory,", "is the first part installed", "the processor?", "Actually, no.", "What goes in first is", "the chassis, power and fans."],
+ [("prev", "上集", "hl"), ("cpu", "處理器", ""), ("no", "其實不是", "hl"), ("case", "機殼", ""), ("psu", "電源", "hl"), ("fan", "風扇", "hl")], ["準系統", "AI 伺服器"], ["S-02 參考設計；準系統通則"], 0.0),
 ("s2", "analogy", "像蓋毛胚屋：格局和水電先做好，家具還沒搬進來，要住人還早。",
  ["像蓋毛胚屋", "格局和水電先做好", "家具還沒搬進來", "要住人還早。"],
  ["Like building a bare-shell house:", "layout and plumbing done first,", "furniture not moved in yet,", "not livable yet."],
@@ -28,14 +28,14 @@ S = [
  ["伺服器的第一層", "也是這樣", "機殼 電源 風扇", "和主板都裝好", "處理器和記憶體", "還沒裝。"],
  ["A server's first layer", "works the same way:", "chassis, power, fans", "and the board are all in,", "the processor and memory", "are not yet installed."],
  [("first", "第一層", ""), ("case", "機殼", ""), ("psu", "電源", "hl"), ("fan", "風扇", "hl"), ("board", "主板", ""), ("cpu", "處理器", "hl"), ("mem", "記憶體", "hl")], ["第一層", "準系統"], ["技嘉官網 server manufacturing levels"], 0.15),
-("s4", "definition", "這一層業界叫準系統，是常見分法，各家說法不完全相同；技嘉官網也有準系統這個產品分類。",
- ["這一層業界叫準系統", "是常見分法", "各家說法不完全相同", "技嘉官網也有準系統", "這個產品分類。"],
- ["The industry calls this layer a barebone,", "a common way to split things;", "each maker defines it a bit differently;", "GIGABYTE's site also lists barebone", "as a product category."],
- [("name", "準系統", ""), ("common", "常見分法", "hl"), ("diff", "不完全相同", "hl"), ("gb", "技嘉", "co")], ["準系統", "技嘉"], ["技嘉官網（自註各廠定義可能不同）、永豐金證券產業文章"], 0.15),
-("s5", "example", "AI 伺服器出貨前，有些會把輝達的繪圖晶片基板一起裝好。",
- ["AI 伺服器出貨前", "有些會把輝達的", "繪圖晶片基板", "一起裝好。"],
- ["Before an AI server ships,", "some come with NVIDIA's", "GPU baseboard", "installed together."],
- [("ship", "出貨前", ""), ("nv", "輝達", "co"), ("gpu", "繪圖晶片基板", ""), ("tog", "一起裝好", "hl")], ["輝達", "繪圖晶片基板"], ["輝達 HGX 說明（查不到準系統層級裝基板的出處，信心低）"], 0.15),
+("s4", "definition", "這一層叫準系統，裝好通常會先做基本測試。不過這是常見分法，各家切法不同，叫法也不一定一樣。",
+ ["這一層叫準系統", "裝好通常會先做基本測試", "不過這是常見分法", "各家切法不同", "叫法也不一定一樣。"],
+ ["This layer is called a barebone,", "and is usually given a basic test once built.", "But this is a common way to split it;", "each maker cuts it differently,", "and names it differently too."],
+ [("name", "準系統", ""), ("test", "基本測試", ""), ("common", "常見分法", "hl"), ("diff", "各家切法不同", "hl"), ("alias", "叫法", "hl")], ["準系統", "常見分法"], ["準系統通則、永豐金證券文章（基本測試句信心低）"], 0.15),
+("s5", "example", "有些 AI 伺服器機型，規格就搭載輝達的繪圖晶片基板。",
+ ["有些 AI 伺服器機型", "規格就搭載輝達的", "繪圖晶片基板。"],
+ ["Some AI server models", "ship with NVIDIA's", "GPU baseboard as standard."],
+ [("some", "有些", ""), ("nv", "輝達", "co"), ("gpu", "繪圖晶片基板", "")], ["輝達", "繪圖晶片基板"], ["輝達 HGX 說明（查不到準系統層級裝基板的出處，信心低）"], 0.15),
 ("s6", "reason", "為什麼先停在這？處理器和記憶體的規格，可以等買方決定，先不裝才好改。",
  ["為什麼先停在這？", "處理器和記憶體的規格", "可以等買方決定", "先不裝才好改。"],
  ["Why stop here?", "The processor and memory specs", "can be left to the buyer,", "so leaving them out keeps changes easy."],
@@ -60,7 +60,10 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     for z in zh: assert len(re.sub(r"[ ，。？；「」]", "", z)) <= 11, (sid, z)
     for z in zh[:-1]: assert len(re.sub(r"[ ，。？；]", "", z)) >= 3, ("字幕短語 <3 字", sid, z)
     for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", ""), (sid, c)
-    for b in BAN: assert b not in nar and b not in "".join(zh), ("禁用字", sid, b)
+    _n, _z = (nar.replace("上集", ""), "".join(zh).replace("上集", "")) if sid == "s1" else (nar, "".join(zh))   # 12-04 上級裁定：S-03 開場接上集，只 s1 允許「上集」
+    for b in BAN:
+        if sid == "s1" and b == "上集": continue
+        assert b not in _n and b not in _z, ("禁用字", sid, b)
     nch = len(re.sub(r"[，。？！、；：「」\s]", "", nar))
     dur = round(head + nch / SPEED + HOLD_SEC, 1)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": tts_of(nar),
@@ -77,7 +80,7 @@ _STRIP = re.sub(r"第[一二三四五六七八九十]|下一集|這一層", "", 
 NUMS = re.findall(r"[零〇一二兩三四五六七八九十百千萬\d]", _STRIP)
 print("念稿數字出現處：", [(m.group(), _ALL[max(0, m.start() - 3):m.end() + 2]) for m in re.finditer(r"[零〇一二兩三四五六七八九十百千萬\d]", _ALL)])
 assert len(NUMS) <= 2, ("數字超過 2 個", NUMS)
-scenes[0]["props"]["hook"] = {"kicker": "準系統", "title": "AI 伺服器先裝什麼？", "size": 76, "top": 196}
+scenes[0]["props"]["hook"] = {"kicker": "接上集：參考設計", "title": "AI 伺服器先裝什麼？", "size": 76, "top": 196}
 scenes.append({"id": "s9", "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
                "props": {"endCard": {"trail": ["機殼電源風扇", "第一層裝好"], "comment": "準系統", "logoAnim": "transparent"}}})
 
@@ -177,19 +180,19 @@ P["s3"] = {"zoom": [{"to": "bare", "at": CC, "dur": 1}],
  "labels": [lab("hCaseTop", "機殼", "Chassis", "blue", "case+4", "end", xy=[230, 330]), lab("hPsu", "電源", "Power", "blue", "psu", "end", xy=[540, 330]), lab("hFan", "風扇", "Fans", "amber", "fan", "end", xy=[900, 1000])],
  "overlay": [card("s3", "l6-bare", "準系統（第一層）", "示意", {"first": "first", "case": "case", "psu": "psu", "fan": "fan", "board": "board", "cpu": "cpu", "mem": "mem"})]}
 P["s4"] = {"zoom": [{"to": "name", "at": CC, "dur": 1}],
- "shot": [shot(CC, GX + 4, HY, HD, 56, PAN), shot("gb-8", GX + 4, -4.41, 154.27, 46, 30)],
+ "shot": [shot(CC, GX + 4, HY, HD, 56, PAN), shot("test-8", GX + 4, -4.41, 154.27, 46, 30)],
  "run": [run("hFanSpin", "start", "s5:start", 12)],
  "labels": [],
- "overlay": [card("s4", "l6-name", "這一層叫準系統", "常見分法，各家不同", {"name": "name", "common": "common", "diff": "diff", "gb": "gb"})]}
+ "overlay": [card("s4", "l6-name", "這一層叫準系統", "常見分法，各家不同", {"name": "name", "test": "test", "common": "common", "diff": "diff", "alias": "alias"})]}
 P["s5"] = {"zoom": [{"to": "hgx", "at": CC, "dur": 1}],
  "shot": [shot(CC, GX, HY, HD, 56, PAN), shot("gpu-8", GX + 2, -3.88, 112.71, 48, 26)],
  "run": [run(f"hGpu{k}", "gpu", "s6:start", 8) for k in range(8)] + [run("hFanSpin", "start", "s6:start", 12)],
  "labels": [lab("hGpu", "繪圖晶片基板", "GPU baseboard", "blue", "gpu", "end", xy=[275, 330])],
- "overlay": [card("s5", "l6-hgx", "AI 伺服器出貨前", "輝達說法", {"ship": "ship", "nv": "nv", "gpu": "gpu", "tog": "tog"})]}
+ "overlay": [card("s5", "l6-hgx", "有些 AI 伺服器機型", "輝達說法", {"some": "some", "nv": "nv", "gpu": "gpu"})]}
 P["s6"] = {"zoom": [{"to": "why", "at": CC, "dur": 1}],
  "shot": [shot(CC, GX + 16, HY, 100, 52, PAN), shot("keep-6", GX + 17.5, HY, 80, 50, 30)],
  "run": [run("hWaitGlow", "spec", "s7:start", 6)],
- "labels": [lab("hWaitCpu", "處理器", "Processor", "blue", "spec", "end", xy=[885, 560]), lab("hWaitMem", "記憶體", "Memory", "blue", "spec", "end", xy=[885, 900])],
+ "labels": [lab("hWaitCpu", "處理器", "Processor", "blue", "spec", "end", xy=[885, 700]), lab("hWaitMem", "記憶體", "Memory", "blue", "spec", "end", xy=[885, 900])],
  "overlay": [card("s6", "l6-why", "為什麼先停在這", "我們的整理", {"why": "why", "spec": "spec", "cust": "cust", "keep": "keep"})]}
 P["s7"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", LX, 7.42, 110.1, 18, PAN), shot("l2-6", LX, 0.75, 70.0, 26, 30)],
@@ -217,8 +220,7 @@ levels = [lv("hook", "AI 伺服器準系統", "AI SERVER BAREBONE", "50 cm", "10
           lv("hgx", "AI 伺服器的準系統", "AI SERVER BAREBONE", "50 cm", "10 cm"), lv("why", "為什麼先停在這", "WHY STOP HERE", "50 cm", "10 cm"),
           lv("next", "下一集：第二層", "NEXT: LAYER 2", "2 m", "50 cm"), lv("end", "準系統", "BAREBONE", "2 m", "50 cm")]
 levels[0]["handoff3D"] = True
-out = {"slug": "tech-system-l6", "title": "第一層：先把機殼、電源、風扇裝好（準系統）（科技透明圈）", "asOf": "2026/12/04", "stage": "three", "styleVersion": 3, "seriesFirst": True,
-       "_開場豁免": "系統廠系列第 3 集：念稿開場不接上一集（鉤子自成一題）→ kicker 不寫「接上集」",
+out = {"slug": "tech-system-l6", "title": "第一層：先把機殼、電源、風扇裝好（準系統）（科技透明圈）", "asOf": "2026/12/04", "stage": "three", "styleVersion": 3,
        "channel": {"name": "科技透明圈", "tag": "系統廠：第一層準系統", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b",
                  "_說明": "旁白金手指第三版；本棒不配音（配音前規劃）；v7 流程見 plan.md"},

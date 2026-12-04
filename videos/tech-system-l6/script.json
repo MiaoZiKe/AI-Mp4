@@ -4,8 +4,6 @@
  "asOf": "2026/12/04",
  "stage": "three",
  "styleVersion": 3,
- "seriesFirst": true,
- "_開場豁免": "系統廠系列第 3 集：念稿開場不接上一集（鉤子自成一題）→ kicker 不寫「接上集」",
  "channel": {
   "name": "科技透明圈",
   "tag": "系統廠：第一層準系統",
@@ -128,17 +126,22 @@
    "id": "s1",
    "beat": "hook",
    "para": 1,
-   "narration": "AI 伺服器出廠前，最先裝進去的，是處理器嗎？其實不是，先裝的是機殼、電源和風扇。",
-   "tts": "A I 伺服器出廠前，最先裝進去的，是處理器嗎？其實不是，先裝的是機殼、電源和風扇。",
+   "narration": "上集說，輝達先畫好藍圖，系統廠照圖選配。AI 伺服器出廠前，最先裝進去的，是處理器嗎？其實不是，先裝的是機殼、電源和風扇。",
+   "tts": "上一集說，輝達先畫好藍圖，系統廠照圖選配。A I 伺服器出廠前，最先裝進去的，是處理器嗎？其實不是，先裝的是機殼、電源和風扇。",
    "subtitle": {
-    "zh": "AI 伺服器出廠前\n最先裝進去的\n是處理器嗎？\n其實不是\n先裝的是\n機殼 電源和風扇。",
-    "en": "Before an AI server leaves the factory, | is the first part installed | the processor? | Actually, no. | What goes in first is | the chassis, power and fans."
+    "zh": "上集說輝達先畫好藍圖\n系統廠照圖選配。\nAI 伺服器出廠前\n最先裝進去的\n是處理器嗎？\n其實不是\n先裝的是\n機殼 電源和風扇。",
+    "en": "Last episode: NVIDIA drew the blueprint, | system makers build to it. | Before an AI server leaves the factory, | is the first part installed | the processor? | Actually, no. | What goes in first is | the chassis, power and fans."
    },
    "keywords": [
     "準系統",
     "AI 伺服器"
    ],
    "cues": [
+    {
+     "id": "prev",
+     "text": "上集",
+     "hl": true
+    },
     {
      "id": "cpu",
      "text": "處理器"
@@ -165,11 +168,11 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "技嘉官網、準系統通則"
+    "S-02 參考設計；準系統通則"
    ],
    "props": {
     "hook": {
-     "kicker": "準系統",
+     "kicker": "接上集：參考設計",
      "title": "AI 伺服器先裝什麼？",
      "size": 76,
      "top": 196
@@ -1075,9 +1078,9 @@
      }
     ]
    },
-   "durationSec": 8.4,
-   "holdSec": 1.05,
-   "pauseAfter": 1.05
+   "durationSec": 12.0,
+   "holdSec": 0.95,
+   "pauseAfter": 0.95
   },
   {
    "id": "s2",
@@ -1215,10 +1218,10 @@
      }
     ]
    },
-   "durationSec": 6.6,
-   "holdSec": 1.05,
+   "durationSec": 6.5,
+   "holdSec": 0.95,
    "headSec": 0.15,
-   "pauseAfter": 1.05
+   "pauseAfter": 0.95
   },
   {
    "id": "s3",
@@ -1401,29 +1404,33 @@
      }
     ]
    },
-   "durationSec": 8.4,
-   "holdSec": 1.05,
+   "durationSec": 8.3,
+   "holdSec": 0.95,
    "headSec": 0.15,
-   "pauseAfter": 1.05
+   "pauseAfter": 0.95
   },
   {
    "id": "s4",
    "beat": "definition",
    "para": 4,
-   "narration": "這一層業界叫準系統，是常見分法，各家說法不完全相同；技嘉官網也有準系統這個產品分類。",
-   "tts": "這一層業界叫準系統，是常見分法，各家說法不完全相同；技嘉官網也有準系統這個產品分類。",
+   "narration": "這一層叫準系統，裝好通常會先做基本測試。不過這是常見分法，各家切法不同，叫法也不一定一樣。",
+   "tts": "這一層叫準系統，裝好通常會先做基本測試。不過這是常見分法，各家切法不同，叫法也不一定一樣。",
    "subtitle": {
-    "zh": "這一層業界叫準系統\n是常見分法\n各家說法不完全相同\n技嘉官網也有準系統\n這個產品分類。",
-    "en": "The industry calls this layer a barebone, | a common way to split things; | each maker defines it a bit differently; | GIGABYTE's site also lists barebone | as a product category."
+    "zh": "這一層叫準系統\n裝好通常會先做基本測試\n不過這是常見分法\n各家切法不同\n叫法也不一定一樣。",
+    "en": "This layer is called a barebone, | and is usually given a basic test once built. | But this is a common way to split it; | each maker cuts it differently, | and names it differently too."
    },
    "keywords": [
     "準系統",
-    "技嘉"
+    "常見分法"
    ],
    "cues": [
     {
      "id": "name",
      "text": "準系統"
+    },
+    {
+     "id": "test",
+     "text": "基本測試"
     },
     {
      "id": "common",
@@ -1432,18 +1439,18 @@
     },
     {
      "id": "diff",
-     "text": "不完全相同",
+     "text": "各家切法不同",
      "hl": true
     },
     {
-     "id": "gb",
-     "text": "技嘉",
-     "co": true
+     "id": "alias",
+     "text": "叫法",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
    "sources": [
-    "技嘉官網（自註各廠定義可能不同）、永豐金證券產業文章"
+    "準系統通則、永豐金證券文章（基本測試句信心低）"
    ],
    "props": {
     "zoom": [
@@ -1463,7 +1470,7 @@
       "elev": 56
      },
      {
-      "at": "gb-8",
+      "at": "test-8",
       "dur": 30,
       "x": 184,
       "y": -1.71,
@@ -1497,34 +1504,37 @@
        "name": {
         "at": "name"
        },
+       "test": {
+        "at": "test"
+       },
        "common": {
         "at": "common"
        },
        "diff": {
         "at": "diff"
        },
-       "gb": {
-        "at": "gb"
+       "alias": {
+        "at": "alias"
        }
       },
       "cut": true
      }
     ]
    },
-   "durationSec": 9.5,
-   "holdSec": 1.05,
+   "durationSec": 9.8,
+   "holdSec": 0.95,
    "headSec": 0.15,
-   "pauseAfter": 1.05
+   "pauseAfter": 0.95
   },
   {
    "id": "s5",
    "beat": "example",
    "para": 5,
-   "narration": "AI 伺服器出貨前，有些會把輝達的繪圖晶片基板一起裝好。",
-   "tts": "A I 伺服器出貨前，有些會把輝達的繪圖晶片基板一起裝好。",
+   "narration": "有些 AI 伺服器機型，規格就搭載輝達的繪圖晶片基板。",
+   "tts": "有些 A I 伺服器機型，規格就搭載輝達的繪圖晶片基板。",
    "subtitle": {
-    "zh": "AI 伺服器出貨前\n有些會把輝達的\n繪圖晶片基板\n一起裝好。",
-    "en": "Before an AI server ships, | some come with NVIDIA's | GPU baseboard | installed together."
+    "zh": "有些 AI 伺服器機型\n規格就搭載輝達的\n繪圖晶片基板。",
+    "en": "Some AI server models | ship with NVIDIA's | GPU baseboard as standard."
    },
    "keywords": [
     "輝達",
@@ -1532,8 +1542,8 @@
    ],
    "cues": [
     {
-     "id": "ship",
-     "text": "出貨前"
+     "id": "some",
+     "text": "有些"
     },
     {
      "id": "nv",
@@ -1543,11 +1553,6 @@
     {
      "id": "gpu",
      "text": "繪圖晶片基板"
-    },
-    {
-     "id": "tog",
-     "text": "一起裝好",
-     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -1662,30 +1667,27 @@
       "w": 952,
       "h": 330,
       "avoid": false,
-      "title": "AI 伺服器出貨前",
+      "title": "有些 AI 伺服器機型",
       "tag": "輝達說法",
       "t": {
-       "ship": {
-        "at": "ship"
+       "some": {
+        "at": "some"
        },
        "nv": {
         "at": "nv"
        },
        "gpu": {
         "at": "gpu"
-       },
-       "tog": {
-        "at": "tog"
        }
       },
       "cut": true
      }
     ]
    },
-   "durationSec": 6.6,
-   "holdSec": 1.05,
+   "durationSec": 6.1,
+   "holdSec": 0.95,
    "headSec": 0.15,
-   "pauseAfter": 1.05
+   "pauseAfter": 0.95
   },
   {
    "id": "s6",
@@ -1769,7 +1771,7 @@
       "cut": true,
       "xy": [
        885,
-       560
+       700
       ]
      },
      {
@@ -1817,10 +1819,10 @@
      }
     ]
    },
-   "durationSec": 7.7,
-   "holdSec": 1.05,
+   "durationSec": 7.6,
+   "holdSec": 0.95,
    "headSec": 0.15,
-   "pauseAfter": 1.05
+   "pauseAfter": 0.95
   },
   {
    "id": "s7",
@@ -1925,10 +1927,10 @@
      }
     ]
    },
-   "durationSec": 7.1,
-   "holdSec": 1.05,
+   "durationSec": 7.0,
+   "holdSec": 0.95,
    "headSec": 0.15,
-   "pauseAfter": 1.05
+   "pauseAfter": 0.95
   },
   {
    "id": "s8",
@@ -2001,8 +2003,8 @@
      }
     ]
    },
-   "durationSec": 4.2,
-   "holdSec": 1.05,
+   "durationSec": 4.1,
+   "holdSec": 0.95,
    "headSec": 0.15
   },
   {
