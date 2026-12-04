@@ -214,7 +214,7 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}], "shift": VIS,
  "shot": [S_("d", "start-30"), S_("twMap", "line"), S_("mxtx", "mx")],
  "run": [r for r in [run("dWhl", "start+20", "s2:start", 70), run("dWhlR", "start+20", "s2:start", 70), run("dLed", "start", "s1:line", 6), run("dBeacon", "start", "s1:line", 6), run("gPinTwHi", "line", "s2:start", 6),
          run("gArcMxFlow", "mx+16", "s2:start", 6), run("gArcTxFlow", "tx+16", "s2:start", 6)] if r],
- "labels": [lab("gPinTw", "台灣", "Taiwan", "mint", "line", "s1:mx-3", xy=[300, 900], flag="TW"),
+ "labels": [lab("gPinTw", "台灣", "Taiwan", "mint", "line", "s1:mx", xy=[300, 900], flag="TW"),
             lab("gPinGdl", "墨西哥", "Mexico", "amber", "mx+4", "end", xy=[800, 960], flag="MX"), lab("gPinFw", "美國・德州", "Texas, U.S.", "blue", "tx-2", "end", xy=[300, 540], flag="US")],
  "overlay": [sec("sites-hook", "start", nxt("s1"), "AI 伺服器都在台灣組？", "", {"q": "q", "line": "line", "mx": "mx", "tx": "tx"}, cut=True)]}
 DM = I.get("D", {}).get("move", 8)
@@ -260,7 +260,7 @@ P["s5"] = {"zoom": [{"to": "tx", "at": CC, "dur": 1}],
  "shot": [S_("txMap", "start"), S_("f", "wis2"), S_("c", "nv2")],
  "run": [r for r in [run("gPinFwHi", "wis", "s5:wis2", 6), run("gPinHouHi", "fox", "s5:wis2", 6),
          run("cGpuHi", "mod", "s6:start", 8) if "cGpuHi" in MODEL["actions"] else None, run("cCpuHi", "mod+10", "s6:start", 8) if "cCpuHi" in MODEL["actions"] else None] if r],
- "labels": [lab("gPinHou", "休士頓", "Houston, Texas", "blue", "fox", "s5:wis2-6", xy=[800, 1000], flag="US"), lab("gPinFw", "沃斯堡", "Fort Worth, Texas", "blue", "wis-5", "s5:wis2-6", xy=[300, 1000], flag="US")] + [lab(a, t, e, "blue", at, "end", xy=xy) for a, t, e, xy, at in [("cGpu", "繪圖晶片", "GPU", [260, 330], "mod-4"), ("cCpu", "處理器", "CPU", [820, 330], "mod-2")] if a in MODEL["anchors"]],
+ "labels": [lab("gTxLbl", "美國・德州", "Texas, U.S.", "blue", "start+4", "s5:fox+2", xy=[300, 1000], flag="US"), lab("gPinHou", "休士頓", "Houston, Texas", "blue", "fox", "s5:wis2-6", xy=[800, 1000], flag="US"), lab("gPinFw", "沃斯堡", "Fort Worth, Texas", "blue", "wis-5", "s5:wis2-6", xy=[300, 1000], flag="US")] + [lab(a, t, e, "blue", at, "end", xy=xy) for a, t, e, xy, at in [("cGpu", "繪圖晶片", "GPU", [260, 330], "mod-4"), ("cCpu", "處理器", "CPU", [820, 330], "mod-2")] if a in MODEL["anchors"]],
  "overlay": [sec("sites-tx", C, "s5:wis2", "德州：輝達宣布設廠", "", {"nv": "nv", "y25": "y25", "fox": "fox", "wis": "wis", "set": "set"}, cut=True),
              sec("sites-fw", "s5:wis2", "s5:nv2", "德州：緯創沃斯堡新廠", "", {"wis": "wis2", "fw": "fw", "open": "open"}, cut=True),
              sec("sites-mod", "s5:nv2", nxt("s5"), "德州：做運算模組", "", {"nv": "nvsay", "mod": "mod"}, cut=True)]}

@@ -200,6 +200,7 @@ P(id="gDocLine", layer="gDoc", shape="box", size=[0.8 * DS, 0.05 * DS, 0.02], ro
 P(id="gDocCrack", layer="gDoc", shape="box", size=[1.3 * DS, 0.07 * DS, 0.02], rot=[-12, 0, 38], pos=[dmx, 1.05 * DS, R3(dmz + 0.1 * DS)], mat="gArc")
 anchors["gDoc"] = {"layer": "gDoc", "p": [dmx, 1.8 * DS, dmz], "dx": 60, "dy": -80}
 anchors["gUsPin"] = {"layer": "gUs", "p": W(-98, 39), "dx": 0, "dy": -100}
+anchors["gTxLbl"] = {"layer": "gTx", "p": W(-100.5, 31.5), "dx": 0, "dy": -100}
 anchors.update({"gTw": {"layer": "gTw", "p": W(121, 24.6), "dx": 0, "dy": -100}, "gMx": {"layer": "gMx", "p": W(-102, 24), "dx": 0, "dy": -100}, "gUs": {"layer": "gUs", "p": W(-98, 40), "dx": 0, "dy": -100}})
 for a in anchors.values(): a["p"][1] = a["p"][1] or 0.5
 
