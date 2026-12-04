@@ -1,6 +1,6 @@
 // 2026/12/04 tech-system-l6：系統廠系列第 3 集「第一層：準系統（L6）」的 2D 示意卡（overlay `section` 的 kind 以 "l6-" 開頭，Hud.tsx 轉過來）。寫法照 HudRefdesign.tsx。
 //   l6-hook 先裝的是處理器嗎｜l6-shell 毛胚屋（格局、水電先做好，家具還沒搬進來）｜l6-bare 已裝好 vs 還沒裝（準系統）｜
-//   l6-name 技嘉 LOGO＋業界常見分法、各家不同｜l6-hgx 輝達 LOGO＋裝滿繪圖晶片的主板→機殼→電源、風扇｜l6-why 為什麼先停在這（我們的整理）｜
+//   l6-name 技嘉 LOGO＋業界常見分法、各家不同｜l6-hgx 輝達 LOGO＋繪圖晶片基板一起裝好｜l6-why 為什麼先停在這（我們的整理）｜
 //   l6-next 下一集：第二層｜l6-cta 留言「準系統」。
 // LOGO 卡只放 LOGO＋公司名；畫面不放「無合作關係」聲明、不放查證日期；數字：只有「第一層、第二層」兩個序數，畫面不出現 L6 以外的數字。
 import React from "react";
@@ -95,22 +95,20 @@ const Name: React.FC<P> = ({ o, f, k }) => {
     <line x1={520} y1={CT + 4} x2={520} y2={CT + 216} stroke={H.lineSoft} strokeWidth={3} />
     <LogoPlate id="gigabyte" x={560} y={CT + 20} w={340} h={110} a={gb} lh={42} />
     <text x={730} y={CT + 176} textAnchor="middle" style={zh(30, H.text, 900)} opacity={al(gb)}>技嘉</text>
-    <text x={730} y={CT + 212} textAnchor="middle" style={zh(24, H.text2, 800)} opacity={al(gb)}>官網也這樣分</text>
+    <text x={730} y={CT + 212} textAnchor="middle" style={zh(24, H.text2, 800)} opacity={al(gb)}>官網有準系統分類</text>
   </Sv></Card>);
 };
 // ── l6-hgx：輝達那塊裝滿繪圖晶片的主板→固定在機殼→接電源、風扇 ──
 const Hgx: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, ba = on(f, T(o, "bare")), nv = on(f, T(o, "nv")), bd = on(f, T(o, "board")), cs = on(f, T(o, "case")), ps = on(f, T(o, "psu")), fn = on(f, T(o, "fan"));
+  const W = o.w ?? 952, Hh = o.h ?? 330, sh = on(f, T(o, "ship")), nv = on(f, T(o, "nv")), gp = on(f, T(o, "gpu")), tg = on(f, T(o, "tog"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <LogoPlate id="nvidia" x={24} y={CT + 14} w={230} h={80} a={nv} lh={36} />
     <text x={139} y={CT + 128} textAnchor="middle" style={zh(28, H.text, 900)} opacity={al(nv)}>輝達</text>
-    <text x={139} y={CT + 168} textAnchor="middle" style={zh(22, H.text2, 800)} opacity={al(ba)}>AI 伺服器準系統</text>
-    <g opacity={al(bd)}><Board8 x={284} y={CT + 30} /></g>
-    <Arr x1={524} y={CT + 105} x2={566} c={BLUE} />
-    <Part x={576} y={CT + 20} w={170} h={64} t="固定在機殼" a={cs} done px={26} />
-    <Part x={576} y={CT + 100} w={170} h={64} t="接好電源" a={ps} done px={26} />
-    <Part x={576} y={CT + 180} w={170} h={36} t="接好風扇" a={fn} done px={22} />
-    <text x={780} y={CT + 70} style={zh(24, H.text2, 800)} opacity={al(bd)}>裝滿繪圖晶片</text><text x={780} y={CT + 104} style={zh(24, H.text2, 800)} opacity={al(bd)}>的主板</text>
+    <text x={139} y={CT + 168} textAnchor="middle" style={zh(22, H.text2, 800)} opacity={al(sh)}>AI 伺服器出貨前</text>
+    <g opacity={al(gp)}><Board8 x={330} y={CT + 30} /></g>
+    <text x={330} y={CT + 216} style={zh(26, H.text, 900)} opacity={al(gp)}>繪圖晶片基板</text>
+    <Arr x1={580} y={CT + 105} x2={640} c={BLUE} />
+    <Part x={650} y={CT + 60} w={260} h={90} t="一起裝好" a={tg} done px={34} />
   </Sv></Card>);
 };
 // ── l6-why：為什麼先停在這（我們的整理）──
@@ -118,7 +116,7 @@ const Why: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, wy = on(f, T(o, "why")), sp = on(f, T(o, "spec")), cu = on(f, T(o, "cust")), kp = on(f, T(o, "keep")), hs = on(f, T(o, "house")), pk = on(f, T(o, "pick"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <Part x={30} y={CT + 20} w={150} h={64} t="處理器" a={Math.max(wy, sp)} done={false} px={26} /><Part x={196} y={CT + 20} w={150} h={64} t="記憶體" a={Math.max(wy, sp)} done={false} px={26} />
-    <Row x={30} y={CT + 128} t="規格常由客戶決定" c={BLUE} a={cu} px={28} />
+    <Row x={30} y={CT + 128} t="規格可以等買方決定" c={BLUE} a={cu} px={28} />
     <Row x={30} y={CT + 184} t="先不裝才好改" c={H.amber} a={kp} px={28} />
     <line x1={490} y1={CT + 4} x2={490} y2={CT + 216} stroke={H.lineSoft} strokeWidth={3} />
     <g opacity={al(hs)}><path d={`M520,${CT + 80} L610,${CT + 24} L700,${CT + 80} V${CT + 160} H520 Z`} fill="#F2EEE6" stroke={DARK} strokeWidth={3} /></g>

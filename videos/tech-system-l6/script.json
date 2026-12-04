@@ -172,7 +172,7 @@
      "kicker": "準系統",
      "title": "AI 伺服器先裝什麼？",
      "size": 76,
-     "top": 272
+     "top": 196
     },
     "zoom": [
      {
@@ -298,8 +298,8 @@
       "layer": "hCaseR",
       "at": "s1:start-40",
       "until": "s3:psu+2",
-      "dur": 18,
-      "dx": 22.0
+      "dur": 20,
+      "dy": 12.0
      },
      {
       "layer": "hCaseR",
@@ -321,6 +321,22 @@
       "layer": "hFan",
       "at": "s1:start-40",
       "until": "s3:fan+0",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "hPwr",
+      "at": "s1:start-40",
+      "until": "s3:psu+26",
+      "dur": 9,
+      "dy": 1.5,
+      "fallIn": true,
+      "bounce": 0.05
+     },
+     {
+      "layer": "hPwr",
+      "at": "s1:start-40",
+      "until": "s3:psu+24",
       "dur": 2,
       "opacity": 0
      },
@@ -899,6 +915,20 @@
       "dur": 1
      },
      {
+      "layer": "hPwr",
+      "at": "s2:voice+5",
+      "until": "s3:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hPwr",
+      "at": "s7:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "hFan",
       "at": "s2:voice+5",
       "until": "s3:voice-16",
@@ -980,25 +1010,25 @@
      {
       "at": "start-30",
       "dur": 1,
-      "x": 186,
-      "y": -3.82,
-      "d": 137.76,
+      "x": 187,
+      "y": -4.42,
+      "d": 151.82,
       "elev": 56
      },
      {
       "at": "cpu-6",
       "dur": 26,
       "x": 188,
-      "y": -3.26,
-      "d": 126.64,
+      "y": -3.86,
+      "d": 139.56,
       "elev": 50
      },
      {
       "at": "case-6",
       "dur": 26,
       "x": 180,
-      "y": -3.99,
-      "d": 138.53,
+      "y": -4.59,
+      "d": 152.68,
       "elev": 56
      }
     ],
@@ -1326,8 +1356,8 @@
       "until": "s4:voice-12",
       "cut": true,
       "xy": [
-       840,
-       330
+       900,
+       1000
       ]
      }
     ],
@@ -1380,11 +1410,11 @@
    "id": "s4",
    "beat": "definition",
    "para": 4,
-   "narration": "這一層業界叫準系統，是常見分法，各家說法不完全相同；技嘉官網也這樣分。",
-   "tts": "這一層業界叫準系統，是常見分法，各家說法不完全相同；技嘉官網也這樣分。",
+   "narration": "這一層業界叫準系統，是常見分法，各家說法不完全相同；技嘉官網也有準系統這個產品分類。",
+   "tts": "這一層業界叫準系統，是常見分法，各家說法不完全相同；技嘉官網也有準系統這個產品分類。",
    "subtitle": {
-    "zh": "這一層業界叫準系統\n是常見分法\n各家說法不完全相同\n技嘉官網也這樣分。",
-    "en": "The industry calls this layer a barebone, | a common way to split things; | each maker defines it a bit differently; | GIGABYTE's site splits it this way too."
+    "zh": "這一層業界叫準系統\n是常見分法\n各家說法不完全相同\n技嘉官網也有準系統\n這個產品分類。",
+    "en": "The industry calls this layer a barebone, | a common way to split things; | each maker defines it a bit differently; | GIGABYTE's site also lists barebone | as a product category."
    },
    "keywords": [
     "準系統",
@@ -1462,7 +1492,7 @@
       "h": 330,
       "avoid": false,
       "title": "這一層叫準系統",
-      "tag": "技嘉官網",
+      "tag": "常見分法，各家不同",
       "t": {
        "name": {
         "at": "name"
@@ -1481,7 +1511,7 @@
      }
     ]
    },
-   "durationSec": 7.9,
+   "durationSec": 9.5,
    "holdSec": 1.05,
    "headSec": 0.15,
    "pauseAfter": 1.05
@@ -1490,20 +1520,20 @@
    "id": "s5",
    "beat": "example",
    "para": 5,
-   "narration": "AI 伺服器的準系統，常見是把輝達那塊裝滿繪圖晶片的主板，固定在機殼裡，再接好電源和風扇。",
-   "tts": "A I 伺服器的準系統，常見是把輝達那塊裝滿繪圖晶片的主板，固定在機殼裡，再接好電源和風扇。",
+   "narration": "AI 伺服器出貨前，有些會把輝達的繪圖晶片基板一起裝好。",
+   "tts": "A I 伺服器出貨前，有些會把輝達的繪圖晶片基板一起裝好。",
    "subtitle": {
-    "zh": "AI 伺服器的準系統\n常見是把輝達\n那塊裝滿繪圖晶片\n的主板\n固定在機殼裡\n再接好電源和風扇。",
-    "en": "For an AI server barebone, | it is common to take NVIDIA's | board packed with GPUs, | fix it in the chassis, | then connect power | and fans."
+    "zh": "AI 伺服器出貨前\n有些會把輝達的\n繪圖晶片基板\n一起裝好。",
+    "en": "Before an AI server ships, | some come with NVIDIA's | GPU baseboard | installed together."
    },
    "keywords": [
-    "準系統",
-    "輝達"
+    "輝達",
+    "繪圖晶片基板"
    ],
    "cues": [
     {
-     "id": "bare",
-     "text": "準系統"
+     "id": "ship",
+     "text": "出貨前"
     },
     {
      "id": "nv",
@@ -1512,32 +1542,17 @@
     },
     {
      "id": "gpu",
-     "text": "繪圖晶片",
-     "hl": true
+     "text": "繪圖晶片基板"
     },
     {
-     "id": "board",
-     "text": "主板",
-     "hl": true
-    },
-    {
-     "id": "case",
-     "text": "機殼"
-    },
-    {
-     "id": "psu",
-     "text": "電源",
-     "hl": true
-    },
-    {
-     "id": "fan",
-     "text": "風扇",
+     "id": "tog",
+     "text": "一起裝好",
      "hl": true
     }
    ],
    "component": "ThreeScene",
    "sources": [
-    "輝達 HGX 說明、Yahoo 台灣報導"
+    "輝達 HGX 說明（查不到準系統層級裝基板的出處，信心低）"
    ],
    "props": {
     "zoom": [
@@ -1559,18 +1574,10 @@
      {
       "at": "gpu-8",
       "dur": 26,
-      "x": 180,
-      "y": -1.87,
-      "d": 137.24,
+      "x": 182,
+      "y": -1.9,
+      "d": 124,
       "elev": 48
-     },
-     {
-      "at": "case-8",
-      "dur": 26,
-      "x": 180,
-      "y": -1.71,
-      "d": 133.42,
-      "elev": 46
      }
     ],
     "run": [
@@ -1624,7 +1631,7 @@
      },
      {
       "id": "hFanSpin",
-      "at": "fan",
+      "at": "start",
       "ramp": 12,
       "until": "s6:start"
      }
@@ -1632,14 +1639,14 @@
     "labels": [
      {
       "part": "hGpu",
-      "text": "繪圖晶片主板",
+      "text": "繪圖晶片基板",
       "en": "GPU baseboard",
       "color": "blue",
       "at": "gpu",
       "until": "s6:voice-12",
       "cut": true,
       "xy": [
-       330,
+       275,
        330
       ]
      }
@@ -1655,33 +1662,27 @@
       "w": 952,
       "h": 330,
       "avoid": false,
-      "title": "AI 伺服器的準系統",
+      "title": "AI 伺服器出貨前",
       "tag": "輝達說法",
       "t": {
-       "bare": {
-        "at": "bare"
+       "ship": {
+        "at": "ship"
        },
        "nv": {
         "at": "nv"
        },
-       "board": {
-        "at": "board"
+       "gpu": {
+        "at": "gpu"
        },
-       "case": {
-        "at": "case"
-       },
-       "psu": {
-        "at": "psu"
-       },
-       "fan": {
-        "at": "fan"
+       "tog": {
+        "at": "tog"
        }
       },
       "cut": true
      }
     ]
    },
-   "durationSec": 9.9,
+   "durationSec": 6.6,
    "holdSec": 1.05,
    "headSec": 0.15,
    "pauseAfter": 1.05
@@ -1690,11 +1691,11 @@
    "id": "s6",
    "beat": "reason",
    "para": 6,
-   "narration": "為什麼先停在這？處理器和記憶體的規格，常由客戶自己決定，先不裝才好改。像毛胚屋，家具讓屋主自己挑。",
-   "tts": "為什麼先停在這？處理器和記憶體的規格，常由客戶自己決定，先不裝才好改。像毛胚屋，家具讓屋主自己挑。",
+   "narration": "為什麼先停在這？處理器和記憶體的規格，可以等買方決定，先不裝才好改。像毛胚屋，家具讓屋主自己挑。",
+   "tts": "為什麼先停在這？處理器和記憶體的規格，可以等買方決定，先不裝才好改。像毛胚屋，家具讓屋主自己挑。",
    "subtitle": {
-    "zh": "為什麼先停在這？\n處理器和記憶體的規格\n常由客戶自己決定\n先不裝才好改。\n像毛胚屋\n家具讓屋主自己挑。",
-    "en": "Why stop here? | The processor and memory specs | are often decided by the customer, | so leaving them out keeps changes easy. | Like a bare-shell house, | owners pick their own furniture."
+    "zh": "為什麼先停在這？\n處理器和記憶體的規格\n可以等買方決定\n先不裝才好改。\n像毛胚屋\n家具讓屋主自己挑。",
+    "en": "Why stop here? | The processor and memory specs | can be left to the buyer, | so leaving them out keeps changes easy. | Like a bare-shell house, | owners pick their own furniture."
    },
    "keywords": [
     "先不裝",
@@ -1711,7 +1712,7 @@
     },
     {
      "id": "cust",
-     "text": "客戶",
+     "text": "買方",
      "hl": true
     },
     {
@@ -1744,17 +1745,17 @@
      {
       "at": "voice-4",
       "dur": 18,
-      "x": 188,
-      "y": -2.28,
-      "d": 143.15,
+      "x": 196,
+      "y": -2.3,
+      "d": 108,
       "elev": 52
      },
      {
       "at": "keep-6",
       "dur": 30,
-      "x": 189,
-      "y": -2.1,
-      "d": 136.66,
+      "x": 197.5,
+      "y": -2.3,
+      "d": 88,
       "elev": 50
      }
     ],
@@ -1776,8 +1777,8 @@
       "until": "s7:voice-16",
       "cut": true,
       "xy": [
-       860,
-       330
+       885,
+       560
       ]
      },
      {
@@ -1789,8 +1790,8 @@
       "until": "s7:voice-16",
       "cut": true,
       "xy": [
-       600,
-       330
+       885,
+       900
       ]
      }
     ],
@@ -1831,7 +1832,7 @@
      }
     ]
    },
-   "durationSec": 10.5,
+   "durationSec": 10.3,
    "holdSec": 1.05,
    "headSec": 0.15,
    "pauseAfter": 1.05
@@ -1887,7 +1888,7 @@
       "dur": 18,
       "x": 360,
       "y": 7.42,
-      "d": 110.1,
+      "d": 98,
       "elev": 18
      },
      {
@@ -1895,7 +1896,7 @@
       "dur": 30,
       "x": 360,
       "y": 7.38,
-      "d": 108.7,
+      "d": 94,
       "elev": 26
      }
     ],
@@ -1986,7 +1987,7 @@
       "dur": 18,
       "x": 360,
       "y": 7.38,
-      "d": 108.7,
+      "d": 94,
       "elev": 26
      }
     ],
