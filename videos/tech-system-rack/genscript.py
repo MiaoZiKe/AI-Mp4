@@ -154,7 +154,7 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "overlay": [sec("rk-hook", "start", nxt("s1"), "裝進櫃子就能出貨？", "", {"tray": "tray", "test": "test", "box": "box", "ship": "ship", "lc": "lc", "whole": "whole", "pwr": "pwr", "water": "water", "again": "again"}, cut=True)]}
 YAWX = -0.78
 P["s2"] = {"zoom": [{"to": "rack", "at": CC, "dur": 1}],
- "shot": [shot(CC, 0.0, YF, DF, 12, 24, yaw=-0.18), shot("host", INFO["HX0"] if "HX0" in INFO else 300, 3.4, 30.0, 38, 1, yaw=0.0), shot("box", 0.5, 12.0, 100.0, 22, 1, yaw=YAWX)]   # 硬切到主角托盤特寫站 H，念到「裝進機櫃」硬切回整櫃,
+ "shot": [shot(CC, 0.0, YF, DF, 12, 24, yaw=-0.18), shot("host", INFO["HX0"], 3.4, 30.0, 38, 1, yaw=0.0), shot("box", 0.5, 12.0, 100.0, 22, 1, yaw=YAWX)],   # 硬切到主角托盤特寫站 H，念到「裝進機櫃」硬切回整櫃
  "run": [run("rSideOpen", "host", None, 24), run("rCmpHi", "host", "sw", 8), run("rSwHi", "sw", "box", 8), run("rCblHi", "cu", "pipe", 6), run("rManHi", "pipe", "bus", 6), run("rBusHi", "bus", "s3:start", 6),
          run("rLedOn", "bus+8", "s4:run", 18), run("hHeroS", "host", "box", 8), run("hHeroR", "host+4", "box", 8)]   # 物理 P4：托盤和銅排分開時燈熄，銅排接回後再漸亮,
  "labels": [lab("hCold", "冷板", "Cold plates", "amber", "host+6", "box-1", xy=[800, 430]), lab("rCbl", "銅線", "Copper cables", "amber", "cu", "s3:start-4", xy=[250, 430]), lab("rMan", "水管", "Coolant manifold", "blue", "pipe", "s3:start-4", xy=[800, 470]),
