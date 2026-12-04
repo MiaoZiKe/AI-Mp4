@@ -177,10 +177,10 @@ export const HudFrame: React.FC<{ f: number; hud: HudSpec; z: Zoom; camK?: numbe
       <rect x={x0} y={y0 + band - H.scan.bandH} width={x1 - x0} height={Math.max(0, Math.min(H.scan.bandH, y1 - (y0 + band - H.scan.bandH)))} fill={H.line} opacity={H.scan.bandO * ((hud as any).scanBand ?? 1)} />
       {/* 右側刻度柱：縮放時往上流動 */}
       {Array.from({ length: 26 }, (_, i) => { const yy = y0 + 170 + ((i * 26 + z.lv * 260) % 676); return <line key={`r${i}`} x1={x1 - 16} x2={x1 - (i % 5 ? 26 : 40)} y1={yy} y2={yy} stroke={H.lineSoft} strokeWidth={2} />; })}
-      <g stroke={H.line} strokeWidth={s.thin} opacity={0.8}>
+      {(hud as any).crosshair === false ? null : <g stroke={H.line} strokeWidth={s.thin} opacity={0.8}>
         <line x1={CX - 30} x2={CX - 8} y1={CY} y2={CY} /><line x1={CX + 8} x2={CX + 30} y1={CY} y2={CY} />
         <line y1={CY - 30} y2={CY - 8} x1={CX} x2={CX} /><line y1={CY + 8} y2={CY + 30} x1={CX} x2={CX} />
-      </g>
+      </g>}   {/* 2026/12/04 tech-system-rack：hud.crosshair: false 可關（art-director：準星疊在主素材上像除錯殘留） */}
       {/* 2026/11/24 讀數帶底板（tech-mask1 審片必改 N3，所有 fill 版面的片都適用；hud.readoutPlate: false 可關）：
           3D 機台頂到上下帶時，層級名、倍率、尺標、示意圖標示後面墊底板，字不會被零件吃掉。底板一定畫在字的下面（先畫），寬度照字數算、左右各留 20px */}
       {L.BAND_TOP && (hud as any).readoutPlate !== false ? (() => {

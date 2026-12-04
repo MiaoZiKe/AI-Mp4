@@ -109,6 +109,7 @@
   },
   "maxLabels": 4,
   "smallPx": 30,
+  "crosshair": false,
   "layout": "fill",
   "scanBand": 0.3
  },
@@ -186,7 +187,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "華碩伺服器網站 Rack-Scale Validation；美超微 2026-09-23 新聞稿"
+    "華碩伺服器網站；美超微新聞稿"
    ],
    "props": {
     "hook": {
@@ -217,7 +218,7 @@
       "dur": 30,
       "x": 0.5,
       "y": 11.6,
-      "d": 80.0,
+      "d": 64.0,
       "elev": 16,
       "yaw": 0.12
      },
@@ -226,7 +227,7 @@
       "dur": 30,
       "x": 0.0,
       "y": 11.6,
-      "d": 92.0,
+      "d": 73.6,
       "elev": 14,
       "yaw": 0.12
      },
@@ -235,7 +236,7 @@
       "dur": 30,
       "x": 0.0,
       "y": 11.6,
-      "d": 84.0,
+      "d": 63.84,
       "elev": 12
      }
     ],
@@ -253,9 +254,15 @@
      },
      {
       "id": "rLedOn",
-      "at": "whole",
+      "at": "pwr",
       "ramp": 18,
       "until": "s4:run"
+     },
+     {
+      "id": "rLedCycle",
+      "at": "again",
+      "ramp": 6,
+      "until": "again+40"
      },
      {
       "id": "rSup",
@@ -1017,7 +1024,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "Klockwood HPC 術語表；美超微機櫃服務手冊；技嘉詞彙表；11/20、11/21、11/22 文章"
+    "Klockwood 術語表；美超微手冊；技嘉詞彙表；11/20–22 文章"
    ],
    "props": {
     "zoom": [
@@ -1033,17 +1040,25 @@
       "dur": 24,
       "x": 0.0,
       "y": 11.6,
-      "d": 92.0,
+      "d": 73.6,
       "elev": 12
      },
      {
-      "at": "host-4",
+      "at": "host-2",
+      "dur": 30,
+      "x": -4.85,
+      "y": 13.9,
+      "d": 24.0,
+      "elev": 34,
+      "yaw": -0.6
+     },
+     {
+      "at": "box-2",
       "dur": 30,
       "x": 0.5,
       "y": 12.0,
-      "d": 100.0,
-      "elev": 22,
-      "yaw": -0.6
+      "d": 82.0,
+      "elev": 22
      }
     ],
     "run": [
@@ -1255,10 +1270,10 @@
      {
       "at": "enough-6",
       "dur": 30,
-      "x": 71.0,
-      "y": 3.2,
-      "d": 30.0,
-      "elev": 8
+      "x": 72.5,
+      "y": 2.75,
+      "d": 11.0,
+      "elev": 4
      }
     ],
     "run": [
@@ -1447,7 +1462,7 @@
       "dur": 18,
       "x": 0,
       "y": 11.6,
-      "d": 92.0,
+      "d": 73.6,
       "elev": 10
      },
      {
@@ -1455,9 +1470,9 @@
       "dur": 40,
       "x": 0,
       "y": 11.0,
-      "d": 88.0,
+      "d": 54.56,
       "elev": 14,
-      "yaw": 3.1416
+      "yaw": 2.84
      }
     ],
     "run": [
@@ -1468,38 +1483,50 @@
       "until": "s5:cyc"
      },
      {
-      "id": "rData",
+      "id": "rDataB",
       "at": "data",
       "ramp": 10,
       "until": "s5:start"
      },
      {
-      "id": "rData2",
+      "id": "rData2B",
       "at": "data+4",
       "ramp": 10,
       "until": "s5:start"
      },
      {
-      "id": "rPow",
+      "id": "rPowB",
       "at": "elec",
       "ramp": 10,
       "until": "s5:start"
      },
      {
-      "id": "rPow2",
+      "id": "rPow2B",
       "at": "elec+4",
       "ramp": 10,
       "until": "s5:start"
      },
      {
-      "id": "rSup",
+      "id": "rSupB",
       "at": "cool",
+      "ramp": 10,
+      "until": "s5:start"
+     },
+     {
+      "id": "rRetB",
+      "at": "cool+4",
+      "ramp": 10,
+      "until": "s5:start"
+     },
+     {
+      "id": "rSup",
+      "at": "s5:start",
       "ramp": 10,
       "until": "s6:start"
      },
      {
       "id": "rRet",
-      "at": "cool+4",
+      "at": "s5:start",
       "ramp": 10,
       "until": "s6:start"
      },
@@ -1650,9 +1677,25 @@
       "dur": 40,
       "x": 0,
       "y": 11.6,
-      "d": 92.0,
+      "d": 71.76,
       "elev": 12,
-      "yaw": -3.1416
+      "yaw": -2.84
+     },
+     {
+      "at": "link-2",
+      "dur": 36,
+      "x": 0.5,
+      "y": 16.5,
+      "d": 60.0,
+      "elev": 6
+     },
+     {
+      "at": "cyc-2",
+      "dur": 36,
+      "x": 0.5,
+      "y": 6.0,
+      "d": 60.0,
+      "elev": 8
      },
      {
       "at": "us+0",
@@ -1856,6 +1899,22 @@
       "y": 12.0,
       "d": 84.0,
       "elev": 12
+     },
+     {
+      "at": "plug-2",
+      "dur": 30,
+      "x": 241.0,
+      "y": 3.0,
+      "d": 30.0,
+      "elev": 16
+     },
+     {
+      "at": "qnt-2",
+      "dur": 40,
+      "x": 243.5,
+      "y": 10.1,
+      "d": 143.0,
+      "elev": 12
      }
     ],
     "run": [
@@ -1891,6 +1950,18 @@
      {
       "id": "dPump",
       "at": "use",
+      "ramp": 10,
+      "until": "s7:start"
+     },
+     {
+      "id": "dPrim",
+      "at": "qnt",
+      "ramp": 10,
+      "until": "s7:start"
+     },
+     {
+      "id": "dPrim2",
+      "at": "qnt+6",
       "ramp": 10,
       "until": "s7:start"
      }

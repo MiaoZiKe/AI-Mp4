@@ -26,7 +26,7 @@ const Card: React.FC<{ o: Overlay3D; k: number; W: number; Hh: number; children:
 );
 const on = (f: number, at: number, d = 10) => tween(f, at, d, EASE.enter);
 const BLUE = "#2F7FE0", RED = "#D9484D", YEL = "#E8B21A", CYAN = "#22B8D8", GREEN = "#2FBF71", STEEL = "#8E9BB0", DARK = "#2B2F36", CU = "#C8743A";
-const al = (a: number) => 0.35 + 0.65 * a;
+const al = (a: number) => 0.55 + 0.45 * a;   // art-director r2：未輪到的灰字對比提高
 const Sv: React.FC<{ W: number; Hh: number; children: React.ReactNode }> = ({ W, Hh, children }) => <svg width={W} height={Hh} style={{ position: "absolute", inset: 0 }}>{children}</svg>;
 const Row: React.FC<{ x: number; y: number; t: string; c: string; a: number; px?: number }> = ({ x, y, t, c, a, px = 30 }) => (
   <g opacity={al(a)}><rect x={x} y={y - px * 0.72} width={12} height={px * 0.72} fill={c} /><text x={x + 24} y={y} style={zh(px, H.text, 900)}>{t}</text></g>
@@ -36,8 +36,9 @@ const Arr: React.FC<{ x1: number; y: number; x2: number; c: string; w?: number }
 // LOGO 板：念到才亮（a>0.5 才放 LOGO，不做半透明 LOGO）；原檔還沒進 LOGOS 時寫公司名
 const LogoPlate: React.FC<{ id: string; name: string; x: number; y: number; w: number; h: number; a: number; lh?: number }> = ({ id, name, x, y, w, h, a, lh = 52 }) => {
   const has = !!LOGOS[id], lw0 = has ? logoW(id, lh) : 0, lw = Math.min(lw0, w - 40), hh = has && lw < lw0 ? (lh * lw) / lw0 : lh;
-  return (<g opacity={al(a)}><rect x={x} y={y} width={w} height={h} fill="#FFFFFF" stroke={a > 0.5 ? H.amber : H.lineSoft} strokeWidth={a > 0.5 ? 4 : 1.5} />
-    {a > 0.5 ? (has ? <LogoSvg id={id} x={x + (w - lw) / 2} y={y + (h - hh) / 2} h={hh} /> : <text x={x + w / 2} y={y + h / 2 + 13} textAnchor="middle" style={zh(36, H.text, 900)}>{name}</text>) : null}</g>);
+  // LOGO 永遠 100% 不透明（Andy 規則：2D 卡不准把 LOGO／國旗變淡）；未輪到只用細灰框、輪到換琥珀粗框
+  return (<g><rect x={x} y={y} width={w} height={h} fill="#FFFFFF" stroke={a > 0.5 ? H.amber : "#9AA3B2"} strokeWidth={a > 0.5 ? 4 : 1.5} />
+    {has ? <LogoSvg id={id} x={x + (w - lw) / 2} y={y + (h - hh) / 2} h={hh} /> : <text x={x + w / 2} y={y + h / 2 + 13} textAnchor="middle" style={zh(36, H.text, 900)}>{name}</text>}</g>);
 };
 const Chip: React.FC<{ x: number; y: number; w: number; h?: number; t: string; a: number; c?: string; done?: boolean; px?: number }> = ({ x, y, w, h = 60, t, a, c = H.amber, done = true, px = 30 }) => (<g opacity={al(a)}>
   <rect x={x} y={y} width={w} height={h} fill={a > 0.5 && done ? "#FFF4DC" : "#FFFFFF"} stroke={a > 0.5 ? c : STEEL} strokeWidth={a > 0.5 ? 4 : 2} strokeDasharray={done ? undefined : "10 6"} />
@@ -135,8 +136,8 @@ const Asus: React.FC<P> = ({ o, f, k }) => {
 const Smci: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, sm = on(f, T(o, "smc")), lc = on(f, T(o, "lc")), fl = rise(f, T(o, "lc") + 18, 24);
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <LogoPlate id="supermicro" name="美超微" x={24} y={CT + 20} w={320} h={110} a={sm} lh={56} />
-    <g opacity={al(sm)}><Flag code="US" h={44} x={24} y={CT + 150} asSvg /><text x={24 + flagW("US", 44) + 16} y={CT + 184} style={zh(30, H.text, 900)}>美國・美超微</text></g>
+    <LogoPlate id="supermicro" name="美超微" x={24} y={CT + 14} w={320} h={124} a={sm} lh={110} />
+    <g><Flag code="US" h={44} x={24} y={CT + 152} asSvg /><text x={24 + flagW("US", 44) + 16} y={CT + 184} style={zh(30, H.text, 900)}>美國・美超微</text></g>
     <line x1={380} y1={CT + 4} x2={380} y2={CT + 216} stroke={H.lineSoft} strokeWidth={3} />
     <Row x={410} y={CT + 50} t="每櫃連水冷一起測" c={BLUE} a={lc} px={34} />
     <g opacity={al(lc)}><text x={410} y={CT + 118} style={zh(30, H.text2, 800)}>水流</text>
@@ -158,18 +159,18 @@ const Ship: React.FC<P> = ({ o, f, k }) => {
 const Qct: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, qn = on(f, T(o, "qnt")), qc = on(f, T(o, "qct")), ts = on(f, T(o, "test"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <LogoPlate id="quanta" name="廣達" x={24} y={CT + 14} w={280} h={100} a={qn} lh={50} />
+    <LogoPlate id="quanta" name="廣達" x={24} y={CT + 14} w={280} h={100} a={qn} lh={92} />
     <text x={164} y={CT + 150} textAnchor="middle" style={zh(30, H.text, 900)} opacity={al(qn)}>廣達</text>
     <Arr x1={316} y={CT + 64} x2={366} c={BLUE} />
     <LogoPlate id="qct" name="雲達" x={378} y={CT + 14} w={280} h={100} a={qc} lh={50} />
     <text x={518} y={CT + 150} textAnchor="middle" style={zh(30, H.text, 900)} opacity={al(qc)}>旗下雲達</text>
-    <g opacity={al(qn)}><Flag code="TW" h={60} x={700} y={CT + 30} asSvg /><text x={700} y={CT + 130} style={zh(30, H.text, 900)}>台灣</text></g>
+    <g><Flag code="TW" h={60} x={700} y={CT + 30} asSvg /><text x={700} y={CT + 130} style={zh(30, H.text, 900)}>台灣</text></g>
     <Row x={24} y={CT + 204} t="也公布過整櫃測試" c={GREEN} a={ts} />
   </Sv></Card>);
 };
 // ── rk-next：L12 多櫃→下一集：在哪裡組？（地圖淡入、不標地名） ──
 const Next: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, up = on(f, T(o, "up")), rw = on(f, T(o, "row")), nx = on(f, T(o, "next")), wh = on(f, T(o, "where"), 20);
+  const W = o.w ?? 952, Hh = o.h ?? 330, up = on(f, T(o, "up")), rw = on(f, T(o, "row")), nx = on(f, T(o, "next")), wh = Math.max(0.35 * on(f, T(o, "next"), 20), on(f, T(o, "where"), 20));   // 地圖念到「下一集」先淡淡出現
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <g opacity={al(up)}>{Array.from({ length: 5 }, (_, i) => <rect key={i} x={30 + i * 58} y={CT + 30} width={48} height={110} fill={rw > 0.5 || i === 2 ? "#3A4150" : "#FFFFFF"} stroke={i === 2 ? H.amber : STEEL} strokeWidth={i === 2 ? 4 : 2} />)}
       <line x1={54} y1={CT + 18} x2={286} y2={CT + 18} stroke={rw > 0.5 ? CYAN : STEEL} strokeWidth={5} /></g>
