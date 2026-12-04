@@ -1,0 +1,3607 @@
+{
+ "version": 2,
+ "slug": "tech-wafer1",
+ "fps": 30,
+ "totalFrames": 1800,
+ "totalSec": 60,
+ "gapSec": 0.15,
+ "transitionFrames": 10,
+ "scenes": [
+  {
+   "id": "s1",
+   "audio": "audio/tech-wafer1/01-s1.wav",
+   "audioFrame": 8,
+   "audioSec": 4.38,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 0,
+   "durationFrames": 158,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 9,
+   "voiceEndFrame": 139,
+   "stillFrame": 148,
+   "subtitleWindow": [
+    0,
+    155
+   ],
+   "sourceWindow": [
+    0,
+    153
+   ],
+   "pauseAfter": 0.6,
+   "lines": [
+    {
+     "text": "晶片做在晶圓上",
+     "start": 0,
+     "chars": [
+      8,
+      13,
+      20,
+      24,
+      28,
+      32,
+      38
+     ]
+    },
+    {
+     "text": "晶圓是砂子變的",
+     "start": 52,
+     "chars": [
+      54,
+      61,
+      68,
+      78,
+      84,
+      87,
+      92
+     ]
+    },
+    {
+     "text": "怎麼變成一面鏡子？",
+     "start": 103,
+     "chars": [
+      105,
+      109,
+      111,
+      116,
+      120,
+      122,
+      127,
+      133,
+      133
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "晶圓",
+     "start": 28
+    },
+    {
+     "text": "砂子",
+     "start": 78
+    },
+    {
+     "text": "鏡子",
+     "start": 127
+    }
+   ],
+   "cues": [
+    {
+     "id": "chip",
+     "text": "晶片做在晶圓上",
+     "frame": 9,
+     "early": 0
+    },
+    {
+     "id": "sand",
+     "text": "砂子變的",
+     "frame": 79,
+     "early": 0
+    },
+    {
+     "id": "how",
+     "text": "怎麼變成",
+     "frame": 106,
+     "early": 0
+    },
+    {
+     "id": "mirror",
+     "text": "一面鏡子",
+     "frame": 121,
+     "early": 0
+    }
+   ],
+   "hash": "8085d5bb5fb7-5b2c67d682",
+   "sub": "晶片做在晶圓上\n晶圓是砂子變的\n怎麼變成一面鏡子？",
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.924,
+    "minScore": 0.036,
+    "onsetMedianMs": 20,
+    "onsetMaxMs": 20,
+    "onsetCheck": [
+     {
+      "onset": 1.6,
+      "start": 1.58,
+      "ch": "晶",
+      "errMs": -20
+     },
+     {
+      "onset": 3.3,
+      "start": 3.28,
+      "ch": "怎",
+      "errMs": -20
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "晶",
+     "start": 0.04,
+     "end": 0.18,
+     "score": 0.951
+    },
+    {
+     "text": "片",
+     "start": 0.2,
+     "end": 0.38,
+     "score": 0.928
+    },
+    {
+     "text": "做",
+     "start": 0.44,
+     "end": 0.54,
+     "score": 0.98
+    },
+    {
+     "text": "在",
+     "start": 0.58,
+     "end": 0.68,
+     "score": 0.999
+    },
+    {
+     "text": "晶",
+     "start": 0.72,
+     "end": 0.86,
+     "score": 0.833
+    },
+    {
+     "text": "圓",
+     "start": 0.86,
+     "end": 1,
+     "score": 0.989
+    },
+    {
+     "text": "上",
+     "start": 1.04,
+     "end": 1.24,
+     "score": 0.938
+    },
+    {
+     "text": "晶",
+     "start": 1.58,
+     "end": 1.76,
+     "score": 0.945
+    },
+    {
+     "text": "圓",
+     "start": 1.8,
+     "end": 1.98,
+     "score": 0.998
+    },
+    {
+     "text": "是",
+     "start": 2.06,
+     "end": 2.16,
+     "score": 0.999
+    },
+    {
+     "text": "砂",
+     "start": 2.38,
+     "end": 2.48,
+     "score": 0.941
+    },
+    {
+     "text": "子",
+     "start": 2.58,
+     "end": 2.64,
+     "score": 0.986
+    },
+    {
+     "text": "變",
+     "start": 2.68,
+     "end": 2.8,
+     "score": 0.994
+    },
+    {
+     "text": "的",
+     "start": 2.84,
+     "end": 2.92,
+     "score": 0.999
+    },
+    {
+     "text": "怎",
+     "start": 3.28,
+     "end": 3.38,
+     "score": 0.958
+    },
+    {
+     "text": "麼",
+     "start": 3.4,
+     "end": 3.44,
+     "score": 0.997
+    },
+    {
+     "text": "變",
+     "start": 3.48,
+     "end": 3.6,
+     "score": 0.999
+    },
+    {
+     "text": "成",
+     "start": 3.64,
+     "end": 3.78,
+     "score": 0.972
+    },
+    {
+     "text": "一",
+     "start": 3.78,
+     "end": 3.82,
+     "score": 0.036
+    },
+    {
+     "text": "面",
+     "start": 3.86,
+     "end": 3.98,
+     "score": 0.945
+    },
+    {
+     "text": "鏡",
+     "start": 4.02,
+     "end": 4.16,
+     "score": 0.948
+    },
+    {
+     "text": "子",
+     "start": 4.2,
+     "end": 4.28,
+     "score": 0.996
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.2,
+    0.44,
+    0.58,
+    0.72,
+    0.86,
+    1.04,
+    1.58,
+    1.8,
+    2.06,
+    2.38,
+    2.58,
+    2.68,
+    2.84,
+    3.28,
+    3.4,
+    3.48,
+    3.64,
+    3.78,
+    3.86,
+    4.02,
+    4.2
+   ]
+  },
+  {
+   "id": "s2",
+   "audio": "audio/tech-wafer1/02-s2.wav",
+   "audioFrame": 157,
+   "audioSec": 5.32,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 148,
+   "durationFrames": 187,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 158,
+   "voiceEndFrame": 316,
+   "stillFrame": 325,
+   "subtitleWindow": [
+    155,
+    332
+   ],
+   "sourceWindow": [
+    153,
+    330
+   ],
+   "pauseAfter": 0.6,
+   "lines": [
+    {
+     "text": "砂子是二氧化矽",
+     "start": 155,
+     "chars": [
+      158,
+      163,
+      168,
+      175,
+      178,
+      183,
+      194
+     ]
+    },
+    {
+     "text": "先跟碳一起燒掉氧",
+     "start": 201,
+     "chars": [
+      204,
+      208,
+      213,
+      221,
+      225,
+      231,
+      234,
+      239
+     ]
+    },
+    {
+     "text": "變成九成八純的冶金級矽",
+     "start": 251,
+     "chars": [
+      253,
+      258,
+      265,
+      270,
+      275,
+      281,
+      286,
+      295,
+      300,
+      304,
+      311
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "二氧化矽",
+     "start": 175
+    },
+    {
+     "text": "碳",
+     "start": 213
+    },
+    {
+     "text": "九成八",
+     "start": 265
+    },
+    {
+     "text": "冶金級矽",
+     "start": 295
+    }
+   ],
+   "cues": [
+    {
+     "id": "sio2",
+     "text": "二氧化矽",
+     "frame": 177,
+     "early": 0
+    },
+    {
+     "id": "carbon",
+     "text": "跟碳一起燒",
+     "frame": 210,
+     "early": 0
+    },
+    {
+     "id": "oxy",
+     "text": "燒掉氧",
+     "frame": 232,
+     "early": 0
+    },
+    {
+     "id": "p98",
+     "text": "九成八",
+     "frame": 267,
+     "early": 0
+    },
+    {
+     "id": "mg",
+     "text": "冶金級矽",
+     "frame": 296,
+     "early": 0
+    }
+   ],
+   "hash": "aa3fe53af143-5b2c67d682",
+   "sub": "砂子是二氧化矽\n先跟碳一起燒掉氧\n變成九成八純的冶金級矽",
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.883,
+    "minScore": 0.051,
+    "onsetMedianMs": 30,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 1.57,
+      "start": 1.6,
+      "ch": "先",
+      "errMs": 30
+     },
+     {
+      "onset": 3.27,
+      "start": 3.24,
+      "ch": "變",
+      "errMs": -30
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "砂",
+     "start": 0.08,
+     "end": 0.18,
+     "score": 0.898
+    },
+    {
+     "text": "子",
+     "start": 0.26,
+     "end": 0.34,
+     "score": 0.979
+    },
+    {
+     "text": "是",
+     "start": 0.42,
+     "end": 0.5,
+     "score": 0.994
+    },
+    {
+     "text": "二",
+     "start": 0.66,
+     "end": 0.74,
+     "score": 0.051
+    },
+    {
+     "text": "氧",
+     "start": 0.76,
+     "end": 0.88,
+     "score": 0.849
+    },
+    {
+     "text": "化",
+     "start": 0.9,
+     "end": 0.98,
+     "score": 0.999
+    },
+    {
+     "text": "細",
+     "start": 1.08,
+     "end": 1.18,
+     "score": 0.998
+    },
+    {
+     "text": "先",
+     "start": 1.6,
+     "end": 1.72,
+     "score": 0.918
+    },
+    {
+     "text": "跟",
+     "start": 1.76,
+     "end": 1.86,
+     "score": 0.996
+    },
+    {
+     "text": "碳",
+     "start": 1.92,
+     "end": 2.14,
+     "score": 0.996
+    },
+    {
+     "text": "一",
+     "start": 2.18,
+     "end": 2.24,
+     "score": 0.086
+    },
+    {
+     "text": "起",
+     "start": 2.3,
+     "end": 2.38,
+     "score": 0.998
+    },
+    {
+     "text": "燒",
+     "start": 2.5,
+     "end": 2.62,
+     "score": 0.866
+    },
+    {
+     "text": "掉",
+     "start": 2.62,
+     "end": 2.76,
+     "score": 0.948
+    },
+    {
+     "text": "氧",
+     "start": 2.78,
+     "end": 2.94,
+     "score": 0.993
+    },
+    {
+     "text": "變",
+     "start": 3.24,
+     "end": 3.36,
+     "score": 0.987
+    },
+    {
+     "text": "成",
+     "start": 3.4,
+     "end": 3.58,
+     "score": 0.941
+    },
+    {
+     "text": "九",
+     "start": 3.66,
+     "end": 3.8,
+     "score": 0.811
+    },
+    {
+     "text": "成",
+     "start": 3.82,
+     "end": 3.96,
+     "score": 0.885
+    },
+    {
+     "text": "八",
+     "start": 3.98,
+     "end": 4.06,
+     "score": 0.92
+    },
+    {
+     "text": "純",
+     "start": 4.18,
+     "end": 4.32,
+     "score": 0.875
+    },
+    {
+     "text": "的",
+     "start": 4.36,
+     "end": 4.44,
+     "score": 0.999
+    },
+    {
+     "text": "冶",
+     "start": 4.64,
+     "end": 4.72,
+     "score": 0.999
+    },
+    {
+     "text": "金",
+     "start": 4.8,
+     "end": 4.9,
+     "score": 0.976
+    },
+    {
+     "text": "級",
+     "start": 4.96,
+     "end": 5.04,
+     "score": 0.99
+    },
+    {
+     "text": "細",
+     "start": 5.12,
+     "end": 5.22,
+     "score": 0.995
+    }
+   ],
+   "charTimes": [
+    0.08,
+    0.26,
+    0.42,
+    0.66,
+    0.76,
+    0.9,
+    1.29,
+    1.6,
+    1.76,
+    1.92,
+    2.18,
+    2.3,
+    2.5,
+    2.62,
+    2.78,
+    3.24,
+    3.4,
+    3.66,
+    3.82,
+    3.98,
+    4.18,
+    4.36,
+    4.64,
+    4.8,
+    4.96,
+    5.18
+   ]
+  },
+  {
+   "id": "s3",
+   "audio": "audio/tech-wafer1/03-s3.wav",
+   "audioFrame": 334,
+   "audioSec": 4.69,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 325,
+   "durationFrames": 167,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 335,
+   "voiceEndFrame": 474,
+   "stillFrame": 482,
+   "subtitleWindow": [
+    332,
+    489
+   ],
+   "sourceWindow": [
+    330,
+    487
+   ],
+   "pauseAfter": 0.6,
+   "lines": [
+    {
+     "text": "但晶片要十一個九",
+     "start": 332,
+     "chars": [
+      333,
+      339,
+      343,
+      349,
+      356,
+      361,
+      364,
+      367
+     ]
+    },
+    {
+     "text": "一千億個原子",
+     "start": 381,
+     "chars": [
+      383,
+      387,
+      394,
+      397,
+      400,
+      405
+     ]
+    },
+    {
+     "text": "雜質不到一個",
+     "start": 417,
+     "chars": [
+      419,
+      424,
+      429,
+      432,
+      435,
+      438
+     ]
+    },
+    {
+     "text": "電晶體才準",
+     "start": 447,
+     "chars": [
+      450,
+      454,
+      459,
+      462,
+      467
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "十一個九",
+     "start": 356
+    },
+    {
+     "text": "一千億",
+     "start": 383
+    },
+    {
+     "text": "雜質",
+     "start": 419
+    }
+   ],
+   "cues": [
+    {
+     "id": "but",
+     "text": "但晶片要",
+     "frame": 335,
+     "early": 0
+    },
+    {
+     "id": "n11",
+     "text": "十一個九",
+     "frame": 357,
+     "early": 0
+    },
+    {
+     "id": "e11",
+     "text": "一千億個原子",
+     "frame": 384,
+     "early": 0
+    },
+    {
+     "id": "imp",
+     "text": "雜質不到一個",
+     "frame": 420,
+     "early": 0
+    },
+    {
+     "id": "ok",
+     "text": "電晶體才準",
+     "frame": 451,
+     "early": 0
+    }
+   ],
+   "hash": "4bce29b7b2ee-5b2c67d682",
+   "sub": "但晶片要十一個九\n一千億個原子\n雜質不到一個\n電晶體才準",
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.729,
+    "minScore": 0,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 40,
+    "onsetCheck": [
+     {
+      "onset": 1.69,
+      "start": 1.68,
+      "ch": "一",
+      "errMs": -10
+     },
+     {
+      "onset": 2.89,
+      "start": 2.88,
+      "ch": "雜",
+      "errMs": -10
+     },
+     {
+      "onset": 3.94,
+      "start": 3.9,
+      "ch": "電",
+      "errMs": -40
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "但",
+     "start": 0.02,
+     "end": 0.14,
+     "score": 0.998
+    },
+    {
+     "text": "晶",
+     "start": 0.2,
+     "end": 0.34,
+     "score": 0.976
+    },
+    {
+     "text": "片",
+     "start": 0.36,
+     "end": 0.52,
+     "score": 0.97
+    },
+    {
+     "text": "要",
+     "start": 0.56,
+     "end": 0.7,
+     "score": 0.989
+    },
+    {
+     "text": "十",
+     "start": 0.78,
+     "end": 0.9,
+     "score": 0.077
+    },
+    {
+     "text": "一",
+     "start": 0.94,
+     "end": 1,
+     "score": 0.001
+    },
+    {
+     "text": "個",
+     "start": 1.04,
+     "end": 1.1,
+     "score": 0.916
+    },
+    {
+     "text": "九",
+     "start": 1.16,
+     "end": 1.32,
+     "score": 0.739
+    },
+    {
+     "text": "一",
+     "start": 1.68,
+     "end": 1.74,
+     "score": 0.002
+    },
+    {
+     "text": "千",
+     "start": 1.8,
+     "end": 2,
+     "score": 0.061
+    },
+    {
+     "text": "億",
+     "start": 2.04,
+     "end": 2.08,
+     "score": 0.002
+    },
+    {
+     "text": "個",
+     "start": 2.14,
+     "end": 2.18,
+     "score": 0.983
+    },
+    {
+     "text": "原",
+     "start": 2.24,
+     "end": 2.36,
+     "score": 0.996
+    },
+    {
+     "text": "子",
+     "start": 2.42,
+     "end": 2.52,
+     "score": 0.998
+    },
+    {
+     "text": "雜",
+     "start": 2.88,
+     "end": 2.96,
+     "score": 0.996
+    },
+    {
+     "text": "質",
+     "start": 3.06,
+     "end": 3.14,
+     "score": 0.665
+    },
+    {
+     "text": "不",
+     "start": 3.2,
+     "end": 3.26,
+     "score": 0.998
+    },
+    {
+     "text": "到",
+     "start": 3.3,
+     "end": 3.42,
+     "score": 0.998
+    },
+    {
+     "text": "一",
+     "start": 3.42,
+     "end": 3.46,
+     "score": 0
+    },
+    {
+     "text": "個",
+     "start": 3.52,
+     "end": 3.6,
+     "score": 0.999
+    },
+    {
+     "text": "電",
+     "start": 3.9,
+     "end": 4.02,
+     "score": 0.95
+    },
+    {
+     "text": "晶",
+     "start": 4.06,
+     "end": 4.18,
+     "score": 0.969
+    },
+    {
+     "text": "體",
+     "start": 4.2,
+     "end": 4.26,
+     "score": 0.996
+    },
+    {
+     "text": "才",
+     "start": 4.32,
+     "end": 4.46,
+     "score": 0.994
+    },
+    {
+     "text": "準",
+     "start": 4.48,
+     "end": 4.62,
+     "score": 0.964
+    }
+   ],
+   "charTimes": [
+    0.02,
+    0.2,
+    0.36,
+    0.56,
+    0.78,
+    0.94,
+    1.04,
+    1.16,
+    1.68,
+    1.8,
+    2.04,
+    2.14,
+    2.24,
+    2.42,
+    2.88,
+    3.06,
+    3.2,
+    3.3,
+    3.42,
+    3.52,
+    3.9,
+    4.06,
+    4.2,
+    4.32,
+    4.48
+   ]
+  },
+  {
+   "id": "s4",
+   "audio": "audio/tech-wafer1/04-s4.wav",
+   "audioFrame": 491,
+   "audioSec": 5.17,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 482,
+   "durationFrames": 183,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 492,
+   "voiceEndFrame": 645,
+   "stillFrame": 655,
+   "subtitleWindow": [
+    489,
+    662
+   ],
+   "sourceWindow": [
+    487,
+    660
+   ],
+   "pauseAfter": 0.6,
+   "lines": [
+    {
+     "text": "所以用西門子法",
+     "start": 489,
+     "chars": [
+      492,
+      496,
+      502,
+      507,
+      512,
+      517,
+      521
+     ]
+    },
+    {
+     "text": "把矽變成氣體蒸餾",
+     "start": 531,
+     "chars": [
+      533,
+      540,
+      545,
+      550,
+      556,
+      562,
+      567,
+      572
+     ]
+    },
+    {
+     "text": "再長回棒子上",
+     "start": 582,
+     "chars": [
+      584,
+      590,
+      596,
+      600,
+      605,
+      608
+     ]
+    },
+    {
+     "text": "叫多晶矽",
+     "start": 618,
+     "chars": [
+      620,
+      627,
+      632,
+      641
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "西門子法",
+     "start": 507
+    },
+    {
+     "text": "蒸餾",
+     "start": 567
+    },
+    {
+     "text": "多晶矽",
+     "start": 627
+    }
+   ],
+   "cues": [
+    {
+     "id": "siem",
+     "text": "西門子法",
+     "frame": 509,
+     "early": 0
+    },
+    {
+     "id": "gas",
+     "text": "變成氣體",
+     "frame": 547,
+     "early": 0
+    },
+    {
+     "id": "dist",
+     "text": "蒸餾",
+     "frame": 568,
+     "early": 0
+    },
+    {
+     "id": "rod",
+     "text": "長回棒子上",
+     "frame": 592,
+     "early": 0
+    },
+    {
+     "id": "poly",
+     "text": "多晶矽",
+     "frame": 628,
+     "early": 0
+    }
+   ],
+   "hash": "7517dd55c833-5b2c67d682",
+   "sub": "所以用西門子法\n把矽變成氣體蒸餾\n再長回棒子上\n叫多晶矽",
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.958,
+    "minScore": 0.787,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 20,
+    "onsetCheck": [
+     {
+      "onset": 1.45,
+      "start": 1.44,
+      "ch": "把",
+      "errMs": -10
+     },
+     {
+      "onset": 3.18,
+      "start": 3.16,
+      "ch": "再",
+      "errMs": -20
+     },
+     {
+      "onset": 4.35,
+      "start": 4.34,
+      "ch": "叫",
+      "errMs": -10
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "所",
+     "start": 0.08,
+     "end": 0.16,
+     "score": 0.999
+    },
+    {
+     "text": "以",
+     "start": 0.22,
+     "end": 0.28,
+     "score": 0.997
+    },
+    {
+     "text": "用",
+     "start": 0.4,
+     "end": 0.54,
+     "score": 0.992
+    },
+    {
+     "text": "西",
+     "start": 0.6,
+     "end": 0.68,
+     "score": 0.997
+    },
+    {
+     "text": "門",
+     "start": 0.76,
+     "end": 0.86,
+     "score": 0.966
+    },
+    {
+     "text": "子",
+     "start": 0.9,
+     "end": 0.98,
+     "score": 0.997
+    },
+    {
+     "text": "法",
+     "start": 1.04,
+     "end": 1.12,
+     "score": 0.999
+    },
+    {
+     "text": "把",
+     "start": 1.44,
+     "end": 1.5,
+     "score": 0.996
+    },
+    {
+     "text": "細",
+     "start": 1.64,
+     "end": 1.76,
+     "score": 0.995
+    },
+    {
+     "text": "變",
+     "start": 1.86,
+     "end": 1.98,
+     "score": 0.938
+    },
+    {
+     "text": "成",
+     "start": 2.02,
+     "end": 2.16,
+     "score": 0.915
+    },
+    {
+     "text": "氣",
+     "start": 2.2,
+     "end": 2.34,
+     "score": 0.852
+    },
+    {
+     "text": "體",
+     "start": 2.4,
+     "end": 2.5,
+     "score": 0.995
+    },
+    {
+     "text": "蒸",
+     "start": 2.58,
+     "end": 2.72,
+     "score": 0.837
+    },
+    {
+     "text": "餾",
+     "start": 2.74,
+     "end": 2.88,
+     "score": 0.967
+    },
+    {
+     "text": "再",
+     "start": 3.16,
+     "end": 3.3,
+     "score": 1
+    },
+    {
+     "text": "長",
+     "start": 3.36,
+     "end": 3.52,
+     "score": 0.787
+    },
+    {
+     "text": "回",
+     "start": 3.54,
+     "end": 3.66,
+     "score": 0.996
+    },
+    {
+     "text": "棒",
+     "start": 3.68,
+     "end": 3.82,
+     "score": 0.99
+    },
+    {
+     "text": "子",
+     "start": 3.84,
+     "end": 3.9,
+     "score": 0.99
+    },
+    {
+     "text": "上",
+     "start": 3.94,
+     "end": 4.1,
+     "score": 0.946
+    },
+    {
+     "text": "叫",
+     "start": 4.34,
+     "end": 4.5,
+     "score": 0.999
+    },
+    {
+     "text": "多",
+     "start": 4.58,
+     "end": 4.68,
+     "score": 0.984
+    },
+    {
+     "text": "晶",
+     "start": 4.76,
+     "end": 4.92,
+     "score": 0.968
+    },
+    {
+     "text": "細",
+     "start": 4.96,
+     "end": 5.08,
+     "score": 0.84
+    }
+   ],
+   "charTimes": [
+    0.08,
+    0.22,
+    0.4,
+    0.6,
+    0.76,
+    0.9,
+    1.04,
+    1.44,
+    1.68,
+    1.86,
+    2.02,
+    2.2,
+    2.4,
+    2.58,
+    2.74,
+    3.16,
+    3.36,
+    3.54,
+    3.68,
+    3.84,
+    3.94,
+    4.34,
+    4.58,
+    4.76,
+    5.045
+   ]
+  },
+  {
+   "id": "s5",
+   "audio": "audio/tech-wafer1/05-s5.wav",
+   "audioFrame": 664,
+   "audioSec": 4.69,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 655,
+   "durationFrames": 166,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 665,
+   "voiceEndFrame": 804,
+   "stillFrame": 811,
+   "subtitleWindow": [
+    662,
+    818
+   ],
+   "sourceWindow": [
+    660,
+    816
+   ],
+   "pauseAfter": 0.6,
+   "lines": [
+    {
+     "text": "但多晶矽原子排得亂",
+     "start": 662,
+     "chars": [
+      663,
+      668,
+      672,
+      679,
+      682,
+      687,
+      691,
+      695,
+      697
+     ]
+    },
+    {
+     "text": "放進石英坩堝",
+     "start": 709,
+     "chars": [
+      711,
+      715,
+      722,
+      727,
+      738,
+      744
+     ]
+    },
+    {
+     "text": "加熱到一千四百多度",
+     "start": 749,
+     "chars": [
+      751,
+      756,
+      759,
+      765,
+      769,
+      777,
+      781,
+      785,
+      789
+     ]
+    },
+    {
+     "text": "熔掉",
+     "start": 791,
+     "chars": [
+      793,
+      797
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "多晶矽",
+     "start": 668
+    },
+    {
+     "text": "石英坩堝",
+     "start": 722
+    },
+    {
+     "text": "一千四百多度",
+     "start": 765
+    }
+   ],
+   "cues": [
+    {
+     "id": "messy",
+     "text": "排得亂",
+     "frame": 692,
+     "early": 0
+    },
+    {
+     "id": "cruc",
+     "text": "石英坩堝",
+     "frame": 723,
+     "early": 0
+    },
+    {
+     "id": "heat",
+     "text": "加熱",
+     "frame": 752,
+     "early": 0
+    },
+    {
+     "id": "deg",
+     "text": "一千四百多度",
+     "frame": 767,
+     "early": 0
+    },
+    {
+     "id": "melt",
+     "text": "熔掉",
+     "frame": 794,
+     "early": 0
+    }
+   ],
+   "hash": "8c170d41ee0f-5b2c67d682",
+   "sub": "但多晶矽原子排得亂\n放進石英坩堝\n加熱到一千四百多度\n熔掉",
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.815,
+    "minScore": 0,
+    "onsetMedianMs": 15,
+    "onsetMaxMs": 20,
+    "onsetCheck": [
+     {
+      "onset": 1.64,
+      "start": 1.62,
+      "ch": "放",
+      "errMs": -20
+     },
+     {
+      "onset": 2.95,
+      "start": 2.94,
+      "ch": "加",
+      "errMs": -10
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "但",
+     "start": 0.02,
+     "end": 0.14,
+     "score": 0.999
+    },
+    {
+     "text": "多",
+     "start": 0.18,
+     "end": 0.26,
+     "score": 0.979
+    },
+    {
+     "text": "晶",
+     "start": 0.3,
+     "end": 0.44,
+     "score": 0.959
+    },
+    {
+     "text": "細",
+     "start": 0.48,
+     "end": 0.56,
+     "score": 0.999
+    },
+    {
+     "text": "原",
+     "start": 0.66,
+     "end": 0.78,
+     "score": 0.913
+    },
+    {
+     "text": "子",
+     "start": 0.82,
+     "end": 0.9,
+     "score": 0.998
+    },
+    {
+     "text": "排",
+     "start": 0.94,
+     "end": 1.04,
+     "score": 0.981
+    },
+    {
+     "text": "得",
+     "start": 1.08,
+     "end": 1.12,
+     "score": 0.997
+    },
+    {
+     "text": "亂",
+     "start": 1.16,
+     "end": 1.32,
+     "score": 0.996
+    },
+    {
+     "text": "放",
+     "start": 1.62,
+     "end": 1.76,
+     "score": 0.996
+    },
+    {
+     "text": "進",
+     "start": 1.76,
+     "end": 1.88,
+     "score": 0.999
+    },
+    {
+     "text": "石",
+     "start": 1.98,
+     "end": 2.1,
+     "score": 0.661
+    },
+    {
+     "text": "英",
+     "start": 2.16,
+     "end": 2.3,
+     "score": 0.936
+    },
+    {
+     "text": "甘",
+     "start": 2.32,
+     "end": 2.44,
+     "score": 0.998
+    },
+    {
+     "text": "鍋",
+     "start": 2.48,
+     "end": 2.58,
+     "score": 0.995
+    },
+    {
+     "text": "加",
+     "start": 2.94,
+     "end": 3.04,
+     "score": 0.996
+    },
+    {
+     "text": "熱",
+     "start": 3.1,
+     "end": 3.18,
+     "score": 0.9
+    },
+    {
+     "text": "到",
+     "start": 3.22,
+     "end": 3.36,
+     "score": 0.995
+    },
+    {
+     "text": "一",
+     "start": 3.42,
+     "end": 3.48,
+     "score": 0
+    },
+    {
+     "text": "千",
+     "start": 3.56,
+     "end": 3.7,
+     "score": 0.002
+    },
+    {
+     "text": "四",
+     "start": 3.8,
+     "end": 3.88,
+     "score": 0.005
+    },
+    {
+     "text": "百",
+     "start": 3.94,
+     "end": 4.04,
+     "score": 0.014
+    },
+    {
+     "text": "多",
+     "start": 4.08,
+     "end": 4.16,
+     "score": 0.904
+    },
+    {
+     "text": "度",
+     "start": 4.2,
+     "end": 4.26,
+     "score": 0.981
+    },
+    {
+     "text": "熔",
+     "start": 4.34,
+     "end": 4.46,
+     "score": 0.995
+    },
+    {
+     "text": "掉",
+     "start": 4.48,
+     "end": 4.64,
+     "score": 0.991
+    }
+   ],
+   "charTimes": [
+    0.02,
+    0.18,
+    0.3,
+    0.55,
+    0.66,
+    0.82,
+    0.94,
+    1.08,
+    1.16,
+    1.62,
+    1.76,
+    1.98,
+    2.16,
+    2.513,
+    2.727,
+    2.94,
+    3.1,
+    3.22,
+    3.42,
+    3.56,
+    3.8,
+    3.94,
+    4.08,
+    4.2,
+    4.34,
+    4.48
+   ]
+  },
+  {
+   "id": "s6",
+   "audio": "audio/tech-wafer1/06-s6.wav",
+   "audioFrame": 820,
+   "audioSec": 5.62,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 811,
+   "durationFrames": 195,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 821,
+   "voiceEndFrame": 988,
+   "stillFrame": 996,
+   "subtitleWindow": [
+    818,
+    1003
+   ],
+   "sourceWindow": [
+    816,
+    1001
+   ],
+   "pauseAfter": 0.6,
+   "lines": [
+    {
+     "text": "接著晶種浸下去",
+     "start": 818,
+     "chars": [
+      820,
+      824,
+      832,
+      837,
+      843,
+      849,
+      853
+     ]
+    },
+    {
+     "text": "一邊慢轉",
+     "start": 864,
+     "chars": [
+      867,
+      870,
+      876,
+      882
+     ]
+    },
+    {
+     "text": "一邊往上拉",
+     "start": 887,
+     "chars": [
+      889,
+      892,
+      897,
+      902,
+      907
+     ]
+    },
+    {
+     "text": "原子跟著排隊",
+     "start": 920,
+     "chars": [
+      922,
+      927,
+      932,
+      936,
+      939,
+      943
+     ]
+    },
+    {
+     "text": "長成單晶晶棒",
+     "start": 952,
+     "chars": [
+      954,
+      960,
+      966,
+      972,
+      977,
+      982
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "晶種",
+     "start": 832
+    },
+    {
+     "text": "往上拉",
+     "start": 897
+    },
+    {
+     "text": "單晶晶棒",
+     "start": 966
+    }
+   ],
+   "cues": [
+    {
+     "id": "seed",
+     "text": "晶種浸下去",
+     "frame": 833,
+     "early": 0
+    },
+    {
+     "id": "rot",
+     "text": "慢轉",
+     "frame": 878,
+     "early": 0
+    },
+    {
+     "id": "pull",
+     "text": "往上拉",
+     "frame": 898,
+     "early": 0
+    },
+    {
+     "id": "line",
+     "text": "跟著排隊",
+     "frame": 933,
+     "early": 0
+    },
+    {
+     "id": "ingot",
+     "text": "單晶晶棒",
+     "frame": 967,
+     "early": 0
+    }
+   ],
+   "hash": "e3ee8a9de689-5b2c67d682",
+   "sub": "接著晶種浸下去\n一邊慢轉\n一邊往上拉\n原子跟著排隊\n長成單晶晶棒",
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.868,
+    "minScore": 0.093,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 20,
+    "onsetCheck": [
+     {
+      "onset": 1.61,
+      "start": 1.6,
+      "ch": "一",
+      "errMs": -10
+     },
+     {
+      "onset": 3.44,
+      "start": 3.44,
+      "ch": "原",
+      "errMs": 0
+     },
+     {
+      "onset": 4.54,
+      "start": 4.52,
+      "ch": "長",
+      "errMs": -20
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "接",
+     "start": 0.04,
+     "end": 0.12,
+     "score": 0.979
+    },
+    {
+     "text": "著",
+     "start": 0.18,
+     "end": 0.26,
+     "score": 0.508
+    },
+    {
+     "text": "晶",
+     "start": 0.44,
+     "end": 0.58,
+     "score": 0.888
+    },
+    {
+     "text": "種",
+     "start": 0.62,
+     "end": 0.78,
+     "score": 0.864
+    },
+    {
+     "text": "浸",
+     "start": 0.82,
+     "end": 0.94,
+     "score": 1
+    },
+    {
+     "text": "下",
+     "start": 1,
+     "end": 1.08,
+     "score": 0.999
+    },
+    {
+     "text": "去",
+     "start": 1.14,
+     "end": 1.24,
+     "score": 1
+    },
+    {
+     "text": "一",
+     "start": 1.6,
+     "end": 1.64,
+     "score": 0.093
+    },
+    {
+     "text": "邊",
+     "start": 1.72,
+     "end": 1.86,
+     "score": 0.96
+    },
+    {
+     "text": "慢",
+     "start": 1.92,
+     "end": 2.06,
+     "score": 0.978
+    },
+    {
+     "text": "轉",
+     "start": 2.12,
+     "end": 2.28,
+     "score": 0.967
+    },
+    {
+     "text": "一",
+     "start": 2.36,
+     "end": 2.4,
+     "score": 0.17
+    },
+    {
+     "text": "邊",
+     "start": 2.46,
+     "end": 2.56,
+     "score": 0.935
+    },
+    {
+     "text": "往",
+     "start": 2.6,
+     "end": 2.74,
+     "score": 0.889
+    },
+    {
+     "text": "上",
+     "start": 2.78,
+     "end": 2.92,
+     "score": 0.996
+    },
+    {
+     "text": "拉",
+     "start": 2.96,
+     "end": 3.02,
+     "score": 0.983
+    },
+    {
+     "text": "原",
+     "start": 3.44,
+     "end": 3.58,
+     "score": 0.965
+    },
+    {
+     "text": "子",
+     "start": 3.62,
+     "end": 3.7,
+     "score": 0.978
+    },
+    {
+     "text": "跟",
+     "start": 3.78,
+     "end": 3.86,
+     "score": 0.999
+    },
+    {
+     "text": "著",
+     "start": 3.9,
+     "end": 3.96,
+     "score": 0.57
+    },
+    {
+     "text": "排",
+     "start": 4,
+     "end": 4.12,
+     "score": 0.986
+    },
+    {
+     "text": "隊",
+     "start": 4.16,
+     "end": 4.28,
+     "score": 0.999
+    },
+    {
+     "text": "長",
+     "start": 4.52,
+     "end": 4.68,
+     "score": 0.969
+    },
+    {
+     "text": "成",
+     "start": 4.7,
+     "end": 4.86,
+     "score": 0.81
+    },
+    {
+     "text": "單",
+     "start": 4.9,
+     "end": 5.04,
+     "score": 0.998
+    },
+    {
+     "text": "晶",
+     "start": 5.1,
+     "end": 5.24,
+     "score": 0.926
+    },
+    {
+     "text": "晶",
+     "start": 5.28,
+     "end": 5.42,
+     "score": 0.953
+    },
+    {
+     "text": "棒",
+     "start": 5.44,
+     "end": 5.58,
+     "score": 0.948
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.18,
+    0.44,
+    0.62,
+    0.82,
+    1,
+    1.14,
+    1.6,
+    1.72,
+    1.92,
+    2.12,
+    2.36,
+    2.46,
+    2.6,
+    2.78,
+    2.96,
+    3.44,
+    3.62,
+    3.78,
+    3.9,
+    4,
+    4.16,
+    4.52,
+    4.7,
+    4.9,
+    5.1,
+    5.28,
+    5.44
+   ]
+  },
+  {
+   "id": "s7",
+   "audio": "audio/tech-wafer1/07-s7.wav",
+   "audioFrame": 1006,
+   "audioSec": 2.46,
+   "headSilSec": 0.02,
+   "tailSilSec": 0.04,
+   "startFrame": 996,
+   "durationFrames": 100,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1006,
+   "voiceEndFrame": 1079,
+   "stillFrame": 1086,
+   "subtitleWindow": [
+    1003,
+    1093
+   ],
+   "sourceWindow": [
+    1001,
+    1091
+   ],
+   "pauseAfter": 0.6,
+   "lines": [
+    {
+     "text": "晶棒用鑽石線",
+     "start": 1003,
+     "chars": [
+      1005,
+      1010,
+      1015,
+      1020,
+      1025,
+      1030
+     ]
+    },
+    {
+     "text": "切成一片片薄片",
+     "start": 1038,
+     "chars": [
+      1041,
+      1045,
+      1051,
+      1054,
+      1062,
+      1067,
+      1072
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "鑽石線",
+     "start": 1020
+    },
+    {
+     "text": "薄片",
+     "start": 1067
+    }
+   ],
+   "cues": [
+    {
+     "id": "saw",
+     "text": "鑽石線",
+     "frame": 1021,
+     "early": 0
+    },
+    {
+     "id": "slice",
+     "text": "切成一片片",
+     "frame": 1042,
+     "early": 0
+    }
+   ],
+   "hash": "d8ae1715567d-5b2c67d682",
+   "sub": "晶棒用鑽石線\n切成一片片薄片",
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.918,
+    "minScore": 0.654,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 10,
+    "onsetCheck": [
+     {
+      "onset": 1.21,
+      "start": 1.2,
+      "ch": "切",
+      "errMs": -10
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "晶",
+     "start": 0.02,
+     "end": 0.16,
+     "score": 0.966
+    },
+    {
+     "text": "棒",
+     "start": 0.18,
+     "end": 0.3,
+     "score": 0.999
+    },
+    {
+     "text": "用",
+     "start": 0.34,
+     "end": 0.46,
+     "score": 1
+    },
+    {
+     "text": "鑽",
+     "start": 0.5,
+     "end": 0.64,
+     "score": 0.727
+    },
+    {
+     "text": "石",
+     "start": 0.68,
+     "end": 0.76,
+     "score": 0.904
+    },
+    {
+     "text": "線",
+     "start": 0.84,
+     "end": 1,
+     "score": 0.997
+    },
+    {
+     "text": "切",
+     "start": 1.2,
+     "end": 1.3,
+     "score": 0.984
+    },
+    {
+     "text": "成",
+     "start": 1.36,
+     "end": 1.5,
+     "score": 0.911
+    },
+    {
+     "text": "一",
+     "start": 1.54,
+     "end": 1.6,
+     "score": 0.929
+    },
+    {
+     "text": "片",
+     "start": 1.66,
+     "end": 1.8,
+     "score": 0.95
+    },
+    {
+     "text": "片",
+     "start": 1.92,
+     "end": 2.04,
+     "score": 0.923
+    },
+    {
+     "text": "薄",
+     "start": 2.08,
+     "end": 2.16,
+     "score": 0.654
+    },
+    {
+     "text": "片",
+     "start": 2.24,
+     "end": 2.4,
+     "score": 0.984
+    }
+   ],
+   "charTimes": [
+    0.02,
+    0.18,
+    0.34,
+    0.5,
+    0.68,
+    0.84,
+    1.2,
+    1.36,
+    1.54,
+    1.66,
+    1.92,
+    2.08,
+    2.24
+   ]
+  },
+  {
+   "id": "s8",
+   "audio": "audio/tech-wafer1/08-s8.wav",
+   "audioFrame": 1095,
+   "audioSec": 2.49,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1086,
+   "durationFrames": 101,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1096,
+   "voiceEndFrame": 1169,
+   "stillFrame": 1177,
+   "subtitleWindow": [
+    1093,
+    1184
+   ],
+   "sourceWindow": [
+    1091,
+    1182
+   ],
+   "pauseAfter": 0.6,
+   "lines": [
+    {
+     "text": "再研磨",
+     "start": 1093,
+     "chars": [
+      1095,
+      1101,
+      1106
+     ]
+    },
+    {
+     "text": "拋光成鏡面",
+     "start": 1115,
+     "chars": [
+      1117,
+      1123,
+      1128,
+      1134,
+      1139
+     ]
+    },
+    {
+     "text": "就是晶圓",
+     "start": 1148,
+     "chars": [
+      1150,
+      1154,
+      1158,
+      1162
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "研磨",
+     "start": 1101
+    },
+    {
+     "text": "拋光",
+     "start": 1117
+    },
+    {
+     "text": "鏡面",
+     "start": 1134
+    }
+   ],
+   "cues": [
+    {
+     "id": "grind",
+     "text": "研磨",
+     "frame": 1103,
+     "early": 0
+    },
+    {
+     "id": "pol",
+     "text": "拋光成鏡面",
+     "frame": 1118,
+     "early": 0
+    },
+    {
+     "id": "wafer",
+     "text": "就是晶圓",
+     "frame": 1152,
+     "early": 0
+    }
+   ],
+   "hash": "061c097d18ef-5b2c67d682",
+   "sub": "再研磨\n拋光成鏡面\n就是晶圓",
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.977,
+    "minScore": 0.89,
+    "onsetMedianMs": 20,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 0.81,
+      "start": 0.78,
+      "ch": "拋",
+      "errMs": -30
+     },
+     {
+      "onset": 1.91,
+      "start": 1.9,
+      "ch": "就",
+      "errMs": -10
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "再",
+     "start": 0.04,
+     "end": 0.18,
+     "score": 1
+    },
+    {
+     "text": "研",
+     "start": 0.26,
+     "end": 0.38,
+     "score": 0.992
+    },
+    {
+     "text": "磨",
+     "start": 0.42,
+     "end": 0.52,
+     "score": 0.992
+    },
+    {
+     "text": "拋",
+     "start": 0.78,
+     "end": 0.96,
+     "score": 0.994
+    },
+    {
+     "text": "光",
+     "start": 0.98,
+     "end": 1.14,
+     "score": 0.937
+    },
+    {
+     "text": "成",
+     "start": 1.16,
+     "end": 1.32,
+     "score": 0.89
+    },
+    {
+     "text": "鏡",
+     "start": 1.34,
+     "end": 1.48,
+     "score": 0.994
+    },
+    {
+     "text": "面",
+     "start": 1.5,
+     "end": 1.66,
+     "score": 0.999
+    },
+    {
+     "text": "就",
+     "start": 1.9,
+     "end": 2,
+     "score": 0.998
+    },
+    {
+     "text": "是",
+     "start": 2.02,
+     "end": 2.1,
+     "score": 0.959
+    },
+    {
+     "text": "晶",
+     "start": 2.14,
+     "end": 2.26,
+     "score": 0.97
+    },
+    {
+     "text": "圓",
+     "start": 2.28,
+     "end": 2.44,
+     "score": 0.997
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.26,
+    0.42,
+    0.78,
+    0.98,
+    1.16,
+    1.34,
+    1.5,
+    1.9,
+    2.02,
+    2.14,
+    2.28
+   ]
+  },
+  {
+   "id": "s9",
+   "audio": "audio/tech-wafer1/09-s9.wav",
+   "audioFrame": 1186,
+   "audioSec": 4.31,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1177,
+   "durationFrames": 154,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1187,
+   "voiceEndFrame": 1315,
+   "stillFrame": 1321,
+   "subtitleWindow": [
+    1184,
+    1328
+   ],
+   "sourceWindow": [
+    1182,
+    1326
+   ],
+   "pauseAfter": 0.6,
+   "lines": [
+    {
+     "text": "為什麼是十二吋？",
+     "start": 1184,
+     "chars": [
+      1185,
+      1188,
+      1191,
+      1194,
+      1198,
+      1202,
+      1205,
+      1205
+     ]
+    },
+    {
+     "text": "面積是八吋的兩倍多",
+     "start": 1221,
+     "chars": [
+      1223,
+      1228,
+      1233,
+      1239,
+      1245,
+      1249,
+      1252,
+      1258,
+      1262
+     ]
+    },
+    {
+     "text": "一次能做更多晶片",
+     "start": 1274,
+     "chars": [
+      1276,
+      1280,
+      1285,
+      1290,
+      1294,
+      1299,
+      1303,
+      1308
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "十二吋",
+     "start": 1198
+    },
+    {
+     "text": "八吋",
+     "start": 1239
+    },
+    {
+     "text": "兩倍多",
+     "start": 1252
+    }
+   ],
+   "cues": [
+    {
+     "id": "why",
+     "text": "十二吋",
+     "frame": 1199,
+     "early": 0
+    },
+    {
+     "id": "area",
+     "text": "兩倍多",
+     "frame": 1254,
+     "early": 0
+    },
+    {
+     "id": "more",
+     "text": "更多晶片",
+     "frame": 1296,
+     "early": 0
+    }
+   ],
+   "hash": "ab6c627aaa6a-5b2c67d682",
+   "sub": "為什麼是十二吋？\n面積是八吋的兩倍多\n一次能做更多晶片",
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.861,
+    "minScore": 0.114,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 10,
+    "onsetCheck": [
+     {
+      "onset": 1.29,
+      "start": 1.28,
+      "ch": "面",
+      "errMs": -10
+     },
+     {
+      "onset": 3.07,
+      "start": 3.06,
+      "ch": "一",
+      "errMs": -10
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "為",
+     "start": 0.02,
+     "end": 0.12,
+     "score": 0.967
+    },
+    {
+     "text": "什",
+     "start": 0.12,
+     "end": 0.2,
+     "score": 0.958
+    },
+    {
+     "text": "麼",
+     "start": 0.22,
+     "end": 0.26,
+     "score": 0.999
+    },
+    {
+     "text": "是",
+     "start": 0.3,
+     "end": 0.36,
+     "score": 0.992
+    },
+    {
+     "text": "十",
+     "start": 0.44,
+     "end": 0.52,
+     "score": 0.114
+    },
+    {
+     "text": "二",
+     "start": 0.6,
+     "end": 0.66,
+     "score": 0.124
+    },
+    {
+     "text": "吋",
+     "start": 0.7,
+     "end": 0.86,
+     "score": 0.991
+    },
+    {
+     "text": "面",
+     "start": 1.28,
+     "end": 1.42,
+     "score": 0.975
+    },
+    {
+     "text": "積",
+     "start": 1.44,
+     "end": 1.52,
+     "score": 0.999
+    },
+    {
+     "text": "是",
+     "start": 1.62,
+     "end": 1.7,
+     "score": 0.953
+    },
+    {
+     "text": "八",
+     "start": 1.82,
+     "end": 1.9,
+     "score": 0.631
+    },
+    {
+     "text": "吋",
+     "start": 2.02,
+     "end": 2.14,
+     "score": 0.993
+    },
+    {
+     "text": "的",
+     "start": 2.16,
+     "end": 2.22,
+     "score": 0.997
+    },
+    {
+     "text": "兩",
+     "start": 2.26,
+     "end": 2.42,
+     "score": 0.984
+    },
+    {
+     "text": "倍",
+     "start": 2.44,
+     "end": 2.54,
+     "score": 0.998
+    },
+    {
+     "text": "多",
+     "start": 2.58,
+     "end": 2.68,
+     "score": 0.996
+    },
+    {
+     "text": "一",
+     "start": 3.06,
+     "end": 3.1,
+     "score": 0.173
+    },
+    {
+     "text": "次",
+     "start": 3.18,
+     "end": 3.28,
+     "score": 0.974
+    },
+    {
+     "text": "能",
+     "start": 3.36,
+     "end": 3.48,
+     "score": 0.993
+    },
+    {
+     "text": "做",
+     "start": 3.5,
+     "end": 3.6,
+     "score": 0.972
+    },
+    {
+     "text": "更",
+     "start": 3.66,
+     "end": 3.8,
+     "score": 0.999
+    },
+    {
+     "text": "多",
+     "start": 3.82,
+     "end": 3.9,
+     "score": 0.998
+    },
+    {
+     "text": "晶",
+     "start": 3.96,
+     "end": 4.1,
+     "score": 0.945
+    },
+    {
+     "text": "片",
+     "start": 4.12,
+     "end": 4.28,
+     "score": 0.943
+    }
+   ],
+   "charTimes": [
+    0.02,
+    0.12,
+    0.22,
+    0.3,
+    0.44,
+    0.6,
+    0.7,
+    1.28,
+    1.44,
+    1.62,
+    1.82,
+    2.02,
+    2.16,
+    2.26,
+    2.44,
+    2.58,
+    3.06,
+    3.18,
+    3.36,
+    3.5,
+    3.66,
+    3.82,
+    3.96,
+    4.12
+   ]
+  },
+  {
+   "id": "s10",
+   "audio": "audio/tech-wafer1/10-s10.wav",
+   "audioFrame": 1330,
+   "audioSec": 5.62,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1321,
+   "durationFrames": 194,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1331,
+   "voiceEndFrame": 1498,
+   "stillFrame": 1505,
+   "subtitleWindow": [
+    1328,
+    1512
+   ],
+   "sourceWindow": [
+    1326,
+    1510
+   ],
+   "pauseAfter": 0.6,
+   "lines": [
+    {
+     "text": "全球主要是信越",
+     "start": 1328,
+     "chars": [
+      1330,
+      1335,
+      1339,
+      1343,
+      1347,
+      1356,
+      1360
+     ]
+    },
+    {
+     "text": "勝高環球晶",
+     "start": 1371,
+     "chars": [
+      1374,
+      1380,
+      1392,
+      1397,
+      1402
+     ]
+    },
+    {
+     "text": "世創和一家韓國廠",
+     "start": 1413,
+     "chars": [
+      1415,
+      1420,
+      1430,
+      1434,
+      1437,
+      1442,
+      1447,
+      1452
+     ]
+    },
+    {
+     "text": "五家超過八成",
+     "start": 1463,
+     "chars": [
+      1465,
+      1469,
+      1476,
+      1480,
+      1484,
+      1489
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "信越",
+     "start": 1356
+    },
+    {
+     "text": "勝高",
+     "start": 1374
+    },
+    {
+     "text": "環球晶",
+     "start": 1392
+    },
+    {
+     "text": "世創",
+     "start": 1415
+    },
+    {
+     "text": "八成",
+     "start": 1484
+    }
+   ],
+   "cues": [
+    {
+     "id": "shin",
+     "text": "信越",
+     "frame": 1357,
+     "early": 0
+    },
+    {
+     "id": "sumco",
+     "text": "勝高",
+     "frame": 1375,
+     "early": 0
+    },
+    {
+     "id": "gw",
+     "text": "環球晶",
+     "frame": 1394,
+     "early": 0
+    },
+    {
+     "id": "sil",
+     "text": "世創",
+     "frame": 1416,
+     "early": 0
+    },
+    {
+     "id": "sk",
+     "text": "韓國廠",
+     "frame": 1443,
+     "early": 0
+    },
+    {
+     "id": "top5",
+     "text": "超過八成",
+     "frame": 1477,
+     "early": 0
+    }
+   ],
+   "hash": "cdc1a6caf800-5b2c67d682",
+   "sub": "全球主要是信越\n勝高\n環球晶\n世創\n和一家韓國廠\n五家超過八成",
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.894,
+    "minScore": 0.063,
+    "onsetMedianMs": 30,
+    "onsetMaxMs": 50,
+    "onsetCheck": [
+     {
+      "onset": 1.47,
+      "start": 1.5,
+      "ch": "勝",
+      "errMs": 30
+     },
+     {
+      "onset": 2.15,
+      "start": 2.12,
+      "ch": "環",
+      "errMs": -30
+     },
+     {
+      "onset": 2.83,
+      "start": 2.88,
+      "ch": "世",
+      "errMs": 50
+     },
+     {
+      "onset": 4.57,
+      "start": 4.54,
+      "ch": "五",
+      "errMs": -30
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "全",
+     "start": 0.04,
+     "end": 0.18,
+     "score": 0.92
+    },
+    {
+     "text": "球",
+     "start": 0.2,
+     "end": 0.32,
+     "score": 0.999
+    },
+    {
+     "text": "主",
+     "start": 0.36,
+     "end": 0.44,
+     "score": 0.792
+    },
+    {
+     "text": "要",
+     "start": 0.48,
+     "end": 0.6,
+     "score": 0.998
+    },
+    {
+     "text": "是",
+     "start": 0.62,
+     "end": 0.72,
+     "score": 0.875
+    },
+    {
+     "text": "信",
+     "start": 0.9,
+     "end": 1.02,
+     "score": 0.961
+    },
+    {
+     "text": "越",
+     "start": 1.06,
+     "end": 1.16,
+     "score": 0.982
+    },
+    {
+     "text": "勝",
+     "start": 1.5,
+     "end": 1.66,
+     "score": 0.979
+    },
+    {
+     "text": "高",
+     "start": 1.7,
+     "end": 1.86,
+     "score": 0.999
+    },
+    {
+     "text": "環",
+     "start": 2.12,
+     "end": 2.26,
+     "score": 0.996
+    },
+    {
+     "text": "球",
+     "start": 2.28,
+     "end": 2.42,
+     "score": 0.999
+    },
+    {
+     "text": "晶",
+     "start": 2.46,
+     "end": 2.62,
+     "score": 0.926
+    },
+    {
+     "text": "世",
+     "start": 2.88,
+     "end": 2.98,
+     "score": 0.997
+    },
+    {
+     "text": "創",
+     "start": 3.06,
+     "end": 3.26,
+     "score": 0.985
+    },
+    {
+     "text": "和",
+     "start": 3.38,
+     "end": 3.44,
+     "score": 0.498
+    },
+    {
+     "text": "一",
+     "start": 3.5,
+     "end": 3.54,
+     "score": 0.063
+    },
+    {
+     "text": "家",
+     "start": 3.6,
+     "end": 3.7,
+     "score": 0.999
+    },
+    {
+     "text": "韓",
+     "start": 3.78,
+     "end": 3.9,
+     "score": 0.996
+    },
+    {
+     "text": "國",
+     "start": 3.94,
+     "end": 4.02,
+     "score": 0.965
+    },
+    {
+     "text": "廠",
+     "start": 4.1,
+     "end": 4.26,
+     "score": 0.96
+    },
+    {
+     "text": "五",
+     "start": 4.54,
+     "end": 4.6,
+     "score": 0.688
+    },
+    {
+     "text": "家",
+     "start": 4.68,
+     "end": 4.8,
+     "score": 0.998
+    },
+    {
+     "text": "超",
+     "start": 4.9,
+     "end": 5.04,
+     "score": 0.83
+    },
+    {
+     "text": "過",
+     "start": 5.04,
+     "end": 5.12,
+     "score": 0.999
+    },
+    {
+     "text": "八",
+     "start": 5.18,
+     "end": 5.24,
+     "score": 0.897
+    },
+    {
+     "text": "成",
+     "start": 5.34,
+     "end": 5.52,
+     "score": 0.944
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.2,
+    0.36,
+    0.48,
+    0.62,
+    0.9,
+    1.06,
+    1.5,
+    1.7,
+    2.12,
+    2.28,
+    2.46,
+    2.88,
+    3.06,
+    3.38,
+    3.5,
+    3.6,
+    3.78,
+    3.94,
+    4.1,
+    4.54,
+    4.68,
+    4.9,
+    5.04,
+    5.18,
+    5.34
+   ]
+  },
+  {
+   "id": "s11",
+   "audio": "audio/tech-wafer1/11-s11.wav",
+   "audioFrame": 1515,
+   "audioSec": 6.4,
+   "headSilSec": 0.03,
+   "tailSilSec": 0.04,
+   "startFrame": 1505,
+   "durationFrames": 209,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1515,
+   "voiceEndFrame": 1706,
+   "stillFrame": 1704,
+   "subtitleWindow": [
+    1512,
+    1714
+   ],
+   "sourceWindow": [
+    1510,
+    1709
+   ],
+   "lines": [
+    {
+     "text": "台灣除了環球晶",
+     "start": 1512,
+     "chars": [
+      1514,
+      1518,
+      1523,
+      1527,
+      1529,
+      1534,
+      1538
+     ]
+    },
+    {
+     "text": "還有台勝科、",
+     "start": 1549,
+     "chars": [
+      1551,
+      1554,
+      1559,
+      1565,
+      1569,
+      1569
+     ]
+    },
+    {
+     "text": "合晶各做什麼？",
+     "start": 1578,
+     "chars": [
+      1580,
+      1586,
+      1599,
+      1603,
+      1607,
+      1610,
+      1610
+     ]
+    },
+    {
+     "text": "下一集看",
+     "start": 1619,
+     "chars": [
+      1622,
+      1626,
+      1629,
+      1632
+     ]
+    },
+    {
+     "text": "留言拉晶",
+     "start": 1649,
+     "chars": [
+      1651,
+      1656,
+      1662,
+      1667
+     ]
+    },
+    {
+     "text": "拿完整資料",
+     "start": 1678,
+     "chars": [
+      1680,
+      1686,
+      1691,
+      1696,
+      1700
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "環球晶",
+     "start": 1529
+    },
+    {
+     "text": "台勝科",
+     "start": 1559
+    },
+    {
+     "text": "合晶",
+     "start": 1580
+    }
+   ],
+   "cues": [
+    {
+     "id": "tw",
+     "text": "台灣除了環球晶",
+     "frame": 1516,
+     "early": 0
+    },
+    {
+     "id": "fst",
+     "text": "台勝科",
+     "frame": 1560,
+     "early": 0
+    },
+    {
+     "id": "ww",
+     "text": "合晶",
+     "frame": 1582,
+     "early": 0
+    },
+    {
+     "id": "what",
+     "text": "各做什麼",
+     "frame": 1600,
+     "early": 0
+    },
+    {
+     "id": "next",
+     "text": "下一集",
+     "frame": 1623,
+     "early": 0
+    },
+    {
+     "id": "kw",
+     "text": "留言拉晶",
+     "frame": 1652,
+     "early": 0
+    }
+   ],
+   "hash": "9d0ab81bb4d4-5b2c67d682",
+   "sub": "台灣除了環球晶\n還有台勝科、合晶\n各做什麼？\n下一集看\n留言拉晶\n拿完整資料",
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.962,
+    "minScore": 0.619,
+    "onsetMedianMs": 20,
+    "onsetMaxMs": 40,
+    "onsetCheck": [
+     {
+      "onset": 1.25,
+      "start": 1.24,
+      "ch": "還",
+      "errMs": -10
+     },
+     {
+      "onset": 2.18,
+      "start": 2.22,
+      "ch": "合",
+      "errMs": 40
+     },
+     {
+      "onset": 2.86,
+      "start": 2.84,
+      "ch": "各",
+      "errMs": -20
+     },
+     {
+      "onset": 3.58,
+      "start": 3.6,
+      "ch": "下",
+      "errMs": 20
+     },
+     {
+      "onset": 4.62,
+      "start": 4.58,
+      "ch": "留",
+      "errMs": -40
+     },
+     {
+      "onset": 5.56,
+      "start": 5.54,
+      "ch": "拿",
+      "errMs": -20
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "台",
+     "start": 0.02,
+     "end": 0.14,
+     "score": 0.997
+    },
+    {
+     "text": "灣",
+     "start": 0.16,
+     "end": 0.28,
+     "score": 0.973
+    },
+    {
+     "text": "除",
+     "start": 0.3,
+     "end": 0.4,
+     "score": 0.994
+    },
+    {
+     "text": "了",
+     "start": 0.44,
+     "end": 0.48,
+     "score": 0.994
+    },
+    {
+     "text": "環",
+     "start": 0.52,
+     "end": 0.64,
+     "score": 0.998
+    },
+    {
+     "text": "球",
+     "start": 0.68,
+     "end": 0.8,
+     "score": 0.997
+    },
+    {
+     "text": "晶",
+     "start": 0.82,
+     "end": 0.98,
+     "score": 0.844
+    },
+    {
+     "text": "還",
+     "start": 1.24,
+     "end": 1.34,
+     "score": 0.999
+    },
+    {
+     "text": "有",
+     "start": 1.36,
+     "end": 1.46,
+     "score": 1
+    },
+    {
+     "text": "台",
+     "start": 1.5,
+     "end": 1.66,
+     "score": 0.997
+    },
+    {
+     "text": "勝",
+     "start": 1.7,
+     "end": 1.84,
+     "score": 0.903
+    },
+    {
+     "text": "科",
+     "start": 1.86,
+     "end": 1.94,
+     "score": 0.998
+    },
+    {
+     "text": "合",
+     "start": 2.22,
+     "end": 2.32,
+     "score": 0.999
+    },
+    {
+     "text": "晶",
+     "start": 2.42,
+     "end": 2.58,
+     "score": 0.832
+    },
+    {
+     "text": "各",
+     "start": 2.84,
+     "end": 2.92,
+     "score": 0.999
+    },
+    {
+     "text": "做",
+     "start": 2.98,
+     "end": 3.06,
+     "score": 0.962
+    },
+    {
+     "text": "什",
+     "start": 3.1,
+     "end": 3.2,
+     "score": 0.964
+    },
+    {
+     "text": "麼",
+     "start": 3.22,
+     "end": 3.28,
+     "score": 0.999
+    },
+    {
+     "text": "下",
+     "start": 3.6,
+     "end": 3.7,
+     "score": 0.999
+    },
+    {
+     "text": "一",
+     "start": 3.76,
+     "end": 3.8,
+     "score": 0.619
+    },
+    {
+     "text": "集",
+     "start": 3.84,
+     "end": 3.92,
+     "score": 0.99
+    },
+    {
+     "text": "看",
+     "start": 3.96,
+     "end": 4.12,
+     "score": 0.999
+    },
+    {
+     "text": "留",
+     "start": 4.58,
+     "end": 4.72,
+     "score": 0.995
+    },
+    {
+     "text": "言",
+     "start": 4.74,
+     "end": 4.86,
+     "score": 0.985
+    },
+    {
+     "text": "拉",
+     "start": 4.94,
+     "end": 5.02,
+     "score": 0.983
+    },
+    {
+     "text": "晶",
+     "start": 5.12,
+     "end": 5.28,
+     "score": 0.921
+    },
+    {
+     "text": "拿",
+     "start": 5.54,
+     "end": 5.62,
+     "score": 0.998
+    },
+    {
+     "text": "完",
+     "start": 5.76,
+     "end": 5.88,
+     "score": 0.999
+    },
+    {
+     "text": "整",
+     "start": 5.9,
+     "end": 6.04,
+     "score": 0.882
+    },
+    {
+     "text": "資",
+     "start": 6.08,
+     "end": 6.16,
+     "score": 0.999
+    },
+    {
+     "text": "料",
+     "start": 6.2,
+     "end": 6.34,
+     "score": 0.992
+    }
+   ],
+   "charTimes": [
+    0.02,
+    0.16,
+    0.3,
+    0.44,
+    0.52,
+    0.68,
+    0.82,
+    1.24,
+    1.36,
+    1.5,
+    1.7,
+    1.86,
+    2.22,
+    2.42,
+    2.84,
+    2.98,
+    3.1,
+    3.22,
+    3.6,
+    3.76,
+    3.84,
+    3.96,
+    4.58,
+    4.74,
+    4.94,
+    5.12,
+    5.54,
+    5.76,
+    5.9,
+    6.08,
+    6.2
+   ]
+  },
+  {
+   "id": "s12",
+   "audio": null,
+   "audioFrame": 1704,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1704,
+   "durationFrames": 96,
+   "transitionFrames": 10,
+   "transition": {
+    "type": "fade",
+    "frames": 10,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1714,
+   "voiceEndFrame": 1714,
+   "stillFrame": 1788,
+   "silent": true,
+   "subtitleWindow": null,
+   "sourceWindow": [
+    1709,
+    1800
+   ],
+   "lines": [],
+   "keywords": [],
+   "cues": [],
+   "sub": ""
+  }
+ ],
+ "voice": {
+  "file": "audio/tech-wafer1/voice.wav",
+  "lufsIn": -16.84,
+  "lufs": -16,
+  "sec": 60
+ }
+}

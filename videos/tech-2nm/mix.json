@@ -1,0 +1,77 @@
+{
+ "slug": "tech-2nm",
+ "at": "2026-11-15T04:30:43.050Z",
+ "durationSec": 51.6,
+ "final": {
+  "lufs": -14.1,
+  "truePeakDbfs": -4.4,
+  "lra": 2.4,
+  "codec": "aac 256k 48kHz stereo"
+ },
+ "target": {
+  "lufs": -14,
+  "truePeakDbfs": -1.5,
+  "lraMax": 8,
+  "bgmUnderVoiceLuMin": 15
+ },
+ "bgm": {
+  "source": "ffmpeg 自合成中性和弦（C–G–B–D–E 正弦＋慢速呼吸、低通 900Hz），無授權問題",
+  "lufsBeforeDuck": -27,
+  "duck": "sidechaincompress threshold 0.03 ratio 6 attack 25ms release 350ms",
+  "underVoiceDuringSpeechLu": 22.4
+ },
+ "sfx": {
+  "meta": {
+   "whoosh": {
+    "file": "public/sfx/whoosh-ab3314c7.wav",
+    "peakOffsetMs": 329,
+    "gainDb": -17
+   },
+   "pop": {
+    "file": "public/sfx/pop-5f70a59a.wav",
+    "peakOffsetMs": 0,
+    "gainDb": -16
+   },
+   "chime": {
+    "file": "public/sfx/chime-dbfd1d27.wav",
+    "peakOffsetMs": 5,
+    "gainDb": -18
+   }
+  },
+  "notch": "−9dB @3kHz（避開 2–4kHz）",
+  "counts": {
+   "whoosh": 4
+  },
+  "perThreeSec": 0.23,
+  "events": [
+   {
+    "type": "whoosh",
+    "frame": 73,
+    "why": "hook→you",
+    "startSec": 2.038,
+    "peakSec": 2.367
+   },
+   {
+    "type": "whoosh",
+    "frame": 707,
+    "why": "mechanism→twist",
+    "startSec": 23.171,
+    "peakSec": 23.5
+   },
+   {
+    "type": "whoosh",
+    "frame": 1181,
+    "why": "payoff→you",
+    "startSec": 38.971,
+    "peakSec": 39.3
+   },
+   {
+    "type": "whoosh",
+    "frame": 1372,
+    "why": "you→cta",
+    "startSec": 45.338,
+    "peakSec": 45.667
+   }
+  ]
+ }
+}

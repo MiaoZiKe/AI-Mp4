@@ -1,0 +1,547 @@
+{
+  "slug": "tech-yield",
+  "title": "晶圓良率：大晶片為什麼比較吃虧（科技透明圈 第 4 支）",
+  "asOf": "2026/11/17",
+  "styleVersion": 3,
+  "stage": "three",
+  "channel": {
+    "name": "科技透明圈",
+    "tag": "放大來看",
+    "slogan": "一支講透一件事"
+  },
+  "hudSkin": "light",
+  "voice": {
+    "voiceName": "Iapetus",
+    "model": "gemini-2.5-flash-preview-tts",
+    "mode": "take",
+    "languageCode": "cmn-TW",
+    "profile": "tech-b",
+    "_說明": "念稿定版：docs/prompts/tech-yield-旁白.txt；API 整篇 1 次請求"
+  },
+  "hud": {
+    "levels": [
+      {
+        "id": "yield",
+        "label": "晶圓良率",
+        "en": "WAFER YIELD",
+        "field": "40 cm",
+        "ruler": "10 cm",
+        "art": "yield",
+        "readout": false,
+        "note": "查證截至 2026/11/17",
+        "noteAlways": true,
+        "cues": {
+          "s1_start": "s1:start",
+          "s1_end": "s1:end",
+          "s1_exit": "s1:exit",
+          "s1_ai": "s1:ai",
+          "s1_bad": "s1:bad",
+          "s2_start": "s2:start",
+          "s2_end": "s2:end",
+          "s2_exit": "s2:exit",
+          "s2_fab": "s2:fab",
+          "s2_hook": "s2:hook",
+          "s2_half": "s2:half",
+          "s3_start": "s3:start",
+          "s3_end": "s3:end",
+          "s3_exit": "s3:exit",
+          "s3_where": "s3:where",
+          "s3_disk": "s3:disk",
+          "s3_wafer": "s3:wafer",
+          "s3_cut": "s3:cut",
+          "s3_each": "s3:each",
+          "s4_start": "s4:start",
+          "s4_end": "s4:end",
+          "s4_exit": "s4:exit",
+          "s4_invisible": "s4:invisible",
+          "s4_particle": "s4:particle",
+          "s4_line": "s4:line",
+          "s5_start": "s5:start",
+          "s5_end": "s5:end",
+          "s5_exit": "s5:exit",
+          "s5_fall": "s5:fall",
+          "s5_scrap": "s5:scrap",
+          "s6_start": "s6:start",
+          "s6_end": "s6:end",
+          "s6_exit": "s6:exit",
+          "s6_ratio": "s6:ratio",
+          "s6_yield": "s6:yield",
+          "s7_start": "s7:start",
+          "s7_end": "s7:end",
+          "s7_exit": "s7:exit",
+          "s7_key": "s7:key",
+          "s7_random": "s7:random",
+          "s7_big": "s7:big",
+          "s7_hit": "s7:hit",
+          "s8_start": "s8:start",
+          "s8_end": "s8:end",
+          "s8_exit": "s8:exit",
+          "s8_vendor": "s8:vendor",
+          "s8_eight": "s8:eight",
+          "s8_from": "s8:from",
+          "s8_drop": "s8:drop",
+          "s9_start": "s9:start",
+          "s9_end": "s9:end",
+          "s9_exit": "s9:exit",
+          "s9_simple": "s9:simple",
+          "s9_each2": "s9:each2",
+          "s9_unpub": "s9:unpub",
+          "s10_start": "s10:start",
+          "s10_end": "s10:end",
+          "s10_exit": "s10:exit",
+          "s10_how": "s10:how",
+          "s10_whole": "s10:whole",
+          "s10_split": "s10:split",
+          "s11_start": "s11:start",
+          "s11_end": "s11:end",
+          "s11_exit": "s11:exit",
+          "s11_next": "s11:next",
+          "s11_pkg": "s11:pkg",
+          "s11_cm": "s11:cm"
+        }
+      }
+    ],
+    "theme": "dark",
+    "schematic": {
+      "text": "Schematic – not to scale",
+      "lift": 20,
+      "zh": "示意圖，非實際比例・格線與切割道為示意"
+    },
+    "maxLabels": 4,
+    "smallPx": 30,
+    "layout": "fill",
+    "scanBand": 0.3
+  },
+  "cover": {
+    "title": [
+      "同一片晶圓",
+      "大晶片吃虧"
+    ],
+    "sub": "晶圓良率",
+    "frame": 40
+  },
+  "sample": false,
+  "scenes": [
+    {
+      "id": "s1",
+      "beat": "hook",
+      "para": 1,
+      "narration": "現在的 AI 晶片，為什麼這麼貴？一個原因是做壞的太多。",
+      "tts": "現在的 AI 晶片，為什麼這麼貴？一個原因是做壞的太多。",
+      "subtitle": {
+        "zh": "現在的 AI 晶片\n為什麼這麼貴？\n一個原因是做壞的太多",
+        "en": "Why are AI chips so expensive? | One reason: too many come out bad."
+      },
+      "keywords": [
+        "做壞的"
+      ],
+      "cues": [
+        {
+          "id": "ai",
+          "text": "晶片為什麼"
+        },
+        {
+          "id": "bad",
+          "text": "做壞的"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {
+        "hook": {
+          "kicker": "AI 晶片為什麼貴",
+          "title": "9成／不到一半",
+          "size": 120,
+          "top": 236
+        },
+        "zoom": [
+          {
+            "to": "yield",
+            "at": "s2:exit-8",
+            "dur": 1
+          }
+        ]
+      },
+      "sources": [
+        "估算：D0 0.1／cm²、泊松模型、300 mm 晶圓"
+      ]
+    },
+    {
+      "id": "s2",
+      "beat": "mechanism",
+      "para": 1,
+      "narration": "同樣的工廠，小晶片九成能用，大晶片可能不到一半。",
+      "tts": "同樣的工廠，小晶片九成能用，大晶片可能不到一半。",
+      "subtitle": {
+        "zh": "同樣的工廠\n小晶片九成能用\n大晶片可能不到一半",
+        "en": "Same fab: about 90% of small chips work, | big chips maybe under half."
+      },
+      "keywords": [
+        "九成",
+        "不到一半"
+      ],
+      "cues": [
+        {
+          "id": "fab",
+          "text": "同樣的工廠"
+        },
+        {
+          "id": "hook",
+          "text": "九成"
+        },
+        {
+          "id": "half",
+          "text": "不到一半"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {},
+      "sources": [
+        "估算：D0 0.1／cm²、泊松模型、300 mm 晶圓"
+      ],
+      "pauseAfter": 0.7
+    },
+    {
+      "id": "s3",
+      "beat": "mechanism",
+      "para": 2,
+      "narration": "差在哪？晶片是在一片圓形的矽板上做的，這片叫晶圓，做完再切成一顆一顆。",
+      "tts": "差在哪？晶片是在一片圓形的矽板上做的，這片叫晶圓，做完再切成一顆一顆。",
+      "subtitle": {
+        "zh": "差在哪？\n晶片是在一片\n圓形的矽板上做的\n這片叫晶圓\n做完再切成一顆一顆",
+        "en": "What's the difference? | Chips are made on a round silicon disc — a wafer — | then cut into individual chips."
+      },
+      "keywords": [
+        "晶圓",
+        "一顆一顆"
+      ],
+      "cues": [
+        {
+          "id": "where",
+          "text": "差在哪"
+        },
+        {
+          "id": "disk",
+          "text": "矽板"
+        },
+        {
+          "id": "wafer",
+          "text": "叫晶圓"
+        },
+        {
+          "id": "cut",
+          "text": "切成"
+        },
+        {
+          "id": "each",
+          "text": "一顆一顆"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {},
+      "sources": [
+        "300 mm 晶圓；切割道與晶片格為示意"
+      ]
+    },
+    {
+      "id": "s4",
+      "beat": "mechanism",
+      "para": 3,
+      "narration": "晶圓表面難免留下看不見的缺陷，可能是一顆微粒，也可能是一段沒做好的線路。",
+      "tts": "晶圓表面難免留下看不見的缺陷，可能是一顆微粒，也可能是一段沒做好的線路。",
+      "subtitle": {
+        "zh": "晶圓表面難免留下\n看不見的缺陷\n可能是一顆微粒\n也可能是\n一段沒做好的線路",
+        "en": "Every wafer ends up with defects you can't see: | a particle, | or a bit of wiring that didn't come out right."
+      },
+      "keywords": [
+        "看不見的缺陷",
+        "微粒"
+      ],
+      "cues": [
+        {
+          "id": "invisible",
+          "text": "看不見"
+        },
+        {
+          "id": "particle",
+          "text": "微粒"
+        },
+        {
+          "id": "line",
+          "text": "沒做好"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {},
+      "sources": [
+        "WikiChip〈Yield〉：隨機缺陷是良率損失主因之一"
+      ]
+    },
+    {
+      "id": "s5",
+      "beat": "mechanism",
+      "para": 4,
+      "narration": "缺陷落在哪一顆，那一顆就可能報廢。",
+      "tts": "缺陷落在哪一顆，那一顆就可能報廢。",
+      "subtitle": {
+        "zh": "缺陷落在哪一顆\n那一顆就可能報廢",
+        "en": "Wherever a defect lands, | that chip may be scrapped."
+      },
+      "keywords": [
+        "報廢"
+      ],
+      "cues": [
+        {
+          "id": "fall",
+          "text": "落在"
+        },
+        {
+          "id": "scrap",
+          "text": "報廢"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {},
+      "sources": [
+        "缺陷位置為固定亂數示意；格數為 300 mm 晶圓實排"
+      ]
+    },
+    {
+      "id": "s6",
+      "beat": "mechanism",
+      "para": 4,
+      "narration": "能用的比例，就叫良率。",
+      "tts": "能用的比例，就叫良率。",
+      "subtitle": {
+        "zh": "能用的比例\n就叫良率",
+        "en": "The share that works | is called the yield."
+      },
+      "keywords": [
+        "良率"
+      ],
+      "cues": [
+        {
+          "id": "ratio",
+          "text": "比例"
+        },
+        {
+          "id": "yield",
+          "text": "良率"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {},
+      "sources": [
+        "WikiChip〈Yield〉（定義）"
+      ],
+      "pauseAfter": 0.7
+    },
+    {
+      "id": "s7",
+      "beat": "mechanism",
+      "para": 5,
+      "narration": "關鍵是，缺陷是隨機落下的。晶片越大，被打中的機會就越高。",
+      "tts": "關鍵是，缺陷是隨機落下的。晶片越大，被打中的機會就越高。",
+      "subtitle": {
+        "zh": "關鍵是\n缺陷是隨機落下的\n晶片越大\n被打中的機會就越高",
+        "en": "The key: defects land at random. | The bigger the chip, | the more likely it gets hit."
+      },
+      "keywords": [
+        "隨機",
+        "越大"
+      ],
+      "cues": [
+        {
+          "id": "key",
+          "text": "關鍵"
+        },
+        {
+          "id": "random",
+          "text": "隨機"
+        },
+        {
+          "id": "big",
+          "text": "越大"
+        },
+        {
+          "id": "hit",
+          "text": "被打中"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {},
+      "sources": [
+        "同一組缺陷；格數為 300 mm 晶圓實排"
+      ]
+    },
+    {
+      "id": "s8",
+      "beat": "mechanism",
+      "para": 6,
+      "narration": "用廠商公布過的缺陷數字估算，晶片面積大八倍，能用的就從九成，掉到可能不到一半。",
+      "tts": "用廠商公布過的缺陷數字估算，晶片面積大八倍，能用的就從九成，掉到可能不到一半。",
+      "subtitle": {
+        "zh": "用廠商公布過的\n缺陷數字估算\n晶片面積大八倍\n能用的就從九成\n掉到可能不到一半",
+        "en": "Using a defect rate a chipmaker disclosed: | a chip with 8× the area | drops from 90% usable to maybe under half."
+      },
+      "keywords": [
+        "面積大八倍",
+        "不到一半"
+      ],
+      "cues": [
+        {
+          "id": "vendor",
+          "text": "廠商公布"
+        },
+        {
+          "id": "eight",
+          "text": "大八倍"
+        },
+        {
+          "id": "from",
+          "text": "從九成"
+        },
+        {
+          "id": "drop",
+          "text": "不到一半"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {},
+      "sources": [
+        "D0≈0.1／cm²：台積電 2020（AnandTech）；泊松估算"
+      ]
+    },
+    {
+      "id": "s9",
+      "beat": "mechanism",
+      "para": 7,
+      "narration": "這是簡化的估算。各家實際的良率，廠商都沒有公布。",
+      "tts": "這是簡化的估算。各家實際的良率，廠商都沒有公布。",
+      "subtitle": {
+        "zh": "這是簡化的估算\n各家實際的良率\n廠商都沒有公布",
+        "en": "This is a simplified estimate. | Actual yields? | No chipmaker has published them."
+      },
+      "keywords": [
+        "簡化的估算",
+        "沒有公布"
+      ],
+      "cues": [
+        {
+          "id": "simple",
+          "text": "簡化"
+        },
+        {
+          "id": "each2",
+          "text": "各家"
+        },
+        {
+          "id": "unpub",
+          "text": "沒有公布"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {},
+      "sources": [
+        "查不到公布（截至 2026/11/17）；曲線為估算"
+      ],
+      "pauseAfter": 0.7
+    },
+    {
+      "id": "s10",
+      "beat": "cta",
+      "para": 8,
+      "narration": "那大晶片怎麼辦？硬做一整顆，還是拆小再拼回去？",
+      "tts": "那大晶片怎麼辦？硬做一整顆，還是拆小再拼回去？",
+      "subtitle": {
+        "zh": "那大晶片怎麼辦？\n硬做一整顆\n還是拆小再拼回去？",
+        "en": "So what about big chips? | Build one in a single piece, | or split it and put it back together?"
+      },
+      "keywords": [
+        "一整顆",
+        "拆小再拼"
+      ],
+      "cues": [
+        {
+          "id": "how",
+          "text": "怎麼辦"
+        },
+        {
+          "id": "whole",
+          "text": "一整顆"
+        },
+        {
+          "id": "split",
+          "text": "拆小"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {},
+      "sources": [
+        "二選一提問；拆開與拼回為外形示意"
+      ],
+      "pauseAfter": 0.7
+    },
+    {
+      "id": "s11",
+      "beat": "cta",
+      "para": 8,
+      "narration": "下一支，來看先進封裝。想要完整解說，留言良率。",
+      "tts": "下一支，來看先進封裝。想要完整解說，留言良率。",
+      "subtitle": {
+        "zh": "下一支，來看先進封裝\n想要完整解說，留言良率",
+        "en": "Next up: advanced packaging. | Comment \"良率\" for the full notes."
+      },
+      "keywords": [
+        "先進封裝",
+        "良率"
+      ],
+      "cues": [
+        {
+          "id": "next",
+          "text": "下一支"
+        },
+        {
+          "id": "pkg",
+          "text": "先進封裝"
+        },
+        {
+          "id": "cm",
+          "text": "留言"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {},
+      "sources": [
+        "下一集：先進封裝（已排定）"
+      ]
+    },
+    {
+      "id": "s12",
+      "beat": "end",
+      "silent": true,
+      "durationSec": 3.2,
+      "subtitle": {
+        "zh": "",
+        "en": ""
+      },
+      "keywords": [],
+      "cues": [],
+      "component": "ThreeScene",
+      "props": {
+        "endCard": {
+          "next": "先進封裝",
+          "trail": [
+            "缺陷",
+            "晶片大小",
+            "良率",
+            "拆小"
+          ],
+          "at": "s11:cm-8",
+          "comment": "良率",
+          "logoAnim": "transparent"
+        }
+      },
+      "sources": []
+    }
+  ]
+}

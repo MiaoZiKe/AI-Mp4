@@ -1,0 +1,11423 @@
+{
+ "name": "tech-wafer2：矽晶圓-2。站別：E 磊晶爐 x=0、K 晶圓桌 x=30、P 原子剖面 x=60、M 光罩 x=90（genmodel.py 產生）",
+ "unit": "示意，非實際比例",
+ "size": {
+  "w": 14,
+  "h": 2,
+  "r": 0.1,
+  "t": 6
+ },
+ "palette": {
+  "floor": "#E3E9F1",
+  "floorG": "#A8B4C6",
+  "wall": "#DCE4EE",
+  "wall2": "#C9D3E1",
+  "ffu": "#F4F7FB",
+  "conc": "#C9CDD3",
+  "concD": "#A9AEB6",
+  "cab": "#EEF2F7",
+  "cab2": "#D7DEE8",
+  "cabD": "#4A5873",
+  "steel": "#A9B6CA",
+  "steel2": "#7F8CA3",
+  "steelHi": "#C9D3E2",
+  "sand": "#E9DCBC",
+  "sandD": "#CDB98E",
+  "coal": "#2F3136",
+  "graphite": "#3B4049",
+  "graphiteL": "#59606C",
+  "felt": "#4B4F57",
+  "brick": "#C8704A",
+  "brickD": "#9E4F31",
+  "copper": "#C9763A",
+  "heat": "#FF7A2F",
+  "hot": "#FFB23F",
+  "arc": "#FFF4C8",
+  "melt": "#FF8A2A",
+  "mgsi": "#8C9099",
+  "poly": "#9AA4B4",
+  "ingot": "#55627E",
+  "ridge": "#D7E2F2",
+  "crucible": "#F4F1EA",
+  "quartz": "#D6E6F8",
+  "tcs": "#4FB070",
+  "tcsR": "#2E8A4D",
+  "h2": "#9CC3FF",
+  "ar": "#5C95F0",
+  "arR": "#2F6BD0",
+  "co": "#8A96A8",
+  "coR": "#58647A",
+  "wire": "#D8DEE8",
+  "grit": "#FFFFFF",
+  "slurry": "#9EC5F0",
+  "slurryR": "#4F8FD6",
+  "pad": "#D8BE86",
+  "padG": "#B39A63",
+  "rough": "#A3AAB6",
+  "mirror": "#C8D5EA",
+  "die": "#7FA4E0",
+  "epi": "#38C6D9",
+  "pvdf": "#EFEAE0",
+  "led": "#14C38E",
+  "ledA": "#FF9F1C",
+  "screen": "#2E6FD8",
+  "si": "#9DB0CF",
+  "siB": "#C3CFE2",
+  "imp": "#E0472F",
+  "impR": "#9E2A1A",
+  "ele": "#2F7FE0",
+  "eleR": "#1C5DB0",
+  "gold": "#D9A93A",
+  "goldD": "#A87B1E",
+  "lamp": "#FFF1C9",
+  "lampG": "#FFC85A",
+  "susc": "#3A3F48",
+  "sic": "#55606E",
+  "chrome": "#3C4250",
+  "uv": "#7B5CFF",
+  "uvR": "#4F35C9",
+  "siE": "#8FD8E2",
+  "siEB": "#BFE9EF",
+  "bottleG": "#4FB070",
+  "bottleB": "#6E9EE8",
+  "bottleA": "#F0A530",
+  "h2R": "#5C8FE0"
+ },
+ "materials": {
+  "m_floor": {
+   "kind": "std",
+   "color": "floor",
+   "rough": 0.55,
+   "metal": 0
+  },
+  "m_floorG": {
+   "kind": "unlit",
+   "color": "floorG"
+  },
+  "m_wall": {
+   "kind": "std",
+   "color": "wall",
+   "rough": 0.7,
+   "metal": 0
+  },
+  "m_wall2": {
+   "kind": "std",
+   "color": "wall2",
+   "rough": 0.7,
+   "metal": 0
+  },
+  "m_ffu": {
+   "kind": "unlit",
+   "color": "ffu"
+  },
+  "m_conc": {
+   "kind": "std",
+   "color": "#C9CDD3",
+   "rough": 0.85,
+   "metal": 0
+  },
+  "m_concD": {
+   "kind": "std",
+   "color": "concD",
+   "rough": 0.85,
+   "metal": 0
+  },
+  "m_cab": {
+   "kind": "std",
+   "color": "cab",
+   "rough": 0.45,
+   "metal": 0.1
+  },
+  "m_cab2": {
+   "kind": "std",
+   "color": "cab2",
+   "rough": 0.5,
+   "metal": 0.1
+  },
+  "m_cabD": {
+   "kind": "std",
+   "color": "cabD",
+   "rough": 0.5,
+   "metal": 0.3
+  },
+  "m_cabPanel": {
+   "kind": "phys",
+   "color": "#F7F9FC",
+   "rough": 0.3,
+   "metal": 0,
+   "clearcoat": 0.5,
+   "env": 0.5
+  },
+  "m_steel": {
+   "kind": "std",
+   "color": "steel",
+   "rough": 0.28,
+   "metal": 0.88,
+   "env": 0.7,
+   "tex": "brushed",
+   "texScale": 2
+  },
+  "m_steel2": {
+   "kind": "std",
+   "color": "steel2",
+   "rough": 0.35,
+   "metal": 0.8,
+   "env": 0.6
+  },
+  "m_steelHi": {
+   "kind": "std",
+   "color": "steelHi",
+   "rough": 0.22,
+   "metal": 0.9,
+   "env": 0.9
+  },
+  "m_sand": {
+   "kind": "std",
+   "color": "sand",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "m_sandD": {
+   "kind": "std",
+   "color": "sandD",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "m_coal": {
+   "kind": "std",
+   "color": "coal",
+   "rough": 0.8,
+   "metal": 0.1
+  },
+  "m_graphite": {
+   "kind": "std",
+   "color": "graphite",
+   "rough": 0.6,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "m_graphiteL": {
+   "kind": "std",
+   "color": "graphiteL",
+   "rough": 0.55,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "m_felt": {
+   "kind": "std",
+   "color": "felt",
+   "rough": 0.95,
+   "metal": 0
+  },
+  "m_brick": {
+   "kind": "std",
+   "color": "brick",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "m_brickD": {
+   "kind": "std",
+   "color": "brickD",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "m_copper": {
+   "kind": "std",
+   "color": "copper",
+   "rough": 0.3,
+   "metal": 0.9,
+   "env": 0.7
+  },
+  "m_arc": {
+   "kind": "unlit",
+   "color": "arc"
+  },
+  "m_hotU": {
+   "kind": "unlit",
+   "color": "hot"
+  },
+  "m_melt": {
+   "kind": "std",
+   "color": "#F06A10",
+   "emissive": "#E2560F",
+   "ei": 0.6,
+   "rough": 0.12,
+   "metal": 0.3
+  },
+  "m_mgsi": {
+   "kind": "std",
+   "color": "mgsi",
+   "rough": 0.5,
+   "metal": 0.6,
+   "env": 0.6
+  },
+  "m_poly": {
+   "kind": "std",
+   "color": "poly",
+   "rough": 0.4,
+   "metal": 0.6,
+   "env": 0.7
+  },
+  "m_ingot": {
+   "kind": "phys",
+   "color": "ingot",
+   "rough": 0.18,
+   "metal": 0.75,
+   "clearcoat": 0.6,
+   "env": 1.0
+  },
+  "m_ridge": {
+   "kind": "std",
+   "color": "ridge",
+   "rough": 0.2,
+   "metal": 0.8,
+   "env": 0.9
+  },
+  "m_crucible": {
+   "kind": "std",
+   "color": "crucible",
+   "rough": 0.6,
+   "metal": 0
+  },
+  "m_glass": {
+   "kind": "phys",
+   "color": "quartz",
+   "rough": 0.08,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.22,
+   "env": 0.6
+  },
+  "m_rough": {
+   "kind": "std",
+   "color": "rough",
+   "rough": 0.75,
+   "metal": 0.4,
+   "tex": "brushed",
+   "texScale": 0.6
+  },
+  "m_mirror": {
+   "kind": "phys",
+   "color": "mirror",
+   "rough": 0.04,
+   "metal": 0.55,
+   "clearcoat": 1,
+   "env": 1.2
+  },
+  "m_die": {
+   "kind": "std",
+   "color": "die",
+   "rough": 0.22,
+   "metal": 0.55,
+   "tex": "traces",
+   "texScale": 0.35,
+   "env": 0.9
+  },
+  "m_epi": {
+   "kind": "phys",
+   "color": "epi",
+   "rough": 0.1,
+   "metal": 0.1,
+   "clearcoat": 1,
+   "opacity": 0.55,
+   "env": 0.8
+  },
+  "m_wire": {
+   "kind": "std",
+   "color": "wire",
+   "rough": 0.2,
+   "metal": 0.9,
+   "env": 0.9
+  },
+  "m_pad": {
+   "kind": "std",
+   "color": "pad",
+   "rough": 0.8,
+   "metal": 0
+  },
+  "m_padG": {
+   "kind": "unlit",
+   "color": "padG"
+  },
+  "m_pvdf": {
+   "kind": "phys",
+   "color": "#EFEAE0",
+   "rough": 0.3,
+   "metal": 0,
+   "clearcoat": 0.5
+  },
+  "m_led": {
+   "kind": "std",
+   "color": "led",
+   "emissive": "led",
+   "ei": 0.9
+  },
+  "m_ledA": {
+   "kind": "std",
+   "color": "ledA",
+   "emissive": "ledA",
+   "ei": 0.6
+  },
+  "m_screen": {
+   "kind": "screen",
+   "color": "screen",
+   "ei": 0.7
+  },
+  "m_screenUI": {
+   "kind": "unlit",
+   "color": "#BFD8FF"
+  },
+  "m_si": {
+   "kind": "std",
+   "color": "si",
+   "rough": 0.3,
+   "metal": 0.4,
+   "env": 0.7
+  },
+  "m_siB": {
+   "kind": "std",
+   "color": "siB",
+   "rough": 0.4,
+   "metal": 0.2
+  },
+  "m_imp": {
+   "kind": "std",
+   "color": "imp",
+   "emissive": "imp",
+   "ei": 0.35,
+   "rough": 0.3
+  },
+  "m_tcs": {
+   "kind": "std",
+   "color": "tcs",
+   "rough": 0.3,
+   "metal": 0.1
+  },
+  "m_air": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "opacity": 0.0
+  },
+  "m_gold": {
+   "kind": "std",
+   "color": "gold",
+   "rough": 0.25,
+   "metal": 0.95,
+   "env": 1.0
+  },
+  "m_goldD": {
+   "kind": "std",
+   "color": "goldD",
+   "rough": 0.35,
+   "metal": 0.9,
+   "env": 0.8
+  },
+  "m_lamp": {
+   "kind": "phys",
+   "color": "lamp",
+   "rough": 0.1,
+   "metal": 0,
+   "clearcoat": 1,
+   "env": 0.6
+  },
+  "m_susc": {
+   "kind": "std",
+   "color": "susc",
+   "rough": 0.55,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "m_sic": {
+   "kind": "std",
+   "color": "sic",
+   "rough": 0.45,
+   "metal": 0.3,
+   "env": 0.5
+  },
+  "m_chrome": {
+   "kind": "std",
+   "color": "chrome",
+   "rough": 0.2,
+   "metal": 0.9,
+   "env": 0.9
+  },
+  "m_mask": {
+   "kind": "phys",
+   "color": "#E8F1FB",
+   "rough": 0.05,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.35,
+   "env": 0.9
+  },
+  "m_siE": {
+   "kind": "std",
+   "color": "siE",
+   "rough": 0.3,
+   "metal": 0.3,
+   "env": 0.7
+  },
+  "m_siEB": {
+   "kind": "std",
+   "color": "siEB",
+   "rough": 0.4,
+   "metal": 0.1
+  },
+  "m_bottleG": {
+   "kind": "std",
+   "color": "bottleG",
+   "rough": 0.35,
+   "metal": 0.5,
+   "env": 0.6
+  },
+  "m_bottleB": {
+   "kind": "std",
+   "color": "bottleB",
+   "rough": 0.35,
+   "metal": 0.5,
+   "env": 0.6
+  },
+  "m_bottleA": {
+   "kind": "std",
+   "color": "bottleA",
+   "rough": 0.35,
+   "metal": 0.5,
+   "env": 0.6
+  },
+  "m_win": {
+   "kind": "std",
+   "color": "#BFD8FF",
+   "emissive": "#9CC3FF",
+   "ei": 0.35,
+   "rough": 0.2,
+   "metal": 0.1
+  },
+  "m_roofS": {
+   "kind": "std",
+   "color": "#B7C3D4",
+   "rough": 0.5,
+   "metal": 0.3
+  },
+  "m_signB": {
+   "kind": "std",
+   "color": "#1D4293",
+   "rough": 0.4,
+   "metal": 0.1
+  },
+  "m_signA": {
+   "kind": "std",
+   "color": "#F2A21E",
+   "rough": 0.4,
+   "metal": 0.1
+  },
+  "m_signT": {
+   "kind": "std",
+   "color": "#00857C",
+   "rough": 0.4,
+   "metal": 0.1
+  },
+  "m_signP": {
+   "kind": "std",
+   "color": "#6A4FB3",
+   "rough": 0.4,
+   "metal": 0.1
+  },
+  "m_gan": {
+   "kind": "phys",
+   "color": "#7FA8E8",
+   "rough": 0.1,
+   "metal": 0.2,
+   "clearcoat": 1,
+   "env": 0.9
+  },
+  "m_sicW": {
+   "kind": "std",
+   "color": "#5E7A6A",
+   "rough": 0.3,
+   "metal": 0.4,
+   "env": 0.7
+  },
+  "m_wallG": {
+   "kind": "std",
+   "color": "#D9E3EE",
+   "rough": 0.7,
+   "metal": 0
+  },
+  "m_wallW": {
+   "kind": "std",
+   "color": "#F4F6F9",
+   "rough": 0.6,
+   "metal": 0
+  },
+  "m_wallY": {
+   "kind": "std",
+   "color": "#E9DFCC",
+   "rough": 0.7,
+   "metal": 0
+  },
+  "m_wallM": {
+   "kind": "std",
+   "color": "#D6E8E0",
+   "rough": 0.7,
+   "metal": 0
+  },
+  "m_beltB": {
+   "kind": "std",
+   "color": "#2F6BD0",
+   "rough": 0.4,
+   "metal": 0.1
+  },
+  "m_roofG": {
+   "kind": "std",
+   "color": "#9AA6B8",
+   "rough": 0.5,
+   "metal": 0.4
+  },
+  "m_t_sign-globalwafers": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/sign-globalwafers.png"
+  },
+  "m_t_flag-TW": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/flag-TW.png"
+  },
+  "m_t_sign-fst": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/sign-fst.png"
+  },
+  "m_t_sign-wwT": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/sign-wwT.png"
+  },
+  "m_t_sign-epiT": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/sign-epiT.png"
+  },
+  "m_t_flag-JP": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "img": "tex/brand/flag-JP.png"
+  },
+  "m_proxy": {
+   "kind": "unlit",
+   "color": "#FFFFFF",
+   "opacity": 0
+  }
+ },
+ "layers": [
+  {
+   "id": "t_room",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "e_body",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "e_lamp",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "e_lampU",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "e_susc",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "e_wafer",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "e_g0",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "e_g1",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "e_g2",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "e_gas",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "e_tc",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "e_blade",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "k_tab",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "k_p12",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "k_e12",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "k_w8",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "k_w6",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "x_sub",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "x_e4",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "x_e5",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "x_e6",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "x_dS",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "x_dE",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "m_tab",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "m_w",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "m_mask",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_site",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_fab0",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_flag0",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_fab1",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_flag1",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_fab2",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_flag2",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_fab3",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_flag3",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_prod0",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_prod1",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_prod2",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_prod3",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "t_flagJ",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "n_tool",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "n_w",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "n_mask",
+   "z": 0,
+   "k": 0,
+   "bg": true
+  },
+  {
+   "id": "px_ew",
+   "z": 0,
+   "k": 0
+  },
+  {
+   "id": "px_ec",
+   "z": 0,
+   "k": 0
+  },
+  {
+   "id": "px_kp",
+   "z": 0,
+   "k": 0
+  },
+  {
+   "id": "px_kall",
+   "z": 0,
+   "k": 0
+  },
+  {
+   "id": "px_lat",
+   "z": 0,
+   "k": 0
+  },
+  {
+   "id": "px_m",
+   "z": 0,
+   "k": 0
+  },
+  {
+   "id": "px_t0",
+   "z": 0,
+   "k": 0
+  },
+  {
+   "id": "px_t1",
+   "z": 0,
+   "k": 0
+  },
+  {
+   "id": "px_t2",
+   "z": 0,
+   "k": 0
+  },
+  {
+   "id": "px_t3",
+   "z": 0,
+   "k": 0
+  }
+ ],
+ "anchors": {
+  "e_tcA": {
+   "layer": "e_tc",
+   "p": [
+    8.6,
+    5.0,
+    1.2
+   ],
+   "dx": 150,
+   "dy": -80
+  },
+  "e_lampA": {
+   "layer": "e_lamp",
+   "p": [
+    -2.1,
+    3.55,
+    2.0
+   ],
+   "dx": 150,
+   "dy": 60
+  },
+  "e_gasA": {
+   "layer": "e_gas",
+   "p": [
+    1.5,
+    4.4,
+    1.2
+   ],
+   "dx": -160,
+   "dy": -60
+  },
+  "e_suscA": {
+   "layer": "e_body",
+   "p": [
+    -1.75,
+    4.1,
+    0.6
+   ],
+   "dx": 170,
+   "dy": 60
+  },
+  "e_epiA": {
+   "layer": "e_body",
+   "p": [
+    0.4,
+    4.26,
+    0.9
+   ],
+   "dx": 170,
+   "dy": -70
+  },
+  "e_wA": {
+   "layer": "e_wafer",
+   "p": [
+    -0.6,
+    4.21,
+    0.9
+   ],
+   "dx": -170,
+   "dy": 60
+  },
+  "k_p12A": {
+   "layer": "k_p12",
+   "p": [
+    24.9,
+    2.42,
+    0.9
+   ],
+   "dx": -160,
+   "dy": 60
+  },
+  "k_e12A": {
+   "layer": "k_e12",
+   "p": [
+    29.8,
+    2.47,
+    -0.9
+   ],
+   "dx": 150,
+   "dy": -80
+  },
+  "k_w8A": {
+   "layer": "k_w8",
+   "p": [
+    32.8,
+    2.42,
+    -0.2
+   ],
+   "dx": 150,
+   "dy": -80
+  },
+  "k_w6A": {
+   "layer": "k_w6",
+   "p": [
+    35.3,
+    2.42,
+    1.7
+   ],
+   "dx": 150,
+   "dy": 60
+  },
+  "x_epiA": {
+   "layer": "x_e6",
+   "p": [
+    63.5,
+    6.0,
+    0.2
+   ],
+   "dx": 170,
+   "dy": -60
+  },
+  "x_subA": {
+   "layer": "x_sub",
+   "p": [
+    56.5,
+    1.5,
+    0.2
+   ],
+   "dx": -170,
+   "dy": 60
+  },
+  "x_dEA": {
+   "layer": "x_dE",
+   "p": [
+    62.0,
+    5.0,
+    0.3
+   ],
+   "dx": 170,
+   "dy": -80
+  },
+  "x_dSA": {
+   "layer": "x_dS",
+   "p": [
+    57.0,
+    1.0,
+    0.3
+   ],
+   "dx": -170,
+   "dy": 60
+  },
+  "m_maskA": {
+   "layer": "m_mask",
+   "p": [
+    91.6,
+    4.5,
+    0.8
+   ],
+   "dx": 170,
+   "dy": -70
+  },
+  "m_wA": {
+   "layer": "m_w",
+   "p": [
+    88.8,
+    2.45,
+    0.8
+   ],
+   "dx": -170,
+   "dy": 60
+  },
+  "t_gwA": {
+   "layer": "t_fab0",
+   "p": [
+    124.9,
+    3.6,
+    -0.6
+   ],
+   "dx": 0,
+   "dy": -120
+  },
+  "t_fstA": {
+   "layer": "t_fab1",
+   "p": [
+    133.5,
+    4.6,
+    -0.8
+   ],
+   "dx": 0,
+   "dy": -120
+  },
+  "t_wwF": {
+   "layer": "t_fab2",
+   "p": [
+    142.5,
+    2.9,
+    -0.4
+   ],
+   "dx": 0,
+   "dy": -120
+  },
+  "t_epiA": {
+   "layer": "t_fab3",
+   "p": [
+    151.5,
+    3.5,
+    -0.6
+   ],
+   "dx": 0,
+   "dy": -120
+  },
+  "t_jpA": {
+   "layer": "t_flagJ",
+   "p": [
+    137.6,
+    3.2,
+    1.4
+   ],
+   "dx": 0,
+   "dy": 120
+  },
+  "t_wwA": {
+   "layer": "t_prod2",
+   "p": [
+    143.1,
+    0.72,
+    2.9
+   ],
+   "dx": 0,
+   "dy": 110
+  },
+  "t_sicA": {
+   "layer": "t_prod3",
+   "p": [
+    152.1,
+    0.42,
+    2.9
+   ],
+   "dx": 0,
+   "dy": 110
+  },
+  "n_maskA": {
+   "layer": "n_mask",
+   "p": [
+    180.8,
+    5.82,
+    0.8
+   ],
+   "dx": 170,
+   "dy": -70
+  },
+  "n_wA": {
+   "layer": "n_w",
+   "p": [
+    178.8,
+    2.3,
+    0.8
+   ],
+   "dx": -170,
+   "dy": 60
+  }
+ },
+ "parts": [
+  {
+   "id": "r_floor",
+   "layer": "t_room",
+   "shape": "box",
+   "size": [
+    140,
+    0.3,
+    40
+   ],
+   "pos": [
+    45,
+    -0.15,
+    -2
+   ],
+   "mat": "m_floor"
+  },
+  {
+   "id": "r_grate",
+   "layer": "t_room",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.03,
+    40
+   ],
+   "pos": [
+    45,
+    0.02,
+    -2
+   ],
+   "mat": "m_floorG",
+   "at": [
+    [
+     -69.0,
+     0,
+     0
+    ],
+    [
+     -67.0,
+     0,
+     0
+    ],
+    [
+     -65.0,
+     0,
+     0
+    ],
+    [
+     -63.0,
+     0,
+     0
+    ],
+    [
+     -61.0,
+     0,
+     0
+    ],
+    [
+     -59.0,
+     0,
+     0
+    ],
+    [
+     -57.0,
+     0,
+     0
+    ],
+    [
+     -55.0,
+     0,
+     0
+    ],
+    [
+     -53.0,
+     0,
+     0
+    ],
+    [
+     -51.0,
+     0,
+     0
+    ],
+    [
+     -49.0,
+     0,
+     0
+    ],
+    [
+     -47.0,
+     0,
+     0
+    ],
+    [
+     -45.0,
+     0,
+     0
+    ],
+    [
+     -43.0,
+     0,
+     0
+    ],
+    [
+     -41.0,
+     0,
+     0
+    ],
+    [
+     -39.0,
+     0,
+     0
+    ],
+    [
+     -37.0,
+     0,
+     0
+    ],
+    [
+     -35.0,
+     0,
+     0
+    ],
+    [
+     -33.0,
+     0,
+     0
+    ],
+    [
+     -31.0,
+     0,
+     0
+    ],
+    [
+     -29.0,
+     0,
+     0
+    ],
+    [
+     -27.0,
+     0,
+     0
+    ],
+    [
+     -25.0,
+     0,
+     0
+    ],
+    [
+     -23.0,
+     0,
+     0
+    ],
+    [
+     -21.0,
+     0,
+     0
+    ],
+    [
+     -19.0,
+     0,
+     0
+    ],
+    [
+     -17.0,
+     0,
+     0
+    ],
+    [
+     -15.0,
+     0,
+     0
+    ],
+    [
+     -13.0,
+     0,
+     0
+    ],
+    [
+     -11.0,
+     0,
+     0
+    ],
+    [
+     -9.0,
+     0,
+     0
+    ],
+    [
+     -7.0,
+     0,
+     0
+    ],
+    [
+     -5.0,
+     0,
+     0
+    ],
+    [
+     -3.0,
+     0,
+     0
+    ],
+    [
+     -1.0,
+     0,
+     0
+    ],
+    [
+     1.0,
+     0,
+     0
+    ],
+    [
+     3.0,
+     0,
+     0
+    ],
+    [
+     5.0,
+     0,
+     0
+    ],
+    [
+     7.0,
+     0,
+     0
+    ],
+    [
+     9.0,
+     0,
+     0
+    ],
+    [
+     11.0,
+     0,
+     0
+    ],
+    [
+     13.0,
+     0,
+     0
+    ],
+    [
+     15.0,
+     0,
+     0
+    ],
+    [
+     17.0,
+     0,
+     0
+    ],
+    [
+     19.0,
+     0,
+     0
+    ],
+    [
+     21.0,
+     0,
+     0
+    ],
+    [
+     23.0,
+     0,
+     0
+    ],
+    [
+     25.0,
+     0,
+     0
+    ],
+    [
+     27.0,
+     0,
+     0
+    ],
+    [
+     29.0,
+     0,
+     0
+    ],
+    [
+     31.0,
+     0,
+     0
+    ],
+    [
+     33.0,
+     0,
+     0
+    ],
+    [
+     35.0,
+     0,
+     0
+    ],
+    [
+     37.0,
+     0,
+     0
+    ],
+    [
+     39.0,
+     0,
+     0
+    ],
+    [
+     41.0,
+     0,
+     0
+    ],
+    [
+     43.0,
+     0,
+     0
+    ],
+    [
+     45.0,
+     0,
+     0
+    ],
+    [
+     47.0,
+     0,
+     0
+    ],
+    [
+     49.0,
+     0,
+     0
+    ],
+    [
+     51.0,
+     0,
+     0
+    ],
+    [
+     53.0,
+     0,
+     0
+    ],
+    [
+     55.0,
+     0,
+     0
+    ],
+    [
+     57.0,
+     0,
+     0
+    ],
+    [
+     59.0,
+     0,
+     0
+    ],
+    [
+     61.0,
+     0,
+     0
+    ],
+    [
+     63.0,
+     0,
+     0
+    ],
+    [
+     65.0,
+     0,
+     0
+    ],
+    [
+     67.0,
+     0,
+     0
+    ],
+    [
+     69.0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "r_grate2",
+   "layer": "t_room",
+   "shape": "box",
+   "size": [
+    140,
+    0.03,
+    0.1
+   ],
+   "pos": [
+    45,
+    0.02,
+    -2
+   ],
+   "mat": "m_floorG",
+   "at": [
+    [
+     0,
+     0,
+     -19.0
+    ],
+    [
+     0,
+     0,
+     -17.0
+    ],
+    [
+     0,
+     0,
+     -15.0
+    ],
+    [
+     0,
+     0,
+     -13.0
+    ],
+    [
+     0,
+     0,
+     -11.0
+    ],
+    [
+     0,
+     0,
+     -9.0
+    ],
+    [
+     0,
+     0,
+     -7.0
+    ],
+    [
+     0,
+     0,
+     -5.0
+    ],
+    [
+     0,
+     0,
+     -3.0
+    ],
+    [
+     0,
+     0,
+     -1.0
+    ],
+    [
+     0,
+     0,
+     1.0
+    ],
+    [
+     0,
+     0,
+     3.0
+    ],
+    [
+     0,
+     0,
+     5.0
+    ],
+    [
+     0,
+     0,
+     7.0
+    ],
+    [
+     0,
+     0,
+     9.0
+    ],
+    [
+     0,
+     0,
+     11.0
+    ],
+    [
+     0,
+     0,
+     13.0
+    ],
+    [
+     0,
+     0,
+     15.0
+    ],
+    [
+     0,
+     0,
+     17.0
+    ],
+    [
+     0,
+     0,
+     19.0
+    ]
+   ]
+  },
+  {
+   "id": "r_wall",
+   "layer": "t_room",
+   "shape": "box",
+   "size": [
+    140,
+    26,
+    0.4
+   ],
+   "pos": [
+    45,
+    13,
+    -16
+   ],
+   "mat": "m_wall"
+  },
+  {
+   "id": "r_wallS",
+   "layer": "t_room",
+   "shape": "box",
+   "size": [
+    0.12,
+    25.6,
+    0.45
+   ],
+   "pos": [
+    45,
+    13,
+    -15.9
+   ],
+   "mat": "m_wall2",
+   "at": [
+    [
+     -69,
+     0,
+     0
+    ],
+    [
+     -63,
+     0,
+     0
+    ],
+    [
+     -57,
+     0,
+     0
+    ],
+    [
+     -51,
+     0,
+     0
+    ],
+    [
+     -45,
+     0,
+     0
+    ],
+    [
+     -39,
+     0,
+     0
+    ],
+    [
+     -33,
+     0,
+     0
+    ],
+    [
+     -27,
+     0,
+     0
+    ],
+    [
+     -21,
+     0,
+     0
+    ],
+    [
+     -15,
+     0,
+     0
+    ],
+    [
+     -9,
+     0,
+     0
+    ],
+    [
+     -3,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0
+    ],
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     15,
+     0,
+     0
+    ],
+    [
+     21,
+     0,
+     0
+    ],
+    [
+     27,
+     0,
+     0
+    ],
+    [
+     33,
+     0,
+     0
+    ],
+    [
+     39,
+     0,
+     0
+    ],
+    [
+     45,
+     0,
+     0
+    ],
+    [
+     51,
+     0,
+     0
+    ],
+    [
+     57,
+     0,
+     0
+    ],
+    [
+     63,
+     0,
+     0
+    ],
+    [
+     69,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "r_ffu",
+   "layer": "t_room",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.4,
+    5.6
+   ],
+   "pos": [
+    45,
+    26.2,
+    -10
+   ],
+   "mat": "m_ffu",
+   "at": [
+    [
+     -69,
+     0,
+     0
+    ],
+    [
+     -69,
+     0,
+     6
+    ],
+    [
+     -63,
+     0,
+     0
+    ],
+    [
+     -63,
+     0,
+     6
+    ],
+    [
+     -57,
+     0,
+     0
+    ],
+    [
+     -57,
+     0,
+     6
+    ],
+    [
+     -51,
+     0,
+     0
+    ],
+    [
+     -51,
+     0,
+     6
+    ],
+    [
+     -45,
+     0,
+     0
+    ],
+    [
+     -45,
+     0,
+     6
+    ],
+    [
+     -39,
+     0,
+     0
+    ],
+    [
+     -39,
+     0,
+     6
+    ],
+    [
+     -33,
+     0,
+     0
+    ],
+    [
+     -33,
+     0,
+     6
+    ],
+    [
+     -27,
+     0,
+     0
+    ],
+    [
+     -27,
+     0,
+     6
+    ],
+    [
+     -21,
+     0,
+     0
+    ],
+    [
+     -21,
+     0,
+     6
+    ],
+    [
+     -15,
+     0,
+     0
+    ],
+    [
+     -15,
+     0,
+     6
+    ],
+    [
+     -9,
+     0,
+     0
+    ],
+    [
+     -9,
+     0,
+     6
+    ],
+    [
+     -3,
+     0,
+     0
+    ],
+    [
+     -3,
+     0,
+     6
+    ],
+    [
+     3,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     6
+    ],
+    [
+     9,
+     0,
+     0
+    ],
+    [
+     9,
+     0,
+     6
+    ],
+    [
+     15,
+     0,
+     0
+    ],
+    [
+     15,
+     0,
+     6
+    ],
+    [
+     21,
+     0,
+     0
+    ],
+    [
+     21,
+     0,
+     6
+    ],
+    [
+     27,
+     0,
+     0
+    ],
+    [
+     27,
+     0,
+     6
+    ],
+    [
+     33,
+     0,
+     0
+    ],
+    [
+     33,
+     0,
+     6
+    ],
+    [
+     39,
+     0,
+     0
+    ],
+    [
+     39,
+     0,
+     6
+    ],
+    [
+     45,
+     0,
+     0
+    ],
+    [
+     45,
+     0,
+     6
+    ],
+    [
+     51,
+     0,
+     0
+    ],
+    [
+     51,
+     0,
+     6
+    ],
+    [
+     57,
+     0,
+     0
+    ],
+    [
+     57,
+     0,
+     6
+    ],
+    [
+     63,
+     0,
+     0
+    ],
+    [
+     63,
+     0,
+     6
+    ],
+    [
+     69,
+     0,
+     0
+    ],
+    [
+     69,
+     0,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "r_tray",
+   "layer": "t_room",
+   "shape": "box",
+   "size": [
+    140,
+    0.25,
+    0.6
+   ],
+   "pos": [
+    45,
+    14.5,
+    -14.6
+   ],
+   "mat": "m_steel2"
+  },
+  {
+   "id": "r_pipeW",
+   "layer": "t_room",
+   "shape": "cyl",
+   "size": [
+    0.18,
+    140
+   ],
+   "pos": [
+    45,
+    15.0,
+    -14.6
+   ],
+   "mat": "m_steelHi",
+   "at": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0.55,
+     0
+    ],
+    [
+     0,
+     1.1,
+     0
+    ]
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "e_base",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    9.0,
+    3.0,
+    6.4
+   ],
+   "pos": [
+    0,
+    1.5,
+    0
+   ],
+   "mat": "m_cab",
+   "bevel": 0.06
+  },
+  {
+   "id": "e_baseP",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    2.6,
+    2.0,
+    0.06
+   ],
+   "pos": [
+    0,
+    1.5,
+    3.23
+   ],
+   "mat": "m_cabPanel",
+   "at": [
+    [
+     -3.0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     3.0,
+     0,
+     0
+    ]
+   ],
+   "bevel": 0.02
+  },
+  {
+   "id": "e_baseV",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    2.0,
+    0.06,
+    0.04
+   ],
+   "pos": [
+    0,
+    1.0,
+    3.27
+   ],
+   "mat": "m_cab2",
+   "at": [
+    [
+     -3.0,
+     0.0,
+     0
+    ],
+    [
+     -3.0,
+     0.3,
+     0
+    ],
+    [
+     -3.0,
+     0.6,
+     0
+    ],
+    [
+     -3.0,
+     0.9,
+     0
+    ],
+    [
+     3.0,
+     0.0,
+     0
+    ],
+    [
+     3.0,
+     0.3,
+     0
+    ],
+    [
+     3.0,
+     0.6,
+     0
+    ],
+    [
+     3.0,
+     0.9,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "e_top",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    7.2,
+    0.3,
+    6.0
+   ],
+   "pos": [
+    0,
+    3.15,
+    0
+   ],
+   "mat": "m_steel",
+   "bevel": 0.03
+  },
+  {
+   "id": "e_refL",
+   "layer": "e_lamp",
+   "shape": "cyl",
+   "size": [
+    2.85,
+    0.1
+   ],
+   "pos": [
+    0,
+    3.36,
+    0
+   ],
+   "mat": "m_gold",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_refLR",
+   "layer": "e_lamp",
+   "shape": "tube",
+   "size": [
+    2.95,
+    2.8,
+    0.5
+   ],
+   "pos": [
+    0,
+    3.55,
+    0
+   ],
+   "mat": "m_goldD",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_lampL",
+   "layer": "e_lamp",
+   "shape": "cyl",
+   "size": [
+    0.085,
+    4.6
+   ],
+   "pos": [
+    0,
+    3.55,
+    0
+   ],
+   "mat": "m_lamp",
+   "at": [
+    [
+     0,
+     0,
+     -2.2
+    ],
+    [
+     0,
+     0,
+     -1.8
+    ],
+    [
+     0,
+     0,
+     -1.4
+    ],
+    [
+     0,
+     0,
+     -1.0
+    ],
+    [
+     0,
+     0,
+     -0.6
+    ],
+    [
+     0,
+     0,
+     -0.2
+    ],
+    [
+     0,
+     0,
+     0.2
+    ],
+    [
+     0,
+     0,
+     0.6
+    ],
+    [
+     0,
+     0,
+     1.0
+    ],
+    [
+     0,
+     0,
+     1.4
+    ],
+    [
+     0,
+     0,
+     1.8
+    ],
+    [
+     0,
+     0,
+     2.2
+    ]
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "e_lampLE",
+   "layer": "e_lamp",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.22,
+    0.22
+   ],
+   "pos": [
+    0,
+    3.55,
+    0
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     -2.4,
+     0,
+     -2.2
+    ],
+    [
+     -2.4,
+     0,
+     -1.8
+    ],
+    [
+     -2.4,
+     0,
+     -1.4
+    ],
+    [
+     -2.4,
+     0,
+     -1.0
+    ],
+    [
+     -2.4,
+     0,
+     -0.6
+    ],
+    [
+     -2.4,
+     0,
+     -0.2
+    ],
+    [
+     -2.4,
+     0,
+     0.2
+    ],
+    [
+     -2.4,
+     0,
+     0.6
+    ],
+    [
+     -2.4,
+     0,
+     1.0
+    ],
+    [
+     -2.4,
+     0,
+     1.4
+    ],
+    [
+     -2.4,
+     0,
+     1.8
+    ],
+    [
+     -2.4,
+     0,
+     2.2
+    ],
+    [
+     2.4,
+     0,
+     -2.2
+    ],
+    [
+     2.4,
+     0,
+     -1.8
+    ],
+    [
+     2.4,
+     0,
+     -1.4
+    ],
+    [
+     2.4,
+     0,
+     -1.0
+    ],
+    [
+     2.4,
+     0,
+     -0.6
+    ],
+    [
+     2.4,
+     0,
+     -0.2
+    ],
+    [
+     2.4,
+     0,
+     0.2
+    ],
+    [
+     2.4,
+     0,
+     0.6
+    ],
+    [
+     2.4,
+     0,
+     1.0
+    ],
+    [
+     2.4,
+     0,
+     1.4
+    ],
+    [
+     2.4,
+     0,
+     1.8
+    ],
+    [
+     2.4,
+     0,
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "e_domeL",
+   "layer": "e_body",
+   "shape": "sphere",
+   "size": [
+    2.75
+   ],
+   "pos": [
+    0,
+    3.95,
+    0
+   ],
+   "mat": "m_glass",
+   "scale": [
+    1,
+    0.16,
+    1
+   ]
+  },
+  {
+   "id": "e_ring0",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    -2.836,
+    4.225,
+    -0.813
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -286.0,
+    0
+   ]
+  },
+  {
+   "id": "e_ring1",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    -2.619,
+    4.225,
+    -1.357
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -297.385,
+    0
+   ]
+  },
+  {
+   "id": "e_ring2",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    -2.3,
+    4.225,
+    -1.847
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -308.769,
+    0
+   ]
+  },
+  {
+   "id": "e_ring3",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    -1.89,
+    4.225,
+    -2.265
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -320.154,
+    0
+   ]
+  },
+  {
+   "id": "e_ring4",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    -1.406,
+    4.225,
+    -2.593
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -331.538,
+    0
+   ]
+  },
+  {
+   "id": "e_ring5",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    -0.866,
+    4.225,
+    -2.82
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -342.923,
+    0
+   ]
+  },
+  {
+   "id": "e_ring6",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    -0.293,
+    4.225,
+    -2.935
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -354.308,
+    0
+   ]
+  },
+  {
+   "id": "e_ring7",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    0.293,
+    4.225,
+    -2.935
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -365.692,
+    0
+   ]
+  },
+  {
+   "id": "e_ring8",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    0.866,
+    4.225,
+    -2.82
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -377.077,
+    0
+   ]
+  },
+  {
+   "id": "e_ring9",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    1.406,
+    4.225,
+    -2.593
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -388.462,
+    0
+   ]
+  },
+  {
+   "id": "e_ring10",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    1.89,
+    4.225,
+    -2.265
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -399.846,
+    0
+   ]
+  },
+  {
+   "id": "e_ring11",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    2.3,
+    4.225,
+    -1.847
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -411.231,
+    0
+   ]
+  },
+  {
+   "id": "e_ring12",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    2.619,
+    4.225,
+    -1.357
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -422.615,
+    0
+   ]
+  },
+  {
+   "id": "e_ring13",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.75,
+    0.38
+   ],
+   "pos": [
+    2.836,
+    4.225,
+    -0.813
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    -434.0,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB0",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    -2.836,
+    4.66,
+    -0.813
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -286.0,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB1",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    -2.619,
+    4.66,
+    -1.357
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -297.385,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB2",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    -2.3,
+    4.66,
+    -1.847
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -308.769,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB3",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    -1.89,
+    4.66,
+    -2.265
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -320.154,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB4",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    -1.406,
+    4.66,
+    -2.593
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -331.538,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB5",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    -0.866,
+    4.66,
+    -2.82
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -342.923,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB6",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    -0.293,
+    4.66,
+    -2.935
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -354.308,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB7",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    0.293,
+    4.66,
+    -2.935
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -365.692,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB8",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    0.866,
+    4.66,
+    -2.82
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -377.077,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB9",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    1.406,
+    4.66,
+    -2.593
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -388.462,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB10",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    1.89,
+    4.66,
+    -2.265
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -399.846,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB11",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    2.3,
+    4.66,
+    -1.847
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -411.231,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB12",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    2.619,
+    4.66,
+    -1.357
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -422.615,
+    0
+   ]
+  },
+  {
+   "id": "e_ringB13",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    0.61,
+    0.12,
+    0.5
+   ],
+   "pos": [
+    2.836,
+    4.66,
+    -0.813
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    -434.0,
+    0
+   ]
+  },
+  {
+   "id": "e_upH",
+   "layer": "e_lampU",
+   "shape": "box",
+   "size": [
+    6.2,
+    0.9,
+    2.6
+   ],
+   "pos": [
+    0,
+    5.85,
+    -1.75
+   ],
+   "mat": "m_cabD",
+   "bevel": 0.05
+  },
+  {
+   "id": "e_refU",
+   "layer": "e_lampU",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.08,
+    2.3
+   ],
+   "pos": [
+    0,
+    5.37,
+    -1.65
+   ],
+   "mat": "m_gold"
+  },
+  {
+   "id": "e_lampU",
+   "layer": "e_lampU",
+   "shape": "cyl",
+   "size": [
+    0.085,
+    4.8
+   ],
+   "pos": [
+    0,
+    5.22,
+    0
+   ],
+   "mat": "m_lamp",
+   "at": [
+    [
+     0,
+     0,
+     -2.6
+    ],
+    [
+     0,
+     0,
+     -2.22
+    ],
+    [
+     0,
+     0,
+     -1.84
+    ],
+    [
+     0,
+     0,
+     -1.46
+    ],
+    [
+     0,
+     0,
+     -1.08
+    ],
+    [
+     0,
+     0,
+     -0.7
+    ]
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "e_upPost",
+   "layer": "e_lampU",
+   "shape": "box",
+   "size": [
+    0.35,
+    1.6,
+    0.35
+   ],
+   "pos": [
+    0,
+    4.9,
+    -2.6
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     -2.9,
+     0,
+     0
+    ],
+    [
+     2.9,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "e_susc",
+   "layer": "e_susc",
+   "shape": "cyl",
+   "size": [
+    1.82,
+    0.16
+   ],
+   "pos": [
+    0,
+    4.05,
+    0
+   ],
+   "mat": "m_susc",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_suscM",
+   "layer": "e_susc",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.03,
+    0.1
+   ],
+   "pos": [
+    0,
+    4.14,
+    0
+   ],
+   "mat": "m_sic",
+   "at": [
+    [
+     1.68,
+     0,
+     0.0
+    ],
+    [
+     1.455,
+     0,
+     0.84
+    ],
+    [
+     0.84,
+     0,
+     1.455
+    ],
+    [
+     0.0,
+     0,
+     1.68
+    ],
+    [
+     -0.84,
+     0,
+     1.455
+    ],
+    [
+     -1.455,
+     0,
+     0.84
+    ],
+    [
+     -1.68,
+     0,
+     0.0
+    ],
+    [
+     -1.455,
+     0,
+     -0.84
+    ],
+    [
+     -0.84,
+     0,
+     -1.455
+    ],
+    [
+     -0.0,
+     0,
+     -1.68
+    ],
+    [
+     0.84,
+     0,
+     -1.455
+    ],
+    [
+     1.455,
+     0,
+     -0.84
+    ]
+   ]
+  },
+  {
+   "id": "e_pin",
+   "layer": "e_susc",
+   "shape": "cyl",
+   "size": [
+    0.07,
+    0.04
+   ],
+   "pos": [
+    0,
+    4.135,
+    0
+   ],
+   "mat": "m_sic",
+   "at": [
+    [
+     0.0,
+     0,
+     0.9
+    ],
+    [
+     -0.779,
+     0,
+     -0.45
+    ],
+    [
+     0.779,
+     0,
+     -0.45
+    ]
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_pre",
+   "layer": "e_body",
+   "shape": "tube",
+   "size": [
+    2.4,
+    1.9,
+    0.14
+   ],
+   "pos": [
+    0,
+    4.05,
+    0
+   ],
+   "mat": "m_sic",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_shaft",
+   "layer": "e_body",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    1.0
+   ],
+   "pos": [
+    0,
+    3.45,
+    0
+   ],
+   "mat": "m_glass",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_arm0",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.08,
+    0.1
+   ],
+   "pos": [
+    0.65,
+    3.92,
+    0.375
+   ],
+   "mat": "m_glass",
+   "rot": [
+    0,
+    -30,
+    0
+   ]
+  },
+  {
+   "id": "e_arm1",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.08,
+    0.1
+   ],
+   "pos": [
+    -0.65,
+    3.92,
+    0.375
+   ],
+   "mat": "m_glass",
+   "rot": [
+    0,
+    -150,
+    0
+   ]
+  },
+  {
+   "id": "e_arm2",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.08,
+    0.1
+   ],
+   "pos": [
+    -0.0,
+    3.92,
+    -0.75
+   ],
+   "mat": "m_glass",
+   "rot": [
+    0,
+    -270,
+    0
+   ]
+  },
+  {
+   "id": "e_w",
+   "layer": "e_wafer",
+   "shape": "cyl",
+   "size": [
+    1.5,
+    0.05
+   ],
+   "pos": [
+    0,
+    4.16,
+    0
+   ],
+   "mat": "m_mirror",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_notch",
+   "layer": "e_wafer",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.06,
+    0.12
+   ],
+   "pos": [
+    1.45,
+    4.165,
+    0
+   ],
+   "mat": "m_susc"
+  },
+  {
+   "id": "e_flat",
+   "layer": "e_wafer",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.012,
+    0.06
+   ],
+   "pos": [
+    -0.9,
+    4.188,
+    0.3
+   ],
+   "mat": "m_steelHi"
+  },
+  {
+   "id": "e_g0",
+   "layer": "e_g0",
+   "shape": "cyl",
+   "size": [
+    1.5,
+    0.024
+   ],
+   "pos": [
+    0,
+    4.197,
+    0
+   ],
+   "mat": "m_epi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_g1",
+   "layer": "e_g1",
+   "shape": "cyl",
+   "size": [
+    1.5,
+    0.024
+   ],
+   "pos": [
+    0,
+    4.221,
+    0
+   ],
+   "mat": "m_epi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_g2",
+   "layer": "e_g2",
+   "shape": "cyl",
+   "size": [
+    1.5,
+    0.024
+   ],
+   "pos": [
+    0,
+    4.245,
+    0
+   ],
+   "mat": "m_epi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_inj",
+   "layer": "e_gas",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.6,
+    4.2
+   ],
+   "pos": [
+    -3.35,
+    4.3,
+    0
+   ],
+   "mat": "m_steel",
+   "bevel": 0.04
+  },
+  {
+   "id": "e_noz",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.09,
+    0.4
+   ],
+   "pos": [
+    -2.95,
+    4.3,
+    0
+   ],
+   "mat": "m_steelHi",
+   "at": [
+    [
+     0,
+     0,
+     -1.5
+    ],
+    [
+     0,
+     0,
+     -1.0
+    ],
+    [
+     0,
+     0,
+     -0.5
+    ],
+    [
+     0,
+     0,
+     0.0
+    ],
+    [
+     0,
+     0,
+     0.5
+    ],
+    [
+     0,
+     0,
+     1.0
+    ],
+    [
+     0,
+     0,
+     1.5
+    ]
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "e_gc",
+   "layer": "e_gas",
+   "shape": "box",
+   "size": [
+    2.6,
+    6.4,
+    2.2
+   ],
+   "pos": [
+    -8.4,
+    3.2,
+    -1.6
+   ],
+   "mat": "m_cab",
+   "bevel": 0.06
+  },
+  {
+   "id": "e_gcIn",
+   "layer": "e_gas",
+   "shape": "box",
+   "size": [
+    2.2,
+    5.4,
+    0.05
+   ],
+   "pos": [
+    -8.4,
+    3.2,
+    -0.49
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "e_bt0",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.3,
+    3.6
+   ],
+   "pos": [
+    -9.1,
+    2.4,
+    -1.0
+   ],
+   "mat": "m_bottleG",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_btC0",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    0.5
+   ],
+   "pos": [
+    -9.1,
+    4.45,
+    -1.0
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_btV0",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.06,
+    0.5
+   ],
+   "pos": [
+    -9.1,
+    4.8,
+    -1.0
+   ],
+   "mat": "m_steel2"
+  },
+  {
+   "id": "e_bt1",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.3,
+    3.6
+   ],
+   "pos": [
+    -8.4,
+    2.4,
+    -1.0
+   ],
+   "mat": "m_bottleB",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_btC1",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    0.5
+   ],
+   "pos": [
+    -8.4,
+    4.45,
+    -1.0
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_btV1",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.06,
+    0.5
+   ],
+   "pos": [
+    -8.4,
+    4.8,
+    -1.0
+   ],
+   "mat": "m_steel2"
+  },
+  {
+   "id": "e_bt2",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.3,
+    3.6
+   ],
+   "pos": [
+    -7.7,
+    2.4,
+    -1.0
+   ],
+   "mat": "m_bottleA",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_btC2",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    0.5
+   ],
+   "pos": [
+    -7.7,
+    4.45,
+    -1.0
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_btV2",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.06,
+    0.5
+   ],
+   "pos": [
+    -7.7,
+    4.8,
+    -1.0
+   ],
+   "mat": "m_steel2"
+  },
+  {
+   "id": "e_gcW",
+   "layer": "e_gas",
+   "shape": "box",
+   "size": [
+    2.3,
+    5.6,
+    0.06
+   ],
+   "pos": [
+    -8.4,
+    3.2,
+    -0.47
+   ],
+   "mat": "m_glass"
+  },
+  {
+   "id": "e_gp0",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.13,
+    0.5
+   ],
+   "pos": [
+    -8.4,
+    6.65,
+    -1.6
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_gp1",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.13,
+    3.4
+   ],
+   "pos": [
+    -6.7,
+    6.9,
+    -1.6
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "e_gp2",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.13,
+    1.6
+   ],
+   "pos": [
+    -5.0,
+    6.9,
+    -0.8
+   ],
+   "mat": "m_steel2"
+  },
+  {
+   "id": "e_gp3",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.13,
+    2.6
+   ],
+   "pos": [
+    -5.0,
+    5.6,
+    0.0
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_gp4",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.13,
+    1.35
+   ],
+   "pos": [
+    -4.325,
+    4.3,
+    0.0
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "e_gpJ",
+   "layer": "e_gas",
+   "shape": "sphere",
+   "size": [
+    0.149
+   ],
+   "pos": [
+    -8.4,
+    6.9,
+    -1.6
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.4,
+     0.0,
+     0.0
+    ],
+    [
+     3.4,
+     0.0,
+     1.6
+    ],
+    [
+     3.4,
+     -2.6,
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "e_mfc",
+   "layer": "e_gas",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.5,
+    0.5
+   ],
+   "pos": [
+    -5.0,
+    5.6,
+    0
+   ],
+   "mat": "m_steelHi",
+   "at": [
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "bevel": 0.04
+  },
+  {
+   "id": "e_mfcL",
+   "layer": "e_gas",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.12,
+    0.04
+   ],
+   "pos": [
+    -5.0,
+    5.7,
+    0.27
+   ],
+   "mat": "m_led"
+  },
+  {
+   "id": "e_exh",
+   "layer": "e_gas",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.45,
+    4.2
+   ],
+   "pos": [
+    3.35,
+    3.78,
+    0
+   ],
+   "mat": "m_steel",
+   "bevel": 0.04
+  },
+  {
+   "id": "e_exP0",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.26,
+    1.8
+   ],
+   "pos": [
+    4.5,
+    3.78,
+    1.6
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "id": "e_exP1",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.26,
+    1.4
+   ],
+   "pos": [
+    5.4,
+    3.78,
+    2.3
+   ],
+   "mat": "m_steel2"
+  },
+  {
+   "id": "e_exP2",
+   "layer": "e_gas",
+   "shape": "cyl",
+   "size": [
+    0.26,
+    2.18
+   ],
+   "pos": [
+    5.4,
+    2.69,
+    3.0
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_exPJ",
+   "layer": "e_gas",
+   "shape": "sphere",
+   "size": [
+    0.299
+   ],
+   "pos": [
+    5.4,
+    3.78,
+    1.6
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.4
+    ]
+   ]
+  },
+  {
+   "id": "e_scr",
+   "layer": "e_gas",
+   "shape": "box",
+   "size": [
+    1.8,
+    1.6,
+    1.6
+   ],
+   "pos": [
+    5.4,
+    0.8,
+    3.0
+   ],
+   "mat": "m_cabD",
+   "bevel": 0.05
+  },
+  {
+   "id": "e_tc",
+   "layer": "e_tc",
+   "shape": "box",
+   "size": [
+    3.2,
+    2.8,
+    3.4
+   ],
+   "pos": [
+    10.0,
+    4.2,
+    -0.4
+   ],
+   "mat": "m_cab",
+   "bevel": 0.06
+  },
+  {
+   "id": "e_tcS",
+   "layer": "e_tc",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.6,
+    3.4
+   ],
+   "pos": [
+    8.38,
+    4.75,
+    -0.2
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "e_tcL",
+   "layer": "e_tc",
+   "shape": "box",
+   "size": [
+    3.0,
+    0.06,
+    3.2
+   ],
+   "pos": [
+    10.0,
+    5.65,
+    -0.4
+   ],
+   "mat": "m_cab2"
+  },
+  {
+   "id": "e_tcLeg",
+   "layer": "e_tc",
+   "shape": "box",
+   "size": [
+    0.3,
+    2.8,
+    0.3
+   ],
+   "pos": [
+    10.0,
+    1.4,
+    -0.4
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     -1.3,
+     0,
+     -1.4
+    ],
+    [
+     -1.3,
+     0,
+     1.4
+    ],
+    [
+     1.3,
+     0,
+     -1.4
+    ],
+    [
+     1.3,
+     0,
+     1.4
+    ]
+   ]
+  },
+  {
+   "id": "e_tcLed",
+   "layer": "e_tc",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    0.2
+   ],
+   "pos": [
+    11.2,
+    5.8,
+    0.9
+   ],
+   "mat": "m_led",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_blade",
+   "layer": "e_blade",
+   "shape": "box",
+   "size": [
+    3.8,
+    0.06,
+    0.7
+   ],
+   "pos": [
+    8.2,
+    4.71,
+    0
+   ],
+   "mat": "m_steelHi",
+   "bevel": 0.01
+  },
+  {
+   "id": "e_bladeF",
+   "layer": "e_blade",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.06,
+    0.22
+   ],
+   "pos": [
+    6.7,
+    4.71,
+    0
+   ],
+   "mat": "m_steelHi",
+   "at": [
+    [
+     0,
+     0,
+     -0.32
+    ],
+    [
+     0,
+     0,
+     0.32
+    ]
+   ]
+  },
+  {
+   "id": "e_wrist",
+   "layer": "e_blade",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.3,
+    0.8
+   ],
+   "pos": [
+    10.2,
+    4.71,
+    0
+   ],
+   "mat": "m_steel2",
+   "bevel": 0.04
+  },
+  {
+   "id": "e_scrn",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    1.6,
+    1.1,
+    0.06
+   ],
+   "pos": [
+    -3.0,
+    2.0,
+    3.27
+   ],
+   "mat": "m_screen",
+   "bevel": 0.03
+  },
+  {
+   "id": "e_scrnUI",
+   "layer": "e_body",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.07,
+    0.02
+   ],
+   "pos": [
+    -3.0,
+    1.7,
+    3.31
+   ],
+   "mat": "m_screenUI",
+   "at": [
+    [
+     0,
+     0.0,
+     0
+    ],
+    [
+     0,
+     0.18,
+     0
+    ],
+    [
+     0,
+     0.36,
+     0
+    ],
+    [
+     0,
+     0.54,
+     0
+    ],
+    [
+     0,
+     0.72,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "e_tw",
+   "layer": "e_body",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    1.0
+   ],
+   "pos": [
+    4.1,
+    3.8,
+    2.9
+   ],
+   "mat": "m_steel2",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_twG",
+   "layer": "e_body",
+   "shape": "cyl",
+   "size": [
+    0.17,
+    0.26
+   ],
+   "pos": [
+    4.1,
+    4.4,
+    2.9
+   ],
+   "mat": "m_led",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e_airG",
+   "layer": "e_gas",
+   "shape": "box",
+   "size": [
+    6.3,
+    0.75,
+    3.2
+   ],
+   "pos": [
+    0.15,
+    4.125,
+    0.0
+   ],
+   "mat": "m_air"
+  },
+  {
+   "id": "k_tab",
+   "layer": "k_tab",
+   "shape": "box",
+   "size": [
+    12.4,
+    0.35,
+    5.0
+   ],
+   "pos": [
+    30.6,
+    2.2,
+    0
+   ],
+   "mat": "m_cab2",
+   "bevel": 0.04
+  },
+  {
+   "id": "k_leg",
+   "layer": "k_tab",
+   "shape": "box",
+   "size": [
+    0.3,
+    2.0,
+    0.3
+   ],
+   "pos": [
+    30.6,
+    1.0,
+    0
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     -5.9,
+     0,
+     -2.2
+    ],
+    [
+     -5.9,
+     0,
+     2.2
+    ],
+    [
+     5.9,
+     0,
+     -2.2
+    ],
+    [
+     5.9,
+     0,
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "k_foup",
+   "layer": "k_tab",
+   "shape": "box",
+   "size": [
+    2.6,
+    2.4,
+    2.4
+   ],
+   "pos": [
+    34.6,
+    3.6,
+    -1.6
+   ],
+   "mat": "m_pvdf",
+   "bevel": 0.14
+  },
+  {
+   "id": "k_foupD",
+   "layer": "k_tab",
+   "shape": "box",
+   "size": [
+    2.1,
+    1.9,
+    0.08
+   ],
+   "pos": [
+    34.6,
+    3.6,
+    -0.36
+   ],
+   "mat": "m_cab2"
+  },
+  {
+   "id": "k_foupS",
+   "layer": "k_tab",
+   "shape": "box",
+   "size": [
+    2.0,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    34.6,
+    2.8,
+    -0.3
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     0,
+     0.0,
+     0
+    ],
+    [
+     0,
+     0.14,
+     0
+    ],
+    [
+     0,
+     0.28,
+     0
+    ],
+    [
+     0,
+     0.42,
+     0
+    ],
+    [
+     0,
+     0.56,
+     0
+    ],
+    [
+     0,
+     0.7,
+     0
+    ],
+    [
+     0,
+     0.84,
+     0
+    ],
+    [
+     0,
+     0.98,
+     0
+    ],
+    [
+     0,
+     1.12,
+     0
+    ],
+    [
+     0,
+     1.26,
+     0
+    ],
+    [
+     0,
+     1.4,
+     0
+    ],
+    [
+     0,
+     1.54,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "k_p12",
+   "layer": "k_p12",
+   "shape": "cyl",
+   "size": [
+    1.5,
+    0.05
+   ],
+   "pos": [
+    25.8,
+    2.42,
+    0.0
+   ],
+   "mat": "m_mirror",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "k_p12N",
+   "layer": "k_p12",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.06,
+    0.1
+   ],
+   "pos": [
+    25.8,
+    2.425,
+    1.46
+   ],
+   "mat": "m_cab2"
+  },
+  {
+   "id": "k_p12S",
+   "layer": "k_p12",
+   "shape": "box",
+   "size": [
+    0.75,
+    0.012,
+    0.05
+   ],
+   "pos": [
+    25.275,
+    2.448,
+    -0.45
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    30,
+    0
+   ]
+  },
+  {
+   "id": "k_e12",
+   "layer": "k_e12",
+   "shape": "cyl",
+   "size": [
+    1.5,
+    0.05
+   ],
+   "pos": [
+    29.3,
+    2.42,
+    0.0
+   ],
+   "mat": "m_mirror",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "k_e12N",
+   "layer": "k_e12",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.06,
+    0.1
+   ],
+   "pos": [
+    29.3,
+    2.425,
+    1.46
+   ],
+   "mat": "m_cab2"
+  },
+  {
+   "id": "k_e12S",
+   "layer": "k_e12",
+   "shape": "box",
+   "size": [
+    0.75,
+    0.012,
+    0.05
+   ],
+   "pos": [
+    28.775,
+    2.448,
+    -0.45
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    30,
+    0
+   ]
+  },
+  {
+   "id": "k_e12L",
+   "layer": "k_e12",
+   "shape": "cyl",
+   "size": [
+    1.5,
+    0.04
+   ],
+   "pos": [
+    29.3,
+    2.465,
+    0
+   ],
+   "mat": "m_epi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "k_e12C",
+   "layer": "k_e12",
+   "shape": "box",
+   "size": [
+    1.5,
+    0.04,
+    0.04
+   ],
+   "pos": [
+    30.05,
+    2.465,
+    0
+   ],
+   "mat": "m_siE"
+  },
+  {
+   "id": "k_w8",
+   "layer": "k_w8",
+   "shape": "cyl",
+   "size": [
+    1.0,
+    0.05
+   ],
+   "pos": [
+    32.4,
+    2.42,
+    0.6
+   ],
+   "mat": "m_mirror",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "k_w8N",
+   "layer": "k_w8",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.06,
+    0.1
+   ],
+   "pos": [
+    32.4,
+    2.425,
+    1.56
+   ],
+   "mat": "m_cab2"
+  },
+  {
+   "id": "k_w8S",
+   "layer": "k_w8",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.012,
+    0.05
+   ],
+   "pos": [
+    32.05,
+    2.448,
+    0.3
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    30,
+    0
+   ]
+  },
+  {
+   "id": "k_w6",
+   "layer": "k_w6",
+   "shape": "cyl",
+   "size": [
+    0.75,
+    0.05
+   ],
+   "pos": [
+    34.9,
+    2.42,
+    1.2
+   ],
+   "mat": "m_mirror",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "k_w6N",
+   "layer": "k_w6",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.06,
+    0.1
+   ],
+   "pos": [
+    34.9,
+    2.425,
+    1.91
+   ],
+   "mat": "m_cab2"
+  },
+  {
+   "id": "k_w6S",
+   "layer": "k_w6",
+   "shape": "box",
+   "size": [
+    0.375,
+    0.012,
+    0.05
+   ],
+   "pos": [
+    34.637,
+    2.448,
+    0.975
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    0,
+    30,
+    0
+   ]
+  },
+  {
+   "id": "k_p12E",
+   "layer": "k_p12",
+   "shape": "tube",
+   "size": [
+    1.5,
+    1.42,
+    0.06
+   ],
+   "pos": [
+    25.8,
+    2.425,
+    0
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "k_p12M",
+   "layer": "k_p12",
+   "shape": "box",
+   "size": [
+    0.03,
+    0.012,
+    0.03
+   ],
+   "pos": [
+    25.35,
+    2.45,
+    1.18
+   ],
+   "mat": "m_cabD",
+   "at": [
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.05,
+     0,
+     0
+    ],
+    [
+     0.1,
+     0,
+     0
+    ],
+    [
+     0.15,
+     0,
+     0
+    ],
+    [
+     0.2,
+     0,
+     0
+    ],
+    [
+     0.25,
+     0,
+     0
+    ],
+    [
+     0.3,
+     0,
+     0
+    ],
+    [
+     0.35,
+     0,
+     0
+    ],
+    [
+     0.4,
+     0,
+     0
+    ],
+    [
+     0.45,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "k_c8_sd",
+   "layer": "k_w8",
+   "shape": "box",
+   "size": [
+    0.08,
+    1.05,
+    1.12
+   ],
+   "pos": [
+    32.4,
+    2.945,
+    -1.6
+   ],
+   "mat": "m_pvdf",
+   "at": [
+    [
+     -0.8,
+     0,
+     0
+    ],
+    [
+     0.8,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "k_c8_bk",
+   "layer": "k_w8",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.08,
+    1.12
+   ],
+   "pos": [
+    32.4,
+    2.46,
+    -1.6
+   ],
+   "mat": "m_pvdf"
+  },
+  {
+   "id": "k_c8_rb",
+   "layer": "k_w8",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.05,
+    0.04
+   ],
+   "pos": [
+    32.4,
+    2.52,
+    -1.6
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     0,
+     0,
+     -0.49
+    ],
+    [
+     0,
+     0,
+     -0.294
+    ],
+    [
+     0,
+     0,
+     -0.098
+    ],
+    [
+     0,
+     0,
+     0.098
+    ],
+    [
+     0,
+     0,
+     0.294
+    ],
+    [
+     0,
+     0,
+     0.49
+    ]
+   ]
+  },
+  {
+   "id": "k_c8_w",
+   "layer": "k_w8",
+   "shape": "cyl",
+   "size": [
+    0.644,
+    0.03
+   ],
+   "pos": [
+    32.4,
+    3.085,
+    -1.6
+   ],
+   "mat": "m_mirror",
+   "at": [
+    [
+     0,
+     0,
+     -0.49
+    ],
+    [
+     0,
+     0,
+     -0.294
+    ],
+    [
+     0,
+     0,
+     -0.098
+    ],
+    [
+     0,
+     0,
+     0.098
+    ],
+    [
+     0,
+     0,
+     0.294
+    ],
+    [
+     0,
+     0,
+     0.49
+    ]
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "k_c6_sd",
+   "layer": "k_w6",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.825,
+    0.88
+   ],
+   "pos": [
+    34.9,
+    2.833,
+    -1.3
+   ],
+   "mat": "m_pvdf",
+   "at": [
+    [
+     -0.65,
+     0,
+     0
+    ],
+    [
+     0.65,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "k_c6_bk",
+   "layer": "k_w6",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.08,
+    0.88
+   ],
+   "pos": [
+    34.9,
+    2.46,
+    -1.3
+   ],
+   "mat": "m_pvdf"
+  },
+  {
+   "id": "k_c6_rb",
+   "layer": "k_w6",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.05,
+    0.04
+   ],
+   "pos": [
+    34.9,
+    2.52,
+    -1.3
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     0,
+     0,
+     -0.385
+    ],
+    [
+     0,
+     0,
+     -0.231
+    ],
+    [
+     0,
+     0,
+     -0.077
+    ],
+    [
+     0,
+     0,
+     0.077
+    ],
+    [
+     0,
+     0,
+     0.231
+    ],
+    [
+     0,
+     0,
+     0.385
+    ]
+   ]
+  },
+  {
+   "id": "k_c6_w",
+   "layer": "k_w6",
+   "shape": "cyl",
+   "size": [
+    0.506,
+    0.03
+   ],
+   "pos": [
+    34.9,
+    2.942,
+    -1.3
+   ],
+   "mat": "m_mirror",
+   "at": [
+    [
+     0,
+     0,
+     -0.385
+    ],
+    [
+     0,
+     0,
+     -0.231
+    ],
+    [
+     0,
+     0,
+     -0.077
+    ],
+    [
+     0,
+     0,
+     0.077
+    ],
+    [
+     0,
+     0,
+     0.231
+    ],
+    [
+     0,
+     0,
+     0.385
+    ]
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "x_sub0",
+   "layer": "x_sub",
+   "shape": "sphere",
+   "size": [
+    0.26
+   ],
+   "pos": [
+    60,
+    0,
+    0
+   ],
+   "mat": "m_si",
+   "at": [
+    [
+     -4.0,
+     1.0,
+     0.0
+    ],
+    [
+     -4.0,
+     2.0,
+     0.0
+    ],
+    [
+     -3.0,
+     2.0,
+     0.0
+    ],
+    [
+     -3.0,
+     3.0,
+     0.0
+    ],
+    [
+     -2.0,
+     1.0,
+     0.0
+    ],
+    [
+     -2.0,
+     2.0,
+     0.0
+    ],
+    [
+     -2.0,
+     3.0,
+     0.0
+    ],
+    [
+     -1.0,
+     1.0,
+     0.0
+    ],
+    [
+     -1.0,
+     3.0,
+     0.0
+    ],
+    [
+     0.0,
+     2.0,
+     0.0
+    ],
+    [
+     0.0,
+     3.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.0
+    ],
+    [
+     1.0,
+     2.0,
+     0.0
+    ],
+    [
+     2.0,
+     1.0,
+     0.0
+    ],
+    [
+     2.0,
+     3.0,
+     0.0
+    ],
+    [
+     3.0,
+     2.0,
+     0.0
+    ],
+    [
+     3.0,
+     3.0,
+     0.0
+    ],
+    [
+     4.0,
+     1.0,
+     0.0
+    ],
+    [
+     4.0,
+     3.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "x_sub-1",
+   "layer": "x_sub",
+   "shape": "sphere",
+   "size": [
+    0.26
+   ],
+   "pos": [
+    60,
+    0,
+    0
+   ],
+   "mat": "m_si",
+   "at": [
+    [
+     -4.0,
+     1.0,
+     -1.0
+    ],
+    [
+     -4.0,
+     2.0,
+     -1.0
+    ],
+    [
+     -4.0,
+     3.0,
+     -1.0
+    ],
+    [
+     -3.0,
+     1.0,
+     -1.0
+    ],
+    [
+     -3.0,
+     2.0,
+     -1.0
+    ],
+    [
+     -3.0,
+     3.0,
+     -1.0
+    ],
+    [
+     -2.0,
+     1.0,
+     -1.0
+    ],
+    [
+     -2.0,
+     2.0,
+     -1.0
+    ],
+    [
+     -2.0,
+     3.0,
+     -1.0
+    ],
+    [
+     -1.0,
+     1.0,
+     -1.0
+    ],
+    [
+     -1.0,
+     2.0,
+     -1.0
+    ],
+    [
+     -1.0,
+     3.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     -1.0
+    ],
+    [
+     0.0,
+     2.0,
+     -1.0
+    ],
+    [
+     0.0,
+     3.0,
+     -1.0
+    ],
+    [
+     1.0,
+     1.0,
+     -1.0
+    ],
+    [
+     1.0,
+     2.0,
+     -1.0
+    ],
+    [
+     1.0,
+     3.0,
+     -1.0
+    ],
+    [
+     2.0,
+     1.0,
+     -1.0
+    ],
+    [
+     2.0,
+     2.0,
+     -1.0
+    ],
+    [
+     2.0,
+     3.0,
+     -1.0
+    ],
+    [
+     3.0,
+     1.0,
+     -1.0
+    ],
+    [
+     3.0,
+     2.0,
+     -1.0
+    ],
+    [
+     3.0,
+     3.0,
+     -1.0
+    ],
+    [
+     4.0,
+     1.0,
+     -1.0
+    ],
+    [
+     4.0,
+     2.0,
+     -1.0
+    ],
+    [
+     4.0,
+     3.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "id": "x_epi4",
+   "layer": "x_e4",
+   "shape": "sphere",
+   "size": [
+    0.26
+   ],
+   "pos": [
+    60,
+    0,
+    0
+   ],
+   "mat": "m_siE",
+   "at": [
+    [
+     -4.0,
+     4.0,
+     0.0
+    ],
+    [
+     -4.0,
+     4.0,
+     -1.0
+    ],
+    [
+     -3.0,
+     4.0,
+     0.0
+    ],
+    [
+     -3.0,
+     4.0,
+     -1.0
+    ],
+    [
+     -2.0,
+     4.0,
+     0.0
+    ],
+    [
+     -2.0,
+     4.0,
+     -1.0
+    ],
+    [
+     -1.0,
+     4.0,
+     0.0
+    ],
+    [
+     -1.0,
+     4.0,
+     -1.0
+    ],
+    [
+     0.0,
+     4.0,
+     0.0
+    ],
+    [
+     0.0,
+     4.0,
+     -1.0
+    ],
+    [
+     1.0,
+     4.0,
+     0.0
+    ],
+    [
+     1.0,
+     4.0,
+     -1.0
+    ],
+    [
+     2.0,
+     4.0,
+     0.0
+    ],
+    [
+     2.0,
+     4.0,
+     -1.0
+    ],
+    [
+     3.0,
+     4.0,
+     0.0
+    ],
+    [
+     3.0,
+     4.0,
+     -1.0
+    ],
+    [
+     4.0,
+     4.0,
+     0.0
+    ],
+    [
+     4.0,
+     4.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "id": "x_eb4",
+   "layer": "x_e4",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.07,
+    0.07
+   ],
+   "pos": [
+    60.5,
+    4.0,
+    0
+   ],
+   "mat": "m_siEB",
+   "at": [
+    [
+     -4.0,
+     0,
+     0
+    ],
+    [
+     -4.0,
+     0,
+     -1
+    ],
+    [
+     -3.0,
+     0,
+     0
+    ],
+    [
+     -3.0,
+     0,
+     -1
+    ],
+    [
+     -2.0,
+     0,
+     0
+    ],
+    [
+     -2.0,
+     0,
+     -1
+    ],
+    [
+     -1.0,
+     0,
+     0
+    ],
+    [
+     -1.0,
+     0,
+     -1
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     -1
+    ],
+    [
+     1.0,
+     0,
+     0
+    ],
+    [
+     1.0,
+     0,
+     -1
+    ],
+    [
+     2.0,
+     0,
+     0
+    ],
+    [
+     2.0,
+     0,
+     -1
+    ],
+    [
+     3.0,
+     0,
+     0
+    ],
+    [
+     3.0,
+     0,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "x_ev4",
+   "layer": "x_e4",
+   "shape": "box",
+   "size": [
+    0.07,
+    1.0,
+    0.07
+   ],
+   "pos": [
+    60,
+    3.5,
+    0
+   ],
+   "mat": "m_siEB",
+   "at": [
+    [
+     -4.0,
+     0,
+     0
+    ],
+    [
+     -4.0,
+     0,
+     -1
+    ],
+    [
+     -3.0,
+     0,
+     0
+    ],
+    [
+     -3.0,
+     0,
+     -1
+    ],
+    [
+     -2.0,
+     0,
+     0
+    ],
+    [
+     -2.0,
+     0,
+     -1
+    ],
+    [
+     -1.0,
+     0,
+     0
+    ],
+    [
+     -1.0,
+     0,
+     -1
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     -1
+    ],
+    [
+     1.0,
+     0,
+     0
+    ],
+    [
+     1.0,
+     0,
+     -1
+    ],
+    [
+     2.0,
+     0,
+     0
+    ],
+    [
+     2.0,
+     0,
+     -1
+    ],
+    [
+     3.0,
+     0,
+     0
+    ],
+    [
+     3.0,
+     0,
+     -1
+    ],
+    [
+     4.0,
+     0,
+     0
+    ],
+    [
+     4.0,
+     0,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "x_epi5",
+   "layer": "x_e5",
+   "shape": "sphere",
+   "size": [
+    0.26
+   ],
+   "pos": [
+    60,
+    0,
+    0
+   ],
+   "mat": "m_siE",
+   "at": [
+    [
+     -4.0,
+     5.0,
+     0.0
+    ],
+    [
+     -4.0,
+     5.0,
+     -1.0
+    ],
+    [
+     -3.0,
+     5.0,
+     0.0
+    ],
+    [
+     -3.0,
+     5.0,
+     -1.0
+    ],
+    [
+     -2.0,
+     5.0,
+     0.0
+    ],
+    [
+     -2.0,
+     5.0,
+     -1.0
+    ],
+    [
+     -1.0,
+     5.0,
+     0.0
+    ],
+    [
+     -1.0,
+     5.0,
+     -1.0
+    ],
+    [
+     0.0,
+     5.0,
+     0.0
+    ],
+    [
+     0.0,
+     5.0,
+     -1.0
+    ],
+    [
+     1.0,
+     5.0,
+     0.0
+    ],
+    [
+     1.0,
+     5.0,
+     -1.0
+    ],
+    [
+     2.0,
+     5.0,
+     -1.0
+    ],
+    [
+     3.0,
+     5.0,
+     0.0
+    ],
+    [
+     3.0,
+     5.0,
+     -1.0
+    ],
+    [
+     4.0,
+     5.0,
+     0.0
+    ],
+    [
+     4.0,
+     5.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "id": "x_eb5",
+   "layer": "x_e5",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.07,
+    0.07
+   ],
+   "pos": [
+    60.5,
+    5.0,
+    0
+   ],
+   "mat": "m_siEB",
+   "at": [
+    [
+     -4.0,
+     0,
+     0
+    ],
+    [
+     -4.0,
+     0,
+     -1
+    ],
+    [
+     -3.0,
+     0,
+     0
+    ],
+    [
+     -3.0,
+     0,
+     -1
+    ],
+    [
+     -2.0,
+     0,
+     0
+    ],
+    [
+     -2.0,
+     0,
+     -1
+    ],
+    [
+     -1.0,
+     0,
+     0
+    ],
+    [
+     -1.0,
+     0,
+     -1
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     -1
+    ],
+    [
+     1.0,
+     0,
+     0
+    ],
+    [
+     1.0,
+     0,
+     -1
+    ],
+    [
+     2.0,
+     0,
+     0
+    ],
+    [
+     2.0,
+     0,
+     -1
+    ],
+    [
+     3.0,
+     0,
+     0
+    ],
+    [
+     3.0,
+     0,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "x_ev5",
+   "layer": "x_e5",
+   "shape": "box",
+   "size": [
+    0.07,
+    1.0,
+    0.07
+   ],
+   "pos": [
+    60,
+    4.5,
+    0
+   ],
+   "mat": "m_siEB",
+   "at": [
+    [
+     -4.0,
+     0,
+     0
+    ],
+    [
+     -4.0,
+     0,
+     -1
+    ],
+    [
+     -3.0,
+     0,
+     0
+    ],
+    [
+     -3.0,
+     0,
+     -1
+    ],
+    [
+     -2.0,
+     0,
+     0
+    ],
+    [
+     -2.0,
+     0,
+     -1
+    ],
+    [
+     -1.0,
+     0,
+     0
+    ],
+    [
+     -1.0,
+     0,
+     -1
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     -1
+    ],
+    [
+     1.0,
+     0,
+     0
+    ],
+    [
+     1.0,
+     0,
+     -1
+    ],
+    [
+     2.0,
+     0,
+     0
+    ],
+    [
+     2.0,
+     0,
+     -1
+    ],
+    [
+     3.0,
+     0,
+     0
+    ],
+    [
+     3.0,
+     0,
+     -1
+    ],
+    [
+     4.0,
+     0,
+     0
+    ],
+    [
+     4.0,
+     0,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "x_epi6",
+   "layer": "x_e6",
+   "shape": "sphere",
+   "size": [
+    0.26
+   ],
+   "pos": [
+    60,
+    0,
+    0
+   ],
+   "mat": "m_siE",
+   "at": [
+    [
+     -4.0,
+     6.0,
+     0.0
+    ],
+    [
+     -4.0,
+     6.0,
+     -1.0
+    ],
+    [
+     -3.0,
+     6.0,
+     0.0
+    ],
+    [
+     -3.0,
+     6.0,
+     -1.0
+    ],
+    [
+     -2.0,
+     6.0,
+     0.0
+    ],
+    [
+     -2.0,
+     6.0,
+     -1.0
+    ],
+    [
+     -1.0,
+     6.0,
+     0.0
+    ],
+    [
+     -1.0,
+     6.0,
+     -1.0
+    ],
+    [
+     0.0,
+     6.0,
+     0.0
+    ],
+    [
+     0.0,
+     6.0,
+     -1.0
+    ],
+    [
+     1.0,
+     6.0,
+     0.0
+    ],
+    [
+     1.0,
+     6.0,
+     -1.0
+    ],
+    [
+     2.0,
+     6.0,
+     0.0
+    ],
+    [
+     2.0,
+     6.0,
+     -1.0
+    ],
+    [
+     3.0,
+     6.0,
+     0.0
+    ],
+    [
+     3.0,
+     6.0,
+     -1.0
+    ],
+    [
+     4.0,
+     6.0,
+     0.0
+    ],
+    [
+     4.0,
+     6.0,
+     -1.0
+    ]
+   ]
+  },
+  {
+   "id": "x_eb6",
+   "layer": "x_e6",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.07,
+    0.07
+   ],
+   "pos": [
+    60.5,
+    6.0,
+    0
+   ],
+   "mat": "m_siEB",
+   "at": [
+    [
+     -4.0,
+     0,
+     0
+    ],
+    [
+     -4.0,
+     0,
+     -1
+    ],
+    [
+     -3.0,
+     0,
+     0
+    ],
+    [
+     -3.0,
+     0,
+     -1
+    ],
+    [
+     -2.0,
+     0,
+     0
+    ],
+    [
+     -2.0,
+     0,
+     -1
+    ],
+    [
+     -1.0,
+     0,
+     0
+    ],
+    [
+     -1.0,
+     0,
+     -1
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     -1
+    ],
+    [
+     1.0,
+     0,
+     0
+    ],
+    [
+     1.0,
+     0,
+     -1
+    ],
+    [
+     2.0,
+     0,
+     0
+    ],
+    [
+     2.0,
+     0,
+     -1
+    ],
+    [
+     3.0,
+     0,
+     0
+    ],
+    [
+     3.0,
+     0,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "x_ev6",
+   "layer": "x_e6",
+   "shape": "box",
+   "size": [
+    0.07,
+    1.0,
+    0.07
+   ],
+   "pos": [
+    60,
+    5.5,
+    0
+   ],
+   "mat": "m_siEB",
+   "at": [
+    [
+     -4.0,
+     0,
+     0
+    ],
+    [
+     -4.0,
+     0,
+     -1
+    ],
+    [
+     -3.0,
+     0,
+     0
+    ],
+    [
+     -3.0,
+     0,
+     -1
+    ],
+    [
+     -2.0,
+     0,
+     0
+    ],
+    [
+     -2.0,
+     0,
+     -1
+    ],
+    [
+     -1.0,
+     0,
+     0
+    ],
+    [
+     -1.0,
+     0,
+     -1
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     -1
+    ],
+    [
+     1.0,
+     0,
+     0
+    ],
+    [
+     1.0,
+     0,
+     -1
+    ],
+    [
+     2.0,
+     0,
+     0
+    ],
+    [
+     2.0,
+     0,
+     -1
+    ],
+    [
+     3.0,
+     0,
+     0
+    ],
+    [
+     3.0,
+     0,
+     -1
+    ],
+    [
+     4.0,
+     0,
+     0
+    ],
+    [
+     4.0,
+     0,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "x_bx",
+   "layer": "x_sub",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.07,
+    0.07
+   ],
+   "pos": [
+    60.5,
+    0,
+    0
+   ],
+   "mat": "m_siB",
+   "at": [
+    [
+     -4.0,
+     1.0,
+     0
+    ],
+    [
+     -4.0,
+     1.0,
+     -1
+    ],
+    [
+     -4.0,
+     2.0,
+     0
+    ],
+    [
+     -4.0,
+     2.0,
+     -1
+    ],
+    [
+     -4.0,
+     3.0,
+     0
+    ],
+    [
+     -4.0,
+     3.0,
+     -1
+    ],
+    [
+     -3.0,
+     1.0,
+     0
+    ],
+    [
+     -3.0,
+     1.0,
+     -1
+    ],
+    [
+     -3.0,
+     2.0,
+     0
+    ],
+    [
+     -3.0,
+     2.0,
+     -1
+    ],
+    [
+     -3.0,
+     3.0,
+     0
+    ],
+    [
+     -3.0,
+     3.0,
+     -1
+    ],
+    [
+     -2.0,
+     1.0,
+     0
+    ],
+    [
+     -2.0,
+     1.0,
+     -1
+    ],
+    [
+     -2.0,
+     2.0,
+     0
+    ],
+    [
+     -2.0,
+     2.0,
+     -1
+    ],
+    [
+     -2.0,
+     3.0,
+     0
+    ],
+    [
+     -2.0,
+     3.0,
+     -1
+    ],
+    [
+     -1.0,
+     1.0,
+     0
+    ],
+    [
+     -1.0,
+     1.0,
+     -1
+    ],
+    [
+     -1.0,
+     2.0,
+     0
+    ],
+    [
+     -1.0,
+     2.0,
+     -1
+    ],
+    [
+     -1.0,
+     3.0,
+     0
+    ],
+    [
+     -1.0,
+     3.0,
+     -1
+    ],
+    [
+     0.0,
+     1.0,
+     0
+    ],
+    [
+     0.0,
+     1.0,
+     -1
+    ],
+    [
+     0.0,
+     2.0,
+     0
+    ],
+    [
+     0.0,
+     2.0,
+     -1
+    ],
+    [
+     0.0,
+     3.0,
+     0
+    ],
+    [
+     0.0,
+     3.0,
+     -1
+    ],
+    [
+     1.0,
+     1.0,
+     0
+    ],
+    [
+     1.0,
+     1.0,
+     -1
+    ],
+    [
+     1.0,
+     2.0,
+     0
+    ],
+    [
+     1.0,
+     2.0,
+     -1
+    ],
+    [
+     1.0,
+     3.0,
+     0
+    ],
+    [
+     1.0,
+     3.0,
+     -1
+    ],
+    [
+     2.0,
+     1.0,
+     0
+    ],
+    [
+     2.0,
+     1.0,
+     -1
+    ],
+    [
+     2.0,
+     2.0,
+     0
+    ],
+    [
+     2.0,
+     2.0,
+     -1
+    ],
+    [
+     2.0,
+     3.0,
+     0
+    ],
+    [
+     2.0,
+     3.0,
+     -1
+    ],
+    [
+     3.0,
+     1.0,
+     0
+    ],
+    [
+     3.0,
+     1.0,
+     -1
+    ],
+    [
+     3.0,
+     2.0,
+     0
+    ],
+    [
+     3.0,
+     2.0,
+     -1
+    ],
+    [
+     3.0,
+     3.0,
+     0
+    ],
+    [
+     3.0,
+     3.0,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "x_by",
+   "layer": "x_sub",
+   "shape": "box",
+   "size": [
+    0.07,
+    1.0,
+    0.07
+   ],
+   "pos": [
+    60,
+    0.5,
+    0
+   ],
+   "mat": "m_siB",
+   "at": [
+    [
+     -4.0,
+     1.0,
+     0
+    ],
+    [
+     -4.0,
+     1.0,
+     -1
+    ],
+    [
+     -4.0,
+     2.0,
+     0
+    ],
+    [
+     -4.0,
+     2.0,
+     -1
+    ],
+    [
+     -3.0,
+     1.0,
+     0
+    ],
+    [
+     -3.0,
+     1.0,
+     -1
+    ],
+    [
+     -3.0,
+     2.0,
+     0
+    ],
+    [
+     -3.0,
+     2.0,
+     -1
+    ],
+    [
+     -2.0,
+     1.0,
+     0
+    ],
+    [
+     -2.0,
+     1.0,
+     -1
+    ],
+    [
+     -2.0,
+     2.0,
+     0
+    ],
+    [
+     -2.0,
+     2.0,
+     -1
+    ],
+    [
+     -1.0,
+     1.0,
+     0
+    ],
+    [
+     -1.0,
+     1.0,
+     -1
+    ],
+    [
+     -1.0,
+     2.0,
+     0
+    ],
+    [
+     -1.0,
+     2.0,
+     -1
+    ],
+    [
+     0.0,
+     1.0,
+     0
+    ],
+    [
+     0.0,
+     1.0,
+     -1
+    ],
+    [
+     0.0,
+     2.0,
+     0
+    ],
+    [
+     0.0,
+     2.0,
+     -1
+    ],
+    [
+     1.0,
+     1.0,
+     0
+    ],
+    [
+     1.0,
+     1.0,
+     -1
+    ],
+    [
+     1.0,
+     2.0,
+     0
+    ],
+    [
+     1.0,
+     2.0,
+     -1
+    ],
+    [
+     2.0,
+     1.0,
+     0
+    ],
+    [
+     2.0,
+     1.0,
+     -1
+    ],
+    [
+     2.0,
+     2.0,
+     0
+    ],
+    [
+     2.0,
+     2.0,
+     -1
+    ],
+    [
+     3.0,
+     1.0,
+     0
+    ],
+    [
+     3.0,
+     1.0,
+     -1
+    ],
+    [
+     3.0,
+     2.0,
+     0
+    ],
+    [
+     3.0,
+     2.0,
+     -1
+    ],
+    [
+     4.0,
+     1.0,
+     0
+    ],
+    [
+     4.0,
+     1.0,
+     -1
+    ],
+    [
+     4.0,
+     2.0,
+     0
+    ],
+    [
+     4.0,
+     2.0,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "x_bz",
+   "layer": "x_sub",
+   "shape": "box",
+   "size": [
+    0.07,
+    0.07,
+    1.0
+   ],
+   "pos": [
+    60,
+    0,
+    -0.5
+   ],
+   "mat": "m_siB",
+   "at": [
+    [
+     -4.0,
+     1.0,
+     0
+    ],
+    [
+     -4.0,
+     2.0,
+     0
+    ],
+    [
+     -4.0,
+     3.0,
+     0
+    ],
+    [
+     -4.0,
+     4.0,
+     0
+    ],
+    [
+     -4.0,
+     5.0,
+     0
+    ],
+    [
+     -4.0,
+     6.0,
+     0
+    ],
+    [
+     -3.0,
+     1.0,
+     0
+    ],
+    [
+     -3.0,
+     2.0,
+     0
+    ],
+    [
+     -3.0,
+     3.0,
+     0
+    ],
+    [
+     -3.0,
+     4.0,
+     0
+    ],
+    [
+     -3.0,
+     5.0,
+     0
+    ],
+    [
+     -3.0,
+     6.0,
+     0
+    ],
+    [
+     -2.0,
+     1.0,
+     0
+    ],
+    [
+     -2.0,
+     2.0,
+     0
+    ],
+    [
+     -2.0,
+     3.0,
+     0
+    ],
+    [
+     -2.0,
+     4.0,
+     0
+    ],
+    [
+     -2.0,
+     5.0,
+     0
+    ],
+    [
+     -2.0,
+     6.0,
+     0
+    ],
+    [
+     -1.0,
+     1.0,
+     0
+    ],
+    [
+     -1.0,
+     2.0,
+     0
+    ],
+    [
+     -1.0,
+     3.0,
+     0
+    ],
+    [
+     -1.0,
+     4.0,
+     0
+    ],
+    [
+     -1.0,
+     5.0,
+     0
+    ],
+    [
+     -1.0,
+     6.0,
+     0
+    ],
+    [
+     0.0,
+     1.0,
+     0
+    ],
+    [
+     0.0,
+     2.0,
+     0
+    ],
+    [
+     0.0,
+     3.0,
+     0
+    ],
+    [
+     0.0,
+     4.0,
+     0
+    ],
+    [
+     0.0,
+     5.0,
+     0
+    ],
+    [
+     0.0,
+     6.0,
+     0
+    ],
+    [
+     1.0,
+     1.0,
+     0
+    ],
+    [
+     1.0,
+     2.0,
+     0
+    ],
+    [
+     1.0,
+     3.0,
+     0
+    ],
+    [
+     1.0,
+     4.0,
+     0
+    ],
+    [
+     1.0,
+     5.0,
+     0
+    ],
+    [
+     1.0,
+     6.0,
+     0
+    ],
+    [
+     2.0,
+     1.0,
+     0
+    ],
+    [
+     2.0,
+     2.0,
+     0
+    ],
+    [
+     2.0,
+     3.0,
+     0
+    ],
+    [
+     2.0,
+     4.0,
+     0
+    ],
+    [
+     2.0,
+     5.0,
+     0
+    ],
+    [
+     2.0,
+     6.0,
+     0
+    ],
+    [
+     3.0,
+     1.0,
+     0
+    ],
+    [
+     3.0,
+     2.0,
+     0
+    ],
+    [
+     3.0,
+     3.0,
+     0
+    ],
+    [
+     3.0,
+     4.0,
+     0
+    ],
+    [
+     3.0,
+     5.0,
+     0
+    ],
+    [
+     3.0,
+     6.0,
+     0
+    ],
+    [
+     4.0,
+     1.0,
+     0
+    ],
+    [
+     4.0,
+     2.0,
+     0
+    ],
+    [
+     4.0,
+     3.0,
+     0
+    ],
+    [
+     4.0,
+     4.0,
+     0
+    ],
+    [
+     4.0,
+     5.0,
+     0
+    ],
+    [
+     4.0,
+     6.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "x_base",
+   "layer": "x_sub",
+   "shape": "box",
+   "size": [
+    9.6,
+    0.5,
+    2.4
+   ],
+   "pos": [
+    60,
+    0.45,
+    -0.5
+   ],
+   "mat": "m_siB"
+  },
+  {
+   "id": "x_dS",
+   "layer": "x_dS",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "pos": [
+    60,
+    0,
+    0
+   ],
+   "mat": "m_imp",
+   "at": [
+    [
+     -4.0,
+     3.0,
+     0
+    ],
+    [
+     -3.0,
+     1.0,
+     0
+    ],
+    [
+     -1.0,
+     2.0,
+     0
+    ],
+    [
+     0.0,
+     1.0,
+     0
+    ],
+    [
+     1.0,
+     3.0,
+     0
+    ],
+    [
+     2.0,
+     2.0,
+     0
+    ],
+    [
+     3.0,
+     1.0,
+     0
+    ],
+    [
+     4.0,
+     2.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "x_dE",
+   "layer": "x_dE",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "pos": [
+    60,
+    0,
+    0
+   ],
+   "mat": "m_imp",
+   "at": [
+    [
+     2.0,
+     5.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "x_line",
+   "layer": "x_sub",
+   "shape": "box",
+   "size": [
+    9.4,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    60,
+    3.5,
+    0.45
+   ],
+   "mat": "m_ledA"
+  },
+  {
+   "id": "m_tab",
+   "layer": "m_tab",
+   "shape": "box",
+   "size": [
+    6.4,
+    0.35,
+    4.6
+   ],
+   "pos": [
+    90,
+    2.2,
+    0
+   ],
+   "mat": "m_cab2",
+   "bevel": 0.04
+  },
+  {
+   "id": "m_leg",
+   "layer": "m_tab",
+   "shape": "box",
+   "size": [
+    0.3,
+    2.0,
+    0.3
+   ],
+   "pos": [
+    90,
+    1.0,
+    0
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     -2.9,
+     0,
+     -2.0
+    ],
+    [
+     -2.9,
+     0,
+     2.0
+    ],
+    [
+     2.9,
+     0,
+     -2.0
+    ],
+    [
+     2.9,
+     0,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "m_w",
+   "layer": "m_w",
+   "shape": "cyl",
+   "size": [
+    1.5,
+    0.05
+   ],
+   "pos": [
+    90,
+    2.42,
+    0
+   ],
+   "mat": "m_mirror",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_wL",
+   "layer": "m_w",
+   "shape": "cyl",
+   "size": [
+    1.5,
+    0.03
+   ],
+   "pos": [
+    90,
+    2.465,
+    0
+   ],
+   "mat": "m_epi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_plate",
+   "layer": "m_mask",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.12,
+    3.4
+   ],
+   "pos": [
+    90,
+    4.4,
+    0
+   ],
+   "mat": "m_mask"
+  },
+  {
+   "id": "m_cr",
+   "layer": "m_mask",
+   "shape": "box",
+   "size": [
+    0.24,
+    0.02,
+    0.24
+   ],
+   "pos": [
+    90,
+    4.47,
+    0
+   ],
+   "mat": "m_chrome",
+   "at": [
+    [
+     -1.08,
+     0,
+     -1.08
+    ],
+    [
+     -1.08,
+     0,
+     -0.36
+    ],
+    [
+     -1.08,
+     0,
+     0.36
+    ],
+    [
+     -1.08,
+     0,
+     1.08
+    ],
+    [
+     -0.72,
+     0,
+     -0.72
+    ],
+    [
+     -0.72,
+     0,
+     0.0
+    ],
+    [
+     -0.72,
+     0,
+     0.72
+    ],
+    [
+     -0.36,
+     0,
+     -1.08
+    ],
+    [
+     -0.36,
+     0,
+     -0.36
+    ],
+    [
+     -0.36,
+     0,
+     0.36
+    ],
+    [
+     -0.36,
+     0,
+     1.08
+    ],
+    [
+     0.0,
+     0,
+     -0.72
+    ],
+    [
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0,
+     0.72
+    ],
+    [
+     0.36,
+     0,
+     -1.08
+    ],
+    [
+     0.36,
+     0,
+     -0.36
+    ],
+    [
+     0.36,
+     0,
+     0.36
+    ],
+    [
+     0.36,
+     0,
+     1.08
+    ],
+    [
+     0.72,
+     0,
+     -0.72
+    ],
+    [
+     0.72,
+     0,
+     0.0
+    ],
+    [
+     0.72,
+     0,
+     0.72
+    ],
+    [
+     1.08,
+     0,
+     -1.08
+    ],
+    [
+     1.08,
+     0,
+     -0.36
+    ],
+    [
+     1.08,
+     0,
+     0.36
+    ],
+    [
+     1.08,
+     0,
+     1.08
+    ]
+   ]
+  },
+  {
+   "id": "m_crL",
+   "layer": "m_mask",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.02,
+    0.05
+   ],
+   "pos": [
+    90,
+    4.47,
+    0
+   ],
+   "mat": "m_chrome",
+   "at": [
+    [
+     0,
+     0,
+     -1.4
+    ],
+    [
+     0,
+     0,
+     1.4
+    ]
+   ]
+  },
+  {
+   "id": "m_fr",
+   "layer": "m_mask",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.25,
+    0.08
+   ],
+   "pos": [
+    90,
+    4.6,
+    0
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     0,
+     0,
+     -1.71
+    ],
+    [
+     0,
+     0,
+     1.71
+    ]
+   ]
+  },
+  {
+   "id": "m_frS",
+   "layer": "m_mask",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.25,
+    3.5
+   ],
+   "pos": [
+    90,
+    4.6,
+    0
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     -1.71,
+     0,
+     0
+    ],
+    [
+     1.71,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "m_src",
+   "layer": "m_mask",
+   "shape": "box",
+   "size": [
+    1.4,
+    1.0,
+    1.4
+   ],
+   "pos": [
+    90.2,
+    8.1,
+    0.3
+   ],
+   "mat": "m_cabD",
+   "bevel": 0.05
+  },
+  {
+   "id": "m_airU",
+   "layer": "m_mask",
+   "shape": "box",
+   "size": [
+    0.8,
+    3.1,
+    0.8
+   ],
+   "pos": [
+    90.2,
+    6.05,
+    0.3
+   ],
+   "mat": "m_air"
+  },
+  {
+   "id": "t_ground",
+   "layer": "t_site",
+   "shape": "box",
+   "size": [
+    70,
+    0.1,
+    40
+   ],
+   "pos": [
+    138,
+    -0.05,
+    -2
+   ],
+   "mat": "m_floor"
+  },
+  {
+   "id": "t_pad",
+   "layer": "t_site",
+   "shape": "box",
+   "size": [
+    36,
+    0.2,
+    9
+   ],
+   "pos": [
+    138,
+    0.1,
+    0.5
+   ],
+   "mat": "m_conc"
+  },
+  {
+   "id": "t_road",
+   "layer": "t_site",
+   "shape": "box",
+   "size": [
+    34,
+    0.03,
+    1.4
+   ],
+   "pos": [
+    138,
+    0.21,
+    4.6
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "t_lane",
+   "layer": "t_site",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.02,
+    0.12
+   ],
+   "pos": [
+    138,
+    0.23,
+    4.6
+   ],
+   "mat": "m_ffu",
+   "at": [
+    [
+     -16,
+     0,
+     0
+    ],
+    [
+     -14,
+     0,
+     0
+    ],
+    [
+     -12,
+     0,
+     0
+    ],
+    [
+     -10,
+     0,
+     0
+    ],
+    [
+     -8,
+     0,
+     0
+    ],
+    [
+     -6,
+     0,
+     0
+    ],
+    [
+     -4,
+     0,
+     0
+    ],
+    [
+     -2,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     4,
+     0,
+     0
+    ],
+    [
+     6,
+     0,
+     0
+    ],
+    [
+     8,
+     0,
+     0
+    ],
+    [
+     10,
+     0,
+     0
+    ],
+    [
+     12,
+     0,
+     0
+    ],
+    [
+     14,
+     0,
+     0
+    ],
+    [
+     16,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "g_pl",
+   "layer": "t_fab0",
+   "shape": "box",
+   "size": [
+    8.4,
+    0.3,
+    4.6
+   ],
+   "pos": [
+    123.3,
+    0.15,
+    -0.6
+   ],
+   "mat": "m_conc"
+  },
+  {
+   "id": "g_h1",
+   "layer": "t_fab0",
+   "shape": "box",
+   "size": [
+    4.6,
+    2.6,
+    3.0
+   ],
+   "pos": [
+    124.9,
+    1.6,
+    -0.6
+   ],
+   "mat": "m_wallG",
+   "bevel": 0.05
+  },
+  {
+   "id": "g_h1_saw",
+   "layer": "t_fab0",
+   "shape": "box",
+   "size": [
+    1.61,
+    0.12,
+    3.1
+   ],
+   "pos": [
+    124.9,
+    3.1,
+    -0.6
+   ],
+   "mat": "m_roofS",
+   "at": [
+    [
+     -1.533,
+     0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     1.533,
+     0,
+     0
+    ]
+   ],
+   "rot": [
+    0,
+    0,
+    -24
+   ]
+  },
+  {
+   "id": "g_h1_sawG",
+   "layer": "t_fab0",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.46,
+    3.0
+   ],
+   "pos": [
+    124.9,
+    3.07,
+    -0.6
+   ],
+   "mat": "m_win",
+   "at": [
+    [
+     -0.817,
+     0,
+     0
+    ],
+    [
+     0.717,
+     0,
+     0
+    ],
+    [
+     2.25,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "g_h2",
+   "layer": "t_fab0",
+   "shape": "box",
+   "size": [
+    3.0,
+    2.0,
+    2.6
+   ],
+   "pos": [
+    120.9,
+    1.3,
+    -0.9
+   ],
+   "mat": "m_wall2",
+   "bevel": 0.05
+  },
+  {
+   "id": "g_h2_saw",
+   "layer": "t_fab0",
+   "shape": "box",
+   "size": [
+    1.575,
+    0.12,
+    2.7
+   ],
+   "pos": [
+    120.9,
+    2.5,
+    -0.9
+   ],
+   "mat": "m_roofS",
+   "at": [
+    [
+     -0.75,
+     0,
+     0
+    ],
+    [
+     0.75,
+     0,
+     0
+    ]
+   ],
+   "rot": [
+    0,
+    0,
+    -24
+   ]
+  },
+  {
+   "id": "g_h2_sawG",
+   "layer": "t_fab0",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.46,
+    2.6
+   ],
+   "pos": [
+    120.9,
+    2.47,
+    -0.9
+   ],
+   "mat": "m_win",
+   "at": [
+    [
+     -0.05,
+     0,
+     0
+    ],
+    [
+     1.45,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "g_br",
+   "layer": "t_fab0",
+   "shape": "box",
+   "size": [
+    1.0,
+    0.5,
+    0.8
+   ],
+   "pos": [
+    122.65,
+    2.0,
+    -0.4
+   ],
+   "mat": "m_win"
+  },
+  {
+   "id": "g_w1",
+   "layer": "t_fab0",
+   "shape": "box",
+   "size": [
+    4.3,
+    0.3,
+    0.05
+   ],
+   "pos": [
+    124.9,
+    2.35,
+    0.93
+   ],
+   "mat": "m_win"
+  },
+  {
+   "id": "g_w2",
+   "layer": "t_fab0",
+   "shape": "box",
+   "size": [
+    2.7,
+    0.26,
+    0.05
+   ],
+   "pos": [
+    120.9,
+    1.85,
+    0.43
+   ],
+   "mat": "m_win"
+  },
+  {
+   "id": "g_ahu",
+   "layer": "t_fab0",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.45,
+    0.7
+   ],
+   "pos": [
+    124.9,
+    3.55,
+    -1.4
+   ],
+   "mat": "m_cab2",
+   "at": [
+    [
+     -1.4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1.4,
+     0,
+     0
+    ]
+   ],
+   "bevel": 0.03
+  },
+  {
+   "id": "g_door",
+   "layer": "t_fab0",
+   "shape": "box",
+   "size": [
+    1.0,
+    1.1,
+    0.05
+   ],
+   "pos": [
+    126.4,
+    0.85,
+    0.93
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "g_sgB",
+   "layer": "t_fab0",
+   "shape": "box",
+   "size": [
+    2.14,
+    0.786,
+    0.06
+   ],
+   "pos": [
+    124.2,
+    1.15,
+    0.94
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "g_sg",
+   "layer": "t_fab0",
+   "shape": "plane",
+   "size": [
+    2.0,
+    0.646
+   ],
+   "pos": [
+    124.2,
+    1.15,
+    0.98
+   ],
+   "mat": "m_t_sign-globalwafers",
+   "uv01": true,
+   "shadow": false
+  },
+  {
+   "id": "g_fp",
+   "layer": "t_fab0",
+   "shape": "cyl",
+   "size": [
+    0.05,
+    4.4
+   ],
+   "pos": [
+    122.0,
+    2.5,
+    1.4
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "g_fb",
+   "layer": "t_fab0",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "pos": [
+    122.0,
+    4.72,
+    1.4
+   ],
+   "mat": "m_steelHi"
+  },
+  {
+   "id": "g_fgB",
+   "layer": "t_flag0",
+   "shape": "box",
+   "size": [
+    1.18,
+    0.813,
+    0.02
+   ],
+   "pos": [
+    122.61,
+    4.273,
+    1.38
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "g_fg",
+   "layer": "t_flag0",
+   "shape": "plane",
+   "size": [
+    1.1,
+    0.733
+   ],
+   "pos": [
+    122.61,
+    4.273,
+    1.4
+   ],
+   "mat": "m_t_flag-TW",
+   "uv01": true,
+   "shadow": false
+  },
+  {
+   "id": "f_pl",
+   "layer": "t_fab1",
+   "shape": "box",
+   "size": [
+    6.6,
+    0.3,
+    4.8
+   ],
+   "pos": [
+    133.5,
+    0.15,
+    -0.8
+   ],
+   "mat": "m_conc"
+  },
+  {
+   "id": "f_h",
+   "layer": "t_fab1",
+   "shape": "box",
+   "size": [
+    5.6,
+    4.0,
+    3.6
+   ],
+   "pos": [
+    133.5,
+    2.3,
+    -0.8
+   ],
+   "mat": "m_wallW",
+   "bevel": 0.05
+  },
+  {
+   "id": "f_belt",
+   "layer": "t_fab1",
+   "shape": "box",
+   "size": [
+    5.62,
+    0.35,
+    3.62
+   ],
+   "pos": [
+    133.5,
+    3.2,
+    -0.8
+   ],
+   "mat": "m_beltB"
+  },
+  {
+   "id": "f_w",
+   "layer": "t_fab1",
+   "shape": "box",
+   "size": [
+    5.3,
+    0.32,
+    0.05
+   ],
+   "pos": [
+    133.5,
+    2.55,
+    1.03
+   ],
+   "mat": "m_win"
+  },
+  {
+   "id": "f_roof",
+   "layer": "t_fab1",
+   "shape": "box",
+   "size": [
+    5.7,
+    0.12,
+    3.7
+   ],
+   "pos": [
+    133.5,
+    4.36,
+    -0.8
+   ],
+   "mat": "m_roofG"
+  },
+  {
+   "id": "f_ahu",
+   "layer": "t_fab1",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.5,
+    0.7
+   ],
+   "pos": [
+    133.5,
+    4.67,
+    -1.3
+   ],
+   "mat": "m_cab2",
+   "at": [
+    [
+     -2.0,
+     0,
+     0
+    ],
+    [
+     -1.0,
+     0,
+     0
+    ],
+    [
+     0.0,
+     0,
+     0
+    ],
+    [
+     1.0,
+     0,
+     0
+    ],
+    [
+     2.0,
+     0,
+     0
+    ]
+   ],
+   "bevel": 0.03
+  },
+  {
+   "id": "f_stk",
+   "layer": "t_fab1",
+   "shape": "cyl",
+   "size": [
+    0.26,
+    3.4
+   ],
+   "pos": [
+    135.1,
+    6.0,
+    -2.0
+   ],
+   "mat": "m_steelHi",
+   "at": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.75,
+     0,
+     0
+    ],
+    [
+     1.5,
+     0,
+     0
+    ]
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "f_door",
+   "layer": "t_fab1",
+   "shape": "box",
+   "size": [
+    1.2,
+    1.4,
+    0.05
+   ],
+   "pos": [
+    135.4,
+    1.0,
+    1.03
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "f_sgB",
+   "layer": "t_fab1",
+   "shape": "box",
+   "size": [
+    2.34,
+    1.226,
+    0.06
+   ],
+   "pos": [
+    133.6,
+    1.45,
+    1.04
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "f_sg",
+   "layer": "t_fab1",
+   "shape": "plane",
+   "size": [
+    2.2,
+    1.086
+   ],
+   "pos": [
+    133.6,
+    1.45,
+    1.08
+   ],
+   "mat": "m_t_sign-fst",
+   "uv01": true,
+   "shadow": false
+  },
+  {
+   "id": "f_fp",
+   "layer": "t_fab1",
+   "shape": "cyl",
+   "size": [
+    0.05,
+    4.0
+   ],
+   "pos": [
+    135.5,
+    2.3,
+    1.4
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "f_fb",
+   "layer": "t_fab1",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "pos": [
+    135.5,
+    4.32,
+    1.4
+   ],
+   "mat": "m_steelHi"
+  },
+  {
+   "id": "f_fgB",
+   "layer": "t_flag1",
+   "shape": "box",
+   "size": [
+    1.18,
+    0.813,
+    0.02
+   ],
+   "pos": [
+    136.11,
+    3.873,
+    1.38
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "f_fg",
+   "layer": "t_flag1",
+   "shape": "plane",
+   "size": [
+    1.1,
+    0.733
+   ],
+   "pos": [
+    136.11,
+    3.873,
+    1.4
+   ],
+   "mat": "m_t_flag-TW",
+   "uv01": true,
+   "shadow": false
+  },
+  {
+   "id": "w_pl",
+   "layer": "t_fab2",
+   "shape": "box",
+   "size": [
+    5.0,
+    0.3,
+    4.0
+   ],
+   "pos": [
+    142.5,
+    0.15,
+    -0.4
+   ],
+   "mat": "m_conc"
+  },
+  {
+   "id": "w_h",
+   "layer": "t_fab2",
+   "shape": "box",
+   "size": [
+    3.8,
+    2.0,
+    2.8
+   ],
+   "pos": [
+    142.5,
+    1.3,
+    -0.4
+   ],
+   "mat": "m_wallY",
+   "bevel": 0.05
+  },
+  {
+   "id": "w_rf",
+   "layer": "t_fab2",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.12,
+    3.0
+   ],
+   "pos": [
+    142.5,
+    0,
+    -0.4
+   ],
+   "mat": "m_roofG",
+   "at": [
+    [
+     -0.95,
+     2.62,
+     0
+    ]
+   ],
+   "rot": [
+    0,
+    0,
+    22
+   ]
+  },
+  {
+   "id": "w_rf2",
+   "layer": "t_fab2",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.12,
+    3.0
+   ],
+   "pos": [
+    142.5,
+    0,
+    -0.4
+   ],
+   "mat": "m_roofG",
+   "at": [
+    [
+     0.95,
+     2.62,
+     0
+    ]
+   ],
+   "rot": [
+    0,
+    0,
+    -22
+   ]
+  },
+  {
+   "id": "w_gab",
+   "layer": "t_fab2",
+   "shape": "box",
+   "size": [
+    3.8,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    142.5,
+    2.3,
+    1.01
+   ],
+   "mat": "m_wallY"
+  },
+  {
+   "id": "w_w",
+   "layer": "t_fab2",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.26,
+    0.05
+   ],
+   "pos": [
+    142.5,
+    1.75,
+    1.03
+   ],
+   "mat": "m_win"
+  },
+  {
+   "id": "w_stk",
+   "layer": "t_fab2",
+   "shape": "cyl",
+   "size": [
+    0.16,
+    1.6
+   ],
+   "pos": [
+    143.8,
+    3.0,
+    -1.3
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "w_door",
+   "layer": "t_fab2",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.9,
+    0.05
+   ],
+   "pos": [
+    143.8,
+    0.75,
+    1.03
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "w_sgB",
+   "layer": "t_fab2",
+   "shape": "box",
+   "size": [
+    1.84,
+    0.856,
+    0.06
+   ],
+   "pos": [
+    141.9,
+    1.0,
+    1.04
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "w_sg",
+   "layer": "t_fab2",
+   "shape": "plane",
+   "size": [
+    1.7,
+    0.716
+   ],
+   "pos": [
+    141.9,
+    1.0,
+    1.08
+   ],
+   "mat": "m_t_sign-wwT",
+   "uv01": true,
+   "shadow": false
+  },
+  {
+   "id": "w_fp",
+   "layer": "t_fab2",
+   "shape": "cyl",
+   "size": [
+    0.05,
+    3.8
+   ],
+   "pos": [
+    139.9,
+    2.2,
+    1.5
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "w_fb",
+   "layer": "t_fab2",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "pos": [
+    139.9,
+    4.12,
+    1.5
+   ],
+   "mat": "m_steelHi"
+  },
+  {
+   "id": "w_fgB",
+   "layer": "t_flag2",
+   "shape": "box",
+   "size": [
+    1.18,
+    0.813,
+    0.02
+   ],
+   "pos": [
+    140.51,
+    3.673,
+    1.48
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "w_fg",
+   "layer": "t_flag2",
+   "shape": "plane",
+   "size": [
+    1.1,
+    0.733
+   ],
+   "pos": [
+    140.51,
+    3.673,
+    1.5
+   ],
+   "mat": "m_t_flag-TW",
+   "uv01": true,
+   "shadow": false
+  },
+  {
+   "id": "e2_pl",
+   "layer": "t_fab3",
+   "shape": "box",
+   "size": [
+    6.0,
+    0.3,
+    4.4
+   ],
+   "pos": [
+    151.5,
+    0.15,
+    -0.6
+   ],
+   "mat": "m_conc"
+  },
+  {
+   "id": "e2_back",
+   "layer": "t_fab3",
+   "shape": "box",
+   "size": [
+    5.4,
+    3.0,
+    0.3
+   ],
+   "pos": [
+    151.5,
+    1.8,
+    -2.4
+   ],
+   "mat": "m_wallM"
+  },
+  {
+   "id": "e2_col",
+   "layer": "t_fab3",
+   "shape": "box",
+   "size": [
+    0.22,
+    3.0,
+    0.22
+   ],
+   "pos": [
+    151.5,
+    1.8,
+    -0.6
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     -2.6,
+     0,
+     -1.7
+    ],
+    [
+     -2.6,
+     0,
+     1.7
+    ],
+    [
+     2.6,
+     0,
+     -1.7
+    ],
+    [
+     2.6,
+     0,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "e2_roof",
+   "layer": "t_fab3",
+   "shape": "box",
+   "size": [
+    5.8,
+    0.16,
+    3.9
+   ],
+   "pos": [
+    151.5,
+    3.35,
+    -0.6
+   ],
+   "mat": "m_roofG"
+  },
+  {
+   "id": "e2_beam",
+   "layer": "t_fab3",
+   "shape": "box",
+   "size": [
+    5.6,
+    0.2,
+    0.18
+   ],
+   "pos": [
+    151.5,
+    3.15,
+    1.1
+   ],
+   "mat": "m_steel2"
+  },
+  {
+   "id": "e2_rb0",
+   "layer": "t_fab3",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.9,
+    1.2
+   ],
+   "pos": [
+    149.8,
+    0.75,
+    -0.9
+   ],
+   "mat": "m_cab",
+   "bevel": 0.04
+  },
+  {
+   "id": "e2_ring0",
+   "layer": "t_fab3",
+   "shape": "tube",
+   "size": [
+    0.5,
+    0.4,
+    0.14
+   ],
+   "pos": [
+    149.8,
+    1.27,
+    -0.9
+   ],
+   "mat": "m_gold",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e2_bell0",
+   "layer": "t_fab3",
+   "shape": "sphere",
+   "size": [
+    0.46
+   ],
+   "pos": [
+    149.8,
+    1.34,
+    -0.9
+   ],
+   "mat": "m_glass",
+   "scale": [
+    1,
+    0.9,
+    1
+   ]
+  },
+  {
+   "id": "e2_glow0",
+   "layer": "t_fab3",
+   "shape": "sphere",
+   "size": [
+    0.28
+   ],
+   "pos": [
+    149.8,
+    1.38,
+    -0.9
+   ],
+   "mat": "m_lamp",
+   "scale": [
+    1,
+    0.7,
+    1
+   ]
+  },
+  {
+   "id": "e2_gas0",
+   "layer": "t_fab3",
+   "shape": "cyl",
+   "size": [
+    0.06,
+    1.6
+   ],
+   "pos": [
+    150.25,
+    2.0,
+    -1.5
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e2_rb1",
+   "layer": "t_fab3",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.9,
+    1.2
+   ],
+   "pos": [
+    151.5,
+    0.75,
+    -0.9
+   ],
+   "mat": "m_cab",
+   "bevel": 0.04
+  },
+  {
+   "id": "e2_ring1",
+   "layer": "t_fab3",
+   "shape": "tube",
+   "size": [
+    0.5,
+    0.4,
+    0.14
+   ],
+   "pos": [
+    151.5,
+    1.27,
+    -0.9
+   ],
+   "mat": "m_gold",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e2_bell1",
+   "layer": "t_fab3",
+   "shape": "sphere",
+   "size": [
+    0.46
+   ],
+   "pos": [
+    151.5,
+    1.34,
+    -0.9
+   ],
+   "mat": "m_glass",
+   "scale": [
+    1,
+    0.9,
+    1
+   ]
+  },
+  {
+   "id": "e2_glow1",
+   "layer": "t_fab3",
+   "shape": "sphere",
+   "size": [
+    0.28
+   ],
+   "pos": [
+    151.5,
+    1.38,
+    -0.9
+   ],
+   "mat": "m_lamp",
+   "scale": [
+    1,
+    0.7,
+    1
+   ]
+  },
+  {
+   "id": "e2_gas1",
+   "layer": "t_fab3",
+   "shape": "cyl",
+   "size": [
+    0.06,
+    1.6
+   ],
+   "pos": [
+    151.95,
+    2.0,
+    -1.5
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e2_rb2",
+   "layer": "t_fab3",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.9,
+    1.2
+   ],
+   "pos": [
+    153.2,
+    0.75,
+    -0.9
+   ],
+   "mat": "m_cab",
+   "bevel": 0.04
+  },
+  {
+   "id": "e2_ring2",
+   "layer": "t_fab3",
+   "shape": "tube",
+   "size": [
+    0.5,
+    0.4,
+    0.14
+   ],
+   "pos": [
+    153.2,
+    1.27,
+    -0.9
+   ],
+   "mat": "m_gold",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e2_bell2",
+   "layer": "t_fab3",
+   "shape": "sphere",
+   "size": [
+    0.46
+   ],
+   "pos": [
+    153.2,
+    1.34,
+    -0.9
+   ],
+   "mat": "m_glass",
+   "scale": [
+    1,
+    0.9,
+    1
+   ]
+  },
+  {
+   "id": "e2_glow2",
+   "layer": "t_fab3",
+   "shape": "sphere",
+   "size": [
+    0.28
+   ],
+   "pos": [
+    153.2,
+    1.38,
+    -0.9
+   ],
+   "mat": "m_lamp",
+   "scale": [
+    1,
+    0.7,
+    1
+   ]
+  },
+  {
+   "id": "e2_gas2",
+   "layer": "t_fab3",
+   "shape": "cyl",
+   "size": [
+    0.06,
+    1.6
+   ],
+   "pos": [
+    153.65,
+    2.0,
+    -1.5
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e2_sgB",
+   "layer": "t_fab3",
+   "shape": "box",
+   "size": [
+    2.14,
+    0.982,
+    0.06
+   ],
+   "pos": [
+    151.5,
+    2.75,
+    1.18
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "e2_sg",
+   "layer": "t_fab3",
+   "shape": "plane",
+   "size": [
+    2.0,
+    0.842
+   ],
+   "pos": [
+    151.5,
+    2.75,
+    1.22
+   ],
+   "mat": "m_t_sign-epiT",
+   "uv01": true,
+   "shadow": false
+  },
+  {
+   "id": "e2_fp",
+   "layer": "t_fab3",
+   "shape": "cyl",
+   "size": [
+    0.05,
+    4.4
+   ],
+   "pos": [
+    148.3,
+    2.5,
+    1.4
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "e2_fb",
+   "layer": "t_fab3",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "pos": [
+    148.3,
+    4.72,
+    1.4
+   ],
+   "mat": "m_steelHi"
+  },
+  {
+   "id": "e2_fgB",
+   "layer": "t_flag3",
+   "shape": "box",
+   "size": [
+    1.18,
+    0.813,
+    0.02
+   ],
+   "pos": [
+    148.91,
+    4.273,
+    1.38
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "e2_fg",
+   "layer": "t_flag3",
+   "shape": "plane",
+   "size": [
+    1.1,
+    0.733
+   ],
+   "pos": [
+    148.91,
+    4.273,
+    1.4
+   ],
+   "mat": "m_t_flag-TW",
+   "uv01": true,
+   "shadow": false
+  },
+  {
+   "id": "t_dock0",
+   "layer": "t_prod0",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.3,
+    1.6
+   ],
+   "pos": [
+    125.1,
+    0.15,
+    2.9
+   ],
+   "mat": "m_cab2",
+   "bevel": 0.03
+  },
+  {
+   "id": "t_dock1",
+   "layer": "t_prod1",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.3,
+    1.6
+   ],
+   "pos": [
+    136.3,
+    0.15,
+    2.9
+   ],
+   "mat": "m_cab2",
+   "bevel": 0.03
+  },
+  {
+   "id": "t_dock2",
+   "layer": "t_prod2",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.3,
+    1.6
+   ],
+   "pos": [
+    143.1,
+    0.15,
+    2.9
+   ],
+   "mat": "m_cab2",
+   "bevel": 0.03
+  },
+  {
+   "id": "t_dock3",
+   "layer": "t_prod3",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.3,
+    1.6
+   ],
+   "pos": [
+    152.1,
+    0.15,
+    2.9
+   ],
+   "mat": "m_cab2",
+   "bevel": 0.03
+  },
+  {
+   "id": "t_gwS",
+   "layer": "t_prod0",
+   "shape": "cyl",
+   "size": [
+    0.72,
+    0.05
+   ],
+   "pos": [
+    125.1,
+    0.35,
+    2.9
+   ],
+   "mat": "m_mirror",
+   "at": [
+    [
+     0,
+     0.0,
+     0
+    ],
+    [
+     0,
+     0.07,
+     0
+    ],
+    [
+     0,
+     0.14,
+     0
+    ],
+    [
+     0,
+     0.21,
+     0
+    ],
+    [
+     0,
+     0.28,
+     0
+    ],
+    [
+     0,
+     0.35,
+     0
+    ],
+    [
+     0,
+     0.42,
+     0
+    ],
+    [
+     0,
+     0.49,
+     0
+    ]
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t_fstB",
+   "layer": "t_prod1",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.85,
+    0.85
+   ],
+   "pos": [
+    136.3,
+    0.75,
+    2.9
+   ],
+   "mat": "m_pvdf",
+   "at": [
+    [
+     -0.55,
+     0,
+     0
+    ],
+    [
+     0.55,
+     0,
+     0
+    ]
+   ],
+   "bevel": 0.08
+  },
+  {
+   "id": "t_fstD",
+   "layer": "t_prod1",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.65,
+    0.04
+   ],
+   "pos": [
+    136.3,
+    0.75,
+    3.33
+   ],
+   "mat": "m_cab2",
+   "at": [
+    [
+     -0.55,
+     0,
+     0
+    ],
+    [
+     0.55,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "t_ww8",
+   "layer": "t_prod2",
+   "shape": "cyl",
+   "size": [
+    0.5,
+    0.05
+   ],
+   "pos": [
+    142.6,
+    0.35,
+    2.9
+   ],
+   "mat": "m_mirror",
+   "at": [
+    [
+     0,
+     0.0,
+     0
+    ],
+    [
+     0,
+     0.07,
+     0
+    ],
+    [
+     0,
+     0.14,
+     0
+    ],
+    [
+     0,
+     0.21,
+     0
+    ],
+    [
+     0,
+     0.28,
+     0
+    ],
+    [
+     0,
+     0.35,
+     0
+    ]
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t_ww6",
+   "layer": "t_prod2",
+   "shape": "cyl",
+   "size": [
+    0.38,
+    0.05
+   ],
+   "pos": [
+    143.7,
+    0.35,
+    2.9
+   ],
+   "mat": "m_mirror",
+   "at": [
+    [
+     0,
+     0.0,
+     0
+    ],
+    [
+     0,
+     0.07,
+     0
+    ],
+    [
+     0,
+     0.14,
+     0
+    ],
+    [
+     0,
+     0.21,
+     0
+    ],
+    [
+     0,
+     0.28,
+     0
+    ],
+    [
+     0,
+     0.35,
+     0
+    ]
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t_ep0",
+   "layer": "t_prod3",
+   "shape": "cyl",
+   "size": [
+    0.4,
+    0.05
+   ],
+   "pos": [
+    151.25,
+    0.35,
+    2.9
+   ],
+   "mat": "m_mirror",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t_epL0",
+   "layer": "t_prod3",
+   "shape": "cyl",
+   "size": [
+    0.4,
+    0.03
+   ],
+   "pos": [
+    151.25,
+    0.39,
+    2.9
+   ],
+   "mat": "m_epi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t_ep1",
+   "layer": "t_prod3",
+   "shape": "cyl",
+   "size": [
+    0.4,
+    0.05
+   ],
+   "pos": [
+    152.1,
+    0.35,
+    2.9
+   ],
+   "mat": "m_mirror",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t_epL1",
+   "layer": "t_prod3",
+   "shape": "cyl",
+   "size": [
+    0.4,
+    0.03
+   ],
+   "pos": [
+    152.1,
+    0.39,
+    2.9
+   ],
+   "mat": "m_sicW",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t_ep2",
+   "layer": "t_prod3",
+   "shape": "cyl",
+   "size": [
+    0.4,
+    0.05
+   ],
+   "pos": [
+    152.95,
+    0.35,
+    2.9
+   ],
+   "mat": "m_mirror",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t_epL2",
+   "layer": "t_prod3",
+   "shape": "cyl",
+   "size": [
+    0.4,
+    0.03
+   ],
+   "pos": [
+    152.95,
+    0.39,
+    2.9
+   ],
+   "mat": "m_gan",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t_fp2",
+   "layer": "t_fab1",
+   "shape": "cyl",
+   "size": [
+    0.05,
+    3.2
+   ],
+   "pos": [
+    137.0,
+    1.9,
+    1.4
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "t_fb2",
+   "layer": "t_fab1",
+   "shape": "sphere",
+   "size": [
+    0.09
+   ],
+   "pos": [
+    137.0,
+    3.52,
+    1.4
+   ],
+   "mat": "m_steelHi"
+  },
+  {
+   "id": "t_fgB2",
+   "layer": "t_flagJ",
+   "shape": "box",
+   "size": [
+    1.18,
+    0.813,
+    0.02
+   ],
+   "pos": [
+    137.61,
+    3.073,
+    1.38
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "t_fg2",
+   "layer": "t_flagJ",
+   "shape": "plane",
+   "size": [
+    1.1,
+    0.733
+   ],
+   "pos": [
+    137.61,
+    3.073,
+    1.4
+   ],
+   "mat": "m_t_flag-JP",
+   "uv01": true,
+   "shadow": false
+  },
+  {
+   "id": "n_base",
+   "layer": "n_tool",
+   "shape": "box",
+   "size": [
+    5.4,
+    2.0,
+    4.0
+   ],
+   "pos": [
+    180,
+    1.0,
+    0
+   ],
+   "mat": "m_cab",
+   "bevel": 0.06
+  },
+  {
+   "id": "n_baseP",
+   "layer": "n_tool",
+   "shape": "box",
+   "size": [
+    1.6,
+    1.3,
+    0.06
+   ],
+   "pos": [
+    180,
+    1.0,
+    2.03
+   ],
+   "mat": "m_cabPanel",
+   "at": [
+    [
+     -1.8,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1.8,
+     0,
+     0
+    ]
+   ],
+   "bevel": 0.02
+  },
+  {
+   "id": "n_chuck",
+   "layer": "n_tool",
+   "shape": "box",
+   "size": [
+    3.6,
+    0.25,
+    3.6
+   ],
+   "pos": [
+    180,
+    2.12,
+    0
+   ],
+   "mat": "m_steel2"
+  },
+  {
+   "id": "n_w",
+   "layer": "n_w",
+   "shape": "cyl",
+   "size": [
+    1.5,
+    0.05
+   ],
+   "pos": [
+    180,
+    2.28,
+    0
+   ],
+   "mat": "m_mirror",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "n_wL",
+   "layer": "n_w",
+   "shape": "cyl",
+   "size": [
+    1.5,
+    0.03
+   ],
+   "pos": [
+    180,
+    2.32,
+    0
+   ],
+   "mat": "m_epi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "n_col",
+   "layer": "n_tool",
+   "shape": "box",
+   "size": [
+    0.35,
+    7.2,
+    0.35
+   ],
+   "pos": [
+    180,
+    0,
+    0
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     -2.4,
+     4.6,
+     -1.6
+    ],
+    [
+     2.4,
+     4.6,
+     -1.6
+    ]
+   ]
+  },
+  {
+   "id": "n_lens",
+   "layer": "n_tool",
+   "shape": "tube",
+   "size": [
+    0.85,
+    0.7,
+    2.0
+   ],
+   "pos": [
+    180,
+    4.0,
+    0
+   ],
+   "mat": "m_steelHi",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "n_lensG",
+   "layer": "n_tool",
+   "shape": "cyl",
+   "size": [
+    0.7,
+    0.08
+   ],
+   "pos": [
+    180,
+    0,
+    0
+   ],
+   "mat": "m_mask",
+   "at": [
+    [
+     0,
+     3.3,
+     0
+    ],
+    [
+     0,
+     4.0,
+     0
+    ],
+    [
+     0,
+     4.7,
+     0
+    ]
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "n_stage",
+   "layer": "n_tool",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.2,
+    2.6
+   ],
+   "pos": [
+    180,
+    5.6,
+    0
+   ],
+   "mat": "m_steel"
+  },
+  {
+   "id": "n_stageH",
+   "layer": "n_tool",
+   "shape": "box",
+   "size": [
+    1.9,
+    0.22,
+    1.9
+   ],
+   "pos": [
+    180,
+    5.6,
+    0
+   ],
+   "mat": "m_cabD"
+  },
+  {
+   "id": "n_plate",
+   "layer": "n_mask",
+   "shape": "box",
+   "size": [
+    1.52,
+    0.1,
+    1.52
+   ],
+   "pos": [
+    180,
+    5.82,
+    0
+   ],
+   "mat": "m_mask"
+  },
+  {
+   "id": "n_cr",
+   "layer": "n_mask",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.015,
+    0.12
+   ],
+   "pos": [
+    180,
+    5.762,
+    0
+   ],
+   "mat": "m_chrome",
+   "at": [
+    [
+     -0.51,
+     0,
+     -0.51
+    ],
+    [
+     -0.51,
+     0,
+     -0.17
+    ],
+    [
+     -0.51,
+     0,
+     0.17
+    ],
+    [
+     -0.51,
+     0,
+     0.51
+    ],
+    [
+     -0.34,
+     0,
+     -0.34
+    ],
+    [
+     -0.34,
+     0,
+     0.0
+    ],
+    [
+     -0.34,
+     0,
+     0.34
+    ],
+    [
+     -0.17,
+     0,
+     -0.51
+    ],
+    [
+     -0.17,
+     0,
+     -0.17
+    ],
+    [
+     -0.17,
+     0,
+     0.17
+    ],
+    [
+     -0.17,
+     0,
+     0.51
+    ],
+    [
+     0.0,
+     0,
+     -0.34
+    ],
+    [
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0,
+     0.34
+    ],
+    [
+     0.17,
+     0,
+     -0.51
+    ],
+    [
+     0.17,
+     0,
+     -0.17
+    ],
+    [
+     0.17,
+     0,
+     0.17
+    ],
+    [
+     0.17,
+     0,
+     0.51
+    ],
+    [
+     0.34,
+     0,
+     -0.34
+    ],
+    [
+     0.34,
+     0,
+     0.0
+    ],
+    [
+     0.34,
+     0,
+     0.34
+    ],
+    [
+     0.51,
+     0,
+     -0.51
+    ],
+    [
+     0.51,
+     0,
+     -0.17
+    ],
+    [
+     0.51,
+     0,
+     0.17
+    ],
+    [
+     0.51,
+     0,
+     0.51
+    ]
+   ]
+  },
+  {
+   "id": "n_pf",
+   "layer": "n_mask",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.16,
+    0.05
+   ],
+   "pos": [
+    180,
+    5.68,
+    0
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     0,
+     0,
+     -0.68
+    ],
+    [
+     0,
+     0,
+     0.68
+    ]
+   ]
+  },
+  {
+   "id": "n_pfS",
+   "layer": "n_mask",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.16,
+    1.4
+   ],
+   "pos": [
+    180,
+    5.68,
+    0
+   ],
+   "mat": "m_steel2",
+   "at": [
+    [
+     -0.68,
+     0,
+     0
+    ],
+    [
+     0.68,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "n_pel",
+   "layer": "n_mask",
+   "shape": "box",
+   "size": [
+    1.36,
+    0.01,
+    1.36
+   ],
+   "pos": [
+    180,
+    5.6,
+    0
+   ],
+   "mat": "m_glass"
+  },
+  {
+   "id": "n_src",
+   "layer": "n_tool",
+   "shape": "box",
+   "size": [
+    1.6,
+    1.0,
+    1.6
+   ],
+   "pos": [
+    180,
+    8.0,
+    0
+   ],
+   "mat": "m_cabD",
+   "bevel": 0.05
+  },
+  {
+   "id": "n_airU",
+   "layer": "n_mask",
+   "shape": "box",
+   "size": [
+    1.0,
+    5.2,
+    1.0
+   ],
+   "pos": [
+    180.0,
+    4.9,
+    0.0
+   ],
+   "mat": "m_air"
+  },
+  {
+   "id": "px_ew",
+   "layer": "px_ew",
+   "shape": "box",
+   "size": [
+    8.0,
+    3.2,
+    6.0
+   ],
+   "pos": [
+    0.0,
+    4.7,
+    0.0
+   ],
+   "mat": "m_proxy"
+  },
+  {
+   "id": "px_ec",
+   "layer": "px_ec",
+   "shape": "box",
+   "size": [
+    4.4,
+    0.7,
+    4.0
+   ],
+   "pos": [
+    0.0,
+    4.25,
+    0.0
+   ],
+   "mat": "m_proxy"
+  },
+  {
+   "id": "px_kp",
+   "layer": "px_kp",
+   "shape": "box",
+   "size": [
+    3.0,
+    0.15,
+    3.0
+   ],
+   "pos": [
+    25.8,
+    2.445,
+    0.0
+   ],
+   "mat": "m_proxy"
+  },
+  {
+   "id": "px_kall",
+   "layer": "px_kall",
+   "shape": "box",
+   "size": [
+    11.4,
+    0.15,
+    3.5
+   ],
+   "pos": [
+    30.0,
+    2.445,
+    0.25
+   ],
+   "mat": "m_proxy"
+  },
+  {
+   "id": "px_lat",
+   "layer": "px_lat",
+   "shape": "box",
+   "size": [
+    8.8,
+    5.7,
+    1.7
+   ],
+   "pos": [
+    60.0,
+    3.55,
+    -0.45
+   ],
+   "mat": "m_proxy"
+  },
+  {
+   "id": "px_m",
+   "layer": "px_m",
+   "shape": "box",
+   "size": [
+    3.6,
+    6.4,
+    3.6
+   ],
+   "pos": [
+    180.0,
+    5.3,
+    0.0
+   ],
+   "mat": "m_proxy"
+  },
+  {
+   "id": "px_t0",
+   "layer": "px_t0",
+   "shape": "box",
+   "size": [
+    6.5,
+    3.4,
+    5.9
+   ],
+   "pos": [
+    124.75,
+    1.9,
+    0.75
+   ],
+   "mat": "m_proxy"
+  },
+  {
+   "id": "px_t1",
+   "layer": "px_t1",
+   "shape": "box",
+   "size": [
+    6.5,
+    3.4,
+    5.9
+   ],
+   "pos": [
+    133.75,
+    1.9,
+    0.75
+   ],
+   "mat": "m_proxy"
+  },
+  {
+   "id": "px_t2",
+   "layer": "px_t2",
+   "shape": "box",
+   "size": [
+    6.5,
+    3.4,
+    5.9
+   ],
+   "pos": [
+    142.75,
+    1.9,
+    0.75
+   ],
+   "mat": "m_proxy"
+  },
+  {
+   "id": "px_t3",
+   "layer": "px_t3",
+   "shape": "box",
+   "size": [
+    6.5,
+    3.4,
+    5.9
+   ],
+   "pos": [
+    151.75,
+    1.9,
+    0.75
+   ],
+   "mat": "m_proxy"
+  }
+ ],
+ "actions": {
+  "e_tcs0": {
+   "type": "flow",
+   "layer": "e_gas",
+   "path": [
+    [
+     -2.75,
+     4.3,
+     -1.0
+    ],
+    [
+     -1.2,
+     4.38,
+     -1.0
+    ],
+    [
+     1.2,
+     4.38,
+     -0.9
+    ],
+    [
+     2.8,
+     4.1,
+     -0.9
+    ],
+    [
+     3.1,
+     3.82,
+     -0.9
+    ]
+   ],
+   "n": 4,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.13,
+   "shape": "mol",
+   "rate": 0.45,
+   "color": "tcs",
+   "rim": "tcsR",
+   "rimScale": 1.5,
+   "rimO": 0.6,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "tcs",
+   "track": false
+  },
+  "e_tcs1": {
+   "type": "flow",
+   "layer": "e_gas",
+   "path": [
+    [
+     -2.75,
+     4.3,
+     -0.35
+    ],
+    [
+     -1.2,
+     4.38,
+     -0.35
+    ],
+    [
+     1.2,
+     4.38,
+     -0.315
+    ],
+    [
+     2.8,
+     4.1,
+     -0.315
+    ],
+    [
+     3.1,
+     3.82,
+     -0.315
+    ]
+   ],
+   "n": 4,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.13,
+   "shape": "mol",
+   "rate": 0.45,
+   "color": "tcs",
+   "rim": "tcsR",
+   "rimScale": 1.5,
+   "rimO": 0.6,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "tcs",
+   "track": false
+  },
+  "e_tcs2": {
+   "type": "flow",
+   "layer": "e_gas",
+   "path": [
+    [
+     -2.75,
+     4.3,
+     0.3
+    ],
+    [
+     -1.2,
+     4.38,
+     0.3
+    ],
+    [
+     1.2,
+     4.38,
+     0.27
+    ],
+    [
+     2.8,
+     4.1,
+     0.27
+    ],
+    [
+     3.1,
+     3.82,
+     0.27
+    ]
+   ],
+   "n": 4,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.13,
+   "shape": "mol",
+   "rate": 0.45,
+   "color": "tcs",
+   "rim": "tcsR",
+   "rimScale": 1.5,
+   "rimO": 0.6,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "tcs",
+   "track": false
+  },
+  "e_tcs3": {
+   "type": "flow",
+   "layer": "e_gas",
+   "path": [
+    [
+     -2.75,
+     4.3,
+     0.95
+    ],
+    [
+     -1.2,
+     4.38,
+     0.95
+    ],
+    [
+     1.2,
+     4.38,
+     0.855
+    ],
+    [
+     2.8,
+     4.1,
+     0.855
+    ],
+    [
+     3.1,
+     3.82,
+     0.855
+    ]
+   ],
+   "n": 4,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.13,
+   "shape": "mol",
+   "rate": 0.45,
+   "color": "tcs",
+   "rim": "tcsR",
+   "rimScale": 1.5,
+   "rimO": 0.6,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "tcs",
+   "track": false
+  },
+  "e_h20": {
+   "type": "flow",
+   "layer": "e_gas",
+   "path": [
+    [
+     -2.75,
+     4.32,
+     -1.3
+    ],
+    [
+     0,
+     4.42,
+     -1.3
+    ],
+    [
+     2.8,
+     4.12,
+     -1.3
+    ],
+    [
+     3.1,
+     3.82,
+     -1.3
+    ]
+   ],
+   "n": 3,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.09,
+   "shape": "mol",
+   "rate": 0.55,
+   "color": "h2",
+   "rim": "h2R",
+   "rimScale": 1.5,
+   "rimO": 0.6,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "h2",
+   "track": false
+  },
+  "e_h21": {
+   "type": "flow",
+   "layer": "e_gas",
+   "path": [
+    [
+     -2.75,
+     4.32,
+     1.25
+    ],
+    [
+     0,
+     4.42,
+     1.25
+    ],
+    [
+     2.8,
+     4.12,
+     1.25
+    ],
+    [
+     3.1,
+     3.82,
+     1.25
+    ]
+   ],
+   "n": 3,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.09,
+   "shape": "mol",
+   "rate": 0.55,
+   "color": "h2",
+   "rim": "h2R",
+   "rimScale": 1.5,
+   "rimO": 0.6,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "h2",
+   "track": false
+  },
+  "e_gIn": {
+   "type": "flow",
+   "layer": "e_gas",
+   "path": [
+    [
+     -8.4,
+     6.4,
+     -1.6
+    ],
+    [
+     -8.4,
+     6.9,
+     -1.6
+    ],
+    [
+     -5.0,
+     6.9,
+     -1.6
+    ],
+    [
+     -5.0,
+     6.9,
+     0
+    ],
+    [
+     -5.0,
+     4.3,
+     0
+    ],
+    [
+     -3.65,
+     4.3,
+     0
+    ]
+   ],
+   "n": 6,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.09,
+   "shape": "liquid",
+   "rate": 0.6,
+   "color": "tcs",
+   "rim": "tcsR",
+   "rimScale": 1.5,
+   "rimO": 0.6,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "tcs",
+   "track": false,
+   "band": 0.07,
+   "bandO": 0.6
+  },
+  "e_dep0": {
+   "type": "flow",
+   "layer": "e_wafer",
+   "path": [
+    [
+     -0.8,
+     4.62,
+     -0.5
+    ],
+    [
+     -0.776,
+     4.22,
+     -0.485
+    ]
+   ],
+   "n": 2,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.08,
+   "shape": "dot",
+   "rate": 0.7,
+   "color": "si",
+   "rim": "eleR",
+   "rimScale": 1.5,
+   "rimO": 0.4,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "si",
+   "track": false
+  },
+  "e_dep1": {
+   "type": "flow",
+   "layer": "e_wafer",
+   "path": [
+    [
+     0.2,
+     4.62,
+     0.6
+    ],
+    [
+     0.194,
+     4.22,
+     0.582
+    ]
+   ],
+   "n": 2,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.08,
+   "shape": "dot",
+   "rate": 0.75,
+   "color": "si",
+   "rim": "eleR",
+   "rimScale": 1.5,
+   "rimO": 0.4,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "si",
+   "track": false
+  },
+  "e_dep2": {
+   "type": "flow",
+   "layer": "e_wafer",
+   "path": [
+    [
+     0.9,
+     4.62,
+     -0.3
+    ],
+    [
+     0.873,
+     4.22,
+     -0.291
+    ]
+   ],
+   "n": 2,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.08,
+   "shape": "dot",
+   "rate": 0.7999999999999999,
+   "color": "si",
+   "rim": "eleR",
+   "rimScale": 1.5,
+   "rimO": 0.4,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "si",
+   "track": false
+  },
+  "e_dep3": {
+   "type": "flow",
+   "layer": "e_wafer",
+   "path": [
+    [
+     -0.2,
+     4.62,
+     0.1
+    ],
+    [
+     -0.194,
+     4.22,
+     0.097
+    ]
+   ],
+   "n": 2,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.08,
+   "shape": "dot",
+   "rate": 0.85,
+   "color": "si",
+   "rim": "eleR",
+   "rimScale": 1.5,
+   "rimO": 0.4,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "si",
+   "track": false
+  },
+  "e_dep4": {
+   "type": "flow",
+   "layer": "e_wafer",
+   "path": [
+    [
+     0.5,
+     4.62,
+     -0.9
+    ],
+    [
+     0.485,
+     4.22,
+     -0.873
+    ]
+   ],
+   "n": 2,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.08,
+   "shape": "dot",
+   "rate": 0.8999999999999999,
+   "color": "si",
+   "rim": "eleR",
+   "rimScale": 1.5,
+   "rimO": 0.4,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "si",
+   "track": false
+  },
+  "e_dep5": {
+   "type": "flow",
+   "layer": "e_wafer",
+   "path": [
+    [
+     -0.6,
+     4.62,
+     0.8
+    ],
+    [
+     -0.582,
+     4.22,
+     0.776
+    ]
+   ],
+   "n": 2,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.08,
+   "shape": "dot",
+   "rate": 0.95,
+   "color": "si",
+   "rim": "eleR",
+   "rimScale": 1.5,
+   "rimO": 0.4,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "si",
+   "track": false
+  },
+  "e_lampOn": {
+   "type": "pulse",
+   "layer": "e_lamp",
+   "parts": [
+    "e_lampL"
+   ],
+   "color": "lampG",
+   "glow": 1.0,
+   "halo": 0.3,
+   "steady": true
+  },
+  "e_lampUOn": {
+   "type": "pulse",
+   "layer": "e_lampU",
+   "parts": [
+    "e_lampU"
+   ],
+   "color": "lampG",
+   "glow": 1.0,
+   "halo": 0.3,
+   "steady": true
+  },
+  "e_refOn": {
+   "type": "pulse",
+   "layer": "e_lamp",
+   "parts": [
+    "e_refL"
+   ],
+   "color": "lampG",
+   "glow": 0.35,
+   "halo": 0,
+   "steady": true
+  },
+  "e_hot": {
+   "type": "pulse",
+   "layer": "e_wafer",
+   "parts": [
+    "e_w"
+   ],
+   "color": "heat",
+   "glow": 0.45,
+   "halo": 0,
+   "steady": true
+  },
+  "e_suscHot": {
+   "type": "pulse",
+   "layer": "e_susc",
+   "parts": [
+    "e_susc"
+   ],
+   "color": "heat",
+   "glow": 0.5,
+   "halo": 0,
+   "steady": true
+  },
+  "e_noz": {
+   "type": "pulse",
+   "layer": "e_gas",
+   "parts": [
+    "e_noz"
+   ],
+   "color": "tcs",
+   "glow": 0.6,
+   "halo": 0,
+   "freq": 1.4
+  },
+  "e_ledG": {
+   "type": "pulse",
+   "layer": "e_body",
+   "parts": [
+    "e_twG"
+   ],
+   "color": "led",
+   "glow": 0.9,
+   "halo": 0,
+   "freq": 1.2
+  },
+  "e_g0On": {
+   "type": "pulse",
+   "layer": "e_g0",
+   "parts": [
+    "e_g0"
+   ],
+   "color": "epi",
+   "glow": 0.6,
+   "halo": 0,
+   "freq": 1.3
+  },
+  "e_g1On": {
+   "type": "pulse",
+   "layer": "e_g1",
+   "parts": [
+    "e_g1"
+   ],
+   "color": "epi",
+   "glow": 0.6,
+   "halo": 0,
+   "freq": 1.3
+  },
+  "e_g2On": {
+   "type": "pulse",
+   "layer": "e_g2",
+   "parts": [
+    "e_g2"
+   ],
+   "color": "epi",
+   "glow": 0.6,
+   "halo": 0,
+   "freq": 1.3
+  },
+  "e_rotS": {
+   "type": "rotate",
+   "layer": "e_susc",
+   "parts": [
+    "e_susc",
+    "e_suscM",
+    "e_pin"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pivot": [
+    0,
+    0,
+    0.0
+   ],
+   "rps": 0.35,
+   "rampSpin": true
+  },
+  "e_rotW": {
+   "type": "rotate",
+   "layer": "e_wafer",
+   "parts": [
+    "e_w",
+    "e_notch",
+    "e_flat"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pivot": [
+    0,
+    0,
+    0.0
+   ],
+   "rps": 0.35,
+   "rampSpin": true
+  },
+  "e_rotG0": {
+   "type": "rotate",
+   "layer": "e_g0",
+   "parts": [
+    "e_g0"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pivot": [
+    0,
+    0,
+    0.0
+   ],
+   "rps": 0.35,
+   "rampSpin": true
+  },
+  "e_rotG1": {
+   "type": "rotate",
+   "layer": "e_g1",
+   "parts": [
+    "e_g1"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pivot": [
+    0,
+    0,
+    0.0
+   ],
+   "rps": 0.35,
+   "rampSpin": true
+  },
+  "e_rotG2": {
+   "type": "rotate",
+   "layer": "e_g2",
+   "parts": [
+    "e_g2"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pivot": [
+    0,
+    0,
+    0.0
+   ],
+   "rps": 0.35,
+   "rampSpin": true
+  },
+  "e_heatW": {
+   "type": "wave",
+   "layer": "e_lampU",
+   "from": [
+    0,
+    4.5,
+    0.9
+   ],
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "reach": 1.0,
+   "count": 3,
+   "r0": 0.14,
+   "spread": 1.6,
+   "rate": 1.2,
+   "phase": 0,
+   "width": 0.2,
+   "color": "heat"
+  },
+  "k_p12On": {
+   "type": "pulse",
+   "layer": "k_p12",
+   "parts": [
+    "k_p12"
+   ],
+   "color": "#FFFFFF",
+   "glow": 0.45,
+   "halo": 0,
+   "freq": 1.1
+  },
+  "k_e12On": {
+   "type": "pulse",
+   "layer": "k_e12",
+   "parts": [
+    "k_e12L"
+   ],
+   "color": "epi",
+   "glow": 0.6,
+   "halo": 0,
+   "freq": 1.3
+  },
+  "k_w8On": {
+   "type": "pulse",
+   "layer": "k_w8",
+   "parts": [
+    "k_w8"
+   ],
+   "color": "#FFFFFF",
+   "glow": 0.45,
+   "halo": 0,
+   "freq": 1.1
+  },
+  "k_w6On": {
+   "type": "pulse",
+   "layer": "k_w6",
+   "parts": [
+    "k_w6"
+   ],
+   "color": "#FFFFFF",
+   "glow": 0.45,
+   "halo": 0,
+   "freq": 1.1
+  },
+  "x_dSOn": {
+   "type": "pulse",
+   "layer": "x_dS",
+   "parts": [
+    "x_dS"
+   ],
+   "color": "imp",
+   "glow": 0.9,
+   "halo": 0.5,
+   "freq": 2.0
+  },
+  "x_dEOn": {
+   "type": "pulse",
+   "layer": "x_dE",
+   "parts": [
+    "x_dE"
+   ],
+   "color": "imp",
+   "glow": 0.9,
+   "halo": 0.6,
+   "freq": 2.0
+  },
+  "x_lineOn": {
+   "type": "pulse",
+   "layer": "x_sub",
+   "parts": [
+    "x_line"
+   ],
+   "color": "ledA",
+   "glow": 0.8,
+   "halo": 0,
+   "steady": true
+  },
+  "m_uv": {
+   "type": "flow",
+   "layer": "m_mask",
+   "path": [
+    [
+     90.2,
+     7.6,
+     0.3
+    ],
+    [
+     90.2,
+     4.52,
+     0.3
+    ]
+   ],
+   "n": 4,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.1,
+   "shape": "liquid",
+   "rate": 0.8,
+   "color": "uv",
+   "rim": "uvR",
+   "rimScale": 1.5,
+   "rimO": 0.6,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "uv",
+   "track": false,
+   "band": 0.12,
+   "bandO": 0.5
+  },
+  "m_on": {
+   "type": "pulse",
+   "layer": "m_mask",
+   "parts": [
+    "m_cr"
+   ],
+   "color": "uv",
+   "glow": 0.5,
+   "halo": 0,
+   "freq": 1.2
+  },
+  "t_on0": {
+   "type": "pulse",
+   "layer": "t_fab0",
+   "parts": [
+    "g_w1",
+    "g_w2",
+    "g_h1_sawG",
+    "g_h2_sawG"
+   ],
+   "color": "#9CC3FF",
+   "glow": 0.7,
+   "halo": 0,
+   "freq": 1.2
+  },
+  "t_on1": {
+   "type": "pulse",
+   "layer": "t_fab1",
+   "parts": [
+    "f_w"
+   ],
+   "color": "#9CC3FF",
+   "glow": 0.7,
+   "halo": 0,
+   "freq": 1.2
+  },
+  "t_on2": {
+   "type": "pulse",
+   "layer": "t_fab2",
+   "parts": [
+    "w_w"
+   ],
+   "color": "#9CC3FF",
+   "glow": 0.7,
+   "halo": 0,
+   "freq": 1.2
+  },
+  "t_on3": {
+   "type": "pulse",
+   "layer": "t_fab3",
+   "parts": [
+    "e2_glow0",
+    "e2_glow1",
+    "e2_glow2"
+   ],
+   "color": "#FFC85A",
+   "glow": 0.7,
+   "halo": 0,
+   "freq": 1.2
+  },
+  "n_uv": {
+   "type": "flow",
+   "layer": "n_mask",
+   "path": [
+    [
+     180,
+     7.5,
+     0
+    ],
+    [
+     180,
+     5.92,
+     0
+    ],
+    [
+     180,
+     4.0,
+     0
+    ],
+    [
+     180,
+     2.36,
+     0
+    ]
+   ],
+   "n": 5,
+   "lanes": 1,
+   "laneGap": 0.2,
+   "laneDir": [
+    1,
+    0,
+    0
+   ],
+   "size": 0.1,
+   "shape": "liquid",
+   "rate": 0.8,
+   "color": "uv",
+   "rim": "uvR",
+   "rimScale": 1.5,
+   "rimO": 0.6,
+   "trail": 0,
+   "trailGap": 0.03,
+   "trailColor": "uv",
+   "track": false,
+   "band": 0.14,
+   "bandO": 0.5
+  },
+  "n_on": {
+   "type": "pulse",
+   "layer": "n_mask",
+   "parts": [
+    "n_cr"
+   ],
+   "color": "uv",
+   "glow": 0.5,
+   "halo": 0,
+   "freq": 1.2
+  },
+  "n_wOn": {
+   "type": "pulse",
+   "layer": "n_w",
+   "parts": [
+    "n_wL"
+   ],
+   "color": "uv",
+   "glow": 0.5,
+   "halo": 0,
+   "freq": 1.2
+  }
+ },
+ "pose": {
+  "yaw0": 0,
+  "yawIso": 0,
+  "drift": 0
+ },
+ "camera": {
+  "stand": {
+   "d": 60,
+   "elev": 22,
+   "y": 4
+  }
+ },
+ "fx": {
+  "dpr": 1,
+  "srcPx": 30,
+  "shadows": 0,
+  "ghost": false,
+  "guides": false,
+  "fog": false,
+  "dust": false,
+  "vaporSprites": false,
+  "shimmer": false
+ }
+}

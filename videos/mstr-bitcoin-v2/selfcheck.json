@@ -1,0 +1,174 @@
+{
+ "slug": "mstr-bitcoin-v2",
+ "at": "2026-11-11T12:32:07.775Z",
+ "sample": false,
+ "gates": {
+  "determinism": true,
+  "fastMotionRatio>=0.06": true,
+  "midEmptyFrames==0": true,
+  "staticRunsOver1_5s==0": true,
+  "hookDiffs>3": true,
+  "jumpFrames==0": true,
+  "transitionOccupancy>=60%": true,
+  "review>=8": true
+ },
+ "determinism": {
+  "frame": 1031,
+  "same": true
+ },
+ "grid9": {
+  "frames": [
+   30,
+   286,
+   608,
+   782,
+   1095,
+   1282,
+   1659,
+   1794,
+   2012
+  ],
+  "file": "out/mstr-bitcoin-v2/selfcheck/grid9.png"
+ },
+ "strip": {
+  "frames": [
+   114,
+   291,
+   476,
+   624,
+   784,
+   955,
+   1117,
+   1290,
+   1492,
+   1661,
+   1827,
+   1961,
+   2050
+  ],
+  "file": "out/mstr-bitcoin-v2/selfcheck/strip.png"
+ },
+ "pixel": {
+  "frames": 2062,
+  "fastMotionRatio": 0.155,
+  "midEmptyFrames": [],
+  "staticRunsOver1_5s": [],
+  "hookDiffs": {
+   "0-15": 5.94,
+   "0-30": 8.5,
+   "0-45": 15.28,
+   "0-60": 16.83,
+   "15-30": 4.54,
+   "15-45": 11.1,
+   "15-60": 12.65,
+   "30-45": 6.68,
+   "30-60": 8.23,
+   "45-60": 3.11
+  },
+  "jumpFrames": [],
+  "transitionOccupancy": [
+   {
+    "start": 114,
+    "minOcc": 8.78,
+    "ref": 11.72,
+    "ratio": 0.75,
+    "ok": true
+   },
+   {
+    "start": 291,
+    "minOcc": 8.29,
+    "ref": 8.73,
+    "ratio": 0.95,
+    "ok": true
+   },
+   {
+    "start": 476,
+    "minOcc": 9.19,
+    "ref": 10.1,
+    "ratio": 0.91,
+    "ok": true
+   },
+   {
+    "start": 624,
+    "minOcc": 8.33,
+    "ref": 13.66,
+    "ratio": 0.61,
+    "ok": true
+   },
+   {
+    "start": 784,
+    "minOcc": 15.86,
+    "ref": 17.48,
+    "ratio": 0.91,
+    "ok": true
+   },
+   {
+    "start": 955,
+    "minOcc": 9.42,
+    "ref": 15.51,
+    "ratio": 0.61,
+    "ok": true
+   },
+   {
+    "start": 1117,
+    "minOcc": 11.21,
+    "ref": 11.35,
+    "ratio": 0.99,
+    "ok": true
+   },
+   {
+    "start": 1290,
+    "minOcc": 9.61,
+    "ref": 10.75,
+    "ratio": 0.89,
+    "ok": true
+   },
+   {
+    "start": 1492,
+    "minOcc": 17.17,
+    "ref": 21.97,
+    "ratio": 0.78,
+    "ok": true
+   },
+   {
+    "start": 1661,
+    "minOcc": 11.42,
+    "ref": 14.25,
+    "ratio": 0.8,
+    "ok": true
+   },
+   {
+    "start": 1827,
+    "minOcc": 12.42,
+    "ref": 13.49,
+    "ratio": 0.92,
+    "ok": true
+   },
+   {
+    "start": 1961,
+    "minOcc": 11.3,
+    "ref": 13.2,
+    "ratio": 0.86,
+    "ok": true
+   }
+  ],
+  "gates": {
+   "fastMotionRatio>=0.06": true,
+   "midEmptyFrames==0": true,
+   "staticRunsOver1_5s==0": true,
+   "hookDiffs>3": true,
+   "jumpFrames==0": true,
+   "transitionOccupancy>=60%": true
+  },
+  "pass": true
+ },
+ "review": {
+  "前 2 秒抓人": 8,
+  "手機上看得清": 8,
+  "動作自然": 8,
+  "畫面變化": 8,
+  "構圖": 8,
+  "聲畫匹配": 8
+ },
+ "pass": true
+}

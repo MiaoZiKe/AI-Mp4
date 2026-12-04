@@ -1,0 +1,2898 @@
+{
+ "slug": "tech-cowos",
+ "title": "AI 晶片卡在這三層｜CoWoS 是什麼",
+ "asOf": "2026/11/12",
+ "styleVersion": 3,
+ "skin": "blueprint",
+ "channel": {
+  "name": "科技",
+  "tag": "科技拆開看",
+  "slogan": "一次拆開一個名詞"
+ },
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "style": "用台灣人平常講話的口音，語氣沉穩認真一點，語速比平常稍快，咬字清楚"
+ },
+ "cover": {
+  "camera": {
+   "to": [
+    540,
+    960,
+    1
+   ]
+  },
+  "items": [
+   {
+    "type": "strip",
+    "layer": "screen",
+    "paper": "strip-hook",
+    "x": 540,
+    "y": 640,
+    "w": 900,
+    "rot": -1.4,
+    "align": "left",
+    "pad": [
+     70,
+     26
+    ],
+    "lines": [
+     {
+      "t": "AI 晶片",
+      "size": 132,
+      "lh": 1.08
+     },
+     {
+      "t": "卡在這 {3 層}",
+      "size": 124,
+      "accentSize": 172,
+      "lh": 1.1
+     },
+     {
+      "t": "晶片、中介層、基板",
+      "size": 54,
+      "color": "ink3",
+      "lh": 1.3,
+      "mt": 10
+     }
+    ],
+    "tape": [
+     {
+      "asset": "tape-y",
+      "x": 150,
+      "y": 8,
+      "rot": -5
+     },
+     {
+      "asset": "tape-m",
+      "x": 790,
+      "y": 0,
+      "rot": 4
+     }
+    ]
+   },
+   {
+    "type": "strip",
+    "paper": "chipb",
+    "x": 540,
+    "y": 1025,
+    "w": 320,
+    "lines": [
+     {
+      "t": "運算晶片",
+      "size": 56
+     }
+    ],
+    "pad": [
+     16,
+     16
+    ]
+   },
+   {
+    "asset": "mem",
+    "x": 258,
+    "y": 1025,
+    "w": 68,
+    "grid": {
+     "cols": 3,
+     "rows": 1,
+     "dx": 76,
+     "dy": 0
+    }
+   },
+   {
+    "asset": "mem",
+    "x": 822,
+    "y": 1025,
+    "w": 68,
+    "grid": {
+     "cols": 3,
+     "rows": 1,
+     "dx": 76,
+     "dy": 0
+    }
+   },
+   {
+    "asset": "dot-s",
+    "x": 540,
+    "y": 1112,
+    "w": 18,
+    "grid": {
+     "cols": 30,
+     "rows": 1,
+     "dx": 24,
+     "dy": 0
+    }
+   },
+   {
+    "type": "strip",
+    "paper": "ip",
+    "x": 540,
+    "y": 1180,
+    "w": 800,
+    "lines": [
+     {
+      "t": "中介層",
+      "size": 50
+     }
+    ],
+    "pad": [
+     20,
+     6
+    ]
+   },
+   {
+    "asset": "dot-l",
+    "x": 540,
+    "y": 1248,
+    "w": 40,
+    "grid": {
+     "cols": 7,
+     "rows": 1,
+     "dx": 116,
+     "dy": 0
+    }
+   },
+   {
+    "type": "strip",
+    "paper": "sub",
+    "x": 540,
+    "y": 1335,
+    "w": 900,
+    "lines": [
+     {
+      "t": "基板",
+      "size": 64
+     }
+    ]
+   },
+   {
+    "type": "strip",
+    "paper": "strip-yellow",
+    "layer": "screen",
+    "x": 570,
+    "y": 1560,
+    "w": 760,
+    "rot": 2.5,
+    "z": 4,
+    "pad": [
+     26,
+     24
+    ],
+    "lines": [
+     {
+      "t": "CoWoS 是什麼？",
+      "size": 72,
+      "ls": 0
+     }
+    ],
+    "tape": [
+     {
+      "asset": "tape-m",
+      "x": 560,
+      "y": 6,
+      "rot": 8,
+      "w": 170
+     }
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "beat": "hook",
+   "sentence": 1,
+   "para": 1,
+   "narration": "AI 晶片老是不夠賣，問題不只在晶片本身。",
+   "tts": "A I 晶片老是不夠賣，問題不只在晶片本身。",
+   "subtitle": {
+    "zh": "AI 晶片老是不夠賣\n問題不只在\n晶片本身",
+    "en": "AI chips keep selling out. | The problem isn't only | the chip itself."
+   },
+   "keywords": [
+    "不夠賣",
+    "不只"
+   ],
+   "cues": [
+    {
+     "id": "short",
+     "text": "不夠賣"
+    },
+    {
+     "id": "notonly",
+     "text": "不只在"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "camera": {
+     "to": [
+      540,
+      960,
+      1
+     ]
+    },
+    "items": [
+     {
+      "type": "strip",
+      "layer": "screen",
+      "paper": "strip-hook",
+      "x": 540,
+      "y": 600,
+      "w": 900,
+      "rot": -1.4,
+      "align": "left",
+      "pad": [
+       70,
+       26
+      ],
+      "lines": [
+       {
+        "t": "AI 晶片",
+        "size": 132,
+        "lh": 1.08
+       },
+       {
+        "t": "卡在這 {3 層}",
+        "size": 124,
+        "accentSize": 172,
+        "lh": 1.1
+       },
+       {
+        "t": "問題[不只]在晶片本身",
+        "size": 54,
+        "color": "ink3",
+        "lh": 1.3,
+        "mt": 10
+       }
+      ],
+      "tape": [
+       {
+        "asset": "tape-y",
+        "x": 150,
+        "y": 8,
+        "rot": -5
+       },
+       {
+        "asset": "tape-m",
+        "x": 790,
+        "y": 0,
+        "rot": 4
+       }
+      ],
+      "id": "hook",
+      "state": {
+       "mark": 0
+      },
+      "set": [
+       {
+        "at": "notonly",
+        "mark": 1
+       }
+      ],
+      "to": "top"
+     },
+     {
+      "type": "strip",
+      "paper": "polaroid-aisle",
+      "caption": true,
+      "x": 300,
+      "y": 1085,
+      "w": 380,
+      "lines": [
+       {
+        "t": "AI 伺服器機房",
+        "size": 56
+       }
+      ],
+      "id": "aisle",
+      "rot": -4,
+      "z": 2,
+      "tape": [
+       {
+        "asset": "tape-r",
+        "x": 250,
+        "y": 4,
+        "rot": 3,
+        "w": 170
+       }
+      ],
+      "to": "left",
+      "until": "s01.notonly-12"
+     },
+     {
+      "type": "strip",
+      "paper": "polaroid-chip2",
+      "caption": true,
+      "x": 770,
+      "y": 1075,
+      "w": 380,
+      "lines": [
+       {
+        "t": "晶片",
+        "size": 56
+       }
+      ],
+      "rot": 4,
+      "z": 2,
+      "at": "start+8",
+      "from": "slam",
+      "to": "right",
+      "tape": [
+       {
+        "asset": "tape-y",
+        "x": 230,
+        "y": 4,
+        "rot": -3,
+        "w": 170
+       }
+      ]
+     },
+     {
+      "type": "strip",
+      "paper": "tag-red",
+      "x": 770,
+      "y": 1010,
+      "w": 360,
+      "lines": [
+       {
+        "t": "缺貨中",
+        "size": 78,
+        "color": "white",
+        "ls": 0.08
+       }
+      ],
+      "rot": 5,
+      "z": 3,
+      "at": "short",
+      "from": "slam",
+      "to": "right"
+     },
+     {
+      "type": "strip",
+      "paper": "tag-red",
+      "x": 300,
+      "y": 1020,
+      "w": 360,
+      "lines": [
+       {
+        "t": "缺貨中",
+        "size": 78,
+        "color": "white",
+        "ls": 0.08
+       }
+      ],
+      "rot": -6,
+      "z": 3,
+      "at": "short+8",
+      "from": "slam",
+      "until": "s01.notonly-12",
+      "to": "left"
+     },
+     {
+      "type": "path",
+      "pts": [
+       [
+        800,
+        1250
+       ],
+       [
+        880,
+        1500
+       ],
+       [
+        700,
+        1780
+       ],
+       [
+        540,
+        1900
+       ]
+      ],
+      "state": {
+       "grow": 0
+      },
+      "set": [
+       {
+        "at": "end-12",
+        "grow": 1
+       }
+      ],
+      "until": "s03"
+     }
+    ]
+   },
+   "sources": []
+  },
+  {
+   "id": "s02",
+   "beat": "hook",
+   "sentence": 2,
+   "para": 1,
+   "narration": "還有一關在後面，叫做 CoWoS。",
+   "tts": "還有一關在後面，叫做 CoWoS。",
+   "subtitle": {
+    "zh": "還有一關在後面\n叫做 CoWoS",
+    "en": "There's one more step after it, | called CoWoS."
+   },
+   "keywords": [
+    "CoWoS"
+   ],
+   "cues": [
+    {
+     "id": "gate",
+     "text": "還有一關"
+    },
+    {
+     "id": "name",
+     "text": "叫做"
+    }
+   ],
+   "pauseAfter": 0.25,
+   "component": "PaperScene",
+   "props": {
+    "camera": {
+     "to": [
+      540,
+      2575,
+      1
+     ],
+     "dur": 18
+    },
+    "punch": "name",
+    "items": [
+     {
+      "type": "path",
+      "id": "o-sub",
+      "pts": [
+       [
+        90,
+        2505
+       ],
+       [
+        990,
+        2505
+       ],
+       [
+        990,
+        2635
+       ],
+       [
+        90,
+        2635
+       ],
+       [
+        90,
+        2505
+       ]
+      ],
+      "dash": 0.45,
+      "state": {
+       "grow": 0
+      },
+      "set": [
+       {
+        "at": "gate",
+        "grow": 1
+       }
+      ],
+      "until": "s07.sub"
+     },
+     {
+      "type": "path",
+      "id": "o-ip",
+      "pts": [
+       [
+        140,
+        2375
+       ],
+       [
+        940,
+        2375
+       ],
+       [
+        940,
+        2455
+       ],
+       [
+        140,
+        2455
+       ],
+       [
+        140,
+        2375
+       ]
+      ],
+      "dash": 0.45,
+      "state": {
+       "grow": 0
+      },
+      "set": [
+       {
+        "at": "gate+8",
+        "grow": 1
+       }
+      ],
+      "until": "s08.ip"
+     },
+     {
+      "type": "path",
+      "id": "o-ch",
+      "pts": [
+       [
+        148,
+        2195
+       ],
+       [
+        932,
+        2195
+       ],
+       [
+        932,
+        2325
+       ],
+       [
+        148,
+        2325
+       ],
+       [
+        148,
+        2195
+       ]
+      ],
+      "dash": 0.45,
+      "state": {
+       "grow": 0
+      },
+      "set": [
+       {
+        "at": "gate+16",
+        "grow": 1
+       }
+      ],
+      "until": "s06.chip"
+     },
+     {
+      "type": "strip",
+      "paper": "strip-white",
+      "x": 350,
+      "y": 2050,
+      "w": 440,
+      "lines": [
+       {
+        "t": "CoWoS",
+        "size": 150
+       }
+      ],
+      "id": "title",
+      "rot": -2,
+      "z": 7,
+      "at": "name",
+      "from": "slam",
+      "until": "s12",
+      "tape": [
+       {
+        "asset": "tape-y",
+        "x": 120,
+        "y": 6,
+        "rot": -6,
+        "w": 170
+       }
+      ]
+     }
+    ]
+   },
+   "sources": []
+  },
+  {
+   "id": "s03",
+   "beat": "mechanism",
+   "sentence": 3,
+   "para": 2,
+   "narration": "CoWoS 是台積電的先進封裝。",
+   "tts": "CoWoS 是台積電的先進封裝。",
+   "subtitle": {
+    "zh": "CoWoS 是台積電的\n先進封裝",
+    "en": "CoWoS is TSMC's | advanced packaging."
+   },
+   "keywords": [
+    "先進封裝"
+   ],
+   "cues": [
+    {
+     "id": "pkg",
+     "text": "先進封裝"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "items": [
+     {
+      "asset": "sheet-big",
+      "id": "sheet",
+      "x": 540,
+      "y": 2500,
+      "w": 940,
+      "z": 5,
+      "at": "start",
+      "from": "bottom",
+      "until": "s05",
+      "to": "bottom"
+     },
+     {
+      "type": "strip",
+      "paper": "polaroid-chip2",
+      "caption": true,
+      "x": 320,
+      "y": 2500,
+      "w": 400,
+      "lines": [
+       {
+        "t": "封裝好的晶片",
+        "size": 56
+       }
+      ],
+      "rot": -3,
+      "z": 6,
+      "at": "voice+6",
+      "from": "left",
+      "to": "left",
+      "tape": [
+       {
+        "asset": "tape-m",
+        "x": 250,
+        "y": 4,
+        "rot": 3,
+        "w": 170
+       }
+      ]
+     },
+     {
+      "type": "strip",
+      "paper": "label",
+      "x": 770,
+      "y": 2450,
+      "w": 400,
+      "lines": [
+       {
+        "t": "台積電的",
+        "size": 64
+       },
+       {
+        "t": "[先進封裝]",
+        "size": 88
+       }
+      ],
+      "rot": 3,
+      "z": 6,
+      "at": "pkg",
+      "from": "slam",
+      "to": "right"
+     }
+    ]
+   },
+   "sources": [
+    "來源：台積電 3DFabric 技術頁"
+   ]
+  },
+  {
+   "id": "s04",
+   "beat": "mechanism",
+   "sentence": 4,
+   "para": 2,
+   "narration": "封裝，就是把晶片接上線路、包起來。",
+   "tts": "封裝，就是把晶片接上線路、包起來。",
+   "subtitle": {
+    "zh": "封裝就是把晶片接上線路\n包起來",
+    "en": "Packaging means wiring up a chip | and sealing it."
+   },
+   "keywords": [
+    "接上線路",
+    "包起來"
+   ],
+   "cues": [
+    {
+     "id": "wire",
+     "text": "接上線路"
+    },
+    {
+     "id": "wrap",
+     "text": "包起來"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "items": [
+     {
+      "type": "strip",
+      "paper": "die",
+      "x": 540,
+      "y": 2420,
+      "w": 230,
+      "lines": [
+       {
+        "t": "晶片",
+        "size": 76
+       }
+      ],
+      "z": 6,
+      "at": "voice",
+      "pad": [
+       10,
+       10
+      ]
+     },
+     {
+      "asset": "dot-leg",
+      "x": 540,
+      "y": 2578,
+      "w": 16,
+      "z": 6,
+      "at": "wire",
+      "grid": {
+       "cols": 6,
+       "rows": 1,
+       "dx": 38,
+       "dy": 0
+      }
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 850,
+      "y": 2262,
+      "w": 300,
+      "lines": [
+       {
+        "t": "接上線路",
+        "size": 72
+       }
+      ],
+      "rot": 4,
+      "z": 7,
+      "at": "wire+4"
+     },
+     {
+      "type": "strip",
+      "paper": "polaroid-chip",
+      "caption": true,
+      "x": 480,
+      "y": 2470,
+      "w": 470,
+      "lines": [
+       {
+        "t": "包起來，有腳可以接",
+        "size": 50
+       }
+      ],
+      "rot": -2,
+      "z": 8,
+      "at": "wrap",
+      "from": "slam",
+      "tape": [
+       {
+        "asset": "tape-y",
+        "x": 250,
+        "y": 4,
+        "rot": -3,
+        "w": 170
+       }
+      ]
+     }
+    ]
+   },
+   "sources": []
+  },
+  {
+   "id": "s05",
+   "beat": "mechanism",
+   "sentence": 5,
+   "para": 2,
+   "narration": "它把東西疊成三層。",
+   "tts": "它把東西疊成三層。",
+   "subtitle": {
+    "zh": "它把東西\n疊成三層",
+    "en": "It stacks things | into three layers."
+   },
+   "keywords": [
+    "三層"
+   ],
+   "cues": [
+    {
+     "id": "three",
+     "text": "三層"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "punch": "three",
+    "items": [
+     {
+      "type": "strip",
+      "paper": "strip-yellow",
+      "x": 800,
+      "y": 2055,
+      "w": 320,
+      "lines": [
+       {
+        "t": "3 層",
+        "size": 150
+       }
+      ],
+      "rot": 3,
+      "z": 7,
+      "at": "three",
+      "from": "slam",
+      "until": "s06",
+      "to": "right"
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 540,
+      "y": 2570,
+      "w": 270,
+      "lines": [
+       {
+        "t": "第 1 層",
+        "size": 86
+       }
+      ],
+      "z": 4,
+      "rot": -2,
+      "at": "three",
+      "until": "s07.sub"
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 540,
+      "y": 2415,
+      "w": 270,
+      "lines": [
+       {
+        "t": "第 2 層",
+        "size": 86
+       }
+      ],
+      "z": 4,
+      "rot": 2,
+      "at": "three+4",
+      "until": "s08.ip"
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 540,
+      "y": 2260,
+      "w": 270,
+      "lines": [
+       {
+        "t": "第 3 層",
+        "size": 86
+       }
+      ],
+      "z": 4,
+      "rot": -1,
+      "at": "three+8",
+      "until": "s06.chip"
+     }
+    ]
+   },
+   "sources": []
+  },
+  {
+   "id": "s06",
+   "beat": "mechanism",
+   "sentence": 6,
+   "para": 2,
+   "narration": "最上層是運算晶片，旁邊排著記憶體。",
+   "tts": "最上層是運算晶片，旁邊排著記憶體。",
+   "subtitle": {
+    "zh": "最上層是運算晶片\n旁邊排著記憶體",
+    "en": "On top: the compute chip, | with memory lined up beside it."
+   },
+   "keywords": [
+    "運算晶片",
+    "記憶體"
+   ],
+   "cues": [
+    {
+     "id": "chip",
+     "text": "運算晶片"
+    },
+    {
+     "id": "mem",
+     "text": "記憶體"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "camera": {
+     "to": [
+      540,
+      2520,
+      1.05
+     ],
+     "dur": 12
+    },
+    "items": [
+     {
+      "type": "strip",
+      "paper": "chipb",
+      "x": 540,
+      "y": 2260,
+      "w": 320,
+      "lines": [
+       {
+        "t": "運算晶片",
+        "size": 56
+       }
+      ],
+      "id": "chip",
+      "z": 2,
+      "pad": [
+       16,
+       16
+      ],
+      "at": "chip",
+      "from": "slam",
+      "until": "end"
+     },
+     {
+      "asset": "mem",
+      "id": "memL",
+      "x": 258,
+      "y": 2260,
+      "w": 68,
+      "z": 2,
+      "at": "mem-24",
+      "grid": {
+       "cols": 3,
+       "rows": 1,
+       "dx": 76,
+       "dy": 0
+      },
+      "until": "end"
+     },
+     {
+      "asset": "mem",
+      "id": "memR",
+      "x": 822,
+      "y": 2260,
+      "w": 68,
+      "z": 2,
+      "at": "mem-14",
+      "grid": {
+       "cols": 3,
+       "rows": 1,
+       "dx": 76,
+       "dy": 0
+      },
+      "until": "end"
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 822,
+      "y": 2122,
+      "w": 250,
+      "lines": [
+       {
+        "t": "記憶體",
+        "size": 90
+       }
+      ],
+      "id": "memlabel",
+      "rot": 3,
+      "z": 6,
+      "at": "mem",
+      "until": "s08"
+     }
+    ]
+   },
+   "sources": []
+  },
+  {
+   "id": "s07",
+   "beat": "mechanism",
+   "sentence": 7,
+   "para": 2,
+   "narration": "最下層是基板，接到主機板。",
+   "tts": "最下層是基板，接到主機板。",
+   "subtitle": {
+    "zh": "最下層是基板\n接到主機板",
+    "en": "At the bottom: the substrate, | which connects to the motherboard."
+   },
+   "keywords": [
+    "基板"
+   ],
+   "cues": [
+    {
+     "id": "sub",
+     "text": "基板"
+    },
+    {
+     "id": "board",
+     "text": "主機板"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "camera": {
+     "to": [
+      540,
+      2640,
+      1
+     ],
+     "dur": 12
+    },
+    "items": [
+     {
+      "type": "strip",
+      "paper": "sub",
+      "x": 540,
+      "y": 2570,
+      "w": 900,
+      "lines": [
+       {
+        "t": "基板",
+        "size": 64
+       }
+      ],
+      "id": "sub",
+      "z": 2,
+      "at": "sub",
+      "from": "bottom",
+      "until": "end"
+     },
+     {
+      "type": "strip",
+      "paper": "polaroid-board",
+      "caption": true,
+      "x": 540,
+      "y": 2780,
+      "w": 360,
+      "lines": [
+       {
+        "t": "主機板",
+        "size": 56
+       }
+      ],
+      "rot": 3,
+      "z": 6,
+      "at": "board",
+      "from": "bottom",
+      "to": "bottom",
+      "tape": [
+       {
+        "asset": "tape-b",
+        "x": 250,
+        "y": 4,
+        "rot": -3,
+        "w": 170
+       }
+      ]
+     }
+    ]
+   },
+   "sources": []
+  },
+  {
+   "id": "s08",
+   "beat": "mechanism",
+   "sentence": 8,
+   "para": 2,
+   "narration": "中間那片叫中介層，通常用矽做，線路比基板細很多。",
+   "tts": "中間那片叫中介層，通常用矽做，線路比基板細很多。",
+   "subtitle": {
+    "zh": "中間那片叫中介層\n通常用矽做\n線路比基板細很多",
+    "en": "The middle piece is the interposer, | usually made of silicon, | and wired far more finely."
+   },
+   "keywords": [
+    "中介層",
+    "矽",
+    "細很多"
+   ],
+   "cues": [
+    {
+     "id": "mid",
+     "text": "中間那片"
+    },
+    {
+     "id": "ip",
+     "text": "中介層"
+    },
+    {
+     "id": "si",
+     "text": "矽"
+    },
+    {
+     "id": "fine",
+     "text": "細很多"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "camera": {
+     "to": [
+      540,
+      2575,
+      1
+     ],
+     "dur": 12
+    },
+    "items": [
+     {
+      "asset": "circle",
+      "x": 540,
+      "y": 2415,
+      "w": 330,
+      "z": 8,
+      "at": "mid",
+      "until": "s08.ip"
+     },
+     {
+      "type": "strip",
+      "paper": "ip",
+      "x": 540,
+      "y": 2415,
+      "w": 800,
+      "lines": [
+       {
+        "t": "中介層",
+        "size": 50
+       }
+      ],
+      "id": "ip",
+      "z": 2,
+      "pad": [
+       20,
+       6
+      ],
+      "at": "ip",
+      "from": "slam",
+      "until": "end"
+     },
+     {
+      "type": "strip",
+      "paper": "label",
+      "x": 540,
+      "y": 2790,
+      "w": 380,
+      "lines": [
+       {
+        "t": "通常用[矽]做",
+        "size": 84
+       }
+      ],
+      "rot": -2,
+      "z": 6,
+      "at": "si",
+      "until": "s08.fine"
+     },
+     {
+      "asset": "dot-fine",
+      "x": 290,
+      "y": 2725,
+      "w": 6,
+      "z": 5,
+      "at": "fine",
+      "grid": {
+       "cols": 16,
+       "rows": 1,
+       "dx": 16,
+       "dy": 0
+      }
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 290,
+      "y": 2826,
+      "w": 330,
+      "lines": [
+       {
+        "t": "中介層：細",
+        "size": 64
+       }
+      ],
+      "rot": -2,
+      "z": 6,
+      "at": "fine"
+     },
+     {
+      "asset": "dot-thick",
+      "x": 790,
+      "y": 2725,
+      "w": 26,
+      "z": 5,
+      "at": "fine+6",
+      "grid": {
+       "cols": 4,
+       "rows": 1,
+       "dx": 62,
+       "dy": 0
+      }
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 790,
+      "y": 2826,
+      "w": 330,
+      "lines": [
+       {
+        "t": "基板：粗",
+        "size": 64
+       }
+      ],
+      "rot": 2,
+      "z": 6,
+      "at": "fine+6"
+     }
+    ]
+   },
+   "sources": [
+    "來源：台積電 3DFabric 技術頁"
+   ]
+  },
+  {
+   "id": "s09",
+   "beat": "twist",
+   "sentence": 9,
+   "para": 3,
+   "narration": "為什麼非要多這一片？",
+   "tts": "為什麼非要多這一片？",
+   "subtitle": {
+    "zh": "為什麼\n非要多這一片？",
+    "en": "Why add | this extra piece at all?"
+   },
+   "keywords": [
+    "多這一片"
+   ],
+   "cues": [
+    {
+     "id": "why",
+     "text": "為什麼"
+    },
+    {
+     "id": "extra",
+     "text": "多這一片"
+    }
+   ],
+   "pauseAfter": 0.35,
+   "component": "PaperScene",
+   "props": {
+    "items": [
+     {
+      "asset": "circle",
+      "x": 540,
+      "y": 2415,
+      "w": 480,
+      "z": 8,
+      "at": "why",
+      "until": "s09.extra"
+     },
+     {
+      "ref": "ip",
+      "at": "extra",
+      "x": 1500,
+      "dur": 10,
+      "ease": "exit"
+     },
+     {
+      "asset": "qmark",
+      "x": 540,
+      "y": 2415,
+      "w": 104,
+      "z": 8,
+      "at": "extra+6",
+      "from": "slam",
+      "until": "s10"
+     }
+    ]
+   },
+   "sources": []
+  },
+  {
+   "id": "s10",
+   "beat": "twist",
+   "sentence": 10,
+   "para": 3,
+   "narration": "因為晶片接點太密，基板線路太粗，接不上。",
+   "tts": "因為晶片接點太密，基板線路太粗，接不上。",
+   "subtitle": {
+    "zh": "因為晶片接點太密\n基板線路太粗，接不上",
+    "en": "The chip's contacts are too dense, | the substrate's wiring too coarse to meet."
+   },
+   "keywords": [
+    "太密",
+    "太粗",
+    "接不上"
+   ],
+   "cues": [
+    {
+     "id": "dense",
+     "text": "太密"
+    },
+    {
+     "id": "coarse",
+     "text": "太粗"
+    },
+    {
+     "id": "fail",
+     "text": "接不上"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "camera": {
+     "to": [
+      540,
+      2440,
+      1.15
+     ],
+     "dur": 12
+    },
+    "punch": "fail",
+    "items": [
+     {
+      "asset": "dot-s",
+      "id": "dense",
+      "x": 500,
+      "y": 2347,
+      "w": 18,
+      "z": 3,
+      "at": "dense",
+      "grid": {
+       "cols": 26,
+       "rows": 1,
+       "dx": 24,
+       "dy": 0
+      },
+      "until": "end"
+     },
+     {
+      "asset": "dot-stub",
+      "x": 500,
+      "y": 2383,
+      "w": 6,
+      "z": 3,
+      "at": "dense+6",
+      "grid": {
+       "cols": 26,
+       "rows": 1,
+       "dx": 24,
+       "dy": 0
+      }
+     },
+     {
+      "type": "strip",
+      "paper": "note-yellow",
+      "x": 892,
+      "y": 2345,
+      "w": 104,
+      "lines": [
+       {
+        "t": "密",
+        "size": 240
+       }
+      ],
+      "rot": 5,
+      "z": 6,
+      "at": "dense",
+      "from": "slam"
+     },
+     {
+      "asset": "dot-l",
+      "id": "coarse",
+      "x": 500,
+      "y": 2483,
+      "w": 40,
+      "z": 3,
+      "at": "coarse",
+      "grid": {
+       "cols": 6,
+       "rows": 1,
+       "dx": 116,
+       "dy": 0
+      },
+      "until": "end"
+     },
+     {
+      "type": "strip",
+      "paper": "note-yellow",
+      "x": 892,
+      "y": 2485,
+      "w": 104,
+      "lines": [
+       {
+        "t": "粗",
+        "size": 240
+       }
+      ],
+      "rot": -4,
+      "z": 6,
+      "at": "coarse",
+      "from": "slam"
+     },
+     {
+      "asset": "cross-0",
+      "x": 500,
+      "y": 2428,
+      "w": 110,
+      "z": 9,
+      "at": "fail",
+      "from": "slam",
+      "until": "s11.adapter"
+     },
+     {
+      "asset": "cross-1",
+      "x": 500,
+      "y": 2428,
+      "w": 110,
+      "z": 9,
+      "at": "fail+3",
+      "from": "slam",
+      "until": "s11.adapter"
+     }
+    ]
+   },
+   "sources": [
+    "來源：台積電 Hot Chips 2021 簡報"
+   ]
+  },
+  {
+   "id": "s11",
+   "beat": "twist",
+   "sentence": 11,
+   "para": 3,
+   "narration": "中介層就像轉接板，讓兩邊靠得近、傳得快。",
+   "tts": "中介層就像轉接板，讓兩邊靠得近、傳得快。",
+   "subtitle": {
+    "zh": "中介層就像轉接板\n讓兩邊靠得近\n傳得快",
+    "en": "The interposer works like an adapter, | keeping the two sides close | and fast."
+   },
+   "keywords": [
+    "轉接板",
+    "靠得近",
+    "傳得快"
+   ],
+   "cues": [
+    {
+     "id": "adapter",
+     "text": "轉接板"
+    },
+    {
+     "id": "near",
+     "text": "靠得近"
+    },
+    {
+     "id": "fast",
+     "text": "傳得快"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "camera": [
+     {
+      "to": [
+       540,
+       2575,
+       1
+      ],
+      "dur": 12
+     },
+     {
+      "to": [
+       540,
+       2470,
+       1.12
+      ],
+      "at": "near",
+      "dur": 10
+     }
+    ],
+    "items": [
+     {
+      "ref": "ip",
+      "at": "adapter",
+      "x": 540,
+      "dur": 10,
+      "ease": "enter"
+     },
+     {
+      "type": "strip",
+      "paper": "note-yellow",
+      "x": 800,
+      "y": 2048,
+      "w": 250,
+      "lines": [
+       {
+        "t": "像",
+        "size": 110
+       },
+       {
+        "t": "轉接板",
+        "size": 110
+       }
+      ],
+      "rot": 4,
+      "z": 7,
+      "at": "adapter+6",
+      "from": "slam"
+     },
+     {
+      "asset": "seg-bridge",
+      "x": 374,
+      "y": 2392,
+      "w": 150,
+      "z": 6,
+      "at": "near"
+     },
+     {
+      "asset": "seg-bridge",
+      "x": 706,
+      "y": 2392,
+      "w": 150,
+      "z": 6,
+      "at": "near+4"
+     },
+     {
+      "asset": "node-yellow",
+      "x": 318,
+      "y": 2392,
+      "w": 40,
+      "z": 8,
+      "step": false,
+      "at": "fast",
+      "moves": [
+       {
+        "at": "fast+1",
+        "to": {
+         "x": 430
+        },
+        "dur": 6
+       },
+       {
+        "at": "fast+8",
+        "to": {
+         "x": 318
+        },
+        "dur": 6
+       },
+       {
+        "at": "fast+15",
+        "to": {
+         "x": 430
+        },
+        "dur": 6
+       }
+      ]
+     },
+     {
+      "asset": "node-yellow",
+      "x": 762,
+      "y": 2392,
+      "w": 40,
+      "z": 8,
+      "step": false,
+      "at": "fast",
+      "moves": [
+       {
+        "at": "fast+1",
+        "to": {
+         "x": 650
+        },
+        "dur": 6
+       },
+       {
+        "at": "fast+8",
+        "to": {
+         "x": 762
+        },
+        "dur": 6
+       },
+       {
+        "at": "fast+15",
+        "to": {
+         "x": 650
+        },
+        "dur": 6
+       }
+      ]
+     },
+     {
+      "type": "path",
+      "pts": [
+       [
+        1040,
+        2415
+       ],
+       [
+        1330,
+        2415
+       ]
+      ],
+      "state": {
+       "grow": 0
+      },
+      "set": [
+       {
+        "at": "end-6",
+        "grow": 1
+       }
+      ],
+      "until": "s13"
+     }
+    ]
+   },
+   "sources": []
+  },
+  {
+   "id": "s12",
+   "beat": "twist",
+   "sentence": 12,
+   "para": 3,
+   "narration": "這技術十幾年前就有了，一開始幾乎沒訂單。",
+   "tts": "這技術十幾年前就有了，一開始幾乎沒訂單。",
+   "subtitle": {
+    "zh": "這技術十幾年前就有了\n一開始幾乎沒訂單",
+    "en": "It has been around for over a decade. | At first, almost nobody ordered it."
+   },
+   "keywords": [
+    "十幾年前",
+    "沒訂單"
+   ],
+   "cues": [
+    {
+     "id": "old",
+     "text": "十幾年前"
+    },
+    {
+     "id": "noorder",
+     "text": "沒訂單"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "camera": {
+     "to": [
+      1900,
+      2575,
+      1
+     ],
+     "dur": 14
+    },
+    "items": [
+     {
+      "type": "num",
+      "x": 1670,
+      "y": 2330,
+      "w": 450,
+      "rot": -2,
+      "z": 3,
+      "at": "start+6",
+      "value": 2012,
+      "fromValue": 2026,
+      "comma": false,
+      "unit": "年",
+      "size": 170,
+      "head": "CoWoS 推出",
+      "state": {
+       "count": 0
+      },
+      "set": [
+       {
+        "at": "old",
+        "count": 1
+       }
+      ],
+      "tape": [
+       {
+        "asset": "tape-y",
+        "x": 320,
+        "y": 4,
+        "rot": 5,
+        "w": 160
+       }
+      ]
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 1690,
+      "y": 2600,
+      "w": 460,
+      "lines": [
+       {
+        "t": "第一個客戶產品",
+        "size": 46
+       }
+      ],
+      "rot": 2,
+      "z": 4,
+      "at": "old+26"
+     },
+     {
+      "type": "strip",
+      "paper": "slip",
+      "x": 2160,
+      "y": 2440,
+      "w": 300,
+      "lines": [
+       {
+        "t": "訂單",
+        "size": 64
+       },
+       {
+        "t": "{幾乎沒有}",
+        "size": 50
+       }
+      ],
+      "rot": 4,
+      "z": 4,
+      "pad": [
+       14,
+       20
+      ],
+      "at": "noorder",
+      "from": "slam"
+     }
+    ]
+   },
+   "sources": [
+    "來源：台積電新聞稿 2013/10、蔣尚義受訪"
+   ]
+  },
+  {
+   "id": "s13",
+   "beat": "twist",
+   "sentence": 13,
+   "para": 3,
+   "narration": "直到 AI 晶片要配一整排記憶體，它才變搶手。",
+   "tts": "直到 A I 晶片要配一整排記憶體，它才變搶手。",
+   "subtitle": {
+    "zh": "直到 AI 晶片\n要配一整排記憶體\n它才變搶手",
+    "en": "Then AI chips needed | a whole row of memory, | and it became hot property."
+   },
+   "keywords": [
+    "一整排記憶體",
+    "搶手"
+   ],
+   "cues": [
+    {
+     "id": "row",
+     "text": "一整排"
+    },
+    {
+     "id": "hot",
+     "text": "搶手"
+    }
+   ],
+   "pauseAfter": 0.3,
+   "component": "PaperScene",
+   "props": {
+    "items": [
+     {
+      "type": "strip",
+      "paper": "polaroid-aisle",
+      "caption": true,
+      "x": 1640,
+      "y": 2330,
+      "w": 400,
+      "lines": [
+       {
+        "t": "AI 伺服器",
+        "size": 56
+       }
+      ],
+      "rot": -3,
+      "z": 3,
+      "at": "start",
+      "from": "left",
+      "to": "left",
+      "tape": [
+       {
+        "asset": "tape-r",
+        "x": 250,
+        "y": 4,
+        "rot": 3,
+        "w": 170
+       }
+      ]
+     },
+     {
+      "type": "strip",
+      "paper": "die",
+      "x": 2130,
+      "y": 2330,
+      "w": 260,
+      "lines": [
+       {
+        "t": "AI 晶片",
+        "size": 60
+       }
+      ],
+      "z": 3,
+      "pad": [
+       8,
+       8
+      ],
+      "at": "voice+6"
+     },
+     {
+      "asset": "sq1",
+      "x": 1950,
+      "y": 2330,
+      "w": 72,
+      "z": 3,
+      "at": "row",
+      "grid": {
+       "cols": 1,
+       "rows": 4,
+       "dx": 0,
+       "dy": 200,
+       "stagger": 3
+      }
+     },
+     {
+      "asset": "sq1",
+      "x": 2310,
+      "y": 2330,
+      "w": 72,
+      "z": 3,
+      "at": "row+12",
+      "grid": {
+       "cols": 1,
+       "rows": 4,
+       "dx": 0,
+       "dy": 200,
+       "stagger": 3
+      }
+     },
+     {
+      "type": "strip",
+      "paper": "slip",
+      "x": 1560,
+      "y": 2740,
+      "w": 200,
+      "lines": [
+       {
+        "t": "訂單",
+        "size": 70
+       }
+      ],
+      "rot": -6,
+      "z": 4,
+      "pad": [
+       14,
+       20
+      ],
+      "at": "hot-9",
+      "until": "s14.est",
+      "to": "left"
+     },
+     {
+      "type": "strip",
+      "paper": "slip",
+      "x": 1710,
+      "y": 2740,
+      "w": 200,
+      "lines": [
+       {
+        "t": "訂單",
+        "size": 70
+       }
+      ],
+      "rot": 3,
+      "z": 5,
+      "pad": [
+       14,
+       20
+      ],
+      "at": "hot-6",
+      "until": "s14.est",
+      "to": "left"
+     },
+     {
+      "type": "strip",
+      "paper": "slip",
+      "x": 1860,
+      "y": 2740,
+      "w": 200,
+      "lines": [
+       {
+        "t": "訂單",
+        "size": 70
+       }
+      ],
+      "rot": -3,
+      "z": 6,
+      "pad": [
+       14,
+       20
+      ],
+      "at": "hot-3",
+      "until": "s14.est",
+      "to": "left"
+     },
+     {
+      "type": "strip",
+      "paper": "slip",
+      "x": 2010,
+      "y": 2740,
+      "w": 200,
+      "lines": [
+       {
+        "t": "訂單",
+        "size": 70
+       }
+      ],
+      "rot": 5,
+      "z": 7,
+      "pad": [
+       14,
+       20
+      ],
+      "at": "hot",
+      "until": "s14.est",
+      "to": "left"
+     },
+     {
+      "type": "strip",
+      "paper": "tag-red",
+      "x": 2225,
+      "y": 2760,
+      "w": 290,
+      "lines": [
+       {
+        "t": "搶手",
+        "size": 84,
+        "color": "white",
+        "ls": 0.08
+       }
+      ],
+      "rot": -5,
+      "z": 8,
+      "at": "hot+4",
+      "from": "slam",
+      "until": "s14.est",
+      "to": "right"
+     }
+    ]
+   },
+   "sources": []
+  },
+  {
+   "id": "s14",
+   "beat": "twist",
+   "sentence": 14,
+   "para": 3,
+   "narration": "法人估，台積電今年底產能，比去年底多一半以上。",
+   "tts": "法人估，台積電今年底產能，比去年底多一半以上。",
+   "subtitle": {
+    "zh": "法人估\n台積電今年底產能\n比去年底多一半以上",
+    "en": "Analysts estimate | TSMC's year-end capacity | is up more than half from last year."
+   },
+   "keywords": [
+    "法人估",
+    "一半以上"
+   ],
+   "cues": [
+    {
+     "id": "est",
+     "text": "法人估"
+    },
+    {
+     "id": "cap",
+     "text": "今年底"
+    },
+    {
+     "id": "half",
+     "text": "一半以上"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "punch": "half",
+    "items": [
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 1570,
+      "y": 2130,
+      "w": 280,
+      "lines": [
+       {
+        "t": "法人估",
+        "size": 84
+       }
+      ],
+      "rot": -4,
+      "z": 6,
+      "at": "est",
+      "from": "slam"
+     },
+     {
+      "type": "bars",
+      "x": 1900,
+      "y": 2540,
+      "w": 640,
+      "h": 640,
+      "z": 3,
+      "at": "cap-26",
+      "state": {
+       "grow": 0
+      },
+      "set": [
+       {
+        "at": "cap-24",
+        "grow": 1
+       }
+      ],
+      "stagger": 24,
+      "max": 12.5,
+      "barW": 150,
+      "labelSize": 40,
+      "valSize": 56,
+      "bars": [
+       {
+        "v": 7,
+        "label": "2025 年底",
+        "color": "mint",
+        "val": "約 7 萬"
+       },
+       {
+        "v": 11.5,
+        "label": "2026 年底",
+        "color": "yellow",
+        "val": "約 11.5 萬"
+       }
+      ]
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 2190,
+      "y": 2140,
+      "w": 300,
+      "lines": [
+       {
+        "t": "月產能（片）",
+        "size": 56
+       }
+      ],
+      "rot": 3,
+      "z": 6,
+      "at": "cap+22"
+     },
+     {
+      "asset": "arrow-red",
+      "x": 1905,
+      "y": 2420,
+      "w": 190,
+      "rot": -40,
+      "z": 6,
+      "at": "half-22"
+     },
+     {
+      "type": "strip",
+      "paper": "strip-yellow",
+      "x": 1705,
+      "y": 2335,
+      "w": 340,
+      "lines": [
+       {
+        "t": "多{一半}以上",
+        "size": 86
+       }
+      ],
+      "rot": -3,
+      "z": 7,
+      "pad": [
+       20,
+       20
+      ],
+      "at": "half",
+      "from": "slam"
+     }
+    ]
+   },
+   "sources": [
+    "來源：中央社／商周 2026（法人估）"
+   ]
+  },
+  {
+   "id": "s15",
+   "beat": "twist",
+   "sentence": 15,
+   "para": 3,
+   "narration": "可是封裝越做越大，外界多半認為還不夠。",
+   "tts": "可是封裝越做越大，外界多半認為還不夠。",
+   "subtitle": {
+    "zh": "可是封裝越做越大\n外界多半認為\n還不夠",
+    "en": "But packages keep getting bigger, | and most observers think | it's still not enough."
+   },
+   "keywords": [
+    "越做越大",
+    "還不夠"
+   ],
+   "cues": [
+    {
+     "id": "big",
+     "text": "越做越大"
+    },
+    {
+     "id": "short2",
+     "text": "還不夠"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "camera": {
+     "to": [
+      1900,
+      1500,
+      1
+     ],
+     "dur": 14
+    },
+    "items": [
+     {
+      "type": "strip",
+      "paper": "polaroid-chip2",
+      "caption": true,
+      "x": 2130,
+      "y": 1280,
+      "w": 380,
+      "lines": [
+       {
+        "t": "一顆封裝",
+        "size": 56
+       }
+      ],
+      "rot": 3,
+      "z": 3,
+      "at": "start",
+      "from": "right",
+      "until": "s16.news",
+      "to": "right",
+      "tape": [
+       {
+        "asset": "tape-m",
+        "x": 250,
+        "y": 4,
+        "rot": 3,
+        "w": 170
+       }
+      ]
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 1640,
+      "y": 1120,
+      "w": 280,
+      "lines": [
+       {
+        "t": "封裝面積",
+        "size": 64
+       }
+      ],
+      "rot": -2,
+      "z": 6,
+      "at": "big-10",
+      "until": "s16.news"
+     },
+     {
+      "asset": "sq1",
+      "x": 1560,
+      "y": 1480,
+      "w": 150,
+      "z": 5,
+      "at": "big",
+      "until": "s16.news"
+     },
+     {
+      "asset": "sq2",
+      "x": 1610,
+      "y": 1430,
+      "w": 250,
+      "z": 4,
+      "at": "big+7",
+      "until": "s16.news"
+     },
+     {
+      "asset": "sq3",
+      "x": 1665,
+      "y": 1375,
+      "w": 360,
+      "z": 3,
+      "at": "big+14",
+      "until": "s16.news"
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 1570,
+      "y": 1655,
+      "w": 270,
+      "lines": [
+       {
+        "t": "外界看法",
+        "size": 64
+       }
+      ],
+      "rot": -3,
+      "z": 6,
+      "at": "short2-8",
+      "until": "s16.news"
+     },
+     {
+      "type": "strip",
+      "paper": "strip-red",
+      "x": 1970,
+      "y": 1670,
+      "w": 520,
+      "lines": [
+       {
+        "t": "還是不夠用",
+        "size": 96,
+        "color": "white"
+       }
+      ],
+      "rot": 2,
+      "z": 7,
+      "at": "short2",
+      "from": "slam",
+      "until": "s16.news",
+      "to": "right"
+     }
+    ]
+   },
+   "sources": [
+    "來源：台積電法說會 2026/10/15、媒體報導"
+   ]
+  },
+  {
+   "id": "s16",
+   "beat": "payoff",
+   "sentence": 16,
+   "para": 4,
+   "narration": "所以新聞說 CoWoS 產能，講的就是這三層一個月能疊多少。",
+   "tts": "所以新聞說 CoWoS 產能，講的就是這三層一個月能疊多少。",
+   "subtitle": {
+    "zh": "所以新聞說\nCoWoS 產能\n講的就是這三層\n一個月能疊多少",
+    "en": "So when the news says | \"CoWoS capacity,\" | it means how many of these stacks | can be built in a month."
+   },
+   "keywords": [
+    "產能",
+    "三層",
+    "疊多少"
+   ],
+   "cues": [
+    {
+     "id": "news",
+     "text": "新聞說"
+    },
+    {
+     "id": "cap2",
+     "text": "產能"
+    },
+    {
+     "id": "three2",
+     "text": "這三層"
+    },
+    {
+     "id": "month",
+     "text": "一個月"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "camera": [
+     {
+      "to": [
+       540,
+       2575,
+       1
+      ],
+      "at": "news-8",
+      "dur": 14
+     },
+     {
+      "to": [
+       540,
+       2600,
+       1.04
+      ],
+      "at": "three2",
+      "dur": 10
+     }
+    ],
+    "items": [
+     {
+      "type": "strip",
+      "paper": "strip-white",
+      "x": 620,
+      "y": 2068,
+      "w": 620,
+      "lines": [
+       {
+        "t": "新聞標題",
+        "size": 36,
+        "color": "ink3"
+       },
+       {
+        "t": "CoWoS [產能]吃緊",
+        "size": 84
+       }
+      ],
+      "rot": -1.5,
+      "z": 7,
+      "at": "news+6",
+      "state": {
+       "mark": 0
+      },
+      "set": [
+       {
+        "at": "cap2",
+        "mark": 1
+       }
+      ],
+      "tape": [
+       {
+        "asset": "tape-b",
+        "x": 120,
+        "y": 6,
+        "rot": -6,
+        "w": 170
+       }
+      ]
+     },
+     {
+      "asset": "circle",
+      "x": 702,
+      "y": 2088,
+      "w": 250,
+      "z": 9,
+      "at": "cap2+2",
+      "from": "slam"
+     },
+     {
+      "type": "strip",
+      "paper": "note-white",
+      "x": 200,
+      "y": 2795,
+      "w": 200,
+      "lines": [
+       {
+        "t": "1 個月",
+        "size": 92
+       }
+      ],
+      "rot": -4,
+      "z": 6,
+      "at": "month",
+      "from": "slam"
+     },
+     {
+      "type": "stack",
+      "x": 400,
+      "y": 2800,
+      "z": 5,
+      "at": "month+4",
+      "stagger": 3,
+      "gap": 6,
+      "layers": [
+       {
+        "asset": "mini-sub",
+        "w": 160
+       },
+       {
+        "asset": "mini-ip",
+        "w": 138
+       },
+       {
+        "asset": "mini-chip",
+        "w": 112
+       }
+      ]
+     },
+     {
+      "type": "stack",
+      "x": 572,
+      "y": 2800,
+      "z": 5,
+      "at": "month+7",
+      "stagger": 3,
+      "gap": 6,
+      "layers": [
+       {
+        "asset": "mini-sub",
+        "w": 160
+       },
+       {
+        "asset": "mini-ip",
+        "w": 138
+       },
+       {
+        "asset": "mini-chip",
+        "w": 112
+       }
+      ]
+     },
+     {
+      "type": "stack",
+      "x": 744,
+      "y": 2800,
+      "z": 5,
+      "at": "month+10",
+      "stagger": 3,
+      "gap": 6,
+      "layers": [
+       {
+        "asset": "mini-sub",
+        "w": 160
+       },
+       {
+        "asset": "mini-ip",
+        "w": 138
+       },
+       {
+        "asset": "mini-chip",
+        "w": 112
+       }
+      ]
+     },
+     {
+      "type": "stack",
+      "x": 916,
+      "y": 2800,
+      "z": 5,
+      "at": "month+13",
+      "stagger": 3,
+      "gap": 6,
+      "layers": [
+       {
+        "asset": "mini-sub",
+        "w": 160
+       },
+       {
+        "asset": "mini-ip",
+        "w": 138
+       },
+       {
+        "asset": "mini-chip",
+        "w": 112
+       }
+      ]
+     }
+    ]
+   },
+   "sources": []
+  },
+  {
+   "id": "s17",
+   "beat": "cta",
+   "sentence": 17,
+   "para": 4,
+   "narration": "還有哪個半導體名詞，你想搞懂？",
+   "tts": "還有哪個半導體名詞，你想搞懂？",
+   "subtitle": {
+    "zh": "還有哪個\n半導體名詞\n你想搞懂？",
+    "en": "Which other | chip term | do you want explained?"
+   },
+   "keywords": [
+    "半導體名詞"
+   ],
+   "cues": [
+    {
+     "id": "term",
+     "text": "半導體名詞"
+    },
+    {
+     "id": "ask",
+     "text": "想搞懂"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "camera": {
+     "to": [
+      540,
+      2575,
+      1
+     ],
+     "dur": 8
+    },
+    "items": [
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 230,
+      "y": 2060,
+      "w": 280,
+      "lines": [
+       {
+        "t": "良率？",
+        "size": 70
+       }
+      ],
+      "rot": -4,
+      "z": 7,
+      "at": "term"
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 540,
+      "y": 2040,
+      "w": 280,
+      "lines": [
+       {
+        "t": "EUV？",
+        "size": 70
+       }
+      ],
+      "rot": 2,
+      "z": 7,
+      "at": "term+4"
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 850,
+      "y": 2064,
+      "w": 280,
+      "lines": [
+       {
+        "t": "2 奈米？",
+        "size": 70
+       }
+      ],
+      "rot": 4,
+      "z": 7,
+      "at": "term+8"
+     },
+     {
+      "asset": "circle",
+      "x": 540,
+      "y": 2040,
+      "w": 350,
+      "z": 9,
+      "at": "ask"
+     }
+    ]
+   },
+   "sources": []
+  },
+  {
+   "id": "s18",
+   "beat": "payoff",
+   "sentence": 18,
+   "para": 4,
+   "narration": "對了，旁邊那排記憶體叫 HBM。",
+   "tts": "對了，旁邊那排記憶體叫 H B M。",
+   "subtitle": {
+    "zh": "對了，旁邊那排記憶體\n叫 HBM",
+    "en": "By the way, | that row of memory | is called HBM."
+   },
+   "keywords": [
+    "HBM"
+   ],
+   "cues": [
+    {
+     "id": "memrow",
+     "text": "那排記憶體"
+    },
+    {
+     "id": "hbm",
+     "text": "叫"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "camera": {
+     "to": [
+      400,
+      2390,
+      1.3
+     ],
+     "dur": 12
+    },
+    "items": [
+     {
+      "asset": "circle",
+      "x": 258,
+      "y": 2260,
+      "w": 310,
+      "z": 9,
+      "at": "memrow"
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": 215,
+      "y": 2130,
+      "w": 250,
+      "lines": [
+       {
+        "t": "記憶體",
+        "size": 90
+       }
+      ],
+      "rot": -3,
+      "z": 6,
+      "at": "memrow"
+     },
+     {
+      "type": "strip",
+      "paper": "strip-white",
+      "x": 500,
+      "y": 2085,
+      "w": 300,
+      "lines": [
+       {
+        "t": "HBM",
+        "size": 150
+       }
+      ],
+      "rot": 3,
+      "z": 8,
+      "at": "hbm",
+      "from": "slam",
+      "tape": [
+       {
+        "asset": "tape-y",
+        "x": 120,
+        "y": 6,
+        "rot": -6,
+        "w": 170
+       }
+      ]
+     },
+     {
+      "type": "path",
+      "pts": [
+       [
+        110,
+        2260
+       ],
+       [
+        -230,
+        2300
+       ]
+      ],
+      "state": {
+       "grow": 0
+      },
+      "set": [
+       {
+        "at": "end-4",
+        "grow": 1
+       }
+      ],
+      "until": "end"
+     }
+    ]
+   },
+   "sources": []
+  },
+  {
+   "id": "s19",
+   "beat": "payoff",
+   "sentence": 19,
+   "para": 4,
+   "narration": "它為什麼要疊得像大樓？下一集講。",
+   "tts": "它為什麼要疊得像大樓？下一集講。",
+   "subtitle": {
+    "zh": "它為什麼要\n疊得像大樓？\n下一集講",
+    "en": "Why is it stacked | like a tower? | Next episode."
+   },
+   "keywords": [
+    "疊得像大樓"
+   ],
+   "cues": [
+    {
+     "id": "tower",
+     "text": "像大樓"
+    },
+    {
+     "id": "next",
+     "text": "下一集"
+    }
+   ],
+   "component": "PaperScene",
+   "props": {
+    "camera": {
+     "to": [
+      -560,
+      2560,
+      1
+     ],
+     "dur": 12
+    },
+    "items": [
+     {
+      "type": "stack",
+      "x": -800,
+      "y": 2440,
+      "z": 3,
+      "at": "start",
+      "gap": 6,
+      "layers": [
+       {
+        "asset": "hbm-l",
+        "w": 250
+       },
+       {
+        "asset": "hbm-l",
+        "w": 250
+       },
+       {
+        "asset": "hbm-l",
+        "w": 250
+       },
+       {
+        "asset": "hbm-l",
+        "w": 250
+       },
+       {
+        "asset": "hbm-l",
+        "w": 250
+       },
+       {
+        "asset": "hbm-l",
+        "w": 250
+       },
+       {
+        "asset": "hbm-l",
+        "w": 250
+       },
+       {
+        "asset": "hbm-l",
+        "w": 250
+       }
+      ],
+      "state": {
+       "n": 1
+      },
+      "set": [
+       {
+        "at": "tower-12",
+        "n": 2
+       },
+       {
+        "at": "tower-10",
+        "n": 3
+       },
+       {
+        "at": "tower-8",
+        "n": 4
+       },
+       {
+        "at": "tower-6",
+        "n": 5
+       },
+       {
+        "at": "tower-4",
+        "n": 6
+       },
+       {
+        "at": "tower-2",
+        "n": 7
+       },
+       {
+        "at": "tower+0",
+        "n": 8
+       }
+      ],
+      "until": "end"
+     },
+     {
+      "type": "strip",
+      "paper": "label-s",
+      "x": -800,
+      "y": 2740,
+      "w": 220,
+      "lines": [
+       {
+        "t": "HBM",
+        "size": 84
+       }
+      ],
+      "rot": -2,
+      "z": 4,
+      "at": "start",
+      "until": "end"
+     },
+     {
+      "type": "strip",
+      "paper": "polaroid-tower",
+      "caption": true,
+      "x": -330,
+      "y": 2410,
+      "w": 400,
+      "lines": [
+       {
+        "t": "像蓋大樓",
+        "size": 56
+       }
+      ],
+      "rot": 4,
+      "z": 4,
+      "at": "tower",
+      "from": "right",
+      "until": "end",
+      "tape": [
+       {
+        "asset": "tape-r",
+        "x": 220,
+        "y": 4,
+        "rot": 3,
+        "w": 170
+       }
+      ]
+     },
+     {
+      "asset": "sheet-cream",
+      "layer": "top",
+      "x": 540,
+      "y": 980,
+      "w": 1240,
+      "at": "end-8",
+      "from": "bottom",
+      "until": "end"
+     }
+    ]
+   },
+   "sources": [],
+   "still": "next-8"
+  },
+  {
+   "id": "s20",
+   "beat": "end",
+   "narration": "",
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "durationSec": 2.5,
+   "silent": true,
+   "component": "EndCard",
+   "props": {
+    "slogan": "一次拆開一個名詞",
+    "next": "下一集：HBM 為什麼要疊",
+    "cloud": false
+   },
+   "sources": []
+  }
+ ]
+}

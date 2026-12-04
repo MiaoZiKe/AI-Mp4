@@ -1,0 +1,92 @@
+[
+ {
+  "at": "2026-11-16T03:15:00.222Z",
+  "purpose": "take",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Iapetus",
+  "languageCode": "cmn-TW",
+  "status": 429,
+  "error": "{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metr"
+ },
+ {
+  "at": "2026-11-16T08:06:56.809Z",
+  "purpose": "take",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Iapetus",
+  "languageCode": "cmn-TW",
+  "status": 200,
+  "usage": {
+   "promptTokenCount": 321,
+   "candidatesTokenCount": 1697,
+   "totalTokenCount": 2018,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 321
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1697
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "audio": true
+ },
+ {
+  "at": "2026-11-16T17:33:53.655Z",
+  "purpose": "audition:pkg-a",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Iapetus",
+  "languageCode": "cmn-TW",
+  "status": 200,
+  "usage": {
+   "promptTokenCount": 354,
+   "candidatesTokenCount": 1726,
+   "totalTokenCount": 2080,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 354
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1726
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "audio": true
+ },
+ {
+  "at": "2026-11-16T17:34:25.688Z",
+  "purpose": "audition:pkg-b",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Iapetus",
+  "languageCode": "cmn-TW",
+  "status": 200,
+  "usage": {
+   "promptTokenCount": 354,
+   "candidatesTokenCount": 1710,
+   "totalTokenCount": 2064,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 354
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1710
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "audio": true
+ }
+]

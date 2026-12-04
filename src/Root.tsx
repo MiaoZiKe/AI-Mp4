@@ -2,9 +2,12 @@ import React from "react";
 import { Composition } from "remotion";
 import { Video } from "./Video";
 import { Cover } from "./Cover";
+import { BackgroundStatic, GlowBlob } from "./components/Background";
+import { BackgroundStaticV2 } from "./components/v2/base";
 import { FPS, H, W } from "./theme";
 import { totalFrames } from "./timing";
 import type { Script } from "./types";
+import { CpiVideo, type CpiProps } from "./components/cpi/CpiVideo";
 
 const placeholder: Script = {
   slug: "demo", title: "Demo", asOf: "—",
@@ -15,7 +18,14 @@ export const Root: React.FC = () => (
   <>
     <Composition id="Video" component={Video as any} width={W} height={H} fps={FPS} durationInFrames={150}
       defaultProps={placeholder as any}
-      calculateMetadata={({ props }) => ({ durationInFrames: totalFrames((props as unknown as Script).scenes) })} />
+      calculateMetadata={({ props }) => { const p = props as unknown as Script; return { durationInFrames: totalFrames(p.scenes, p.timeline) }; }} />
     <Composition id="Cover" component={Cover as any} width={W} height={H} fps={FPS} durationInFrames={1} defaultProps={placeholder as any} />
+    <Composition id="BackgroundStatic" component={BackgroundStatic} width={W} height={H} fps={FPS} durationInFrames={1} />
+    <Composition id="BackgroundStaticV2" component={BackgroundStaticV2} width={W} height={H} fps={FPS} durationInFrames={1} />
+    {/* CPI 實測短片：使用者自備旁白，props 由 scripts/cpi/run.mjs 對齊後產生；長度＝props.durationInFrames（音檔長度） */}
+    <Composition id="CpiVideo" component={CpiVideo as any} width={W} height={H} fps={FPS} durationInFrames={600}
+      defaultProps={{ durationInFrames: 600, segs: [], lines: [] } as CpiProps as any}
+      calculateMetadata={({ props }) => ({ durationInFrames: (props as unknown as CpiProps).durationInFrames })} />
+    <Composition id="GlowBlob" component={GlowBlob} width={900} height={700} fps={FPS} durationInFrames={1} />
   </>
 );

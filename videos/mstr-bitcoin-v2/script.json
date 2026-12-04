@@ -1,0 +1,1162 @@
+{
+  "slug": "mstr-bitcoin-v2",
+  "styleVersion": 2,
+  "title": "說好不賣的 MSTR，為什麼開始賣比特幣？",
+  "asOf": "2026/11/6",
+  "cover": {
+    "kicker": "比特幣 × 美股｜STRATEGY (MSTR)",
+    "title": [
+      "說不賣幣",
+      "卻開始賣幣"
+    ],
+    "mark": 1,
+    "sub": "全球最大持幣公司的飛輪與反轉",
+    "en": "MSTR said it wouldn't sell. Now it sells bitcoin.",
+    "chips": [
+      {
+        "value": "約 85 萬枚",
+        "label": "持幣公司第一",
+        "color": "pink"
+      },
+      {
+        "value": "≈ 0.90",
+        "label": "溢價幾乎歸零",
+        "color": "yellow"
+      },
+      {
+        "value": "5 月起",
+        "label": "賣幣付股息",
+        "color": "cyan"
+      }
+    ],
+    "icons": [
+      {
+        "name": "bitcoin",
+        "color": "yellow"
+      }
+    ],
+    "tags": [
+      {
+        "status": "fact",
+        "text": "資料截至 2026/11/6"
+      }
+    ],
+    "illus": {
+      "up": "飛輪 2024–25",
+      "down": "反轉 2026",
+      "icon": "bitcoin"
+    }
+  },
+  "voice": {
+    "voiceName": "Callirrhoe",
+    "candidates": [
+      "Callirrhoe",
+      "Achird",
+      "Iapetus",
+      "Sulafat",
+      "Puck",
+      "Vindemiatrix"
+    ],
+    "style": "用道地台灣國語、像懂財經的好朋友聊天那樣，親切溫暖、咬字清楚、不捲舌不帶兒化音，語速自然、數字放慢，不推銷也不說教的語氣",
+    "model": "gemini-2.5-flash-preview-tts"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "beat": "hook",
+      "narration": "最愛囤幣的 Strategy，開始賣幣付股息了。",
+      "tts": "最愛囤幣的 Strategy，開始賣幣付股息了。",
+      "subtitle": {
+        "zh": "最愛囤幣的 Strategy，\n開始賣幣付股息了。",
+        "en": "Strategy, the biggest bitcoin hoarder, is now selling bitcoin to pay dividends."
+      },
+      "keywords": [
+        "囤幣",
+        "賣幣"
+      ],
+      "cues": [
+        {
+          "id": "hoard",
+          "text": "囤幣"
+        },
+        {
+          "id": "sell",
+          "text": "賣幣"
+        },
+        {
+          "id": "div",
+          "text": "股息"
+        }
+      ],
+      "component": "HookTitle",
+      "pauseAfter": 0.25,
+      "props": {
+        "kicker": "比特幣 × 美股｜STRATEGY (MSTR)",
+        "lines": [
+          "囤幣{n}萬枚",
+          "開始賣幣"
+        ],
+        "mark": 1,
+        "slamAt": "sell",
+        "sub": "2022「不是賣家」，2026/5 起賣幣",
+        "claims": [
+          {
+            "text": "85萬枚",
+            "ref": "research.md §1 持幣數：2026/11/1 持有 849,327 枚（SEC 8-K 2026/11/2）"
+          },
+          {
+            "text": "2026/5",
+            "ref": "research.md §6.2：2026/5/26–31 首次淨賣出 32 枚（CoinDesk 2026/6/1）"
+          },
+          {
+            "text": "2022",
+            "ref": "research.md §5.6：2022/1/19 Saylor「We're not sellers」（Bloomberg）"
+          }
+        ],
+        "count": {
+          "from": 67,
+          "to": 85,
+          "line": 0
+        },
+        "reverse": {
+          "from": "囤幣",
+          "to": "賣幣",
+          "fromAt": "hoard",
+          "toAt": "sell",
+          "fromColor": "cyan",
+          "toColor": "pink"
+        }
+      },
+      "sources": [
+        "SEC 8-K 2026/11/2",
+        "CoinDesk"
+      ]
+    },
+    {
+      "id": "not-a-seller",
+      "beat": "hook",
+      "narration": "2022 年它說「我們不是賣家」，今年 5 月起卻開始賣。",
+      "tts": "二零二二年它說，我們不是賣家，今年五月起卻開始賣。",
+      "subtitle": {
+        "zh": "2022 年它說「我們不是賣家」，今年 5 月起卻開始賣。",
+        "en": "In 2022 it said “we're not sellers.” Since May 2026 it has been selling."
+      },
+      "keywords": [
+        "不是賣家",
+        "開始賣"
+      ],
+      "cues": [
+        {
+          "id": "say",
+          "text": "不是賣家"
+        },
+        {
+          "id": "may",
+          "text": "今年"
+        },
+        {
+          "id": "sell",
+          "text": "開始賣"
+        }
+      ],
+      "component": "DepthStage",
+      "props": {
+        "color": "pink",
+        "front": {
+          "component": "CompareSplit",
+          "props": {
+            "left": {
+              "title": "2022",
+              "titleEn": "Saylor said",
+              "icon": "lock",
+              "color": "cyan",
+              "items": [
+                "「我們不是賣家」",
+                "「永遠買在頂部」"
+              ],
+              "at": "say"
+            },
+            "right": {
+              "title": "2026",
+              "titleEn": "Strategy did",
+              "icon": "trendDown",
+              "color": "pink",
+              "items": [
+                "5 月首次賣 32 枚",
+                "累計約 4.3 億美元"
+              ],
+              "at": "may"
+            },
+            "footer": "錢拿去付股息、回購",
+            "footerAt": "sell"
+          }
+        },
+        "back": {
+          "icons": [
+            "lock",
+            "trendDown",
+            "bitcoin"
+          ],
+          "color": "pink"
+        },
+        "stack": [
+          {
+            "color": "cyan"
+          },
+          {
+            "color": "pink"
+          }
+        ],
+        "badges": [
+          {
+            "text": "說法 vs 行動",
+            "color": "pink",
+            "at": "sell",
+            "pos": "tr"
+          }
+        ],
+        "tilt": 5
+      },
+      "sources": [
+        "Bloomberg",
+        "CoinDesk",
+        "Strategy 新聞稿"
+      ],
+      "transition": "carry",
+      "carry": {
+        "text": "開始賣幣",
+        "color": "pink",
+        "at": "sell",
+        "hold": 30
+      }
+    },
+    {
+      "id": "amplified",
+      "beat": "you",
+      "narration": "很多人把它當比特幣放大版：11/5 幣跌 6%，它跌一成。",
+      "tts": "很多人把它當比特幣放大版，十一月五號幣跌六趴，它跌一成。",
+      "subtitle": {
+        "zh": "很多人把它當\n比特幣放大版：11/5 幣跌 6%，它跌一成。",
+        "en": "Many treat it as amplified bitcoin: on Nov 5, BTC fell ~6% and MSTR ~10%."
+      },
+      "keywords": [
+        "放大版",
+        "一成"
+      ],
+      "cues": [
+        {
+          "id": "amp",
+          "text": "放大版"
+        },
+        {
+          "id": "date",
+          "text": "11/5"
+        },
+        {
+          "id": "btc",
+          "text": "6%"
+        },
+        {
+          "id": "drop",
+          "text": "它跌"
+        }
+      ],
+      "component": "BarChart",
+      "props": {
+        "mode": "flat",
+        "title": "11/5 盤中跌幅",
+        "titleEn": "Intraday drop, Nov 5, 2026",
+        "color": "pink",
+        "unit": "%",
+        "bars": [
+          {
+            "label": "比特幣",
+            "value": -6,
+            "text": "約 −6%",
+            "color": "cyan",
+            "icon": "bitcoin",
+            "highlight": false,
+            "at": "btc"
+          },
+          {
+            "label": "MSTR",
+            "value": -10,
+            "text": "約 −10%",
+            "color": "pink",
+            "icon": "chart",
+            "at": "drop",
+            "startAt": "date"
+          }
+        ],
+        "refLine": {
+          "value": -6,
+          "label": "比特幣跌幅",
+          "at": "btc"
+        },
+        "note": {
+          "text": "市場說它是「槓桿化比特幣」",
+          "bar": 1,
+          "at": "amp"
+        },
+        "max": 11,
+        "source": "CoinDesk、Robinhood",
+        "ticks": false
+      },
+      "sources": [
+        "CoinDesk",
+        "Robinhood",
+        "收盤數字尚未確定"
+      ],
+      "transition": "fade",
+      "camera": {
+        "move": "push",
+        "at": "drop"
+      }
+    },
+    {
+      "id": "holdings",
+      "beat": "mechanism",
+      "narration": "它從 2020 年一路買，現在囤了全球 4% 的比特幣。",
+      "tts": "它從二零二零年一路買，現在囤了全球四趴的比特幣。",
+      "subtitle": {
+        "zh": "它從 2020 年一路買，現在囤了\n全球 4% 的比特幣。",
+        "en": "Buying since 2020, it now holds about 4% of all bitcoin."
+      },
+      "keywords": [
+        "一路買",
+        "4%"
+      ],
+      "cues": [
+        {
+          "id": "y2020",
+          "text": "2020 年"
+        },
+        {
+          "id": "buy",
+          "text": "一路買"
+        },
+        {
+          "id": "pct",
+          "text": "4%"
+        }
+      ],
+      "component": "KineticText",
+      "props": {
+        "kicker": "從 2020 年一路買",
+        "color": "yellow",
+        "flip": {
+          "from": 672500,
+          "value": 849327,
+          "startAt": "y2020",
+          "at": "pct",
+          "unit": "枚",
+          "caption": "2025 年底 672,500 枚 → 2026/11/1"
+        },
+        "lines": [
+          {
+            "text": "全球 4%",
+            "at": "pct",
+            "size": 190,
+            "color": "pink",
+            "mark": true
+          }
+        ],
+        "watermark": "₿",
+        "source": "SEC 8-K 2026/11/2、CoinGecko"
+      },
+      "sources": [
+        "SEC 8-K 2026/11/2",
+        "CoinGecko"
+      ],
+      "transition": "carry",
+      "carry": {
+        "text": "MSTR −10%",
+        "color": "pink",
+        "at": "drop"
+      }
+    },
+    {
+      "id": "flywheel",
+      "beat": "mechanism",
+      "narration": "祕訣是溢價：股票比背後的幣還貴，就發新股去買幣。",
+      "tts": "祕訣是溢價，股票比背後的幣還貴，就發新股去買幣。",
+      "subtitle": {
+        "zh": "祕訣是溢價：股票比背後的幣還貴，就發新股去買幣。",
+        "en": "The trick: when shares cost more than the bitcoin behind them, sell new shares, buy more."
+      },
+      "keywords": [
+        "溢價",
+        "發新股"
+      ],
+      "cues": [
+        {
+          "id": "prem",
+          "text": "溢價"
+        },
+        {
+          "id": "stock",
+          "text": "股票"
+        },
+        {
+          "id": "pricier",
+          "text": "還貴"
+        },
+        {
+          "id": "issue",
+          "text": "發新股"
+        },
+        {
+          "id": "buy",
+          "text": "買幣"
+        }
+      ],
+      "component": "DepthStage",
+      "props": {
+        "color": "yellow",
+        "front": {
+          "component": "FlowRow",
+          "props": {
+            "title": "2024–25 年的飛輪",
+            "steps": [
+              {
+                "icon": "trendUp",
+                "label": "股價有溢價",
+                "note": "股票比背後的幣還貴",
+                "color": "yellow",
+                "at": "prem",
+                "noteAt": "stock"
+              },
+              {
+                "icon": "chart",
+                "label": "發新股換現金",
+                "note": "按市價賣新股",
+                "color": "cyan",
+                "at": "issue"
+              },
+              {
+                "icon": "bitcoin",
+                "label": "拿去買比特幣",
+                "note": "每股分到的幣跟著變多",
+                "color": "pink",
+                "at": "buy"
+              }
+            ]
+          }
+        },
+        "back": {
+          "icons": [
+            "trendUp",
+            "bitcoin",
+            "chart",
+            "coins"
+          ],
+          "color": "yellow"
+        },
+        "stack": [
+          {
+            "color": "cyan"
+          },
+          {
+            "color": "pink"
+          }
+        ],
+        "badges": [
+          {
+            "text": "溢價＝燃料",
+            "color": "pink",
+            "at": "stock",
+            "pos": "tr"
+          }
+        ],
+        "tilt": 6
+      },
+      "sources": [
+        "Bitcoin Treasuries 電子報",
+        "BitMEX Research"
+      ],
+      "transition": "push",
+      "camera": {
+        "move": "pan",
+        "at": "pricier"
+      }
+    },
+    {
+      "id": "premium-math",
+      "beat": "mechanism",
+      "narration": "溢價 2 倍時，發 10 股能買 20 枚，每股含幣反而變多。",
+      "tts": "溢價兩倍時，發十股能買二十枚，每股含幣反而變多。",
+      "subtitle": {
+        "zh": "溢價 2 倍時，發 10 股能買 20 枚，每股含幣反而變多。",
+        "en": "At a 2x premium, 10 shares buy 20 coins, so bitcoin per share goes up."
+      },
+      "keywords": [
+        "2 倍",
+        "變多"
+      ],
+      "cues": [
+        {
+          "id": "x2",
+          "text": "2 倍"
+        },
+        {
+          "id": "issue10",
+          "text": "發 10 股"
+        },
+        {
+          "id": "c20",
+          "text": "20 枚"
+        },
+        {
+          "id": "per2",
+          "text": "每股"
+        },
+        {
+          "id": "more",
+          "text": "變多"
+        }
+      ],
+      "component": "UnitGrid",
+      "pauseAfter": 0.4,
+      "props": {
+        "title": "溢價 2 倍：發 10 股、買 20 枚",
+        "titleMark": "2 倍",
+        "titleAt": "x2",
+        "titleEn": "Worked example from the public definition (illustrative)",
+        "total": 120,
+        "cols": 12,
+        "order": "col",
+        "icon": "coin",
+        "color": "cyan",
+        "groups": [
+          {
+            "count": 100,
+            "color": "yellow",
+            "label": "原有 100 枚"
+          },
+          {
+            "count": 20,
+            "color": "pink",
+            "label": "新買 20 枚",
+            "at": "issue10"
+          }
+        ],
+        "frame": {
+          "group": 1,
+          "label": "+20 枚",
+          "at": "c20"
+        },
+        "counters": [
+          {
+            "label": "持幣",
+            "from": 100,
+            "to": 120,
+            "unit": "枚",
+            "color": "yellow",
+            "startAt": "c20",
+            "at": "more"
+          },
+          {
+            "label": "股數",
+            "from": 100,
+            "to": 110,
+            "unit": "股",
+            "color": "cyan",
+            "startAt": "c20",
+            "at": "more"
+          }
+        ],
+        "note": {
+          "text": "每股含幣 1.00 → 1.09 枚",
+          "at": "per2"
+        }
+      },
+      "sources": [
+        "Bitcoin Treasuries 電子報",
+        "BitMEX Research"
+      ],
+      "transition": "fade"
+    },
+    {
+      "id": "buy-the-top",
+      "beat": "mechanism",
+      "narration": "共同創辦人 Saylor 說要永遠買在頂部，但這有個前提。",
+      "tts": "共同創辦人 Saylor 說要永遠買在頂部，但這有個前提。",
+      "subtitle": {
+        "zh": "共同創辦人 Saylor\n說要永遠買在頂部，但這有個前提。",
+        "en": "Co-founder Saylor: “buy the top forever.” But that rested on one condition."
+      },
+      "keywords": [
+        "買在頂部",
+        "前提"
+      ],
+      "cues": [
+        {
+          "id": "saylor",
+          "text": "Saylor"
+        },
+        {
+          "id": "top",
+          "text": "買在頂部"
+        },
+        {
+          "id": "cond",
+          "text": "但這"
+        }
+      ],
+      "component": "DepthStage",
+      "props": {
+        "color": "yellow",
+        "front": {
+          "component": "ImpactCard",
+          "props": {
+            "icon": "megaphone",
+            "title": "Saylor 的邏輯",
+            "titleEn": "Michael Saylor · co-founder",
+            "color": "yellow",
+            "rows": [
+              {
+                "status": "fact",
+                "text": "2022：「我會永遠買在頂部」",
+                "at": "saylor"
+              },
+              {
+                "status": "fact",
+                "text": "他看的不是美元成本，是每股含幣有沒有變多",
+                "at": "top"
+              },
+              {
+                "status": "expected",
+                "text": "前提：股價要一直比背後的幣貴（有溢價）",
+                "at": "cond"
+              }
+            ]
+          }
+        },
+        "back": {
+          "icons": [
+            "megaphone",
+            "bitcoin",
+            "trendUp"
+          ],
+          "color": "yellow"
+        },
+        "stack": [
+          {
+            "color": "pink"
+          },
+          {
+            "color": "cyan"
+          }
+        ],
+        "badges": [
+          {
+            "text": "共同創辦人",
+            "color": "cyan",
+            "at": "saylor",
+            "pos": "tl"
+          },
+          {
+            "text": "有前提",
+            "color": "pink",
+            "at": "cond",
+            "pos": "br"
+          }
+        ],
+        "tilt": 5
+      },
+      "sources": [
+        "The Daily Hodl",
+        "Bloomberg",
+        "Protos"
+      ],
+      "transition": "push"
+    },
+    {
+      "id": "premium-gone",
+      "beat": "twist",
+      "narration": "到了 2026 年，溢價幾乎歸零，股價差不多只等於手上的幣。",
+      "tts": "到了二零二六年，溢價幾乎歸零，股價差不多只等於手上的幣。",
+      "subtitle": {
+        "zh": "到了 2026 年，溢價幾乎歸零，股價差不多\n只等於手上的幣。",
+        "en": "By 2026 the premium had all but vanished: the stock is worth about its bitcoin."
+      },
+      "keywords": [
+        "歸零",
+        "手上的幣"
+      ],
+      "cues": [
+        {
+          "id": "y2026",
+          "text": "2026 年"
+        },
+        {
+          "id": "zero",
+          "text": "歸零"
+        },
+        {
+          "id": "eq",
+          "text": "股價"
+        },
+        {
+          "id": "coins",
+          "text": "手上的幣"
+        }
+      ],
+      "component": "LineChart",
+      "props": {
+        "title": "mNAV 溢價倍數",
+        "titleEn": "mNAV = market cap ÷ bitcoin held",
+        "unit": "倍",
+        "decimals": 2,
+        "color": "pink",
+        "series": [
+          {
+            "points": [
+              {
+                "t": 0,
+                "v": 3.4
+              },
+              {
+                "t": 12,
+                "v": 1.23
+              },
+              {
+                "t": 19,
+                "v": 0.58
+              },
+              {
+                "t": 21,
+                "v": 0.68
+              },
+              {
+                "t": 22,
+                "v": 0.97
+              },
+              {
+                "t": 23,
+                "v": 0.87
+              },
+              {
+                "t": 24,
+                "v": 0.9
+              }
+            ]
+          }
+        ],
+        "xTicks": [
+          {
+            "t": 0,
+            "label": "2024/11"
+          },
+          {
+            "t": 12,
+            "label": "2025/11"
+          },
+          {
+            "t": 19,
+            "label": "2026/6"
+          },
+          {
+            "t": 24,
+            "label": "2026/11"
+          }
+        ],
+        "yMax": 3.8,
+        "yTicks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "refLine": {
+          "value": 1,
+          "label": "1 倍＝只值手上的幣",
+          "at": "eq"
+        },
+        "band": {
+          "from": 14,
+          "to": 24,
+          "label": "2026 年",
+          "at": "y2026",
+          "color": "yellow",
+          "sub": "溢價幾乎歸零"
+        },
+        "draw": [
+          {
+            "at": "y2026",
+            "t": 14
+          },
+          {
+            "at": "zero",
+            "t": 24
+          }
+        ],
+        "source": "research.md §6.1"
+      },
+      "sources": [
+        "Strategy Q3 法說會",
+        "sec-api.io",
+        "各家算法 0.85–1.2 倍"
+      ],
+      "transition": "flip",
+      "camera": {
+        "move": "push",
+        "at": "zero"
+      }
+    },
+    {
+      "id": "yield-negative",
+      "beat": "twist",
+      "narration": "幣多了 26%，股數卻多了 31%，每股含幣反而少 3.7%。",
+      "tts": "幣多了二十六趴，股數卻多了三十一趴，每股含幣反而少三點七趴。",
+      "subtitle": {
+        "zh": "幣多了 26%，股數卻多了 31%，每股含幣反而少 3.7%。",
+        "en": "Coins rose 26%, but shares rose 31%, so bitcoin per share fell 3.7%."
+      },
+      "keywords": [
+        "26%",
+        "31%",
+        "3.7%"
+      ],
+      "cues": [
+        {
+          "id": "coins",
+          "text": "26%"
+        },
+        {
+          "id": "shares",
+          "text": "31%"
+        },
+        {
+          "id": "per",
+          "text": "每股"
+        },
+        {
+          "id": "yield",
+          "text": "3.7%"
+        }
+      ],
+      "component": "KineticText",
+      "pauseAfter": 0.45,
+      "props": {
+        "kicker": "2026 年至今（截至 10/25）",
+        "color": "pink",
+        "lines": [
+          {
+            "text": "幣 +{n}%",
+            "count": {
+              "from": 0,
+              "to": 26,
+              "at": "coins"
+            },
+            "at": "coins",
+            "size": 172,
+            "color": "yellow"
+          },
+          {
+            "text": "股數 +{n}%",
+            "count": {
+              "from": 0,
+              "to": 31,
+              "at": "shares"
+            },
+            "at": "shares",
+            "size": 172,
+            "color": "cyan"
+          },
+          {
+            "text": "每股 −{n}%",
+            "count": {
+              "from": 0,
+              "to": 3.7,
+              "decimals": 1,
+              "at": "yield",
+              "startAt": "per"
+            },
+            "at": "per",
+            "size": 172,
+            "color": "pink",
+            "mark": true
+          }
+        ],
+        "source": "Strategy Q3 2026 8-K、10-Q"
+      },
+      "sources": [
+        "Strategy Q3 2026 8-K",
+        "10-Q"
+      ],
+      "transition": "carry",
+      "carry": {
+        "text": "mNAV ≈ 0.90",
+        "color": "pink",
+        "at": "coins"
+      },
+      "camera": {
+        "move": "pan",
+        "at": "yield"
+      }
+    },
+    {
+      "id": "selling-for-dividends",
+      "beat": "payoff",
+      "narration": "它已賣掉約 4.3 億美元的幣，拿去付優先股股息和回購。",
+      "tts": "它已賣掉約四點三億美元的幣，拿去付優先股股息和回購。",
+      "subtitle": {
+        "zh": "它已賣掉約 4.3 億美元的幣，\n拿去付優先股股息\n和回購。",
+        "en": "It has sold about $430M of bitcoin to pay preferred dividends and buy back preferreds."
+      },
+      "keywords": [
+        "4.3 億美元",
+        "優先股股息"
+      ],
+      "cues": [
+        {
+          "id": "sold",
+          "text": "賣掉"
+        },
+        {
+          "id": "amt",
+          "text": "4.3 億美元"
+        },
+        {
+          "id": "take",
+          "text": "拿去"
+        },
+        {
+          "id": "div",
+          "text": "優先股股息"
+        },
+        {
+          "id": "buyback",
+          "text": "回購"
+        }
+      ],
+      "component": "BarChart",
+      "props": {
+        "mode": "iso",
+        "title": "2026 年的錢去哪了？（億美元）",
+        "titleEn": "Jan 1 – Oct 25, 2026 · US$100M",
+        "decimals": 1,
+        "color": "pink",
+        "bars": [
+          {
+            "label": "募資",
+            "value": 212.3,
+            "color": "cyan",
+            "highlight": false
+          },
+          {
+            "label": "買幣",
+            "value": 143.3,
+            "color": "yellow",
+            "highlight": false
+          },
+          {
+            "label": "賣幣",
+            "value": 4.3,
+            "color": "pink",
+            "at": "amt",
+            "startAt": "sold"
+          },
+          {
+            "label": "回購優先股",
+            "value": 20.4,
+            "color": "purple",
+            "highlight": false,
+            "at": "buyback"
+          }
+        ],
+        "note": {
+          "text": "賣幣所得：付股息、回購",
+          "bar": 2,
+          "at": "take"
+        },
+        "footnote": "截至 10/25；賣幣約 6,900 多枚，平均賣價低於成本",
+        "source": "Strategy Q3 2026 新聞稿"
+      },
+      "sources": [
+        "Strategy Q3 2026 新聞稿",
+        "CoinDesk"
+      ],
+      "transition": "push",
+      "camera": {
+        "move": "pull",
+        "at": "amt"
+      }
+    },
+    {
+      "id": "watch-next",
+      "beat": "payoff",
+      "narration": "接下來看兩件事：幣價貼著成本線，指數去留還沒定。",
+      "tts": "接下來看兩件事，幣價貼著成本線，指數去留還沒定。",
+      "subtitle": {
+        "zh": "接下來看兩件事：幣價貼著成本線，指數去留還沒定。",
+        "en": "Two things to watch: bitcoin hugging its cost line, and an index decision still pending."
+      },
+      "keywords": [
+        "成本線",
+        "還沒定"
+      ],
+      "cues": [
+        {
+          "id": "price",
+          "text": "幣價"
+        },
+        {
+          "id": "cost",
+          "text": "成本線"
+        },
+        {
+          "id": "index",
+          "text": "指數"
+        }
+      ],
+      "component": "DepthStage",
+      "props": {
+        "color": "pink",
+        "front": {
+          "component": "ImpactCard",
+          "props": {
+            "icon": "warning",
+            "title": "接下來看兩件事",
+            "titleEn": "What to watch",
+            "color": "pink",
+            "rows": [
+              {
+                "status": "fact",
+                "text": "平均成本約 75,451 美元；11/5 幣價一度跌到約 75,600",
+                "at": "price"
+              },
+              {
+                "status": "pending",
+                "text": "MSCI 預計 11/11 公布名單，截至 2026/11/6 尚未確定",
+                "at": "index"
+              }
+            ],
+            "taiwan": "分析師看法分歧，本片不構成投資建議",
+            "taiwanAt": "index"
+          }
+        },
+        "back": {
+          "icons": [
+            "warning",
+            "bitcoin",
+            "document",
+            "calendar"
+          ],
+          "color": "pink"
+        },
+        "stack": [
+          {
+            "color": "yellow"
+          },
+          {
+            "color": "purple"
+          }
+        ],
+        "badges": [
+          {
+            "text": "11/11 公布",
+            "color": "purple",
+            "at": "index",
+            "pos": "tr"
+          }
+        ],
+        "tilt": 5
+      },
+      "sources": [
+        "SEC 8-K",
+        "CoinDesk",
+        "Trefis"
+      ],
+      "transition": "fade",
+      "camera": {
+        "move": "pan",
+        "at": "cost"
+      }
+    },
+    {
+      "id": "your-call",
+      "beat": "cta",
+      "narration": "你覺得，它該不該賣幣來付股息？留言說說看。",
+      "tts": "你覺得，它該不該賣幣來付股息？留言說說看。",
+      "subtitle": {
+        "zh": "你覺得，它該不該賣幣來付股息？\n留言說說看。",
+        "en": "Should it sell bitcoin to pay dividends? Tell us in the comments."
+      },
+      "keywords": [
+        "該不該"
+      ],
+      "cues": [
+        {
+          "id": "q",
+          "text": "該不該"
+        },
+        {
+          "id": "talk",
+          "text": "留言"
+        }
+      ],
+      "component": "CtaCard",
+      "props": {
+        "kicker": "換你說",
+        "question": [
+          "該不該賣幣",
+          "來付股息？"
+        ],
+        "options": [
+          {
+            "label": "該：先顧好付息信用",
+            "color": "cyan"
+          },
+          {
+            "label": "不該：留住比特幣",
+            "color": "pink"
+          }
+        ],
+        "optionsAt": "q",
+        "prompt": "留言告訴我們",
+        "promptAt": "talk",
+        "episode": "國際白話講 #3"
+      },
+      "sources": [
+        "綜合本片來源"
+      ],
+      "transition": "push"
+    },
+    {
+      "id": "end",
+      "beat": "cta",
+      "narration": "白話國際，一支講透一件事。",
+      "subtitle": {
+        "zh": "白話國際，一支講透一件事。",
+        "en": "Bai Hua International: one video, one topic, explained."
+      },
+      "keywords": [],
+      "component": "EndCard",
+      "props": {
+        "next": "下一集：比特幣現貨 ETF，台灣為什麼只開放專業投資人？",
+        "disclaimer": "本片使用 AI 輔助製作，由真人選題與審核。",
+        "recap": [
+          {
+            "value": "約 85 萬枚",
+            "label": "持幣公司第一",
+            "color": "pink"
+          },
+          {
+            "value": "≈ 0.90",
+            "label": "溢價幾乎歸零",
+            "color": "yellow"
+          },
+          {
+            "value": "5 月起",
+            "label": "賣幣付股息",
+            "color": "cyan"
+          }
+        ]
+      },
+      "sources": [],
+      "transition": "fade"
+    }
+  ]
+}

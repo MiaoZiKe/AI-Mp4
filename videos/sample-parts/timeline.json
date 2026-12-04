@@ -1,0 +1,328 @@
+{
+ "version": 2,
+ "slug": "sample-parts",
+ "fps": 30,
+ "totalFrames": 660,
+ "totalSec": 22,
+ "gapSec": 0,
+ "transitionFrames": 0,
+ "silent": true,
+ "_說明": "無聲時間軸（scripts/three/silent-timeline.mjs 依 durationSec 估算，字平均排開）；有配音後 tts-take → align 會覆蓋",
+ "scenes": [
+  {
+   "id": "s1",
+   "audio": null,
+   "audioFrame": 0,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 0,
+   "durationFrames": 162,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 0,
+   "voiceEndFrame": 152,
+   "stillFrame": 161,
+   "subtitleWindow": [
+    0,
+    163
+   ],
+   "sourceWindow": [
+    0,
+    162
+   ],
+   "lines": [
+    {
+     "text": "先掃描整片晶圓",
+     "start": 0,
+     "chars": [
+      0,
+      10,
+      21,
+      33,
+      45,
+      56,
+      68
+     ]
+    },
+    {
+     "text": "標出壞的晶粒",
+     "start": 78,
+     "chars": [
+      80,
+      92,
+      103,
+      115,
+      127,
+      138
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "掃描",
+     "start": 10
+    },
+    {
+     "text": "壞的",
+     "start": 103
+    }
+   ],
+   "cues": [
+    {
+     "id": "scan",
+     "text": "掃描",
+     "frame": 12
+    },
+    {
+     "id": "flag",
+     "text": "壞的",
+     "frame": 105
+    }
+   ],
+   "sub": "先掃描整片晶圓\n標出壞的晶粒",
+   "silentEstimate": true
+  },
+  {
+   "id": "s2",
+   "audio": null,
+   "audioFrame": 166,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 162,
+   "durationFrames": 156,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 166,
+   "voiceEndFrame": 308,
+   "stillFrame": 317,
+   "subtitleWindow": [
+    163,
+    319
+   ],
+   "sourceWindow": [
+    162,
+    318
+   ],
+   "lines": [
+    {
+     "text": "好的晶片用吸嘴吸起來",
+     "start": 163,
+     "chars": [
+      164,
+      172,
+      180,
+      188,
+      196,
+      203,
+      211,
+      219,
+      227,
+      235
+     ]
+    },
+    {
+     "text": "對準後放到基板上",
+     "start": 241,
+     "chars": [
+      243,
+      251,
+      259,
+      267,
+      274,
+      282,
+      290,
+      298
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "吸起來",
+     "start": 219
+    },
+    {
+     "text": "基板",
+     "start": 282
+    }
+   ],
+   "cues": [
+    {
+     "id": "pick",
+     "text": "吸嘴",
+     "frame": 205
+    },
+    {
+     "id": "place",
+     "text": "放到",
+     "frame": 269
+    }
+   ],
+   "sub": "好的晶片用吸嘴吸起來\n對準後放到基板上",
+   "silentEstimate": true
+  },
+  {
+   "id": "s3",
+   "audio": null,
+   "audioFrame": 322,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 318,
+   "durationFrames": 144,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 322,
+   "voiceEndFrame": 452,
+   "stillFrame": 461,
+   "subtitleWindow": [
+    319,
+    463
+   ],
+   "sourceWindow": [
+    318,
+    462
+   ],
+   "lines": [
+    {
+     "text": "壓頭先加熱",
+     "start": 319,
+     "chars": [
+      320,
+      329,
+      337,
+      346,
+      355
+     ]
+    },
+    {
+     "text": "下壓保壓",
+     "start": 361,
+     "chars": [
+      363,
+      372,
+      381,
+      389
+     ]
+    },
+    {
+     "text": "接點熔化通電",
+     "start": 396,
+     "chars": [
+      398,
+      407,
+      415,
+      424,
+      433,
+      441
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "加熱",
+     "start": 346
+    },
+    {
+     "text": "保壓",
+     "start": 381
+    }
+   ],
+   "cues": [
+    {
+     "id": "press",
+     "text": "下壓",
+     "frame": 365
+    },
+    {
+     "id": "melt",
+     "text": "熔化",
+     "frame": 417
+    },
+    {
+     "id": "cur",
+     "text": "通電",
+     "frame": 435
+    }
+   ],
+   "sub": "壓頭先加熱\n下壓保壓\n接點熔化通電",
+   "silentEstimate": true
+  },
+  {
+   "id": "s4",
+   "audio": null,
+   "audioFrame": 466,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 462,
+   "durationFrames": 198,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 466,
+   "voiceEndFrame": 650,
+   "stillFrame": 648,
+   "subtitleWindow": [
+    463,
+    660
+   ],
+   "sourceWindow": [
+    462,
+    660
+   ],
+   "lines": [
+    {
+     "text": "手臂水平迴轉",
+     "start": 463,
+     "chars": [
+      464,
+      477,
+      490,
+      503,
+      517,
+      530
+     ]
+    },
+    {
+     "text": "把晶片搬到托盤上",
+     "start": 541,
+     "chars": [
+      543,
+      556,
+      569,
+      582,
+      595,
+      609,
+      622,
+      635
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "迴轉",
+     "start": 517
+    },
+    {
+     "text": "托盤",
+     "start": 609
+    }
+   ],
+   "cues": [
+    {
+     "id": "turn",
+     "text": "迴轉",
+     "frame": 519
+    },
+    {
+     "id": "tray",
+     "text": "托盤",
+     "frame": 611
+    }
+   ],
+   "sub": "手臂水平迴轉\n把晶片搬到托盤上",
+   "silentEstimate": true
+  }
+ ]
+}

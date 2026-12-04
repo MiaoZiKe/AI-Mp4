@@ -1,0 +1,52 @@
+[
+ {
+  "n": 1,
+  "f0": 131.1,
+  "iqr": 67.9,
+  "timbre": {
+   "rolloff95": 4277,
+   "centroid": 720,
+   "band4_8k_pct": 4.74
+  },
+  "retroflex": {
+   "n": 25,
+   "bad": 0,
+   "badPct": 0.0,
+   "chMedian": 4334
+  },
+  "riskBad": [],
+  "rawRate": 3.72,
+  "atempo": 1.12,
+  "fails": [
+   "音色：95% 截止 4277 Hz <4500",
+   "語速：原始含停頓 3.72 字/秒，要 atempo 1.169 >1.12 才到 4.3"
+  ],
+  "pass": false
+ },
+ {
+  "n": 2,
+  "f0": 145.5,
+  "iqr": 55.2,
+  "timbre": {
+   "rolloff95": 7840,
+   "centroid": 1178,
+   "band4_8k_pct": 5.26
+  },
+  "retroflex": {
+   "n": 25,
+   "bad": 1,
+   "badPct": 4.0,
+   "chMedian": 5003
+  },
+  "riskBad": [
+   "s8 出@50.93"
+  ],
+  "rawRate": 3.91,
+  "atempo": 1.113,
+  "fails": [
+   "風險詞念偏：s8 出@50.93s",
+   "音高 145.5 Hz 不在 115–135"
+  ],
+  "pass": false
+ }
+]

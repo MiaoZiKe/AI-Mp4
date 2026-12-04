@@ -1,0 +1,95 @@
+{
+ "rule": "f0Median 112–126 Hz 才收下（基準 121.5 Hz＝光罩-1／光罩-2 實測），最多 3 次請求",
+ "runs": [
+  {
+   "startedAt": "2026-11-26T04:11:39.133213+00:00",
+   "attempts": [
+    {
+     "n": 1,
+     "at": "2026-11-26T04:11:39.133226+00:00",
+     "f0Median": 102.6,
+     "sec": 78.17,
+     "accepted": false,
+     "file": "out/tech-kla-take-reject-1.wav",
+     "note": "超出 112–126 Hz"
+    },
+    {
+     "n": 2,
+     "at": "2026-11-26T04:12:24.022607+00:00",
+     "f0Median": 123.7,
+     "sec": 74.37,
+     "accepted": true,
+     "file": "out/tech-kla-take.orig.wav",
+     "note": "合格"
+    }
+   ],
+   "closed": true,
+   "chosen": "out/tech-kla-take.orig.wav",
+   "chosenF0": 123.7,
+   "status": "accepted"
+  },
+  {
+   "startedAt": "2026-11-26T05:08:24.176055+00:00",
+   "attempts": [
+    {
+     "n": 1,
+     "at": "2026-11-26T05:08:24.176070+00:00",
+     "f0Median": 131.1,
+     "sec": 77.21,
+     "accepted": false,
+     "file": "out/tech-kla-take-reject-1.wav",
+     "note": "超出 112–126 Hz"
+    }
+   ],
+   "closed": true,
+   "chosen": "out/tech-kla-take-reject-1.wav",
+   "chosenF0": 131.1,
+   "status": "fallback-closest"
+  },
+  {
+   "startedAt": "2026-11-26T08:27:47.276425+00:00",
+   "attempts": [
+    {
+     "n": 1,
+     "at": "2026-11-26T08:27:47.276440+00:00",
+     "f0Median": 115.4,
+     "sec": 122.65,
+     "accepted": true,
+     "file": "out/tech-kla-take.orig.wav",
+     "note": "合格"
+    }
+   ],
+   "closed": true,
+   "chosen": "out/tech-kla-take.orig.wav",
+   "chosenF0": 115.4,
+   "status": "accepted"
+  },
+  {
+   "startedAt": "2026-11-26T08:34:39.346979+00:00",
+   "attempts": [
+    {
+     "n": 1,
+     "at": "2026-11-26T08:34:39.346994+00:00",
+     "f0Median": 114.3,
+     "sec": 84.57,
+     "accepted": false,
+     "file": "out/tech-kla-take-reject-1.wav",
+     "note": "超出 120–135 Hz"
+    },
+    {
+     "n": 2,
+     "at": "2026-11-26T08:45:37.715353+00:00",
+     "f0Median": 120.9,
+     "sec": 88.65,
+     "accepted": true,
+     "file": "out/tech-kla-take.orig.wav",
+     "note": "合格"
+    }
+   ],
+   "closed": true,
+   "chosen": "out/tech-kla-take.orig.wav",
+   "chosenF0": 120.9,
+   "status": "accepted"
+  }
+ ]
+}

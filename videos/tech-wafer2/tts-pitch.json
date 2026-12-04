@@ -1,0 +1,77 @@
+{
+ "rule": "f0Median 112–126 Hz 才收下（基準 121.5 Hz＝光罩-1／光罩-2 實測），最多 3 次請求",
+ "runs": [
+  {
+   "startedAt": "2026-11-24T03:06:08.574269+00:00",
+   "attempts": [
+    {
+     "n": 1,
+     "at": "2026-11-24T03:06:08.574317+00:00",
+     "f0Median": 122.8,
+     "sec": 70.69,
+     "accepted": true,
+     "file": "out/tech-wafer2-take.orig.wav",
+     "note": "合格"
+    }
+   ],
+   "closed": true,
+   "chosen": "out/tech-wafer2-take.orig.wav",
+   "chosenF0": 122.8,
+   "status": "accepted"
+  },
+  {
+   "startedAt": "2026-11-24T09:36:47.806200+00:00",
+   "attempts": [
+    {
+     "n": 1,
+     "at": "2026-11-24T09:36:47.806213+00:00",
+     "f0Median": 137.1,
+     "sec": 75.13,
+     "accepted": false,
+     "file": "out/tech-wafer2-take-reject-1.wav",
+     "note": "超出 112–126 Hz"
+    },
+    {
+     "n": 2,
+     "at": "2026-11-24T09:39:49.968393+00:00",
+     "f0Median": 102.1,
+     "sec": 71.21,
+     "accepted": false,
+     "file": "out/tech-wafer2-take-reject-2.wav",
+     "note": "超出 112–126 Hz"
+    },
+    {
+     "n": 3,
+     "at": "2026-11-24T09:42:54.918619+00:00",
+     "f0Median": 143.7,
+     "sec": 71.05,
+     "accepted": false,
+     "file": "out/tech-wafer2-take-reject-3.wav",
+     "note": "超出 112–126 Hz"
+    }
+   ],
+   "closed": true,
+   "chosen": "out/tech-wafer2-take-reject-1.wav",
+   "chosenF0": 137.1,
+   "status": "fallback-closest"
+  },
+  {
+   "startedAt": "2026-11-24T09:46:10.480288+00:00",
+   "attempts": [
+    {
+     "n": 1,
+     "at": "2026-11-24T09:46:10.480299+00:00",
+     "f0Median": 118.2,
+     "sec": 66.01,
+     "accepted": true,
+     "file": "out/tech-wafer2-take.orig.wav",
+     "note": "合格"
+    }
+   ],
+   "closed": true,
+   "chosen": "out/tech-wafer2-take.orig.wav",
+   "chosenF0": 118.2,
+   "status": "accepted"
+  }
+ ]
+}

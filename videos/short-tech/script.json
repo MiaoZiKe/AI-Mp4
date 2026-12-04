@@ -1,0 +1,775 @@
+{
+  "slug": "short-tech",
+  "title": "兩奈米不是尺寸（科技頻道短片第二版：Powers of Ten 縮放＋3D 爆炸圖＋開關運作動畫＋深色 HUD）",
+  "asOf": "2026/11/14",
+  "styleVersion": 3,
+  "stage": "three",
+  "channel": {
+    "name": "科技",
+    "tag": "放大來看",
+    "slogan": "一支講透一件事"
+  },
+  "voice": {
+    "voiceName": "TBD-user-voice",
+    "_說明": "使用者 2026/11/14 改決定：科技頻道改用他在 Google AI Studio 生成的聲音（音色與提示詞待提供）。提供前做無聲版，不送任何 TTS 請求；拿到後把 voiceName 換成那個音色、profile 依他的提示詞調整，再整篇配音一次。",
+    "model": "gemini-2.5-flash-preview-tts",
+    "mode": "take",
+    "languageCode": "cmn-TW",
+    "profile": {
+      "preset": "tech",
+      "gender": "any",
+      "persona": "三十出頭、在台灣半導體業上班的工程師，把手機翻過來指給不是本行的朋友看",
+      "delivery": "warm-pro",
+      "scene": "下班後的小吃店，兩個人面對面坐著，手機放在桌上，旁邊沒有別人在聽",
+      "pace": [
+        4.6,
+        5
+      ],
+      "tone": "講話偏快、不拖尾音；帶一點考倒對方的小得意，講到數字時放慢半拍",
+      "arc": {
+        "起": "直接丟出反常識的一句，像在考對方",
+        "承": "邊放大邊講，越鑽越小、越來越好奇",
+        "轉": "講到兩個數字時停一下，讓對方自己發現都不是二",
+        "合": "收在一個問題上，像故意吊對方胃口"
+      },
+      "englishTerms": {}
+    }
+  },
+  "hud": {
+    "_說明": "深色科技 HUD 與 Powers of Ten 縮放（設計見 storyboard.md；token 在 src/theme.ts 的 THEME_3D_HUD，元件骨架 src/components/three/Hud.tsx，尚未接進 ThreeVideo）。theme: dark＝深色背景＋青藍／琥珀 HUD 線條。levels 由遠到近；field＝畫面寬度代表的實際尺寸，倍率由 field 算（第一級＝×1）；art＝2D 縮放圖層的畫法；handoff3D＝這一級交棒給 3D 模型。每幕 props.zoom: [{ to, at }] 由 cue 觸發；props.measure: [{ from, to, axis, text, color, at, until }] 畫 HUD 尺寸線。",
+    "levels": [
+      {
+        "id": "phone",
+        "label": "手機",
+        "en": "PHONE",
+        "field": "18 cm",
+        "ruler": "5 cm",
+        "art": "phone"
+      },
+      {
+        "id": "board",
+        "label": "主機板",
+        "en": "LOGIC BOARD",
+        "field": "60 mm",
+        "ruler": "20 mm",
+        "art": "board"
+      },
+      {
+        "id": "chip",
+        "label": "晶片",
+        "en": "DIE",
+        "field": "10 mm",
+        "ruler": "2 mm",
+        "art": "die"
+      },
+      {
+        "id": "cells",
+        "label": "電晶體陣列",
+        "en": "CELLS",
+        "field": "15 µm",
+        "ruler": "5 µm",
+        "art": "cells"
+      },
+      {
+        "id": "transistor",
+        "label": "一顆電晶體",
+        "en": "NANOSHEET FET",
+        "field": "150 nm",
+        "ruler": "50 nm",
+        "art": "gates",
+        "handoff3D": true
+      }
+    ],
+    "theme": "dark",
+    "schematic": {
+      "text": "Schematic – not to scale",
+      "zh": "示意圖，非實際比例",
+      "_說明": "使用者技能 3d-industry-explainer-video：右上角固定標示，全片都在（接 HudFrame 時畫在倍率讀數下方、頁首之下）"
+    },
+    "maxLabels": 2
+  },
+  "cover": {
+    "title": [
+      "2奈米",
+      "不是尺寸"
+    ],
+    "sub": "從手機放大到電晶體",
+    "frame": 230
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "beat": "hook",
+      "para": 1,
+      "narration": "兩奈米，到底量的是哪裡？",
+      "tts": "兩奈米，到底量的是哪裡？",
+      "subtitle": {
+        "zh": "兩奈米\n到底量的是哪裡？",
+        "en": "\"2 nanometers\"— | measured where, exactly?"
+      },
+      "keywords": [
+        "兩奈米",
+        "哪裡"
+      ],
+      "cues": [
+        {
+          "id": "two",
+          "text": "兩奈米"
+        },
+        {
+          "id": "where",
+          "text": "哪裡"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {
+        "hook": {
+          "kicker": "手機晶片的",
+          "title": "2奈米不是尺寸",
+          "size": 128,
+          "top": 560
+        },
+        "zoom": [
+          {
+            "to": "phone",
+            "at": "start-30",
+            "drift": true
+          },
+          {
+            "to": "board",
+            "at": "where-6"
+          }
+        ],
+        "overlay": [
+          {
+            "type": "stamp",
+            "at": "two+26",
+            "until": "s2:zoom-4",
+            "x": 760,
+            "y": 1060,
+            "text": "≠ 2 nm",
+            "color": "amber",
+            "rot": -6,
+            "size": 84
+          }
+        ],
+        "shift": [
+          {
+            "layer": "inv",
+            "at": "start-30",
+            "until": "s5:volt+6",
+            "opacity": 0,
+            "dur": 8
+          }
+        ]
+      },
+      "sources": [
+        "節點名稱是世代名，不是實際尺寸（IBM、WikiChip）"
+      ],
+      "durationSec": 2.8
+    },
+    {
+      "id": "s2",
+      "beat": "you",
+      "para": 1,
+      "narration": "放大晶片，裡頭上百億個電晶體。",
+      "tts": "放大晶片，裡頭上百億個電晶體。",
+      "subtitle": {
+        "zh": "放大晶片\n裡頭上百億個電晶體",
+        "en": "Zoom into the chip: | over ten billion transistors."
+      },
+      "keywords": [
+        "晶片",
+        "上百億"
+      ],
+      "cues": [
+        {
+          "id": "zoom",
+          "text": "放大"
+        },
+        {
+          "id": "chip",
+          "text": "晶片"
+        },
+        {
+          "id": "count",
+          "text": "上百億"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {
+        "zoom": [
+          {
+            "to": "chip",
+            "at": "zoom-4"
+          },
+          {
+            "to": "cells",
+            "at": "count-6"
+          },
+          {
+            "to": "transistor",
+            "at": "end-12"
+          }
+        ],
+        "overlay": [
+          {
+            "type": "stamp",
+            "at": "count+2",
+            "until": "end-14",
+            "x": 540,
+            "y": 1040,
+            "text": "上百億個",
+            "color": "blue",
+            "rot": -4,
+            "size": 80
+          }
+        ]
+      },
+      "sources": [
+        "某款 3 奈米世代手機晶片官方公布約 190 億個電晶體"
+      ],
+      "durationSec": 3.0
+    },
+    {
+      "id": "s3",
+      "beat": "mechanism",
+      "para": 2,
+      "narration": "拆開一個，是三片疊起的薄片。",
+      "tts": "拆開一個，是三片疊起的薄片。",
+      "subtitle": {
+        "zh": "拆開一個\n是三片疊起的薄片",
+        "en": "Open one up: | three thin sheets, stacked."
+      },
+      "keywords": [
+        "三片",
+        "薄片"
+      ],
+      "cues": [
+        {
+          "id": "open",
+          "text": "拆開"
+        },
+        {
+          "id": "three",
+          "text": "三片"
+        },
+        {
+          "id": "thin",
+          "text": "薄片"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {
+        "explode": {
+          "at": "open+2"
+        },
+        "spin": {
+          "at": "start+0",
+          "until": "open+2",
+          "turns": 0.03
+        },
+        "shot": [
+          {
+            "at": "open-4",
+            "d": 150,
+            "elev": 28,
+            "y": 4,
+            "x": 3,
+            "dur": 22
+          }
+        ],
+        "labels": [
+          {
+            "part": "sheet",
+            "text": "奈米薄片",
+            "en": "nanosheet",
+            "color": "blue",
+            "at": "three",
+            "until": "s4:five-4"
+          },
+          {
+            "part": "gate",
+            "text": "閘極",
+            "en": "gate",
+            "color": "amber",
+            "at": "thin+4",
+            "until": "s4:five-4"
+          }
+        ],
+        "overlay": [
+          {
+            "type": "legend",
+            "at": "three-4",
+            "until": "s5:start-4",
+            "x": 552,
+            "y": 1062,
+            "cols": 2,
+            "colW": 210,
+            "size": 26,
+            "items": [
+              {
+                "text": "矽基板",
+                "swatch": "si"
+              },
+              {
+                "text": "隔離氧化層",
+                "swatch": "oxide"
+              },
+              {
+                "text": "奈米片通道",
+                "swatch": "sheet"
+              },
+              {
+                "text": "源極／汲極",
+                "swatch": "sd"
+              },
+              {
+                "text": "高介電層",
+                "swatch": "hk"
+              },
+              {
+                "text": "閘極金屬",
+                "swatch": "gate"
+              },
+              {
+                "text": "間隔層",
+                "swatch": "spacer"
+              },
+              {
+                "text": "內側間隔層",
+                "swatch": "inner"
+              },
+              {
+                "text": "接點",
+                "swatch": "w"
+              },
+              {
+                "text": "銅連線",
+                "swatch": "copper"
+              }
+            ]
+          }
+        ]
+      },
+      "sources": [
+        "示意模型；比例照 IBM 2021 公開的 2 奈米試作晶片"
+      ],
+      "durationSec": 2.9
+    },
+    {
+      "id": "s4",
+      "beat": "payoff",
+      "para": 2,
+      "narration": "一片五奈米厚，間距四十四奈米。都不是二。",
+      "tts": "一片五奈米厚，間距四十四奈米。都不是二。",
+      "subtitle": {
+        "zh": "一片五奈米厚\n間距四十四奈米\n都不是二",
+        "en": "Each sheet is 5 nm thick; | gates sit 44 nm apart. | Neither is 2."
+      },
+      "keywords": [
+        "五奈米",
+        "四十四奈米",
+        "都不是二"
+      ],
+      "cues": [
+        {
+          "id": "five",
+          "text": "五奈米"
+        },
+        {
+          "id": "pitch",
+          "text": "間距"
+        },
+        {
+          "id": "ff",
+          "text": "四十四"
+        },
+        {
+          "id": "none",
+          "text": "都不是"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {
+        "shot": [
+          {
+            "at": "five-6",
+            "d": 138,
+            "elev": 22,
+            "y": 7,
+            "x": 0,
+            "dur": 18
+          },
+          {
+            "at": "pitch-4",
+            "d": 146,
+            "elev": 36,
+            "y": 5,
+            "x": 2,
+            "dur": 20
+          }
+        ],
+        "measure": [
+          {
+            "at": "five-2",
+            "until": "s5:start-4",
+            "from": "sheetLo",
+            "to": "sheetHi",
+            "text": "5 nm",
+            "color": "blue",
+            "off": -80
+          },
+          {
+            "at": "ff-4",
+            "until": "s5:start-4",
+            "from": "gateL",
+            "to": "gate",
+            "text": "44 nm",
+            "color": "amber",
+            "off": -70
+          }
+        ],
+        "overlay": [
+          {
+            "type": "stamp",
+            "style": "tag",
+            "at": "five-2",
+            "until": "s5:start-4",
+            "x": 250,
+            "y": 1150,
+            "text": "IBM 試作晶片",
+            "color": "amber",
+            "size": 34
+          },
+          {
+            "type": "stamp",
+            "at": "none-2",
+            "until": "s5:start+2",
+            "x": 300,
+            "y": 1010,
+            "text": "都不是 2",
+            "color": "coral",
+            "rot": -5,
+            "size": 76
+          }
+        ]
+      },
+      "sources": [
+        "IBM 2 奈米試作晶片公開數字；台積電 N2 尺寸未公開"
+      ],
+      "durationSec": 3.7
+    },
+    {
+      "id": "s5",
+      "beat": "mechanism",
+      "para": 3,
+      "narration": "閘極加上電壓，電子就穿過這三片。",
+      "tts": "閘極加上電壓，電子就穿過這三片。",
+      "subtitle": {
+        "zh": "閘極加上電壓\n電子就穿過這三片",
+        "en": "Put voltage on the gate, | and electrons cross all three sheets."
+      },
+      "keywords": [
+        "電壓",
+        "電子"
+      ],
+      "cues": [
+        {
+          "id": "gate",
+          "text": "閘極"
+        },
+        {
+          "id": "volt",
+          "text": "電壓"
+        },
+        {
+          "id": "e",
+          "text": "電子"
+        },
+        {
+          "id": "pass",
+          "text": "穿過"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {
+        "assemble": {
+          "at": "start-6"
+        },
+        "shot": [
+          {
+            "at": "start-6",
+            "d": 112,
+            "elev": 24,
+            "y": 2,
+            "x": -5,
+            "dur": 28
+          }
+        ],
+        "shift": [
+          {
+            "layer": "gate",
+            "at": "start+4",
+            "opacity": 0.45,
+            "dur": 16
+          },
+          {
+            "layer": "spacer",
+            "at": "start+4",
+            "opacity": 0.16,
+            "dur": 16
+          },
+          {
+            "layer": "contact",
+            "at": "start+4",
+            "opacity": 0.14,
+            "dur": 16
+          },
+          {
+            "layer": "metal",
+            "at": "start+4",
+            "opacity": 0.07,
+            "dur": 16
+          }
+        ],
+        "run": [
+          {
+            "id": "vgMeter",
+            "at": "gate",
+            "until": "s6:wrap-6"
+          },
+          {
+            "id": "idMeter",
+            "at": "gate",
+            "until": "s6:wrap-6"
+          },
+          {
+            "id": "gateOn",
+            "at": "volt-4",
+            "until": "s6:off+0",
+            "ramp": 12
+          },
+          {
+            "id": "chanOn",
+            "at": "volt+6",
+            "until": "s6:off+4",
+            "ramp": 8
+          },
+          {
+            "id": "e1",
+            "at": "e-2",
+            "until": "s6:off+6",
+            "ramp": 8
+          },
+          {
+            "id": "e2",
+            "at": "e-2",
+            "until": "s6:off+6",
+            "ramp": 8
+          },
+          {
+            "id": "e3",
+            "at": "e-2",
+            "until": "s6:off+6",
+            "ramp": 8
+          }
+        ],
+        "labels": [
+          {
+            "part": "src",
+            "text": "源極",
+            "en": "source",
+            "color": "blue",
+            "at": "e-8",
+            "until": "s6:wrap-8"
+          },
+          {
+            "part": "drn",
+            "text": "汲極",
+            "en": "drain",
+            "color": "blue",
+            "at": "pass-8",
+            "until": "s6:wrap-8"
+          }
+        ],
+        "overlay": [
+          {
+            "type": "stamp",
+            "style": "tag",
+            "at": "e",
+            "until": "s6:off+14",
+            "x": 230,
+            "y": 1090,
+            "text": "電子 e⁻ →",
+            "color": "blue",
+            "size": 36
+          },
+          {
+            "type": "stamp",
+            "style": "tag",
+            "at": "pass",
+            "until": "s6:off+14",
+            "x": 230,
+            "y": 1156,
+            "text": "電流方向 ←",
+            "color": "amber",
+            "size": 30
+          }
+        ]
+      },
+      "sources": [
+        "運作為示意：電壓只標高低；電子由源極流向汲極"
+      ],
+      "durationSec": 3.3
+    },
+    {
+      "id": "s6",
+      "beat": "twist",
+      "para": 3,
+      "narration": "電壓降下就關。四面包住，漏電更少。",
+      "tts": "電壓降下就關。四面包住，漏電更少。",
+      "subtitle": {
+        "zh": "電壓降下就關\n四面包住，漏電更少",
+        "en": "Drop the voltage and it shuts off. | Gate on all four sides: less leakage."
+      },
+      "keywords": [
+        "就關",
+        "漏電更少"
+      ],
+      "cues": [
+        {
+          "id": "off",
+          "text": "電壓降下"
+        },
+        {
+          "id": "shut",
+          "text": "就關"
+        },
+        {
+          "id": "wrap",
+          "text": "四面"
+        },
+        {
+          "id": "leak",
+          "text": "漏電"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {
+        "shift": [
+          {
+            "layer": "inv",
+            "at": "off+6",
+            "opacity": 0,
+            "dur": 10
+          }
+        ],
+        "shot": [
+          {
+            "at": "wrap-10",
+            "d": 150,
+            "elev": 24,
+            "y": -11,
+            "x": 0,
+            "dur": 22
+          }
+        ],
+        "overlay": [
+          {
+            "type": "compare",
+            "at": "wrap-4",
+            "until": "s7:small+4",
+            "y": 850,
+            "h": 410,
+            "title": "關閉時",
+            "tag": "剖面示意，非實測",
+            "sides": [
+              {
+                "kind": "fin",
+                "title": "鰭式",
+                "sub": "FinFET・上一代",
+                "wrap": "閘極包三面",
+                "leak": 5,
+                "note": "漏電",
+                "color": "amber"
+              },
+              {
+                "kind": "gaa",
+                "title": "奈米片",
+                "sub": "GAA nanosheet",
+                "wrap": "閘極包四面",
+                "leak": 1,
+                "note": "很少",
+                "color": "blue"
+              }
+            ]
+          }
+        ]
+      },
+      "sources": [
+        "運作與漏電為示意；四面包住、控制較好（IEEE Spectrum）"
+      ],
+      "durationSec": 3.4
+    },
+    {
+      "id": "s7",
+      "beat": "cta",
+      "para": 4,
+      "narration": "這麼小，怎麼印？",
+      "tts": "這麼小，怎麼印？",
+      "subtitle": {
+        "zh": "這麼小，怎麼印？",
+        "en": "So how do you print something this small?"
+      },
+      "keywords": [
+        "這麼小",
+        "怎麼印"
+      ],
+      "cues": [
+        {
+          "id": "small",
+          "text": "這麼小"
+        },
+        {
+          "id": "how",
+          "text": "怎麼印"
+        }
+      ],
+      "component": "ThreeScene",
+      "props": {
+        "shot": [
+          {
+            "at": "small+4",
+            "d": 190,
+            "elev": 46,
+            "y": 40,
+            "yaw": 0.5,
+            "dur": 30
+          }
+        ],
+        "overlay": [
+          {
+            "type": "card",
+            "at": "small+8",
+            "y": 410,
+            "kicker": "下一支",
+            "lines": [
+              "這麼小",
+              "怎麼印上去？"
+            ],
+            "hi": "怎麼印",
+            "hiAt": "how",
+            "foot": "曝光機",
+            "size": 92
+          }
+        ]
+      },
+      "sources": [
+        "IBM 試作晶片前段用 EUV 曝光；下一支細講"
+      ],
+      "durationSec": 2.9
+    }
+  ],
+  "sample": false
+}

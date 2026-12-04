@@ -1,0 +1,2001 @@
+{
+ "slug": "tech-icdist",
+ "prevEpisode": "最終測試",
+ "title": "IC 通路（科技透明圈）",
+ "asOf": "2026/11/29",
+ "styleVersion": 3,
+ "stage": "three",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "晶片往下游",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "start",
+    "label": "測完出貨（示意）",
+    "en": "TESTED, READY TO SHIP",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true,
+    "handoff3D": true
+   },
+   {
+    "id": "oem",
+    "label": "原廠與客戶（示意）",
+    "en": "CHIPMAKER & CUSTOMERS",
+    "field": "50 m",
+    "ruler": "10 m",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   },
+   {
+    "id": "split",
+    "label": "通路商拆小量（示意）",
+    "en": "BREAK BULK",
+    "field": "10 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   },
+   {
+    "id": "stock",
+    "label": "倉庫備貨（示意）",
+    "en": "STOCKING",
+    "field": "10 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   },
+   {
+    "id": "fae",
+    "label": "應用工程師（示意）",
+    "en": "APPLICATION ENGINEER",
+    "field": "1 m",
+    "ruler": "10 cm",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   },
+   {
+    "id": "term",
+    "label": "帳期（示意）",
+    "en": "PAYMENT TERMS",
+    "field": "50 m",
+    "ruler": "10 m",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   },
+   {
+    "id": "cash",
+    "label": "卡住的錢（示意）",
+    "en": "WORKING CAPITAL",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   },
+   {
+    "id": "co",
+    "label": "IC 通路商",
+    "en": "DISTRIBUTORS",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   },
+   {
+    "id": "next",
+    "label": "主機板（下一集）",
+    "en": "NEXT",
+    "field": "50 cm",
+    "ruler": "5 cm",
+    "art": "none",
+    "readout": false,
+    "note": "查證截至 2026/11/29",
+    "noteAlways": true
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意，非特定公司實景"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "IC 通路",
+   "晶片怎麼送到工廠"
+  ],
+  "sub": "整批進貨→備貨→分批送",
+  "frame": 40
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "測完的晶片，怎麼送到工廠？前一集晶片過了最後一關。這集看晶片通路。",
+   "tts": "測完的晶片，怎麼送到工廠？前一集晶片過了最後一關。這集看晶片通路。",
+   "subtitle": {
+    "zh": "測完的晶片\n怎麼送到工廠？\n前一集晶片\n過了最後一關\n這集看晶片通路",
+    "en": "Tested chips: | how do they reach the factory? | Last episode, the chips | passed the final check. | This time: IC distribution."
+   },
+   "keywords": [
+    "測完",
+    "工廠",
+    "晶片通路"
+   ],
+   "cues": [
+    {
+     "id": "q",
+     "text": "怎麼送到工廠"
+    },
+    {
+     "id": "prev",
+     "text": "前一集"
+    },
+    {
+     "id": "last",
+     "text": "最後一關"
+    },
+    {
+     "id": "dist",
+     "text": "晶片通路"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "hook": {
+     "kicker": "接上集：最終測試",
+     "title": "測完的晶片怎麼送到工廠？",
+     "size": 72,
+     "top": 236
+    },
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 1.4,
+      "y": 1.4,
+      "d": 36,
+      "elev": 26
+     }
+    ],
+    "shift": [
+     {
+      "layer": "qTray",
+      "at": "s1:start-40",
+      "until": "s1:voice+8",
+      "dur": 20,
+      "dx": -2.6
+     },
+     {
+      "layer": "aTruck",
+      "at": "s2:big-6",
+      "until": "s10:start+400",
+      "dur": 40,
+      "dx": 5.2
+     },
+     {
+      "layer": "bPB0",
+      "at": "s1:start-40",
+      "until": "s3:truck-14",
+      "dur": 10,
+      "dy": 1.4,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "bPB1",
+      "at": "s1:start-40",
+      "until": "s3:truck-12",
+      "dur": 10,
+      "dy": 1.4,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "bPB2",
+      "at": "s1:start-40",
+      "until": "s3:truck-10",
+      "dur": 10,
+      "dy": 1.4,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "bPB3",
+      "at": "s1:start-40",
+      "until": "s3:truck-8",
+      "dur": 10,
+      "dy": 1.4,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "bPB4",
+      "at": "s1:start-40",
+      "until": "s3:truck-14",
+      "dur": 10,
+      "dy": 1.4,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "bPB5",
+      "at": "s1:start-40",
+      "until": "s3:truck-12",
+      "dur": 10,
+      "dy": 1.4,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "bPB6",
+      "at": "s1:start-40",
+      "until": "s3:truck-10",
+      "dur": 10,
+      "dy": 1.4,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "bPB7",
+      "at": "s1:start-40",
+      "until": "s3:truck-8",
+      "dur": 10,
+      "dy": 1.4,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "bPB7",
+      "at": "s3:split+6",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bPB6",
+      "at": "s3:split+10",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bPB5",
+      "at": "s3:split+14",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bPB4",
+      "at": "s3:split+18",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bPB3",
+      "at": "s3:split+22",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bPB2",
+      "at": "s3:split+26",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bPB1",
+      "at": "s3:split+30",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bPB0",
+      "at": "s3:split+34",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bSB0",
+      "at": "s1:start-40",
+      "until": "s3:small+2",
+      "dur": 8,
+      "dy": 0.9,
+      "fallIn": true,
+      "bounce": 0.03,
+      "opacity": 0
+     },
+     {
+      "layer": "bSB1",
+      "at": "s1:start-40",
+      "until": "s3:small+8",
+      "dur": 8,
+      "dy": 0.9,
+      "fallIn": true,
+      "bounce": 0.03,
+      "opacity": 0
+     },
+     {
+      "layer": "bSB1",
+      "at": "s1:start-40",
+      "until": "s3:small+16",
+      "dur": 9,
+      "dx": -1.5
+     },
+     {
+      "layer": "bSB2",
+      "at": "s1:start-40",
+      "until": "s3:small+14",
+      "dur": 8,
+      "dy": 0.9,
+      "fallIn": true,
+      "bounce": 0.03,
+      "opacity": 0
+     },
+     {
+      "layer": "bSB2",
+      "at": "s1:start-40",
+      "until": "s3:small+22",
+      "dur": 18,
+      "dx": -3.0
+     },
+     {
+      "layer": "bSB3",
+      "at": "s1:start-40",
+      "until": "s3:small+20",
+      "dur": 8,
+      "dy": 0.9,
+      "fallIn": true,
+      "bounce": 0.03,
+      "opacity": 0
+     },
+     {
+      "layer": "bSB3",
+      "at": "s1:start-40",
+      "until": "s3:small+28",
+      "dur": 27,
+      "dx": -4.5
+     },
+     {
+      "layer": "bSB4",
+      "at": "s1:start-40",
+      "until": "s3:small+26",
+      "dur": 8,
+      "dy": 0.9,
+      "fallIn": true,
+      "bounce": 0.03,
+      "opacity": 0
+     },
+     {
+      "layer": "bSB4",
+      "at": "s1:start-40",
+      "until": "s3:small+34",
+      "dur": 36,
+      "dx": -6.0
+     },
+     {
+      "layer": "bSB5",
+      "at": "s1:start-40",
+      "until": "s3:small+32",
+      "dur": 8,
+      "dy": 0.9,
+      "fallIn": true,
+      "bounce": 0.03,
+      "opacity": 0
+     },
+     {
+      "layer": "bSB5",
+      "at": "s1:start-40",
+      "until": "s3:small+40",
+      "dur": 45,
+      "dx": -7.5
+     },
+     {
+      "layer": "bCrate",
+      "at": "s1:start-40",
+      "until": "s3:fruit-4",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bVans",
+      "at": "s3:split+16",
+      "until": "s10:start+400",
+      "dur": 40,
+      "dx": 5.0
+     },
+     {
+      "layer": "cSB0",
+      "at": "s4:empty+0",
+      "until": "s4:fill+8",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "cSB0",
+      "at": "s4:empty+8",
+      "until": "s4:fill+8",
+      "dur": 12,
+      "dx": -4.8,
+      "dy": 0.17
+     },
+     {
+      "layer": "cSB1",
+      "at": "s4:empty+2",
+      "until": "s4:fill+8",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "cSB1",
+      "at": "s4:empty+10",
+      "until": "s4:fill+8",
+      "dur": 12,
+      "dx": -5.4,
+      "dy": 0.17
+     },
+     {
+      "layer": "cSB2",
+      "at": "s4:empty+4",
+      "until": "s4:batch+6",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "cSB2",
+      "at": "s4:empty+12",
+      "until": "s4:batch+6",
+      "dur": 12,
+      "dx": -4.8,
+      "dy": -0.83
+     },
+     {
+      "layer": "cSB3",
+      "at": "s4:empty+6",
+      "until": "s4:batch+6",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "cSB3",
+      "at": "s4:empty+14",
+      "until": "s4:batch+6",
+      "dur": 12,
+      "dx": -5.4,
+      "dy": -0.83
+     },
+     {
+      "layer": "cCart",
+      "at": "s4:empty+2",
+      "until": "s4:short",
+      "dur": 22,
+      "dx": 3.4
+     },
+     {
+      "layer": "cCart",
+      "at": "s4:batch-22",
+      "until": "s10:start+400",
+      "dur": 22,
+      "dx": 3.4
+     },
+     {
+      "layer": "cLoad",
+      "at": "s4:empty+2",
+      "until": "s4:short",
+      "dur": 22,
+      "dx": 3.4
+     },
+     {
+      "layer": "cLoad",
+      "at": "s4:batch-22",
+      "until": "s10:start+400",
+      "dur": 22,
+      "dx": 3.4
+     },
+     {
+      "layer": "cLoad",
+      "at": "s4:fill+8",
+      "until": "s4:short+14",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "cLoad",
+      "at": "s4:batch+6",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "dChip",
+      "at": "s1:start-40",
+      "until": "s5:rd+4",
+      "dur": 10,
+      "dy": 1.0,
+      "fallIn": true,
+      "bounce": 0.03,
+      "opacity": 0
+     },
+     {
+      "layer": "ePg3",
+      "at": "s6:later+6",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "ePg2",
+      "at": "s6:later+13",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "ePg1",
+      "at": "s6:later+20",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "ePg0",
+      "at": "s6:later+27",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "fBx3",
+      "at": "s1:start-40",
+      "until": "s7:grow+0",
+      "dur": 10,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "fBx4",
+      "at": "s1:start-40",
+      "until": "s7:grow+5",
+      "dur": 10,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "fBx5",
+      "at": "s1:start-40",
+      "until": "s7:grow+10",
+      "dur": 10,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "fBx6",
+      "at": "s1:start-40",
+      "until": "s7:wh+0",
+      "dur": 10,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "fBx7",
+      "at": "s1:start-40",
+      "until": "s7:wh+5",
+      "dur": 10,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "fBx8",
+      "at": "s1:start-40",
+      "until": "s7:wh+10",
+      "dur": 10,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "fBl2",
+      "at": "s1:start-40",
+      "until": "s7:ar-4",
+      "dur": 8,
+      "dy": 0.9,
+      "fallIn": true,
+      "bounce": 0.03,
+      "opacity": 0
+     },
+     {
+      "layer": "fBl3",
+      "at": "s1:start-40",
+      "until": "s7:ar+0",
+      "dur": 8,
+      "dy": 0.9,
+      "fallIn": true,
+      "bounce": 0.03,
+      "opacity": 0
+     },
+     {
+      "layer": "fBl4",
+      "at": "s1:start-40",
+      "until": "s7:ar+4",
+      "dur": 8,
+      "dy": 0.9,
+      "fallIn": true,
+      "bounce": 0.03,
+      "opacity": 0
+     },
+     {
+      "layer": "fBl5",
+      "at": "s1:start-40",
+      "until": "s7:ar+8",
+      "dur": 8,
+      "dy": 0.9,
+      "fallIn": true,
+      "bounce": 0.03,
+      "opacity": 0
+     },
+     {
+      "layer": "fCn0",
+      "at": "s1:start-40",
+      "until": "s7:more+0",
+      "dur": 8,
+      "dy": 1.0,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "fCn1",
+      "at": "s1:start-40",
+      "until": "s7:more+3",
+      "dur": 8,
+      "dy": 1.0,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "fCn2",
+      "at": "s1:start-40",
+      "until": "s7:more+6",
+      "dur": 8,
+      "dy": 1.0,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "fCn3",
+      "at": "s1:start-40",
+      "until": "s7:more+9",
+      "dur": 8,
+      "dy": 1.0,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "vP0",
+      "at": "s1:start-40",
+      "until": "s8:wpg-2",
+      "dur": 10,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "vP1",
+      "at": "s1:start-40",
+      "until": "s8:wt-2",
+      "dur": 10,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "nChip",
+      "at": "s1:start-40",
+      "until": "s9:solder+2",
+      "dur": 10,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.02,
+      "opacity": 0
+     },
+     {
+      "layer": "nEdge",
+      "at": "s1:start-40",
+      "until": "s9:q-4",
+      "opacity": 0,
+      "dur": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "qLamp",
+      "at": "start-30",
+      "ramp": 4,
+      "until": "s2:start"
+     },
+     {
+      "id": "qGo",
+      "at": "q",
+      "ramp": 6,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "qTrayA",
+      "text": "測過的晶片排在托盤",
+      "en": "Tested chips in a tray",
+      "color": "amber",
+      "at": "last-6",
+      "until": "last+39",
+      "cut": true
+     },
+     {
+      "part": "qFabA",
+      "text": "要送到組裝廠",
+      "en": "Bound for the factory",
+      "color": "blue",
+      "at": "q",
+      "until": "q+45",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "icd-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "系列 3・IC 通路",
+      "tag": "示意",
+      "t": {
+       "q": {
+        "at": "q"
+       },
+       "prev": {
+        "at": "prev"
+       },
+       "last": {
+        "at": "last"
+       },
+       "dist": {
+        "at": "dist"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.2,
+   "holdSec": 0.4,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s2",
+   "beat": "mechanism",
+   "para": 2,
+   "narration": "原廠通常只接大客戶。小工廠一次只要幾百顆，怎麼辦？",
+   "tts": "原廠通常只接大客戶。小工廠一次只要幾百顆，怎麼辦？",
+   "subtitle": {
+    "zh": "原廠通常\n只接大客戶\n小工廠一次\n只要幾百顆\n怎麼辦？",
+    "en": "Chipmakers usually | serve only big customers. | A small factory | needs just a few hundred. | What then?"
+   },
+   "keywords": [
+    "原廠",
+    "大客戶",
+    "幾百顆"
+   ],
+   "cues": [
+    {
+     "id": "oem",
+     "text": "原廠"
+    },
+    {
+     "id": "big",
+     "text": "大客戶"
+    },
+    {
+     "id": "small",
+     "text": "小工廠"
+    },
+    {
+     "id": "few",
+     "text": "幾百顆"
+    },
+    {
+     "id": "how",
+     "text": "怎麼辦"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "TechNews、數位時代報導；示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "oem",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 30,
+      "y": 2.0,
+      "d": 46,
+      "elev": 22
+     }
+    ],
+    "run": [
+     {
+      "id": "aWait",
+      "at": "small",
+      "ramp": 6,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "aFabA",
+      "text": "晶片原廠",
+      "en": "Chipmaker",
+      "color": "blue",
+      "at": "oem",
+      "until": "oem+45",
+      "cut": true
+     },
+     {
+      "part": "aBigA",
+      "text": "大客戶：整車大單",
+      "en": "Big customer: bulk orders",
+      "color": "amber",
+      "at": "big+4",
+      "until": "big+49",
+      "cut": true
+     },
+     {
+      "part": "aSmallA",
+      "text": "小工廠：只要幾百顆",
+      "en": "Small factory: a few hundred",
+      "color": "amber",
+      "at": "few-4",
+      "until": "few+41",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "icd-oem",
+      "at": "voice-3",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "原廠通常只接大客戶",
+      "tag": "示意",
+      "t": {
+       "oem": {
+        "at": "oem"
+       },
+       "big": {
+        "at": "big"
+       },
+       "small": {
+        "at": "small"
+       },
+       "few": {
+        "at": "few"
+       },
+       "how": {
+        "at": "how"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.1,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s3",
+   "beat": "mechanism",
+   "para": 3,
+   "narration": "靠通路商。它像果菜批發商，整車買進、分小箱賣小店；通路商也整批進貨，拆小量賣工廠。",
+   "tts": "靠通路商。它像果菜批發商，整車買進、分小箱賣小店；通路商也整批進貨，拆小量賣工廠。",
+   "subtitle": {
+    "zh": "靠通路商\n它像果菜批發商\n整車買進\n分小箱賣小店\n通路商也整批進貨\n拆小量賣工廠",
+    "en": "Distributors step in. | Like a produce wholesaler, | they buy by the truckload | and sell small boxes to shops; | distributors buy in bulk too, | and split it for factories."
+   },
+   "keywords": [
+    "通路商",
+    "批發商",
+    "拆小量"
+   ],
+   "cues": [
+    {
+     "id": "dist",
+     "text": "靠通路商"
+    },
+    {
+     "id": "fruit",
+     "text": "果菜批發商"
+    },
+    {
+     "id": "truck",
+     "text": "整車買進"
+    },
+    {
+     "id": "small",
+     "text": "分小箱"
+    },
+    {
+     "id": "bulk",
+     "text": "整批進貨"
+    },
+    {
+     "id": "split",
+     "text": "拆小量"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "數位時代、TechNews 報導；示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "split",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 61.3,
+      "y": 1.0,
+      "d": 54,
+      "elev": 30
+     }
+    ],
+    "run": [
+     {
+      "id": "bRS0",
+      "at": "start-10",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bRS1",
+      "at": "start-10",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bRS2",
+      "at": "start-10",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bRS3",
+      "at": "start-10",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bRS4",
+      "at": "start-10",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bRS5",
+      "at": "start-10",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bRS6",
+      "at": "start-10",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bRS7",
+      "at": "start-10",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bRS8",
+      "at": "start-10",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bRS9",
+      "at": "start-10",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bRS10",
+      "at": "start-10",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bRS11",
+      "at": "start-10",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bFlow",
+      "at": "small",
+      "ramp": 6,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "bPalA",
+      "text": "整批進貨（整車）",
+      "en": "Bulk in",
+      "color": "blue",
+      "at": "truck",
+      "until": "truck+45",
+      "cut": true
+     },
+     {
+      "part": "bConvA",
+      "text": "拆成小量",
+      "en": "Split into small lots",
+      "color": "amber",
+      "at": "split-4",
+      "until": "split+41",
+      "cut": true
+     },
+     {
+      "part": "bCrateA",
+      "text": "批發商：整車進、小箱賣",
+      "en": "Wholesaler: truckload in, boxes out",
+      "color": "amber",
+      "at": "fruit+2",
+      "until": "truck-6",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "icd-split",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "通路商：像果菜批發商",
+      "tag": "示意",
+      "t": {
+       "fruit": {
+        "at": "fruit"
+       },
+       "truck": {
+        "at": "truck"
+       },
+       "small": {
+        "at": "small"
+       },
+       "bulk": {
+        "at": "bulk"
+       },
+       "split": {
+        "at": "split"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.6,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s4",
+   "beat": "mechanism",
+   "para": 4,
+   "narration": "它還先備貨，像便利商店後場，架子空了立刻補；工廠缺料，倉庫就分批送去。",
+   "tts": "它還先備貨，像便利商店後場，架子空了立刻補；工廠缺料，倉庫就分批送去。",
+   "subtitle": {
+    "zh": "它還先備貨\n像便利商店後場\n架子空了立刻補\n工廠缺料\n倉庫就分批送去",
+    "en": "They also stock up ahead, | like a store's back room: | empty shelf, refill at once; | when a factory runs short, | the warehouse ships in batches."
+   },
+   "keywords": [
+    "備貨",
+    "後場",
+    "分批"
+   ],
+   "cues": [
+    {
+     "id": "stock",
+     "text": "先備貨"
+    },
+    {
+     "id": "store",
+     "text": "便利商店後場"
+    },
+    {
+     "id": "empty",
+     "text": "架子空了"
+    },
+    {
+     "id": "fill",
+     "text": "立刻補"
+    },
+    {
+     "id": "short",
+     "text": "工廠缺料"
+    },
+    {
+     "id": "batch",
+     "text": "分批送去"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "數位時代、electronicsforu 報導；示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "stock",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 90.9,
+      "y": 2.2,
+      "d": 47,
+      "elev": 18
+     }
+    ],
+    "run": [
+     {
+      "id": "cGo",
+      "at": "short",
+      "ramp": 6,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "cRackA",
+      "text": "通路倉庫先備貨",
+      "en": "Distributor stocks ahead",
+      "color": "blue",
+      "at": "stock",
+      "until": "stock+45",
+      "cut": true
+     },
+     {
+      "part": "cShelfA",
+      "text": "產線料架：空了就分批補",
+      "en": "Line shelf: refilled in batches",
+      "color": "amber",
+      "at": "empty",
+      "until": "end",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "icd-stock",
+      "at": "voice-3",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "備貨：像便利商店後場",
+      "tag": "示意",
+      "t": {
+       "store": {
+        "at": "store"
+       },
+       "empty": {
+        "at": "empty"
+       },
+       "fill": {
+        "at": "fill"
+       },
+       "short": {
+        "at": "short"
+       },
+       "batch": {
+        "at": "batch"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.7,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s5",
+   "beat": "mechanism",
+   "para": 5,
+   "narration": "另外派應用工程師，像家電師傅到府教你裝機；他們幫研發把晶片接進電路。",
+   "tts": "另外派應用工程師，像家電師傅到府教你裝機；他們幫研發把晶片接進電路。",
+   "subtitle": {
+    "zh": "另外派應用工程師\n像家電師傅到府\n教你裝機\n他們幫研發\n把晶片接進電路",
+    "en": "They also send application engineers, | like an appliance tech at your door | showing you the setup; | they help R&D teams | wire the chip into the circuit."
+   },
+   "keywords": [
+    "應用工程師",
+    "到府",
+    "接進電路"
+   ],
+   "cues": [
+    {
+     "id": "fae",
+     "text": "應用工程師"
+    },
+    {
+     "id": "tech",
+     "text": "家電師傅"
+    },
+    {
+     "id": "setup",
+     "text": "教你裝機"
+    },
+    {
+     "id": "rd",
+     "text": "幫研發"
+    },
+    {
+     "id": "wire",
+     "text": "接進電路"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "TechNews、Altium 技術文章；示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "fae",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 119.7,
+      "y": 1.2,
+      "d": 20,
+      "elev": 36
+     }
+    ],
+    "run": [
+     {
+      "id": "dScr",
+      "at": "start-10",
+      "ramp": 6,
+      "until": "s6:start"
+     },
+     {
+      "id": "dSig",
+      "at": "wire",
+      "ramp": 4,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "dToolA",
+      "text": "應用工程師帶工具到府",
+      "en": "Application engineer on site",
+      "color": "blue",
+      "at": "fae",
+      "until": "fae+45",
+      "cut": true
+     },
+     {
+      "part": "dChipA",
+      "text": "晶片裝進開發板",
+      "en": "Chip onto the dev board",
+      "color": "amber",
+      "at": "rd+4",
+      "until": "wire-2",
+      "cut": true
+     },
+     {
+      "part": "dBoardA",
+      "text": "接進電路，訊號通了",
+      "en": "Wired in, signal runs",
+      "color": "blue",
+      "at": "wire",
+      "until": "end",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "icd-fae",
+      "at": "voice-3",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "應用工程師：像家電師傅到府",
+      "tag": "示意",
+      "t": {
+       "fae": {
+        "at": "fae"
+       },
+       "tech": {
+        "at": "tech"
+       },
+       "setup": {
+        "at": "setup"
+       },
+       "rd": {
+        "at": "rd"
+       },
+       "wire": {
+        "at": "wire"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.9,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s6",
+   "beat": "mechanism",
+   "para": 6,
+   "narration": "還有帳期。通路商先買下貨，工廠晚點付款，像朋友先幫你墊錢，手頭就鬆。",
+   "tts": "還有帳期。通路商先買下貨，工廠晚點付款，像朋友先幫你墊錢，手頭就鬆。",
+   "subtitle": {
+    "zh": "還有帳期\n通路商先買下貨\n工廠晚點付款\n像朋友先幫你墊錢\n手頭就鬆",
+    "en": "Then there are payment terms. | The distributor buys the goods first; | the factory pays later, | like a friend covering for you, | so cash is less tight."
+   },
+   "keywords": [
+    "帳期",
+    "晚點付款",
+    "墊錢"
+   ],
+   "cues": [
+    {
+     "id": "term",
+     "text": "帳期"
+    },
+    {
+     "id": "buy",
+     "text": "先買下貨"
+    },
+    {
+     "id": "later",
+     "text": "晚點付款"
+    },
+    {
+     "id": "friend",
+     "text": "墊錢"
+    },
+    {
+     "id": "ease",
+     "text": "手頭就鬆"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "electronicsforu、Design News 文章；示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "term",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 150,
+      "y": 2.0,
+      "d": 52,
+      "elev": 22
+     }
+    ],
+    "run": [
+     {
+      "id": "eGood",
+      "at": "buy-4",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "ePayD",
+      "at": "buy+14",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "ePayF",
+      "at": "friend",
+      "ramp": 6,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "eOA",
+      "text": "原廠",
+      "en": "Chipmaker",
+      "color": "blue",
+      "at": "term",
+      "until": "buy-2",
+      "cut": true
+     },
+     {
+      "part": "eDA",
+      "text": "通路商先買下貨",
+      "en": "Distributor buys first",
+      "color": "blue",
+      "at": "buy",
+      "until": "buy+45",
+      "cut": true
+     },
+     {
+      "part": "eFA",
+      "text": "工廠晚點才付",
+      "en": "Factory pays later",
+      "color": "amber",
+      "at": "later",
+      "until": "later+45",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "icd-term",
+      "at": "voice-3",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "帳期：像朋友先幫你墊錢",
+      "tag": "示意（不標天數）",
+      "t": {
+       "term": {
+        "at": "term"
+       },
+       "buy": {
+        "at": "buy"
+       },
+       "later": {
+        "at": "later"
+       },
+       "friend": {
+        "at": "friend"
+       },
+       "ease": {
+        "at": "ease"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.5,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s7",
+   "beat": "twist",
+   "para": 7,
+   "narration": "但囤貨墊錢都要本錢，生意越大，卡在倉庫和帳款的錢越多。",
+   "tts": "但囤貨墊錢都要本錢，生意越大，卡在倉庫和帳款的錢越多。",
+   "subtitle": {
+    "zh": "但囤貨墊錢\n都要本錢\n生意越大\n卡在倉庫和帳款的\n錢越多",
+    "en": "But stock and credit | both take capital. | The bigger the business, | the more cash is tied up | in stock and receivables."
+   },
+   "keywords": [
+    "本錢",
+    "倉庫",
+    "帳款"
+   ],
+   "cues": [
+    {
+     "id": "cost",
+     "text": "本錢"
+    },
+    {
+     "id": "grow",
+     "text": "生意越大"
+    },
+    {
+     "id": "wh",
+     "text": "倉庫"
+    },
+    {
+     "id": "ar",
+     "text": "帳款"
+    },
+    {
+     "id": "more",
+     "text": "錢越多"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "財報狗現金流量分析；示意動畫，不是實際金額"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "cash",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 179.6,
+      "y": 1.6,
+      "d": 30,
+      "elev": 20
+     }
+    ],
+    "labels": [
+     {
+      "part": "fBoxA",
+      "text": "倉庫裡的貨",
+      "en": "Cash in inventory",
+      "color": "amber",
+      "at": "wh-2",
+      "until": "wh+43",
+      "cut": true
+     },
+     {
+      "part": "fBillA",
+      "text": "還沒收的帳款",
+      "en": "Cash in receivables",
+      "color": "blue",
+      "at": "ar-2",
+      "until": "ar+43",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "icd-cash",
+      "at": "voice-3",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "生意越大，卡住的錢越多",
+      "tag": "示意，不是實際金額",
+      "t": {
+       "cost": {
+        "at": "cost"
+       },
+       "grow": {
+        "at": "grow"
+       },
+       "wh": {
+        "at": "wh"
+       },
+       "ar": {
+        "at": "ar"
+       },
+       "more": {
+        "at": "more"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.5,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s8",
+   "beat": "payoff",
+   "para": 8,
+   "narration": "台灣有大聯大、文曄，都是代理很多原廠的通路商。",
+   "tts": "台灣有大聯大、文葉，都是代理很多原廠的通路商。",
+   "subtitle": {
+    "zh": "台灣有大聯大 文曄\n都是代理\n很多原廠的通路商",
+    "en": "In Taiwan: WPG and WT Microelectronics, | both representing | many chipmakers."
+   },
+   "keywords": [
+    "大聯大",
+    "文曄",
+    "通路商"
+   ],
+   "cues": [
+    {
+     "id": "tw",
+     "text": "台灣"
+    },
+    {
+     "id": "wpg",
+     "text": "大聯大"
+    },
+    {
+     "id": "wt",
+     "text": "文曄"
+    },
+    {
+     "id": "agent",
+     "text": "代理很多原廠"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "TechNews、經濟日報報導、文曄官網；截至 2026/11/29"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "co",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 210,
+      "y": 1.3,
+      "d": 27,
+      "elev": 20
+     }
+    ],
+    "labels": [
+     {
+      "part": "vA0",
+      "text": "代理多家原廠（示意）",
+      "en": "Many chipmakers",
+      "color": "amber",
+      "at": "agent-6",
+      "until": "agent+39",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "icd-co",
+      "at": "voice-3",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "IC 通路商（台灣）",
+      "tag": "媒體報導；截至 2026/11/29",
+      "t": {
+       "wpg": {
+        "at": "wpg"
+       },
+       "wt": {
+        "at": "wt"
+       },
+       "agent": {
+        "at": "agent"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.7,
+   "holdSec": 0.4,
+   "headSec": 0.3,
+   "pauseAfter": 0.4
+  },
+  {
+   "id": "s9",
+   "beat": "cta",
+   "para": 9,
+   "narration": "晶片送進工廠，接著就要焊到主機板。主機板是什麼做的？下一集看銅箔基板。留言通路，拿完整資料。",
+   "tts": "晶片送進工廠，接著就要焊到主機板。主機板是什麼做的？下一集看銅箔基板。留言通路，拿完整資料。",
+   "subtitle": {
+    "zh": "晶片送進工廠\n接著就要焊到主機板\n主機板是什麼做的？\n下一集看銅箔基板\n留言通路\n拿完整資料",
+    "en": "Chips reach the factory, | then get soldered onto the board. | What is a motherboard made of? | Next: copper-clad laminate. | Comment \"distribution\" | for the full notes."
+   },
+   "keywords": [
+    "主機板",
+    "銅箔基板",
+    "通路"
+   ],
+   "cues": [
+    {
+     "id": "in",
+     "text": "送進工廠"
+    },
+    {
+     "id": "solder",
+     "text": "焊到主機板"
+    },
+    {
+     "id": "q",
+     "text": "什麼做的"
+    },
+    {
+     "id": "next",
+     "text": "下一集"
+    },
+    {
+     "id": "kw",
+     "text": "留言通路"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "next",
+      "at": "voice+8",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice+8",
+      "dur": 1,
+      "x": 235.8,
+      "y": 0.0,
+      "d": 32,
+      "elev": 32
+     }
+    ],
+    "run": [
+     {
+      "id": "nSig",
+      "at": "solder+16",
+      "ramp": 4,
+      "until": "s10:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "nChipA",
+      "text": "晶片焊到主機板",
+      "en": "Soldered onto the board",
+      "color": "blue",
+      "at": "solder",
+      "until": "solder+45",
+      "cut": true
+     },
+     {
+      "part": "nEdgeA",
+      "text": "板子裡：銅箔＋膠片",
+      "en": "Inside: copper + prepreg",
+      "color": "amber",
+      "at": "q",
+      "until": "q+45",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "icd-co",
+      "at": "voice-3",
+      "until": "voice+9",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "IC 通路商（台灣）",
+      "tag": "媒體報導；截至 2026/11/29",
+      "t": {
+       "wpg": {
+        "at": "s8:wpg"
+       },
+       "wt": {
+        "at": "s8:wt"
+       },
+       "agent": {
+        "at": "s8:agent"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "icd-next",
+      "at": "voice+9",
+      "until": "s10:start",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "下一集：銅箔基板",
+      "tag": "留言「通路」",
+      "t": {
+       "in": {
+        "at": "in"
+       },
+       "solder": {
+        "at": "solder"
+       },
+       "q": {
+        "at": "q"
+       },
+       "next": {
+        "at": "next"
+       },
+       "kw": {
+        "at": "kw"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 8.6,
+   "holdSec": 0.4,
+   "headSec": 0.3
+  },
+  {
+   "id": "s10",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "next": "銅箔基板",
+     "trail": [
+      "IC 通路：整批進貨→備貨→分批送"
+     ],
+     "comment": "通路",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}
