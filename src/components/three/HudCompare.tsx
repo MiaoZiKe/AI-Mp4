@@ -31,7 +31,7 @@ const Sv: React.FC<{ W: number; Hh: number; children: React.ReactNode }> = ({ W,
 const Arr: React.FC<{ x1: number; y: number; x2: number; c: string; w?: number }> = ({ x1, y, x2, c, w = 4 }) => { const d = Math.sign(x2 - x1) || 1; return (
   <g><line x1={x1} y1={y} x2={x2 - d * 8} y2={y} stroke={c} strokeWidth={w} /><path d={`M${x2},${y} L${x2 - d * 14},${y - 8} L${x2 - d * 14},${y + 8} Z`} fill={c} /></g>); };
 const LogoPlate: React.FC<{ id: string; name: string; x: number; y: number; w: number; h: number; a: number; lh?: number }> = ({ id, name, x, y, w, h, a, lh = 52 }) => {
-  const has = !!LOGOS[id], lw0 = has ? logoW(id, lh) : 0, lw = Math.min(lw0, w - 24), hh = has && lw < lw0 ? (lh * lw) / lw0 : lh;
+  const has = !!LOGOS[id], lw0 = has ? logoW(id, lh) : 0, sc = has ? Math.min(1, (w - 24) / lw0, (h - 8) / lh) : 1, lw = lw0 * sc, hh = lh * sc;
   return (<g><rect x={x} y={y} width={w} height={h} fill="#FFFFFF" stroke={a > 0.5 ? H.amber : "#9AA3B2"} strokeWidth={a > 0.5 ? 4 : 1.5} />
     {has ? <LogoSvg id={id} x={x + (w - lw) / 2} y={y + (h - hh) / 2} h={hh} /> : <text x={x + w / 2} y={y + h / 2 + 13} textAnchor="middle" style={zh(36, H.text, 900)}>{name}</text>}</g>);
 };
@@ -76,7 +76,7 @@ const Hook: React.FC<P> = ({ o, f, k }) => {
     <g opacity={al(nb)}><Laptop x={60} y={CT + 70} s={2.2} /><text x={140} y={CT + 220} textAnchor="middle" style={zh(34, H.text, 900)}>一台筆電</text></g>
     <g opacity={al(df)}><circle cx={W / 2} cy={CT + 110} r={56} fill={df > 0.5 ? "#FFF4DC" : "#FFFFFF"} stroke={df > 0.5 ? H.amber : STEEL} strokeWidth={4} />
       <text x={W / 2} y={CT + 136} textAnchor="middle" style={zh(76, H.text, 900)}>?</text><text x={W / 2} y={CT + 220} textAnchor="middle" style={zh(30, H.text2, 800)}>組法差在哪</text></g>
-    <g opacity={al(rk)}><Rack x={W - 230} y={CT - 10} s={1.05} /><text x={W - 120} y={CT + 220} textAnchor="middle" style={zh(34, H.text, 900)}>一整櫃 AI 伺服器</text></g>
+    <g opacity={al(rk)}><Rack x={W - 210} y={CT - 10} s={1.05} /><text x={W - 30} y={CT + 220} textAnchor="end" style={zh(34, H.text, 900)}>一整櫃 AI 伺服器</text></g>
   </Sv></Card>);
 };
 // ── cmp-recipe：配方＝設計圖｜ODM：設計＋組裝一起包｜型號定好 → 照著大量做 ──
@@ -89,7 +89,7 @@ const Recipe: React.FC<P> = ({ o, f, k }) => {
     <text x={168} y={CT + 100} textAnchor="middle" style={zh(44, H.text, 900)} opacity={al(nb)}>＝</text>
     <g opacity={al(nb)}><Blueprint x={196} y={CT + 20} w={130} h={130} a={nb} /><text x={261} y={CT + 196} textAnchor="middle" style={zh(30, H.text, 900)}>設計圖</text></g>
     <g opacity={al(ds)}><rect x={360} y={CT + 14} width={250} height={150} fill="none" stroke={ds > 0.5 ? H.amber : STEEL} strokeWidth={ds > 0.5 ? 5 : 2} strokeDasharray={ds > 0.5 ? undefined : "10 6"} />
-      <Chip x={378} y={CT + 32} w={100} t="設計" a={ds} /><text x={485} y={CT + 72} textAnchor="middle" style={zh(34, H.text, 900)}>＋</text><Chip x={494} y={CT + 32} w={100} t="組裝" a={ds} />
+      <Chip x={370} y={CT + 32} w={90} t="設計" a={ds} /><text x={485} y={CT + 74} textAnchor="middle" style={zh(30, H.text, 900)}>＋</text><Chip x={510} y={CT + 32} w={90} t="組裝" a={ds} />
       <text x={485} y={CT + 140} textAnchor="middle" style={zh(28, H.text2, 800)}>工廠一起包</text>
       <text x={485} y={CT + 204} textAnchor="middle" style={zh(28, H.text, 900)}>ODM 原廠設計製造</text></g>
     <g opacity={al(md)}><text x={640} y={CT + 40} style={zh(30, H.text, 900)}>型號定好</text>
@@ -114,11 +114,11 @@ const Garment: React.FC<P> = ({ o, f, k }) => {
 // ── cmp-co3：廣達、仁寶（同卡、念到哪家亮哪家）＋2025 年筆電出貨長條 ──
 const Co3: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, qn = on(f, T(o, "qnt")), cp = on(f, T(o, "cmp")), g = grow(f, T(o, "cmp") + 8, 26);
-  const BW = 470, rows: [string, string, number, string, number][] = [["quanta", "廣達", 4650, "4,650 萬台", qn], ["compal", "仁寶", 2800, "2,800 萬台", cp]];
+  const BW = 420, rows: [string, string, number, string, number][] = [["quanta", "廣達", 4650, "4,650 萬台", qn], ["compal", "仁寶", 2800, "2,800 萬台", cp]];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <text x={30} y={CT + 34} style={zh(30, H.text, 900)}>2025 年筆電出貨（中央社報導）</text>
     {rows.map(([id, name, v, t, a], i) => { const y = CT + 54 + i * 84; return (<g key={id}>
-      <LogoPlate id={id} name={name} x={30} y={y} w={250} h={70} a={a} lh={id === "quanta" ? 60 : 44} />
+      <LogoPlate id={id} name={name} x={30} y={y - 4} w={250} h={78} a={a} lh={id === "quanta" ? 110 : 44} />
       <rect x={300} y={y + 18} width={BW} height={34} fill="#EEF1F5" />
       <rect x={300} y={y + 18} width={(BW * v * g) / 4650} height={34} fill={i ? "#5B8DEF" : "#2F6FD6"} />
       <text x={300 + BW + 16} y={y + 46} style={zh(32, H.text, 900)} opacity={g > 0.6 ? 1 : 0}>{t}</text></g>); })}
@@ -184,14 +184,14 @@ const Sum: React.FC<P> = ({ o, f, k }) => {
       {Array.from({ length: 8 }, (_, i) => <g key={i} opacity={i < 2 ? 1 : mn}><Laptop x={30 + (i % 4) * 84} y={CT + 56 + Math.floor(i / 4) * 62} s={0.9} /></g>)}
       <Chip x={30} y={CT + 186} w={330} h={56} t="同一款 × 很多台" a={Math.max(sm, mn)} c={BLUE} /></g>
     <line x1={420} y1={CT + 4} x2={420} y2={CT + 246} stroke={H.lineSoft} strokeWidth={3} />
-    <g opacity={al(ai)}><text x={450} y={CT + 36} style={zh(30, H.text, 900)}>AI 伺服器拚</text>
-      <Rack x={470} y={CT + 46} s={0.62} pw={ea > 0.5 ? 2 : 0} /><Rack x={560} y={CT + 46} s={0.62} hose={ea > 0.5} /><Rack x={650} y={CT + 46} s={0.62} door={ea > 0.5} />
+    <g opacity={al(ai)}><text x={720} y={CT + 36} style={zh(30, H.text, 900)}>AI 伺服器拚</text>
+      <Rack x={460} y={CT + 70} s={0.6} pw={ea > 0.5 ? 2 : 0} /><Rack x={545} y={CT + 70} s={0.6} hose={ea > 0.5} /><Rack x={630} y={CT + 70} s={0.6} door={ea > 0.5} />
       <Chip x={720} y={CT + 70} w={200} h={56} t="每一櫃 × 量身" a={Math.max(ea, ft)} /><text x={720} y={CT + 160} style={zh(26, H.text2, 700)} opacity={al(ft)}>合客戶身材</text></g>
   </Sv></Card>);
 };
 // ── cmp-recap：分工→藍圖→三層組裝→組裝地點，收合成「系統廠這一段」（不放集數、不放下一集）──
 const Recap: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, de = on(f, T(o, "design")), ly = on(f, T(o, "layer")), si = on(f, T(o, "site")), sy = grow(f, T(o, "sys"), 24), dn = on(f, T(o, "done"));
+  const W = o.w ?? 952, Hh = o.h ?? 330, de = on(f, T(o, "design")), ly = on(f, T(o, "lay")), si = on(f, T(o, "site")), sy = grow(f, T(o, "sys"), 24), dn = on(f, T(o, "done"));
   const st: [string, number][] = [["分工", de], ["藍圖", de], ["三層組裝", ly], ["組裝地點", si]];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     {st.map(([t, a], i) => (<g key={t}><Chip x={30 + i * 228} y={CT + 30} w={196} h={70} t={t} a={a} c={BLUE} px={32} />{i < 3 ? <Arr x1={228 + i * 228} y={CT + 65} x2={256 + i * 228} c={BLUE} w={3} /> : null}</g>))}

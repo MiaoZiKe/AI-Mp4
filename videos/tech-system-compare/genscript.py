@@ -153,7 +153,7 @@ HH = I["H_HERO"]
 for _l in ("hLaps", "hRow"): arrive(_l, "s1:nb-6", 40, rebound=0.04, dx=-4.4)
 arrive("hRack", "s1:rack+4", 46, rebound=0.18, dx=I["H_PUSH"])
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", HH[0], 9.6, 16.0, 16, 1), shot("start", HH[0], 9.6, 13.5, 16, 70), shot("rack", H0 + 6.5, 12.0, 118.0, 10)],
+ "shot": [shot("start-30", HH[0] - 2.0, 8.0, 30.0, 16, 1), shot("start", HH[0] - 1.0, 8.2, 25.0, 16, 70), shot("rack", H0 + 6.5, 12.0, 118.0, 10)],
  "run": [run("hRoll", "start", "s1:nb+2", 12), run("hDollyRoll", T0, "s1:rack+4", 46), run("hLed", "start", "s2:start", 6)],
  "labels": [lab("hLap", "一台筆電", "One laptop", "blue", "nb+4", "end"), lab("hRack", "一整櫃 AI 伺服器", "A full AI server rack", "amber", "rack+40", "end")],
  "overlay": [card("s1", "vs-hook", "一台 vs 一整櫃", "", {"nb": "nb", "rack": "rack", "diff": "diff"}, at="start")]}
@@ -198,10 +198,10 @@ PB = I["P"]
 for k in range(3):
     VIS.append(hid(f"pLap{k}", T0, at_off("s5:nb", k * 12 - 2), 1))
     arrive(f"pLap{k}", f"s5:nb+{k * 12}", 16, rebound=0.03, dy=3.6)
-VIS.append({"layer": "pShip", "at": "s5:rack", "until": FAR, "dur": 60, "dx": PB["PUSH"]})
+VIS.append({"layer": "pShip", "at": "s5:rack", "until": FAR, "dur": 60, "dx": 8})
 VIS.append({"layer": "pShip", "at": "s5:rack+58", "until": "s5:rack+61", "dur": 3, "dx": 0.15})
 P["s5"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],
- "shot": [shot("start", PX - 8.0, 6.4, 30.0, 65, 1), shot("ai", PX + 8.0, 12.0, 96.0, 10, 1)],
+ "shot": [shot("start", PX - 8.0, 6.4, 30.0, 65, 1), shot("ai", PX + 20.0, 12.0, 96.0, 10, 1)],
  "run": [run("pRoll", "rack", None, 60), run("pRoll2", "rack", None, 60)],
  "labels": [lab("pBox", "一台一台裝箱", "One by one", "blue", "nb", "s5:ai-4"), lab("pShip", "整櫃出貨", "Whole rack", "amber", "ai+10", "end")],
  "overlay": [card("s5", "vs-ship", "交貨也不一樣", "", {"deliver": "deliver", "nb": "nb", "one": "one", "ai": "ai", "rack": "rack"})]}
@@ -217,10 +217,10 @@ P["s6"] = {"zoom": [{"to": "ours", "at": CC, "dur": 1}],
  "overlay": [card("s6", "vs-sum", "我們的整理", "我們的整理", {"nb": "nb", "same": "same", "many": "many", "ai": "ai", "each": "each", "fit": "fit"}, at="start")]}
 # ── s7、s8：同一個對照場景慢慢拉遠；回顧條（不放集數、不放下一集）、留言關鍵字 ──
 P["s7"] = {"zoom": [{"to": "recap", "at": CC, "dur": 1}],
- "shot": [shot("start", CX + 3.0, 12.5, 165.0, 9, 150)],
- "overlay": [card("s7", "vs-recap", "系統廠這一段", "", {"design": "design", "layer": "layer", "site": "site", "sys": "sys", "done": "done"})]}
+ "shot": [shot("start", CX + 3.0, 8.8, 128.0, 8, 150)],
+ "overlay": [card("s7", "vs-recap", "系統廠這一段", "", {"design": "design", "lay": "layer", "site": "site", "sys": "sys", "done": "done"})]}
 P["s8"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot("start", CX + 3.0, 12.5, 165.0, 9, 1)],
+ "shot": [shot("start", CX + 3.0, 8.8, 128.0, 8, 1)],
  "overlay": [card("s8", "vs-cta", "想看完整解說？", "", {"kw": "kw", "send": "send"})]}
 P["s1"]["shift"] = VIS
 for sc in scenes:
@@ -229,7 +229,7 @@ for sc in scenes:
     for l in sc["props"].get("labels", []):
         if l["until"] == "end": l["until"] = f"{nid}:voice-12"
 _stp = os.path.join(HERE, "shot_tune.json")
-FIXED = set()   # 特寫、俯視藍圖、對照全景：手調
+FIXED = {"s1#0", "s1#1", "s7#0", "s8#0"}   # 開場推鏡（筆電從左邊進來要在畫面內）、片尾慢拉遠：手調   # 特寫、俯視藍圖、對照全景：手調
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):
@@ -242,7 +242,7 @@ levels = [lv("hook", "筆電 vs AI 伺服器", "LAPTOP VS AI SERVER", "5 m", "1 
           lv("recap", "系統廠篇回顧", "SERIES RECAP", "8 m", "2 m"), lv("end", "訂製西裝", "TAILORED SUIT", "8 m", "2 m")]
 levels[0]["handoff3D"] = True
 out = {"slug": SLUG, "title": "組一台筆電和組一櫃 AI 伺服器，差在哪？（系統廠收尾）（科技透明圈）", "asOf": "2026/12/04", "stage": "three", "styleVersion": 3,
-       "_開場豁免": "系統廠系列第 7 集：開場用問句鉤子，幕 2 以「麵包店的配方」回扣（不說上集，#103／#104／#122）→ kicker 寫「系統廠收尾」",
+       "_開場豁免": "系統廠系列第 7 集：開場用問句鉤子，幕 2 以「麵包店的配方」回扣（不說上集，#103／#104／#122）→ kicker 寫「系統廠收尾」。validate-three 開場三條（接上集、問號 4 秒內、kicker 接上集）照 storyboard.md 2.4 節記錄、請上級裁定，不改念稿",
        "channel": {"name": "科技透明圈", "tag": "系統廠：筆電 vs 伺服器", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "旁白金手指（#96）；時間軸先依字數估，配音到後 align 對齊"},
        "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0.3},

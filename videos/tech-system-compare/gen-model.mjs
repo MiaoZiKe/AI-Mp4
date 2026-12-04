@@ -420,11 +420,10 @@ for (const [k, xx] of [[0, -16], [1, -8], [2, 0]]) {
   BOX(`hPlateC${k}`, "hLine", xx - 0.6, xx - 0.1, BELT_Y + 3.1, BELT_Y + 3.8, 2.26, 2.28, "frp");
   PA(`hPlateBar${k}`, "hLine", "box", [0.45, 0.08, 0.02], [[xx + 0.32, BELT_Y + 3.65, 2.27], [xx + 0.32, BELT_Y + 3.45, 2.27], [xx + 0.32, BELT_Y + 3.25, 2.27]], "dark");
 }
-for (const [k, xx] of [[0, -12], [1, -4]]) {
-  BOX(`hSens${k}`, "hLine", xx - 0.08, xx + 0.08, BELT_Y - 0.2, BELT_Y + 1.4, -2.25, -2.1, "steel");
-  BOX(`hSensA${k}`, "hLine", xx - 0.08, xx + 0.08, BELT_Y + 1.3, BELT_Y + 1.42, -2.25, -1.4, "steel");
-  BOX(`hSensH${k}`, "hLine", xx - 0.18, xx + 0.18, BELT_Y + 0.9, BELT_Y + 1.3, -1.6, -1.3, "dark");
-  BOX(`hSensL${k}`, "hLine", xx - 0.06, xx + 0.06, BELT_Y + 0.95, BELT_Y + 1.05, -1.32, -1.28, "lampG");
+for (const [k, xx] of [[0, -14.2], [1, -5.8]]) {   // 感測器在導軌外側（z −2.3 以後），不在筆電上蓋掃過的範圍內
+  BOX(`hSens${k}`, "hLine", xx - 0.08, xx + 0.08, BELT_Y - 0.2, BELT_Y + 1.0, -2.75, -2.6, "steel");
+  BOX(`hSensH${k}`, "hLine", xx - 0.18, xx + 0.18, BELT_Y + 0.5, BELT_Y + 0.9, -2.6, -2.25, "dark");
+  BOX(`hSensL${k}`, "hLine", xx - 0.06, xx + 0.06, BELT_Y + 0.65, BELT_Y + 0.75, -2.25, -2.21, "lampG");
 }
 // 一排同型號筆電（間距 4.4）：hero 在 x −4（念到「一台筆電」時從 x −9 沿輸送帶進來停定）
 const LAPX = [-48.4, -44, -39.6, -35.2, -30.8, -26.4, -22, -17.6, -13.2, -8.8, -4.4];
@@ -545,7 +544,7 @@ P({ id: "tKMotorCap", layer: "tKnife", shape: "sphere", size: [0.55], pos: [TCUT
 BOX("tKHandle", "tKnife", TCUT - 0.1, TCUT + 0.1, KY + 3.0, KY + 3.2, -3.6, -2.6, "rubber");
 BOX("tKSharp", "tKnife", TCUT - 0.2, TCUT + 0.2, KY + 2.5, KY + 2.8, -4.0, -3.3, "dark");
 PA("tKVent", "tKnife", "box", [0.04, 0.6, 0.02], Array.from({ length: 5 }, (_, i) => [TCUT - 0.3 + i * 0.15, KY + 3.4, -3.44]), "pocket");
-P({ id: "tKCord", layer: "tKnife", shape: "cyl", size: [0.06, 4], rot: V, pos: [TCUT, R2(KY + 6.0), -4.0], mat: "rubber" });
+P({ id: "tKCord", layer: "tKnife", shape: "cyl", size: [0.06, 1.2], rot: [0, 0, 0], pos: [TCUT, R2(KY + 3.4), R2(-4.0 - 0.55 - 0.6)], mat: "rubber" });
 info.T_KNIFE_DY = R2(TT - (KY - 0.12));
 // 成衣架：兩支立柱＋橫桿＋底座腳輪；6 件同尺寸襯衫面朝前掛（衣架鉤、肩桿、衣身、袖、領、釦子、口袋、尺寸吊牌）
 const RX0 = TX + 4, RX1 = TX + 20, RYr = 17;
@@ -590,12 +589,12 @@ BOX("sRack", "sShop", SX - 16, SX - 6, 0, 18, -9.9, -8, "wood");
 PA("sRackBolt", "sShop", "box", [1.8, 1.2, 1.6], Array.from({ length: 12 }, (_, i) => [SX - 14.6 + (i % 4) * 2.4, 2 + Math.floor(i / 4) * 5.4, -8.9]), "suit");
 PA("sRackBolt2", "sShop", "box", [1.8, 1.2, 1.6], Array.from({ length: 8 }, (_, i) => [SX - 14.6 + (i % 4) * 2.4, 3.3 + Math.floor(i / 4) * 5.4, -8.9]), "suitL");
 // 人台（無頭）：三腳底座＋腳輪、立柱、伸縮夾、軀幹（上大下小）、肩、頸蓋
-LAY("sForm", [9, 20, SX - 1, 10]);
+LAY("sForm", [6, 9, SX, 14]); LAY("sStand", [7, 10, SX, 5], true);   // 人台軀幹（主素材）／立柱與三腳底座（背景）
 const FY = 13.4;
-[90, 210, 330].forEach((a, i) => { const [dx, dz] = pol(a, 1.5); P({ id: `sFLeg${i}`, layer: "sForm", shape: "box", size: [3.2, 0.25, 0.4], pos: [R2(SX + dx), 0.45, R2(dz)], rot: [0, -a, 0], mat: "formD" }); });
-PA("sFCast", "sForm", "sphere", [0.25], [90, 210, 330].map((a) => { const [dx, dz] = pol(a, 3.1); return [SX + dx, 0.25, dz]; }), "rubber");
-VC("sFPole", "sForm", 0.2, 0.5, FY - 3.4, "formD", { x: SX, z: 0 });
-VC("sFClamp", "sForm", 0.32, 5.2, 5.8, "chrome", { x: SX, z: 0 });
+[90, 210, 330].forEach((a, i) => { const [dx, dz] = pol(a, 1.5); P({ id: `sFLeg${i}`, layer: "sStand", shape: "box", size: [3.2, 0.25, 0.4], pos: [R2(SX + dx), 0.45, R2(dz)], rot: [0, -a, 0], mat: "formD" }); });
+PA("sFCast", "sStand", "sphere", [0.25], [90, 210, 330].map((a) => { const [dx, dz] = pol(a, 3.1); return [SX + dx, 0.25, dz]; }), "rubber");
+VC("sFPole", "sStand", 0.2, 0.5, FY - 3.4, "formD", { x: SX, z: 0 });
+VC("sFClamp", "sStand", 0.32, 5.2, 5.8, "chrome", { x: SX, z: 0 });
 P({ id: "sFTorso", layer: "sForm", shape: "sphere", size: [1], pos: [SX, FY, 0], mat: "form", scale: [2.35, 3.6, 1.45] });
 P({ id: "sFNeck", layer: "sForm", shape: "cyl", size: [0.55, 1.2], rot: V, pos: [SX, R2(FY + 3.6), 0], mat: "form" });
 P({ id: "sFCap", layer: "sForm", shape: "cyl", size: [0.62, 0.12], rot: V, pos: [SX, R2(FY + 4.2), 0], mat: "formD" });
@@ -774,9 +773,9 @@ P({ id: "pJackGrip", layer: "pShip", shape: "box", size: [0.3, 0.4, 1.6], rot: [
 const PJW = [], PJR = [];
 [[PRX + 4.9, 0.45, -1.8], [PRX + 4.9, 0.45, -0.2]].forEach(([x, y, z], i) => PJW.push(P({ id: `pJackW${i}`, layer: "pShip", shape: "cyl", size: [0.45, 0.35], pos: [x, y, z], mat: "rubber" }).id));
 [[PRX - 3.0, 0.25, -2.6], [PRX - 3.0, 0.25, 0.6]].forEach(([x, y, z], i) => PJR.push(P({ id: `pForkW${i}`, layer: "pShip", shape: "cyl", size: [0.25, 0.5], pos: [x, y, z], mat: "rubber" }).id));
-info.P = { PBX, PRX, PUSH: 14 };
-actions.pRoll = { type: "rotate", _說明: "拖板車舵輪：轉角＝位移÷輪半徑（與棧板同一段緩動），停住", parts: PJW, axis: [0, 0, 1], angle: R2(-(14 / 0.45) * 180 / Math.PI), hold: true, pivots: WHEEL(PJW) };
-actions.pRoll2 = { type: "rotate", _說明: "叉尖滾輪：轉角＝位移÷輪半徑", parts: PJR, axis: [0, 0, 1], angle: R2(-(14 / 0.25) * 180 / Math.PI), hold: true, pivots: WHEEL(PJR) };
+info.P = { PBX, PRX, PUSH: 8 };
+actions.pRoll = { type: "rotate", _說明: "拖板車舵輪：轉角＝位移÷輪半徑（與棧板同一段緩動），停住", parts: PJW, axis: [0, 0, 1], angle: R2(-(8 / 0.45) * 180 / Math.PI), hold: true, pivots: WHEEL(PJW) };
+actions.pRoll2 = { type: "rotate", _說明: "叉尖滾輪：轉角＝位移÷輪半徑", parts: PJR, axis: [0, 0, 1], angle: R2(-(8 / 0.25) * 180 / Math.PI), hold: true, pivots: WHEEL(PJR) };
 
 // ═════ 站 C：對照（x 420）═════
 const CX = 420;
