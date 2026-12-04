@@ -135,7 +135,7 @@ def W(k): return f"s{k}:voice{PAN0 - 2:+d}"
 def E(k): return f"s{k}:voice{PAN0 + PAN + 1:+d}"
 def Wc(sid, c): return f"{sid}:{c}-2"
 def Ec(sid, c): return f"{sid}:{c}+20"
-STA = {"r": [(T0, "s3:start+2"), (W(4), Ec("s5", "us")), (W(7), FAR)], "y": [(T0, "s1:lc+44")], "n": [(W(7), FAR)], "b": [("s3:start-2", E(4))],
+STA = {"r": [(T0, "s3:start+2"), (W(4), Ec("s5", "us")), (W(7), FAR)], "y": [(T0, "s1:lc+44")], "n": [(W(7), FAR)], "b": [("s3:start", E(4))],
        "q": [(Wc("s5", "us"), E(6))], "t": [(W(6), Ec("s6", "hall"))], "d": [(Wc("s6", "hall"), E(7))]}
 # ── s1：托盤原本擺在正面推車上（亮綠燈＝一台台測過）→ 念到「裝進櫃子」依序沿 -z 推進機櫃（緩起緩停、到位輕微回彈）→「液冷」推車往右推走 ──
 for k, lay in enumerate(["rCmpT", "rHero", "rSw", "rCmpB", "rPwrT", "rPwrB"]):
@@ -157,8 +157,8 @@ P["s2"] = {"zoom": [{"to": "rack", "at": CC, "dur": 1}],
  "shot": [shot(CC, 0.0, YF, DF, 12, 24, yaw=-0.18), shot("host-4", 0.5, 12.0, 100.0, 22, 30, yaw=YAWX)],
  "run": [run("rSideOpen", "host", None, 24), run("rCmpHi", "host", "sw", 8), run("rSwHi", "sw", "box", 8), run("rCblHi", "cu", "pipe", 6), run("rManHi", "pipe", "bus", 6), run("rBusHi", "bus", "s3:start", 6),
          run("rLedOn", "start", "s4:run", 1)],
- "labels": [lab("rCbl", "銅線", "Copper cables", "amber", "cu", "s3:start-1", xy=[250, 430]), lab("rMan", "水管", "Coolant manifold", "blue", "pipe", "s3:start-1", xy=[800, 470]),
-            lab("rBus", "銅排", "Busbar", "amber", "bus", "s3:start-1", xy=[820, 960])],
+ "labels": [lab("rCbl", "銅線", "Copper cables", "amber", "cu", "s3:start-4", xy=[250, 430]), lab("rMan", "水管", "Coolant manifold", "blue", "pipe", "s3:start-4", xy=[800, 470]),
+            lab("rBus", "銅排", "Busbar", "amber", "bus", "s3:start-4", xy=[820, 960])],
  "overlay": [card("s2", "rk-ladder", "這一層：整櫃（L11）", "常見分法，各廠不同", {"layer": "layer", "host": "host", "sw": "sw", "box": "box", "cu": "cu", "pipe": "pipe", "bus": "bus"})]}
 P["s3"] = {"zoom": [{"to": "bldg", "at": CC, "dur": 1}],
  "shot": [shot("start", BX, 8.6, 62.0, 14, 1, yaw=0.0), shot("all-6", BX, 8.6, 56.0, 10, 30), shot("enough-6", BX + 11.0, 3.2, 30.0, 8, 30)],

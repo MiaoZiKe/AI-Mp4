@@ -481,6 +481,9 @@ PA("bSink", "bBldg", "box", [1.4, 0.9, 1.0], UNITS.map(({ f, x }) => [x - 1.4, f
 PA("bBasin", "bBldg", "box", [1.0, 0.06, 0.7], UNITS.map(({ f, x }) => [x - 1.4, f * FH + 1.14, 0.6]), "pocket");
 PA("bTap", "bBldg", "cyl", [0.07, 0.55], UNITS.map(({ f, x }) => [x - 1.4, f * FH + 1.42, 0.15]), "chrome", { rot: V });
 PA("bSpout", "bBldg", "cyl", [0.06, 0.42], UNITS.map(({ f, x }) => [x - 1.4, f * FH + 1.68, 0.36]), "chrome");
+// 水龍頭出水的水柱（半透明，流動光點走在水柱裡）：先往前再受重力下彎
+PA("bStream", "bBldg", "cyl", [0.045, 0.5], UNITS.map(({ f, x }) => [x - 1.4, f * FH + 1.4, 0.79]), "water", { rot: V });
+PA("bStreamT", "bBldg", "sphere", [0.06], UNITS.map(({ f, x }) => [x - 1.4, f * FH + 1.64, 0.7]), "water");
 LAY("bLamp", [18, 17, BXc, 9]);
 const bLamp = PA("bLampB", "bLamp", "box", [1.2, 0.1, 0.5], UNITS.map(({ f, x }) => [x + 0.8, f * FH + FH - 0.05, 0.4]), "lampW");
 LAY("bTick", [18, 17, BXc, 9]);

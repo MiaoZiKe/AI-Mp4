@@ -178,7 +178,7 @@ const Next: React.FC<P> = ({ o, f, k }) => {
     <text x={410} y={CT + 40} style={zh(32, H.text, 900)} opacity={al(nx)}>下一集：在哪裡組？</text>
     <g opacity={wh * 0.9}>{Array.from({ length: 7 * 14 }, (_, i) => { const c = i % 14, r = Math.floor(i / 14), x = 420 + c * 34, y = CT + 74 + r * 22;
         const land = (c > 1 && c < 6 && r > 0 && r < 6) || (c > 7 && c < 12 && r < 5) || (c === 12 && r > 3); return land ? <circle key={i} cx={x} cy={y} r={7} fill={STEEL} /> : null; })}
-      <path d={`M${420 + 9 * 34},${CT + 112} c0,-26 -32,-26 -32,0 c0,18 16,28 16,40 c0,-12 16,-22 16,-40 Z`} fill={H.amber} /><text x={420 + 9 * 34 - 16} y={CT + 106} textAnchor="middle" style={zh(30, "#FFFFFF", 900)}>?</text></g>
+      <circle cx={420 + 9 * 34} cy={CT + 96} r={22} fill={H.amber} /><path d={`M${420 + 9 * 34 - 12},${CT + 112} L${420 + 9 * 34},${CT + 134} L${420 + 9 * 34 + 12},${CT + 112} Z`} fill={H.amber} /><circle cx={420 + 9 * 34} cy={CT + 96} r={8} fill="#FFFFFF" /></g>
   </Sv></Card>);
 };
 // ── rk-cta：留言「整櫃」 ──
