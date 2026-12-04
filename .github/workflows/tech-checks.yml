@@ -31,6 +31,8 @@ jobs:
           [ -d node_modules/playwright ] || npm i --no-save --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium >/dev/null
           sudo apt-get install -y -qq --no-install-recommends fonts-wqy-zenhei python3-numpy >/dev/null || true
+      - name: 字型鏡像（card-overlap 要用成片同款字型量字寬）
+        run: npm run fonts && ls public/fonts | head
       - name: 檢查
         run: |
           S=$(head -1 ci-job.txt); mkdir -p ci-result; O=ci-result/$S.txt; : > $O
