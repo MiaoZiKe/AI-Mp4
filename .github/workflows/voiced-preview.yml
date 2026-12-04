@@ -23,6 +23,7 @@ jobs:
       slug: ${{ steps.p.outputs.slug }}
       ranges: ${{ steps.p.outputs.ranges }}
       n: ${{ steps.p.outputs.n }}
+      skip: ${{ steps.p.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -68,6 +69,12 @@ jobs:
           step python3 scripts/three/pace-check.py $S ${PACE_PROFILE:+--profile=$PACE_PROFILE} || true
           N=$(python3 -c "import json;print(json.load(open('videos/$S/storyboard.json'))['totalFrames'])")
           echo "slug=$S" >> $GITHUB_OUTPUT; echo "n=$N" >> $GITHUB_OUTPUT
+          # ci-job.txt 第 4 行 pace-only：只跑到 pace-check，把時間軸 json＋prep.log 提交回分支，不渲染（調鏡頭停留用，免額度）
+          if [ "$(sed -n 4p ci-job.txt)" = "pace-only" ]; then
+            echo "skip=1" >> $GITHUB_OUTPUT
+            git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add -f out-preview/$S-prep.log videos/$S/storyboard.json videos/$S/timeline.json videos/$S/script.json && git commit -qm "pace-only $S [skip ci]" && git push
+          fi
           python3 - "$N" >> $GITHUB_OUTPUT <<'PY'
           import json,sys
           n=int(sys.argv[1]); C=60; J=8
@@ -86,6 +93,7 @@ jobs:
           retention-days: 3
   render:
     needs: prep
+    if: needs.prep.outputs.skip != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -133,6 +141,7 @@ jobs:
           compression-level: 0
   merge:
     needs: [prep, render]
+    if: needs.prep.outputs.skip != '1'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

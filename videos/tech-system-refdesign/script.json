@@ -141,15 +141,18 @@
    "cues": [
     {
      "id": "rack",
-     "text": "一櫃"
+     "text": "一櫃",
+     "hl": true
     },
     {
      "id": "nv",
-     "text": "輝達"
+     "text": "輝達",
+     "hl": true
     },
     {
      "id": "ai",
-     "text": "伺服器"
+     "text": "伺服器",
+     "hl": true
     },
     {
      "id": "free",
@@ -1677,7 +1680,10 @@
    },
    "durationSec": 5.8,
    "holdSec": 0.8,
-   "pauseAfter": 0.8
+   "pauseAfter": 0.8,
+   "shotCues": [
+    "free"
+   ]
   },
   {
    "id": "s2",
@@ -1695,7 +1701,8 @@
    "cues": [
     {
      "id": "nv",
-     "text": "輝達"
+     "text": "輝達",
+     "hl": true
     },
     {
      "id": "print",
@@ -1703,7 +1710,8 @@
     },
     {
      "id": "pick",
-     "text": "選用"
+     "text": "選用",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -1728,7 +1736,7 @@
       "elev": 8
      },
      {
-      "at": "nv",
+      "at": "print-4",
       "dur": 30,
       "x": 0,
       "y": 7.85,
@@ -1790,7 +1798,10 @@
    "durationSec": 5.0,
    "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.8
+   "pauseAfter": 0.8,
+   "shotCues": [
+    "print"
+   ]
   },
   {
    "id": "s3",
@@ -1808,7 +1819,8 @@
    "cues": [
     {
      "id": "chain",
-     "text": "連鎖店"
+     "text": "連鎖店",
+     "hl": true
     },
     {
      "id": "plan",
@@ -1816,7 +1828,8 @@
     },
     {
      "id": "pos",
-     "text": "設備放哪"
+     "text": "設備放哪",
+     "hl": true
     },
     {
      "id": "port",
@@ -1935,7 +1948,11 @@
    "durationSec": 5.6,
    "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.8
+   "pauseAfter": 0.8,
+   "shotCues": [
+    "plan",
+    "port"
+   ]
   },
   {
    "id": "s4",
@@ -1953,15 +1970,18 @@
    "cues": [
     {
      "id": "build",
-     "text": "照圖施工"
+     "text": "照圖施工",
+     "hl": true
     },
     {
      "id": "arrive",
-     "text": "一送到"
+     "text": "一送到",
+     "hl": true
     },
     {
      "id": "fit",
-     "text": "裝得上"
+     "text": "裝得上",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2000,14 +2020,6 @@
      {
       "at": "voice-4",
       "dur": 18,
-      "x": 60,
-      "y": 1.73,
-      "d": 57.17,
-      "elev": 16
-     },
-     {
-      "at": "fit",
-      "dur": 24,
       "x": 60,
       "y": 1.66,
       "d": 57.64,
@@ -2066,7 +2078,8 @@
    },
    "durationSec": 3.5,
    "holdSec": 0.8,
-   "pauseAfter": 0.8
+   "pauseAfter": 0.8,
+   "shotCues": []
   },
   {
    "id": "s5",
@@ -2084,11 +2097,13 @@
    "cues": [
     {
      "id": "size",
-     "text": "店面大小"
+     "text": "店面大小",
+     "hl": true
     },
     {
      "id": "own",
-     "text": "自己選"
+     "text": "自己選",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2107,25 +2122,9 @@
      {
       "at": "voice-4",
       "dur": 18,
-      "x": 60,
-      "y": 0.47,
-      "d": 173.3,
-      "elev": 30
-     },
-     {
-      "at": "size-8",
-      "dur": 30,
       "x": 65.0,
       "y": -31.35,
       "d": 241.38,
-      "elev": 34
-     },
-     {
-      "at": "own",
-      "dur": 30,
-      "x": 66.2,
-      "y": -1.45,
-      "d": 173.21,
       "elev": 34
      }
     ],
@@ -2213,7 +2212,8 @@
    },
    "durationSec": 2.7,
    "holdSec": 0.8,
-   "pauseAfter": 0.8
+   "pauseAfter": 0.8,
+   "shotCues": []
   },
   {
    "id": "s6",
@@ -2234,7 +2234,8 @@
    "cues": [
     {
      "id": "mgx",
-     "text": "模組化參考設計"
+     "text": "模組化參考設計",
+     "hl": true
     },
     {
      "id": "case",
@@ -2242,19 +2243,23 @@
     },
     {
      "id": "gpu",
-     "text": "繪圖晶片"
+     "text": "繪圖晶片",
+     "hl": true
     },
     {
      "id": "cpu",
-     "text": "處理器"
+     "text": "處理器",
+     "hl": true
     },
     {
      "id": "dpu",
-     "text": "網路晶片"
+     "text": "網路晶片",
+     "hl": true
     },
     {
      "id": "how",
-     "text": "怎麼接"
+     "text": "怎麼接",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2407,7 +2412,10 @@
    "durationSec": 8.1,
    "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.8
+   "pauseAfter": 0.8,
+   "shotCues": [
+    "case"
+   ]
   },
   {
    "id": "s7",
@@ -2426,11 +2434,13 @@
    "cues": [
     {
      "id": "pick",
-     "text": "再挑"
+     "text": "再挑",
+     "hl": true
     },
     {
      "id": "mix",
-     "text": "哪幾樣"
+     "text": "哪幾樣",
+     "hl": true
     },
     {
      "id": "nv",
@@ -2438,7 +2448,8 @@
     },
     {
      "id": "many",
-     "text": "一百多款"
+     "text": "一百多款",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2532,7 +2543,10 @@
    },
    "durationSec": 4.8,
    "holdSec": 0.8,
-   "pauseAfter": 0.8
+   "pauseAfter": 0.8,
+   "shotCues": [
+    "nv"
+   ]
   },
   {
    "id": "s8",
@@ -2552,11 +2566,13 @@
    "cues": [
     {
      "id": "other",
-     "text": "另一套做法"
+     "text": "另一套做法",
+     "hl": true
     },
     {
      "id": "nv",
-     "text": "輝達"
+     "text": "輝達",
+     "hl": true
     },
     {
      "id": "eight",
@@ -2564,11 +2580,13 @@
     },
     {
      "id": "board",
-     "text": "同一塊主板"
+     "text": "同一塊主板",
+     "hl": true
     },
     {
      "id": "link",
-     "text": "高速通道"
+     "text": "高速通道",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2726,7 +2744,10 @@
    "durationSec": 7.5,
    "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.8
+   "pauseAfter": 0.8,
+   "shotCues": [
+    "eight"
+   ]
   },
   {
    "id": "s9",
@@ -2746,15 +2767,18 @@
    "cues": [
     {
      "id": "case",
-     "text": "機殼"
+     "text": "機殼",
+     "hl": true
     },
     {
      "id": "psu",
-     "text": "電源"
+     "text": "電源",
+     "hl": true
     },
     {
      "id": "cool",
-     "text": "散熱"
+     "text": "散熱",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2773,14 +2797,6 @@
      {
       "at": "voice-4",
       "dur": 18,
-      "x": 180,
-      "y": -5.22,
-      "d": 124.52,
-      "elev": 56
-     },
-     {
-      "at": "case-16",
-      "dur": 24,
       "x": 180,
       "y": -4.41,
       "d": 154.27,
@@ -2879,7 +2895,8 @@
    },
    "durationSec": 3.3,
    "holdSec": 0.8,
-   "pauseAfter": 0.8
+   "pauseAfter": 0.8,
+   "shotCues": []
   },
   {
    "id": "s10",
@@ -2897,15 +2914,18 @@
    "cues": [
     {
      "id": "kit",
-     "text": "整套廚房"
+     "text": "整套廚房",
+     "hl": true
     },
     {
      "id": "pre",
-     "text": "組好送來"
+     "text": "組好送來",
+     "hl": true
     },
     {
      "id": "shop",
-     "text": "店家"
+     "text": "店家",
+     "hl": true
     },
     {
      "id": "deco",
@@ -3020,7 +3040,10 @@
    },
    "durationSec": 5.0,
    "holdSec": 0.8,
-   "pauseAfter": 0.8
+   "pauseAfter": 0.8,
+   "shotCues": [
+    "deco"
+   ]
   },
   {
    "id": "s11",
@@ -3039,15 +3062,19 @@
    "cues": [
     {
      "id": "tw",
-     "text": "台灣"
+     "text": "台灣",
+     "hl": true
     },
     {
      "id": "asus",
-     "text": "華碩"
+     "text": "華碩",
+     "hl": true,
+     "co": true
     },
     {
      "id": "gb",
-     "text": "技嘉"
+     "text": "技嘉",
+     "hl": true
     },
     {
      "id": "board",
@@ -3055,7 +3082,8 @@
     },
     {
      "id": "srv",
-     "text": "伺服器"
+     "text": "伺服器",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -3077,14 +3105,6 @@
       "x": 300,
       "y": 1.45,
       "d": 44.01,
-      "elev": 12
-     },
-     {
-      "at": "asus",
-      "dur": 40,
-      "x": 300,
-      "y": 1.45,
-      "d": 43.98,
       "elev": 14
      },
      {
@@ -3163,7 +3183,10 @@
    "durationSec": 4.8,
    "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.8
+   "pauseAfter": 0.8,
+   "shotCues": [
+    "board"
+   ]
   },
   {
    "id": "s12",
@@ -3184,7 +3207,8 @@
    "cues": [
     {
      "id": "next",
-     "text": "下一集"
+     "text": "下一集",
+     "hl": true
     },
     {
      "id": "l1",
@@ -3192,15 +3216,18 @@
     },
     {
      "id": "case",
-     "text": "機殼"
+     "text": "機殼",
+     "hl": true
     },
     {
      "id": "psu",
-     "text": "電源"
+     "text": "電源",
+     "hl": true
     },
     {
      "id": "fan",
-     "text": "風扇"
+     "text": "風扇",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -3337,7 +3364,10 @@
    "durationSec": 4.2,
    "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.8
+   "pauseAfter": 0.8,
+   "shotCues": [
+    "l1"
+   ]
   },
   {
    "id": "s13",
@@ -3355,11 +3385,13 @@
    "cues": [
     {
      "id": "kw",
-     "text": "參考設計"
+     "text": "參考設計",
+     "hl": true
     },
     {
      "id": "send",
-     "text": "完整解說"
+     "text": "完整解說",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -3411,7 +3443,8 @@
    },
    "durationSec": 4.0,
    "holdSec": 0.8,
-   "headSec": 0.15
+   "headSec": 0.15,
+   "shotCues": []
   },
   {
    "id": "s14",
@@ -3435,7 +3468,8 @@
      "comment": "參考設計",
      "logoAnim": "transparent"
     }
-   }
+   },
+   "shotCues": []
   }
  ]
 }

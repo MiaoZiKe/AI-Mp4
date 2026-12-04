@@ -241,7 +241,7 @@ P["s1"] = {"zoom": [{"to": "rack", "at": "start-30", "dur": 1}],
  "labels": [],
  "overlay": [sec("ref-hook", "start", nxt("s1"), "AI 伺服器", "", {"rack": "rack", "nv": "nv", "free": "free"}, cut=True)]}
 P["s2"] = {"zoom": [{"to": "rack", "at": CC, "dur": 1}],
- "shot": [shot(CC, RX, 10.5, 50, 8, PAN), shot("nv", RX, 10.4, 60, 6, 30)],
+ "shot": [shot(CC, RX, 10.5, 50, 8, PAN), shot("print-4", RX, 10.4, 60, 6, 30)],
  "run": [run("rPrintGlow", "print", "s3:start", 6)],
  "labels": [lab("rPrint", "參考藍圖", "Reference blueprint", "blue", "print-2", "end", xy=[540, 330])],
  "overlay": [card("s2", "ref-print", "參考藍圖", "輝達說法", {"nv": "nv", "print": "print", "pick": "pick"})]}
@@ -252,11 +252,11 @@ P["s3"] = {"zoom": [{"to": "shop", "at": SC("s3"), "dur": 1}],
  "overlay": [card("s3", "ref-shop", "比喻：公版店面設計圖", "", {"plan": "plan", "pos": "pos", "port": "port"}, step=1)]}
 P["s4"] = {"zoom": [{"to": "shop", "at": CC, "dur": 1}],
  "run": [run(f"{lay}Whl", a, "s14:end", TDUR) for lay, a in TEQ_AT.items()],
- "shot": [shot(CC, TX, 2.8, 30, 16, PAN), shot("fit", TX, 3.2, 32, 24, 24)],
+ "shot": [shot(CC, TX, 3.2, 32, 24, PAN)],   # v7 停留：本幕 3.5 秒只留一鏡（原 fit 再推一次）
  "labels": [lab("tShop", "照圖施工", "Build to plan", "blue", "build", "end", xy=[540, 330])],
  "overlay": [card("s4", "ref-shop", "比喻：公版店面設計圖", "", {"plan": "build", "pos": "build", "port": "build", "build": "build", "fit": "fit"}, step=2)]}
 P["s5"] = {"zoom": [{"to": "shop", "at": CC, "dur": 1}],
- "shot": [shot(CC, TX, 3.4, 34, 30, PAN), shot("size-8", TX + 5.0, 3.8, 66, 34, 30), shot("own", TX + 6.2, 3.8, 66, 34, 30)],
+ "shot": [shot(CC, TX + 5.0, 3.8, 66, 34, PAN)],   # v7 停留：本幕 2.7 秒只留一鏡（三間店全景），原 size／own 兩次換鏡拿掉
  "labels": [lab("tSmall", "小店", "Small", "blue", "size+7", "end", xy=[220, 330]), lab("tShop", "中店", "Medium", "blue", "size", "end", xy=[540, 330]), lab("tLarge", "大店", "Large", "amber", "size+11", "end", xy=[860, 330])],
  "overlay": [card("s5", "ref-shop", "比喻：公版店面設計圖", "", {"plan": "size", "pos": "size", "port": "size", "build": "size", "fit": "size", "size": "size", "own": "own"}, step=3)]}
 P["s6"] = {"zoom": [{"to": "mgx", "at": CC, "dur": 1}],
@@ -274,7 +274,7 @@ P["s8"] = {"zoom": [{"to": "hgx", "at": CC, "dur": 1}],
  "labels": [lab("hGpu", "八顆晶片主板", "HGX: 8 GPUs on one board", "blue", "eight-2", "end", xy=[330, 330]), lab("hLink", "高速通道", "NVLink", "amber", "link-2", "end", xy=[790, 330])],
  "overlay": [card("s8", "ref-hgx", "八顆晶片主板（HGX）", "輝達說法", {"nv": "nv", "eight": "eight", "board": "board", "link": "link"}, step=1)]}
 P["s9"] = {"zoom": [{"to": "hgx", "at": CC, "dur": 1}],
- "shot": [shot(CC, GX, 1.5, 56, 56, PAN), shot("case-16", GX, 2.0, 68, 46, 24)],   # 12-04 r3：拉遠提前在後板滑到位前完成，後板上緣不會從「機殼」標籤後面經過
+ "shot": [shot(CC, GX, 2.0, 68, 46, PAN)],   # v7 停留：開幕就拉遠（原 case-16），後板滑入前已到位   # 12-04 r3：拉遠提前在後板滑到位前完成，後板上緣不會從「機殼」標籤後面經過
  "run": [run("hFanSpin", "psu+6", "s10:start", 6)],
  "labels": [lab("hCase", "機殼", "Chassis", "blue", "case", "end", xy=[220, 330]), lab("hPsu", "電源", "Power", "blue", "psu-6", "end", xy=[540, 330]), lab("hFan", "散熱", "Cooling", "amber", "psu+6", "end", xy=[860, 330])],
  "overlay": [card("s9", "ref-hgx", "八顆晶片主板（HGX）", "輝達說法", {"nv": "start", "eight": "start", "board": "start", "link": "start", "case": "case", "psu": "psu", "cool": "cool"}, step=2)]}
@@ -284,7 +284,7 @@ P["s10"] = {"zoom": [{"to": "kit", "at": CC, "dur": 1}],
  "labels": [lab("kKit", "整套廚房先組好", "Kitchen set, pre-assembled", "blue", "kit", "end", xy=[540, 330])],
  "overlay": [card("s10", "ref-hgx", "比喻：整套廚房設備", "", {"nv": "start", "eight": "start", "board": "start", "link": "start", "case": "start", "psu": "start", "cool": "start", "kit": "kit", "deco": "deco"}, step=3)]}
 P["s11"] = {"zoom": [{"to": "tw", "at": CC, "dur": 1}],
- "shot": [shot(f"voice{PAN0:+d}", VX, 3.0, 22, 12, PAN), shot("asus", VX, 3.0, 20, 14, 40), shot("board-12", VX, 3.4, 20, 34, 24)],   # 12-04 r2：念到「這塊主板」鏡頭抬高，透過半透明上蓋看到內部亮起的八顆晶片主板
+ "shot": [shot(f"voice{PAN0:+d}", VX, 3.0, 20, 14, PAN), shot("board-12", VX, 3.4, 20, 34, 24)],   # 12-04 r2：念到「這塊主板」鏡頭抬高，透過半透明上蓋看到內部亮起的八顆晶片主板
  "run": [run("vLedL", "asus", "s12:start", 4), run("vLedR", "gb", "s12:start", 4), run("vInL", "board", "s12:start", 6), run("vInR", "board", "s12:start", 6), run("vFanSpin", "start", "s12:start", 6)],
  "labels": [],
  "overlay": [card("s11", "ref-tw", "台灣的例子", "公司官網", {"tw": "tw", "asus": "asus", "gb": "gb", "board": "board"})]}
@@ -304,6 +304,19 @@ for sc in scenes:
     nid = f"s{int(sc['id'][1:]) + 1}"
     for l in sc["props"].get("labels", []):   # 標籤留到本幕結束（下一幕開頭前 1 幀），不跨幕（precheck S5）；下一幕換站時在平移前收掉
         if l["until"] == "end": l["until"] = f"{nid}:voice{PAN0 - 2:+d}" if nid in STATION_CHANGE else f"{nid}:voice-12"
+
+# ── v7 鏡頭停留（pace-check v7：非 hl 的 cue 視為換鏡，一般 ≥1.5 秒、公司卡 ≥2.0 秒）──
+# 只有被 shot() 當起點的 cue 才是換鏡；其餘 cue（標籤、高亮、模組插拔、字卡步驟）是同框跟讀 → hl=True。s11「華碩」那一鏡＝公司卡（co）。
+CO_CUES = {("s11", "asus")}
+for sc in scenes:
+    anchors = set()
+    for o in sc["props"].get("shot", []):
+        m = re.match(r"([A-Za-z][A-Za-z0-9]*)", str(o["at"]))
+        if m and m.group(1) not in ("start", "voice", "end", "free_"): anchors.add(m.group(1))
+    for c in sc.get("cues", []):
+        if c["id"] not in anchors: c["hl"] = True
+        if (sc["id"], c["id"]) in CO_CUES: c["co"] = True
+    sc["shotCues"] = sorted(anchors & {c["id"] for c in sc.get("cues", [])})
 
 # ── 鏡頭高度與距離：由 rect-probe 調校（主素材框落在 y≈380–1060），數值見 README ──
 _stp = os.path.join(HERE, "shot_tune.json")
