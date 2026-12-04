@@ -1,0 +1,97 @@
+# 無聲預覽 MP4（12-04 Andy：能給 GitHub Actions 就放上去做）：推到 ci/preview/** 分支即觸發。分支根目錄 ci-preview.txt 一行 slug。
+# 8 台分段渲染（render-ranges.mjs，DISABLE_FROM_SURFACE=1）→ 接段 → 縮成 720x1280 → 撕裂幀逐幀檢查（>0 判失敗）→ 提交回同一分支 ci-preview/<slug>.silent-720p.mp4（[skip ci]）。
+name: preview-silent
+on:
+  push:
+    branches: ["ci/preview/**"]
+permissions:
+  contents: write
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PW_VER: "1.63.0"
+jobs:
+  prep:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    outputs:
+      slug: ${{ steps.s.outputs.slug }}
+      n: ${{ steps.s.outputs.n }}
+      matrix: ${{ steps.s.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: |
+          S=$(head -1 ci-preview.txt | tr -d '[:space:]'); echo "slug=$S" >> $GITHUB_OUTPUT
+          python3 - "$S" >> $GITHUB_OUTPUT <<'PY'
+          import json, sys
+          t = json.load(open(f"videos/{sys.argv[1]}/timeline.json"))["scenes"][-1]; n = t["startFrame"] + t["durationFrames"]
+          step = 90; segs = [f"{a}-{min(a + step - 1, n - 1)}" for a in range(0, n, step)]; J = 8
+          print(f"n={n}"); print("matrix=" + json.dumps({"include": [{"k": k, "ranges": " ".join(segs[k::J])} for k in range(J)]}))
+          PY
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prep.outputs.matrix).include }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: nm
+        uses: actions/cache@v4
+        with: { path: node_modules, key: "nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}" }
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - id: pw
+        uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "pw-${{ env.PW_VER }}-shell" }
+      - uses: actions/cache@v4
+        with: { path: public/fonts, key: "fonts-${{ hashFiles('scripts/fetch-fonts.mjs', 'package-lock.json') }}" }
+      - id: sysf
+        uses: actions/cache@v4
+        with: { path: ~/.local/share/fonts, key: sysfonts-jbmono-wqy-v1 }
+      - name: 系統字型
+        run: |
+          if [ "${{ steps.sysf.outputs.cache-hit }}" != "true" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-jetbrains-mono fonts-wqy-zenhei >/dev/null
+            mkdir -p ~/.local/share/fonts && cp -r /usr/share/fonts/truetype/jetbrains-mono /usr/share/fonts/truetype/wqy ~/.local/share/fonts/
+          fi
+          fc-cache -f >/dev/null
+      - name: Chromium headless shell（和本機同一版 1243）
+        run: |
+          [ "${{ steps.pw.outputs.cache-hit }}" = "true" ] || npx -y playwright@$PW_VER install --only-shell chromium
+          B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
+          if ldd "$B" | grep -q "not found"; then npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
+          echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"
+      - name: 分段渲染
+        run: DISABLE_FROM_SURFACE=1 THREE_CONCURRENCY=2 RENDER_TIMEOUT_MS=180000 node scripts/three/render-ranges.mjs ${{ needs.prep.outputs.slug }} out/chunks ${{ matrix.ranges }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.k }}", path: out/chunks, compression-level: 0 }
+  collect:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", path: chunks, merge-multiple: true }
+      - name: 接段、縮 720p、撕裂幀檢查、提交
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy >/dev/null
+          S=${{ needs.prep.outputs.slug }}
+          ls chunks/c*.mp4 | sort | sed "s/.*/file '&'/; s|chunks/||" > chunks/list.txt
+          ffmpeg -loglevel error -y -f concat -safe 0 -i chunks/list.txt -c copy full.mp4
+          NV=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 full.mp4)
+          [ "$NV" = "${{ needs.prep.outputs.n }}" ] || { echo "::error::幀數 $NV ≠ ${{ needs.prep.outputs.n }}"; exit 1; }
+          python3 scripts/three/torn-check.py full.mp4 --json torn.json || { echo "::error::撕裂幀"; cat torn.json; exit 1; }
+          mkdir -p ci-preview
+          ffmpeg -loglevel error -y -i full.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -crf 20 -preset medium -pix_fmt yuv420p -movflags +faststart ci-preview/$S.silent-720p.mp4
+          echo "幀數 $NV｜撕裂幀 $(python3 -c "import json;print(json.load(open('torn.json'))['torn'])")｜run ${{ github.run_id }}｜commit ${{ github.sha }}" > ci-preview/$S.txt
+          cat ci-preview/$S.txt >> $GITHUB_STEP_SUMMARY
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f ci-preview && git commit -qm "無聲預覽 $S [skip ci]" && for i in 1 2 3; do git push -q && break; git pull -q --rebase; done
