@@ -13,6 +13,10 @@ import { Img, staticFile } from "remotion";
 export type LogoSpec = { file: string; w: number; h: number; name: string; source: string; bg?: string; /** 方形、字在圖下方的 LOGO（例如 Photronics）在標籤裡要放大才看得清：標籤用這個高度（沒寫＝46） */ labelH?: number };
 /** 公司 LOGO 表（w:h＝原檔 viewBox 比例） */
 export const LOGOS: Record<string, LogoSpec> = {
+  // 2026/12/04 tech-system-refdesign（參考設計）：Commons 原檔由 Wikimedia 自己轉出的 960px PNG，未重畫、未改色
+  nvidia: { file: "logos/nvidia.png", w: 960, h: 176, name: "輝達 NVIDIA", source: "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg（Commons 960px PNG 轉檔）" },
+  asus: { file: "logos/asus.png", w: 960, h: 206, name: "華碩 ASUS", source: "https://commons.wikimedia.org/wiki/File:ASUS_Logo.svg（Commons 960px PNG 轉檔）" },
+  gigabyte: { file: "logos/gigabyte.png", w: 960, h: 123, name: "技嘉 GIGABYTE", source: "https://commons.wikimedia.org/wiki/File:Gigabyte_Technology_logo_20080107.svg（Commons 960px PNG 轉檔）" },
   // 2026/11/30 tech-upstream（上游總覽）：Commons 原檔由 Wikimedia 自己轉出的 960px PNG（thumb.php），未重畫、未改色
   mediatek: { file: "logos/mediatek.png", w: 960, h: 252, name: "聯發科 MediaTek", source: "https://commons.wikimedia.org/wiki/File:MediaTek_logo.svg（Commons 960px PNG 轉檔）" },
   realtek: { file: "logos/realtek.png", w: 960, h: 191, name: "瑞昱 Realtek", source: "https://commons.wikimedia.org/wiki/File:Realtek_logotype.svg（Commons 960px PNG 轉檔）" },

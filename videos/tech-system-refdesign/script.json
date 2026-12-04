@@ -1,0 +1,3143 @@
+{
+ "slug": "tech-system-refdesign",
+ "title": "參考設計：AI 伺服器的藍圖，輝達先畫好（科技透明圈）",
+ "asOf": "2026/12/04",
+ "stage": "three",
+ "styleVersion": 3,
+ "seriesFirst": true,
+ "_開場豁免": "系統廠系列第 2 集：念稿開場不接上一集（script.md：系統廠總覽才剛講分工，本集鉤子自成一題）→ kicker 不寫「接上集」",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "系統廠：參考設計",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指第三版（tech-andy-fixes 第 34 條）；第 43 條 API 配音由 tts-gate-take.sh（本棒不配音）"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "rack",
+    "label": "AI 伺服器機櫃",
+    "en": "AI SERVER RACK",
+    "field": "2 m",
+    "ruler": "50 cm",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "shop",
+    "label": "比喻：連鎖店面",
+    "en": "CHAIN STORE",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "mgx",
+    "label": "模組化參考設計",
+    "en": "MODULAR DESIGN",
+    "field": "50 cm",
+    "ruler": "10 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "hgx",
+    "label": "八顆晶片主板",
+    "en": "8-GPU BASEBOARD",
+    "field": "50 cm",
+    "ruler": "10 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "kit",
+    "label": "比喻：整套廚房",
+    "en": "KITCHEN SET",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "tw",
+    "label": "台灣的例子",
+    "en": "TAIWAN EXAMPLES",
+    "field": "1 m",
+    "ruler": "20 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "l1",
+    "label": "下一集：第一層",
+    "en": "NEXT: LAYER 1",
+    "field": "2 m",
+    "ruler": "50 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "參考設計",
+    "en": "REFERENCE DESIGN",
+    "field": "2 m",
+    "ruler": "50 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "AI 伺服器",
+   "誰先畫藍圖"
+  ],
+  "sub": "參考設計・選配・主板",
+  "frame": 40
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "一櫃用輝達晶片的 AI 伺服器，系統廠想怎麼做就怎麼做嗎？",
+   "tts": "一櫃用輝達晶片的 A I 伺服器，系統廠想怎麼做就怎麼做嗎？",
+   "subtitle": {
+    "zh": "一櫃用輝達晶片的\nAI 伺服器\n系統廠想怎麼做\n就怎麼做嗎？",
+    "en": "A rack of AI servers | built on NVIDIA chips: | can system makers build them | any way they like?"
+   },
+   "keywords": [
+    "機櫃",
+    "AI 伺服器"
+   ],
+   "cues": [
+    {
+     "id": "rack",
+     "text": "一櫃"
+    },
+    {
+     "id": "nv",
+     "text": "輝達"
+    },
+    {
+     "id": "ai",
+     "text": "伺服器"
+    },
+    {
+     "id": "free",
+     "text": "想怎麼做"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "hook": {
+     "kicker": "參考設計",
+     "title": "AI 伺服器能自由設計嗎？",
+     "size": 76,
+     "top": 272
+    },
+    "zoom": [
+     {
+      "to": "rack",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 0,
+      "y": 11.0,
+      "d": 70,
+      "elev": 42
+     },
+     {
+      "at": "start",
+      "dur": 75,
+      "x": 0,
+      "y": 9.62,
+      "d": 121.58,
+      "elev": 14
+     },
+     {
+      "at": "free-8",
+      "dur": 30,
+      "x": 1.0,
+      "y": 9.57,
+      "d": 119.54,
+      "elev": 10
+     }
+    ],
+    "shift": [
+     {
+      "layer": "rSv1",
+      "at": "s1:free-4",
+      "until": "s3:start",
+      "dur": 14,
+      "dz": 1.6
+     },
+     {
+      "layer": "rSv2",
+      "at": "s1:free+1",
+      "until": "s3:start",
+      "dur": 14,
+      "dz": 3.0
+     },
+     {
+      "layer": "rSv3",
+      "at": "s1:free+6",
+      "until": "s3:start",
+      "dur": 14,
+      "dz": 0.9
+     },
+     {
+      "layer": "rPrint",
+      "at": "s1:start-40",
+      "until": "s2:nv-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rPrint",
+      "at": "s1:start-40",
+      "until": "s2:nv",
+      "dur": 20,
+      "opacity": 0,
+      "dx": 9.0
+     },
+     {
+      "layer": "rRack",
+      "at": "s2:nv",
+      "until": "s3:start",
+      "dur": 20,
+      "dz": -3.0
+     },
+     {
+      "layer": "rRack",
+      "at": "s2:print",
+      "until": "s3:start",
+      "opacity": 0.5,
+      "dur": 16
+     },
+     {
+      "layer": "rSv0",
+      "at": "s2:nv",
+      "until": "s3:start",
+      "dur": 20,
+      "dz": -3.0
+     },
+     {
+      "layer": "rSv0",
+      "at": "s2:print",
+      "until": "s3:start",
+      "opacity": 0.5,
+      "dur": 16
+     },
+     {
+      "layer": "rSv1",
+      "at": "s2:nv",
+      "until": "s3:start",
+      "dur": 20,
+      "dz": -3.0
+     },
+     {
+      "layer": "rSv1",
+      "at": "s2:print",
+      "until": "s3:start",
+      "opacity": 0.5,
+      "dur": 16
+     },
+     {
+      "layer": "rSv2",
+      "at": "s2:nv",
+      "until": "s3:start",
+      "dur": 20,
+      "dz": -3.0
+     },
+     {
+      "layer": "rSv2",
+      "at": "s2:print",
+      "until": "s3:start",
+      "opacity": 0.5,
+      "dur": 16
+     },
+     {
+      "layer": "rSv3",
+      "at": "s2:nv",
+      "until": "s3:start",
+      "dur": 20,
+      "dz": -3.0
+     },
+     {
+      "layer": "rSv3",
+      "at": "s2:print",
+      "until": "s3:start",
+      "opacity": 0.5,
+      "dur": 16
+     },
+     {
+      "layer": "rNet",
+      "at": "s2:nv",
+      "until": "s3:start",
+      "dur": 20,
+      "dz": -3.0
+     },
+     {
+      "layer": "rNet",
+      "at": "s2:print",
+      "until": "s3:start",
+      "opacity": 0.5,
+      "dur": 16
+     },
+     {
+      "layer": "rPrintOk",
+      "at": "s1:start-40",
+      "until": "s2:pick-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rPrintOk",
+      "at": "s1:start-40",
+      "until": "s2:pick-2",
+      "dur": 10,
+      "dy": 0.6,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "tFrame",
+      "at": "s1:start-40",
+      "until": "s3:pos-6",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "tEqF",
+      "at": "s1:start-40",
+      "until": "s4:build-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tEqF",
+      "at": "s1:start-40",
+      "until": "s4:build",
+      "dur": 22,
+      "opacity": 0,
+      "dz": 11.0
+     },
+     {
+      "layer": "tEqC",
+      "at": "s1:start-40",
+      "until": "s4:arrive-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tEqC",
+      "at": "s1:start-40",
+      "until": "s4:arrive",
+      "dur": 22,
+      "opacity": 0,
+      "dz": 11.0
+     },
+     {
+      "layer": "tEqO",
+      "at": "s1:start-40",
+      "until": "s4:fit-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tEqO",
+      "at": "s1:start-40",
+      "until": "s4:fit-6",
+      "dur": 22,
+      "opacity": 0,
+      "dz": 11.0
+     },
+     {
+      "layer": "tSmall",
+      "at": "s1:start-40",
+      "until": "s5:size-8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSmall",
+      "at": "s1:start-40",
+      "until": "s5:size-8",
+      "dur": 16,
+      "dy": 4.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "tLarge",
+      "at": "s1:start-40",
+      "until": "s5:size-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tLarge",
+      "at": "s1:start-40",
+      "until": "s5:size-4",
+      "dur": 16,
+      "dy": 4.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "mG0",
+      "at": "s1:start-40",
+      "until": "s7:start-2",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "mCpu",
+      "at": "s1:start-40",
+      "until": "s7:start-2",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "mG1",
+      "at": "s1:start-40",
+      "until": "s7:start-2",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "mG1",
+      "at": "s7:nv-2",
+      "until": "s7:many",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "mG2",
+      "at": "s1:start-40",
+      "until": "s7:start-2",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "mG2",
+      "at": "s7:mix-2",
+      "until": "s7:many",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "mG3",
+      "at": "s1:start-40",
+      "until": "s7:start-2",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "mG3",
+      "at": "s7:mix-2",
+      "until": "s7:many",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "mDpu",
+      "at": "s1:start-40",
+      "until": "s7:mix",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "mWall",
+      "at": "s1:start-40",
+      "until": "s7:nv+2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mWall",
+      "at": "s1:start-40",
+      "until": "s7:nv+2",
+      "dur": 18,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "hCase",
+      "at": "s1:start-40",
+      "until": "s9:case-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCase",
+      "at": "s1:start-40",
+      "until": "s9:case-4",
+      "dur": 14,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "hPsu",
+      "at": "s1:start-40",
+      "until": "s9:psu-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hPsu",
+      "at": "s1:start-40",
+      "until": "s9:psu-6",
+      "dur": 16,
+      "opacity": 0,
+      "dz": -9.0
+     },
+     {
+      "layer": "hFan",
+      "at": "s1:start-40",
+      "until": "s9:psu+4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFan",
+      "at": "s1:start-40",
+      "until": "s9:psu+4",
+      "dur": 16,
+      "opacity": 0,
+      "dz": 8.0
+     },
+     {
+      "layer": "kKit",
+      "at": "s1:start-40",
+      "until": "s10:kit-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kKit",
+      "at": "s1:start-40",
+      "until": "s10:kit-6",
+      "dur": 26,
+      "opacity": 0,
+      "dz": 12.0
+     },
+     {
+      "layer": "kDecor",
+      "at": "s1:start-40",
+      "until": "s10:deco-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kDecor",
+      "at": "s1:start-40",
+      "until": "s10:deco-6",
+      "dur": 14,
+      "dy": 2.0,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "kConn",
+      "at": "s1:start-40",
+      "until": "s10:deco+8",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "lUp",
+      "at": "s12:start",
+      "until": "s14:start+400",
+      "opacity": 0.22,
+      "dur": 12
+     },
+     {
+      "layer": "lCase",
+      "at": "s1:start-40",
+      "until": "s12:case-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCase",
+      "at": "s1:start-40",
+      "until": "s12:case-4",
+      "dur": 12,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "lPsu",
+      "at": "s1:start-40",
+      "until": "s12:psu-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lPsu",
+      "at": "s1:start-40",
+      "until": "s12:psu-6",
+      "dur": 12,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.06,
+      "opacity": 0
+     },
+     {
+      "layer": "lFan",
+      "at": "s1:start-40",
+      "until": "s12:psu+4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lFan",
+      "at": "s1:start-40",
+      "until": "s12:psu+4",
+      "dur": 14,
+      "opacity": 0,
+      "dz": 3.0
+     },
+     {
+      "layer": "rRack",
+      "at": "s3:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSv0",
+      "at": "s3:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSv1",
+      "at": "s3:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSv2",
+      "at": "s3:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSv3",
+      "at": "s3:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNet",
+      "at": "s3:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRow",
+      "at": "s3:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rFloor",
+      "at": "s3:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rPrint",
+      "at": "s3:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rPrintOk",
+      "at": "s3:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tShop",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tShop",
+      "at": "s6:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSock",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSock",
+      "at": "s6:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPlan",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPlan",
+      "at": "s6:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tFrame",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tFrame",
+      "at": "s6:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tEqF",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tEqF",
+      "at": "s6:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tEqC",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tEqC",
+      "at": "s6:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tEqO",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tEqO",
+      "at": "s6:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSmall",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSmall",
+      "at": "s6:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tLarge",
+      "at": "s1:start-40",
+      "until": "s3:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tLarge",
+      "at": "s6:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCase",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCase",
+      "at": "s8:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mBoard",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mBoard",
+      "at": "s8:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mGrid",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mGrid",
+      "at": "s8:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mSock",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mSock",
+      "at": "s8:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mTrace",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mTrace",
+      "at": "s8:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mG0",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mG0",
+      "at": "s8:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mG1",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mG1",
+      "at": "s8:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mG2",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mG2",
+      "at": "s8:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mG3",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mG3",
+      "at": "s8:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCpu",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCpu",
+      "at": "s8:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mDpu",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mDpu",
+      "at": "s8:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mWall",
+      "at": "s1:start-40",
+      "until": "s6:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mWall",
+      "at": "s8:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hBoard",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hBoard",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG0",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG0",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG1",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG1",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG2",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG2",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG3",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG3",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG4",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG4",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG5",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG5",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG6",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG6",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG7",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hG7",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hSw",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hSw",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hLink",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hLink",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCase",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCase",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hPsu",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hPsu",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFan",
+      "at": "s1:start-40",
+      "until": "s8:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFan",
+      "at": "s10:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kShop",
+      "at": "s1:start-40",
+      "until": "s10:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kShop",
+      "at": "s11:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kKit",
+      "at": "s1:start-40",
+      "until": "s10:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kKit",
+      "at": "s11:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kDecor",
+      "at": "s1:start-40",
+      "until": "s10:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kDecor",
+      "at": "s11:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kConn",
+      "at": "s1:start-40",
+      "until": "s10:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kConn",
+      "at": "s11:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "vSvL",
+      "at": "s1:start-40",
+      "until": "s11:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "vSvL",
+      "at": "s12:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "vSvR",
+      "at": "s1:start-40",
+      "until": "s11:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "vSvR",
+      "at": "s12:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "vPedL",
+      "at": "s1:start-40",
+      "until": "s11:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "vPedL",
+      "at": "s12:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "vPedR",
+      "at": "s1:start-40",
+      "until": "s11:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "vPedR",
+      "at": "s12:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "vWall",
+      "at": "s1:start-40",
+      "until": "s11:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "vWall",
+      "at": "s12:voice-1",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lUp",
+      "at": "s1:start-40",
+      "until": "s12:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lOut",
+      "at": "s1:start-40",
+      "until": "s12:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCase",
+      "at": "s1:start-40",
+      "until": "s12:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lPsu",
+      "at": "s1:start-40",
+      "until": "s12:voice-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lFan",
+      "at": "s1:start-40",
+      "until": "s12:voice-6",
+      "opacity": 0,
+      "dur": 1
+     }
+    ],
+    "run": [
+     {
+      "id": "rLed",
+      "at": "start-30",
+      "ramp": 6,
+      "until": "s3:start"
+     },
+     {
+      "id": "rFanSpin",
+      "at": "start-30",
+      "ramp": 6,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ref-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "AI 伺服器",
+      "tag": "示意動畫",
+      "t": {
+       "rack": {
+        "at": "rack"
+       },
+       "nv": {
+        "at": "nv"
+       },
+       "free": {
+        "at": "free"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.4,
+   "holdSec": 0.35,
+   "pauseAfter": 0.35
+  },
+  {
+   "id": "s2",
+   "beat": "hook",
+   "para": 2,
+   "narration": "其實輝達先畫好了一套參考藍圖，讓系統廠選用。",
+   "tts": "其實輝達先畫好了一套參考藍圖，讓系統廠選用。",
+   "subtitle": {
+    "zh": "其實輝達先畫好了\n一套參考藍圖\n讓系統廠選用。",
+    "en": "Actually, NVIDIA first drew | a reference blueprint | for system makers to adopt."
+   },
+   "keywords": [
+    "參考藍圖"
+   ],
+   "cues": [
+    {
+     "id": "nv",
+     "text": "輝達"
+    },
+    {
+     "id": "print",
+     "text": "參考藍圖"
+    },
+    {
+     "id": "pick",
+     "text": "選用"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "輝達 Computex 2023 新聞稿"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "rack",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 0,
+      "y": 7.45,
+      "d": 105.05,
+      "elev": 8
+     },
+     {
+      "at": "nv",
+      "dur": 30,
+      "x": 0,
+      "y": 7.86,
+      "d": 101.56,
+      "elev": 6
+     }
+    ],
+    "run": [
+     {
+      "id": "rPrintGlow",
+      "at": "print",
+      "ramp": 6,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "rPrint",
+      "text": "參考藍圖",
+      "en": "Reference blueprint",
+      "color": "blue",
+      "at": "print-2",
+      "until": "s3:voice-12",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ref-print",
+      "at": "voice-3",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "參考藍圖",
+      "tag": "輝達說法",
+      "t": {
+       "nv": {
+        "at": "nv"
+       },
+       "print": {
+        "at": "print"
+       },
+       "pick": {
+        "at": "pick"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.5,
+   "holdSec": 0.35,
+   "headSec": 0.15,
+   "pauseAfter": 0.35
+  },
+  {
+   "id": "s3",
+   "beat": "analogy",
+   "para": 3,
+   "narration": "像連鎖店的公版店面設計圖：先標好設備放哪、接口多大，",
+   "tts": "像連鎖店的公版店面設計圖：先標好設備放哪、接口多大，",
+   "subtitle": {
+    "zh": "像連鎖店的\n公版店面設計圖\n先標好設備放哪\n接口多大",
+    "en": "Like a chain store's | standard floor plan: | it marks where equipment goes | and how big the hookups are,"
+   },
+   "keywords": [
+    "公版店面設計圖"
+   ],
+   "cues": [
+    {
+     "id": "chain",
+     "text": "連鎖店"
+    },
+    {
+     "id": "plan",
+     "text": "設計圖"
+    },
+    {
+     "id": "pos",
+     "text": "設備放哪"
+    },
+    {
+     "id": "port",
+     "text": "接口多大"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "shop",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 60,
+      "y": 1.33,
+      "d": 65.01,
+      "elev": 40
+     },
+     {
+      "at": "plan-6",
+      "dur": 30,
+      "x": 60,
+      "y": 1.64,
+      "d": 57.71,
+      "elev": 26
+     },
+     {
+      "at": "port-6",
+      "dur": 24,
+      "x": 62.0,
+      "y": 2.0,
+      "d": 32.73,
+      "elev": 14
+     }
+    ],
+    "run": [
+     {
+      "id": "tFrameGlow",
+      "at": "pos",
+      "ramp": 4,
+      "until": "s6:start"
+     },
+     {
+      "id": "tSockGlow",
+      "at": "port",
+      "ramp": 4,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "tPlan",
+      "text": "設備位置",
+      "en": "Equipment spots",
+      "color": "blue",
+      "at": "pos-2",
+      "until": "s4:voice-12",
+      "cut": true,
+      "xy": [
+       300,
+       330
+      ]
+     },
+     {
+      "part": "tSock",
+      "text": "接口尺寸",
+      "en": "Hookup sizes",
+      "color": "amber",
+      "at": "port-10",
+      "until": "s4:voice-12",
+      "cut": true,
+      "xy": [
+       780,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ref-shop",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "比喻：公版店面設計圖",
+      "tag": "示意動畫",
+      "t": {
+       "plan": {
+        "at": "plan"
+       },
+       "pos": {
+        "at": "pos"
+       },
+       "port": {
+        "at": "port"
+       }
+      },
+      "cut": true,
+      "step": 1
+     }
+    ]
+   },
+   "durationSec": 5.1,
+   "holdSec": 0.35,
+   "headSec": 0.15,
+   "pauseAfter": 0.35
+  },
+  {
+   "id": "s4",
+   "beat": "analogy",
+   "para": 4,
+   "narration": "照圖施工，設備一送到就裝得上；",
+   "tts": "照圖施工，設備一送到就裝得上；",
+   "subtitle": {
+    "zh": "照圖施工\n設備一送到\n就裝得上；",
+    "en": "build to the plan, | and once equipment arrives | it fits right in;"
+   },
+   "keywords": [
+    "照圖施工"
+   ],
+   "cues": [
+    {
+     "id": "build",
+     "text": "照圖施工"
+    },
+    {
+     "id": "arrive",
+     "text": "一送到"
+    },
+    {
+     "id": "fit",
+     "text": "裝得上"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "shop",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 60,
+      "y": 1.72,
+      "d": 57.14,
+      "elev": 16
+     },
+     {
+      "at": "fit",
+      "dur": 24,
+      "x": 60,
+      "y": 1.66,
+      "d": 57.61,
+      "elev": 24
+     }
+    ],
+    "labels": [
+     {
+      "part": "tShop",
+      "text": "照圖施工",
+      "en": "Build to plan",
+      "color": "blue",
+      "at": "build",
+      "until": "s5:voice-12",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ref-shop",
+      "at": "voice-3",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "比喻：公版店面設計圖",
+      "tag": "示意動畫",
+      "t": {
+       "plan": {
+        "at": "build"
+       },
+       "pos": {
+        "at": "build"
+       },
+       "port": {
+        "at": "build"
+       },
+       "build": {
+        "at": "build"
+       },
+       "fit": {
+        "at": "fit"
+       }
+      },
+      "cut": true,
+      "step": 2
+     }
+    ]
+   },
+   "durationSec": 3.1,
+   "holdSec": 0.35,
+   "pauseAfter": 0.35
+  },
+  {
+   "id": "s5",
+   "beat": "analogy",
+   "para": 5,
+   "narration": "店面大小，各店自己選。",
+   "tts": "店面大小，各店自己選。",
+   "subtitle": {
+    "zh": "店面大小\n各店自己選。",
+    "en": "the store size | each shop picks itself."
+   },
+   "keywords": [
+    "店面大小"
+   ],
+   "cues": [
+    {
+     "id": "size",
+     "text": "店面大小"
+    },
+    {
+     "id": "own",
+     "text": "自己選"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "shop",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 60,
+      "y": 0.74,
+      "d": 173.72,
+      "elev": 30
+     },
+     {
+      "at": "size-8",
+      "dur": 30,
+      "x": 65.0,
+      "y": -25.09,
+      "d": 247.22,
+      "elev": 34
+     },
+     {
+      "at": "own",
+      "dur": 30,
+      "x": 66.2,
+      "y": -1.45,
+      "d": 173.12,
+      "elev": 34
+     }
+    ],
+    "labels": [
+     {
+      "part": "tSmall",
+      "text": "小店",
+      "en": "Small",
+      "color": "blue",
+      "at": "size",
+      "until": "s6:voice-12",
+      "cut": true,
+      "xy": [
+       220,
+       330
+      ]
+     },
+     {
+      "part": "tShop",
+      "text": "中店",
+      "en": "Medium",
+      "color": "blue",
+      "at": "size",
+      "until": "s6:voice-12",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "tLarge",
+      "text": "大店",
+      "en": "Large",
+      "color": "amber",
+      "at": "size",
+      "until": "s6:voice-12",
+      "cut": true,
+      "xy": [
+       860,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ref-shop",
+      "at": "voice-3",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "比喻：公版店面設計圖",
+      "tag": "示意動畫",
+      "t": {
+       "plan": {
+        "at": "size"
+       },
+       "pos": {
+        "at": "size"
+       },
+       "port": {
+        "at": "size"
+       },
+       "build": {
+        "at": "size"
+       },
+       "fit": {
+        "at": "size"
+       },
+       "size": {
+        "at": "size"
+       },
+       "own": {
+        "at": "own"
+       }
+      },
+      "cut": true,
+      "step": 3
+     }
+    ]
+   },
+   "durationSec": 2.3,
+   "holdSec": 0.35,
+   "pauseAfter": 0.35
+  },
+  {
+   "id": "s6",
+   "beat": "mechanism",
+   "para": 6,
+   "narration": "輝達的模組化參考設計也是這樣：先定好機殼裡，繪圖晶片、處理器、網路晶片放哪、怎麼接，",
+   "tts": "輝達的模組化參考設計也是這樣：先定好機殼裡，繪圖晶片、處理器、網路晶片放哪、怎麼接，",
+   "subtitle": {
+    "zh": "輝達的模組化參考設計\n也是這樣\n先定好機殼裡\n繪圖晶片 處理器\n網路晶片放哪\n怎麼接",
+    "en": "NVIDIA's modular reference design | works the same way: | it first sets, inside the chassis, | where GPUs and CPUs | and networking chips go | and how they connect,"
+   },
+   "keywords": [
+    "模組化參考設計",
+    "GPU",
+    "CPU",
+    "DPU"
+   ],
+   "cues": [
+    {
+     "id": "mgx",
+     "text": "模組化參考設計"
+    },
+    {
+     "id": "case",
+     "text": "機殼"
+    },
+    {
+     "id": "gpu",
+     "text": "繪圖晶片"
+    },
+    {
+     "id": "cpu",
+     "text": "處理器"
+    },
+    {
+     "id": "dpu",
+     "text": "網路晶片"
+    },
+    {
+     "id": "how",
+     "text": "怎麼接"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "輝達 MGX 產品頁"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "mgx",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 113.0,
+      "y": -7.99,
+      "d": 290.04,
+      "elev": 52
+     },
+     {
+      "at": "case-6",
+      "dur": 30,
+      "x": 113.0,
+      "y": -5.99,
+      "d": 230.0,
+      "elev": 50
+     }
+    ],
+    "run": [
+     {
+      "id": "mGpuHi",
+      "at": "gpu",
+      "ramp": 6,
+      "until": "cpu"
+     },
+     {
+      "id": "mCpuHi",
+      "at": "cpu",
+      "ramp": 6,
+      "until": "dpu"
+     },
+     {
+      "id": "mDpuHi",
+      "at": "dpu",
+      "ramp": 6,
+      "until": "how"
+     },
+     {
+      "id": "mGridGlow",
+      "at": "how",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "mTraceFlow",
+      "at": "how",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "mFanSpin",
+      "at": "start",
+      "ramp": 6,
+      "until": "s8:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "mGpu",
+      "text": "繪圖晶片",
+      "en": "GPU",
+      "color": "blue",
+      "at": "gpu-2",
+      "until": "s7:voice-12",
+      "cut": true,
+      "xy": [
+       230,
+       330
+      ]
+     },
+     {
+      "part": "mCpu",
+      "text": "處理器",
+      "en": "CPU",
+      "color": "blue",
+      "at": "cpu-2",
+      "until": "s7:voice-12",
+      "cut": true,
+      "xy": [
+       560,
+       330
+      ]
+     },
+     {
+      "part": "mDpu",
+      "text": "網路晶片",
+      "en": "DPU",
+      "color": "amber",
+      "at": "dpu-2",
+      "until": "s7:voice-12",
+      "cut": true,
+      "xy": [
+       860,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ref-mgx",
+      "at": "voice-3",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "模組化參考設計（MGX）",
+      "tag": "輝達說法",
+      "t": {
+       "nv": {
+        "at": "mgx"
+       },
+       "case": {
+        "at": "case"
+       },
+       "gpu": {
+        "at": "gpu"
+       },
+       "cpu": {
+        "at": "cpu"
+       },
+       "dpu": {
+        "at": "dpu"
+       },
+       "how": {
+        "at": "how"
+       }
+      },
+      "cut": true,
+      "step": 1
+     }
+    ]
+   },
+   "durationSec": 7.6,
+   "holdSec": 0.35,
+   "headSec": 0.15,
+   "pauseAfter": 0.35
+  },
+  {
+   "id": "s7",
+   "beat": "mechanism",
+   "para": 7,
+   "narration": "系統廠再挑要搭哪幾種。輝達說能組出一百多種。",
+   "tts": "系統廠再挑要搭哪幾種。輝達說能組出一百多種。",
+   "subtitle": {
+    "zh": "系統廠再挑\n要搭哪幾種\n輝達說\n能組出一百多種。",
+    "en": "Then system makers choose | which ones to combine. | NVIDIA says | over 100 combinations are possible."
+   },
+   "keywords": [
+    "選配",
+    "100 多種組合"
+   ],
+   "cues": [
+    {
+     "id": "pick",
+     "text": "再挑"
+    },
+    {
+     "id": "mix",
+     "text": "哪幾種"
+    },
+    {
+     "id": "nv",
+     "text": "輝達說"
+    },
+    {
+     "id": "many",
+     "text": "一百多種"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "輝達 MGX 產品頁、2023 新聞稿"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "mgx",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 113.0,
+      "y": -5.99,
+      "d": 230.35,
+      "elev": 50
+     },
+     {
+      "at": "nv",
+      "dur": 36,
+      "x": 120,
+      "y": -2.62,
+      "d": 242.2,
+      "elev": 30
+     }
+    ],
+    "labels": [
+     {
+      "part": "mWall",
+      "text": "100 多種組合（輝達說法）",
+      "en": "100+ combinations (per NVIDIA)",
+      "color": "amber",
+      "at": "nv+8",
+      "until": "s8:voice-12",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ref-mgx",
+      "at": "voice-3",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "模組化參考設計（MGX）",
+      "tag": "輝達說法",
+      "t": {
+       "nv": {
+        "at": "pick"
+       },
+       "gpu": {
+        "at": "pick"
+       },
+       "cpu": {
+        "at": "pick"
+       },
+       "dpu": {
+        "at": "pick"
+       },
+       "how": {
+        "at": "pick"
+       },
+       "pick": {
+        "at": "pick"
+       },
+       "mix": {
+        "at": "mix"
+       },
+       "many": {
+        "at": "many"
+       }
+      },
+      "cut": true,
+      "step": 2
+     }
+    ]
+   },
+   "durationSec": 4.4,
+   "holdSec": 0.35,
+   "pauseAfter": 0.35
+  },
+  {
+   "id": "s8",
+   "beat": "mechanism",
+   "para": 8,
+   "narration": "另一種做法：常見的是輝達把八顆繪圖晶片裝在同一塊主板上、用高速通道連好，",
+   "tts": "另一種做法：常見的是輝達把八顆繪圖晶片裝在同一塊主板上、用高速通道連好，",
+   "subtitle": {
+    "zh": "另一種做法\n常見的是輝達把\n八顆繪圖晶片\n裝在同一塊主板上\n用高速通道連好",
+    "en": "Another approach: | commonly, NVIDIA puts | eight GPUs | on a single baseboard, | linked by high-speed connections,"
+   },
+   "keywords": [
+    "HGX",
+    "8 顆 GPU",
+    "NVLink"
+   ],
+   "cues": [
+    {
+     "id": "other",
+     "text": "另一種做法"
+    },
+    {
+     "id": "nv",
+     "text": "輝達"
+    },
+    {
+     "id": "eight",
+     "text": "八顆"
+    },
+    {
+     "id": "board",
+     "text": "同一塊主板"
+    },
+    {
+     "id": "link",
+     "text": "高速通道"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "輝達 HGX 產品頁"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "hgx",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 180,
+      "y": -3.86,
+      "d": 112.68,
+      "elev": 48
+     },
+     {
+      "at": "eight-8",
+      "dur": 30,
+      "x": 180,
+      "y": -5.22,
+      "d": 124.31,
+      "elev": 56
+     }
+    ],
+    "run": [
+     {
+      "id": "hGpu0",
+      "at": "eight-2",
+      "ramp": 4,
+      "until": "s10:start"
+     },
+     {
+      "id": "hGpu1",
+      "at": "eight+5",
+      "ramp": 4,
+      "until": "s10:start"
+     },
+     {
+      "id": "hGpu2",
+      "at": "eight+12",
+      "ramp": 4,
+      "until": "s10:start"
+     },
+     {
+      "id": "hGpu3",
+      "at": "eight+19",
+      "ramp": 4,
+      "until": "s10:start"
+     },
+     {
+      "id": "hGpu4",
+      "at": "eight+26",
+      "ramp": 4,
+      "until": "s10:start"
+     },
+     {
+      "id": "hGpu5",
+      "at": "eight+33",
+      "ramp": 4,
+      "until": "s10:start"
+     },
+     {
+      "id": "hGpu6",
+      "at": "eight+40",
+      "ramp": 4,
+      "until": "s10:start"
+     },
+     {
+      "id": "hGpu7",
+      "at": "eight+47",
+      "ramp": 4,
+      "until": "s10:start"
+     },
+     {
+      "id": "hLinkGlow",
+      "at": "link",
+      "ramp": 6,
+      "until": "s10:start"
+     },
+     {
+      "id": "hLinkFlow",
+      "at": "link",
+      "ramp": 6,
+      "until": "s10:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "hGpu",
+      "text": "八顆晶片主板",
+      "en": "HGX: 8 GPUs on one board",
+      "color": "blue",
+      "at": "eight-2",
+      "until": "s9:voice-12",
+      "cut": true,
+      "xy": [
+       330,
+       330
+      ]
+     },
+     {
+      "part": "hLink",
+      "text": "高速通道",
+      "en": "NVLink",
+      "color": "amber",
+      "at": "link-2",
+      "until": "s9:voice-12",
+      "cut": true,
+      "xy": [
+       790,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ref-hgx",
+      "at": "voice-3",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "八顆晶片主板（HGX）",
+      "tag": "輝達說法",
+      "t": {
+       "nv": {
+        "at": "nv"
+       },
+       "eight": {
+        "at": "eight"
+       },
+       "board": {
+        "at": "board"
+       },
+       "link": {
+        "at": "link"
+       }
+      },
+      "cut": true,
+      "step": 1
+     }
+    ]
+   },
+   "durationSec": 7.0,
+   "holdSec": 0.35,
+   "headSec": 0.15,
+   "pauseAfter": 0.35
+  },
+  {
+   "id": "s9",
+   "beat": "mechanism",
+   "para": 9,
+   "narration": "系統廠負責機殼、電源和散熱，",
+   "tts": "系統廠負責機殼、電源和散熱，",
+   "subtitle": {
+    "zh": "系統廠負責\n機殼 電源和散熱",
+    "en": "while system makers handle | the chassis, power and cooling,"
+   },
+   "keywords": [
+    "機殼",
+    "電源",
+    "散熱"
+   ],
+   "cues": [
+    {
+     "id": "case",
+     "text": "機殼"
+    },
+    {
+     "id": "psu",
+     "text": "電源"
+    },
+    {
+     "id": "cool",
+     "text": "散熱"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "輝達 HGX 產品頁、Network World"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "hgx",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 180,
+      "y": -5.22,
+      "d": 124.31,
+      "elev": 56
+     },
+     {
+      "at": "case-6",
+      "dur": 30,
+      "x": 180,
+      "y": -4.44,
+      "d": 154.24,
+      "elev": 46
+     }
+    ],
+    "run": [
+     {
+      "id": "hFanSpin",
+      "at": "psu+6",
+      "ramp": 6,
+      "until": "s10:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "hCase",
+      "text": "機殼",
+      "en": "Chassis",
+      "color": "blue",
+      "at": "case",
+      "until": "s10:voice-12",
+      "cut": true,
+      "xy": [
+       220,
+       330
+      ]
+     },
+     {
+      "part": "hPsu",
+      "text": "電源",
+      "en": "Power",
+      "color": "blue",
+      "at": "psu-6",
+      "until": "s10:voice-12",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "hFan",
+      "text": "散熱",
+      "en": "Cooling",
+      "color": "amber",
+      "at": "psu+6",
+      "until": "s10:voice-12",
+      "cut": true,
+      "xy": [
+       860,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ref-hgx",
+      "at": "voice-3",
+      "until": "s10:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "八顆晶片主板（HGX）",
+      "tag": "輝達說法",
+      "t": {
+       "nv": {
+        "at": "start"
+       },
+       "eight": {
+        "at": "start"
+       },
+       "board": {
+        "at": "start"
+       },
+       "link": {
+        "at": "start"
+       },
+       "case": {
+        "at": "case"
+       },
+       "psu": {
+        "at": "psu"
+       },
+       "cool": {
+        "at": "cool"
+       }
+      },
+      "cut": true,
+      "step": 2
+     }
+    ]
+   },
+   "durationSec": 2.9,
+   "holdSec": 0.35,
+   "pauseAfter": 0.35
+  },
+  {
+   "id": "s10",
+   "beat": "analogy",
+   "para": 10,
+   "narration": "就像整套廚房設備先組好送來，店家只管裝潢水電。",
+   "tts": "就像整套廚房設備先組好送來，店家只管裝潢水電。",
+   "subtitle": {
+    "zh": "就像整套廚房設備\n先組好送來\n店家只管\n裝潢水電。",
+    "en": "like a full kitchen set | delivered pre-assembled, | so the shop only handles | decor, water and power."
+   },
+   "keywords": [
+    "整套廚房"
+   ],
+   "cues": [
+    {
+     "id": "kit",
+     "text": "整套廚房"
+    },
+    {
+     "id": "pre",
+     "text": "組好送來"
+    },
+    {
+     "id": "shop",
+     "text": "店家"
+    },
+    {
+     "id": "deco",
+     "text": "裝潢水電"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "kit",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 360,
+      "y": 1.66,
+      "d": 57.6,
+      "elev": 24
+     },
+     {
+      "at": "deco-8",
+      "dur": 30,
+      "x": 360,
+      "y": 1.74,
+      "d": 57.04,
+      "elev": 14
+     }
+    ],
+    "run": [
+     {
+      "id": "kConnGlow",
+      "at": "deco+8",
+      "ramp": 4,
+      "until": "s11:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "kKit",
+      "text": "整套廚房先組好",
+      "en": "Kitchen set, pre-assembled",
+      "color": "blue",
+      "at": "kit",
+      "until": "s11:voice-12",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ref-hgx",
+      "at": "voice-3",
+      "until": "s11:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "比喻：整套廚房設備",
+      "tag": "示意動畫",
+      "t": {
+       "nv": {
+        "at": "start"
+       },
+       "eight": {
+        "at": "start"
+       },
+       "board": {
+        "at": "start"
+       },
+       "link": {
+        "at": "start"
+       },
+       "case": {
+        "at": "start"
+       },
+       "psu": {
+        "at": "start"
+       },
+       "cool": {
+        "at": "start"
+       },
+       "kit": {
+        "at": "kit"
+       },
+       "deco": {
+        "at": "deco"
+       }
+      },
+      "cut": true,
+      "step": 3
+     }
+    ]
+   },
+   "durationSec": 4.6,
+   "holdSec": 0.35,
+   "pauseAfter": 0.35
+  },
+  {
+   "id": "s11",
+   "beat": "example",
+   "para": 11,
+   "narration": "台灣的華碩、技嘉，都有用這塊主板做的伺服器。",
+   "tts": "台灣的華碩、技嘉，都有用這塊主板做的伺服器。",
+   "subtitle": {
+    "zh": "台灣的華碩 技嘉\n都有用這塊主板\n做的伺服器。",
+    "en": "In Taiwan, ASUS and GIGABYTE | both have servers built | on this baseboard."
+   },
+   "keywords": [
+    "華碩",
+    "技嘉"
+   ],
+   "cues": [
+    {
+     "id": "tw",
+     "text": "台灣"
+    },
+    {
+     "id": "asus",
+     "text": "華碩"
+    },
+    {
+     "id": "gb",
+     "text": "技嘉"
+    },
+    {
+     "id": "board",
+     "text": "這塊主板"
+    },
+    {
+     "id": "srv",
+     "text": "伺服器"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "華碩伺服器官網、技嘉新聞稿"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "tw",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 240,
+      "y": 1.45,
+      "d": 44.07,
+      "elev": 12
+     },
+     {
+      "at": "asus",
+      "dur": 60,
+      "x": 240,
+      "y": 1.45,
+      "d": 43.95,
+      "elev": 14
+     }
+    ],
+    "run": [
+     {
+      "id": "vLedL",
+      "at": "asus",
+      "ramp": 4,
+      "until": "s12:start"
+     },
+     {
+      "id": "vLedR",
+      "at": "gb",
+      "ramp": 4,
+      "until": "s12:start"
+     },
+     {
+      "id": "vInL",
+      "at": "board",
+      "ramp": 6,
+      "until": "s12:start"
+     },
+     {
+      "id": "vInR",
+      "at": "board",
+      "ramp": 6,
+      "until": "s12:start"
+     },
+     {
+      "id": "vFanSpin",
+      "at": "start",
+      "ramp": 6,
+      "until": "s12:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ref-tw",
+      "at": "voice-3",
+      "until": "s12:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "台灣的例子",
+      "tag": "公司官網",
+      "t": {
+       "tw": {
+        "at": "tw"
+       },
+       "asus": {
+        "at": "asus"
+       },
+       "gb": {
+        "at": "gb"
+       },
+       "board": {
+        "at": "board"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.4,
+   "holdSec": 0.35,
+   "headSec": 0.15,
+   "pauseAfter": 0.35
+  },
+  {
+   "id": "s12",
+   "beat": "next",
+   "para": 12,
+   "narration": "下一集，照圖裝第一層：機殼、電源和風扇。",
+   "tts": "下一集，照圖裝第一層：機殼、電源和風扇。",
+   "subtitle": {
+    "zh": "下一集\n照圖裝第一層\n機殼 電源和風扇。",
+    "en": "Next episode: | building the first layer to plan: | chassis, power and fans."
+   },
+   "keywords": [
+    "第一層",
+    "機殼",
+    "電源",
+    "風扇"
+   ],
+   "cues": [
+    {
+     "id": "next",
+     "text": "下一集"
+    },
+    {
+     "id": "l1",
+     "text": "第一層"
+    },
+    {
+     "id": "case",
+     "text": "機殼"
+    },
+    {
+     "id": "psu",
+     "text": "電源"
+    },
+    {
+     "id": "fan",
+     "text": "風扇"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "l1",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 300,
+      "y": 7.42,
+      "d": 110.22,
+      "elev": 18
+     },
+     {
+      "at": "l1-6",
+      "dur": 36,
+      "x": 300,
+      "y": 1.64,
+      "d": 31.78,
+      "elev": 22
+     }
+    ],
+    "run": [
+     {
+      "id": "lOutGlow",
+      "at": "start",
+      "ramp": 4,
+      "until": "case"
+     },
+     {
+      "id": "lCaseHi",
+      "at": "case",
+      "ramp": 4,
+      "until": "s13:start"
+     },
+     {
+      "id": "lPsuHi",
+      "at": "psu",
+      "ramp": 4,
+      "until": "s13:start"
+     },
+     {
+      "id": "lFanSpin",
+      "at": "psu+6",
+      "ramp": 6,
+      "until": "s14:end"
+     }
+    ],
+    "labels": [
+     {
+      "part": "lCase",
+      "text": "機殼",
+      "en": "Chassis",
+      "color": "blue",
+      "at": "case",
+      "until": "s13:voice-12",
+      "cut": true,
+      "xy": [
+       220,
+       330
+      ]
+     },
+     {
+      "part": "lFan",
+      "text": "風扇",
+      "en": "Fans",
+      "color": "amber",
+      "at": "psu+6",
+      "until": "s13:voice-12",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "lPsu",
+      "text": "電源",
+      "en": "Power",
+      "color": "blue",
+      "at": "psu-6",
+      "until": "s13:voice-12",
+      "cut": true,
+      "xy": [
+       860,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ref-next",
+      "at": "voice-3",
+      "until": "s13:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "下一集：第一層",
+      "tag": "示意動畫",
+      "t": {
+       "next": {
+        "at": "next"
+       },
+       "l1": {
+        "at": "l1"
+       },
+       "case": {
+        "at": "case"
+       },
+       "psu": {
+        "at": "psu"
+       },
+       "fan": {
+        "at": "fan"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 3.8,
+   "holdSec": 0.35,
+   "headSec": 0.15,
+   "pauseAfter": 0.35
+  },
+  {
+   "id": "s13",
+   "beat": "cta",
+   "para": 13,
+   "narration": "留言「參考設計」，我把完整解說傳給你。",
+   "tts": "留言「參考設計」，我把完整解說傳給你。",
+   "subtitle": {
+    "zh": "留言「參考設計」\n我把完整解說\n傳給你。",
+    "en": "Comment \"reference design\" | and I'll send you | the full explainer."
+   },
+   "keywords": [
+    "參考設計"
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "參考設計"
+    },
+    {
+     "id": "send",
+     "text": "完整解說"
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "end",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 1,
+      "x": 300,
+      "y": 1.63,
+      "d": 31.7,
+      "elev": 22
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ref-cta",
+      "at": "voice-3",
+      "until": "s14:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "想看完整解說？",
+      "tag": "",
+      "t": {
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 3.6,
+   "holdSec": 0.35,
+   "headSec": 0.15
+  },
+  {
+   "id": "s14",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "trail": [
+      "參考藍圖",
+      "照圖選配"
+     ],
+     "comment": "參考設計",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1352 @@
+{
+ "version": 2,
+ "slug": "tech-system-refdesign",
+ "fps": 30,
+ "totalFrames": 1857,
+ "totalSec": 61.9,
+ "gapSec": 0,
+ "transitionFrames": 0,
+ "silent": true,
+ "_說明": "無聲時間軸（scripts/three/silent-timeline.mjs 依 durationSec 估算，字平均排開）；有配音後 tts-take → align 會覆蓋",
+ "scenes": [
+  {
+   "id": "s1",
+   "audio": null,
+   "audioFrame": 0,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 0,
+   "durationFrames": 162,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 0,
+   "voiceEndFrame": 151,
+   "stillFrame": 161,
+   "subtitleWindow": [
+    0,
+    164
+   ],
+   "sourceWindow": [
+    0,
+    162
+   ],
+   "lines": [
+    {
+     "text": "一櫃用輝達晶片的",
+     "start": 0,
+     "chars": [
+      0,
+      4,
+      10,
+      16,
+      22,
+      28,
+      34,
+      40
+     ]
+    },
+    {
+     "text": "AI 伺服器",
+     "start": 44,
+     "chars": [
+      46,
+      52,
+      52,
+      58,
+      64,
+      70
+     ]
+    },
+    {
+     "text": "系統廠想怎麼做",
+     "start": 75,
+     "chars": [
+      77,
+      83,
+      89,
+      95,
+      101,
+      107,
+      113
+     ]
+    },
+    {
+     "text": "就怎麼做嗎？",
+     "start": 117,
+     "chars": [
+      119,
+      125,
+      131,
+      137,
+      143,
+      143
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "機櫃",
+     "start": 0
+    },
+    {
+     "text": "AI 伺服器",
+     "start": 46
+    }
+   ],
+   "cues": [
+    {
+     "id": "rack",
+     "text": "一櫃",
+     "frame": 0
+    },
+    {
+     "id": "nv",
+     "text": "輝達",
+     "frame": 18
+    },
+    {
+     "id": "ai",
+     "text": "伺服器",
+     "frame": 60
+    },
+    {
+     "id": "free",
+     "text": "想怎麼做",
+     "frame": 97
+    }
+   ],
+   "sub": "一櫃用輝達晶片的\nAI 伺服器\n系統廠想怎麼做\n就怎麼做嗎？",
+   "silentEstimate": true
+  },
+  {
+   "id": "s2",
+   "audio": null,
+   "audioFrame": 167,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 162,
+   "durationFrames": 135,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 167,
+   "voiceEndFrame": 286,
+   "stillFrame": 296,
+   "subtitleWindow": [
+    164,
+    299
+   ],
+   "sourceWindow": [
+    162,
+    297
+   ],
+   "lines": [
+    {
+     "text": "其實輝達先畫好了",
+     "start": 164,
+     "chars": [
+      165,
+      171,
+      177,
+      183,
+      189,
+      195,
+      201,
+      207
+     ]
+    },
+    {
+     "text": "一套參考藍圖",
+     "start": 211,
+     "chars": [
+      213,
+      219,
+      225,
+      230,
+      236,
+      242
+     ]
+    },
+    {
+     "text": "讓系統廠選用。",
+     "start": 246,
+     "chars": [
+      248,
+      254,
+      260,
+      266,
+      272,
+      278,
+      278
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "參考藍圖",
+     "start": 225
+    }
+   ],
+   "cues": [
+    {
+     "id": "nv",
+     "text": "輝達",
+     "frame": 179
+    },
+    {
+     "id": "print",
+     "text": "參考藍圖",
+     "frame": 227
+    },
+    {
+     "id": "pick",
+     "text": "選用",
+     "frame": 274
+    }
+   ],
+   "sub": "其實輝達先畫好了\n一套參考藍圖\n讓系統廠選用。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s3",
+   "audio": null,
+   "audioFrame": 302,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 297,
+   "durationFrames": 153,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 302,
+   "voiceEndFrame": 439,
+   "stillFrame": 449,
+   "subtitleWindow": [
+    299,
+    451
+   ],
+   "sourceWindow": [
+    297,
+    450
+   ],
+   "lines": [
+    {
+     "text": "像連鎖店的",
+     "start": 299,
+     "chars": [
+      300,
+      306,
+      312,
+      318,
+      324
+     ]
+    },
+    {
+     "text": "公版店面設計圖",
+     "start": 328,
+     "chars": [
+      330,
+      336,
+      342,
+      348,
+      354,
+      360,
+      366
+     ]
+    },
+    {
+     "text": "先標好設備放哪",
+     "start": 369,
+     "chars": [
+      371,
+      377,
+      383,
+      389,
+      395,
+      401,
+      407
+     ]
+    },
+    {
+     "text": "接口多大",
+     "start": 411,
+     "chars": [
+      413,
+      419,
+      425,
+      431
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "公版店面設計圖",
+     "start": 330
+    }
+   ],
+   "cues": [
+    {
+     "id": "chain",
+     "text": "連鎖店",
+     "frame": 308
+    },
+    {
+     "id": "plan",
+     "text": "設計圖",
+     "frame": 356
+    },
+    {
+     "id": "pos",
+     "text": "設備放哪",
+     "frame": 391
+    },
+    {
+     "id": "port",
+     "text": "接口多大",
+     "frame": 415
+    }
+   ],
+   "sub": "像連鎖店的\n公版店面設計圖\n先標好設備放哪\n接口多大",
+   "silentEstimate": true
+  },
+  {
+   "id": "s4",
+   "audio": null,
+   "audioFrame": 454,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 450,
+   "durationFrames": 93,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 454,
+   "voiceEndFrame": 532,
+   "stillFrame": 542,
+   "subtitleWindow": [
+    451,
+    544
+   ],
+   "sourceWindow": [
+    450,
+    543
+   ],
+   "lines": [
+    {
+     "text": "照圖施工",
+     "start": 451,
+     "chars": [
+      452,
+      458,
+      464,
+      470
+     ]
+    },
+    {
+     "text": "設備一送到",
+     "start": 474,
+     "chars": [
+      476,
+      482,
+      488,
+      494,
+      500
+     ]
+    },
+    {
+     "text": "就裝得上；",
+     "start": 504,
+     "chars": [
+      506,
+      512,
+      518,
+      524,
+      524
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "照圖施工",
+     "start": 452
+    }
+   ],
+   "cues": [
+    {
+     "id": "build",
+     "text": "照圖施工",
+     "frame": 454
+    },
+    {
+     "id": "arrive",
+     "text": "一送到",
+     "frame": 490
+    },
+    {
+     "id": "fit",
+     "text": "裝得上",
+     "frame": 514
+    }
+   ],
+   "sub": "照圖施工\n設備一送到\n就裝得上；",
+   "silentEstimate": true
+  },
+  {
+   "id": "s5",
+   "audio": null,
+   "audioFrame": 547,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 543,
+   "durationFrames": 69,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 547,
+   "voiceEndFrame": 601,
+   "stillFrame": 611,
+   "subtitleWindow": [
+    544,
+    614
+   ],
+   "sourceWindow": [
+    543,
+    612
+   ],
+   "lines": [
+    {
+     "text": "店面大小",
+     "start": 544,
+     "chars": [
+      545,
+      551,
+      557,
+      563
+     ]
+    },
+    {
+     "text": "各店自己選。",
+     "start": 567,
+     "chars": [
+      569,
+      575,
+      581,
+      587,
+      593,
+      593
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "店面大小",
+     "start": 545
+    }
+   ],
+   "cues": [
+    {
+     "id": "size",
+     "text": "店面大小",
+     "frame": 547
+    },
+    {
+     "id": "own",
+     "text": "自己選",
+     "frame": 583
+    }
+   ],
+   "sub": "店面大小\n各店自己選。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s6",
+   "audio": null,
+   "audioFrame": 617,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 612,
+   "durationFrames": 228,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 617,
+   "voiceEndFrame": 829,
+   "stillFrame": 839,
+   "subtitleWindow": [
+    614,
+    841
+   ],
+   "sourceWindow": [
+    612,
+    840
+   ],
+   "lines": [
+    {
+     "text": "輝達的模組化參考設計",
+     "start": 614,
+     "chars": [
+      615,
+      621,
+      627,
+      633,
+      639,
+      644,
+      650,
+      656,
+      662,
+      668
+     ]
+    },
+    {
+     "text": "也是這樣",
+     "start": 672,
+     "chars": [
+      674,
+      680,
+      686,
+      692
+     ]
+    },
+    {
+     "text": "先定好機殼裡",
+     "start": 695,
+     "chars": [
+      697,
+      703,
+      709,
+      715,
+      721,
+      727
+     ]
+    },
+    {
+     "text": "繪圖晶片 處理器",
+     "start": 731,
+     "chars": [
+      733,
+      739,
+      745,
+      750,
+      750,
+      756,
+      762,
+      768
+     ]
+    },
+    {
+     "text": "網路晶片放哪",
+     "start": 772,
+     "chars": [
+      774,
+      780,
+      786,
+      792,
+      798,
+      803
+     ]
+    },
+    {
+     "text": "怎麼接",
+     "start": 807,
+     "chars": [
+      809,
+      815,
+      821
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "模組化參考設計",
+     "start": 633
+    },
+    {
+     "text": "GPU",
+     "start": 614
+    },
+    {
+     "text": "CPU",
+     "start": 614
+    },
+    {
+     "text": "DPU",
+     "start": 614
+    }
+   ],
+   "cues": [
+    {
+     "id": "mgx",
+     "text": "模組化參考設計",
+     "frame": 635
+    },
+    {
+     "id": "case",
+     "text": "機殼",
+     "frame": 717
+    },
+    {
+     "id": "gpu",
+     "text": "繪圖晶片",
+     "frame": 735
+    },
+    {
+     "id": "cpu",
+     "text": "處理器",
+     "frame": 758
+    },
+    {
+     "id": "dpu",
+     "text": "網路晶片",
+     "frame": 776
+    },
+    {
+     "id": "how",
+     "text": "怎麼接",
+     "frame": 811
+    }
+   ],
+   "sub": "輝達的模組化參考設計\n也是這樣\n先定好機殼裡\n繪圖晶片 處理器\n網路晶片放哪\n怎麼接",
+   "silentEstimate": true
+  },
+  {
+   "id": "s7",
+   "audio": null,
+   "audioFrame": 844,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 840,
+   "durationFrames": 132,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 844,
+   "voiceEndFrame": 961,
+   "stillFrame": 971,
+   "subtitleWindow": [
+    841,
+    974
+   ],
+   "sourceWindow": [
+    840,
+    972
+   ],
+   "lines": [
+    {
+     "text": "系統廠再挑",
+     "start": 841,
+     "chars": [
+      842,
+      848,
+      854,
+      860,
+      865
+     ]
+    },
+    {
+     "text": "要搭哪幾種",
+     "start": 869,
+     "chars": [
+      871,
+      877,
+      883,
+      889,
+      895
+     ]
+    },
+    {
+     "text": "輝達說",
+     "start": 899,
+     "chars": [
+      901,
+      906,
+      912
+     ]
+    },
+    {
+     "text": "能組出一百多種。",
+     "start": 916,
+     "chars": [
+      918,
+      924,
+      930,
+      936,
+      941,
+      947,
+      953,
+      953
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "選配",
+     "start": 841
+    },
+    {
+     "text": "100 多種組合",
+     "start": 841
+    }
+   ],
+   "cues": [
+    {
+     "id": "pick",
+     "text": "再挑",
+     "frame": 862
+    },
+    {
+     "id": "mix",
+     "text": "哪幾種",
+     "frame": 885
+    },
+    {
+     "id": "nv",
+     "text": "輝達說",
+     "frame": 903
+    },
+    {
+     "id": "many",
+     "text": "一百多種",
+     "frame": 938
+    }
+   ],
+   "sub": "系統廠再挑\n要搭哪幾種\n輝達說\n能組出一百多種。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s8",
+   "audio": null,
+   "audioFrame": 977,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 972,
+   "durationFrames": 210,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 977,
+   "voiceEndFrame": 1171,
+   "stillFrame": 1181,
+   "subtitleWindow": [
+    974,
+    1183
+   ],
+   "sourceWindow": [
+    972,
+    1182
+   ],
+   "lines": [
+    {
+     "text": "另一種做法",
+     "start": 974,
+     "chars": [
+      975,
+      981,
+      987,
+      993,
+      999
+     ]
+    },
+    {
+     "text": "常見的是輝達把",
+     "start": 1002,
+     "chars": [
+      1004,
+      1010,
+      1016,
+      1022,
+      1028,
+      1034,
+      1040
+     ]
+    },
+    {
+     "text": "八顆繪圖晶片",
+     "start": 1044,
+     "chars": [
+      1046,
+      1051,
+      1057,
+      1063,
+      1069,
+      1075
+     ]
+    },
+    {
+     "text": "裝在同一塊主板上",
+     "start": 1079,
+     "chars": [
+      1081,
+      1087,
+      1093,
+      1098,
+      1104,
+      1110,
+      1116,
+      1122
+     ]
+    },
+    {
+     "text": "用高速通道連好",
+     "start": 1126,
+     "chars": [
+      1128,
+      1134,
+      1140,
+      1145,
+      1151,
+      1157,
+      1163
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "HGX",
+     "start": 974
+    },
+    {
+     "text": "8 顆 GPU",
+     "start": 974
+    },
+    {
+     "text": "NVLink",
+     "start": 974
+    }
+   ],
+   "cues": [
+    {
+     "id": "other",
+     "text": "另一種做法",
+     "frame": 977
+    },
+    {
+     "id": "nv",
+     "text": "輝達",
+     "frame": 1030
+    },
+    {
+     "id": "eight",
+     "text": "八顆",
+     "frame": 1048
+    },
+    {
+     "id": "board",
+     "text": "同一塊主板",
+     "frame": 1095
+    },
+    {
+     "id": "link",
+     "text": "高速通道",
+     "frame": 1136
+    }
+   ],
+   "sub": "另一種做法\n常見的是輝達把\n八顆繪圖晶片\n裝在同一塊主板上\n用高速通道連好",
+   "silentEstimate": true
+  },
+  {
+   "id": "s9",
+   "audio": null,
+   "audioFrame": 1186,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1182,
+   "durationFrames": 87,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1186,
+   "voiceEndFrame": 1258,
+   "stillFrame": 1268,
+   "subtitleWindow": [
+    1183,
+    1270
+   ],
+   "sourceWindow": [
+    1182,
+    1269
+   ],
+   "lines": [
+    {
+     "text": "系統廠負責",
+     "start": 1183,
+     "chars": [
+      1184,
+      1190,
+      1196,
+      1202,
+      1208
+     ]
+    },
+    {
+     "text": "機殼 電源和散熱",
+     "start": 1212,
+     "chars": [
+      1214,
+      1220,
+      1220,
+      1226,
+      1232,
+      1238,
+      1244,
+      1250
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "機殼",
+     "start": 1214
+    },
+    {
+     "text": "電源",
+     "start": 1226
+    },
+    {
+     "text": "散熱",
+     "start": 1244
+    }
+   ],
+   "cues": [
+    {
+     "id": "case",
+     "text": "機殼",
+     "frame": 1216
+    },
+    {
+     "id": "psu",
+     "text": "電源",
+     "frame": 1228
+    },
+    {
+     "id": "cool",
+     "text": "散熱",
+     "frame": 1246
+    }
+   ],
+   "sub": "系統廠負責\n機殼 電源和散熱",
+   "silentEstimate": true
+  },
+  {
+   "id": "s10",
+   "audio": null,
+   "audioFrame": 1273,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1269,
+   "durationFrames": 138,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1273,
+   "voiceEndFrame": 1396,
+   "stillFrame": 1406,
+   "subtitleWindow": [
+    1270,
+    1409
+   ],
+   "sourceWindow": [
+    1269,
+    1407
+   ],
+   "lines": [
+    {
+     "text": "就像整套廚房設備",
+     "start": 1270,
+     "chars": [
+      1271,
+      1277,
+      1283,
+      1289,
+      1294,
+      1300,
+      1306,
+      1312
+     ]
+    },
+    {
+     "text": "先組好送來",
+     "start": 1316,
+     "chars": [
+      1318,
+      1324,
+      1330,
+      1335,
+      1341
+     ]
+    },
+    {
+     "text": "店家只管",
+     "start": 1345,
+     "chars": [
+      1347,
+      1353,
+      1359,
+      1365
+     ]
+    },
+    {
+     "text": "裝潢水電。",
+     "start": 1369,
+     "chars": [
+      1371,
+      1376,
+      1382,
+      1388,
+      1388
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "整套廚房",
+     "start": 1283
+    }
+   ],
+   "cues": [
+    {
+     "id": "kit",
+     "text": "整套廚房",
+     "frame": 1285
+    },
+    {
+     "id": "pre",
+     "text": "組好送來",
+     "frame": 1326
+    },
+    {
+     "id": "shop",
+     "text": "店家",
+     "frame": 1349
+    },
+    {
+     "id": "deco",
+     "text": "裝潢水電",
+     "frame": 1373
+    }
+   ],
+   "sub": "就像整套廚房設備\n先組好送來\n店家只管\n裝潢水電。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s11",
+   "audio": null,
+   "audioFrame": 1412,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1407,
+   "durationFrames": 132,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1412,
+   "voiceEndFrame": 1528,
+   "stillFrame": 1538,
+   "subtitleWindow": [
+    1409,
+    1541
+   ],
+   "sourceWindow": [
+    1407,
+    1539
+   ],
+   "lines": [
+    {
+     "text": "台灣的華碩 技嘉",
+     "start": 1409,
+     "chars": [
+      1410,
+      1416,
+      1422,
+      1428,
+      1434,
+      1434,
+      1441,
+      1447
+     ]
+    },
+    {
+     "text": "都有用這塊主板",
+     "start": 1451,
+     "chars": [
+      1453,
+      1459,
+      1465,
+      1471,
+      1477,
+      1483,
+      1489
+     ]
+    },
+    {
+     "text": "做的伺服器。",
+     "start": 1493,
+     "chars": [
+      1495,
+      1502,
+      1508,
+      1514,
+      1520,
+      1520
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "華碩",
+     "start": 1428
+    },
+    {
+     "text": "技嘉",
+     "start": 1441
+    }
+   ],
+   "cues": [
+    {
+     "id": "tw",
+     "text": "台灣",
+     "frame": 1412
+    },
+    {
+     "id": "asus",
+     "text": "華碩",
+     "frame": 1430
+    },
+    {
+     "id": "gb",
+     "text": "技嘉",
+     "frame": 1443
+    },
+    {
+     "id": "board",
+     "text": "這塊主板",
+     "frame": 1473
+    },
+    {
+     "id": "srv",
+     "text": "伺服器",
+     "frame": 1510
+    }
+   ],
+   "sub": "台灣的華碩 技嘉\n都有用這塊主板\n做的伺服器。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s12",
+   "audio": null,
+   "audioFrame": 1544,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1539,
+   "durationFrames": 114,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1544,
+   "voiceEndFrame": 1642,
+   "stillFrame": 1652,
+   "subtitleWindow": [
+    1541,
+    1655
+   ],
+   "sourceWindow": [
+    1539,
+    1653
+   ],
+   "lines": [
+    {
+     "text": "下一集",
+     "start": 1541,
+     "chars": [
+      1542,
+      1548,
+      1554
+     ]
+    },
+    {
+     "text": "照圖裝第一層",
+     "start": 1558,
+     "chars": [
+      1560,
+      1567,
+      1573,
+      1579,
+      1585,
+      1591
+     ]
+    },
+    {
+     "text": "機殼 電源和風扇。",
+     "start": 1595,
+     "chars": [
+      1597,
+      1603,
+      1603,
+      1609,
+      1616,
+      1622,
+      1628,
+      1634,
+      1634
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "第一層",
+     "start": 1579
+    },
+    {
+     "text": "機殼",
+     "start": 1597
+    },
+    {
+     "text": "電源",
+     "start": 1609
+    },
+    {
+     "text": "風扇",
+     "start": 1628
+    }
+   ],
+   "cues": [
+    {
+     "id": "next",
+     "text": "下一集",
+     "frame": 1544
+    },
+    {
+     "id": "l1",
+     "text": "第一層",
+     "frame": 1581
+    },
+    {
+     "id": "case",
+     "text": "機殼",
+     "frame": 1599
+    },
+    {
+     "id": "psu",
+     "text": "電源",
+     "frame": 1611
+    },
+    {
+     "id": "fan",
+     "text": "風扇",
+     "frame": 1630
+    }
+   ],
+   "sub": "下一集\n照圖裝第一層\n機殼 電源和風扇。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s13",
+   "audio": null,
+   "audioFrame": 1658,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1653,
+   "durationFrames": 108,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1658,
+   "voiceEndFrame": 1750,
+   "stillFrame": 1760,
+   "subtitleWindow": [
+    1655,
+    1762
+   ],
+   "sourceWindow": [
+    1653,
+    1761
+   ],
+   "lines": [
+    {
+     "text": "留言「參考設計」",
+     "start": 1655,
+     "chars": [
+      1656,
+      1662,
+      1662,
+      1668,
+      1674,
+      1681,
+      1687,
+      1687
+     ]
+    },
+    {
+     "text": "我把完整解說",
+     "start": 1691,
+     "chars": [
+      1693,
+      1699,
+      1705,
+      1711,
+      1717,
+      1723
+     ]
+    },
+    {
+     "text": "傳給你。",
+     "start": 1728,
+     "chars": [
+      1730,
+      1736,
+      1742,
+      1742
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "參考設計",
+     "start": 1668
+    }
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "參考設計",
+     "frame": 1670
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "frame": 1707
+    }
+   ],
+   "sub": "留言「參考設計」\n我把完整解說\n傳給你。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s14",
+   "audio": null,
+   "audioFrame": 1765,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1761,
+   "durationFrames": 96,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1765,
+   "voiceEndFrame": 1847,
+   "stillFrame": 1845,
+   "subtitleWindow": [
+    1762,
+    1857
+   ],
+   "sourceWindow": [
+    1761,
+    1857
+   ],
+   "lines": [],
+   "keywords": [],
+   "cues": [],
+   "sub": "",
+   "silentEstimate": true
+  }
+ ]
+}
