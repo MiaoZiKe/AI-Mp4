@@ -105,6 +105,11 @@ jobs:
           B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
           if ldd "$B" | grep -q "not found"; then npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
           echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"
+      - name: 卡片重疊檢查（要 playwright，放在第 0 台）
+        if: matrix.k == 0
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@$PW_VER >/dev/null
+          mkdir -p out/full && node scripts/three/card-overlap.mjs $SLUG 2>&1 | tail -40 | tee out/full/card-overlap.log || true
       - name: 抽格
         run: |
           node scripts/three/frames-dump.mjs $SLUG out/frames "${{ matrix.frames }}" --scale ${{ inputs.scale || '0.5' }}

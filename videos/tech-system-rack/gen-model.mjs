@@ -241,7 +241,9 @@ const FAN = (id, layer, x, y, z, s) => {
 Object.assign(palette, { supC: "#2F7FE0", retC: "#D9484D", supDC: "#8FD0FF", retDC: "#FF8E86", dataC: "#D6F7FF", busCoverC: "#F2B632", crateC: "#C9A66B", roadC: "#3A3F48",
   truckC: "#E9EEF4", cabC: "#2F6FD6", tileFC: "#D5DBE3", concC: "#C9C2B6", glassBC: "#9FC4E8", waterFC: "#7FCBFF", lampWC: "#FFE9A8", tickC: "#2FBF71", needleRC: "#E5484D",
   plateC: "#D8DEE6", dialC: "#F7F8FA", primC: "#5FA37A" });
+Object.assign(palette, { rackC: "#4A5466", trayC: "#414A5A", bezelC: "#2F3642" });   // 第一輪抽格太黑：機櫃改深灰
 Object.assign(materials, {
+  doorMesh: M("phys", "rackC", { rough: 0.5, metal: 0.4, opacity: 0.22, env: 0.4 }),
   sup: M("std", "supC", { rough: 0.35, metal: 0.55, env: 0.5 }), ret: M("std", "retC", { rough: 0.35, metal: 0.55, env: 0.5 }), prim: M("std", "primC", { rough: 0.4, metal: 0.5, env: 0.4 }),
   supDot: glowM("supDC", 0.95, 1.0), retDot: glowM("retDC", 0.95, 1.0), dataDot: glowM("dataC", 0.95, 1.1), powDot2: glowM("powC", 0.95, 1.1),
   busCover: M("phys", "busCoverC", { rough: 0.3, metal: 0, clearcoat: 0.6, opacity: 0.38, env: 0.5 }),
@@ -268,7 +270,7 @@ const PIPEA = (id, layer, pts, r, mat, o = {}) => {
 
 // ═════ 地板 ═════
 LAY("floor", [420, 2, 120, 0], true);
-P({ id: "floor", layer: "floor", shape: "slab", size: [440, 0.5, 90], r: 0.2, pos: [120, -0.25, 0], mat: "floor" });
+P({ id: "floor", layer: "floor", shape: "slab", size: [440, 0.5, 300], r: 0.2, pos: [120, -0.25, 0], mat: "floor" });
 P({ id: "floorSeam", layer: "floor", shape: "slab", size: [440, 0.04, 0.08], pos: [120, 0.01, 0], at: Array.from({ length: 15 }, (_, i) => [0, 0, -35 + i * 5]), mat: "seam" });
 
 // ═════ 站 R：液冷整櫃（原點；1 單位≈10 cm；正面朝 +z）═════
@@ -305,9 +307,10 @@ PA("rSideLV", "rFrame", "box", [0.02, 0.05, 1.4], Array.from({ length: 26 }, (_,
 // 門（打開的狀態）：鉸鏈在 (hx, hz)，往方向角 a（度，xz 平面由 +x 量起）展開；門板滿佈通風孔格柵、把手、鉸鏈
 const DOOR = (id, hx, hz, a, w = 6, h = RH) => {
   const c = Math.cos(a * D2R), s = Math.sin(a * D2R), nx = -s * 0.035, nz = c * 0.035, rot = [0, -a, 0];
-  P({ id: `${id}P`, layer: "rFrame", shape: "box", size: [w, h, 0.05], rot, pos: [R2(hx + c * w / 2), R2(YB + h / 2), R2(hz + s * w / 2)], mat: "rack" });
-  const pts = []; for (let i = 0; i < 16; i++) for (let j = 0; j < 58; j++) { const u = 0.55 + i * 0.32, y = YB + 0.6 + j * 0.36; pts.push([hx + c * u + nx, y, hz + s * u + nz]); pts.push([hx + c * u - nx, y, hz + s * u - nz]); }
-  PA(`${id}Mesh`, "rFrame", "box", [0.2, 0.24, 0.02], pts, "pocket", { rot });
+  P({ id: `${id}P`, layer: "rFrame", shape: "box", size: [w, h, 0.03], rot, pos: [R2(hx + c * w / 2), R2(YB + h / 2), R2(hz + s * w / 2)], mat: "doorMesh" });   // 網孔門：半透明，不擋後面
+  P({ id: `${id}Fr`, layer: "rFrame", shape: "box", size: [w, 0.16, 0.08], rot, pos: [R2(hx + c * w / 2), 0, R2(hz + s * w / 2)], at: [[0, YB + 0.08, 0], [0, YB + h - 0.08, 0]], mat: "rack" });
+  P({ id: `${id}Fs`, layer: "rFrame", shape: "box", size: [0.16, h, 0.08], rot: [0, 0, 0], pos: [0, R2(YB + h / 2), 0], at: [[hx, 0, hz], [R2(hx + c * (w - 0.08)), 0, R2(hz + s * (w - 0.08))]], mat: "rack" });
+  // （網孔改由半透明門板表現，省掉兩千多個小方塊）
   PA(`${id}Hinge`, "rFrame", "cyl", [0.07, 0.5], [3, 11, 19].map((y) => [hx, YB + y, hz]), "chrome", { rot: V });
   P({ id: `${id}Hdl`, layer: "rFrame", shape: "box", size: [0.08, 1.1, 0.16], rot, pos: [R2(hx + c * (w - 0.3) + nx * 4), YB + h * 0.5, R2(hz + s * (w - 0.3) + nz * 4)], mat: "chrome" });
 };
@@ -349,7 +352,7 @@ const TRAYGROUP = (lay, us, kind) => {
     PA(`${lay}AcDc`, lay, "box", [0.16, 0.05, 0.02], at((y) => PX.map((x) => [x + 0.12, y + 0.08, TZF + 0.145])), "seam");
   }
   // 指示燈（綠＝狀態、藍＝識別）
-  const led = PA(`${lay}Led`, lay, "box", [0.06, 0.06, 0.02], kind === "pwr" ? at((y) => Array.from({ length: 6 }, (_, i) => [-2.1 + i * 0.84 + 0.12, y + 0.32, TZF + 0.15])) : Y.map((y) => [kind === "sw" ? -2.05 : -1.45, y + 0.32, TZF + 0.12]), "okLamp");
+  const led = PA(`${lay}Led`, lay, "box", [0.09, 0.08, 0.02], kind === "pwr" ? at((y) => Array.from({ length: 6 }, (_, i) => [-2.1 + i * 0.84 + 0.12, y + 0.32, TZF + 0.15])) : Y.map((y) => [kind === "sw" ? -2.05 : -1.45, y + 0.32, TZF + 0.12]), "okLamp");
   if (kind !== "pwr") PA(`${lay}LedB`, lay, "box", [0.05, 0.05, 0.02], Y.map((y) => [kind === "sw" ? -1.92 : -1.33, y + 0.32, TZF + 0.12]), "ledB");
   // 背面：銅排夾（電源層較大）、銅線束接頭、托盤水管（公端快接頭）
   PA(`${lay}Clip`, lay, "box", kind === "pwr" ? [0.6, 0.3, 1.75] : [0.32, 0.2, 1.75], Y.map((y) => [0, y + TH / 2, -4.52]), "dark");
@@ -661,7 +664,7 @@ actions.nLink = { type: "flow", _說明: "多櫃之間經頂部線槽互傳資�
 // 站 B
 actions.bTick = { type: "pulse", _說明: "每戶單獨驗過（亮勾）", parts: bTk, color: "tickC", glow: 1.0, freq: 0.01, halo: 0.4, steady: true };
 actions.bLamp = { type: "pulse", _說明: "全棟燈同時開：亮度漸升、有光暈", parts: [bLamp.id], color: "lampWC", glow: 1.2, freq: 0.01, halo: 0.6, steady: true };
-for (let f = 0; f < NF; f++) actions[`bWater${f}`] = { type: "flow", _說明: "水龍頭出水：先往前再受重力往下彎", path: [[BXc - 7.4, f * FH + 1.68, 0.6], [BXc - 7.4, f * FH + 1.6, 0.72], [BXc - 7.4, f * FH + 1.42, 0.78], [BXc - 7.4, f * FH + 1.17, 0.8]],
+for (let f = 0; f < NF; f++) actions[`bWater${f}`] = { type: "flow", _說明: "水龍頭出水：先往前再受重力往下彎（三戶同一條路徑，lanes 間隔 6）", path: [[BXc - 1.4, f * FH + 1.68, 0.6], [BXc - 1.4, f * FH + 1.6, 0.72], [BXc - 1.4, f * FH + 1.42, 0.78], [BXc - 1.4, f * FH + 1.17, 0.8]],
   n: 6, lanes: 3, laneDir: [1, 0, 0], laneGap: 6, size: 0.09, shape: "dot", rate: 1.4, color: "waterFC", track: false };
 actions.bMainFlow = { type: "flow", path: [[bx1 + 3.5, 0.6, 1.2], [bx1 + 3.5, 0.6, -2.4], [bx1 - 0.6, 0.6, -2.4], [bx1 - 0.6, NF * FH - 0.4, -2.4]], n: 14, size: 0.16, shape: "dot", rate: 0.45, color: "supDC", track: false };
 actions.bPowFlow = { type: "flow", path: [[bx0 - 3.2, 1.4, -2.6], [bx0 + 0.5, 1.4, -2.6], [bx0 + 0.5, NF * FH - 0.4, -2.6]], n: 12, size: 0.13, shape: "arrow", rate: 0.5, color: "powC", track: false };

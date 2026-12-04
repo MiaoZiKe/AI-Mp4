@@ -129,8 +129,8 @@
    "narration": "一台台伺服器都開機測過了，裝進櫃子就能出貨嗎？液冷 AI 機櫃，廠商公布的做法是：出廠前整櫃通電、通水，再測一次。",
    "tts": "一台台伺服器都開機測過了，裝進櫃子就能出貨嗎？液冷 A I 機櫃，廠商公布的做法是：出廠前整櫃通電、通水，再測一次。",
    "subtitle": {
-    "zh": "一台台伺服器\n都開機測過了\n裝進櫃子就能出貨嗎？\n液冷 AI 機櫃\n廠商公布的做法是\n出廠前整櫃\n通電、通水\n再測一次。",
-    "en": "One server after another passed its power-on test. | Done once they're in the rack? | Ready to ship? | For liquid-cooled AI racks, | makers say the practice is: | before shipping, the whole rack | gets power and coolant, | and is tested again."
+    "zh": "一台台伺服器\n都開機測過了\n裝進櫃子就能出貨嗎？\n液冷 AI 機櫃\n廠商公布的做法是\n出廠前整櫃\n通電 通水\n再測一次。",
+    "en": "Server after server | has passed its power-on test. | Into a rack and ready to ship? | For liquid-cooled AI racks, | makers' published practice is: | before shipping, the whole rack | gets power and coolant | and is tested once more."
    },
    "keywords": [
     "整櫃",
@@ -500,8 +500,15 @@
       "layer": "tTruck",
       "at": "s1:start-40",
       "until": "s6:start",
-      "dur": 50,
-      "dx": -40.0
+      "dur": 44,
+      "dx": -24.0
+     },
+     {
+      "layer": "rSideR",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
      },
      {
       "layer": "dHose",
@@ -537,7 +544,7 @@
      },
      {
       "layer": "rFrame",
-      "at": "s3:voice+5",
+      "at": "s3:start+2",
       "until": "s4:voice-16",
       "opacity": 0,
       "dur": 1
@@ -551,7 +558,7 @@
      },
      {
       "layer": "rSideR",
-      "at": "s3:voice+5",
+      "at": "s3:start+2",
       "until": "s4:voice-16",
       "opacity": 0,
       "dur": 1
@@ -565,7 +572,7 @@
      },
      {
       "layer": "rPwrB",
-      "at": "s3:voice+5",
+      "at": "s3:start+2",
       "until": "s4:voice-16",
       "opacity": 0,
       "dur": 1
@@ -579,7 +586,7 @@
      },
      {
       "layer": "rCmpB",
-      "at": "s3:voice+5",
+      "at": "s3:start+2",
       "until": "s4:voice-16",
       "opacity": 0,
       "dur": 1
@@ -593,7 +600,7 @@
      },
      {
       "layer": "rSw",
-      "at": "s3:voice+5",
+      "at": "s3:start+2",
       "until": "s4:voice-16",
       "opacity": 0,
       "dur": 1
@@ -607,7 +614,7 @@
      },
      {
       "layer": "rCmpT",
-      "at": "s3:voice+5",
+      "at": "s3:start+2",
       "until": "s4:voice-16",
       "opacity": 0,
       "dur": 1
@@ -621,7 +628,7 @@
      },
      {
       "layer": "rPwrT",
-      "at": "s3:voice+5",
+      "at": "s3:start+2",
       "until": "s4:voice-16",
       "opacity": 0,
       "dur": 1
@@ -635,7 +642,7 @@
      },
      {
       "layer": "rHero",
-      "at": "s3:voice+5",
+      "at": "s3:start+2",
       "until": "s4:voice-16",
       "opacity": 0,
       "dur": 1
@@ -649,7 +656,7 @@
      },
      {
       "layer": "rCbl",
-      "at": "s3:voice+5",
+      "at": "s3:start+2",
       "until": "s4:voice-16",
       "opacity": 0,
       "dur": 1
@@ -663,7 +670,7 @@
      },
      {
       "layer": "rMan",
-      "at": "s3:voice+5",
+      "at": "s3:start+2",
       "until": "s4:voice-16",
       "opacity": 0,
       "dur": 1
@@ -677,7 +684,7 @@
      },
      {
       "layer": "rBus",
-      "at": "s3:voice+5",
+      "at": "s3:start+2",
       "until": "s4:voice-16",
       "opacity": 0,
       "dur": 1
@@ -706,7 +713,7 @@
      {
       "layer": "bBldg",
       "at": "s1:start-40",
-      "until": "s3:voice-16",
+      "until": "s3:start-2",
       "opacity": 0,
       "dur": 1
      },
@@ -720,7 +727,7 @@
      {
       "layer": "bLamp",
       "at": "s1:start-40",
-      "until": "s3:voice-16",
+      "until": "s3:start-2",
       "opacity": 0,
       "dur": 1
      },
@@ -734,7 +741,7 @@
      {
       "layer": "bTick",
       "at": "s1:start-40",
-      "until": "s3:voice-16",
+      "until": "s3:start-2",
       "opacity": 0,
       "dur": 1
      },
@@ -748,7 +755,7 @@
      {
       "layer": "bPipe",
       "at": "s1:start-40",
-      "until": "s3:voice-16",
+      "until": "s3:start-2",
       "opacity": 0,
       "dur": 1
      },
@@ -762,7 +769,7 @@
      {
       "layer": "bMeter",
       "at": "s1:start-40",
-      "until": "s3:voice-16",
+      "until": "s3:start-2",
       "opacity": 0,
       "dur": 1
      },
@@ -968,7 +975,7 @@
    "narration": "這一層，系統廠把運算主機和交換器裝進機櫃，接好銅線、水管和銅排。",
    "tts": "這一層，系統廠把運算主機和交換器裝進機櫃，接好銅線、水管和銅排。",
    "subtitle": {
-    "zh": "這一層\n系統廠把運算主機\n和交換器裝進機櫃\n接好銅線、水管\n和銅排。",
+    "zh": "這一層\n系統廠把運算主機\n和交換器裝進機櫃\n接好銅線 水管\n和銅排。",
     "en": "At this layer, | system makers put compute trays | and switches into the rack, | then hook up copper cables, coolant pipes | and the busbar."
    },
    "keywords": [
@@ -1037,15 +1044,6 @@
       "d": 100.0,
       "elev": 22,
       "yaw": -0.6
-     },
-     {
-      "at": "s2:end-24",
-      "dur": 18,
-      "x": 0.0,
-      "y": 11.6,
-      "d": 92.0,
-      "elev": 12,
-      "yaw": 0.78
      }
     ],
     "run": [
@@ -1098,11 +1096,11 @@
       "en": "Copper cables",
       "color": "amber",
       "at": "cu",
-      "until": "s3:voice-2",
+      "until": "s3:start-1",
       "cut": true,
       "xy": [
-       200,
-       420
+       250,
+       430
       ]
      },
      {
@@ -1111,11 +1109,11 @@
       "en": "Coolant manifold",
       "color": "blue",
       "at": "pipe",
-      "until": "s3:voice-2",
+      "until": "s3:start-1",
       "cut": true,
       "xy": [
-       860,
-       520
+       800,
+       470
       ]
      },
      {
@@ -1124,11 +1122,11 @@
       "en": "Busbar",
       "color": "amber",
       "at": "bus",
-      "until": "s3:voice-2",
+      "until": "s3:start-1",
       "cut": true,
       "xy": [
-       860,
-       900
+       820,
+       960
       ]
      }
     ],
@@ -1184,8 +1182,8 @@
    "narration": "像蓋大樓：每戶水電驗過了，整棟一起開，總水壓、總電量夠不夠，要全棟試才知道。",
    "tts": "像蓋大樓：每戶水電驗過了，整棟一起開，總水壓、總電量夠不夠，要全棟試才知道。",
    "subtitle": {
-    "zh": "像蓋大樓\n每戶水電驗過了\n整棟一起開\n總水壓、總電量\n夠不夠\n要全棟試才知道。",
-    "en": "Like a new building: | every unit's plumbing and power passed, | but turn on the whole building at once, | and whether total water pressure and power | hold up | only shows when you test it all."
+    "zh": "像蓋大樓\n每戶水電驗過了\n整棟一起開\n總水壓 總電量\n夠不夠\n要全棟試才知道。",
+    "en": "It's like a new building: | each unit's plumbing and power passed, | but switch on the whole building, | and total water pressure and power: | is it enough? | only a whole-building test tells."
    },
    "keywords": [
     "整棟水電一起驗收"
@@ -1206,12 +1204,17 @@
     },
     {
      "id": "pres",
-     "text": "總水壓"
+     "text": "總水壓",
+     "hl": true
     },
     {
      "id": "amp",
      "text": "總電量",
      "hl": true
+    },
+    {
+     "id": "enough",
+     "text": "夠不夠"
     },
     {
      "id": "try",
@@ -1233,12 +1236,13 @@
     ],
     "shot": [
      {
-      "at": "voice-14",
-      "dur": 18,
+      "at": "start",
+      "dur": 1,
       "x": 60,
       "y": 8.6,
       "d": 62.0,
-      "elev": 14
+      "elev": 14,
+      "yaw": 0.78
      },
      {
       "at": "all-6",
@@ -1249,11 +1253,11 @@
       "elev": 10
      },
      {
-      "at": "pres-6",
+      "at": "enough-6",
       "dur": 30,
-      "x": 68,
-      "y": 3.0,
-      "d": 34.0,
+      "x": 71.0,
+      "y": 3.2,
+      "d": 30.0,
       "elev": 8
      }
     ],
@@ -1361,6 +1365,9 @@
        "amp": {
         "at": "amp"
        },
+       "enough": {
+        "at": "enough"
+       },
        "try": {
         "at": "try"
        }
@@ -1381,7 +1388,7 @@
    "narration": "機櫃也一樣：七十二顆繪圖晶片一起傳資料、吃電、共用水冷，整櫃一起跑，才看得出撐不撐得住。",
    "tts": "機櫃也一樣：七十二顆繪圖晶片一起傳資料、吃電、共用水冷，整櫃一起跑，才看得出撐不撐得住。",
    "subtitle": {
-    "zh": "機櫃也一樣\n七十二顆繪圖晶片\n一起傳資料\n吃電、共用水冷\n整櫃一起跑\n才看得出\n撐不撐得住。",
+    "zh": "機櫃也一樣\n七十二顆繪圖晶片\n一起傳資料\n吃電 共用水冷\n整櫃一起跑\n才看得出\n撐不撐得住。",
     "en": "Same with the rack: | seventy-two GPUs | move data together, | draw power and share cooling. | Only running the whole rack | shows | whether it holds up."
    },
    "keywords": [
@@ -1576,7 +1583,7 @@
    "narration": "華碩公布的新一代機櫃驗證，會測整櫃連線、供電，還要反覆開關機、跑高負載；美國的美超微也說，每櫃連水冷一起測。",
    "tts": "華碩公布的新一代機櫃驗證，會測整櫃連線、供電，還要反覆開關機、跑高負載；美國的美超微也說，每櫃連水冷一起測。",
    "subtitle": {
-    "zh": "華碩公布的\n新一代機櫃驗證\n會測整櫃連線、供電\n還要反覆開關機\n跑高負載\n美國的美超微也說\n每櫃連水冷一起測。",
+    "zh": "華碩公布的\n新一代機櫃驗證\n會測整櫃連線 供電\n還要反覆開關機\n跑高負載\n美國的美超微也說\n每櫃連水冷一起測。",
     "en": "ASUS's published | next-gen rack validation | tests rack-wide links and power, | repeated power cycling, | and high-load runs; | US-based Supermicro also says | each rack is tested with liquid cooling."
    },
    "keywords": [
@@ -1627,7 +1634,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "華碩伺服器網站；HPCwire 轉述；美超微 2026-09-23 新聞稿"
+    "華碩伺服器網站；美超微新聞稿"
    ],
    "props": {
     "zoom": [
@@ -1837,10 +1844,10 @@
      {
       "at": "voice-14",
       "dur": 18,
-      "x": 178,
-      "y": 6.5,
-      "d": 70.0,
-      "elev": 8
+      "x": 179.0,
+      "y": 6.2,
+      "d": 96.0,
+      "elev": 6
      },
      {
       "at": "hall-14",

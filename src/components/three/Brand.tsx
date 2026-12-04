@@ -16,6 +16,8 @@ export const LOGOS: Record<string, LogoSpec> = {
   // 2026/12/04 tech-system-refdesign（參考設計）：Commons 原檔由 Wikimedia 自己轉出的 960px PNG，未重畫、未改色
   nvidia: { file: "logos/nvidia.png", w: 960, h: 176, name: "輝達 NVIDIA", source: "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg（Commons 960px PNG 轉檔）" },
   asus: { file: "logos/asus.png", w: 960, h: 206, name: "華碩 ASUS", source: "https://commons.wikimedia.org/wiki/File:ASUS_Logo.svg（Commons 960px PNG 轉檔）" },
+  quanta: { file: "logos/quanta.png", w: 960, h: 590, name: "廣達 Quanta Computer", source: "https://commons.wikimedia.org/wiki/File:Quanta_Computer_logo.svg（Commons 960px PNG 轉檔）" },
+  supermicro: { file: "logos/supermicro.png", w: 960, h: 510, name: "美超微 Supermicro", source: "https://commons.wikimedia.org/wiki/File:Super_Micro_Computer_Logo.svg（Commons 960px PNG 轉檔）" },
   gigabyte: { file: "logos/gigabyte.png", w: 960, h: 123, name: "技嘉 GIGABYTE", source: "https://commons.wikimedia.org/wiki/File:Gigabyte_Technology_logo_20080107.svg（Commons 960px PNG 轉檔）" },
   // 2026/11/30 tech-upstream（上游總覽）：Commons 原檔由 Wikimedia 自己轉出的 960px PNG（thumb.php），未重畫、未改色
   mediatek: { file: "logos/mediatek.png", w: 960, h: 252, name: "聯發科 MediaTek", source: "https://commons.wikimedia.org/wiki/File:MediaTek_logo.svg（Commons 960px PNG 轉檔）" },

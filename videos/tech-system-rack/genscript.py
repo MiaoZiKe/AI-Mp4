@@ -16,7 +16,7 @@ FOREIGN = {"smc"}   # 外商卡（≥2.5 秒）
 S = [
 ("s1", "hook", "一台台伺服器都開機測過了，裝進櫃子就能出貨嗎？液冷 AI 機櫃，廠商公布的做法是：出廠前整櫃通電、通水，再測一次。",
  ["一台台伺服器", "都開機測過了", "裝進櫃子就能出貨嗎？", "液冷 AI 機櫃", "廠商公布的做法是", "出廠前整櫃", "通電、通水", "再測一次。"],
- ["One server after another passed its power-on test.", "Done once they're in the rack?", "Ready to ship?", "For liquid-cooled AI racks,", "makers say the practice is:", "before shipping, the whole rack", "gets power and coolant,", "and is tested again."],
+ ["Server after server", "has passed its power-on test.", "Into a rack and ready to ship?", "For liquid-cooled AI racks,", "makers' published practice is:", "before shipping, the whole rack", "gets power and coolant", "and is tested once more."],
  [("tray", "一台台", ""), ("test", "開機測過", "hl"), ("box", "裝進櫃子", ""), ("ship", "出貨", "hl"), ("lc", "液冷", ""), ("way", "做法", "hl"), ("whole", "整櫃", ""), ("pwr", "通電", "hl"), ("water", "通水", "hl"), ("again", "再測一次", "hl")],
  ["整櫃", "液冷 AI 機櫃"], ["華碩伺服器網站 Rack-Scale Validation；美超微 2026-09-23 新聞稿"], 0.0),
 ("s2", "build", "這一層，系統廠把運算主機和交換器裝進機櫃，接好銅線、水管和銅排。",
@@ -26,8 +26,8 @@ S = [
  ["L11 整櫃"], ["Klockwood HPC 術語表；美超微機櫃服務手冊；技嘉詞彙表；11/20、11/21、11/22 文章"], 0.15),
 ("s3", "analogy", "像蓋大樓：每戶水電驗過了，整棟一起開，總水壓、總電量夠不夠，要全棟試才知道。",
  ["像蓋大樓", "每戶水電驗過了", "整棟一起開", "總水壓、總電量", "夠不夠", "要全棟試才知道。"],
- ["Like a new building:", "every unit's plumbing and power passed,", "but turn on the whole building at once,", "and whether total water pressure and power", "hold up", "only shows when you test it all."],
- [("bldg", "大樓", ""), ("unit", "每戶", "hl"), ("all", "整棟一起開", ""), ("pres", "總水壓", ""), ("amp", "總電量", "hl"), ("try", "全棟試", "hl")],
+ ["It's like a new building:", "each unit's plumbing and power passed,", "but switch on the whole building,", "and total water pressure and power:", "is it enough?", "only a whole-building test tells."],
+ [("bldg", "大樓", ""), ("unit", "每戶", "hl"), ("all", "整棟一起開", ""), ("pres", "總水壓", "hl"), ("amp", "總電量", "hl"), ("enough", "夠不夠", ""), ("try", "全棟試", "hl")],
  ["整棟水電一起驗收"], ["我們的比喻"], 0.15),
 ("s4", "mechanism", "機櫃也一樣：七十二顆繪圖晶片一起傳資料、吃電、共用水冷，整櫃一起跑，才看得出撐不撐得住。",
  ["機櫃也一樣", "七十二顆繪圖晶片", "一起傳資料", "吃電、共用水冷", "整櫃一起跑", "才看得出", "撐不撐得住。"],
@@ -38,7 +38,7 @@ S = [
  ["華碩公布的", "新一代機櫃驗證", "會測整櫃連線、供電", "還要反覆開關機", "跑高負載", "美國的美超微也說", "每櫃連水冷一起測。"],
  ["ASUS's published", "next-gen rack validation", "tests rack-wide links and power,", "repeated power cycling,", "and high-load runs;", "US-based Supermicro also says", "each rack is tested with liquid cooling."],
  [("asus", "華碩", "co"), ("link", "整櫃連線", "hl"), ("pwr", "供電", "hl"), ("cyc", "反覆開關機", "hl"), ("load", "高負載", "hl"), ("us", "美國", ""), ("smc", "美超微", "co"), ("lc", "水冷", "hl")],
- ["華碩", "美超微", "新一代機櫃驗證"], ["華碩伺服器網站；HPCwire 轉述；美超微 2026-09-23 新聞稿"], 0.15),
+ ["華碩", "美超微", "新一代機櫃驗證"], ["華碩伺服器網站；美超微新聞稿"], 0.15),
 ("s6", "why", "廠商說，測完出貨，到機房接上電和水就能開始用。台灣廣達旗下的雲達，也公布過整櫃測試。",
  ["廠商說", "測完出貨", "到機房接上電和水", "就能開始用。", "台灣廣達旗下的雲達", "也公布過整櫃測試。"],
  ["Makers say", "once tested and shipped,", "plug in power and water at the data center", "and it's ready to use.", "Taiwan's Quanta, through its unit QCT,", "has also published rack-level testing."],
@@ -70,7 +70,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     nch = len(re.sub(r"[，。？！、；：「」\s]", "", nar))
     dur = round(head + nch / SPEED + HOLD_SEC, 1)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": tts_of(nar),
-          "subtitle": {"zh": "\n".join(zh), "en": " | ".join(en)},
+          "subtitle": {"zh": "\n".join(z.replace("、", " ") for z in zh), "en": " | ".join(en)},
           "keywords": kws, "cues": [dict({"id": a, "text": b}, **({"hl": True} if f == "hl" else {"co": True} if f == "co" else {})) for a, b, f in cues],
           "component": "ThreeScene", "sources": src, "props": {}, "durationSec": dur, "holdSec": HOLD_SEC}
     if head > 0: sc["headSec"] = head
@@ -130,12 +130,12 @@ def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind
 
 RX, BX, QX, TX, DX, DZ = 0, INFO["BX"], INFO["QX"], INFO["TX"], INFO["DX"], INFO["DZ"]
 PAN0, PAN = -14, 18
-STATION_CHANGE = {"s3", "s4", "s6", "s7"}
+STATION_CHANGE = {"s4", "s6", "s7"}   # s3 是硬切
 def W(k): return f"s{k}:voice{PAN0 - 2:+d}"
 def E(k): return f"s{k}:voice{PAN0 + PAN + 1:+d}"
 def Wc(sid, c): return f"{sid}:{c}-2"
 def Ec(sid, c): return f"{sid}:{c}+20"
-STA = {"r": [(T0, E(3)), (W(4), Ec("s5", "us")), (W(7), FAR)], "y": [(T0, "s1:lc+44")], "n": [(W(7), FAR)], "b": [(W(3), E(4))],
+STA = {"r": [(T0, "s3:start+2"), (W(4), Ec("s5", "us")), (W(7), FAR)], "y": [(T0, "s1:lc+44")], "n": [(W(7), FAR)], "b": [("s3:start-2", E(4))],
        "q": [(Wc("s5", "us"), E(6))], "t": [(W(6), Ec("s6", "hall"))], "d": [(Wc("s6", "hall"), E(7))]}
 # ── s1：托盤原本擺在正面推車上（亮綠燈＝一台台測過）→ 念到「裝進櫃子」依序沿 -z 推進機櫃（緩起緩停、到位輕微回彈）→「液冷」推車往右推走 ──
 for k, lay in enumerate(["rCmpT", "rHero", "rSw", "rCmpB", "rPwrT", "rPwrB"]):
@@ -154,18 +154,18 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "overlay": [sec("rk-hook", "start", nxt("s1"), "裝進櫃子就能出貨？", "", {"tray": "tray", "test": "test", "box": "box", "ship": "ship", "lc": "lc", "whole": "whole", "pwr": "pwr", "water": "water", "again": "again"}, cut=True)]}
 YAWX = -0.78
 P["s2"] = {"zoom": [{"to": "rack", "at": CC, "dur": 1}],
- "shot": [shot(CC, 0.0, YF, DF, 12, 24, yaw=-0.18), shot("host-4", 0.5, 12.0, 100.0, 22, 30, yaw=YAWX), shot("s2:end-24", 0.0, YF, DF, 12, 18, yaw=0.0)],
+ "shot": [shot(CC, 0.0, YF, DF, 12, 24, yaw=-0.18), shot("host-4", 0.5, 12.0, 100.0, 22, 30, yaw=YAWX)],
  "run": [run("rSideOpen", "host", None, 24), run("rCmpHi", "host", "sw", 8), run("rSwHi", "sw", "box", 8), run("rCblHi", "cu", "pipe", 6), run("rManHi", "pipe", "bus", 6), run("rBusHi", "bus", "s3:start", 6),
          run("rLedOn", "start", "s4:run", 1)],
- "labels": [lab("rCbl", "銅線", "Copper cables", "amber", "cu", "s3:voice-2", xy=[200, 420]), lab("rMan", "水管", "Coolant manifold", "blue", "pipe", "s3:voice-2", xy=[860, 520]),
-            lab("rBus", "銅排", "Busbar", "amber", "bus", "s3:voice-2", xy=[860, 900])],
+ "labels": [lab("rCbl", "銅線", "Copper cables", "amber", "cu", "s3:start-1", xy=[250, 430]), lab("rMan", "水管", "Coolant manifold", "blue", "pipe", "s3:start-1", xy=[800, 470]),
+            lab("rBus", "銅排", "Busbar", "amber", "bus", "s3:start-1", xy=[820, 960])],
  "overlay": [card("s2", "rk-ladder", "這一層：整櫃（L11）", "常見分法，各廠不同", {"layer": "layer", "host": "host", "sw": "sw", "box": "box", "cu": "cu", "pipe": "pipe", "bus": "bus"})]}
 P["s3"] = {"zoom": [{"to": "bldg", "at": CC, "dur": 1}],
- "shot": [shot(f"voice{PAN0:+d}", BX, 8.6, 62.0, 14, PAN), shot("all-6", BX, 8.6, 56.0, 10, 30), shot("pres-6", BX + 8, 3.0, 34.0, 8, 30)],
+ "shot": [shot("start", BX, 8.6, 62.0, 14, 1, yaw=0.0), shot("all-6", BX, 8.6, 56.0, 10, 30), shot("enough-6", BX + 11.0, 3.2, 30.0, 8, 30)],
  "run": [run("bTick", "unit", "s4:start", 10), run("bLamp", "all", "s4:start", 20), *[run(f"bWater{f}", f"all+{f * 2}", "s4:start", 8) for f in range(6)],
          run("bMainFlow", "all", "s4:start", 12), run("bPowFlow", "all", "s4:start", 12), run("bGwNdl", "pres", "s4:start", 30), run("bGeNdl", "amp", "s4:start", 30)],
  "labels": [],
- "overlay": [card("s3", "rk-bldg", "比喻：整棟水電一起驗收", "我們的比喻", {"bldg": "bldg", "unit": "unit", "all": "all", "pres": "pres", "amp": "amp", "try": "try"})]}
+ "overlay": [card("s3", "rk-bldg", "比喻：整棟水電一起驗收", "我們的比喻", {"bldg": "bldg", "unit": "unit", "all": "all", "pres": "pres", "amp": "amp", "enough": "enough", "try": "try"})]}
 P["s4"] = {"zoom": [{"to": "flow", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", RX, YF, DF, 10, PAN), shot("data-4", RX, 11.0, 88.0, 14, 40, yaw=3.1416)],
  "run": [run("rLedOn", "start", "s5:cyc", 1), run("rData", "data", "s5:start", 10), run("rData2", "data+4", "s5:start", 10), run("rPow", "elec", "s5:start", 10), run("rPow2", "elec+4", "s5:start", 10),
@@ -183,12 +183,13 @@ VIS.append({"layer": "qMale", "at": T0, "until": "s5:lc", "dur": 16, "dx": 4.5})
 VIS.append({"layer": "qRing", "at": "s5:lc+3", "until": "s5:lc+12", "dur": 5, "dx": -0.45, "spring": {"tau": 3, "period": 8}})
 move("qPop", "s5:lc+9", FAR, 7, dx=-1.5)
 P["s6"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],
- "shot": [shot(f"voice{PAN0:+d}", TX - 2, 6.5, 70.0, 8, PAN), shot("hall-14", DX + 3.5, 12.0, 84.0, 12, PAN)],
+ "shot": [shot(f"voice{PAN0:+d}", TX - 1.0, 6.2, 96.0, 6, PAN), shot("hall-14", DX + 3.5, 12.0, 84.0, 12, PAN)],
  "run": [run("tRoll", "start", None, 50), run("dLedOn", "plug+12", "s7:start", 18), run("dSup", "use", "s7:start", 10), run("dRet", "use+4", "s7:start", 10), run("dPow", "plug+10", "s7:start", 10), run("dPump", "use", "s7:start", 10)],
  "labels": [lab("dCdu", "冷卻液分配裝置", "CDU", "blue", "use", "s7:voice-16", xy=[760, 380])],
  "overlay": [card("s6", "rk-ship", "測完出貨到機房", "廠商說", {"say": "say", "ship": "ship", "hall": "hall", "plug": "plug", "use": "use"}, until="s6:qnt"),
              card("s6", "rk-qct", "廣達旗下雲達", "公司公布", {"qnt": "qnt", "qct": "qct", "test": "test"}, at="qnt")]}
-VIS.append({"layer": "tTruck", "at": T0, "until": "s6:start", "dur": 50, "dx": -40.0})
+VIS.append({"layer": "tTruck", "at": T0, "until": "s6:start", "dur": 44, "dx": -24.0})
+vis("rSideR", [(T0, "s3:start")])   # 右側板掀開後拆下（幕 3 換站時），幕 4 起看背面不被擋
 plug("dHose", "s6:plug", 1.6, 10); plug("dWhip", "s6:plug+6", 2.0, 10)
 P["s7"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", RX, 13.0, 150.0, 16, PAN), shot("next-6", RX, 13.0, 138.0, 16, 40)],
@@ -210,11 +211,12 @@ P["s1"]["shift"] = VIS
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
 _stp = os.path.join(HERE, "shot_tune.json")
+FIXED = {"s6#0"}   # 卡車移動中，shot-tune 取的那一幀車還沒到位，手調
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):
         k = f"{sc['id']}#{i}"
-        if k in SHOT_TUNE: o["y"], o["d"] = SHOT_TUNE[k]
+        if k in SHOT_TUNE and k not in FIXED: o["y"], o["d"] = SHOT_TUNE[k]
 lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": ""}
 levels = [lv("hook", "液冷 AI 機櫃", "LIQUID-COOLED AI RACK", "2 m", "50 cm"), lv("rack", "整櫃（L11）", "RACK LEVEL (L11)", "2 m", "50 cm"),
           lv("bldg", "比喻：整棟驗收", "WHOLE-BUILDING CHECK", "20 m", "5 m"), lv("flow", "整櫃一起跑", "WHOLE RACK RUNNING", "2 m", "50 cm"),
