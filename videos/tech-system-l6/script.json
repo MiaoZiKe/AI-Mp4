@@ -345,6 +345,150 @@
       "opacity": 0
      },
      {
+      "layer": "hG0",
+      "at": "s1:start-40",
+      "until": "s5:gpu-6",
+      "dur": 10,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.05
+     },
+     {
+      "layer": "hG0",
+      "at": "s1:start-40",
+      "until": "s5:gpu-8",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "hG1",
+      "at": "s1:start-40",
+      "until": "s5:gpu-4",
+      "dur": 10,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.05
+     },
+     {
+      "layer": "hG1",
+      "at": "s1:start-40",
+      "until": "s5:gpu-6",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "hG2",
+      "at": "s1:start-40",
+      "until": "s5:gpu-2",
+      "dur": 10,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.05
+     },
+     {
+      "layer": "hG2",
+      "at": "s1:start-40",
+      "until": "s5:gpu-4",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "hG3",
+      "at": "s1:start-40",
+      "until": "s5:gpu+0",
+      "dur": 10,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.05
+     },
+     {
+      "layer": "hG3",
+      "at": "s1:start-40",
+      "until": "s5:gpu-2",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "hG4",
+      "at": "s1:start-40",
+      "until": "s5:gpu+2",
+      "dur": 10,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.05
+     },
+     {
+      "layer": "hG4",
+      "at": "s1:start-40",
+      "until": "s5:gpu+0",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "hG5",
+      "at": "s1:start-40",
+      "until": "s5:gpu+4",
+      "dur": 10,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.05
+     },
+     {
+      "layer": "hG5",
+      "at": "s1:start-40",
+      "until": "s5:gpu+2",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "hG6",
+      "at": "s1:start-40",
+      "until": "s5:gpu+6",
+      "dur": 10,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.05
+     },
+     {
+      "layer": "hG6",
+      "at": "s1:start-40",
+      "until": "s5:gpu+4",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "hG7",
+      "at": "s1:start-40",
+      "until": "s5:gpu+8",
+      "dur": 10,
+      "dy": 3.0,
+      "fallIn": true,
+      "bounce": 0.05
+     },
+     {
+      "layer": "hG7",
+      "at": "s1:start-40",
+      "until": "s5:gpu+6",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "hSw",
+      "at": "s1:start-40",
+      "until": "s5:gpu+10",
+      "dur": 10,
+      "dy": 2.0,
+      "fallIn": true,
+      "bounce": 0.05
+     },
+     {
+      "layer": "hSw",
+      "at": "s1:start-40",
+      "until": "s5:gpu+8",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
       "layer": "lNext",
       "at": "s1:start-40",
       "until": "s7:l2+30",
@@ -857,6 +1001,20 @@
      },
      {
       "layer": "hSw",
+      "at": "s7:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hGSock",
+      "at": "s2:voice+5",
+      "until": "s3:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hGSock",
       "at": "s7:voice+5",
       "until": "s9:start+400",
       "opacity": 0,
@@ -1617,49 +1775,49 @@
     "run": [
      {
       "id": "hGpu0",
-      "at": "gpu",
+      "at": "gpu+22",
       "ramp": 8,
       "until": "s6:start"
      },
      {
       "id": "hGpu1",
-      "at": "gpu",
+      "at": "gpu+22",
       "ramp": 8,
       "until": "s6:start"
      },
      {
       "id": "hGpu2",
-      "at": "gpu",
+      "at": "gpu+22",
       "ramp": 8,
       "until": "s6:start"
      },
      {
       "id": "hGpu3",
-      "at": "gpu",
+      "at": "gpu+22",
       "ramp": 8,
       "until": "s6:start"
      },
      {
       "id": "hGpu4",
-      "at": "gpu",
+      "at": "gpu+22",
       "ramp": 8,
       "until": "s6:start"
      },
      {
       "id": "hGpu5",
-      "at": "gpu",
+      "at": "gpu+22",
       "ramp": 8,
       "until": "s6:start"
      },
      {
       "id": "hGpu6",
-      "at": "gpu",
+      "at": "gpu+22",
       "ramp": 8,
       "until": "s6:start"
      },
      {
       "id": "hGpu7",
-      "at": "gpu",
+      "at": "gpu+22",
       "ramp": 8,
       "until": "s6:start"
      },

@@ -765,6 +765,18 @@ const HSW = [-6, -2, 2, 6].map((xo) => R2(GX + xo));
 LAY("hSw", [16, 1.5, GX, 2]);
 HSW.forEach((x, i) => { CHIP(`hSw${i}`, "hSw", x, HB, 0, 2.6, 2.6, { lid: 0.8, lt: 0.18, nb: 9 });
   P({ id: `hSw${i}Fin`, layer: "hSw", shape: "box", size: [0.06, 0.6, 1.9], pos: [0, R2(HB + 0.9), 0], at: Array.from({ length: 8 }, (_, k) => [R2(x - 0.95 + k * 0.27), 0, 0]), mat: "alu" }); });
+// 12-04 第三棒（上級：s3 念「處理器和記憶體還沒裝」時主板上不能已有散熱器）：空插座層 hGSock——八個繪圖晶片模組座（深色外框＋金色接點陣列＋四個螺絲孔）
+// 與四個交換晶片座（外框＋接點）。模組 hG*、交換晶片 hSw 在 s5 念到「繪圖晶片基板」才落下裝上，之前只看得到空座。
+LAY("hGSock", [24, 0.3, GX, 1.2]);
+HG.forEach(({ x, z, k }) => {
+  OUTLINE(`hGS${k}F`, "hGSock", R2(x - 2.35), R2(x + 2.35), R2(z - 3.4), R2(z + 3.4), R2(HB + 0.03), 0.16, "dark");
+  P({ id: `hGS${k}Pad`, layer: "hGSock", shape: "box", size: [0.12, 0.03, 0.12], pos: [0, R2(HB + 0.015), 0], at: Array.from({ length: 9 * 13 }, (_, n) => [R2(x - 1.92 + (n % 9) * 0.48), 0, R2(z - 2.88 + Math.floor(n / 9) * 0.48)]), mat: "padAu" });
+  P({ id: `hGS${k}Hole`, layer: "hGSock", shape: "tube", size: [0.22, 0.12, 0.03], rot: V, pos: [0, R2(HB + 0.015), 0], at: [[-2.2, -3.1], [2.2, -3.1], [-2.2, 3.1], [2.2, 3.1]].map(([a, b]) => [R2(x + a), 0, R2(z + b)]), mat: "padAu" });
+});
+HSW.forEach((x, i) => {
+  OUTLINE(`hSS${i}F`, "hGSock", R2(x - 1.3), R2(x + 1.3), -1.3, 1.3, R2(HB + 0.03), 0.12, "dark");
+  P({ id: `hSS${i}Pad`, layer: "hGSock", shape: "box", size: [0.1, 0.03, 0.1], pos: [0, R2(HB + 0.015), 0], at: Array.from({ length: 36 }, (_, n) => [R2(x - 0.95 + (n % 6) * 0.38), 0, R2(-0.95 + Math.floor(n / 6) * 0.38)]), mat: "padAu" });
+});
 // 高速通道走線（靜態銅線＋念到時一條條亮起的發光線）
 LAY("hLink", [21, 0.5, GX, 1.3]);
 const LKY = R2(HB + 0.02);

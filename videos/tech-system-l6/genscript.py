@@ -148,6 +148,10 @@ slide("hCaseL", "s3:case-12", 18, dx=-HDX); slide("hCaseB", "s3:case-6", 20, dx=
 slide("hPsu", "s3:psu-20", 20, dx=40.0); slide("hCaseR", "s3:psu+2", 20, dy=12.0)
 plug("hFan", [(T0, "s3:fan+2")], dy=1.6, dur=10)
 plug("hPwr", [(T0, "s3:psu+26")], dy=1.5, dur=9)   # 電源就位後，兩條電纜從上方落下插進主板後緣供電座
+# 12-04 第三棒（上級：s3 念「處理器和記憶體還沒裝」時主板上不能已有散熱器）：s1–s4 主板只剩空座（hGSock），
+# 八顆繪圖晶片模組（含鰭片散熱器）與四顆交換晶片在 s5 念到「繪圖晶片基板」時依序落下裝上；處理器、記憶體仍在待裝區不裝
+for _k in range(8): plug(f"hG{_k}", [(T0, f"s5:gpu{-6 + _k * 2:+d}")], dy=3.0, dur=10)
+plug("hSw", [(T0, "s5:gpu+10")], dy=2.0, dur=10)
 # 待裝區（處理器、記憶體）：s1 念到處理器才出現在畫面（先放著）；s3 虛線框亮；全片沒有把它們裝進去的動作
 # 站 L（s7）：機櫃第一層已是裝好的準系統，不再演推入；暗掉的上層留作第二層
 vis("lNext", [("s7:l2+30", FAR)], 3)   # 虛線位念到「第二層」才出現（正面鏡位不透過前面板看到）
@@ -187,7 +191,7 @@ P["s4"] = {"zoom": [{"to": "name", "at": CC, "dur": 1}],
  "overlay": [card("s4", "l6-name", "這一層叫準系統", "常見分法，各家不同", {"name": "name", "test": "test", "common": "common", "diff": "diff", "alias": "alias"})]}
 P["s5"] = {"zoom": [{"to": "hgx", "at": CC, "dur": 1}],
  "shot": [shot(CC, GX, HY, HD, 56, PAN), shot("gpu-8", GX - 5.2, -3.88, 112.71, 48, 26)],
- "run": [run(f"hGpu{k}", "gpu", "s6:start", 8) for k in range(8)] + [run("hFanSpin", "start", "s6:start", 12)],
+ "run": [run(f"hGpu{k}", "gpu+22", "s6:start", 8) for k in range(8)] + [run("hFanSpin", "start", "s6:start", 12)],
  "labels": [lab("hGpu", "繪圖晶片基板", "GPU baseboard", "blue", "gpu", "end", xy=[765, 288])],
  "overlay": [card("s5", "l6-hgx", "有些 AI 伺服器機型", "輝達 HGX", {"some": "some", "nv": "nv", "gpu": "gpu"})]}
 P["s6"] = {"zoom": [{"to": "why", "at": CC, "dur": 1}],
