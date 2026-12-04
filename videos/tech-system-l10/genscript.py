@@ -4,7 +4,7 @@
 產生：python3 genscript.py → node scripts/three/silent-timeline.mjs tech-system-l10 → 再跑一次本檔（cue 來自 timeline.json）→ node scripts/three/shot-tune.mjs tech-system-l10 → 再跑一次本檔。
 配音到後：align 產實測 timeline.json，再跑一次本檔與 shot-tune（鏡頭、標籤、動作全綁 cue id，不綁秒數）。
 2D 卡：src/components/three/HudL10.tsx（l10-*）。來源：research.md；規劃：plan.md。
-步調（v7，lessons 123 第 4 點；storyboard.md）：換幕 1.2 秒＝hold 1.05＋下一幕 headSec 0.15；段內字速 SPEED 估 4.64 字／秒（storyboard 程式算）。
+步調（v7，lessons 123 第 4 點；storyboard.md）：換幕 0.95 秒＝hold 0.80＋下一幕 headSec 0.15（12-04 乙案，上限 1.0）；段內字速 SPEED 估 4.6 字／秒。
 鏡頭：cue 加 hl＝同卡高亮跟讀（不換鏡）；本集無公司卡。結尾以 timeline.json 驗「換鏡 ≥1.5 秒」。
 規則：#92 L6／L10／L11 只放畫面標籤不念；#97 比喻三段（s4→s5）；#101 不放查證日期框；#121 示意越像越好、不加無合作關係聲明；#122 tts 逐條套 tts-subst.json；
 #123 不用「種」、外商念名（本集 0 家公司、畫面 0 個公司名）；storyboard 交件關卡：幕 5 計時器不顯示時數；#87 物理：推車輪子照位移÷半徑轉、零件從畫面外落下或推入（不憑空出現）。"""
@@ -13,8 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 subprocess.run(["node", os.path.join(HERE, "gen-model.mjs")], check=True)
 MODEL = json.load(open(os.path.join(HERE, "model.json")))
 INFO = MODEL["info"]
-HOLD_SEC = float(os.environ.get("TECH_HOLD", "1.05"))
-SPEED = float(os.environ.get("TECH_SPEED", "4.64"))
+HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.80"))   # 12-04 乙案：換幕 tail 0.95（hold 0.80＋head 0.15），上限 1.0
+SPEED = float(os.environ.get("TECH_SPEED", "4.6"))   # S-01 4.65、S-02 4.56、S-03 實測同口徑
 # 幕格式：(id, beat, 念稿, 中文字幕短語, 英文字幕, cues[(id, 字, 旗標)], 畫面關鍵詞, 出處, headSec)；旗標 "" 換鏡｜"hl" 同卡高亮
 S = [
 ("s1", "hook", "一台 AI 伺服器，處理器、記憶體都裝進去了，能直接送機房嗎？還不行，通常得先在工廠開機，全部測一遍。",

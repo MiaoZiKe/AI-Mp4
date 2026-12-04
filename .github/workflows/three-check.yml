@@ -1,0 +1,119 @@
+# 3D 片逐幀檢查與抽格（12-04 Andy：能給 GitHub Actions 就放上去做，避免浪費 Token）：推到 ci/check/** 分支即觸發。
+# 分支根目錄要有 ci-check.txt（一行：slug）。跑：版面（layout-check）、示意卡重疊（card-overlap）、關節、flow、precheck、
+# 有配音時另跑 pace-check --profile=v7；再把每 0.5 秒（15 幀）一格抽成單張＋拼圖。結果提交回同一分支 ci-result/<slug>/（[skip ci]），聊天室只讀結果檔。
+name: three-check
+on:
+  push:
+    branches: ["ci/check/**"]
+permissions:
+  contents: write
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PW_VER: "1.63.0"
+jobs:
+  prep:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    outputs:
+      slug: ${{ steps.s.outputs.slug }}
+      matrix: ${{ steps.s.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: |
+          S=$(head -1 ci-check.txt | tr -d '[:space:]'); echo "slug=$S" >> $GITHUB_OUTPUT
+          N=$(python3 -c "import json;print(json.load(open('videos/$S/timeline.json'))['scenes'][-1]['startFrame']+json.load(open('videos/$S/timeline.json'))['scenes'][-1]['durationFrames'])")
+          python3 - "$N" >> $GITHUB_OUTPUT <<'PY'
+          import json, sys
+          n = int(sys.argv[1]); fr = list(range(0, n, 15)); J = 6
+          print("matrix=" + json.dumps({"include": [{"k": k, "frames": ",".join(map(str, fr[k::J]))} for k in range(J)]}))
+          PY
+  work:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.prep.outputs.matrix).include }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: nm
+        uses: actions/cache@v4
+        with: { path: node_modules, key: "nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}" }
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - id: pw
+        uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "pw-${{ env.PW_VER }}-shell" }
+      - uses: actions/cache@v4
+        with: { path: public/fonts, key: "fonts-${{ hashFiles('scripts/fetch-fonts.mjs', 'package-lock.json') }}" }
+      - id: sysf
+        uses: actions/cache@v4
+        with: { path: ~/.local/share/fonts, key: sysfonts-jbmono-wqy-v1 }
+      - name: 系統字型
+        run: |
+          if [ "${{ steps.sysf.outputs.cache-hit }}" != "true" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-jetbrains-mono fonts-wqy-zenhei >/dev/null
+            mkdir -p ~/.local/share/fonts && cp -r /usr/share/fonts/truetype/jetbrains-mono /usr/share/fonts/truetype/wqy ~/.local/share/fonts/
+          fi
+          fc-cache -f >/dev/null
+      - name: Chromium headless shell（和本機同一版 1243）
+        run: |
+          [ "${{ steps.pw.outputs.cache-hit }}" = "true" ] || npx -y playwright@$PW_VER install --only-shell chromium
+          B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
+          if ldd "$B" | grep -q "not found"; then npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
+          echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"
+      - name: 程式逐幀檢查（只在第 0 組跑）
+        if: matrix.k == 0
+        run: |
+          S=${{ needs.prep.outputs.slug }}; mkdir -p res
+          for c in layout-check card-overlap kinematics-check flow-check precheck; do
+            echo "== $c" >> res/checks.txt; node scripts/three/$c.mjs $S >> res/checks.txt 2>&1 || echo "（$c 結束碼 $?）" >> res/checks.txt
+          done
+          if python3 -c "import json,sys;sb=json.load(open('videos/$S/storyboard.json'));sys.exit(0 if any(s.get('voice') for s in sb['scenes']) else 1)"; then
+            echo "== pace-check v7" >> res/checks.txt; python3 scripts/three/pace-check.py $S --profile=v7 >> res/checks.txt 2>&1 || echo "（pace-check 不合格）" >> res/checks.txt
+          else echo "== pace-check v7：無聲時間軸，配音後才量" >> res/checks.txt; fi
+          grep -E "^(✔|✖)" res/checks.txt >> $GITHUB_STEP_SUMMARY || true
+      - name: 抽格（每 15 幀）
+        run: |
+          S=${{ needs.prep.outputs.slug }}; mkdir -p res/frames
+          DISABLE_FROM_SURFACE=1 node scripts/frames-at.mjs $S res/frames ${{ matrix.frames }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "res-${{ matrix.k }}", path: res }
+  collect:
+    needs: [prep, work]
+    if: always() && needs.prep.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "res-*", path: res, merge-multiple: true }
+      - name: 拼圖＋提交結果
+        run: |
+          S=${{ needs.prep.outputs.slug }}; D=ci-result/$S; rm -rf $D; mkdir -p $D
+          pip install -q pillow
+          python3 - "$S" "$D" <<'PY'
+          import glob, sys
+          from PIL import Image, ImageDraw
+          S, D = sys.argv[1:]
+          fs = sorted(glob.glob("res/frames/*.png"), key=lambda x: int(x.split("-f")[1][:-4]))
+          for j in range(0, len(fs), 12):
+              W = Image.new("RGB", (6 * 320, 2 * 570), "white")
+              for i, f in enumerate(fs[j:j + 12]):
+                  im = Image.open(f).resize((320, 569)); ImageDraw.Draw(im).text((140, 300), f.split("-f")[1][:-4], fill="red")
+                  W.paste(im, ((i % 6) * 320, (i // 6) * 570))
+              W.save(f"{D}/sheet{j // 12:02d}.png")
+          for f in fs:
+              Image.open(f).convert("RGB").resize((540, 960)).save(f"{D}/" + f.split("/")[-1].replace(".png", ".jpg"), quality=82)
+          print(len(fs), "格")
+          PY
+          cp res/checks.txt $D/ 2>/dev/null || echo "（沒有檢查結果）" > $D/checks.txt
+          echo "run ${{ github.run_id }}｜commit ${{ github.sha }}｜work=${{ needs.work.result }}" > $D/meta.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f $D && git commit -qm "逐幀檢查結果 $S [skip ci]" && for i in 1 2 3; do git push -q && break; git pull -q --rebase; done
+          grep -E "^(✔|✖)" $D/checks.txt >> $GITHUB_STEP_SUMMARY || true

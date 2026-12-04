@@ -6,8 +6,8 @@
 - 撕裂幀根治（DISABLE_FROM_SURFACE、torn-check.py）此基底已有。
 
 ## 2. 步調（v7，storyboard.md）
-- 268 字（AI 計 2）；段內字速估 4.64；換幕 1.2 秒（hold 1.05＋head 0.15）×7 → 含停頓 4.05 字／秒（3.95–4.15 內）。無聲時間軸 2109 幀＝70.3 秒（含片尾卡 3.2）。
-- genscript 驗：字幕短語 ≤11 字、禁用字 0、替身字 0 命中、數量數字 0、標籤 <45 幀 0、鏡頭最短 1.67 秒（≥1.5）。
+- 268 字（AI 計 2）；段內字速估 4.64；換幕 0.95 秒（12-04 乙案：hold 0.80＋head 0.15，上限 1.0）×7；段內字速估 4.6 → 含停頓 4.13 字／秒（3.95–4.15 內）。無聲時間軸 2070 幀＝69.0 秒（含片尾卡 3.2）。
+- genscript 驗：字幕短語 ≤11 字、禁用字 0、替身字 0 命中、數量數字 0、標籤 <45 幀 0、鏡頭最短 1.70 秒（≥1.5）。
 
 ## 3. 站別與鏡頭（cue 換主體才換鏡；hl＝同卡高亮）
 | 幕 | 3D 站 | 事件（綁 cue） | 2D 卡 |
@@ -27,7 +27,7 @@
 
 ## 5. 品質關卡（進度）
 - [x] genscript 內建檢查（見第 2 節）
-- [ ] layout-check、card-overlap、kinematics、flow、precheck（程式逐幀）
+- [ ] layout-check、card-overlap、kinematics、flow、precheck（程式逐幀；12-04 起丟 GitHub Actions：.github/workflows/three-check.yml，推 ci/check/** 觸發）
 - [ ] 人工抽格每 0.5 秒（141 格）
-- [ ] 獨立機構複審、獨立物理複審（門檻 8.0，同 S-03）
+- [ ] 獨立機構複審、獨立物理複審（門檻 9.0，第五棒 12-04 裁定）
 - [ ] 配音到後：align、重跑、重驗；重渲染丟 GitHub Actions（render-chunks.yml）＋torn-check
