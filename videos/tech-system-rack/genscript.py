@@ -130,12 +130,12 @@ def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind
 
 RX, BX, QX, TX, DX, DZ = 0, INFO["BX"], INFO["QX"], INFO["TX"], INFO["DX"], INFO["DZ"]
 PAN0, PAN = -14, 18
-STATION_CHANGE = {"s4", "s6", "s7"}   # s3 是硬切
+STATION_CHANGE = {"s6", "s7"}   # s3、s4 是硬切
 def W(k): return f"s{k}:voice{PAN0 - 2:+d}"
 def E(k): return f"s{k}:voice{PAN0 + PAN + 1:+d}"
 def Wc(sid, c): return f"{sid}:{c}-2"
 def Ec(sid, c): return f"{sid}:{c}+20"
-STA = {"r": [(T0, "s3:start+2"), (W(4), Ec("s5", "us")), (W(7), FAR)], "y": [(T0, "s1:lc+94")], "h": [("s2:host-2", "s2:box+2")], "n": [(W(7), FAR)], "b": [("s3:start", E(4))],
+STA = {"r": [(T0, "s3:start+2"), ("s4:start-1", Ec("s5", "us")), (W(7), FAR)], "y": [(T0, "s1:lc+94")], "h": [("s2:host-2", "s2:box+2")], "n": [(W(7), FAR)], "b": [("s3:start", "s4:start+1")],
        "q": [(Wc("s5", "us"), E(6))], "t": [(W(6), Ec("s6", "hall"))], "d": [(Wc("s6", "hall"), E(7))]}
 # ── s1：托盤原本擺在正面推車上（亮綠燈＝一台台測過）→ 念到「裝進櫃子」依序沿 -z 推進機櫃（緩起緩停、到位輕微回彈）→「液冷」推車往右推走 ──
 for k, lay in enumerate(["rCmpT", "rHero", "rSw", "rCmpB", "rPwrT", "rPwrB"]):
@@ -168,7 +168,7 @@ P["s3"] = {"zoom": [{"to": "bldg", "at": CC, "dur": 1}],
  "labels": [],
  "overlay": [card("s3", "rk-bldg", "比喻：整棟水電一起驗收", "我們的比喻", {"bldg": "bldg", "unit": "unit", "all": "all", "pres": "pres", "amp": "amp", "enough": "enough", "try": "try"})]}
 P["s4"] = {"zoom": [{"to": "flow", "at": CC, "dur": 1}],
- "shot": [shot(f"voice{PAN0:+d}", RX, YF, DF, 10, PAN), shot("data-4", RX, 11.0, 88.0, 14, 40, yaw=2.84)],
+ "shot": [shot("start", RX, YF, DF, 10, 1), shot("data-4", RX, 11.0, 88.0, 14, 40, yaw=2.84)],
  "run": [run("rLedOn", "start", "s5:cyc", 3), run("rDataB", "data", "s5:start", 10), run("rData2B", "data+4", "s5:start", 10), run("rPowB", "elec", "s5:start", 10), run("rPow2B", "elec+4", "s5:start", 10),
          run("rSupB", "cool", "s5:start", 10), run("rRetB", "cool+4", "s5:start", 10), run("rSup", "s5:start", "s6:start", 10), run("rRet", "s5:start", "s6:start", 10), run("rHeroS", "cool", "s5:start", 10), run("rHeroR", "cool+6", "s5:start", 10)],
  "labels": [lab("rGpu", "72 顆 GPU", "72 GPUs", "blue", "gpu", "data-6", xy=[760, 420])],

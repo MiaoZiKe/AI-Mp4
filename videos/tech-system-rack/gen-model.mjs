@@ -326,7 +326,8 @@ BOX("rSideRP", "rSideR", rx1, rx1 + 0.06, YB, YB + RH, rz0 + 0.2, rz1 - 0.2, "gu
 BOX("rSideRLatch", "rSideR", rx1 + 0.06, rx1 + 0.12, YB + 11, YB + 11.8, rz1 - 1.4, rz1 - 1.1, "chrome");
 BOX("rSideRRib", "rSideR", rx1 + 0.06, rx1 + 0.09, YB + 0.4, YB + RH - 0.4, -0.05, 0.05, "seam");
 BOX("rSideRSeam", "rSideR", rx1 + 0.06, rx1 + 0.08, YB + RH / 2 - 0.02, YB + RH / 2 + 0.02, rz0 + 0.3, rz1 - 0.3, "seam");
-const SVENT = [2.5, 4, 5.5, 7, 15, 16.5, 18, 19.5].map((y, i) => P({ id: `rSideRVent${i}`, layer: "rSideR", shape: "box", size: [0.03, 0.2, 4.0], pos: [R2(rx1 + 0.075), R2(YB + y), 0], mat: "pocket" }).id);
+const SVENT = [2.5, 4, 5.5, 7, 15, 16.5, 18, 19.5].flatMap((y, i) => [P({ id: `rSideRVent${i}`, layer: "rSideR", shape: "box", size: [0.03, 0.2, 4.0], pos: [R2(rx1 + 0.075), R2(YB + y), 0], mat: "pocket" }).id,
+  P({ id: `rSideRLip${i}`, layer: "rSideR", shape: "box", size: [0.05, 0.05, 4.1], pos: [R2(rx1 + 0.09), R2(YB + y + 0.13), 0], mat: "steel2" }).id]);   // 百葉亮邊
 const SCR = [2, 6, 10, 14, 18].flatMap((y) => [[rx1 + 0.08, YB + y, rz0 + 0.5], [rx1 + 0.08, YB + y, rz1 - 0.5]]).map((q, i) => P({ id: `rSideRScr${i}`, layer: "rSideR", shape: "cyl", size: [0.06, 0.04], rot: HX, pos: q.map(R2), mat: "chrome" }).id);
 P({ id: "rSideRHinge", layer: "rSideR", shape: "cyl", size: [0.07, 0.6], rot: V, pos: [0, 0, 0], at: [3, 11, 19].map((y) => [rx1 + 0.09, YB + y, rz0 + 0.25]), mat: "chrome" });
 
@@ -360,8 +361,8 @@ const TRAYGROUP = (lay, us, kind) => {
     PA(`${lay}AcDc`, lay, "box", [0.16, 0.05, 0.02], at((y) => PX.map((x) => [x + 0.12, y + 0.08, TZF + 0.145])), "seam");
   }
   // 指示燈（綠＝狀態、藍＝識別）
-  const led = PA(`${lay}Led`, lay, "box", [0.16, 0.12, 0.02], kind === "pwr" ? at((y) => Array.from({ length: 6 }, (_, i) => [-2.1 + i * 0.84 + 0.12, y + 0.32, TZF + 0.15])) : Y.map((y) => [kind === "sw" ? -2.05 : -1.45, y + 0.32, TZF + 0.12]), "okLamp");
-  if (kind !== "pwr") PA(`${lay}LedB`, lay, "box", [0.05, 0.05, 0.02], Y.map((y) => [kind === "sw" ? -1.92 : -1.33, y + 0.32, TZF + 0.12]), "ledB");
+  const led = PA(`${lay}Led`, lay, "box", [0.16, 0.12, 0.02], kind === "pwr" ? at((y) => Array.from({ length: 6 }, (_, i) => [-2.1 + i * 0.84 + 0.12, y + 0.32, TZF + 0.15])) : Y.map((y) => [kind === "sw" ? -2.05 : -1.45, y + 0.32, TZF + 0.12]), "ledOff");   // art r4：預設熄，由通電動作（pulse）點亮
+  const ledB = kind !== "pwr" ? PA(`${lay}LedB`, lay, "box", [0.07, 0.07, 0.02], Y.map((y) => [kind === "sw" ? -1.88 : -1.29, y + 0.32, TZF + 0.12]), "ledOff") : null;
   // 背面：銅排夾（電源層較大）、銅線束接頭、托盤水管（公端快接頭）
   PA(`${lay}Clip`, lay, "box", kind === "pwr" ? [0.6, 0.3, 1.75] : [0.32, 0.2, 1.75], Y.map((y) => [0, y + TH / 2, -4.52]), "dark");
   PA(`${lay}ClipCu`, lay, "box", kind === "pwr" ? [0.62, 0.24, 0.1] : [0.34, 0.16, 0.1], Y.map((y) => [0, y + TH / 2, -5.44]), "cuB");
@@ -374,21 +375,21 @@ const TRAYGROUP = (lay, us, kind) => {
       PA(`${lay}QmB${s < 0 ? "S" : "R"}`, lay, "tube", [0.085, 0.06, 0.05], Y.map((y) => [mx, y + 0.2, -4.4]), mt);
     }
   }
-  return led.id;
+  return ledB ? [led.id, ledB.id] : [led.id];
 };
 const LEDS = [];
 const ALLTRAY0 = [...U_CMPB, ...U_SW, ...U_CMPT, 29];
 LAY("rRailMid", [6, 14, 0, 11]);
 PA("rRailMid", "rRailMid", "box", [0.025, 0.1, 8.6], ALLTRAY0.concat(U_PWRB, U_PWRT).flatMap((u) => [[-2.5375, UY(u) + 0.12, 0.6], [2.5375, UY(u) + 0.12, 0.6]]), "steel2");   // 中軌
-LAY("rPwrB", [6, 1.5, 0, UY(1)]); LEDS.push(TRAYGROUP("rPwrB", U_PWRB, "pwr"));
-LAY("rCmpB", [6, 4, 0, UY(7)]); LEDS.push(TRAYGROUP("rCmpB", U_CMPB, "cmp"));
-LAY("rSw", [6, 4, 0, UY(16)]); LEDS.push(TRAYGROUP("rSw", U_SW, "sw"));
-LAY("rCmpT", [6, 4, 0, UY(25)]); LEDS.push(TRAYGROUP("rCmpT", U_CMPT, "cmp"));
-LAY("rPwrT", [6, 1.5, 0, UY(31)]); LEDS.push(TRAYGROUP("rPwrT", U_PWRT, "pwr"));
+LAY("rPwrB", [6, 1.5, 0, UY(1)]); LEDS.push(...TRAYGROUP("rPwrB", U_PWRB, "pwr"));
+LAY("rCmpB", [6, 4, 0, UY(7)]); LEDS.push(...TRAYGROUP("rCmpB", U_CMPB, "cmp"));
+LAY("rSw", [6, 4, 0, UY(16)]); LEDS.push(...TRAYGROUP("rSw", U_SW, "sw"));
+LAY("rCmpT", [6, 4, 0, UY(25)]); LEDS.push(...TRAYGROUP("rCmpT", U_CMPT, "cmp"));
+LAY("rPwrT", [6, 1.5, 0, UY(31)]); LEDS.push(...TRAYGROUP("rPwrT", U_PWRT, "pwr"));
 // 滑軌外軌：每層托盤兩側固定在前後立軌上（機構建議：拉出時前段不懸空，中軌跟著出來一半）
 PA("rRailOut", "rFrame", "box", [0.03, 0.14, 10.8], ALLTRAY.concat(U_PWRB, U_PWRT).flatMap((u) => [[-2.565, UY(u) + 0.12, 0], [2.565, UY(u) + 0.12, 0]]), "steel");   // 外軌：前後立軌之間
 // 主角托盤（最上一層運算托盤）：同樣的正面，上蓋透明，看得見冷板與水管
-LAY("rHero", [6, 0.6, 0, UY(29)]); LEDS.push(TRAYGROUP("rHero", [U_HERO], "cmp"));
+LAY("rHero", [6, 0.6, 0, UY(29)]); LEDS.push(...TRAYGROUP("rHero", [U_HERO], "cmp"));
 const HY0 = UY(U_HERO), HYP = R2(HY0 + 0.08), HYH = R2(HY0 + 0.2);   // 物理 P5：和托盤外軟管同高
 parts.find((q) => q.id === "rHeroBody").mat = "hous";
 BOX("rHeroFloor", "rHero", -2.5, 2.5, HY0 + 0.01, HY0 + 0.05, TZB + 0.1, TZF - 0.1, "tray");
@@ -672,6 +673,8 @@ for (const [x, mt, k] of [[DSX, "sup", "S"], [DRX, "ret", "R"]]) {
 const DP1 = [[CX1 - 1.0, 18.0, -6.0], [CX1 - 1.0, 18.0, -9.0], [CX1 + 4.0, 18.0, -9.0], [CX1 + 4.0, 18.0, -10.0]];
 const DP2 = [[CX1 + 4.0, 16.8, -10.0], [CX1 + 4.0, 16.8, -9.0], [CX1 - 2.2, 16.8, -9.0], [CX1 - 2.2, 16.8, -6.0]];
 PIPEA("dPrim", "dUnder", DP1, 0.35, "prim", { jmat: "prim" }); PIPEA("dPrim2", "dUnder", DP2, 0.35, "prim", { jmat: "prim" });
+PA("dPrimFl", "dUnder", "tube", [0.55, 0.3, 0.14], [[CX1 - 1.0, 18.0, -6.05], [CX1 - 2.2, 16.8, -6.05], [CX1 + 4.0, 18.0, -9.95], [CX1 + 4.0, 16.8, -9.95]], "steel");   // art r4：兩端法蘭（插進 CDU 背面、進牆）
+BOX("dPrimPlate", "dUnder", CX1 + 3.2, CX1 + 4.8, 16.0, 18.8, -10.0, -9.96, "steel2");
 // 地板母端快接頭：念到「接上電和水」由地坑往上升 0.45 套住櫃底公端（機構 N2），到位小回彈
 LAY("dHose", [5, 1, DXc, 0.5]);
 PIPEA("dHoseS", "dHose", [[DSX, 0.4, 6.4], [DSX, 0.4, 5.6], [DSX, 0.42, 5.6]], 0.12, "hose", { jmat: "hose" });   // 機構 A4：末段軟管跟著母端一起升
@@ -708,7 +711,7 @@ const CLONE = (layers, newLayer, pre, f, o = {}) => {
 
 const dLedIds = CLONE(["rFrame", "rSideR", "rPwrAc", "rRailMid", "rPwrB", "rCmpB", "rSw", "rCmpT", "rHero", "rPwrT", "rCbl", "rMan", "rBus"], "dRack", "d_",
   ([x, y, z]) => [R2(DXc - x), R2(y + DY), R2(-z)], { flip: true, skip: (q) => q.id.startsWith("rDoor") || q.id === "rFloorGrom", mat: (c) => (c.mat === "hous" ? "tray" : null) })
-  .filter((c) => /Led$/.test(c.id) && c.mat === "okLamp").map((c) => c.id);
+  .filter((c) => /Led(B)?$/.test(c.id) && c.mat === "ledOff").map((c) => c.id);
 BOX("dRackDoor", "dRack", DXc - 2.95, DXc + 2.95, DY + YB, DY + YB + RH, -6.13, -6.1, "doorMesh");
 P({ id: "dFloorGrom", layer: "dRack", shape: "tube", size: [0.3, 0.17, 0.04], rot: V, pos: [0, DY + 0.01, 0], at: [[DXc - MX, 0, 5.6], [DXc + MX, 0, 5.6]], mat: "dark" });
 
