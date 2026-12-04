@@ -151,7 +151,7 @@ away("mCpu", GAP, "s3:cpu", 15, dy=18.0, fallIn=True, bounce=0.04)
 for k, lay in enumerate(["mG0", "mG1", "mG2", "mG3"]): away(lay, GAP, f"s3:gpu{k * 3:+d}", 15, dy=18.0, fallIn=True, bounce=0.04)
 away("mMem", GAP, "s3:mem", 15, dy=18.0, fallIn=True, bounce=0.04)
 away("mSsd", GAP, "s3:ssd", 12, dz=12.0)
-away("mDpu", GAP, "s3:nic", 15, dy=18.0, fallIn=True, bounce=0.04)
+away("mDpu", GAP, "s3:nic", 11, dy=6.0, fallIn=True, bounce=0.04)   # 網路卡：此時鏡頭是前面板低視角，從高處落下會被上方讀數帶擋住（layout-check），改從插槽上方約一張卡高處放下
 vis("mGrid", [(W(2), "s3:nic+14")], 3)   # 位置格：s2 起看得到（準系統上的空位），全部裝完後淡掉
 # 站 R：推車從左側畫面外推向機櫃，停在機櫃前（s1「能直接送機房嗎？」）；輪子照推進距離÷半徑轉
 RDUR = 34
