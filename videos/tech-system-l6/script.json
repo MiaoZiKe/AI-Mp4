@@ -365,6 +365,13 @@
       "dur": 1
      },
      {
+      "layer": "lPsu",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "rRack",
       "at": "s1:start-40",
       "until": "s9:start+400",
@@ -961,6 +968,13 @@
      },
      {
       "layer": "lUp",
+      "at": "s1:start-40",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lNext",
       "at": "s1:start-40",
       "until": "s7:voice-16",
       "opacity": 0,
@@ -1579,7 +1593,7 @@
      {
       "at": "gpu-8",
       "dur": 26,
-      "x": 182,
+      "x": 174.8,
       "y": -1.9,
       "d": 124,
       "elev": 48
@@ -1651,8 +1665,8 @@
       "until": "s6:voice-12",
       "cut": true,
       "xy": [
-       275,
-       330
+       765,
+       288
       ]
      }
     ],
@@ -1668,7 +1682,7 @@
       "h": 330,
       "avoid": false,
       "title": "有些 AI 伺服器機型",
-      "tag": "輝達說法",
+      "tag": "輝達 HGX",
       "t": {
        "some": {
         "at": "some"
@@ -1738,7 +1752,7 @@
      {
       "at": "voice-4",
       "dur": 18,
-      "x": 196,
+      "x": 200,
       "y": -2.3,
       "d": 108,
       "elev": 52
@@ -1746,7 +1760,7 @@
      {
       "at": "keep-6",
       "dur": 30,
-      "x": 197.5,
+      "x": 201,
       "y": -2.3,
       "d": 88,
       "elev": 50
@@ -1893,6 +1907,12 @@
       "at": "start",
       "ramp": 12,
       "until": "s9:end"
+     },
+     {
+      "id": "lNextGlow",
+      "at": "l2",
+      "ramp": 6,
+      "until": "s8:end"
      }
     ],
     "labels": [],

@@ -816,7 +816,7 @@ PIPE("hPwrCb1", "hPwr", [[GX + 6.0, 1.7, -14.4], [GX + 6.0, 3.4, -13.8], [GX - 9
 for (const [k, x] of [["a", 2.6], ["b", 6.0]]) BOX(`hPwrPlS${k}`, "hPwr", R2(GX + x - 0.55), R2(GX + x + 0.55), 1.2, 2.0, -14.7, -14.2, "dark");
 for (const [k, x] of [["a", 9.6], ["b", -9.6]]) { BOX(`hPwrPlB${k}`, "hPwr", R2(GX + x - 0.8), R2(GX + x + 0.8), HB + 0.2, HB + 1.5, -13.4, -11.9, "dark"); BOX(`hPwrBr${k}`, "hPwr", R2(GX + x - 0.9), R2(GX + x + 0.9), HB + 1.5, HB + 1.62, -13.5, -11.8, "steel"); }
 // 電纜托架：三根立柱把橫過後緣的電纜撐在托盤上（物理複審：匯流排不再像懸空）
-for (const [k, x, y] of [["a", 8.0, 3.0], ["b", 0.0, 3.4], ["c", -5.5, 3.4]]) { BOX(`hPwrPost${k}`, "hPwr", R2(GX + x - 0.15), R2(GX + x + 0.15), 0.45, R2(y - 0.2), -14.0, -13.7, "dark"); BOX(`hPwrClip${k}`, "hPwr", R2(GX + x - 0.4), R2(GX + x + 0.4), R2(y - 0.3), R2(y - 0.1), -14.1, -13.6, "steel"); }
+for (const [k, x, y] of [["a", 8.0, 3.0], ["b", 0.0, 3.4], ["c", -5.5, 3.4]]) { BOX(`hPwrPost${k}`, "hPwr", R2(GX + x - 0.25), R2(GX + x + 0.25), 0.45, R2(y - 0.2), -14.1, -13.6, "steel2"); BOX(`hPwrClip${k}`, "hPwr", R2(GX + x - 0.55), R2(GX + x + 0.55), R2(y - 0.35), R2(y - 0.05), -14.2, -13.5, "steel"); }
 LAY("hFan", [24, 4, GX, 2.5]);
 const H_FAN = [];
 for (let i = 0; i < 6; i++) H_FAN.push(...FAN(`hFan${i}`, "hFan", R2(GX - 10.25 + i * 4.1), 2.2, 14.6, 3.9));
@@ -877,10 +877,14 @@ const LX = 360, LZ = 0;
 const LF = RACKFRAME("lRackF", "lUp", LX, LZ, 20, 6, 10, { sidePanel: true });   // 機櫃框也算「其餘樓層」：s12 起和上層一起暗掉
 const LZF = LF.z1 - 0.65;
 LAY("lUp", [7, 21, LX, 10]);
-[4.71, 8.37, 12.03].forEach((y, i) => SERVER(`lUp${i}`, "lUp", LX, y, LZF, SW, 3.56, SD, { fanCols: 5, bays: 8, cables: false }));
 P({ id: "lUpBlank", layer: "lUp", shape: "box", size: [SW, 0.42, 0.04], pos: [LX, 0, R2(LZF)], at: Array.from({ length: 9 }, (_, i) => [0, R2(15.75 + i * 0.445), 0]), mat: "bezel" });
 // 第一層：虛線輪廓（機殼底盤、電源模組、風扇牆）→ 實體
 const L1Y = 1.05, L1H = 3.56, lx0 = LX - SW / 2, lx1 = LX + SW / 2, lzb = LZF - SD;
+// r3（機構複審必改 5）：上層改成真的空位——不再放三台裝滿的伺服器；第二層位置（緊貼第一層上方）只畫虛線框，其餘是機櫃框＋頂部空白擋板
+LAY("lNext", [6, 4, LX, 6.5]);
+VDASH("lNextF", "lNext", lx0 + 0.05, lx1 - 0.05, 4.8, 8.2, LZF + 0.05, 0.06, 0.35, 0.22);
+DASHRECT("lNextB", "lNext", lx0 + 0.05, lx1 - 0.05, LZF - SD, LZF, 4.75, 0.06, 0.4, 0.25);
+P({ id: "lNextRail", layer: "lNext", shape: "box", size: [0.06, 0.5, R2(SD * 0.92)], pos: [0, 6.5, R2(LZF - SD / 2)], at: [[R2(lx0 - 0.03), 0, 0], [R2(lx1 + 0.03), 0, 0]], mat: "steel" });
 LAY("lOut", [6, 4, LX, 3]);
 VDASH("lOutF", "lOut", lx0, lx1, L1Y, L1Y + L1H, LZF + 0.05, 0.06, 0.35, 0.22);
 DASHRECT("lOutB", "lOut", lx0, lx1, lzb, LZF, L1Y + 0.05, 0.06, 0.4, 0.25);
@@ -1001,6 +1005,7 @@ actions.vLedR = { type: "pulse", parts: V_R.leds, color: "okC", glow: 1.4, freq:
 actions.vInL = { type: "pulse", _說明: "12-04 r3：只亮鰭片頂端外框細線（淡綠、無光暈），鰭片維持淡金屬", parts: ["vSvLInTopX", "vSvLInTopZ"], color: "nvSoftC", glow: 0.7, freq: 0.01, halo: 0, steady: true };
 actions.vInR = { type: "pulse", _說明: "同上", parts: ["vSvRInTopX", "vSvRInTopZ"], color: "nvSoftC", glow: 0.7, freq: 0.01, halo: 0, steady: true };
 actions.vFanSpin = { type: "rotate", parts: [...V_L.fans, ...V_R.fans], axis: [0, 0, 1], rps: 1.2 };
+actions.lNextGlow = { type: "pulse", _說明: "r3：念到「第二層」時，第一層上方的空位虛線框亮起", parts: ["lNextFH", "lNextFV", "lNextBX", "lNextBZ"], color: "dashC", glow: 1.2, freq: 1.0, halo: 0.5 };
 actions.lOutGlow = { type: "pulse", parts: ["lOutFH", "lOutFV", "lOutBX", "lOutBZ"], color: "dashC", glow: 1.2, freq: 1.0, halo: 0.5 };
 actions.lCaseHi = { type: "pulse", parts: ["lCaseFl", "lCaseFlIn"], color: "lampY", glow: 1.0, freq: 0.01, halo: 0.4, steady: true };
 actions.lPsuHi = { type: "pulse", _說明: "12-04 r3：只亮拉把與狀態燈，外殼維持不透明金屬", parts: ["lPsu0Hdl", "lPsu1Hdl", "lPsu0Led", "lPsu1Led", "lPsu0HdlIn", "lPsu1HdlIn", "lPsu0LedIn", "lPsu1LedIn"], color: "lampY", glow: 1.0, freq: 0.01, halo: 0, steady: true };
@@ -1017,7 +1022,7 @@ Object.assign(anchors, {
   mWall: A("mWall", [MX, 19.8, WZ - 0.3], 0, -80),
   hCaseTop: A("hCaseB", [GX - 5, hcH, hcz0 + 0.4], 0, -100),
   hWaitCpu: A("hWait", [GX + 25.0, 1.3, -0.8], 80, 0), hWaitMem: A("hWait", [GX + 20.3, 0.75, 2.0], 80, 60),
-  hGpu: A("hSw", [R2(GX - 5.2), R2(HB + 0.15), 0], 0, -120), hLink: A("hSw", [HSW[1], HB + 1.2, 0], 0, -120),
+  hGpu: A("hBoard", [R2(GX - 5.2), R2(HB + 0.05), -3.0], 0, -120), hLink: A("hSw", [HSW[1], HB + 1.2, 0], 0, -120),
   hCase: A("hCaseL", [hcx0, hcH, -4], -80, -100), hPsu: A("hPsu", [GX + 6, 2.3, -16.6], 0, -100), hFan: A("hFan", [GX + 8.2, 2.2, 14.9], 60, 0),
   lCase: A("lCase", [lx0, L1Y + 0.1, LZF - 2], -80, -60), lPsu: A("lPsu", [LX + 1.95, L1Y + 1.0, LZF - 0.3], 80, -80), lFan: A("lFan", [LX - 1.5, L1Y + L1H - 0.2, LZF - 0.1], 0, -80),
   kKit: A("kKit", [KX, KY + KH + 1.0, KZ], 0, -100),

@@ -18,7 +18,7 @@ const CT = CARD_CONTENT_TOP;
 const Card: React.FC<{ o: Overlay3D; k: number; W: number; Hh: number; children: React.ReactNode }> = ({ o, k, W, Hh, children }) => (
   <div style={{ position: "absolute", left: o.x ?? L.X, top: o.y ?? 900, width: W, height: Hh, opacity: k, background: H.cardCompare, border: `2px solid ${H.lineSoft}`, boxSizing: "border-box", overflow: "hidden" }}>
     {o.title ? <div style={{ ...zh(CARD_HEAD.px, onC(H.line), 800), ...cardTitleBox(), background: H.line, zIndex: 2 }}>{o.title}</div> : null}
-    {o.tag ? <div style={{ position: "absolute", right: 16, top: 14, ...zh(28, H.text2, 600), zIndex: 2 }}>{o.tag}</div> : null}
+    {o.tag ? <div style={{ position: "absolute", right: 16, top: 14, ...zh(30, H.text2, 600), zIndex: 2 }}>{o.tag}</div> : null}
     {children}
   </div>
 );
@@ -34,7 +34,7 @@ const Arr: React.FC<{ x1: number; y: number; x2: number; c: string; w?: number }
 const LogoPlate: React.FC<{ id: string; x: number; y: number; w: number; h: number; a: number; lh?: number }> = ({ id, x, y, w, h, a, lh = 52 }) => {
   const lw = Math.min(logoW(id, lh), w - 48), hh = lw < logoW(id, lh) ? lh * lw / logoW(id, lh) : lh;
   return (<g opacity={al(a)}><rect x={x} y={y} width={w} height={h} fill="#FFFFFF" stroke={a > 0.5 ? H.amber : H.lineSoft} strokeWidth={a > 0.5 ? 4 : 1.5} />
-    <LogoSvg id={id} x={x + (w - lw) / 2} y={y + (h - hh) / 2} h={hh} /></g>);
+    {a > 0.5 ? <LogoSvg id={id} x={x + (w - lw) / 2} y={y + (h - hh) / 2} h={hh} /> : null}</g>);
 };
 // 零件小塊：實線＝已裝好、虛線＝還沒裝
 const Part: React.FC<{ x: number; y: number; w: number; h: number; t: string; a: number; done: boolean; px?: number }> = ({ x, y, w, h, t, a, done, px = 28 }) => (<g opacity={al(a)}>
@@ -53,7 +53,7 @@ const Hook: React.FC<P> = ({ o, f, k }) => {
     <Part x={40} y={CT + 40} w={250} h={110} t="處理器？" a={cp} done={false} px={36} />
     <Row x={40} y={CT + 196} t="其實不是" c={H.amber} a={no} />
     <line x1={330} y1={CT + 4} x2={330} y2={CT + 216} stroke={H.lineSoft} strokeWidth={3} />
-    <text x={360} y={CT + 46} style={zh(28, H.text2, 800)} opacity={al(cs)}>先裝的是</text>
+    <text x={360} y={CT + 46} style={zh(30, H.text2, 800)} opacity={al(cs)}>先裝的是</text>
     <Part x={360} y={CT + 70} w={170} h={110} t="機殼" a={cs} done px={34} />
     <Part x={548} y={CT + 70} w={170} h={110} t="電源" a={ps} done px={34} />
     <Part x={736} y={CT + 70} w={170} h={110} t="風扇" a={fn} done px={34} />
@@ -66,21 +66,21 @@ const Shell: React.FC<P> = ({ o, f, k }) => {
     <g opacity={al(hs)}><path d={`M40,${CT + 90} L170,${CT + 20} L300,${CT + 90} V${CT + 200} H40 Z`} fill="#F2EEE6" stroke={DARK} strokeWidth={4} />
       <rect x={110} y={CT + 130} width={120} height={70} fill="none" stroke={DARK} strokeWidth={3} /></g>
     <Row x={340} y={CT + 52} t="毛胚屋" c={H.text2} a={hs} />
-    <Part x={340} y={CT + 80} w={180} h={64} t="格局做好" a={pl} done px={28} />
-    <Part x={540} y={CT + 80} w={180} h={64} t="水電做好" a={pp} done px={28} />
-    <Part x={740} y={CT + 80} w={190} h={64} t="家具還沒搬" a={fu} done={false} px={28} />
-    <text x={340} y={CT + 196} style={zh(28, H.amber, 900)} opacity={al(fu)}>要住人還早</text>
+    <Part x={340} y={CT + 80} w={180} h={64} t="格局做好" a={pl} done px={30} />
+    <Part x={540} y={CT + 80} w={180} h={64} t="水電做好" a={pp} done px={30} />
+    <Part x={740} y={CT + 80} w={190} h={64} t="家具還沒搬" a={fu} done={false} px={30} />
+    <text x={340} y={CT + 196} style={zh(30, H.amber, 900)} opacity={al(fu)}>要住人還早</text>
   </Sv></Card>);
 };
 // ── l6-bare：準系統＝已裝好／還沒裝 ──
 const Bare: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, a1 = on(f, T(o, "first")), cs = on(f, T(o, "case")), ps = on(f, T(o, "psu")), fn = on(f, T(o, "fan")), bd = on(f, T(o, "board")), cp = on(f, T(o, "cpu")), mm = on(f, T(o, "mem"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <text x={30} y={CT + 36} style={zh(28, H.text2, 800)} opacity={al(a1)}>已裝好</text>
-    <Part x={30} y={CT + 56} w={104} h={72} t="機殼" a={cs} done px={28} /><Part x={146} y={CT + 56} w={104} h={72} t="電源" a={ps} done px={28} />
-    <Part x={262} y={CT + 56} w={104} h={72} t="風扇" a={fn} done px={28} /><Part x={378} y={CT + 56} w={104} h={72} t="主板" a={bd} done px={28} />
+    <text x={30} y={CT + 36} style={zh(30, H.text2, 800)} opacity={al(a1)}>已裝好</text>
+    <Part x={30} y={CT + 56} w={104} h={72} t="機殼" a={cs} done px={30} /><Part x={146} y={CT + 56} w={104} h={72} t="電源" a={ps} done px={30} />
+    <Part x={262} y={CT + 56} w={104} h={72} t="風扇" a={fn} done px={30} /><Part x={378} y={CT + 56} w={104} h={72} t="主板" a={bd} done px={30} />
     <line x1={514} y1={CT + 4} x2={514} y2={CT + 216} stroke={H.lineSoft} strokeWidth={3} />
-    <text x={540} y={CT + 36} style={zh(28, H.text2, 800)} opacity={al(cp)}>還沒裝</text>
+    <text x={540} y={CT + 36} style={zh(30, H.text2, 800)} opacity={al(cp)}>還沒裝</text>
     <Part x={540} y={CT + 56} w={180} h={72} t="處理器" a={cp} done={false} px={30} /><Part x={740} y={CT + 56} w={180} h={72} t="記憶體" a={mm} done={false} px={30} />
     <text x={30} y={CT + 192} style={zh(40, H.amber, 900)} opacity={al(Math.max(cp, mm))}>＝ 第一層</text>
   </Sv></Card>);
@@ -102,10 +102,10 @@ const Hgx: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, sm = on(f, T(o, "some")), nv = on(f, T(o, "nv")), gp = on(f, T(o, "gpu"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <LogoPlate id="nvidia" x={24} y={CT + 14} w={230} h={80} a={nv} lh={36} />
-    <text x={139} y={CT + 128} textAnchor="middle" style={zh(28, H.text, 900)} opacity={al(nv)}>輝達</text>
-    <text x={139} y={CT + 168} textAnchor="middle" style={zh(22, H.text2, 800)} opacity={al(sm)}>有些 AI 伺服器機型</text>
+    <text x={139} y={CT + 128} textAnchor="middle" style={zh(30, H.text, 900)} opacity={al(nv)}>輝達</text>
+    <text x={139} y={CT + 168} textAnchor="middle" style={zh(30, H.text2, 800)} opacity={al(sm)}>有些機型</text>
     <g opacity={al(gp)}><Board8 x={330} y={CT + 30} /></g>
-    <text x={330} y={CT + 216} style={zh(26, H.text, 900)} opacity={al(gp)}>繪圖晶片基板</text>
+    <text x={330} y={CT + 216} style={zh(30, H.text, 900)} opacity={al(gp)}>繪圖晶片基板</text>
     <Arr x1={580} y={CT + 105} x2={640} c={BLUE} />
     <Part x={650} y={CT + 60} w={260} h={90} t="規格就搭載" a={gp} done px={34} />
   </Sv></Card>);
@@ -114,9 +114,9 @@ const Hgx: React.FC<P> = ({ o, f, k }) => {
 const Why: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, wy = on(f, T(o, "why")), sp = on(f, T(o, "spec")), cu = on(f, T(o, "cust")), kp = on(f, T(o, "keep"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <Part x={30} y={CT + 20} w={150} h={64} t="處理器" a={Math.max(wy, sp)} done={false} px={26} /><Part x={196} y={CT + 20} w={150} h={64} t="記憶體" a={Math.max(wy, sp)} done={false} px={26} />
-    <Row x={30} y={CT + 128} t="規格可以等買方決定" c={BLUE} a={cu} px={28} />
-    <Row x={30} y={CT + 184} t="先不裝才好改" c={H.amber} a={kp} px={28} />
+    <Part x={30} y={CT + 20} w={150} h={64} t="處理器" a={Math.max(wy, sp)} done={false} px={30} /><Part x={196} y={CT + 20} w={150} h={64} t="記憶體" a={Math.max(wy, sp)} done={false} px={30} />
+    <Row x={30} y={CT + 128} t="規格可以等買方決定" c={BLUE} a={cu} px={30} />
+    <Row x={30} y={CT + 184} t="先不裝才好改" c={H.amber} a={kp} px={30} />
     <line x1={490} y1={CT + 4} x2={490} y2={CT + 216} stroke={H.lineSoft} strokeWidth={3} />
     <Part x={530} y={CT + 40} w={180} h={80} t="買方決定" a={cu} done={false} px={32} />
     <Arr x1={718} y={CT + 80} x2={768} c={BLUE} />
@@ -143,7 +143,7 @@ const Cta: React.FC<P> = ({ o, f, k }) => {
     <g opacity={al(kw)}><path d={`M40,${CT + 16} h560 a16,16 0 0 1 16,16 v120 a16,16 0 0 1 -16,16 h-470 l-34,34 v-34 h-56 a16,16 0 0 1 -16,-16 v-120 a16,16 0 0 1 16,-16 Z`} fill="#FFFFFF" stroke={H.amber} strokeWidth={4} />
       <text x={328} y={CT + 112} textAnchor="middle" style={zh(56, H.text, 900)}>留言「準系統」</text></g>
     <g opacity={al(sd)}>{[0, 1, 2, 3].map((i) => <line key={i} x1={660} y1={CT + 40 + i * 36} x2={660 + 240 - (i % 2) * 60} y2={CT + 40 + i * 36} stroke={H.text2} strokeWidth={6} strokeDasharray="14 10" />)}
-      <text x={660} y={CT + 200} style={zh(26, H.text, 900)}>完整解說傳給你</text></g>
+      <text x={660} y={CT + 200} style={zh(30, H.text, 900)}>完整解說傳給你</text></g>
   </Sv></Card>);
 };
 
