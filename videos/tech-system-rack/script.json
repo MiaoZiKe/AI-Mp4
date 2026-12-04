@@ -250,13 +250,13 @@
      {
       "id": "yRoll",
       "at": "lc",
-      "ramp": 40
+      "ramp": 90
      },
      {
       "id": "rLedOn",
       "at": "pwr",
       "ramp": 18,
-      "until": "s4:run"
+      "until": "s2:host"
      },
      {
       "id": "rLedCycle",
@@ -412,8 +412,8 @@
       "layer": "yDolly",
       "at": "s1:lc",
       "until": "s9:start+400",
-      "dur": 40,
-      "dx": 24.0
+      "dur": 90,
+      "dx": 16.0
      },
      {
       "layer": "rCmpT",
@@ -487,9 +487,9 @@
      },
      {
       "layer": "qRing",
-      "at": "s5:lc+3",
-      "until": "s5:lc+12",
-      "dur": 5,
+      "at": "s5:lc+10",
+      "until": "s5:lc+16",
+      "dur": 3,
       "dx": -0.45,
       "spring": {
        "tau": 3,
@@ -498,17 +498,59 @@
      },
      {
       "layer": "qPop",
-      "at": "s5:lc+9",
+      "at": "s5:lc+10",
       "until": "s9:start+400",
-      "dur": 7,
-      "dx": -1.5
+      "dur": 6,
+      "dx": -0.76
+     },
+     {
+      "layer": "qSp1",
+      "at": "s5:lc+10",
+      "until": "s9:start+400",
+      "dur": 6,
+      "dx": -0.127
+     },
+     {
+      "layer": "qSp2",
+      "at": "s5:lc+10",
+      "until": "s9:start+400",
+      "dur": 6,
+      "dx": -0.253
+     },
+     {
+      "layer": "qSp3",
+      "at": "s5:lc+10",
+      "until": "s9:start+400",
+      "dur": 6,
+      "dx": -0.38
+     },
+     {
+      "layer": "qSp4",
+      "at": "s5:lc+10",
+      "until": "s9:start+400",
+      "dur": 6,
+      "dx": -0.507
+     },
+     {
+      "layer": "qSp5",
+      "at": "s5:lc+10",
+      "until": "s9:start+400",
+      "dur": 6,
+      "dx": -0.633
+     },
+     {
+      "layer": "qSp6",
+      "at": "s5:lc+10",
+      "until": "s9:start+400",
+      "dur": 6,
+      "dx": -0.76
      },
      {
       "layer": "tTruck",
       "at": "s1:start-40",
-      "until": "s6:start",
-      "dur": 44,
-      "dx": -24.0
+      "until": "s6:voice-26",
+      "dur": 66,
+      "dx": -18.0
      },
      {
       "layer": "rSideR",
@@ -705,7 +747,21 @@
      },
      {
       "layer": "yDolly",
-      "at": "s1:lc+44",
+      "at": "s1:lc+94",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hBench",
+      "at": "s1:start-40",
+      "until": "s2:host-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hBench",
+      "at": "s2:box+2",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -796,6 +852,104 @@
      },
      {
       "layer": "qMan",
+      "at": "s6:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp0",
+      "at": "s1:start-40",
+      "until": "s5:us-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp0",
+      "at": "s6:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp1",
+      "at": "s1:start-40",
+      "until": "s5:us-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp1",
+      "at": "s6:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp2",
+      "at": "s1:start-40",
+      "until": "s5:us-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp2",
+      "at": "s6:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp3",
+      "at": "s1:start-40",
+      "until": "s5:us-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp3",
+      "at": "s6:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp4",
+      "at": "s1:start-40",
+      "until": "s5:us-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp4",
+      "at": "s6:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp5",
+      "at": "s1:start-40",
+      "until": "s5:us-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp5",
+      "at": "s6:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp6",
+      "at": "s1:start-40",
+      "until": "s5:us-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qSp6",
       "at": "s6:voice+5",
       "until": "s9:start+400",
       "opacity": 0,
@@ -1024,7 +1178,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "Klockwood 術語表；美超微手冊；技嘉詞彙表；11/20–22 文章"
+    "Klockwood；美超微；技嘉；11/20–22 文章"
    ],
    "props": {
     "zoom": [
@@ -1044,21 +1198,22 @@
       "elev": 12
      },
      {
-      "at": "host-2",
-      "dur": 30,
-      "x": -4.85,
-      "y": 13.9,
-      "d": 24.0,
-      "elev": 34,
-      "yaw": -0.6
+      "at": "host",
+      "dur": 1,
+      "x": 300,
+      "y": 3.4,
+      "d": 30.0,
+      "elev": 38,
+      "yaw": 0.18
      },
      {
-      "at": "box-2",
-      "dur": 30,
+      "at": "box",
+      "dur": 1,
       "x": 0.5,
       "y": 12.0,
       "d": 82.0,
-      "elev": 22
+      "elev": 22,
+      "yaw": -0.78
      }
     ],
     "run": [
@@ -1099,12 +1254,37 @@
      },
      {
       "id": "rLedOn",
-      "at": "start",
-      "ramp": 1,
+      "at": "bus+8",
+      "ramp": 18,
       "until": "s4:run"
+     },
+     {
+      "id": "hHeroS",
+      "at": "host",
+      "ramp": 8,
+      "until": "box"
+     },
+     {
+      "id": "hHeroR",
+      "at": "host+4",
+      "ramp": 8,
+      "until": "box"
      }
     ],
     "labels": [
+     {
+      "part": "hCold",
+      "text": "冷板",
+      "en": "Cold plates",
+      "color": "amber",
+      "at": "host+6",
+      "until": "box-1",
+      "cut": true,
+      "xy": [
+       800,
+       430
+      ]
+     },
      {
       "part": "rCbl",
       "text": "銅線",
@@ -1270,7 +1450,7 @@
      {
       "at": "enough-6",
       "dur": 30,
-      "x": 72.5,
+      "x": 80.0,
       "y": 2.75,
       "d": 11.0,
       "elev": 4
@@ -1683,19 +1863,21 @@
      },
      {
       "at": "link-2",
-      "dur": 36,
-      "x": 0.5,
-      "y": 16.5,
-      "d": 60.0,
-      "elev": 6
+      "dur": 40,
+      "x": 0,
+      "y": 11.6,
+      "d": 71.76,
+      "elev": 10,
+      "yaw": -0.45
      },
      {
       "at": "cyc-2",
-      "dur": 36,
-      "x": 0.5,
-      "y": 6.0,
-      "d": 60.0,
-      "elev": 8
+      "dur": 40,
+      "x": 0,
+      "y": 11.6,
+      "d": 71.76,
+      "elev": 12,
+      "yaw": 0.45
      },
      {
       "at": "us+0",
@@ -1899,29 +2081,13 @@
       "y": 12.0,
       "d": 84.0,
       "elev": 12
-     },
-     {
-      "at": "plug-2",
-      "dur": 30,
-      "x": 241.0,
-      "y": 3.0,
-      "d": 30.0,
-      "elev": 16
-     },
-     {
-      "at": "qnt-2",
-      "dur": 40,
-      "x": 243.5,
-      "y": 10.1,
-      "d": 143.0,
-      "elev": 12
      }
     ],
     "run": [
      {
       "id": "tRoll",
-      "at": "start",
-      "ramp": 50
+      "at": "voice-26",
+      "ramp": 66
      },
      {
       "id": "dLedOn",
@@ -1976,8 +2142,8 @@
       "until": "s7:voice-16",
       "cut": true,
       "xy": [
-       760,
-       380
+       880,
+       330
       ]
      }
     ],
