@@ -3,15 +3,15 @@
  "styleVersion": 3,
  "fps": 30,
  "timeline": "v2",
- "totalFrames": 2025,
- "totalSec": 67.5,
+ "totalFrames": 2128,
+ "totalSec": 70.93,
  "scenes": [
   {
    "id": "s1",
    "startFrame": 0,
-   "durationFrames": 174,
+   "durationFrames": 184,
    "startSec": 0,
-   "durationSec": 5.8,
+   "durationSec": 6.13,
    "component": "ThreeScene",
    "beat": "hook",
    "transition": {
@@ -20,116 +20,129 @@
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 9,
+    "endFrame": 156,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "rack",
      "text": "一櫃",
-     "frame": 0,
-     "sceneFrame": 0
+     "hl": true,
+     "frame": 9,
+     "sceneFrame": 9
     },
     {
      "id": "nv",
      "text": "輝達",
-     "frame": 18,
-     "sceneFrame": 18
+     "hl": true,
+     "frame": 30,
+     "sceneFrame": 30
     },
     {
      "id": "ai",
      "text": "伺服器",
-     "frame": 60,
-     "sceneFrame": 60
+     "hl": true,
+     "frame": 65,
+     "sceneFrame": 65
     },
     {
      "id": "free",
      "text": "想怎麼做",
-     "frame": 96,
-     "sceneFrame": 96
+     "frame": 109,
+     "sceneFrame": 109
     }
    ],
-   "stillFrame": 173,
+   "stillFrame": 169,
    "subtitles": [
     {
      "zh": "一櫃用輝達晶片的",
      "en": "A rack of AI servers",
      "startFrame": 0,
-     "endFrame": 44
+     "endFrame": 52
     },
     {
      "zh": "AI 伺服器",
      "en": "built on NVIDIA chips:",
-     "startFrame": 44,
-     "endFrame": 74
+     "startFrame": 52,
+     "endFrame": 87
     },
     {
      "zh": "系統廠想怎麼做",
      "en": "can system makers build them",
-     "startFrame": 74,
-     "endFrame": 116
+     "startFrame": 87,
+     "endFrame": 129
     },
     {
      "zh": "就怎麼做嗎？",
      "en": "any way they like?",
-     "startFrame": 116,
-     "endFrame": 176
+     "startFrame": 129,
+     "endFrame": 181
     }
    ],
    "narration": "一櫃用輝達晶片的 AI 伺服器，系統廠想怎麼做就怎麼做嗎？"
   },
   {
    "id": "s2",
-   "startFrame": 174,
-   "durationFrames": 150,
-   "startSec": 5.8,
-   "durationSec": 5,
+   "startFrame": 169,
+   "durationFrames": 170,
+   "startSec": 5.63,
+   "durationSec": 5.67,
    "component": "ThreeScene",
    "beat": "hook",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 184,
+    "endFrame": 311,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "nv",
      "text": "輝達",
-     "frame": 191,
-     "sceneFrame": 17
+     "hl": true,
+     "frame": 198,
+     "sceneFrame": 29
     },
     {
      "id": "print",
      "text": "參考藍圖",
-     "frame": 240,
-     "sceneFrame": 66
+     "frame": 242,
+     "sceneFrame": 73
     },
     {
      "id": "pick",
      "text": "選用",
-     "frame": 288,
-     "sceneFrame": 114
+     "hl": true,
+     "frame": 299,
+     "sceneFrame": 130
     }
    ],
-   "stillFrame": 323,
+   "stillFrame": 324,
    "subtitles": [
     {
      "zh": "其實輝達先畫好了",
      "en": "Actually, NVIDIA first drew",
-     "startFrame": 176,
-     "endFrame": 223
+     "startFrame": 181,
+     "endFrame": 227
     },
     {
      "zh": "一套參考藍圖",
      "en": "a reference blueprint",
-     "startFrame": 223,
-     "endFrame": 260
+     "startFrame": 227,
+     "endFrame": 271
     },
     {
      "zh": "讓系統廠選用",
      "en": "for system makers to adopt.",
-     "startFrame": 260,
-     "endFrame": 326
+     "startFrame": 271,
+     "endFrame": 336
     }
    ],
    "narration": "其實輝達先畫好了一套參考藍圖，讓系統廠選用。"
@@ -137,754 +150,834 @@
   {
    "id": "s3",
    "startFrame": 324,
-   "durationFrames": 168,
+   "durationFrames": 203,
    "startSec": 10.8,
-   "durationSec": 5.6,
+   "durationSec": 6.77,
    "component": "ThreeScene",
    "beat": "analogy",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 339,
+    "endFrame": 504,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "chain",
      "text": "連鎖店",
-     "frame": 335,
-     "sceneFrame": 11
+     "hl": true,
+     "frame": 354,
+     "sceneFrame": 30
     },
     {
      "id": "plan",
      "text": "設計圖",
-     "frame": 383,
-     "sceneFrame": 59
+     "frame": 401,
+     "sceneFrame": 77
     },
     {
      "id": "pos",
      "text": "設備放哪",
-     "frame": 420,
-     "sceneFrame": 96
+     "hl": true,
+     "frame": 453,
+     "sceneFrame": 129
     },
     {
      "id": "port",
      "text": "接口多大",
-     "frame": 444,
-     "sceneFrame": 120
+     "frame": 481,
+     "sceneFrame": 157
     }
    ],
-   "stillFrame": 491,
+   "stillFrame": 512,
    "subtitles": [
     {
      "zh": "像連鎖店的",
      "en": "Like a chain store's",
-     "startFrame": 326,
-     "endFrame": 355
+     "startFrame": 336,
+     "endFrame": 374
     },
     {
      "zh": "公版店面設計圖",
      "en": "standard floor plan:",
-     "startFrame": 355,
-     "endFrame": 398
+     "startFrame": 374,
+     "endFrame": 428
     },
     {
      "zh": "先標好設備放哪",
      "en": "it marks where equipment goes",
-     "startFrame": 398,
-     "endFrame": 440
+     "startFrame": 428,
+     "endFrame": 478
     },
     {
      "zh": "接口多大",
      "en": "and how big the hookups are,",
-     "startFrame": 440,
-     "endFrame": 493
+     "startFrame": 478,
+     "endFrame": 524
     }
    ],
    "narration": "像連鎖店的公版店面設計圖：先標好設備放哪、接口多大，"
   },
   {
    "id": "s4",
-   "startFrame": 492,
-   "durationFrames": 105,
-   "startSec": 16.4,
-   "durationSec": 3.5,
+   "startFrame": 512,
+   "durationFrames": 125,
+   "startSec": 17.07,
+   "durationSec": 4.17,
    "component": "ThreeScene",
    "beat": "analogy",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 527,
+    "endFrame": 614,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "build",
      "text": "照圖施工",
-     "frame": 496,
-     "sceneFrame": 4
+     "hl": true,
+     "frame": 533,
+     "sceneFrame": 21
     },
     {
      "id": "arrive",
      "text": "一送到",
-     "frame": 532,
-     "sceneFrame": 40
+     "hl": true,
+     "frame": 578,
+     "sceneFrame": 66
     },
     {
      "id": "fit",
      "text": "裝得上",
-     "frame": 555,
-     "sceneFrame": 63
+     "hl": true,
+     "frame": 600,
+     "sceneFrame": 88
     }
    ],
-   "stillFrame": 596,
+   "stillFrame": 622,
    "subtitles": [
     {
      "zh": "照圖施工",
      "en": "build to the plan,",
-     "startFrame": 493,
-     "endFrame": 516
+     "startFrame": 524,
+     "endFrame": 564
     },
     {
      "zh": "設備一送到",
      "en": "and once equipment arrives",
-     "startFrame": 516,
-     "endFrame": 545
+     "startFrame": 564,
+     "endFrame": 591
     },
     {
      "zh": "就裝得上",
      "en": "it fits right in;",
-     "startFrame": 545,
-     "endFrame": 598
+     "startFrame": 591,
+     "endFrame": 634
     }
    ],
    "narration": "照圖施工，設備一送到就裝得上；"
   },
   {
    "id": "s5",
-   "startFrame": 597,
-   "durationFrames": 81,
-   "startSec": 19.9,
-   "durationSec": 2.7,
+   "startFrame": 622,
+   "durationFrames": 98,
+   "startSec": 20.73,
+   "durationSec": 3.27,
    "component": "ThreeScene",
    "beat": "analogy",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 637,
+    "endFrame": 692,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "size",
      "text": "店面大小",
-     "frame": 601,
-     "sceneFrame": 4
+     "hl": true,
+     "frame": 637,
+     "sceneFrame": 15
     },
     {
      "id": "own",
      "text": "自己選",
-     "frame": 636,
-     "sceneFrame": 39
+     "hl": true,
+     "frame": 677,
+     "sceneFrame": 55
     }
    ],
-   "stillFrame": 677,
+   "stillFrame": 705,
    "subtitles": [
     {
      "zh": "店面大小",
      "en": "the store size",
-     "startFrame": 598,
-     "endFrame": 621
+     "startFrame": 634,
+     "endFrame": 662
     },
     {
      "zh": "各店自己選",
      "en": "each shop picks itself.",
-     "startFrame": 621,
-     "endFrame": 680
+     "startFrame": 662,
+     "endFrame": 717
     }
    ],
    "narration": "店面大小，各店自己選。"
   },
   {
    "id": "s6",
-   "startFrame": 678,
-   "durationFrames": 243,
-   "startSec": 22.6,
-   "durationSec": 8.1,
+   "startFrame": 705,
+   "durationFrames": 271,
+   "startSec": 23.5,
+   "durationSec": 9.03,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 720,
+    "endFrame": 953,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "mgx",
      "text": "模組化參考設計",
-     "frame": 701,
-     "sceneFrame": 23
+     "hl": true,
+     "frame": 734,
+     "sceneFrame": 29
     },
     {
      "id": "case",
      "text": "機殼",
-     "frame": 784,
-     "sceneFrame": 106
+     "frame": 822,
+     "sceneFrame": 117
     },
     {
      "id": "gpu",
      "text": "繪圖晶片",
-     "frame": 802,
-     "sceneFrame": 124
+     "hl": true,
+     "frame": 844,
+     "sceneFrame": 139
     },
     {
      "id": "cpu",
      "text": "處理器",
-     "frame": 826,
-     "sceneFrame": 148
+     "hl": true,
+     "frame": 873,
+     "sceneFrame": 168
     },
     {
      "id": "dpu",
      "text": "網路晶片",
-     "frame": 844,
-     "sceneFrame": 166
+     "hl": true,
+     "frame": 897,
+     "sceneFrame": 192
     },
     {
      "id": "how",
      "text": "怎麼接",
-     "frame": 879,
-     "sceneFrame": 201
+     "hl": true,
+     "frame": 938,
+     "sceneFrame": 233
     }
    ],
-   "stillFrame": 920,
+   "stillFrame": 961,
    "subtitles": [
     {
      "zh": "輝達的模組化參考設計",
      "en": "NVIDIA's modular reference design",
-     "startFrame": 680,
-     "endFrame": 738
+     "startFrame": 717,
+     "endFrame": 769
     },
     {
      "zh": "也是這樣",
      "en": "works the same way:",
-     "startFrame": 738,
-     "endFrame": 762
+     "startFrame": 769,
+     "endFrame": 801
     },
     {
      "zh": "先定好機殼裡",
      "en": "it first sets, inside the chassis,",
-     "startFrame": 762,
-     "endFrame": 798
+     "startFrame": 801,
+     "endFrame": 840
     },
     {
      "zh": "繪圖晶片 處理器",
      "en": "where GPUs and CPUs",
-     "startFrame": 798,
-     "endFrame": 840
+     "startFrame": 840,
+     "endFrame": 894
     },
     {
      "zh": "網路晶片放哪",
      "en": "and networking chips go",
-     "startFrame": 840,
-     "endFrame": 875
+     "startFrame": 894,
+     "endFrame": 934
     },
     {
      "zh": "怎麼接",
      "en": "and how they connect,",
-     "startFrame": 875,
-     "endFrame": 922
+     "startFrame": 934,
+     "endFrame": 973
     }
    ],
    "narration": "輝達的模組化參考設計也是這樣：先定好機殼裡，繪圖晶片、處理器、網路晶片放哪、怎麼接，"
   },
   {
    "id": "s7",
-   "startFrame": 921,
-   "durationFrames": 144,
-   "startSec": 30.7,
-   "durationSec": 4.8,
+   "startFrame": 961,
+   "durationFrames": 169,
+   "startSec": 32.03,
+   "durationSec": 5.63,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 976,
+    "endFrame": 1102,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "pick",
      "text": "再挑",
-     "frame": 942,
-     "sceneFrame": 21
+     "hl": true,
+     "frame": 994,
+     "sceneFrame": 33
     },
     {
      "id": "mix",
      "text": "哪幾樣",
-     "frame": 966,
-     "sceneFrame": 45
+     "hl": true,
+     "frame": 1018,
+     "sceneFrame": 57
     },
     {
      "id": "nv",
      "text": "輝達說",
-     "frame": 983,
-     "sceneFrame": 62
+     "frame": 1049,
+     "sceneFrame": 88
     },
     {
      "id": "many",
      "text": "一百多款",
-     "frame": 1018,
-     "sceneFrame": 97
+     "hl": true,
+     "frame": 1082,
+     "sceneFrame": 121
     }
    ],
-   "stillFrame": 1064,
+   "stillFrame": 1115,
    "subtitles": [
     {
      "zh": "系統廠再挑",
      "en": "Then system makers choose",
-     "startFrame": 922,
-     "endFrame": 950
+     "startFrame": 973,
+     "endFrame": 1003
     },
     {
      "zh": "要搭哪幾樣",
      "en": "which ones to combine.",
-     "startFrame": 950,
-     "endFrame": 979
+     "startFrame": 1003,
+     "endFrame": 1045
     },
     {
      "zh": "輝達說",
      "en": "NVIDIA says",
-     "startFrame": 979,
-     "endFrame": 996
+     "startFrame": 1045,
+     "endFrame": 1061
     },
     {
      "zh": "能組出一百多款",
      "en": "over 100 combinations are possible.",
-     "startFrame": 996,
-     "endFrame": 1067
+     "startFrame": 1061,
+     "endFrame": 1127
     }
    ],
    "narration": "系統廠再挑要搭哪幾樣。輝達說能組出一百多款。"
   },
   {
    "id": "s8",
-   "startFrame": 1065,
-   "durationFrames": 225,
-   "startSec": 35.5,
-   "durationSec": 7.5,
+   "startFrame": 1115,
+   "durationFrames": 237,
+   "startSec": 37.17,
+   "durationSec": 7.9,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1130,
+    "endFrame": 1329,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "other",
      "text": "另一套做法",
-     "frame": 1070,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 1130,
+     "sceneFrame": 15
     },
     {
      "id": "nv",
      "text": "輝達",
-     "frame": 1123,
-     "sceneFrame": 58
+     "hl": true,
+     "frame": 1182,
+     "sceneFrame": 67
     },
     {
      "id": "eight",
      "text": "八顆",
-     "frame": 1141,
-     "sceneFrame": 76
+     "frame": 1199,
+     "sceneFrame": 84
     },
     {
      "id": "board",
      "text": "同一塊主板",
-     "frame": 1189,
-     "sceneFrame": 124
+     "hl": true,
+     "frame": 1251,
+     "sceneFrame": 136
     },
     {
      "id": "link",
      "text": "高速通道",
-     "frame": 1230,
-     "sceneFrame": 165
+     "hl": true,
+     "frame": 1297,
+     "sceneFrame": 182
     }
    ],
-   "stillFrame": 1289,
+   "stillFrame": 1337,
    "subtitles": [
     {
      "zh": "另一套做法",
      "en": "Another approach:",
-     "startFrame": 1067,
-     "endFrame": 1096
+     "startFrame": 1127,
+     "endFrame": 1156
     },
     {
      "zh": "常見的是輝達把",
      "en": "commonly, NVIDIA puts",
-     "startFrame": 1096,
-     "endFrame": 1137
+     "startFrame": 1156,
+     "endFrame": 1195
     },
     {
      "zh": "八顆繪圖晶片",
      "en": "eight GPUs",
-     "startFrame": 1137,
-     "endFrame": 1173
+     "startFrame": 1195,
+     "endFrame": 1235
     },
     {
      "zh": "裝在同一塊主板上",
      "en": "on a single baseboard,",
-     "startFrame": 1173,
-     "endFrame": 1220
+     "startFrame": 1235,
+     "endFrame": 1286
     },
     {
      "zh": "用高速通道連好",
      "en": "linked by high-speed connections,",
-     "startFrame": 1220,
-     "endFrame": 1291
+     "startFrame": 1286,
+     "endFrame": 1349
     }
    ],
    "narration": "另一套做法：常見的是輝達把八顆繪圖晶片裝在同一塊主板上、用高速通道連好，"
   },
   {
    "id": "s9",
-   "startFrame": 1290,
-   "durationFrames": 99,
-   "startSec": 43,
-   "durationSec": 3.3,
+   "startFrame": 1337,
+   "durationFrames": 117,
+   "startSec": 44.57,
+   "durationSec": 3.9,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1352,
+    "endFrame": 1430,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "case",
      "text": "機殼",
-     "frame": 1324,
-     "sceneFrame": 34
+     "hl": true,
+     "frame": 1382,
+     "sceneFrame": 45
     },
     {
      "id": "psu",
      "text": "電源",
-     "frame": 1335,
-     "sceneFrame": 45
+     "hl": true,
+     "frame": 1397,
+     "sceneFrame": 60
     },
     {
      "id": "cool",
      "text": "散熱",
-     "frame": 1353,
-     "sceneFrame": 63
+     "hl": true,
+     "frame": 1419,
+     "sceneFrame": 82
     }
    ],
-   "stillFrame": 1388,
+   "stillFrame": 1439,
    "subtitles": [
     {
      "zh": "系統廠負責",
      "en": "while system makers handle",
-     "startFrame": 1291,
-     "endFrame": 1320
+     "startFrame": 1349,
+     "endFrame": 1378
     },
     {
      "zh": "機殼 電源和散熱",
      "en": "the chassis, power and cooling,",
-     "startFrame": 1320,
-     "endFrame": 1390
+     "startFrame": 1378,
+     "endFrame": 1451
     }
    ],
    "narration": "系統廠負責機殼、電源和散熱，"
   },
   {
    "id": "s10",
-   "startFrame": 1389,
-   "durationFrames": 150,
-   "startSec": 46.3,
-   "durationSec": 5,
+   "startFrame": 1439,
+   "durationFrames": 187,
+   "startSec": 47.97,
+   "durationSec": 6.23,
    "component": "ThreeScene",
    "beat": "analogy",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1454,
+    "endFrame": 1598,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "kit",
      "text": "整套廚房",
-     "frame": 1405,
-     "sceneFrame": 16
+     "hl": true,
+     "frame": 1475,
+     "sceneFrame": 36
     },
     {
      "id": "pre",
      "text": "組好送來",
-     "frame": 1445,
-     "sceneFrame": 56
+     "hl": true,
+     "frame": 1517,
+     "sceneFrame": 78
     },
     {
      "id": "shop",
      "text": "店家",
-     "frame": 1469,
-     "sceneFrame": 80
+     "hl": true,
+     "frame": 1548,
+     "sceneFrame": 109
     },
     {
      "id": "deco",
      "text": "裝潢水電",
-     "frame": 1492,
-     "sceneFrame": 103
+     "frame": 1574,
+     "sceneFrame": 135
     }
    ],
-   "stillFrame": 1538,
+   "stillFrame": 1611,
    "subtitles": [
     {
      "zh": "就像整套廚房設備",
      "en": "like a full kitchen set",
-     "startFrame": 1390,
-     "endFrame": 1435
+     "startFrame": 1451,
+     "endFrame": 1506
     },
     {
      "zh": "先組好送來",
      "en": "delivered pre-assembled,",
-     "startFrame": 1435,
-     "endFrame": 1465
+     "startFrame": 1506,
+     "endFrame": 1545
     },
     {
      "zh": "店家只管",
      "en": "so the shop only handles",
-     "startFrame": 1465,
-     "endFrame": 1488
+     "startFrame": 1545,
+     "endFrame": 1571
     },
     {
      "zh": "裝潢水電",
      "en": "decor, water and power.",
-     "startFrame": 1488,
-     "endFrame": 1541
+     "startFrame": 1571,
+     "endFrame": 1623
     }
    ],
    "narration": "就像整套廚房設備先組好送來，店家只管裝潢水電。"
   },
   {
    "id": "s11",
-   "startFrame": 1539,
-   "durationFrames": 144,
-   "startSec": 51.3,
-   "durationSec": 4.8,
+   "startFrame": 1611,
+   "durationFrames": 161,
+   "startSec": 53.7,
+   "durationSec": 5.37,
    "component": "ThreeScene",
    "beat": "example",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1626,
+    "endFrame": 1745,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "tw",
      "text": "台灣",
-     "frame": 1544,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 1633,
+     "sceneFrame": 22
     },
     {
      "id": "asus",
      "text": "華碩",
-     "frame": 1562,
-     "sceneFrame": 23
+     "hl": true,
+     "co": true,
+     "frame": 1647,
+     "sceneFrame": 36
     },
     {
      "id": "gb",
      "text": "技嘉",
-     "frame": 1574,
-     "sceneFrame": 35
+     "hl": true,
+     "frame": 1665,
+     "sceneFrame": 54
     },
     {
      "id": "board",
      "text": "這塊主板",
-     "frame": 1605,
-     "sceneFrame": 66
+     "frame": 1701,
+     "sceneFrame": 90
     },
     {
      "id": "srv",
      "text": "伺服器",
-     "frame": 1641,
-     "sceneFrame": 102
+     "hl": true,
+     "frame": 1730,
+     "sceneFrame": 119
     }
    ],
-   "stillFrame": 1682,
+   "stillFrame": 1757,
    "subtitles": [
     {
      "zh": "台灣的華碩 技嘉",
      "en": "In Taiwan, ASUS and GIGABYTE",
-     "startFrame": 1541,
-     "endFrame": 1582
+     "startFrame": 1623,
+     "endFrame": 1681
     },
     {
      "zh": "都有用這塊主板",
      "en": "both have servers built",
-     "startFrame": 1582,
-     "endFrame": 1625
+     "startFrame": 1681,
+     "endFrame": 1718
     },
     {
      "zh": "做的伺服器",
      "en": "on this baseboard.",
-     "startFrame": 1625,
-     "endFrame": 1685
+     "startFrame": 1718,
+     "endFrame": 1769
     }
    ],
    "narration": "台灣的華碩、技嘉，都有用這塊主板做的伺服器。"
   },
   {
    "id": "s12",
-   "startFrame": 1683,
-   "durationFrames": 126,
-   "startSec": 56.1,
-   "durationSec": 4.2,
+   "startFrame": 1757,
+   "durationFrames": 162,
+   "startSec": 58.57,
+   "durationSec": 5.4,
    "component": "ThreeScene",
    "beat": "next",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1772,
+    "endFrame": 1891,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "next",
      "text": "下一集",
-     "frame": 1688,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 1773,
+     "sceneFrame": 16
     },
     {
      "id": "l1",
      "text": "第一層",
-     "frame": 1724,
-     "sceneFrame": 41
+     "frame": 1815,
+     "sceneFrame": 58
     },
     {
      "id": "case",
      "text": "機殼",
-     "frame": 1743,
-     "sceneFrame": 60
+     "hl": true,
+     "frame": 1839,
+     "sceneFrame": 82
     },
     {
      "id": "psu",
      "text": "電源",
-     "frame": 1755,
-     "sceneFrame": 72
+     "hl": true,
+     "frame": 1858,
+     "sceneFrame": 101
     },
     {
      "id": "fan",
      "text": "風扇",
-     "frame": 1773,
-     "sceneFrame": 90
+     "hl": true,
+     "frame": 1879,
+     "sceneFrame": 122
     }
    ],
-   "stillFrame": 1808,
+   "stillFrame": 1904,
    "subtitles": [
     {
      "zh": "下一集",
      "en": "Next episode:",
-     "startFrame": 1685,
-     "endFrame": 1702
+     "startFrame": 1769,
+     "endFrame": 1792
     },
     {
      "zh": "照圖裝第一層",
      "en": "building the first layer to plan:",
-     "startFrame": 1702,
-     "endFrame": 1739
+     "startFrame": 1792,
+     "endFrame": 1836
     },
     {
      "zh": "機殼 電源和風扇",
      "en": "chassis, power and fans.",
-     "startFrame": 1739,
-     "endFrame": 1811
+     "startFrame": 1836,
+     "endFrame": 1916
     }
    ],
    "narration": "下一集，照圖裝第一層：機殼、電源和風扇。"
   },
   {
    "id": "s13",
-   "startFrame": 1809,
-   "durationFrames": 120,
-   "startSec": 60.3,
-   "durationSec": 4,
+   "startFrame": 1904,
+   "durationFrames": 143,
+   "startSec": 63.47,
+   "durationSec": 4.77,
    "component": "ThreeScene",
    "beat": "cta",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1919,
+    "endFrame": 2008,
+    "pauseAfterSec": null
+   },
    "cues": [
     {
      "id": "kw",
      "text": "參考設計",
-     "frame": 1826,
-     "sceneFrame": 17
+     "hl": true,
+     "frame": 1932,
+     "sceneFrame": 28
     },
     {
      "id": "send",
      "text": "完整解說",
-     "frame": 1863,
-     "sceneFrame": 54
+     "hl": true,
+     "frame": 1971,
+     "sceneFrame": 67
     }
    ],
-   "stillFrame": 1928,
+   "stillFrame": 2032,
    "subtitles": [
     {
      "zh": "留言「參考設計」",
      "en": "Comment \"reference design\"",
-     "startFrame": 1811,
-     "endFrame": 1846
+     "startFrame": 1916,
+     "endFrame": 1958
     },
     {
      "zh": "我把完整解說",
      "en": "and I'll send you",
-     "startFrame": 1846,
-     "endFrame": 1883
+     "startFrame": 1958,
+     "endFrame": 1990
     },
     {
      "zh": "傳給你",
      "en": "the full explainer.",
-     "startFrame": 1883,
-     "endFrame": 1930
+     "startFrame": 1990,
+     "endFrame": 2047
     }
    ],
    "narration": "留言「參考設計」，我把完整解說傳給你。"
   },
   {
    "id": "s14",
-   "startFrame": 1929,
+   "startFrame": 2032,
    "durationFrames": 96,
-   "startSec": 64.3,
+   "startSec": 67.73,
    "durationSec": 3.2,
    "component": "ThreeScene",
    "beat": "end",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
    "voice": null,
    "cues": [],
-   "stillFrame": 2013,
+   "stillFrame": 2116,
    "subtitles": []
   }
  ]

@@ -2,85 +2,84 @@
  "version": 2,
  "slug": "tech-system-refdesign",
  "fps": 30,
- "totalFrames": 2025,
- "totalSec": 67.5,
- "gapSec": 0,
- "transitionFrames": 0,
- "silent": true,
- "_說明": "無聲時間軸（scripts/three/silent-timeline.mjs 依 durationSec 估算，字平均排開）；有配音後 tts-take → align 會覆蓋",
+ "totalFrames": 2128,
+ "totalSec": 70.93,
+ "gapSec": 0.15,
+ "transitionFrames": 15,
  "scenes": [
   {
    "id": "s1",
-   "audio": null,
-   "audioFrame": 0,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
+   "audio": "audio/tech-system-refdesign/01-s1.wav",
+   "audioFrame": 8,
+   "audioSec": 4.96,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
    "startFrame": 0,
-   "durationFrames": 174,
+   "durationFrames": 184,
    "transitionFrames": 0,
    "transition": null,
-   "voiceStartFrame": 0,
-   "voiceEndFrame": 150,
-   "stillFrame": 173,
+   "voiceStartFrame": 9,
+   "voiceEndFrame": 156,
+   "stillFrame": 169,
    "subtitleWindow": [
     0,
-    176
+    181
    ],
    "sourceWindow": [
     0,
-    174
+    177
    ],
+   "pauseAfter": 0.8,
    "lines": [
     {
      "text": "一櫃用輝達晶片的",
      "start": 0,
      "chars": [
-      0,
-      4,
-      10,
-      16,
-      22,
-      28,
+      7,
+      11,
+      21,
+      29,
       34,
-      40
+      39,
+      44,
+      49
      ]
     },
     {
      "text": "AI 伺服器",
-     "start": 44,
+     "start": 52,
      "chars": [
-      46,
-      52,
-      52,
-      58,
-      64,
-      70
+      54,
+      56,
+      56,
+      63,
+      68,
+      73
      ]
     },
     {
      "text": "系統廠想怎麼做",
-     "start": 74,
+     "start": 87,
      "chars": [
-      76,
-      82,
-      88,
-      94,
-      100,
-      106,
-      112
+      89,
+      93,
+      99,
+      108,
+      116,
+      120,
+      124
      ]
     },
     {
      "text": "就怎麼做嗎？",
-     "start": 116,
+     "start": 129,
      "chars": [
-      118,
-      124,
-      130,
-      136,
-      142,
-      142
+      131,
+      137,
+      140,
+      144,
+      149,
+      149
      ]
     }
    ],
@@ -91,1262 +90,3682 @@
     },
     {
      "text": "AI 伺服器",
-     "start": 46
+     "start": 54
     }
    ],
    "cues": [
     {
      "id": "rack",
      "text": "一櫃",
-     "frame": 0
+     "hl": true,
+     "frame": 9,
+     "early": 0
     },
     {
      "id": "nv",
      "text": "輝達",
-     "frame": 18
+     "hl": true,
+     "frame": 30,
+     "early": 0
     },
     {
      "id": "ai",
      "text": "伺服器",
-     "frame": 60
+     "hl": true,
+     "frame": 65,
+     "early": 0
     },
     {
      "id": "free",
      "text": "想怎麼做",
-     "frame": 96
+     "frame": 109,
+     "early": 0
     }
    ],
+   "hash": "a02b692efa93-9ac8d94163",
    "sub": "一櫃用輝達晶片的\nAI 伺服器\n系統廠想怎麼做\n就怎麼做嗎？",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.849,
+    "minScore": 0.033,
+    "onsetMedianMs": 40,
+    "onsetMaxMs": 40,
+    "onsetCheck": [
+     {
+      "onset": 2.7,
+      "start": 2.74,
+      "ch": "系",
+      "errMs": 40
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "一",
+     "start": 0.02,
+     "end": 0.06,
+     "score": 0.033
+    },
+    {
+     "text": "櫃",
+     "start": 0.16,
+     "end": 0.34,
+     "score": 0.994
+    },
+    {
+     "text": "用",
+     "start": 0.48,
+     "end": 0.66,
+     "score": 0.984
+    },
+    {
+     "text": "輝",
+     "start": 0.74,
+     "end": 0.88,
+     "score": 0.999
+    },
+    {
+     "text": "達",
+     "start": 0.92,
+     "end": 0.98,
+     "score": 0.998
+    },
+    {
+     "text": "晶",
+     "start": 1.08,
+     "end": 1.24,
+     "score": 0.936
+    },
+    {
+     "text": "片",
+     "start": 1.26,
+     "end": 1.4,
+     "score": 0.92
+    },
+    {
+     "text": "的",
+     "start": 1.42,
+     "end": 1.48,
+     "score": 0.987
+    },
+    {
+     "text": "A",
+     "start": 1.58,
+     "end": 1.64,
+     "score": 0.048
+    },
+    {
+     "text": "I",
+     "start": 1.64,
+     "end": 1.82,
+     "score": 0.481
+    },
+    {
+     "text": "伺",
+     "start": 1.9,
+     "end": 2,
+     "score": 0.204
+    },
+    {
+     "text": "服",
+     "start": 2.06,
+     "end": 2.14,
+     "score": 0.916
+    },
+    {
+     "text": "器",
+     "start": 2.22,
+     "end": 2.38,
+     "score": 0.978
+    },
+    {
+     "text": "系",
+     "start": 2.74,
+     "end": 2.82,
+     "score": 0.991
+    },
+    {
+     "text": "統",
+     "start": 2.88,
+     "end": 3.04,
+     "score": 0.99
+    },
+    {
+     "text": "廠",
+     "start": 3.08,
+     "end": 3.3,
+     "score": 0.941
+    },
+    {
+     "text": "想",
+     "start": 3.38,
+     "end": 3.58,
+     "score": 0.97
+    },
+    {
+     "text": "怎",
+     "start": 3.64,
+     "end": 3.76,
+     "score": 0.912
+    },
+    {
+     "text": "麼",
+     "start": 3.78,
+     "end": 3.84,
+     "score": 0.999
+    },
+    {
+     "text": "做",
+     "start": 3.9,
+     "end": 4.02,
+     "score": 0.976
+    },
+    {
+     "text": "就",
+     "start": 4.16,
+     "end": 4.28,
+     "score": 0.999
+    },
+    {
+     "text": "怎",
+     "start": 4.34,
+     "end": 4.44,
+     "score": 0.999
+    },
+    {
+     "text": "麼",
+     "start": 4.46,
+     "end": 4.52,
+     "score": 0.988
+    },
+    {
+     "text": "做",
+     "start": 4.58,
+     "end": 4.68,
+     "score": 0.996
+    },
+    {
+     "text": "嗎",
+     "start": 4.76,
+     "end": 4.84,
+     "score": 0.978
+    }
+   ],
+   "charTimes": [
+    0.02,
+    0.16,
+    0.48,
+    0.74,
+    0.92,
+    1.08,
+    1.26,
+    1.42,
+    1.58,
+    1.64,
+    1.9,
+    2.06,
+    2.22,
+    2.74,
+    2.88,
+    3.08,
+    3.38,
+    3.64,
+    3.78,
+    3.9,
+    4.16,
+    4.34,
+    4.46,
+    4.58,
+    4.76
+   ]
   },
   {
    "id": "s2",
-   "audio": null,
-   "audioFrame": 179,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 174,
-   "durationFrames": 150,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 179,
-   "voiceEndFrame": 300,
-   "stillFrame": 323,
+   "audio": "audio/tech-system-refdesign/02-s2.wav",
+   "audioFrame": 183,
+   "audioSec": 4.29,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 169,
+   "durationFrames": 170,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 184,
+   "voiceEndFrame": 311,
+   "stillFrame": 324,
    "subtitleWindow": [
-    176,
-    326
+    181,
+    336
    ],
    "sourceWindow": [
-    174,
-    324
+    177,
+    332
    ],
+   "pauseAfter": 0.8,
    "lines": [
     {
      "text": "其實輝達先畫好了",
-     "start": 176,
+     "start": 181,
      "chars": [
-      177,
       183,
-      189,
-      195,
-      201,
-      207,
-      213,
-      219
+      188,
+      197,
+      202,
+      209,
+      216,
+      223,
+      227
      ]
     },
     {
      "text": "一套參考藍圖",
-     "start": 223,
+     "start": 227,
      "chars": [
-      225,
-      231,
-      238,
-      244,
-      250,
-      256
+      230,
+      233,
+      240,
+      247,
+      252,
+      258
      ]
     },
     {
      "text": "讓系統廠選用。",
-     "start": 260,
+     "start": 271,
      "chars": [
-      262,
-      268,
-      274,
-      280,
-      286,
-      292,
-      292
+      273,
+      281,
+      285,
+      291,
+      297,
+      303,
+      303
      ]
     }
    ],
    "keywords": [
     {
      "text": "參考藍圖",
-     "start": 238
+     "start": 240
     }
    ],
    "cues": [
     {
      "id": "nv",
      "text": "輝達",
-     "frame": 191
+     "hl": true,
+     "frame": 198,
+     "early": 0
     },
     {
      "id": "print",
      "text": "參考藍圖",
-     "frame": 240
+     "frame": 242,
+     "early": 0
     },
     {
      "id": "pick",
      "text": "選用",
-     "frame": 288
+     "hl": true,
+     "frame": 299,
+     "early": 0
     }
    ],
+   "hash": "3d99af2670af-9ac8d94163",
    "sub": "其實輝達先畫好了\n一套參考藍圖\n讓系統廠選用。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.926,
+    "minScore": 0.018,
+    "onsetMedianMs": 0,
+    "onsetMaxMs": 0,
+    "onsetCheck": [
+     {
+      "onset": 3.06,
+      "start": 3.06,
+      "ch": "讓",
+      "errMs": 0
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "其",
+     "start": 0.04,
+     "end": 0.14,
+     "score": 0.994
+    },
+    {
+     "text": "實",
+     "start": 0.22,
+     "end": 0.32,
+     "score": 0.997
+    },
+    {
+     "text": "輝",
+     "start": 0.5,
+     "end": 0.64,
+     "score": 0.999
+    },
+    {
+     "text": "達",
+     "start": 0.68,
+     "end": 0.76,
+     "score": 0.998
+    },
+    {
+     "text": "先",
+     "start": 0.92,
+     "end": 1.08,
+     "score": 0.998
+    },
+    {
+     "text": "畫",
+     "start": 1.16,
+     "end": 1.28,
+     "score": 0.999
+    },
+    {
+     "text": "好",
+     "start": 1.38,
+     "end": 1.52,
+     "score": 0.941
+    },
+    {
+     "text": "了",
+     "start": 1.52,
+     "end": 1.58,
+     "score": 0.985
+    },
+    {
+     "text": "一",
+     "start": 1.6,
+     "end": 1.64,
+     "score": 0.018
+    },
+    {
+     "text": "套",
+     "start": 1.72,
+     "end": 1.9,
+     "score": 0.901
+    },
+    {
+     "text": "參",
+     "start": 1.96,
+     "end": 2.14,
+     "score": 0.988
+    },
+    {
+     "text": "考",
+     "start": 2.18,
+     "end": 2.34,
+     "score": 0.926
+    },
+    {
+     "text": "藍",
+     "start": 2.36,
+     "end": 2.5,
+     "score": 0.937
+    },
+    {
+     "text": "圖",
+     "start": 2.56,
+     "end": 2.68,
+     "score": 0.996
+    },
+    {
+     "text": "讓",
+     "start": 3.06,
+     "end": 3.22,
+     "score": 0.972
+    },
+    {
+     "text": "系",
+     "start": 3.3,
+     "end": 3.4,
+     "score": 0.991
+    },
+    {
+     "text": "統",
+     "start": 3.46,
+     "end": 3.6,
+     "score": 0.996
+    },
+    {
+     "text": "廠",
+     "start": 3.64,
+     "end": 3.82,
+     "score": 0.972
+    },
+    {
+     "text": "選",
+     "start": 3.86,
+     "end": 4,
+     "score": 0.92
+    },
+    {
+     "text": "用",
+     "start": 4.06,
+     "end": 4.24,
+     "score": 0.999
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.22,
+    0.5,
+    0.68,
+    0.92,
+    1.16,
+    1.38,
+    1.52,
+    1.6,
+    1.72,
+    1.96,
+    2.18,
+    2.36,
+    2.56,
+    3.06,
+    3.3,
+    3.46,
+    3.64,
+    3.86,
+    4.06
+   ]
   },
   {
    "id": "s3",
-   "audio": null,
-   "audioFrame": 329,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
+   "audio": "audio/tech-system-refdesign/03-s3.wav",
+   "audioFrame": 338,
+   "audioSec": 5.55,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
    "startFrame": 324,
-   "durationFrames": 168,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 329,
-   "voiceEndFrame": 468,
-   "stillFrame": 491,
+   "durationFrames": 203,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 339,
+   "voiceEndFrame": 504,
+   "stillFrame": 512,
    "subtitleWindow": [
-    326,
-    493
+    336,
+    524
    ],
    "sourceWindow": [
-    324,
-    492
+    332,
+    520
    ],
+   "pauseAfter": 0.8,
    "lines": [
     {
      "text": "像連鎖店的",
-     "start": 326,
+     "start": 336,
      "chars": [
-      327,
-      333,
-      339,
-      345,
-      351
+      344,
+      352,
+      358,
+      363,
+      369
      ]
     },
     {
      "text": "公版店面設計圖",
-     "start": 355,
+     "start": 374,
      "chars": [
-      357,
-      363,
-      369,
-      375,
-      381,
-      387,
-      393
+      376,
+      382,
+      389,
+      393,
+      400,
+      405,
+      409
      ]
     },
     {
      "text": "先標好設備放哪",
-     "start": 398,
+     "start": 428,
      "chars": [
-      400,
-      406,
-      412,
-      418,
-      424,
       430,
-      436
+      437,
+      445,
+      451,
+      457,
+      461,
+      467
      ]
     },
     {
      "text": "接口多大",
-     "start": 440,
+     "start": 478,
      "chars": [
-      442,
-      448,
-      454,
-      460
+      480,
+      487,
+      493,
+      497
      ]
     }
    ],
    "keywords": [
     {
      "text": "公版店面設計圖",
-     "start": 357
+     "start": 376
     }
    ],
    "cues": [
     {
      "id": "chain",
      "text": "連鎖店",
-     "frame": 335
+     "hl": true,
+     "frame": 354,
+     "early": 0
     },
     {
      "id": "plan",
      "text": "設計圖",
-     "frame": 383
+     "frame": 401,
+     "early": 0
     },
     {
      "id": "pos",
      "text": "設備放哪",
-     "frame": 420
+     "hl": true,
+     "frame": 453,
+     "early": 0
     },
     {
      "id": "port",
      "text": "接口多大",
-     "frame": 444
+     "frame": 481,
+     "early": 0
     }
    ],
+   "hash": "a356d1a45376-9ac8d94163",
    "sub": "像連鎖店的\n公版店面設計圖\n先標好設備放哪\n接口多大",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.985,
+    "minScore": 0.91,
+    "onsetMedianMs": 25,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 3.09,
+      "start": 3.12,
+      "ch": "先",
+      "errMs": 30
+     },
+     {
+      "onset": 4.8,
+      "start": 4.78,
+      "ch": "接",
+      "errMs": -20
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "像",
+     "start": 0.24,
+     "end": 0.46,
+     "score": 0.987
+    },
+    {
+     "text": "連",
+     "start": 0.52,
+     "end": 0.66,
+     "score": 0.914
+    },
+    {
+     "text": "鎖",
+     "start": 0.72,
+     "end": 0.82,
+     "score": 0.975
+    },
+    {
+     "text": "店",
+     "start": 0.88,
+     "end": 1.04,
+     "score": 0.999
+    },
+    {
+     "text": "的",
+     "start": 1.08,
+     "end": 1.16,
+     "score": 0.999
+    },
+    {
+     "text": "公",
+     "start": 1.32,
+     "end": 1.48,
+     "score": 0.967
+    },
+    {
+     "text": "版",
+     "start": 1.52,
+     "end": 1.68,
+     "score": 0.998
+    },
+    {
+     "text": "店",
+     "start": 1.74,
+     "end": 1.88,
+     "score": 0.965
+    },
+    {
+     "text": "面",
+     "start": 1.9,
+     "end": 2.04,
+     "score": 0.999
+    },
+    {
+     "text": "設",
+     "start": 2.1,
+     "end": 2.2,
+     "score": 0.998
+    },
+    {
+     "text": "計",
+     "start": 2.28,
+     "end": 2.36,
+     "score": 0.999
+    },
+    {
+     "text": "圖",
+     "start": 2.42,
+     "end": 2.54,
+     "score": 0.996
+    },
+    {
+     "text": "先",
+     "start": 3.12,
+     "end": 3.3,
+     "score": 0.995
+    },
+    {
+     "text": "標",
+     "start": 3.36,
+     "end": 3.54,
+     "score": 0.91
+    },
+    {
+     "text": "好",
+     "start": 3.6,
+     "end": 3.76,
+     "score": 0.998
+    },
+    {
+     "text": "設",
+     "start": 3.82,
+     "end": 3.92,
+     "score": 0.988
+    },
+    {
+     "text": "備",
+     "start": 4,
+     "end": 4.12,
+     "score": 0.993
+    },
+    {
+     "text": "放",
+     "start": 4.16,
+     "end": 4.34,
+     "score": 0.99
+    },
+    {
+     "text": "哪",
+     "start": 4.36,
+     "end": 4.46,
+     "score": 0.996
+    },
+    {
+     "text": "接",
+     "start": 4.78,
+     "end": 4.9,
+     "score": 0.988
+    },
+    {
+     "text": "口",
+     "start": 5,
+     "end": 5.14,
+     "score": 0.999
+    },
+    {
+     "text": "多",
+     "start": 5.2,
+     "end": 5.28,
+     "score": 0.998
+    },
+    {
+     "text": "大",
+     "start": 5.36,
+     "end": 5.42,
+     "score": 0.998
+    }
+   ],
+   "charTimes": [
+    0.24,
+    0.52,
+    0.72,
+    0.88,
+    1.08,
+    1.32,
+    1.52,
+    1.74,
+    1.9,
+    2.1,
+    2.28,
+    2.42,
+    3.12,
+    3.36,
+    3.6,
+    3.82,
+    4,
+    4.16,
+    4.36,
+    4.78,
+    5,
+    5.2,
+    5.36
+   ]
   },
   {
    "id": "s4",
-   "audio": null,
-   "audioFrame": 496,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 492,
-   "durationFrames": 105,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 496,
-   "voiceEndFrame": 573,
-   "stillFrame": 596,
+   "audio": "audio/tech-system-refdesign/04-s4.wav",
+   "audioFrame": 526,
+   "audioSec": 2.96,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 512,
+   "durationFrames": 125,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 527,
+   "voiceEndFrame": 614,
+   "stillFrame": 622,
    "subtitleWindow": [
-    493,
-    598
+    524,
+    634
    ],
    "sourceWindow": [
-    492,
-    597
+    520,
+    630
    ],
+   "pauseAfter": 0.8,
    "lines": [
     {
      "text": "照圖施工",
-     "start": 493,
+     "start": 524,
      "chars": [
-      494,
-      500,
-      506,
-      512
+      532,
+      538,
+      544,
+      549
      ]
     },
     {
      "text": "設備一送到",
-     "start": 516,
+     "start": 564,
      "chars": [
-      518,
-      524,
-      530,
-      535,
-      541
+      566,
+      571,
+      576,
+      581,
+      587
      ]
     },
     {
      "text": "就裝得上；",
-     "start": 545,
+     "start": 591,
      "chars": [
-      547,
-      553,
-      559,
-      565,
-      565
+      594,
+      598,
+      604,
+      607,
+      607
      ]
     }
    ],
    "keywords": [
     {
      "text": "照圖施工",
-     "start": 494
+     "start": 532
     }
    ],
    "cues": [
     {
      "id": "build",
      "text": "照圖施工",
-     "frame": 496
+     "hl": true,
+     "frame": 533,
+     "early": 0
     },
     {
      "id": "arrive",
      "text": "一送到",
-     "frame": 532
+     "hl": true,
+     "frame": 578,
+     "early": 0
     },
     {
      "id": "fit",
      "text": "裝得上",
-     "frame": 555
+     "hl": true,
+     "frame": 600,
+     "early": 0
     }
    ],
+   "hash": "047e315c75bf-9ac8d94163",
    "sub": "照圖施工\n設備一送到\n就裝得上；",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.956,
+    "minScore": 0.83,
+    "onsetMedianMs": 30,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 1.35,
+      "start": 1.38,
+      "ch": "設",
+      "errMs": 30
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "照",
+     "start": 0.24,
+     "end": 0.42,
+     "score": 0.898
+    },
+    {
+     "text": "圖",
+     "start": 0.46,
+     "end": 0.56,
+     "score": 0.956
+    },
+    {
+     "text": "施",
+     "start": 0.66,
+     "end": 0.76,
+     "score": 0.983
+    },
+    {
+     "text": "工",
+     "start": 0.82,
+     "end": 1,
+     "score": 0.95
+    },
+    {
+     "text": "設",
+     "start": 1.38,
+     "end": 1.48,
+     "score": 0.998
+    },
+    {
+     "text": "備",
+     "start": 1.56,
+     "end": 1.68,
+     "score": 0.999
+    },
+    {
+     "text": "一",
+     "start": 1.72,
+     "end": 1.78,
+     "score": 0.863
+    },
+    {
+     "text": "送",
+     "start": 1.88,
+     "end": 2.06,
+     "score": 0.995
+    },
+    {
+     "text": "到",
+     "start": 2.08,
+     "end": 2.26,
+     "score": 0.83
+    },
+    {
+     "text": "就",
+     "start": 2.3,
+     "end": 2.42,
+     "score": 0.998
+    },
+    {
+     "text": "裝",
+     "start": 2.46,
+     "end": 2.62,
+     "score": 0.98
+    },
+    {
+     "text": "得",
+     "start": 2.64,
+     "end": 2.7,
+     "score": 0.998
+    },
+    {
+     "text": "上",
+     "start": 2.74,
+     "end": 2.92,
+     "score": 0.979
+    }
+   ],
+   "charTimes": [
+    0.24,
+    0.46,
+    0.66,
+    0.82,
+    1.38,
+    1.56,
+    1.72,
+    1.88,
+    2.08,
+    2.3,
+    2.46,
+    2.64,
+    2.74
+   ]
   },
   {
    "id": "s5",
-   "audio": null,
-   "audioFrame": 601,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 597,
-   "durationFrames": 81,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 601,
-   "voiceEndFrame": 654,
-   "stillFrame": 677,
+   "audio": "audio/tech-system-refdesign/05-s5.wav",
+   "audioFrame": 636,
+   "audioSec": 1.88,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 622,
+   "durationFrames": 98,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 637,
+   "voiceEndFrame": 692,
+   "stillFrame": 705,
    "subtitleWindow": [
-    598,
-    680
+    634,
+    717
    ],
    "sourceWindow": [
-    597,
-    678
+    630,
+    713
    ],
+   "pauseAfter": 0.8,
    "lines": [
     {
      "text": "店面大小",
-     "start": 598,
+     "start": 634,
      "chars": [
-      599,
-      605,
-      611,
-      617
+      635,
+      640,
+      645,
+      651
      ]
     },
     {
      "text": "各店自己選。",
-     "start": 621,
+     "start": 662,
      "chars": [
-      623,
-      628,
-      634,
-      640,
-      646,
-      646
+      664,
+      669,
+      675,
+      680,
+      684,
+      684
      ]
     }
    ],
    "keywords": [
     {
      "text": "店面大小",
-     "start": 599
+     "start": 635
     }
    ],
    "cues": [
     {
      "id": "size",
      "text": "店面大小",
-     "frame": 601
+     "hl": true,
+     "frame": 637,
+     "early": 0
     },
     {
      "id": "own",
      "text": "自己選",
-     "frame": 636
+     "hl": true,
+     "frame": 677,
+     "early": 0
     }
    ],
+   "hash": "37c97cb8dc8e-9ac8d94163",
    "sub": "店面大小\n各店自己選。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.993,
+    "minScore": 0.967,
+    "onsetMedianMs": 20,
+    "onsetMaxMs": 20,
+    "onsetCheck": [
+     {
+      "onset": 1,
+      "start": 0.98,
+      "ch": "各",
+      "errMs": -20
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "店",
+     "start": 0.02,
+     "end": 0.16,
+     "score": 0.967
+    },
+    {
+     "text": "面",
+     "start": 0.18,
+     "end": 0.32,
+     "score": 0.998
+    },
+    {
+     "text": "大",
+     "start": 0.36,
+     "end": 0.44,
+     "score": 0.997
+    },
+    {
+     "text": "小",
+     "start": 0.54,
+     "end": 0.74,
+     "score": 0.994
+    },
+    {
+     "text": "各",
+     "start": 0.98,
+     "end": 1.06,
+     "score": 0.997
+    },
+    {
+     "text": "店",
+     "start": 1.14,
+     "end": 1.3,
+     "score": 0.998
+    },
+    {
+     "text": "自",
+     "start": 1.36,
+     "end": 1.44,
+     "score": 0.997
+    },
+    {
+     "text": "己",
+     "start": 1.5,
+     "end": 1.58,
+     "score": 0.997
+    },
+    {
+     "text": "選",
+     "start": 1.66,
+     "end": 1.84,
+     "score": 0.993
+    }
+   ],
+   "charTimes": [
+    0.02,
+    0.18,
+    0.36,
+    0.54,
+    0.98,
+    1.14,
+    1.36,
+    1.5,
+    1.66
+   ]
   },
   {
    "id": "s6",
-   "audio": null,
-   "audioFrame": 683,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 678,
-   "durationFrames": 243,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 683,
-   "voiceEndFrame": 897,
-   "stillFrame": 920,
+   "audio": "audio/tech-system-refdesign/06-s6.wav",
+   "audioFrame": 719,
+   "audioSec": 7.82,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 705,
+   "durationFrames": 271,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 720,
+   "voiceEndFrame": 953,
+   "stillFrame": 961,
    "subtitleWindow": [
-    680,
-    922
+    717,
+    973
    ],
    "sourceWindow": [
-    678,
-    921
+    713,
+    969
    ],
+   "pauseAfter": 0.8,
    "lines": [
     {
      "text": "輝達的模組化參考設計",
-     "start": 680,
+     "start": 717,
      "chars": [
-      681,
-      687,
-      693,
-      699,
-      705,
-      711,
-      717,
-      723,
-      729,
-      735
+      718,
+      724,
+      728,
+      733,
+      737,
+      743,
+      749,
+      755,
+      761,
+      766
      ]
     },
     {
      "text": "也是這樣",
-     "start": 738,
+     "start": 769,
      "chars": [
-      740,
-      746,
-      752,
-      758
+      771,
+      776,
+      780,
+      785
      ]
     },
     {
      "text": "先定好機殼裡",
-     "start": 762,
+     "start": 801,
      "chars": [
-      764,
-      770,
-      776,
-      782,
-      788,
-      794
+      803,
+      809,
+      815,
+      820,
+      826,
+      831
      ]
     },
     {
      "text": "繪圖晶片 處理器",
-     "start": 798,
+     "start": 840,
      "chars": [
-      800,
-      806,
-      812,
-      818,
-      818,
-      824,
-      830,
-      836
+      842,
+      848,
+      853,
+      859,
+      859,
+      871,
+      877,
+      882
      ]
     },
     {
      "text": "網路晶片放哪",
-     "start": 840,
+     "start": 894,
      "chars": [
-      842,
-      847,
-      853,
-      859,
-      865,
-      871
+      896,
+      902,
+      906,
+      912,
+      920,
+      926
      ]
     },
     {
      "text": "怎麼接",
-     "start": 875,
+     "start": 934,
      "chars": [
-      877,
-      883,
-      889
+      937,
+      941,
+      944
      ]
     }
    ],
    "keywords": [
     {
      "text": "模組化參考設計",
-     "start": 699
+     "start": 733
     },
     {
      "text": "GPU",
-     "start": 680
+     "start": 717
     },
     {
      "text": "CPU",
-     "start": 680
+     "start": 717
     },
     {
      "text": "DPU",
-     "start": 680
+     "start": 717
     }
    ],
    "cues": [
     {
      "id": "mgx",
      "text": "模組化參考設計",
-     "frame": 701
+     "hl": true,
+     "frame": 734,
+     "early": 0
     },
     {
      "id": "case",
      "text": "機殼",
-     "frame": 784
+     "frame": 822,
+     "early": 0
     },
     {
      "id": "gpu",
      "text": "繪圖晶片",
-     "frame": 802
+     "hl": true,
+     "frame": 844,
+     "early": 0
     },
     {
      "id": "cpu",
      "text": "處理器",
-     "frame": 826
+     "hl": true,
+     "frame": 873,
+     "early": 0
     },
     {
      "id": "dpu",
      "text": "網路晶片",
-     "frame": 844
+     "hl": true,
+     "frame": 897,
+     "early": 0
     },
     {
      "id": "how",
      "text": "怎麼接",
-     "frame": 879
+     "hl": true,
+     "frame": 938,
+     "early": 0
     }
    ],
+   "hash": "d34277f53e31-9ac8d94163",
    "sub": "輝達的模組化參考設計\n也是這樣\n先定好機殼裡\n繪圖晶片 處理器\n網路晶片放哪\n怎麼接",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.981,
+    "minScore": 0.885,
+    "onsetMedianMs": 20,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 2.81,
+      "start": 2.84,
+      "ch": "先",
+      "errMs": 30
+     },
+     {
+      "onset": 4.19,
+      "start": 4.16,
+      "ch": "繪",
+      "errMs": -30
+     },
+     {
+      "onset": 5.14,
+      "start": 5.12,
+      "ch": "處",
+      "errMs": -20
+     },
+     {
+      "onset": 5.94,
+      "start": 5.94,
+      "ch": "網",
+      "errMs": 0
+     },
+     {
+      "onset": 7.3,
+      "start": 7.3,
+      "ch": "怎",
+      "errMs": 0
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "輝",
+     "start": 0.02,
+     "end": 0.16,
+     "score": 1
+    },
+    {
+     "text": "達",
+     "start": 0.2,
+     "end": 0.28,
+     "score": 0.995
+    },
+    {
+     "text": "的",
+     "start": 0.36,
+     "end": 0.42,
+     "score": 0.999
+    },
+    {
+     "text": "模",
+     "start": 0.5,
+     "end": 0.58,
+     "score": 1
+    },
+    {
+     "text": "組",
+     "start": 0.66,
+     "end": 0.76,
+     "score": 0.998
+    },
+    {
+     "text": "化",
+     "start": 0.84,
+     "end": 0.94,
+     "score": 0.988
+    },
+    {
+     "text": "參",
+     "start": 1.06,
+     "end": 1.22,
+     "score": 0.992
+    },
+    {
+     "text": "考",
+     "start": 1.26,
+     "end": 1.4,
+     "score": 0.998
+    },
+    {
+     "text": "設",
+     "start": 1.44,
+     "end": 1.52,
+     "score": 0.975
+    },
+    {
+     "text": "計",
+     "start": 1.62,
+     "end": 1.7,
+     "score": 0.999
+    },
+    {
+     "text": "也",
+     "start": 1.78,
+     "end": 1.86,
+     "score": 0.999
+    },
+    {
+     "text": "是",
+     "start": 1.94,
+     "end": 2.02,
+     "score": 0.921
+    },
+    {
+     "text": "這",
+     "start": 2.08,
+     "end": 2.16,
+     "score": 0.959
+    },
+    {
+     "text": "樣",
+     "start": 2.24,
+     "end": 2.42,
+     "score": 0.963
+    },
+    {
+     "text": "先",
+     "start": 2.84,
+     "end": 3.02,
+     "score": 0.998
+    },
+    {
+     "text": "定",
+     "start": 3.06,
+     "end": 3.22,
+     "score": 0.953
+    },
+    {
+     "text": "好",
+     "start": 3.24,
+     "end": 3.38,
+     "score": 0.999
+    },
+    {
+     "text": "機",
+     "start": 3.42,
+     "end": 3.52,
+     "score": 0.999
+    },
+    {
+     "text": "殼",
+     "start": 3.6,
+     "end": 3.7,
+     "score": 0.998
+    },
+    {
+     "text": "裡",
+     "start": 3.78,
+     "end": 3.86,
+     "score": 0.999
+    },
+    {
+     "text": "繪",
+     "start": 4.16,
+     "end": 4.3,
+     "score": 1
+    },
+    {
+     "text": "圖",
+     "start": 4.34,
+     "end": 4.44,
+     "score": 0.957
+    },
+    {
+     "text": "晶",
+     "start": 4.5,
+     "end": 4.66,
+     "score": 0.916
+    },
+    {
+     "text": "片",
+     "start": 4.7,
+     "end": 4.92,
+     "score": 0.997
+    },
+    {
+     "text": "處",
+     "start": 5.12,
+     "end": 5.24,
+     "score": 0.971
+    },
+    {
+     "text": "理",
+     "start": 5.32,
+     "end": 5.38,
+     "score": 0.998
+    },
+    {
+     "text": "器",
+     "start": 5.48,
+     "end": 5.62,
+     "score": 0.997
+    },
+    {
+     "text": "網",
+     "start": 5.94,
+     "end": 6.1,
+     "score": 0.999
+    },
+    {
+     "text": "路",
+     "start": 6.14,
+     "end": 6.2,
+     "score": 0.99
+    },
+    {
+     "text": "晶",
+     "start": 6.28,
+     "end": 6.44,
+     "score": 0.885
+    },
+    {
+     "text": "片",
+     "start": 6.48,
+     "end": 6.66,
+     "score": 0.93
+    },
+    {
+     "text": "放",
+     "start": 6.74,
+     "end": 6.92,
+     "score": 0.999
+    },
+    {
+     "text": "哪",
+     "start": 6.96,
+     "end": 7.02,
+     "score": 0.988
+    },
+    {
+     "text": "怎",
+     "start": 7.3,
+     "end": 7.42,
+     "score": 0.995
+    },
+    {
+     "text": "麼",
+     "start": 7.44,
+     "end": 7.5,
+     "score": 0.997
+    },
+    {
+     "text": "接",
+     "start": 7.56,
+     "end": 7.68,
+     "score": 0.958
+    }
+   ],
+   "charTimes": [
+    0.02,
+    0.2,
+    0.36,
+    0.5,
+    0.66,
+    0.84,
+    1.06,
+    1.26,
+    1.44,
+    1.62,
+    1.78,
+    1.94,
+    2.08,
+    2.24,
+    2.84,
+    3.06,
+    3.24,
+    3.42,
+    3.6,
+    3.78,
+    4.16,
+    4.34,
+    4.5,
+    4.7,
+    5.12,
+    5.32,
+    5.48,
+    5.94,
+    6.14,
+    6.28,
+    6.48,
+    6.74,
+    6.96,
+    7.3,
+    7.44,
+    7.56
+   ]
   },
   {
    "id": "s7",
-   "audio": null,
-   "audioFrame": 925,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 921,
-   "durationFrames": 144,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 925,
-   "voiceEndFrame": 1041,
-   "stillFrame": 1064,
+   "audio": "audio/tech-system-refdesign/07-s7.wav",
+   "audioFrame": 975,
+   "audioSec": 4.26,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 961,
+   "durationFrames": 169,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 976,
+   "voiceEndFrame": 1102,
+   "stillFrame": 1115,
    "subtitleWindow": [
-    922,
-    1067
+    973,
+    1127
    ],
    "sourceWindow": [
-    921,
-    1065
+    969,
+    1123
    ],
+   "pauseAfter": 0.8,
    "lines": [
     {
      "text": "系統廠再挑",
-     "start": 922,
+     "start": 973,
      "chars": [
-      923,
-      929,
-      935,
-      940,
-      946
+      976,
+      981,
+      986,
+      993,
+      998
      ]
     },
     {
      "text": "要搭哪幾樣",
-     "start": 950,
+     "start": 1003,
      "chars": [
-      952,
-      958,
-      964,
-      969,
-      975
+      1005,
+      1011,
+      1017,
+      1022,
+      1028
      ]
     },
     {
      "text": "輝達說",
-     "start": 979,
+     "start": 1045,
      "chars": [
-      981,
-      987,
-      993
+      1047,
+      1052,
+      1058
      ]
     },
     {
      "text": "能組出一百多款。",
-     "start": 996,
+     "start": 1061,
      "chars": [
-      998,
-      1004,
-      1010,
-      1016,
-      1022,
-      1027,
-      1033,
-      1033
+      1064,
+      1068,
+      1074,
+      1080,
+      1085,
+      1089,
+      1095,
+      1095
      ]
     }
    ],
    "keywords": [
     {
      "text": "選配",
-     "start": 922
+     "start": 973
     },
     {
      "text": "100 多種組合",
-     "start": 922
+     "start": 973
     }
    ],
    "cues": [
     {
      "id": "pick",
      "text": "再挑",
-     "frame": 942
+     "hl": true,
+     "frame": 994,
+     "early": 0
     },
     {
      "id": "mix",
      "text": "哪幾樣",
-     "frame": 966
+     "hl": true,
+     "frame": 1018,
+     "early": 0
     },
     {
      "id": "nv",
      "text": "輝達說",
-     "frame": 983
+     "frame": 1049,
+     "early": 0
     },
     {
      "id": "many",
      "text": "一百多款",
-     "frame": 1018
+     "hl": true,
+     "frame": 1082,
+     "early": 0
     }
    ],
+   "hash": "e9835cd6aa33-9ac8d94163",
    "sub": "系統廠再挑\n要搭哪幾樣\n輝達說\n能組出一百多款。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.88,
+    "minScore": 0.001,
+    "onsetMedianMs": 20,
+    "onsetMaxMs": 20,
+    "onsetCheck": [
+     {
+      "onset": 2.48,
+      "start": 2.46,
+      "ch": "輝",
+      "errMs": -20
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "系",
+     "start": 0.08,
+     "end": 0.16,
+     "score": 0.999
+    },
+    {
+     "text": "統",
+     "start": 0.24,
+     "end": 0.38,
+     "score": 0.987
+    },
+    {
+     "text": "廠",
+     "start": 0.4,
+     "end": 0.6,
+     "score": 0.944
+    },
+    {
+     "text": "再",
+     "start": 0.64,
+     "end": 0.76,
+     "score": 0.999
+    },
+    {
+     "text": "挑",
+     "start": 0.8,
+     "end": 1.02,
+     "score": 0.997
+    },
+    {
+     "text": "要",
+     "start": 1.06,
+     "end": 1.22,
+     "score": 0.998
+    },
+    {
+     "text": "搭",
+     "start": 1.24,
+     "end": 1.32,
+     "score": 0.999
+    },
+    {
+     "text": "哪",
+     "start": 1.44,
+     "end": 1.52,
+     "score": 0.998
+    },
+    {
+     "text": "幾",
+     "start": 1.62,
+     "end": 1.74,
+     "score": 0.998
+    },
+    {
+     "text": "樣",
+     "start": 1.8,
+     "end": 1.98,
+     "score": 0.918
+    },
+    {
+     "text": "輝",
+     "start": 2.46,
+     "end": 2.58,
+     "score": 0.995
+    },
+    {
+     "text": "達",
+     "start": 2.62,
+     "end": 2.7,
+     "score": 0.999
+    },
+    {
+     "text": "說",
+     "start": 2.8,
+     "end": 2.92,
+     "score": 0.993
+    },
+    {
+     "text": "能",
+     "start": 3,
+     "end": 3.14,
+     "score": 0.913
+    },
+    {
+     "text": "組",
+     "start": 3.16,
+     "end": 3.26,
+     "score": 0.99
+    },
+    {
+     "text": "出",
+     "start": 3.34,
+     "end": 3.46,
+     "score": 0.886
+    },
+    {
+     "text": "一",
+     "start": 3.56,
+     "end": 3.62,
+     "score": 0.001
+    },
+    {
+     "text": "百",
+     "start": 3.7,
+     "end": 3.82,
+     "score": 0.002
+    },
+    {
+     "text": "多",
+     "start": 3.86,
+     "end": 3.96,
+     "score": 0.997
+    },
+    {
+     "text": "款",
+     "start": 4.04,
+     "end": 4.2,
+     "score": 0.997
+    }
+   ],
+   "charTimes": [
+    0.08,
+    0.24,
+    0.4,
+    0.64,
+    0.8,
+    1.06,
+    1.24,
+    1.44,
+    1.62,
+    1.8,
+    2.46,
+    2.62,
+    2.8,
+    3,
+    3.16,
+    3.34,
+    3.56,
+    3.7,
+    3.86,
+    4.04
+   ]
   },
   {
    "id": "s8",
-   "audio": null,
-   "audioFrame": 1070,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 1065,
-   "durationFrames": 225,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1070,
-   "voiceEndFrame": 1266,
-   "stillFrame": 1289,
+   "audio": "audio/tech-system-refdesign/08-s8.wav",
+   "audioFrame": 1129,
+   "audioSec": 6.7,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1115,
+   "durationFrames": 237,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1130,
+   "voiceEndFrame": 1329,
+   "stillFrame": 1337,
    "subtitleWindow": [
-    1067,
-    1291
+    1127,
+    1349
    ],
    "sourceWindow": [
-    1065,
-    1290
+    1123,
+    1345
    ],
+   "pauseAfter": 0.8,
    "lines": [
     {
      "text": "另一套做法",
-     "start": 1067,
+     "start": 1127,
      "chars": [
-      1068,
-      1074,
-      1080,
-      1086,
-      1092
+      1128,
+      1132,
+      1135,
+      1141,
+      1146
      ]
     },
     {
      "text": "常見的是輝達把",
-     "start": 1096,
+     "start": 1156,
      "chars": [
-      1098,
-      1104,
-      1110,
-      1116,
-      1121,
-      1127,
-      1133
+      1158,
+      1165,
+      1170,
+      1174,
+      1181,
+      1186,
+      1192
      ]
     },
     {
      "text": "八顆繪圖晶片",
-     "start": 1137,
+     "start": 1195,
      "chars": [
-      1139,
-      1145,
-      1151,
-      1157,
-      1163,
-      1169
+      1197,
+      1203,
+      1210,
+      1215,
+      1219,
+      1225
      ]
     },
     {
      "text": "裝在同一塊主板上",
-     "start": 1173,
+     "start": 1235,
      "chars": [
-      1175,
-      1181,
-      1187,
-      1193,
-      1199,
-      1205,
-      1211,
-      1216
+      1237,
+      1244,
+      1249,
+      1255,
+      1258,
+      1264,
+      1269,
+      1275
      ]
     },
     {
      "text": "用高速通道連好",
-     "start": 1220,
+     "start": 1286,
      "chars": [
-      1222,
-      1228,
-      1234,
-      1240,
-      1246,
-      1252,
-      1258
+      1288,
+      1296,
+      1302,
+      1306,
+      1311,
+      1316,
+      1323
      ]
     }
    ],
    "keywords": [
     {
      "text": "HGX",
-     "start": 1067
+     "start": 1127
     },
     {
      "text": "8 顆 GPU",
-     "start": 1067
+     "start": 1127
     },
     {
      "text": "NVLink",
-     "start": 1067
+     "start": 1127
     }
    ],
    "cues": [
     {
      "id": "other",
      "text": "另一套做法",
-     "frame": 1070
+     "hl": true,
+     "frame": 1130,
+     "early": 0
     },
     {
      "id": "nv",
      "text": "輝達",
-     "frame": 1123
+     "hl": true,
+     "frame": 1182,
+     "early": 0
     },
     {
      "id": "eight",
      "text": "八顆",
-     "frame": 1141
+     "frame": 1199,
+     "early": 0
     },
     {
      "id": "board",
      "text": "同一塊主板",
-     "frame": 1189
+     "hl": true,
+     "frame": 1251,
+     "early": 0
     },
     {
      "id": "link",
      "text": "高速通道",
-     "frame": 1230
+     "hl": true,
+     "frame": 1297,
+     "early": 0
     }
    ],
+   "hash": "ff58920d2576-9ac8d94163",
    "sub": "另一套做法\n常見的是輝達把\n八顆繪圖晶片\n裝在同一塊主板上\n用高速通道連好",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.94,
+    "minScore": 0.026,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 20,
+    "onsetCheck": [
+     {
+      "onset": 1.02,
+      "start": 1.02,
+      "ch": "常",
+      "errMs": 0
+     },
+     {
+      "onset": 3.68,
+      "start": 3.66,
+      "ch": "裝",
+      "errMs": -20
+     },
+     {
+      "onset": 5.37,
+      "start": 5.36,
+      "ch": "用",
+      "errMs": -10
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "另",
+     "start": 0.02,
+     "end": 0.16,
+     "score": 0.848
+    },
+    {
+     "text": "一",
+     "start": 0.16,
+     "end": 0.22,
+     "score": 0.698
+    },
+    {
+     "text": "套",
+     "start": 0.26,
+     "end": 0.42,
+     "score": 0.985
+    },
+    {
+     "text": "做",
+     "start": 0.44,
+     "end": 0.54,
+     "score": 0.975
+    },
+    {
+     "text": "法",
+     "start": 0.62,
+     "end": 0.7,
+     "score": 0.999
+    },
+    {
+     "text": "常",
+     "start": 1.02,
+     "end": 1.22,
+     "score": 0.929
+    },
+    {
+     "text": "見",
+     "start": 1.26,
+     "end": 1.4,
+     "score": 0.999
+    },
+    {
+     "text": "的",
+     "start": 1.42,
+     "end": 1.48,
+     "score": 0.996
+    },
+    {
+     "text": "是",
+     "start": 1.56,
+     "end": 1.66,
+     "score": 0.964
+    },
+    {
+     "text": "輝",
+     "start": 1.78,
+     "end": 1.92,
+     "score": 1
+    },
+    {
+     "text": "達",
+     "start": 1.96,
+     "end": 2.04,
+     "score": 0.997
+    },
+    {
+     "text": "把",
+     "start": 2.14,
+     "end": 2.2,
+     "score": 0.985
+    },
+    {
+     "text": "八",
+     "start": 2.32,
+     "end": 2.38,
+     "score": 0.963
+    },
+    {
+     "text": "顆",
+     "start": 2.52,
+     "end": 2.62,
+     "score": 0.999
+    },
+    {
+     "text": "繪",
+     "start": 2.74,
+     "end": 2.88,
+     "score": 0.999
+    },
+    {
+     "text": "圖",
+     "start": 2.92,
+     "end": 3,
+     "score": 0.998
+    },
+    {
+     "text": "晶",
+     "start": 3.06,
+     "end": 3.22,
+     "score": 0.895
+    },
+    {
+     "text": "片",
+     "start": 3.26,
+     "end": 3.46,
+     "score": 0.996
+    },
+    {
+     "text": "裝",
+     "start": 3.66,
+     "end": 3.86,
+     "score": 0.991
+    },
+    {
+     "text": "在",
+     "start": 3.88,
+     "end": 4.02,
+     "score": 0.999
+    },
+    {
+     "text": "同",
+     "start": 4.06,
+     "end": 4.22,
+     "score": 0.992
+    },
+    {
+     "text": "一",
+     "start": 4.24,
+     "end": 4.28,
+     "score": 0.026
+    },
+    {
+     "text": "塊",
+     "start": 4.36,
+     "end": 4.5,
+     "score": 0.993
+    },
+    {
+     "text": "主",
+     "start": 4.56,
+     "end": 4.64,
+     "score": 0.982
+    },
+    {
+     "text": "板",
+     "start": 4.72,
+     "end": 4.86,
+     "score": 0.993
+    },
+    {
+     "text": "上",
+     "start": 4.92,
+     "end": 5.12,
+     "score": 0.91
+    },
+    {
+     "text": "用",
+     "start": 5.36,
+     "end": 5.54,
+     "score": 0.989
+    },
+    {
+     "text": "高",
+     "start": 5.6,
+     "end": 5.74,
+     "score": 0.999
+    },
+    {
+     "text": "速",
+     "start": 5.8,
+     "end": 5.88,
+     "score": 0.998
+    },
+    {
+     "text": "通",
+     "start": 5.96,
+     "end": 6.1,
+     "score": 0.993
+    },
+    {
+     "text": "道",
+     "start": 6.12,
+     "end": 6.26,
+     "score": 0.96
+    },
+    {
+     "text": "連",
+     "start": 6.28,
+     "end": 6.42,
+     "score": 0.992
+    },
+    {
+     "text": "好",
+     "start": 6.5,
+     "end": 6.66,
+     "score": 0.979
+    }
+   ],
+   "charTimes": [
+    0.02,
+    0.16,
+    0.26,
+    0.44,
+    0.62,
+    1.02,
+    1.26,
+    1.42,
+    1.56,
+    1.78,
+    1.96,
+    2.14,
+    2.32,
+    2.52,
+    2.74,
+    2.92,
+    3.06,
+    3.26,
+    3.66,
+    3.88,
+    4.06,
+    4.24,
+    4.36,
+    4.56,
+    4.72,
+    4.92,
+    5.36,
+    5.6,
+    5.8,
+    5.96,
+    6.12,
+    6.28,
+    6.5
+   ]
   },
   {
    "id": "s9",
-   "audio": null,
-   "audioFrame": 1294,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 1290,
-   "durationFrames": 99,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1294,
-   "voiceEndFrame": 1365,
-   "stillFrame": 1388,
+   "audio": "audio/tech-system-refdesign/09-s9.wav",
+   "audioFrame": 1351,
+   "audioSec": 2.66,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1337,
+   "durationFrames": 117,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1352,
+   "voiceEndFrame": 1430,
+   "stillFrame": 1439,
    "subtitleWindow": [
-    1291,
-    1390
+    1349,
+    1451
    ],
    "sourceWindow": [
-    1290,
-    1389
+    1345,
+    1447
    ],
+   "pauseAfter": 0.8,
    "lines": [
     {
      "text": "系統廠負責",
-     "start": 1291,
+     "start": 1349,
      "chars": [
-      1292,
-      1298,
-      1304,
-      1310,
-      1316
+      1352,
+      1356,
+      1361,
+      1369,
+      1374
      ]
     },
     {
      "text": "機殼 電源和散熱",
-     "start": 1320,
+     "start": 1378,
      "chars": [
-      1322,
-      1328,
-      1328,
-      1333,
-      1339,
-      1345,
-      1351,
-      1357
+      1380,
+      1386,
+      1386,
+      1396,
+      1402,
+      1411,
+      1417,
+      1423
      ]
     }
    ],
    "keywords": [
     {
      "text": "機殼",
-     "start": 1322
+     "start": 1380
     },
     {
      "text": "電源",
-     "start": 1333
+     "start": 1396
     },
     {
      "text": "散熱",
-     "start": 1351
+     "start": 1417
     }
    ],
    "cues": [
     {
      "id": "case",
      "text": "機殼",
-     "frame": 1324
+     "hl": true,
+     "frame": 1382,
+     "early": 0
     },
     {
      "id": "psu",
      "text": "電源",
-     "frame": 1335
+     "hl": true,
+     "frame": 1397,
+     "early": 0
     },
     {
      "id": "cool",
      "text": "散熱",
-     "frame": 1353
+     "hl": true,
+     "frame": 1419,
+     "early": 0
     }
    ],
+   "hash": "fb6ff284aa65-9ac8d94163",
    "sub": "系統廠負責\n機殼 電源和散熱",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.86,
+    "minScore": 0.027,
+    "onsetMedianMs": null,
+    "onsetMaxMs": null,
+    "onsetCheck": []
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "系",
+     "start": 0.08,
+     "end": 0.16,
+     "score": 0.994
+    },
+    {
+     "text": "統",
+     "start": 0.22,
+     "end": 0.36,
+     "score": 0.871
+    },
+    {
+     "text": "廠",
+     "start": 0.38,
+     "end": 0.6,
+     "score": 0.89
+    },
+    {
+     "text": "負",
+     "start": 0.64,
+     "end": 0.72,
+     "score": 0.996
+    },
+    {
+     "text": "責",
+     "start": 0.8,
+     "end": 0.9,
+     "score": 0.605
+    },
+    {
+     "text": "機",
+     "start": 1.02,
+     "end": 1.12,
+     "score": 0.993
+    },
+    {
+     "text": "殼",
+     "start": 1.2,
+     "end": 1.32,
+     "score": 0.994
+    },
+    {
+     "text": "電",
+     "start": 1.54,
+     "end": 1.7,
+     "score": 0.997
+    },
+    {
+     "text": "源",
+     "start": 1.76,
+     "end": 1.94,
+     "score": 0.993
+    },
+    {
+     "text": "和",
+     "start": 2.04,
+     "end": 2.12,
+     "score": 0.993
+    },
+    {
+     "text": "散",
+     "start": 2.26,
+     "end": 2.42,
+     "score": 0.027
+    },
+    {
+     "text": "熱",
+     "start": 2.46,
+     "end": 2.56,
+     "score": 0.965
+    }
+   ],
+   "charTimes": [
+    0.08,
+    0.22,
+    0.38,
+    0.64,
+    0.8,
+    1.02,
+    1.2,
+    1.54,
+    1.76,
+    2.04,
+    2.26,
+    2.46
+   ]
   },
   {
    "id": "s10",
-   "audio": null,
-   "audioFrame": 1393,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 1389,
-   "durationFrames": 150,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1393,
-   "voiceEndFrame": 1515,
-   "stillFrame": 1538,
+   "audio": "audio/tech-system-refdesign/10-s10.wav",
+   "audioFrame": 1453,
+   "audioSec": 4.87,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1439,
+   "durationFrames": 187,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1454,
+   "voiceEndFrame": 1598,
+   "stillFrame": 1611,
    "subtitleWindow": [
-    1390,
-    1541
+    1451,
+    1623
    ],
    "sourceWindow": [
-    1389,
-    1539
+    1447,
+    1619
    ],
+   "pauseAfter": 0.8,
    "lines": [
     {
      "text": "就像整套廚房設備",
-     "start": 1390,
+     "start": 1451,
      "chars": [
-      1391,
-      1397,
-      1403,
-      1408,
-      1414,
-      1420,
-      1426,
-      1432
+      1460,
+      1465,
+      1474,
+      1480,
+      1486,
+      1491,
+      1497,
+      1502
      ]
     },
     {
      "text": "先組好送來",
-     "start": 1435,
+     "start": 1506,
      "chars": [
-      1437,
-      1443,
-      1449,
-      1455,
-      1461
+      1508,
+      1515,
+      1521,
+      1526,
+      1531
      ]
     },
     {
      "text": "店家只管",
-     "start": 1465,
+     "start": 1545,
      "chars": [
-      1467,
-      1472,
-      1478,
-      1484
+      1547,
+      1553,
+      1560,
+      1566
      ]
     },
     {
      "text": "裝潢水電。",
-     "start": 1488,
+     "start": 1571,
      "chars": [
-      1490,
-      1496,
-      1501,
-      1507,
-      1507
+      1573,
+      1579,
+      1585,
+      1591,
+      1591
      ]
     }
    ],
    "keywords": [
     {
      "text": "整套廚房",
-     "start": 1403
+     "start": 1474
     }
    ],
    "cues": [
     {
      "id": "kit",
      "text": "整套廚房",
-     "frame": 1405
+     "hl": true,
+     "frame": 1475,
+     "early": 0
     },
     {
      "id": "pre",
      "text": "組好送來",
-     "frame": 1445
+     "hl": true,
+     "frame": 1517,
+     "early": 0
     },
     {
      "id": "shop",
      "text": "店家",
-     "frame": 1469
+     "hl": true,
+     "frame": 1548,
+     "early": 0
     },
     {
      "id": "deco",
      "text": "裝潢水電",
-     "frame": 1492
+     "frame": 1574,
+     "early": 0
     }
    ],
+   "hash": "30c69931bc8a-9ac8d94163",
    "sub": "就像整套廚房設備\n先組好送來\n店家只管\n裝潢水電。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.976,
+    "minScore": 0.847,
+    "onsetMedianMs": 25,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 0.3,
+      "start": 0.28,
+      "ch": "就",
+      "errMs": -20
+     },
+     {
+      "onset": 3.21,
+      "start": 3.18,
+      "ch": "店",
+      "errMs": -30
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "就",
+     "start": 0.28,
+     "end": 0.42,
+     "score": 0.996
+    },
+    {
+     "text": "像",
+     "start": 0.46,
+     "end": 0.66,
+     "score": 0.978
+    },
+    {
+     "text": "整",
+     "start": 0.74,
+     "end": 0.9,
+     "score": 0.923
+    },
+    {
+     "text": "套",
+     "start": 0.94,
+     "end": 1.1,
+     "score": 0.995
+    },
+    {
+     "text": "廚",
+     "start": 1.14,
+     "end": 1.24,
+     "score": 0.97
+    },
+    {
+     "text": "房",
+     "start": 1.3,
+     "end": 1.48,
+     "score": 0.992
+    },
+    {
+     "text": "設",
+     "start": 1.52,
+     "end": 1.6,
+     "score": 0.847
+    },
+    {
+     "text": "備",
+     "start": 1.68,
+     "end": 1.82,
+     "score": 0.997
+    },
+    {
+     "text": "先",
+     "start": 1.9,
+     "end": 2.06,
+     "score": 0.997
+    },
+    {
+     "text": "組",
+     "start": 2.12,
+     "end": 2.2,
+     "score": 0.999
+    },
+    {
+     "text": "好",
+     "start": 2.3,
+     "end": 2.44,
+     "score": 0.999
+    },
+    {
+     "text": "送",
+     "start": 2.48,
+     "end": 2.64,
+     "score": 0.867
+    },
+    {
+     "text": "來",
+     "start": 2.66,
+     "end": 2.84,
+     "score": 0.999
+    },
+    {
+     "text": "店",
+     "start": 3.18,
+     "end": 3.34,
+     "score": 0.989
+    },
+    {
+     "text": "家",
+     "start": 3.38,
+     "end": 3.48,
+     "score": 0.999
+    },
+    {
+     "text": "只",
+     "start": 3.62,
+     "end": 3.72,
+     "score": 0.994
+    },
+    {
+     "text": "管",
+     "start": 3.8,
+     "end": 3.96,
+     "score": 0.999
+    },
+    {
+     "text": "裝",
+     "start": 4.04,
+     "end": 4.22,
+     "score": 0.986
+    },
+    {
+     "text": "潢",
+     "start": 4.26,
+     "end": 4.42,
+     "score": 0.98
+    },
+    {
+     "text": "水",
+     "start": 4.46,
+     "end": 4.62,
+     "score": 0.999
+    },
+    {
+     "text": "電",
+     "start": 4.66,
+     "end": 4.82,
+     "score": 0.999
+    }
+   ],
+   "charTimes": [
+    0.28,
+    0.46,
+    0.74,
+    0.94,
+    1.14,
+    1.3,
+    1.52,
+    1.68,
+    1.9,
+    2.12,
+    2.3,
+    2.48,
+    2.66,
+    3.18,
+    3.38,
+    3.62,
+    3.8,
+    4.04,
+    4.26,
+    4.46,
+    4.66
+   ]
   },
   {
    "id": "s11",
-   "audio": null,
-   "audioFrame": 1544,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 1539,
-   "durationFrames": 144,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1544,
-   "voiceEndFrame": 1659,
-   "stillFrame": 1682,
+   "audio": "audio/tech-system-refdesign/11-s11.wav",
+   "audioFrame": 1625,
+   "audioSec": 4.01,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1611,
+   "durationFrames": 161,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1626,
+   "voiceEndFrame": 1745,
+   "stillFrame": 1757,
    "subtitleWindow": [
-    1541,
-    1685
+    1623,
+    1769
    ],
    "sourceWindow": [
-    1539,
-    1683
+    1619,
+    1765
    ],
+   "pauseAfter": 0.8,
    "lines": [
     {
      "text": "台灣的華碩 技嘉",
-     "start": 1541,
+     "start": 1623,
      "chars": [
-      1542,
-      1548,
-      1554,
-      1560,
-      1566,
-      1566,
-      1572,
-      1578
+      1632,
+      1638,
+      1642,
+      1645,
+      1652,
+      1652,
+      1663,
+      1669
      ]
     },
     {
      "text": "都有用這塊主板",
-     "start": 1582,
+     "start": 1681,
      "chars": [
-      1584,
-      1590,
-      1596,
-      1603,
-      1609,
-      1615,
-      1621
+      1683,
+      1688,
+      1693,
+      1699,
+      1705,
+      1711,
+      1715
      ]
     },
     {
      "text": "做的伺服器。",
-     "start": 1625,
+     "start": 1718,
      "chars": [
-      1627,
-      1633,
-      1639,
-      1645,
-      1651,
-      1651
+      1720,
+      1724,
+      1729,
+      1733,
+      1738,
+      1738
      ]
     }
    ],
    "keywords": [
     {
      "text": "華碩",
-     "start": 1560
+     "start": 1645
     },
     {
      "text": "技嘉",
-     "start": 1572
+     "start": 1663
     }
    ],
    "cues": [
     {
      "id": "tw",
      "text": "台灣",
-     "frame": 1544
+     "hl": true,
+     "frame": 1633,
+     "early": 0
     },
     {
      "id": "asus",
      "text": "華碩",
-     "frame": 1562
+     "hl": true,
+     "co": true,
+     "frame": 1647,
+     "early": 0
     },
     {
      "id": "gb",
      "text": "技嘉",
-     "frame": 1574
+     "hl": true,
+     "frame": 1665,
+     "early": 0
     },
     {
      "id": "board",
      "text": "這塊主板",
-     "frame": 1605
+     "frame": 1701,
+     "early": 0
     },
     {
      "id": "srv",
      "text": "伺服器",
-     "frame": 1641
+     "hl": true,
+     "frame": 1730,
+     "early": 0
     }
    ],
+   "hash": "38cafba89edc-9ac8d94163",
    "sub": "台灣的華碩 技嘉\n都有用這塊主板\n做的伺服器。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.953,
+    "minScore": 0.391,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 0.29,
+      "start": 0.28,
+      "ch": "台",
+      "errMs": -10
+     },
+     {
+      "onset": 1.31,
+      "start": 1.32,
+      "ch": "技",
+      "errMs": 10
+     },
+     {
+      "onset": 2.01,
+      "start": 1.98,
+      "ch": "都",
+      "errMs": -30
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "台",
+     "start": 0.28,
+     "end": 0.42,
+     "score": 0.997
+    },
+    {
+     "text": "灣",
+     "start": 0.48,
+     "end": 0.58,
+     "score": 0.997
+    },
+    {
+     "text": "的",
+     "start": 0.62,
+     "end": 0.68,
+     "score": 0.997
+    },
+    {
+     "text": "華",
+     "start": 0.72,
+     "end": 0.82,
+     "score": 0.999
+    },
+    {
+     "text": "碩",
+     "start": 0.96,
+     "end": 1.08,
+     "score": 0.918
+    },
+    {
+     "text": "技",
+     "start": 1.32,
+     "end": 1.42,
+     "score": 0.99
+    },
+    {
+     "text": "嘉",
+     "start": 1.5,
+     "end": 1.62,
+     "score": 0.992
+    },
+    {
+     "text": "都",
+     "start": 1.98,
+     "end": 2.12,
+     "score": 0.999
+    },
+    {
+     "text": "有",
+     "start": 2.14,
+     "end": 2.26,
+     "score": 0.999
+    },
+    {
+     "text": "用",
+     "start": 2.3,
+     "end": 2.46,
+     "score": 0.998
+    },
+    {
+     "text": "這",
+     "start": 2.52,
+     "end": 2.6,
+     "score": 0.99
+    },
+    {
+     "text": "塊",
+     "start": 2.7,
+     "end": 2.84,
+     "score": 0.995
+    },
+    {
+     "text": "主",
+     "start": 2.9,
+     "end": 2.98,
+     "score": 0.869
+    },
+    {
+     "text": "板",
+     "start": 3.04,
+     "end": 3.16,
+     "score": 0.996
+    },
+    {
+     "text": "做",
+     "start": 3.22,
+     "end": 3.32,
+     "score": 0.99
+    },
+    {
+     "text": "的",
+     "start": 3.36,
+     "end": 3.42,
+     "score": 0.998
+    },
+    {
+     "text": "伺",
+     "start": 3.5,
+     "end": 3.58,
+     "score": 0.391
+    },
+    {
+     "text": "服",
+     "start": 3.64,
+     "end": 3.72,
+     "score": 0.989
+    },
+    {
+     "text": "器",
+     "start": 3.8,
+     "end": 3.92,
+     "score": 0.995
+    }
+   ],
+   "charTimes": [
+    0.28,
+    0.48,
+    0.62,
+    0.72,
+    0.96,
+    1.32,
+    1.5,
+    1.98,
+    2.14,
+    2.3,
+    2.52,
+    2.7,
+    2.9,
+    3.04,
+    3.22,
+    3.36,
+    3.5,
+    3.64,
+    3.8
+   ]
   },
   {
    "id": "s12",
-   "audio": null,
-   "audioFrame": 1688,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 1683,
-   "durationFrames": 126,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1688,
-   "voiceEndFrame": 1785,
-   "stillFrame": 1808,
+   "audio": "audio/tech-system-refdesign/12-s12.wav",
+   "audioFrame": 1771,
+   "audioSec": 4.02,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1757,
+   "durationFrames": 162,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1772,
+   "voiceEndFrame": 1891,
+   "stillFrame": 1904,
    "subtitleWindow": [
-    1685,
-    1811
+    1769,
+    1916
    ],
    "sourceWindow": [
-    1683,
-    1809
+    1765,
+    1912
    ],
+   "pauseAfter": 0.8,
    "lines": [
     {
      "text": "下一集",
-     "start": 1685,
+     "start": 1769,
      "chars": [
-      1686,
-      1692,
-      1698
+      1772,
+      1777,
+      1781
      ]
     },
     {
      "text": "照圖裝第一層",
-     "start": 1702,
+     "start": 1792,
      "chars": [
-      1704,
-      1710,
-      1716,
-      1722,
-      1728,
-      1735
+      1794,
+      1801,
+      1807,
+      1813,
+      1817,
+      1821
      ]
     },
     {
      "text": "機殼 電源和風扇。",
-     "start": 1739,
+     "start": 1836,
      "chars": [
-      1741,
-      1747,
-      1747,
-      1753,
-      1759,
-      1765,
-      1771,
-      1777,
-      1777
+      1838,
+      1845,
+      1845,
+      1857,
+      1863,
+      1872,
+      1878,
+      1884,
+      1884
      ]
     }
    ],
    "keywords": [
     {
      "text": "第一層",
-     "start": 1722
+     "start": 1813
     },
     {
      "text": "機殼",
-     "start": 1741
+     "start": 1838
     },
     {
      "text": "電源",
-     "start": 1753
+     "start": 1857
     },
     {
      "text": "風扇",
-     "start": 1771
+     "start": 1878
     }
    ],
    "cues": [
     {
      "id": "next",
      "text": "下一集",
-     "frame": 1688
+     "hl": true,
+     "frame": 1773,
+     "early": 0
     },
     {
      "id": "l1",
      "text": "第一層",
-     "frame": 1724
+     "frame": 1815,
+     "early": 0
     },
     {
      "id": "case",
      "text": "機殼",
-     "frame": 1743
+     "hl": true,
+     "frame": 1839,
+     "early": 0
     },
     {
      "id": "psu",
      "text": "電源",
-     "frame": 1755
+     "hl": true,
+     "frame": 1858,
+     "early": 0
     },
     {
      "id": "fan",
      "text": "風扇",
-     "frame": 1773
+     "hl": true,
+     "frame": 1879,
+     "early": 0
     }
    ],
+   "hash": "b4269c130d24-9ac8d94163",
    "sub": "下一集\n照圖裝第一層\n機殼 電源和風扇。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.866,
+    "minScore": 0.002,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 0.83,
+      "start": 0.82,
+      "ch": "照",
+      "errMs": -10
+     },
+     {
+      "onset": 2.28,
+      "start": 2.28,
+      "ch": "機",
+      "errMs": 0
+     },
+     {
+      "onset": 2.93,
+      "start": 2.9,
+      "ch": "電",
+      "errMs": -30
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "下",
+     "start": 0.08,
+     "end": 0.18,
+     "score": 0.998
+    },
+    {
+     "text": "一",
+     "start": 0.26,
+     "end": 0.3,
+     "score": 0.408
+    },
+    {
+     "text": "集",
+     "start": 0.38,
+     "end": 0.48,
+     "score": 0.985
+    },
+    {
+     "text": "照",
+     "start": 0.82,
+     "end": 1,
+     "score": 0.888
+    },
+    {
+     "text": "圖",
+     "start": 1.06,
+     "end": 1.16,
+     "score": 0.995
+    },
+    {
+     "text": "裝",
+     "start": 1.26,
+     "end": 1.44,
+     "score": 0.985
+    },
+    {
+     "text": "第",
+     "start": 1.46,
+     "end": 1.54,
+     "score": 0.868
+    },
+    {
+     "text": "一",
+     "start": 1.58,
+     "end": 1.64,
+     "score": 0.002
+    },
+    {
+     "text": "層",
+     "start": 1.72,
+     "end": 1.94,
+     "score": 0.992
+    },
+    {
+     "text": "機",
+     "start": 2.28,
+     "end": 2.38,
+     "score": 0.994
+    },
+    {
+     "text": "殼",
+     "start": 2.5,
+     "end": 2.62,
+     "score": 0.995
+    },
+    {
+     "text": "電",
+     "start": 2.9,
+     "end": 3.06,
+     "score": 0.992
+    },
+    {
+     "text": "源",
+     "start": 3.12,
+     "end": 3.3,
+     "score": 0.997
+    },
+    {
+     "text": "和",
+     "start": 3.42,
+     "end": 3.5,
+     "score": 0.76
+    },
+    {
+     "text": "風",
+     "start": 3.6,
+     "end": 3.76,
+     "score": 0.998
+    },
+    {
+     "text": "扇",
+     "start": 3.8,
+     "end": 3.96,
+     "score": 0.993
+    }
+   ],
+   "charTimes": [
+    0.08,
+    0.26,
+    0.38,
+    0.82,
+    1.06,
+    1.26,
+    1.46,
+    1.58,
+    1.72,
+    2.28,
+    2.5,
+    2.9,
+    3.12,
+    3.42,
+    3.6,
+    3.8
+   ]
   },
   {
    "id": "s13",
-   "audio": null,
-   "audioFrame": 1814,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 1809,
-   "durationFrames": 120,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1814,
-   "voiceEndFrame": 1905,
-   "stillFrame": 1928,
+   "audio": "audio/tech-system-refdesign/13-s13.wav",
+   "audioFrame": 1918,
+   "audioSec": 3.03,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1904,
+   "durationFrames": 143,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1919,
+   "voiceEndFrame": 2008,
+   "stillFrame": 2032,
    "subtitleWindow": [
-    1811,
-    1930
+    1916,
+    2047
    ],
    "sourceWindow": [
-    1809,
-    1929
+    1912,
+    2040
    ],
    "lines": [
     {
      "text": "留言「參考設計」",
-     "start": 1811,
+     "start": 1916,
      "chars": [
-      1812,
-      1818,
-      1818,
-      1824,
-      1830,
-      1836,
-      1842,
-      1842
+      1918,
+      1924,
+      1924,
+      1931,
+      1937,
+      1942,
+      1948,
+      1948
      ]
     },
     {
      "text": "我把完整解說",
-     "start": 1846,
+     "start": 1958,
      "chars": [
-      1848,
-      1854,
-      1861,
-      1867,
-      1873,
-      1879
+      1960,
+      1964,
+      1970,
+      1975,
+      1980,
+      1986
      ]
     },
     {
      "text": "傳給你。",
-     "start": 1883,
+     "start": 1990,
      "chars": [
-      1885,
-      1891,
-      1897,
-      1897
+      1992,
+      1998,
+      2003,
+      2003
      ]
     }
    ],
    "keywords": [
     {
      "text": "參考設計",
-     "start": 1824
+     "start": 1931
     }
    ],
    "cues": [
     {
      "id": "kw",
      "text": "參考設計",
-     "frame": 1826
+     "hl": true,
+     "frame": 1932,
+     "early": 0
     },
     {
      "id": "send",
      "text": "完整解說",
-     "frame": 1863
+     "hl": true,
+     "frame": 1971,
+     "early": 0
     }
    ],
+   "hash": "75cfb27ff162-9ac8d94163",
    "sub": "留言「參考設計」\n我把完整解說\n傳給你。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.977,
+    "minScore": 0.871,
+    "onsetMedianMs": 20,
+    "onsetMaxMs": 20,
+    "onsetCheck": [
+     {
+      "onset": 1.48,
+      "start": 1.46,
+      "ch": "我",
+      "errMs": -20
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "留",
+     "start": 0.04,
+     "end": 0.18,
+     "score": 0.992
+    },
+    {
+     "text": "言",
+     "start": 0.24,
+     "end": 0.4,
+     "score": 0.995
+    },
+    {
+     "text": "參",
+     "start": 0.48,
+     "end": 0.64,
+     "score": 0.986
+    },
+    {
+     "text": "考",
+     "start": 0.68,
+     "end": 0.82,
+     "score": 0.993
+    },
+    {
+     "text": "設",
+     "start": 0.86,
+     "end": 0.96,
+     "score": 0.995
+    },
+    {
+     "text": "計",
+     "start": 1.06,
+     "end": 1.16,
+     "score": 0.987
+    },
+    {
+     "text": "我",
+     "start": 1.46,
+     "end": 1.54,
+     "score": 0.998
+    },
+    {
+     "text": "把",
+     "start": 1.58,
+     "end": 1.66,
+     "score": 0.871
+    },
+    {
+     "text": "完",
+     "start": 1.78,
+     "end": 1.9,
+     "score": 0.997
+    },
+    {
+     "text": "整",
+     "start": 1.94,
+     "end": 2.1,
+     "score": 0.936
+    },
+    {
+     "text": "解",
+     "start": 2.12,
+     "end": 2.22,
+     "score": 0.995
+    },
+    {
+     "text": "說",
+     "start": 2.3,
+     "end": 2.42,
+     "score": 0.993
+    },
+    {
+     "text": "傳",
+     "start": 2.52,
+     "end": 2.68,
+     "score": 0.945
+    },
+    {
+     "text": "給",
+     "start": 2.72,
+     "end": 2.84,
+     "score": 0.988
+    },
+    {
+     "text": "你",
+     "start": 2.88,
+     "end": 2.94,
+     "score": 0.991
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.24,
+    0.48,
+    0.68,
+    0.86,
+    1.06,
+    1.46,
+    1.58,
+    1.78,
+    1.94,
+    2.12,
+    2.3,
+    2.52,
+    2.72,
+    2.88
+   ]
   },
   {
    "id": "s14",
    "audio": null,
-   "audioFrame": 1933,
+   "audioFrame": 2032,
    "audioSec": 0,
    "headSilSec": 0,
    "tailSilSec": 0,
-   "startFrame": 1929,
+   "startFrame": 2032,
    "durationFrames": 96,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1933,
-   "voiceEndFrame": 2015,
-   "stillFrame": 2013,
-   "subtitleWindow": [
-    1930,
-    2025
-   ],
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 2047,
+   "voiceEndFrame": 2047,
+   "stillFrame": 2116,
+   "silent": true,
+   "subtitleWindow": null,
    "sourceWindow": [
-    1929,
-    2025
+    2040,
+    2128
    ],
    "lines": [],
    "keywords": [],
    "cues": [],
-   "sub": "",
-   "silentEstimate": true
+   "sub": ""
   }
- ]
+ ],
+ "voice": {
+  "file": "audio/tech-system-refdesign/voice.wav",
+  "lufsIn": -17.9,
+  "lufs": -16,
+  "sec": 70.933
+ }
 }
