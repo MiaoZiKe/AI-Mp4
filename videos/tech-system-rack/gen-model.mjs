@@ -506,15 +506,15 @@ PIPEA("bCond", "bPipe", [[bx0 - 3.2, 1.4, -2.6], [bx0 + 0.5, 1.4, -2.6], [bx0 + 
 PA("bCondB", "bPipe", "cyl", [0.07, BW - 1.4], Array.from({ length: NF }, (_, f) => [BXc - 0.1, f * FH + FH - 0.25, -2.6]), "cableY", { rot: HX });
 // 總水管壓力表（右側地面）、總電箱與電表（左側地面）：錶面、外圈、刻度、指針（只動、不標數字）
 LAY("bMeter", [30, 6, BXc, 2]);
-const GAUGE = (id, cx, cy, cz, rr, stop) => {   // stop＝指針停的角度（綠區放在這裡，物理 P7）
-  P({ id: `${id}Face`, layer: "bMeter", shape: "cyl", size: [rr, 0.12], pos: [cx, cy, cz], mat: "dial" });
-  P({ id: `${id}Rim`, layer: "bMeter", shape: "tube", size: [rr * 1.12, rr * 0.98, 0.22], pos: [cx, cy, cz + 0.02], mat: "chrome" });
-  PA(`${id}Tick`, "bMeter", "box", [0.05, rr * 0.2, 0.02], Array.from({ length: 9 }, (_, i) => { const a = (225 - i * 33.75) * D2R; return [cx + Math.cos(a) * rr * 0.78, cy + Math.sin(a) * rr * 0.78, cz + 0.07]; }), "dark");
-  PA(`${id}Band`, "bMeter", "box", [rr * 0.42, 0.08, 0.02], [[cx + Math.cos(stop * D2R) * rr * 0.62, cy + Math.sin(stop * D2R) * rr * 0.62, cz + 0.07]], "okLamp", { rot: [0, 0, stop - 90] });
-  const n = P({ id: `${id}Ndl`, layer: "bMeter", shape: "box", size: [0.07, R2(rr * 0.72), 0.03], rot: [0, 0, 135], pos: [R2(cx - Math.sin(-135 * D2R) * 0), cy, R2(cz + 0.1)], mat: "needle" });
+const GAUGE = (id, cx, cy, cz, rr, stop, lay = "bMeter") => {   // stop＝指針停的角度（綠區放在這裡，物理 P7）
+  P({ id: `${id}Face`, layer: lay, shape: "cyl", size: [rr, 0.12], pos: [cx, cy, cz], mat: "dial" });
+  P({ id: `${id}Rim`, layer: lay, shape: "tube", size: [rr * 1.12, rr * 0.98, 0.22], pos: [cx, cy, cz + 0.02], mat: "chrome" });
+  PA(`${id}Tick`, lay, "box", [0.05, rr * 0.2, 0.02], Array.from({ length: 9 }, (_, i) => { const a = (225 - i * 33.75) * D2R; return [cx + Math.cos(a) * rr * 0.78, cy + Math.sin(a) * rr * 0.78, cz + 0.07]; }), "dark");
+  PA(`${id}Band`, lay, "box", [rr * 0.42, 0.08, 0.02], [[cx + Math.cos(stop * D2R) * rr * 0.62, cy + Math.sin(stop * D2R) * rr * 0.62, cz + 0.07]], "okLamp", { rot: [0, 0, stop - 90] });
+  const n = P({ id: `${id}Ndl`, layer: lay, shape: "box", size: [0.07, R2(rr * 0.72), 0.03], rot: [0, 0, 135], pos: [R2(cx - Math.sin(-135 * D2R) * 0), cy, R2(cz + 0.1)], mat: "needle" });
   // 指針以錶心為軸：box 中心放在錶心往指向方向半長處（起始 135 度＝指向左下）
   const half = rr * 0.36, a0 = (135 + 90) * D2R; n.pos = [R2(cx + Math.cos(a0) * half), R2(cy + Math.sin(a0) * half), R2(cz + 0.1)];
-  P({ id: `${id}Hub`, layer: "bMeter", shape: "cyl", size: [0.1, 0.06], pos: [cx, cy, R2(cz + 0.13)], mat: "dark" });
+  P({ id: `${id}Hub`, layer: lay, shape: "cyl", size: [0.1, 0.06], pos: [cx, cy, R2(cz + 0.13)], mat: "dark" });
   return { ndl: n.id, piv: [cx, cy, R2(cz + 0.1)] };
 };
 PIPEA("bMain", "bMeter", [[bx1 + 16, 0.6, 1.2], [bx1 + 11, 0.6, 1.2], [bx1 + 11, 0.6, -2.4]], 0.2, "sup", { jmat: "sup" });   // 物理 P6：街道總管（水源）→ 壓力表 → 立管
@@ -522,11 +522,12 @@ PIPEA("bMainT", "bMeter", [[bx1 + 11, 0.6, 1.2], [bx1 + 11, 1.6, 1.2]], 0.12, "s
 BOX("bStreet", "bMeter", bx1 + 15.6, bx1 + 16.4, 0.0, 0.25, 0.4, 2.0, "conc");
 const GW = GAUGE("bGw", bx1 + 11, 2.75, 1.45, 0.95, 75);
 VC("bGwStem", "bMeter", 0.08, 1.6, 1.8, "chrome", { x: bx1 + 11, z: 1.2 });
-BOX("bEbox", "bMeter", bx0 - 4.4, bx0 - 2.0, 0.2, 3.6, -1.0, 0.0, "panel2");
-BOX("bEboxD", "bMeter", bx0 - 4.3, bx0 - 2.1, 0.3, 3.5, 0.0, 0.05, "panel");
-PA("bEboxL", "bMeter", "box", [0.08, 0.5, 0.06], [[bx0 - 2.3, 1.9, 0.08]], "dark");
-const GE = GAUGE("bGe", bx0 - 3.2, 2.5, 0.12, 0.75, 85);
-PA("bBrk", "bMeter", "box", [0.25, 0.5, 0.06], Array.from({ length: 6 }, (_, i) => [bx0 - 4.0 + i * 0.32, 1.0, 0.08]), "dark");
+BOX("bEbox", "bElec", bx0 - 4.4, bx0 - 2.0, 0.2, 3.6, -1.0, 0.0, "panel2");
+BOX("bEboxD", "bElec", bx0 - 4.3, bx0 - 2.1, 0.3, 3.5, 0.0, 0.05, "panel");
+PA("bEboxL", "bElec", "box", [0.08, 0.5, 0.06], [[bx0 - 2.3, 1.9, 0.08]], "dark");
+LAY("bElec", [8, 5, bx0 - 3.2, 2]);
+const GE = GAUGE("bGe", bx0 - 3.2, 2.5, 0.12, 0.75, 85, "bElec");
+PA("bBrk", "bElec", "box", [0.25, 0.5, 0.06], Array.from({ length: 6 }, (_, i) => [bx0 - 4.0 + i * 0.32, 1.0, 0.08]), "dark");
 
 // ═════ 站 Q：快接頭特寫（x 120；1 單位≈1 cm）═════
 const QX = 120, QY = 7;

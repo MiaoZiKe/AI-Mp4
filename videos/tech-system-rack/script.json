@@ -561,28 +561,35 @@
      },
      {
       "layer": "bBldg",
-      "at": "s3:enough+30",
+      "at": "s3:enough+1",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
      },
      {
       "layer": "bPipe",
-      "at": "s3:enough+30",
+      "at": "s3:enough+1",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
      },
      {
       "layer": "bLamp",
-      "at": "s3:enough+30",
+      "at": "s3:enough+1",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
      },
      {
       "layer": "bTick",
-      "at": "s3:enough+30",
+      "at": "s3:enough+1",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "bElec",
+      "at": "s3:enough+1",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
@@ -866,6 +873,20 @@
      },
      {
       "layer": "bMeter",
+      "at": "s4:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bElec",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bElec",
       "at": "s4:voice+5",
       "until": "s9:start+400",
       "opacity": 0,
@@ -1476,8 +1497,8 @@
       "elev": 10
      },
      {
-      "at": "enough-6",
-      "dur": 30,
+      "at": "enough",
+      "dur": 1,
       "x": 80.0,
       "y": 2.75,
       "d": 16.0,
