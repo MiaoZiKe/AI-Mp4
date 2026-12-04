@@ -1962,6 +1962,24 @@
    "rough": 0.85,
    "metal": 0
   },
+  "bpT": {
+   "kind": "phys",
+   "color": "bpC2",
+   "rough": 0.6,
+   "metal": 0,
+   "opacity": 0.38,
+   "emissive": "bpC2",
+   "ei": 0.3
+  },
+  "layGlow": {
+   "kind": "phys",
+   "color": "sig2C",
+   "rough": 1,
+   "metal": 0,
+   "opacity": 0.42,
+   "emissive": "sig2C",
+   "ei": 1
+  },
   "rulTag0": {
    "kind": "std",
    "color": "rul0C",
@@ -2417,6 +2435,39 @@
     24,
     300,
     12
+   ]
+  },
+  {
+   "id": "rLay0",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    5,
+    300,
+    3.75
+   ]
+  },
+  {
+   "id": "rLay1",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    5,
+    300,
+    8.95
+   ]
+  },
+  {
+   "id": "rLay2",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    5,
+    300,
+    13.5
    ]
   },
   {
@@ -34427,19 +34478,35 @@
    "shape": "box",
    "size": [
     5,
-    7.387,
+    1.05,
     0.16
    ],
    "pos": [
     300,
-    18.757,
+    15.588,
+    3.98
+   ],
+   "mat": "bezel"
+  },
+  {
+   "id": "rRkBlankUp",
+   "layer": "rRack",
+   "shape": "box",
+   "size": [
+    5,
+    6.337,
+    0.16
+   ],
+   "pos": [
+    300,
+    19.282,
     3.98
    ],
    "mat": "bezel"
   },
   {
    "id": "rRkBlankSeam",
-   "layer": "rBlank",
+   "layer": "rRack",
    "shape": "box",
    "size": [
     5,
@@ -35184,44 +35251,6 @@
    ]
   },
   {
-   "id": "rManiHang",
-   "layer": "rMani",
-   "shape": "box",
-   "size": [
-    0.12,
-    3,
-    0.12
-   ],
-   "pos": [
-    0,
-    0,
-    0
-   ],
-   "at": [
-    [
-     288,
-     29.6,
-     -5.4
-    ],
-    [
-     296,
-     29.6,
-     -5.4
-    ],
-    [
-     304,
-     29.6,
-     -5.4
-    ],
-    [
-     312,
-     29.6,
-     -5.4
-    ]
-   ],
-   "mat": "steel"
-  },
-  {
    "id": "rDrDoorF",
    "layer": "rDoor",
    "shape": "box",
@@ -35352,8 +35381,8 @@
    "shape": "box",
    "size": [
     0.5,
-    0.08,
-    0.08
+    0.16,
+    0.16
    ],
    "pos": [
     0,
@@ -35449,9 +35478,9 @@
    "layer": "rBp",
    "shape": "box",
    "size": [
-    0.08,
+    0.16,
     0.5,
-    0.08
+    0.16
    ],
    "pos": [
     0,
@@ -35751,6 +35780,70 @@
     ]
    ],
    "mat": "bpDash"
+  },
+  {
+   "id": "rBpBg",
+   "layer": "rBp",
+   "shape": "box",
+   "size": [
+    6.7,
+    23,
+    0.02
+   ],
+   "pos": [
+    300,
+    11.7,
+    4.41
+   ],
+   "mat": "bpT"
+  },
+  {
+   "id": "rLayG0",
+   "layer": "rLay0",
+   "shape": "box",
+   "size": [
+    6,
+    6.3,
+    0.02
+   ],
+   "pos": [
+    300,
+    3.75,
+    4.39
+   ],
+   "mat": "layGlow"
+  },
+  {
+   "id": "rLayG1",
+   "layer": "rLay1",
+   "shape": "box",
+   "size": [
+    6,
+    4.1,
+    0.02
+   ],
+   "pos": [
+    300,
+    8.95,
+    4.39
+   ],
+   "mat": "layGlow"
+  },
+  {
+   "id": "rLayG2",
+   "layer": "rLay2",
+   "shape": "box",
+   "size": [
+    6,
+    5,
+    0.02
+   ],
+   "pos": [
+    300,
+    13.5,
+    4.39
+   ],
+   "mat": "layGlow"
   },
   {
    "id": "rBpDim",
@@ -38765,7 +38858,7 @@
     10.572,
     -0.2
    ],
-   "mat": "jack"
+   "mat": "steel2"
   },
   {
    "id": "pGantryLeg",
@@ -58681,19 +58774,35 @@
    "shape": "box",
    "size": [
     5,
-    7.387,
+    1.05,
     0.16
    ],
    "pos": [
     422.5,
-    18.757,
+    15.588,
+    2.98
+   ],
+   "mat": "bezel"
+  },
+  {
+   "id": "cRk0BlankUp",
+   "layer": "cRacks",
+   "shape": "box",
+   "size": [
+    5,
+    6.337,
+    0.16
+   ],
+   "pos": [
+    422.5,
+    19.282,
     2.98
    ],
    "mat": "bezel"
   },
   {
    "id": "cRk0BlankSeam",
-   "layer": "cBlank0",
+   "layer": "cRacks",
    "shape": "box",
    "size": [
     5,

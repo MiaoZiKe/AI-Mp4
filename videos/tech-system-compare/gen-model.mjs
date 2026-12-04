@@ -380,8 +380,10 @@ const RACK = (id, layer, cx, cz, o = {}) => {
   leds.push(PA(`${id}PwrLed`, layer, "box", [0.05, 0.05, 0.03], groups.pwr.flatMap((y) => Array.from({ length: 6 }, (_, i) => [cx - 1.85 + i * 0.83, y + th * 0.72, zf + 0.09])), "ledOff").id);
   const yb0 = yOf(u), yb1 = RY0 + H - 0.15;   // 上方空位：盲板（每 2U 一片）
   const blay = o.blankLayer ?? layer;   // 盲板可放到另一層（推入擴充電源層前先拆下）
-  BOX(`${id}Blank`, blay, cx - 2.5, cx + 2.5, yb0, yb1, z1 - 0.1, z1 + 0.06, "bezel");
-  PA(`${id}BlankSeam`, blay, "box", [5.0, 0.03, 0.02], Array.from({ length: Math.max(0, Math.floor((yb1 - yb0) / 0.9)) }, (_, i) => [cx, yb0 + 0.9 * (i + 1), z1 + 0.07]), "seam");
+  const ybm = o.blankLayer ? Math.min(yb1, yb0 + 1.05) : yb1;   // 只拆下要裝電源層的那兩格盲板，上面的盲板留在櫃上（物理 r3：推完不留大片空位）
+  BOX(`${id}Blank`, blay, cx - 2.5, cx + 2.5, yb0, ybm, z1 - 0.1, z1 + 0.06, "bezel");
+  if (ybm < yb1) BOX(`${id}BlankUp`, layer, cx - 2.5, cx + 2.5, ybm, yb1, z1 - 0.1, z1 + 0.06, "bezel");
+  PA(`${id}BlankSeam`, layer, "box", [5.0, 0.03, 0.02], Array.from({ length: Math.max(0, Math.floor((yb1 - yb0) / 0.9)) }, (_, i) => [cx, yb0 + 0.9 * (i + 1), z1 + 0.07]), "seam");
   if (o.top !== false) {   // 頂部供回水快接頭（藍＝供水、紅＝回水；在機櫃後段 cz−4.4）
     PA(`${id}QcS`, layer, "cyl", [0.2, 0.5], [[cx - 1.4, RY0 + H + 0.6, cz - 4.4]], "sup", { rot: V });
     PA(`${id}QcR`, layer, "cyl", [0.2, 0.5], [[cx + 1.4, RY0 + H + 0.6, cz - 4.4]], "ret", { rot: V });
@@ -770,14 +772,18 @@ LAY("rMani", [30, 2, RXc, 27.5], true);
 P({ id: "rManiS", layer: "rMani", shape: "cyl", size: [0.45, 40], rot: HX, pos: [RXc, HTOP + 0.6, RHZ - 0.55], mat: "sup" });
 P({ id: "rManiR", layer: "rMani", shape: "cyl", size: [0.45, 40], rot: HX, pos: [RXc, HTOP + 0.6, RHZ + 0.55], mat: "ret" });
 PA("rManiTee", "rMani", "cyl", [0.36, 0.8], [[RXc - 1.4, HTOP + 0.2, RHZ], [RXc + 1.4, HTOP + 0.2, RHZ]], "steel2", { rot: V });
-PA("rManiHang", "rMani", "box", [0.12, 3, 0.12], [-12, -4, 4, 12].map((dx) => [RXc + dx, HTOP + 2.3, RHZ]), "steel");
 // 機構：前門（鉸鏈在右緣）開著 70 度，念到「機構」關上
 LAY("rDoor", [7, 23, RXc, 12]);
 const RDOOR = RACKDOOR("rDr", "rDoor", RXc, -1);
 actions.rDoorSwing = { type: "rotate", _說明: "前門（鉸鏈在右緣）：開場前開著 70 度，念到「機構」緩緩關上", parts: RDOOR.ids, axis: [0, 1, 0], angle: 70, hold: false, pivots: Object.fromEntries(RDOOR.ids.map((id) => [id, RDOOR.pivot])) };
 // 藍圖疊上機櫃：念到「系統廠再配合」機櫃正面外圍出現藍圖虛線框與尺寸線（輝達參考設計當底）
 LAY("rBp", [7, 24, RXc, 12]);
-VDASH("rBpF", "rBp", RXc - 3.35, RXc + 3.35, 0.2, RY0 + 22 + 0.6, 4.45, 0.08, 0.5, 0.3, "bpDash");
+VDASH("rBpF", "rBp", RXc - 3.35, RXc + 3.35, 0.2, RY0 + 22 + 0.6, 4.45, 0.16, 0.5, 0.3, "bpDash");
+materials.bpT = M("phys", "bpC2", { rough: 0.6, metal: 0, opacity: 0.38, emissive: "bpC2", ei: 0.3 });
+BOX("rBpBg", "rBp", RXc - 3.35, RXc + 3.35, 0.2, RY0 + 22 + 0.6, 4.4, 4.42, "bpT");   // 美術 r3：藍圖色底（半透明，看得到裡面的托盤）
+// 一層層：三段青光（由下往上：電源與運算、交換器、運算與電源）
+materials.layGlow = M("phys", "sig2C", { rough: 1, metal: 0, opacity: 0.42, emissive: "sig2C", ei: 1.0 });
+[[0.6, 6.9], [6.9, 11.0], [11.0, 16.0]].forEach(([a, b], i) => { LAY(`rLay${i}`, [6, 5, RXc, (a + b) / 2]); BOX(`rLayG${i}`, `rLay${i}`, RXc - 3.0, RXc + 3.0, a, b, 4.38, 4.4, "layGlow"); });
 PA("rBpDim", "rBp", "box", [6.7, 0.05, 0.05], [[RXc, RY0 + 22 + 1.0, 4.45]], "bpDash");
 PA("rBpDimT", "rBp", "box", [0.05, 0.4, 0.05], [[RXc - 3.35, RY0 + 22 + 1.0, 4.45], [RXc + 3.35, RY0 + 22 + 1.0, 4.45]], "bpDash");
 // 四支量身尺（共用長底座＋斜撐；尺頂色牌：預算綠、供電黃、散熱設計藍、機構紫，和 2D 卡同色；念到哪支亮哪支並微微上彈）
@@ -844,7 +850,7 @@ PA("pPalletStr", "pShip", "box", [7.2, 0.15, 1.2], [-5.5, -1.0, 3.5].map((z) => 
 // 機構／美術 r2：吸盤臂掛在箱子上方的橫樑（門型架）上，桿子在樑的套筒裡上下滑，不伸進畫面上方
 LAY("pGantry", [18, 6, PX - 8, PBY + 5], true);
 { const gy = R2(PBY + 0.1 + 0.16 * 0.95 + 0.07 + 4.0);
-  BOX("pGantryBeam", "pGantry", PX - 16, PX + 0, gy, gy + 0.5, -0.6, 0.2, "jack");
+  BOX("pGantryBeam", "pGantry", PX - 16, PX + 0, gy, gy + 0.5, -0.6, 0.2, "steel2");
   PA("pGantryLeg", "pGantry", "box", [0.4, gy + 0.5, 0.4], [[PX - 16.2, (gy + 0.5) / 2, -0.2], [PX + 0.2, (gy + 0.5) / 2, -0.2]], "steel");
   PA("pGantrySleeve", "pGantry", "box", [0.6, 0.7, 0.6], PBX.map((x) => [x, gy + 0.25, -0.2]), "steel2"); }
 const PR = RACK("pRk", "pShip", PRX, -1, { top: false });

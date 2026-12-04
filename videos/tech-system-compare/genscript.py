@@ -169,6 +169,7 @@ P["s2"] = {"zoom": [{"to": "recipe", "at": "start-10", "dur": 1}],
 T = I["T"]
 VIS.append({"layer": "tKnife", "at": "s3:cut-6", "until": FAR, "dur": 30, "dz": I["T_KNIFE_DZ"]})   # 機構 r1：裁布機站在桌上，念到「一次裁」沿切線推過整疊布（緩起緩停）
 leave("tPiece", "s3:cut+28", 16, dx=1.4)
+VIS.append(hid("tFork", T0, "s3:pick-9", 1))
 arrive("tFork", "s3:pick", 9, rebound=0, dx=7, dy=-9, dz=9)   # 機構 r2：衣叉念到「挑一件」前 0.3 秒才從右前方畫面外伸進來，桿尾一直在畫面外
 for _l in ("tPick", "tFork"):   # 衣叉勾起衣架（先抬離橫桿、再往前拿走）
     VIS.append({"layer": _l, "at": "s3:pick", "until": FAR, "dur": 10, "dy": 1.2})
@@ -182,9 +183,15 @@ P["s3"] = {"zoom": [{"to": "garment", "at": CC, "dur": 1}],
 # ── s4：人台與基本版型西裝（念到「照身材」捲尺量肩寬、再量袖長）→ 輝達卡：藍圖翻下展開（單一靜止鏡頭）→ 量身機櫃：四支量身尺依序亮，機櫃換上對應配置 ──
 # 捲尺從開場就搭在肩上與袖上（不懸空、不平移）；念到「照身材」亮起量肩寬、接著亮袖長
 leave("rBlank", "s4:pwr", 8, dz=2.5); leave("rBlank", "s4:pwr+8", 18, dx=-34)   # 物理 r2：盲板先往前抽離櫃框，再往左側平移出畫面
-arrive("rPwrX", "s4:pwr+22", 20, rebound=0.06, dz=12.0)   # 兩層電源層沿滑軌推入
+arrive("rPwrX", "s4:pwr+22", 20, rebound=0.06, dz=-6.0)   # 物理 r3：電源層原本藏在櫃內後段（被盲板擋住、看不到），盲板拆下後沿滑軌往前推到定位，不再懸在櫃前   # 兩層電源層沿滑軌推入
 arrive("rHose", "s4:cool", 20, rebound=0.03, dy=0.9)   # 美術 r2：粗管從上方分歧管垂下，念到「散熱設計」往下套上櫃頂快接頭（緩起緩停＋小回彈）
 VIS.append(hid("rBp", T0, "s4:sys+6", 6))
+# 幕 7 前半鏡（美術 r3）：念到「設計圖」藍圖框＋色底疊上；念到「一層層」藍圖淡出、托盤由下往上三段亮青光；這一鏡藏量身尺
+VIS.append(hid("rBp", "s5:start", "s7:design", 1)); VIS.append(hid("rBp", "s7:layer", FAR, 8))
+for i in range(3):
+    VIS.append(hid(f"rLay{i}", T0, at_off("s7:layer", i * 6), 6))
+for l in ALL_LAYERS:
+    if l.startswith("rRul"): VIS.append(hid(l, "s7:start-1", FAR, 1))
 for i, c in enumerate(("budget", "pwr", "cool", "mech")): VIS.append({"layer": f"rRul{i}L", "at": f"s4:{c}", "until": f"s4:{c}+7", "dur": 6, "dy": 0.5})
 for i, c in enumerate(("draw", "draw+8", "ref")): VIS.append(hid(f"gDraw{i + 1}", T0, "s4:" + c, 6))   # 外框（gDraw0）一開始就在；念到「先畫好」其餘白線分批畫出   # 念到「先畫好」白線分批畫出
 P["s4"] = {"zoom": [{"to": "suit", "at": CC, "dur": 1}, {"to": "fit", "at": "sys", "dur": 1}],
@@ -213,7 +220,7 @@ P["s5"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],
 # ── s6：對照（整幕單一靜止鏡頭）：左同款筆電一片；念到「每一櫃」右邊三櫃分化（電源櫃推上、粗管落下接上、前門關上）──
 CI = I["C"]
 leave("cBlank0", "s6:each", 8, dz=2.5); leave("cBlank0", "s6:each+8", 20, dx=-44)
-arrive("cVar0", "s6:each+22", 20, rebound=0.06, dz=12.0)
+arrive("cVar0", "s6:each+22", 20, rebound=0.06, dz=-6.0)
 arrive("cVar1", "s6:each+4", 20, rebound=0.03, dy=0.9)
 P["s6"] = {"zoom": [{"to": "ours", "at": CC, "dur": 1}],
  "shot": [shot("start", CX + 2.0, 8.8, 122.0, 8, 1)],
