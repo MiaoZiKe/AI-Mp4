@@ -1,0 +1,31 @@
+== node scripts/three/validate-three.mjs tech-system-overview
+exit 0
+== node scripts/three/layout-check.mjs tech-system-overview
+⚠ [IG 底部] 出處列在 y1716 起，IG 上會被底部漸層蓋住（規則允許，只放出處）
+⚠ [主素材邊緣] 鉤子大字 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 0–256 幀，0.00–8.53 秒）
+⚠ [主素材邊緣] section「系統廠＝把零件組成一台機器」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 270–388 幀，9.00–12.93 秒）
+⚠ [主素材邊緣] HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 391–393 幀，13.03–13.10 秒）
+⚠ [主素材邊緣] 標籤「工廠寫配方」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 731–752 幀，24.37–25.07 秒）
+⚠ [主素材邊緣] section「第一類：工廠連配方都寫好」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 753–756 幀，25.10–25.20 秒）
+⚠ [主素材邊緣] 標籤「品牌寫配方」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1225–1251 幀，40.83–41.70 秒）
+✔ 版面檢查 tech-system-overview：0 error、7 warning（2115 幀、14 張標籤、12 個疊層；頂端空白 0px、底端空白 46px）
+exit 0
+== node scripts/three/card-overlap.mjs tech-system-overview
+✔ 示意卡重疊檢查 tech-system-overview：0 error、0 warning（12 個疊層、59 個時間點；字型 Noto Sans TC／Inter）
+exit 0
+== node scripts/three/kinematics-check.mjs tech-system-overview
+✔ 關節鏈檢查 tech-system-overview：0 error（0 幀、0 支手臂、0 組舊式關節）
+exit 0
+== node scripts/three/flow-check.mjs tech-system-overview
+✔ tech-system-overview：flow 2 條，error 0、警告 0
+exit 0
+== node scripts/three/precheck.mjs tech-system-overview
+⚠ [S4] s4: 16.0 秒的幕，最後一個畫面事件後還有 4.2 秒沒有事件（拆幕或補動作）（第 1011 幀）
+⚠ [S4] s5: 14.5 秒的幕，最後一個畫面事件後還有 5.8 秒沒有事件（拆幕或補動作）（第 1382 幀）
+⚠ [F1] -: 像素統計失敗：ModuleNotFoundError: No module named 'PIL'
+✔ precheck tech-system-overview：0 error、3 warning
+exit 0
+== python3 scripts/three/pace-check.py tech-system-overview --profile=v7
+  鏡頭（非 hl 的 cue＋幕首）共 22 段
+✔ 語速 tech-system-overview：含停頓 3.99 字/秒；念完到換幕 0.93–0.93 秒（中位 0.93）；atempo 1.0
+exit 0
