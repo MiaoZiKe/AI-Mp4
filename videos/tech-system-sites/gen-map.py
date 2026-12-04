@@ -83,7 +83,7 @@ materials = {
 }
 parts, layers, anchors, actions = [], [], {}, {}
 def P(**o): parts.append(o); return o
-def LAY(i, outline): layers.append({"id": i, "z": 0, "k": 0, "outline": outline, **({"bg": True} if i in ("gSea", "gLand") else {})})
+def LAY(i, outline): layers.append({"id": i, "z": 0, "k": 0, "outline": outline, **({"bg": True} if i in ("gSea", "gLand", "gDim", "gTw", "gMx", "gUs", "gTx", "gUsHi", "gOutUs") else {})})
 TOP = 0.0   # 海面板上緣 y
 # 海面板：深度 1.2 的台子＋外框木邊＋經緯格線
 u0, v0 = uv(BOX[0], BOX[2]); u1, v1 = uv(BOX[1] - 360, BOX[3])
@@ -173,7 +173,7 @@ actions["gDashHi"] = {"type": "pulse", "parts": ["gDashSeg"], "color": "gDash", 
 anchors["gDash"] = {"layer": "gDash", "p": [R3((ax + bx) / 2), 0.7, R3((az + bz) / 2)], "dx": 80, "dy": -60}
 
 # 台灣東側海面「棋子」：小廠房（鋸齒屋頂、門、窗帶）＋輸電塔（四腳、橫擔、絕緣子），念到「土地電力有限」從海面下升起（genscript shift dy）；r2 放大 2.2 倍（機構必改 2）
-TK = W(124.4, 23.4); tx0, _, tz0 = TK; SC = 2.2
+TK = W(125.6, 23.0); tx0, _, tz0 = TK; SC = 2.2
 def tk(v): return R3(v * SC)
 LAY("gTok", [tk(2.4), tk(1.6), R3(tx0 + tk(0.4)), tk(0.8)])
 P(id="gTokBase", layer="gTok", shape="box", size=[tk(2.4), tk(0.08), tk(1.4)], pos=[R3(tx0 + tk(0.4)), tk(0.04), tz0], mat="gTokR")
@@ -200,6 +200,35 @@ anchors["gDoc"] = {"layer": "gDoc", "p": [dmx, 1.8 * DS, dmz], "dx": 60, "dy": -
 anchors["gUsPin"] = {"layer": "gUs", "p": W(-98, 39), "dx": 0, "dy": -100}
 anchors.update({"gTw": {"layer": "gTw", "p": W(121, 24.6), "dx": 0, "dy": -100}, "gMx": {"layer": "gMx", "p": W(-102, 24), "dx": 0, "dy": -100}, "gUs": {"layer": "gUs", "p": W(-98, 40), "dx": 0, "dy": -100}})
 for a in anchors.values(): a["p"][1] = a["p"][1] or 0.5
+
+# ── r3（Andy 12-04 退件：地圖看不清楚、不知道在哪）：念到的地方「高亮＋輪廓＋其他壓暗」──
+# 壓暗板：整張地圖上方一層半透明深藍（y 0.17），念到的國家／州由 genscript 往上抬 0.3 穿出壓暗板＝亮；輪廓線同時出現
+palette.update({"gDimC": "#1B2A44", "gOutTw": "#00C2A8", "gOutMx": "#FF8A00", "gOutUs": "#3D6BFF", "gOutTx": "#FF3D8B"})
+materials.update({"gDim": M("std", "gDimC", rough=1, metal=0, opacity=0.42),
+                  **{f"gOut{k}": M("std", f"gOut{k}", emissive=f"gOut{k}", ei=0.9, rough=0.4, metal=0) for k in ("Tw", "Mx", "Us", "Tx")},
+                  "gTwHiM": M("std", "gTw", rough=0.5, metal=0.05, env=0.2), "gMxHiM": M("std", "gMx", rough=0.5, metal=0.05, env=0.2),
+                  "gUsHiM": M("std", "gUs", rough=0.5, metal=0.05, env=0.2), "gTxHiM": M("std", "gTx", rough=0.5, metal=0.05, env=0.2)})
+LAY("gDim", [R3(u1 - u0), 0.05, GX + (u0 + u1) / 2, 0.17])
+P(id="gDimPlate", layer="gDim", shape="box", size=[R3(u1 - u0), 0.02, R3(v1 - v0)], pos=[R3(GX + (u0 + u1) / 2), 0.17, R3(-(v0 + v1) / 2)], mat="gDim")
+def outline(key, ring, eps, w=0.12):
+    k0 = max(range(len(ring)), key=lambda i: (ring[i][0] - ring[0][0]) ** 2 + (ring[i][1] - ring[0][1]) ** 2)
+    r = dp(ring[:k0 + 1], eps)[:-1] + dp(ring[k0:] + [ring[0]], eps)[:-1]
+    pts = [uv(x if x <= 180 else x - 360, y) for x, y in r]
+    lay = f"gOut{key}"; xs = [p[0] for p in pts]; zs = [p[1] for p in pts]
+    LAY(lay, [R3(max(xs) - min(xs)), 0.1, R3(GX + (max(xs) + min(xs)) / 2), 0.45])
+    for i in range(len(pts)):
+        (a0, b0), (a1, b1) = pts[i - 1], pts[i]
+        L = math.hypot(a1 - a0, b1 - b0)
+        if L < 1e-3: continue
+        ang = math.degrees(math.atan2(b1 - b0, a1 - a0))
+        P(id=f"{lay}S{i}", layer=lay, shape="box", size=[R3(L + w), 0.06, w], rot=[0, R3(ang), 0], pos=[R3(GX + (a0 + a1) / 2), 0.46, R3(-(b0 + b1) / 2)], mat=lay)
+# 高亮用的「上色版」國家（藏在原位下方，念到時跟灰色版一起抬起並換成上色版）
+def colored(key, rings_, layer_mat):
+    lay = f"g{key}Hi"; LAY(lay, [4, 0.3, GX, 0.2])
+    for k, r in enumerate(rings_): polypart(f"{lay}{k}", lay, r, 0.13, layer_mat, y0=0.3)
+colored("Tw", [tw], "gTwHiM"); colored("Mx", mx, "gMxHiM"); colored("Us", [us], "gUsHiM"); colored("Tx", [tx], "gTxHiM")
+outline("Tw", tw, 0.01, 0.07); outline("Mx", mx[0], 0.12); outline("Us", us, 0.2); outline("Tx", tx, 0.06)
+
 info = {"GX": GX, "S": S, "pins": {k: W(lon, lat) for k, (lon, lat, _) in PINS.items()}, "twC": W(121, 23.7), "mxC": W(-102, 23.5), "usC": W(-97, 37), "txC": W(-99, 31.3),
         "pacC": [R3(GX + (uv(121, 25)[0] + uv(-97, 25)[0]) / 2), 0, R3(-uv(121, 27)[1])], "tok": [tx0, 0, tz0], "mxus": [R3((ax + bx) / 2), 0, R3((az + bz) / 2)]}
 json.dump({"palette": palette, "materials": materials, "layers": layers, "parts": parts, "anchors": anchors, "actions": actions, "info": info}, open(os.path.join(HERE, "map-parts.json"), "w"), ensure_ascii=False)
