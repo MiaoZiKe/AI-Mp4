@@ -1,5 +1,5 @@
 # 科技片配音前／後檢查（12-04 Andy：「能給 Github Action 就放上去做，避免浪費 Token」）：推到 ci/check/** 分支即觸發。
-# 分支根目錄 ci-job.txt 第一行＝slug。跑 validate-three、layout-check、card-overlap、kinematics-check、flow-check、precheck，
+# 分支根目錄 ci-job.txt 第一行＝slug；第 2 行可填 voiced-preview 的 run id（取該 run 的 prep 產物：配音時間軸／storyboard／script.json，與成片同一份）。跑 validate-three、layout-check、card-overlap、kinematics-check、flow-check、precheck，
 # 有配音時間軸（storyboard 有 voice）才跑 pace-check --profile=v7。結果 ci-result/<slug>.txt 提交回同一分支（[skip ci]）。不送 TTS、不用金鑰。
 name: tech-checks
 on:
@@ -7,6 +7,7 @@ on:
     branches: ["ci/check/**"]
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: false
@@ -31,6 +32,14 @@ jobs:
           [ -d node_modules/playwright ] || npm i --no-save --no-audit --no-fund playwright@1.63.0
           npx playwright install --with-deps chromium >/dev/null
           sudo apt-get install -y -qq --no-install-recommends fonts-wqy-zenhei python3-numpy >/dev/null || true
+      - name: 帶入有聲預覽的時間軸（ci-job 第 2 行 run id，可空）
+        id: rid
+        run: echo "id=$(sed -n 2p ci-job.txt)" >> $GITHUB_OUTPUT
+      - if: steps.rid.outputs.id != ''
+        uses: actions/download-artifact@v4
+        with: { name: prep, path: ., run-id: "${{ steps.rid.outputs.id }}", github-token: "${{ github.token }}" }
+      - name: 字型鏡像（card-overlap 要用成片同款字型量字寬）
+        run: npm run fonts && ls public/fonts | head
       - name: 檢查
         run: |
           S=$(head -1 ci-job.txt); mkdir -p ci-result; O=ci-result/$S.txt; : > $O
