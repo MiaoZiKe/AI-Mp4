@@ -1,5 +1,5 @@
 # 一次性重混音（不重渲染、不送 TTS）：取 voiced-preview 某次 run 的 prep＋chunk artifacts，接段後
-# ①旁白響度拉平（dynaudnorm 15 秒慢窗＋loudnorm −16 LUFS／TP −2）②片尾招牌音 G 28→14（−6 dB），其餘同 voiced-preview merge。
+# ①旁白響度拉平（dynaudnorm 15 秒慢窗＋loudnorm −16 LUFS／TP −2）②片尾招牌音維持 G 28、過 limiter 後 PG=0.5（真正 −6 dB；G 減半只降約 1 dB），其餘同 voiced-preview merge。
 # 推到 ci/remix/** 觸發；ci-job.txt：第 1 行 slug、第 2 行來源 run id。成品 out-preview/<slug>-voiced-fix.mp4（原版不動）。
 name: remix-fix
 on:
@@ -32,7 +32,7 @@ jobs:
           sed -n '/^read AT FADE DUR/,/^PY$/p' scripts/three/make-tech.sh | sed '1s/.*/python3 - "$S" <<'"'"'PY'"'"'/' > /tmp/params.sh
           read AT FADE DUR <<<$(S=$S bash /tmp/params.sh); echo "片尾音參數：AT=$AT FADE=$FADE DUR=$DUR" | tee -a $L
           python3 scripts/three/sfx-logo-tech.py /tmp/sting.wav
-          G=14 bash scripts/three/mix-endsting.sh voice-lv.wav /tmp/sting.wav $AT $FADE $DUR mix.wav | tee -a $L
+          G=28 PG=0.5 bash scripts/three/mix-endsting.sh voice-lv.wav /tmp/sting.wav $AT $FADE $DUR mix.wav | tee -a $L
           O=out-preview/$S-voiced-fix.mp4
           ffmpeg -loglevel error -y -i video.mkv -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t $DUR -movflags +faststart $O
           ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of compact $O | tee -a $L
