@@ -112,7 +112,8 @@
   "maxLabels": 4,
   "smallPx": 30,
   "layout": "fill",
-  "scanBand": 0.3
+  "scanBand": 0.3,
+  "crosshair": false
  },
  "cover": {
   "title": [
@@ -844,42 +845,14 @@
       "dur": 1
      },
      {
-      "layer": "aTrayTop",
+      "layer": "aPush",
       "at": "s1:start-40",
       "until": "s4:asm",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "aTrayTop",
-      "at": "s5:start",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "aTrayMid",
-      "at": "s1:start-40",
-      "until": "s4:asm",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "aTrayMid",
-      "at": "s5:start",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "aTrayBot",
-      "at": "s1:start-40",
-      "until": "s4:asm",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "aTrayBot",
+      "layer": "aPush",
       "at": "s5:start",
       "until": "s9:start+400",
       "opacity": 0,
@@ -1943,6 +1916,55 @@
       "dur": 1
      },
      {
+      "layer": "gDoc",
+      "at": "s1:start-40",
+      "until": "s6:tariff",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "gDoc",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDoc",
+      "at": "s2:start",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDoc",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDoc",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDoc",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gHub",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "gTok",
       "at": "s1:start-40",
       "until": "s6:land",
@@ -1968,69 +1990,90 @@
       "layer": "kCard1",
       "at": "s2:each+8",
       "until": "s9:start+400",
-      "dur": 22,
+      "dur": 24,
       "throw": 3.0,
       "fallIn": false,
-      "dx": 8.6,
-      "dy": -1.0,
-      "dz": 4.68
-     },
-     {
-      "layer": "kCard2",
-      "at": "s1:start-40",
-      "until": "s2:each+2",
-      "opacity": 0,
-      "dur": 6
-     },
-     {
-      "layer": "kCard2",
-      "at": "s2:each+13",
-      "until": "s9:start+400",
-      "dur": 22,
-      "throw": 4.0,
-      "fallIn": false,
-      "dx": 16.1,
-      "dy": -1.0,
-      "dz": 4.68
-     },
-     {
-      "layer": "kCard3",
-      "at": "s1:start-40",
-      "until": "s2:each+2",
-      "opacity": 0,
-      "dur": 6
-     },
-     {
-      "layer": "kCard3",
-      "at": "s2:each+18",
-      "until": "s9:start+400",
-      "dur": 22,
-      "throw": 5.0,
-      "fallIn": false,
-      "dx": 23.6,
-      "dy": -1.0,
-      "dz": 4.68
+      "dx": 9.75,
+      "dy": -0.58,
+      "dz": 4.58
      },
      {
       "layer": "kDish1",
-      "at": "s2:diff+6",
+      "at": "s1:start-40",
+      "until": "s2:each+34",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kDish1",
+      "at": "s2:each+36",
       "until": "s9:start+400",
       "dur": 16,
-      "dz": 1.3
+      "dz": 1.5
+     },
+     {
+      "layer": "kCard2",
+      "at": "s1:start-40",
+      "until": "s2:each+2",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "kCard2",
+      "at": "s2:each+14",
+      "until": "s9:start+400",
+      "dur": 24,
+      "throw": 4.0,
+      "fallIn": false,
+      "dx": 17.25,
+      "dy": -0.58,
+      "dz": 4.54
      },
      {
       "layer": "kDish2",
-      "at": "s2:diff+14",
+      "at": "s1:start-40",
+      "until": "s2:each+40",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kDish2",
+      "at": "s2:each+42",
       "until": "s9:start+400",
       "dur": 16,
-      "dz": 1.3
+      "dz": 1.5
+     },
+     {
+      "layer": "kCard3",
+      "at": "s1:start-40",
+      "until": "s2:each+2",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "kCard3",
+      "at": "s2:each+20",
+      "until": "s9:start+400",
+      "dur": 24,
+      "throw": 5.0,
+      "fallIn": false,
+      "dx": 24.75,
+      "dy": -0.58,
+      "dz": 4.5
      },
      {
       "layer": "kDish3",
-      "at": "s2:diff+22",
+      "at": "s1:start-40",
+      "until": "s2:each+46",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kDish3",
+      "at": "s2:each+48",
       "until": "s9:start+400",
       "dur": 16,
-      "dz": 1.3
+      "dz": 1.5
      },
      {
       "layer": "pCase",
@@ -2089,31 +2132,18 @@
       "dx": -28
      },
      {
-      "layer": "aTrayBot",
-      "at": "s4:asm+10",
-      "until": "s9:start+400",
-      "dur": 18,
-      "dz": -6.0
-     },
-     {
-      "layer": "aTrayMid",
-      "at": "s4:asm+20",
-      "until": "s9:start+400",
-      "dur": 18,
-      "dz": -6.0
-     },
-     {
-      "layer": "aTrayTop",
-      "at": "s4:asm+30",
-      "until": "s9:start+400",
-      "dur": 18,
-      "dz": -6.0
+      "layer": "aPush",
+      "at": "s1:start-40",
+      "until": "s4:asm+12",
+      "dur": 24,
+      "dx": -5.506,
+      "dz": 7.864
      },
      {
       "layer": "eTray",
-      "at": "s7:rack+6",
+      "at": "s7:rack+34",
       "until": "s9:start+400",
-      "dur": 18,
+      "dur": 20,
       "dz": 6.0
      }
     ],
@@ -2177,6 +2207,18 @@
      {
       "id": "gPinTwHi",
       "at": "line",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "gMxHi",
+      "at": "mx",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "gTxHi",
+      "at": "tx",
       "ramp": 6,
       "until": "s2:start"
      },
@@ -2339,7 +2381,7 @@
      },
      {
       "at": "each",
-      "dur": 30,
+      "dur": 1,
       "x": 70.9,
       "y": 3.0,
       "d": 78.0,
@@ -2349,6 +2391,12 @@
     "run": [
      {
       "id": "kSteamUp",
+      "at": "start",
+      "ramp": 6,
+      "until": "s3:start"
+     },
+     {
+      "id": "kSteamUp2",
       "at": "start",
       "ramp": 6,
       "until": "s3:start"
@@ -2367,7 +2415,7 @@
      },
      {
       "id": "kBowlSteam",
-      "at": "dish+10",
+      "at": "each+80",
       "ramp": 8,
       "until": "s3:start"
      }
@@ -2485,9 +2533,9 @@
       "at": "nv",
       "dur": 1,
       "x": 120.5,
-      "y": -4.0,
+      "y": -7.0,
       "d": 112.0,
-      "elev": 56
+      "elev": 58
      }
     ],
     "labels": [
@@ -2687,9 +2735,9 @@
       "at": "asm",
       "dur": 1,
       "x": 180,
-      "y": 9.54,
-      "d": 144.04,
-      "elev": 14
+      "y": 9.0,
+      "d": 120.0,
+      "elev": 24
      }
     ],
     "run": [
@@ -3127,6 +3175,22 @@
       "y": 0.0,
       "d": 300.0,
       "elev": 70
+     },
+     {
+      "at": "land",
+      "dur": 24,
+      "x": -329.7,
+      "y": 0.0,
+      "d": 30.0,
+      "elev": 48
+     },
+     {
+      "at": "mkt+15",
+      "dur": 24,
+      "x": -267.989,
+      "y": 1.5,
+      "d": 46.0,
+      "elev": 52
      }
     ],
     "run": [
@@ -3155,7 +3219,7 @@
       "type": "section",
       "kind": "sites-why",
       "at": "voice-3",
-      "until": "s7:voice-3",
+      "until": "s6:land",
       "x": 64,
       "y": 1066,
       "w": 952,
@@ -3181,6 +3245,38 @@
        }
       },
       "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "sites-why",
+      "at": "s6:land",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "緯創董事長提到三點",
+      "tag": "限緯創",
+      "t": {
+       "why": {
+        "at": "land"
+       },
+       "wis": {
+        "at": "land"
+       },
+       "land": {
+        "at": "land"
+       },
+       "mkt": {
+        "at": "mkt"
+       },
+       "tariff": {
+        "at": "tariff"
+       }
+      },
+      "cut": true,
+      "noLogo": true
      }
     ]
    },
