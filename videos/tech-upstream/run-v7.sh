@@ -6,13 +6,13 @@
 #                                                               # 配音後（抽選定、tone-check 過、人耳過）：make-tech --dry（resplit→align→validate→layout-check→pace v7）
 #                                                               # → 依新時間軸重跑 genscript（公司卡延長依 timeline）→ 再 validate／layout-check
 #   bash videos/tech-upstream/run-v7.sh pace                    # 只跑語速＋鏡頭關卡
-# 數值出處：plan-v7.md 3.2（換幕停頓 tail 1.2 秒＝hold 1.05＋headSec 0.15；SILENCE_MAX 1.3、GAP_MAX 1.2）、3.5（轉場 15 幀、推鏡 12 幀）。
+# 數值出處：plan-v7.md 3.2（換幕停頓 tail 1.2 秒＝hold 1.05＋headSec 0.15；SILENCE_MAX 1.0（12-04 Andy：維持 1 秒）、GAP_MAX 1.2）、3.5（轉場 15 幀、推鏡 12 幀）。
 set -eu
 cd "$(dirname "$0")/../.."
 export TECH_HOLD=1.05        # genscript 幕間 hold（v6＝0.35）
 export TECH_RAMP=12          # genscript 推鏡／動作 ramp 幀數（v6＝6）
 export ALIGN_TRANS=15        # align 轉場幀數（其他片預設 10）
-export ALIGN_SILENCE_MAX=1.3 # align 旁白間最長無聲（預設 0.95；不放寬 hold 加長無效）
+export ALIGN_SILENCE_MAX=1.0 # align 旁白間最長無聲（12-04 Andy：維持 1 秒）
 export ALIGN_GAP_MAX=1.2     # align 原始錄音間隔上限（預設 0.8；不得大於 tail）
 export PACE_PROFILE=v7       # make-tech 的語速關卡改用 v7 門檻
 SLUG=tech-upstream

@@ -90,7 +90,7 @@ tone-check.py 12-04 改版：目標字讀 `tts-subst.json` 的 `toneWatch`；FA 
 | 換幕停頓 tail（本幕收聲到下一幕開口，12 處） | 0.47–0.50 | **1.2 秒（容許 1.10–1.30）** | 下列四處一起改 |
 | genscript hold | 第 73 行 `hold = 0.35` | **1.05**（＝1.2 − headSec 0.15） | 已改成 `hold = HOLD_SEC`（第 59 行讀環境變數 `TECH_HOLD`，預設 0.35＝v6）；**v7 跑 `TECH_HOLD=1.05 python3 videos/tech-upstream/genscript.py`**。原第 58 行 `HOLD = 0.47` 是死值，已刪 |
 | `ALIGN_GAP_MAX`（原始錄音間隔上限） | 0.5 | **1.2**（不得大於 tail，否則原始長間隔把 tail 撐過 1.3） | 環境變數，跑 align 時帶：`ALIGN_GAP_MAX=1.2` |
-| `ALIGN_SILENCE_MAX`（旁白間最長無聲） | 預設 0.95 | **1.3**（≥ tail 上限，不放寬 hold 無效） | 同上；Andy 11-27 第 39 條「旁白間無聲 ≤1 秒」被本次「步調太快」蓋掉，規劃需 Andy 審閱時確認 |
+| `ALIGN_SILENCE_MAX`（旁白間最長無聲） | 預設 0.95 | **1.0**（12-04 Andy：維持 1 秒，不放寬到 1.3） | 同上；Andy 11-27 第 39 條「旁白間無聲 ≤1 秒」維持。注意：SILENCE_MAX 1.0 會把換幕 tail 截在 1.0，低於 pace-check v7 的 tail 1.10–1.30 與 3.2 的 1.2 秒目標，需上級裁定 tail 目標／pace 門檻是否隨之改成約 1.0（cps 以 1.0 算約 4.1–4.25） |
 | pace-check `LIM` | cps 4.10–4.45、tail 0.30–0.80、atempo ≤1.12 | cps **3.95–4.15**、tail **1.10–1.30**、atempo ≤**1.05** | `scripts/three/pace-check.py` 已加 `--profile=v7`（預設 v6 行為不變）；v7 呼叫 `pace-check.py tech-upstream --profile=v7` |
 | atempo | 1.0（v6 實際） | 1.0（上限 1.05 只防整抽被加速，不會讓說話變慢） | 需要時 make-tech `--atempo` |
 | 畫面內鏡頭 | 無 | 一般 ≥1.5 秒、公司卡 ≥2.0 秒（外商卡 ≥2.5） | pace-check v7 鏡頭檢查，見 3.4 |
@@ -141,7 +141,7 @@ tone-check.py 12-04 改版：目標字讀 `tts-subst.json` 的 `toneWatch`；FA 
 5. 成片關卡不變：人耳聽 `renders/v7-pron/` 短檔 → 渲染 → 重疊檢查（程式逐幀＋人工抽格）。
 
 ## 5. v7 實跑指令與實作紀錄（12-04 實作）
-- 指令：`bash videos/tech-upstream/run-v7.sh gen`（配音前）→ 配音、tone-check、人耳 → `bash videos/tech-upstream/run-v7.sh post --take=<wav>`（resplit→align→validate→layout-check→`pace-check --profile=v7`→依新時間軸重跑 genscript）。腳本一次帶齊 `TECH_HOLD=1.05`、`TECH_RAMP=12`、`ALIGN_TRANS=15`、`ALIGN_SILENCE_MAX=1.3`、`ALIGN_GAP_MAX=1.2`、`PACE_PROFILE=v7`；不送 TTS、不渲染。
+- 指令：`bash videos/tech-upstream/run-v7.sh gen`（配音前）→ 配音、tone-check、人耳 → `bash videos/tech-upstream/run-v7.sh post --take=<wav>`（resplit→align→validate→layout-check→`pace-check --profile=v7`→依新時間軸重跑 genscript）。腳本一次帶齊 `TECH_HOLD=1.05`、`TECH_RAMP=12`、`ALIGN_TRANS=15`、`ALIGN_SILENCE_MAX=1.0`（12-04 Andy：維持 1 秒）、`ALIGN_GAP_MAX=1.2`、`PACE_PROFILE=v7`；不送 TTS、不渲染。
 - 環境變數預設都維持舊行為：`ALIGN_TRANS` 預設 10（scripts/align.mjs）、`TECH_RAMP` 預設 6、`TECH_HOLD` 預設 0.35、make-tech 不設 `PACE_PROFILE` 照 v6 門檻。
 - cue 旗標：genscript `CUE_FLAGS`（hl＝同卡高亮跟讀、不換鏡；co＝公司卡；s3 外商卡 `minSec` 2.5）。旗標由 align 帶進 timeline、subs 帶進 storyboard；pace-check 另以 script.json 為準補旗標（舊 storyboard 也能量）。
 - 卡內高亮：up-eda 外商卡有 syn／cad／sie cue 時，念到哪家哪家橘框＋名字珊瑚字，前一家退回細灰框；up-map 依 `coCue` 逐家換字色（正在念＝珊瑚、念過＝深字、未念＝淡字）。只換框色與字色、不動位置與字級，不會新增重疊。
