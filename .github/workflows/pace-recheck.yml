@@ -17,7 +17,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: prep, run-id: "${{ steps.j.outputs.run }}", github-token: "${{ github.token }}", path: prep }
       - run: |
-          S=${{ steps.j.outputs.slug }}; cp prep/videos/$S/storyboard.json prep/videos/$S/script.json videos/$S/
+          S=${{ steps.j.outputs.slug }}; find prep -name "*.json" | head; mkdir -p videos/$S; cp prep/videos/$S/storyboard.json prep/videos/$S/script.json videos/$S/
           mkdir -p ci-result; python3 scripts/three/pace-check.py $S --profile=v7 > ci-result/$S-pace.txt 2>&1; echo "exit $?" >> ci-result/$S-pace.txt; cat ci-result/$S-pace.txt
           git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add -f ci-result && git commit -qm "pace-check 重跑 $S [skip ci]" && git push
