@@ -1491,13 +1491,13 @@
      {
       "layer": "gTwHi",
       "at": "s2:start",
-      "until": "s6:land",
+      "until": "s6:start",
       "opacity": 0,
       "dur": 4
      },
      {
       "layer": "gTwHi",
-      "at": "s6:mkt+12",
+      "at": "s6:mkt",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 4
@@ -1512,13 +1512,13 @@
      {
       "layer": "gOutTw",
       "at": "s2:start",
-      "until": "s6:land",
+      "until": "s6:start",
       "opacity": 0,
       "dur": 4
      },
      {
       "layer": "gOutTw",
-      "at": "s6:mkt+12",
+      "at": "s6:mkt",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 4
@@ -1652,14 +1652,7 @@
      {
       "layer": "gUsHi",
       "at": "s1:start-40",
-      "until": "s6:start",
-      "opacity": 0,
-      "dur": 4
-     },
-     {
-      "layer": "gUsHi",
-      "at": "s6:land",
-      "until": "s6:mkt+12",
+      "until": "s6:mkt",
       "opacity": 0,
       "dur": 4
      },
@@ -1673,14 +1666,7 @@
      {
       "layer": "gOutUs",
       "at": "s1:start-40",
-      "until": "s6:start",
-      "opacity": 0,
-      "dur": 4
-     },
-     {
-      "layer": "gOutUs",
-      "at": "s6:land",
-      "until": "s6:mkt+12",
+      "until": "s6:mkt",
       "opacity": 0,
       "dur": 4
      },
@@ -1708,13 +1694,13 @@
      {
       "layer": "gPinTw",
       "at": "s2:start",
-      "until": "s6:land",
+      "until": "s6:start",
       "opacity": 0,
       "dur": 4
      },
      {
       "layer": "gPinTw",
-      "at": "s6:mkt+12",
+      "at": "s6:mkt",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 4
@@ -3071,21 +3057,13 @@
      {
       "at": "start",
       "dur": 1,
-      "x": -267.989,
-      "y": 3.0,
-      "d": 60.0,
-      "elev": 52
-     },
-     {
-      "at": "land",
-      "dur": 24,
       "x": -330.97,
       "y": -1.2,
       "d": 13.0,
       "elev": 58
      },
      {
-      "at": "mkt+12",
+      "at": "mkt",
       "dur": 1,
       "x": -267.989,
       "y": 3.0,
@@ -3103,26 +3081,12 @@
     ],
     "labels": [
      {
-      "part": "gUsPin",
-      "text": "美國",
-      "en": "U.S.",
-      "color": "blue",
-      "at": "start+6",
-      "until": "s6:land-1",
-      "cut": true,
-      "xy": [
-       850,
-       760
-      ],
-      "flag": "US"
-     },
-     {
       "part": "gPinTw",
       "text": "台灣",
       "en": "Taiwan",
       "color": "mint",
-      "at": "land",
-      "until": "s6:mkt+9",
+      "at": "start+6",
+      "until": "s6:mkt-3",
       "cut": true,
       "xy": [
        240,
@@ -3135,7 +3099,7 @@
       "text": "美國",
       "en": "U.S.",
       "color": "blue",
-      "at": "mkt+10",
+      "at": "mkt+2",
       "until": "s7:voice-9",
       "cut": true,
       "xy": [
