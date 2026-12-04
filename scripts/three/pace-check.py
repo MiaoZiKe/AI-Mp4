@@ -3,9 +3,9 @@
 用法：python3 scripts/three/pace-check.py <slug> [--atempo=1.0]    不合格 exit 3。只讀 storyboard.json／script.json。"""
 import json, re, sys
 LIM = {"cps": (4.10, 4.45), "tail": (0.30, 0.80), "atempo_max": 1.12}  # 基準 9 支：含停頓 4.11–4.56（中位 4.36）、念完到換幕 0.23–0.47、幕間 0.57–0.80、atempo 1.00–1.23（金手指上限 1.12）
-# v7 規格（plan-v7.md 3.2）：--profile=v7 → 含停頓 3.95–4.15、tail 1.10–1.30、atempo ≤1.05，另查畫面內鏡頭停留（鏡頭 ≥1.5 秒、公司卡 ≥2.0 秒）
+# v7 規格（plan-v7.md 3.2）：--profile=v7 → 含停頓 3.95–4.15、tail 0.85–1.00（12-04 乙案；原 1.10–1.30）、atempo ≤1.05，另查畫面內鏡頭停留（鏡頭 ≥1.5 秒、公司卡 ≥2.0 秒）
 PROFILE = next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--profile=")), "v6")
-if PROFILE == "v7": LIM = {"cps": (3.95, 4.15), "tail": (1.10, 1.30), "atempo_max": 1.05}
+if PROFILE == "v7": LIM = {"cps": (3.95, 4.15), "tail": (0.85, 1.00), "atempo_max": 1.05}  # 12-04 乙案：tail 1.10–1.30 → 0.85–1.00（第 39 條換幕也 ≤1 秒）
 SHOT_MIN, SHOT_MIN_CO = 1.5, 2.0
 slug = sys.argv[1]; at = float(next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--atempo=")), 1.0))
 V = f"videos/{slug}/"; sb = json.load(open(V + "storyboard.json")); sc = json.load(open(V + "script.json")); fps = sb.get("fps", 30)
@@ -15,7 +15,7 @@ span = (S[-1]["voice"]["endFrame"] - S[0]["voice"]["startFrame"]) / fps; cps = c
 tails = [(S[i + 1]["voice"]["startFrame"] - S[i]["voice"]["endFrame"]) / fps for i in range(len(S) - 1)]
 fails = []
 if not LIM["cps"][0] <= cps <= LIM["cps"][1]: fails.append(f"含停頓 {cps:.2f} 字/秒不在 {LIM['cps'][0]}–{LIM['cps'][1]}")
-bad = [round(t, 2) for t in tails if not LIM["tail"][0] <= t <= LIM["tail"][1]]
+bad = [round(t, 2) for t in tails if not LIM["tail"][0] - 1e-6 <= t <= LIM["tail"][1] + 1e-6]
 if bad: fails.append(f"念完到下一幕開口不在 {LIM['tail'][0]}–{LIM['tail'][1]} 秒：{bad}")
 if at > LIM["atempo_max"]: fails.append(f"atempo {at} >{LIM['atempo_max']}")
 if PROFILE == "v7":

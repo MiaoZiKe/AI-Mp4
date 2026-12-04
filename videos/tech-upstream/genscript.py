@@ -56,7 +56,7 @@ S = [
  ["To sum up,", "chip design comes in two kinds:", "tools and services—", "design software,", "silicon IP, design services;", "and chips, sorted by use,", "from phones and screens", "to servers and memory—", "Taiwan has companies in each.", "Comment \"design company\"", "for the notes."],
  [("sum", "整理一下"), ("two", "兩類"), ("tool", "賣工具服務"), ("sw", "設計軟體"), ("chip", "賣晶片"), ("use", "照用途分"), ("tw", "台灣都有公司"), ("kw", "留言")], ["兩類", "工具服務", "賣晶片"], ["示意"], 0.15),
 ]
-# 幕間停頓（holdSec／pauseAfter）：環境變數 TECH_HOLD 可設，預設 0.35＝v6 行為（重跑 v6 不變）；v7 設 1.05（實際換幕停頓 tail ＝ hold ＋下一幕 headSec 0.15 ＝ 1.2 秒，見 plan-v7.md 3.2）
+# 幕間停頓（holdSec／pauseAfter）：環境變數 TECH_HOLD 可設，預設 0.35＝v6 行為（重跑 v6 不變）；v7 設 0.80（12-04 乙案；實際換幕停頓 tail ＝ hold ＋下一幕 headSec 0.15 ＝ 0.95 秒，見 plan-v7.md 3.2）
 HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.35"))
 # 推鏡／動作 ramp：環境變數 TECH_RAMP（預設 6＝v6 不變）；v7 設 12（plan-v7.md 3.5）。
 #   run() 的 ramp（發光、動作進出場）依 TECH_RAMP/6 等比放大；鏡頭 shot 的推移（dur>1 那種）最短不低於 TECH_RAMP 幀。
