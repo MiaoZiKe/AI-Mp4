@@ -1,0 +1,43 @@
+# 一次性重混音（不重渲染、不送 TTS）：取 voiced-preview 某次 run 的 prep＋chunk artifacts，接段後
+# ①旁白響度拉平（dynaudnorm 15 秒慢窗＋loudnorm −16 LUFS／TP −2）②片尾招牌音 G 28→14（−6 dB），其餘同 voiced-preview merge。
+# 推到 ci/remix/** 觸發；ci-job.txt：第 1 行 slug、第 2 行來源 run id。成品 out-preview/<slug>-voiced-fix.mp4（原版不動）。
+name: remix-fix
+on:
+  push:
+    branches: ["ci/remix/**"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  remix:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: j
+        run: echo "slug=$(sed -n 1p ci-job.txt)" >> $GITHUB_OUTPUT; echo "run=$(sed -n 2p ci-job.txt)" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: ., run-id: "${{ steps.j.outputs.run }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", path: chunks, merge-multiple: true, run-id: "${{ steps.j.outputs.run }}", github-token: "${{ github.token }}" }
+      - name: 接段、拉平旁白、混片尾音（−6 dB）、提交
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy >/dev/null
+          S=${{ steps.j.outputs.slug }}; mkdir -p out-preview; L=out-preview/$S-fix.log
+          ls chunks/c*.mkv | sort | sed "s/.*/file '&'/; s|chunks/||" > chunks/list.txt
+          ffmpeg -loglevel error -y -f concat -safe 0 -i chunks/list.txt -c copy video.mkv
+          ffmpeg -loglevel error -y -i video.mkv -map 0:a -c:a pcm_s16le voice.wav
+          ffmpeg -loglevel error -y -i voice.wav -af "dynaudnorm=f=500:g=31:m=4:p=0.7,loudnorm=I=-16:TP=-2:LRA=7,aresample=48000" -c:a pcm_s16le voice-lv.wav
+          sed -n '/^read AT FADE DUR/,/^PY$/p' scripts/three/make-tech.sh | sed '1s/.*/python3 - "$S" <<'"'"'PY'"'"'/' > /tmp/params.sh
+          read AT FADE DUR <<<$(S=$S bash /tmp/params.sh); echo "片尾音參數：AT=$AT FADE=$FADE DUR=$DUR" | tee -a $L
+          python3 scripts/three/sfx-logo-tech.py /tmp/sting.wav
+          G=14 bash scripts/three/mix-endsting.sh voice-lv.wav /tmp/sting.wav $AT $FADE $DUR mix.wav | tee -a $L
+          O=out-preview/$S-voiced-fix.mp4
+          ffmpeg -loglevel error -y -i video.mkv -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t $DUR -movflags +faststart $O
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of compact $O | tee -a $L
+          echo "每秒 RMS（dB）修前／修後：" >> $L
+          for f in voice.wav mix.wav; do ffmpeg -hide_banner -i $f -af "asetnsamples=48000,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=-" -f null - 2>/dev/null | grep RMS | awk -F= '{printf "%.0f ", $2}' >> $L; echo >> $L; done
+          cat $L >> $GITHUB_STEP_SUMMARY
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f $O $L && git commit -qm "修正版 $S：旁白響度拉平＋片尾音 −6 dB [skip ci]" && git push
