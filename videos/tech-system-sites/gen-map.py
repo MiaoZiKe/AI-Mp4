@@ -67,7 +67,7 @@ def prep(ring, eps, minA):
 def load(fn): return json.load(open(os.path.join(NE, fn)))["features"]
 
 palette = {"gSea": "#7FB0D8", "gSeaEdge": "#9FBFD6", "gLand": "#EEF0F3", "gLandSide": "#C3CAD4", "gTw": "#1FB5A3", "gMx": "#E59A3A", "gUs": "#7F93D9", "gTx": "#4D63C6",
-           "gPinTw": "#0E8C7E", "gPinMx": "#B86A12", "gPinUs": "#3348A8", "gArc": "#FF4FA3", "gDash": "#FFD54A", "gGrid": "#AFC6D8", "gFrame": "#5C6B80", "gWood": "#8A6A4A",
+           "gPinTw": "#E0245E", "gPinMx": "#E0245E", "gPinUs": "#E0245E", "gPinRing": "#FFFFFF", "gArc": "#FF4FA3", "gDash": "#FFD54A", "gGrid": "#AFC6D8", "gFrame": "#5C6B80", "gWood": "#8A6A4A",
            "gTok": "#F3F5F8", "gTokR": "#5E6B82", "gTower": "#7D8CA6", "gFlow": "#22C2B0"}
 M = lambda kind, color, **o: dict(kind=kind, color=color, **o)
 materials = {
@@ -75,7 +75,7 @@ materials = {
     "gLand": M("std", "gLand", rough=0.7, metal=0.0), "gTwM": M("std", "gLand", rough=0.7, metal=0.0), "gMxM": M("std", "gLand", rough=0.7, metal=0.0),
     "gUsM": M("std", "gLand", rough=0.7, metal=0.0), "gTxM": M("std", "gLand", rough=0.7, metal=0.0),
     "gPinTw": M("std", "gPinTw", rough=0.3, metal=0.2, env=0.5), "gPinMx": M("std", "gPinMx", rough=0.3, metal=0.2, env=0.5), "gPinUs": M("std", "gPinUs", rough=0.3, metal=0.2, env=0.5),
-    "gPinStem": M("std", "gFrame", rough=0.3, metal=0.8, env=0.5),
+    "gPinStem": M("std", "gFrame", rough=0.3, metal=0.8, env=0.5), "gPinRing": M("std", "gPinRing", emissive="gPinRing", ei=0.6, rough=0.4, metal=0),
     "gArc": M("std", "gArc", emissive="gArc", ei=0.6, rough=0.4, metal=0), "gDash": M("std", "gDash", emissive="gDash", ei=0.5, rough=0.4, metal=0),
     "gFlow": M("std", "gFlow", emissive="gFlow", ei=0.7, rough=0.4, metal=0),
     "gGrid": M("std", "gGrid", rough=0.6, metal=0, opacity=0.55), "gFrame": M("std", "gFrame", rough=0.4, metal=0.6, env=0.4), "gWood": M("std", "gWood", rough=0.7, metal=0),
@@ -128,12 +128,13 @@ LAY("gTx", [6, 0.6, R3(GX + uv(-99, 31)[0]), 0.3]); polypart("gTxLand", "gTx", t
 PINS = {"Tw": (120.9, 23.7, "gPinTw"), "Gdl": (-103.35, 20.67, "gPinMx"), "Hou": (-95.37, 29.76, "gPinUs"), "Fw": (-97.33, 32.75, "gPinUs")}
 for k, (lon, lat, mat) in PINS.items():
     x, _, z = W(lon, lat); lay = f"gPin{k}"; LAY(lay, [0.8, 2.2, x, 1.1])
-    P(id=f"{lay}Base", layer=lay, shape="cyl", size=[0.26, 0.05], rot=[90, 0, 0], pos=[x, 0.42, z], mat=mat)
-    P(id=f"{lay}Ring", layer=lay, shape="tube", size=[0.75, 0.6, 0.03], rot=[90, 0, 0], pos=[x, 0.44, z], mat=mat)
-    P(id=f"{lay}Stem", layer=lay, shape="cyl", size=[0.05, 1.1], rot=[90, 0, 0], pos=[x, 0.97, z], mat="gPinStem")
-    P(id=f"{lay}Head", layer=lay, shape="sphere", size=[0.3], pos=[x, 1.6, z], mat=mat)
-    anchors[lay] = {"layer": lay, "p": [x, 1.9, z], "dx": 0, "dy": -100}
-    actions[f"{lay}Hi"] = {"type": "pulse", "_說明": "圖釘念到時亮", "parts": [f"{lay}Head", f"{lay}Base", f"{lay}Ring"], "color": "gTw" if k == "Tw" else "gDash", "glow": 1.3, "freq": 1.2, "halo": 0.6}
+    PS = 0.45 if k == "Tw" else 1.0   # 台灣只在近景出現（鏡頭距離約城市級的一半），圖釘等比縮小，不蓋住島
+    P(id=f"{lay}Base", layer=lay, shape="cyl", size=[R3(0.26 * PS), 0.05], rot=[90, 0, 0], pos=[x, 0.42, z], mat=mat)
+    P(id=f"{lay}Ring", layer=lay, shape="tube", size=[R3(0.75 * PS), R3(0.6 * PS), 0.03], rot=[90, 0, 0], pos=[x, 0.44, z], mat="gPinRing")
+    P(id=f"{lay}Stem", layer=lay, shape="cyl", size=[R3(0.05 * PS), R3(1.1 * PS)], rot=[90, 0, 0], pos=[x, R3(0.42 + 0.55 * PS), z], mat="gPinStem")
+    P(id=f"{lay}Head", layer=lay, shape="sphere", size=[R3(0.3 * PS)], pos=[x, R3(0.42 + 1.18 * PS), z], mat=mat)
+    anchors[lay] = {"layer": lay, "p": [x, R3(0.42 + 1.48 * PS), z], "dx": 0, "dy": -100}
+    actions[f"{lay}Hi"] = {"type": "pulse", "_說明": "圖釘念到時亮", "parts": [f"{lay}Head", f"{lay}Base", f"{lay}Ring"], "color": "gArc", "glow": 1.3, "freq": 1.2, "halo": 0.6}
 
 # 弧線：台灣→瓜達拉哈拉、台灣→沃斯堡；拋物弧（中段抬高 7），每段一串小球，分 8 段各一層（genscript 依序顯示＝弧線往前長）
 def arc(name, a, b, hmax, nseg=8, per=7):
@@ -174,7 +175,7 @@ actions["gDashHi"] = {"type": "pulse", "parts": ["gDashSeg"], "color": "gDash", 
 anchors["gDash"] = {"layer": "gDash", "p": [R3((ax + bx) / 2), 0.7, R3((az + bz) / 2)], "dx": 80, "dy": -60}
 
 # 台灣東側海面「棋子」：小廠房（鋸齒屋頂、門、窗帶）＋輸電塔（四腳、橫擔、絕緣子），念到「土地電力有限」從海面下升起（genscript shift dy）；r2 放大 2.2 倍（機構必改 2）
-TK = W(123.4, 23.0); tx0, _, tz0 = TK; SC = 0.9
+TK = W(122.35, 22.2); tx0, _, tz0 = TK; SC = 0.5
 def tk(v): return R3(v * SC)
 LAY("gTok", [tk(2.4), tk(1.6), R3(tx0 + tk(0.4)), tk(0.8)])
 P(id="gTokBase", layer="gTok", shape="box", size=[tk(2.4), tk(0.08), tk(1.4)], pos=[R3(tx0 + tk(0.4)), tk(0.04), tz0], mat="gTokR")
