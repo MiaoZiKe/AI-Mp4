@@ -1614,5 +1614,7 @@ const model = {
 // 版面檢查：背景層（月台牆與捲門、地圖海面板與一般陸地、試產區地面框）不算主素材（genscript 合併後統一標）
 const BG_EXTRA = new Set(["dDock", "gSea", "gLand", "pZone", "pRack", "pLamp", "fGround", "aGround"]);
 for (const l of model.layers) if (BG_EXTRA.has(l.id)) l.bg = true;
+// 蒸氣是本來就在空中的氣體流動（flow-check 的 free 豁免）
+for (const k of ["kSteamUp", "kSteamUp2", "kSteamPuff", "kBowlSteam"]) if (model.actions[k]) model.actions[k].free = true;
 fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model, null, 1) + "\n");
 console.log(`model.json：${parts.length} 個零件、${layers.length} 層、${Object.keys(actions).length} 個動作；各站 ${JSON.stringify(per)}`);
