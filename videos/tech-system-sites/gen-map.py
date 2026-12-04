@@ -83,7 +83,7 @@ materials = {
 }
 parts, layers, anchors, actions = [], [], {}, {}
 def P(**o): parts.append(o); return o
-def LAY(i, outline): layers.append({"id": i, "z": 0, "k": 0, "outline": outline, **({"bg": True} if i in ("gSea", "gLand", "gDim", "gTw", "gMx", "gUs", "gTx", "gUsHi", "gOutUs") else {})})
+def LAY(i, outline): layers.append({"id": i, "z": 0, "k": 0, "outline": outline, **({"bg": True} if i in ("gSea", "gLand", "gDim", "gTw", "gMx", "gUs", "gTx", "gUsHi", "gOutUs", "gMxHi", "gOutMx") else {})})
 TOP = 0.0   # 海面板上緣 y
 # 海面板：深度 1.2 的台子＋外框木邊＋經緯格線
 u0, v0 = uv(BOX[0], BOX[2]); u1, v1 = uv(BOX[1] - 360, BOX[3])
@@ -128,11 +128,12 @@ LAY("gTx", [6, 0.6, R3(GX + uv(-99, 31)[0]), 0.3]); polypart("gTxLand", "gTx", t
 PINS = {"Tw": (120.9, 23.7, "gPinTw"), "Gdl": (-103.35, 20.67, "gPinMx"), "Hou": (-95.37, 29.76, "gPinUs"), "Fw": (-97.33, 32.75, "gPinUs")}
 for k, (lon, lat, mat) in PINS.items():
     x, _, z = W(lon, lat); lay = f"gPin{k}"; LAY(lay, [0.8, 2.2, x, 1.1])
-    P(id=f"{lay}Base", layer=lay, shape="cyl", size=[0.2, 0.05], rot=[90, 0, 0], pos=[x, 0.42, z], mat=mat)
-    P(id=f"{lay}Stem", layer=lay, shape="cyl", size=[0.035, 0.9], rot=[90, 0, 0], pos=[x, 0.87, z], mat="gPinStem")
-    P(id=f"{lay}Head", layer=lay, shape="sphere", size=[0.18], pos=[x, 1.4, z], mat=mat)
-    anchors[lay] = {"layer": lay, "p": [x, 1.6, z], "dx": 0, "dy": -100}
-    actions[f"{lay}Hi"] = {"type": "pulse", "_說明": "圖釘念到時亮", "parts": [f"{lay}Head", f"{lay}Base"], "color": "gTw" if k == "Tw" else "gDash", "glow": 0.9, "freq": 1.0, "halo": 0.25}
+    P(id=f"{lay}Base", layer=lay, shape="cyl", size=[0.26, 0.05], rot=[90, 0, 0], pos=[x, 0.42, z], mat=mat)
+    P(id=f"{lay}Ring", layer=lay, shape="tube", size=[0.75, 0.6, 0.03], rot=[90, 0, 0], pos=[x, 0.44, z], mat=mat)
+    P(id=f"{lay}Stem", layer=lay, shape="cyl", size=[0.05, 1.1], rot=[90, 0, 0], pos=[x, 0.97, z], mat="gPinStem")
+    P(id=f"{lay}Head", layer=lay, shape="sphere", size=[0.3], pos=[x, 1.6, z], mat=mat)
+    anchors[lay] = {"layer": lay, "p": [x, 1.9, z], "dx": 0, "dy": -100}
+    actions[f"{lay}Hi"] = {"type": "pulse", "_說明": "圖釘念到時亮", "parts": [f"{lay}Head", f"{lay}Base", f"{lay}Ring"], "color": "gTw" if k == "Tw" else "gDash", "glow": 1.3, "freq": 1.2, "halo": 0.6}
 
 # 弧線：台灣→瓜達拉哈拉、台灣→沃斯堡；拋物弧（中段抬高 7），每段一串小球，分 8 段各一層（genscript 依序顯示＝弧線往前長）
 def arc(name, a, b, hmax, nseg=8, per=7):
@@ -173,7 +174,7 @@ actions["gDashHi"] = {"type": "pulse", "parts": ["gDashSeg"], "color": "gDash", 
 anchors["gDash"] = {"layer": "gDash", "p": [R3((ax + bx) / 2), 0.7, R3((az + bz) / 2)], "dx": 80, "dy": -60}
 
 # 台灣東側海面「棋子」：小廠房（鋸齒屋頂、門、窗帶）＋輸電塔（四腳、橫擔、絕緣子），念到「土地電力有限」從海面下升起（genscript shift dy）；r2 放大 2.2 倍（機構必改 2）
-TK = W(125.6, 23.0); tx0, _, tz0 = TK; SC = 2.2
+TK = W(123.4, 23.0); tx0, _, tz0 = TK; SC = 0.9
 def tk(v): return R3(v * SC)
 LAY("gTok", [tk(2.4), tk(1.6), R3(tx0 + tk(0.4)), tk(0.8)])
 P(id="gTokBase", layer="gTok", shape="box", size=[tk(2.4), tk(0.08), tk(1.4)], pos=[R3(tx0 + tk(0.4)), tk(0.04), tz0], mat="gTokR")
@@ -188,7 +189,7 @@ P(id="gTowArm", layer="gTok", shape="box", size=[tk(0.9), tk(0.05), tk(0.05)], p
 P(id="gTowIns", layer="gTok", shape="cyl", size=[tk(0.03), tk(0.12)], rot=[90, 0, 0], pos=[0, tk(1.12), tz0], at=[[R3(twx - tk(0.4)), 0, 0], [R3(twx + tk(0.4)), 0, 0], [R3(twx - tk(0.4)), tk(0.22), 0], [R3(twx + tk(0.4)), tk(0.22), 0]], mat="gFrame")
 # 美墨免稅協議（念到「免稅協議」）：虛線中點立一張文件（白紙＋灰字線＋紅色斜裂線＝不穩；立架支撐）
 anchors["gTok"] = {"layer": "gTok", "p": [R3(tx0 + tk(0.4)), tk(1.4), tz0], "dx": 60, "dy": -80}
-dmx, dmz = R3((ax + bx) / 2), R3((az + bz) / 2)
+dmx, dmz = W(-93.0, 24.2)[0], W(-93.0, 24.2)[2]
 DS = 2.5   # r2 機構必改 2：文件圖示 ≥120px
 LAY("gDoc", [1.4 * DS, 1.8 * DS, dmx, 0.9 * DS])
 P(id="gDocLeg", layer="gDoc", shape="box", size=[0.08 * DS, 0.9 * DS, 0.08 * DS], pos=[dmx, 0.45 * DS, R3(dmz - 0.25 * DS)], mat="gFrame")
