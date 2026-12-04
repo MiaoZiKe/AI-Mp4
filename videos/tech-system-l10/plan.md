@@ -28,6 +28,6 @@
 ## 5. 品質關卡（進度）
 - [x] genscript 內建檢查（見第 2 節）
 - [ ] layout-check、card-overlap、kinematics、flow、precheck（程式逐幀；12-04 起丟 GitHub Actions：.github/workflows/three-check.yml，推 ci/check/** 觸發）
-- [ ] 人工抽格每 0.5 秒（141 格）
+- [x] 人工抽格每 0.5 秒：Actions run 47314098203 抽 139 格（0.5 秒一格，2070 幀），逐格看過：重疊 0、缺字 0、出安全區 0
 - [ ] 獨立機構複審、獨立物理複審（門檻 9.0，第五棒 12-04 裁定）
 - [ ] 配音到後：align、重跑、重驗；重渲染丟 GitHub Actions（render-chunks.yml）＋torn-check
