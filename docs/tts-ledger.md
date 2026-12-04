@@ -12,7 +12,7 @@
 | 2026-12-05 | S-03 tech-system-l6 | 2 | 同上 | 134.1 | 62.2 | 1337 | 3.78（fa 估，未壓停頓；待 voiced-preview pace-check v7） | 合格 | — | 未採用（Andy 選第 1 抽原音） |
 | 2026-12-05 | S-02 tech-system-refdesign | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b（另 2 次 400 金鑰未注入、未達專案） | 144.1 | 63.7 | 1766 | 3.98（原始 65.8 秒） | 不合格 | 音高高（+6%，>5%） | — |
 | 2026-12-05 | S-02 tech-system-refdesign | 2 | 同上（另 1 次 429 配額用盡未生成；本抽依 Andy「旁白配音在試試」） | 122.4 | 48.6 | 1462 | 4.15（原始 63.2 秒） | 低 2.9%（≤5% 可後處理）；+5% 試算 128.3 | 音高低 | 待聽（原版／+5% 兩版有聲預覽） |
-| 2026-12-05 | S-04 tech-system-l10 | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b（一次請求 200，67.93 秒；Andy 12-05「配音在試試看，省點用」只抽 1 次） | 135.0 | 64.2 | 1847 | 待 voiced-preview pace-check v7 | 合格（126–136 內，不校音高） | — | 待聽（記憶體「憶」3 處 tone-check 不過，fa 0.00／0.16／0.21） |
+| 2026-12-05 | S-04 tech-system-l10 | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b（一次請求 200，67.93 秒；Andy 12-05「配音在試試看，省點用」只抽 1 次） | 135.0 | 64.2 | 1847 | 待 voiced-preview pace-check v7 | 合格（126–136 內，不校音高） | — | 通過（12-05「都OK」：記憶體 3 處短檔耳聽可接受） |
 
 ## 讀音觀察（下次配音前要處理）
 - 「招」（招牌）：S-01 第 3 抽 fa 0.498、Andy 耳聽不佳 → 下次含「招」的稿，配音前評估替身字或改寫。
