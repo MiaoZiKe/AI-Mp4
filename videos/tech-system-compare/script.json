@@ -1,0 +1,2268 @@
+{
+ "slug": "tech-system-compare",
+ "title": "組一台筆電和組一櫃 AI 伺服器，差在哪？（系統廠收尾）（科技透明圈）",
+ "asOf": "2026/12/04",
+ "stage": "three",
+ "styleVersion": 3,
+ "_開場豁免": "系統廠系列第 7 集：開場用問句鉤子，幕 2 以「麵包店的配方」回扣（不說上集，#103／#104／#122）→ kicker 寫「系統廠收尾」",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "系統廠：筆電 vs 伺服器",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指（#96）；時間軸先依字數估，配音到後 align 對齊"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "筆電 vs AI 伺服器",
+    "en": "LAPTOP VS AI SERVER",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "recipe",
+    "label": "回扣：配方＝設計圖",
+    "en": "RECIPE = DESIGN",
+    "field": "2 m",
+    "ruler": "50 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "garment",
+    "label": "比喻：成衣",
+    "en": "READY-TO-WEAR",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "suit",
+    "label": "比喻：訂製西裝",
+    "en": "TAILORED SUIT",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "ship",
+    "label": "交貨：一台 vs 整櫃",
+    "en": "SHIPPING",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "ours",
+    "label": "我們的整理",
+    "en": "OUR TAKE",
+    "field": "8 m",
+    "ruler": "2 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "recap",
+    "label": "系統廠篇回顧",
+    "en": "SERIES RECAP",
+    "field": "8 m",
+    "ruler": "2 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "訂製西裝",
+    "en": "TAILORED SUIT",
+    "field": "8 m",
+    "ruler": "2 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "筆電 vs",
+   "AI 伺服器"
+  ],
+  "sub": "組法差在哪？",
+  "frame": 150
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "同樣是系統廠組出來的，一台筆電和一整櫃 AI 伺服器，到底差在哪？",
+   "tts": "同樣是系統廠組出來的，一台筆電和一整櫃 A I 伺服器，到底差在哪？",
+   "subtitle": {
+    "zh": "同樣是系統廠\n組出來的\n一台筆電\n和一整櫃 AI 伺服器\n到底差在哪？",
+    "en": "Both are built by system makers: | assembled the same way? | a single laptop | and a full rack of AI servers— | what's actually different?"
+   },
+   "keywords": [
+    "筆電",
+    "AI 伺服器"
+   ],
+   "cues": [
+    {
+     "id": "same",
+     "text": "同樣是"
+    },
+    {
+     "id": "sys",
+     "text": "系統廠",
+     "hl": true
+    },
+    {
+     "id": "nb",
+     "text": "一台筆電"
+    },
+    {
+     "id": "rack",
+     "text": "一整櫃"
+    },
+    {
+     "id": "diff",
+     "text": "差在哪",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "聯合新聞網 9277817（英業達：筆電與 L11 機櫃）"
+   ],
+   "props": {
+    "hook": {
+     "kicker": "系統廠收尾",
+     "title": "筆電和 AI 伺服器，組法差在哪？",
+     "size": 70,
+     "top": 196
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": -4,
+      "y": 9.6,
+      "d": 16.0,
+      "elev": 16
+     },
+     {
+      "at": "start",
+      "dur": 70,
+      "x": -4,
+      "y": 9.6,
+      "d": 13.5,
+      "elev": 16
+     },
+     {
+      "at": "rack",
+      "dur": 30,
+      "x": 6.5,
+      "y": 12.0,
+      "d": 118.0,
+      "elev": 10
+     }
+    ],
+    "run": [
+     {
+      "id": "hRoll",
+      "at": "start",
+      "ramp": 12,
+      "until": "s1:nb+2"
+     },
+     {
+      "id": "hDollyRoll",
+      "at": "s1:start-40",
+      "ramp": 46,
+      "until": "s1:rack+4"
+     },
+     {
+      "id": "hLed",
+      "at": "start",
+      "ramp": 6,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "hLap",
+      "text": "一台筆電",
+      "en": "One laptop",
+      "color": "blue",
+      "at": "nb+4",
+      "until": "s2:voice-12",
+      "cut": true,
+      "xy": [
+       300,
+       560
+      ]
+     },
+     {
+      "part": "hRack",
+      "text": "一整櫃 AI 伺服器",
+      "en": "A full AI server rack",
+      "color": "amber",
+      "at": "rack+40",
+      "until": "s2:voice-12",
+      "cut": true,
+      "xy": [
+       760,
+       600
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "vs-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "一台 vs 一整櫃",
+      "tag": "",
+      "t": {
+       "nb": {
+        "at": "nb"
+       },
+       "rack": {
+        "at": "rack"
+       },
+       "diff": {
+        "at": "diff"
+       }
+      },
+      "cut": true
+     }
+    ],
+    "shift": [
+     {
+      "layer": "hFloor",
+      "at": "s2:start",
+      "until": "s2:model",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFloor",
+      "at": "s3:start",
+      "until": "s3:qty",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFloor",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hLine",
+      "at": "s2:start",
+      "until": "s2:model",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hLine",
+      "at": "s3:start",
+      "until": "s3:qty",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hLine",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hLaps",
+      "at": "s2:start",
+      "until": "s2:model",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hLaps",
+      "at": "s3:start",
+      "until": "s3:qty",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hLaps",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hRack",
+      "at": "s2:start",
+      "until": "s2:model",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hRack",
+      "at": "s3:start",
+      "until": "s3:qty",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hRack",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bShop",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bShop",
+      "at": "s2:model",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bCard",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bCard",
+      "at": "s2:model",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tShop",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tShop",
+      "at": "s3:qty",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tTable",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tTable",
+      "at": "s3:qty",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tStack",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tStack",
+      "at": "s3:qty",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPiece",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPiece",
+      "at": "s3:qty",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tKnife",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tKnife",
+      "at": "s3:qty",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tRail",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tRail",
+      "at": "s3:qty",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPick",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPick",
+      "at": "s3:qty",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sShop",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sShop",
+      "at": "s4:nv",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sForm",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sForm",
+      "at": "s4:nv",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sSuit",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sSuit",
+      "at": "s4:nv",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sTape",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sTape",
+      "at": "s4:nv",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sTape2",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sTape2",
+      "at": "s4:nv",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sDesk",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sDesk",
+      "at": "s4:nv",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gRoom",
+      "at": "s1:start-40",
+      "until": "s4:nv",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gRoom",
+      "at": "s4:sys",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTable",
+      "at": "s1:start-40",
+      "until": "s4:nv",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTable",
+      "at": "s4:sys",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gSheet",
+      "at": "s1:start-40",
+      "until": "s4:nv",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gSheet",
+      "at": "s4:sys",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoom",
+      "at": "s1:start-40",
+      "until": "s4:sys",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoom",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRack",
+      "at": "s1:start-40",
+      "until": "s4:sys",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRack",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rPwrX",
+      "at": "s1:start-40",
+      "until": "s4:sys",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rPwrX",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rHose",
+      "at": "s1:start-40",
+      "until": "s4:sys",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rHose",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rDoor",
+      "at": "s1:start-40",
+      "until": "s4:sys",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rDoor",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRul",
+      "at": "s1:start-40",
+      "until": "s4:sys",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRul",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pDock",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pDock",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLine",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLine",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap0",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap1",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap2",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pShip",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pShip",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cHall",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cLaps",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cRacks",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cVar0",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cVar1",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cVar2",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hLaps",
+      "at": "s1:start-40",
+      "until": "s1:nb-6",
+      "dur": 40,
+      "dx": -4.4
+     },
+     {
+      "layer": "hLaps",
+      "at": "s1:nb+33",
+      "until": "s1:nb+36",
+      "dur": 3,
+      "dx": -0.04
+     },
+     {
+      "layer": "hRack",
+      "at": "s1:start-40",
+      "until": "s1:rack+4",
+      "dur": 46,
+      "dx": 22
+     },
+     {
+      "layer": "hRack",
+      "at": "s1:rack+49",
+      "until": "s1:rack+52",
+      "dur": 3,
+      "dx": 0.18
+     },
+     {
+      "layer": "hLaps",
+      "at": "s2:model+6",
+      "until": "s9:start+400",
+      "dur": 80,
+      "dx": 4.4
+     },
+     {
+      "layer": "tKnife",
+      "at": "s3:cut-8",
+      "until": "s9:start+400",
+      "dur": 12,
+      "dy": -3.08,
+      "fallOut": true,
+      "bounce": 0.02,
+      "press": [
+       "tStack",
+       "tPiece"
+      ],
+      "pressAmt": 0.06
+     },
+     {
+      "layer": "tKnife",
+      "at": "s3:cut+6",
+      "until": "s9:start+400",
+      "dur": 30,
+      "dz": 7.6
+     },
+     {
+      "layer": "tPiece",
+      "at": "s3:cut+38",
+      "until": "s9:start+400",
+      "dur": 16,
+      "dx": 1.4
+     },
+     {
+      "layer": "tPick",
+      "at": "s3:pick",
+      "until": "s9:start+400",
+      "dur": 10,
+      "dy": 1.2
+     },
+     {
+      "layer": "tPick",
+      "at": "s3:pick+10",
+      "until": "s9:start+400",
+      "dur": 26,
+      "dz": 16
+     },
+     {
+      "layer": "sTape",
+      "at": "s1:start-40",
+      "until": "s4:fit",
+      "dur": 20,
+      "dx": -7.0
+     },
+     {
+      "layer": "sTape2",
+      "at": "s1:start-40",
+      "until": "s4:fit+20",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sTape2",
+      "at": "s1:start-40",
+      "until": "s4:fit+22",
+      "dur": 18,
+      "dy": 2.6
+     },
+     {
+      "layer": "rPwrX",
+      "at": "s1:start-40",
+      "until": "s4:pwr+2",
+      "dur": 26,
+      "dz": 9.0
+     },
+     {
+      "layer": "rPwrX",
+      "at": "s4:pwr+27",
+      "until": "s4:pwr+30",
+      "dur": 3,
+      "dz": 0.06
+     },
+     {
+      "layer": "rHose",
+      "at": "s1:start-40",
+      "until": "s4:cool+2",
+      "dur": 14,
+      "dy": 12,
+      "fallIn": true,
+      "bounce": 0.02
+     },
+     {
+      "layer": "rHose",
+      "at": "s1:start-40",
+      "until": "s4:cool",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap0",
+      "at": "s1:start-40",
+      "until": "s5:nb-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap0",
+      "at": "s1:start-40",
+      "until": "s5:nb+0",
+      "dur": 16,
+      "dy": 3.6
+     },
+     {
+      "layer": "pLap0",
+      "at": "s5:nb+15",
+      "until": "s5:nb+18",
+      "dur": 3,
+      "dy": 0.03
+     },
+     {
+      "layer": "pLap1",
+      "at": "s1:start-40",
+      "until": "s5:nb+10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap1",
+      "at": "s1:start-40",
+      "until": "s5:nb+12",
+      "dur": 16,
+      "dy": 3.6
+     },
+     {
+      "layer": "pLap1",
+      "at": "s5:nb+27",
+      "until": "s5:nb+30",
+      "dur": 3,
+      "dy": 0.03
+     },
+     {
+      "layer": "pLap2",
+      "at": "s1:start-40",
+      "until": "s5:nb+22",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pLap2",
+      "at": "s1:start-40",
+      "until": "s5:nb+24",
+      "dur": 16,
+      "dy": 3.6
+     },
+     {
+      "layer": "pLap2",
+      "at": "s5:nb+39",
+      "until": "s5:nb+42",
+      "dur": 3,
+      "dy": 0.03
+     },
+     {
+      "layer": "pShip",
+      "at": "s5:rack",
+      "until": "s9:start+400",
+      "dur": 60,
+      "dx": 14
+     },
+     {
+      "layer": "pShip",
+      "at": "s5:rack+58",
+      "until": "s5:rack+61",
+      "dur": 3,
+      "dx": 0.15
+     },
+     {
+      "layer": "cVar0",
+      "at": "s1:start-40",
+      "until": "s6:each",
+      "dur": 26,
+      "dz": 9.0
+     },
+     {
+      "layer": "cVar0",
+      "at": "s6:each+25",
+      "until": "s6:each+28",
+      "dur": 3,
+      "dz": 0.06
+     },
+     {
+      "layer": "cVar1",
+      "at": "s1:start-40",
+      "until": "s6:each+10",
+      "dur": 14,
+      "dy": 12,
+      "fallIn": true,
+      "bounce": 0.02
+     },
+     {
+      "layer": "cVar1",
+      "at": "s1:start-40",
+      "until": "s6:each+8",
+      "opacity": 0,
+      "dur": 1
+     }
+    ]
+   },
+   "durationSec": 7.02,
+   "holdSec": 0.8,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s2",
+   "beat": "recall",
+   "para": 2,
+   "narration": "還記得麵包店的配方嗎？筆電常是工廠連設計都包下，型號定好，產線就照著大量做。",
+   "tts": "還記得麵包店的配方嗎？筆電常是工廠連設計都包下，型號定好，產線就照著大量做。",
+   "subtitle": {
+    "zh": "還記得麵包店的\n配方嗎？\n筆電常是工廠\n連設計都包下\n型號定好\n產線就照著\n大量做。",
+    "en": "Remember the bakery's | recipe? | For laptops, the factory often | handles the design too. | Once the model is set, | the line follows it | in huge volumes."
+   },
+   "keywords": [
+    "配方＝設計圖",
+    "ODM"
+   ],
+   "cues": [
+    {
+     "id": "bread",
+     "text": "麵包店",
+     "hl": true
+    },
+    {
+     "id": "recipe",
+     "text": "配方",
+     "hl": true
+    },
+    {
+     "id": "nb",
+     "text": "筆電常是"
+    },
+    {
+     "id": "design",
+     "text": "連設計都包下",
+     "hl": true
+    },
+    {
+     "id": "model",
+     "text": "型號定好"
+    },
+    {
+     "id": "mass",
+     "text": "大量做",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "口袋證券學堂〈ODM概念股是什麼〉"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "recipe",
+      "at": "start-10",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 30,
+      "x": 66.5,
+      "y": 11.6,
+      "d": 16.0,
+      "elev": 6
+     },
+     {
+      "at": "model",
+      "dur": 30,
+      "x": -8.0,
+      "y": 9.4,
+      "d": 26.0,
+      "elev": 22
+     }
+    ],
+    "run": [
+     {
+      "id": "bFlip",
+      "at": "nb",
+      "ramp": 22
+     },
+     {
+      "id": "hRoll",
+      "at": "model+6",
+      "ramp": 24,
+      "until": "s2:model+86"
+     }
+    ],
+    "labels": [
+     {
+      "part": "bCard",
+      "text": "配方＝設計圖",
+      "en": "Recipe = design",
+      "color": "amber",
+      "at": "recipe",
+      "until": "s2:model-4",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "hLine",
+      "text": "同一型號",
+      "en": "Same model",
+      "color": "blue",
+      "at": "model+20",
+      "until": "s3:voice-12",
+      "cut": true,
+      "xy": [
+       300,
+       420
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "vs-recipe",
+      "at": "voice-3",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "回扣：麵包店的配方",
+      "tag": "",
+      "t": {
+       "bread": {
+        "at": "bread"
+       },
+       "recipe": {
+        "at": "recipe"
+       },
+       "nb": {
+        "at": "nb"
+       },
+       "design": {
+        "at": "design"
+       },
+       "model": {
+        "at": "model"
+       },
+       "mass": {
+        "at": "mass"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 8.51,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s3",
+   "beat": "garment",
+   "para": 3,
+   "narration": "筆電像成衣：同一個版型一次裁好幾萬件，尺寸固定，挑一件就走。所以比的是量，廣達、仁寶一年都出貨幾千萬台筆電。",
+   "tts": "筆電像成衣：同一個版型一次裁好幾萬件，尺寸固定，挑一件就走。所以比的是量，廣達、仁寶一年都出貨幾千萬台筆電。",
+   "subtitle": {
+    "zh": "筆電像成衣\n同一個版型\n一次裁好幾萬件\n尺寸固定\n挑一件就走。\n所以比的是量\n廣達 仁寶\n一年都出貨\n幾千萬台筆電。",
+    "en": "Laptops are like ready-to-wear: | one pattern, | tens of thousands cut at once, | fixed sizes, | grab one and go. | So it's a volume game: | Quanta and Compal | each ship | tens of millions of laptops a year."
+   },
+   "keywords": [
+    "成衣＝筆電",
+    "廣達",
+    "仁寶"
+   ],
+   "cues": [
+    {
+     "id": "garment",
+     "text": "成衣",
+     "hl": true
+    },
+    {
+     "id": "pattern",
+     "text": "同一個版型",
+     "hl": true
+    },
+    {
+     "id": "cut",
+     "text": "一次裁",
+     "hl": true
+    },
+    {
+     "id": "size",
+     "text": "尺寸固定"
+    },
+    {
+     "id": "pick",
+     "text": "挑一件",
+     "hl": true
+    },
+    {
+     "id": "qty",
+     "text": "比的是量"
+    },
+    {
+     "id": "qnt",
+     "text": "廣達",
+     "co": true
+    },
+    {
+     "id": "cmp",
+     "text": "仁寶",
+     "hl": true
+    },
+    {
+     "id": "ship",
+     "text": "幾千萬台",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "中央社 2026-01-08（廣達）、2026-01-09（仁寶）"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "garment",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 30,
+      "x": 110.0,
+      "y": 8.6,
+      "d": 24.0,
+      "elev": 24
+     },
+     {
+      "at": "size",
+      "dur": 30,
+      "x": 132.0,
+      "y": 12.0,
+      "d": 46.0,
+      "elev": 8
+     },
+     {
+      "at": "qty",
+      "dur": 30,
+      "x": -6.0,
+      "y": 9.4,
+      "d": 26.0,
+      "elev": 22
+     }
+    ],
+    "run": [
+     {
+      "id": "tSway",
+      "at": "pick+8",
+      "ramp": 1,
+      "until": "s3:pick+12"
+     }
+    ],
+    "labels": [
+     {
+      "part": "tStack",
+      "text": "同一張紙樣",
+      "en": "One pattern",
+      "color": "amber",
+      "at": "pattern",
+      "until": "s3:size-4",
+      "cut": true,
+      "xy": [
+       300,
+       900
+      ]
+     },
+     {
+      "part": "tRail",
+      "text": "同尺寸成衣",
+      "en": "Same size",
+      "color": "blue",
+      "at": "size+8",
+      "until": "s3:qty-4",
+      "cut": true,
+      "xy": [
+       300,
+       360
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "vs-garment",
+      "at": "voice-3",
+      "until": "s3:qty",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "成衣＝筆電",
+      "tag": "",
+      "t": {
+       "garment": {
+        "at": "garment"
+       },
+       "pattern": {
+        "at": "pattern"
+       },
+       "cut": {
+        "at": "cut"
+       },
+       "size": {
+        "at": "size"
+       },
+       "pick": {
+        "at": "pick"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "vs-co3",
+      "at": "s3:qty",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "比的是量",
+      "tag": "",
+      "t": {
+       "qty": {
+        "at": "qty"
+       },
+       "qnt": {
+        "at": "qnt"
+       },
+       "cmp": {
+        "at": "cmp"
+       },
+       "ship": {
+        "at": "ship"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 11.39,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s4",
+   "beat": "suit",
+   "para": 4,
+   "narration": "AI 伺服器比較像訂製西裝：先有一套基本版型，再照身材修改。以輝達為例，先畫好參考設計讓系統廠選用，系統廠再配合每家客戶的預算、供電、散熱設計與機構需求調整。",
+   "tts": "A I 伺服器比較像訂製西裝：先有一套基本版型，再照身材修改。以輝達為例，先畫好參考設計讓系統廠選用，系統廠再配合每家客戶的預算、供電、散熱設計與機構需求調整。",
+   "subtitle": {
+    "zh": "AI 伺服器\n比較像訂製西裝\n先有一套基本版型\n再照身材修改。\n以輝達為例\n先畫好參考設計\n讓系統廠選用\n系統廠再配合\n每家客戶的預算\n供電 散熱設計\n與機構需求調整。",
+    "en": "AI servers | are more like a tailored suit: | start from a base pattern, | then alter it to fit. | Take NVIDIA: | it draws a reference design | for system makers to pick from; | system makers then adapt to | each customer's budget, | power, thermal design | and mechanical needs."
+   },
+   "keywords": [
+    "訂製西裝＝AI 伺服器",
+    "輝達",
+    "參考設計"
+   ],
+   "cues": [
+    {
+     "id": "ai",
+     "text": "AI 伺服器"
+    },
+    {
+     "id": "suit",
+     "text": "訂製西裝",
+     "hl": true
+    },
+    {
+     "id": "base",
+     "text": "基本版型",
+     "hl": true
+    },
+    {
+     "id": "fit",
+     "text": "照身材",
+     "hl": true
+    },
+    {
+     "id": "nv",
+     "text": "輝達",
+     "co": true
+    },
+    {
+     "id": "draw",
+     "text": "先畫好",
+     "hl": true
+    },
+    {
+     "id": "ref",
+     "text": "參考設計",
+     "hl": true
+    },
+    {
+     "id": "pick",
+     "text": "選用",
+     "hl": true
+    },
+    {
+     "id": "sys",
+     "text": "系統廠再配合"
+    },
+    {
+     "id": "budget",
+     "text": "預算",
+     "hl": true
+    },
+    {
+     "id": "pwr",
+     "text": "供電",
+     "hl": true
+    },
+    {
+     "id": "cool",
+     "text": "散熱設計",
+     "hl": true
+    },
+    {
+     "id": "mech",
+     "text": "機構",
+     "hl": true
+    },
+    {
+     "id": "adj",
+     "text": "調整",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "輝達新聞稿 2023-05-29（MGX）"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "suit",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 30,
+      "x": 180.5,
+      "y": 12.0,
+      "d": 32.0,
+      "elev": 8
+     },
+     {
+      "at": "nv",
+      "dur": 30,
+      "x": 240,
+      "y": 8.0,
+      "d": 25.0,
+      "elev": 62
+     },
+     {
+      "at": "sys",
+      "dur": 30,
+      "x": 297.5,
+      "y": 15.0,
+      "d": 64.0,
+      "elev": 10
+     }
+    ],
+    "run": [
+     {
+      "id": "gFold",
+      "at": "s1:start-40",
+      "ramp": 22,
+      "until": "s4:draw"
+     },
+     {
+      "id": "rLed",
+      "at": "sys",
+      "ramp": 6,
+      "until": "s5:start"
+     },
+     {
+      "id": "rRulHi0",
+      "at": "budget",
+      "ramp": 6,
+      "until": "s5:start"
+     },
+     {
+      "id": "rRulHi1",
+      "at": "pwr",
+      "ramp": 6,
+      "until": "s5:start"
+     },
+     {
+      "id": "rPwrXLed",
+      "at": "pwr+28",
+      "ramp": 6,
+      "until": "s5:start"
+     },
+     {
+      "id": "rRulHi2",
+      "at": "cool",
+      "ramp": 6,
+      "until": "s5:start"
+     },
+     {
+      "id": "rFlowS",
+      "at": "cool+16",
+      "ramp": 10,
+      "until": "s5:start"
+     },
+     {
+      "id": "rFlowR",
+      "at": "cool+16",
+      "ramp": 10,
+      "until": "s5:start"
+     },
+     {
+      "id": "rRulHi3",
+      "at": "mech",
+      "ramp": 6,
+      "until": "s5:start"
+     },
+     {
+      "id": "rDoorSwing",
+      "at": "s1:start-40",
+      "ramp": 26,
+      "until": "s4:mech"
+     }
+    ],
+    "labels": [
+     {
+      "part": "sSuit",
+      "text": "基本版型",
+      "en": "Base pattern",
+      "color": "blue",
+      "at": "base",
+      "until": "s4:nv-4",
+      "cut": true,
+      "xy": [
+       280,
+       380
+      ]
+     },
+     {
+      "part": "sTape",
+      "text": "照身材修改",
+      "en": "Alter to fit",
+      "color": "amber",
+      "at": "fit+4",
+      "until": "s4:nv-4",
+      "cut": true,
+      "xy": [
+       790,
+       380
+      ]
+     },
+     {
+      "part": "gChip",
+      "text": "參考設計",
+      "en": "Reference design",
+      "color": "blue",
+      "at": "ref",
+      "until": "s4:sys-4",
+      "cut": true,
+      "xy": [
+       300,
+       380
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "vs-suit",
+      "at": "voice-3",
+      "until": "s4:nv",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "訂製西裝＝AI 伺服器",
+      "tag": "",
+      "t": {
+       "ai": {
+        "at": "ai"
+       },
+       "suit": {
+        "at": "suit"
+       },
+       "base": {
+        "at": "base"
+       },
+       "fit": {
+        "at": "fit"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "vs-nv",
+      "at": "s4:nv",
+      "until": "s4:sys",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "以輝達為例",
+      "tag": "",
+      "t": {
+       "nv": {
+        "at": "nv"
+       },
+       "draw": {
+        "at": "draw"
+       },
+       "ref": {
+        "at": "ref"
+       },
+       "pick": {
+        "at": "pick"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "vs-fit",
+      "at": "s4:sys",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "系統廠再配合每家客戶",
+      "tag": "",
+      "t": {
+       "sys": {
+        "at": "sys"
+       },
+       "budget": {
+        "at": "budget"
+       },
+       "pwr": {
+        "at": "pwr"
+       },
+       "cool": {
+        "at": "cool"
+       },
+       "mech": {
+        "at": "mech"
+       },
+       "adj": {
+        "at": "adj"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 16.51,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s5",
+   "beat": "ship",
+   "para": 5,
+   "narration": "交貨也不一樣：筆電一台一台出貨，AI 伺服器有的做到整櫃出貨。",
+   "tts": "交貨也不一樣：筆電一台一台出貨，A I 伺服器有的做到整櫃出貨。",
+   "subtitle": {
+    "zh": "交貨也不一樣\n筆電一台一台出貨\nAI 伺服器\n有的做到整櫃出貨。",
+    "en": "Delivery differs too: | laptops ship one by one, | while some AI servers | ship as a whole rack."
+   },
+   "keywords": [
+    "一台一台",
+    "整櫃出貨"
+   ],
+   "cues": [
+    {
+     "id": "deliver",
+     "text": "交貨"
+    },
+    {
+     "id": "nb",
+     "text": "筆電"
+    },
+    {
+     "id": "one",
+     "text": "一台一台",
+     "hl": true
+    },
+    {
+     "id": "ai",
+     "text": "AI 伺服器"
+    },
+    {
+     "id": "rack",
+     "text": "整櫃出貨",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "聯合新聞網 9277817（整櫃出貨的 L11 規格）"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "ship",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 30,
+      "x": 352.0,
+      "y": 6.4,
+      "d": 30.0,
+      "elev": 65
+     },
+     {
+      "at": "ai",
+      "dur": 30,
+      "x": 368.0,
+      "y": 12.0,
+      "d": 96.0,
+      "elev": 10
+     }
+    ],
+    "run": [
+     {
+      "id": "pRoll",
+      "at": "rack",
+      "ramp": 60
+     },
+     {
+      "id": "pRoll2",
+      "at": "rack",
+      "ramp": 60
+     }
+    ],
+    "labels": [
+     {
+      "part": "pBox",
+      "text": "一台一台裝箱",
+      "en": "One by one",
+      "color": "blue",
+      "at": "nb",
+      "until": "s5:ai-4",
+      "cut": true,
+      "xy": [
+       300,
+       380
+      ]
+     },
+     {
+      "part": "pShip",
+      "text": "整櫃出貨",
+      "en": "Whole rack",
+      "color": "amber",
+      "at": "ai+10",
+      "until": "s6:voice-12",
+      "cut": true,
+      "xy": [
+       760,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "vs-ship",
+      "at": "voice-3",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "交貨也不一樣",
+      "tag": "",
+      "t": {
+       "deliver": {
+        "at": "deliver"
+       },
+       "nb": {
+        "at": "nb"
+       },
+       "one": {
+        "at": "one"
+       },
+       "ai": {
+        "at": "ai"
+       },
+       "rack": {
+        "at": "rack"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.95,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s6",
+   "beat": "ours",
+   "para": 6,
+   "narration": "我們的整理：筆電拚同一款做很多台，AI 伺服器拚每一櫃都合客戶身材。",
+   "tts": "我們的整理：筆電拚同一款做很多台，A I 伺服器拚每一櫃都合客戶身材。",
+   "subtitle": {
+    "zh": "我們的整理\n筆電拚同一款\n做很多台\nAI 伺服器拚\n每一櫃都合\n客戶身材。",
+    "en": "Our take: | laptops win by making one model | in huge numbers; | AI servers win by making | every rack fit | the customer."
+   },
+   "keywords": [
+    "我們的整理"
+   ],
+   "cues": [
+    {
+     "id": "ours",
+     "text": "我們的整理"
+    },
+    {
+     "id": "nb",
+     "text": "筆電拚",
+     "hl": true
+    },
+    {
+     "id": "same",
+     "text": "同一款",
+     "hl": true
+    },
+    {
+     "id": "many",
+     "text": "很多台",
+     "hl": true
+    },
+    {
+     "id": "ai",
+     "text": "AI 伺服器拚",
+     "hl": true
+    },
+    {
+     "id": "each",
+     "text": "每一櫃",
+     "hl": true
+    },
+    {
+     "id": "fit",
+     "text": "合客戶身材",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "我們的整理（推論，依幕 3～5 出處）"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "ours",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 30,
+      "x": 423.0,
+      "y": 12.5,
+      "d": 150.0,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "cLed",
+      "at": "start",
+      "ramp": 6,
+      "until": "s9:end"
+     },
+     {
+      "id": "cDoorSwing",
+      "at": "s1:start-40",
+      "ramp": 26,
+      "until": "s6:each+20"
+     },
+     {
+      "id": "cFlow",
+      "at": "each+26",
+      "ramp": 10,
+      "until": "s9:end"
+     },
+     {
+      "id": "cFlowR",
+      "at": "each+26",
+      "ramp": 10,
+      "until": "s9:end"
+     }
+    ],
+    "labels": [
+     {
+      "part": "cLaps",
+      "text": "同一款 × 很多台",
+      "en": "Same model × many",
+      "color": "blue",
+      "at": "nb",
+      "until": "s7:start-2",
+      "cut": true,
+      "xy": [
+       290,
+       380
+      ]
+     },
+     {
+      "part": "cRacks",
+      "text": "每一櫃 × 量身",
+      "en": "Each rack × fitted",
+      "color": "amber",
+      "at": "each",
+      "until": "s7:start-2",
+      "cut": true,
+      "xy": [
+       790,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "vs-sum",
+      "at": "start",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "我們的整理",
+      "tag": "我們的整理",
+      "t": {
+       "nb": {
+        "at": "nb"
+       },
+       "same": {
+        "at": "same"
+       },
+       "many": {
+        "at": "many"
+       },
+       "ai": {
+        "at": "ai"
+       },
+       "each": {
+        "at": "each"
+       },
+       "fit": {
+        "at": "fit"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.62,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s7",
+   "beat": "recap",
+   "para": 7,
+   "narration": "從設計圖、一層層組裝，到工廠蓋在哪，系統廠這一段就走完了。",
+   "tts": "從設計圖、一層層組裝，到工廠蓋在哪，系統廠這一段就走完了。",
+   "subtitle": {
+    "zh": "從設計圖\n一層層組裝\n到工廠蓋在哪\n系統廠這一段\n就走完了。",
+    "en": "From the blueprint, | to layer-by-layer assembly, | to where the plants are built— | that's the system-maker stretch, | all covered."
+   },
+   "keywords": [
+    "系統廠"
+   ],
+   "cues": [
+    {
+     "id": "design",
+     "text": "設計圖",
+     "hl": true
+    },
+    {
+     "id": "layer",
+     "text": "一層層",
+     "hl": true
+    },
+    {
+     "id": "site",
+     "text": "工廠蓋在哪",
+     "hl": true
+    },
+    {
+     "id": "sys",
+     "text": "系統廠這一段"
+    },
+    {
+     "id": "done",
+     "text": "走完了",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "本系列 S-01～S-06"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "recap",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 150,
+      "x": 423.0,
+      "y": 12.5,
+      "d": 165.0,
+      "elev": 9
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "vs-recap",
+      "at": "voice-3",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "系統廠這一段",
+      "tag": "",
+      "t": {
+       "design": {
+        "at": "design"
+       },
+       "layer": {
+        "at": "layer"
+       },
+       "site": {
+        "at": "site"
+       },
+       "sys": {
+        "at": "sys"
+       },
+       "done": {
+        "at": "done"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.51,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s8",
+   "beat": "cta",
+   "para": 8,
+   "narration": "留言「訂製西裝」，我把完整解說傳給你。",
+   "tts": "留言「訂製西裝」，我把完整解說傳給你。",
+   "subtitle": {
+    "zh": "留言「訂製西裝」\n我把完整解說\n傳給你。",
+    "en": "Comment \"tailored suit\" | and I'll send you | the full explainer."
+   },
+   "keywords": [
+    "訂製西裝"
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "訂製西裝"
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "end",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 423.0,
+      "y": 12.5,
+      "d": 165.0,
+      "elev": 9
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "vs-cta",
+      "at": "voice-3",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "想看完整解說？",
+      "tag": "",
+      "t": {
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.28,
+   "holdSec": 0.8,
+   "headSec": 0.15
+  },
+  {
+   "id": "s9",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "trail": [
+      "筆電拚量・伺服器量身",
+      "系統廠篇完"
+     ],
+     "comment": "訂製西裝",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}
