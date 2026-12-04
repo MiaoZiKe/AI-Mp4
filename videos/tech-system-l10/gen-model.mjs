@@ -1245,17 +1245,17 @@ WHEEL_ACT("qSofaWhl", Q_CS, CART_D.qSofa); WHEEL_ACT("qFrgWhl", Q_CF, CART_D.qFr
 actions.mCpuIn = { type: "pulse", _說明: "s1 念到處理器：處理器散熱器亮", parts: ["mCpuHb", "mCpuHt"], color: "lampY", glow: 1.2, freq: 1.2, halo: 0.6 };
 actions.mMemIn = { type: "pulse", _說明: "s1 念到記憶體：記憶體條亮", parts: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => `mDm${i}Bd`), color: "lampY", glow: 1.2, freq: 1.2, halo: 0.6 };
 actions.mBareHi = { type: "pulse", _說明: "s2 念到機殼：已裝好的機殼邊、風扇、電源亮一下", parts: ["mWallL", "mWallR", "mWallB", "mPsuR", "mFanCg"], color: "lampY", glow: 0.6, freq: 1.0, halo: 0.3 };
-actions.bPwr = { type: "pulse", _說明: "開機：電源燈恆亮綠", parts: B_SRV.pwr, color: "okC", glow: 1.4, freq: 0.01, halo: 0.6, steady: true };
-actions.bNic = { type: "pulse", _說明: "網路測試：網路燈閃（兩組頻率不同＝錯開）", parts: B_SRV.nic, color: "okC", glow: 2.2, freq: 3.2, halo: 0.8 };
-actions.bSwLed = { type: "pulse", _說明: "交換器埠燈跟著網路測試閃", parts: ["bSwLed"], color: "okC", glow: 2.0, freq: 3.0, halo: 0.6 };
-actions.bNic2 = { type: "pulse", parts: B_SRV.nic2, color: "okC", glow: 2.2, freq: 2.1, halo: 0.8 };
-actions.bSsd = { type: "pulse", _說明: "硬碟測試：抽取盒燈閃（讀寫；奇偶兩組錯開）", parts: B_SRV.ssd, color: "ledBC", glow: 2.2, freq: 4.0, halo: 0.8 };
-actions.bSsd2 = { type: "pulse", parts: B_SRV.ssd2, color: "ledBC", glow: 2.2, freq: 2.7, halo: 0.8 };
-[0, 1, 2, 3, 4].forEach((i) => { actions[`bRow${i}`] = { type: "pulse", _說明: "螢幕上第 i 項測試通過（綠）", parts: [`bRow${i}`], color: "okC", glow: 1.3, freq: 0.01, halo: 0.3, steady: true }; });
-actions.bBar = { type: "pulse", _說明: "燒機：負載長條亮橘、慢閃（全力跑）", parts: ["bBar"], color: "heatC", glow: 1.3, freq: 0.7, halo: 0.4 };
-actions.bStrip = { type: "pulse", parts: ["bStripL"], color: "okC", glow: 1.0, freq: 0.01, halo: 0.3, steady: true };
-actions.bRPwr = { type: "pulse", _說明: "整櫃開機：每台電源燈亮", parts: [...B_R.pwr, ...B_SWL], color: "okC", glow: 1.4, freq: 0.01, halo: 0.5, steady: true };
-actions.bRAct = { type: "pulse", _說明: "整櫃測試：硬碟、網路燈閃", parts: [...B_R.ssd, ...B_R.nic], color: "okC", glow: 1.3, freq: 2.6, halo: 0.4 };
+actions.bPwr = { type: "pulse", _說明: "開機：電源燈恆亮綠", parts: B_SRV.pwr, color: "okC", glow: 1.4, freq: 0.01, halo: 0, steady: true };
+actions.bNic = { type: "pulse", _說明: "網路測試：網路燈閃（兩組頻率不同＝錯開）", parts: B_SRV.nic, color: "okC", glow: 1.0, freq: 3.2, halo: 0 };
+actions.bSwLed = { type: "pulse", _說明: "交換器埠燈跟著網路測試閃", parts: ["bSwLed"], color: "okC", glow: 1.0, freq: 3.0, halo: 0 };
+actions.bNic2 = { type: "pulse", parts: B_SRV.nic2, color: "okC", glow: 1.0, freq: 2.1, halo: 0 };
+actions.bSsd = { type: "pulse", _說明: "硬碟測試：抽取盒燈閃（讀寫；奇偶兩組錯開）", parts: B_SRV.ssd, color: "ledBC", glow: 1.0, freq: 4.0, halo: 0 };
+actions.bSsd2 = { type: "pulse", parts: B_SRV.ssd2, color: "ledBC", glow: 1.0, freq: 2.7, halo: 0 };
+[0, 1, 2, 3, 4].forEach((i) => { actions[`bRow${i}`] = { type: "pulse", _說明: "螢幕上第 i 項測試通過（綠）；物理 r2：光暈精靈不吃深度、會透過機殼，站 B 一律不用光暈", parts: [`bRow${i}`], color: "okC", glow: 1.3, freq: 0.01, halo: 0, steady: true }; });
+actions.bBar = { type: "pulse", _說明: "燒機：負載長條亮橘、慢閃（全力跑）", parts: ["bBar"], color: "heatC", glow: 1.0, freq: 0.7, halo: 0 };
+actions.bStrip = { type: "pulse", parts: ["bStripL"], color: "okC", glow: 1.0, freq: 0.01, halo: 0, steady: true };
+actions.bRPwr = { type: "pulse", _說明: "整櫃開機：每台電源燈亮", parts: [...B_R.pwr, ...B_SWL], color: "okC", glow: 1.4, freq: 0.01, halo: 0, steady: true };
+actions.bRAct = { type: "pulse", _說明: "整櫃測試：硬碟、網路燈閃", parts: [...B_R.ssd, ...B_R.nic], color: "okC", glow: 1.0, freq: 2.6, halo: 0 };
 FLAPS.forEach(({ id, pivot, axis, ang }) => { actions[`${id}Cl`] = { type: "rotate", _說明: "紙箱上蓋繞折線闔上，闔上後停住", parts: [id], axis, angle: ang, hold: true, pivots: { [id]: pivot } }; });
 actions.qMain = { type: "rotate", _說明: "總開關把手往上扳（通電）", parts: ["qMainH"], axis: [1, 0, 0], angle: -40, hold: true, pivots: { qMainH: [PBX, R2(PBY + 0.6), R2(PBZ + 0.45)] } };
 actions.qMainL = { type: "pulse", parts: ["qMainL"], color: "okC", glow: 1.4, freq: 0.01, halo: 0.5, steady: true };
@@ -1271,6 +1271,18 @@ Object.assign(anchors, {
   bBoxA: A("bBox", [BOXX, R2(BY2 + BH2 + 0.1), BOXZ], 0, -100), bRackA: A("bRack", [BRX, 20.6, BRZ], 0, -100),
   qPnlA: A("qRoom", [PBX, R2(PBY + 1.2), PBZ], 0, -100), qSwA: A("qRoom", [R2(qx0 + 4.75), 4.5, qz0], 0, -100), qSkA: A("qRoom", [R2(QX + 1.0), 1.4, qz0], 0, -100),
 });
+
+// 物理 r2 必改 4：吊具（測試區天車吊鉤）：鋼索從畫面上方垂下、吊鉤、吊架橫桿、四條吊帶兜住伺服器兩側；跟伺服器同一段移動，放進箱子後升回畫面外
+LAY("bHoist", [6, 30, BBX - 0.6, 20], true);
+{ const hx = R2(BBX - 0.6), hz = 0.1, ty = R2(BTY + 0.88);
+  VC("bHoistW", "bHoist", 0.05, ty + 1.75, ty + 40, "dark", { x: hx, z: hz });
+  BOX("bHoistHk", "bHoist", hx - 0.25, hx + 0.25, ty + 1.35, ty + 1.8, hz - 0.15, hz + 0.15, "warnY");
+  BOX("bHoistBar", "bHoist", hx - 2.4, hx + 2.4, ty + 1.15, ty + 1.3, hz - 0.12, hz + 0.12, "steel");
+  P({ id: "bHoistSl", layer: "bHoist", shape: "box", size: [0.05, 0.95, 0.05], rot: [0, 0, 0], pos: [0, R2(ty + 0.75), 0], at: [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => [R2(hx + a * 2.28), 0, R2(hz + b * 0.12)]), mat: "dark" });
+  P({ id: "bHoistSt", layer: "bHoist", shape: "box", size: [0.06, 1.02, 0.35], pos: [0, R2(ty - 0.42), 0], at: [[-1, -2.2], [1, -2.2], [-1, 2.2], [1, 2.2]].map(([a, z]) => [R2(hx + a * 2.25), 0, R2(hz + z)]), mat: "cableY" });
+  P({ id: "bHoistSb", layer: "bHoist", shape: "box", size: [4.56, 0.04, 0.35], pos: [hx, R2(ty - 0.92), 0], at: [[0, 0, R2(hz - 2.2)], [0, 0, R2(hz + 2.2)]], mat: "cableY" }); }
+// 物理 r2 必改 3：會從畫面外進場的零件層不算主素材（版面檢查才不會因為它們在畫面上緣外而誤報），起點因此可以放在畫面外
+for (const l of layers) if (["mG0", "mG1", "mG2", "mG3", "mCpu", "mMem", "mSsd", "mDpu", "mLid"].includes(l.id) || /^bR\d$/.test(l.id)) l.bg = true;
 
 // 標註點（Z1 標籤的引線落點）
 const GCX = (i) => R2((GPUC[i][0] + GPUC[i][1]) / 2);

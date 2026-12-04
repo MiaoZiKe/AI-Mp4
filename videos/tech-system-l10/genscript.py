@@ -147,11 +147,11 @@ STA = {"t": [], "h": [], "v": [], "l": [], "k": [],
 never("mWall", "rPrint", "rPrintOk")
 # 站 M：s1 是「裝好」的樣子；離開後（機殼已不在畫面）零件拿掉，s3 念到才裝：處理器、繪圖晶片、記憶體、網路卡從上方畫面外落下插入，硬碟抽取盒從前方畫面外推入
 GAP = "s1:room+8"
-away("mCpu", GAP, "s3:cpu", 15, dy=18.0, fallIn=True, bounce=0.04)
-for k, lay in enumerate(["mG0", "mG1", "mG2", "mG3"]): away(lay, GAP, f"s3:gpu{k * 3:+d}", 13, dy=11.0, fallIn=True, bounce=0.04)
-away("mMem", GAP, "s3:mem", 15, dy=18.0, fallIn=True, bounce=0.04)
-away("mSsd", GAP, "s3:ssd", 12, dz=12.0)
-away("mDpu", GAP, "s3:nic", 11, dy=6.0, fallIn=True, bounce=0.04)   # 網路卡：此時鏡頭是前面板低視角，從高處落下會被上方讀數帶擋住（layout-check），改從插槽上方約一張卡高處放下
+away("mCpu", GAP, "s3:cpu", 18, dy=40.0, fallIn=True, bounce=0.04)
+for k, lay in enumerate(["mG0", "mG1", "mG2", "mG3"]): away(lay, GAP, f"s3:gpu{k * 3:+d}", 18, dy=40.0, fallIn=True, bounce=0.04)
+away("mMem", GAP, "s3:mem", 18, dy=40.0, fallIn=True, bounce=0.04)
+away("mSsd", GAP, "s3:ssd", 14, dz=26.0)
+away("mDpu", GAP, "s3:nic", 18, dy=40.0, fallIn=True, bounce=0.04)   # 物理 r2 必改 3：零件層設為非主素材（gen-model），起點放到畫面上緣外，淡入發生在畫面外
 vis("mGrid", [(W(2), "s3:nic+14")], 3)
 # 機構 r2 必改 2：裝完零件蓋上上蓋——s1 開蓋（看得到內部），s3 念完網路卡後從上方放下、再往前推 2.5 到卡榫
 VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+10", "dur": 10, "dy": 8.0, "fallIn": True, "bounce": 0.02})
@@ -165,7 +165,7 @@ QA = {"qSofa": "s4:furn-14", "qFrg": "s4:furn+4"}; QDUR = 36
 for lay, a in QA.items(): slide(lay, a, QDUR, dx=float(X["CART_D"][lay]))
 # 站 B：燒機機櫃 8 台（s7 一台台從前方畫面外推入）；s1–s6 機櫃是空的（下一層）
 BR_AT = [f"s7:nx{6 + 6 * k:+d}" for k in range(8)]
-for k in range(8): slide(f"bR{k}", BR_AT[k], 16, dz=16.0)
+for k in range(8): slide(f"bR{k}", BR_AT[k], 20, dz=32.0)   # 起點在畫面下緣外
 # 機櫃（x＋30）只在 s7 起出現（之前在畫面外、隱藏）；紙箱只在 s6 出現（s5 近景與 s7 機櫃鏡頭都拍不到，換鏡時在畫面外才顯示／隱藏）
 vis("bRack", [("s7:start-2", FAR)], 1)
 slide("bBox", "s6:start", 30, dx=float(X["CART_D"]["bBox"]))   # 紙箱在推車上，s6 一開始從左側畫面外推進來
@@ -177,6 +177,13 @@ VIS.append({"layer": "bSrv", "at": "s6:done+8", "until": FAR, "dur": 14, "dy": L
 VIS.append({"layer": "bSrv", "at": "s6:done+22", "until": FAR, "dur": 20, "dx": BSX})
 VIS.append({"layer": "bSrv", "at": "s6:done+42", "until": FAR, "dur": 16, "dy": BSY - LIFT_H})
 VIS.append(hid("bSrv", "s7:voice+6", FAR, 1))
+# 吊具：s6 念到「測完」前從畫面上方降下到伺服器（吊帶兜住），之後與伺服器同一段移動，放進箱子後升回畫面外
+VIS.append({"layer": "bHoist", "at": T0, "until": "s6:done-4", "dur": 12, "dy": 20.0})
+VIS.append({"layer": "bHoist", "at": "s6:done+8", "until": FAR, "dur": 14, "dy": LIFT_H, "dz": BSZ})
+VIS.append({"layer": "bHoist", "at": "s6:done+22", "until": FAR, "dur": 20, "dx": BSX})
+VIS.append({"layer": "bHoist", "at": "s6:done+42", "until": FAR, "dur": 16, "dy": BSY - LIFT_H})
+VIS.append({"layer": "bHoist", "at": "s6:done+62", "until": FAR, "dur": 14, "dy": 22.0})
+VIS.append(hid("bHoist", "s7:voice+6", FAR, 1))
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
         if re.match(rf"^{pre}[A-Z0-9]", l):
@@ -219,7 +226,7 @@ P["s5"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
  "overlay": [card("s5", "l10-test", "開機，全部測一遍", "示意", {"boot": "boot", "parts": "parts", "fw": "fw", "net": "net", "disk": "disk", "burn": "burn", "cpu": "cpu", "gpu": "gpu", "mem": "mem", "psu": "psu", "hold": "hold"})]}
 P["s6"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],
  "shot": [shot("start", BX - 13.0, 8.0, 70, 22, 22)],
- "run": [run("bBoxWhl", "start", "s7:voice+6", 30)] + [run(f"bFlap{s}Cl", f"done{60 + 5 * k:+d}", FAR, 14) for k, s in enumerate(["F", "B", "L", "R"])],   # 前後（內層）先闔、左右（外層）壓在上面
+ "run": [run("bBoxWhl", "start", "s7:voice+6", 30)] + [run(f"bFlap{s}Cl", f"done{78 + 5 * k:+d}", FAR, 14) for k, s in enumerate(["F", "B", "L", "R"])],   # 前後（內層）先闔、左右（外層）壓在上面
  "labels": [],
  "overlay": [card("s6", "l10-fork", "測完去哪", "", {"done": "done", "ship": "ship", "next": "next"})]}
 P["s7"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],

@@ -243,8 +243,8 @@
       "layer": "mCpu",
       "at": "s1:room+8",
       "until": "s3:cpu",
-      "dur": 15,
-      "dy": 18.0,
+      "dur": 18,
+      "dy": 40.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -259,8 +259,8 @@
       "layer": "mG0",
       "at": "s1:room+8",
       "until": "s3:gpu+0",
-      "dur": 13,
-      "dy": 11.0,
+      "dur": 18,
+      "dy": 40.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -275,8 +275,8 @@
       "layer": "mG1",
       "at": "s1:room+8",
       "until": "s3:gpu+3",
-      "dur": 13,
-      "dy": 11.0,
+      "dur": 18,
+      "dy": 40.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -291,8 +291,8 @@
       "layer": "mG2",
       "at": "s1:room+8",
       "until": "s3:gpu+6",
-      "dur": 13,
-      "dy": 11.0,
+      "dur": 18,
+      "dy": 40.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -307,8 +307,8 @@
       "layer": "mG3",
       "at": "s1:room+8",
       "until": "s3:gpu+9",
-      "dur": 13,
-      "dy": 11.0,
+      "dur": 18,
+      "dy": 40.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -323,8 +323,8 @@
       "layer": "mMem",
       "at": "s1:room+8",
       "until": "s3:mem",
-      "dur": 15,
-      "dy": 18.0,
+      "dur": 18,
+      "dy": 40.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -339,8 +339,8 @@
       "layer": "mSsd",
       "at": "s1:room+8",
       "until": "s3:ssd",
-      "dur": 12,
-      "dz": 12.0
+      "dur": 14,
+      "dz": 26.0
      },
      {
       "layer": "mSsd",
@@ -353,8 +353,8 @@
       "layer": "mDpu",
       "at": "s1:room+8",
       "until": "s3:nic",
-      "dur": 11,
-      "dy": 6.0,
+      "dur": 18,
+      "dy": 40.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -476,8 +476,8 @@
       "layer": "bR0",
       "at": "s1:start-40",
       "until": "s7:nx+6",
-      "dur": 16,
-      "dz": 16.0
+      "dur": 20,
+      "dz": 32.0
      },
      {
       "layer": "bR0",
@@ -497,8 +497,8 @@
       "layer": "bR1",
       "at": "s1:start-40",
       "until": "s7:nx+12",
-      "dur": 16,
-      "dz": 16.0
+      "dur": 20,
+      "dz": 32.0
      },
      {
       "layer": "bR1",
@@ -518,8 +518,8 @@
       "layer": "bR2",
       "at": "s1:start-40",
       "until": "s7:nx+18",
-      "dur": 16,
-      "dz": 16.0
+      "dur": 20,
+      "dz": 32.0
      },
      {
       "layer": "bR2",
@@ -539,8 +539,8 @@
       "layer": "bR3",
       "at": "s1:start-40",
       "until": "s7:nx+24",
-      "dur": 16,
-      "dz": 16.0
+      "dur": 20,
+      "dz": 32.0
      },
      {
       "layer": "bR3",
@@ -560,8 +560,8 @@
       "layer": "bR4",
       "at": "s1:start-40",
       "until": "s7:nx+30",
-      "dur": 16,
-      "dz": 16.0
+      "dur": 20,
+      "dz": 32.0
      },
      {
       "layer": "bR4",
@@ -581,8 +581,8 @@
       "layer": "bR5",
       "at": "s1:start-40",
       "until": "s7:nx+36",
-      "dur": 16,
-      "dz": 16.0
+      "dur": 20,
+      "dz": 32.0
      },
      {
       "layer": "bR5",
@@ -602,8 +602,8 @@
       "layer": "bR6",
       "at": "s1:start-40",
       "until": "s7:nx+42",
-      "dur": 16,
-      "dz": 16.0
+      "dur": 20,
+      "dz": 32.0
      },
      {
       "layer": "bR6",
@@ -623,8 +623,8 @@
       "layer": "bR7",
       "at": "s1:start-40",
       "until": "s7:nx+48",
-      "dur": 16,
-      "dz": 16.0
+      "dur": 20,
+      "dz": 32.0
      },
      {
       "layer": "bR7",
@@ -701,6 +701,49 @@
      },
      {
       "layer": "bSrv",
+      "at": "s7:voice+6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bHoist",
+      "at": "s1:start-40",
+      "until": "s6:done-4",
+      "dur": 12,
+      "dy": 20.0
+     },
+     {
+      "layer": "bHoist",
+      "at": "s6:done+8",
+      "until": "s9:start+400",
+      "dur": 14,
+      "dy": 2.4,
+      "dz": 2.2
+     },
+     {
+      "layer": "bHoist",
+      "at": "s6:done+22",
+      "until": "s9:start+400",
+      "dur": 20,
+      "dx": -9.399999999999977
+     },
+     {
+      "layer": "bHoist",
+      "at": "s6:done+42",
+      "until": "s9:start+400",
+      "dur": 16,
+      "dy": -9.93
+     },
+     {
+      "layer": "bHoist",
+      "at": "s6:done+62",
+      "until": "s9:start+400",
+      "dur": 14,
+      "dy": 22.0
+     },
+     {
+      "layer": "bHoist",
       "at": "s7:voice+6",
       "until": "s9:start+400",
       "opacity": 0,
@@ -1590,6 +1633,20 @@
      },
      {
       "layer": "bBox",
+      "at": "s2:voice+5",
+      "until": "s5:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bHoist",
+      "at": "s1:start-40",
+      "until": "s1:fac-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bHoist",
       "at": "s2:voice+5",
       "until": "s5:voice-16",
       "opacity": 0,
@@ -2573,25 +2630,25 @@
      },
      {
       "id": "bFlapFCl",
-      "at": "done+60",
+      "at": "done+78",
       "ramp": 14,
       "until": "s9:start+400"
      },
      {
       "id": "bFlapBCl",
-      "at": "done+65",
+      "at": "done+83",
       "ramp": 14,
       "until": "s9:start+400"
      },
      {
       "id": "bFlapLCl",
-      "at": "done+70",
+      "at": "done+88",
       "ramp": 14,
       "until": "s9:start+400"
      },
      {
       "id": "bFlapRCl",
-      "at": "done+75",
+      "at": "done+93",
       "ramp": 14,
       "until": "s9:start+400"
      }
