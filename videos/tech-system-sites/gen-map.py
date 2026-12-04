@@ -125,7 +125,7 @@ for k, (lon, lat, mat) in PINS.items():
     P(id=f"{lay}Stem", layer=lay, shape="cyl", size=[0.035, 0.9], rot=[90, 0, 0], pos=[x, 0.87, z], mat="gPinStem")
     P(id=f"{lay}Head", layer=lay, shape="sphere", size=[0.18], pos=[x, 1.4, z], mat=mat)
     anchors[lay] = {"layer": lay, "p": [x, 1.6, z], "dx": 0, "dy": -100}
-    actions[f"{lay}Hi"] = {"type": "pulse", "_說明": "圖釘念到時亮", "parts": [f"{lay}Head", f"{lay}Base"], "color": "gArc" if k == "Tw" else "gDash", "glow": 1.2, "freq": 1.0, "halo": 0.6}
+    actions[f"{lay}Hi"] = {"type": "pulse", "_說明": "圖釘念到時亮", "parts": [f"{lay}Head", f"{lay}Base"], "color": "gTw" if k == "Tw" else "gDash", "glow": 0.9, "freq": 1.0, "halo": 0.25}
 
 # 弧線：台灣→瓜達拉哈拉、台灣→沃斯堡；拋物弧（中段抬高 7），每段一串小球，分 8 段各一層（genscript 依序顯示＝弧線往前長）
 def arc(name, a, b, hmax, nseg=8, per=7):
