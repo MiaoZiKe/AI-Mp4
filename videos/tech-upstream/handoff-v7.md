@@ -42,3 +42,12 @@
 - 待裁定：①f0 126–136 兩抽都達不到（樣本單句 142.9）→ 調提示詞或區間；②益隆兩抽都低起 → 評估換替身字（如「意隆」）或逐幕補配 s7；之後再抽。
 - S-03：繪圖師在改 B 版念稿＋開場接 S-02＋r2 輕微項＋physics-spec／visual-spec＋hold，改完送 r3（9.0）。
 - 子聊天室：系統廠第三棒 session_018gakVSb7eMWCS5gnTf2UaP（等 tail 數值與第 1 合格抽字速）；S-03 文案 session_018gakVVY3CFGuTyKe8o42pQ（等 S-03 全文）。
+
+## 12-04 18:00 第三棒（session_018gakVRfRKsx69Ua57XuLBm）
+- ①停頓乙案關卡 bc4b7ef：TECH_HOLD 0.80、ALIGN_GAP_MAX 1.0、SILENCE_MAX 1.0、pace-check v7 tail 0.85–1.00（字速 3.95–4.15 不變）。已傳系統廠第三棒、第四棒 session_018gakVTgFF3PUx5evWWPVjJ。
+- 量測改交 GitHub Actions：.github/workflows/tts-measure.yml＋scripts/three/ci-measure.sh（推 ci/measure/** 分支，根目錄 ci-job.txt 指工作資料夾；結果 [skip ci] 提交回分支）。首跑 run 47311291597 成功。
+- ③替身字「意隆」單句試配（s7 整句，TTS 1 次，上游今日 4／6，剩 2）。結果在 ci/measure/yilong-sub 的 v7-pron/sub-yilong-take/result/：
+  - 整句 f0 中位 144.6、IQR 69.8、重心 1096（單句偏高，與益隆試聽 142.9 同型）。
+  - tone-check 正式結果：意 字首 +9.9、降 1.8、FA 0.773 → **不過**（對齊把「意」只框 7.88–7.96 共 0.08 秒，後面到「隆」8.08 還空 0.12 秒）。
+  - 原始曲線（10 ms 自相關）：7.88 秒 215 Hz → 7.96 秒 181 → 8.02 秒 134 → 8.08 秒 107 Hz（約 −12 半音，高起急降），與益隆試聽樣本（238→105 Hz）同型；兩字單句都是標準四聲，低起只出現在整支。
+  - 結論：單句試配分不出意隆／益隆優劣；照「量四聲合格才進整支」，正式關卡未過 → 未進整支，等上級裁示（人耳聽 clip 放行？或維持益隆？）。
