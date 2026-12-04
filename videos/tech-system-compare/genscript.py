@@ -127,16 +127,16 @@ H0, BX, TX, SX, GX, RX, PX, CX = (I[k] for k in ("HX", "BX", "TX", "SX", "GX", "
 # ── 站別時間窗（硬切：站與站相隔 60，不平移經過別站）──
 STA = {
  "h": [(T0, "s2:start"), ("s2:model", "s3:start"), ("s3:qty", "s4:start")],
- "tS": [("s3:start", "s3:size")], "tR": [("s3:size", "s3:qty")], "pL": [("s5:start", "s5:ai")], "pS": [("s5:ai", "s6:start")],
+ "tS": [("s3:start", "s3:size")], "tR": [("s3:size", "s3:qty")], "pL": [("s5:start", "s5:ai")], "pS": [("s5:ai", "s6:start"), ("s7:site", "s8:start")],
  "b": [("s2:start", "s2:model")],
  "t": [("s3:start", "s3:qty")],   # tShop（背景）整段；裁布組與成衣架分時（硬切同幀）
- "s": [("s4:start", "s4:nv")],
- "g": [("s4:nv", "s4:sys")],
+ "s": [("s4:start", "s4:nv"), ("s8:start", FAR)],   # 美術 r1：幕 8 留言「訂製西裝」回到西裝人台
+ "g": [("s4:nv", "s4:sys"), ("s7:start", "s7:site")],   # 美術 r1：幕 7 回顧依 cue 帶過藍圖（設計圖）→ 出貨月台（工廠）
  "r": [("s4:sys", "s5:start")],
- "p": [("s5:start", "s6:start")],
- "c": [("s6:start", FAR)],
+ "p": [("s5:start", "s6:start"), ("s7:site", "s8:start")],
+ "c": [("s6:start", "s7:start")],
 }
-SUB = {"tS": ["tTable", "tStack", "tPiece", "tKnife"], "tR": ["tRail", "tPick"], "pL": ["pLine", "pLap0", "pLap1", "pLap2"], "pS": ["pShip"]}
+SUB = {"tS": ["tTable", "tStack", "tPiece", "tKnife"], "tR": ["tRail", "tPick", "tFork"], "pL": ["pLine", "pLap0", "pLap1", "pLap2", "pArm0", "pArm1", "pArm2"], "pS": ["pShip"]}
 SUBL = {l for v in SUB.values() for l in v}
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
@@ -149,28 +149,29 @@ for pre, wins in STA.items():
 
 P = {}
 HH = I["H_HERO"]
+GT_ = I["G"]["GT"]
 # ── s1：筆電沿輸送帶進來、念到「一台筆電」停定（輕推鏡）；念到「一整櫃」拉遠，整櫃坐在推車上從右邊推進來（加速、停下輕晃）──
-for _l in ("hLaps", "hRow"): arrive(_l, "s1:nb-6", 40, rebound=0.04, dx=-4.4)
-arrive("hRack", "s1:rack+4", 46, rebound=0.18, dx=I["H_PUSH"])
+for _l in ("hLaps", "hRow"): arrive(_l, "s1:nb-40", 40, rebound=0, dx=-4.4)   # 物理 r1：念到「一台筆電」剛好停定，滾筒同起同停
+arrive("hRack", "s1:rack+2", 70, rebound=0, dx=I["H_PUSH"])   # 物理 r1：推 70 幀（峰速降低），停下不反彈，改機櫃慣性微傾
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "shot": [shot("start-30", HH[0] - 2.0, 8.0, 30.0, 16, 1), shot("start", HH[0] - 1.0, 8.2, 25.0, 16, 70), shot("rack", H0 + 6.5, 12.0, 118.0, 10)],
- "run": [run("hRoll", "start", "s1:nb+2", 12), run("hDollyRoll", T0, "s1:rack+4", 46), run("hLed", "start", "s2:start", 6)],
+ "run": [run("hRoll", "nb-40", "s1:nb-20", 20), run("hDollyRoll", T0, "s1:rack+2", 70), run("hTip", "rack+72", "s1:rack+75", 1), run("hLed", "start", "s2:start", 6)],
  "labels": [lab("hLap", "一台筆電", "One laptop", "blue", "nb+4", "end"), lab("hRack", "一整櫃 AI 伺服器", "A full AI server rack", "amber", "rack+40", "end")],
  "overlay": [card("s1", "vs-hook", "一台 vs 一整櫃", "", {"nb": "nb", "rack": "rack", "diff": "diff"}, at="start")]}
 # ── s2：配方卡（正面配方）→ 念到「筆電常是」翻成筆電設計圖 → 念到「型號定好」切回產線，同型號筆電一台接一台往前走 ──
 for _l in ("hLaps", "hRow"): leave(_l, "s2:model+6", 80, dx=4.4)
 P["s2"] = {"zoom": [{"to": "recipe", "at": "start-10", "dur": 1}],
  "shot": [shot("start", BX + 6.5, 11.6, 16.0, 6, 1), shot("model", H0 - 8.0, 9.4, 26.0, 22, 1)],
- "run": [run("bFlip", "nb", None, 22), run("hRoll", "model+6", "s2:model+86", 24)],
+ "run": [run("bFlip", "nb", None, 22), run("hRoll2", "model+6", "s2:model+46", 40)],
  "labels": [lab("bCard", "配方＝設計圖", "Recipe = design", "amber", "recipe", "s2:model-4"), lab("hLine", "同一型號", "Same model", "blue", "model+20", "end")],
  "overlay": [card("s2", "vs-recipe", "回扣：麵包店的配方", "", {"bread": "bread", "recipe": "recipe", "nb": "nb", "design": "design", "model": "model", "mass": "mass"})]}
 # ── s3：裁布（刀落下、布疊受壓、刀沿切線推過、衣片分開）→ 成衣架（同尺寸一排，取走一件、旁邊衣架擺動）→ 切回產線（公司卡期間單一靜止鏡頭）──
 T = I["T"]
-VIS.append({"layer": "tKnife", "at": "s3:cut-8", "until": FAR, "dur": 12, "dy": I["T_KNIFE_DY"], "fallOut": True, "bounce": 0.02, "press": ["tStack", "tPiece"], "pressAmt": 0.06})
-VIS.append({"layer": "tKnife", "at": "s3:cut+6", "until": FAR, "dur": 30, "dz": 7.6})
-leave("tPiece", "s3:cut+38", 16, dx=1.4)
-VIS.append({"layer": "tPick", "at": "s3:pick", "until": FAR, "dur": 10, "dy": 1.2})
-VIS.append({"layer": "tPick", "at": "s3:pick+10", "until": FAR, "dur": 26, "dz": 16})
+VIS.append({"layer": "tKnife", "at": "s3:cut-6", "until": FAR, "dur": 30, "dz": I["T_KNIFE_DZ"]})   # 機構 r1：裁布機站在桌上，念到「一次裁」沿切線推過整疊布（緩起緩停）
+leave("tPiece", "s3:cut+28", 16, dx=1.4)
+for _l in ("tPick", "tFork"):   # 衣叉勾起衣架（先抬離橫桿、再往前拿走）
+    VIS.append({"layer": _l, "at": "s3:pick", "until": FAR, "dur": 10, "dy": 1.2})
+    VIS.append({"layer": _l, "at": "s3:pick+10", "until": FAR, "dur": 26, "dz": 16})
 P["s3"] = {"zoom": [{"to": "garment", "at": CC, "dur": 1}],
  "shot": [shot("start", TX - 10.0, 8.6, 24.0, 24, 1), shot("size", TX + 12.0, 12.0, 46.0, 8, 1), shot("qty", H0 - 6.0, 9.4, 26.0, 22, 1)],
  "run": [run("tSway", "pick+8", "s3:pick+12", 1)],
@@ -178,16 +179,17 @@ P["s3"] = {"zoom": [{"to": "garment", "at": CC, "dur": 1}],
  "overlay": [card("s3", "vs-garment", "成衣＝筆電", "", {"garment": "garment", "pattern": "pattern", "cut": "cut", "size": "size", "pick": "pick"}, until="s3:qty"),
              card("s3", "vs-co3", "比的是量", "", {"qty": "qty", "qnt": "qnt", "cmp": "cmp", "ship": "ship"}, at="s3:qty")]}
 # ── s4：人台與基本版型西裝（念到「照身材」捲尺量肩寬、再量袖長）→ 輝達卡：藍圖翻下展開（單一靜止鏡頭）→ 量身機櫃：四支量身尺依序亮，機櫃換上對應配置 ──
-arrive("sTape", "s4:fit", 20, rebound=0.0, dx=-7.0)
-VIS.append(hid("sTape2", T0, "s4:fit+20", 1))
-arrive("sTape2", "s4:fit+22", 18, rebound=0.0, dy=2.6)
-arrive("rPwrX", "s4:pwr+2", 26, rebound=0.06, dz=9.0)
-VIS.append({"layer": "rHose", "at": T0, "until": "s4:cool+2", "dur": 10, "dy": 4, "fallIn": True, "bounce": 0.02})
-VIS.append(hid("rHose", T0, "s4:cool", 1))
-P["s4"] = {"zoom": [{"to": "suit", "at": CC, "dur": 1}],
- "shot": [shot("start", SX + 0.5, 12.0, 32.0, 8, 1), shot("nv", GX, 8.0, 25.0, 62, 1), shot("sys", RX - 2.5, 15.0, 64.0, 10, 1)],
- "run": [run("gFold", T0, "s4:draw", 22), run("rLed", "sys", "s5:start", 6), run("rRulHi0", "budget", "s5:start", 6), run("rRulHi1", "pwr", "s5:start", 6), run("rPwrXLed", "pwr+28", "s5:start", 6),
-         run("rRulHi2", "cool", "s5:start", 6), run("rFlowS", "cool+16", "s5:start", 10), run("rFlowR", "cool+16", "s5:start", 10), run("rRulHi3", "mech", "s5:start", 6), run("rDoorSwing", T0, "s4:mech", 26)],
+# 捲尺從開場就搭在肩上與袖上（不懸空、不平移）；念到「照身材」亮起量肩寬、接著亮袖長
+leave("rBlank", "s4:pwr", 12, dz=14)   # 盲板拆下（沿滑軌往前抽出畫面）
+arrive("rPwrX", "s4:pwr+12", 22, rebound=0.06, dz=12.0)   # 兩層電源層沿滑軌推入
+arrive("rHose", "s4:cool", 18, rebound=0.05, dy=14)   # 物理 r1：粗管從畫面上方外面降下接上（緩起緩停＋小回彈）
+VIS.append(hid("rBp", T0, "s4:sys+6", 6))
+for i, c in enumerate(("budget", "pwr", "cool", "mech")): VIS.append({"layer": f"rRul{i}L", "at": f"s4:{c}", "until": f"s4:{c}+7", "dur": 6, "dy": 0.5})
+for i, c in enumerate(("draw", "draw+8", "ref")): VIS.append(hid(f"gDraw{i + 1}", T0, "s4:" + c, 6))   # 外框（gDraw0）一開始就在；念到「先畫好」其餘白線分批畫出   # 念到「先畫好」白線分批畫出
+P["s4"] = {"zoom": [{"to": "suit", "at": CC, "dur": 1}, {"to": "fit", "at": "sys", "dur": 1}],
+ "shot": [shot("start", SX + 0.5, 12.0, 32.0, 8, 1), shot("nv", GX, GT_ - 4.0, 50.0, 52, 1), shot("sys", RX - 2.5, 15.0, 64.0, 10, 1)],
+ "run": [run("sTapeHi", "fit", "s4:nv", 6), run("sTape2Hi", "fit+14", "s4:nv", 6), run("rLed", "sys", "s5:start", 6), run("rRulHi0", "budget", "s5:start", 6), run("rRulHi1", "pwr", "s5:start", 6), run("rPwrXLed", "pwr+34", "s5:start", 6),
+         run("rRulHi2", "cool", "s5:start", 6), run("rFlowS", "cool+20", "s5:start", 10), run("rFlowR", "cool+20", "s5:start", 10), run("rRulHi3", "mech", "s5:start", 6), run("rDoorSwing", T0, "s4:mech", 26)],
  "labels": [lab("sSuit", "基本版型", "Base pattern", "blue", "base", "s4:nv-2"),
             lab("gChip", "參考設計", "Reference design", "blue", "ref", "s4:sys-4")],
  "overlay": [card("s4", "vs-suit", "訂製西裝＝AI 伺服器", "", {"ai": "ai", "suit": "suit", "base": "base", "fit": "fit"}, until="s4:nv"),
@@ -195,32 +197,37 @@ P["s4"] = {"zoom": [{"to": "suit", "at": CC, "dur": 1}],
              card("s4", "vs-fit", "系統廠再配合每家客戶", "", {"sys": "sys", "budget": "budget", "pwr": "pwr", "cool": "cool", "mech": "mech", "adj": "adj"}, at="s4:sys")]}
 # ── s5：筆電一台台落入紙箱（到底減速）→ 整櫃包膜在棧板上，拖板車起步往右拉（加減速、停下輕晃）──
 PB = I["P"]
-for k in range(3):
-    VIS.append(hid(f"pLap{k}", T0, at_off("s5:nb", k * 12 - 2), 1))
-    arrive(f"pLap{k}", f"s5:nb+{k * 12}", 16, rebound=0.03, dy=3.6)
+for k in range(3):   # 物理 r1：吸盤臂夾著筆電從上方放進箱（到底減速），放開後吸盤往上收回畫面外
+    a0 = at_off("s5:nb", k * 12 - 16)
+    arrive(f"pLap{k}", a0, 16, rebound=0.03, dy=3.6)
+    arrive(f"pArm{k}", a0, 16, rebound=0, dy=3.6)
+    leave(f"pArm{k}", at_off("s5:nb", k * 12 + 4), 14, dy=9)
 VIS.append({"layer": "pShip", "at": "s5:rack", "until": FAR, "dur": 60, "dx": 8})
 VIS.append({"layer": "pShip", "at": "s5:rack+58", "until": "s5:rack+61", "dur": 3, "dx": 0.15})
 P["s5"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],
  "shot": [shot("start", PX - 8.0, 6.4, 30.0, 65, 1), shot("ai", PX + 20.0, 12.0, 96.0, 10, 1)],
  "run": [run("pRoll", "rack", None, 60), run("pRoll2", "rack", None, 60)],
- "labels": [lab("pBox", "一台一台裝箱", "One by one", "blue", "nb", "s5:ai-4"), lab("pShip", "整櫃出貨", "Whole rack", "amber", "ai+10", "end")],
+ "labels": [lab("pShip", "整櫃出貨", "Whole rack", "amber", "ai+10", "end")],
  "overlay": [card("s5", "vs-ship", "交貨也不一樣", "", {"deliver": "deliver", "nb": "nb", "one": "one", "ai": "ai", "rack": "rack"})]}
 # ── s6：對照（整幕單一靜止鏡頭）：左同款筆電一片；念到「每一櫃」右邊三櫃分化（電源櫃推上、粗管落下接上、前門關上）──
 CI = I["C"]
-arrive("cVar0", "s6:each", 26, rebound=0.06, dz=9.0)
-VIS.append({"layer": "cVar1", "at": T0, "until": "s6:each+10", "dur": 10, "dy": 4, "fallIn": True, "bounce": 0.02})
-VIS.append(hid("cVar1", T0, "s6:each+8", 1))
+leave("cBlank0", "s6:each", 12, dz=14)
+arrive("cVar0", "s6:each+12", 22, rebound=0.06, dz=12.0)
+arrive("cVar1", "s6:each+4", 18, rebound=0.05, dy=14)
 P["s6"] = {"zoom": [{"to": "ours", "at": CC, "dur": 1}],
- "shot": [shot("start", CX + 3.0, 12.5, 150.0, 8, 1)],
- "run": [run("cLed", "start", "s9:end", 6), run("cDoorSwing", T0, "s6:each+20", 26), run("cFlow", "each+26", "s9:end", 10), run("cFlowR", "each+26", "s9:end", 10)],
+ "shot": [shot("start", CX + 2.0, 8.8, 122.0, 8, 1)],
+ "run": [run("cLed", "start", "s9:end", 6), run("cDoorSwing", T0, "s6:each+20", 26), run("cFlow", "each+24", "s9:end", 10), run("cFlowR", "each+24", "s9:end", 10)],
  "labels": [],
  "overlay": [card("s6", "vs-sum", "我們的整理", "我們的整理", {"nb": "nb", "same": "same", "many": "many", "ai": "ai", "each": "each", "fit": "fit"}, at="start")]}
 # ── s7、s8：同一個對照場景慢慢拉遠；回顧條（不放集數、不放下一集）、留言關鍵字 ──
+# ── s7：回顧（依 cue 帶過）：藍圖（設計圖）→ 念到「工廠蓋在哪」切到出貨月台；不放集數、不放下一集 ──
 P["s7"] = {"zoom": [{"to": "recap", "at": CC, "dur": 1}],
- "shot": [shot("start", CX + 3.0, 8.8, 128.0, 8, 150)],
+ "shot": [shot("start", GX, GT_ - 4.0, 50.0, 52, 1), shot("site", PX + 10.0, 12.0, 110.0, 10, 1)],
  "overlay": [card("s7", "vs-recap", "系統廠這一段", "", {"design": "design", "lay": "layer", "site": "site", "sys": "sys", "done": "done"})]}
+# ── s8：回到訂製西裝人台，留言「訂製西裝」──
 P["s8"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot("start", CX + 3.0, 8.8, 128.0, 8, 1)],
+ "shot": [shot("start", SX + 0.5, 12.0, 32.0, 8, 1)],
+ "run": [run("sTapeHi", "start", "s9:end", 6)],
  "overlay": [card("s8", "vs-cta", "想看完整解說？", "", {"kw": "kw", "send": "send"})]}
 P["s1"]["shift"] = VIS
 for sc in scenes:
@@ -229,7 +236,7 @@ for sc in scenes:
     for l in sc["props"].get("labels", []):
         if l["until"] == "end": l["until"] = f"{nid}:voice-12"
 _stp = os.path.join(HERE, "shot_tune.json")
-FIXED = {"s1#0", "s1#1", "s7#0", "s8#0"}   # 開場推鏡（筆電從左邊進來要在畫面內）、片尾慢拉遠：手調   # 特寫、俯視藍圖、對照全景：手調
+FIXED = {"s1#0", "s1#1", "s4#1", "s6#0", "s7#0"}   # 藍圖要連桌子一起入鏡、對照全景要容下三櫃：手調   # 開場推鏡（筆電從左邊進來要在畫面內）、片尾慢拉遠：手調   # 特寫、俯視藍圖、對照全景：手調
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):
@@ -238,7 +245,7 @@ for sc in scenes:
 lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": ""}
 levels = [lv("hook", "筆電 vs AI 伺服器", "LAPTOP VS AI SERVER", "5 m", "1 m"), lv("recipe", "回扣：配方＝設計圖", "RECIPE = DESIGN", "2 m", "50 cm"),
           lv("garment", "比喻：成衣", "READY-TO-WEAR", "3 m", "1 m"), lv("suit", "比喻：訂製西裝", "TAILORED SUIT", "3 m", "1 m"),
-          lv("ship", "交貨：一台 vs 整櫃", "SHIPPING", "5 m", "1 m"), lv("ours", "我們的整理", "OUR TAKE", "8 m", "2 m"),
+          lv("fit", "量身調整", "FIT TO CUSTOMER", "3 m", "1 m"), lv("ship", "交貨：一台 vs 整櫃", "SHIPPING", "5 m", "1 m"), lv("ours", "我們的整理", "OUR TAKE", "8 m", "2 m"),
           lv("recap", "系統廠篇回顧", "SERIES RECAP", "8 m", "2 m"), lv("end", "訂製西裝", "TAILORED SUIT", "8 m", "2 m")]
 levels[0]["handoff3D"] = True
 out = {"slug": SLUG, "title": "組一台筆電和組一櫃 AI 伺服器，差在哪？（系統廠收尾）（科技透明圈）", "asOf": "2026/12/04", "stage": "three", "styleVersion": 3, "seriesFirst": True,

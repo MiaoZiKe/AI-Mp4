@@ -154,11 +154,11 @@ const Nv: React.FC<P> = ({ o, f, k }) => {
 };
 // ── cmp-fit：系統廠再配合每家客戶：預算／供電／散熱設計／機構（念到哪支亮哪支，亮了留到幕尾）──
 const Fit: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, it: [string, string][] = [["budget", "預算"], ["pwr", "供電"], ["cool", "散熱設計"], ["mech", "機構"]], ad = on(f, T(o, "adj"));
+  const W = o.w ?? 952, Hh = o.h ?? 330, it: [string, string, string][] = [["budget", "預算", "#2FBF71"], ["pwr", "供電", "#E8B21A"], ["cool", "散熱設計", "#2F7FE0"], ["mech", "機構", "#8B6CD9"]], ad = on(f, T(o, "adj"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <text x={30} y={CT + 36} style={zh(30, H.text2, 800)}>每家客戶的需求不同，四支尺一起量</text>
-    {it.map(([id, t], i) => { const a = on(f, T(o, id)); return (<g key={id}>
-      <Chip x={30 + i * 226} y={CT + 64} w={206} h={70} t={t} a={a} px={34} />
+    <text x={30} y={CT + 36} style={zh(30, H.text2, 800)}>每家客戶的需求不同，四支尺一起量（色條＝左邊尺頂色牌）</text>
+    {it.map(([id, t, c], i) => { const a = on(f, T(o, id)); return (<g key={id}>
+      <Chip x={30 + i * 226} y={CT + 64} w={206} h={70} t={t} a={a} px={34} c={c} /><rect x={30 + i * 226} y={CT + 64} width={14} height={70} fill={c} />
       <Tape x={30 + i * 226} y={CT + 150} w={206} a={a} /></g>); })}
     <text x={30} y={CT + 232} style={zh(30, H.text, 900)} opacity={al(ad)}>系統廠照需求調整，每櫃不一樣</text>
   </Sv></Card>);

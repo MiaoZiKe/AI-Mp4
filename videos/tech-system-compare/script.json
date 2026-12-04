@@ -64,6 +64,16 @@
     "note": ""
    },
    {
+    "id": "fit",
+    "label": "量身調整",
+    "en": "FIT TO CUSTOMER",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
     "id": "ship",
     "label": "交貨：一台 vs 整櫃",
     "en": "SHIPPING",
@@ -210,15 +220,21 @@
     "run": [
      {
       "id": "hRoll",
-      "at": "start",
-      "ramp": 12,
-      "until": "s1:nb+2"
+      "at": "nb-40",
+      "ramp": 20,
+      "until": "s1:nb-20"
      },
      {
       "id": "hDollyRoll",
       "at": "s1:start-40",
-      "ramp": 46,
-      "until": "s1:rack+4"
+      "ramp": 70,
+      "until": "s1:rack+2"
+     },
+     {
+      "id": "hTip",
+      "at": "rack+72",
+      "ramp": 1,
+      "until": "s1:rack+75"
      },
      {
       "id": "hLed",
@@ -465,6 +481,20 @@
       "dur": 1
      },
      {
+      "layer": "tFork",
+      "at": "s1:start-40",
+      "until": "s3:size",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tFork",
+      "at": "s3:qty",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "pLine",
       "at": "s1:start-40",
       "until": "s5:start",
@@ -493,6 +523,20 @@
       "dur": 1
      },
      {
+      "layer": "pArm0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pArm0",
+      "at": "s5:ai",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "pLap1",
       "at": "s1:start-40",
       "until": "s5:start",
@@ -507,6 +551,20 @@
       "dur": 1
      },
      {
+      "layer": "pArm1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pArm1",
+      "at": "s5:ai",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "pLap2",
       "at": "s1:start-40",
       "until": "s5:start",
@@ -515,6 +573,20 @@
      },
      {
       "layer": "pLap2",
+      "at": "s5:ai",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pArm2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pArm2",
       "at": "s5:ai",
       "until": "s9:start+400",
       "opacity": 0,
@@ -530,6 +602,13 @@
      {
       "layer": "pShip",
       "at": "s6:start",
+      "until": "s7:site",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pShip",
+      "at": "s8:start",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -586,7 +665,7 @@
      {
       "layer": "sShop",
       "at": "s4:nv",
-      "until": "s9:start+400",
+      "until": "s8:start",
       "opacity": 0,
       "dur": 1
      },
@@ -600,7 +679,7 @@
      {
       "layer": "sForm",
       "at": "s4:nv",
-      "until": "s9:start+400",
+      "until": "s8:start",
       "opacity": 0,
       "dur": 1
      },
@@ -614,7 +693,7 @@
      {
       "layer": "sStand",
       "at": "s4:nv",
-      "until": "s9:start+400",
+      "until": "s8:start",
       "opacity": 0,
       "dur": 1
      },
@@ -628,7 +707,7 @@
      {
       "layer": "sSuit",
       "at": "s4:nv",
-      "until": "s9:start+400",
+      "until": "s8:start",
       "opacity": 0,
       "dur": 1
      },
@@ -642,7 +721,7 @@
      {
       "layer": "sTape",
       "at": "s4:nv",
-      "until": "s9:start+400",
+      "until": "s8:start",
       "opacity": 0,
       "dur": 1
      },
@@ -656,7 +735,7 @@
      {
       "layer": "sTape2",
       "at": "s4:nv",
-      "until": "s9:start+400",
+      "until": "s8:start",
       "opacity": 0,
       "dur": 1
      },
@@ -670,7 +749,7 @@
      {
       "layer": "sDesk",
       "at": "s4:nv",
-      "until": "s9:start+400",
+      "until": "s8:start",
       "opacity": 0,
       "dur": 1
      },
@@ -684,6 +763,13 @@
      {
       "layer": "gRoom",
       "at": "s4:sys",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gRoom",
+      "at": "s7:site",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -698,6 +784,13 @@
      {
       "layer": "gTable",
       "at": "s4:sys",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTable",
+      "at": "s7:site",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -712,6 +805,97 @@
      {
       "layer": "gSheet",
       "at": "s4:sys",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gSheet",
+      "at": "s7:site",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDraw0",
+      "at": "s1:start-40",
+      "until": "s4:nv",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDraw0",
+      "at": "s4:sys",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDraw0",
+      "at": "s7:site",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDraw1",
+      "at": "s1:start-40",
+      "until": "s4:nv",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDraw1",
+      "at": "s4:sys",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDraw1",
+      "at": "s7:site",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDraw2",
+      "at": "s1:start-40",
+      "until": "s4:nv",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDraw2",
+      "at": "s4:sys",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDraw2",
+      "at": "s7:site",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDraw3",
+      "at": "s1:start-40",
+      "until": "s4:nv",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDraw3",
+      "at": "s4:sys",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDraw3",
+      "at": "s7:site",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -739,6 +923,20 @@
      },
      {
       "layer": "rRack",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBlank",
+      "at": "s1:start-40",
+      "until": "s4:sys",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBlank",
       "at": "s5:start",
       "until": "s9:start+400",
       "opacity": 0,
@@ -787,6 +985,20 @@
       "dur": 1
      },
      {
+      "layer": "rBp",
+      "at": "s1:start-40",
+      "until": "s4:sys",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBp",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "rRul",
       "at": "s1:start-40",
       "until": "s4:sys",
@@ -795,6 +1007,62 @@
      },
      {
       "layer": "rRul",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRul0L",
+      "at": "s1:start-40",
+      "until": "s4:sys",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRul0L",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRul1L",
+      "at": "s1:start-40",
+      "until": "s4:sys",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRul1L",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRul2L",
+      "at": "s1:start-40",
+      "until": "s4:sys",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRul2L",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRul3L",
+      "at": "s1:start-40",
+      "until": "s4:sys",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRul3L",
       "at": "s5:start",
       "until": "s9:start+400",
       "opacity": 0,
@@ -810,6 +1078,13 @@
      {
       "layer": "pDock",
       "at": "s6:start",
+      "until": "s7:site",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pDock",
+      "at": "s8:start",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -822,9 +1097,23 @@
       "dur": 1
      },
      {
+      "layer": "cHall",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "cLaps",
       "at": "s1:start-40",
       "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cLaps",
+      "at": "s7:start",
+      "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -836,9 +1125,37 @@
       "dur": 1
      },
      {
+      "layer": "cRacks",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBlank0",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBlank0",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "cVar0",
       "at": "s1:start-40",
       "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cVar0",
+      "at": "s7:start",
+      "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -850,6 +1167,13 @@
       "dur": 1
      },
      {
+      "layer": "cVar1",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "cVar2",
       "at": "s1:start-40",
       "until": "s6:start",
@@ -857,48 +1181,34 @@
       "dur": 1
      },
      {
-      "layer": "hLaps",
-      "at": "s1:start-40",
-      "until": "s1:nb-6",
-      "dur": 40,
-      "dx": -4.4
+      "layer": "cVar2",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
      },
      {
       "layer": "hLaps",
-      "at": "s1:nb+33",
-      "until": "s1:nb+36",
-      "dur": 3,
-      "dx": -0.04
-     },
-     {
-      "layer": "hRow",
       "at": "s1:start-40",
-      "until": "s1:nb-6",
+      "until": "s1:nb-40",
       "dur": 40,
       "dx": -4.4
      },
      {
       "layer": "hRow",
-      "at": "s1:nb+33",
-      "until": "s1:nb+36",
-      "dur": 3,
-      "dx": -0.04
+      "at": "s1:start-40",
+      "until": "s1:nb-40",
+      "dur": 40,
+      "dx": -4.4
      },
      {
       "layer": "hRack",
       "at": "s1:start-40",
-      "until": "s1:rack+4",
-      "dur": 46,
+      "until": "s1:rack+2",
+      "dur": 70,
       "dx": 22
      },
      {
-      "layer": "hRack",
-      "at": "s1:rack+49",
-      "until": "s1:rack+52",
-      "dur": 3,
-      "dx": 0.18
-     },
-     {
       "layer": "hLaps",
       "at": "s2:model+6",
       "until": "s9:start+400",
@@ -914,28 +1224,14 @@
      },
      {
       "layer": "tKnife",
-      "at": "s3:cut-8",
-      "until": "s9:start+400",
-      "dur": 12,
-      "dy": -3.08,
-      "fallOut": true,
-      "bounce": 0.02,
-      "press": [
-       "tStack",
-       "tPiece"
-      ],
-      "pressAmt": 0.06
-     },
-     {
-      "layer": "tKnife",
-      "at": "s3:cut+6",
+      "at": "s3:cut-6",
       "until": "s9:start+400",
       "dur": 30,
-      "dz": 7.6
+      "dz": 7.4
      },
      {
       "layer": "tPiece",
-      "at": "s3:cut+38",
+      "at": "s3:cut+28",
       "until": "s9:start+400",
       "dur": 16,
       "dx": 1.4
@@ -955,118 +1251,193 @@
       "dz": 16
      },
      {
-      "layer": "sTape",
-      "at": "s1:start-40",
-      "until": "s4:fit",
-      "dur": 20,
-      "dx": -7.0
+      "layer": "tFork",
+      "at": "s3:pick",
+      "until": "s9:start+400",
+      "dur": 10,
+      "dy": 1.2
      },
      {
-      "layer": "sTape2",
-      "at": "s1:start-40",
-      "until": "s4:fit+20",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "sTape2",
-      "at": "s1:start-40",
-      "until": "s4:fit+22",
-      "dur": 18,
-      "dy": 2.6
-     },
-     {
-      "layer": "rPwrX",
-      "at": "s1:start-40",
-      "until": "s4:pwr+2",
+      "layer": "tFork",
+      "at": "s3:pick+10",
+      "until": "s9:start+400",
       "dur": 26,
-      "dz": 9.0
+      "dz": 16
+     },
+     {
+      "layer": "rBlank",
+      "at": "s4:pwr",
+      "until": "s9:start+400",
+      "dur": 12,
+      "dz": 14
      },
      {
       "layer": "rPwrX",
-      "at": "s4:pwr+27",
-      "until": "s4:pwr+30",
+      "at": "s1:start-40",
+      "until": "s4:pwr+12",
+      "dur": 22,
+      "dz": 12.0
+     },
+     {
+      "layer": "rPwrX",
+      "at": "s4:pwr+33",
+      "until": "s4:pwr+36",
       "dur": 3,
       "dz": 0.06
      },
      {
       "layer": "rHose",
       "at": "s1:start-40",
-      "until": "s4:cool+2",
-      "dur": 10,
-      "dy": 4,
-      "fallIn": true,
-      "bounce": 0.02
+      "until": "s4:cool",
+      "dur": 18,
+      "dy": 14
      },
      {
       "layer": "rHose",
+      "at": "s4:cool+17",
+      "until": "s4:cool+20",
+      "dur": 3,
+      "dy": 0.05
+     },
+     {
+      "layer": "rBp",
       "at": "s1:start-40",
-      "until": "s4:cool",
+      "until": "s4:sys+6",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
+     },
+     {
+      "layer": "rRul0L",
+      "at": "s4:budget",
+      "until": "s4:budget+7",
+      "dur": 6,
+      "dy": 0.5
+     },
+     {
+      "layer": "rRul1L",
+      "at": "s4:pwr",
+      "until": "s4:pwr+7",
+      "dur": 6,
+      "dy": 0.5
+     },
+     {
+      "layer": "rRul2L",
+      "at": "s4:cool",
+      "until": "s4:cool+7",
+      "dur": 6,
+      "dy": 0.5
+     },
+     {
+      "layer": "rRul3L",
+      "at": "s4:mech",
+      "until": "s4:mech+7",
+      "dur": 6,
+      "dy": 0.5
+     },
+     {
+      "layer": "gDraw1",
+      "at": "s1:start-40",
+      "until": "s4:draw",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "gDraw2",
+      "at": "s1:start-40",
+      "until": "s4:draw+8",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "gDraw3",
+      "at": "s1:start-40",
+      "until": "s4:ref",
+      "opacity": 0,
+      "dur": 6
      },
      {
       "layer": "pLap0",
       "at": "s1:start-40",
-      "until": "s5:nb-2",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "pLap0",
-      "at": "s1:start-40",
-      "until": "s5:nb+0",
+      "until": "s5:nb-16",
       "dur": 16,
       "dy": 3.6
      },
      {
       "layer": "pLap0",
-      "at": "s5:nb+15",
-      "until": "s5:nb+18",
+      "at": "s5:nb-1",
+      "until": "s5:nb+2",
       "dur": 3,
       "dy": 0.03
      },
      {
-      "layer": "pLap1",
+      "layer": "pArm0",
       "at": "s1:start-40",
-      "until": "s5:nb+10",
-      "opacity": 0,
-      "dur": 1
+      "until": "s5:nb-16",
+      "dur": 16,
+      "dy": 3.6
+     },
+     {
+      "layer": "pArm0",
+      "at": "s5:nb+4",
+      "until": "s9:start+400",
+      "dur": 14,
+      "dy": 9
      },
      {
       "layer": "pLap1",
       "at": "s1:start-40",
-      "until": "s5:nb+12",
+      "until": "s5:nb-4",
       "dur": 16,
       "dy": 3.6
      },
      {
       "layer": "pLap1",
-      "at": "s5:nb+27",
-      "until": "s5:nb+30",
+      "at": "s5:nb+11",
+      "until": "s5:nb+14",
       "dur": 3,
       "dy": 0.03
      },
      {
-      "layer": "pLap2",
+      "layer": "pArm1",
       "at": "s1:start-40",
-      "until": "s5:nb+22",
-      "opacity": 0,
-      "dur": 1
+      "until": "s5:nb-4",
+      "dur": 16,
+      "dy": 3.6
+     },
+     {
+      "layer": "pArm1",
+      "at": "s5:nb+16",
+      "until": "s9:start+400",
+      "dur": 14,
+      "dy": 9
      },
      {
       "layer": "pLap2",
       "at": "s1:start-40",
-      "until": "s5:nb+24",
+      "until": "s5:nb+8",
       "dur": 16,
       "dy": 3.6
      },
      {
       "layer": "pLap2",
-      "at": "s5:nb+39",
-      "until": "s5:nb+42",
+      "at": "s5:nb+23",
+      "until": "s5:nb+26",
       "dur": 3,
       "dy": 0.03
+     },
+     {
+      "layer": "pArm2",
+      "at": "s1:start-40",
+      "until": "s5:nb+8",
+      "dur": 16,
+      "dy": 3.6
+     },
+     {
+      "layer": "pArm2",
+      "at": "s5:nb+28",
+      "until": "s9:start+400",
+      "dur": 14,
+      "dy": 9
      },
      {
       "layer": "pShip",
@@ -1083,34 +1454,39 @@
       "dx": 0.15
      },
      {
-      "layer": "cVar0",
-      "at": "s1:start-40",
-      "until": "s6:each",
-      "dur": 26,
-      "dz": 9.0
+      "layer": "cBlank0",
+      "at": "s6:each",
+      "until": "s9:start+400",
+      "dur": 12,
+      "dz": 14
      },
      {
       "layer": "cVar0",
-      "at": "s6:each+25",
-      "until": "s6:each+28",
+      "at": "s1:start-40",
+      "until": "s6:each+12",
+      "dur": 22,
+      "dz": 12.0
+     },
+     {
+      "layer": "cVar0",
+      "at": "s6:each+33",
+      "until": "s6:each+36",
       "dur": 3,
       "dz": 0.06
      },
      {
       "layer": "cVar1",
       "at": "s1:start-40",
-      "until": "s6:each+10",
-      "dur": 10,
-      "dy": 4,
-      "fallIn": true,
-      "bounce": 0.02
+      "until": "s6:each+4",
+      "dur": 18,
+      "dy": 14
      },
      {
       "layer": "cVar1",
-      "at": "s1:start-40",
-      "until": "s6:each+8",
-      "opacity": 0,
-      "dur": 1
+      "at": "s6:each+21",
+      "until": "s6:each+24",
+      "dur": 3,
+      "dy": 0.05
      }
     ]
    },
@@ -1199,10 +1575,10 @@
       "ramp": 22
      },
      {
-      "id": "hRoll",
+      "id": "hRoll2",
       "at": "model+6",
-      "ramp": 24,
-      "until": "s2:model+86"
+      "ramp": 40,
+      "until": "s2:model+46"
      }
     ],
     "labels": [
@@ -1344,16 +1720,16 @@
       "at": "start",
       "dur": 1,
       "x": 110.0,
-      "y": 10.05,
-      "d": 48.63,
+      "y": 8.27,
+      "d": 37.1,
       "elev": 24
      },
      {
       "at": "size",
       "dur": 1,
       "x": 132.0,
-      "y": 6.48,
-      "d": 82.55,
+      "y": 6.49,
+      "d": 83.35,
       "elev": 8
      },
      {
@@ -1555,6 +1931,11 @@
       "to": "suit",
       "at": "voice-4",
       "dur": 1
+     },
+     {
+      "to": "fit",
+      "at": "sys",
+      "dur": 1
      }
     ],
     "shot": [
@@ -1570,25 +1951,31 @@
       "at": "nv",
       "dur": 1,
       "x": 240,
-      "y": 5.82,
-      "d": 36.15,
-      "elev": 62
+      "y": 4.0,
+      "d": 50.0,
+      "elev": 52
      },
      {
       "at": "sys",
       "dur": 1,
       "x": 297.5,
-      "y": 8.71,
-      "d": 115.14,
+      "y": 8.69,
+      "d": 114.94,
       "elev": 10
      }
     ],
     "run": [
      {
-      "id": "gFold",
-      "at": "s1:start-40",
-      "ramp": 22,
-      "until": "s4:draw"
+      "id": "sTapeHi",
+      "at": "fit",
+      "ramp": 6,
+      "until": "s4:nv"
+     },
+     {
+      "id": "sTape2Hi",
+      "at": "fit+14",
+      "ramp": 6,
+      "until": "s4:nv"
      },
      {
       "id": "rLed",
@@ -1610,7 +1997,7 @@
      },
      {
       "id": "rPwrXLed",
-      "at": "pwr+28",
+      "at": "pwr+34",
       "ramp": 6,
       "until": "s5:start"
      },
@@ -1622,13 +2009,13 @@
      },
      {
       "id": "rFlowS",
-      "at": "cool+16",
+      "at": "cool+20",
       "ramp": 10,
       "until": "s5:start"
      },
      {
       "id": "rFlowR",
-      "at": "cool+16",
+      "at": "cool+20",
       "ramp": 10,
       "until": "s5:start"
      },
@@ -1818,16 +2205,16 @@
       "at": "start",
       "dur": 1,
       "x": 352.0,
-      "y": 2.66,
-      "d": 51.83,
+      "y": 2.49,
+      "d": 52.37,
       "elev": 65
      },
      {
       "at": "ai",
       "dur": 1,
       "x": 380.0,
-      "y": 8.96,
-      "d": 119.26,
+      "y": 8.56,
+      "d": 124.11,
       "elev": 10
      }
     ],
@@ -1844,15 +2231,6 @@
      }
     ],
     "labels": [
-     {
-      "part": "pBox",
-      "text": "一台一台裝箱",
-      "en": "One by one",
-      "color": "blue",
-      "at": "nb",
-      "until": "s5:ai-4",
-      "cut": true
-     },
      {
       "part": "pShip",
       "text": "整櫃出貨",
@@ -1967,9 +2345,9 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 423.0,
+      "x": 422.0,
       "y": 8.8,
-      "d": 114.21,
+      "d": 122.0,
       "elev": 8
      }
     ],
@@ -1988,13 +2366,13 @@
      },
      {
       "id": "cFlow",
-      "at": "each+26",
+      "at": "each+24",
       "ramp": 10,
       "until": "s9:end"
      },
      {
       "id": "cFlowR",
-      "at": "each+26",
+      "at": "each+24",
       "ramp": 10,
       "until": "s9:end"
      }
@@ -2096,11 +2474,19 @@
     "shot": [
      {
       "at": "start",
-      "dur": 150,
-      "x": 423.0,
-      "y": 8.8,
-      "d": 128.0,
-      "elev": 8
+      "dur": 1,
+      "x": 240,
+      "y": 4.0,
+      "d": 50.0,
+      "elev": 52
+     },
+     {
+      "at": "site",
+      "dur": 1,
+      "x": 370.0,
+      "y": 8.52,
+      "d": 124.28,
+      "elev": 10
      }
     ],
     "overlay": [
@@ -2182,10 +2568,18 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 423.0,
-      "y": 8.8,
-      "d": 128.0,
+      "x": 180.5,
+      "y": 12.25,
+      "d": 42.58,
       "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "sTapeHi",
+      "at": "start",
+      "ramp": 6,
+      "until": "s9:end"
      }
     ],
     "overlay": [
