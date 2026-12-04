@@ -1,0 +1,36 @@
+== node scripts/three/validate-three.mjs tech-upstream
+exit 0
+== node scripts/three/layout-check.mjs tech-upstream
+⚠ [IG 底部] 出處列在 y1716 起，IG 上會被底部漸層蓋住（規則允許，只放出處）
+⚠ [主素材邊緣] 鉤子大字 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 38–89 幀，1.27–2.97 秒）
+⚠ [主素材邊緣] 標籤「封測後出貨」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1275–1277 幀，42.50–42.57 秒）
+⚠ [主素材邊緣] section「顯示驅動、觸控」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1810–1839 幀，60.33–61.30 秒）
+⚠ [主素材邊緣] section「顯示驅動、觸控」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1851–1903 幀，61.70–63.43 秒）
+⚠ [主素材邊緣] HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1840–1847 幀，61.33–61.57 秒）
+⚠ [主素材邊緣] HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 2357–2429 幀，78.57–80.97 秒）
+⚠ [主素材邊緣] HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 2496–2577 幀，83.20–85.90 秒）
+⚠ [主素材邊緣] HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 2924–2925 幀，97.47–97.50 秒）
+⚠ [主素材邊緣] section「SSD 控制晶片」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1905–2111 幀，63.50–70.37 秒）
+⚠ [主素材邊緣] section「伺服器管理晶片」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 2113–2310 幀，70.43–77.00 秒）
+⚠ [主素材邊緣] section「高速介面、電源管理」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 2312–2424 幀，77.07–80.80 秒）
+⚠ [主素材邊緣] section「高速介面、電源管理」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 2501–2572 幀，83.37–85.73 秒）
+✔ 版面檢查 tech-upstream：0 error、13 warning（3609 幀、14 張標籤、13 個疊層；頂端空白 0px、底端空白 46px）
+exit 0
+== node scripts/three/card-overlap.mjs tech-upstream
+⚠ 沒有 public/fonts/manifest.json（先跑 npm run fonts）：字寬會和成片不同
+✔ 示意卡重疊檢查 tech-upstream：0 error、0 warning（13 個疊層、96 個時間點；字型 無）
+exit 0
+== node scripts/three/kinematics-check.mjs tech-upstream
+✔ 關節鏈檢查 tech-upstream：0 error（0 幀、0 支手臂、0 組舊式關節）
+exit 0
+== node scripts/three/flow-check.mjs tech-upstream
+✔ tech-upstream：flow 14 條，error 0、警告 0
+exit 0
+== node scripts/three/precheck.mjs tech-upstream
+⚠ [F1] -: 抽幀失敗，略過換幕空景檢查：Node.js v22.23.5
+✔ precheck tech-upstream：0 error、1 warning
+exit 0
+== python3 scripts/three/pace-check.py tech-upstream --profile=v7
+  鏡頭（非 hl 的 cue＋幕首）共 52 段
+✔ 語速 tech-upstream：含停頓 4.09 字/秒；念完到換幕 0.90–0.93 秒（中位 0.93）；atempo 1.0
+exit 0
