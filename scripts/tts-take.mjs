@@ -92,6 +92,7 @@ async function synth(text, purpose) {
     // 2026-11-25 Andy：「配音額度已經恢復了。這需要找個方法處理，不然會浪費時間」
     //   429 先分辨是「每分鐘」還是「每天」：每分鐘（或 retryDelay ≤ 120 秒）→ 照 Google 給的秒數等完自動重送，最多 3 次；
     //   每天 → 停下並印出是哪一條額度、台北幾點重置（太平洋時間午夜）。完整錯誤寫進 tts-requests.json 的 quota 欄。
+    if (r.status === 429 && process.env.TTS_NO_429_RETRY === "1") { const q = quotaInfo(t); logReq({ ...row, quota: q }); const e = new Error(`429（${q.daily ? "每日" : "每分鐘"}額度；${q.ids.join("、") || "未標示"}）——TTS_NO_429_RETRY＝1，不重試`); e.quota = true; e.daily = q.daily; throw e; }   // 2026-12-04 S-07：主控規定 429 不重試
     if (r.status === 429) {
       const q = quotaInfo(t); logReq({ ...row, quota: q });
       if (q429 < 3 && (!q.daily || q429 === 0)) { // 11-25：回「每日」也先等 10 分鐘再試一次（10:26 回每日用完、10:42 卻成功）
