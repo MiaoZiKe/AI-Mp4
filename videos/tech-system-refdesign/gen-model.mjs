@@ -527,9 +527,7 @@ P({ id: "mSlotC", layer: "mCase", shape: "box", size: [0.9, 3.2, 0.08], pos: [0,
 const M_FAN = [];
 for (let i = 0; i < 6; i++) M_FAN.push(...FAN(`mFan${i}`, "mCase", R2(mx0 + 1.9 + i * 3.64), R2(MY + 2.3), 9.6, 3.4));
 BOX("mFanCg", "mCase", mx0 + 0.15, mx1 - 0.15, MY + 0.12, MY + 0.4, 8.6, 10.2, "rubber");
-// 蓋板（拆下，斜靠在機殼左側地上）＋背面上緣卡榫
-P({ id: "mLid", layer: "mCase", shape: "box", size: [12, 0.12, R2(MD - 2)], rot: [0, 0, -8], pos: [R2(mx0 - 7.6), 1.25, 0], mat: "steel2" });
-P({ id: "mLidSeam", layer: "mCase", shape: "box", size: [0.08, 0.04, R2(MD - 3)], at: [[-3, -0.42, 0], [0, 0, 0], [3, 0.42, 0]], rot: [0, 0, -8], pos: [R2(mx0 - 7.6), 1.33, 0], mat: "seam" });
+// 蓋板已拆下（不入鏡）；背面上緣卡榫與鉸鏈座
 P({ id: "mLidTab", layer: "mCase", shape: "box", size: [1.6, 0.3, 0.5], pos: [MX, 1.0, R2(mz0 - 1.4)], mat: "rubber" });
 P({ id: "mHinge", layer: "mCase", shape: "box", size: [1.4, 0.3, 0.25], pos: [0, R2(MY + MH - 0.15), R2(mz0 + 0.1)], at: [[R2(MX - 7), 0, 0], [R2(MX + 7), 0, 0]], mat: "steel" });
 // 主機板（佔機殼前方風扇以後的整片地板）：走線貼圖、過孔、銲墊、螺絲孔、記憶體插槽、供電
@@ -604,7 +602,8 @@ P({ id: "mDpuAu", layer: "mDpu", shape: "box", size: [2.0, 0.1, 0.25], pos: [DPX
 // 縮圖牆（40 個低面數機殼正視圖，5 列×8 行，灰階只有輪廓）
 LAY("mWall", [44, 18, MX, 12]);
 const WZ = -26, WAT = Array.from({ length: 40 }, (_, i) => [R2(MX - 19.25 + (i % 8) * 5.5), R2(4 + Math.floor(i / 8) * 3.3), WZ]);
-P({ id: "mWallBg", layer: "mWall", shape: "box", size: [46, 18, 0.2], pos: [MX, 10.6, WZ - 0.3], mat: "band" });
+P({ id: "mWallBg", layer: "mWall", shape: "box", size: [46, 19.6, 0.2], pos: [MX, 9.8, WZ - 0.3], mat: "band" });
+P({ id: "mWallFt", layer: "mWall", shape: "box", size: [1.2, 0.3, 2.4], pos: [0, 0.15, R2(WZ - 0.3)], at: [-22, -11, 0, 11, 22].map((x) => [R2(MX + x), 0, 0]), mat: "steel" });
 P({ id: "mWallBox", layer: "mWall", shape: "box", size: [4.8, 2.6, 0.3], pos: [0, 0, 0], at: WAT, mat: "thumb" });
 P({ id: "mWallIn", layer: "mWall", shape: "box", size: [4.4, 2.2, 0.05], pos: [0, 0, 0.18], at: WAT, mat: "panel2" });
 P({ id: "mWallMod", layer: "mWall", shape: "box", size: [0.9, 0.7, 0.06], pos: [0, 0, 0.22], at: WAT.flatMap(([x, y, z], i) => Array.from({ length: 1 + (i * 7) % 4 }, (_, k) => [R2(x - 1.6 + k * 1.05), R2(y + ((i + k) % 2 ? 0.45 : -0.45)), z])), mat: "thumb" });
@@ -635,7 +634,7 @@ HG.forEach(({ x, z, k }) => {
   P({ id: `${id}Cap`, layer: id, shape: "box", size: [0.14, 0.08, 0.08], pos: [0, R2(HB + 0.22), 0], at: Array.from({ length: 16 }, (_, i) => [R2(x - 2.1 + (i % 8) * 0.6), 0, R2(i < 8 ? z - 3.15 : z + 3.15)]), mat: "padAu" });
   BOX(`${id}Cu`, id, x - 2.1, x + 2.1, HB + 0.18, HB + 0.55, z - 2.9, z + 2.9, "cu");
   P({ id: `${id}Fin`, layer: id, shape: "box", size: [0.07, 2.8, 5.6], pos: [0, R2(HB + 1.95), z], at: Array.from({ length: 15 }, (_, i) => [R2(x - 1.96 + i * 0.28), 0, 0]), mat: "alu" });
-  BOX(`${id}Top`, id, x - 2.1, x + 2.1, HB + 3.35, HB + 3.45, z - 2.9, z + 2.9, "alu");
+  P({ id: `${id}Top`, layer: id, shape: "box", size: [4.2, 0.1, 0.35], pos: [x, R2(HB + 3.4), 0], at: [[0, 0, R2(z - 2.75)], [0, 0, R2(z + 2.75)]], mat: "alu" });   // 鰭片兩端壓條（上方看得到鰭片）
   P({ id: `${id}Hp`, layer: id, shape: "cyl", size: [0.16, 4.0], rot: HX, pos: [x, R2(HB + 0.75), 0], at: [-1.6, 0, 1.6].map((dz) => [0, 0, R2(z + dz)]), mat: "cu" });
   P({ id: `${id}Scr`, layer: id, shape: "cyl", size: [0.16, 0.35], rot: V, pos: [0, R2(HB + 0.7), 0], at: [[-2.2, -3.1], [2.2, -3.1], [-2.2, 3.1], [2.2, 3.1]].map(([a, b]) => [R2(x + a), 0, R2(z + b)]), mat: "chrome" });
   P({ id: `${id}Spr`, layer: id, shape: "tube", size: [0.2, 0.14, 0.3], rot: V, pos: [0, R2(HB + 0.5), 0], at: [[-2.2, -3.1], [2.2, -3.1], [-2.2, 3.1], [2.2, 3.1]].map(([a, b]) => [R2(x + a), 0, R2(z + b)]), mat: "steel" });
@@ -780,7 +779,7 @@ actions.mCpuHi = { type: "pulse", parts: ["mGCX", "mGCZ", "mCpuFr"], color: "lam
 actions.mDpuHi = { type: "pulse", parts: ["mGDX", "mGDZ", "mDpSl"], color: "lampY", glow: 1.6, freq: 1.4, halo: 0.8 };
 actions.mTraceFlow = { type: "flow", _說明: "地板走線上訊號在三種位置之間流動（示意）", layer: "mBoard", path: [[MX - 1.6, TRY + 0.02, -3.1], [CPUC[0], TRY + 0.02, -3.1]], n: 4, lanes: 3, laneDir: [0, 0, 1], laneGap: 0.18, size: 0.1, shape: "dot", rate: 0.7, color: "sig2C", track: false };
 actions.mFanSpin = { type: "rotate", parts: M_FAN, axis: [0, 0, 1], rps: 1.5 };
-HG.forEach(({ k }) => { actions[`hGpu${k}`] = { type: "pulse", parts: [`hG${k}Top`], color: "nvC", glow: 1.6, freq: 0.01, halo: 0.7, steady: true }; });
+HG.forEach(({ k }) => { actions[`hGpu${k}`] = { type: "pulse", parts: [`hG${k}Top`, `hG${k}Fin`], color: "nvC", glow: 1.6, freq: 0.01, halo: 0.7, steady: true }; });
 actions.hLinkGlow = { type: "pulse", _說明: "高速通道走線亮起", parts: HLINKS.flatMap(({ id, pts }) => pts.slice(0, -1).map((_, i) => `${id}s${i}`)).filter((id) => parts.some((q) => q.id === id)), color: "sig2C", glow: 1.4, freq: 0.6, halo: 0.4 };
 actions.hLinkFlow = { type: "flow", _說明: "晶片之間經交換晶片互傳資料（示意）", layer: "hBoard", path: [[GX - 9, LKY + 0.03, -1.0], [GX + 9, LKY + 0.03, -1.0]], n: 8, lanes: 2, laneDir: [0, 0, 1], laneGap: 2.0, size: 0.14, shape: "dot", rate: 0.6, color: "sig2C", track: false };
 actions.hFanSpin = { type: "rotate", parts: H_FAN, axis: [0, 0, 1], rps: 1.5 };

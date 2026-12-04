@@ -200,7 +200,7 @@ P["s1"] = {"zoom": [{"to": "rack", "at": "start-30", "dur": 1}],
  "shift": VIS,
  "run": [run("rLed", "start-30", "s3:start", 6), run("rFanSpin", "start-30", "s3:start", 6)],
  "labels": [],
- "overlay": [sec("ref-hook", "start", nxt("s1"), "AI 伺服器", "示意動畫", {"rack": "rack", "nv": "nv", "free": "free"}, cut=True)]}
+ "overlay": [sec("ref-hook", "start", nxt("s1"), "AI 伺服器", "", {"rack": "rack", "nv": "nv", "free": "free"}, cut=True)]}
 P["s2"] = {"zoom": [{"to": "rack", "at": CC, "dur": 1}],
  "shot": [shot(CC, RX, 10.5, 50, 8, 1), shot("nv", RX, 10.4, 60, 6, 30)],
  "run": [run("rPrintGlow", "print", "s3:start", 6)],
@@ -210,23 +210,23 @@ P["s3"] = {"zoom": [{"to": "shop", "at": SC("s3"), "dur": 1}],
  "shot": [shot(SC("s3"), TX, 3.5, 34, 40, 1), shot("plan-6", TX, 3.8, 30, 26, 30), shot("port-6", TX + 2.0, 2.6, 22, 14, 24)],
  "run": [run("tFrameGlow", "pos", "s6:start", 4), run("tSockGlow", "port", "s6:start", 4)],
  "labels": [lab("tPlan", "設備位置", "Equipment spots", "blue", "pos-2", "end", xy=[300, 330]), lab("tSock", "接口尺寸", "Hookup sizes", "amber", "port-10", "end", xy=[780, 330])],
- "overlay": [card("s3", "ref-shop", "比喻：公版店面設計圖", "示意動畫", {"plan": "plan", "pos": "pos", "port": "port"}, step=1)]}
+ "overlay": [card("s3", "ref-shop", "比喻：公版店面設計圖", "", {"plan": "plan", "pos": "pos", "port": "port"}, step=1)]}
 P["s4"] = {"zoom": [{"to": "shop", "at": CC, "dur": 1}],
  "shot": [shot(CC, TX, 2.8, 30, 16, 1), shot("fit", TX, 3.2, 32, 24, 24)],
  "labels": [lab("tShop", "照圖施工", "Build to plan", "blue", "build", "end", xy=[540, 330])],
- "overlay": [card("s4", "ref-shop", "比喻：公版店面設計圖", "示意動畫", {"plan": "build", "pos": "build", "port": "build", "build": "build", "fit": "fit"}, step=2)]}
+ "overlay": [card("s4", "ref-shop", "比喻：公版店面設計圖", "", {"plan": "build", "pos": "build", "port": "build", "build": "build", "fit": "fit"}, step=2)]}
 P["s5"] = {"zoom": [{"to": "shop", "at": CC, "dur": 1}],
  "shot": [shot(CC, TX, 3.4, 34, 30, 1), shot("size-8", TX + 5.0, 3.8, 66, 34, 30), shot("own", TX + 6.2, 3.8, 66, 34, 30)],
  "labels": [lab("tSmall", "小店", "Small", "blue", "size", "end", xy=[220, 330]), lab("tShop", "中店", "Medium", "blue", "size", "end", xy=[540, 330]), lab("tLarge", "大店", "Large", "amber", "size", "end", xy=[860, 330])],
- "overlay": [card("s5", "ref-shop", "比喻：公版店面設計圖", "示意動畫", {"plan": "size", "pos": "size", "port": "size", "build": "size", "fit": "size", "size": "size", "own": "own"}, step=3)]}
+ "overlay": [card("s5", "ref-shop", "比喻：公版店面設計圖", "", {"plan": "size", "pos": "size", "port": "size", "build": "size", "fit": "size", "size": "size", "own": "own"}, step=3)]}
 P["s6"] = {"zoom": [{"to": "mgx", "at": CC, "dur": 1}],
- "shot": [shot(CC, MX - 7.0, 1.5, 54, 52, 1), shot("case-6", MX - 7.0, 1.2, 50, 50, 30)],
+ "shot": [shot(CC, MX, 1.5, 54, 52, 1), shot("case-6", MX, 1.2, 50, 50, 30)],
  "run": [run("mGpuHi", "gpu", "cpu"), run("mCpuHi", "cpu", "dpu"), run("mDpuHi", "dpu", "how"), run("mGridGlow", "how", "s7:start"), run("mTraceFlow", "how", "s8:start"), run("mFanSpin", "start", "s8:start")],
  "labels": [lab("mGpu", "繪圖晶片", "GPU", "blue", "gpu-2", "end", xy=[230, 330]), lab("mCpu", "處理器", "CPU", "blue", "cpu-2", "end", xy=[560, 330]), lab("mDpu", "網路晶片", "DPU", "amber", "dpu-2", "end", xy=[860, 330])],
  "overlay": [card("s6", "ref-mgx", "模組化參考設計（MGX）", "輝達說法", {"nv": "mgx", "case": "case", "gpu": "gpu", "cpu": "cpu", "dpu": "dpu", "how": "how"}, step=1)]}
 P["s7"] = {"zoom": [{"to": "mgx", "at": CC, "dur": 1}],
- "shot": [shot(CC, MX - 7.0, 1.2, 50, 50, 1), shot("nv", MX, 9.0, 78, 30, 36)],
- "labels": [lab("mWall", "100 多種組合（輝達說法）", "100+ combinations (per NVIDIA)", "amber", "nv+8", "end", xy=[540, 330])],
+ "shot": [shot(CC, MX, 1.2, 50, 50, 1), shot("nv", MX, 9.0, 78, 30, 36)],
+ "labels": [lab("mWall", "100 多種組合（輝達說法）", "100+ combinations (per NVIDIA)", "amber", "nv+22", "end", xy=[540, 330])],
  "overlay": [card("s7", "ref-mgx", "模組化參考設計（MGX）", "輝達說法", {"nv": "pick", "gpu": "pick", "cpu": "pick", "dpu": "pick", "how": "pick", "pick": "pick", "mix": "mix", "many": "many"}, step=2)]}
 P["s8"] = {"zoom": [{"to": "hgx", "at": CC, "dur": 1}],
  "shot": [shot(CC, GX, 1.5, 62, 48, 1), shot("eight-8", GX, 1.5, 56, 56, 30)],
@@ -242,7 +242,7 @@ P["s10"] = {"zoom": [{"to": "kit", "at": CC, "dur": 1}],
  "shot": [shot(CC, KX, 3.0, 32, 24, 1), shot("deco-8", KX, 4.0, 30, 14, 30)],
  "run": [run("kConnGlow", "deco+8", "s11:start", 4)],
  "labels": [lab("kKit", "整套廚房先組好", "Kitchen set, pre-assembled", "blue", "kit", "end", xy=[540, 330])],
- "overlay": [card("s10", "ref-hgx", "比喻：整套廚房設備", "示意動畫", {"nv": "start", "eight": "start", "board": "start", "link": "start", "case": "start", "psu": "start", "cool": "start", "kit": "kit", "deco": "deco"}, step=3)]}
+ "overlay": [card("s10", "ref-hgx", "比喻：整套廚房設備", "", {"nv": "start", "eight": "start", "board": "start", "link": "start", "case": "start", "psu": "start", "cool": "start", "kit": "kit", "deco": "deco"}, step=3)]}
 P["s11"] = {"zoom": [{"to": "tw", "at": CC, "dur": 1}],
  "shot": [shot(CC, VX, 3.0, 22, 12, 1), shot("asus", VX, 3.0, 20, 14, 60)],
  "run": [run("vLedL", "asus", "s12:start", 4), run("vLedR", "gb", "s12:start", 4), run("vInL", "board", "s12:start", 6), run("vInR", "board", "s12:start", 6), run("vFanSpin", "start", "s12:start", 6)],
@@ -250,9 +250,9 @@ P["s11"] = {"zoom": [{"to": "tw", "at": CC, "dur": 1}],
  "overlay": [card("s11", "ref-tw", "台灣的例子", "公司官網", {"tw": "tw", "asus": "asus", "gb": "gb", "board": "board"})]}
 P["s12"] = {"zoom": [{"to": "l1", "at": SC("s12"), "dur": 1}],
  "shot": [shot(SC("s12"), LX, 10.0, 52, 18, 1), shot("l1-6", LX, 2.8, 30, 22, 36)],
- "run": [run("lOutGlow", "start", "case", 4), run("lCaseHi", "case", "s13:start", 4), run("lPsuHi", "psu", "s13:start", 4), run("lFanSpin", "psu+6", "s14:end", 6)],
+ "run": [run("lOutGlow", "start", "case", 4), run("lCaseHi", "case", "s14:end", 4), run("lPsuHi", "psu-6", "s14:end", 4), run("lFanSpin", "psu+6", "s14:end", 6)],
  "labels": [lab("lCase", "機殼", "Chassis", "blue", "case", "end", xy=[220, 330]), lab("lFan", "風扇", "Fans", "amber", "psu+6", "end", xy=[540, 330]), lab("lPsu", "電源", "Power", "blue", "psu-6", "end", xy=[860, 330])],
- "overlay": [card("s12", "ref-next", "下一集：第一層", "示意動畫", {"next": "next", "l1": "l1", "case": "case", "psu": "psu", "fan": "fan"})]}
+ "overlay": [card("s12", "ref-next", "下一集：第一層", "", {"next": "next", "l1": "l1", "case": "case", "psu": "psu", "fan": "fan"})]}
 P["s13"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
  "shot": [shot(CC, LX, 2.8, 30, 22, 1)],
  "overlay": [card("s13", "ref-cta", "想看完整解說？", "", {"kw": "kw", "send": "send"})]}
