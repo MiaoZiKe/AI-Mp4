@@ -177,7 +177,7 @@ vis("tFrame", [("s3:pos-6", FAR)], 2)
 TEQ_AT = {"tEqC": "s4:build-12", "tEqF": "s4:build+12", "tEqO": "s4:arrive-2"}; TDUR = 40
 for lay, a in TEQ_AT.items(): slide(lay, a, TDUR, dx=float(INFO["CART_D"][lay]))   # 推車從側門外橫向推進（起點在畫面外），推完再留在位置格上
 # 12-04 r2（物理必改 3）：小店、大店從畫面左右兩側沿地面水平滑進（不再從天而降）
-slide("tSmall", "s5:size-10", 24, dx=-SDX); slide("tLarge", "s5:size-6", 24, dx=LDX)
+slide("tSmall", "s5:size-14", 20, dx=-SDX); slide("tLarge", "s5:size-10", 20, dx=LDX)   # 12-04 r3（物理 r2 建議 1）：小店 size+6、大店 size+10 到位，尺寸牌到位後才出（見 P["s5"] labels，各留 ≥45 幀）
 # ── 站 M（s6–s7）：s6 只有空位置格（念到哪種就亮哪種格）；s7 四種組合輪播（4 顆＋處理器｜2 顆＋處理器＋網路晶片｜1 顆＋處理器＋網路晶片｜全裝），念到一百多種後方湧出縮圖牆 ──
 # 12-04 r2（機構必改 5、物理必改 5）：s6 念到哪種就把實體模組垂直插進格（繪圖晶片 4 片依序、處理器、網路晶片）；
 # s7 選配：①4 顆＋處理器（網路晶片抽出）②2 顆＋處理器＋網路晶片（先抽出 2 片，再插網路晶片）③1 顆＋處理器＋網路晶片 ④念到一百多種全部插回；前一組退完才進下一組
@@ -202,7 +202,8 @@ VIS.append(hid("lUp", "s12:voice+6", FAR, 12, 0.22))
 # 12-04 r2（物理重疊 3）：推近第一層前，上層樓與整座高櫃淡出，換成只到第一層上方的矮櫃段（不伸進頁首與標籤帶）
 VIS.append(hid("lUp", "s12:l1-14", FAR, 12, 0.0)); VIS.append({"layer": "lBase", "at": T0, "until": "s12:l1-14", "dur": 12, "opacity": 0})
 # 托盤沿滑軌從前方（畫面外）推進機櫃、電源從後方插入、風扇模組由上往下扣進
-slide("lCase", "s12:case-4", 20, dz=LDZ)   # 托盤在機櫃正前方（字卡上緣以上）出現後沿滑軌推入; slide("lPsu", "s12:psu-14", 24, dz=-70.0)
+slide("lCase", "s12:case-4", 20, dz=LDZ)   # 托盤在機櫃正前方（字卡上緣以上）出現後沿滑軌推入
+slide("lPsu", "s12:case-4", 20, dz=LDZ)    # 12-04 r3：前置電源出廠裝在托盤裡，跟托盤一起推入（之前沒接上，電源會先浮在空機櫃裡）
 plug("lFan", [(T0, "s12:psu+4")], dy=1.0, dur=10)
 
 # 12-04 r2（物理必改 7）：換站不再硬切——鏡頭從上一站平移到下一站（voice-14 起 18 幀緩動，站間相隔 60、途中不經過別站），
@@ -247,12 +248,12 @@ P["s4"] = {"zoom": [{"to": "shop", "at": CC, "dur": 1}],
  "overlay": [card("s4", "ref-shop", "比喻：公版店面設計圖", "", {"plan": "build", "pos": "build", "port": "build", "build": "build", "fit": "fit"}, step=2)]}
 P["s5"] = {"zoom": [{"to": "shop", "at": CC, "dur": 1}],
  "shot": [shot(CC, TX, 3.4, 34, 30, PAN), shot("size-8", TX + 5.0, 3.8, 66, 34, 30), shot("own", TX + 6.2, 3.8, 66, 34, 30)],
- "labels": [lab("tSmall", "小店", "Small", "blue", "size", "end", xy=[220, 330]), lab("tShop", "中店", "Medium", "blue", "size", "end", xy=[540, 330]), lab("tLarge", "大店", "Large", "amber", "size", "end", xy=[860, 330])],
+ "labels": [lab("tSmall", "小店", "Small", "blue", "size+7", "end", xy=[220, 330]), lab("tShop", "中店", "Medium", "blue", "size", "end", xy=[540, 330]), lab("tLarge", "大店", "Large", "amber", "size+11", "end", xy=[860, 330])],
  "overlay": [card("s5", "ref-shop", "比喻：公版店面設計圖", "", {"plan": "size", "pos": "size", "port": "size", "build": "size", "fit": "size", "size": "size", "own": "own"}, step=3)]}
 P["s6"] = {"zoom": [{"to": "mgx", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", MX, 1.5, 54, 52, PAN), shot("case-6", MX, 1.2, 50, 50, 30)],
  "run": [run("mGpuHi", "gpu", "cpu"), run("mCpuHi", "cpu", "dpu"), run("mDpuHi", "dpu", "how"), run("mGridGlow", "how", "s7:start"), run("mTraceFlow", "how", "s8:start"), run("mFanSpin", "start", "s8:start")],
- "labels": [lab("mGpu", "繪圖晶片", "GPU", "blue", "gpu-2", "end", xy=[230, 330]), lab("mCpu", "處理器", "CPU", "blue", "cpu-2", "end", xy=[560, 330]), lab("mDpu", "網路晶片", "DPU", "amber", "dpu-2", "end", xy=[860, 330])],
+ "labels": [lab("mGpu", "繪圖晶片", "GPU", "blue", "gpu-2", "end", xy=[230, 330]), lab("mCpu", "處理器", "CPU", "blue", "cpu-2", "end", xy=[500, 330]), lab("mDpu", "網路晶片", "DPU", "amber", "dpu-2", "end", xy=[880, 330])],
  "overlay": [card("s6", "ref-mgx", "模組化參考設計（MGX）", "輝達說法", {"nv": "mgx", "case": "case", "gpu": "gpu", "cpu": "cpu", "dpu": "dpu", "how": "how"}, step=1)]}
 P["s7"] = {"zoom": [{"to": "mgx", "at": CC, "dur": 1}],
  "shot": [shot(CC, MX, 1.2, 50, 50, PAN), shot("nv", MX, 9.0, 78, 30, 28)],
@@ -264,7 +265,7 @@ P["s8"] = {"zoom": [{"to": "hgx", "at": CC, "dur": 1}],
  "labels": [lab("hGpu", "八顆晶片主板", "HGX: 8 GPUs on one board", "blue", "eight-2", "end", xy=[330, 330]), lab("hLink", "高速通道", "NVLink", "amber", "link-2", "end", xy=[790, 330])],
  "overlay": [card("s8", "ref-hgx", "八顆晶片主板（HGX）", "輝達說法", {"nv": "nv", "eight": "eight", "board": "board", "link": "link"}, step=1)]}
 P["s9"] = {"zoom": [{"to": "hgx", "at": CC, "dur": 1}],
- "shot": [shot(CC, GX, 1.5, 56, 56, PAN), shot("case-6", GX, 2.0, 68, 46, 30)],
+ "shot": [shot(CC, GX, 1.5, 56, 56, PAN), shot("case-16", GX, 2.0, 68, 46, 24)],   # 12-04 r3：拉遠提前在後板滑到位前完成，後板上緣不會從「機殼」標籤後面經過
  "run": [run("hFanSpin", "psu+6", "s10:start", 6)],
  "labels": [lab("hCase", "機殼", "Chassis", "blue", "case", "end", xy=[220, 330]), lab("hPsu", "電源", "Power", "blue", "psu-6", "end", xy=[540, 330]), lab("hFan", "散熱", "Cooling", "amber", "psu+6", "end", xy=[860, 330])],
  "overlay": [card("s9", "ref-hgx", "八顆晶片主板（HGX）", "輝達說法", {"nv": "start", "eight": "start", "board": "start", "link": "start", "case": "case", "psu": "psu", "cool": "cool"}, step=2)]}
