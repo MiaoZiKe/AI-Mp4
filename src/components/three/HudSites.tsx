@@ -75,7 +75,7 @@ const Recipe: React.FC<P> = ({ o, f, k }) => {
     <text x={30} y={CT + 204} style={zh(30, H.amber, 900)} opacity={al(df)}>負責的菜不一定一樣</text>
   </Sv></Card>);
 };
-// ── sites-tw：緯創說法（新產品導入試做）→ 輝達說法（零組件在台灣匯集，台灣小地圖多點匯一點）──
+// ── sites-tw：緯創說法（12-04 更正：新產品導入、量產以台灣為主；不寫「試做」）→ 輝達說法（零組件在台灣匯集，台灣小地圖多點匯一點）──
 const Tw: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, wi = on(f, T(o, "wis")), np = on(f, T(o, "npi")), nv = on(f, T(o, "nv")), pa = on(f, T(o, "parts")), hb = on(f, T(o, "hub"));
   const ox = 760, oy = CT + 18, kk = 52;   // 台灣小地圖：每度緯度 52px
@@ -84,7 +84,7 @@ const Tw: React.FC<P> = ({ o, f, k }) => {
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <LogoPlate id="wistron" x={24} y={CT + 10} w={200} h={74} a={wi} lh={34} />
     <text x={240} y={CT + 46} style={zh(30, H.text, 900)} opacity={al(wi)}>緯創說：</text>
-    <text x={240} y={CT + 86} style={zh(30, H.text, 900)} opacity={al(np)}>新產品先在台灣導入試做</text>
+    <text x={240} y={CT + 86} style={zh(30, H.text, 900)} opacity={al(np)}>新產品導入、量產以台灣為主</text>
     <LogoPlate id="nvidia" x={24} y={CT + 118} w={200} h={74} a={nv} lh={34} />
     <text x={240} y={CT + 154} style={zh(30, H.text, 900)} opacity={al(nv)}>輝達說：</text>
     <text x={240} y={CT + 194} style={zh(30, H.text, 900)} opacity={al(pa)}>新機櫃零組件在台灣匯集</text>
@@ -155,7 +155,7 @@ const Mod: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, nv = on(f, T(o, "nv")), md = on(f, T(o, "mod"));
   const x0 = 380, y0 = CT + 24;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <LogoPlate id="nvidia" x={24} y={CT + 10} w={260} h={80} a={nv} lh={36} />
+    <LogoPlate id="nvidia" x={24} y={CT + 10} w={260} h={80} a={nv} lh={36} show={1} />
     <text x={154} y={CT + 124} textAnchor="middle" style={zh(30, H.text, 900)} opacity={al(nv)}>輝達</text>
     <text x={24} y={CT + 176} style={zh(34, H.amber, 900)} opacity={al(md)}>運算模組</text>
     <text x={24} y={CT + 220} style={zh(26, H.text2, 800)} opacity={al(md)}>GB300 超級晶片模組</text>

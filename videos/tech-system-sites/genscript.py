@@ -3,7 +3,7 @@
 念稿：本資料夾 script.md（tw-rotation claude/tc-system-s06 a2e215f1，旁白一字不改；有新版時同步本檔 S 與 script.md）。
 產生：python3 genscript.py → node scripts/three/silent-timeline.mjs tech-system-sites → 再跑一次本檔（cue 來自 timeline.json）。配音後 align 再跑一次本檔。
 2D 卡：src/components/three/HudSites.tsx（sites-*）。動畫腳本：plan.md。地圖：gen-map.py（Natural Earth）。
-步調（v7）：換幕停頓 1.2 秒＝hold 1.05＋下一幕 headSec 0.15；段內字速 SPEED 估 4.64 字／秒（script.md 口徑）。
+步調（12-04 Andy 定）：換幕停頓 0.95 秒（上限 1.0）＝hold 0.80＋下一幕 headSec 0.15；段內字速 SPEED 估 4.64 字／秒（script.md 口徑）。
 鏡頭：cue 旗標 hl＝同卡高亮跟讀（不換鏡）、co＝公司卡（換卡、可換鏡）；本檔結尾以 timeline.json 驗「換鏡 ≥1.5 秒、公司卡 ≥2.0 秒、輝達卡 ≥2.5 秒」，
 公司卡期間單一靜止鏡頭（tech-review-deductions：flipchip 公司卡換鏡扣分）→ 每張公司卡從出現到下一張卡（或幕尾）之間不排鏡頭關鍵格。
 規則：#101 無查證日期框；#116 LOGO（Commons 原檔）；#121 無合作聲明、示意越像越好；#122 tts 逐條套 tts-subst.json、禁用字；#123 外商只有輝達、輝達卡 ≥2.5 秒。"""
@@ -16,7 +16,7 @@ subprocess.run(["node", os.path.join(HERE, "gen-model.mjs")], check=True)
 MODEL = json.load(open(os.path.join(HERE, "model.json")))
 INFO = MODEL["info"]
 MAP = json.load(open(os.path.join(HERE, "map-parts.json")))["info"]
-HOLD_SEC = float(os.environ.get("TECH_HOLD", "1.05"))
+HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.80"))   # Andy 12-04：換幕 tail 0.95（上限 1.0）＝hold 0.80＋head 0.15
 SPEED = float(os.environ.get("TECH_SPEED", "4.64"))
 # 幕格式：(id, beat, 念稿, 中文字幕短語, 英文字幕, cues[(id, 字, 旗標[, 第幾次出現])], 畫面關鍵詞, 出處, headSec)
 S = [
@@ -42,7 +42,7 @@ S = [
  ["德州這站", "輝達二〇二五年宣布", "與鴻海 緯創在德州設廠", "緯創沃斯堡新廠", "二〇二六年七月開幕", "做輝達運算模組。"],
  ["In Texas,", "NVIDIA announced in 2025", "plants with Foxconn and Wistron;", "Wistron's new Fort Worth plant", "opened in July 2026,", "making NVIDIA compute modules."],
  [("tx", "德州", "hl"), ("nv", "輝達", "co"), ("y25", "二〇二五年宣布", "hl"), ("fox", "鴻海", "hl"), ("wis", "緯創", "hl"), ("set", "設廠", "hl"),
-  ("wis2", "緯創沃斯堡", "co"), ("fw", "沃斯堡", "hl"), ("open", "七月開幕", "hl"), ("nv2", "做輝達", "co"), ("mod", "運算模組", "hl")], ["輝達", "鴻海", "緯創", "沃斯堡"],
+  ("wis2", "緯創沃斯堡", "co"), ("fw", "沃斯堡", "hl"), ("open", "七月", "hl"), ("nv2", "開幕", "co"), ("nvsay", "做輝達", "hl"), ("mod", "運算模組", "hl")], ["輝達", "鴻海", "緯創", "沃斯堡"],
  ["輝達部落格 2025-04-14", "輝達部落格〈Built in Fort Worth〉2026-07", "中央社 Focus Taiwan 2026-07-22"], 0.15),
 ("s6", "reason", "為什麼去美國？緯創董事長說：台灣土地電力有限、真正的市場在美國，還有美墨關稅風險。",
  ["為什麼去美國？", "緯創董事長說", "台灣土地電力有限", "真正的市場在美國", "還有美墨關稅風險。"],
@@ -187,7 +187,7 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}], "shift": VIS,
  "run": [r for r in [run("dWhl", "start", "s1:line", 1) if "dWhl" in MODEL["actions"] else None, run("gTwHi", "line", "s2:start", 6), run("gPinTwHi", "line", "s2:start", 6),
          run("gArcMxFlow", "mx+16", "s2:start", 6), run("gArcTxFlow", "tx+16", "s2:start", 6)] if r],
  "labels": [lab("gPinTw", "台灣", "Taiwan", "teal", "line+4", "end", xy=[330, 960], flag="TW"),
-            lab("gPinGdl", "墨西哥", "Mexico", "amber", "mx+8", "end", xy=[600, 960], flag="MX"), lab("gPinFw", "德州", "Texas", "blue", "tx+4", "end", xy=[860, 960], flag="US")],
+            lab("gPinGdl", "墨西哥", "Mexico", "amber", "mx+8", "end", xy=[600, 960], flag="MX"), lab("gPinFw", "德州", "Texas", "blue", "tx", "end", xy=[860, 960], flag="US")],
  "overlay": [sec("sites-hook", "start", nxt("s1"), "AI 伺服器都在台灣組？", "", {"q": "q", "line": "line", "mx": "mx", "tx": "tx"}, cut=True)]}
 if has("dMove"): move("dMove", "s1:start+20", 70, dz=-8.0)   # 叉車把棧板從捲門內推到月台（加減速 70 幀）
 P["s2"] = {"zoom": [{"to": "recipe", "at": CC, "dur": 1}],
@@ -205,7 +205,7 @@ P["s3"] = {"zoom": [{"to": "tw", "at": CC, "dur": 1}],
  "shot": [S_("twMap", "start"), S_("p", "wis"), S_("pHub", "nv")],
  "run": [r for r in [run("gHubHi", "start", "s3:wis", 6), *[run(f"gHubFlow{k}", "start", "s3:wis", 6) for k in range(4)]] if r],
  "labels": [lab(a, t, e, "blue", "parts+4", "end", xy=xy) for a, t, e, xy in [("pCase", "機殼", "Chassis", [200, 330]), ("pTray", "托盤", "Tray", [420, 330]), ("pCold", "冷板", "Cold plate", [640, 330]), ("pPsu", "電源", "Power", [860, 330])] if a in MODEL["anchors"]],
- "overlay": [sec("sites-tw", C, nxt("s3"), "台灣：新產品先在這裡試做", "", {"wis": "wis", "npi": "npi", "nv": "nv", "parts": "parts", "hub": "hub"}, cut=True)]}
+ "overlay": [sec("sites-tw", C, nxt("s3"), "台灣：新產品導入、量產據點", "", {"wis": "wis", "npi": "npi", "nv": "nv", "parts": "parts", "hub": "hub"}, cut=True)]}
 for k, part in enumerate(["pCase", "pTray", "pCold", "pPsu"]):
     d = (I.get("P_CART_OFF") or {}).get(part, {"dx": [-30, 30, -30, 30][k]})
     move(part, f"s3:nv+{6 + k * 6}", 34, **d)   # 四台推車從畫面外推進中央組裝區（加減速；輪子轉角見 gen-model WHEEL_ACT）
@@ -225,7 +225,7 @@ P["s5"] = {"zoom": [{"to": "tx", "at": CC, "dur": 1}],
            + [lab(a, t, e, "blue", "mod+4", "end", xy=xy) for a, t, e, xy in [("cGpu", "繪圖晶片", "GPU", [300, 330]), ("cCpu", "處理器", "CPU", [800, 330])] if a in MODEL["anchors"]],
  "overlay": [sec("sites-tx", C, "s5:wis2", "德州：輝達宣布設廠", "", {"nv": "nv", "y25": "y25", "fox": "fox", "wis": "wis", "set": "set"}, cut=True),
              sec("sites-fw", "s5:wis2", "s5:nv2", "德州：緯創沃斯堡新廠", "", {"wis": "wis2", "fw": "fw", "open": "open"}, cut=True),
-             sec("sites-mod", "s5:nv2", nxt("s5"), "德州：做運算模組", "", {"nv": "nv2", "mod": "mod"}, cut=True)]}
+             sec("sites-mod", "s5:nv2", nxt("s5"), "德州：做運算模組", "", {"nv": "nvsay", "mod": "mod"}, cut=True)]}
 P["s6"] = {"zoom": [{"to": "why", "at": CC, "dur": 1}],
  "shot": [S_("pac", "start")],
  "run": [r for r in [run("gTwHi", "land", "s7:start", 6), run("gUsHi", "mkt", "s7:start", 6), run("gDashHi", "tariff", "s7:start", 6)] if r],
@@ -303,7 +303,7 @@ if os.path.exists(_tlp):
         bnd = sorted({fr(s["id"], c["id"]) for c in co} | {fr(s["id"], o["at"]) for o in s["props"].get("overlay", [])} | {min(end, fr(s["id"], o["until"])) for o in s["props"].get("overlay", [])} | {end})
         for j, c in enumerate(co):
             a = fr(s["id"], c["id"]); b = fr(s["id"], co[j + 1]["id"]) if j + 1 < len(co) else end
-            d = (b - a) / 30; minco = min(minco, d); need = 2.5 if c["text"] in ("輝達", "做輝達") else 2.0
+            d = (b - a) / 30; minco = min(minco, d); need = 2.5 if c["id"] in ("nv", "nv2") else 2.0   # nv2：換到運算模組卡（輝達 LOGO）在「開幕」那一幀，比念到「輝達」早約 0.4 秒
             if d < need: bad_shot.append((s["id"], c["text"], "公司卡", round(d, 2), "<", need))
             b2 = next(x for x in bnd if x > a)   # 這家公司亮著的那一段（到下一家、換卡或幕尾）
             inside = [k for k in keys if a < k < b2]
