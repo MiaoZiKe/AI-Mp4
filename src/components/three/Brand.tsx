@@ -13,6 +13,9 @@ import { Img, staticFile } from "remotion";
 export type LogoSpec = { file: string; w: number; h: number; name: string; source: string; bg?: string; /** 方形、字在圖下方的 LOGO（例如 Photronics）在標籤裡要放大才看得清：標籤用這個高度（沒寫＝46） */ labelH?: number };
 /** 公司 LOGO 表（w:h＝原檔 viewBox 比例） */
 export const LOGOS: Record<string, LogoSpec> = {
+  // 2026/12/04 tech-system-sites（組裝地點）：Commons 原檔由 Wikimedia 自己轉出的 960px PNG（thumb.php），未重畫、未改色
+  foxconn: { file: "logos/foxconn.png", w: 960, h: 139, name: "鴻海 Foxconn", source: "https://commons.wikimedia.org/wiki/File:Foxconn_logo.svg（Commons 960px PNG 轉檔）" },
+  wistron: { file: "logos/wistron.png", w: 960, h: 187, name: "緯創 Wistron", source: "https://commons.wikimedia.org/wiki/File:Wistron_logo.svg（Commons 960px PNG 轉檔）" },
   // 2026/12/04 tech-system-refdesign（參考設計）：Commons 原檔由 Wikimedia 自己轉出的 960px PNG，未重畫、未改色
   nvidia: { file: "logos/nvidia.png", w: 960, h: 176, name: "輝達 NVIDIA", source: "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg（Commons 960px PNG 轉檔）" },
   asus: { file: "logos/asus.png", w: 960, h: 206, name: "華碩 ASUS", source: "https://commons.wikimedia.org/wiki/File:ASUS_Logo.svg（Commons 960px PNG 轉檔）" },
@@ -97,6 +100,9 @@ const star5 = (cx: number, cy: number, r: number) => {
   return p.join(" ");
 };
 export const FLAGS: Record<string, FlagDef> = {
+  // 墨西哥：4:7 綠白紅直三等分＋中央國徽。國徽細節（鷹、蛇、仙人掌）程式無法照官方圖重畫，改用 Commons 官方 SVG 由 Wikimedia 轉出的 700×400 PNG（未改色）整面貼上，
+  //   https://commons.wikimedia.org/wiki/File:Flag_of_Mexico.svg（2026/12/04 tech-system-sites）
+  MX: { name: "墨西哥", w: 7, h: 4, draw: () => <image href={staticFile("flags/mx.png")} x={0} y={0} width={7} height={4} preserveAspectRatio="none" /> },
   // 2026/11/28 tech-mature：中華人民共和國國旗（GB 12982-2004：長寬 3:2，以 30×20 格繪製；大星中心 (5,5) 外接圓半徑 3，四顆小星外接圓半徑 1、一角指向大星中心；紅 #EE1C25、黃 #FFFF00）
   CN: { name: "中國", w: 300, h: 200, draw: () => {
     const star = (cx: number, cy: number, r: number, toward?: [number, number]) => { const a0 = toward ? Math.atan2(toward[1] - cy, toward[0] - cx) : -Math.PI / 2; const pts: string[] = [];
