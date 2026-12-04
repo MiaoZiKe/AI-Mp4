@@ -5,7 +5,7 @@
 | 編號 | 主題 | 分支／檔案 | 腳本（念稿） | 旁白（配音） | 渲染 | 檢查 | 狀態 | 排程 |
 |---|---|---|---|---|---|---|---|---|
 | 上游 v7 | 上游（晶片設計→IC） | ci/voiced/take3-final a3bfd85（120.3 秒） | ✅ | ✅ 第 3 抽 Andy 通過 | ✅ 正式片 | ✅ 抽格＋card-overlap 鏡像字型 0 error | 已通過（Andy 照發；tw-rotation 723793f1c approved） | 2027-01-23 18:00（上游總覽） |
-| S-01 | 系統廠總覽 | 成片 ci/voiced/s01-take3-r3 23200c1 `out-preview/tech-system-overview-voiced-preview.mp4`（70.5 秒）；檢查 ci/check/s01-take3-r3 | ✅ 法遵已改 | ✅ 第 3 抽 Andy 通過（「招」小瑕疵）；後處理 atempo 1.03（字速 3.88→3.99，0 次 TTS） | ✅ 有聲成片（Actions run 47402049232） | ✅ pace-check v7、tech-checks 七項 0 error（card-overlap 成片字型）、抽格 12 張無缺字／溢出 | 待審（Andy 耳聽 1.03 倍速＋成片） | 2027-01-17 18:00 |
+| S-01 | 系統廠總覽 | 成片 ci/voiced/s01-take3-r3 23200c1 `out-preview/tech-system-overview-voiced-preview.mp4`（70.5 秒）；檢查 ci/check/s01-take3-r3 | ✅ 法遵已改 | ✅ 第 3 抽 Andy 通過（「招」小瑕疵）；後處理 atempo 1.03（字速 3.88→3.99，0 次 TTS） | ✅ 有聲成片（Actions run 47402049232） | ✅ pace-check v7、tech-checks 七項 0 error（card-overlap 成片字型）、抽格 12 張無缺字／溢出 | 已通過（Andy 核准，8.5 分） | 2027-01-17 18:00 |
 | S-02 | 參考設計（AI 伺服器藍圖） | claude/tech-system-refdesign 1e60af3 | ✅ | ⏳ 讀音候選稿 2 份，未送配音 | ⏳ 只有無聲時間軸 | ✅ 無聲六項 0 error；雙審為自審，待獨立複審 | 執行中（主控子室 session_018gakVUyvedzMPEoCCHKytf） | 2027-01-18 17:00 |
 | S-03 | 準系統（L6） | claude/tech-system-l6 96b63a3 | ✅（243／248 字待比對） | ⏳ 未配音 | ✅ 無聲 720p 預覽（63.5 秒） | ✅ r3 複審 9.0 | 執行中（子室 session_018gakVSt3dFcXHhA7NxLtrY，念稿 243 字已確認，TTS 已准） | 2027-01-19 18:00 |
 | S-04 | 整機（L10） | claude/tech-system-l10 6a8c0f1 | ✅ | ⏳ 未配音 | ✅ 無聲 720p 預覽（69.0 秒） | 🔄 ci/check/l10-r1～r6 | 待執行（S-01 核准後主控開室） | 2027-01-20 17:00 |
@@ -25,5 +25,5 @@
 
 ## 下一步
 - 上游 v7：結案（Andy 照發，approved，2027-01-23 18:00）。
-- S-01：Andy 審成片（含 atempo 1.03 耳聽確認）；發文前核廣達早期業務原文；核准後主控封存子室。
+- S-01：Andy 核准（8.5 分）→ 主控更新 tw-rotation 20270116_system_overview 狀態、封存子室；發文前仍待核廣達早期業務原文。
 - 依序 S-02 → S-07。
