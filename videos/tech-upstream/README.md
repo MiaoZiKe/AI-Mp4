@@ -25,6 +25,11 @@
 - 禁用字掃描（大廠、龍頭、第一名次、最大、最高、冠軍、主要是、專做、下一集、下一支、下一步、接著看、前一集、上集、電子資訊業、電子零組件業、市占、排名）：念稿、字幕、畫面字卡、貼圖字 0 筆（「第一種」為序數，不是名次；程式註解與開場豁免說明不上畫面）。
 - 已跑：`python3 videos/tech-upstream/genscript.py`（念稿字數 467、問題 0）、`node scripts/validate.mjs tech-upstream` 0 error、`tsc --noEmit` HudUpstream 0 錯。timeline.json、storyboard.json 仍是 v5 對齊結果，下一棒：silent-timeline → 重配（tts-gate-take）→ align → 再跑 genscript → subs（重產 storyboard）→ 渲染；配音後人耳必聽「義隆、聯詠、矽智財、世芯」。
 
+- 配音與成片（12/04，已完成）：配音關卡共 9 抽（1 抽因本機缺 torch 作廢、2 抽因幕界斷音卡音訊檢查、其餘為捲舌／音高不過；第 9 抽全過）：f0 118.8 Hz、IQR 51.4；95% 截止 7395 Hz、重心 1413 Hz、4–8 kHz 12.99%；捲舌念偏 0/52、風險詞 0、ㄔ 中位數 5800 Hz。原始含停頓 4.41 字／秒，已落在 4.10–4.45，故 atempo 1.0（再加 1.08 會超標）；HOLD 0.35、ALIGN_GAP_MAX=0.5；念完到換幕 0.47–0.50 秒。原始配音 `out/tech-upstream-v6-final.orig.wav`（不進 repo）。
+- 風險詞：益隆（f0 106→74 Hz 下降＝四聲 yì）、聯永（ASR 辨成聯詠）、細智財×2、世芯（ASR 辨成視星，非時薪），人耳複聽檔 `renders/tech-upstream-v6-riskwords.wav`（5 處、每處前後 1 秒）。
+- 成片：109.73 秒、3292 幀、1080×1920 H.264、−15.5 LUFS（正片 −15.6）；render-chunks run 47249284549（18 個 job 全成功，約 17.5 分）；torn-check 撕裂 0；silencedetect −40dB／>1 秒 0 段；六項檢查 0 error。成品 `renders/tech-upstream.v6.mp4`（素材分支 renders/series2 同名檔）。
+- 環境備註：本機要先 `python3 -m venv .venv` 並裝 torch（CPU 版）＋transformers 才能跑 fa.py；Actions 產物下載被代理擋，改用 `gh api contents?ref=renders/series2` 取檔。
+
 ## 已知問題
 - 文字名牌（Commons 查無原檔或搜尋被限流）：創意電子、世芯、力旺、奇景、義隆、信驊、祥碩、立錡、原相、南亞科。
 - 「世芯」快念可能被聽成「時薪」，需人耳確認。
