@@ -7,8 +7,8 @@
 | 2026-12-05 | S-01 tech-system-overview | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b | 114.6 | 69.7 | 1728 | 3.83（fa 估） | 不合格 | 音高低（差 >5%） | — |
 | 2026-12-05 | S-01 tech-system-overview | 2 | 同上 | 112.4 | 49.1 | 1553 | 3.86（fa 估） | 不合格 | 音高低（差 >5%） | — |
 | 2026-12-05 | S-01 tech-system-overview | 3 | 同上 | 134.8 | 85.1 | 1789 | 3.94（fa 估，待 pace-check v7） | 合格 | — | 通過；「招牌」的「招」沒念好，其他 OK |
-| 2026-12-05 | S-03 tech-system-l6 | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b（另 1 次 400 金鑰未注入、未達專案） | 148.6 | 90.2 | 1534 | 3.95（fa 估） | 不合格 | 音高高（+9%，>5%） | — |
-| 2026-12-05 | S-03 tech-system-l6 | 2 | 同上 | 134.1 | 62.2 | 1337 | 3.78（fa 估，未壓停頓；待 voiced-preview pace-check v7） | 合格 | — | 待聽（記憶體「憶」tone-check 不過／量不到，fa 0.22–0.32） |
+| 2026-12-05 | S-03 tech-system-l6 | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b（另 1 次 400 金鑰未注入、未達專案） | 148.6 | 90.2 | 1534 | 3.95（fa 估） | 依 12-05 新門檻 126–150 合格（原判音高高 +9%） | — | **90 分，採用為正式版；②科技頻道聲音標竿**（Andy 12-05：「AB-A-第1抽原音-148Hz-前15秒.mp3 這聲音 90分」） |
+| 2026-12-05 | S-03 tech-system-l6 | 2 | 同上 | 134.1 | 62.2 | 1337 | 3.78（fa 估，未壓停頓；待 voiced-preview pace-check v7） | 合格 | — | 未採用（Andy 選第 1 抽原音） |
 | 2026-12-05 | S-02 tech-system-refdesign | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b（另 2 次 400 金鑰未注入、未達專案） | 144.1 | 63.7 | 1766 | 3.98（原始 65.8 秒） | 不合格 | 音高高（+6%，>5%） | — |
 | 2026-12-05 | S-02 tech-system-refdesign | 2 | 同上（另 1 次 429 配額用盡未生成；本抽依 Andy「旁白配音在試試」） | 122.4 | 48.6 | 1462 | 4.15（原始 63.2 秒） | 低 2.9%（≤5% 可後處理）；+5% 試算 128.3 | 音高低 | 待聽（原版／+5% 兩版有聲預覽） |
 
