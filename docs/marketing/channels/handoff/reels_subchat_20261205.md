@@ -9,14 +9,14 @@
 - 配音：claude/tech-system-overview-v7voice（最新 e345115）。3 抽：114.6／112.4 不合格，第 3 抽 134.8（IQR 85.1）合格，Andy 耳聽通過（「招」沒念好，其他 OK）。
 - 有聲預覽：ci/voiced/s01-take3（run 47395324148，第一次因 script.md 副本「第一種」斷言失敗，已修重跑）。出片後：抽格＋pace-check v7（字速估 3.94，門檻 3.95 邊緣）→ 傳 Andy 審 → 回報主控。
 
-## 子聊天室（Andy：一主題一室、最多 3、核准後封存）
-| 集 | session | 標題 |
+## 子聊天室（主控 12-05 定案：三層、由主控開、同時最多 3 室含本室）
+| 集 | session | 備註 |
 |---|---|---|
-| S-02 參考設計 | session_018gakVTr4M6dUrG4Mucx4ah | S-02 子聊天室｜參考設計 |
-| S-03 準系統 | session_018gakVSt3dFcXHhA7NxLtrY | S-03 子聊天室｜準系統 |
-| S-04 整機 | session_018gakVRkeqzyqprK7Egetk4 | S-04 子聊天室｜整機 |
-- 待開：S-05 整櫃、S-06 組裝地點（卡事實更正）、S-07 系統廠比較（tw-rotation claude/tc-system-s07 1cc9cd4）。有一室封存才開下一個。
-- Andy 的 12-05 對話：「照發」已解讀為上游 v7 再確認，S-01 仍送審。
+| S-01 | 本室 | 收尾中 |
+| S-02 參考設計 | session_018gakVUyvedzMPEoCCHKytf（主控開） | 本室開的 VTr4 已封存（無 commit） |
+| S-03 準系統 | session_018gakVSt3dFcXHhA7NxLtrY（本室開，主控收編，TTS 已准） | |
+- S-04 本室開的 Rkeq 已由主控封存；S-01 核准後由主控再開（或本室轉做）。依序補到 S-07。
+- 本室不再開室；TTS 由主控配給，S-01 不再抽。
 
 ## TTS 額度（本輪台北 12-04 16:00 起）
 - 已用 9（上游 5、S-01 試聽 1、S-01 整支 3），全 200；實測上限約 15，下次重置 12-05 16:00。子聊天室送前要向本室申請。
