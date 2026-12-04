@@ -2311,26 +2311,8 @@
       "until": "s1:line"
      },
      {
-      "id": "gTwHi",
-      "at": "line",
-      "ramp": 6,
-      "until": "s2:start"
-     },
-     {
       "id": "gPinTwHi",
       "at": "line",
-      "ramp": 6,
-      "until": "s2:start"
-     },
-     {
-      "id": "gMxHi",
-      "at": "mx",
-      "ramp": 6,
-      "until": "s2:start"
-     },
-     {
-      "id": "gTxHi",
-      "at": "tx",
       "ramp": 6,
       "until": "s2:start"
      },
@@ -2645,9 +2627,9 @@
       "at": "nv",
       "dur": 1,
       "x": 120.5,
-      "y": -7.0,
+      "y": -8.0,
       "d": 112.0,
-      "elev": 58
+      "elev": 59
      }
     ],
     "labels": [
@@ -2853,12 +2835,6 @@
      }
     ],
     "run": [
-     {
-      "id": "gMxHi",
-      "at": "start",
-      "ramp": 6,
-      "until": "s4:asm"
-     },
      {
       "id": "gPinGdlHi",
       "at": "start",
@@ -3081,12 +3057,6 @@
     ],
     "run": [
      {
-      "id": "gTxHi",
-      "at": "start",
-      "ramp": 6,
-      "until": "s5:wis2"
-     },
-     {
       "id": "gPinFwHi",
       "at": "wis",
       "ramp": 6,
@@ -3297,8 +3267,8 @@
       "elev": 50
      },
      {
-      "at": "mkt+15",
-      "dur": 24,
+      "at": "mkt+7",
+      "dur": 1,
       "x": -267.989,
       "y": 1.5,
       "d": 46.0,
@@ -3307,25 +3277,28 @@
     ],
     "run": [
      {
-      "id": "gTwHi",
-      "at": "land",
-      "ramp": 6,
-      "until": "s7:start"
-     },
-     {
-      "id": "gUsHi",
-      "at": "mkt",
-      "ramp": 6,
-      "until": "s7:start"
-     },
-     {
       "id": "gDashHi",
       "at": "tariff",
       "ramp": 6,
       "until": "s7:start"
      }
     ],
-    "labels": [],
+    "labels": [
+     {
+      "part": "gUsPin",
+      "text": "美國",
+      "en": "U.S.",
+      "color": "blue",
+      "at": "mkt+12",
+      "until": "s7:voice-12",
+      "cut": true,
+      "xy": [
+       620,
+       330
+      ],
+      "flag": "US"
+     }
+    ],
     "overlay": [
      {
       "type": "section",
