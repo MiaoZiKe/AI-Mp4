@@ -161,10 +161,10 @@ bring("mDpu", "s3:nic-8", lift=5.0, mv=12, dn=8)   # 網路卡直立較高，抬
 vis("mGrid", [(W(2), "s3:nic+14")], 3)
 # 機構 r2 必改 2：裝完零件蓋上上蓋——s1 開蓋（看得到內部），s3 念完網路卡後從上方放下、再往前推 2.5 到卡榫
 # 機構 r3 必改 2：網路卡在 nic+12 插定之後才蓋上蓋（nic+14 起放下、nic+23 起往前推到卡榫，nic+31 完成，早於換場 s4:voice-14）
-# 物理 r3 必改 3：上蓋也從前方畫面外（2D 卡後面）送進來、全程不透明：nic+4 起往後移到機殼上方、nic+14 起放下、nic+23 起往前推到卡榫
-VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+4", "dur": 10, "dz": 26.0})
+# 物理 r3 必改 3：上蓋從右側畫面外送進來、全程不透明：nic+4 起橫移到機殼上方、nic+14 起放下、nic+23 起往前推到卡榫
+VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+4", "dur": 10, "dx": 45.0})   # 物理 r4：改從右側畫面外橫移進來（從前方進來時近鏡頭、第一幀就在畫面中段）
 VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+14", "dur": 9, "dy": 1.5})
-VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+2", "dur": 2, "opacity": 0})
+VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+1", "dur": 1, "opacity": 0})
 VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+23", "dur": 8, "dz": -2.5})   # 位置格：s2 起看得到（準系統上的空位），全部裝完後淡掉
 # 站 R：推車從左側畫面外推向機櫃，停在機櫃前（s1「能直接送機房嗎？」）；輪子照推進距離÷半徑轉
 RDUR = 34
@@ -264,7 +264,7 @@ lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r
 levels = [lv("hook", "整機（第二層）", "FULL SERVER", "50 cm", "10 cm"), lv("room", "機房", "DATA CENTER", "2 m", "50 cm"), lv("fac", "工廠測試區", "FACTORY TEST", "2 m", "50 cm"),
           lv("layer", "準系統→整機", "BAREBONE TO SERVER", "50 cm", "10 cm"), lv("install", "依訂單裝零件", "INSTALL PARTS", "50 cm", "10 cm"),
           lv("house", "比喻：交屋前", "BEFORE HANDOVER", "5 m", "1 m"), lv("test", "開機測試", "BOOT TEST", "2 m", "50 cm"),
-          lv("ship", "測完去哪", "AFTER TESTING", "5 m", "1 m"), lv("next", "下一集：整櫃", "NEXT: FULL RACK", "2 m", "50 cm"), lv("end", "開機測試", "BOOT TEST", "2 m", "50 cm")]
+          lv("ship", "測完去哪", "AFTER TESTING", "5 m", "1 m"), lv("next", "下一集：整櫃", "NEXT: FULL RACK", "2 m", "50 cm"), lv("end", "整櫃一起測", "FULL RACK TEST", "2 m", "50 cm")]
 levels[0]["handoff3D"] = True
 out = {"slug": "tech-system-l10", "title": "零件裝好就能送機房嗎？先開機全部測一遍（L10 整機）（科技透明圈）", "asOf": "2026/12/04", "stage": "three", "styleVersion": 3, "seriesFirst": True,
        "_開場豁免": "系統廠系列第 4 集：念稿開場用獨立問句鉤子、不寫上一集（tw-rotation script.md，#104 精神：每集單看也懂）→ kicker 不寫「接上集」",
