@@ -30,12 +30,12 @@ S = [
  ["輝達的模組化參考設計", "也是這樣", "先定好機殼裡", "繪圖晶片 處理器", "網路晶片放哪", "怎麼接"],
  ["NVIDIA's modular reference design", "works the same way:", "it first sets, inside the chassis,", "where GPUs and CPUs", "and networking chips go", "and how they connect,"],
  [("mgx", "模組化參考設計"), ("case", "機殼"), ("gpu", "繪圖晶片"), ("cpu", "處理器"), ("dpu", "網路晶片"), ("how", "怎麼接")], ["模組化參考設計", "GPU", "CPU", "DPU"], ["輝達 MGX 產品頁"], 0.15),
-("s7", "mechanism", "系統廠再挑要搭哪幾種。輝達說能組出一百多種。",
- ["系統廠再挑", "要搭哪幾種", "輝達說", "能組出一百多種。"], ["Then system makers choose", "which ones to combine.", "NVIDIA says", "over 100 combinations are possible."],
- [("pick", "再挑"), ("mix", "哪幾種"), ("nv", "輝達說"), ("many", "一百多種")], ["選配", "100 多種組合"], ["輝達 MGX 產品頁、2023 新聞稿"], 0.0),
-("s8", "mechanism", "另一種做法：常見的是輝達把八顆繪圖晶片裝在同一塊主板上、用高速通道連好，",
- ["另一種做法", "常見的是輝達把", "八顆繪圖晶片", "裝在同一塊主板上", "用高速通道連好"], ["Another approach:", "commonly, NVIDIA puts", "eight GPUs", "on a single baseboard,", "linked by high-speed connections,"],
- [("other", "另一種做法"), ("nv", "輝達"), ("eight", "八顆"), ("board", "同一塊主板"), ("link", "高速通道")], ["HGX", "8 顆 GPU", "NVLink"], ["輝達 HGX 產品頁"], 0.15),
+("s7", "mechanism", "系統廠再挑要搭哪幾樣。輝達說能組出一百多款。",
+ ["系統廠再挑", "要搭哪幾樣", "輝達說", "能組出一百多款。"], ["Then system makers choose", "which ones to combine.", "NVIDIA says", "over 100 combinations are possible."],
+ [("pick", "再挑"), ("mix", "哪幾樣"), ("nv", "輝達說"), ("many", "一百多款")], ["選配", "100 多種組合"], ["輝達 MGX 產品頁、2023 新聞稿"], 0.0),
+("s8", "mechanism", "另一套做法：常見的是輝達把八顆繪圖晶片裝在同一塊主板上、用高速通道連好，",
+ ["另一套做法", "常見的是輝達把", "八顆繪圖晶片", "裝在同一塊主板上", "用高速通道連好"], ["Another approach:", "commonly, NVIDIA puts", "eight GPUs", "on a single baseboard,", "linked by high-speed connections,"],
+ [("other", "另一套做法"), ("nv", "輝達"), ("eight", "八顆"), ("board", "同一塊主板"), ("link", "高速通道")], ["HGX", "8 顆 GPU", "NVLink"], ["輝達 HGX 產品頁"], 0.15),
 ("s9", "mechanism", "系統廠負責機殼、電源和散熱，",
  ["系統廠負責", "機殼 電源和散熱"], ["while system makers handle", "the chassis, power and cooling,"],
  [("case", "機殼"), ("psu", "電源"), ("cool", "散熱")], ["機殼", "電源", "散熱"], ["輝達 HGX 產品頁、Network World"], 0.0),
@@ -178,9 +178,9 @@ TEQ_AT = {"tEqC": "s4:build-12", "tEqF": "s4:build+12", "tEqO": "s4:arrive-2"}; 
 for lay, a in TEQ_AT.items(): slide(lay, a, TDUR, dx=float(INFO["CART_D"][lay]))   # 推車從側門外橫向推進（起點在畫面外），推完再留在位置格上
 # 12-04 r2（物理必改 3）：小店、大店從畫面左右兩側沿地面水平滑進（不再從天而降）
 slide("tSmall", "s5:size-14", 20, dx=-SDX); slide("tLarge", "s5:size-10", 20, dx=LDX)   # 12-04 r3（物理 r2 建議 1）：小店 size+6、大店 size+10 到位，尺寸牌到位後才出（見 P["s5"] labels，各留 ≥45 幀）
-# ── 站 M（s6–s7）：s6 只有空位置格（念到哪種就亮哪種格）；s7 四種組合輪播（4 顆＋處理器｜2 顆＋處理器＋網路晶片｜1 顆＋處理器＋網路晶片｜全裝），念到一百多種後方湧出縮圖牆 ──
+# ── 站 M（s6–s7）：s6 只有空位置格（念到哪種就亮哪種格）；s7 四種組合輪播（4 顆＋處理器｜2 顆＋處理器＋網路晶片｜1 顆＋處理器＋網路晶片｜全裝），念到一百多款後方湧出縮圖牆 ──
 # 12-04 r2（機構必改 5、物理必改 5）：s6 念到哪種就把實體模組垂直插進格（繪圖晶片 4 片依序、處理器、網路晶片）；
-# s7 選配：①4 顆＋處理器（網路晶片抽出）②2 顆＋處理器＋網路晶片（先抽出 2 片，再插網路晶片）③1 顆＋處理器＋網路晶片 ④念到一百多種全部插回；前一組退完才進下一組
+# s7 選配：①4 顆＋處理器（網路晶片抽出）②2 顆＋處理器＋網路晶片（先抽出 2 片，再插網路晶片）③1 顆＋處理器＋網路晶片 ④念到一百多款全部插回；前一組退完才進下一組
 for k in range(4): plug(f"mG{k}", [(T0, f"s6:gpu{3 * k:+d}")] + ([("s7:nv-6", "s7:many-4")] if k == 1 else [("s7:mix-6", f"s7:many{3 * (k - 2):+d}")] if k >= 2 else []))
 plug("mCpu", [(T0, "s6:cpu")])
 plug("mDpu", [(T0, "s6:dpu"), ("s7:pick-4", "s7:mix+10")])
