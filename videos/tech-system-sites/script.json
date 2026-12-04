@@ -1,0 +1,2702 @@
+{
+ "slug": "tech-system-sites",
+ "title": "AI 伺服器都在台灣組？台灣、墨西哥、德州（組裝地點）（科技透明圈）",
+ "asOf": "2026/12/04",
+ "stage": "three",
+ "styleVersion": 3,
+ "seriesFirst": true,
+ "_開場豁免": "系統廠系列第 6 集：念稿開場不接上一集（自成一題的問句鉤子，#104）→ kicker 不寫「接上集」",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "系統廠：組裝地點",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指（#96）；本棒不配音（系統廠配音聊天室負責），時間軸先依字數估，配音到後 align 對齊"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "AI 伺服器組裝地點",
+    "en": "WHERE AI SERVERS ARE BUILT",
+    "field": "5000 km",
+    "ruler": "1000 km",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "recipe",
+    "label": "比喻：餐廳開分店",
+    "en": "RESTAURANT BRANCHES",
+    "field": "10 m",
+    "ruler": "2 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "tw",
+    "label": "台灣：新產品導入",
+    "en": "TAIWAN: NEW PRODUCT INTRO",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "mx",
+    "label": "墨西哥：整櫃組裝",
+    "en": "MEXICO: RACK ASSEMBLY",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "tx",
+    "label": "德州：設廠與運算模組",
+    "en": "TEXAS: PLANTS & MODULES",
+    "field": "500 km",
+    "ruler": "100 km",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "why",
+    "label": "為什麼去美國",
+    "en": "WHY THE U.S.",
+    "field": "5000 km",
+    "ruler": "1000 km",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "you",
+    "label": "看新聞留意兩件事",
+    "en": "WHAT TO WATCH",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "組裝地點",
+    "en": "ASSEMBLY SITES",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "AI 伺服器",
+   "都在台灣組？"
+  ],
+  "sub": "台灣・墨西哥・德州",
+  "frame": 40
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "台灣做的 AI 伺服器，都在台灣組好嗎？其實組裝線已分到台灣、墨西哥、德州等地。",
+   "tts": "台灣做的 A I 伺服器，都在台灣組好嗎？其實組裝線已分到台灣、墨西哥、德州等地。",
+   "subtitle": {
+    "zh": "台灣做的 AI 伺服器\n都在台灣組好嗎？\n其實組裝線\n已分到台灣\n墨西哥 德州等地。",
+    "en": "Taiwan-made AI servers— | are they all assembled in Taiwan? | Actually, assembly lines | are now split across Taiwan, | Mexico, Texas and more."
+   },
+   "keywords": [
+    "台灣",
+    "墨西哥",
+    "德州"
+   ],
+   "cues": [
+    {
+     "id": "q",
+     "text": "組好嗎",
+     "hl": true
+    },
+    {
+     "id": "line",
+     "text": "組裝線"
+    },
+    {
+     "id": "mx",
+     "text": "墨西哥"
+    },
+    {
+     "id": "tx",
+     "text": "德州",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "見幕 3～5"
+   ],
+   "props": {
+    "hook": {
+     "kicker": "組裝地點",
+     "title": "AI 伺服器都在台灣組？",
+     "size": 76,
+     "top": 196
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shift": [
+     {
+      "layer": "gSea",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gSea",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gSea",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gSea",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gSea",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gSea",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gLand",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gLand",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gLand",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gLand",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gLand",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gLand",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTw",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTw",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTw",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTw",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTw",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTw",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gMx",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gMx",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gMx",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gMx",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gMx",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gMx",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gUs",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gUs",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gUs",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gUs",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gUs",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gUs",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTx",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTx",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTx",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTx",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTx",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTx",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinTw",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinTw",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinTw",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinTw",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinTw",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinTw",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx0",
+      "at": "s1:start-40",
+      "until": "s1:mx+0",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx0",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx0",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx0",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx0",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx0",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx1",
+      "at": "s1:start-40",
+      "until": "s1:mx+2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx1",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx1",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx1",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx1",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx1",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx2",
+      "at": "s1:start-40",
+      "until": "s1:mx+4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx2",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx2",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx2",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx2",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx2",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx3",
+      "at": "s1:start-40",
+      "until": "s1:mx+6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx3",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx3",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx3",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx3",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx3",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx4",
+      "at": "s1:start-40",
+      "until": "s1:mx+8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx4",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx4",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx4",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx4",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx4",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx5",
+      "at": "s1:start-40",
+      "until": "s1:mx+10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx5",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx5",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx5",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx5",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx5",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx6",
+      "at": "s1:start-40",
+      "until": "s1:mx+12",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx6",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx6",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx6",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx6",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx6",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx7",
+      "at": "s1:start-40",
+      "until": "s1:mx+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx7",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx7",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx7",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx7",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcMx7",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx0",
+      "at": "s1:start-40",
+      "until": "s1:tx+0",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx0",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx0",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx0",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx0",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx0",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx1",
+      "at": "s1:start-40",
+      "until": "s1:tx+2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx1",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx1",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx1",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx1",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx1",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx2",
+      "at": "s1:start-40",
+      "until": "s1:tx+4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx2",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx2",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx2",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx2",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx2",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx3",
+      "at": "s1:start-40",
+      "until": "s1:tx+6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx3",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx3",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx3",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx3",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx3",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx4",
+      "at": "s1:start-40",
+      "until": "s1:tx+8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx4",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx4",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx4",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx4",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx4",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx5",
+      "at": "s1:start-40",
+      "until": "s1:tx+10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx5",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx5",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx5",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx5",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx5",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx6",
+      "at": "s1:start-40",
+      "until": "s1:tx+12",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx6",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx6",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx6",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx6",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx6",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx7",
+      "at": "s1:start-40",
+      "until": "s1:tx+14",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx7",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx7",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx7",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx7",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gArcTx7",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinGdl",
+      "at": "s1:start-40",
+      "until": "s1:mx",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "gPinGdl",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinGdl",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinGdl",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinGdl",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinGdl",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinGdl",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinFw",
+      "at": "s1:start-40",
+      "until": "s1:tx",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "gPinFw",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinFw",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinFw",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinFw",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinFw",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinFw",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinHou",
+      "at": "s1:start-40",
+      "until": "s5:fox",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "gPinHou",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinHou",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinHou",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinHou",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinHou",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gPinHou",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gHub",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "gHub",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gHub",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gHub",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gHub",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gHub",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gHub",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTok",
+      "at": "s1:start-40",
+      "until": "s6:land",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "gTok",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTok",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTok",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTok",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTok",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTok",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDash",
+      "at": "s1:start-40",
+      "until": "s6:tariff",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "gDash",
+      "at": "s1:start-40",
+      "until": "s1:line",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDash",
+      "at": "s2:start",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDash",
+      "at": "s3:wis",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDash",
+      "at": "s4:asm",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDash",
+      "at": "s5:wis2",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gDash",
+      "at": "s7:next",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTok",
+      "at": "s1:start-40",
+      "until": "s6:land",
+      "dur": 14,
+      "dy": -1.6
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 0,
+      "y": 11.0,
+      "d": 95.0,
+      "elev": 12
+     },
+     {
+      "at": "line",
+      "dur": 1,
+      "x": -331.268,
+      "y": 0.0,
+      "d": 24.0,
+      "elev": 62
+     },
+     {
+      "at": "mx",
+      "dur": 30,
+      "x": -299.094,
+      "y": 0.0,
+      "d": 300.0,
+      "elev": 70
+     }
+    ],
+    "run": [
+     {
+      "id": "gTwHi",
+      "at": "line",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "gPinTwHi",
+      "at": "line",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "gArcMxFlow",
+      "at": "mx+16",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "gArcTxFlow",
+      "at": "tx+16",
+      "ramp": 6,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "gPinTw",
+      "text": "台灣",
+      "en": "Taiwan",
+      "color": "teal",
+      "at": "line+4",
+      "until": "s2:start-2",
+      "cut": true,
+      "xy": [
+       330,
+       960
+      ],
+      "flag": "TW"
+     },
+     {
+      "part": "gPinGdl",
+      "text": "墨西哥",
+      "en": "Mexico",
+      "color": "amber",
+      "at": "mx+8",
+      "until": "s2:start-2",
+      "cut": true,
+      "xy": [
+       600,
+       960
+      ],
+      "flag": "MX"
+     },
+     {
+      "part": "gPinFw",
+      "text": "德州",
+      "en": "Texas",
+      "color": "blue",
+      "at": "tx+4",
+      "until": "s2:start-2",
+      "cut": true,
+      "xy": [
+       860,
+       960
+      ],
+      "flag": "US"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sites-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "AI 伺服器都在台灣組？",
+      "tag": "",
+      "t": {
+       "q": {
+        "at": "q"
+       },
+       "line": {
+        "at": "line"
+       },
+       "mx": {
+        "at": "mx"
+       },
+       "tx": {
+        "at": "tx"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 8.16,
+   "holdSec": 1.05,
+   "pauseAfter": 1.05
+  },
+  {
+   "id": "s2",
+   "beat": "analogy",
+   "para": 2,
+   "narration": "像餐廳在不同城市開分店：新菜先在本店試做，配方定了各地照著做，每家負責的菜不一定一樣。",
+   "tts": "像餐廳在不同城市開分店：新菜先在本店試做，配方定了各地照著做，每家負責的菜不一定一樣。",
+   "subtitle": {
+    "zh": "像餐廳在不同城市\n開分店\n新菜先在本店試做\n配方定了\n各地照著做\n每家負責的菜\n不一定一樣。",
+    "en": "Like a restaurant opening | branches in different cities: | new dishes are tried at the main shop; | once the recipe is set, | every branch follows it, | but what each branch serves | isn't always the same."
+   },
+   "keywords": [
+    "分店",
+    "本店試做"
+   ],
+   "cues": [
+    {
+     "id": "shop",
+     "text": "開分店",
+     "hl": true
+    },
+    {
+     "id": "new",
+     "text": "本店試做",
+     "hl": true
+    },
+    {
+     "id": "recipe",
+     "text": "配方"
+    },
+    {
+     "id": "each",
+     "text": "各地",
+     "hl": true
+    },
+    {
+     "id": "diff",
+     "text": "每家負責"
+    },
+    {
+     "id": "dish",
+     "text": "不一定一樣",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "我們的比喻"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "recipe",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 60,
+      "y": 4.0,
+      "d": 72.0,
+      "elev": 20
+     },
+     {
+      "at": "diff",
+      "dur": 24,
+      "x": 66,
+      "y": 4.0,
+      "d": 60.0,
+      "elev": 18
+     }
+    ],
+    "run": [],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sites-recipe",
+      "at": "voice-3",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "比喻：餐廳開分店",
+      "tag": "",
+      "t": {
+       "shop": {
+        "at": "shop"
+       },
+       "new": {
+        "at": "new"
+       },
+       "recipe": {
+        "at": "recipe"
+       },
+       "each": {
+        "at": "each"
+       },
+       "diff": {
+        "at": "diff"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 9.61,
+   "holdSec": 1.05,
+   "headSec": 0.15,
+   "pauseAfter": 1.05
+  },
+  {
+   "id": "s3",
+   "beat": "taiwan",
+   "para": 3,
+   "narration": "伺服器也是這樣：緯創說新產品先在台灣導入試做；輝達也說新機櫃的零組件在台灣匯集。",
+   "tts": "伺服器也是這樣：緯創說新產品先在台灣導入試做；輝達也說新機櫃的零組件在台灣匯集。",
+   "subtitle": {
+    "zh": "伺服器也是這樣\n緯創說新產品\n先在台灣導入試做\n輝達也說\n新機櫃的零組件\n在台灣匯集。",
+    "en": "Servers work the same way: | Wistron says new products | are first trial-built in Taiwan; | NVIDIA also says | parts for its new racks | come together in Taiwan."
+   },
+   "keywords": [
+    "緯創",
+    "輝達",
+    "台灣"
+   ],
+   "cues": [
+    {
+     "id": "wis",
+     "text": "緯創",
+     "co": true
+    },
+    {
+     "id": "npi",
+     "text": "導入試做",
+     "hl": true
+    },
+    {
+     "id": "nv",
+     "text": "輝達",
+     "co": true
+    },
+    {
+     "id": "parts",
+     "text": "零組件",
+     "hl": true
+    },
+    {
+     "id": "hub",
+     "text": "匯集",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "緯創高層受訪（聯合報 9647485）",
+    "輝達部落格：新一代機櫃元件在台灣多個廠區匯集"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "tw",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": -331.268,
+      "y": 0.0,
+      "d": 24.0,
+      "elev": 62
+     },
+     {
+      "at": "wis",
+      "dur": 1,
+      "x": 120,
+      "y": 8.0,
+      "d": 64.0,
+      "elev": 30
+     },
+     {
+      "at": "nv",
+      "dur": 1,
+      "x": 120,
+      "y": 6.0,
+      "d": 80.0,
+      "elev": 40
+     }
+    ],
+    "run": [
+     {
+      "id": "gHubHi",
+      "at": "start",
+      "ramp": 6,
+      "until": "s3:wis"
+     },
+     {
+      "id": "gHubFlow0",
+      "at": "start",
+      "ramp": 6,
+      "until": "s3:wis"
+     },
+     {
+      "id": "gHubFlow1",
+      "at": "start",
+      "ramp": 6,
+      "until": "s3:wis"
+     },
+     {
+      "id": "gHubFlow2",
+      "at": "start",
+      "ramp": 6,
+      "until": "s3:wis"
+     },
+     {
+      "id": "gHubFlow3",
+      "at": "start",
+      "ramp": 6,
+      "until": "s3:wis"
+     }
+    ],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sites-tw",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "台灣：新產品先在這裡試做",
+      "tag": "",
+      "t": {
+       "wis": {
+        "at": "wis"
+       },
+       "npi": {
+        "at": "npi"
+       },
+       "nv": {
+        "at": "nv"
+       },
+       "parts": {
+        "at": "parts"
+       },
+       "hub": {
+        "at": "hub"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 9.17,
+   "holdSec": 1.05,
+   "headSec": 0.15,
+   "pauseAfter": 1.05
+  },
+  {
+   "id": "s4",
+   "beat": "mexico",
+   "para": 4,
+   "narration": "墨西哥這站，鴻海在瓜達拉哈拉一帶，組裝輝達的整櫃伺服器。",
+   "tts": "墨西哥這站，鴻海在瓜達拉哈拉一帶，組裝輝達的整櫃伺服器。",
+   "subtitle": {
+    "zh": "墨西哥這站\n鴻海在瓜達拉哈拉一帶\n組裝輝達的\n整櫃伺服器。",
+    "en": "In Mexico, | Foxconn, around Guadalajara, | assembles NVIDIA's | full-rack servers."
+   },
+   "keywords": [
+    "鴻海",
+    "墨西哥",
+    "輝達"
+   ],
+   "cues": [
+    {
+     "id": "mx",
+     "text": "墨西哥",
+     "hl": true
+    },
+    {
+     "id": "fox",
+     "text": "鴻海",
+     "co": true
+    },
+    {
+     "id": "gdl",
+     "text": "瓜達拉哈拉",
+     "hl": true
+    },
+    {
+     "id": "asm",
+     "text": "組裝"
+    },
+    {
+     "id": "nv",
+     "text": "輝達",
+     "co": true
+    },
+    {
+     "id": "rack",
+     "text": "整櫃",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "路透 2024-10",
+    "Expansión 2025-04-07",
+    "輝達 GB200 NVL72 產品頁"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "mx",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": -269.186,
+      "y": 0.0,
+      "d": 70.0,
+      "elev": 58
+     },
+     {
+      "at": "asm",
+      "dur": 1,
+      "x": 180,
+      "y": 11.0,
+      "d": 90.0,
+      "elev": 14
+     }
+    ],
+    "run": [
+     {
+      "id": "gMxHi",
+      "at": "start",
+      "ramp": 6,
+      "until": "s4:asm"
+     },
+     {
+      "id": "gPinGdlHi",
+      "at": "start",
+      "ramp": 6,
+      "until": "s4:asm"
+     }
+    ],
+    "labels": [
+     {
+      "part": "gPinGdl",
+      "text": "瓜達拉哈拉一帶",
+      "en": "Guadalajara area",
+      "color": "amber",
+      "at": "start+6",
+      "until": "s4:asm",
+      "cut": true,
+      "xy": [
+       540,
+       960
+      ],
+      "flag": "MX"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sites-mxa",
+      "at": "voice-3",
+      "until": "s4:asm",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "墨西哥這站",
+      "tag": "",
+      "t": {
+       "fox": {
+        "at": "fox"
+       },
+       "gdl": {
+        "at": "gdl"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "sites-mx",
+      "at": "s4:asm",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "墨西哥：組整櫃",
+      "tag": "",
+      "t": {
+       "fox": {
+        "at": "asm"
+       },
+       "gdl": {
+        "at": "asm"
+       },
+       "asm": {
+        "at": "asm"
+       },
+       "nv": {
+        "at": "nv"
+       },
+       "rack": {
+        "at": "rack"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.59,
+   "holdSec": 1.05,
+   "headSec": 0.15,
+   "pauseAfter": 1.05
+  },
+  {
+   "id": "s5",
+   "beat": "texas",
+   "para": 5,
+   "narration": "德州這站，輝達二〇二五年宣布與鴻海、緯創在德州設廠；緯創沃斯堡新廠二〇二六年七月開幕，做輝達運算模組。",
+   "tts": "德州這站，輝達二零二五年宣布與鴻海、緯創在德州設廠；緯創沃斯堡新廠二零二六年七月開幕，做輝達運算模組。",
+   "subtitle": {
+    "zh": "德州這站\n輝達二〇二五年宣布\n與鴻海 緯創在德州設廠\n緯創沃斯堡新廠\n二〇二六年七月開幕\n做輝達運算模組。",
+    "en": "In Texas, | NVIDIA announced in 2025 | plants with Foxconn and Wistron; | Wistron's new Fort Worth plant | opened in July 2026, | making NVIDIA compute modules."
+   },
+   "keywords": [
+    "輝達",
+    "鴻海",
+    "緯創",
+    "沃斯堡"
+   ],
+   "cues": [
+    {
+     "id": "tx",
+     "text": "德州",
+     "hl": true
+    },
+    {
+     "id": "nv",
+     "text": "輝達",
+     "co": true
+    },
+    {
+     "id": "y25",
+     "text": "二〇二五年宣布",
+     "hl": true
+    },
+    {
+     "id": "fox",
+     "text": "鴻海",
+     "hl": true
+    },
+    {
+     "id": "wis",
+     "text": "緯創",
+     "hl": true
+    },
+    {
+     "id": "set",
+     "text": "設廠",
+     "hl": true
+    },
+    {
+     "id": "wis2",
+     "text": "緯創沃斯堡",
+     "co": true
+    },
+    {
+     "id": "fw",
+     "text": "沃斯堡",
+     "hl": true
+    },
+    {
+     "id": "open",
+     "text": "七月開幕",
+     "hl": true
+    },
+    {
+     "id": "nv2",
+     "text": "做輝達",
+     "co": true
+    },
+    {
+     "id": "mod",
+     "text": "運算模組",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "輝達部落格 2025-04-14",
+    "輝達部落格〈Built in Fort Worth〉2026-07",
+    "中央社 Focus Taiwan 2026-07-22"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "tx",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": -267.826,
+      "y": 0.0,
+      "d": 95.0,
+      "elev": 58
+     },
+     {
+      "at": "wis2",
+      "dur": 1,
+      "x": 240,
+      "y": 3.0,
+      "d": 130.0,
+      "elev": 24
+     },
+     {
+      "at": "nv2",
+      "dur": 1,
+      "x": 300,
+      "y": 0.0,
+      "d": 85.0,
+      "elev": 55
+     }
+    ],
+    "run": [
+     {
+      "id": "gTxHi",
+      "at": "start",
+      "ramp": 6,
+      "until": "s5:wis2"
+     },
+     {
+      "id": "gPinFwHi",
+      "at": "wis",
+      "ramp": 6,
+      "until": "s5:wis2"
+     },
+     {
+      "id": "gPinHouHi",
+      "at": "fox",
+      "ramp": 6,
+      "until": "s5:wis2"
+     }
+    ],
+    "labels": [
+     {
+      "part": "gPinHou",
+      "text": "休士頓",
+      "en": "Houston",
+      "color": "blue",
+      "at": "fox+4",
+      "until": "s5:wis2",
+      "cut": true,
+      "xy": [
+       700,
+       960
+      ],
+      "flag": "US"
+     },
+     {
+      "part": "gPinFw",
+      "text": "德州",
+      "en": "Texas",
+      "color": "blue",
+      "at": "tx+4",
+      "until": "s5:wis2",
+      "cut": true,
+      "xy": [
+       330,
+       960
+      ],
+      "flag": "US"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sites-tx",
+      "at": "voice-3",
+      "until": "s5:wis2",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "德州：輝達宣布設廠",
+      "tag": "",
+      "t": {
+       "nv": {
+        "at": "nv"
+       },
+       "y25": {
+        "at": "y25"
+       },
+       "fox": {
+        "at": "fox"
+       },
+       "wis": {
+        "at": "wis"
+       },
+       "set": {
+        "at": "set"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "sites-fw",
+      "at": "s5:wis2",
+      "until": "s5:nv2",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "德州：緯創沃斯堡新廠",
+      "tag": "",
+      "t": {
+       "wis": {
+        "at": "wis2"
+       },
+       "fw": {
+        "at": "fw"
+       },
+       "open": {
+        "at": "open"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "sites-mod",
+      "at": "s5:nv2",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "德州：做運算模組",
+      "tag": "",
+      "t": {
+       "nv": {
+        "at": "nv2"
+       },
+       "mod": {
+        "at": "mod"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 11.11,
+   "holdSec": 1.05,
+   "headSec": 0.15,
+   "pauseAfter": 1.05
+  },
+  {
+   "id": "s6",
+   "beat": "reason",
+   "para": 6,
+   "narration": "為什麼去美國？緯創董事長說：台灣土地電力有限、真正的市場在美國，還有美墨關稅風險。",
+   "tts": "為什麼去美國？緯創董事長說：台灣土地電力有限、真正的市場在美國，還有美墨關稅風險。",
+   "subtitle": {
+    "zh": "為什麼去美國？\n緯創董事長說\n台灣土地電力有限\n真正的市場在美國\n還有美墨關稅風險。",
+    "en": "Why the U.S.? | Wistron's chairman says: | Taiwan's land and power are limited, | the real market is in the U.S., | and there's U.S.–Mexico tariff risk."
+   },
+   "keywords": [
+    "緯創",
+    "關稅"
+   ],
+   "cues": [
+    {
+     "id": "why",
+     "text": "為什麼"
+    },
+    {
+     "id": "wis",
+     "text": "緯創",
+     "co": true
+    },
+    {
+     "id": "land",
+     "text": "土地電力",
+     "hl": true
+    },
+    {
+     "id": "mkt",
+     "text": "市場在美國",
+     "hl": true
+    },
+    {
+     "id": "tariff",
+     "text": "關稅",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "商業週刊 3022037",
+    "數位時代 91589",
+    "中央社 2025-08-27"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "why",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": -299.094,
+      "y": 0.0,
+      "d": 300.0,
+      "elev": 70
+     }
+    ],
+    "run": [
+     {
+      "id": "gTwHi",
+      "at": "land",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "gUsHi",
+      "at": "mkt",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "gDashHi",
+      "at": "tariff",
+      "ramp": 6,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sites-why",
+      "at": "voice-3",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "為什麼去美國？",
+      "tag": "限緯創",
+      "t": {
+       "why": {
+        "at": "why"
+       },
+       "wis": {
+        "at": "wis"
+       },
+       "land": {
+        "at": "land"
+       },
+       "mkt": {
+        "at": "mkt"
+       },
+       "tariff": {
+        "at": "tariff"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 8.96,
+   "holdSec": 1.05,
+   "headSec": 0.15,
+   "pauseAfter": 1.05
+  },
+  {
+   "id": "s7",
+   "beat": "you",
+   "para": 7,
+   "narration": "所以看到系統廠新聞，留意海外廠開了沒、做哪一層。下一集：組筆電和組一櫃伺服器，差在哪。",
+   "tts": "所以看到系統廠新聞，留意海外廠開了沒、做哪一層。下一集：組筆電和組一櫃伺服器，差在哪。",
+   "subtitle": {
+    "zh": "所以看到系統廠新聞\n留意海外廠\n開了沒 做哪一層。\n下一集\n組筆電和\n組一櫃伺服器\n差在哪。",
+    "en": "So when you see system-maker news, | check the overseas plants: | open yet? which layer? | Next episode: | building a laptop vs. | building a full server rack— | what's the difference?"
+   },
+   "keywords": [
+    "開了沒",
+    "做哪一層"
+   ],
+   "cues": [
+    {
+     "id": "news",
+     "text": "系統廠新聞",
+     "hl": true
+    },
+    {
+     "id": "open",
+     "text": "開了沒",
+     "hl": true
+    },
+    {
+     "id": "layer",
+     "text": "做哪一層",
+     "hl": true
+    },
+    {
+     "id": "next",
+     "text": "下一集"
+    },
+    {
+     "id": "nb",
+     "text": "筆電",
+     "hl": true
+    },
+    {
+     "id": "rack",
+     "text": "一櫃伺服器"
+    },
+    {
+     "id": "diff",
+     "text": "差在哪",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "我們的整理"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "you",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": -299.094,
+      "y": 0.0,
+      "d": 300.0,
+      "elev": 70
+     },
+     {
+      "at": "next",
+      "dur": 1,
+      "x": 356,
+      "y": 8.0,
+      "d": 50.0,
+      "elev": 18
+     },
+     {
+      "at": "rack",
+      "dur": 30,
+      "x": 360,
+      "y": 10.0,
+      "d": 100.0,
+      "elev": 14
+     }
+    ],
+    "run": [
+     {
+      "id": "gPinTwHi",
+      "at": "open",
+      "ramp": 6,
+      "until": "s7:next"
+     },
+     {
+      "id": "gPinGdlHi",
+      "at": "open",
+      "ramp": 6,
+      "until": "s7:next"
+     },
+     {
+      "id": "gPinFwHi",
+      "at": "open",
+      "ramp": 6,
+      "until": "s7:next"
+     }
+    ],
+    "labels": [
+     {
+      "part": "gPinTw",
+      "text": "開了沒／做哪一層",
+      "en": "Open? Which layer?",
+      "color": "teal",
+      "at": "news+10",
+      "until": "s7:next",
+      "cut": true,
+      "xy": [
+       300,
+       960
+      ],
+      "flag": "TW"
+     },
+     {
+      "part": "gPinGdl",
+      "text": "開了沒／做哪一層",
+      "en": "Open? Which layer?",
+      "color": "amber",
+      "at": "news+25",
+      "until": "s7:next",
+      "cut": true,
+      "xy": [
+       620,
+       960
+      ],
+      "flag": "MX"
+     },
+     {
+      "part": "gPinFw",
+      "text": "開了沒／做哪一層",
+      "en": "Open? Which layer?",
+      "color": "blue",
+      "at": "news+40",
+      "until": "s7:next",
+      "cut": true,
+      "xy": [
+       860,
+       330
+      ],
+      "flag": "US"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sites-news",
+      "at": "voice-3",
+      "until": "s7:next",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "看新聞留意兩件事",
+      "tag": "",
+      "t": {
+       "news": {
+        "at": "news"
+       },
+       "open": {
+        "at": "open"
+       },
+       "layer": {
+        "at": "layer"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "sites-next",
+      "at": "s7:next",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "下一集",
+      "tag": "",
+      "t": {
+       "next": {
+        "at": "next"
+       },
+       "nb": {
+        "at": "nb"
+       },
+       "rack": {
+        "at": "rack"
+       },
+       "diff": {
+        "at": "diff"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 9.17,
+   "holdSec": 1.05,
+   "headSec": 0.15,
+   "pauseAfter": 1.05
+  },
+  {
+   "id": "s8",
+   "beat": "cta",
+   "para": 8,
+   "narration": "留言「組裝地點」，我把完整解說傳給你。",
+   "tts": "留言「組裝地點」，我把完整解說傳給你。",
+   "subtitle": {
+    "zh": "留言「組裝地點」\n我把完整解說\n傳給你。",
+    "en": "Comment \"assembly sites\" | and I'll send you | the full explainer."
+   },
+   "keywords": [
+    "組裝地點"
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "組裝地點"
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "end",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 360,
+      "y": 10.0,
+      "d": 100.0,
+      "elev": 14
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sites-cta",
+      "at": "voice-3",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "想看完整解說？",
+      "tag": "",
+      "t": {
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.43,
+   "holdSec": 1.05,
+   "headSec": 0.15
+  },
+  {
+   "id": "s9",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "trail": [
+      "台灣・墨西哥・德州",
+      "各地做的層不一定一樣"
+     ],
+     "comment": "組裝地點",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}

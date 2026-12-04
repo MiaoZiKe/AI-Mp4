@@ -36,7 +36,7 @@ S = [
 ("s4", "mexico", "墨西哥這站，鴻海在瓜達拉哈拉一帶，組裝輝達的整櫃伺服器。",
  ["墨西哥這站", "鴻海在瓜達拉哈拉一帶", "組裝輝達的", "整櫃伺服器。"],
  ["In Mexico,", "Foxconn, around Guadalajara,", "assembles NVIDIA's", "full-rack servers."],
- [("mx", "墨西哥", "hl"), ("fox", "鴻海", "co"), ("gdl", "瓜達拉哈拉", "hl"), ("asm", "組裝", "hl"), ("nv", "輝達", "co"), ("rack", "整櫃", "hl")], ["鴻海", "墨西哥", "輝達"],
+ [("mx", "墨西哥", "hl"), ("fox", "鴻海", "co"), ("gdl", "瓜達拉哈拉", "hl"), ("asm", "組裝", ""), ("nv", "輝達", "co"), ("rack", "整櫃", "hl")], ["鴻海", "墨西哥", "輝達"],
  ["路透 2024-10", "Expansión 2025-04-07", "輝達 GB200 NVL72 產品頁"], 0.15),
 ("s5", "texas", "德州這站，輝達二〇二五年宣布與鴻海、緯創在德州設廠；緯創沃斯堡新廠二〇二六年七月開幕，做輝達運算模組。",
  ["德州這站", "輝達二〇二五年宣布", "與鴻海 緯創在德州設廠", "緯創沃斯堡新廠", "二〇二六年七月開幕", "做輝達運算模組。"],
@@ -139,10 +139,10 @@ TW, MX, US, TXC, PAC = G["twC"], G["mxC"], G["usC"], G["txC"], G["pacC"]
 # ── 站別時間窗（硬切：站與站相隔 60 以上，不平移經過別站）──
 STA = {
  "d": [(T0, "s1:line")],
- "g": [("s1:line", "s2:start"), ("s3:start", "s3:wis"), ("s4:start", "s4:fox"), ("s5:start", "s5:wis2"), ("s6:start", "s7:next")],
+ "g": [("s1:line", "s2:start"), ("s3:start", "s3:wis"), ("s4:start", "s4:asm"), ("s5:start", "s5:wis2"), ("s6:start", "s7:next")],
  "k": [("s2:start", "s3:start")],
  "p": [("s3:wis", "s4:start")],
- "a": [("s4:fox", "s5:start")],
+ "a": [("s4:asm", "s5:start")],
  "f": [("s5:wis2", "s5:nv2")],
  "c": [("s5:nv2", "s6:start")],
  "e": [("s7:next", FAR)],
@@ -158,7 +158,7 @@ def arc_grow(name, at, step=2):
         if has(lay):
             # 先把地圖站預設的時間窗拿掉，改成「念到後依序出現、到 s7:next 一起收」
             VIS[:] = [v for v in VIS if v.get("layer") != lay]
-            vis(lay, [(at_off(at, s * step), "s2:start"), ("s3:start", "s3:wis"), ("s4:start", "s4:fox"), ("s5:start", "s5:wis2"), ("s6:start", "s7:next")])
+            vis(lay, [(at_off(at, s * step), "s2:start"), ("s4:start", "s4:asm"), ("s5:start", "s5:wis2"), ("s6:start", "s7:next")])
 arc_grow("Mx", "s1:mx", 2); arc_grow("Tx", "s1:tx", 2)
 def gwin(lay, start):   # 地圖站的層：從 start 起才出現（之後跟著地圖站時間窗）
     if not has(lay): return
@@ -210,17 +210,18 @@ for k, part in enumerate(["pCase", "pTray", "pCold", "pPsu"]):
     d = (I.get("P_CART_OFF") or {}).get(part, {"dx": [-30, 30, -30, 30][k]})
     move(part, f"s3:nv+{6 + k * 6}", 34, **d)   # 四台推車從畫面外推進中央組裝區（加減速；輪子轉角見 gen-model WHEEL_ACT）
 P["s4"] = {"zoom": [{"to": "mx", "at": CC, "dur": 1}],
- "shot": [S_("mxMap", "start"), S_("a", "fox")],
- "run": [r for r in [run("gMxHi", "start", "s4:fox", 6), run("gPinGdlHi", "start", "s4:fox", 6)] if r],
- "labels": [lab("gPinGdl", "瓜達拉哈拉一帶", "Guadalajara area", "amber", "start+6", "s4:fox", xy=[540, 960], flag="MX")] + ([lab("aRack", "整櫃", "Full rack", "amber", "rack", "end", xy=[860, 330])] if "aRack" in MODEL["anchors"] else []),
- "overlay": [sec("sites-mx", C, nxt("s4"), "墨西哥：組整櫃", "", {"fox": "fox", "gdl": "gdl", "asm": "asm", "nv": "nv", "rack": "rack"}, cut=True)]}
+ "shot": [S_("mxMap", "start"), S_("a", "asm")],
+ "run": [r for r in [run("gMxHi", "start", "s4:asm", 6), run("gPinGdlHi", "start", "s4:asm", 6)] if r],
+ "labels": [lab("gPinGdl", "瓜達拉哈拉一帶", "Guadalajara area", "amber", "start+6", "s4:asm", xy=[540, 960], flag="MX")] + ([lab("aRack", "整櫃", "Full rack", "amber", "rack", "end", xy=[860, 330])] if "aRack" in MODEL["anchors"] else []),
+ "overlay": [sec("sites-mxa", C, "s4:asm", "墨西哥這站", "", {"fox": "fox", "gdl": "gdl"}, cut=True),
+             sec("sites-mx", "s4:asm", nxt("s4"), "墨西哥：組整櫃", "", {"fox": "asm", "gdl": "asm", "asm": "asm", "nv": "nv", "rack": "rack"}, cut=True)]}
 for k, lay in enumerate([l for l in ("aTrayBot", "aTrayMid", "aTrayTop") if has(l)]):
-    move(lay, f"s4:asm+{k * 10}", 18, dz=float(I.get("A_TRAY_DZ", 9.0)))   # 托盤沿滑軌推入（只沿 −z）
+    move(lay, f"s4:asm+{10 + k * 10}", 18, dz=float(I.get("A_TRAY_DZ", 9.0)))   # 托盤沿滑軌推入（只沿 −z）
 P["s5"] = {"zoom": [{"to": "tx", "at": CC, "dur": 1}],
  "shot": [S_("txMap", "start"), S_("f", "wis2"), S_("c", "nv2")],
  "run": [r for r in [run("gTxHi", "start", "s5:wis2", 6), run("gPinFwHi", "wis", "s5:wis2", 6), run("gPinHouHi", "fox", "s5:wis2", 6),
          run("cGpuHi", "mod", "s6:start", 8) if "cGpuHi" in MODEL["actions"] else None, run("cCpuHi", "mod+10", "s6:start", 8) if "cCpuHi" in MODEL["actions"] else None] if r],
- "labels": [lab("gPinHou", "休士頓", "Houston", "blue", "fox+4", "s5:wis2", xy=[700, 960], flag="US"), lab("gPinFw", "德州", "Texas", "blue", "wis+4", "s5:wis2", xy=[330, 960], flag="US")]
+ "labels": [lab("gPinHou", "休士頓", "Houston", "blue", "fox+4", "s5:wis2", xy=[700, 960], flag="US"), lab("gPinFw", "德州", "Texas", "blue", "tx+4", "s5:wis2", xy=[330, 960], flag="US")]
            + [lab(a, t, e, "blue", "mod+4", "end", xy=xy) for a, t, e, xy in [("cGpu", "繪圖晶片", "GPU", [300, 330]), ("cCpu", "處理器", "CPU", [800, 330])] if a in MODEL["anchors"]],
  "overlay": [sec("sites-tx", C, "s5:wis2", "德州：輝達宣布設廠", "", {"nv": "nv", "y25": "y25", "fox": "fox", "wis": "wis", "set": "set"}, cut=True),
              sec("sites-fw", "s5:wis2", "s5:nv2", "德州：緯創沃斯堡新廠", "", {"wis": "wis2", "fw": "fw", "open": "open"}, cut=True),
@@ -233,14 +234,14 @@ P["s6"] = {"zoom": [{"to": "why", "at": CC, "dur": 1}],
 P["s7"] = {"zoom": [{"to": "you", "at": CC, "dur": 1}],
  "shot": [S_("pac", "start"), S_("e", "next"), S_("eWide", "rack", 30)],
  "run": [r for r in [run("gPinTwHi", "open", "s7:next", 6), run("gPinGdlHi", "open", "s7:next", 6), run("gPinFwHi", "open", "s7:next", 6)] if r],
- "labels": [lab("gPinTw", "開了沒／做哪一層", "Open? Which layer?", "teal", "open", "s7:next", xy=[300, 960], flag="TW"),
-            lab("gPinGdl", "開了沒／做哪一層", "Open? Which layer?", "amber", "open+6", "s7:next", xy=[620, 960], flag="MX"),
-            lab("gPinFw", "開了沒／做哪一層", "Open? Which layer?", "blue", "open+12", "s7:next", xy=[860, 330], flag="US")],
+ "labels": [lab("gPinTw", "開了沒／做哪一層", "Open? Which layer?", "teal", "news+10", "s7:next", xy=[250, 960], flag="TW"),
+            lab("gPinGdl", "開了沒／做哪一層", "Open? Which layer?", "amber", "news+25", "s7:next", xy=[760, 960], flag="MX"),
+            lab("gPinFw", "開了沒／做哪一層", "Open? Which layer?", "blue", "news+40", "s7:next", xy=[780, 330], flag="US")],
  "overlay": [sec("sites-news", C, "s7:next", "看新聞留意兩件事", "", {"news": "news", "open": "open", "layer": "layer"}, cut=True),
              sec("sites-next", "s7:next", nxt("s7"), "下一集", "", {"next": "next", "nb": "nb", "rack": "rack", "diff": "diff"}, cut=True)]}
 if has("eTray"): VIS.append({"layer": "eTray", "at": "s7:rack+6", "until": FAR, "dur": 18, "dz": float(I.get("E_TRAY_DZ", 6.0))})   # 托盤沿滑軌抽出一層（加減速）
 P["s8"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [S_("eWide", CC, 1)],
+ "shot": [S_("eWide", "start", 1)],
  "overlay": [sec("sites-cta", C, nxt("s8"), "想看完整解說？", "", {"kw": "kw", "send": "send"}, cut=True)]}
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
@@ -299,11 +300,13 @@ if os.path.exists(_tlp):
         for a, b in zip(keys, keys[1:] + [end]):
             if (b - a) < 45: bad_shot.append((s["id"], "鏡頭", a, round((b - a) / 30, 2)))
         co = [c for c in s["cues"] if c.get("co")]
+        bnd = sorted({fr(s["id"], c["id"]) for c in co} | {fr(s["id"], o["at"]) for o in s["props"].get("overlay", [])} | {min(end, fr(s["id"], o["until"])) for o in s["props"].get("overlay", [])} | {end})
         for j, c in enumerate(co):
             a = fr(s["id"], c["id"]); b = fr(s["id"], co[j + 1]["id"]) if j + 1 < len(co) else end
             d = (b - a) / 30; minco = min(minco, d); need = 2.5 if c["text"] in ("輝達", "做輝達") else 2.0
             if d < need: bad_shot.append((s["id"], c["text"], "公司卡", round(d, 2), "<", need))
-            inside = [k for k in keys if a < k < b]
+            b2 = next(x for x in bnd if x > a)   # 這家公司亮著的那一段（到下一家、換卡或幕尾）
+            inside = [k for k in keys if a < k < b2]
             if inside: bad_shot.append((s["id"], c["text"], "公司卡期間換鏡", inside))
     print(f"鏡頭最短 {mins:.2f} 秒；公司卡最短 {minco:.2f} 秒；不足：{bad_shot}")
 open(os.path.join(HERE, "_tts.txt"), "w").write("\n\n".join(s["tts"] for s in scenes if s.get("tts")))

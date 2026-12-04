@@ -58,7 +58,7 @@ def prep(ring, eps, minA):
     return r
 def load(fn): return json.load(open(os.path.join(NE, fn)))["features"]
 
-palette = {"gSea": "#C7DCEB", "gSeaEdge": "#9FBFD6", "gLand": "#ECEFF3", "gLandSide": "#C3CAD4", "gTw": "#1FB5A3", "gMx": "#E59A3A", "gUs": "#7F93D9", "gTx": "#4D63C6",
+palette = {"gSea": "#A9CBE3", "gSeaEdge": "#9FBFD6", "gLand": "#DCE1E8", "gLandSide": "#C3CAD4", "gTw": "#1FB5A3", "gMx": "#E59A3A", "gUs": "#7F93D9", "gTx": "#4D63C6",
            "gPinTw": "#0E8C7E", "gPinMx": "#B86A12", "gPinUs": "#3348A8", "gArc": "#FF4FA3", "gDash": "#FFD54A", "gGrid": "#AFC6D8", "gFrame": "#5C6B80", "gWood": "#8A6A4A",
            "gTok": "#F3F5F8", "gTokR": "#5E6B82", "gTower": "#7D8CA6", "gFlow": "#22C2B0"}
 M = lambda kind, color, **o: dict(kind=kind, color=color, **o)
@@ -121,10 +121,10 @@ LAY("gTx", [6, 0.6, R3(GX + uv(-99, 31)[0]), 0.3]); polypart("gTxLand", "gTx", t
 PINS = {"Tw": (120.9, 23.7, "gPinTw"), "Gdl": (-103.35, 20.67, "gPinMx"), "Hou": (-95.37, 29.76, "gPinUs"), "Fw": (-97.33, 32.75, "gPinUs")}
 for k, (lon, lat, mat) in PINS.items():
     x, _, z = W(lon, lat); lay = f"gPin{k}"; LAY(lay, [0.8, 2.2, x, 1.1])
-    P(id=f"{lay}Base", layer=lay, shape="cyl", size=[0.32, 0.06], rot=[90, 0, 0], pos=[x, 0.42, z], mat=mat)
-    P(id=f"{lay}Stem", layer=lay, shape="cyl", size=[0.05, 1.4], rot=[90, 0, 0], pos=[x, 1.12, z], mat="gPinStem")
-    P(id=f"{lay}Head", layer=lay, shape="sphere", size=[0.3], pos=[x, 1.95, z], mat=mat)
-    anchors[lay] = {"layer": lay, "p": [x, 2.2, z], "dx": 0, "dy": -100}
+    P(id=f"{lay}Base", layer=lay, shape="cyl", size=[0.2, 0.05], rot=[90, 0, 0], pos=[x, 0.42, z], mat=mat)
+    P(id=f"{lay}Stem", layer=lay, shape="cyl", size=[0.035, 0.9], rot=[90, 0, 0], pos=[x, 0.87, z], mat="gPinStem")
+    P(id=f"{lay}Head", layer=lay, shape="sphere", size=[0.18], pos=[x, 1.4, z], mat=mat)
+    anchors[lay] = {"layer": lay, "p": [x, 1.6, z], "dx": 0, "dy": -100}
     actions[f"{lay}Hi"] = {"type": "pulse", "_說明": "圖釘念到時亮", "parts": [f"{lay}Head", f"{lay}Base"], "color": "gArc" if k == "Tw" else "gDash", "glow": 1.2, "freq": 1.0, "halo": 0.6}
 
 # 弧線：台灣→瓜達拉哈拉、台灣→沃斯堡；拋物弧（中段抬高 7），每段一串小球，分 8 段各一層（genscript 依序顯示＝弧線往前長）

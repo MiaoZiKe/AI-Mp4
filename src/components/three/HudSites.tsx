@@ -33,7 +33,8 @@ const Row: React.FC<{ x: number; y: number; t: string; c: string; a: number; px?
 const Arr: React.FC<{ x1: number; y: number; x2: number; c: string; w?: number }> = ({ x1, y, x2, c, w = 4 }) => { const d = Math.sign(x2 - x1) || 1; return (
   <g><line x1={x1} y1={y} x2={x2 - d * 8} y2={y} stroke={c} strokeWidth={w} /><path d={`M${x2},${y} L${x2 - d * 14},${y - 8} L${x2 - d * 14},${y + 8} Z`} fill={c} /></g>); };
 // LOGO 白板：全程 100% 不透明（video_rules 審片反覆退件項：2D 卡 LOGO／國旗全程不透明），念到時框變琥珀色
-const LogoPlate: React.FC<{ id: string; x: number; y: number; w: number; h: number; a: number; lh?: number; show?: number }> = ({ id, x, y, w, h, a, lh = 52, show = 1 }) => {
+const LogoPlate: React.FC<{ id: string; x: number; y: number; w: number; h: number; a: number; lh?: number; show?: number }> = ({ id, x, y, w, h, a, lh = 52, show }) => {
+  if (show === undefined) show = a > 0.02 ? 1 : 0;
   const lw = Math.min(logoW(id, lh), w - 40), hh = lw < logoW(id, lh) ? lh * lw / logoW(id, lh) : lh;
   return (<g opacity={show}><rect x={x} y={y} width={w} height={h} fill="#FFFFFF" stroke={a > 0.5 ? H.amber : H.lineSoft} strokeWidth={a > 0.5 ? 4 : 1.5} />
     <LogoSvg id={id} x={x + (w - lw) / 2} y={y + (h - hh) / 2} h={hh} /></g>);
@@ -84,7 +85,7 @@ const Tw: React.FC<P> = ({ o, f, k }) => {
     <LogoPlate id="wistron" x={24} y={CT + 10} w={200} h={74} a={wi} lh={34} />
     <text x={240} y={CT + 46} style={zh(30, H.text, 900)} opacity={al(wi)}>緯創說：</text>
     <text x={240} y={CT + 86} style={zh(30, H.text, 900)} opacity={al(np)}>新產品先在台灣導入試做</text>
-    <LogoPlate id="nvidia" x={24} y={CT + 118} w={200} h={74} a={nv} lh={34} show={nv > 0.02 ? 1 : 0} />
+    <LogoPlate id="nvidia" x={24} y={CT + 118} w={200} h={74} a={nv} lh={34} />
     <text x={240} y={CT + 154} style={zh(30, H.text, 900)} opacity={al(nv)}>輝達說：</text>
     <text x={240} y={CT + 194} style={zh(30, H.text, 900)} opacity={al(pa)}>新機櫃零組件在台灣匯集</text>
     <g opacity={al(Math.max(pa, hb))}><path d={twPath(ox, oy, kk)} fill="#DDF4F0" stroke={TWC} strokeWidth={3} />
@@ -105,8 +106,20 @@ const Mx: React.FC<P> = ({ o, f, k }) => {
     <text x={350} y={CT + 46} style={zh(30, H.text, 900)} opacity={al(as)}>在這裡組裝</text>
     <Box x={350} y={CT + 70} w={270} h={96} t="整櫃伺服器" a={rk} hi px={34} />
     <text x={350} y={CT + 204} style={zh(26, H.text2, 800)} opacity={al(rk)}>GB200 NVL72 整櫃</text>
-    <LogoPlate id="nvidia" x={660} y={CT + 10} w={260} h={80} a={nv} lh={36} show={nv > 0.02 ? 1 : 0} />
+    <LogoPlate id="nvidia" x={660} y={CT + 10} w={260} h={80} a={nv} lh={36} />
     <text x={790} y={CT + 124} textAnchor="middle" style={zh(30, H.text, 900)} opacity={al(nv)}>輝達伺服器</text>
+  </Sv></Card>);
+};
+// ── sites-mxa：墨西哥這站，鴻海在瓜達拉哈拉一帶（地圖鏡頭；下一張卡換到組裝現場）──
+const MxA: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 330, fx = on(f, T(o, "fox")), gd = on(f, T(o, "gdl"));
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    <LogoPlate id="foxconn" x={24} y={CT + 10} w={300} h={90} a={fx} lh={40} />
+    <text x={174} y={CT + 136} textAnchor="middle" style={zh(32, H.text, 900)} opacity={al(fx)}>鴻海</text>
+    <line x1={360} y1={CT + 4} x2={360} y2={CT + 236} stroke={H.lineSoft} strokeWidth={3} />
+    <g opacity={al(gd)}><Flag code="MX" h={56} x={392} y={CT + 24} asSvg /><text x={504} y={CT + 68} style={zh(40, H.text, 900)}>墨西哥</text>
+      <rect x={392} y={CT + 116} width={420} height={84} fill={gd > 0.5 ? "#FFF4DC" : "#FFFFFF"} stroke={gd > 0.5 ? H.amber : STEEL} strokeWidth={gd > 0.5 ? 4 : 2} />
+      <text x={602} y={CT + 170} textAnchor="middle" style={zh(36, H.text, 900)}>瓜達拉哈拉一帶</text></g>
   </Sv></Card>);
 };
 // ── sites-tx：輝達 2025/04 宣布在德州設廠，鴻海（休士頓）、緯創（德州）念到哪家亮哪家 ──
@@ -118,9 +131,9 @@ const Tx: React.FC<P> = ({ o, f, k }) => {
     <text x={24} y={CT + 176} style={zh(34, H.amber, 900)} opacity={al(yr)}>2025/04 宣布</text>
     <text x={24} y={CT + 222} style={zh(28, H.text2, 800)} opacity={al(st)}>在德州設廠</text>
     <line x1={320} y1={CT + 4} x2={320} y2={CT + 236} stroke={H.lineSoft} strokeWidth={3} />
-    <LogoPlate id="foxconn" x={350} y={CT + 10} w={270} h={80} a={fx} lh={34} show={fx > 0.02 ? 1 : 0} />
+    <LogoPlate id="foxconn" x={350} y={CT + 10} w={270} h={80} a={fx} lh={34} />
     <text x={485} y={CT + 124} textAnchor="middle" style={zh(30, H.text, 900)} opacity={al(fx)}>鴻海・休士頓</text>
-    <LogoPlate id="wistron" x={650} y={CT + 10} w={270} h={80} a={wi} lh={36} show={wi > 0.02 ? 1 : 0} />
+    <LogoPlate id="wistron" x={650} y={CT + 10} w={270} h={80} a={wi} lh={36} />
     <text x={785} y={CT + 124} textAnchor="middle" style={zh(30, H.text, 900)} opacity={al(wi)}>緯創・德州</text>
     <g opacity={al(Math.max(fx, wi))}><Flag code="US" h={34} x={350} y={CT + 176} asSvg /><text x={428} y={CT + 204} style={zh(28, H.text2, 800)}>輝達宣布的設廠名單</text></g>
   </Sv></Card>);
@@ -209,6 +222,6 @@ const Cta: React.FC<P> = ({ o, f, k }) => {
 
 export const SitesSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
-  const M: Record<string, React.FC<P>> = { "sites-hook": Hook, "sites-recipe": Recipe, "sites-tw": Tw, "sites-mx": Mx, "sites-tx": Tx, "sites-fw": Fw, "sites-mod": Mod, "sites-why": Why, "sites-news": News, "sites-next": Next, "sites-cta": Cta };
+  const M: Record<string, React.FC<P>> = { "sites-hook": Hook, "sites-recipe": Recipe, "sites-tw": Tw, "sites-mxa": MxA, "sites-mx": Mx, "sites-tx": Tx, "sites-fw": Fw, "sites-mod": Mod, "sites-why": Why, "sites-news": News, "sites-next": Next, "sites-cta": Cta };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };
