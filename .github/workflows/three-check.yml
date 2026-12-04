@@ -71,6 +71,7 @@ jobs:
       - name: 程式逐幀檢查（只在第 0 組跑）
         if: matrix.k == 0
         run: |
+          npm i --no-save --no-audit --no-fund playwright@$PW_VER >/dev/null; pip3 install -q numpy
           S=${{ needs.prep.outputs.slug }}; mkdir -p res
           for c in layout-check card-overlap kinematics-check flow-check precheck; do
             echo "== $c" >> res/checks.txt; node scripts/three/$c.mjs $S >> res/checks.txt 2>&1 || echo "（$c 結束碼 $?）" >> res/checks.txt

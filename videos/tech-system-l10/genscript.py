@@ -20,15 +20,15 @@ S = [
 ("s1", "hook", "一台 AI 伺服器，處理器、記憶體都裝進去了，能直接送機房嗎？還不行，通常得先在工廠開機，全部測一遍。",
  ["一台 AI 伺服器", "處理器 記憶體", "都裝進去了", "能直接送機房嗎？", "還不行", "通常得先在工廠開機", "全部測一遍。"],
  ["An AI server,", "processor and memory", "all installed:", "can it go straight to the data center?", "Not yet.", "It usually boots up at the factory first", "and gets fully tested."],
- [("cpu", "處理器", "hl"), ("mem", "記憶體", "hl"), ("room", "機房", ""), ("no", "還不行", "hl"), ("fac", "工廠", ""), ("test", "全部測一遍", "hl")], ["開機測試", "AI 伺服器"], ["技嘉官網術語頁「伺服器製造層級」"], 0.0),
+ [("cpu", "處理器", "hl"), ("mem", "記憶體", "hl"), ("room", "機房", ""), ("no", "還不行", "hl"), ("fac", "工廠", ""), ("test", "全部測一遍", "hl")], ["開機測試", "AI 伺服器"], ["伺服器廠官網術語頁「伺服器製造層級」"], 0.0),
 ("s2", "definition", "業界常見的分法裡，這是我們講的第二層：把裝好機殼、主機板、電源和風扇的準系統，裝成能自己運作的一台伺服器。",
  ["業界常見的分法裡", "這是我們講的第二層", "把裝好機殼 主機板", "電源和風扇的準系統", "裝成能自己運作的", "一台伺服器。"],
  ["In a common way of splitting the layers,", "this is what we call layer two:", "take the barebone with chassis, board,", "power and fans installed,", "and build it into a server", "that runs on its own."],
- [("common", "常見的分法", ""), ("l2", "第二層", "hl"), ("case", "機殼", ""), ("bare", "準系統", "hl"), ("self", "自己運作", "")], ["第二層", "準系統"], ["技嘉官網術語頁；Equus、AMAX 分層說明（各廠定義不同）"], 0.15),
+ [("common", "常見的分法", ""), ("l2", "第二層", "hl"), ("case", "機殼", ""), ("bare", "準系統", "hl"), ("self", "自己運作", "")], ["第二層", "準系統"], ["伺服器廠與整合商的分層說明（各廠定義不同）"], 0.15),
 ("s3", "install", "這一層通常依訂單，裝上處理器、繪圖晶片、記憶體、硬碟和網路卡。",
  ["這一層通常依訂單", "裝上處理器", "繪圖晶片 記憶體", "硬碟和網路卡。"],
  ["Per the order, this layer usually", "adds the processor,", "GPUs, memory,", "drives and network cards."],
- [("order", "依訂單", ""), ("cpu", "處理器", "hl"), ("gpu", "繪圖晶片", "hl"), ("mem", "記憶體", "hl"), ("ssd", "硬碟", "hl"), ("nic", "網路卡", "hl")], ["處理器", "繪圖晶片", "記憶體"], ["技嘉官網術語頁（L10 典型作業）"], 0.15),
+ [("order", "依訂單", ""), ("cpu", "處理器", "hl"), ("gpu", "繪圖晶片", "hl"), ("mem", "記憶體", "hl"), ("ssd", "硬碟", "hl"), ("nic", "網路卡", "hl")], ["處理器", "繪圖晶片", "記憶體"], ["伺服器廠官網術語頁（L10 典型作業）"], 0.15),
 ("s4", "analogy", "就像新房子交屋前，家具搬進去，建商先通電，每個開關、插座都試一遍：擺進去不代表能用，試過才知道。",
  ["就像新房子交屋前", "家具搬進去", "建商先通電", "每個開關 插座", "都試一遍", "擺進去不代表能用", "試過才知道。"],
  ["Like a new house before handover:", "the furniture goes in,", "the builder turns on the power,", "every switch and outlet", "gets tried once.", "Being in place doesn't mean it works;", "you only know once it's tested."],
@@ -36,15 +36,15 @@ S = [
 ("s5", "test", "伺服器也一樣：先開機，確認零件都認得到、韌體版本對不對、網路和硬碟能不能用；再長時間全力跑，看處理器、繪圖晶片、記憶體和電源撐不撐得住。",
  ["伺服器也一樣", "先開機", "確認零件都認得到", "韌體版本對不對", "網路和硬碟能不能用", "再長時間全力跑", "看處理器 繪圖晶片", "記憶體和電源", "撐不撐得住。"],
  ["Servers are the same:", "boot it first,", "check every part is detected,", "the firmware version is right,", "and network and drives work;", "then run it flat out for a long time", "to see if the processor, GPUs,", "memory and power", "can hold up."],
- [("boot", "開機", ""), ("parts", "零件", "hl"), ("fw", "韌體版本", ""), ("net", "網路", "hl"), ("disk", "硬碟", "hl"), ("burn", "全力跑", ""), ("cpu", "處理器", "hl"), ("gpu", "繪圖晶片", "hl"), ("mem", "記憶體", "hl"), ("psu", "電源", "hl"), ("hold", "撐不撐得住", "hl")], ["開機驗證", "燒機"], ["技嘉官網術語頁（L10 測試項目）"], 0.15),
+ [("boot", "開機", ""), ("parts", "零件", "hl"), ("fw", "韌體版本", ""), ("net", "網路", "hl"), ("disk", "硬碟", "hl"), ("burn", "全力跑", ""), ("cpu", "處理器", "hl"), ("gpu", "繪圖晶片", "hl"), ("mem", "記憶體", "hl"), ("psu", "電源", "hl"), ("hold", "撐不撐得住", "hl")], ["開機驗證", "燒機"], ["伺服器廠官網術語頁（L10 測試項目）"], 0.15),
 ("s6", "ship", "測完的這一台，可以單獨出貨，或送去下一層。",
  ["測完的這一台", "可以單獨出貨", "或送去下一層。"],
  ["Once tested, this server", "can ship on its own,", "or move on to the next layer."],
- [("done", "測完", ""), ("ship", "單獨出貨", "hl"), ("next", "下一層", "hl")], ["單台出貨"], ["技嘉官網術語頁（L10 可單獨出貨或進入 L11）"], 0.15),
+ [("done", "測完", ""), ("ship", "單獨出貨", "hl"), ("next", "下一層", "hl")], ["單台出貨"], ["伺服器廠官網術語頁（L10 可單獨出貨或進入 L11）"], 0.15),
 ("s7", "next", "下一集，把一台台疊成一整櫃，出廠前整櫃一起測。",
  ["下一集", "把一台台疊成一整櫃", "出廠前整櫃一起測。"],
  ["Next episode:", "stacking servers into a full rack", "and testing the whole rack before it ships."],
- [("nx", "下一集", ""), ("stack", "一整櫃", "hl"), ("test", "一起測", "hl")], ["整櫃"], ["技嘉官網術語頁（L11 整櫃整合）"], 0.15),
+ [("nx", "下一集", ""), ("stack", "一整櫃", "hl"), ("test", "一起測", "hl")], ["整櫃"], ["伺服器廠官網術語頁（L11 整櫃整合）"], 0.15),
 ("s8", "cta", "留言「開機測試」，我把完整解說傳給你。",
  ["留言「開機測試」", "我把完整解說", "傳給你。"], ["Comment \"boot test\"", "and I'll send you", "the full explainer."],
  [("kw", "開機測試", ""), ("send", "完整解說", "hl")], ["開機測試"], ["示意動畫"], 0.15),
@@ -147,11 +147,11 @@ STA = {"t": [], "h": [], "v": [], "l": [], "k": [],
 never("mWall", "rPrint", "rPrintOk")
 # 站 M：s1 是「裝好」的樣子；離開後（機殼已不在畫面）零件拿掉，s3 念到才裝：處理器、繪圖晶片、記憶體、網路卡從上方畫面外落下插入，硬碟抽取盒從前方畫面外推入
 GAP = "s1:room+8"
-away("mCpu", GAP, "s3:cpu", 12, dy=9.0, fallIn=True, bounce=0.04)
-for k, lay in enumerate(["mG0", "mG1", "mG2", "mG3"]): away(lay, GAP, f"s3:gpu{k * 3:+d}", 12, dy=9.0, fallIn=True, bounce=0.04)
-away("mMem", GAP, "s3:mem", 12, dy=9.0, fallIn=True, bounce=0.04)
+away("mCpu", GAP, "s3:cpu", 15, dy=18.0, fallIn=True, bounce=0.04)
+for k, lay in enumerate(["mG0", "mG1", "mG2", "mG3"]): away(lay, GAP, f"s3:gpu{k * 3:+d}", 15, dy=18.0, fallIn=True, bounce=0.04)
+away("mMem", GAP, "s3:mem", 15, dy=18.0, fallIn=True, bounce=0.04)
 away("mSsd", GAP, "s3:ssd", 12, dz=12.0)
-away("mDpu", GAP, "s3:nic", 12, dy=9.0, fallIn=True, bounce=0.04)
+away("mDpu", GAP, "s3:nic", 15, dy=18.0, fallIn=True, bounce=0.04)
 vis("mGrid", [(W(2), "s3:nic+14")], 3)   # 位置格：s2 起看得到（準系統上的空位），全部裝完後淡掉
 # 站 R：推車從左側畫面外推向機櫃，停在機櫃前（s1「能直接送機房嗎？」）；輪子照推進距離÷半徑轉
 RDUR = 34
@@ -166,6 +166,13 @@ for k in range(8): slide(f"bR{k}", BR_AT[k], 16, dz=16.0)
 vis("bRack", [("s7:start-2", FAR)], 1)
 slide("bBox", "s6:start", 30, dx=float(X["CART_D"]["bBox"]))   # 紙箱在推車上，s6 一開始從左側畫面外推進來
 VIS.append(hid("bBox", "s7:voice+6", FAR, 1))
+# 機構複審 r1 必改 2：測完那台拔線（線落到檯面）→ 吊起並往前拉 → 平移到紙箱上方 → 放進泡棉之間 → 上蓋闔上。位移量由 gen-model 的位置算（三段相加）
+BSX = X["BOXX"] - (X["BBX"] - 0.6); BSZ = X["BOXSZ"] - 3.3; BSY = X["BOXY"] - X["BTY"]; LIFT_H = 2.4
+VIS.append({"layer": "bCbl", "at": "s6:done", "until": FAR, "dur": 10, "dy": -0.28, "fallOut": True, "bounce": 0.0})
+VIS.append({"layer": "bSrv", "at": "s6:done+8", "until": FAR, "dur": 14, "dy": LIFT_H, "dz": BSZ})   # 先吊起並往前拉（避開後方螢幕）
+VIS.append({"layer": "bSrv", "at": "s6:done+22", "until": FAR, "dur": 20, "dx": BSX})
+VIS.append({"layer": "bSrv", "at": "s6:done+42", "until": FAR, "dur": 16, "dy": BSY - LIFT_H})
+VIS.append(hid("bSrv", "s7:voice+6", FAR, 1))
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
         if re.match(rf"^{pre}[A-Z0-9]", l):
@@ -180,16 +187,16 @@ P = {}
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}, {"to": "room", "at": "room-14", "dur": 1}, {"to": "fac", "at": "fac-14", "dur": 1}], "shift": VIS,
  "shot": [shot("start-30", MX, 1.2, 60, 54, 1, yaw=0.0), shot("start", MX + 0.6, 1.2, 60, 50, 130), shot("room-14", RX - 3.4, -2.0, 70, 22, PAN), shot("fac-14", BBX - 2.2, 9.1, 44, 18, PAN)],
  "run": [run("mCpuIn", "cpu", "room", 6), run("mMemIn", "mem", "room", 6), run("rLed", "room-14", "s1:fac+5", 6), run("rFanSpin", "room-14", "s1:fac+5", 12), run("rCartWhl", "room-10", "s1:fac+5", RDUR),
-         run("bPwr", "fac+10", E(2), 4), run("bStrip", "fac-14", E(2), 4), run("bSsd", "test", E(2), 4), run("bNic", "test+6", E(2), 4)],
+         run("bPwr", "fac+10", E(2), 4), run("bStrip", "fac-14", E(2), 4), run("bSsd", "test", E(2), 4), run("bSsd2", "test+3", E(2), 4), run("bNic", "test+6", E(2), 4), run("bNic2", "test+8", E(2), 4)],
  "labels": [],   # 鉤子大字在 y272，標籤帶 y330 會疊到大字（S-03 layout-check 抓到過），本幕不放 3D 標籤
  "overlay": [sec("l10-hook", "start", nxt("s1"), "裝好就能送機房？", "", {"cpu": "cpu", "mem": "mem", "room": "room", "no": "no", "fac": "fac", "test": "test"}, cut=True)]}
 P["s2"] = {"zoom": [{"to": "layer", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", MX, 1.2, 60, 54, PAN), shot("case-6", MX, 1.2, 56, 50, 30), shot("self-6", MX + 1.0, 1.2, 56, 58, 30)],
  "run": [run("mBareHi", "case", "bare+20", 6), run("mGridGlow", "bare", "s3:order", 6)],
- "labels": [lab("mGpuA", "待裝零件的空位", "Empty slots for parts", "amber", "bare", "end", xy=[300, 330])],
+ "labels": [lab("mGpu", "待裝零件的空位", "Empty slots for parts", "amber", "bare", "end", xy=[300, 330])],
  "overlay": [card("s2", "l10-layer", "這一層：第二層", "常見分法，各廠不同", {"common": "common", "l2": "l2", "case": "case", "bare": "bare", "self": "self"})]}
 P["s3"] = {"zoom": [{"to": "install", "at": CC, "dur": 1}],
- "shot": [shot(CC, MX, 1.2, 56, 54, PAN), shot("order", MX + 1.0, 1.2, 54, 50, 90)],   # 慢推（同一主體，不是換鏡）
+ "shot": [shot(CC, MX, 1.2, 56, 54, PAN), shot("order", MX + 1.0, 1.2, 54, 50, 60), shot("ssd-14", MX, -6.0, 120, 34, 14)],   # 慢推（同一主體）；念到硬碟前抬低視角看前面板（機構 r1 必改 6，硬碟抽取盒從前方推入要看得見）
  "run": [run("mCpuHi", "cpu", "gpu", 4), run("mGpuHi", "gpu", "mem", 4), run("mDpuHi", "nic", "s4:start", 4)],
  "labels": [],   # 五個零件念得很密（每個 <1.5 秒），3D 標籤會違反「標籤亮 ≥1.5 秒、一次一張」；改由 2D 卡逐項高亮＋零件落下插入本身帶出
  "overlay": [card("s3", "l10-parts", "依訂單裝上", "示意", {"order": "order", "cpu": "cpu", "gpu": "gpu", "mem": "mem", "ssd": "ssd", "nic": "nic"})]}
@@ -202,13 +209,13 @@ P["s4"] = {"zoom": [{"to": "house", "at": CC, "dur": 1}],
  "overlay": [card("s4", "l10-house", "比喻：新房子交屋前", "我們的比喻", {"house": "house", "furn": "furn", "power": "power", "sw": "sw", "sock": "sock", "use": "use", "know": "know"})]}
 P["s5"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", BBX - 2.2, 9.1, 44, 18, PAN), shot("fw-6", BBX - 3.2, 9.6, 36, 12, 30), shot("burn-6", BBX - 2.0, 9.2, 40, 20, 30)],
- "run": [run("bStrip", "start", FAR, 4), run("bPwr", "boot", FAR, 4), run("bRow0", "parts", FAR, 4), run("bRow1", "fw", FAR, 4),
-         run("bNic", "net", FAR, 4), run("bSsd", "disk", FAR, 4), run("bRow2", "disk+4", FAR, 4), run("bBar", "burn", "hold", 8), run("bRow3", "hold", FAR, 4), run("bRow4", "hold+6", FAR, 4)],
+ "run": [run("bStrip", "start", FAR, 4), run("bPwr", "boot", "s6:done-2", 4), run("bRow0", "parts", FAR, 4), run("bRow1", "fw", FAR, 4),
+         run("bNic", "net", "s6:done-2", 4), run("bNic2", "net+4", "s6:done-2", 4), run("bSsd", "disk", "s6:done-2", 4), run("bSsd2", "disk+3", "s6:done-2", 4), run("bRow2", "disk+4", FAR, 4), run("bBar", "burn", "hold", 8), run("bRow3", "hold", FAR, 4), run("bRow4", "hold+6", FAR, 4)],
  "labels": [lab("bSrvA", "受測的伺服器", "Server under test", "blue", "boot", "fw-14", xy=[300, 330])],
  "overlay": [card("s5", "l10-test", "開機，全部測一遍", "示意", {"boot": "boot", "parts": "parts", "fw": "fw", "net": "net", "disk": "disk", "burn": "burn", "cpu": "cpu", "gpu": "gpu", "mem": "mem", "psu": "psu", "hold": "hold"})]}
 P["s6"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],
  "shot": [shot("start", BX - 13.0, 8.0, 70, 22, 22)],
- "run": [run("bBoxWhl", "start", "s7:voice+6", 30)] + [run(f"bFlap{s}Cl", f"ship{4 * k:+d}", FAR, 14) for k, s in enumerate(["F", "B", "L", "R"])],   # 前後（內層）先闔、左右（外層）壓在上面
+ "run": [run("bBoxWhl", "start", "s7:voice+6", 30)] + [run(f"bFlap{s}Cl", f"done{60 + 5 * k:+d}", FAR, 14) for k, s in enumerate(["F", "B", "L", "R"])],   # 前後（內層）先闔、左右（外層）壓在上面
  "labels": [],
  "overlay": [card("s6", "l10-fork", "測完去哪", "", {"done": "done", "ship": "ship", "next": "next"})]}
 P["s7"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
@@ -227,7 +234,7 @@ for sc in scenes:
 _stp = os.path.join(HERE, "shot_tune.json")
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 # 手調（rect-probe 會把整座測試機櫃算進主素材，工作台與螢幕被縮太小）：這幾鏡的 y、d 以 genscript 內數值為準
-NOTUNE = {"s1#1", "s1#3", "s5#0", "s5#1", "s5#2"}   # s1#3、s5：rect-probe 只顧上下，左右會裁到伺服器與螢幕，改手調   # s1#1＝第 0 幀起的慢推鏡（由 s1#0 的調校值推近 14%，見下）
+NOTUNE = {"s1#1", "s1#3", "s5#0", "s5#1", "s5#2", "s3#2"}   # s1#3、s5：rect-probe 只顧上下，左右會裁到伺服器與螢幕，改手調   # s1#1＝第 0 幀起的慢推鏡（由 s1#0 的調校值推近 14%，見下）
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):
         k = f"{sc['id']}#{i}"
@@ -244,7 +251,7 @@ out = {"slug": "tech-system-l10", "title": "零件裝好就能送機房嗎？先
        "channel": {"name": "科技透明圈", "tag": "系統廠：第二層整機", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b",
                  "_說明": "旁白金手指（#96）；本棒不配音，配音由系統廠配音聊天室負責；到後 align 再跑本檔"},
-       "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "layout": "fill", "scanBand": 0.3},
+       "hud": {"crosshair": False, "levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "layout": "fill", "scanBand": 0.3},
        "cover": {"title": ["裝好就能", "送機房？"], "sub": "", "frame": 40}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
 bad = []
