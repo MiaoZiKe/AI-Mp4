@@ -49,7 +49,7 @@ def tts_of(nar):
     t = nar.replace("AI", "A I")
     for r in SUBST: t = t.replace(r["from"], r["to"])
     return t
-BANNED = ["下一支", "前一集", "上集", "大廠", "龍頭", "最大", "第一名", "市占", "排名"]   # 上級 12-04 更正：本集拿掉「下一集」（幕 7 字卡預告 S-02）
+BANNED = ["下一支", "前一集", "上集", "大廠", "龍頭", "最大", "第一名", "冠軍", "市占", "排名"]   # 上級 12-04 更正：本集拿掉「下一集」（幕 7 字卡預告 S-02）
 scenes = []
 for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     assert len(zh) == len(en), (sid, len(zh), len(en))
@@ -122,56 +122,81 @@ def card(sid, kind, at, until, title, tag, t=None, **kw):
     return sec(kind, at if ":" in at else f"{sid}:{at}", until if ":" in until else f"{sid}:{until}", title, tag, t, cut=True, **kw)
 
 X = INFO
-H0, SX, KX, LX, MX, OX, RX = X["H0"], X["SX"], X["KX"], X["LX"], X["MX"], X["OX"], X["RX"]
+H0, SX, KX, JX, LX, MX, OX, RX = X["H0"], X["SX"], X["KX"], X["JX"], X["LX"], X["MX"], X["OX"], X["RX"]
+# 12-04 r2 換站：各站在世界座標相鄰（H｜S｜K｜L｜J｜M｜O｜R 由左到右），換站＝鏡頭往右滑推 TR 幀；新站在滑推開始就淡入、舊站到最後 6 幀才淡出（兩站同時在畫面 ≥12 幀）
+TR = 18
+def off(a, k):
+    m = re.match(r"(s\d+:[a-z0-9]+?)([+-]\d+)?$", a); return f"{m.group(1)}{int(m.group(2) or 0) + k:+d}"
+T_HS, T_SK, T_KL, T_LJ, T_JM, T_MO, T_OR = "s2:start+0", "s3:start+0", "s4:nb-6", "s5:start+0", "s5:ph-6", "s6:start+0", "s7:start+0"
+def out(t): return off(t, TR - 6)
 HT, ST, KT, LB, MB, OT, RB, RH = X["HT"], X["ST"], X["KT"], X["LB"], X["MB"], X["OT"], X["RB"], X["RH"]
 
 # ── 站 H（s1）：手機背蓋與筆電鍵盤面掀開，露出內部與工廠色（藍）名牌座；晶片浮起 ──
-vis("hLapLit", [("s1:start+27", W(2))])
+vis("hLapLit", [("s1:start+27", out(T_HS))])
 VIS.append(mv("hPhCover", "s1:other-4", FAR, 16, dz=1.2, dy=0.5, opacity=0.18)); VIS.append(mv("hPhBadge", "s1:other-4", FAR, 16, dz=1.2, dy=0.5, opacity=0.18))
 VIS.append(mv("hLapTop", "s1:other", FAR, 18, dy=1.8, opacity=0.15)); VIS.append(mv("hLapBadge", "s1:other", FAR, 18, dy=1.8, opacity=0.15))
 VIS.append(mv("hChip", "s1:chip-2", FAR, 20, dy=0.9))
 for l in ["hPhone", "hPhCover", "hPhIn", "hPhBadge", "hPhFac"]: vis(l, [(T0, "s1:chip-10")], 8)   # 晶片特寫前手機淡出（鏡頭推近筆電）
 # ── 站 S（s2）：招牌落下；主機板→晶片→電池→鍵盤面＋螢幕依序落下；螢幕亮起 ──
-drop("sSign", "s2:sys-8", W(3), 2.0, 14)
-drop("sPcb", "s2:sys+6", W(3), 2.0, 12); drop("sChip", "s2:chip-6", W(3), 2.0, 12); drop("sBat", "s2:bat-6", W(3), 2.0, 12)
-drop("sDeck", "s2:case-6", W(3), 2.0, 12); drop("sLid", "s2:case-2", W(3), 2.0, 12); vis("sLit", [("s2:mach-2", W(3))])
+SO = out(T_SK)
+drop("sSign", "s2:sys-8", SO, 2.0, 14)
+drop("sPcb", "s2:sys+6", SO, 2.0, 12); drop("sChip", "s2:chip-6", SO, 2.0, 12); drop("sBat", "s2:bat-6", SO, 2.0, 12)
+drop("sDeck", "s2:case-6", SO, 1.2, 12); vis("sLit", [("s2:mach-2", SO)])   # 12-04 r2：螢幕上蓋併入鍵盤面那一層，一起落下
 # ── 站 K（s3、s4 前半、s5 前半）──
-KWIN = [(W(3), "s4:nb-4"), (W(5), "s5:ph-4")]
-vis("kBp", [(W(3), W(4))]); vis("kEq", [("s3:eq-4", W(4))])
-vis("kRecO", [("s3:bake+4", W(4)), (W(5), "s5:ph-4")]); fall("kRecO", "s3:bake+4", 1.5, 12)
-vis("kBread", [("s3:bake+8", W(4)), ("s4:baked-4", "s4:nb-4")])
-vis("kRecB", [(W(4), "s4:nb-4")]); vis("kArmF", [(W(4), "s4:nb-4")]); vis("kArmC", [(W(4), "s4:nb-4")])
+KO = out(T_KL)
+KWIN = [(T_SK, KO)]
+vis("kBp", [(T_SK, W(4))]); vis("kEq", [("s3:eq-4", W(4))])
+vis("kRecO", [("s3:bake+4", W(4))]); fall("kRecO", "s3:bake+4", 1.5, 12)
+vis("kBread", [("s3:bake+8", W(4)), ("s4:baked-4", KO)])
+vis("kRecB", [(W(4), KO)]); vis("kArmF", [(W(4), KO)]); vis("kArmC", [(W(4), KO)])
 for i in range(4):
     a = f"s4:one+{i * 15}"; b = f"s4:one+{i * 15 + 13}"; dz = round(-0.27 + 0.22 * i, 3)
     VIS.append(mv("kArmF", a, b, 4, dz=dz)); VIS.append(mv("kArmC", a, b, 4, dz=dz)); VIS.append(mv("kArmC", f"s4:one+{i * 15 + 3}", f"s4:one+{i * 15 + 11}", 6, dx=1.0))
-    vis(f"kInk{i}", [(f"s4:one+{i * 15 + 10}", "s4:nb-4")], 2)
-vis("kPen", [("s5:own-4", "s5:ph-4")]); fall("kPen", "s5:own-4", 1.5, 12)
-vis("kBread2", [("s5:bake-2", "s5:ph-4")])
-vis("kSign", [("s4:sign-6", "s4:nb-4"), (W(5), "s5:ph-4")]); fall("kSign", "s4:sign-6", 1.2, 12, 0.04)
+    vis(f"kInk{i}", [(f"s4:one+{i * 15 + 10}", KO)], 2)
+vis("kPen", []); vis("kBread2", [])
+vis("kSign", [("s4:sign-6", KO)]); fall("kSign", "s4:sign-6", 1.6, 12, 0.04)
+VIS.append({"layer": "kSign", "at": "s4:sign+6", "until": "s4:sign+8", "dur": 2, "dx": 0.14, "spring": {"tau": 9, "period": 16}})   # 掛上後左右微晃兩下停住
+# ── 站 J（s5 前半，麵包店複本）：品牌配方卡、品牌筆架、麵包、招牌 ──
+JO = out(T_JM)
+JWIN = [(T_LJ, JO)]
+for l in ["jBp", "jEq", "jRecB", "jArmF", "jArmC", "jBread", "jInk0", "jInk1", "jInk2", "jInk3"]: vis(l, [])
+vis("jRecO", [(T_LJ, JO)]); vis("jSign", [(T_LJ, JO)])
+vis("jPen", [("s5:own-4", JO)]); fall("jPen", "s5:own-4", 1.5, 12)
+vis("jBread2", [("s5:bake-2", JO)])
 # ── 站 L（s4 後半）──
-LWIN = [("s4:nb-6", W(5))]
+LO = out(T_LJ)
+LWIN = [(T_KL, LO)]
 VIS.append(mv("lReq", "s4:req+4", FAR, 26, dx=4.0))
-drop("lBp", "s4:des-6", W(5), 2.0, 12)
-drop("lAsm1", "s4:des+6", W(5), 1.5, 10); drop("lAsm2", "s4:des+16", W(5), 1.5, 10); drop("lAsm3", "s4:des+26", W(5), 1.5, 10)
-drop("lLap", "s4:full-8", W(5), 1.5, 10); drop("lLit", "s4:full-8", W(5), 1.5, 10); drop("lBadge", "s4:full+2", W(5), 1.0, 10)
-vis("lSignQ", [("s4:qt-8", W(5))]); rise("lSignQ", "s4:qt-8"); vis("lSignC", [("s4:cp-8", W(5))]); rise("lSignC", "s4:cp-8")
+drop("lBp", "s4:des-6", LO, 2.0, 12)
+drop("lAsm1", "s4:des+6", LO, 1.5, 10); drop("lAsm2", "s4:des+16", LO, 1.5, 10); drop("lAsm3", "s4:des+26", LO, 1.5, 10)
+drop("lLap", "s4:full-8", LO, 1.5, 10); drop("lLit", "s4:full-8", LO, 1.5, 10); drop("lBadge", "s4:full+2", LO, 1.0, 10)
+vis("lSignQ", [("s4:qt-8", LO)]); rise("lSignQ", "s4:qt-8"); vis("lSignC", [("s4:cp-8", LO)]); rise("lSignC", "s4:cp-8")
+def press(lay, at, n=8):   # 組裝站工作頭：零件落定後下壓再抬起（夾取／鎖附）
+    VIS.append(mv(lay, at, off(at, n), 5, dy=-0.45))
+for k, c in ((1, "s4:des+16"), (1, "s4:des+26"), (1, "s4:des+36"), (2, "s4:full+12")): press(f"lHd{k}", c)
 # ── 站 M（s5 後半）──
-MWIN = [("s5:ph-6", W(6))]
-drop("mBp", "s5:des-6", W(6), 2.0, 12)
-drop("mBoard", "s5:asm-8", W(6), 1.2, 10); drop("mScreen", "s5:asm+2", W(6), 1.2, 10); drop("mBack", "s5:asm+12", W(6), 1.2, 10); drop("mBox", "s5:asm+22", W(6), 1.2, 10)
-vis("mSignF", [("s5:fx-8", W(6))]); rise("mSignF", "s5:fx-8")
+MO_ = out(T_MO)
+MWIN = [(T_JM, MO_)]
+drop("mBp", "s5:des-6", MO_, 2.0, 12)
+# 12-04 r2：同一台機身逐站累積——①主機板 →②中框到位→螢幕貼上 →③翻面機身到位→背蓋蓋上 →④裝箱（每一步都等前一件落定）
+drop("mBoard", "s5:asm-10", MO_, 1.2, 10); drop("mBody2", "s5:asm-2", MO_, 1.2, 10); drop("mScreen", "s5:asm+10", MO_, 1.2, 10)
+drop("mBody3", "s5:asm+18", MO_, 1.2, 10); drop("mBack", "s5:asm+30", MO_, 1.2, 10); drop("mBox", "s5:asm+42", MO_, 1.2, 10)
+for k, c in ((1, "s5:asm+2"), (2, "s5:asm+22"), (3, "s5:asm+42")): press(f"mHd{k}", c)
+vis("mSignF", [("s5:fx-8", MO_)]); rise("mSignF", "s5:fx-8")
 # ── 站 O（s6）──
-OWIN = [(W(6), W(7))]
-drop("oLoaf", "s6:draw+16", W(7), 1.0, 10); drop("oSign", "s6:sign-6", W(7), 1.2, 12, 0.04)
+OO = out(T_OR)
+OWIN = [(T_MO, OO)]
+drop("oLoaf", "s6:draw+16", OO, 1.0, 10); drop("oSign", "s6:sign-6", OO, 1.6, 12, 0.04)
+VIS.append({"layer": "oSign", "at": "s6:sign+6", "until": "s6:sign+8", "dur": 2, "dx": 0.12, "spring": {"tau": 9, "period": 16}})
 # ── 站 R（s7、s8、片尾）──
-RWIN = [(W(7), FAR)]
+RWIN = [(off(T_OR, 9), FAR)]
 vis("rBp", [("s7:bp-12", FAR)]); VIS.append({"layer": "rBp", "at": T0, "until": "s7:bp-12", "dur": 30, "dy": 5.0, "opacity": 0})
 vis("rJack", [("s7:ship-16", FAR)]); VIS.append({"layer": "rJack", "at": T0, "until": "s7:ship-16", "dur": 22, "dx": 9.0, "opacity": 0})
-STA = {"h": [(T0, W(2))], "s": [(W(2), W(3))], "k": KWIN, "l": LWIN, "m": MWIN, "o": OWIN, "r": RWIN}
+STA = {"h": [(T0, out(T_HS))], "s": [(T_HS, SO)], "k": KWIN, "j": JWIN, "l": LWIN, "m": MWIN, "o": OWIN, "r": RWIN}
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
         if l in DONE or not re.match(rf"^{pre}[A-Z]", l): continue
-        vis(l, wins, 1)
+        vis(l, wins, 6)   # 12-04 r2：換站淡入淡出 6 幀（搭配滑推，兩站重疊）
 
 # ═════ 各幕 ═════
 P = {}
@@ -182,49 +207,49 @@ P["s1"] = {"zoom": [{"to": "show", "at": "start-30", "dur": 1}],
  "labels": [],
  "overlay": [card("s1", "sys-hook", "start", nxt("s1"), "系統廠總覽", "示意，非特定機型", {"phone": "phone", "brand": "brand", "other": "other", "who": "who"})]}
 P["s2"] = {"zoom": [{"to": "bench", "at": "start-8", "dur": 1}],
- "shot": [shot(CC, SX, ST + 1.6, 24, 26, 1), shot("chip-6", SX, ST + 0.6, 14, 40, 24), shot("case", SX, ST + 0.9, 16, 22, 30)],
+ "shot": [shot("start", SX, ST + 0.6, 14, 56, TR), shot("sys", SX, ST + 0.6, 14, 56, 18), shot("case-16", SX, ST + 0.9, 16, 22, 24)],
  "run": [run("sLitGlow", "mach-2", "s3:start", 6)],
- "labels": [lab("sChip", "晶片", "Chip", "blue", "chip+2", "case-8", xy=[220, 640]), lab("sPcb", "電路板", "Circuit board", "blue", "pcb", "case-8", xy=[860, 640]),
-            lab("sDeck", "外殼", "Casing", "blue", "case+4", "end", xy=[820, 980])],
+ "labels": [lab("sChip", "晶片", "Chip", "blue", "chip+2", "case-8", xy=[220, 640]), lab("sPcb", "電路板", "Circuit board", "blue", "pcb", "case-12", xy=[860, 560]),
+            lab("sDeck", "外殼", "Casing", "blue", "case+4", "end", xy=[920, 930])],
  "overlay": [card("s2", "sys-sys", C, nxt("s2"), "系統廠＝把零件組成一台機器", "示意", {"sys": "sys", "chip": "chip", "pcb": "pcb", "bat": "bat", "case": "case", "mach": "mach"})]}
 P["s3"] = {"zoom": [{"to": "bakery", "at": CC, "dur": 1}],
- "shot": [shot(CC, KX - 2.6, KT + 0.6, 12, 50, 1), shot("bake-6", KX - 0.4, KT + 1.6, 26, 26, 24), shot("eq-6", KX - 0.7, KT + 1.0, 16, 30, 24)],
+ "shot": [shot("start", KX - 2.6, KT + 0.6, 12, 40, TR), shot("bake-6", KX - 0.4, KT + 1.6, 26, 26, 24), shot("eq-6", KX - 0.7, KT + 1.0, 16, 30, 24)],
  "run": [run("kEqGlow", "eq", "s4:start", 6)],
  "labels": [lab("kBp", "設計圖", "Design", "blue", "draw", "bake-8", xy=[300, 440]), lab("kRecO", "配方", "Recipe", "amber", "bake+10", "end", xy=[820, 420])],
  "overlay": [card("s3", "sys-eq", C, nxt("s3"), "設計圖＝配方", "我們的比喻（示意）", {"draw": "draw", "bake": "bake", "eq": "eq"})]}
 P["s4"] = {"zoom": [{"to": "bakery", "at": CC, "dur": 1}, {"to": "line", "at": "nb-6", "dur": 1}],
- "shot": [shot(CC, KX - 0.6, KT + 0.8, 16, 36, 1), shot("baked-6", KX + 1.0, KT + 1.2, 26, 24, 20), shot("sign-10", KX - 3.0, 5.0, 26, 14, 18),
-          shot("nb-6", LX - 4.0, LB + 1.2, 40, 26, 15), shot("des-4", LX, LB + 2.0, 46, 22, 30)],
+ "shot": [shot("start", KX - 0.6, KT + 0.8, 16, 36, 18), shot("baked-6", KX + 1.0, KT + 1.2, 26, 24, 20), shot("sign-16", KX - 3.0, 5.0, 26, 14, 18),
+          shot("nb-6", LX - 4.0, LB + 1.2, 40, 26, TR), shot("des-4", LX, LB + 2.0, 46, 22, 30)],
  "run": [run("kOvenGlow", "write", "nb", 6), run("lBelt", "nb-6", "s5:start", 6), run("lRoll", "nb-6", "s5:start", 6), run("lLitGlow", "full-8", "s5:start", 6)],
  "labels": [lab("kRecB", "工廠寫配方", "Factory's recipe", "blue", "write-10", "sign-12", xy=[300, 440]), lab("kSign", "品牌掛招牌", "Brand's sign", "amber", "sign+8", "nb-8", xy=[780, 440]),
             lab("lReq", "品牌開需求", "Brand's needs", "amber", "req", "qt-10", xy=[300, 440]), lab("lBp", "工廠做設計", "Factory designs", "blue", "des", "qt-10", xy=[780, 440])],
  "overlay": [card("s4", "sys-one", C, "nb-6", "第一種：工廠連配方都寫好", "我們的比喻（示意）", {"write": "write", "baked": "baked", "sign": "sign"}),
              card("s4", "sys-flow", "nb-6", "qt-26", "品牌開需求→工廠全包", "示意", {"req": "req", "des": "des", "asm": "full-14", "full": "full"},
-                  steps=[{"t": "需求", "who": "b", "cue": "req"}, {"t": "設計", "who": "f", "cue": "des"}, {"t": "組裝", "who": "f", "cue": "full-14"}], bracket=[1, 2, "full"]),
+                  steps=[{"t": "需求", "who": "b", "cue": "req"}, {"t": "設計", "who": "f", "cue": "des"}, {"t": "組裝", "who": "f", "cue": "asm"}], bracket=[1, 2, "full"]),
              card("s4", "sys-co", "qt-24", nxt("s4"), "設計代工", "公司說法、媒體報導", {"qt": "qt", "cp": "cp"}, big="設計加製造", tags=["ODM 原廠設計製造"],
                   cos=[{"id": "quanta", "n": "廣達", "cue": "qt"}, {"id": "compal", "n": "仁寶", "cue": "cp"}])]}
 P["s5"] = {"zoom": [{"to": "bakery", "at": CC, "dur": 1}, {"to": "line", "at": "ph-6", "dur": 1}],
- "shot": [shot(CC, KX + 1.6, KT + 1.2, 22, 26, 1), shot("ph-6", MX - 1.0, MB + 1.6, 30, 30, 15), shot("des+4", MX - 0.5, MB + 2.0, 30, 30, 24)],
- "run": [run("kOvenGlow", "bake-6", "ph", 6), run("mBelt", "ph-6", "s6:start", 6), run("mRoll", "ph-6", "s6:start", 6)],
- "labels": [lab("kRecO", "品牌寫配方", "Brand's own recipe", "amber", "own", "ph-8", xy=[820, 420]), lab("mBp", "品牌的設計圖", "Brand's design", "amber", "des", "end", xy=[260, 420]),
-            lab("mBoard", "工廠照圖組裝", "Factory assembles", "blue", "asm", "end", xy=[820, 420])],
+ "shot": [shot("start", JX + 1.6, KT + 1.2, 22, 26, TR), shot("ph-6", MX - 1.0, MB + 1.6, 30, 30, TR), shot("des+4", MX - 0.5, MB + 2.0, 30, 30, 24)],
+ "run": [run("jOvenGlow", "bake-6", "ph", 6), run("mBelt", "ph-6", "s6:start", 6), run("mRoll", "ph-6", "s6:start", 6)],
+ "labels": [lab("jRecO", "品牌寫配方", "Brand's own recipe", "amber", "own", "ph-8", xy=[820, 420]), lab("mBp", "品牌的設計圖", "Brand's design", "amber", "des", "end", xy=[260, 420]),
+            lab("mBack", "工廠照圖組裝", "Factory assembles", "blue", "asm", "end", xy=[780, 960])],
  "overlay": [card("s5", "sys-two", C, "ph-6", "第二種：配方是品牌的", "我們的比喻（示意）", {"own": "own", "bake": "bake"}),
-             card("s5", "sys-flow", "ph-6", "fx-26", "品牌自己設計→工廠照圖組裝", "示意", {"des": "des", "asm": "asm", "box": "asm+22"},
-                  steps=[{"t": "設計", "who": "b", "cue": "des"}, {"t": "照圖組裝", "who": "f", "cue": "asm"}, {"t": "裝箱", "who": "f", "cue": "asm+22"}]),
+             card("s5", "sys-flow", "ph-6", "fx-26", "品牌自己設計→工廠照圖組裝", "示意", {"des": "des", "asm": "asm", "box": "asm+42"},
+                  steps=[{"t": "設計", "who": "b", "cue": "des"}, {"t": "照圖組裝", "who": "f", "cue": "asm"}, {"t": "裝箱", "who": "f", "cue": "box"}]),
              card("s5", "sys-co", "fx-24", nxt("s5"), "電子製造服務", "公司說法、媒體報導", {"fx": "fx"}, big="照圖組裝", tags=["EMS 電子製造服務", "OEM 代工生產"],
                   cos=[{"id": "foxconn", "n": "鴻海", "cue": "fx"}])]}
 P["s6"] = {"zoom": [{"to": "shop", "at": CC, "dur": 1}],
- "shot": [shot(CC, OX - 1.5, 4.0, 34, 22, 1), shot("sign-14", OX - 0.5, 5.0, 30, 14, 24)],
+ "shot": [shot("start", OX - 1.5, 4.0, 34, 22, TR), shot("sign-14", OX - 0.5, 5.0, 30, 14, 24)],
  "run": [run("oOvenGlow", "draw+6", "s7:start", 6)],
  "labels": [],
  "overlay": [card("s6", "sys-obm", C, nxt("s6"), "自己畫圖、自己掛招牌", "示意", {"draw": "draw", "sign": "sign", "obm": "obm"})]}
 P["s7"] = {"zoom": [{"to": "rack", "at": CC, "dur": 1}],
- "shot": [shot(CC, RX, RB + RH / 2, 70, 16, 1), shot("rack-6", RX, RB + RH / 2, 56, 14, 30), shot("bp-10", RX - 1.5, RB + 11, 46, 24, 24), shot("ship-10", RX + 1.5, RB + RH / 2, 62, 16, 24)],
+ "shot": [shot("start", RX, RB + RH / 2, 70, 16, TR), shot("rack-6", RX, RB + RH / 2, 56, 14, 30), shot("bp-10", RX - 1.5, RB + 11, 46, 24, 24), shot("ship-26", RX + 1.5, RB + RH / 2, 62, 16, 18)],
  "run": [run("rLed", "same", "s8:start", 8), run("rPw", "same", FAR, 8)],
- "labels": [lab("rBp", "設計圖", "Design", "blue", "bp+14", "end", xy=[260, 420]), lab("rPal", "出廠", "Shipping out", "blue", "ship-12", "end", xy=[820, 980])],
+ "labels": [lab("rBp", "設計圖", "Design", "blue", "bp+14", "end", xy=[260, 420]), lab("rPal", "出廠", "Shipping out", "blue", "ship-4", "end", xy=[860, 640])],
  "overlay": [card("s7", "sys-next", C, nxt("s7"), "下一集：AI 伺服器的標準藍圖", "示意", {"ai": "ai", "same": "same", "bp": "bp", "ship": "ship"})]}
 P["s8"] = {"zoom": [{"to": "rack", "at": CC, "dur": 1}],
- "shot": [shot(CC, RX + 1.5, RB + RH / 2, 62, 16, 1), shot("kw", RX + 1.5, RB + RH / 2, 72, 16, 60)],
+ "shot": [shot("start", RX + 1.5, RB + RH / 2, 62, 16, 18), shot("kw", RX + 1.5, RB + RH / 2, 72, 16, 60)],
  "run": [run("rLedSlow", "start", FAR, 8)],
  "labels": [],
  "overlay": [card("s8", "sys-cta", C, "end", "留言拿完整解說", "", {"kw": "kw", "send": "send"})]}
@@ -232,7 +257,18 @@ for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
 
 # ── 鏡頭高度與距離：由 rect-probe 調校（主素材框落在 y≈380–1060），數值見 README ──
+SHOT_R2 = {"s2#0": [SX - 0.3, 3.0, 13], "s2#1": [SX - 0.3, 3.0, 13], "s2#2": [SX, 3.6, 25], "s5#1": [MX - 0.4, 3.6, 50], "s5#2": [MX - 0.4, 3.6, 50], "s7#1": [RX, 7.9, 84]}   # 12-04 r2 重調（s2 主機板近景、s5 加寬的手機線、s7 機櫃近一點看托盤面板）
 SHOT_TUNE = {"s1#0": [0.15, 2.99, 25.65], "s1#1": [0.13, 2.76, 25.31], "s1#2": [0.13, 2.7, 25.28], "s1#3": [1.8, 2.9, 25.04], "s2#0": [40, 3.9, 27], "s2#1": [40, 3.6, 25], "s2#2": [40, 3.6, 25], "s3#0": [77.4, 1.66, 13.38], "s3#1": [80.57, 2.48, 33.64], "s3#2": [80.58, 2.35, 33.67], "s4#0": [79.4, 3.47, 14.87], "s4#1": [81.6, 2.93, 26.79], "s4#2": [79.93, 4.33, 37.26], "s4#3": [115.19, 3.78, 32.6], "s4#4": [120.42, 3.79, 40.67], "s5#0": [79.83, 4.75, 37.43], "s5#1": [159.54, 3.4, 40.81], "s5#2": [159.54, 3.4, 40.81], "s6#0": [199.79, 1.98, 45.71], "s6#1": [199.76, 2.58, 45.29], "s7#0": [236.68, 7.93, 102.99], "s7#1": [236.68, 7.92, 102.7], "s7#2": [236.71, 7.97, 102.88], "s7#3": [237.15, 7.93, 103.02], "s8#0": [237.15, 7.93, 103.02], "s8#1": [237.15, 7.93, 102.92]}
+# 12-04 r2：站位改成相鄰，調校值的 x 以「舊站中心」換算到新站（s5#0 換到麵包店複本 J）；s2、s5 改了鏡頭格，另列
+OLD = {"s1": 0, "s2": 40, "s3": 80, "s4": 80, "s5": 80, "s6": 200, "s7": 240, "s8": 240}
+NEW = {"s1": H0, "s2": SX, "s3": KX, "s4": KX, "s5": JX, "s6": OX, "s7": RX, "s8": RX}
+SHOT_TUNE.update({"s4#3": [115.19, 3.78, 32.6], "s4#4": [120.42, 3.79, 40.67]})
+for k in list(SHOT_TUNE):
+    sid, i = k.split("#"); x, y, d = SHOT_TUNE[k]
+    if sid == "s4" and i in ("3", "4"): x = x - 120 + LX
+    else: x = x - OLD[sid] + NEW[sid]
+    SHOT_TUNE[k] = [round(x, 2), y, d]
+SHOT_TUNE.update(SHOT_R2)
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):
         k = f"{sc['id']}#{i}"

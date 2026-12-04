@@ -191,12 +191,12 @@ const Next: React.FC<P> = ({ o, f, k }) => {
     <text x={206} y={CT + 240} style={zh(24, H.text2, 800)} opacity={al(sh)}>一櫃 AI 伺服器，從設計圖看到出廠</text>
   </Sv></Card>);
 };
-// ── sys-cta：留言「系統廠」，我把完整解說傳給你 ──
+// ── sys-cta：留言「系統廠」（12-04 r2：卡內小字改列三種分工，不再與字幕同一句重複）──
 const Cta: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, kw = on(f, T(o, "kw")), sd = on(f, T(o, "send"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <text x={W / 2} y={CT + 112} textAnchor="middle" style={zh(80, H.text, 900)} opacity={al(kw)}>留言「系統廠」</text>
-    <text x={W / 2} y={CT + 190} textAnchor="middle" style={zh(34, H.text2, 800)} opacity={al(sd)}>我把完整解說傳給你</text>
+    <text x={W / 2} y={CT + 190} textAnchor="middle" style={zh(34, H.text2, 800)} opacity={al(sd)}>設計加製造｜照圖組裝｜自有品牌</text>
   </Sv></Card>);
 };
 

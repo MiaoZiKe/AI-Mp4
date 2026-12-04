@@ -161,7 +161,11 @@ const CHIP = (id, layer, x, y, z, w, d, o = {}) => {
   BOX(`${id}Sub`, layer, x - w / 2, x + w / 2, y, y + t, z - d / 2, z + d / 2, o.smat ?? "sm");
   P({ id: `${id}Ball`, layer, shape: "sphere", size: [Math.min(w, d) / nb * 0.32], pos: [0, y - 0.02, 0], at: Array.from({ length: nb * nb }, (_, i) => [R2(x - w / 2 + (w / nb) * ((i % nb) + 0.5)), 0, R2(z - d / 2 + (d / nb) * (Math.floor(i / nb) + 0.5))]), mat: "solder" });
   BOX(`${id}Lid`, layer, x - (w * lid) / 2, x + (w * lid) / 2, y + t, y + t + lt, z - (d * lid) / 2, z + (d * lid) / 2, lmat);
-  P({ id: `${id}Pin1`, layer, shape: "cyl", size: [Math.min(w, d) * 0.03, 0.01], pos: [R2(x - w * lid / 2 + w * 0.06), R2(y + t + lt + 0.005), R2(z + d * lid / 2 - d * 0.06)], mat: "seam" });
+  P({ id: `${id}Pin1`, layer, shape: "cyl", size: [Math.min(w, d) * 0.045, 0.01], pos: [R2(x - w * lid / 2 + w * 0.08), R2(y + t + lt + 0.005), R2(z + d * lid / 2 - d * 0.08)], mat: "silk" });
+  // 12-04 r2：頂蓋雷射刻線（型號列三行＋短碼）與斜切角標記
+  P({ id: `${id}Mk`, layer, shape: "box", size: [R2(w * lid * 0.56), 0.004, R2(Math.min(w, d) * 0.035)], pos: [R2(x + w * lid * 0.06), R2(y + t + lt + 0.003), 0], at: [-0.16, 0, 0.16].map((u) => [0, 0, R2(z + d * lid * u)]), mat: "silk" });
+  P({ id: `${id}Mk2`, layer, shape: "box", size: [R2(w * lid * 0.22), 0.004, R2(Math.min(w, d) * 0.035)], pos: [R2(x - w * lid * 0.14), R2(y + t + lt + 0.003), R2(z + d * lid * 0.32)], mat: "silk" });
+  P({ id: `${id}Crn`, layer, shape: "box", size: [R2(w * lid * 0.14), 0.006, R2(d * lid * 0.14)], rot: [0, 45, 0], pos: [R2(x + w * lid / 2), R2(y + t + lt + 0.001), R2(z - d * lid / 2)], mat: "seam" });
   if (o.caps !== false) P({ id: `${id}Cap`, layer, shape: "box", size: [w * 0.05, 0.06, d * 0.025], pos: [0, R2(y + t + 0.03), 0], at: Array.from({ length: 8 }, (_, i) => [R2(x - w * 0.35 + i * w * 0.1), 0, R2(z + d * 0.43)]), mat: "padAu" });
 };
 // 記憶體條：直立的板子、兩面各一排記憶體顆粒、金手指、插槽與兩端卡榫
@@ -204,7 +208,8 @@ const SIGNPOST = (id, layer, name, x, z, y, w = 3.2) => { const s = SIGN[name], 
 // ═════ 本片材質（品牌＝橘、工廠＝藍，全片一致；分鏡注意事項第 8 點）═════
 Object.assign(palette, { brandO: "#E8862B", brandOD: "#B9651A", facB: "#2F7FE0", facBD: "#1F5CB0", woodC: "#B98A5A", woodD: "#8A6239", crustC: "#B8743A", crustD: "#8E4F22", crumbC: "#EED3A0",
   phBackC: "#3A4458", rackC: "#1C2027", srvC: "#2A303A", bpPaperC: "#2D5DB5", lineWC: "#EAF2FF", cardC: "#FFFDF7", keyC: "#23262C", alu2C: "#D5DAE2", padC: "#C3CAD4", flourC: "#EFE6D2",
-  cellC: "#3C4250", ribbonC: "#D9DEE6", lensC: "#0E1116", fanC: "#30353F", hpC: "#C8743A", tapeC: "#D8B77A", boxC: "#C9A66B", palC: "#C49A62", jackC: "#2F7FE0", cableBk: "#1A1D22", cableY: "#E2C24A", manR: "#D2483A", manB: "#3A7BD5", screenUi: "#8FB8FF" });
+  cellC: "#3C4250", ribbonC: "#D9DEE6", lensC: "#0E1116", fanC: "#30353F", hpC: "#C8743A", tapeC: "#D8B77A", boxC: "#C9A66B", palC: "#C49A62", jackC: "#2F7FE0", cableBk: "#1A1D22", cableY: "#E2C24A", manR: "#D2483A", manB: "#3A7BD5", screenUi: "#8FB8FF",
+  keyTopC: "#30343C", stkRC: "#7A2A28", stkYC: "#8A6A1C", meshC: "#6B7586", trayFC: "#323946", tapeDC: "#8C5A22" });
 Object.assign(materials, {
   brandO: M("std", "brandO", { rough: 0.5, metal: 0, env: 0.3 }), brandOD: M("std", "brandOD", { rough: 0.6, metal: 0 }), facB: M("std", "facB", { rough: 0.45, metal: 0.2, env: 0.4 }), facBD: M("std", "facBD", { rough: 0.5, metal: 0.2 }),
   wood: M("std", "woodC", { rough: 0.65, metal: 0, tex: "brushed", texScale: 4 }), woodD: M("std", "woodD", { rough: 0.7, metal: 0 }),
@@ -217,9 +222,12 @@ Object.assign(materials, {
   pal: M("std", "palC", { rough: 0.8, metal: 0 }), jack: M("std", "jackC", { rough: 0.4, metal: 0.4, env: 0.4 }), cableBk: M("std", "cableBk", { rough: 0.6, metal: 0 }), cableY: M("std", "cableY", { rough: 0.5, metal: 0 }),
   manR: M("std", "manR", { rough: 0.35, metal: 0.4, env: 0.4 }), manB: M("std", "manB", { rough: 0.35, metal: 0.4, env: 0.4 }),
   ui: M("std", "screenUi", { emissive: "screenUi", ei: 0.7, rough: 0.3, metal: 0 }), uiO: M("std", "brandO", { emissive: "brandO", ei: 0.5, rough: 0.4, metal: 0 }),
+  keyTop: M("std", "keyTopC", { rough: 0.55, metal: 0.05 }), stkR: M("std", "stkRC", { rough: 0.4, metal: 0, emissive: "stkRC", ei: 0.08 }), stkY: M("std", "stkYC", { rough: 0.4, metal: 0, emissive: "stkYC", ei: 0.08 }),
+  mesh: M("std", "meshC", { rough: 0.45, metal: 0.6, env: 0.4 }), trayF: M("std", "trayFC", { rough: 0.4, metal: 0.6, env: 0.5 }), tapeD: M("phys", "tapeDC", { rough: 0.2, metal: 0, clearcoat: 0.8, env: 0.5 }),
   glowB: glowM("facB", 0.95, 1.0), glowO: glowM("brandO", 0.95, 1.0), ledG: glowM("okC2", 0.95, 1.0), ledB: glowM("bpC", 0.95, 1.0), ovenIn: glowM("heaterC", 0.9, 0.8),
 });
 const D2 = (a, b) => R2(a + b);
+const SHIFTL = (layer, dx, dy, dz) => { for (const p of parts) if (p.layer === layer) p.pos = [R2(p.pos[0] + dx), R2(p.pos[1] + dy), R2(p.pos[2] + dz)]; };   // 整層平移（at 是相對 pos 的偏移，一起移）
 const tilt = (yh, zh, t, u, n) => [R2(yh + u * Math.cos(t * D2R) + n * Math.sin(t * D2R)), R2(zh - u * Math.sin(t * D2R) + n * Math.cos(t * D2R))];   // 掀開的螢幕上蓋：沿蓋面 u、法線 n
 const SLABH = (id, layer, w, d, t, r, x, y, z, mat, o = {}) => P({ id, layer, shape: "slab", size: [w, d, t], r, rot: [90, 0, 0], pos: [x, y, z], mat, ...o });   // 平放的圓角板（厚度沿 y）
 const SLABV = (id, layer, w, h, t, r, x, y, z, mat, o = {}) => P({ id, layer, shape: "slab", size: [w, h, t], r, pos: [x, y, z], mat, ...o });   // 直立的圓角板（厚度沿 z）
@@ -269,17 +277,26 @@ const LAPTOP = (id, layer, x, y, z, o = {}) => {
     P({ id: `${id}PortL`, layer, shape: "box", size: [0.012, 0.035, 0.13], pos: [R2(x - W / 2 - 0.002), R2(y + 0.11), 0], at: [[0, 0, R2(z - 0.3)], [0, 0, R2(z - 0.1)]], mat: "dark" });
     BOX(`${id}PortA`, layer, x - W / 2 - 0.004, x - W / 2 + 0.01, y + 0.08, y + 0.14, z + 0.12, z + 0.32, "dark");
     P({ id: `${id}PortR`, layer, shape: "cyl", size: [0.022, 0.02], rot: HX, pos: [R2(x + W / 2 + 0.002), R2(y + 0.11), R2(z - 0.2)], mat: "dark" });
+    // 12-04 r2：左側再加 HDMI、出風口細縫（側面看得到）；右側 USB-C、讀卡槽與出風口
+    BOX(`${id}Hdmi`, layer, x - W / 2 - 0.004, x - W / 2 + 0.01, y + 0.085, y + 0.135, z + 0.42, z + 0.62, "dark");
+    P({ id: `${id}VentL`, layer, shape: "box", size: [0.012, 0.07, 0.035], pos: [R2(x - W / 2 - 0.003), R2(y + 0.11), 0], at: Array.from({ length: 9 }, (_, i) => [0, 0, R2(z - D / 2 + 0.12 + i * 0.065)]), mat: "dark" });
+    P({ id: `${id}VentR`, layer, shape: "box", size: [0.012, 0.07, 0.035], pos: [R2(x + W / 2 + 0.003), R2(y + 0.11), 0], at: Array.from({ length: 9 }, (_, i) => [0, 0, R2(z - D / 2 + 0.12 + i * 0.065)]), mat: "dark" });
+    P({ id: `${id}PortR2`, layer, shape: "box", size: [0.012, 0.035, 0.13], pos: [R2(x + W / 2 + 0.002), R2(y + 0.11), 0], at: [[0, 0, R2(z + 0.05)], [0, 0, R2(z + 0.3)]], mat: "dark" });
     P({ id: `${id}Hinge`, layer, shape: "cyl", size: [0.06, 0.55], rot: HX, pos: [0, hy, hz], at: [[R2(x - W * 0.3), 0, 0], [R2(x + W * 0.3), 0, 0]], mat: "dark" });
   }
   if (o.inner) NBBOARD(`${id}Mb`, o.inner, x, R2(y + 0.04), R2(z - D * 0.18), W * 0.86, D * 0.5, { plate: o.plate, chipLayer: o.chipLayer, cool: o.cool });
   if (o.inner && o.batt !== false) BATTERY(`${id}Bt`, o.inner, R2(x - 0.2), R2(y + 0.04), R2(z + D * 0.24), W * 0.66, D * 0.32);
   if (o.deck !== false) {
     SLABH(`${id}Top`, top, W - 0.01, D - 0.01, 0.05, 0.1, x, R2(y + 0.21), z, "alu2");
-    BOX(`${id}Well`, top, x - W * 0.44, x + W * 0.44, y + 0.23, y + 0.232, z - D * 0.4, z + D * 0.06, "dark");
-    const kx = 14, kz = 5, sx = (W * 0.84) / kx, sz = (D * 0.42) / (kz + 1);
-    P({ id: `${id}Key`, layer: top, shape: "box", size: [R2(sx * 0.82), 0.025, R2(sz * 0.8)], pos: [0, R2(y + 0.242), 0], at: GRID(kx, kz, x - W * 0.42 + sx / 2, z - D * 0.38 + sz / 2, sx, sz), mat: "key" });
-    BOX(`${id}Space`, top, x - W * 0.17, x + W * 0.17, y + 0.23, y + 0.255, z - D * 0.38 + sz * 5.1, z - D * 0.38 + sz * 5.1 + sz * 0.8, "key");
-    BOX(`${id}FnRow`, top, x - W * 0.42, x + W * 0.42, y + 0.23, y + 0.248, z - D * 0.4 - 0.02, z - D * 0.4 + sz * 0.5, "key");
+    // 12-04 r2：逐鍵鍵盤（功能列＋5 列，每列 15 單位寬；退格、Tab、大寫、Enter、Shift、空白鍵照實際比例；鍵間露出機身色＝鍵間距；鍵帽上面再疊一塊略小的頂面＝倒角）
+    const KW = W * 0.84, ux = KW / 15, kx0 = x - KW / 2, kz0 = z - D * 0.41, rz = (D * 0.44) / 6;
+    const ROWS = [[Array(15).fill(1), 0.55], [[...Array(13).fill(1), 2], 1], [[1.5, ...Array(12).fill(1), 1.5], 1], [[1.75, ...Array(11).fill(1), 2.25], 1], [[2.25, ...Array(10).fill(1), 2.75], 1], [[1.25, 1, 1.25, 6.25, 1.25, 1, 1, 1, 1], 1]];
+    const kg = {}; let zz = kz0;
+    for (const [row, hh] of ROWS) { let xx = kx0; const dz = rz * hh; for (const u of row) { const key = `${u}_${hh}`; (kg[key] ??= []).push([R2(xx + (u * ux) / 2), 0, R2(zz + dz / 2)]); xx += u * ux; } zz += dz + rz * 0.05; }
+    let ki = 0;
+    for (const [key, at] of Object.entries(kg)) { const [u, hh] = key.split("_").map(Number), kw = R2(u * ux - ux * 0.2), kd = R2(rz * hh - rz * 0.22);
+      P({ id: `${id}Key${ki}`, layer: top, shape: "box", size: [kw, 0.022, kd], pos: [0, R2(y + 0.241), 0], at, mat: "key" });
+      P({ id: `${id}KeyT${ki}`, layer: top, shape: "box", size: [R2(kw - ux * 0.1), 0.006, R2(kd - rz * 0.12)], pos: [0, R2(y + 0.254), 0], at, mat: "keyTop" }); ki++; }
     SLABH(`${id}Pad`, top, W * 0.36, D * 0.3, 0.006, 0.04, x, R2(y + 0.232), R2(z + D * 0.27), "pad");
     P({ id: `${id}Spk`, layer: top, shape: "cyl", size: [0.012, 0.006], rot: V, pos: [0, R2(y + 0.232), 0], at: GRID(3, 10, x - W * 0.47, z - D * 0.36, 0.05, 0.06).concat(GRID(3, 10, x + W * 0.47 - 0.1, z - D * 0.36, 0.05, 0.06)), mat: "dark" });
     P({ id: `${id}PwrB`, layer: top, shape: "box", size: [0.12, 0.02, 0.08], pos: [R2(x + W * 0.44), R2(y + 0.24), R2(z - D * 0.44)], mat: "dark" });
@@ -295,44 +312,50 @@ const LAPTOP = (id, layer, x, y, z, o = {}) => {
       P({ id: `${id}Lit`, layer: o.lit, shape: "box", size: [R2(W - 0.24), R2(LH - 0.36), 0.004], rot: [-t, 0, 0], pos: [x, sy, R2(sz2 + 0.004 * Math.cos(t * D2R))], mat: "screen" });
       const win = (k, u, v, w2, h2, m) => { const [py, pz] = tilt(hy, hz, t, LH / 2 + 0.04 + v, 0.056); P({ id: `${id}Win${k}`, layer: o.lit, shape: "box", size: [w2, h2, 0.004], rot: [-t, 0, 0], pos: [R2(x + u), py, pz], mat: m }); };
       win("A", -W * 0.16, 0.12, R2(W * 0.4), R2(LH * 0.42), "ui"); win("B", W * 0.2, -0.06, R2(W * 0.3), R2(LH * 0.36), "panel"); win("T", 0, -LH / 2 + 0.3, R2(W - 0.26), 0.08, "dark");
+      // 12-04 r2：桌面細節（視窗標題列、左側捷徑圖示、工作列圖示）
+      win("Ab", -W * 0.16, 0.12 + LH * 0.21 - 0.03, R2(W * 0.4), 0.06, "band"); win("Bb", W * 0.2, -0.06 + LH * 0.18 - 0.03, R2(W * 0.3), 0.06, "band");
+      for (let i = 0; i < 4; i++) win(`I${i}`, -W / 2 + 0.25, LH * 0.3 - i * 0.22, 0.12, 0.12, i % 2 ? "uiO" : "panel");
+      for (let i = 0; i < 6; i++) win(`D${i}`, -0.45 + i * 0.18, -LH / 2 + 0.3, 0.1, 0.05, i === 2 ? "uiO" : "ui");
     }
   }
 };
 // ── 手機（直立，背面朝鏡頭）：金屬中框（側鍵、底部 Type-C 與喇叭孔）＋玻璃背蓋（直排三鏡頭＋閃光燈的膠囊鏡頭模組，非蘋果樣式）＋正面打孔螢幕（無瀏海）
 //   o.cover：背蓋層（拆開用）；o.inner：內部（主機板、處理器、遮罩罩、排線、電池、無線充電線圈）；o.badge：品牌貼標層；o.front：正面朝鏡頭（螢幕亮）
-const PHONE = (id, layer, x, y, z, o = {}) => {
-  const w = o.w ?? 0.76, h = o.h ?? 1.62, t = 0.08, s = o.front ? -1 : 1, cov = o.cover ?? layer, yc = R2(y + h / 2);
-  SLABV(`${id}Frame`, layer, w, h, t, 0.11, x, yc, z, "alu");
-  SLABV(`${id}Front`, layer, w - 0.02, h - 0.02, 0.008, 0.1, x, yc, R2(z - s * (t / 2 + 0.002)), "glassDark");
-  P({ id: `${id}Punch`, layer, shape: "cyl", size: [0.022, 0.006], pos: [x, R2(y + h - 0.07), R2(z - s * (t / 2 + 0.006))], mat: "lens" });
-  if (o.screenLit) SLABV(`${id}Scr`, o.screenLit, w - 0.06, h - 0.06, 0.004, 0.08, x, yc, R2(z - s * (t / 2 + 0.008)), "screen");
-  P({ id: `${id}Vol`, layer, shape: "box", size: [0.014, 0.2, 0.03], pos: [R2(x + w / 2 + 0.004), R2(y + h * 0.7), z], mat: "alu2" });
-  P({ id: `${id}Pwr`, layer, shape: "box", size: [0.014, 0.11, 0.03], pos: [R2(x + w / 2 + 0.004), R2(y + h * 0.52), z], mat: "alu2" });
-  BOX(`${id}Usb`, layer, x - 0.05, x + 0.05, y - 0.004, y + 0.002, z - 0.016, z + 0.016, "dark");
-  P({ id: `${id}SpkH`, layer, shape: "cyl", size: [0.008, 0.006], rot: V, pos: [0, R2(y - 0.002), z], at: [0, 1, 2, 3, 4].map((i) => [R2(x + 0.12 + i * 0.035), 0, 0]), mat: "dark" });
+const PHONE = (id, layer, x, y, z, o = {}) => {   // 12-04 r2：o.k＝放大倍率（細節同比例）；側鍵加大凸出側框、左側 SIM 卡槽、底部 Type-C＋喇叭孔＋麥克風孔
+  const k = o.k ?? 1, w = (o.w ?? 0.76) * k, h = (o.h ?? 1.62) * k, t = 0.08 * k, s = o.front ? -1 : 1, cov = o.cover ?? layer, yc = R2(y + h / 2), K = (v) => R2(v * k);
+  SLABV(`${id}Frame`, layer, R2(w), R2(h), K(0.08), K(0.11), x, yc, z, "alu");
+  SLABV(`${id}Front`, layer, R2(w - K(0.02)), R2(h - K(0.02)), K(0.008), K(0.1), x, yc, R2(z - s * (t / 2 + K(0.002))), "glassDark");
+  P({ id: `${id}Punch`, layer, shape: "cyl", size: [K(0.022), K(0.006)], pos: [x, R2(y + h - K(0.07)), R2(z - s * (t / 2 + K(0.006)))], mat: "lens" });
+  if (o.screenLit) SLABV(`${id}Scr`, o.screenLit, R2(w - K(0.06)), R2(h - K(0.06)), K(0.004), K(0.08), x, yc, R2(z - s * (t / 2 + K(0.008))), "screen");
+  P({ id: `${id}Vol`, layer, shape: "box", size: [K(0.03), K(0.15), K(0.04)], pos: [R2(x + w / 2 + K(0.012)), 0, z], at: [[0, R2(y + h * 0.78), 0], [0, R2(y + h * 0.66), 0]], mat: "alu2" });
+  P({ id: `${id}Pwr`, layer, shape: "box", size: [K(0.03), K(0.12), K(0.04)], pos: [R2(x + w / 2 + K(0.012)), R2(y + h * 0.5), z], mat: "alu2" });
+  BOX(`${id}Sim`, layer, x - w / 2 - K(0.006), x - w / 2 + K(0.004), y + h * 0.55, y + h * 0.63, z - K(0.018), z + K(0.018), "seam");
+  BOX(`${id}Usb`, layer, x - K(0.06), x + K(0.06), y - K(0.006), y + K(0.002), z - K(0.018), z + K(0.018), "dark");
+  P({ id: `${id}SpkH`, layer, shape: "cyl", size: [K(0.011), K(0.008)], rot: V, pos: [0, R2(y - K(0.003)), z], at: [0, 1, 2, 3, 4, 5].map((i) => [R2(x + K(0.11) + i * K(0.04)), 0, 0]), mat: "dark" });
+  P({ id: `${id}MicH`, layer, shape: "cyl", size: [K(0.011), K(0.008)], rot: V, pos: [0, R2(y - K(0.003)), z], at: [0, 1].map((i) => [R2(x - K(0.13) - i * K(0.04)), 0, 0]), mat: "dark" });
   if (o.inner) {   // 背蓋掀開後看得到的內部
-    const zi = R2(z + s * (t / 2 - 0.012));
-    BOX(`${id}Mid`, o.inner, x - w / 2 + 0.03, x + w / 2 - 0.03, y + 0.03, y + h - 0.03, zi - 0.006, zi, "alu2");
-    BOX(`${id}Lb`, o.inner, x - w / 2 + 0.05, x + w / 2 - 0.05, y + h * 0.6, y + h - 0.06, zi, zi + 0.012 * s, "pcbT");
-    BOX(`${id}Soc`, o.inner, x - 0.12, x + 0.12, y + h * 0.7, y + h * 0.82, zi + 0.012 * s, zi + 0.03 * s, "die");
-    P({ id: `${id}SocB`, layer: o.inner, shape: "box", size: [0.03, 0.03, 0.01], pos: [0, 0, R2(zi + 0.015 * s)], at: Array.from({ length: 10 }, (_, i) => [R2(x - 0.15 + (i % 5) * 0.075), R2(y + h * (i < 5 ? 0.68 : 0.84)), 0]), mat: "ceram" });
-    BOX(`${id}Shd`, o.inner, x + 0.14, x + w / 2 - 0.08, y + h * 0.62, y + h * 0.78, zi + 0.012 * s, zi + 0.028 * s, "steel2");
-    BOX(`${id}Flex`, o.inner, x - 0.06, x + 0.06, y + h * 0.45, y + h * 0.62, zi + 0.004 * s, zi + 0.008 * s, "cof");
-    BOX(`${id}Batt`, o.inner, x - w / 2 + 0.07, x + w / 2 - 0.07, y + 0.12, y + h * 0.58, zi, zi + 0.02 * s, "cell");
-    BOX(`${id}BLbl`, o.inner, x - w * 0.3, x + w * 0.3, y + h * 0.3, y + h * 0.4, zi + 0.02 * s, zi + 0.022 * s, "silk");
-    P({ id: `${id}Coil`, layer: o.inner, shape: "tube", size: [0.2, 0.15, 0.006], pos: [x, R2(y + h * 0.34), R2(zi + 0.026 * s)], mat: "hp" });
-    P({ id: `${id}CamM`, layer: o.inner, shape: "box", size: [0.12, 0.12, 0.04], pos: [R2(x - w / 2 + 0.17), 0, R2(zi + 0.02 * s)], at: [0, 1, 2].map((i) => [0, R2(y + h - 0.16 - i * 0.15), 0]), mat: "dark" });
-    if (o.plate) BOX(`${id}FacP`, o.plate, x + 0.06, x + w / 2 - 0.08, y + h * 0.84, y + h * 0.9, zi + 0.012 * s, zi + 0.02 * s, "facB");   // 工廠色名牌座（無字）
+    const zi = R2(z + s * (t / 2 - K(0.032)));   // 12-04 r2：內部往機身裡退，線圈與標籤不再穿出背蓋
+    BOX(`${id}Mid`, o.inner, x - w / 2 + K(0.03), x + w / 2 - K(0.03), y + K(0.03), y + h - K(0.03), zi - K(0.006), zi, "alu2");
+    BOX(`${id}Lb`, o.inner, x - w / 2 + K(0.05), x + w / 2 - K(0.05), y + h * 0.6, y + h - K(0.06), zi, zi + K(0.012) * s, "pcbT");
+    BOX(`${id}Soc`, o.inner, x - K(0.12), x + K(0.12), y + h * 0.7, y + h * 0.82, zi + K(0.012) * s, zi + K(0.03) * s, "die");
+    P({ id: `${id}SocB`, layer: o.inner, shape: "box", size: [K(0.03), K(0.03), K(0.01)], pos: [0, 0, R2(zi + K(0.015) * s)], at: Array.from({ length: 10 }, (_, i) => [R2(x - K(0.15) + (i % 5) * K(0.075)), R2(y + h * (i < 5 ? 0.68 : 0.84)), 0]), mat: "ceram" });
+    BOX(`${id}Shd`, o.inner, x + K(0.14), x + w / 2 - K(0.08), y + h * 0.62, y + h * 0.78, zi + K(0.012) * s, zi + K(0.028) * s, "steel2");
+    BOX(`${id}Flex`, o.inner, x - K(0.06), x + K(0.06), y + h * 0.45, y + h * 0.62, zi + K(0.004) * s, zi + K(0.008) * s, "cof");
+    BOX(`${id}Batt`, o.inner, x - w / 2 + K(0.07), x + w / 2 - K(0.07), y + K(0.12), y + h * 0.58, zi, zi + K(0.02) * s, "cell");
+    BOX(`${id}BLbl`, o.inner, x - w * 0.3, x + w * 0.3, y + h * 0.3, y + h * 0.4, zi + K(0.02) * s, zi + K(0.022) * s, "silk");
+    P({ id: `${id}Coil`, layer: o.inner, shape: "tube", size: [K(0.2), K(0.15), K(0.006)], pos: [x, R2(y + h * 0.34), R2(zi + K(0.026) * s)], mat: "hp" });
+    P({ id: `${id}CamM`, layer: o.inner, shape: "box", size: [K(0.12), K(0.12), K(0.04)], pos: [R2(x - w / 2 + K(0.17)), 0, R2(zi + K(0.02) * s)], at: [0, 1, 2].map((i) => [0, R2(y + h - K(0.16) - i * K(0.15)), 0]), mat: "dark" });
+    if (o.plate) BOX(`${id}FacP`, o.plate, x + K(0.06), x + w / 2 - K(0.08), y + h * 0.84, y + h * 0.9, zi + K(0.012) * s, zi + K(0.02) * s, "facB");   // 工廠色名牌座（無字）
   }
   if (o.back !== false) {
-    const zb = R2(z + s * (t / 2 + 0.004));
-    SLABV(`${id}Back`, cov, w - 0.02, h - 0.02, 0.008, 0.1, x, yc, zb, "phBack");
-    SLABV(`${id}Isl`, cov, 0.2, 0.52, 0.02, 0.1, R2(x - w / 2 + 0.17), R2(y + h - 0.33), R2(zb + s * 0.012), "glassDark");
-    for (let i = 0; i < 3; i++) { const ly = R2(y + h - 0.16 - i * 0.15);
-      P({ id: `${id}LensR${i}`, layer: cov, shape: "tube", size: [0.07, 0.055, 0.02], pos: [R2(x - w / 2 + 0.17), ly, R2(zb + s * 0.026)], mat: "chrome" });
-      P({ id: `${id}Lens${i}`, layer: cov, shape: "cyl", size: [0.055, 0.012], pos: [R2(x - w / 2 + 0.17), ly, R2(zb + s * 0.026)], mat: "lens" }); }
-    P({ id: `${id}Flash`, layer: cov, shape: "cyl", size: [0.025, 0.01], pos: [R2(x - w / 2 + 0.33), R2(y + h - 0.16), R2(zb + s * 0.006)], mat: "lampY" });
-    if (o.badge) SLABV(`${id}Badge`, o.badge, 0.34, 0.13, 0.008, 0.03, x, R2(y + h * 0.3), R2(zb + s * 0.008), "brandO");
+    const zb = R2(z + s * (t / 2 + K(0.004)));
+    SLABV(`${id}Back`, cov, R2(w - K(0.02)), R2(h - K(0.02)), K(0.008), K(0.1), x, yc, zb, "phBack");
+    SLABV(`${id}Isl`, cov, K(0.2), K(0.52), K(0.02), K(0.1), R2(x - w / 2 + K(0.17)), R2(y + h - K(0.33)), R2(zb + s * K(0.012)), "glassDark");
+    for (let i = 0; i < 3; i++) { const ly = R2(y + h - K(0.16) - i * K(0.15));
+      P({ id: `${id}LensR${i}`, layer: cov, shape: "tube", size: [K(0.07), K(0.055), K(0.02)], pos: [R2(x - w / 2 + K(0.17)), ly, R2(zb + s * K(0.026))], mat: "chrome" });
+      P({ id: `${id}Lens${i}`, layer: cov, shape: "cyl", size: [K(0.055), K(0.012)], pos: [R2(x - w / 2 + K(0.17)), ly, R2(zb + s * K(0.026))], mat: "lens" }); }
+    P({ id: `${id}Flash`, layer: cov, shape: "cyl", size: [K(0.025), K(0.01)], pos: [R2(x - w / 2 + K(0.33)), R2(y + h - K(0.16)), R2(zb + s * K(0.006))], mat: "lampY" });
+    if (o.badge) SLABV(`${id}Badge`, o.badge, K(0.34), K(0.13), K(0.008), K(0.03), x, R2(y + h * 0.3), R2(zb + s * K(0.008)), "brandO");
   }
 };
 // ── 輸送線：鋁擠型側框、深色皮帶（接縫）、兩端滾筒（含軸端）、支腳＋腳墊、馬達與減速機、急停鈕 ──
@@ -348,18 +371,47 @@ const CONVEYOR = (id, layer, x0, x1, z, hb = 2.4, wd = 2.0) => {
   BOX(`${id}Mot`, layer, x1 - 0.6, x1 + 0.1, hb - 0.95, hb - 0.35, z + wd / 2 + 0.15, z + wd / 2 + 0.75, "facBD"); VC(`${id}MotC`, layer, 0.22, hb - 1.0, hb - 0.3, "steel", { x: R2(x1 - 0.25), z: R2(z + wd / 2 + 0.45) });
   BOX(`${id}Box`, layer, x0 - 0.2, x0 + 0.6, hb - 1.1, hb - 0.4, z + wd / 2 + 0.15, z + wd / 2 + 0.45, "panel2"); VC(`${id}Estop`, layer, 0.1, hb - 0.4, hb - 0.32, "estop", { x: R2(x0 + 0.2), z: R2(z + wd / 2 + 0.3) });
 };
+// ── 12-04 r2 組裝站：後方立柱＋懸臂（伸到輸送帶正上方）＋三色燈塔（綠燈亮）；工作頭（滑座＋主軸＋夾爪）放另一層 head，可下壓 ──
+const STATION = (id, layer, head, x, z, hb, wd, o = {}) => {
+  const s = o.s ?? 1, zb = R2(z - wd / 2 - 0.5 * s), top = R2(hb + (o.hTop ?? 1.9) * s), q = (v) => R2(v * s);
+  BOX(`${id}Base`, layer, x - q(0.45), x + q(0.45), 0, 0.12, zb - q(0.45), zb + q(0.45), "dark");
+  BOX(`${id}Col`, layer, x - q(0.18), x + q(0.18), 0.12, top + q(0.3), zb - q(0.18), zb + q(0.18), "facB");
+  BOX(`${id}Arm`, layer, x - q(0.15), x + q(0.15), top, top + q(0.3), zb - q(0.18), z + q(0.3), "facB");
+  BOX(`${id}Rail`, layer, x - q(0.2), x + q(0.2), top - q(0.05), top, zb + q(0.2), z + q(0.25), "steel");
+  BOX(`${id}Box`, layer, x + q(0.18), x + q(0.42), hb - q(0.2), hb + q(0.6), zb - q(0.2), zb + q(0.2), "panel2");   // 控制盒
+  P({ id: `${id}Btn`, layer, shape: "cyl", size: [q(0.06), q(0.03)], rot: HX, pos: [R2(x + q(0.43)), 0, zb], at: [[0, R2(hb + q(0.4)), 0], [0, R2(hb + q(0.15)), 0]], mat: "lampG" });
+  const ly = R2(top + q(0.3));
+  VC(`${id}StkP`, layer, q(0.04), ly, ly + q(0.12), "steel2", { x, z: zb });
+  VC(`${id}StkR`, layer, q(0.12), ly + q(0.12), ly + q(0.32), "stkR", { x, z: zb }); VC(`${id}StkY`, layer, q(0.12), ly + q(0.33), ly + q(0.53), "stkY", { x, z: zb });
+  VC(`${id}StkG`, layer, q(0.12), ly + q(0.54), ly + q(0.74), "ledG", { x, z: zb }); VC(`${id}StkC`, layer, q(0.11), ly + q(0.74), ly + q(0.8), "dark", { x, z: zb });
+  const tip = R2(hb + (o.tip ?? 0.7) * s);
+  BOX(`${id}Car`, head, x - q(0.26), x + q(0.26), top - q(0.42), top - q(0.05), z - q(0.22), z + q(0.22), "facBD");
+  VC(`${id}Sp`, head, q(0.07), tip + q(0.18), top - q(0.42), "steel2", { x, z });
+  BOX(`${id}Grip`, head, x - q(0.2), x + q(0.2), tip + q(0.1), tip + q(0.18), z - q(0.08), z + q(0.08), "dark");
+  P({ id: `${id}Fin`, layer: head, shape: "box", size: [q(0.05), q(0.2), q(0.1)], pos: [0, R2(tip), z], at: [[R2(x - q(0.16)), 0, 0], [R2(x + q(0.16)), 0, 0]], mat: "steel" });
+  if (o.fw) {   // 治具：定位板＋四角定位銷＋兩側夾塊
+    BOX(`${id}Jig`, layer, x - o.fw / 2, x + o.fw / 2, hb, hb + 0.05, z - o.fd / 2, z + o.fd / 2, "facBD");
+    P({ id: `${id}Pin`, layer, shape: "cyl", size: [0.05, 0.12], rot: V, pos: [0, R2(hb + 0.1), 0], at: [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => [R2(x + a * (o.fw / 2 - 0.1)), 0, R2(z + b * (o.fd / 2 - 0.1))]), mat: "steel" });
+    P({ id: `${id}Clp`, layer, shape: "box", size: [0.14, 0.12, 0.4], pos: [0, R2(hb + 0.11), z], at: [[R2(x - o.fw / 2 + 0.07), 0, 0], [R2(x + o.fw / 2 - 0.07), 0, 0]], mat: "dark" });
+  }
+};
 // ── 立牌（白底 LOGO 原檔，不改色不變形）＋兩根立柱＋底座 ── SIGNPOST 沿用範本
 // ── 機櫃伺服器托盤（AI 伺服器 4U 風格）：前面板（蜂巢進風孔、硬碟槽、把手、指示燈、掛耳螺絲）──
-const TRAY = (id, layer, x, y, z, w, h, o = {}) => {
-  BOX(`${id}F`, layer, x - w / 2, x + w / 2, y, y + h - 0.04, z - 0.06, z, "srv");
-  const nx = 16, ny = Math.max(2, Math.round(h / 0.22));
-  P({ id: `${id}Hc`, layer, shape: "cyl", size: [0.07, 0.01], pos: [0, 0, R2(z + 0.003)], at: GRID(nx, 1, x - w * 0.42, 0, (w * 0.5) / nx, 0).flatMap(([a]) => Array.from({ length: ny }, (_, j) => [a, R2(y + 0.12 + j * ((h - 0.28) / Math.max(1, ny - 1))), 0])), mat: "pocket" });
-  P({ id: `${id}Bay`, layer, shape: "box", size: [0.26, R2(h * 0.6), 0.02], pos: [0, R2(y + h / 2), R2(z + 0.012)], at: [0, 1, 2, 3].map((i) => [R2(x + w * 0.16 + i * 0.32), 0, 0]), mat: "steel2" });
-  P({ id: `${id}BayL`, layer, shape: "box", size: [0.04, 0.04, 0.02], pos: [0, R2(y + h * 0.78), R2(z + 0.025)], at: [0, 1, 2, 3].map((i) => [R2(x + w * 0.16 + i * 0.32), 0, 0]), mat: o.led ?? "ledG" });
-  P({ id: `${id}Hd`, layer, shape: "box", size: [0.08, R2(h * 0.7), 0.1], pos: [0, R2(y + h / 2), R2(z + 0.05)], at: [[R2(x - w / 2 + 0.1), 0, 0], [R2(x + w / 2 - 0.1), 0, 0]], mat: "chrome" });
-  P({ id: `${id}Scr`, layer, shape: "cyl", size: [0.035, 0.02], pos: [0, 0, R2(z + 0.01)], at: [[R2(x - w / 2 + 0.22), R2(y + 0.1), 0], [R2(x + w / 2 - 0.22), R2(y + 0.1), 0], [R2(x - w / 2 + 0.22), R2(y + h - 0.14), 0], [R2(x + w / 2 - 0.22), R2(y + h - 0.14), 0]], mat: "steel2" });
-  P({ id: `${id}Pw`, layer, shape: "cyl", size: [0.045, 0.02], pos: [R2(x + w * 0.42), R2(y + h * 0.3), R2(z + 0.012)], mat: o.pw ?? "ledB" });
+const TRAY = (id, layer, x, y, z, w, h, o = {}) => {   // 12-04 r2：前面板改淺色網板＋規則散熱孔、兩側凸出把手、右上一排狀態燈、托盤下緣導軌
+  BOX(`${id}F`, layer, x - w / 2, x + w / 2, y, y + h - 0.04, z - 0.06, z, "trayF");
+  BOX(`${id}Mesh`, layer, x - w * 0.44, x + w * 0.08, y + 0.12, y + h - 0.16, z, z + 0.012, "mesh");
+  const nx = 14, ny = Math.max(3, Math.round(h / 0.24)), mw = w * 0.5;
+  P({ id: `${id}Hc`, layer, shape: "cyl", size: [0.075, 0.012], pos: [0, 0, R2(z + 0.014)], at: Array.from({ length: nx * ny }, (_, i) => [R2(x - w * 0.42 + (mw / nx) * ((i % nx) + 0.5) + ((Math.floor(i / nx) % 2) * mw) / nx / 2), R2(y + 0.24 + Math.floor(i / nx) * ((h - 0.5) / Math.max(1, ny - 1))), 0]), mat: "pocket" });
+  P({ id: `${id}Bay`, layer, shape: "box", size: [0.26, R2(h * 0.62), 0.03], pos: [0, R2(y + h / 2 - 0.05), R2(z + 0.015)], at: [0, 1, 2, 3].map((i) => [R2(x + w * 0.16 + i * 0.32), 0, 0]), mat: "steel2" });
+  P({ id: `${id}BayS`, layer, shape: "box", size: [0.2, 0.05, 0.02], pos: [0, R2(y + 0.3), R2(z + 0.032)], at: [0, 1, 2, 3].map((i) => [R2(x + w * 0.16 + i * 0.32), 0, 0]), mat: "dark" });
+  P({ id: `${id}BayL`, layer, shape: "box", size: [0.07, 0.07, 0.02], pos: [0, R2(y + h - 0.2), R2(z + 0.03)], at: [0, 1, 2, 3].map((i) => [R2(x + w * 0.16 + i * 0.32), 0, 0]), mat: o.led ?? "ledG" });
+  P({ id: `${id}Hd`, layer, shape: "box", size: [0.1, R2(h * 0.66), 0.08], pos: [0, R2(y + h / 2), R2(z + 0.2)], at: [[R2(x - w / 2 + 0.12), 0, 0], [R2(x + w / 2 - 0.12), 0, 0]], mat: "chrome" });
+  P({ id: `${id}HdS`, layer, shape: "box", size: [0.1, 0.08, 0.2], pos: [0, 0, R2(z + 0.1)], at: [-1, 1].flatMap((sx) => [0.2, 0.8].map((u) => [R2(x + sx * (w / 2 - 0.12)), R2(y + h * u), 0])), mat: "chrome" });
+  P({ id: `${id}Scr`, layer, shape: "cyl", size: [0.035, 0.02], pos: [0, 0, R2(z + 0.01)], at: [[R2(x - w / 2 + 0.26), R2(y + 0.1), 0], [R2(x + w / 2 - 0.26), R2(y + 0.1), 0], [R2(x - w / 2 + 0.26), R2(y + h - 0.14), 0], [R2(x + w / 2 - 0.26), R2(y + h - 0.14), 0]], mat: "steel2" });
+  P({ id: `${id}Pw`, layer, shape: "cyl", size: [0.06, 0.02], pos: [R2(x + w * 0.42), R2(y + h * 0.3), R2(z + 0.012)], mat: o.pw ?? "ledB" });
+  P({ id: `${id}St`, layer, shape: "box", size: [0.06, 0.06, 0.02], pos: [0, R2(y + h - 0.1), R2(z + 0.016)], at: [0, 1, 2, 3, 4].map((i) => [R2(x - w * 0.42 + i * 0.16), 0, 0]), mat: "ledG" });
   BOX(`${id}Tag`, layer, x - w * 0.46, x - w * 0.36, y + h * 0.2, y + h * 0.4, z, z + 0.01, "silk");
+  BOX(`${id}Rl`, layer, x - w / 2 - 0.05, x + w / 2 + 0.05, y - 0.04, y, z - 0.3, z + 0.01, "steel2");
 };
 
 // ═════ 地板 ═════
@@ -368,17 +420,19 @@ P({ id: "floor", layer: "floor", shape: "slab", size: [320, 0.5, 60], r: 0.2, po
 P({ id: "floorSeam", layer: "floor", shape: "slab", size: [320, 0.04, 0.1], pos: [120, 0.01, 0], at: Array.from({ length: 9 }, (_, i) => [0, 0, -20 + i * 5]), mat: "seam" });
 
 // ═════ 站 H 展示台（幕 1）：手機（背面朝鏡頭）＋筆電；貼標掀開露出內部與工廠色名牌座 ═════
-const H0 = 0, HT = 2.0;
+const H0 = 0, HT = 2.0;   // 12-04 r2：各站改成相鄰排列（間隔約 1.5），換站鏡頭滑推 18 幀時舊站、新站都在畫面裡
 LAY("hTable", [14, 7, H0, 0], true);
 SLABH("hTop", "hTable", 13, 6.4, 0.16, 0.25, H0, R2(HT - 0.08), 0, "panel");
 BOX("hTopEdge", "hTable", H0 - 6.5, H0 + 6.5, HT - 0.16, HT - 0.1, 3.18, 3.22, "band");
 P({ id: "hLeg", layer: "hTable", shape: "box", size: [0.3, R2(HT - 0.16), 0.3], pos: [0, R2((HT - 0.16) / 2), 0], at: [[H0 - 6, 0, -2.8], [H0 + 6, 0, -2.8], [H0 - 6, 0, 2.8], [H0 + 6, 0, 2.8]], mat: "steel2" });
 BOX("hSkirt", "hTable", H0 - 6.2, H0 + 6.2, HT - 0.6, HT - 0.16, 2.9, 3.0, "panel2");
-P({ id: "hRiser", layer: "hTable", shape: "slab", size: [1.4, 1.4, 0.12], r: 0.1, rot: [90, 0, 0], pos: [H0 - 3.2, R2(HT + 0.06), 0.8], mat: "pad" });
-BOX("hRiserBk", "hTable", H0 - 3.55, H0 - 2.85, HT + 0.12, HT + 1.2, 0.68, 0.72, "window");   // 透明手機架背板
-BOX("hRiserLip", "hTable", H0 - 3.6, H0 - 2.8, HT + 0.12, HT + 0.2, 0.96, 1.0, "window");
-LAY("hPhone", [1, 2, H0 - 3.2, 0.9]); LAY("hPhCover", [1, 2, H0 - 3.2, 1.0]); LAY("hPhIn", [1, 2, H0 - 3.2, 0.85]); LAY("hPhBadge", [0.4, 0.2, H0 - 3.2, 1.05]); LAY("hPhFac", [0.3, 0.2, H0 - 3.1, 0.9]);
-PHONE("hPh", "hPhone", H0 - 3.2, R2(HT + 0.13), 0.88, { cover: "hPhCover", inner: "hPhIn", badge: "hPhBadge", plate: "hPhFac" });
+// 12-04 r2：手機放大 1.8 倍（展示用放大模型，畫面寬≥筆電 0.45）、放在台面前緣；支架同比例放大
+const PHX = H0 - 2.75, PHZ = 2.2, PHK = 1.8;
+P({ id: "hRiser", layer: "hTable", shape: "slab", size: [2.0, 1.6, 0.12], r: 0.1, rot: [90, 0, 0], pos: [PHX, R2(HT + 0.06), PHZ - 0.1], mat: "pad" });
+BOX("hRiserBk", "hTable", PHX - 0.5, PHX + 0.5, HT + 0.12, HT + 2.0, PHZ - 0.26, PHZ - 0.22, "window");   // 透明手機架背板
+BOX("hRiserLip", "hTable", PHX - 0.6, PHX + 0.6, HT + 0.12, HT + 0.2, PHZ + 0.2, PHZ + 0.25, "window");
+LAY("hPhone", [1.6, 3, PHX, PHZ]); LAY("hPhCover", [1.6, 3, PHX, PHZ + 0.1]); LAY("hPhIn", [1.6, 3, PHX, PHZ - 0.05]); LAY("hPhBadge", [0.7, 0.3, PHX, PHZ + 0.15]); LAY("hPhFac", [0.5, 0.3, PHX + 0.2, PHZ]);
+PHONE("hPh", "hPhone", PHX, R2(HT + 0.13), PHZ, { k: PHK, cover: "hPhCover", inner: "hPhIn", badge: "hPhBadge", plate: "hPhFac" });
 LAY("hLap", [3.4, 2.4, H0 + 1.8, 0]); LAY("hLapTop", [3.4, 2.4, H0 + 1.8, 0.1]); LAY("hLapIn", [3, 2, H0 + 1.8, -0.1]); LAY("hLapBadge", [0.5, 0.2, H0 + 0.7, 0.8]); LAY("hLapFac", [0.4, 0.2, H0 + 0.8, 0.3]); LAY("hLapLit", [3, 2, H0 + 1.8, -1]); LAY("hChip", [0.5, 0.5, H0 + 1.3, -0.4]);
 LAPTOP("hLp", "hLap", H0 + 1.8, HT, 0.2, { top: "hLapTop", inner: "hLapIn", badge: "hLapBadge", lit: "hLapLit", plate: true, chipLayer: "hChip", cool: "fan" });
 for (const p of parts) if (p.id.startsWith("hLpMbFacP")) p.layer = "hLapFac";
@@ -386,7 +440,7 @@ P({ id: "hTag", layer: "hTable", shape: "box", size: [0.9, 0.02, 0.4], pos: [H0 
 BOX("hTagStand", "hTable", H0 + 4.4, H0 + 5.2, HT, HT + 0.5, 1.95, 2.0, "window");
 
 // ═════ 站 S 系統工作台（幕 2）：灰色工作台＋洞洞板工具牆＋招牌「系統廠」；主機板、晶片、電池、上蓋依序落下組成筆電、螢幕亮起 ═════
-const SX = 40, ST = 2.4;
+const SX = 15, ST = 2.4;
 LAY("sBench", [14, 7, SX, 0], true);
 BOX("sTop", "sBench", SX - 7, SX + 7, ST - 0.2, ST, -3.2, 3.2, "panel2");
 BOX("sMat", "sBench", SX - 4.5, SX + 4.5, ST, ST + 0.02, -2.4, 2.6, "pcbC" in materials ? "pcb" : "rubber");
@@ -403,21 +457,22 @@ LAY("sSign", [6, 1.5, SX, -3], true); BOX("sSignBg", "sSign", SX - 3.1, SX + 3.1
 P({ id: "sSignScr", layer: "sSign", shape: "cyl", size: [0.06, 0.03], pos: [0, 0, -3.08], at: [[SX - 2.95, ST + 3.15, 0], [SX + 2.95, ST + 3.15, 0], [SX - 2.95, ST + 4.25, 0], [SX + 2.95, ST + 4.25, 0]], mat: "steel" });
 LAY("sCaseB", [3.4, 2.4, SX, 0]);
 LAPTOP("sLb", "sCaseB", SX, ST + 0.02, 0.2, { deck: false, lid: false });
-LAY("sPcb", [3, 1.2, SX, -0.2]); LAY("sChip", [0.5, 0.5, SX - 0.5, -0.2]); LAY("sBat", [2.2, 0.8, SX - 0.2, 0.7]); LAY("sDeck", [3.4, 2.4, SX, 0.3]); LAY("sLid", [3.4, 2, SX, -1]); LAY("sLit", [3, 2, SX, -1]);
+LAY("sPcb", [3, 1.2, SX, -0.2]); LAY("sChip", [0.5, 0.5, SX - 0.5, -0.2]); LAY("sBat", [2.2, 0.8, SX - 0.2, 0.7]); LAY("sDeck", [3.4, 2.4, SX, 0.3]); LAY("sLit", [3, 2, SX, -1]);
 NBBOARD("sMb", "sPcb", SX, R2(ST + 0.06), R2(0.2 - 2.2 * 0.18), 3.2 * 0.86, 2.2 * 0.5, { chipLayer: "sChip" });
 BATTERY("sBt", "sBat", R2(SX - 0.2), R2(ST + 0.06), R2(0.2 + 2.2 * 0.24), 3.2 * 0.66, 2.2 * 0.32);
-LAPTOP("sLd", "sDeck", SX, ST + 0.02, 0.2, { base: false, lid: false });
-LAPTOP("sLl", "sLid", SX, ST + 0.02, 0.2, { base: false, deck: false, lit: "sLit" });
+LAPTOP("sLd", "sDeck", SX, ST + 0.02, 0.2, { base: false, lit: "sLit" });   // 12-04 r2：螢幕上蓋與鍵盤面同一層，闔殼時一起落下，鉸鍊不分開
 
 // ═════ 站 K 麵包店（幕 3、4 前半、5 前半）：木桌、層爐（玻璃門、爐內發光、旋鈕）、吐司與圓麵包、配方卡（藍＝工廠寫／橘＝品牌寫）、藍圖紙、龍門寫字臂（工廠藍）、品牌筆架（橘）、門面＋品牌招牌（橘、無字）═════
-const KX = 80, KT = 2.6;
+const KX = 32, KT = 2.6;
 LAY("kShop", [16, 10, KX, -3], true);
 BOX("kWall", "kShop", KX - 8.5, KX + 8.5, 0, 9, -6.6, -6.4, "panel");
 P({ id: "kTile", layer: "kShop", shape: "box", size: [17, 0.03, 0.02], pos: [KX, 0, -6.39], at: Array.from({ length: 10 }, (_, i) => [0, R2(0.6 + i * 0.4), 0]), mat: "panel2" });
 BOX("kDoorF", "kShop", KX - 6.6, KX - 3.4, 0, 5.4, -6.4, -6.2, "woodD"); BOX("kDoor", "kShop", KX - 6.3, KX - 3.7, 0, 5.1, -6.25, -6.2, "window");
 BOX("kDoorH", "kShop", KX - 4.1, KX - 3.95, 2.2, 3.0, -6.2, -6.1, "chrome");
 BOX("kLintel", "kShop", KX - 7.0, KX - 3.0, 5.4, 5.8, -6.4, -6.0, "woodD");
-P({ id: "kHook", layer: "kShop", shape: "box", size: [0.12, 0.5, 0.12], pos: [0, 6.05, -6.1], at: [[KX - 6.2, 0, 0], [KX - 3.8, 0, 0]], mat: "steel" });
+BOX("kBeam", "kShop", KX - 7.0, KX - 3.0, 8.0, 8.25, -6.4, -5.85, "woodD");   // 12-04 r2：招牌吊梁（門楣上方），招牌由鏈子往下垂掛
+P({ id: "kBeamBr", layer: "kShop", shape: "box", size: [0.15, 0.6, 0.5], pos: [0, 7.75, -6.15], at: [[KX - 6.8, 0, 0], [KX - 3.2, 0, 0]], mat: "steel" });
+P({ id: "kHook", layer: "kShop", shape: "cyl", size: [0.05, 0.12], rot: V, pos: [0, 7.94, -6.1], at: [[KX - 6.2, 0, 0], [KX - 3.8, 0, 0]], mat: "steel" });
 BOX("kCounter", "kShop", KX + 1, KX + 8, 0, 2.2, -6.2, -3.8, "woodD"); BOX("kCounterT", "kShop", KX + 0.9, KX + 8.1, 2.2, 2.35, -6.3, -3.7, "panel2");
 P({ id: "kShelf", layer: "kShop", shape: "box", size: [5, 0.1, 1.2], pos: [KX + 4.5, 0, -5.8], at: [[0, 6.2, 0], [0, 7.4, 0]], mat: "woodD" });
 P({ id: "kJar", layer: "kShop", shape: "cyl", size: [0.35, 0.8], rot: V, pos: [0, 6.65, -5.8], at: [KX + 2.7, KX + 3.7, KX + 4.7, KX + 5.7].map((x) => [x, 0, 0]), mat: "window" });
@@ -494,16 +549,25 @@ P({ id: "kPenS", layer: "kPen", shape: "cyl", size: [0.04, 1.2], rot: V, pos: [0
 // 品牌招牌（橘色木牌、無字）掛在門楣的兩個掛鉤
 LAY("kSign", [3, 1.4, KX - 5, -6]);
 BOX("kSignB", "kSign", KX - 6.6, KX - 3.4, 6.3, 7.5, -6.25, -6.05, "brandO"); BOX("kSignE", "kSign", KX - 6.45, KX - 3.55, 6.45, 7.35, -6.05, -6.02, "brandOD");
-P({ id: "kSignCh", layer: "kSign", shape: "cyl", size: [0.025, 0.42], rot: V, pos: [0, 6.05, -6.1], at: [[KX - 6.2, 0, 0], [KX - 3.8, 0, 0]], mat: "steel" });
-P({ id: "kSignNail", layer: "kSign", shape: "cyl", size: [0.05, 0.03], pos: [0, 7.35, -6.02], at: [[KX - 6.2, 0, 0], [KX - 3.8, 0, 0]], mat: "steel" });
+P({ id: "kSignCh", layer: "kSign", shape: "cyl", size: [0.025, 0.42], rot: V, pos: [0, 7.69, -6.1], at: [[KX - 6.2, 0, 0], [KX - 3.8, 0, 0]], mat: "steel" });   // 鏈子在招牌上緣與吊梁之間
+P({ id: "kSignLk", layer: "kSign", shape: "tube", size: [0.06, 0.035, 0.03], rot: HX, pos: [0, 0, -6.1], at: [[KX - 6.2, 7.6, 0], [KX - 3.8, 7.6, 0], [KX - 6.2, 7.8, 0], [KX - 3.8, 7.8, 0]], mat: "steel" });
+P({ id: "kSignNail", layer: "kSign", shape: "cyl", size: [0.05, 0.03], pos: [0, 7.4, -6.02], at: [[KX - 6.2, 0, 0], [KX - 3.8, 0, 0]], mat: "steel" });
+
+// 12-04 r2：麵包店複製一份放在筆電線右邊（站 J，幕 5 前半），換站一律往右滑推、不回頭
+const JX = 74, JD = JX - KX;
+for (const p of parts.filter((q) => /^k[A-Z]/.test(q.layer))) parts.push({ ...JSON.parse(JSON.stringify(p)), id: "j" + p.id.slice(1), layer: "j" + p.layer.slice(1), pos: [R2(p.pos[0] + JD), p.pos[1], p.pos[2]] });
+for (const l of layers.filter((q) => /^k[A-Z]/.test(q.id))) layers.push({ ...JSON.parse(JSON.stringify(l)), id: "j" + l.id.slice(1), outline: [l.outline[0], l.outline[1], R2(l.outline[2] + JD), l.outline[3]] });
 
 // ═════ 站 L 筆電組裝線（幕 4 後半）：橘色需求單→藍色設計圖→組裝（主機板→電池→鍵盤面）→成品貼橘色品牌標；廣達、仁寶 LOGO 立牌 ═════
-const LX = 120, LB = 2.4;
+const LX = 53, LB = 2.4;
 LAY("lLine", [24, 3, LX, 0], true); CONVEYOR("lCv", "lLine", LX - 11, LX + 11, 0, LB, 2.4);
+LAY("lHd1", [1, 1, LX - 1.5, 0]); LAY("lHd2", [1, 1, LX + 4.5, 0]);
+STATION("lSt1", "lLine", "lHd1", LX - 1.5, 0, LB, 2.4, { s: 1.25, tip: 1.6, hTop: 2.3 }); STATION("lSt2", "lLine", "lHd2", LX + 4.5, 0, LB, 2.4, { s: 1.25, tip: 1.6, hTop: 2.3 });
+P({ id: "lJigPin", layer: "lLine", shape: "cyl", size: [0.06, 0.14], rot: V, pos: [0, R2(LB + 0.12), 0], at: [LX - 1.5, LX + 4.5].flatMap((cx) => [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => [R2(cx + a * 1.75), 0, R2(b * 1.15)])), mat: "steel" });
 P({ id: "lJig", layer: "lLine", shape: "box", size: [3.8, 0.06, 2.6], pos: [0, R2(LB + 0.03), 0], at: [[LX - 1.5, 0, 0], [LX + 4.5, 0, 0]], mat: "facBD" });
-P({ id: "lLamp", layer: "lLine", shape: "box", size: [0.12, 4.0, 0.12], pos: [0, 2.0, -1.8], at: [[LX - 9, 0, 0], [LX - 4.5, 0, 0], [LX + 1.5, 0, 0], [LX + 7.5, 0, 0]], mat: "steel2" });
-P({ id: "lLampT", layer: "lLine", shape: "box", size: [0.5, 0.25, 0.5], pos: [0, 4.1, -1.8], at: [[LX - 9, 0, 0], [LX - 4.5, 0, 0], [LX + 1.5, 0, 0], [LX + 7.5, 0, 0]], mat: "facB" });
-P({ id: "lLampG", layer: "lLine", shape: "box", size: [0.52, 0.12, 0.52], pos: [0, 3.9, -1.8], at: [[LX - 9, 0, 0], [LX - 4.5, 0, 0], [LX + 1.5, 0, 0], [LX + 7.5, 0, 0]], mat: "ledG" });
+
+
+
 LAY("lReq", [1.6, 1.2, LX - 9, 0.2]);
 BOX("lReqClip", "lReq", LX - 9.8, LX - 8.2, LB, LB + 0.06, -0.5, 0.9, "woodD"); BOX("lReqP", "lReq", LX - 9.7, LX - 8.3, LB + 0.06, LB + 0.08, -0.35, 0.8, "card");
 BOX("lReqBand", "lReq", LX - 9.7, LX - 8.3, LB + 0.08, LB + 0.09, -0.35, -0.12, "brandO"); BOX("lReqClp", "lReq", LX - 9.3, LX - 8.7, LB + 0.06, LB + 0.16, -0.5, -0.35, "steel");
@@ -518,51 +582,79 @@ LAY("lAsm1", [3, 1.2, LX - 1.5, -0.2]); LAY("lAsmB", [3.4, 2.4, LX - 1.5, 0]); L
 LAPTOP("lAb", "lAsmB", LX - 1.5, LB + 0.06, 0.2, { deck: false, lid: false });
 NBBOARD("lAm", "lAsm1", LX - 1.5, R2(LB + 0.1), R2(0.2 - 2.2 * 0.18), 3.2 * 0.86, 2.2 * 0.5, {});
 BATTERY("lAt", "lAsm2", R2(LX - 1.7), R2(LB + 0.1), R2(0.2 + 2.2 * 0.24), 3.2 * 0.66, 2.2 * 0.32);
-LAPTOP("lAd", "lAsm3", LX - 1.5, LB + 0.06, 0.2, { base: false });
+LAPTOP("lAd", "lAsm3", LX - 1.5, LB + 0.06, 0.2, { base: false, tilt: -48 });   // 12-04 r2：組裝中的那台上蓋半闔、螢幕不亮，跟成品不一樣
 LAY("lLap", [3.4, 2.4, LX + 4.5, 0]); LAY("lBadge", [0.5, 0.2, LX + 3.4, 0.9]); LAY("lLit", [3, 2, LX + 4.5, -1]);
 LAPTOP("lLp", "lLap", LX + 4.5, LB + 0.06, 0.2, { badge: "lBadge", lit: "lLit" });
-LAY("lSignQ", [4.4, 3, LX - 3, -4]); SIGNPOST("lSQ", "lSignQ", "sign-quanta", LX - 3.2, -4.2, 6.2, 4.6);
-LAY("lSignC", [4.4, 3, LX + 3.4, -4]); SIGNPOST("lSC", "lSignC", "sign-compal", LX + 3.4, -4.2, 6.2, 4.6);
+LAY("lSignQ", [4.4, 3, LX - 3, -4]); SIGNPOST("lSQ", "lSignQ", "sign-quanta", LX - 3.2, -4.2, 7.0, 4.6);
+LAY("lSignC", [4.4, 3, LX + 3.4, -4]); SIGNPOST("lSC", "lSignC", "sign-compal", LX + 3.4, -4.2, 7.0, 4.6);
 
 // ═════ 站 M 手機組裝線（幕 5 後半）：橘色品牌設計圖→主機板→螢幕→背蓋→裝箱；鴻海 LOGO 立牌 ═════
-const MX = 160, MB = 2.4;
-LAY("mLine", [24, 3, MX, 0], true); CONVEYOR("mCv", "mLine", MX - 7, MX + 7, 0, MB, 2.0);
-P({ id: "mLamp", layer: "mLine", shape: "box", size: [0.12, 4.0, 0.12], pos: [0, 2.0, -1.6], at: [[MX - 4, 0, 0], [MX - 1.5, 0, 0], [MX + 1, 0, 0], [MX + 2.25, 0, 0]], mat: "steel2" });
-P({ id: "mLampT", layer: "mLine", shape: "box", size: [0.5, 0.25, 0.5], pos: [0, 4.1, -1.6], at: [[MX - 4, 0, 0], [MX - 1.5, 0, 0], [MX + 1, 0, 0], [MX + 2.25, 0, 0]], mat: "facB" });
-P({ id: "mLampG", layer: "mLine", shape: "box", size: [0.52, 0.12, 0.52], pos: [0, 3.9, -1.6], at: [[MX - 4, 0, 0], [MX - 1.5, 0, 0], [MX + 1, 0, 0], [MX + 2.25, 0, 0]], mat: "ledG" });
-P({ id: "mJig", layer: "mLine", shape: "box", size: [1.4, 0.05, 2.0], pos: [0, R2(MB + 0.025), 0], at: [[MX - 2.75, 0, 0], [MX - 0.25, 0, 0], [MX + 2.25, 0, 0]], mat: "facBD" });
-LAY("mBp", [2.4, 3, MX - 5.6, -1.5]);
-P({ id: "mEasL", layer: "mBp", shape: "box", size: [0.1, 4.6, 0.1], pos: [0, 2.3, -1.6], at: [[MX - 6.8, 0, 0], [MX - 4.4, 0, 0]], mat: "steel2" });
-BOX("mBpP", "mBp", MX - 6.8, MX - 4.4, 2.4, 4.7, -1.53, -1.5, "card"); BOX("mBpBand", "mBp", MX - 6.8, MX - 4.4, 4.4, 4.7, -1.5, -1.49, "brandO");
-P({ id: "mBpPh", layer: "mBp", shape: "ring", size: [0.8, 1.7, 0.01], r: 0.14, wall: 0.035, pos: [MX - 6.0, 3.45, -1.49], mat: "brandOD" });
-P({ id: "mBpPh2", layer: "mBp", shape: "ring", size: [0.8, 1.7, 0.01], r: 0.14, wall: 0.035, pos: [MX - 5.1, 3.45, -1.49], mat: "brandOD" });
-P({ id: "mBpCam", layer: "mBp", shape: "ring", size: [0.18, 0.5, 0.01], r: 0.09, wall: 0.025, pos: [MX - 5.35, 3.95, -1.485], mat: "brandOD" });
-P({ id: "mBpDim", layer: "mBp", shape: "box", size: [0.02, 1.7, 0.01], pos: [MX - 6.55, 3.45, -1.49], mat: "brandOD" });
-LAY("mBoard", [1.2, 0.6, MX - 2.75, 0]);
-const PB = (id, layer, x, y, z) => {   // 手機主機板（平放）：L 形多層板、處理器、記憶體疊層、遮罩罩、排線接頭、鏡頭模組座
-  BOX(`${id}P`, layer, x - 0.35, x + 0.35, y, y + 0.03, z - 0.5, z + 0.5, "pcbT");
-  CHIP(`${id}Soc`, layer, x - 0.08, y + 0.03, z - 0.15, 0.26, 0.26, { lid: 0.85, lt: 0.04, t: 0.02, nb: 6, lmat: "die", caps: false });
-  BOX(`${id}Shd`, layer, x - 0.3, x + 0.3, y + 0.03, y + 0.06, z + 0.12, z + 0.42, "steel2");
-  P({ id: `${id}Con`, layer, shape: "box", size: [0.12, 0.03, 0.06], pos: [0, R2(y + 0.045), 0], at: [[x + 0.2, 0, z - 0.35], [x + 0.2, 0, z - 0.1], [x - 0.25, 0, z + 0.05]], mat: "dark" });
-  P({ id: `${id}Cm`, layer, shape: "box", size: [0.14, 0.1, 0.14], pos: [0, R2(y + 0.08), 0], at: [[x + 0.18, 0, z - 0.45], [x + 0.18, 0, z - 0.25]], mat: "dark" });
-  P({ id: `${id}Cap`, layer, shape: "box", size: [0.03, 0.015, 0.015], pos: [0, R2(y + 0.038), 0], at: Array.from({ length: 16 }, () => [R2(x - 0.3 + rnd() * 0.5), 0, R2(z - 0.45 + rnd() * 0.5)]), mat: "ceram" });
+const MX = 91, MB = 2.4;
+// 12-04 r2：載具物件放大 1.5 倍；三站＝①主機板（有處理器）②機身中框＋螢幕貼上③機身翻面露出電池＋背蓋蓋上；④紙箱（十字封箱膠帶、出貨標籤）
+const MK = 1.5, M1 = MX - 4.2, M2 = MX - 0.6, M3 = MX + 3.0, M4 = MX + 6.6, PW = R2(0.78 * MK), PL = R2(1.64 * MK);
+LAY("mLine", [26, 3, MX, 0], true); CONVEYOR("mCv", "mLine", MX - 8.6, MX + 8.6, 0, MB, 3.0);
+LAY("mHd1", [1, 1, M1, 0]); LAY("mHd2", [1, 1, M2, 0]); LAY("mHd3", [1, 1, M3, 0]);
+for (const [i, cx] of [[1, M1], [2, M2], [3, M3]]) STATION(`mSt${i}`, "mLine", `mHd${i}`, cx, 0, MB, 3.0, { s: 1.1, tip: 1.15, hTop: 2.2, fw: 1.7, fd: 2.9 });
+LAY("mBp", [2.4, 3, MX - 7.0, -2.4]);
+P({ id: "mEasL", layer: "mBp", shape: "box", size: [0.1, 4.6, 0.1], pos: [0, 2.3, -2.5], at: [[MX - 8.2, 0, 0], [MX - 5.8, 0, 0]], mat: "steel2" });
+BOX("mBpP", "mBp", MX - 8.2, MX - 5.8, 2.4, 4.7, -2.43, -2.4, "card"); BOX("mBpBand", "mBp", MX - 8.2, MX - 5.8, 4.4, 4.7, -2.4, -2.39, "brandO");
+P({ id: "mBpPh", layer: "mBp", shape: "ring", size: [0.8, 1.7, 0.01], r: 0.14, wall: 0.035, pos: [MX - 7.4, 3.45, -2.39], mat: "brandOD" });
+P({ id: "mBpPh2", layer: "mBp", shape: "ring", size: [0.8, 1.7, 0.01], r: 0.14, wall: 0.035, pos: [MX - 6.5, 3.45, -2.39], mat: "brandOD" });
+P({ id: "mBpCam", layer: "mBp", shape: "ring", size: [0.18, 0.5, 0.01], r: 0.09, wall: 0.025, pos: [MX - 6.75, 3.95, -2.385], mat: "brandOD" });
+P({ id: "mBpDim", layer: "mBp", shape: "box", size: [0.02, 1.7, 0.01], pos: [MX - 7.95, 3.45, -2.39], mat: "brandOD" });
+const MY = R2(MB + 0.05);
+// ① 主機板（綠板＋處理器有刻線＋遮罩罩＋排線座＋鏡頭模組）
+LAY("mBoard", [1.2, 1.6, M1, 0]);
+const PB = (id, layer, x, y, z, k = 1) => { const K = (v) => R2(v * k);
+  BOX(`${id}P`, layer, x - K(0.35), x + K(0.35), y, y + K(0.03), z - K(0.5), z + K(0.5), "pcbT");
+  CHIP(`${id}Soc`, layer, x - K(0.08), y + K(0.03), z - K(0.15), K(0.3), K(0.3), { lid: 0.85, lt: K(0.04), t: K(0.02), nb: 6, lmat: "die", caps: false });
+  BOX(`${id}Shd`, layer, x - K(0.3), x + K(0.3), y + K(0.03), y + K(0.06), z + K(0.12), z + K(0.42), "steel2");
+  P({ id: `${id}Con`, layer, shape: "box", size: [K(0.12), K(0.03), K(0.06)], pos: [0, R2(y + K(0.045)), 0], at: [[x + K(0.2), 0, z - K(0.35)], [x + K(0.2), 0, z - K(0.1)], [x - K(0.25), 0, z + K(0.05)]], mat: "dark" });
+  P({ id: `${id}Cm`, layer, shape: "box", size: [K(0.14), K(0.1), K(0.14)], pos: [0, R2(y + K(0.08)), 0], at: [[x + K(0.18), 0, z - K(0.45)], [x + K(0.18), 0, z - K(0.25)]], mat: "dark" });
+  P({ id: `${id}Cap`, layer, shape: "box", size: [K(0.03), K(0.015), K(0.015)], pos: [0, R2(y + K(0.038)), 0], at: Array.from({ length: 16 }, () => [R2(x - K(0.3) + rnd() * K(0.5)), 0, R2(z - K(0.45) + rnd() * K(0.5))]), mat: "ceram" });
 };
-PB("mPb", "mBoard", MX - 2.75, MB + 0.05, 0);
-LAY("mScreen", [1, 1.8, MX - 0.25, 0]);   // 螢幕總成平放（玻璃面朝上、排線在下方一側）
-SLABH("mScrG", "mScreen", 0.78, 1.64, 0.02, 0.1, MX - 0.25, MB + 0.06, 0, "glassDark"); SLABH("mScrL", "mScreen", 0.72, 1.58, 0.004, 0.09, MX - 0.25, MB + 0.072, 0, "screen");
-P({ id: "mScrPh", layer: "mScreen", shape: "cyl", size: [0.02, 0.006], rot: V, pos: [MX - 0.25, MB + 0.076, -0.74], mat: "lens" }); BOX("mScrFx", "mScreen", MX - 0.17, MX - 0.05, MB + 0.05, MB + 0.056, 0.8, 1.0, "cof");
-LAY("mBack", [1, 1.8, MX + 2.25, 0]);
-SLABH("mBkG", "mBack", 0.78, 1.64, 0.03, 0.1, MX + 2.25, MB + 0.065, 0, "phBack"); SLABH("mBkI", "mBack", 0.2, 0.52, 0.02, 0.1, MX + 2.25 - 0.22, MB + 0.09, -0.48, "glassDark");
-P({ id: "mBkL", layer: "mBack", shape: "cyl", size: [0.055, 0.02], rot: V, pos: [R2(MX + 2.25 - 0.22), R2(MB + 0.1), 0], at: [-0.63, -0.48, -0.33].map((z) => [0, 0, z]), mat: "lens" });
-P({ id: "mBkR", layer: "mBack", shape: "tube", size: [0.07, 0.055, 0.02], rot: V, pos: [R2(MX + 2.25 - 0.22), R2(MB + 0.105), 0], at: [-0.63, -0.48, -0.33].map((z) => [0, 0, z]), mat: "chrome" });
-LAY("mBox", [1.6, 1.2, MX + 4.85, 0]);
-BOX("mBoxB", "mBox", MX + 3.95, MX + 5.75, MB, MB + 0.9, -0.7, 0.7, "box"); BOX("mBoxT", "mBox", MX + 4.8, MX + 4.9, MB + 0.9, MB + 0.92, -0.72, 0.72, "tape");
-BOX("mBoxS", "mBox", MX + 3.95, MX + 5.75, MB + 0.4, MB + 0.5, 0.7, 0.72, "tape"); BOX("mBoxLbl", "mBox", MX + 4.15, MX + 4.75, MB + 0.55, MB + 0.8, 0.7, 0.715, "card");
-P({ id: "mBoxBc", layer: "mBox", shape: "box", size: [0.02, 0.18, 0.004], pos: [0, R2(MB + 0.67), 0.718], at: Array.from({ length: 10 }, (_, i) => [R2(MX + 4.155 + i * 0.05), 0, 0]), mat: "dark" });
-LAY("mSignF", [5, 2, MX, -3.4]); SIGNPOST("mSF", "mSignF", "sign-foxconn", MX, -3.4, 5.4, 5.0);
+PB("mPb", "mBoard", M1, MY, 0, MK);
+// ② 機身中框（先到）→ 螢幕總成貼上（玻璃＋亮起的面板）
+const BODY = (id, layer, x, y, z, up) => {   // 平放的機身：中框＋（up＝"in" 時朝上看得到內部：電池、主機板、鏡頭模組）＋近端底部 Type-C 與喇叭孔
+  SLABH(`${id}Fr`, layer, PW, PL, R2(0.08 * MK), R2(0.11 * MK), x, R2(y + 0.04 * MK), z, "alu");
+  BOX(`${id}Usb`, layer, x - 0.09, x + 0.09, y + 0.03, y + 0.08, z + PL / 2 - 0.004, z + PL / 2 + 0.006, "dark");
+  P({ id: `${id}Spk`, layer, shape: "cyl", size: [0.016, 0.012], rot: V, pos: [0, R2(y + 0.055), R2(z + PL / 2 + 0.004)], at: [0, 1, 2, 3, 4].map((i) => [R2(x + 0.16 + i * 0.06), 0, 0]), mat: "dark" });
+  P({ id: `${id}Key`, layer, shape: "box", size: [0.03, 0.05, 0.22], pos: [R2(x + PW / 2 + 0.012), R2(y + 0.06), 0], at: [[0, 0, R2(z - 0.6)], [0, 0, R2(z - 0.25)]], mat: "alu2" });
+  if (up === "in") { const yt = R2(y + 0.08 * MK);
+    BOX(`${id}Mid`, layer, x - PW / 2 + 0.05, x + PW / 2 - 0.05, yt, yt + 0.01, z - PL / 2 + 0.05, z + PL / 2 - 0.05, "alu2");
+    BOX(`${id}Bat`, layer, x - PW / 2 + 0.11, x + PW / 2 - 0.11, yt + 0.01, yt + 0.04, z - PL * 0.08, z + PL / 2 - 0.16, "cell");
+    BOX(`${id}BLb`, layer, x - PW * 0.28, x + PW * 0.28, yt + 0.04, yt + 0.045, z + PL * 0.1, z + PL * 0.25, "silk");
+    BOX(`${id}Lb`, layer, x - PW / 2 + 0.08, x + PW / 2 - 0.08, yt + 0.01, yt + 0.03, z - PL / 2 + 0.08, z - PL * 0.12, "pcbT");
+    BOX(`${id}Shd`, layer, x - 0.05, x + PW / 2 - 0.12, yt + 0.03, yt + 0.05, z - PL / 2 + 0.2, z - PL * 0.2, "steel2");
+    P({ id: `${id}Cam`, layer, shape: "box", size: [0.18, 0.06, 0.18], pos: [R2(x - PW / 2 + 0.25), R2(yt + 0.05), 0], at: [0, 1, 2].map((i) => [0, 0, R2(z - PL / 2 + 0.24 + i * 0.22)]), mat: "dark" }); }
+};
+LAY("mBody2", [1.2, 2.5, M2, 0]); BODY("mB2", "mBody2", M2, MY, 0, "down");
+LAY("mScreen", [1.2, 2.5, M2, 0]);
+const SY = R2(MY + 0.08 * MK);
+SLABH("mScrG", "mScreen", R2(PW - 0.03), R2(PL - 0.03), 0.02, 0.15, M2, R2(SY + 0.01), 0, "glassDark"); SLABH("mScrL", "mScreen", R2(PW - 0.12), R2(PL - 0.12), 0.004, 0.13, M2, R2(SY + 0.022), 0, "screen");
+P({ id: "mScrPh", layer: "mScreen", shape: "cyl", size: [0.03, 0.006], rot: V, pos: [M2, R2(SY + 0.026), R2(-PL / 2 + 0.12)], mat: "lens" });
+P({ id: "mScrUi", layer: "mScreen", shape: "box", size: [0.14, 0.004, 0.14], pos: [0, R2(SY + 0.026), 0], at: GRID(4, 5, M2 - 0.33, -0.7, 0.22, 0.26), mat: "panel" });
+// ③ 機身翻面（內部朝上，先到）→ 背蓋蓋上（直排三鏡頭膠囊鏡頭模組，非蘋果樣式）
+LAY("mBody3", [1.2, 2.5, M3, 0]); BODY("mB3", "mBody3", M3, MY, 0, "in");
+LAY("mBack", [1.2, 2.5, M3, 0]);
+const BY = R2(MY + 0.08 * MK + 0.06);
+SLABH("mBkG", "mBack", R2(PW - 0.02), R2(PL - 0.02), 0.03, 0.15, M3, R2(BY + 0.015), 0, "phBack"); SLABH("mBkI", "mBack", 0.3, 0.78, 0.03, 0.14, R2(M3 - PW / 2 + 0.26), R2(BY + 0.045), R2(-PL / 2 + 0.52), "glassDark");
+P({ id: "mBkL", layer: "mBack", shape: "cyl", size: [0.08, 0.03], rot: V, pos: [R2(M3 - PW / 2 + 0.26), R2(BY + 0.065), 0], at: [-0.25, 0, 0.25].map((d) => [0, 0, R2(-PL / 2 + 0.52 + d)]), mat: "lens" });
+P({ id: "mBkR", layer: "mBack", shape: "tube", size: [0.1, 0.08, 0.03], rot: V, pos: [R2(M3 - PW / 2 + 0.26), R2(BY + 0.07), 0], at: [-0.25, 0, 0.25].map((d) => [0, 0, R2(-PL / 2 + 0.52 + d)]), mat: "chrome" });
+P({ id: "mBkF", layer: "mBack", shape: "cyl", size: [0.035, 0.012], rot: V, pos: [R2(M3 - PW / 2 + 0.5), R2(BY + 0.034), R2(-PL / 2 + 0.3)], mat: "lampY" });
+// ④ 紙箱：十字封箱膠帶（深色、加寬）、正面延伸膠帶、出貨標籤＋條碼、箱蓋接縫
+LAY("mBox", [2.2, 2, M4, 0]);
+BOX("mBoxB", "mBox", M4 - 1.0, M4 + 1.0, MB, MB + 1.1, -0.9, 0.9, "box");
+BOX("mBoxSeam", "mBox", M4 - 1.0, M4 + 1.0, MB + 1.1, MB + 1.104, -0.02, 0.02, "kraftD");
+BOX("mBoxT", "mBox", M4 - 1.02, M4 + 1.02, MB + 1.1, MB + 1.115, -0.16, 0.16, "tapeD"); BOX("mBoxT2", "mBox", M4 - 0.16, M4 + 0.16, MB + 1.1, MB + 1.12, -0.92, 0.92, "tapeD");
+BOX("mBoxS", "mBox", M4 - 0.16, M4 + 0.16, MB + 0.7, MB + 1.12, 0.9, 0.915, "tapeD"); BOX("mBoxS2", "mBox", M4 - 1.015, M4 - 1.0, MB + 0.75, MB + 1.12, -0.16, 0.16, "tapeD");
+BOX("mBoxLbl", "mBox", M4 + 0.3, M4 + 0.9, MB + 0.25, MB + 0.65, 0.9, 0.915, "card");
+P({ id: "mBoxBc", layer: "mBox", shape: "box", size: [0.02, 0.18, 0.004], pos: [0, R2(MB + 0.38), 0.918], at: Array.from({ length: 10 }, (_, i) => [R2(M4 + 0.36 + i * 0.05), 0, 0]), mat: "dark" });
+P({ id: "mBoxTx", layer: "mBox", shape: "box", size: [0.4, 0.025, 0.004], pos: [R2(M4 + 0.6), 0, 0.918], at: [0.56, 0.6].map((u) => [0, R2(MB + u), 0]), mat: "dark" });
+LAY("mSignF", [5, 2, MX, -3.6]); SIGNPOST("mSF", "mSignF", "sign-foxconn", MX, -3.6, 6.3, 5.0);
 
 // ═════ 站 O 自有品牌小店（幕 6）：同一家店畫圖、烤、掛自家招牌，全用同一種橘 ═════
-const OX = 200, OT = 2.6;
+const OX = 109, OT = 2.6;
 LAY("oShop", [16, 10, OX, -3], true);
 BOX("oWall", "oShop", OX - 8, OX + 8, 0, 8.5, -5.6, -5.4, "panel");
 BOX("oAwn", "oShop", OX - 8, OX + 8, 7.0, 7.2, -5.4, -3.6, "brandO");
@@ -586,11 +678,11 @@ P({ id: "oOvKnob", layer: "oOven", shape: "cyl", size: [0.15, 0.1], pos: [OX + 6
 LAY("oBread", [4, 2, OX + 0.5, 1], true); BOX("oCnt", "oBread", OX - 2.2, OX + 3.2, 0, OT - 0.15, -0.2, 2.2, "brandOD"); BOX("oCntT", "oBread", OX - 2.3, OX + 3.3, OT - 0.15, OT, -0.3, 2.3, "wood");
 LAY("oLoaf", [4, 2, OX + 0.5, 1]); BREAD("oBr", "oLoaf", OX + 0.5, OT, 1.0);
 LAY("oSign", [3, 1.4, OX, -5]);
-BOX("oSignB", "oSign", OX - 1.6, OX + 1.6, 6.1, 7.3 - 0.4, -5.25, -5.05, "brandO"); BOX("oSignE", "oSign", OX - 1.45, OX + 1.45, 6.25, 6.75, -5.05, -5.02, "brandOD");
-P({ id: "oSignCh", layer: "oSign", shape: "cyl", size: [0.025, 0.3], rot: V, pos: [0, 6.25, -5.1], at: [[OX - 1.2, 0, 0], [OX + 1.2, 0, 0]], mat: "steel" });
+BOX("oSignB", "oSign", OX - 1.6, OX + 1.6, 5.85, 6.65, -5.25, -5.05, "brandO"); BOX("oSignE", "oSign", OX - 1.45, OX + 1.45, 6.0, 6.5, -5.05, -5.02, "brandOD");
+P({ id: "oSignCh", layer: "oSign", shape: "cyl", size: [0.025, 0.35], rot: V, pos: [0, 6.825, -5.1], at: [[OX - 1.2, 0, 0], [OX + 1.2, 0, 0]], mat: "steel" });   // 12-04 r2：鏈子在招牌上緣與遮雨棚之間
 
 // ═════ 站 R 機櫃（幕 7、8）：42U 風格 AI 伺服器機櫃（立柱孔位、托盤×8、交換器、電源層、側面線束、背面液冷分歧管、PDU）、棧板與油壓拖板車 ═════
-const RX = 240, RW = 6, RD = 6, RB = 1.0, RH = 20;
+const RX = 130, RW = 6, RD = 6, RB = 1.0, RH = 20;
 LAY("rRack", [8, 8, RX, 0]);
 P({ id: "rPost", layer: "rRack", shape: "box", size: [0.35, RH, 0.35], pos: [0, R2(RB + RH / 2), 0], at: [[RX - RW / 2, 0, RD / 2], [RX + RW / 2, 0, RD / 2], [RX - RW / 2, 0, -RD / 2], [RX + RW / 2, 0, -RD / 2]], mat: "rackM" });
 P({ id: "rRailH", layer: "rRack", shape: "box", size: [0.06, 0.06, 0.02], pos: [0, 0, R2(RD / 2 + 0.18)], at: Array.from({ length: 60 }, (_, i) => [[RX - RW / 2 + 0.1, R2(RB + 0.3 + i * 0.32), 0], [RX + RW / 2 - 0.1, R2(RB + 0.3 + i * 0.32), 0]]).flat(), mat: "dark" });
@@ -620,6 +712,13 @@ for (const [k, dz, m] of [[0, -0.15, "cableBk"], [1, 0.05, "cableY"], [2, -0.35,
 P({ id: "rTie", layer: "rCable", shape: "tube", size: [0.36, 0.3, 0.06], rot: V, pos: [R2(RX + RW / 2 + 0.6), 0, R2(RD / 2 - 0.45)], at: Array.from({ length: 10 }, (_, i) => [0, R2(RB + 1.5 + i * 1.9), 0]), mat: "dark" });
 VC("rManR", "rCable", 0.16, RB + 0.6, RB + RH - 0.6, "manR", { x: R2(RX + RW / 2 - 0.6), z: R2(-RD / 2 - 0.25) }); VC("rManB", "rCable", 0.16, RB + 0.6, RB + RH - 0.6, "manB", { x: R2(RX + RW / 2 - 1.1), z: R2(-RD / 2 - 0.25) });
 P({ id: "rManQ", layer: "rCable", shape: "box", size: [0.14, 0.14, 0.4], pos: [0, 0, R2(-RD / 2 - 0.05)], at: Array.from({ length: 8 }, (_, i) => [[R2(RX + RW / 2 - 0.6), R2(RB + 3 + i * 1.95), 0], [R2(RX + RW / 2 - 1.1), R2(RB + 3 + i * 1.95), 0]]).flat(), mat: "steel" });
+BOX("rMgrL", "rCable", RX - RW / 2 - 0.3, RX - RW / 2 - 0.18, RB + 0.5, RB + RH - 0.5, RD / 2 - 0.9, RD / 2 + 0.1, "rackM");   // 12-04 r2：左側理線架＋電源線束
+P({ id: "rMgrLF", layer: "rCable", shape: "box", size: [0.25, 0.08, 0.9], pos: [R2(RX - RW / 2 - 0.38), 0, R2(RD / 2 - 0.4)], at: Array.from({ length: 18 }, (_, i) => [0, R2(RB + 1 + i * 1.05), 0]), mat: "rackM" });
+for (const [k, dz, m] of [[0, -0.15, "cableBk"], [1, 0.05, "cable"], [2, -0.35, "cableBk"]]) VC(`rBunL${k}`, "rCable", 0.07, RB + 0.8, RB + RH - 0.8, m, { x: R2(RX - RW / 2 - 0.55 - (k % 2) * 0.12), z: R2(RD / 2 - 0.4 + dz) });
+P({ id: "rTieL", layer: "rCable", shape: "tube", size: [0.36, 0.3, 0.06], rot: V, pos: [R2(RX - RW / 2 - 0.6), 0, R2(RD / 2 - 0.45)], at: Array.from({ length: 10 }, (_, i) => [0, R2(RB + 1.5 + i * 1.9), 0]), mat: "dark" });
+BOX("rTopTray", "rCable", RX - RW / 2 - 0.7, RX + RW / 2 + 0.7, RB + RH + 0.1, RB + RH + 0.35, RD / 2 - 0.9, RD / 2 - 0.1, "steel2");   // 頂部走線槽（左右線束接上來）
+for (let i = 0; i < 2; i++) { const y = R2(RB + RH - 0.75 - i * 0.55);   // 交換器跳線：從埠口往右拉進理線架
+  P({ id: `rJmp${i}`, layer: "rCable", shape: "cyl", size: [0.03, R2(RW / 2 + 0.4)], rot: HX, pos: [R2(RX + RW / 4 + 0.2), y, R2(RD / 2 + 0.25)], at: [[0, 0, 0], [0, -0.12, 0.04]], mat: i ? "cableY" : "facB" }); }
 BOX("rPdu", "rCable", RX - RW / 2 + 0.3, RX - RW / 2 + 0.6, RB + 1, RB + RH - 1, -RD / 2 - 0.3, -RD / 2 - 0.1, "dark");
 // 棧板（木）＋油壓拖板車（工廠藍）
 LAY("rPal", [8, 1, RX, 0]);
@@ -630,7 +729,7 @@ P({ id: "rPalR", layer: "rPal", shape: "box", size: [8, 0.12, 0.9], pos: [RX, 0.
 LAY("rJack", [9, 3, RX + 1, 0]);
 P({ id: "rJkFork", layer: "rJack", shape: "box", size: [8.0, 0.25, 0.7], pos: [R2(RX + 0.2), 0.4, 0], at: [[0, 0, -1.4], [0, 0, 1.4]], mat: "jack" });
 BOX("rJkBody", "rJack", RX + 4.2, RX + 5.3, 0.25, 1.7, -1.9, 1.9, "jack"); VC("rJkPump", "rJack", 0.25, 1.7, 2.6, "steel", { x: RX + 4.75, z: 0 });
-VC("rJkHdl", "rJack", 0.07, 2.4, 5.6, "dark", { x: RX + 4.85, z: 0 }); ZC("rJkGrip", "rJack", 0.09, -0.6, 0.6, RX + 4.85, 5.6, "rubber"); BOX("rJkLever", "rJack", RX + 4.8, RX + 4.9, 5.0, 5.3, 0.06, 0.3, "steel");
+VC("rJkHdl", "rJack", 0.07, 2.4, 8.4, "dark", { x: RX + 4.85, z: 0 }); ZC("rJkGrip", "rJack", 0.09, -0.6, 0.6, RX + 4.85, 8.4, "rubber"); BOX("rJkLever", "rJack", RX + 4.8, RX + 4.9, 7.8, 8.1, 0.06, 0.3, "steel");   // 12-04 r2：把手加高
 P({ id: "rJkWh", layer: "rJack", shape: "cyl", size: [0.35, 0.3], pos: [R2(RX + 4.75), 0.35, 0], at: [[0, 0, -1.1], [0, 0, 1.1]], mat: "rubber" });
 P({ id: "rJkRoll", layer: "rJack", shape: "cyl", size: [0.15, 0.4], pos: [R2(RX - 3.4), 0.17, 0], at: [[0, 0, -1.4], [0, 0, 1.4]], mat: "rubber" });
 // 設計圖（藍底白線）：從上方飄下、落在機櫃左邊的看板架上（櫃面是托盤面板，貼不上去）
@@ -650,9 +749,10 @@ VOUT("rBpT", "rBp", EZX + 1.15, EZX + 2.05, 5.2, 6.0, 0.76, 0.03, "lineW");
 // ═════ 動作 ═════
 actions.hLitGlow = { type: "pulse", parts: ["hLpLit"], color: "screen", glow: 0.5, freq: 0.01, halo: 0.2, steady: true };
 actions.hChipGlow = { type: "pulse", parts: ["hLpMbCpuLid"], color: "powC", glow: 1.4, freq: 1.2, halo: 0.6 };
-actions.sLitGlow = { type: "pulse", parts: ["sLlLit"], color: "screen", glow: 0.5, freq: 0.01, halo: 0.3, steady: true };
+actions.sLitGlow = { type: "pulse", parts: ["sLdLit"], color: "screen", glow: 0.5, freq: 0.01, halo: 0.3, steady: true };
 actions.kOvenGlow = { type: "pulse", parts: ["kOvIn"], color: "heaterC", glow: 1.2, freq: 0.6, halo: 0.5 };
 actions.kEqGlow = { type: "pulse", parts: ["kEqBar"], color: "brandO", glow: 1.0, freq: 1.0, halo: 0.4 };
+actions.jOvenGlow = { type: "pulse", parts: ["jOvIn"], color: "heaterC", glow: 1.2, freq: 0.6, halo: 0.5 };
 actions.oOvenGlow = { type: "pulse", parts: ["oOvIn"], color: "heaterC", glow: 1.2, freq: 0.6, halo: 0.5 };
 actions.lBelt = { type: "flow", _說明: "輸送帶往右走（示意）", layer: "lLine", path: [[LX - 10.5, LB + 0.02, 1.0], [LX + 10.5, LB + 0.02, 1.0]], n: 10, size: 0.12, shape: "arrow", rate: 0.3, color: "powC", track: false, free: true };
 actions.mBelt = { type: "flow", _說明: "輸送帶往右走（示意）", layer: "mLine", path: [[MX - 6.6, MB + 0.02, 0.8], [MX + 6.6, MB + 0.02, 0.8]], n: 10, size: 0.12, shape: "arrow", rate: 0.3, color: "powC", track: false, free: true };
@@ -669,7 +769,8 @@ Object.assign(anchors, {
   sChip: A("sChip", [SX - 0.55, ST + 0.15, -0.25], -100, -100), sPcb: A("sPcb", [SX + 0.8, ST + 0.08, -0.25], 100, -100), sBat: A("sBat", [SX - 0.5, ST + 0.12, 0.73], -100, 100), sDeck: A("sDeck", [SX + 1.2, ST + 0.2, 0.6], 100, 100),
   kRecB: A("kRecB", [KX - 0.6, KT + 0.05, -0.4], -100, -100), kSign: A("kSign", [KX - 5, 6.9, -6.0], 100, -100), kRecO: A("kRecO", [KX + 1.2, KT + 2.3, 0.22], 100, -100), kBp: A("kBp", [KX - 2.6, KT + 0.05, 0.4], -100, -100),
   lReq: A("lReq", [LX - 9, LB + 0.1, 0.2], -100, -100), lBp: A("lBp", [LX - 4.5, 3.6, -1.88], 100, -100),
-  mBp: A("mBp", [MX - 5.6, 3.5, -1.48], -100, -100), mBoard: A("mBoard", [MX - 2.75, MB + 0.1, 0], 100, -100),
+  mBp: A("mBp", [MX - 7.0, 3.5, -2.38], -100, -100), mBoard: A("mBoard", [M1, MB + 0.2, 0], 100, -100), mBack: A("mBack", [M3 + 0.2, MB + 0.3, 0.6], 100, -100),
+  jRecO: A("jRecO", [JX + 1.2, KT + 2.3, 0.22], 100, -100), jSign: A("jSign", [JX - 5, 6.9, -6.0], 100, -100),
   rBp: A("rBp", [EZX, 9.0, 0.76], -100, -100), rPal: A("rPal", [RX + 3, RB - 0.06, RD / 2 + 0.4], 100, 100), rTrays: A("rTrays", [RX, RB + 12, RZ], 100, -100),
 });
 
@@ -679,7 +780,7 @@ const model = {
   layers, parts, anchors, actions,
   pose: { yaw0: 0, yawIso: 0, drift: 0 }, camera: { stand: { d: 60, elev: 24, y: 3 } },
   fx: { dpr: 1, srcPx: 30, shadows: 0, fog: false, dust: false, vaporSprites: false, shimmer: false },
-  info: { H0, SX, KX, LX, MX, OX, RX, HT, ST, KT, LB, MB, OT, RB, RH },
+  info: { H0, SX, KX, JX, LX, MX, OX, RX, HT, ST, KT, LB, MB, OT, RB, RH },
 };
 fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model, null, 1) + "\n");
 console.log(`model.json：${parts.length} 個零件、${layers.length} 層、${Object.keys(actions).length} 個動作`);

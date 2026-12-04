@@ -207,7 +207,7 @@
      },
      {
       "layer": "hLapLit",
-      "at": "s2:voice-6",
+      "at": "s2:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
@@ -297,7 +297,7 @@
      },
      {
       "layer": "sSign",
-      "at": "s3:voice-6",
+      "at": "s3:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -321,7 +321,7 @@
      },
      {
       "layer": "sPcb",
-      "at": "s3:voice-6",
+      "at": "s3:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -345,7 +345,7 @@
      },
      {
       "layer": "sChip",
-      "at": "s3:voice-6",
+      "at": "s3:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -369,7 +369,7 @@
      },
      {
       "layer": "sBat",
-      "at": "s3:voice-6",
+      "at": "s3:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -393,7 +393,7 @@
      },
      {
       "layer": "sDeck",
-      "at": "s3:voice-6",
+      "at": "s3:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -403,31 +403,7 @@
       "at": "s1:start-40",
       "until": "s2:case-6",
       "dur": 12,
-      "dy": 2.0,
-      "fallIn": true,
-      "bounce": 0.05,
-      "opacity": 0
-     },
-     {
-      "layer": "sLid",
-      "at": "s1:start-40",
-      "until": "s2:case-2",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "sLid",
-      "at": "s3:voice-6",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "sLid",
-      "at": "s1:start-40",
-      "until": "s2:case-2",
-      "dur": 12,
-      "dy": 2.0,
+      "dy": 1.2,
       "fallIn": true,
       "bounce": 0.05,
       "opacity": 0
@@ -441,7 +417,7 @@
      },
      {
       "layer": "sLit",
-      "at": "s3:voice-6",
+      "at": "s3:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
@@ -449,7 +425,7 @@
      {
       "layer": "kBp",
       "at": "s1:start-40",
-      "until": "s3:voice-6",
+      "until": "s3:start+0",
       "opacity": 0,
       "dur": 3
      },
@@ -484,13 +460,6 @@
      {
       "layer": "kRecO",
       "at": "s4:voice-6",
-      "until": "s5:voice-6",
-      "opacity": 0,
-      "dur": 3
-     },
-     {
-      "layer": "kRecO",
-      "at": "s5:ph-4",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
@@ -521,7 +490,7 @@
      },
      {
       "layer": "kBread",
-      "at": "s4:nb-4",
+      "at": "s4:nb+6",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
@@ -535,7 +504,7 @@
      },
      {
       "layer": "kRecB",
-      "at": "s4:nb-4",
+      "at": "s4:nb+6",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
@@ -549,7 +518,7 @@
      },
      {
       "layer": "kArmF",
-      "at": "s4:nb-4",
+      "at": "s4:nb+6",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
@@ -563,7 +532,7 @@
      },
      {
       "layer": "kArmC",
-      "at": "s4:nb-4",
+      "at": "s4:nb+6",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
@@ -598,7 +567,7 @@
      },
      {
       "layer": "kInk0",
-      "at": "s4:nb-4",
+      "at": "s4:nb+6",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 2
@@ -633,7 +602,7 @@
      },
      {
       "layer": "kInk1",
-      "at": "s4:nb-4",
+      "at": "s4:nb+6",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 2
@@ -668,7 +637,7 @@
      },
      {
       "layer": "kInk2",
-      "at": "s4:nb-4",
+      "at": "s4:nb+6",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 2
@@ -703,7 +672,7 @@
      },
      {
       "layer": "kInk3",
-      "at": "s4:nb-4",
+      "at": "s4:nb+6",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 2
@@ -711,19 +680,166 @@
      {
       "layer": "kPen",
       "at": "s1:start-40",
-      "until": "s5:own-4",
-      "opacity": 0,
-      "dur": 3
-     },
-     {
-      "layer": "kPen",
-      "at": "s5:ph-4",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
      },
      {
-      "layer": "kPen",
+      "layer": "kBread2",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "kSign",
+      "at": "s1:start-40",
+      "until": "s4:sign-6",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "kSign",
+      "at": "s4:nb+6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "kSign",
+      "at": "s1:start-40",
+      "until": "s4:sign-6",
+      "dur": 12,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.04,
+      "opacity": 0
+     },
+     {
+      "layer": "kSign",
+      "at": "s4:sign+6",
+      "until": "s4:sign+8",
+      "dur": 2,
+      "dx": 0.14,
+      "spring": {
+       "tau": 9,
+       "period": 16
+      }
+     },
+     {
+      "layer": "jBp",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jEq",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jRecB",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jArmF",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jArmC",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jBread",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jInk0",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jInk1",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jInk2",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jInk3",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jRecO",
+      "at": "s1:start-40",
+      "until": "s5:start+0",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jRecO",
+      "at": "s5:ph+6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jSign",
+      "at": "s1:start-40",
+      "until": "s5:start+0",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jSign",
+      "at": "s5:ph+6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jPen",
+      "at": "s1:start-40",
+      "until": "s5:own-4",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jPen",
+      "at": "s5:ph+6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "jPen",
       "at": "s1:start-40",
       "until": "s5:own-4",
       "dur": 12,
@@ -733,49 +849,18 @@
       "opacity": 0
      },
      {
-      "layer": "kBread2",
+      "layer": "jBread2",
       "at": "s1:start-40",
       "until": "s5:bake-2",
       "opacity": 0,
       "dur": 3
      },
      {
-      "layer": "kBread2",
-      "at": "s5:ph-4",
+      "layer": "jBread2",
+      "at": "s5:ph+6",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
-     },
-     {
-      "layer": "kSign",
-      "at": "s1:start-40",
-      "until": "s4:sign-6",
-      "opacity": 0,
-      "dur": 3
-     },
-     {
-      "layer": "kSign",
-      "at": "s4:nb-4",
-      "until": "s5:voice-6",
-      "opacity": 0,
-      "dur": 3
-     },
-     {
-      "layer": "kSign",
-      "at": "s5:ph-4",
-      "until": "s9:start+400",
-      "opacity": 0,
-      "dur": 3
-     },
-     {
-      "layer": "kSign",
-      "at": "s1:start-40",
-      "until": "s4:sign-6",
-      "dur": 12,
-      "dy": 1.2,
-      "fallIn": true,
-      "bounce": 0.04,
-      "opacity": 0
      },
      {
       "layer": "lReq",
@@ -793,7 +878,7 @@
      },
      {
       "layer": "lBp",
-      "at": "s5:voice-6",
+      "at": "s5:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -817,7 +902,7 @@
      },
      {
       "layer": "lAsm1",
-      "at": "s5:voice-6",
+      "at": "s5:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -841,7 +926,7 @@
      },
      {
       "layer": "lAsm2",
-      "at": "s5:voice-6",
+      "at": "s5:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -865,7 +950,7 @@
      },
      {
       "layer": "lAsm3",
-      "at": "s5:voice-6",
+      "at": "s5:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -889,7 +974,7 @@
      },
      {
       "layer": "lLap",
-      "at": "s5:voice-6",
+      "at": "s5:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -913,7 +998,7 @@
      },
      {
       "layer": "lLit",
-      "at": "s5:voice-6",
+      "at": "s5:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -937,7 +1022,7 @@
      },
      {
       "layer": "lBadge",
-      "at": "s5:voice-6",
+      "at": "s5:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -961,7 +1046,7 @@
      },
      {
       "layer": "lSignQ",
-      "at": "s5:voice-6",
+      "at": "s5:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
@@ -982,7 +1067,7 @@
      },
      {
       "layer": "lSignC",
-      "at": "s5:voice-6",
+      "at": "s5:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
@@ -995,6 +1080,34 @@
       "opacity": 0
      },
      {
+      "layer": "lHd1",
+      "at": "s4:des+16",
+      "until": "s4:des+24",
+      "dur": 5,
+      "dy": -0.45
+     },
+     {
+      "layer": "lHd1",
+      "at": "s4:des+26",
+      "until": "s4:des+34",
+      "dur": 5,
+      "dy": -0.45
+     },
+     {
+      "layer": "lHd1",
+      "at": "s4:des+36",
+      "until": "s4:des+44",
+      "dur": 5,
+      "dy": -0.45
+     },
+     {
+      "layer": "lHd2",
+      "at": "s4:full+12",
+      "until": "s4:full+20",
+      "dur": 5,
+      "dy": -0.45
+     },
+     {
       "layer": "mBp",
       "at": "s1:start-40",
       "until": "s5:des-6",
@@ -1003,7 +1116,7 @@
      },
      {
       "layer": "mBp",
-      "at": "s6:voice-6",
+      "at": "s6:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -1021,13 +1134,13 @@
      {
       "layer": "mBoard",
       "at": "s1:start-40",
-      "until": "s5:asm-8",
+      "until": "s5:asm-10",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "mBoard",
-      "at": "s6:voice-6",
+      "at": "s6:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -1035,7 +1148,31 @@
      {
       "layer": "mBoard",
       "at": "s1:start-40",
-      "until": "s5:asm-8",
+      "until": "s5:asm-10",
+      "dur": 10,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.05,
+      "opacity": 0
+     },
+     {
+      "layer": "mBody2",
+      "at": "s1:start-40",
+      "until": "s5:asm-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mBody2",
+      "at": "s6:start+12",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mBody2",
+      "at": "s1:start-40",
+      "until": "s5:asm-2",
       "dur": 10,
       "dy": 1.2,
       "fallIn": true,
@@ -1045,13 +1182,13 @@
      {
       "layer": "mScreen",
       "at": "s1:start-40",
-      "until": "s5:asm+2",
+      "until": "s5:asm+10",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "mScreen",
-      "at": "s6:voice-6",
+      "at": "s6:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -1059,7 +1196,31 @@
      {
       "layer": "mScreen",
       "at": "s1:start-40",
-      "until": "s5:asm+2",
+      "until": "s5:asm+10",
+      "dur": 10,
+      "dy": 1.2,
+      "fallIn": true,
+      "bounce": 0.05,
+      "opacity": 0
+     },
+     {
+      "layer": "mBody3",
+      "at": "s1:start-40",
+      "until": "s5:asm+18",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mBody3",
+      "at": "s6:start+12",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mBody3",
+      "at": "s1:start-40",
+      "until": "s5:asm+18",
       "dur": 10,
       "dy": 1.2,
       "fallIn": true,
@@ -1069,13 +1230,13 @@
      {
       "layer": "mBack",
       "at": "s1:start-40",
-      "until": "s5:asm+12",
+      "until": "s5:asm+30",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "mBack",
-      "at": "s6:voice-6",
+      "at": "s6:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -1083,7 +1244,7 @@
      {
       "layer": "mBack",
       "at": "s1:start-40",
-      "until": "s5:asm+12",
+      "until": "s5:asm+30",
       "dur": 10,
       "dy": 1.2,
       "fallIn": true,
@@ -1093,13 +1254,13 @@
      {
       "layer": "mBox",
       "at": "s1:start-40",
-      "until": "s5:asm+22",
+      "until": "s5:asm+42",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "mBox",
-      "at": "s6:voice-6",
+      "at": "s6:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -1107,12 +1268,33 @@
      {
       "layer": "mBox",
       "at": "s1:start-40",
-      "until": "s5:asm+22",
+      "until": "s5:asm+42",
       "dur": 10,
       "dy": 1.2,
       "fallIn": true,
       "bounce": 0.05,
       "opacity": 0
+     },
+     {
+      "layer": "mHd1",
+      "at": "s5:asm+2",
+      "until": "s5:asm+10",
+      "dur": 5,
+      "dy": -0.45
+     },
+     {
+      "layer": "mHd2",
+      "at": "s5:asm+22",
+      "until": "s5:asm+30",
+      "dur": 5,
+      "dy": -0.45
+     },
+     {
+      "layer": "mHd3",
+      "at": "s5:asm+42",
+      "until": "s5:asm+50",
+      "dur": 5,
+      "dy": -0.45
      },
      {
       "layer": "mSignF",
@@ -1123,7 +1305,7 @@
      },
      {
       "layer": "mSignF",
-      "at": "s6:voice-6",
+      "at": "s6:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 3
@@ -1144,7 +1326,7 @@
      },
      {
       "layer": "oLoaf",
-      "at": "s7:voice-6",
+      "at": "s7:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -1168,7 +1350,7 @@
      },
      {
       "layer": "oSign",
-      "at": "s7:voice-6",
+      "at": "s7:start+12",
       "until": "s9:start+400",
       "opacity": 0,
       "dur": 1
@@ -1178,10 +1360,21 @@
       "at": "s1:start-40",
       "until": "s6:sign-6",
       "dur": 12,
-      "dy": 1.2,
+      "dy": 1.6,
       "fallIn": true,
       "bounce": 0.04,
       "opacity": 0
+     },
+     {
+      "layer": "oSign",
+      "at": "s6:sign+6",
+      "until": "s6:sign+8",
+      "dur": 2,
+      "dx": 0.12,
+      "spring": {
+       "tau": 9,
+       "period": 16
+      }
      },
      {
       "layer": "rBp",
@@ -1215,290 +1408,381 @@
      },
      {
       "layer": "hTable",
-      "at": "s2:voice-6",
+      "at": "s2:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "hLap",
-      "at": "s2:voice-6",
+      "at": "s2:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "hLapTop",
-      "at": "s2:voice-6",
+      "at": "s2:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "hLapIn",
-      "at": "s2:voice-6",
+      "at": "s2:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "hLapBadge",
-      "at": "s2:voice-6",
+      "at": "s2:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "hLapFac",
-      "at": "s2:voice-6",
+      "at": "s2:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "hChip",
-      "at": "s2:voice-6",
+      "at": "s2:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "sBench",
       "at": "s1:start-40",
-      "until": "s2:voice-6",
+      "until": "s2:start+0",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "sBench",
-      "at": "s3:voice-6",
+      "at": "s3:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "sCaseB",
       "at": "s1:start-40",
-      "until": "s2:voice-6",
+      "until": "s2:start+0",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "sCaseB",
-      "at": "s3:voice-6",
+      "at": "s3:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "kShop",
       "at": "s1:start-40",
-      "until": "s3:voice-6",
+      "until": "s3:start+0",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "kShop",
-      "at": "s4:nb-4",
-      "until": "s5:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "kShop",
-      "at": "s5:ph-4",
+      "at": "s4:nb+6",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "kOven",
       "at": "s1:start-40",
-      "until": "s3:voice-6",
+      "until": "s3:start+0",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "kOven",
-      "at": "s4:nb-4",
-      "until": "s5:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "kOven",
-      "at": "s5:ph-4",
+      "at": "s4:nb+6",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "kTable",
       "at": "s1:start-40",
-      "until": "s3:voice-6",
+      "until": "s3:start+0",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "kTable",
-      "at": "s4:nb-4",
-      "until": "s5:voice-6",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "kTable",
-      "at": "s5:ph-4",
+      "at": "s4:nb+6",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
+     },
+     {
+      "layer": "jShop",
+      "at": "s1:start-40",
+      "until": "s5:start+0",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jShop",
+      "at": "s5:ph+6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jOven",
+      "at": "s1:start-40",
+      "until": "s5:start+0",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jOven",
+      "at": "s5:ph+6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jTable",
+      "at": "s1:start-40",
+      "until": "s5:start+0",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jTable",
+      "at": "s5:ph+6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 6
      },
      {
       "layer": "lLine",
       "at": "s1:start-40",
       "until": "s4:nb-6",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "lLine",
-      "at": "s5:voice-6",
+      "at": "s5:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
+     },
+     {
+      "layer": "lHd1",
+      "at": "s1:start-40",
+      "until": "s4:nb-6",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "lHd1",
+      "at": "s5:start+12",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "lHd2",
+      "at": "s1:start-40",
+      "until": "s4:nb-6",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "lHd2",
+      "at": "s5:start+12",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 6
      },
      {
       "layer": "lReq",
       "at": "s1:start-40",
       "until": "s4:nb-6",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "lReq",
-      "at": "s5:voice-6",
+      "at": "s5:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "lAsmB",
       "at": "s1:start-40",
       "until": "s4:nb-6",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "lAsmB",
-      "at": "s5:voice-6",
+      "at": "s5:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "mLine",
       "at": "s1:start-40",
       "until": "s5:ph-6",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "mLine",
-      "at": "s6:voice-6",
+      "at": "s6:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
+     },
+     {
+      "layer": "mHd1",
+      "at": "s1:start-40",
+      "until": "s5:ph-6",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "mHd1",
+      "at": "s6:start+12",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "mHd2",
+      "at": "s1:start-40",
+      "until": "s5:ph-6",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "mHd2",
+      "at": "s6:start+12",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "mHd3",
+      "at": "s1:start-40",
+      "until": "s5:ph-6",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "mHd3",
+      "at": "s6:start+12",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 6
      },
      {
       "layer": "oShop",
       "at": "s1:start-40",
-      "until": "s6:voice-6",
+      "until": "s6:start+0",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "oShop",
-      "at": "s7:voice-6",
+      "at": "s7:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "oDesk",
       "at": "s1:start-40",
-      "until": "s6:voice-6",
+      "until": "s6:start+0",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "oDesk",
-      "at": "s7:voice-6",
+      "at": "s7:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "oOven",
       "at": "s1:start-40",
-      "until": "s6:voice-6",
+      "until": "s6:start+0",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "oOven",
-      "at": "s7:voice-6",
+      "at": "s7:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "oBread",
       "at": "s1:start-40",
-      "until": "s6:voice-6",
+      "until": "s6:start+0",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "oBread",
-      "at": "s7:voice-6",
+      "at": "s7:start+12",
       "until": "s9:start+400",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "rRack",
       "at": "s1:start-40",
-      "until": "s7:voice-6",
+      "until": "s7:start+9",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "rTrays",
       "at": "s1:start-40",
-      "until": "s7:voice-6",
+      "until": "s7:start+9",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "rCable",
       "at": "s1:start-40",
-      "until": "s7:voice-6",
+      "until": "s7:start+9",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "rPal",
       "at": "s1:start-40",
-      "until": "s7:voice-6",
+      "until": "s7:start+9",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      },
      {
       "layer": "rEasel",
       "at": "s1:start-40",
-      "until": "s7:voice-6",
+      "until": "s7:start+9",
       "opacity": 0,
-      "dur": 1
+      "dur": 6
      }
     ],
     "run": [
@@ -1606,25 +1890,25 @@
     ],
     "shot": [
      {
-      "at": "voice-4",
-      "dur": 1,
-      "x": 40,
-      "y": 3.9,
-      "d": 27,
-      "elev": 26
+      "at": "start",
+      "dur": 18,
+      "x": 14.7,
+      "y": 3.0,
+      "d": 13,
+      "elev": 56
      },
      {
-      "at": "chip-6",
+      "at": "sys",
+      "dur": 18,
+      "x": 14.7,
+      "y": 3.0,
+      "d": 13,
+      "elev": 56
+     },
+     {
+      "at": "case-16",
       "dur": 24,
-      "x": 40,
-      "y": 3.6,
-      "d": 25,
-      "elev": 40
-     },
-     {
-      "at": "case",
-      "dur": 30,
-      "x": 40,
+      "x": 15,
       "y": 3.6,
       "d": 25,
       "elev": 22
@@ -1658,11 +1942,11 @@
       "en": "Circuit board",
       "color": "blue",
       "at": "pcb",
-      "until": "case-8",
+      "until": "case-12",
       "cut": true,
       "xy": [
        860,
-       640
+       560
       ]
      },
      {
@@ -1674,8 +1958,8 @@
       "until": "end",
       "cut": true,
       "xy": [
-       820,
-       980
+       920,
+       930
       ]
      }
     ],
@@ -1764,17 +2048,17 @@
     ],
     "shot": [
      {
-      "at": "voice-4",
-      "dur": 1,
-      "x": 77.4,
+      "at": "start",
+      "dur": 18,
+      "x": 29.4,
       "y": 1.66,
       "d": 13.38,
-      "elev": 50
+      "elev": 40
      },
      {
       "at": "bake-6",
       "dur": 24,
-      "x": 80.57,
+      "x": 32.57,
       "y": 2.48,
       "d": 33.64,
       "elev": 26
@@ -1782,7 +2066,7 @@
      {
       "at": "eq-6",
       "dur": 24,
-      "x": 80.58,
+      "x": 32.58,
       "y": 2.35,
       "d": 33.67,
       "elev": 30
@@ -1937,9 +2221,9 @@
     ],
     "shot": [
      {
-      "at": "voice-4",
-      "dur": 1,
-      "x": 79.4,
+      "at": "start",
+      "dur": 18,
+      "x": 31.4,
       "y": 3.47,
       "d": 14.87,
       "elev": 36
@@ -1947,23 +2231,23 @@
      {
       "at": "baked-6",
       "dur": 20,
-      "x": 81.6,
+      "x": 33.6,
       "y": 2.93,
       "d": 26.79,
       "elev": 24
      },
      {
-      "at": "sign-10",
+      "at": "sign-16",
       "dur": 18,
-      "x": 79.93,
+      "x": 31.93,
       "y": 4.33,
       "d": 37.26,
       "elev": 14
      },
      {
       "at": "nb-6",
-      "dur": 15,
-      "x": 115.19,
+      "dur": 18,
+      "x": 48.19,
       "y": 3.78,
       "d": 32.6,
       "elev": 26
@@ -1971,7 +2255,7 @@
      {
       "at": "des-4",
       "dur": 30,
-      "x": 120.42,
+      "x": 53.42,
       "y": 3.79,
       "d": 40.67,
       "elev": 22
@@ -2124,7 +2408,7 @@
        {
         "t": "組裝",
         "who": "f",
-        "cue": "full-14"
+        "cue": "asm"
        }
       ],
       "bracket": [
@@ -2250,33 +2534,33 @@
     ],
     "shot": [
      {
-      "at": "voice-4",
-      "dur": 1,
-      "x": 79.83,
+      "at": "start",
+      "dur": 18,
+      "x": 73.83,
       "y": 4.75,
       "d": 37.43,
       "elev": 26
      },
      {
       "at": "ph-6",
-      "dur": 15,
-      "x": 159.54,
-      "y": 3.4,
-      "d": 40.81,
+      "dur": 18,
+      "x": 90.6,
+      "y": 3.6,
+      "d": 50,
       "elev": 30
      },
      {
       "at": "des+4",
       "dur": 24,
-      "x": 159.54,
-      "y": 3.4,
-      "d": 40.81,
+      "x": 90.6,
+      "y": 3.6,
+      "d": 50,
       "elev": 30
      }
     ],
     "run": [
      {
-      "id": "kOvenGlow",
+      "id": "jOvenGlow",
       "at": "bake-6",
       "ramp": 6,
       "until": "ph"
@@ -2296,7 +2580,7 @@
     ],
     "labels": [
      {
-      "part": "kRecO",
+      "part": "jRecO",
       "text": "品牌寫配方",
       "en": "Brand's own recipe",
       "color": "amber",
@@ -2322,7 +2606,7 @@
       ]
      },
      {
-      "part": "mBoard",
+      "part": "mBack",
       "text": "工廠照圖組裝",
       "en": "Factory assembles",
       "color": "blue",
@@ -2330,8 +2614,8 @@
       "until": "end",
       "cut": true,
       "xy": [
-       820,
-       420
+       780,
+       960
       ]
      }
     ],
@@ -2378,7 +2662,7 @@
         "at": "asm"
        },
        "box": {
-        "at": "asm+22"
+        "at": "asm+42"
        }
       },
       "cut": true,
@@ -2396,7 +2680,7 @@
        {
         "t": "裝箱",
         "who": "f",
-        "cue": "asm+22"
+        "cue": "box"
        }
       ]
      },
@@ -2479,9 +2763,9 @@
     ],
     "shot": [
      {
-      "at": "voice-4",
-      "dur": 1,
-      "x": 199.79,
+      "at": "start",
+      "dur": 18,
+      "x": 108.79,
       "y": 1.98,
       "d": 45.71,
       "elev": 22
@@ -2489,7 +2773,7 @@
      {
       "at": "sign-14",
       "dur": 24,
-      "x": 199.76,
+      "x": 108.76,
       "y": 2.58,
       "d": 45.29,
       "elev": 14
@@ -2592,9 +2876,9 @@
     ],
     "shot": [
      {
-      "at": "voice-4",
-      "dur": 1,
-      "x": 236.68,
+      "at": "start",
+      "dur": 18,
+      "x": 126.68,
       "y": 7.93,
       "d": 102.99,
       "elev": 16
@@ -2602,23 +2886,23 @@
      {
       "at": "rack-6",
       "dur": 30,
-      "x": 236.68,
-      "y": 7.92,
-      "d": 102.7,
+      "x": 130,
+      "y": 7.9,
+      "d": 84,
       "elev": 14
      },
      {
       "at": "bp-10",
       "dur": 24,
-      "x": 236.71,
+      "x": 126.71,
       "y": 7.97,
       "d": 102.88,
       "elev": 24
      },
      {
-      "at": "ship-10",
-      "dur": 24,
-      "x": 237.15,
+      "at": "ship-26",
+      "dur": 18,
+      "x": 127.15,
       "y": 7.93,
       "d": 103.02,
       "elev": 16
@@ -2657,12 +2941,12 @@
       "text": "出廠",
       "en": "Shipping out",
       "color": "blue",
-      "at": "ship-12",
+      "at": "ship-4",
       "until": "end",
       "cut": true,
       "xy": [
-       820,
-       980
+       860,
+       640
       ]
      }
     ],
@@ -2740,9 +3024,9 @@
     ],
     "shot": [
      {
-      "at": "voice-4",
-      "dur": 1,
-      "x": 237.15,
+      "at": "start",
+      "dur": 18,
+      "x": 127.15,
       "y": 7.93,
       "d": 103.02,
       "elev": 16
@@ -2750,7 +3034,7 @@
      {
       "at": "kw",
       "dur": 60,
-      "x": 237.15,
+      "x": 127.15,
       "y": 7.93,
       "d": 102.92,
       "elev": 16
