@@ -132,11 +132,13 @@
    "cues": [
     {
      "id": "prev",
-     "text": "晶片"
+     "text": "晶片",
+     "hl": true
     },
     {
      "id": "full",
-     "text": "工廠"
+     "text": "工廠",
+     "hl": true
     },
     {
      "id": "who",
@@ -1686,19 +1688,19 @@
      {
       "id": "bTraffic",
       "at": "start-30",
-      "ramp": 8,
+      "ramp": 16,
       "until": "s2:two-6"
      },
      {
       "id": "bTraffic2",
       "at": "start-30",
-      "ramp": 8,
+      "ramp": 16,
       "until": "s2:two-6"
      },
      {
       "id": "bPrintGlow",
       "at": "who",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s2:two-6"
      }
     ],
@@ -1734,9 +1736,9 @@
      }
     ]
    },
-   "durationSec": 2.9,
-   "holdSec": 0.35,
-   "pauseAfter": 0.35
+   "durationSec": 3.6,
+   "holdSec": 1.05,
+   "pauseAfter": 1.05
   },
   {
    "id": "s2",
@@ -1756,11 +1758,13 @@
    "cues": [
     {
      "id": "cplx",
-     "text": "太複雜"
+     "text": "太複雜",
+     "hl": true
     },
     {
      "id": "all",
-     "text": "全包"
+     "text": "全包",
+     "hl": true
     },
     {
      "id": "two",
@@ -1768,11 +1772,13 @@
     },
     {
      "id": "tool",
-     "text": "賣工具服務"
+     "text": "賣工具服務",
+     "hl": true
     },
     {
      "id": "chip",
-     "text": "賣晶片"
+     "text": "賣晶片",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -1885,20 +1891,20 @@
      }
     ]
    },
-   "durationSec": 5.5,
-   "holdSec": 0.35,
+   "durationSec": 6.2,
+   "holdSec": 1.05,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 1.05
   },
   {
    "id": "s3",
    "beat": "mechanism",
    "para": 3,
-   "narration": "第一種是設計軟體，像建築師的繪圖軟體，房子先畫好再蓋；晶片也先在軟體裡畫好、驗過，這類軟體多是外商。",
-   "tts": "第一種是設計軟體，像建築師的繪圖軟體，房子先畫好再蓋；晶片也先在軟體裡畫好、驗過，這類軟體多是外商。",
+   "narration": "第一種是設計軟體，像建築師的繪圖軟體，房子先畫好再蓋；晶片也先在軟體裡畫好、驗過，這類軟體多是外商，像新思、益華、西門子。",
+   "tts": "第一種是設計軟體，像建築師的繪圖軟體，房子先畫好再蓋；晶片也先在軟體裡畫好、驗過，這類軟體多是外商，像新思、益華、西門子。",
    "subtitle": {
-    "zh": "第一種是設計軟體\n像建築師的繪圖軟體\n房子先畫好再蓋\n晶片也先在軟體裡\n畫好 驗過\n這類軟體多是外商",
-    "en": "First: design software, | like an architect's drafting software: | a house is drawn before it's built. | Chips, too, are first | drawn and verified in software. | This software is mostly foreign-made."
+    "zh": "第一種是設計軟體\n像建築師的繪圖軟體\n房子先畫好再蓋\n晶片也先在軟體裡\n畫好 驗過\n這類軟體多是外商\n像新思 益華 西門子",
+    "en": "First: design software, | like an architect's drafting software: | a house is drawn before it's built. | Chips, too, are first | drawn and verified in software. | This software is mostly foreign: | Synopsys, Cadence, Siemens."
    },
    "keywords": [
     "設計軟體",
@@ -1908,7 +1914,8 @@
    "cues": [
     {
      "id": "eda",
-     "text": "設計軟體"
+     "text": "設計軟體",
+     "hl": true
     },
     {
      "id": "arch",
@@ -1928,7 +1935,24 @@
     },
     {
      "id": "foreign",
-     "text": "外商"
+     "text": "外商",
+     "co": true,
+     "minSec": 2.5
+    },
+    {
+     "id": "syn",
+     "text": "新思",
+     "hl": true
+    },
+    {
+     "id": "cad",
+     "text": "益華",
+     "hl": true
+    },
+    {
+     "id": "sie",
+     "text": "西門子",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2027,19 +2051,19 @@
      {
       "id": "eTyping",
       "at": "start",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s4:start"
      },
      {
       "id": "eSig",
       "at": "chipsw+6",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s4:start"
      },
      {
       "id": "eOk",
       "at": "verify+6",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s4:start"
      }
     ],
@@ -2074,16 +2098,25 @@
        },
        "foreign": {
         "at": "foreign"
+       },
+       "syn": {
+        "at": "syn"
+       },
+       "cad": {
+        "at": "cad"
+       },
+       "sie": {
+        "at": "sie"
        }
       },
       "cut": true
      }
     ]
    },
-   "durationSec": 9.2,
-   "holdSec": 0.35,
+   "durationSec": 11.4,
+   "holdSec": 1.05,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 1.05
   },
   {
    "id": "s4",
@@ -2103,7 +2136,8 @@
    "cues": [
     {
      "id": "ip",
-     "text": "矽智財"
+     "text": "矽智財",
+     "hl": true
     },
     {
      "id": "lego",
@@ -2111,7 +2145,8 @@
     },
     {
      "id": "snap",
-     "text": "拿來拼"
+     "text": "拿來拼",
+     "hl": true
     },
     {
      "id": "blk",
@@ -2119,15 +2154,18 @@
     },
     {
      "id": "fee",
-     "text": "付費"
+     "text": "付費",
+     "hl": true
     },
     {
      "id": "em",
-     "text": "力旺"
+     "text": "力旺",
+     "co": true
     },
     {
      "id": "key",
-     "text": "斷電"
+     "text": "斷電",
+     "hl": true
     },
     {
      "id": "pw",
@@ -2209,13 +2247,13 @@
      {
       "id": "iSlotGlow",
       "at": "start",
-      "ramp": 4,
+      "ramp": 8,
       "until": "lego+10"
      },
      {
       "id": "iSecGlow",
       "at": "key-4",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s5:start"
      }
     ],
@@ -2262,10 +2300,10 @@
      }
     ]
    },
-   "durationSec": 9.7,
-   "holdSec": 0.35,
+   "durationSec": 10.4,
+   "holdSec": 1.05,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 1.05
   },
   {
    "id": "s5",
@@ -2285,7 +2323,8 @@
    "cues": [
     {
      "id": "svc",
-     "text": "設計服務"
+     "text": "設計服務",
+     "hl": true
     },
     {
      "id": "gc",
@@ -2293,7 +2332,8 @@
     },
     {
      "id": "own",
-     "text": "屋主"
+     "text": "屋主",
+     "hl": true
     },
     {
      "id": "done",
@@ -2301,7 +2341,8 @@
     },
     {
      "id": "spec",
-     "text": "開規格"
+     "text": "開規格",
+     "hl": true
     },
     {
      "id": "fab",
@@ -2309,15 +2350,18 @@
     },
     {
      "id": "mass",
-     "text": "出貨"
+     "text": "出貨",
+     "hl": true
     },
     {
      "id": "guc",
-     "text": "創意電子"
+     "text": "創意電子",
+     "co": true
     },
     {
      "id": "alc",
-     "text": "世芯"
+     "text": "世芯",
+     "hl": true
     },
     {
      "id": "ai",
@@ -2412,43 +2456,43 @@
      {
       "id": "dBelt",
       "at": "start",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s6:start"
      },
      {
       "id": "dRoll",
       "at": "start",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s6:start"
      },
      {
       "id": "dLamp0",
       "at": "gc",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s6:start"
      },
      {
       "id": "dLamp1",
       "at": "own",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s6:start"
      },
      {
       "id": "dLamp2",
       "at": "done",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s6:start"
      },
      {
       "id": "dLamp3",
       "at": "spec",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s6:start"
      },
      {
       "id": "dLamp4",
       "at": "mass",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s6:start"
      }
     ],
@@ -2501,10 +2545,10 @@
      }
     ]
    },
-   "durationSec": 11.1,
-   "holdSec": 0.35,
+   "durationSec": 11.8,
+   "holdSec": 1.05,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 1.05
   },
   {
    "id": "s6",
@@ -2524,23 +2568,28 @@
    "cues": [
     {
      "id": "sell",
-     "text": "賣晶片"
+     "text": "賣晶片",
+     "hl": true
     },
     {
      "id": "ph",
-     "text": "手機"
+     "text": "手機",
+     "co": true
     },
     {
      "id": "mt",
-     "text": "聯發科"
+     "text": "聯發科",
+     "hl": true
     },
     {
      "id": "net",
-     "text": "網通"
+     "text": "網通",
+     "co": true
     },
     {
      "id": "rt",
-     "text": "瑞昱"
+     "text": "瑞昱",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2577,25 +2626,25 @@
      {
       "id": "pPhGlow",
       "at": "ph",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s7:start"
      },
      {
       "id": "pNetGlow",
       "at": "net",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s7:start"
      },
      {
       "id": "pNetPkt",
       "at": "net",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s7:start"
      },
      {
       "id": "pNetPkt2",
       "at": "net+8",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s7:start"
      }
     ],
@@ -2633,14 +2682,18 @@
       "hl": [
        "phone",
        "net"
-      ]
+      ],
+      "coCue": {
+       "聯發科": "mt",
+       "瑞昱": "rt"
+      }
      }
     ]
    },
-   "durationSec": 6.9,
-   "holdSec": 0.35,
+   "durationSec": 7.6,
+   "holdSec": 1.05,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 1.05
   },
   {
    "id": "s7",
@@ -2660,15 +2713,18 @@
    "cues": [
     {
      "id": "disp",
-     "text": "驅動晶片"
+     "text": "驅動晶片",
+     "co": true
     },
     {
      "id": "nv",
-     "text": "聯詠"
+     "text": "聯詠",
+     "hl": true
     },
     {
      "id": "hx",
-     "text": "奇景"
+     "text": "奇景",
+     "hl": true
     },
     {
      "id": "touch",
@@ -2676,11 +2732,13 @@
     },
     {
      "id": "fing",
-     "text": "手指"
+     "text": "手指",
+     "hl": true
     },
     {
      "id": "el",
-     "text": "義隆"
+     "text": "義隆",
+     "co": true
     }
    ],
    "component": "ThreeScene",
@@ -2717,19 +2775,19 @@
      {
       "id": "pDispGlow",
       "at": "disp",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s8:start"
      },
      {
       "id": "pDispScan",
       "at": "disp",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s8:start"
      },
      {
       "id": "pTouchGlow",
       "at": "touch",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s8:start"
      }
     ],
@@ -2767,14 +2825,19 @@
       "hl": [
        "disp",
        "touch"
-      ]
+      ],
+      "coCue": {
+       "聯詠": "nv",
+       "奇景": "hx",
+       "義隆": "el"
+      }
      }
     ]
    },
-   "durationSec": 7.0,
-   "holdSec": 0.35,
+   "durationSec": 7.7,
+   "holdSec": 1.05,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 1.05
   },
   {
    "id": "s8",
@@ -2794,7 +2857,8 @@
    "cues": [
     {
      "id": "ssd",
-     "text": "固態硬碟"
+     "text": "固態硬碟",
+     "hl": true
     },
     {
      "id": "wh",
@@ -2802,15 +2866,18 @@
     },
     {
      "id": "slot",
-     "text": "放哪格"
+     "text": "放哪格",
+     "co": true
     },
     {
      "id": "ph",
-     "text": "群聯"
+     "text": "群聯",
+     "hl": true
     },
     {
      "id": "sm",
-     "text": "慧榮"
+     "text": "慧榮",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2839,13 +2906,13 @@
      {
       "id": "pSsdGlow",
       "at": "ssd",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s9:start"
      },
      {
       "id": "pSsdData",
       "at": "slot",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s9:start"
      }
     ],
@@ -2876,14 +2943,18 @@
       "cut": true,
       "hl": [
        "ssd"
-      ]
+      ],
+      "coCue": {
+       "群聯": "ph",
+       "慧榮": "sm"
+      }
      }
     ]
    },
-   "durationSec": 6.1,
-   "holdSec": 0.35,
+   "durationSec": 6.8,
+   "holdSec": 1.05,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 1.05
   },
   {
    "id": "s9",
@@ -2903,7 +2974,8 @@
    "cues": [
     {
      "id": "bmc",
-     "text": "管理晶片"
+     "text": "管理晶片",
+     "hl": true
     },
     {
      "id": "bld",
@@ -2911,15 +2983,18 @@
     },
     {
      "id": "temp",
-     "text": "溫度"
+     "text": "溫度",
+     "co": true
     },
     {
      "id": "pw",
-     "text": "開關機"
+     "text": "開關機",
+     "hl": true
     },
     {
      "id": "as",
-     "text": "信驊"
+     "text": "信驊",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2948,13 +3023,13 @@
      {
       "id": "pBmcGlow",
       "at": "bmc",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s10:start"
      },
      {
       "id": "pBmcNet",
       "at": "temp",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s10:start"
      }
     ],
@@ -2982,14 +3057,17 @@
       "cut": true,
       "hl": [
        "bmc"
-      ]
+      ],
+      "coCue": {
+       "信驊": "as"
+      }
      }
     ]
    },
-   "durationSec": 5.9,
-   "holdSec": 0.35,
+   "durationSec": 6.6,
+   "holdSec": 1.05,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 1.05
   },
   {
    "id": "s10",
@@ -3009,7 +3087,8 @@
    "cues": [
     {
      "id": "hs",
-     "text": "高速介面"
+     "text": "高速介面",
+     "hl": true
     },
     {
      "id": "far",
@@ -3017,11 +3096,13 @@
     },
     {
      "id": "am",
-     "text": "祥碩"
+     "text": "祥碩",
+     "co": true
     },
     {
      "id": "pmic",
-     "text": "電源管理"
+     "text": "電源管理",
+     "hl": true
     },
     {
      "id": "box",
@@ -3029,11 +3110,13 @@
     },
     {
      "id": "volt",
-     "text": "電壓"
+     "text": "電壓",
+     "co": true
     },
     {
      "id": "rk",
-     "text": "立錡"
+     "text": "立錡",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -3082,8 +3165,8 @@
       "elev": 34
      },
      {
-      "at": "rk+24",
-      "dur": 8,
+      "at": "volt",
+      "dur": 18,
       "x": 202.7,
       "y": 1.0,
       "d": 44,
@@ -3094,37 +3177,37 @@
      {
       "id": "pHsGlow",
       "at": "hs",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s11:start"
      },
      {
       "id": "pHsSig",
       "at": "far",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s11:start"
      },
      {
       "id": "pHsSig2",
       "at": "far+12",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s11:start"
      },
      {
       "id": "pPowGlow",
       "at": "pmic",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s11:start"
      },
      {
       "id": "pPowFlow",
       "at": "box",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s11:start"
      },
      {
       "id": "pPowOut",
       "at": "box+20",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s11:start"
      }
     ],
@@ -3159,14 +3242,18 @@
       "hl": [
        "hs",
        "pow"
-      ]
+      ],
+      "coCue": {
+       "祥碩": "am",
+       "立錡": "rk"
+      }
      }
     ]
    },
-   "durationSec": 9.7,
-   "holdSec": 0.35,
+   "durationSec": 10.4,
+   "holdSec": 1.05,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 1.05
   },
   {
    "id": "s11",
@@ -3186,19 +3273,23 @@
    "cues": [
     {
      "id": "mcu",
-     "text": "微控制器"
+     "text": "微控制器",
+     "co": true
     },
     {
      "id": "nu",
-     "text": "新唐"
+     "text": "新唐",
+     "hl": true
     },
     {
      "id": "opt",
-     "text": "光學感測"
+     "text": "光學感測",
+     "co": true
     },
     {
      "id": "px",
-     "text": "原相"
+     "text": "原相",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -3227,13 +3318,13 @@
      {
       "id": "pMcuGlow",
       "at": "mcu",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s12:start"
      },
      {
       "id": "pOptGlow",
       "at": "opt",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s12:start"
      }
     ],
@@ -3268,14 +3359,18 @@
       "hl": [
        "mcu",
        "opt"
-      ]
+      ],
+      "coCue": {
+       "新唐": "nu",
+       "原相": "px"
+      }
      }
     ]
    },
-   "durationSec": 5.9,
-   "holdSec": 0.35,
+   "durationSec": 6.6,
+   "holdSec": 1.05,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 1.05
   },
   {
    "id": "s12",
@@ -3295,19 +3390,23 @@
    "cues": [
     {
      "id": "mem",
-     "text": "記憶體"
+     "text": "記憶體",
+     "hl": true
     },
     {
      "id": "na",
-     "text": "南亞科"
+     "text": "南亞科",
+     "co": true
     },
     {
      "id": "wb",
-     "text": "華邦電"
+     "text": "華邦電",
+     "hl": true
     },
     {
      "id": "mx",
-     "text": "旺宏"
+     "text": "旺宏",
+     "hl": true
     },
     {
      "id": "fab",
@@ -3348,7 +3447,7 @@
      {
       "id": "pMemGlow",
       "at": "mem",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s13:start"
      }
     ],
@@ -3382,14 +3481,19 @@
       "cut": true,
       "hl": [
        "mem"
-      ]
+      ],
+      "coCue": {
+       "南亞科": "na",
+       "華邦電": "wb",
+       "旺宏": "mx"
+      }
      }
     ]
    },
-   "durationSec": 5.5,
-   "holdSec": 0.35,
+   "durationSec": 6.2,
+   "holdSec": 1.05,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 1.05
   },
   {
    "id": "s13",
@@ -3409,7 +3513,8 @@
    "cues": [
     {
      "id": "sum",
-     "text": "整理一下"
+     "text": "整理一下",
+     "hl": true
     },
     {
      "id": "two",
@@ -3417,7 +3522,8 @@
     },
     {
      "id": "tool",
-     "text": "賣工具服務"
+     "text": "賣工具服務",
+     "hl": true
     },
     {
      "id": "sw",
@@ -3429,7 +3535,8 @@
     },
     {
      "id": "use",
-     "text": "照用途分"
+     "text": "照用途分",
+     "hl": true
     },
     {
      "id": "tw",
@@ -3474,25 +3581,25 @@
      {
       "id": "pPhGlow",
       "at": "chip",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s14:start"
      },
      {
       "id": "pDispGlow",
       "at": "use",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s14:start"
      },
      {
       "id": "pBmcGlow",
       "at": "tw-20",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s14:start"
      },
      {
       "id": "pMemGlow",
       "at": "tw-20",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s14:start"
      }
     ],
@@ -3539,8 +3646,8 @@
      }
     ]
    },
-   "durationSec": 13.4,
-   "holdSec": 0.35,
+   "durationSec": 14.1,
+   "holdSec": 1.05,
    "headSec": 0.15
   },
   {

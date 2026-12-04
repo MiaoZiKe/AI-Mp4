@@ -139,3 +139,13 @@ tone-check.py 12-04 改版：目標字讀 `tts-subst.json` 的 `toneWatch`；FA 
 3. 5 抽都 tone-check 不過 → **改「逐幕補配」**：只挑沒過的幕（目標字所在幕：s3、s4、s5、s7），各自單幕重抽（同模型、同音色、同提示），每幕最多 3 次，合計請求 ≤6 次。拼接驗法：以 fa 對齊找出該幕前後靜音中點切開，替換片段後做 20 ms 交叉淡化；驗 ① 拼接點前後 100 ms 無爆音（峰值不超過兩側 +3 dB）；② 新片段 RMS 與原抽同幕差 ≤1 dB、f0 中位 ≤8 Hz（整篇仍在 115–135 Hz）；③ 拼完整支重跑 `tts-gate-take` ＋ `tone-check`（必須 exit 0）；④ 人耳聽拼接點 ±2 秒短檔。
 4. 逐幕補配仍不過（或額度用完）→ **回報 CEO**，附：各抽 tone-check 輸出、短檔路徑、建議（換替身字腫／第一款／益隆換寫法，「種」交 Andy 人耳決定）。**不准無上限重抽。**
 5. 成片關卡不變：人耳聽 `renders/v7-pron/` 短檔 → 渲染 → 重疊檢查（程式逐幀＋人工抽格）。
+
+## 5. v7 實跑指令與實作紀錄（12-04 實作）
+- 指令：`bash videos/tech-upstream/run-v7.sh gen`（配音前）→ 配音、tone-check、人耳 → `bash videos/tech-upstream/run-v7.sh post --take=<wav>`（resplit→align→validate→layout-check→`pace-check --profile=v7`→依新時間軸重跑 genscript）。腳本一次帶齊 `TECH_HOLD=1.05`、`TECH_RAMP=12`、`ALIGN_TRANS=15`、`ALIGN_SILENCE_MAX=1.3`、`ALIGN_GAP_MAX=1.2`、`PACE_PROFILE=v7`；不送 TTS、不渲染。
+- 環境變數預設都維持舊行為：`ALIGN_TRANS` 預設 10（scripts/align.mjs）、`TECH_RAMP` 預設 6、`TECH_HOLD` 預設 0.35、make-tech 不設 `PACE_PROFILE` 照 v6 門檻。
+- cue 旗標：genscript `CUE_FLAGS`（hl＝同卡高亮跟讀、不換鏡；co＝公司卡；s3 外商卡 `minSec` 2.5）。旗標由 align 帶進 timeline、subs 帶進 storyboard；pace-check 另以 script.json 為準補旗標（舊 storyboard 也能量）。
+- 卡內高亮：up-eda 外商卡有 syn／cad／sie cue 時，念到哪家哪家橘框＋名字珊瑚字，前一家退回細灰框；up-map 依 `coCue` 逐家換字色（正在念＝珊瑚、念過＝深字、未念＝淡字）。只換框色與字色、不動位置與字級，不會新增重疊。
+- **偏離 3.4 表兩處**：① s2 改在「兩類」換鏡（「全包」「賣工具服務」併為高亮），因 3D 鏡頭與層級實際在 `two-8` 從主機板移到招牌站；照原表會把真的換鏡藏在高亮段裡。s2 從 3 段變 2 段（3.33＋3.57 秒），全片換鏡 51 段（不含片尾卡）。② s10 原本 `rk+24` 的 8 幀拉遠移到 `volt`（表上換鏡點），dur 18 幀。
+- 推鏡 ramp：genscript 的 `run(..., ramp=6)` 實際是發光／動作的進出場 ramp，不是鏡頭；`TECH_RAMP` 讓 run ramp 依 12/6 等比放大，並讓鏡頭推移（shot dur>1）最短 12 幀（現有 cue 推鏡多為 18–30 幀，只影響 s10 一處）。
+- 轉場：`ALIGN_TRANS=15` 只拉長轉場重疊；淡入淡出幀區間（align `TRANSITIONS`）仍是 0–8 幀，3D 片轉場多為 cut，影響有限。抽格目視仍待渲染後做。
+- 以 v6 storyboard 模擬（幕長 +0.7 秒、s3 加三家約 1.6 秒）：52 段（含片尾卡）全部 ≥1.5／公司卡 ≥2.0／外商卡 ≥2.5；正式量測待配音後 `run-v7.sh post`。

@@ -20,13 +20,19 @@ if bad: fails.append(f"念完到下一幕開口不在 {LIM['tail'][0]}–{LIM['t
 if at > LIM["atempo_max"]: fails.append(f"atempo {at} >{LIM['atempo_max']}")
 if PROFILE == "v7":
     # 鏡頭＝cue 間距；cue 若 hl=true（同框高亮跟讀）不算換鏡；co=true 為公司卡。末段＝最後一個換鏡 cue 到幕尾（下一幕開口前 0 幀起算，含本幕 holdSec）
-    short = []
+    short = []; nshot = 0
     for s0 in sb["scenes"]:
-        shots = [c for c in s0.get("cues", []) if not c.get("hl")]
-        ts = [0.0] + [c["sceneFrame"] / fps for c in shots]; end = s0["durationFrames"] / fps; co = [False] + [bool(c.get("co")) for c in shots]
+        # hl／co／minSec 以 script.json 為準（舊 storyboard 沒帶旗標也能量；新版 align／subs 會帶）
+        fl = {c["id"]: c for c in next((x for x in sc["scenes"] if x["id"] == s0["id"]), {}).get("cues", [])}
+        cs = [{**fl.get(c["id"], {}), **c} for c in s0.get("cues", []) if c.get("sceneFrame") is not None]
+        shots = [c for c in cs if not c.get("hl")]
+        ts = [0.0] + [c["sceneFrame"] / fps for c in shots]; end = s0["durationFrames"] / fps
+        need = [SHOT_MIN] + [c.get("minSec") or (SHOT_MIN_CO if c.get("co") else SHOT_MIN) for c in shots]
         for i, t in enumerate(ts):
             ln = (ts[i + 1] if i + 1 < len(ts) else end) - t
-            if ln < (SHOT_MIN_CO if co[i] else SHOT_MIN) - 1e-6: short.append(f"{s0['id']}@{t:.2f}={ln:.2f}")
+            if ln < need[i] - 1e-6: short.append(f"{s0['id']}@{t:.2f}={ln:.2f}<{need[i]}")
+        nshot += len(ts)
+    print(f"  鏡頭（非 hl 的 cue＋幕首）共 {nshot} 段")
     if short: fails.append(f"鏡頭停留不足（一般 ≥{SHOT_MIN}、公司卡 ≥{SHOT_MIN_CO} 秒）{len(short)} 處：{short[:12]}")
 print(("✔" if not fails else "✖") + f" 語速 {slug}：含停頓 {cps:.2f} 字/秒；念完到換幕 {min(tails):.2f}–{max(tails):.2f} 秒（中位 {sorted(tails)[len(tails)//2]:.2f}）；atempo {at}", *fails, sep="\n  " if fails else "")
 sys.exit(3 if fails else 0)

@@ -1,0 +1,32 @@
+#!/bin/bash
+# tech-upstream v7 實跑指令：把 plan-v7.md 3.2／3.5 的步調環境變數一次帶齊。本腳本不送任何 TTS 請求、不渲染。
+# 用法：
+#   bash videos/tech-upstream/run-v7.sh gen                     # 配音前：產 script.json（念稿、hl／co 旗標、hold 1.05、ramp 12）
+#   bash videos/tech-upstream/run-v7.sh post [--take=<wav>] [--atempo=1.0]
+#                                                               # 配音後（抽選定、tone-check 過、人耳過）：make-tech --dry（resplit→align→validate→layout-check→pace v7）
+#                                                               # → 依新時間軸重跑 genscript（公司卡延長依 timeline）→ 再 validate／layout-check
+#   bash videos/tech-upstream/run-v7.sh pace                    # 只跑語速＋鏡頭關卡
+# 數值出處：plan-v7.md 3.2（換幕停頓 tail 1.2 秒＝hold 1.05＋headSec 0.15；SILENCE_MAX 1.3、GAP_MAX 1.2）、3.5（轉場 15 幀、推鏡 12 幀）。
+set -eu
+cd "$(dirname "$0")/../.."
+export TECH_HOLD=1.05        # genscript 幕間 hold（v6＝0.35）
+export TECH_RAMP=12          # genscript 推鏡／動作 ramp 幀數（v6＝6）
+export ALIGN_TRANS=15        # align 轉場幀數（其他片預設 10）
+export ALIGN_SILENCE_MAX=1.3 # align 旁白間最長無聲（預設 0.95；不放寬 hold 加長無效）
+export ALIGN_GAP_MAX=1.2     # align 原始錄音間隔上限（預設 0.8；不得大於 tail）
+export PACE_PROFILE=v7       # make-tech 的語速關卡改用 v7 門檻
+SLUG=tech-upstream
+case "${1:-}" in
+  gen)
+    python3 videos/$SLUG/genscript.py ;;
+  post)
+    shift
+    python3 videos/$SLUG/genscript.py
+    bash scripts/three/make-tech.sh $SLUG --dry --ver=v7 "$@"   # 內含 pace-check --profile=v7（PACE_PROFILE）；不過就停，這一抽不用
+    python3 videos/$SLUG/genscript.py                            # 公司卡延長（第 40 條）依新 timeline 重算（不動 cue 時間，語速結果不變）
+    npm run validate $SLUG
+    node scripts/three/layout-check.mjs $SLUG ;;
+  pace)
+    python3 scripts/three/pace-check.py $SLUG --profile=v7 ;;
+  *) echo "用法：bash videos/$SLUG/run-v7.sh gen|post|pace"; exit 2 ;;
+esac

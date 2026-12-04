@@ -24,6 +24,7 @@ const Card: React.FC<{ o: Overlay3D; k: number; W: number; Hh: number; children:
 const on = (f: number, at: number, d = 10) => tween(f, at, d, EASE.enter);
 const RED = "#E0472F", BLUE = "#2F7FE0", GREEN = "#2FA864", SI = "#5E6B82", GOLD = "#C9A24A", PCB = "#2F7A4A", YEL = "#F2B632", TEAL = "#1FA39A", PUR = "#7E5BD6";
 const al = (a: number) => 0.35 + 0.65 * a;
+const HI_TXT = "#C2441F";   // v7 卡內高亮跟讀：正在念的公司名字色（珊瑚深字，淺底對比 ≥4.5:1）
 const Sep: React.FC<{ x: number }> = ({ x }) => <line x1={x} y1={CT + 4} x2={x} y2={316} stroke={H.lineSoft} strokeWidth={3} />;
 const Row: React.FC<{ x: number; y: number; t: string; c: string; a: number; px?: number }> = ({ x, y, t, c, a, px = 30 }) => (
   <g opacity={al(a)}><rect x={x} y={y - px * 0.72} width={12} height={px * 0.72} fill={c} /><text x={x + 24} y={y} style={zh(px, H.text, 900)}>{t}</text></g>
@@ -95,7 +96,10 @@ const Two: React.FC<P> = ({ o, f, k }) => {
 // ── up-eda：建築師的繪圖軟體（房子先畫好再蓋）↔ 設計軟體（晶片先畫好、驗過）；多是外商：新思、益華（美國）、西門子（德國）──
 const Eda: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, ed = on(f, T(o, "eda")), ar = on(f, T(o, "arch")), ho = on(f, T(o, "house")), cs = on(f, T(o, "chipsw")), vf = on(f, T(o, "verify")), fo = on(f, T(o, "foreign"));
-  const logos = [{ id: "synopsys", c: "US", n: "新思" }, { id: "cadence", c: "US", n: "益華" }, { id: "siemens", c: "DE", n: "西門子" }];
+  const logos = [{ id: "synopsys", c: "US", n: "新思", q: "syn" }, { id: "cadence", c: "US", n: "益華", q: "cad" }, { id: "siemens", c: "DE", n: "西門子", q: "sie" }];
+  // v7（12/04）：念稿念出三家 → 有 syn／cad／sie cue 時，念到哪家哪家亮橘框＋名字變色（只換框色與字色、不動位置，不會重疊）；沒有 cue（v6）照舊三家一起亮
+  const per = logos.every((l) => (o as any).t?.[l.q]), ca = logos.map((l) => on(f, T(o, l.q)));
+  const cur = (i: number) => (per ? ca[i] * (1 - (i < 2 ? ca[i + 1] : 0)) : fo);
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <Screen x={30} y={CT + 14} a={Math.max(ar, ho)} kind="house" /><text x={140} y={CT + 46} style={zh(24, H.text, 900)} opacity={al(Math.max(ar, ho))}>繪圖軟體</text>
     <text x={140} y={CT + 80} style={zh(22, H.text2, 800)} opacity={al(ho)}>房子先畫好再蓋</text>
@@ -105,8 +109,8 @@ const Eda: React.FC<P> = ({ o, f, k }) => {
     <g opacity={al(vf)}><circle cx={800} cy={CT + 48} r={26} fill={GREEN} /><path d={`M787,${CT + 48} L797,${CT + 59} L815,${CT + 37}`} stroke="#FFFFFF" strokeWidth={5} fill="none" /><text x={840} y={CT + 58} style={zh(26, GREEN, 900)}>驗過</text></g>
     <text x={30} y={CT + 150} style={zh(26, H.text, 900)} opacity={al(fo)}>多是外商：</text>
     {logos.map((l, i) => { const x = 170 + i * 256; return (<g key={l.id}>
-      <FlagBox code={l.c} x={x} y={CT + 116} a={fo} /><LogoPlate id={l.id} x={x + 70} y={CT + 112} w={170} h={52} a={fo} lh={26} />
-      <text x={x + 155} y={CT + 196} textAnchor="middle" style={zh(22, H.text2, 800)} opacity={al(fo)}>{l.n}</text></g>); })}
+      <FlagBox code={l.c} x={x} y={CT + 116} a={cur(i)} /><LogoPlate id={l.id} x={x + 70} y={CT + 112} w={170} h={52} a={cur(i)} lh={26} />
+      <text x={x + 155} y={CT + 196} textAnchor="middle" style={zh(22, cur(i) > 0.5 ? HI_TXT : H.text2, cur(i) > 0.5 ? 900 : 800)} opacity={al(per ? Math.max(fo, ca[i]) : fo)}>{l.n}</text></g>); })}
     <text x={30} y={CT + 244} style={zh(22, H.text2, 700)}>示意；出處：工商時報、各公司官網</text>
   </Sv></Card>);
 };
@@ -227,14 +231,20 @@ const MAPC: { k: string; n: string; co: string }[] = [
 ];
 const MapCard: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, hl: string[] = (o as any).hl ?? [];
-  const svc = (kk: string) => kk === "ai" || kk === "ip";   // 前面講過的工具和服務：灰底、不算賣晶片
+  const svc = (kk: string) => kk === "ai" || kk === "ip";
+  // v7（12/04）coCue＝{公司名: cue}：同一格多家時逐家跟讀，正在念的那家（最後一個已念到的 cue）換珊瑚字色，念過的深字、還沒念的淡字；只換字色，不動位置
+  const coCue: Record<string, string> | undefined = (o as any).coCue;
+  const curQ = coCue ? Object.values(coCue).filter((q) => on(f, T(o, q)) > 0.5).sort((a, b) => T(o, b) - T(o, a))[0] : undefined;   // 前面講過的工具和服務：灰底、不算賣晶片
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     {MAPC.map((c, i) => { const x = 19 + (i % 5) * 184, y = CT + 4 + Math.floor(i / 5) * 77, on1 = hl.includes(c.k), a = on1 ? on(f, T(o, c.k)) : 0, lit = a > 0.5;
       const coA = on1 ? Math.max(...Object.keys((o as any).t ?? {}).filter((n) => !MAPC.some((m) => m.k === n)).map((n) => on(f, T(o, n))), 0) : 1;
       return (<g key={c.k}>
         <rect x={x} y={y} width={178} height={70} fill={lit ? "#FFF4DC" : svc(c.k) ? "#EEF1F5" : "#FFFFFF"} stroke={lit ? H.amber : H.lineSoft} strokeWidth={lit ? 4 : 1.5} />
         <text x={x + 10} y={y + 28} style={zh(c.n.length > 5 ? 20 : 22, H.text, 900)}>{c.n}</text>
-        <text x={x + 10} y={y + 56} style={zh(c.co.length > 7 ? 15 : 18, lit ? H.text : H.text2, 800)} opacity={on1 ? 0.55 + 0.45 * coA : 1}>{c.co}</text></g>); })}
+        {on1 && coCue && c.co.split("・").some((n) => coCue[n]) ? (
+          <text x={x + 10} y={y + 56} style={zh(c.co.length > 7 ? 15 : 18, H.text, 800)}>{c.co.split("・").map((n, j) => { const q = coCue[n], a2 = q ? on(f, T(o, q)) : 1, isCur = q !== undefined && q === curQ;
+            return (<React.Fragment key={n}>{j > 0 ? <tspan fill={H.text2}>・</tspan> : null}<tspan fill={isCur ? HI_TXT : a2 > 0.5 ? H.text : H.text2} opacity={0.55 + 0.45 * a2}>{n}</tspan></React.Fragment>); })}</text>
+        ) : <text x={x + 10} y={y + 56} style={zh(c.co.length > 7 ? 15 : 18, lit ? H.text : H.text2, 800)} opacity={on1 ? 0.55 + 0.45 * coA : 1}>{c.co}</text>}</g>); })}
     <text x={19} y={CT + 249} style={zh(18, H.text2, 700)}>＊記憶體三家自己設計也自己製造；灰底＝前面講過的工具和服務；類比、USB 片中未念</text>
   </Sv></Card>);
 };

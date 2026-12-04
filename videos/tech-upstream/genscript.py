@@ -1,6 +1,7 @@
 """tech-upstream 腳本產生器：python3 videos/tech-upstream/genscript.py → script.json（自動先跑 gen-model.mjs 產 model.json）
 上游總覽（晶片設計公司有哪幾類、台灣各家做什麼）。Andy 11/30：開場獨立、不接前一集；片尾銜接晶圓代工流程（tech-waferflow）。
 v6（Andy 12/04）：發文順序中游→下游→上游，上游是最後一支總覽 → 片尾改回顧整個上游，不再導向晶圓／下一集；s5 刪禁用字「雲端大廠」；tts 替身字一律套 scripts/three/tts-subst.json（v5 只寫死三條，漏了義隆→益隆）。念稿定稿於 script.md。
+v7（Andy 12/04 退 v6：外商要念出來、步調太快）：s3 加「像新思、益華、西門子」；cue 加 hl（同卡高亮跟讀、不換鏡）／co（公司卡）旗標；步調 TECH_HOLD=1.05、TECH_RAMP=12，整套指令見 run-v7.sh（plan-v7.md）。
 產生：python3 videos/tech-upstream/genscript.py → node scripts/three/silent-timeline.mjs tech-upstream → 再跑一次本檔（cue 來自 timeline.json）。配音後 align 再跑一次本檔。
 2D 卡：src/components/three/HudUpstream.tsx（up-*）。來源：research.md。寫法照 tech-tester/genscript.py。
 Andy 規則：第 38 條不加運作音效；第 39 條旁白間無聲 ≤1 秒；第 40 條公司卡 ≥1.2 秒×家數＋1.5、念完最後一家後 ≥1 秒才換幕；第 14、21 條念稿不用「上」；lessons 101 畫面不放查證日期。"""
@@ -17,10 +18,10 @@ S = [
 ("s2", "mechanism", "晶片太複雜，很少一家全包，所以分兩類，賣工具服務，和賣晶片。",
  ["晶片太複雜", "很少一家全包", "所以分兩類", "賣工具服務", "和賣晶片"], ["Chips are too complex", "for one company to do it all,", "so there are two kinds:", "those selling tools and services,", "and those selling chips."],
  [("cplx", "太複雜"), ("all", "全包"), ("two", "兩類"), ("tool", "賣工具服務"), ("chip", "賣晶片")], ["兩類", "工具", "晶片"], ["數位時代（ASIC 設計服務說明）；示意"], 0.15),
-("s3", "mechanism", "第一種是設計軟體，像建築師的繪圖軟體，房子先畫好再蓋；晶片也先在軟體裡畫好、驗過，這類軟體多是外商。",
- ["第一種是設計軟體", "像建築師的繪圖軟體", "房子先畫好再蓋", "晶片也先在軟體裡", "畫好 驗過", "這類軟體多是外商"],
- ["First: design software,", "like an architect's drafting software:", "a house is drawn before it's built.", "Chips, too, are first", "drawn and verified in software.", "This software is mostly foreign-made."],
- [("eda", "設計軟體"), ("arch", "建築師"), ("house", "房子"), ("chipsw", "晶片也先"), ("verify", "驗過"), ("foreign", "外商")], ["設計軟體", "繪圖軟體", "外商"], ["工商時報、Synopsys／Siemens 官網"], 0.15),
+("s3", "mechanism", "第一種是設計軟體，像建築師的繪圖軟體，房子先畫好再蓋；晶片也先在軟體裡畫好、驗過，這類軟體多是外商，像新思、益華、西門子。",
+ ["第一種是設計軟體", "像建築師的繪圖軟體", "房子先畫好再蓋", "晶片也先在軟體裡", "畫好 驗過", "這類軟體多是外商", "像新思 益華 西門子"],
+ ["First: design software,", "like an architect's drafting software:", "a house is drawn before it's built.", "Chips, too, are first", "drawn and verified in software.", "This software is mostly foreign:", "Synopsys, Cadence, Siemens."],
+ [("eda", "設計軟體"), ("arch", "建築師"), ("house", "房子"), ("chipsw", "晶片也先"), ("verify", "驗過"), ("foreign", "外商"), ("syn", "新思"), ("cad", "益華"), ("sie", "西門子")], ["設計軟體", "繪圖軟體", "外商"], ["工商時報、Synopsys／Siemens 官網"], 0.15),
 ("s4", "mechanism", "第二種是矽智財，像樂高積木，現成的拿來拼；常用電路，付費就能用。台灣的力旺，做斷電也記得住的區塊，存密碼、設定。",
  ["第二種是矽智財", "像樂高積木", "現成的拿來拼", "常用電路", "付費就能用", "台灣的力旺", "做斷電也記得住的區塊", "存密碼 設定"],
  ["Two: silicon IP,", "like Lego bricks—", "ready-made, just snap them in.", "Common circuits", "can be licensed for a fee.", "Taiwan's eMemory", "makes memory blocks that keep data without power,", "for keys and settings."],
@@ -57,6 +58,33 @@ S = [
 ]
 # 幕間停頓（holdSec／pauseAfter）：環境變數 TECH_HOLD 可設，預設 0.35＝v6 行為（重跑 v6 不變）；v7 設 1.05（實際換幕停頓 tail ＝ hold ＋下一幕 headSec 0.15 ＝ 1.2 秒，見 plan-v7.md 3.2）
 HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.35"))
+# 推鏡／動作 ramp：環境變數 TECH_RAMP（預設 6＝v6 不變）；v7 設 12（plan-v7.md 3.5）。
+#   run() 的 ramp（發光、動作進出場）依 TECH_RAMP/6 等比放大；鏡頭 shot 的推移（dur>1 那種）最短不低於 TECH_RAMP 幀。
+RAMP = int(os.environ.get("TECH_RAMP", "6"))
+# v7 逐幕鏡頭表（plan-v7.md 3.4）：cue 只在換主體時換鏡；hl＝併入同一張卡的高亮跟讀（不換鏡、不刪畫面）；co＝公司卡；minSec＝該鏡最短停留（外商卡 2.5）
+# 沒列到的 cue＝一般換鏡。s2 偏離 plan：plan 在「全包」換鏡、「兩類」高亮，但 3D 鏡頭實際在 two-8 從主機板移到招牌站 → 改「兩類」換鏡、「全包」「賣工具服務」高亮（plan-v7.md 第 5 節）
+CUE_FLAGS = {
+ "s1": {"prev": "hl", "full": "hl"},
+ "s2": {"cplx": "hl", "all": "hl", "tool": "hl", "chip": "hl"},
+ "s3": {"eda": "hl", "foreign": "co", "syn": "hl", "cad": "hl", "sie": "hl"},
+ "s4": {"ip": "hl", "snap": "hl", "fee": "hl", "em": "co", "key": "hl"},
+ "s5": {"svc": "hl", "own": "hl", "spec": "hl", "mass": "hl", "guc": "co", "alc": "hl"},
+ "s6": {"sell": "hl", "ph": "co", "mt": "hl", "net": "co", "rt": "hl"},
+ "s7": {"disp": "co", "nv": "hl", "hx": "hl", "fing": "hl", "el": "co"},
+ "s8": {"ssd": "hl", "slot": "co", "ph": "hl", "sm": "hl"},
+ "s9": {"bmc": "hl", "temp": "co", "pw": "hl", "as": "hl"},
+ "s10": {"hs": "hl", "am": "co", "pmic": "hl", "volt": "co", "rk": "hl"},
+ "s11": {"mcu": "co", "nu": "hl", "opt": "co", "px": "hl"},
+ "s12": {"mem": "hl", "na": "co", "wb": "hl", "mx": "hl"},
+ "s13": {"sum": "hl", "tool": "hl", "use": "hl"},
+}
+CUE_MIN = {("s3", "foreign"): 2.5}
+def cue_obj(sid, a, b):
+    d = {"id": a, "text": b}; fl = CUE_FLAGS.get(sid, {}).get(a)
+    if fl == "hl": d["hl"] = True
+    if fl == "co": d["co"] = True
+    if (sid, a) in CUE_MIN: d["minSec"] = CUE_MIN[(sid, a)]
+    return d
 # 念稿替身字：一律讀 scripts/three/tts-subst.json 全表套用（v6 12/04：v5 寫死三條、漏了義隆→益隆）；字幕、narration 維持原字
 SUBST = json.load(open(os.path.join(HERE, "..", "..", "scripts", "three", "tts-subst.json")))["subst"]
 def tts_of(nar):
@@ -70,12 +98,13 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     for z in zh: assert len(re.sub(r"[ ，。？「」]", "", z)) <= 11, (sid, z)
     for z in zh[:-1]: assert len(re.sub(r"[ ，。？]", "", z)) >= 3, ("字幕短語 <3 字", sid, z)
     for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", ""), (sid, c)
+    assert set(CUE_FLAGS.get(sid, {})) <= {c[0] for c in cues}, ("CUE_FLAGS 有不存在的 cue", sid)
     nch = len(re.sub(r"[，。？！、；：\s]", "", nar))
     hold = HOLD_SEC   # v6＝0.35（第 47 條，tail 0.47–0.50）；v7 用 TECH_HOLD=1.05（tail 1.2）。實測換幕停頓 tail ＝ hold ＋下一幕 headSec(0.15)
     dur = round(0.2 + head + nch / 5.2 + hold, 1)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": tts_of(nar),
           "subtitle": {"zh": "\n".join(zh), "en": " | ".join(en)},
-          "keywords": kws, "cues": [{"id": a, "text": b} for a, b in cues],
+          "keywords": kws, "cues": [cue_obj(sid, a, b) for a, b in cues],
           "component": "ThreeScene", "sources": src, "props": {}, "durationSec": dur, "holdSec": hold}
     if head > 0: sc["headSec"] = head
     if i < len(S) - 1: sc["pauseAfter"] = hold
@@ -90,7 +119,7 @@ scenes.append({"id": "s14", "beat": "end", "silent": True, "durationSec": 3.2, "
 FAR = "s14:start+400"
 T0 = "s1:start-40"
 def run(i, at, until=None, ramp=6, **kw):
-    d = {"id": i, "at": at, "ramp": ramp}
+    d = {"id": i, "at": at, "ramp": max(1, round(ramp * RAMP / 6))}   # TECH_RAMP 等比放大（預設 6＝不變）
     if until: d["until"] = until
     d.update(kw); return d
 def lab(part, text, en, color, at, until, xy=None, **kw):
@@ -99,6 +128,7 @@ def lab(part, text, en, color, at, until, xy=None, **kw):
     d.update(kw); return d
 YAW = [0.0]
 def shot(at, x, y, d, elev, dur=30, yaw=None):
+    if dur > 1: dur = max(dur, RAMP)   # 推鏡最短 TECH_RAMP 幀（v6 的 cue 推鏡最短 8 幀 >6，預設不變）
     o = {"at": at, "dur": dur, "x": x, "y": y, "d": d, "elev": elev}
     if yaw is not None and abs(yaw - YAW[0]) > 1e-6: o["yaw"] = round(yaw - YAW[0], 4); YAW[0] = yaw
     return o
@@ -213,7 +243,7 @@ P["s3"] = {"zoom": [{"to": "eda", "at": CC, "dur": 1}],
  "labels": [lab("eMonA", "繪圖軟體", "Drafting software", "blue", "arch", "house", xy=[260, 330]), lab("eHolo1", "房子設計圖", "House plan", "blue", "house+2", "chipsw+2", xy=[260, 330]),
             lab("eHolo2", "晶片版圖", "Chip layout", "amber", "chipsw+8", "foreign-24", xy=[820, 330]), lab("eLogos", "外商", "Foreign vendors", "blue", "foreign-20", "end", xy=[540, 330])],
  "run": [run("eTyping", "start", "s4:start", 4), run("eSig", "chipsw+6", "s4:start", 6), run("eOk", "verify+6", "s4:start", 4)],
- "overlay": [card("s3", "up-eda", "設計軟體：先畫好、驗過", "示意", {"eda": "eda", "arch": "arch", "house": "house", "chipsw": "chipsw", "verify": "verify", "foreign": "foreign"})]}
+ "overlay": [card("s3", "up-eda", "設計軟體：先畫好、驗過", "示意", {"eda": "eda", "arch": "arch", "house": "house", "chipsw": "chipsw", "verify": "verify", "foreign": "foreign", "syn": "syn", "cad": "cad", "sie": "sie"})]}
 P["s4"] = {"zoom": [{"to": "ip", "at": CC, "dur": 1}],
  "shot": [shot(CC, IX - 1.5, -3.5, 38, 40, 1), shot("em-10", IX + 4.5, -1.2, 30, 24, 24)],
  "labels": [lab("iBin", "現成積木", "Ready-made", "blue", "lego+4", "snap+20", xy=[260, 330]), lab("iIo", "高速介面", "I/O block", "blue", "snap+26", "em-12", xy=[820, 330]),
@@ -226,8 +256,11 @@ P["s5"] = {"zoom": [{"to": "svc", "at": CC, "dur": 1}],
  "run": [run("dBelt", "start", "s6:start", 6), run("dRoll", "start", "s6:start", 6)] + [run(f"dLamp{i}", f"{c}", "s6:start", 4) for i, c in enumerate(["gc", "own", "done", "spec", "mass"])],
  "overlay": [card("s5", "up-svc", "設計服務：從規格做到量產", "公司說法、媒體報導", {"svc": "svc", "gc": "gc", "own": "own", "done": "done", "spec": "spec", "fab": "fab", "mass": "mass", "guc": "guc", "alc": "alc", "ai": "ai"})]}
 COLX = X["COLX"]
+CO_CUE = {"s6": {"聯發科": "mt", "瑞昱": "rt"}, "s7": {"聯詠": "nv", "奇景": "hx", "義隆": "el"}, "s8": {"群聯": "ph", "慧榮": "sm"}, "s9": {"信驊": "as"},
+          "s10": {"祥碩": "am", "立錡": "rk"}, "s11": {"新唐": "nu", "原相": "px"}, "s12": {"南亞科": "na", "華邦電": "wb", "旺宏": "mx"}}
 def mapcard(sid, title, t, hl):
-    return card(sid, "up-map", title, "公司官網、媒體報導", t, hl=hl)
+    # coCue：卡內公司名逐家跟讀高亮（HudUpstream MapCard；念到哪家哪家變色，只換字色不改位置，不會造成重疊）
+    return card(sid, "up-map", title, "公司官網、媒體報導", t, hl=hl, coCue=CO_CUE[sid])
 def colshot(c, at, d=30, elev=26, dur=24): return shot(at, COLX[c], 1.0, d, elev, dur)
 P["s6"] = {"zoom": [{"to": "prod", "at": SC("s6"), "dur": 1}],
  "shot": [shot(SC("s6"), PX, 2.0, 70, 30, 1), colshot(0, "ph-6")],
@@ -246,7 +279,7 @@ P["s9"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
  "run": [run("pBmcGlow", "bmc", "s10:start", 4), run("pBmcNet", "temp", "s10:start", 6)],
  "overlay": [mapcard("s9", "伺服器管理晶片", {"bmc": "bmc", "as": "as"}, ["bmc"])]}
 P["s10"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
- "shot": [colshot(3, CC, dur=1), shot("far-4", COLX[3], 1.0, 30, 30, 18), shot("am", COLX[3], 1.0, 44, 26, 18), shot("box", COLX[3], 1.0, 30, 34, 18), shot("rk+24", COLX[3], 1.0, 44, 26, 8)],
+ "shot": [colshot(3, CC, dur=1), shot("far-4", COLX[3], 1.0, 30, 30, 18), shot("am", COLX[3], 1.0, 44, 26, 18), shot("box", COLX[3], 1.0, 30, 34, 18), shot("volt", COLX[3], 1.0, 44, 26, 18)],   # v7：plan 3.4 換鏡在「電壓」；原 rk+24（8 幀）落在立錡高亮段裡，移到 volt，拉遠時立錡 LOGO 落下看得到
  "run": [run("pHsGlow", "hs", "s11:start", 4), run("pHsSig", "far", "s11:start", 6), run("pHsSig2", "far+12", "s11:start", 6), run("pPowGlow", "pmic", "s11:start", 4), run("pPowFlow", "box", "s11:start", 6), run("pPowOut", "box+20", "s11:start", 6)],
  "overlay": [mapcard("s10", "高速介面、電源管理", {"hs": "hs", "pow": "pmic", "am": "am", "rk": "rk"}, ["hs", "pow"])]}
 P["s11"] = {"zoom": [{"to": "prod", "at": CC, "dur": 1}],
