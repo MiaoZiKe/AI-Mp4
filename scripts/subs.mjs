@@ -166,7 +166,7 @@ export function buildStoryboard(script, tl) {
         camera: s.camera ?? null,
         cueEarly: (t.cues ?? []).filter((q) => q.early).map((q) => ({ id: q.id, early: q.early })),
         voice: t.audio ? { startFrame: t.voiceStartFrame, endFrame: t.voiceEndFrame, pauseAfterSec: t.pauseAfter ?? null } : null,
-        cues: (t.cues ?? []).map((q) => ({ id: q.id, text: q.text, frame: q.frame, sceneFrame: q.frame == null ? null : q.frame - t.startFrame })),
+        cues: (t.cues ?? []).map((q) => ({ id: q.id, text: q.text, ...(q.hl ? { hl: true } : {}), ...(q.co ? { co: true } : {}), ...(q.minSec ? { minSec: q.minSec } : {}), frame: q.frame, sceneFrame: q.frame == null ? null : q.frame - t.startFrame })),
         stillFrame: t.stillFrame,
         subtitles: ev.filter((e) => e.sceneId === t.id).map((e) => ({ zh: e.zh, en: e.en, startFrame: e.start, endFrame: e.end })),
         narration: s.narration,
