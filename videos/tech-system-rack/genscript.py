@@ -162,7 +162,7 @@ P["s2"] = {"zoom": [{"to": "rack", "at": CC, "dur": 1}],
             lab("rBus", "銅排", "Busbar", "amber", "bus", "s3:start-4", xy=[820, 960])],
  "overlay": [card("s2", "rk-ladder", "這一層：整櫃（L11）", "常見分法，各廠不同", {"layer": "layer", "host": "host", "sw": "sw", "box": "box", "cu": "cu", "pipe": "pipe", "bus": "bus"})]}
 P["s3"] = {"zoom": [{"to": "bldg", "at": CC, "dur": 1}],
- "shot": [shot("start", BX, 8.6, 62.0, 14, 1, yaw=0.0), shot("all-6", BX, 8.6, 56.0, 10, 30), shot("enough-2", BX + 20.0, 2.4, 24.0, 4, 1)],
+ "shot": [shot("start", BX, 8.6, 62.0, 14, 1, yaw=0.0), shot("all-6", BX, 8.6, 56.0, 10, 30), shot("enough-3", BX + 20.0, 2.4, 24.0, 4, 1)],
  "run": [run("bTick", "unit", "s3:enough-2", 2), run("bLamp", "all", "s3:enough-2", 2), *[run(f"bWater{f}", f"all+{f * 2}", "s3:enough-2", 2) for f in range(6)],
          run("bMainFlow", "all", "s3:enough-2", 2), run("bPowFlow", "all", "s3:enough-2", 2), run("bGwNdl", "pres", "s4:start", 30), run("bGeNdl", "amp", "s4:start", 30)],
  "labels": [],
@@ -192,7 +192,7 @@ P["s6"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],
              card("s6", "rk-qct", "廣達旗下雲達", "公司公布", {"qnt": "qnt", "qct": "qct", "test": "test"}, at="qnt")]}
 VIS.append({"layer": "tTruck", "at": T0, "until": "s6:voice-26", "dur": 66, "dx": -18.0})   # 物理 P1：18 單位、66 幀，輪子轉角同一個數
 vis("rSideR", [(T0, "s3:start")])
-for _l in ["bBldg", "bPipe", "bLamp", "bTick", "bElec"]: vis(_l, [(T0, "s3:enough-1")])   # 錶特寫是硬切，切過去那一幀起大樓與電箱已在畫面外   # 錶特寫到位後大樓已在畫面外，不再算進主素材框   # 右側板掀開後拆下（幕 3 換站時），幕 4 起看背面不被擋
+for _l in ["bBldg", "bPipe", "bLamp", "bTick", "bElec"]: vis(_l, [(T0, "s3:enough-3")], 1)   # 1 幀退場、和硬切同一幀（預設 3 幀淡出會跨過切點）   # 錶特寫是硬切，切過去那一幀起大樓與電箱已在畫面外   # 錶特寫到位後大樓已在畫面外，不再算進主素材框   # 右側板掀開後拆下（幕 3 換站時），幕 4 起看背面不被擋
 arrive("dHose", "s6:plug", 10, dy=-0.15)   # 機構 N2：地板母端由下往上套住櫃底公端
 plug("dWhip", "s6:plug+6", 2.0, 10)
 P["s7"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
