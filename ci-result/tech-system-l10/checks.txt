@@ -1,0 +1,37 @@
+== layout-check
+⚠ [IG 底部] 出處列在 y1716 起，IG 上會被底部漸層蓋住（規則允許，只放出處）
+⚠ [主素材邊緣] section「依訂單裝上」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 767–775 幀，25.57–25.83 秒）
+⚠ [主素材邊緣] section「測完去哪」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1553–1555 幀，51.77–51.83 秒）
+⚠ [主素材邊緣] section「下一集：第三層 整櫃」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1701–1706 幀，56.70–56.87 秒）
+✔ 版面檢查 tech-system-l10：0 error、4 warning（2070 幀、2 張標籤、8 個疊層；頂端空白 0px、底端空白 46px）
+== card-overlap
+node:internal/modules/cjs/loader:1430
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module 'playwright'
+Require stack:
+- /home/runner/work/AI-Mp4/AI-Mp4/scripts/three/card-overlap.mjs
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at file:///home/runner/work/AI-Mp4/AI-Mp4/scripts/three/card-overlap.mjs:65:22
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/home/runner/work/AI-Mp4/AI-Mp4/scripts/three/card-overlap.mjs' ]
+}
+
+Node.js v22.23.5
+（card-overlap 結束碼 1）
+== kinematics-check
+✔ 關節鏈檢查 tech-system-l10：0 error（0 幀、0 支手臂、0 組舊式關節）
+== flow-check
+✔ tech-system-l10：flow 2 條，error 0、警告 0
+== precheck
+⚠ [F1] -: 像素統計失敗：ModuleNotFoundError: No module named 'numpy'
+✔ precheck tech-system-l10：0 error、1 warning
+== pace-check v7：無聲時間軸，配音後才量
