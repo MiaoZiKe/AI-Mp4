@@ -193,7 +193,7 @@ P["s6"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],
 VIS.append({"layer": "tTruck", "at": T0, "until": "s6:voice-26", "dur": 66, "dx": -18.0})   # 物理 P1：18 單位、66 幀，輪子轉角同一個數
 vis("rSideR", [(T0, "s3:start")])
 for _l in ["bBldg", "bPipe", "bLamp", "bTick", "bElec"]: vis(_l, [(T0, "s3:enough-1")])   # 錶特寫是硬切，切過去那一幀起大樓與電箱已在畫面外   # 錶特寫到位後大樓已在畫面外，不再算進主素材框   # 右側板掀開後拆下（幕 3 換站時），幕 4 起看背面不被擋
-arrive("dHose", "s6:plug", 10, dy=-0.45)   # 機構 N2：地板母端由下往上套住櫃底公端
+arrive("dHose", "s6:plug", 10, dy=-0.15)   # 機構 N2：地板母端由下往上套住櫃底公端
 plug("dWhip", "s6:plug+6", 2.0, 10)
 P["s7"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", RX, 13.0, 150.0, 16, PAN), shot("next-6", RX, 13.0, 138.0, 16, 40)],
