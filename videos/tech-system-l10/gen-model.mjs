@@ -1044,7 +1044,7 @@ const SRV2U = (id, layer, cx, y0, zf, o = {}) => {
   P({ id: `${id}BayH`, layer, shape: "box", size: [R2(bw * 0.55), 0.06, 0.05], pos: [0, R2(y0 + 0.2), R2(zf + 0.04)], at: Array.from({ length: nb }, (_, i) => [R2(bx0 + bw * (i + 0.5)), 0, 0]), mat: "steel" });
   P({ id: `${id}BayG`, layer, shape: "box", size: [R2(bw * 0.5), 0.02, 0.02], pos: [0, 0, R2(zf + 0.03)], at: Array.from({ length: nb * 3 }, (_, i) => [R2(bx0 + bw * ((i % nb) + 0.5)), R2(y0 + 0.36 + Math.floor(i / nb) * 0.08), 0]), mat: "pocket" });
   // 硬碟燈分奇偶兩組（閃爍頻率不同＝錯開閃），燈放大一點
-  for (const [k, par] of [["A", 0], ["B", 1]]) P({ id: `${id}Ssd${k}`, layer, shape: "box", size: [0.1, 0.07, 0.03], pos: [0, R2(y1 - 0.15), R2(zf + 0.035)], at: Array.from({ length: nb / 2 }, (_, i) => [R2(bx0 + bw * (2 * i + par + 0.5)), 0, 0]), mat: "lampOff" });
+  for (const [k, par] of [["A", 0], ["B", 1]]) P({ id: `${id}Ssd${k}`, layer, shape: "box", size: [0.1, 0.07, 0.03], pos: [0, R2(y1 - 0.15), R2(zf + 0.035)], at: Array.from({ length: nb / 2 }, (_, i) => [R2(bx0 + bw * (2 * i + par + 0.5)), 0, 0]), mat: "pocket" });
   BOX(`${id}EarL`, layer, x0 - ear, x0, y0, y1, zf - 0.07, zf, "steel2"); BOX(`${id}EarR`, layer, x1, x1 + ear, y0, y1, zf - 0.07, zf, "steel2");
   P({ id: `${id}Hdl`, layer, shape: "box", size: [0.09, R2(h * 0.6), 0.1], pos: [0, R2(y0 + h / 2), R2(zf + 0.05)], at: [[R2(x0 - ear * 0.55), 0, 0], [R2(x1 + ear * 0.55), 0, 0]], mat: "dark" });
   P({ id: `${id}Thm`, layer, shape: "cyl", size: [0.05, 0.06], pos: [0, R2(y0 + 0.1), R2(zf + 0.03)], at: [[R2(x0 - ear * 0.5), 0, 0], [R2(x1 + ear * 0.5), 0, 0]], mat: "chrome" });
@@ -1053,8 +1053,8 @@ const SRV2U = (id, layer, cx, y0, zf, o = {}) => {
   BOX(`${id}Ctl`, layer, x1 - 0.78, x1 - 0.06, y0 + 0.06, y1 - 0.06, zf - 0.02, zf + 0.01, "pocket");
   P({ id: `${id}PwrB`, layer, shape: "cyl", size: [0.09, 0.04], pos: [cx1, R2(y0 + h * 0.62), R2(zf + 0.02)], mat: "steel2" });
   P({ id: `${id}Pwr`, layer, shape: "cyl", size: [0.05, 0.05], pos: [cx1, R2(y0 + h * 0.62), R2(zf + 0.03)], mat: "lampOff" });
-  P({ id: `${id}NicA`, layer, shape: "box", size: [0.1, 0.07, 0.03], pos: [0, R2(y0 + h * 0.25), R2(zf + 0.02)], at: [[R2(cx1 - 0.18), 0, 0], [R2(cx1 + 0.18), 0, 0]], mat: "lampOff" });
-  P({ id: `${id}NicB`, layer, shape: "box", size: [0.1, 0.07, 0.03], pos: [R2(cx1), R2(y0 + h * 0.25), R2(zf + 0.02)], mat: "lampOff" });
+  P({ id: `${id}NicA`, layer, shape: "box", size: [0.1, 0.07, 0.03], pos: [0, R2(y0 + h * 0.25), R2(zf + 0.02)], at: [[R2(cx1 - 0.18), 0, 0], [R2(cx1 + 0.18), 0, 0]], mat: "pocket" });
+  P({ id: `${id}NicB`, layer, shape: "box", size: [0.1, 0.07, 0.03], pos: [R2(cx1), R2(y0 + h * 0.25), R2(zf + 0.02)], mat: "pocket" });
   // 背面：兩顆電源供應器（格柵）＋網路孔
   P({ id: `${id}Psu`, layer, shape: "box", size: [0.9, 0.36, 0.05], pos: [R2(x1 - 0.7), 0, R2(zb - 0.02)], at: [[0, R2(y0 + 0.24), 0], [0, R2(y0 + 0.64), 0]], mat: "dark" });
   P({ id: `${id}Rj`, layer, shape: "box", size: [0.18, 0.14, 0.04], pos: [0, R2(y0 + 0.5), R2(zb - 0.02)], at: [0, 1, 2, 3].map((k) => [R2(x0 + 0.6 + k * 0.3), 0, 0]), mat: "pocket" });
@@ -1114,7 +1114,7 @@ const B_SRV = SRV2U("bSv", "bSrv", BBX - 0.6, BTY, 3.3, { d: 6.4 });
 LAY("bCbl", [8, 1, BX - 7, 8.6]);
 PIPE("bCblP", "bCbl", [[R2(BBX - 2.5), R2(BTY + 0.3), -3.15], [R2(BBX - 3.3), R2(BTY + 0.08), -3.0], [R2(BBX - 3.35), R2(BTY + 0.08), -2.55], [R2(BBX - 3.35), R2(BTY + 0.23), R2(BZ0 + 0.62)]], 0.06, "rubber", { jmat: "rubber" });   // 機構 r2 必改 4：電源線從背面繞左側插進排插（看得見）
 PIPE("bCblN", "bCbl", [[R2(BBX + 1.3), R2(BTY + 0.5), -3.15], [R2(BBX + 2.0), R2(BTY + 0.08), -3.0], [R2(BBX + 2.0), R2(BTY + 0.08), -0.45], [R2(BBX + 2.85), R2(BTY + 0.08), -0.45], [R2(BBX + 2.85), R2(BTY + 0.22), R2(BZ0 + 2.5)]], 0.05, "cableB", { jmat: "cableB" });   // 網路線從背面繞右側插進交換器正面
-P({ id: "bSwLed", layer: "bBench", shape: "box", size: [0.08, 0.05, 0.03], pos: [0, R2(BTY + 0.38), R2(BZ0 + 2.48)], at: Array.from({ length: 12 }, (_, i) => [R2(BBX + 2.7 + i * 0.3), 0, 0]), mat: "lampOff" });
+P({ id: "bSwLed", layer: "bBench", shape: "box", size: [0.08, 0.05, 0.03], pos: [0, R2(BTY + 0.38), R2(BZ0 + 2.48)], at: Array.from({ length: 12 }, (_, i) => [R2(BBX + 2.7 + i * 0.3), 0, 0]), mat: "pocket" });
 // 螢幕（支架在檯面左後）、鍵盤
 LAY("bMon", [6, 4, BBX - 4.2, BTY + 2.6]);
 const MONX = R2(BBX - 4.4), MONY = R2(BTY + 3.2), MONZ = -1.2;
@@ -1246,16 +1246,16 @@ actions.mCpuIn = { type: "pulse", _說明: "s1 念到處理器：處理器散熱
 actions.mMemIn = { type: "pulse", _說明: "s1 念到記憶體：記憶體條亮", parts: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => `mDm${i}Bd`), color: "lampY", glow: 1.2, freq: 1.2, halo: 0.6 };
 actions.mBareHi = { type: "pulse", _說明: "s2 念到機殼：已裝好的機殼邊、風扇、電源亮一下", parts: ["mWallL", "mWallR", "mWallB", "mPsuR", "mFanCg"], color: "lampY", glow: 0.6, freq: 1.0, halo: 0.3 };
 actions.bPwr = { type: "pulse", _說明: "開機：電源燈恆亮綠", parts: B_SRV.pwr, color: "okC", glow: 1.4, freq: 0.01, halo: 0, steady: true };
-actions.bNic = { type: "pulse", _說明: "網路測試：網路燈閃（兩組頻率不同＝錯開）", parts: B_SRV.nic, color: "okC", glow: 1.0, freq: 3.2, halo: 0 };
-actions.bSwLed = { type: "pulse", _說明: "交換器埠燈跟著網路測試閃", parts: ["bSwLed"], color: "okC", glow: 1.0, freq: 3.0, halo: 0 };
-actions.bNic2 = { type: "pulse", parts: B_SRV.nic2, color: "okC", glow: 1.0, freq: 2.1, halo: 0 };
-actions.bSsd = { type: "pulse", _說明: "硬碟測試：抽取盒燈閃（讀寫；奇偶兩組錯開）", parts: B_SRV.ssd, color: "ledBC", glow: 1.0, freq: 4.0, halo: 0 };
-actions.bSsd2 = { type: "pulse", parts: B_SRV.ssd2, color: "ledBC", glow: 1.0, freq: 2.7, halo: 0 };
+actions.bNic = { type: "pulse", _說明: "網路測試：網路燈閃（兩組頻率不同＝錯開）", parts: B_SRV.nic, color: "okC", glow: 1.6, freq: 3.0, blink: true, halo: 0 };
+actions.bSwLed = { type: "pulse", _說明: "交換器埠燈跟著網路測試閃", parts: ["bSwLed"], color: "okC", glow: 1.6, freq: 2.9, blink: true, halo: 0 };
+actions.bNic2 = { type: "pulse", parts: B_SRV.nic2, color: "okC", glow: 1.6, freq: 2.3, blink: true, halo: 0 };
+actions.bSsd = { type: "pulse", _說明: "硬碟測試：抽取盒燈閃（讀寫；奇偶兩組錯開）", parts: B_SRV.ssd, color: "okC", glow: 1.6, freq: 3.6, blink: true, halo: 0 };
+actions.bSsd2 = { type: "pulse", parts: B_SRV.ssd2, color: "okC", glow: 1.6, freq: 2.6, blink: true, halo: 0 };
 [0, 1, 2, 3, 4].forEach((i) => { actions[`bRow${i}`] = { type: "pulse", _說明: "螢幕上第 i 項測試通過（綠）；物理 r2：光暈精靈不吃深度、會透過機殼，站 B 一律不用光暈", parts: [`bRow${i}`], color: "okC", glow: 1.3, freq: 0.01, halo: 0, steady: true }; });
 actions.bBar = { type: "pulse", _說明: "燒機：負載長條亮橘、慢閃（全力跑）", parts: ["bBar"], color: "heatC", glow: 1.0, freq: 0.7, halo: 0 };
 actions.bStrip = { type: "pulse", parts: ["bStripL"], color: "okC", glow: 1.0, freq: 0.01, halo: 0, steady: true };
 actions.bRPwr = { type: "pulse", _說明: "整櫃開機：每台電源燈亮", parts: [...B_R.pwr, ...B_SWL], color: "okC", glow: 1.4, freq: 0.01, halo: 0, steady: true };
-actions.bRAct = { type: "pulse", _說明: "整櫃測試：硬碟、網路燈閃", parts: [...B_R.ssd, ...B_R.nic], color: "okC", glow: 1.0, freq: 2.6, halo: 0 };
+actions.bRAct = { type: "pulse", _說明: "整櫃測試：硬碟、網路燈閃", parts: [...B_R.ssd, ...B_R.nic], color: "okC", glow: 1.6, freq: 3.2, blink: true, halo: 0 };
 FLAPS.forEach(({ id, pivot, axis, ang }) => { actions[`${id}Cl`] = { type: "rotate", _說明: "紙箱上蓋繞折線闔上，闔上後停住", parts: [id], axis, angle: ang, hold: true, pivots: { [id]: pivot } }; });
 actions.qMain = { type: "rotate", _說明: "總開關把手往上扳（通電）", parts: ["qMainH"], axis: [1, 0, 0], angle: -40, hold: true, pivots: { qMainH: [PBX, R2(PBY + 0.6), R2(PBZ + 0.45)] } };
 actions.qMainL = { type: "pulse", parts: ["qMainL"], color: "okC", glow: 1.4, freq: 0.01, halo: 0.5, steady: true };

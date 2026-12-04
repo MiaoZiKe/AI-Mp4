@@ -242,96 +242,126 @@
      {
       "layer": "mCpu",
       "at": "s1:room+8",
-      "until": "s3:cpu",
-      "dur": 18,
-      "dy": 40.0,
-      "fallIn": true,
-      "bounce": 0.04
+      "until": "s3:cpu-6",
+      "dur": 14,
+      "dz": 24.0
      },
      {
       "layer": "mCpu",
       "at": "s1:room+8",
-      "until": "s3:cpu-2",
+      "until": "s3:cpu+8",
+      "dur": 9,
+      "dy": 4.8
+     },
+     {
+      "layer": "mCpu",
+      "at": "s1:room+8",
+      "until": "s3:cpu-8",
       "dur": 2,
       "opacity": 0
      },
      {
       "layer": "mG0",
       "at": "s1:room+8",
-      "until": "s3:gpu+0",
-      "dur": 18,
-      "dy": 40.0,
-      "fallIn": true,
-      "bounce": 0.04
+      "until": "s3:gpu-6",
+      "dur": 14,
+      "dz": 24.0
      },
      {
       "layer": "mG0",
+      "at": "s1:room+8",
+      "until": "s3:gpu+8",
+      "dur": 9,
+      "dy": 4.8
+     },
+     {
+      "layer": "mG0",
+      "at": "s1:room+8",
+      "until": "s3:gpu-8",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "mG1",
+      "at": "s1:room+8",
+      "until": "s3:gpu-3",
+      "dur": 14,
+      "dz": 24.0
+     },
+     {
+      "layer": "mG1",
+      "at": "s1:room+8",
+      "until": "s3:gpu+11",
+      "dur": 9,
+      "dy": 4.8
+     },
+     {
+      "layer": "mG1",
+      "at": "s1:room+8",
+      "until": "s3:gpu-5",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "mG2",
+      "at": "s1:room+8",
+      "until": "s3:gpu+0",
+      "dur": 14,
+      "dz": 24.0
+     },
+     {
+      "layer": "mG2",
+      "at": "s1:room+8",
+      "until": "s3:gpu+14",
+      "dur": 9,
+      "dy": 4.8
+     },
+     {
+      "layer": "mG2",
       "at": "s1:room+8",
       "until": "s3:gpu-2",
       "dur": 2,
       "opacity": 0
      },
      {
-      "layer": "mG1",
+      "layer": "mG3",
       "at": "s1:room+8",
       "until": "s3:gpu+3",
-      "dur": 18,
-      "dy": 40.0,
-      "fallIn": true,
-      "bounce": 0.04
+      "dur": 14,
+      "dz": 24.0
      },
      {
-      "layer": "mG1",
+      "layer": "mG3",
+      "at": "s1:room+8",
+      "until": "s3:gpu+17",
+      "dur": 9,
+      "dy": 4.8
+     },
+     {
+      "layer": "mG3",
       "at": "s1:room+8",
       "until": "s3:gpu+1",
       "dur": 2,
       "opacity": 0
      },
      {
-      "layer": "mG2",
+      "layer": "mMem",
       "at": "s1:room+8",
-      "until": "s3:gpu+6",
-      "dur": 18,
-      "dy": 40.0,
-      "fallIn": true,
-      "bounce": 0.04
-     },
-     {
-      "layer": "mG2",
-      "at": "s1:room+8",
-      "until": "s3:gpu+4",
-      "dur": 2,
-      "opacity": 0
-     },
-     {
-      "layer": "mG3",
-      "at": "s1:room+8",
-      "until": "s3:gpu+9",
-      "dur": 18,
-      "dy": 40.0,
-      "fallIn": true,
-      "bounce": 0.04
-     },
-     {
-      "layer": "mG3",
-      "at": "s1:room+8",
-      "until": "s3:gpu+7",
-      "dur": 2,
-      "opacity": 0
+      "until": "s3:mem-6",
+      "dur": 14,
+      "dz": 24.0
      },
      {
       "layer": "mMem",
       "at": "s1:room+8",
-      "until": "s3:mem",
-      "dur": 18,
-      "dy": 40.0,
-      "fallIn": true,
-      "bounce": 0.04
+      "until": "s3:mem+8",
+      "dur": 9,
+      "dy": 4.8
      },
      {
       "layer": "mMem",
       "at": "s1:room+8",
-      "until": "s3:mem-2",
+      "until": "s3:mem-8",
       "dur": 2,
       "opacity": 0
      },
@@ -352,16 +382,21 @@
      {
       "layer": "mDpu",
       "at": "s1:room+8",
-      "until": "s3:nic",
-      "dur": 18,
-      "dy": 40.0,
-      "fallIn": true,
-      "bounce": 0.04
+      "until": "s3:nic-8",
+      "dur": 12,
+      "dz": 24.0
      },
      {
       "layer": "mDpu",
       "at": "s1:room+8",
-      "until": "s3:nic-2",
+      "until": "s3:nic+4",
+      "dur": 8,
+      "dy": 5.0
+     },
+     {
+      "layer": "mDpu",
+      "at": "s1:room+8",
+      "until": "s3:nic-10",
       "dur": 2,
       "opacity": 0
      },
@@ -382,24 +417,29 @@
      {
       "layer": "mLid",
       "at": "s1:start-40",
-      "until": "s3:nic+10",
+      "until": "s3:nic+4",
       "dur": 10,
-      "dy": 8.0,
-      "fallIn": true,
-      "bounce": 0.02
+      "dz": 26.0
      },
      {
       "layer": "mLid",
       "at": "s1:start-40",
-      "until": "s3:nic+8",
+      "until": "s3:nic+14",
+      "dur": 9,
+      "dy": 1.5
+     },
+     {
+      "layer": "mLid",
+      "at": "s1:start-40",
+      "until": "s3:nic+2",
       "dur": 2,
       "opacity": 0
      },
      {
       "layer": "mLid",
       "at": "s1:start-40",
-      "until": "s3:nic+21",
-      "dur": 10,
+      "until": "s3:nic+23",
+      "dur": 8,
       "dz": -2.5
      },
      {
