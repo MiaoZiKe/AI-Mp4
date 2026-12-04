@@ -241,7 +241,7 @@ levels = [lv("hook", "筆電 vs AI 伺服器", "LAPTOP VS AI SERVER", "5 m", "1 
           lv("ship", "交貨：一台 vs 整櫃", "SHIPPING", "5 m", "1 m"), lv("ours", "我們的整理", "OUR TAKE", "8 m", "2 m"),
           lv("recap", "系統廠篇回顧", "SERIES RECAP", "8 m", "2 m"), lv("end", "訂製西裝", "TAILORED SUIT", "8 m", "2 m")]
 levels[0]["handoff3D"] = True
-out = {"slug": SLUG, "title": "組一台筆電和組一櫃 AI 伺服器，差在哪？（系統廠收尾）（科技透明圈）", "asOf": "2026/12/04", "stage": "three", "styleVersion": 3,
+out = {"slug": SLUG, "title": "組一台筆電和組一櫃 AI 伺服器，差在哪？（系統廠收尾）（科技透明圈）", "asOf": "2026/12/04", "stage": "three", "styleVersion": 3, "seriesFirst": True,
        "_開場豁免": "系統廠系列第 7 集：開場用問句鉤子，幕 2 以「麵包店的配方」回扣（不說上集，#103／#104／#122）→ kicker 寫「系統廠收尾」。validate-three 開場三條（接上集、問號 4 秒內、kicker 接上集）照 storyboard.md 2.4 節記錄、請上級裁定，不改念稿",
        "channel": {"name": "科技透明圈", "tag": "系統廠：筆電 vs 伺服器", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "旁白金手指（#96）；時間軸先依字數估，配音到後 align 對齊"},
