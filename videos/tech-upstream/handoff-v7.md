@@ -26,3 +26,10 @@
 - 系統廠 S-03 配音前準備：AI-Mp4 claude/tech-system-l6（03205e0），工作樹 /home/user/ai-mp4-s03。上級：念稿方向可以；配音排明天以後；tw-rotation 端先不做。
 - S-03 複審三項：查證已回（準系統定義成立／中；輝達句部分成立／中，建議改「像技嘉的部分機型…還會把輝達的繪圖晶片基板一起裝好」；「技嘉官網也這樣分」改「技嘉官網也有準系統這個產品分類」；原頁被白名單擋只看摘要）。法遵、機構＋物理複審進行中，完成後彙整一則回報上級。
 - 試聽樣本完成後要同步參數給系統廠第二棒 session_018gakVUDQjeqbCX7fFzd1h8（約 16:30）。
+
+## 12-04 17:35 第二棒（session_018gakVTaXhk89kMVnRvFm41）交接備用
+- 上級：②主對話第五棒 session_018gakVQsiycWdcDpfuEs3vt。系統廠第三棒 session_018gakVSb7eMWCS5gnTf2UaP（已收試聽參數，等整支第 1 抽字速）；S-03 文案（tw-rotation）session_018gakVVY3CFGuTyKe8o42pQ（等 S-03 全文）。
+- 已完成：試聽樣本 d4732de（v7-pron/sample-s7/，TTS 用 1 次，上游今日剩 5）；tw-rotation claude/tc-upstream-v6 d14f8e1（weekday 改六）；S-03 3D 六項＋次要 d95473d。
+- 等 Andy：①「益隆」耳聽（點頭才整支 ≤5 抽，每抽 tone-check＋短檔，--ear-pass 要 Andy）；②S-03 s4／s5 選 A（技嘉官網句／出貨前裝好）或 B（法遵版「通常會先做基本測試…各家切法不同」／「有些機型規格就搭載」）。s1「一台」、s6「可以等買方決定」已定。
+- 進行中：S-03 機構＋物理 r2 獨立複審（寫 docs/reviews/2026-12-04-l6-*-indep-r2.md）；影片規範自查。
+- 待辦：整支配音→render-chunks→art-director 每 0.5 秒審（含換鏡放慢、抽 3 處對照 v6）→換 queue 20270117_upstream mp4／cover（claude/tc-upstream-v6），status draft、排程 2027-01-23 18:00 不改。S-03 配音排明天以後。
