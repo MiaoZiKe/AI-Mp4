@@ -443,7 +443,7 @@ for (const [s, mt, k] of [[-1, "sup", "S"], [1, "ret", "R"]]) {
   PA(`rMan${k}Qf`, "rMan", "cyl", [0.095, 0.28], TRY.map((y) => [x, y, -4.62]), "steel2");
   PA(`rMan${k}Ring`, "rMan", "tube", [0.118, 0.095, 0.07], TRY.map((y) => [x, y, -4.53]), mt);
   PA(`rMan${k}Clamp`, "rMan", "tube", [0.2, MR, 0.12], Array.from({ length: 5 }, (_, i) => [x, 1.8 + i * 3, MZ]), "dark", { rot: V });
-  PA(`rMan${k}Brk`, "rMan", "box", [0.33, 0.12, 0.08], Array.from({ length: 5 }, (_, i) => [s * 2.405, 1.8 + i * 3, MZ - 0.16]), "steel");
+  PA(`rMan${k}Brk`, "rMan", "box", [0.3, 0.12, 0.08], Array.from({ length: 5 }, (_, i) => [s * 2.39, 1.8 + i * 3, MZ - 0.16]), "steel");
   PA(`rMan${k}Seat`, "rFrame", "box", [0.12, 0.24, 0.12], Array.from({ length: 5 }, (_, i) => [s * 2.63, 1.8 + i * 3, MZ - 0.24]), "steel");   // 機構 M3：立軌上的固定座（不動）
   PA(`rMan${k}Valve`, "rMan", "box", [0.5, 0.06, 0.1], [[x, 0.89, -5.35]], "warnY");
 }
@@ -463,7 +463,7 @@ LAY("yDolly", [7, 22, 0, 11]);
 const YZ0 = TZB + DZ + 0.3, YZ1 = TZF + DZ + 0.95;   // 機構 M7
 PA("yDollyPost", "yDolly", "box", [0.16, 16.2, 0.16], [[-2.95, 0.6 + 8.1, YZ0], [2.95, 0.6 + 8.1, YZ0], [-2.95, 0.6 + 8.1, YZ1], [2.95, 0.6 + 8.1, YZ1]], "steel2");
 BOX("yDollyBase", "yDolly", -3.1, 3.1, 0.45, 0.6, YZ0 - 0.2, YZ1 + 0.2, "steel");
-PA("yDollyRail", "yDolly", "box", [0.08, 0.06, R2(YZ1 - YZ0)], [...U_PWRB, ...U_CMPB, ...U_SW, ...U_CMPT, U_HERO, ...U_PWRT].flatMap((u) => [[-2.62, UY(u) + 0.03, (YZ0 + YZ1) / 2], [2.62, UY(u) + 0.03, (YZ0 + YZ1) / 2]]), "steel2");
+PA("yDollyRail", "yDolly", "box", [0.08, 0.06, R2(YZ1 - YZ0)], [...U_PWRB, ...U_CMPB, ...U_SW, ...U_CMPT, U_HERO, ...U_PWRT].flatMap((u) => [[-2.4, UY(u) - 0.03, (YZ0 + YZ1) / 2], [2.4, UY(u) - 0.03, (YZ0 + YZ1) / 2]]), "steel2");   // 機構 D2：導軌墊在托盤底下
 PA("yDollyBr", "yDolly", "box", [0.1, 0.1, R2(YZ1 - YZ0)], [[-2.95, 16.8, (YZ0 + YZ1) / 2], [2.95, 16.8, (YZ0 + YZ1) / 2]], "steel2");
 P({ id: "yDollyPush", layer: "yDolly", shape: "cyl", size: [0.07, 5.9], rot: HX, pos: [0, 10, 17.5], mat: "rubber" });   // 機構 N6
 PA("yDollyPushA", "yDolly", "box", [0.08, 0.08, R2(17.5 - YZ1)], [[-2.95, 10, (17.5 + YZ1) / 2], [2.95, 10, (17.5 + YZ1) / 2]], "steel2");
@@ -597,7 +597,7 @@ BOX("tDeck", "tTruck", TXc - 13, TXc + 5, 2.3, 2.7, TK.z0, TK.z1, "steel");
 PA("tDeckRail", "tTruck", "box", [18, 0.3, 0.12], [[TXc - 4, 2.9, TK.z0], [TXc - 4, 2.9, TK.z1]], "warnY");
 BOX("tCab", "tTruck", TXc + 5.4, TXc + 12, 2.3, 6.3, TK.z0, TK.z1, "cab");
 BOX("tCabUp", "tTruck", TXc + 5.4, TXc + 10.8, 6.3, 10.5, TK.z0, TK.z1, "cab");
-BOX("tCabWin", "tTruck", TXc + 9.0, TXc + 12.02, 6.5, 9.8, TK.z0 + 0.3, TK.z1 - 0.3, "glassDark");
+// 舊前窗方塊拿掉（機構 C1：擋風玻璃改後傾後會凸出玻璃外）
 BOX("tCabSide", "tTruck", TXc + 6.0, TXc + 9.0, 6.3, 9.6, TK.z1, TK.z1 + 0.02, "glassDark");
 P({ id: "tCabWs", layer: "tTruck", shape: "box", size: [0.14, 4.37, R2(TK.z1 - TK.z0)], rot: [0, 0, 16], pos: [R2(TXc + 11.4), 8.4, R2((TK.z0 + TK.z1) / 2)], mat: "glassDark" });   // 擋風玻璃後傾
 P({ id: "tCabWsF", layer: "tTruck", shape: "box", size: [0.5, 4.4, 0.16], rot: [0, 0, 16], pos: [R2(TXc + 11.35), 8.4, R2(TK.z1 - 0.08)], mat: "cab" });
