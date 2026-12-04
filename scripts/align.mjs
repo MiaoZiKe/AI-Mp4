@@ -37,7 +37,8 @@ const SILENCE_MAX = Number(process.env.ALIGN_SILENCE_MAX ?? 0.95);   // 旁白�
 const V3 = script.styleVersion === 3;
 const V2 = script.styleVersion === 2 || V3;
 const GAP_MAX = Number(process.env.ALIGN_GAP_MAX ?? 0.8);
-const GAP = Number(process.env.ALIGN_GAP ?? 0.15), TRANS = 10, TAIL_END_F = Number(process.env.ALIGN_TAIL_END_F ?? 18), SUB_LEAD = 3, MIN_SCENE_F = 45;
+const GAP = Number(process.env.ALIGN_GAP ?? 0.15), TRANS = Number(process.env.ALIGN_TRANS ?? 10),   // ALIGN_TRANS：轉場幀數（預設 10；tech-upstream v7 用 15，見 videos/tech-upstream/run-v7.sh）
+      TAIL_END_F = Number(process.env.ALIGN_TAIL_END_F ?? 18), SUB_LEAD = 3, MIN_SCENE_F = 45;
 // v3 語意轉場（type 由 script.json 每幕 transition 決定，不由 align 輪替）：exit／enter＝出場淡出、進場淡入的幀區間（相對轉場開始）
 const TRANSITIONS = { fade: { exit: [0, 5], enter: [3, 8] }, carry: { exit: [0, 5], enter: [3, 8] }, push: { exit: [0, 6], enter: [4, 10] }, slide: { exit: [0, 6], enter: [4, 10] }, flip: { exit: [0, 5], enter: [5, 10] } };
 /** 幕尾編舞：出場起點不早於上一幕收聲 − EXIT_AFTER_VOICE 幀（主體在收聲後才走）；cue 早到上限（cue.ts READ_HOLD 12、CUE_LEAD 4） */
@@ -202,7 +203,7 @@ function buildV2(cs) {
       const t = clean(q.text);
       let p = -1;
       for (let k = 0; k < (q.occurrence ?? 1); k++) p = cl.indexOf(t, p + 1);
-      return { id: q.id, text: q.text, frame: p < 0 || c.charTimes[p] === undefined ? null : af(c.charTimes[p], 0) };
+      return { id: q.id, text: q.text, ...(q.hl ? { hl: true } : {}), ...(q.co ? { co: true } : {}), ...(q.minSec ? { minSec: q.minSec } : {}), frame: p < 0 || c.charTimes[p] === undefined ? null : af(c.charTimes[p], 0) };
     });
     for (const q of cues) if (q.frame === null) console.warn(`⚠ ${c.id}: cue「${q.text}」不在字幕裡`);
     const keywords = (sc?.keywords ?? []).map((k) => { const p = cl.indexOf(clean(k)); return { text: k, start: p < 0 ? subIn : Math.max(subIn, af(c.charTimes[p], 0.05)) }; });
