@@ -117,9 +117,18 @@ def drop(lay, at, dy=6.0, dur=16, bounce=0.06):
     vis(lay, [(at, FAR)], 1)
     VIS.append({"layer": lay, "at": T0, "until": at, "dur": dur, "dy": dy, "fallIn": True, "bounce": bounce, "opacity": 0})
 def slide(lay, at, dur=20, **off):
-    """從 off（dx／dz）滑進定位：到 at 之前藏起並停在偏移處，at 起滑入"""
+    """從 off（dx／dz）滑進定位：到 at 之前藏起並停在偏移處（畫面外），at 起滑入。
+    12-04 r2（物理必改 1）：位移和透明度拆開——只在起點（畫面外）用 2 幀淡入，滑動全程不透明"""
     vis(lay, [(f"{at}-2" if not re.search(r"[+-]\d+$", at) else at, FAR)], 1)
-    d = {"layer": lay, "at": T0, "until": at, "dur": dur, "opacity": 0}; d.update(off); VIS.append(d)
+    d = {"layer": lay, "at": T0, "until": at, "dur": dur}; d.update(off); VIS.append(d)
+    VIS.append({"layer": lay, "at": T0, "until": at, "dur": 2, "opacity": 0})
+def at_off(at, n):
+    m = re.match(r"^(.*?)([+-]\d+)?$", at); return f"{m.group(1)}{int(m.group(2) or 0) + n:+d}"
+def plug(lay, outs, dy=0.45, dur=9):
+    """12-04 r2（物理必改 5）：模組插拔——outs＝不在插槽裡的區間 [(a, b)]：a 起 9 幀往上抽出、到頂才隱藏；b 前 2 幀在插槽上方出現，b 起受重力垂直落進插槽（小回彈）"""
+    for a, b in outs:
+        VIS.append({"layer": lay, "at": a, "until": b, "dur": dur, "dy": dy, "fallIn": True, "bounce": 0.05})
+        VIS.append({"layer": lay, "at": a if a == T0 else at_off(a, dur - 1), "until": at_off(b, -2), "dur": 2, "opacity": 0})
 C = "voice-3"
 CC = "voice-4"
 def nxt(sid): return f"s{int(sid[1:]) + 1}:voice-3"
@@ -151,39 +160,59 @@ def carry(sid):
     return [o]
 
 X = INFO
+# 12-04 r2：滑入起點偏移（起點要在畫面外；數值由 PER=1 rect-probe 量過）
+RPDX, SDX, LDX, HDX, HDZ, LDZ = 30.0, 20.0, 23.0, 22.0, 30.0, 5.0
 RX, TX, MX, GX, VX, LX, KX, SMX, LGX = X["RX"], X["TX"], X["MX"], X["HX"], X["VX"], X["LX"], X["KX"], X["SMX"], X["LGX"]
 # ── 站 R（s1–s2）：念到「想怎麼做」三台伺服器各自抽出不同長度；s2 藍圖紙從右側滑進攤開、機櫃退後變淡；念到「選用」藍圖上出現三個小勾 ──
 for lay, dz, k in (("rSv1", 1.6, 0), ("rSv2", 3.0, 1), ("rSv3", 0.9, 2)):
-    VIS.append(mv(lay, f"s1:free{k * 5 - 4:+d}", "s3:start", 14, dz=dz))
-slide("rPrint", "s2:nv", 20, dx=9.0)
+    VIS.append(mv(lay, f"s1:free{k * 5 - 4:+d}", "s3:voice+6", 14, dz=dz))
+slide("rPrint", "s2:nv", 24, dx=RPDX)
 for lay in ("rRack", "rSv0", "rSv1", "rSv2", "rSv3", "rNet"):
-    VIS.append(mv(lay, "s2:nv", "s3:start", 20, dz=-3.0))
-    VIS.append(hid(lay, "s2:print", "s3:start", 16, 0.5))
+    VIS.append(mv(lay, "s2:nv", "s3:voice+6", 20, dz=-3.0))
+    VIS.append(hid(lay, "s2:print", "s3:voice+6", 16, 0.5))
 drop("rPrintOk", "s2:pick-2", 0.6, 10, 0.04)
 # ── 站 T（s3–s5）：地板虛線框念到「設備放哪」亮起；s4 三件設備各自從門口推進定位；s5 左右兩間小店、大店落下 ──
 vis("tFrame", [("s3:pos-6", FAR)], 2)
-slide("tEqF", "s4:build", 22, dz=11.0); slide("tEqC", "s4:arrive", 22, dz=11.0); slide("tEqO", "s4:fit-6", 22, dz=11.0)
-drop("tSmall", "s5:size-8", 4.0, 16); drop("tLarge", "s5:size-4", 4.0, 16)
+# 12-04 r2（物理必改 1、2）：三台推車從店門外（畫面外）推進，全程不透明；輪子照推進距離÷半徑轉（同一段緩動，CART_D 由 gen-model 定）
+TEQ_AT = {"tEqC": "s4:build-12", "tEqF": "s4:build+12", "tEqO": "s4:arrive-2"}; TDUR = 40
+for lay, a in TEQ_AT.items(): slide(lay, a, TDUR, dx=float(INFO["CART_D"][lay]))   # 推車從側門外橫向推進（起點在畫面外），推完再留在位置格上
+# 12-04 r2（物理必改 3）：小店、大店從畫面左右兩側沿地面水平滑進（不再從天而降）
+slide("tSmall", "s5:size-10", 24, dx=-SDX); slide("tLarge", "s5:size-6", 24, dx=LDX)
 # ── 站 M（s6–s7）：s6 只有空位置格（念到哪種就亮哪種格）；s7 四種組合輪播（4 顆＋處理器｜2 顆＋處理器＋網路晶片｜1 顆＋處理器＋網路晶片｜全裝），念到一百多種後方湧出縮圖牆 ──
-A7 = "s7:start-2"
-vis("mG0", [(A7, FAR)], 2); vis("mCpu", [(A7, FAR)], 2)
-vis("mG1", [(A7, "s7:nv-2"), ("s7:many", FAR)], 2)
-vis("mG2", [(A7, "s7:mix-2"), ("s7:many", FAR)], 2); vis("mG3", [(A7, "s7:mix-2"), ("s7:many", FAR)], 2)
-vis("mDpu", [("s7:mix", FAR)], 2)
-drop("mWall", "s7:nv+2", 3.0, 18)
+# 12-04 r2（機構必改 5、物理必改 5）：s6 念到哪種就把實體模組垂直插進格（繪圖晶片 4 片依序、處理器、網路晶片）；
+# s7 選配：①4 顆＋處理器（網路晶片抽出）②2 顆＋處理器＋網路晶片（先抽出 2 片，再插網路晶片）③1 顆＋處理器＋網路晶片 ④念到一百多種全部插回；前一組退完才進下一組
+for k in range(4): plug(f"mG{k}", [(T0, f"s6:gpu{3 * k:+d}")] + ([("s7:nv-6", "s7:many-4")] if k == 1 else [("s7:mix-6", f"s7:many{3 * (k - 2):+d}")] if k >= 2 else []))
+plug("mCpu", [(T0, "s6:cpu")])
+plug("mDpu", [(T0, "s6:dpu"), ("s7:pick-4", "s7:mix+10")])
+# 縮圖牆：立在機殼後方地面，原地淡入（不移動、不落下）
+VIS.append({"layer": "mWall", "at": T0, "until": "s7:nv+14", "dur": 10, "opacity": 0})   # 鏡頭快拉遠到定位才淡入
+VIS.append(hid("mWall", "s8:voice-17", FAR, 4, 0))   # 換站平移前先收掉（不跟著平移拉進頁首）
 # ── 站 H（s8–s9）：念到「八顆」八顆晶片依序亮起（左到右、後排到前排）；念到「高速通道」走線亮起；s9 機殼框、電源、風扇牆依序裝上 ──
-drop("hCase", "s9:case-4", 3.0, 14); slide("hPsu", "s9:psu-6", 16, dz=-9.0); slide("hFan", "s9:psu+4", 16, dz=8.0)
+# 12-04 r2（物理必改 6、機構必改 2）：主板一開始就在機殼底盤上；左、右側板與後板從畫面外水平合攏；電源從後方插入；風扇模組由上往下扣進風扇框
+# 順序：左側板→後板（沿後緣從左側滑進）→電源（右側還開著，從右側推進後方電源艙，念到「電源」時到位）→右側板最後合上
+slide("hCaseL", "s9:case-12", 18, dx=-HDX); slide("hCaseB", "s9:case-6", 20, dx=-40.0)
+slide("hPsu", "s9:psu-20", 20, dx=40.0); slide("hCaseR", "s9:psu+2", 18, dx=HDX)
+plug("hFan", [(T0, "s9:psu+4")], dy=1.6, dur=10)
 # ── 站 K（s10）：整套廚房推車送入；念到「裝潢水電」牆面裝潢板落下、水電管線接上 ──
-slide("kKit", "s10:kit-6", 26, dz=12.0)
+KAT, KDUR = "s10:kit-14", 36
+slide("kKit", KAT, KDUR, dx=float(INFO["CART_D"]["kKit"]))   # 從右側送貨門外（畫面外）沿後牆根推進
 drop("kDecor", "s10:deco-6", 2.0, 14); vis("kConn", [("s10:deco+8", FAR)], 3)
 # ── 站 L（s12–s13）：上層暗掉；第一層虛線輪廓先亮，念到機殼、電源、風扇依序變實體 ──
-VIS.append(hid("lUp", "s12:start", FAR, 12, 0.22))
-drop("lCase", "s12:case-4", 1.2, 12); drop("lPsu", "s12:psu-6", 1.2, 12); slide("lFan", "s12:psu+4", 14, dz=3.0)
+VIS.append(hid("lUp", "s12:voice+6", FAR, 12, 0.22))
+# 12-04 r2（物理重疊 3）：推近第一層前，上層樓與整座高櫃淡出，換成只到第一層上方的矮櫃段（不伸進頁首與標籤帶）
+VIS.append(hid("lUp", "s12:l1-14", FAR, 12, 0.0)); VIS.append({"layer": "lBase", "at": T0, "until": "s12:l1-14", "dur": 12, "opacity": 0})
+# 托盤沿滑軌從前方（畫面外）推進機櫃、電源從後方插入、風扇模組由上往下扣進
+slide("lCase", "s12:case-4", 20, dz=LDZ)   # 托盤在機櫃正前方（字卡上緣以上）出現後沿滑軌推入; slide("lPsu", "s12:psu-14", 24, dz=-70.0)
+plug("lFan", [(T0, "s12:psu+4")], dy=1.0, dur=10)
 
-def W(k): return f"s{k}:voice-6"
-def E(k): return f"s{k}:voice-1"
+# 12-04 r2（物理必改 7）：換站不再硬切——鏡頭從上一站平移到下一站（voice-14 起 18 幀緩動，站間相隔 60、途中不經過別站），
+# 平移期間兩站都在；新站 voice-16 出現、舊站 voice+5（平移結束後、已在畫面外）才藏
+PAN0, PAN = -14, 18
+STATION_CHANGE = {"s3", "s6", "s8", "s10", "s11", "s12"}
+def W(k): return f"s{k}:voice{PAN0 - 2:+d}"
+def E(k): return f"s{k}:voice{PAN0 + PAN + 1:+d}"
 STA = {"r": [(T0, E(3))], "t": [(W(3), E(6))], "m": [(W(6), E(8))], "h": [(W(8), E(10))], "k": [(W(10), E(11))],
-       "v": [(W(11), ENDV("s11"))], "l": [(W(12) if not EXTN.get("s12") else f"s12:voice{EXTN['s12'] - 1:+d}", FAR)]}
+       "v": [(W(11), E(12))], "l": [(W(12), FAR)]}
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
         if re.match(rf"^{pre}[A-Z0-9]", l):
@@ -202,67 +231,68 @@ P["s1"] = {"zoom": [{"to": "rack", "at": "start-30", "dur": 1}],
  "labels": [],
  "overlay": [sec("ref-hook", "start", nxt("s1"), "AI 伺服器", "", {"rack": "rack", "nv": "nv", "free": "free"}, cut=True)]}
 P["s2"] = {"zoom": [{"to": "rack", "at": CC, "dur": 1}],
- "shot": [shot(CC, RX, 10.5, 50, 8, 1), shot("nv", RX, 10.4, 60, 6, 30)],
+ "shot": [shot(CC, RX, 10.5, 50, 8, PAN), shot("nv", RX, 10.4, 60, 6, 30)],
  "run": [run("rPrintGlow", "print", "s3:start", 6)],
  "labels": [lab("rPrint", "參考藍圖", "Reference blueprint", "blue", "print-2", "end", xy=[540, 330])],
  "overlay": [card("s2", "ref-print", "參考藍圖", "輝達說法", {"nv": "nv", "print": "print", "pick": "pick"})]}
 P["s3"] = {"zoom": [{"to": "shop", "at": SC("s3"), "dur": 1}],
- "shot": [shot(SC("s3"), TX, 3.5, 34, 40, 1), shot("plan-6", TX, 3.8, 30, 26, 30), shot("port-6", TX + 2.0, 2.6, 22, 14, 24)],
+ "shot": [shot(f"voice{PAN0:+d}", TX, 3.5, 34, 40, PAN), shot("plan-6", TX, 3.8, 30, 26, 30), shot("port-6", TX + 2.0, 2.6, 22, 14, 24)],
  "run": [run("tFrameGlow", "pos", "s6:start", 4), run("tSockGlow", "port", "s6:start", 4)],
  "labels": [lab("tPlan", "設備位置", "Equipment spots", "blue", "pos-2", "end", xy=[300, 330]), lab("tSock", "接口尺寸", "Hookup sizes", "amber", "port-10", "end", xy=[780, 330])],
  "overlay": [card("s3", "ref-shop", "比喻：公版店面設計圖", "", {"plan": "plan", "pos": "pos", "port": "port"}, step=1)]}
 P["s4"] = {"zoom": [{"to": "shop", "at": CC, "dur": 1}],
- "shot": [shot(CC, TX, 2.8, 30, 16, 1), shot("fit", TX, 3.2, 32, 24, 24)],
+ "run": [run(f"{lay}Whl", a, "s14:end", TDUR) for lay, a in TEQ_AT.items()],
+ "shot": [shot(CC, TX, 2.8, 30, 16, PAN), shot("fit", TX, 3.2, 32, 24, 24)],
  "labels": [lab("tShop", "照圖施工", "Build to plan", "blue", "build", "end", xy=[540, 330])],
  "overlay": [card("s4", "ref-shop", "比喻：公版店面設計圖", "", {"plan": "build", "pos": "build", "port": "build", "build": "build", "fit": "fit"}, step=2)]}
 P["s5"] = {"zoom": [{"to": "shop", "at": CC, "dur": 1}],
- "shot": [shot(CC, TX, 3.4, 34, 30, 1), shot("size-8", TX + 5.0, 3.8, 66, 34, 30), shot("own", TX + 6.2, 3.8, 66, 34, 30)],
+ "shot": [shot(CC, TX, 3.4, 34, 30, PAN), shot("size-8", TX + 5.0, 3.8, 66, 34, 30), shot("own", TX + 6.2, 3.8, 66, 34, 30)],
  "labels": [lab("tSmall", "小店", "Small", "blue", "size", "end", xy=[220, 330]), lab("tShop", "中店", "Medium", "blue", "size", "end", xy=[540, 330]), lab("tLarge", "大店", "Large", "amber", "size", "end", xy=[860, 330])],
  "overlay": [card("s5", "ref-shop", "比喻：公版店面設計圖", "", {"plan": "size", "pos": "size", "port": "size", "build": "size", "fit": "size", "size": "size", "own": "own"}, step=3)]}
 P["s6"] = {"zoom": [{"to": "mgx", "at": CC, "dur": 1}],
- "shot": [shot(CC, MX, 1.5, 54, 52, 1), shot("case-6", MX, 1.2, 50, 50, 30)],
+ "shot": [shot(f"voice{PAN0:+d}", MX, 1.5, 54, 52, PAN), shot("case-6", MX, 1.2, 50, 50, 30)],
  "run": [run("mGpuHi", "gpu", "cpu"), run("mCpuHi", "cpu", "dpu"), run("mDpuHi", "dpu", "how"), run("mGridGlow", "how", "s7:start"), run("mTraceFlow", "how", "s8:start"), run("mFanSpin", "start", "s8:start")],
  "labels": [lab("mGpu", "繪圖晶片", "GPU", "blue", "gpu-2", "end", xy=[230, 330]), lab("mCpu", "處理器", "CPU", "blue", "cpu-2", "end", xy=[560, 330]), lab("mDpu", "網路晶片", "DPU", "amber", "dpu-2", "end", xy=[860, 330])],
  "overlay": [card("s6", "ref-mgx", "模組化參考設計（MGX）", "輝達說法", {"nv": "mgx", "case": "case", "gpu": "gpu", "cpu": "cpu", "dpu": "dpu", "how": "how"}, step=1)]}
 P["s7"] = {"zoom": [{"to": "mgx", "at": CC, "dur": 1}],
- "shot": [shot(CC, MX, 1.2, 50, 50, 1), shot("nv", MX, 9.0, 78, 30, 36)],
- "labels": [lab("mWall", "100 多種組合（輝達說法）", "100+ combinations (per NVIDIA)", "amber", "nv+22", "end", xy=[540, 330])],
+ "shot": [shot(CC, MX, 1.2, 50, 50, PAN), shot("nv", MX, 9.0, 78, 30, 28)],
+ "labels": [lab("mWall", "100 多種組合（輝達說法）", "100+ combinations (per NVIDIA)", "amber", "nv+28", "end", xy=[540, 296])],
  "overlay": [card("s7", "ref-mgx", "模組化參考設計（MGX）", "輝達說法", {"nv": "pick", "gpu": "pick", "cpu": "pick", "dpu": "pick", "how": "pick", "pick": "pick", "mix": "mix", "many": "many"}, step=2)]}
 P["s8"] = {"zoom": [{"to": "hgx", "at": CC, "dur": 1}],
- "shot": [shot(CC, GX, 1.5, 62, 48, 1), shot("eight-8", GX, 1.5, 56, 56, 30)],
+ "shot": [shot(f"voice{PAN0:+d}", GX, 1.5, 62, 48, PAN), shot("eight-8", GX, 1.5, 56, 56, 30)],
  "run": [run(f"hGpu{k}", f"eight{k * 7 - 2:+d}", "s10:start", 4) for k in range(8)] + [run("hLinkGlow", "link", "s10:start", 6), run("hLinkFlow", "link", "s10:start", 6)],
  "labels": [lab("hGpu", "八顆晶片主板", "HGX: 8 GPUs on one board", "blue", "eight-2", "end", xy=[330, 330]), lab("hLink", "高速通道", "NVLink", "amber", "link-2", "end", xy=[790, 330])],
  "overlay": [card("s8", "ref-hgx", "八顆晶片主板（HGX）", "輝達說法", {"nv": "nv", "eight": "eight", "board": "board", "link": "link"}, step=1)]}
 P["s9"] = {"zoom": [{"to": "hgx", "at": CC, "dur": 1}],
- "shot": [shot(CC, GX, 1.5, 56, 56, 1), shot("case-6", GX, 2.0, 68, 46, 30)],
+ "shot": [shot(CC, GX, 1.5, 56, 56, PAN), shot("case-6", GX, 2.0, 68, 46, 30)],
  "run": [run("hFanSpin", "psu+6", "s10:start", 6)],
  "labels": [lab("hCase", "機殼", "Chassis", "blue", "case", "end", xy=[220, 330]), lab("hPsu", "電源", "Power", "blue", "psu-6", "end", xy=[540, 330]), lab("hFan", "散熱", "Cooling", "amber", "psu+6", "end", xy=[860, 330])],
  "overlay": [card("s9", "ref-hgx", "八顆晶片主板（HGX）", "輝達說法", {"nv": "start", "eight": "start", "board": "start", "link": "start", "case": "case", "psu": "psu", "cool": "cool"}, step=2)]}
 P["s10"] = {"zoom": [{"to": "kit", "at": CC, "dur": 1}],
- "shot": [shot(CC, KX, 3.0, 32, 24, 1), shot("deco-8", KX, 4.0, 30, 14, 30)],
- "run": [run("kConnGlow", "deco+8", "s11:start", 4)],
+ "shot": [shot(f"voice{PAN0:+d}", KX, 3.0, 32, 24, PAN), shot("deco-8", KX, 4.0, 30, 14, 30)],
+ "run": [run("kConnGlow", "deco+8", "s11:start", 4), run("kKitWhl", KAT, "s14:end", KDUR)],
  "labels": [lab("kKit", "整套廚房先組好", "Kitchen set, pre-assembled", "blue", "kit", "end", xy=[540, 330])],
  "overlay": [card("s10", "ref-hgx", "比喻：整套廚房設備", "", {"nv": "start", "eight": "start", "board": "start", "link": "start", "case": "start", "psu": "start", "cool": "start", "kit": "kit", "deco": "deco"}, step=3)]}
 P["s11"] = {"zoom": [{"to": "tw", "at": CC, "dur": 1}],
- "shot": [shot(CC, VX, 3.0, 22, 12, 1), shot("asus", VX, 3.0, 20, 14, 60)],
+ "shot": [shot(f"voice{PAN0:+d}", VX, 3.0, 22, 12, PAN), shot("asus", VX, 3.0, 20, 14, 40), shot("board-12", VX, 3.4, 20, 34, 24)],   # 12-04 r2：念到「這塊主板」鏡頭抬高，透過半透明上蓋看到內部亮起的八顆晶片主板
  "run": [run("vLedL", "asus", "s12:start", 4), run("vLedR", "gb", "s12:start", 4), run("vInL", "board", "s12:start", 6), run("vInR", "board", "s12:start", 6), run("vFanSpin", "start", "s12:start", 6)],
  "labels": [],
  "overlay": [card("s11", "ref-tw", "台灣的例子", "公司官網", {"tw": "tw", "asus": "asus", "gb": "gb", "board": "board"})]}
 P["s12"] = {"zoom": [{"to": "l1", "at": SC("s12"), "dur": 1}],
- "shot": [shot(SC("s12"), LX, 10.0, 52, 18, 1), shot("l1-6", LX, 2.8, 30, 22, 36)],
+ "shot": [shot(f"voice{PAN0:+d}", LX, 10.0, 52, 18, PAN), shot("l1-6", LX, 2.8, 30, 32, 24)],
  "run": [run("lOutGlow", "start", "case", 4), run("lCaseHi", "case", "s14:end", 4), run("lPsuHi", "psu-6", "s14:end", 4), run("lFanSpin", "psu+6", "s14:end", 6)],
  "labels": [lab("lCase", "機殼", "Chassis", "blue", "case", "end", xy=[220, 330]), lab("lFan", "風扇", "Fans", "amber", "psu+6", "end", xy=[540, 330]), lab("lPsu", "電源", "Power", "blue", "psu-6", "end", xy=[860, 330])],
  "overlay": [card("s12", "ref-next", "下一集：第一層", "", {"next": "next", "l1": "l1", "case": "case", "psu": "psu", "fan": "fan"})]}
 P["s13"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot(CC, LX, 2.8, 30, 22, 1)],
+ "shot": [shot(CC, LX, 2.8, 30, 32, PAN)],
  "overlay": [card("s13", "ref-cta", "想看完整解說？", "", {"kw": "kw", "send": "send"})]}
 for sid in EXTN:
     if EXTN[sid]: P[sid]["overlay"] = carry(sid) + P[sid]["overlay"]
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
     nid = f"s{int(sc['id'][1:]) + 1}"
-    for l in sc["props"].get("labels", []):   # 標籤留到本幕結束（下一幕開頭前 1 幀），不跨幕（precheck S5）
-        if l["until"] == "end": l["until"] = f"{nid}:voice-12"
+    for l in sc["props"].get("labels", []):   # 標籤留到本幕結束（下一幕開頭前 1 幀），不跨幕（precheck S5）；下一幕換站時在平移前收掉
+        if l["until"] == "end": l["until"] = f"{nid}:voice{PAN0 - 2:+d}" if nid in STATION_CHANGE else f"{nid}:voice-12"
 
 # ── 鏡頭高度與距離：由 rect-probe 調校（主素材框落在 y≈380–1060），數值見 README ──
 _stp = os.path.join(HERE, "shot_tune.json")
