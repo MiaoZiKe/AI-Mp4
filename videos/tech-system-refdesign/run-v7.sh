@@ -9,7 +9,7 @@
 # 數值出處：plan-v7.md 3.2（換幕停頓 tail 0.95 秒＝hold 0.80＋headSec 0.15（12-04 乙案，第 39 條換幕也 ≤1 秒）；SILENCE_MAX 1.0、GAP_MAX 1.0）、3.5（轉場 15 幀、推鏡 12 幀）。
 set -eu
 cd "$(dirname "$0")/../.."
-export TECH_HOLD=0.88        # S-02：0.80 時 5 處換幕 0.77–0.80（無 headSec 的幕＋取整）<0.85；0.88 使 tail ≥0.85，有 headSec 的幕由 SILENCE_MAX 1.0 封頂
+export TECH_HOLD=0.80        # genscript 幕間 hold（v6＝0.35；12-04 上級裁定乙：換幕也 ≤1 秒，tail ≈0.95）
 export TECH_RAMP=12          # genscript 推鏡／動作 ramp 幀數（v6＝6）
 export ALIGN_TRANS=15        # align 轉場幀數（其他片預設 10）
 export ALIGN_SILENCE_MAX=1.0 # align 旁白間最長無聲（12-04 Andy：維持 1 秒）
