@@ -1,0 +1,108 @@
+# tech-system-rack（S-05 整櫃）無聲預覽 MP4（2026-12-04，上級轉 Andy：「出 S-05 最新無聲預覽 MP4，720p 即可，含字卡」）。
+# 手動觸發：產 model／script／無聲時間軸／鏡頭調校 → 12 台平行分段渲染（render-range.mjs，無聲）→ 接起來縮成 720×1280 → artifact「rack-preview」。
+name: rack-preview
+on:
+  workflow_dispatch:
+    inputs:
+      jobs: { description: "幾台同時渲", required: false, default: "12" }
+permissions:
+  contents: read
+concurrency:
+  group: rack-preview
+  cancel-in-progress: true
+env:
+  PW_VER: "1.63.0"
+  SLUG: tech-system-rack
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: nm
+        uses: actions/cache@v4
+        with: { path: node_modules, key: "nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}" }
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - name: 產生 model／script／無聲時間軸／鏡頭調校
+        run: |
+          set -e
+          python3 videos/$SLUG/genscript.py
+          node scripts/three/silent-timeline.mjs $SLUG
+          python3 videos/$SLUG/genscript.py
+          node scripts/three/shot-tune.mjs $SLUG
+          python3 videos/$SLUG/genscript.py
+          node scripts/three/silent-timeline.mjs $SLUG
+      - id: m
+        run: |
+          python3 - "${{ inputs.jobs || '12' }}" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          tl = json.load(open("videos/tech-system-rack/timeline.json"))
+          n = max(s["startFrame"] + s["durationFrames"] for s in tl["scenes"])
+          J = int(sys.argv[1]); step = -(-n // J)
+          print("matrix=" + json.dumps({"include": [{"k": k, "a": a, "b": min(a + step - 1, n - 1)} for k, a in enumerate(range(0, n, step))]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: rack-preview-prep, path: "videos/tech-system-rack/*.json" }
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: rack-preview-prep, path: videos/tech-system-rack }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: nm
+        uses: actions/cache@v4
+        with: { path: node_modules, key: "nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}" }
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - id: pw
+        uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "pw-${{ env.PW_VER }}-shell" }
+      - uses: actions/cache@v4
+        with: { path: public/fonts, key: "fonts-${{ hashFiles('scripts/fetch-fonts.mjs', 'package-lock.json') }}" }
+      - id: sysf
+        uses: actions/cache@v4
+        with: { path: ~/.local/share/fonts, key: sysfonts-jbmono-wqy-v1 }
+      - run: |
+          if [ "${{ steps.sysf.outputs.cache-hit }}" != "true" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-jetbrains-mono fonts-wqy-zenhei >/dev/null
+            mkdir -p ~/.local/share/fonts && cp -r /usr/share/fonts/truetype/jetbrains-mono /usr/share/fonts/truetype/wqy ~/.local/share/fonts/
+          fi
+          fc-cache -f >/dev/null
+      - run: |
+          [ "${{ steps.pw.outputs.cache-hit }}" = "true" ] || npx -y playwright@$PW_VER install --only-shell chromium
+          B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
+          if ldd "$B" | grep -q "not found"; then npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
+          echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"
+      - name: 渲染這一段
+        run: |
+          mkdir -p out/seg
+          THREE_CONCURRENCY=2 RENDER_TIMEOUT_MS=240000 node scripts/three/render-range.mjs $SLUG ${{ matrix.a }} ${{ matrix.b }} out/seg/c$(printf %05d ${{ matrix.a }}).mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: "rack-seg-${{ matrix.k }}", path: out/seg }
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "rack-seg-*", path: seg, merge-multiple: true }
+      - name: 接起來、縮成 720p
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          ls seg; cd seg && ls c*.mp4 | sort | sed "s/^/file '/;s/$/'/" > list.txt && cd ..
+          ffmpeg -loglevel error -y -f concat -safe 0 -i seg/list.txt -c copy full.mp4
+          ffmpeg -loglevel error -y -i full.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart tech-system-rack-preview-720p.mp4
+          ffprobe -v error -show_entries format=duration:stream=width,height,nb_frames -of compact tech-system-rack-preview-720p.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: rack-preview, path: tech-system-rack-preview-720p.mp4 }
