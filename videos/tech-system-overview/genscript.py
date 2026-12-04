@@ -44,6 +44,27 @@ S = [
  ["留言「系統廠」", "我把完整解說傳給你"], ["Comment \"system assembler\"", "and I'll send you the full notes."],
  [("kw", "系統廠"), ("send", "傳給你")], ["留言", "系統廠"], ["示意"], 0.15),
 ]
+# v7（照 tech-upstream／tech-system-refdesign）：TECH_HOLD 幕間停頓（預設 0.35＝舊版；v7 乙案 0.80，tail≈0.95）、TECH_RAMP 動作／推鏡 ramp（預設 6；v7 12）
+HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.35"))
+RAMP = int(os.environ.get("TECH_RAMP", "6"))
+# v7 逐幕鏡頭表：cue 只在換主體時換鏡；hl＝併入同一張卡的高亮跟讀（不換鏡）；co＝公司卡（鏡頭停留要 ≥2.0 秒）。沒列到的 cue＝一般換鏡。
+#   依 take3（Andy 12-04 通過）的 timeline 實測：每段鏡頭（非 hl 的 cue 到下一個非 hl 的 cue／幕尾）≥1.5 秒、公司卡 ≥2.0 秒；幕首到第一個換鏡 cue 也要 ≥1.5 秒。
+#   s4 公司卡只讓廣達（qt）換鏡、仁寶（cp）同卡高亮；s5 鴻海（fx）為公司卡。
+CUE_FLAGS = {
+ "s1": {"phone": "hl", "brand": "hl", "asm": "hl", "chip": "hl", "who": "hl"},
+ "s2": {"sys": "hl", "pcb": "hl", "bat": "hl", "mach": "hl"},
+ "s3": {"draw": "hl", "eq": "hl"},
+ "s4": {"one": "hl", "write": "hl", "sign": "hl", "req": "hl", "full": "hl", "qt": "co", "cp": "hl", "odm": "hl"},
+ "s5": {"two": "hl", "own": "hl", "bake": "hl", "des": "hl", "asm": "hl", "fx": "co", "mass": "hl", "ems": "hl"},
+ "s6": {"draw": "hl", "obm": "hl"},
+ "s7": {"ai": "hl", "same": "hl", "rack": "hl", "ship": "hl"},
+ "s8": {"kw": "hl", "send": "hl"},
+}
+def cue_obj(sid, a, b):
+    d = {"id": a, "text": b}; fl = CUE_FLAGS.get(sid, {}).get(a)
+    if fl == "hl": d["hl"] = True
+    if fl == "co": d["co"] = True
+    return d
 SUBST = json.load(open(os.path.join(HERE, "..", "..", "scripts", "three", "tts-subst.json")))["subst"]
 def tts_of(nar):
     t = nar.replace("AI", "A I")
@@ -57,13 +78,14 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     for z in zh[:-1]: assert len(re.sub(r"[ ，。？「」]", "", z)) >= 3, ("字幕短語 <3 字", sid, z)
     for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", ""), (sid, c)
     for b in BANNED: assert b not in nar and b not in "".join(zh), ("禁用字", sid, b)
+    assert set(CUE_FLAGS.get(sid, {})) <= {c[0] for c in cues}, ("CUE_FLAGS 有不存在的 cue", sid)
     assert not re.search(r"ODM|OEM|EMS|OBM", nar), ("英文縮寫不進旁白", sid)
     nch = len(re.sub(r"[，。？！、；：「」\s]", "", nar))
-    hold = 0.35   # tech-andy-fixes 第 47 條：HOLD 0.35、ALIGN_GAP_MAX=0.5（念完到下一幕開口 0.30–0.80）
+    hold = HOLD_SEC   # v6＝0.35（第 47 條）；v7 TECH_HOLD=0.80（12-04 乙案，tail≈0.95）
     dur = round(0.2 + head + nch / 4.6 + hold, 1)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": tts_of(nar),
           "subtitle": {"zh": "\n".join(zh), "en": " | ".join(en)},
-          "keywords": kws, "cues": [{"id": a, "text": b} for a, b in cues],
+          "keywords": kws, "cues": [cue_obj(sid, a, b) for a, b in cues],
           "component": "ThreeScene", "sources": src, "props": {}, "durationSec": dur, "holdSec": hold}
     if head > 0: sc["headSec"] = head
     if i < len(S) - 1: sc["pauseAfter"] = hold
@@ -78,7 +100,7 @@ scenes.append({"id": "s9", "beat": "end", "silent": True, "durationSec": 3.2, "s
 FAR = "s9:start+400"
 T0 = "s1:start-40"
 def run(i, at, until=None, ramp=6, **kw):
-    d = {"id": i, "at": at, "ramp": ramp}
+    d = {"id": i, "at": at, "ramp": max(1, round(ramp * RAMP / 6))}   # TECH_RAMP 等比放大
     if until: d["until"] = until
     d.update(kw); return d
 def lab(part, text, en, color, at, until, xy=None, **kw):
@@ -87,6 +109,7 @@ def lab(part, text, en, color, at, until, xy=None, **kw):
     d.update(kw); return d
 YAW = [0.0]
 def shot(at, x, y, d, elev, dur=30, yaw=None):
+    if dur > 1: dur = max(dur, RAMP)   # 推鏡最短 TECH_RAMP 幀
     o = {"at": at, "dur": dur, "x": x, "y": y, "d": d, "elev": elev}
     if yaw is not None and abs(yaw - YAW[0]) > 1e-6: o["yaw"] = round(yaw - YAW[0], 4); YAW[0] = yaw
     return o

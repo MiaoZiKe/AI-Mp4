@@ -122,15 +122,18 @@
    "cues": [
     {
      "id": "phone",
-     "text": "手機"
+     "text": "手機",
+     "hl": true
     },
     {
      "id": "brand",
-     "text": "品牌"
+     "text": "品牌",
+     "hl": true
     },
     {
      "id": "asm",
-     "text": "組起來"
+     "text": "組起來",
+     "hl": true
     },
     {
      "id": "other",
@@ -138,11 +141,13 @@
     },
     {
      "id": "chip",
-     "text": "晶片做好"
+     "text": "晶片做好",
+     "hl": true
     },
     {
      "id": "who",
-     "text": "變成產品"
+     "text": "變成產品",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -1789,13 +1794,13 @@
      {
       "id": "hLitGlow",
       "at": "start+27",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s2:start"
      },
      {
       "id": "hChipGlow",
       "at": "chip",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s2:start"
      }
     ],
@@ -1831,9 +1836,9 @@
      }
     ]
    },
-   "durationSec": 8.6,
-   "holdSec": 0.35,
-   "pauseAfter": 0.35
+   "durationSec": 9.0,
+   "holdSec": 0.8,
+   "pauseAfter": 0.8
   },
   {
    "id": "s2",
@@ -1853,7 +1858,8 @@
    "cues": [
     {
      "id": "sys",
-     "text": "系統廠"
+     "text": "系統廠",
+     "hl": true
     },
     {
      "id": "chip",
@@ -1861,11 +1867,13 @@
     },
     {
      "id": "pcb",
-     "text": "電路板"
+     "text": "電路板",
+     "hl": true
     },
     {
      "id": "bat",
-     "text": "電池"
+     "text": "電池",
+     "hl": true
     },
     {
      "id": "case",
@@ -1873,7 +1881,8 @@
     },
     {
      "id": "mach",
-     "text": "能用的機器"
+     "text": "能用的機器",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -1918,7 +1927,7 @@
      {
       "id": "sLitGlow",
       "at": "mach-2",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s3:start"
      }
     ],
@@ -2000,10 +2009,10 @@
      }
     ]
    },
-   "durationSec": 6.4,
-   "holdSec": 0.35,
+   "durationSec": 6.8,
+   "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 0.8
   },
   {
    "id": "s3",
@@ -2023,7 +2032,8 @@
    "cues": [
     {
      "id": "draw",
-     "text": "設計圖誰畫"
+     "text": "設計圖誰畫",
+     "hl": true
     },
     {
      "id": "bake",
@@ -2031,7 +2041,8 @@
     },
     {
      "id": "eq",
-     "text": "就是配方"
+     "text": "就是配方",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2076,7 +2087,7 @@
      {
       "id": "kEqGlow",
       "at": "eq",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s4:start"
      }
     ],
@@ -2136,10 +2147,10 @@
      }
     ]
    },
-   "durationSec": 5.5,
-   "holdSec": 0.35,
+   "durationSec": 5.9,
+   "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 0.8
   },
   {
    "id": "s4",
@@ -2159,11 +2170,13 @@
    "cues": [
     {
      "id": "one",
-     "text": "第一類"
+     "text": "第一類",
+     "hl": true
     },
     {
      "id": "write",
-     "text": "寫好"
+     "text": "寫好",
+     "hl": true
     },
     {
      "id": "baked",
@@ -2171,7 +2184,8 @@
     },
     {
      "id": "sign",
-     "text": "招牌"
+     "text": "招牌",
+     "hl": true
     },
     {
      "id": "nb",
@@ -2179,7 +2193,8 @@
     },
     {
      "id": "req",
-     "text": "開需求"
+     "text": "開需求",
+     "hl": true
     },
     {
      "id": "des",
@@ -2187,19 +2202,23 @@
     },
     {
      "id": "full",
-     "text": "全包"
+     "text": "全包",
+     "hl": true
     },
     {
      "id": "qt",
-     "text": "廣達"
+     "text": "廣達",
+     "co": true
     },
     {
      "id": "cp",
-     "text": "仁寶"
+     "text": "仁寶",
+     "hl": true
     },
     {
      "id": "odm",
-     "text": "設計代工"
+     "text": "設計代工",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2265,25 +2284,25 @@
      {
       "id": "kOvenGlow",
       "at": "write",
-      "ramp": 6,
+      "ramp": 12,
       "until": "nb"
      },
      {
       "id": "lBelt",
       "at": "nb-6",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s5:start"
      },
      {
       "id": "lRoll",
       "at": "nb-6",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s5:start"
      },
      {
       "id": "lLitGlow",
       "at": "full-8",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s5:start"
      }
     ],
@@ -2457,10 +2476,10 @@
      }
     ]
    },
-   "durationSec": 13.7,
-   "holdSec": 0.35,
+   "durationSec": 14.2,
+   "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 0.8
   },
   {
    "id": "s5",
@@ -2480,15 +2499,18 @@
    "cues": [
     {
      "id": "two",
-     "text": "第二類"
+     "text": "第二類",
+     "hl": true
     },
     {
      "id": "own",
-     "text": "品牌自己的"
+     "text": "品牌自己的",
+     "hl": true
     },
     {
      "id": "bake",
-     "text": "照著烤"
+     "text": "照著烤",
+     "hl": true
     },
     {
      "id": "ph",
@@ -2496,23 +2518,28 @@
     },
     {
      "id": "des",
-     "text": "自己設計"
+     "text": "自己設計",
+     "hl": true
     },
     {
      "id": "asm",
-     "text": "照圖組裝"
+     "text": "照圖組裝",
+     "hl": true
     },
     {
      "id": "fx",
-     "text": "鴻海"
+     "text": "鴻海",
+     "co": true
     },
     {
      "id": "mass",
-     "text": "大量組裝"
+     "text": "大量組裝",
+     "hl": true
     },
     {
      "id": "ems",
-     "text": "電子製造服務"
+     "text": "電子製造服務",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2562,19 +2589,19 @@
      {
       "id": "jOvenGlow",
       "at": "bake-6",
-      "ramp": 6,
+      "ramp": 12,
       "until": "ph"
      },
      {
       "id": "mBelt",
       "at": "ph-6",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s6:start"
      },
      {
       "id": "mRoll",
       "at": "ph-6",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s6:start"
      }
     ],
@@ -2717,10 +2744,10 @@
      }
     ]
    },
-   "durationSec": 13.1,
-   "holdSec": 0.35,
+   "durationSec": 13.5,
+   "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 0.8
   },
   {
    "id": "s6",
@@ -2738,7 +2765,8 @@
    "cues": [
     {
      "id": "draw",
-     "text": "畫圖"
+     "text": "畫圖",
+     "hl": true
     },
     {
      "id": "sign",
@@ -2746,7 +2774,8 @@
     },
     {
      "id": "obm",
-     "text": "自有品牌"
+     "text": "自有品牌",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2783,7 +2812,7 @@
      {
       "id": "oOvenGlow",
       "at": "draw+6",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s7:start"
      }
     ],
@@ -2816,10 +2845,10 @@
      }
     ]
    },
-   "durationSec": 4.2,
-   "holdSec": 0.35,
+   "durationSec": 4.6,
+   "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 0.8
   },
   {
    "id": "s7",
@@ -2839,11 +2868,13 @@
    "cues": [
     {
      "id": "ai",
-     "text": "伺服器"
+     "text": "伺服器",
+     "hl": true
     },
     {
      "id": "same",
-     "text": "這樣分工"
+     "text": "這樣分工",
+     "hl": true
     },
     {
      "id": "next",
@@ -2851,7 +2882,8 @@
     },
     {
      "id": "rack",
-     "text": "一櫃"
+     "text": "一櫃",
+     "hl": true
     },
     {
      "id": "bp",
@@ -2859,7 +2891,8 @@
     },
     {
      "id": "ship",
-     "text": "出廠"
+     "text": "出廠",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -2912,13 +2945,13 @@
      {
       "id": "rLed",
       "at": "same",
-      "ramp": 8,
+      "ramp": 16,
       "until": "s8:start"
      },
      {
       "id": "rPw",
       "at": "same",
-      "ramp": 8,
+      "ramp": 16,
       "until": "s9:start+400"
      }
     ],
@@ -2981,10 +3014,10 @@
      }
     ]
    },
-   "durationSec": 7.2,
-   "holdSec": 0.35,
+   "durationSec": 7.7,
+   "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 0.8
   },
   {
    "id": "s8",
@@ -3003,11 +3036,13 @@
    "cues": [
     {
      "id": "kw",
-     "text": "系統廠"
+     "text": "系統廠",
+     "hl": true
     },
     {
      "id": "send",
-     "text": "傳給你"
+     "text": "傳給你",
+     "hl": true
     }
    ],
    "component": "ThreeScene",
@@ -3044,7 +3079,7 @@
      {
       "id": "rLedSlow",
       "at": "start",
-      "ramp": 8,
+      "ramp": 16,
       "until": "s9:start+400"
      }
     ],
@@ -3074,8 +3109,8 @@
      }
     ]
    },
-   "durationSec": 3.7,
-   "holdSec": 0.35,
+   "durationSec": 4.2,
+   "holdSec": 0.8,
    "headSec": 0.15
   },
   {
