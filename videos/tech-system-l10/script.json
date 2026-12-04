@@ -610,6 +610,41 @@
       "opacity": 0
      },
      {
+      "layer": "bRack",
+      "at": "s1:start-40",
+      "until": "s7:start-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBox",
+      "at": "s1:start-40",
+      "until": "s6:start-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBox",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "dur": 30,
+      "dx": -12.0
+     },
+     {
+      "layer": "bBox",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "bBox",
+      "at": "s7:voice+6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "tShop",
       "at": "s1:start-40",
       "until": "s9:start+400",
@@ -1289,6 +1324,20 @@
       "dur": 1
      },
      {
+      "layer": "bBenchB",
+      "at": "s1:start-40",
+      "until": "s1:fac-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBenchB",
+      "at": "s2:voice+5",
+      "until": "s5:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "bSrv",
       "at": "s1:start-40",
       "until": "s1:fac-16",
@@ -1509,23 +1558,43 @@
       "elev": 54
      },
      {
+      "at": "start",
+      "dur": 130,
+      "x": 120.6,
+      "y": -3.54,
+      "d": 123.24,
+      "elev": 50
+     },
+     {
       "at": "room-14",
       "dur": 18,
       "x": -3.4,
-      "y": -2.0,
-      "d": 70,
+      "y": 5.08,
+      "d": 125.29,
       "elev": 22
      },
      {
       "at": "fac-14",
       "dur": 18,
-      "x": 411.0,
-      "y": 9.8,
-      "d": 58,
+      "x": 410.8,
+      "y": 9.1,
+      "d": 44,
       "elev": 18
      }
     ],
     "run": [
+     {
+      "id": "mCpuIn",
+      "at": "cpu",
+      "ramp": 6,
+      "until": "room"
+     },
+     {
+      "id": "mMemIn",
+      "at": "mem",
+      "ramp": 6,
+      "until": "room"
+     },
      {
       "id": "rLed",
       "at": "room-14",
@@ -1689,13 +1758,33 @@
     ],
     "run": [
      {
+      "id": "mBareHi",
+      "at": "case",
+      "ramp": 6,
+      "until": "bare+20"
+     },
+     {
       "id": "mGridGlow",
       "at": "bare",
       "ramp": 6,
       "until": "s3:order"
      }
     ],
-    "labels": [],
+    "labels": [
+     {
+      "part": "mGpuA",
+      "text": "待裝零件的空位",
+      "en": "Empty slots for parts",
+      "color": "amber",
+      "at": "bare",
+      "until": "s3:voice-12",
+      "cut": true,
+      "xy": [
+       300,
+       330
+      ]
+     }
+    ],
     "overlay": [
      {
       "type": "section",
@@ -2126,7 +2215,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "技嘉官網術語頁（開機驗證、零件偵測、韌體版本、網路與儲存測試、燒機與壓力測試）"
+    "技嘉官網術語頁（L10 測試項目）"
    ],
    "props": {
     "zoom": [
@@ -2140,26 +2229,26 @@
      {
       "at": "voice-14",
       "dur": 18,
-      "x": 411.0,
-      "y": 9.8,
-      "d": 58,
+      "x": 410.8,
+      "y": 9.1,
+      "d": 44,
       "elev": 18
      },
      {
       "at": "fw-6",
       "dur": 30,
-      "x": 409.6,
-      "y": 11.0,
-      "d": 32,
-      "elev": 10
+      "x": 409.8,
+      "y": 9.6,
+      "d": 36,
+      "elev": 12
      },
      {
       "at": "burn-6",
       "dur": 30,
-      "x": 410.5,
-      "y": 10.0,
-      "d": 48,
-      "elev": 16
+      "x": 411.0,
+      "y": 9.2,
+      "d": 40,
+      "elev": 20
      }
     ],
     "run": [
@@ -2339,35 +2428,41 @@
     ],
     "shot": [
      {
-      "at": "voice-4",
-      "dur": 36,
-      "x": 414.0,
-      "y": 7.14,
-      "d": 110.07,
-      "elev": 18
+      "at": "start",
+      "dur": 22,
+      "x": 407.0,
+      "y": 3.52,
+      "d": 74.42,
+      "elev": 22
      }
     ],
     "run": [
      {
-      "id": "bFlapLCl",
+      "id": "bBoxWhl",
+      "at": "start",
+      "ramp": 30,
+      "until": "s7:voice+6"
+     },
+     {
+      "id": "bFlapFCl",
       "at": "ship+0",
       "ramp": 14,
       "until": "s9:start+400"
      },
      {
-      "id": "bFlapRCl",
+      "id": "bFlapBCl",
       "at": "ship+4",
       "ramp": 14,
       "until": "s9:start+400"
      },
      {
-      "id": "bFlapBCl",
+      "id": "bFlapLCl",
       "at": "ship+8",
       "ramp": 14,
       "until": "s9:start+400"
      },
      {
-      "id": "bFlapFCl",
+      "id": "bFlapRCl",
       "at": "ship+12",
       "ramp": 14,
       "until": "s9:start+400"
@@ -2451,10 +2546,10 @@
     "shot": [
      {
       "at": "voice-4",
-      "dur": 30,
-      "x": 428,
-      "y": 7.21,
-      "d": 105.47,
+      "dur": 18,
+      "x": 450,
+      "y": 7.71,
+      "d": 101.11,
       "elev": 10
      }
     ],
@@ -2546,9 +2641,9 @@
      {
       "at": "voice-4",
       "dur": 30,
-      "x": 426.0,
-      "y": 7.27,
-      "d": 106.85,
+      "x": 448.0,
+      "y": 7.75,
+      "d": 102.24,
       "elev": 12
      }
     ],

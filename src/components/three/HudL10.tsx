@@ -56,9 +56,9 @@ const Hook: React.FC<P> = ({ o, f, k }) => {
     <Chip x={30} y={CT + 20} w={130} h={64} t="處理器" a={cp} px={26} /><Chip x={172} y={CT + 20} w={130} h={64} t="記憶體" a={mm} px={26} />
     <text x={30} y={CT + 130} style={zh(28, H.text2, 800)} opacity={al(Math.max(cp, mm))}>都裝進去了</text>
     <Arr x1={316} y1={CT + 52} x2={376} y2={CT + 52} c={BLUE} a={al(rm)} />
-    <g opacity={al(rm)}><rect x={388} y={CT + 14} width={200} height={76} fill="#FFFFFF" stroke={rm > 0.5 && no < 0.5 ? H.amber : STEEL} strokeWidth={3} />
-      <text x={488} y={CT + 64} textAnchor="middle" style={zh(32, H.text, 900)}>送機房？</text></g>
-    <g opacity={no}><line x1={398} y1={CT + 20} x2={578} y2={CT + 84} stroke="#E5484D" strokeWidth={7} /><line x1={578} y1={CT + 20} x2={398} y2={CT + 84} stroke="#E5484D" strokeWidth={7} /></g>
+    <g opacity={al(rm)}><rect x={388} y={CT + 14} width={170} height={76} fill="#FFFFFF" stroke={rm > 0.5 && no < 0.5 ? H.amber : no > 0.5 ? "#E5484D" : STEEL} strokeWidth={3} />
+      <text x={473} y={CT + 64} textAnchor="middle" style={zh(32, no > 0.5 ? H.text2 : H.text, 900)}>送機房？</text></g>
+    <g opacity={no}><circle cx={584} cy={CT + 52} r={19} fill="#E5484D" /><line x1={575} y1={CT + 43} x2={593} y2={CT + 61} stroke="#FFFFFF" strokeWidth={5} /><line x1={593} y1={CT + 43} x2={575} y2={CT + 61} stroke="#FFFFFF" strokeWidth={5} /></g>
     <text x={388} y={CT + 130} style={zh(30, "#C2441F", 900)} opacity={no}>還不行</text>
     <line x1={612} y1={CT + 4} x2={612} y2={CT + 250} stroke={H.lineSoft} strokeWidth={3} />
     <text x={640} y={CT + 40} style={zh(28, H.text2, 800)} opacity={al(fc)}>先在工廠</text>

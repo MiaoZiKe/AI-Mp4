@@ -1077,9 +1077,10 @@ LAY("bBench", [15, 9, BX - 7, 4.5]);
 const BBX = BX - 7, BTY = 8.4, BZ0 = -3.4, BZ1 = 4.2;
 BOX("bBenchTop", "bBench", BBX - 7, BBX + 7, BTY - 0.35, BTY - 0.1, BZ0, BZ1, "steel2");
 BOX("bBenchMat", "bBench", BBX - 6.8, BBX + 6.8, BTY - 0.1, BTY, BZ0 + 0.2, BZ1 - 0.2, "pcbT");
-P({ id: "bBenchLeg", layer: "bBench", shape: "box", size: [0.4, R2(BTY - 0.35), 0.4], pos: [0, R2((BTY - 0.35) / 2), 0], at: [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => [R2(BBX + a * 6.6), 0, R2(b < 0 ? BZ0 + 0.3 : BZ1 - 0.3)]), mat: "steel" });
-BOX("bBenchLow", "bBench", BBX - 6.6, BBX + 6.6, 1.6, 1.8, BZ0 + 0.3, BZ1 - 0.3, "steel2");
-P({ id: "bBenchFt", layer: "bBench", shape: "cyl", size: [0.3, 0.12], rot: V, pos: [0, 0.06, 0], at: [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => [R2(BBX + a * 6.6), 0, R2(b < 0 ? BZ0 + 0.3 : BZ1 - 0.3)]), mat: "rubber" });
+LAY("bBenchB", [15, 9, BX - 7, 4], true);   // 桌腳、下層板、腳墊＝背景（主素材是檯面上的伺服器、螢幕）
+P({ id: "bBenchLeg", layer: "bBenchB", shape: "box", size: [0.4, R2(BTY - 0.35), 0.4], pos: [0, R2((BTY - 0.35) / 2), 0], at: [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => [R2(BBX + a * 6.6), 0, R2(b < 0 ? BZ0 + 0.3 : BZ1 - 0.3)]), mat: "steel" });
+BOX("bBenchLow", "bBenchB", BBX - 6.6, BBX + 6.6, 1.6, 1.8, BZ0 + 0.3, BZ1 - 0.3, "steel2");
+P({ id: "bBenchFt", layer: "bBenchB", shape: "cyl", size: [0.3, 0.12], rot: V, pos: [0, 0.06, 0], at: [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => [R2(BBX + a * 6.6), 0, R2(b < 0 ? BZ0 + 0.3 : BZ1 - 0.3)]), mat: "rubber" });
 BOX("bBenchBk", "bBench", BBX - 7, BBX + 7, BTY, BTY + 4.2, BZ0 - 0.15, BZ0, "panel2");
 P({ id: "bBenchBkH", layer: "bBench", shape: "box", size: [0.12, 0.12, 0.04], pos: [0, 0, R2(BZ0 + 0.02)], at: Array.from({ length: 16 * 5 }, (_, i) => [R2(BBX - 6.3 + (i % 16) * 0.85), R2(BTY + 0.8 + Math.floor(i / 16) * 0.8), 0]), mat: "pocket" });
 BOX("bStrip", "bBench", BBX - 6, BBX - 1.2, BTY + 0.05, BTY + 0.4, BZ0 + 0.05, BZ0 + 0.6, "panel");
@@ -1110,7 +1111,7 @@ P({ id: "bBar", layer: "bMon", shape: "box", size: [0.4, 2.2, 0.01], pos: [0, R2
 BOX("bKb", "bMon", MONX - 1.4, MONX + 1.0, BTY, BTY + 0.12, 1.0, 2.0, "dark");
 P({ id: "bKey", layer: "bMon", shape: "box", size: [0.17, 0.04, 0.17], pos: [0, R2(BTY + 0.14), 0], at: Array.from({ length: 12 * 4 }, (_, i) => [R2(MONX - 1.3 + (i % 12) * 0.2), 0, R2(1.12 + Math.floor(i / 12) * 0.22)]), mat: "rack" });
 // 燒機測試機櫃（右）：8 個 2U 位，s7 一台台推入；頂端交換器
-const BRX = BX + 8, BRZ = -1.5;
+const BRX = BX + 30, BRZ = -1.5;   // 機櫃放遠（s7 才平移過去），不入測試台近景
 LAY("bRack", [7, 21, BRX, 10]);
 const BRF = RACKFRAME("bRackF", "bRack", BRX, BRZ, 20, 6, 10);
 const BRZF = R2(BRF.z1 - 0.65);
@@ -1120,8 +1121,9 @@ BRY.forEach((y, i) => { LAY(`bR${i}`, [5, 1, BRX, y + 0.45]); const s = SRV2U(`b
 const B_SWL = [SWITCH1U("bRSw", "bRack", BRX, 18.6, BRZF, 5.1, 6)];
 // 出貨紙箱（左）：棧板＋瓦楞紙箱（四片上蓋，念到單獨出貨時闔上）＋泡棉護角，箱內一台 2U 伺服器
 LAY("bBox", [8, 4, BX - 19, 2]);
-const BOXX = BX - 19, BOXZ = 2.0, BW2 = 5.6, BD2 = 8.4, BH2 = 2.4, BY2 = 0.36;
-PALLET("bPal", "bBox", BOXX, BOXZ, 6.4, 9.2);
+const BOXX = BX - 17, BOXZ = 2.0, BW2 = 5.6, BD2 = 8.4, BH2 = 2.4, BY2 = R2(0.0 + CART_TOP);
+// 紙箱放在推車上（s6 開始時從左側畫面外推進來，輪子照位移÷半徑轉）
+const B_BOXC = CART("bBoxC", "bBox", BOXX, BOXZ, 6.2, 9.0, -1);
 BOX("bBoxF", "bBox", BOXX - BW2 / 2, BOXX + BW2 / 2, BY2, BY2 + BH2, BOXZ + BD2 / 2 - 0.08, BOXZ + BD2 / 2, "kraft");
 BOX("bBoxBk", "bBox", BOXX - BW2 / 2, BOXX + BW2 / 2, BY2, BY2 + BH2, BOXZ - BD2 / 2, BOXZ - BD2 / 2 + 0.08, "kraft");
 BOX("bBoxL", "bBox", BOXX - BW2 / 2, BOXX - BW2 / 2 + 0.08, BY2, BY2 + BH2, BOXZ - BD2 / 2, BOXZ + BD2 / 2, "kraft");
@@ -1140,8 +1142,10 @@ const flap = (fid, size, pos, pivot, axis, ang) => { const q = P({ id: fid, laye
 const FT = R2(BY2 + BH2);
 flap("bFlapF", [BW2, R2(BD2 / 2 * 0.98), 0.06].map(R2), [BOXX, R2(FT + BD2 / 4), R2(BOXZ + BD2 / 2 + 0.03)], [BOXX, FT, R2(BOXZ + BD2 / 2)], [1, 0, 0], -90);
 flap("bFlapB", [BW2, R2(BD2 / 2 * 0.98), 0.06].map(R2), [BOXX, R2(FT + BD2 / 4), R2(BOXZ - BD2 / 2 - 0.03)], [BOXX, FT, R2(BOXZ - BD2 / 2)], [1, 0, 0], 90);
-flap("bFlapL", [0.06, R2(BW2 / 2 * 0.95), R2(BD2 - 0.2)], [R2(BOXX - BW2 / 2 - 0.03), R2(FT + BW2 / 4), BOXZ], [R2(BOXX - BW2 / 2), FT, BOXZ], [0, 0, 1], 90);
-flap("bFlapR", [0.06, R2(BW2 / 2 * 0.95), R2(BD2 - 0.2)], [R2(BOXX + BW2 / 2 + 0.03), R2(FT + BW2 / 4), BOXZ], [R2(BOXX + BW2 / 2), FT, BOXZ], [0, 0, -1], 90);
+// 左右兩片（外層）折線高 0.07（壓在前後兩片上面，不互相穿插）；繞 z 軸往箱內闔：左片 −90°、右片 ＋90°
+const FT2 = R2(FT + 0.07);
+flap("bFlapL", [0.06, R2(BW2 / 2 * 0.95), R2(BD2 - 0.2)], [R2(BOXX - BW2 / 2 + 0.03), R2(FT2 + BW2 / 4 * 0.95), BOXZ], [R2(BOXX - BW2 / 2), FT2, BOXZ], [0, 0, 1], -90);
+flap("bFlapR", [0.06, R2(BW2 / 2 * 0.95), R2(BD2 - 0.2)], [R2(BOXX + BW2 / 2 - 0.03), R2(FT2 + BW2 / 4 * 0.95), BOXZ], [R2(BOXX + BW2 / 2), FT2, BOXZ], [0, 0, 1], 90);
 
 // ═════ 站 Q：新房子交屋前（x 480；1 單位≈30 cm）：木地板、三面牆、右牆門洞、後牆窗、吊燈；牆上總開關箱（電箱）、兩個電燈開關、三個插座；
 //   沙發、冰箱各在一台推車上從右門外推進來；落地燈插頭插在插座（念到插座時亮）══════
@@ -1214,10 +1218,14 @@ const Q_CF = CART("qFrgC", "qFrg", QX + 4.4, QSZ, 2.6, 2.4, 1);
   P({ id: "qFrgHt", layer: "qFrg", shape: "box", size: [1.0, 0.08, 0.1], pos: [fx, R2(0.15 + fh * 0.7), R2(z + fd / 2 + 0.1)], mat: "chrome" });
   P({ id: "qFrgG", layer: "qFrg", shape: "box", size: [R2(fw - 0.3), 0.05, 0.02], pos: [fx, 0, R2(z + fd / 2 + 0.01)], at: [0.25, 0.35].map((y) => [0, y, 0]), mat: "pocket" });
   LIFT(n, CART_TOP); }
-CART_D.qSofa = 14; CART_D.qFrg = 12;
+CART_D.qSofa = 14; CART_D.qFrg = 12; CART_D.bBox = -12;
+WHEEL_ACT("bBoxWhl", B_BOXC, CART_D.bBox);
 WHEEL_ACT("qSofaWhl", Q_CS, CART_D.qSofa); WHEEL_ACT("qFrgWhl", Q_CF, CART_D.qFrg);
 
 // ── S-04 動作 ──
+actions.mCpuIn = { type: "pulse", _說明: "s1 念到處理器：處理器散熱器亮", parts: ["mCpuHb", "mCpuHs"], color: "lampY", glow: 1.2, freq: 1.2, halo: 0.6 };
+actions.mMemIn = { type: "pulse", _說明: "s1 念到記憶體：記憶體條亮", parts: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => `mDm${i}Bd`), color: "lampY", glow: 1.2, freq: 1.2, halo: 0.6 };
+actions.mBareHi = { type: "pulse", _說明: "s2 念到機殼：已裝好的機殼邊、風扇、電源亮一下", parts: ["mWallL", "mWallR", "mWallB", "mPsuR", "mFanCg"], color: "lampY", glow: 0.6, freq: 1.0, halo: 0.3 };
 actions.bPwr = { type: "pulse", _說明: "開機：電源燈恆亮綠", parts: B_SRV.pwr, color: "okC", glow: 1.4, freq: 0.01, halo: 0.6, steady: true };
 actions.bNic = { type: "pulse", _說明: "網路測試：網路燈閃", parts: B_SRV.nic, color: "okC", glow: 1.4, freq: 3.2, halo: 0.5 };
 actions.bSsd = { type: "pulse", _說明: "硬碟測試：抽取盒燈閃（讀寫）", parts: B_SRV.ssd, color: "ledBC", glow: 1.4, freq: 4.0, halo: 0.4 };

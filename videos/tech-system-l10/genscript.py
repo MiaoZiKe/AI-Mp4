@@ -36,7 +36,7 @@ S = [
 ("s5", "test", "伺服器也一樣：先開機，確認零件都認得到、韌體版本對不對、網路和硬碟能不能用；再長時間全力跑，看處理器、繪圖晶片、記憶體和電源撐不撐得住。",
  ["伺服器也一樣", "先開機", "確認零件都認得到", "韌體版本對不對", "網路和硬碟能不能用", "再長時間全力跑", "看處理器 繪圖晶片", "記憶體和電源", "撐不撐得住。"],
  ["Servers are the same:", "boot it first,", "check every part is detected,", "the firmware version is right,", "and network and drives work;", "then run it flat out for a long time", "to see if the processor, GPUs,", "memory and power", "can hold up."],
- [("boot", "開機", ""), ("parts", "零件", "hl"), ("fw", "韌體版本", ""), ("net", "網路", "hl"), ("disk", "硬碟", "hl"), ("burn", "全力跑", ""), ("cpu", "處理器", "hl"), ("gpu", "繪圖晶片", "hl"), ("mem", "記憶體", "hl"), ("psu", "電源", "hl"), ("hold", "撐不撐得住", "hl")], ["開機驗證", "燒機"], ["技嘉官網術語頁（開機驗證、零件偵測、韌體版本、網路與儲存測試、燒機與壓力測試）"], 0.15),
+ [("boot", "開機", ""), ("parts", "零件", "hl"), ("fw", "韌體版本", ""), ("net", "網路", "hl"), ("disk", "硬碟", "hl"), ("burn", "全力跑", ""), ("cpu", "處理器", "hl"), ("gpu", "繪圖晶片", "hl"), ("mem", "記憶體", "hl"), ("psu", "電源", "hl"), ("hold", "撐不撐得住", "hl")], ["開機驗證", "燒機"], ["技嘉官網術語頁（L10 測試項目）"], 0.15),
 ("s6", "ship", "測完的這一台，可以單獨出貨，或送去下一層。",
  ["測完的這一台", "可以單獨出貨", "或送去下一層。"],
  ["Once tested, this server", "can ship on its own,", "or move on to the next layer."],
@@ -162,6 +162,10 @@ for lay, a in QA.items(): slide(lay, a, QDUR, dx=float(X["CART_D"][lay]))
 # 站 B：燒機機櫃 8 台（s7 一台台從前方畫面外推入）；s1–s6 機櫃是空的（下一層）
 BR_AT = [f"s7:nx{6 + 6 * k:+d}" for k in range(8)]
 for k in range(8): slide(f"bR{k}", BR_AT[k], 16, dz=16.0)
+# 機櫃（x＋30）只在 s7 起出現（之前在畫面外、隱藏）；紙箱只在 s6 出現（s5 近景與 s7 機櫃鏡頭都拍不到，換鏡時在畫面外才顯示／隱藏）
+vis("bRack", [("s7:start-2", FAR)], 1)
+slide("bBox", "s6:start", 30, dx=float(X["CART_D"]["bBox"]))   # 紙箱在推車上，s6 一開始從左側畫面外推進來
+VIS.append(hid("bBox", "s7:voice+6", FAR, 1))
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
         if re.match(rf"^{pre}[A-Z0-9]", l):
@@ -174,15 +178,15 @@ for pre, wins in STA.items():
 # ═════ 各幕（鏡頭 y、d 由 shot-tune 解到主素材框 y≈395–1040，存 shot_tune.json）═════
 P = {}
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}, {"to": "room", "at": "room-14", "dur": 1}, {"to": "fac", "at": "fac-14", "dur": 1}], "shift": VIS,
- "shot": [shot("start-30", MX, 1.2, 60, 54, 1, yaw=0.0), shot("room-14", RX - 3.4, -2.0, 70, 22, PAN), shot("fac-14", BBX - 2.0, 9.8, 58, 18, PAN)],
- "run": [run("rLed", "room-14", "s1:fac+5", 6), run("rFanSpin", "room-14", "s1:fac+5", 12), run("rCartWhl", "room-10", "s1:fac+5", RDUR),
+ "shot": [shot("start-30", MX, 1.2, 60, 54, 1, yaw=0.0), shot("start", MX + 0.6, 1.2, 60, 50, 130), shot("room-14", RX - 3.4, -2.0, 70, 22, PAN), shot("fac-14", BBX - 2.2, 9.1, 44, 18, PAN)],
+ "run": [run("mCpuIn", "cpu", "room", 6), run("mMemIn", "mem", "room", 6), run("rLed", "room-14", "s1:fac+5", 6), run("rFanSpin", "room-14", "s1:fac+5", 12), run("rCartWhl", "room-10", "s1:fac+5", RDUR),
          run("bPwr", "fac+10", E(2), 4), run("bStrip", "fac-14", E(2), 4), run("bSsd", "test", E(2), 4), run("bNic", "test+6", E(2), 4)],
  "labels": [],   # 鉤子大字在 y272，標籤帶 y330 會疊到大字（S-03 layout-check 抓到過），本幕不放 3D 標籤
  "overlay": [sec("l10-hook", "start", nxt("s1"), "裝好就能送機房？", "", {"cpu": "cpu", "mem": "mem", "room": "room", "no": "no", "fac": "fac", "test": "test"}, cut=True)]}
 P["s2"] = {"zoom": [{"to": "layer", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", MX, 1.2, 60, 54, PAN), shot("case-6", MX, 1.2, 56, 50, 30), shot("self-6", MX + 1.0, 1.2, 56, 58, 30)],
- "run": [run("mGridGlow", "bare", "s3:order", 6)],
- "labels": [],
+ "run": [run("mBareHi", "case", "bare+20", 6), run("mGridGlow", "bare", "s3:order", 6)],
+ "labels": [lab("mGpuA", "待裝零件的空位", "Empty slots for parts", "amber", "bare", "end", xy=[300, 330])],
  "overlay": [card("s2", "l10-layer", "這一層：第二層", "常見分法，各廠不同", {"common": "common", "l2": "l2", "case": "case", "bare": "bare", "self": "self"})]}
 P["s3"] = {"zoom": [{"to": "install", "at": CC, "dur": 1}],
  "shot": [shot(CC, MX, 1.2, 56, 54, PAN), shot("order", MX + 1.0, 1.2, 54, 50, 90)],   # 慢推（同一主體，不是換鏡）
@@ -197,19 +201,19 @@ P["s4"] = {"zoom": [{"to": "house", "at": CC, "dur": 1}],
  "labels": [],
  "overlay": [card("s4", "l10-house", "比喻：新房子交屋前", "我們的比喻", {"house": "house", "furn": "furn", "power": "power", "sw": "sw", "sock": "sock", "use": "use", "know": "know"})]}
 P["s5"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
- "shot": [shot(f"voice{PAN0:+d}", BBX - 2.0, 9.8, 58, 18, PAN), shot("fw-6", BBX - 3.4, 11.0, 32, 10, 30), shot("burn-6", BBX - 2.5, 10.0, 48, 16, 30)],
+ "shot": [shot(f"voice{PAN0:+d}", BBX - 2.2, 9.1, 44, 18, PAN), shot("fw-6", BBX - 3.2, 9.6, 36, 12, 30), shot("burn-6", BBX - 2.0, 9.2, 40, 20, 30)],
  "run": [run("bStrip", "start", FAR, 4), run("bPwr", "boot", FAR, 4), run("bRow0", "parts", FAR, 4), run("bRow1", "fw", FAR, 4),
          run("bNic", "net", FAR, 4), run("bSsd", "disk", FAR, 4), run("bRow2", "disk+4", FAR, 4), run("bBar", "burn", "hold", 8), run("bRow3", "hold", FAR, 4), run("bRow4", "hold+6", FAR, 4)],
  "labels": [lab("bSrvA", "受測的伺服器", "Server under test", "blue", "boot", "fw-14", xy=[300, 330])],
  "overlay": [card("s5", "l10-test", "開機，全部測一遍", "示意", {"boot": "boot", "parts": "parts", "fw": "fw", "net": "net", "disk": "disk", "burn": "burn", "cpu": "cpu", "gpu": "gpu", "mem": "mem", "psu": "psu", "hold": "hold"})]}
 P["s6"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],
- "shot": [shot(CC, BX - 6.0, 8.0, 70, 18, 36)],
- "run": [run(f"bFlap{s}Cl", f"ship{4 * k:+d}", FAR, 14) for k, s in enumerate(["L", "R", "B", "F"])],
+ "shot": [shot("start", BX - 13.0, 8.0, 70, 22, 22)],
+ "run": [run("bBoxWhl", "start", "s7:voice+6", 30)] + [run(f"bFlap{s}Cl", f"ship{4 * k:+d}", FAR, 14) for k, s in enumerate(["F", "B", "L", "R"])],   # 前後（內層）先闔、左右（外層）壓在上面
  "labels": [],
  "overlay": [card("s6", "l10-fork", "測完去哪", "", {"done": "done", "ship": "ship", "next": "next"})]}
 P["s7"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
- "shot": [shot(CC, BRX, 10.5, 46, 10, 30)],
- "run": [run("bRPwr", "test", FAR, 4), run("bRAct", "test+8", FAR, 4)],
+ "shot": [shot(CC, BRX, 10.5, 46, 10, PAN)],
+ "run": [run("bRPwr", "test", FAR, 4), run("bRAct", "test+8", FAR, 4)],   # 鏡頭從測試台平移到右側機櫃
  "labels": [],
  "overlay": [card("s7", "l10-next", "下一集：第三層 整櫃", "", {"nx": "nx", "stack": "stack", "test": "test"})]}
 P["s8"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
@@ -223,11 +227,12 @@ for sc in scenes:
 _stp = os.path.join(HERE, "shot_tune.json")
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 # 手調（rect-probe 會把整座測試機櫃算進主素材，工作台與螢幕被縮太小）：這幾鏡的 y、d 以 genscript 內數值為準
-NOTUNE = {"s1#1", "s1#2", "s5#0", "s5#1", "s5#2"}
+NOTUNE = {"s1#1", "s1#3", "s5#0", "s5#1", "s5#2"}   # s1#3、s5：rect-probe 只顧上下，左右會裁到伺服器與螢幕，改手調   # s1#1＝第 0 幀起的慢推鏡（由 s1#0 的調校值推近 14%，見下）
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):
         k = f"{sc['id']}#{i}"
         if k in SHOT_TUNE and k not in NOTUNE: o["y"], o["d"] = SHOT_TUNE[k]
+    if sc["id"] == "s1" and "s1#0" in SHOT_TUNE: sc["props"]["shot"][1]["y"], sc["props"]["shot"][1]["d"] = SHOT_TUNE["s1#0"][0], round(SHOT_TUNE["s1#0"][1] * 0.86, 2)
 lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": ""}
 levels = [lv("hook", "整機（第二層）", "FULL SERVER", "50 cm", "10 cm"), lv("room", "機房", "DATA CENTER", "2 m", "50 cm"), lv("fac", "工廠測試區", "FACTORY TEST", "2 m", "50 cm"),
           lv("layer", "準系統→整機", "BAREBONE TO SERVER", "50 cm", "10 cm"), lv("install", "依訂單裝零件", "INSTALL PARTS", "50 cm", "10 cm"),

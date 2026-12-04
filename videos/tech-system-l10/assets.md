@@ -1,4 +1,4 @@
-# S-03 素材
-- LOGO：輝達（s5）、技嘉（s4）沿用 S-02 的 Commons 原檔（`src/components/three/Brand.tsx` 內 id nvidia、gigabyte），未改色未變形；卡內只放 LOGO＋公司名，不放「無合作關係」聲明（lessons 121）。
-- 3D 模型：由 tech-system-refdesign 複製 gen-model.mjs 後新增 `hWait` 待裝區（處理器＋四條記憶體＋虛線框），其餘站（T 店面當毛胚屋、H 主板＋機殼＋電源＋風扇、L 機櫃）沿用；機身不印品牌字樣。
-- 2D 卡：src/components/three/HudL6.tsx（l6-*）。
+# S-04 素材
+- LOGO：本集 0 張（念稿與畫面都不出現公司名；處理器、繪圖晶片、伺服器一律無品牌外觀）。
+- 3D 模型：由 tech-system-l6 的 gen-model.mjs 複製；本集新增 SRV2U（2U 伺服器：12 個硬碟抽取盒、掛耳、電源鈕與狀態燈、網路燈、背面電源與網路孔）、站 B 工廠測試區（測試台、受測伺服器、螢幕、鍵盤、排插、小交換器、燒機機櫃 8 台、紙箱推車）、站 Q 新房子（木地板、窗、吊燈、電箱總開關、電燈開關、插座、落地燈、沙發與冰箱推車）、站 R 推車；站 M 記憶體與硬碟抽取盒獨立成層。機身不印任何字樣。全部程式建模，無外部圖片。
+- 2D 卡：src/components/three/HudL10.tsx（l10-*）。
