@@ -153,6 +153,14 @@ const Ship: React.FC<P> = ({ o, f, k }) => {
     {st.map(([id, t], i) => { const a = on(f, T(o, id)), x = 24 + i * 184, w = 160;
       return (<g key={id}><Chip x={x} y={CT + 40} w={w} h={90} t={t} a={a} c={i === 4 ? GREEN : H.amber} px={t.length > 4 ? 28 : 30} />{i < 4 ? <g opacity={al(a)}><Arr x1={x + w + 2} y={CT + 85} x2={x + 182} c={BLUE} w={3} /></g> : null}</g>); })}
     <text x={24} y={CT + 196} style={zh(30, H.text2, 800)} opacity={al(on(f, T(o, "say")))}>廠商說：接上電和水就能用</text>
+    {/* 櫃底接水放大（art-director r2：主素材不推近，在卡片裡演快接頭由下往上套上、卡上、通水） */}
+    {(() => { const u = rise(f, T(o, "plug"), 10), wet = rise(f, T(o, "plug") + 12, 12), x0 = 600, y0 = CT + 150; if (on(f, T(o, "plug")) < 0.02) return null;
+      return (<g><rect x={x0} y={y0} width={330} height={74} fill="#FFFFFF" stroke={H.lineSoft} strokeWidth={2} />
+        <rect x={x0 + 20} y={y0 + 10} width={70} height={24} fill="#C9CED6" stroke={DARK} strokeWidth={2} />
+        <rect x={x0 + 20 + 90 - 60 * u} y={y0 + 8} width={84} height={28} fill="#8E9BB0" stroke={DARK} strokeWidth={2} /><rect x={x0 + 20 + 90 - 60 * u + 8} y={y0 + 8} width={12} height={28} fill={BLUE} />
+        {wet > 0.02 ? Array.from({ length: 3 }, (_, i) => <circle key={i} cx={x0 + 30 + ((f * 4 + i * 50) % 140) * wet} cy={y0 + 22} r={5} fill={BLUE} />) : null}
+        <text x={x0 + 200} y={y0 + 32} style={zh(30, H.text, 900)}>{u > 0.9 ? "卡上通水" : "套上"}</text>
+        <text x={x0 + 20} y={y0 + 66} style={zh(30, H.text2, 700)}>櫃底快接頭（放大）</text></g>); })()}
   </Sv></Card>);
 };
 // ── rk-qct：廣達＋雲達 LOGO 同卡＋台灣國旗（念到哪家亮哪家） ──
