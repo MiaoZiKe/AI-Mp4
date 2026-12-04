@@ -1,0 +1,24 @@
+== node scripts/three/validate-three.mjs tech-system-l10
+exit 0
+== node scripts/three/layout-check.mjs tech-system-l10
+⚠ [IG 底部] 出處列在 y1716 起，IG 上會被底部漸層蓋住（規則允許，只放出處）
+⚠ [主素材邊緣] section「測完去哪」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1638–1639 幀，54.60–54.63 秒）
+✔ 版面檢查 tech-system-l10：0 error、2 warning（2164 幀、2 張標籤、8 個疊層；頂端空白 0px、底端空白 46px）
+exit 0
+== node scripts/three/card-overlap.mjs tech-system-l10
+✔ 示意卡重疊檢查 tech-system-l10：0 error、0 warning（8 個疊層、59 個時間點；字型 Noto Sans TC／Inter）
+exit 0
+== node scripts/three/kinematics-check.mjs tech-system-l10
+✔ 關節鏈檢查 tech-system-l10：0 error（0 幀、0 支手臂、0 組舊式關節）
+exit 0
+== node scripts/three/flow-check.mjs tech-system-l10
+✔ tech-system-l10：flow 2 條，error 0、警告 0
+exit 0
+== node scripts/three/precheck.mjs tech-system-l10
+⚠ [F1] -: 像素統計失敗：ModuleNotFoundError: No module named 'PIL'
+✔ precheck tech-system-l10：0 error、1 warning
+exit 0
+== python3 scripts/three/pace-check.py tech-system-l10 --profile=v7
+  鏡頭（非 hl 的 cue＋幕首）共 18 段
+✔ 語速 tech-system-l10：含停頓 3.98 字/秒；念完到換幕 0.90–0.97 秒（中位 0.93）；atempo 1.0
+exit 0
