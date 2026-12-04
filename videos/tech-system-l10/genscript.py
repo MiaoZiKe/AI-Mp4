@@ -264,7 +264,7 @@ lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r
 levels = [lv("hook", "整機（第二層）", "FULL SERVER", "50 cm", "10 cm"), lv("room", "機房", "DATA CENTER", "2 m", "50 cm"), lv("fac", "工廠測試區", "FACTORY TEST", "2 m", "50 cm"),
           lv("layer", "準系統→整機", "BAREBONE TO SERVER", "50 cm", "10 cm"), lv("install", "依訂單裝零件", "INSTALL PARTS", "50 cm", "10 cm"),
           lv("house", "比喻：交屋前", "BEFORE HANDOVER", "5 m", "1 m"), lv("test", "開機測試", "BOOT TEST", "2 m", "50 cm"),
-          lv("ship", "測完去哪", "AFTER TESTING", "5 m", "1 m"), lv("next", "下一集：整櫃", "NEXT: FULL RACK", "2 m", "50 cm"), lv("end", "開機測試", "BOOT TEST", "2 m", "50 cm")]
+          lv("ship", "測完去哪", "AFTER TESTING", "5 m", "1 m"), lv("next", "下一集：整櫃", "NEXT: FULL RACK", "2 m", "50 cm"), lv("end", "整櫃一起測", "FULL RACK TEST", "2 m", "50 cm")]
 levels[0]["handoff3D"] = True
 out = {"slug": "tech-system-l10", "title": "零件裝好就能送機房嗎？先開機全部測一遍（L10 整機）（科技透明圈）", "asOf": "2026/12/04", "stage": "three", "styleVersion": 3, "seriesFirst": True,
        "_開場豁免": "系統廠系列第 4 集：念稿開場用獨立問句鉤子、不寫上一集（tw-rotation script.md，#104 精神：每集單看也懂）→ kicker 不寫「接上集」",
