@@ -178,7 +178,7 @@ P = {}
 # 鏡頭初值（rect-probe 調校後存 shot_tune.json 覆蓋 y、d）
 SH = {
  "d": (DX, 3.0, 165.0, 8), "twMap": (TW[0], 0.0, 16.0, 62), "tok": (round((TW[0] + G["tok"][0]) / 2, 2), 0.0, 50.0, 50), "mxus": (G["mxus"][0], 1.5, 46.0, 52), "pac": (PAC[0], 0.0, 300.0, 70), "k": (I["kWok"][0] + 6, 3.0, 46.0, 20), "kBr": (I["kWin"][1]["x"], 3.0, 78.0, 16),
- "p": (PX + 1.5, -1.0, 92.0, 46), "pHub": (PX + 0.5, -7.0, 112.0, 58), "mxMap": (MX[0], 0.0, 70.0, 58), "a": (AX, 9.0, 120.0, 24), "txMap": (TXC[0], 0.0, 95.0, 58),
+ "p": (PX + 1.5, -1.0, 92.0, 46), "pHub": (PX + 0.5, -8.0, 112.0, 59), "mxMap": (MX[0], 0.0, 70.0, 58), "a": (AX, 9.0, 120.0, 24), "txMap": (TXC[0], 0.0, 95.0, 58),
  "f": (FX, 3.0, 130.0, 24), "c": (CX, 0.0, 85.0, 55), "e": (EX - 4, 8.0, 50.0, 18), "eWide": (EX, 10.0, 100.0, 14),
 }
 _lp = MODEL["anchors"].get("eLaptop", {}).get("p", [EX + 6, 8, 0])
@@ -187,8 +187,8 @@ SH.update({k: tuple(v) for k, v in I.get("SHOTS", {}).items()})
 def S_(key, at, dur=1): x, y, d, e = SH[key]; return shot(at, x, y, d, e, dur)
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}], "shift": VIS,
  "shot": [S_("d", "start-30"), S_("twMap", "line"), S_("pac", "mx")],
- "run": [r for r in [run("dWhl", "start+20", "s2:start", 70), run("dWhlR", "start+20", "s2:start", 70), run("dLed", "start", "s1:line", 6), run("dBeacon", "start", "s1:line", 6), run("gTwHi", "line", "s2:start", 6), run("gPinTwHi", "line", "s2:start", 6),
-         run("gMxHi", "mx", "s2:start", 6), run("gTxHi", "tx", "s2:start", 6), run("gArcMxFlow", "mx+16", "s2:start", 6), run("gArcTxFlow", "tx+16", "s2:start", 6)] if r],
+ "run": [r for r in [run("dWhl", "start+20", "s2:start", 70), run("dWhlR", "start+20", "s2:start", 70), run("dLed", "start", "s1:line", 6), run("dBeacon", "start", "s1:line", 6), run("gPinTwHi", "line", "s2:start", 6),
+         run("gArcMxFlow", "mx+16", "s2:start", 6), run("gArcTxFlow", "tx+16", "s2:start", 6)] if r],
  "labels": [lab("gPinTw", "台灣", "Taiwan", "mint", "line+4", "end", xy=[200, 960], flag="TW"),
             lab("gPinGdl", "墨西哥", "Mexico", "amber", "mx+8", "end", xy=[640, 960], flag="MX"), lab("gPinFw", "德州", "Texas", "blue", "tx-2", "end", xy=[880, 560], flag="US")],
  "overlay": [sec("sites-hook", "start", nxt("s1"), "AI 伺服器都在台灣組？", "", {"q": "q", "line": "line", "mx": "mx", "tx": "tx"}, cut=True)]}
@@ -224,7 +224,7 @@ for k, part in enumerate(["pCase", "pTray", "pCold", "pPsu"]):   # 四台推車�
 P["s3"]["run"] = PRUN + [run("pChecks", "npi", "s4:start", 8)]
 P["s4"] = {"zoom": [{"to": "mx", "at": CC, "dur": 1}],
  "shot": [S_("mxMap", "start"), S_("a", "asm")],
- "run": [run("gMxHi", "start", "s4:asm", 6), run("gPinGdlHi", "start", "s4:asm", 6), run("aLed", "asm", "s5:start", 6)],
+ "run": [run("gPinGdlHi", "start", "s4:asm", 6), run("aLed", "asm", "s5:start", 6)],
  "labels": [lab("gPinGdl", "瓜達拉哈拉一帶", "Guadalajara area", "amber", "start+6", "s4:asm-6", xy=[540, 960], flag="MX")] + ([lab("aRack", "整櫃", "Full rack", "amber", "rack", "end", xy=[860, 330])] if "aRack" in MODEL["anchors"] else []),
  "overlay": [sec("sites-mxa", C, "s4:asm", "墨西哥這站", "", {"fox": "fox", "gdl": "gdl"}, cut=True),
              sec("sites-mx", "s4:asm", nxt("s4"), "墨西哥：組整櫃", "", {"fox": "asm", "gdl": "asm", "asm": "asm", "nv": "nv", "rack": "rack"}, cut=True)]}
@@ -233,16 +233,16 @@ if has("aPush"):
     move("aPush", "s4:asm+12", 24, dx=pv[0], dz=pv[1])   # 托盤建在插入終點；開場到 asm+12 停在推車上，之後沿滑軌（機櫃法線）推入，加減速
 P["s5"] = {"zoom": [{"to": "tx", "at": CC, "dur": 1}],
  "shot": [S_("txMap", "start"), S_("f", "wis2"), S_("c", "nv2")],
- "run": [r for r in [run("gTxHi", "start", "s5:wis2", 6), run("gPinFwHi", "wis", "s5:wis2", 6), run("gPinHouHi", "fox", "s5:wis2", 6),
+ "run": [r for r in [run("gPinFwHi", "wis", "s5:wis2", 6), run("gPinHouHi", "fox", "s5:wis2", 6),
          run("cGpuHi", "mod", "s6:start", 8) if "cGpuHi" in MODEL["actions"] else None, run("cCpuHi", "mod+10", "s6:start", 8) if "cCpuHi" in MODEL["actions"] else None] if r],
  "labels": [lab(a, t, e, "blue", at, "end", xy=xy) for a, t, e, xy, at in [("cGpu", "繪圖晶片", "GPU", [260, 330], "mod-4"), ("cCpu", "處理器", "CPU", [820, 330], "mod-2")] if a in MODEL["anchors"]],
  "overlay": [sec("sites-tx", C, "s5:wis2", "德州：輝達宣布設廠", "", {"nv": "nv", "y25": "y25", "fox": "fox", "wis": "wis", "set": "set"}, cut=True),
              sec("sites-fw", "s5:wis2", "s5:nv2", "德州：緯創沃斯堡新廠", "", {"wis": "wis2", "fw": "fw", "open": "open"}, cut=True),
              sec("sites-mod", "s5:nv2", nxt("s5"), "德州：做運算模組", "", {"nv": "nvsay", "mod": "mod"}, cut=True)]}
 P["s6"] = {"zoom": [{"to": "why", "at": CC, "dur": 1}],
- "shot": [S_("pac", "start"), S_("tok", "land", 24), S_("mxus", "mkt+15", 24)],
- "run": [run("gTwHi", "land", "s7:start", 6), run("gUsHi", "mkt", "s7:start", 6), run("gDashHi", "tariff", "s7:start", 6)],
- "labels": [],
+ "shot": [S_("pac", "start"), S_("tok", "land", 24), S_("mxus", "mkt+7")],
+ "run": [run("gDashHi", "tariff", "s7:start", 6)],
+ "labels": [lab("gUsPin", "美國", "U.S.", "blue", "mkt+12", "end", xy=[620, 330], flag="US")],
  "overlay": [sec("sites-why", C, "s6:land", "緯創董事長提到三點", "限緯創", {"why": "why", "wis": "wis", "land": "land", "mkt": "mkt", "tariff": "tariff"}, cut=True),
              sec("sites-why", "s6:land", nxt("s6"), "緯創董事長提到三點", "限緯創", {"why": "land", "wis": "land", "land": "land", "mkt": "mkt", "tariff": "tariff"}, cut=True, noLogo=True)]}   # 鏡頭開始移動後，卡片不再放 LOGO（公司卡期間單一靜止鏡頭）
 P["s7"] = {"zoom": [{"to": "you", "at": CC, "dur": 1}],

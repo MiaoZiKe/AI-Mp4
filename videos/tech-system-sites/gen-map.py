@@ -46,9 +46,7 @@ def rings(geom):
     t, c = geom["type"], geom["coordinates"]
     polys = [c] if t == "Polygon" else c
     for pg in polys: yield pg[0]   # 只取外框（湖泊洞不畫）
-def prep(ring, eps, minA):
-    # 跨 180 度的環（Natural Earth 已在 ±180 切開），只要整環轉 0–360
-    r = [(x + 360 if x < 0 else x, y) for x, y in ring]
+def prep1(r, eps, minA):
     r = clip(r, *BOX)
     if len(r) < 3 or abs(area(r)) < minA: return None
     k = max(range(len(r)), key=lambda i: (r[i][0] - r[0][0]) ** 2 + (r[i][1] - r[0][1]) ** 2)   # 閉合環：從最遠點切兩半各自簡化
@@ -56,6 +54,16 @@ def prep(ring, eps, minA):
     if len(r) < 3: return None
     if area(r) < 0: r = r[::-1]
     return r
+def preps(ring, eps, minA):
+    """r2（機構複審：陸地蓋滿海面成條狀）：歐亞大陸環同時有負經度（歐洲、非洲）與正經度，整環轉 0–360 會橫跨接縫、把海面填滿。
+    改成分兩次裁切：原經度裁 96–180（亞洲側）、整環＋360 裁 180–292（美洲側），各自是乾淨的多邊形。"""
+    out = []
+    for r in ([(x, y) for x, y in ring], [(x + 360, y) for x, y in ring]):
+        q = prep1(r, eps, minA)
+        if q: out.append(q)
+    return out
+def prep(ring, eps, minA):
+    q = preps(ring, eps, minA); return max(q, key=lambda r: abs(area(r))) if q else None
 def load(fn): return json.load(open(os.path.join(NE, fn)))["features"]
 
 palette = {"gSea": "#7FB0D8", "gSeaEdge": "#9FBFD6", "gLand": "#EEF0F3", "gLandSide": "#C3CAD4", "gTw": "#1FB5A3", "gMx": "#E59A3A", "gUs": "#7F93D9", "gTx": "#4D63C6",
@@ -102,8 +110,7 @@ LAY("gLand", [R3(u1 - u0), 0.3, GX + (u0 + u1) / 2, 0.1])
 n = 0
 for f in load("ne_50m_land.geojson") if os.path.exists(os.path.join(NE, "ne_50m_land.geojson")) else []:
     for ring in rings(f["geometry"]):
-        r = prep(ring, 0.18, 0.6)
-        if r: polypart(f"gLand{n}", "gLand", r, 0.12, "gLand"); n += 1
+        for r in preps(ring, 0.18, 0.6): polypart(f"gLand{n}", "gLand", r, 0.12, "gLand"); n += 1
 C = {f["properties"]["ADMIN"]: f for f in load("countries.geojson")}
 def biggest(name, k=1, eps=0.06):
     rs = sorted((prep(r, eps, 0.02) for r in rings(C[name]["geometry"])), key=lambda r: -abs(area(r)) if r else 0)
@@ -181,18 +188,16 @@ P(id="gTowArm", layer="gTok", shape="box", size=[tk(0.9), tk(0.05), tk(0.05)], p
 P(id="gTowIns", layer="gTok", shape="cyl", size=[tk(0.03), tk(0.12)], rot=[90, 0, 0], pos=[0, tk(1.12), tz0], at=[[R3(twx - tk(0.4)), 0, 0], [R3(twx + tk(0.4)), 0, 0], [R3(twx - tk(0.4)), tk(0.22), 0], [R3(twx + tk(0.4)), tk(0.22), 0]], mat="gFrame")
 # 美墨免稅協議（念到「免稅協議」）：虛線中點立一張文件（白紙＋灰字線＋紅色斜裂線＝不穩；立架支撐）
 anchors["gTok"] = {"layer": "gTok", "p": [R3(tx0 + tk(0.4)), tk(1.4), tz0], "dx": 60, "dy": -80}
-dmx, dmz = R3((ax + bx) / 2 + 1.2), R3((az + bz) / 2)
-LAY("gDoc", [1.4, 1.8, dmx, 0.9])
-P(id="gDocLeg", layer="gDoc", shape="box", size=[0.08, 0.9, 0.08], pos=[dmx, 0.45, R3(dmz - 0.25)], mat="gFrame")
-P(id="gDocFoot", layer="gDoc", shape="box", size=[0.7, 0.04, 0.5], pos=[dmx, 0.02, dmz], mat="gFrame")
-P(id="gDocSheet", layer="gDoc", shape="box", size=[1.1, 1.4, 0.03], rot=[-12, 0, 0], pos=[dmx, 1.05, dmz], mat="gTok")
-P(id="gDocLine", layer="gDoc", shape="box", size=[0.8, 0.05, 0.01], rot=[-12, 0, 0], pos=[0, 0, 0], at=[[dmx, R3(1.45 - i * 0.16), R3(dmz + 0.03 + i * 0.034)] for i in range(5)], mat="gTokR")
-P(id="gDocCrack", layer="gDoc", shape="box", size=[1.3, 0.07, 0.01], rot=[-12, 0, 38], pos=[dmx, 1.05, R3(dmz + 0.04)], mat="gArc")
-anchors["gDoc"] = {"layer": "gDoc", "p": [dmx, 1.8, dmz], "dx": 60, "dy": -80}
-actions["gUsHi"] = {"type": "pulse", "_說明": "市場在美國：美國本土亮", "parts": ["gUsLand", "gTxLand"], "color": "gUs", "glow": 0.9, "freq": 0.5, "halo": 0.4}
-actions["gTwHi"] = {"type": "pulse", "parts": ["gTwLand"], "color": "gTw", "glow": 1.5, "freq": 0.8, "halo": 0.8}
-actions["gMxHi"] = {"type": "pulse", "parts": [f"gMxLand{k}" for k in range(len(mx))], "color": "gMx", "glow": 0.9, "freq": 0.8, "halo": 0.4}
-actions["gTxHi"] = {"type": "pulse", "parts": ["gTxLand"], "color": "gTx", "glow": 0.8, "freq": 0.8, "halo": 0.5}
+dmx, dmz = R3((ax + bx) / 2), R3((az + bz) / 2)
+DS = 2.5   # r2 機構必改 2：文件圖示 ≥120px
+LAY("gDoc", [1.4 * DS, 1.8 * DS, dmx, 0.9 * DS])
+P(id="gDocLeg", layer="gDoc", shape="box", size=[0.08 * DS, 0.9 * DS, 0.08 * DS], pos=[dmx, 0.45 * DS, R3(dmz - 0.25 * DS)], mat="gFrame")
+P(id="gDocFoot", layer="gDoc", shape="box", size=[0.7 * DS, 0.04 * DS, 0.5 * DS], pos=[dmx, 0.02 * DS, dmz], mat="gFrame")
+P(id="gDocSheet", layer="gDoc", shape="box", size=[1.1 * DS, 1.4 * DS, 0.05], rot=[-12, 0, 0], pos=[dmx, 1.05 * DS, dmz], mat="gTok")
+P(id="gDocLine", layer="gDoc", shape="box", size=[0.8 * DS, 0.05 * DS, 0.02], rot=[-12, 0, 0], pos=[0, 0, 0], at=[[dmx, R3((1.45 - i * 0.16) * DS), R3(dmz + (0.05 + i * 0.034) * DS)] for i in range(5)], mat="gTokR")
+P(id="gDocCrack", layer="gDoc", shape="box", size=[1.3 * DS, 0.07 * DS, 0.02], rot=[-12, 0, 38], pos=[dmx, 1.05 * DS, R3(dmz + 0.1 * DS)], mat="gArc")
+anchors["gDoc"] = {"layer": "gDoc", "p": [dmx, 1.8 * DS, dmz], "dx": 60, "dy": -80}
+anchors["gUsPin"] = {"layer": "gUs", "p": W(-98, 39), "dx": 0, "dy": -100}
 anchors.update({"gTw": {"layer": "gTw", "p": W(121, 24.6), "dx": 0, "dy": -100}, "gMx": {"layer": "gMx", "p": W(-102, 24), "dx": 0, "dy": -100}, "gUs": {"layer": "gUs", "p": W(-98, 40), "dx": 0, "dy": -100}})
 for a in anchors.values(): a["p"][1] = a["p"][1] or 0.5
 info = {"GX": GX, "S": S, "pins": {k: W(lon, lat) for k, (lon, lat, _) in PINS.items()}, "twC": W(121, 23.7), "mxC": W(-102, 23.5), "usC": W(-97, 37), "txC": W(-99, 31.3),
