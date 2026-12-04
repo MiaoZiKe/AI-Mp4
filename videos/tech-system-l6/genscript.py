@@ -150,6 +150,7 @@ plug("hFan", [(T0, "s3:fan+2")], dy=1.6, dur=10)
 plug("hPwr", [(T0, "s3:psu+26")], dy=1.5, dur=9)   # 電源就位後，兩條電纜從上方落下插進主板後緣供電座
 # 待裝區（處理器、記憶體）：s1 念到處理器才出現在畫面（先放著）；s3 虛線框亮；全片沒有把它們裝進去的動作
 # 站 L（s7）：機櫃第一層已是裝好的準系統，不再演推入；暗掉的上層留作第二層
+vis("lNext", [("s7:l2-6", FAR)], 3)   # 虛線位念到「第二層」才出現（正面鏡位不透過前面板看到）
 never("lBase", "lCaseIn", "lOut", "lPsu")   # r3：s7 第一層不放前置電源（s1–s6 的機殼電源在後，兩邊一致）
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
@@ -195,12 +196,12 @@ P["s6"] = {"zoom": [{"to": "why", "at": CC, "dur": 1}],
  "labels": [lab("hWaitCpu", "處理器", "Processor", "blue", "spec", "end", xy=[885, 700]), lab("hWaitMem", "記憶體", "Memory", "blue", "spec", "end", xy=[885, 900])],
  "overlay": [card("s6", "l6-why", "為什麼先停在這", "我們的整理", {"why": "why", "spec": "spec", "cust": "cust", "keep": "keep"})]}
 P["s7"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
- "shot": [shot(f"voice{PAN0:+d}", LX, 7.42, 110.1, 18, PAN), shot("l2-6", LX, 2.8, 40.0, 50, 30)],
+ "shot": [shot(f"voice{PAN0:+d}", LX, 7.42, 110.1, 18, PAN), shot("l2-6", LX, 4.6, 76.0, 55, 30)],
  "run": [run("lFanSpin", "start", "s9:end", 12), run("lNextGlow", "l2", "s8:end", 6)],
  "labels": [],   # 機櫃又高又窄、引線會整條穿過機櫃正面，第一層只靠 2D 卡標示
  "overlay": [card("s7", "l6-next", "下一集：第二層", "", {"next": "next", "l2": "l2", "load": "load", "boot": "boot"})]}
 P["s8"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot(CC, LX, 0.75, 70.0, 26, PAN)],
+ "shot": [shot(CC, LX, 4.6, 76.0, 55, PAN)],
  "overlay": [card("s8", "l6-cta", "想看完整解說？", "", {"kw": "kw", "send": "send"})]}
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
