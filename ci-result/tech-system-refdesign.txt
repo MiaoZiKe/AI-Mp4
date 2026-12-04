@@ -1,0 +1,24 @@
+== node scripts/three/validate-three.mjs tech-system-refdesign
+exit 0
+== node scripts/three/layout-check.mjs tech-system-refdesign
+⚠ [IG 底部] 出處列在 y1716 起，IG 上會被底部漸層蓋住（規則允許，只放出處）
+⚠ [主素材邊緣] 鉤子大字 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 0–36 幀，0.00–1.20 秒）
+⚠ [主素材邊緣] section「AI 伺服器」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1–46 幀，0.03–1.53 秒）
+⚠ [主素材邊緣] section「比喻：公版店面設計圖」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 454–497 幀，15.13–16.57 秒）
+✔ 版面檢查 tech-system-refdesign：0 error、4 warning（2025 幀、20 張標籤、13 個疊層；頂端空白 0px、底端空白 46px）
+exit 0
+== node scripts/three/card-overlap.mjs tech-system-refdesign
+⚠ 沒有 public/fonts/manifest.json（先跑 npm run fonts）：字寬會和成片不同
+✔ 示意卡重疊檢查 tech-system-refdesign：0 error、0 warning（13 個疊層、67 個時間點；字型 無）
+exit 0
+== node scripts/three/kinematics-check.mjs tech-system-refdesign
+✔ 關節鏈檢查 tech-system-refdesign：0 error（0 幀、0 支手臂、0 組舊式關節）
+exit 0
+== node scripts/three/flow-check.mjs tech-system-refdesign
+✔ tech-system-refdesign：flow 2 條，error 0、警告 0
+exit 0
+== node scripts/three/precheck.mjs tech-system-refdesign
+⚠ [F1] -: 像素統計失敗：ModuleNotFoundError: No module named 'PIL'
+✔ precheck tech-system-refdesign：0 error、1 warning
+exit 0
+== pace-check：無配音時間軸，略過（genscript 內建字速／鏡頭估算為準）
