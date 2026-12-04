@@ -294,6 +294,13 @@ export const partFxAt = (list: [string, ActionDef][] | undefined, s: State3D, pa
     } else if (d.type === "pulse") {
       // steady＝不閃，穩定亮著（強度只跟著進出場 ramp；例如電壓維持在高的那段時間）
       // 2026/11/28 tech-memfab：saw＝鋸齒（慢慢變暗、一下補滿；例如電容漏電後刷新）
+      // 2026/12/04 tech-system-l10（物理複審）：blink＝指示燈真的一亮一滅（方波，滅的時候 glow 0＝回到原本的灰色燈罩）；每顆零件依 id 固定錯開相位（不用亂數）
+      if ((d as any).blink) {
+        const ph = [...String(part?.id ?? id)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 997, 7) / 997;
+        const on = ((d.freq ?? 4) * op.t + ph) % 1 < ((d as any).duty ?? 0.5) ? 1 : 0;
+        fx.glow = Math.max(fx.glow, (d.glow ?? 0.8) * Math.min(1, op.g) * on); fx.color = d.color ?? null;
+        continue;
+      }
       const beat = d.steady ? 1 : (d as any).saw ? 1 - (((d.freq ?? 2) * op.t) % 1 + 1) % 1 : 0.5 + 0.5 * Math.sin(Math.PI * 2 * (d.freq ?? 2) * op.t - Math.PI / 2);
       fx.glow = Math.max(fx.glow, (d.glow ?? 0.8) * Math.min(1, op.g) * (0.35 + 0.65 * beat)); fx.color = d.color ?? null;
     }
