@@ -147,16 +147,23 @@ STA = {"t": [], "h": [], "v": [], "l": [], "k": [],
 never("mWall", "rPrint", "rPrintOk")
 # 站 M：s1 是「裝好」的樣子；離開後（機殼已不在畫面）零件拿掉，s3 念到才裝：處理器、繪圖晶片、記憶體、網路卡從上方畫面外落下插入，硬碟抽取盒從前方畫面外推入
 GAP = "s1:room+8"
-away("mCpu", GAP, "s3:cpu", 18, dy=40.0, fallIn=True, bounce=0.04)
-for k, lay in enumerate(["mG0", "mG1", "mG2", "mG3"]): away(lay, GAP, f"s3:gpu{k * 3:+d}", 18, dy=40.0, fallIn=True, bounce=0.04)
-away("mMem", GAP, "s3:mem", 18, dy=40.0, fallIn=True, bounce=0.04)
+# 機構 r3 必改 1：零件改從機殼前方（畫面下緣、2D 卡後面）送進來——先沿前後方向移到插槽正上方，再垂直放下插入（不從畫面上方掉落、不經過左上頻道標誌與場景標籤）
+def bring(lay, at, dz=24.0, lift=4.8, mv=14, dn=9):   # lift：零件底面要高過前面板與風扇牆上緣（機殼高 4.4）才不會穿過去
+    """at＝開始移動的 cue；a～at 前零件在前方畫面外（隱藏、非主素材層）；at 起 mv 幀移到插槽上方 lift 高、再 dn 幀放下"""
+    VIS.append({"layer": lay, "at": GAP, "until": at, "dur": mv, "dz": dz})
+    VIS.append({"layer": lay, "at": GAP, "until": at_off(at, mv), "dur": dn, "dy": lift})
+    VIS.append({"layer": lay, "at": GAP, "until": at_off(at, -2), "dur": 2, "opacity": 0})
+bring("mCpu", "s3:cpu-6")
+for k, lay in enumerate(["mG0", "mG1", "mG2", "mG3"]): bring(lay, f"s3:gpu{k * 3 - 6:+d}")
+bring("mMem", "s3:mem-6")
 away("mSsd", GAP, "s3:ssd", 14, dz=26.0)
-away("mDpu", GAP, "s3:nic", 18, dy=40.0, fallIn=True, bounce=0.04)   # 物理 r2 必改 3：零件層設為非主素材（gen-model），起點放到畫面上緣外，淡入發生在畫面外
+bring("mDpu", "s3:nic-8", lift=5.0, mv=12, dn=8)   # 網路卡直立較高，抬高一點再插；落定在 nic+12
 vis("mGrid", [(W(2), "s3:nic+14")], 3)
 # 機構 r2 必改 2：裝完零件蓋上上蓋——s1 開蓋（看得到內部），s3 念完網路卡後從上方放下、再往前推 2.5 到卡榫
-VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+10", "dur": 10, "dy": 8.0, "fallIn": True, "bounce": 0.02})
-VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+8", "dur": 2, "opacity": 0})
-VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+21", "dur": 10, "dz": -2.5})   # 位置格：s2 起看得到（準系統上的空位），全部裝完後淡掉
+# 機構 r3 必改 2：網路卡在 nic+12 插定之後才蓋上蓋（nic+14 起放下、nic+23 起往前推到卡榫，nic+31 完成，早於換場 s4:voice-14）
+VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+14", "dur": 9, "dy": 8.0})
+VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+12", "dur": 2, "opacity": 0})
+VIS.append({"layer": "mLid", "at": T0, "until": "s3:nic+23", "dur": 8, "dz": -2.5})   # 位置格：s2 起看得到（準系統上的空位），全部裝完後淡掉
 # 站 R：推車從左側畫面外推向機櫃，停在機櫃前（s1「能直接送機房嗎？」）；輪子照推進距離÷半徑轉
 RDUR = 34
 slide("rCart", "s1:room-10", RDUR, dx=float(X["CART_D"]["rCart"]))
