@@ -11,7 +11,7 @@
 | S-04 | 整機（L10） | claude/tech-system-l10 6a8c0f1 | ✅ | ⏳ 未配音 | ✅ 無聲 720p 預覽（69.0 秒） | 🔄 ci/check/l10-r1～r6 | 待執行 | 2027-01-20 17:00 |
 | S-05 | 整櫃（L11） | claude/tech-system-rack 78f1736 | ✅ | ⏳ 未配音 | ⏳ 只有無聲時間軸 | ✅ 機構 9.0／物理 9.2 | 待執行 | 2027-01-21 18:00 |
 | S-06 | 組裝地點 | claude/tech-system-sites f7538e6 | 🔄 幕 3 事實更正待定稿（卡片佔位，不可出片） | ⏳ 未配音 | ⏳ 只有無聲時間軸 | ✅ 三審 9.1 | 卡關：等私訊文章第二棒定稿 | 未排 |
-| S-07 | （主題待 tw-rotation 確認） | 無分支 | — | — | — | — | 尚未開始 | 2027-01-22 17:00 |
+| S-07 | 系統廠比較 | AI-Mp4 無畫面分支；念稿在 tw-rotation claude/tc-system-s07 1cc9cd4（20270122_system_compare） | ✅ 念稿＋分鏡＋法遵已有 | — | — | — | 尚未開始 | 2027-01-22 17:00 |
 
 ## 可預覽影片
 - S-03 無聲 720p：ci/preview/l6-sock `out-preview/tech-system-l6-silent-720p.mp4`（63.5 秒）
@@ -19,7 +19,7 @@
 - 上游 v7 有聲預覽：ci/voiced/take3 `out-preview/tech-upstream-voiced-preview.mp4`（120.3 秒，非系統廠）
 
 ## 還沒開始的主題
-- S-07（AI-Mp4 無任何分支；已排 2027-01-22 17:00，主題名待確認）
+- S-07 系統廠比較：念稿、分鏡、法遵已在 tw-rotation，AI-Mp4 畫面、配音、渲染都還沒開始（排 2027-01-22 17:00）
 - S-01～S-06 全部尚未配音、尚未出有聲成片
 
 ## 下一步
