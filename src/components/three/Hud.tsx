@@ -177,7 +177,8 @@ export const HudFrame: React.FC<{ f: number; hud: HudSpec; z: Zoom; camK?: numbe
       <rect x={x0} y={y0 + band - H.scan.bandH} width={x1 - x0} height={Math.max(0, Math.min(H.scan.bandH, y1 - (y0 + band - H.scan.bandH)))} fill={H.line} opacity={H.scan.bandO * ((hud as any).scanBand ?? 1)} />
       {/* 右側刻度柱：縮放時往上流動 */}
       {Array.from({ length: 26 }, (_, i) => { const yy = y0 + 170 + ((i * 26 + z.lv * 260) % 676); return <line key={`r${i}`} x1={x1 - 16} x2={x1 - (i % 5 ? 26 : 40)} y1={yy} y2={yy} stroke={H.lineSoft} strokeWidth={2} />; })}
-      <g stroke={H.line} strokeWidth={s.thin} opacity={0.8}>
+      {/* 2026/12/04 tech-system-sites：hud.crosshair: false 可關中間十字準星（物理複審：浮在場景上像多出來的物件）；沒寫＝照舊 */}
+      <g stroke={H.line} strokeWidth={s.thin} opacity={(hud as any).crosshair === false ? 0 : 0.8}>
         <line x1={CX - 30} x2={CX - 8} y1={CY} y2={CY} /><line x1={CX + 8} x2={CX + 30} y1={CY} y2={CY} />
         <line y1={CY - 30} y2={CY - 8} x1={CX} x2={CX} /><line y1={CY + 8} y2={CY + 30} x1={CX} x2={CX} />
       </g>

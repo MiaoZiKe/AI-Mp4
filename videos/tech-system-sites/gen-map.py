@@ -58,14 +58,14 @@ def prep(ring, eps, minA):
     return r
 def load(fn): return json.load(open(os.path.join(NE, fn)))["features"]
 
-palette = {"gSea": "#A9CBE3", "gSeaEdge": "#9FBFD6", "gLand": "#DCE1E8", "gLandSide": "#C3CAD4", "gTw": "#1FB5A3", "gMx": "#E59A3A", "gUs": "#7F93D9", "gTx": "#4D63C6",
+palette = {"gSea": "#A9CBE3", "gSeaEdge": "#9FBFD6", "gLand": "#C9D0DA", "gLandSide": "#C3CAD4", "gTw": "#1FB5A3", "gMx": "#E59A3A", "gUs": "#7F93D9", "gTx": "#4D63C6",
            "gPinTw": "#0E8C7E", "gPinMx": "#B86A12", "gPinUs": "#3348A8", "gArc": "#FF4FA3", "gDash": "#FFD54A", "gGrid": "#AFC6D8", "gFrame": "#5C6B80", "gWood": "#8A6A4A",
            "gTok": "#F3F5F8", "gTokR": "#5E6B82", "gTower": "#7D8CA6", "gFlow": "#22C2B0"}
 M = lambda kind, color, **o: dict(kind=kind, color=color, **o)
 materials = {
     "gSea": M("std", "gSea", rough=0.35, metal=0.05, env=0.3), "gSeaEdge": M("std", "gSeaEdge", rough=0.5, metal=0.1),
-    "gLand": M("std", "gLand", rough=0.7, metal=0.0), "gTw": M("std", "gTw", rough=0.5, metal=0.05, env=0.2), "gMx": M("std", "gMx", rough=0.5, metal=0.05, env=0.2),
-    "gUs": M("std", "gUs", rough=0.5, metal=0.05, env=0.2), "gTx": M("std", "gTx", rough=0.5, metal=0.05, env=0.2),
+    "gLand": M("std", "gLand", rough=0.7, metal=0.0), "gTwM": M("std", "gLand", rough=0.7, metal=0.0), "gMxM": M("std", "gLand", rough=0.7, metal=0.0),
+    "gUsM": M("std", "gLand", rough=0.7, metal=0.0), "gTxM": M("std", "gLand", rough=0.7, metal=0.0),
     "gPinTw": M("std", "gPinTw", rough=0.3, metal=0.2, env=0.5), "gPinMx": M("std", "gPinMx", rough=0.3, metal=0.2, env=0.5), "gPinUs": M("std", "gPinUs", rough=0.3, metal=0.2, env=0.5),
     "gPinStem": M("std", "gFrame", rough=0.3, metal=0.8, env=0.5),
     "gArc": M("std", "gArc", emissive="gArc", ei=0.6, rough=0.4, metal=0), "gDash": M("std", "gDash", emissive="gDash", ei=0.5, rough=0.4, metal=0),
@@ -111,11 +111,11 @@ def biggest(name, k=1, eps=0.06):
 tw = biggest("Taiwan", eps=0.012)[0]; mx = biggest("Mexico", 2); us = biggest("United States of America")[0]
 TX = [f for f in load("states.geojson") if f["properties"].get("name") == "Texas"][0]
 tx = sorted((prep(r, 0.06, 0.02) for r in rings(TX["geometry"])), key=lambda r: -abs(area(r)) if r else 0)[0]
-LAY("gTw", [2.2, 0.5, R3(GX + uv(121, 23.7)[0]), 0.25]); polypart("gTwLand", "gTw", tw, 0.36, "gTw")
+LAY("gTw", [2.2, 0.5, R3(GX + uv(121, 23.7)[0]), 0.25]); polypart("gTwLand", "gTw", tw, 0.13, "gTwM", y0=0.004)
 LAY("gMx", [16, 0.5, R3(GX + uv(-102, 23)[0]), 0.25])
-for k, r in enumerate(mx): polypart(f"gMxLand{k}", "gMx", r, 0.3, "gMx")
-LAY("gUs", [26, 0.5, R3(GX + uv(-98, 38)[0]), 0.25]); polypart("gUsLand", "gUs", us, 0.3, "gUs")
-LAY("gTx", [6, 0.6, R3(GX + uv(-99, 31)[0]), 0.3]); polypart("gTxLand", "gTx", tx, 0.34, "gTx", y0=0.02)
+for k, r in enumerate(mx): polypart(f"gMxLand{k}", "gMx", r, 0.13, "gMxM", y0=0.004)
+LAY("gUs", [26, 0.5, R3(GX + uv(-98, 38)[0]), 0.25]); polypart("gUsLand", "gUs", us, 0.13, "gUsM", y0=0.004)
+LAY("gTx", [6, 0.6, R3(GX + uv(-99, 31)[0]), 0.3]); polypart("gTxLand", "gTx", tx, 0.13, "gTxM", y0=0.008)
 
 # 城市圖釘：細桿＋圓頭＋底座圓片
 PINS = {"Tw": (120.9, 23.7, "gPinTw"), "Gdl": (-103.35, 20.67, "gPinMx"), "Hou": (-95.37, 29.76, "gPinUs"), "Fw": (-97.33, 32.75, "gPinUs")}
@@ -165,27 +165,37 @@ P(id="gDashSeg", layer="gDash", shape="box", size=[0.42, 0.08, 0.1], rot=[0, R3(
 actions["gDashHi"] = {"type": "pulse", "parts": ["gDashSeg"], "color": "gDash", "glow": 1.4, "freq": 1.2, "halo": 0.6}
 anchors["gDash"] = {"layer": "gDash", "p": [R3((ax + bx) / 2), 0.7, R3((az + bz) / 2)], "dx": 80, "dy": -60}
 
-# 台灣東側海面「棋子」：小廠房（屋頂鋸齒、門、窗帶）＋輸電塔（四腳、橫擔、絕緣子），念到「土地電力有限」升起（genscript 用 shift dy）
-TK = W(123.6, 23.2); tx0, _, tz0 = TK
-LAY("gTok", [2.4, 1.6, R3(tx0 + 0.4), 0.8])
-P(id="gTokBase", layer="gTok", shape="box", size=[2.4, 0.08, 1.4], pos=[R3(tx0 + 0.4), 0.04, tz0], mat="gTokR")
-P(id="gTokBody", layer="gTok", shape="box", size=[1.2, 0.55, 0.8], pos=[R3(tx0), 0.36, tz0], mat="gTok")
-P(id="gTokSaw", layer="gTok", shape="box", size=[0.4, 0.2, 0.8], rot=[0, 0, -25], pos=[0, 0.7, tz0], at=[[R3(tx0 - 0.4), 0, 0], [R3(tx0), 0, 0], [R3(tx0 + 0.4), 0, 0]], mat="gTokR")
-P(id="gTokDoor", layer="gTok", shape="box", size=[0.3, 0.3, 0.02], pos=[R3(tx0 + 0.25), 0.23, R3(tz0 + 0.41)], mat="gTokR")
-P(id="gTokWin", layer="gTok", shape="box", size=[0.5, 0.06, 0.02], pos=[R3(tx0 - 0.25), 0.45, R3(tz0 + 0.41)], mat="gFrame")
-twx = R3(tx0 + 1.25)
+# 台灣東側海面「棋子」：小廠房（鋸齒屋頂、門、窗帶）＋輸電塔（四腳、橫擔、絕緣子），念到「土地電力有限」從海面下升起（genscript shift dy）；r2 放大 2.2 倍（機構必改 2）
+TK = W(124.4, 23.4); tx0, _, tz0 = TK; SC = 2.2
+def tk(v): return R3(v * SC)
+LAY("gTok", [tk(2.4), tk(1.6), R3(tx0 + tk(0.4)), tk(0.8)])
+P(id="gTokBase", layer="gTok", shape="box", size=[tk(2.4), tk(0.08), tk(1.4)], pos=[R3(tx0 + tk(0.4)), tk(0.04), tz0], mat="gTokR")
+P(id="gTokBody", layer="gTok", shape="box", size=[tk(1.2), tk(0.55), tk(0.8)], pos=[tx0, tk(0.36), tz0], mat="gTok")
+P(id="gTokSaw", layer="gTok", shape="box", size=[tk(0.4), tk(0.2), tk(0.8)], rot=[0, 0, -25], pos=[0, tk(0.7), tz0], at=[[R3(tx0 - tk(0.4)), 0, 0], [tx0, 0, 0], [R3(tx0 + tk(0.4)), 0, 0]], mat="gTokR")
+P(id="gTokDoor", layer="gTok", shape="box", size=[tk(0.3), tk(0.3), 0.02], pos=[R3(tx0 + tk(0.25)), tk(0.23), R3(tz0 + tk(0.41))], mat="gTokR")
+P(id="gTokWin", layer="gTok", shape="box", size=[tk(0.5), tk(0.06), 0.02], pos=[R3(tx0 - tk(0.25)), tk(0.45), R3(tz0 + tk(0.41))], mat="gFrame")
+twx = R3(tx0 + tk(1.25))
 for k, (dx, dz) in enumerate([(-0.18, -0.18), (0.18, -0.18), (-0.18, 0.18), (0.18, 0.18)]):
-    P(id=f"gTowLeg{k}", layer="gTok", shape="box", size=[0.04, 1.3, 0.04], rot=[R3(dz * 25), 0, R3(-dx * 25)], pos=[R3(twx + dx * 0.6), 0.7, R3(tz0 + dz * 0.6)], mat="gTower")
-P(id="gTowArm", layer="gTok", shape="box", size=[0.9, 0.04, 0.04], pos=[twx, 1.2, tz0], at=[[0, 0, 0], [0, 0.22, 0]], mat="gTower")
-P(id="gTowIns", layer="gTok", shape="cyl", size=[0.025, 0.12], rot=[90, 0, 0], pos=[0, 1.12, tz0], at=[[R3(twx - 0.4), 0, 0], [R3(twx + 0.4), 0, 0], [R3(twx - 0.4), 0.22, 0], [R3(twx + 0.4), 0.22, 0]], mat="gFrame")
-anchors["gTok"] = {"layer": "gTok", "p": [R3(tx0 + 0.4), 1.4, tz0], "dx": 60, "dy": -80}
-actions["gUsHi"] = {"type": "pulse", "_說明": "市場在美國：美國本土亮", "parts": ["gUsLand", "gTxLand"], "color": "gUs", "glow": 0.6, "freq": 0.5, "halo": 0.4}
+    P(id=f"gTowLeg{k}", layer="gTok", shape="box", size=[tk(0.05), tk(1.3), tk(0.05)], rot=[R3(dz * 25), 0, R3(-dx * 25)], pos=[R3(twx + tk(dx * 0.6)), tk(0.7), R3(tz0 + tk(dz * 0.6))], mat="gTower")
+P(id="gTowArm", layer="gTok", shape="box", size=[tk(0.9), tk(0.05), tk(0.05)], pos=[twx, tk(1.2), tz0], at=[[0, 0, 0], [0, tk(0.22), 0]], mat="gTower")
+P(id="gTowIns", layer="gTok", shape="cyl", size=[tk(0.03), tk(0.12)], rot=[90, 0, 0], pos=[0, tk(1.12), tz0], at=[[R3(twx - tk(0.4)), 0, 0], [R3(twx + tk(0.4)), 0, 0], [R3(twx - tk(0.4)), tk(0.22), 0], [R3(twx + tk(0.4)), tk(0.22), 0]], mat="gFrame")
+# 美墨免稅協議（念到「免稅協議」）：虛線中點立一張文件（白紙＋灰字線＋紅色斜裂線＝不穩；立架支撐）
+anchors["gTok"] = {"layer": "gTok", "p": [R3(tx0 + tk(0.4)), tk(1.4), tz0], "dx": 60, "dy": -80}
+dmx, dmz = R3((ax + bx) / 2 + 1.2), R3((az + bz) / 2)
+LAY("gDoc", [1.4, 1.8, dmx, 0.9])
+P(id="gDocLeg", layer="gDoc", shape="box", size=[0.08, 0.9, 0.08], pos=[dmx, 0.45, R3(dmz - 0.25)], mat="gFrame")
+P(id="gDocFoot", layer="gDoc", shape="box", size=[0.7, 0.04, 0.5], pos=[dmx, 0.02, dmz], mat="gFrame")
+P(id="gDocSheet", layer="gDoc", shape="box", size=[1.1, 1.4, 0.03], rot=[-12, 0, 0], pos=[dmx, 1.05, dmz], mat="gTok")
+P(id="gDocLine", layer="gDoc", shape="box", size=[0.8, 0.05, 0.01], rot=[-12, 0, 0], pos=[0, 0, 0], at=[[dmx, R3(1.45 - i * 0.16), R3(dmz + 0.03 + i * 0.034)] for i in range(5)], mat="gTokR")
+P(id="gDocCrack", layer="gDoc", shape="box", size=[1.3, 0.07, 0.01], rot=[-12, 0, 38], pos=[dmx, 1.05, R3(dmz + 0.04)], mat="gArc")
+anchors["gDoc"] = {"layer": "gDoc", "p": [dmx, 1.8, dmz], "dx": 60, "dy": -80}
+actions["gUsHi"] = {"type": "pulse", "_說明": "市場在美國：美國本土亮", "parts": ["gUsLand", "gTxLand"], "color": "gUs", "glow": 0.9, "freq": 0.5, "halo": 0.4}
 actions["gTwHi"] = {"type": "pulse", "parts": ["gTwLand"], "color": "gTw", "glow": 0.8, "freq": 0.8, "halo": 0.6}
-actions["gMxHi"] = {"type": "pulse", "parts": [f"gMxLand{k}" for k in range(len(mx))], "color": "gMx", "glow": 0.6, "freq": 0.8, "halo": 0.4}
+actions["gMxHi"] = {"type": "pulse", "parts": [f"gMxLand{k}" for k in range(len(mx))], "color": "gMx", "glow": 0.9, "freq": 0.8, "halo": 0.4}
 actions["gTxHi"] = {"type": "pulse", "parts": ["gTxLand"], "color": "gTx", "glow": 0.8, "freq": 0.8, "halo": 0.5}
 anchors.update({"gTw": {"layer": "gTw", "p": W(121, 24.6), "dx": 0, "dy": -100}, "gMx": {"layer": "gMx", "p": W(-102, 24), "dx": 0, "dy": -100}, "gUs": {"layer": "gUs", "p": W(-98, 40), "dx": 0, "dy": -100}})
 for a in anchors.values(): a["p"][1] = a["p"][1] or 0.5
 info = {"GX": GX, "S": S, "pins": {k: W(lon, lat) for k, (lon, lat, _) in PINS.items()}, "twC": W(121, 23.7), "mxC": W(-102, 23.5), "usC": W(-97, 37), "txC": W(-99, 31.3),
-        "pacC": [R3(GX + (uv(121, 25)[0] + uv(-97, 25)[0]) / 2), 0, R3(-uv(121, 27)[1])], "tok": [tx0, 0, tz0]}
+        "pacC": [R3(GX + (uv(121, 25)[0] + uv(-97, 25)[0]) / 2), 0, R3(-uv(121, 27)[1])], "tok": [tx0, 0, tz0], "mxus": [R3((ax + bx) / 2), 0, R3((az + bz) / 2)]}
 json.dump({"palette": palette, "materials": materials, "layers": layers, "parts": parts, "anchors": anchors, "actions": actions, "info": info}, open(os.path.join(HERE, "map-parts.json"), "w"), ensure_ascii=False)
 print(f"map-parts.json：{len(parts)} 零件、{len(layers)} 層、陸地塊 {n}；台灣 {len(tw)} 點、墨西哥 {[len(r) for r in mx]}、美國 {len(us)}、德州 {len(tx)}")

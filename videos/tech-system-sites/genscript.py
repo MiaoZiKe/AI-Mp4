@@ -169,15 +169,16 @@ def gwin(lay, start):   # 地圖站的層：從 start 起才出現（之後跟�
     # 第一次出現前藏起來
     VIS.append(hid(lay, T0, start, 6))
     vis(lay, wins)
-gwin("gPinGdl", "s1:mx"); gwin("gPinFw", "s1:tx"); gwin("gPinHou", "s5:fox"); gwin("gTok", "s6:land"); gwin("gDash", "s6:tariff")
+gwin("gPinGdl", "s1:mx"); gwin("gPinFw", "s1:tx"); gwin("gPinHou", "s5:fox"); gwin("gTok", "s6:land"); gwin("gDash", "s6:tariff"); gwin("gDoc", "s6:tariff")
+never("gHub")
 move("gTok", "s6:land", 14, dy=-1.6)   # 棋子從海面下升起（示意）
 
 # ═════ 各幕 ═════
 P = {}
 # 鏡頭初值（rect-probe 調校後存 shot_tune.json 覆蓋 y、d）
 SH = {
- "d": (DX, 3.0, 165.0, 8), "twMap": (TW[0], 0.0, 16.0, 62), "pac": (PAC[0], 0.0, 300.0, 70), "k": (I["kWok"][0] + 6, 3.0, 46.0, 20), "kBr": (I["kWin"][1]["x"], 3.0, 78.0, 16),
- "p": (PX + 1.5, -1.0, 92.0, 46), "pHub": (PX + 0.5, -4.0, 112.0, 56), "mxMap": (MX[0], 0.0, 70.0, 58), "a": (AX, 11.0, 90.0, 14), "txMap": (TXC[0], 0.0, 95.0, 58),
+ "d": (DX, 3.0, 165.0, 8), "twMap": (TW[0], 0.0, 16.0, 62), "tok": (round((TW[0] + G["tok"][0]) / 2 + 0.8, 2), 0.0, 30.0, 48), "mxus": (G["mxus"][0], 0.0, 46.0, 52), "pac": (PAC[0], 0.0, 300.0, 70), "k": (I["kWok"][0] + 6, 3.0, 46.0, 20), "kBr": (I["kWin"][1]["x"], 3.0, 78.0, 16),
+ "p": (PX + 1.5, -1.0, 92.0, 46), "pHub": (PX + 0.5, -7.0, 112.0, 58), "mxMap": (MX[0], 0.0, 70.0, 58), "a": (AX, 11.0, 90.0, 14), "txMap": (TXC[0], 0.0, 95.0, 58),
  "f": (FX, 3.0, 130.0, 24), "c": (CX, 0.0, 85.0, 55), "e": (EX - 4, 8.0, 50.0, 18), "eWide": (EX, 10.0, 100.0, 14),
 }
 _lp = MODEL["anchors"].get("eLaptop", {}).get("p", [EX + 6, 8, 0])
@@ -187,23 +188,28 @@ def S_(key, at, dur=1): x, y, d, e = SH[key]; return shot(at, x, y, d, e, dur)
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}], "shift": VIS,
  "shot": [S_("d", "start-30"), S_("twMap", "line"), S_("pac", "mx")],
  "run": [r for r in [run("dWhl", "start+20", "s2:start", 70), run("dWhlR", "start+20", "s2:start", 70), run("dLed", "start", "s1:line", 6), run("dBeacon", "start", "s1:line", 6), run("gTwHi", "line", "s2:start", 6), run("gPinTwHi", "line", "s2:start", 6),
-         run("gArcMxFlow", "mx+16", "s2:start", 6), run("gArcTxFlow", "tx+16", "s2:start", 6)] if r],
+         run("gMxHi", "mx", "s2:start", 6), run("gTxHi", "tx", "s2:start", 6), run("gArcMxFlow", "mx+16", "s2:start", 6), run("gArcTxFlow", "tx+16", "s2:start", 6)] if r],
  "labels": [lab("gPinTw", "台灣", "Taiwan", "mint", "line+4", "end", xy=[200, 960], flag="TW"),
             lab("gPinGdl", "墨西哥", "Mexico", "amber", "mx+8", "end", xy=[640, 960], flag="MX"), lab("gPinFw", "德州", "Texas", "blue", "tx-2", "end", xy=[880, 560], flag="US")],
  "overlay": [sec("sites-hook", "start", nxt("s1"), "AI 伺服器都在台灣組？", "", {"q": "q", "line": "line", "mx": "mx", "tx": "tx"}, cut=True)]}
 DM = I.get("D", {}).get("move", 8)
 if has("dMove"): VIS.append({"layer": "dMove", "at": "s1:start+20", "until": FAR, "dur": 70, "dx": I["D"].get("dx", 0), "dz": I["D"].get("dz", DM)})   # 叉車＋棧板＋機櫃整組沿車頭方向（30°）斜出門，加減速 70 幀
 P["s2"] = {"zoom": [{"to": "recipe", "at": "start-10", "dur": 1}],   # 鉤子大字在換到廚房前收掉
- "shot": [S_("k", "start"), S_("kBr", "each", 30)],
- "run": [run("kSteamUp", "start", "s3:start", 6), run("kSteamPuff", "start", "s3:start", 6), run("kFlameHi", "start", "s3:start", 6), run("kBowlSteam", "dish+10", "s3:start", 8)],
+ "shot": [S_("k", "start"), S_("kBr", "each")],
+ "run": [run("kSteamUp", "start", "s3:start", 6), run("kSteamPuff", "start", "s3:start", 6), run("kFlameHi", "start", "s3:start", 6), run("kBowlSteam", "each+80", "s3:start", 8)],
  "labels": [],
  "overlay": [sec("sites-recipe", C, "s3:start", "比喻：餐廳開分店", "", {"shop": "shop", "new": "new", "recipe": "each", "each": "each", "diff": "diff"}, cut=True)]}
 KW = I["kWin"]; KC = I["kCard"]
-for j in range(3):   # 配方卡複本：念到「各地」從本店出單機沿拋物弧飛到三間分店出菜窗（落定）
-    lay = f"kCard{j + 1}"
-    if has(lay): appear(lay, "s2:each+2"); throw(lay, f"s2:each+{8 + j * 5}", 22, 3.0 + j, dx=round(KW[j]["x"] - KC["x"], 2), dy=round(KW[j]["y"] + 0.9 - KC["y"], 2), dz=round(KW[j]["z"] + 0.3 - KC["z"], 2))
-for j in range(3):   # 分店出菜窗：菜從窗內往外（+z）滑出（加減速）
-    if has(f"kDish{j + 1}"): VIS.append({"layer": f"kDish{j + 1}", "at": f"s2:diff+{6 + j * 8}", "until": FAR, "dur": 16, "dz": I.get("K_DISH_DZ", 1.3)})
+def _h(w, k, d): return w.get(k, d)
+for j in range(3):   # 配方卡複本：念到「各地」從本店出單機沿拋物弧飛到三間分店窗旁的卡架（落定）
+    lay = f"kCard{j + 1}"; w = KW[j]; t0 = 8 + j * 6
+    if has(lay):
+        appear(lay, "s2:each+2")
+        throw(lay, f"s2:each+{t0}", 24, 3.0 + j, dx=round(_h(w, "holdX", w["x"]) - KC["x"], 2), dy=round(_h(w, "holdY", w["y"] + 0.9) - KC["y"], 2), dz=round(_h(w, "holdZ", w["z"] + 0.3) - KC["z"], 2))
+    dl = f"kDish{j + 1}"
+    if has(dl):   # 卡片到了（t0＋24）才出菜：窗內藏著→往 +z 滑到窗台（加減速 16 幀）
+        VIS.append(hid(dl, T0, f"s2:each+{t0 + 26}"))
+        VIS.append({"layer": dl, "at": f"s2:each+{t0 + 28}", "until": FAR, "dur": 16, "dz": I.get("K_DISH_DZ", 1.3)})
 # s3 標籤：推車到位後才出（nv＋k×4＋34 幀到位）
 P["s3"] = {"zoom": [{"to": "tw", "at": CC, "dur": 1}],
  "shot": [S_("p", "start"), S_("pHub", "nv")],
@@ -222,8 +228,9 @@ P["s4"] = {"zoom": [{"to": "mx", "at": CC, "dur": 1}],
  "labels": [lab("gPinGdl", "瓜達拉哈拉一帶", "Guadalajara area", "amber", "start+6", "s4:asm-6", xy=[540, 960], flag="MX")] + ([lab("aRack", "整櫃", "Full rack", "amber", "rack", "end", xy=[860, 330])] if "aRack" in MODEL["anchors"] else []),
  "overlay": [sec("sites-mxa", C, "s4:asm", "墨西哥這站", "", {"fox": "fox", "gdl": "gdl"}, cut=True),
              sec("sites-mx", "s4:asm", nxt("s4"), "墨西哥：組整櫃", "", {"fox": "asm", "gdl": "asm", "asm": "asm", "nv": "nv", "rack": "rack"}, cut=True)]}
-for k, lay in enumerate([l for l in ("aTrayBot", "aTrayMid", "aTrayTop") if has(l)]):
-    VIS.append({"layer": lay, "at": f"s4:asm+{10 + k * 10}", "until": FAR, "dur": 18, "dz": -float(I.get("A_PUSH", 6))})   # 托盤沿滑軌推入到底（只沿 −z）
+if has("aPush"):
+    pv = I.get("A_PUSH_VEC", [0, 6])
+    move("aPush", "s4:asm+12", 24, dx=pv[0], dz=pv[1])   # 托盤建在插入終點；開場到 asm+12 停在推車上，之後沿滑軌（機櫃法線）推入，加減速
 P["s5"] = {"zoom": [{"to": "tx", "at": CC, "dur": 1}],
  "shot": [S_("txMap", "start"), S_("f", "wis2"), S_("c", "nv2")],
  "run": [r for r in [run("gTxHi", "start", "s5:wis2", 6), run("gPinFwHi", "wis", "s5:wis2", 6), run("gPinHouHi", "fox", "s5:wis2", 6),
@@ -233,10 +240,11 @@ P["s5"] = {"zoom": [{"to": "tx", "at": CC, "dur": 1}],
              sec("sites-fw", "s5:wis2", "s5:nv2", "德州：緯創沃斯堡新廠", "", {"wis": "wis2", "fw": "fw", "open": "open"}, cut=True),
              sec("sites-mod", "s5:nv2", nxt("s5"), "德州：做運算模組", "", {"nv": "nvsay", "mod": "mod"}, cut=True)]}
 P["s6"] = {"zoom": [{"to": "why", "at": CC, "dur": 1}],
- "shot": [S_("pac", "start")],
- "run": [r for r in [run("gTwHi", "land", "s7:start", 6), run("gUsHi", "mkt", "s7:start", 6), run("gDashHi", "tariff", "s7:start", 6)] if r],
+ "shot": [S_("pac", "start"), S_("tok", "land", 24), S_("mxus", "mkt+15", 24)],
+ "run": [run("gTwHi", "land", "s7:start", 6), run("gUsHi", "mkt", "s7:start", 6), run("gDashHi", "tariff", "s7:start", 6)],
  "labels": [],
- "overlay": [sec("sites-why", C, nxt("s6"), "緯創董事長提到三點", "限緯創", {"why": "why", "wis": "wis", "land": "land", "mkt": "mkt", "tariff": "tariff"}, cut=True)]}
+ "overlay": [sec("sites-why", C, "s6:land", "緯創董事長提到三點", "限緯創", {"why": "why", "wis": "wis", "land": "land", "mkt": "mkt", "tariff": "tariff"}, cut=True),
+             sec("sites-why", "s6:land", nxt("s6"), "緯創董事長提到三點", "限緯創", {"why": "land", "wis": "land", "land": "land", "mkt": "mkt", "tariff": "tariff"}, cut=True, noLogo=True)]}   # 鏡頭開始移動後，卡片不再放 LOGO（公司卡期間單一靜止鏡頭）
 P["s7"] = {"zoom": [{"to": "you", "at": CC, "dur": 1}],
  "shot": [S_("pac", "start"), S_("e", "next"), S_("eWide", "rack", 30)],
  "run": [r for r in [run("gPinTwHi", "open", "s7:next", 6), run("gPinGdlHi", "open", "s7:next", 6), run("gPinFwHi", "open", "s7:next", 6)] if r],
@@ -245,7 +253,7 @@ P["s7"] = {"zoom": [{"to": "you", "at": CC, "dur": 1}],
             lab("gPinFw", "開了沒？", "Open yet?", "blue", "news+40", "s7:next-6", xy=[860, 330], flag="US")],
  "overlay": [sec("sites-news", C, "s7:next", "看新聞留意兩件事", "", {"news": "news", "open": "open", "lay": "layer"}, cut=True),
              sec("sites-next", "s7:next", nxt("s7"), "下一集", "", {"next": "next", "nb": "nb", "rack": "rack", "diff": "diff"}, cut=True)]}
-if has("eTray"): VIS.append({"layer": "eTray", "at": "s7:rack+6", "until": FAR, "dur": 18, "dz": float(I.get("E_PULL", 6.0))})   # 托盤沿滑軌抽出一層（加減速）
+if has("eTray"): VIS.append({"layer": "eTray", "at": "s7:rack+34", "until": FAR, "dur": 20, "dz": float(I.get("E_PULL", 6.0))})   # 托盤沿滑軌抽出一層（加減速）
 P["s7"]["run"].append(run("eLed", "next", "s9:end", 6))
 P["s8"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
  "shot": [S_("eWide", "start", 1)],
@@ -272,7 +280,7 @@ out = {"slug": SLUG, "title": "AI 伺服器都在台灣組？台灣、墨西哥�
        "channel": {"name": "科技透明圈", "tag": "系統廠：組裝地點", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b",
                  "_說明": "旁白金手指（#96）；本棒不配音（系統廠配音聊天室負責），時間軸先依字數估，配音到後 align 對齊"},
-       "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "layout": "fill", "scanBand": 0.3},
+       "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "layout": "fill", "scanBand": 0.3, "crosshair": False},
        "cover": {"title": ["AI 伺服器", "都在台灣組？"], "sub": "台灣・墨西哥・德州", "frame": 40}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
 bad = []

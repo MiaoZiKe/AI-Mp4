@@ -171,8 +171,9 @@ const Mod: React.FC<P> = ({ o, f, k }) => {
 const Why: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, wi = on(f, T(o, "wis")), ld = on(f, T(o, "land")), mk = on(f, T(o, "mkt")), tr = on(f, T(o, "tariff"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <LogoPlate id="wistron" x={24} y={CT + 10} w={240} h={74} a={wi} lh={36} />
-    <text x={144} y={CT + 120} textAnchor="middle" style={zh(28, H.text, 900)} opacity={al(wi)}>緯創董事長</text>
+    {(o as any).noLogo ? <><text x={144} y={CT + 70} textAnchor="middle" style={zh(32, H.text, 900)}>緯創董事長</text><text x={144} y={CT + 110} textAnchor="middle" style={zh(26, H.text2, 800)}>提到三點</text></>
+      : <><LogoPlate id="wistron" x={24} y={CT + 10} w={240} h={74} a={wi} lh={36} />
+        <text x={144} y={CT + 120} textAnchor="middle" style={zh(28, H.text, 900)} opacity={al(wi)}>緯創董事長</text></>}
     <text x={60} y={CT + 196} style={zh(90, H.lineSoft, 900)} opacity={al(wi)}>“</text>
     <line x1={290} y1={CT + 4} x2={290} y2={CT + 236} stroke={H.lineSoft} strokeWidth={3} />
     <Row x={320} y={CT + 52} t="台灣土地、電力有限" c={TWC} a={ld} px={34} />
