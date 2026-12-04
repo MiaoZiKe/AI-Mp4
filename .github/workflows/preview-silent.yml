@@ -1,0 +1,95 @@
+# 無聲預覽 MP4（12-04 Andy：要看預覽；能給 GitHub Actions 就放上去做）：推到 ci/preview/** 分支即觸發。
+# 分支根目錄 ci-job.txt 第一行＝slug。4 台分段渲（render-range.mjs，1080×1920 無聲、含字卡）→ concat → 縮 720×1280
+# → 用 git add -f 提交 out-preview/<slug>-silent-720p.mp4 回同一分支（[skip ci]）。不送 TTS、不用金鑰。
+name: preview-silent
+on:
+  push:
+    branches: ["ci/preview/**"]
+permissions:
+  contents: write
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PW_VER: "1.63.0"
+jobs:
+  plan:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    outputs:
+      slug: ${{ steps.p.outputs.slug }}
+      ranges: ${{ steps.p.outputs.ranges }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          S=$(head -1 ci-job.txt); echo "slug=$S" >> $GITHUB_OUTPUT
+          python3 - "$S" >> $GITHUB_OUTPUT <<'PY'
+          import json,sys
+          n=json.load(open(f'videos/{sys.argv[1]}/storyboard.json'))['totalFrames']; k=4; step=-(-n//k)
+          r=[{"k":i,"a":i*step,"b":min(n,(i+1)*step)-1} for i in range(k) if i*step<n]
+          print("ranges="+json.dumps(r))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        r: ${{ fromJson(needs.plan.outputs.ranges) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/cache@v4
+        id: nm
+        with:
+          path: node_modules
+          key: nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - uses: actions/cache@v4
+        id: pw
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ env.PW_VER }}-shell
+      - uses: actions/cache@v4
+        with:
+          path: public/fonts
+          key: fonts-${{ hashFiles('scripts/fetch-fonts.mjs', 'package-lock.json') }}
+      - name: 系統字型與瀏覽器
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-jetbrains-mono fonts-wqy-zenhei python3-numpy >/dev/null
+          fc-cache -f >/dev/null
+          [ "${{ steps.pw.outputs.cache-hit }}" = "true" ] || npx -y playwright@$PW_VER install --only-shell chromium
+          B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
+          if ldd "$B" | grep -q "not found"; then npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
+          echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"
+      - name: 渲染 ${{ matrix.r.a }}–${{ matrix.r.b }}
+        run: |
+          export DISABLE_FROM_SURFACE=1; mkdir -p out/chunks
+          THREE_CONCURRENCY=2 RENDER_TIMEOUT_MS=180000 node scripts/three/render-range.mjs ${{ needs.plan.outputs.slug }} ${{ matrix.r.a }} ${{ matrix.r.b }} out/chunks/c${{ matrix.r.k }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c${{ matrix.r.k }}
+          path: out/chunks/c${{ matrix.r.k }}.mp4
+          retention-days: 3
+          compression-level: 0
+  merge:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: chunks, merge-multiple: true }
+      - name: 接起來、縮 720p、提交
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          S=${{ needs.plan.outputs.slug }}; mkdir -p out-preview
+          for f in $(ls chunks/c*.mp4 | sort -V); do echo "file '$PWD/$f'"; done > list.txt; cat list.txt
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy full.mp4
+          O=out-preview/$S-silent-720p.mp4
+          ffmpeg -v error -y -i full.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -crf 20 -preset medium -pix_fmt yuv420p -movflags +faststart -an $O
+          ffprobe -v error -show_entries format=duration:stream=width,height,nb_frames -of compact $O | tee -a $GITHUB_STEP_SUMMARY
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f $O && git commit -qm "無聲預覽 $S 720p [skip ci]" && git push

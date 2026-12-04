@@ -1636,13 +1636,13 @@
      {
       "id": "rLed",
       "at": "start-30",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s3:start"
      },
      {
       "id": "rFanSpin",
       "at": "start-30",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s3:start"
      }
     ],
@@ -1675,9 +1675,9 @@
      }
     ]
    },
-   "durationSec": 5.4,
-   "holdSec": 0.35,
-   "pauseAfter": 0.35
+   "durationSec": 5.8,
+   "holdSec": 0.8,
+   "pauseAfter": 0.8
   },
   {
    "id": "s2",
@@ -1740,7 +1740,7 @@
      {
       "id": "rPrintGlow",
       "at": "print",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s3:start"
      }
     ],
@@ -1787,10 +1787,10 @@
      }
     ]
    },
-   "durationSec": 4.5,
-   "holdSec": 0.35,
+   "durationSec": 5.0,
+   "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 0.8
   },
   {
    "id": "s3",
@@ -1865,13 +1865,13 @@
      {
       "id": "tFrameGlow",
       "at": "pos",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s6:start"
      },
      {
       "id": "tSockGlow",
       "at": "port",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s6:start"
      }
     ],
@@ -1932,10 +1932,10 @@
      }
     ]
    },
-   "durationSec": 5.1,
-   "holdSec": 0.35,
+   "durationSec": 5.6,
+   "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 0.8
   },
   {
    "id": "s4",
@@ -1980,19 +1980,19 @@
      {
       "id": "tEqCWhl",
       "at": "s4:build-12",
-      "ramp": 40,
+      "ramp": 80,
       "until": "s14:end"
      },
      {
       "id": "tEqFWhl",
       "at": "s4:build+12",
-      "ramp": 40,
+      "ramp": 80,
       "until": "s14:end"
      },
      {
       "id": "tEqOWhl",
       "at": "s4:arrive-2",
-      "ramp": 40,
+      "ramp": 80,
       "until": "s14:end"
      }
     ],
@@ -2064,9 +2064,9 @@
      }
     ]
    },
-   "durationSec": 3.1,
-   "holdSec": 0.35,
-   "pauseAfter": 0.35
+   "durationSec": 3.5,
+   "holdSec": 0.8,
+   "pauseAfter": 0.8
   },
   {
    "id": "s5",
@@ -2211,9 +2211,9 @@
      }
     ]
    },
-   "durationSec": 2.3,
-   "holdSec": 0.35,
-   "pauseAfter": 0.35
+   "durationSec": 2.7,
+   "holdSec": 0.8,
+   "pauseAfter": 0.8
   },
   {
    "id": "s6",
@@ -2291,37 +2291,37 @@
      {
       "id": "mGpuHi",
       "at": "gpu",
-      "ramp": 6,
+      "ramp": 12,
       "until": "cpu"
      },
      {
       "id": "mCpuHi",
       "at": "cpu",
-      "ramp": 6,
+      "ramp": 12,
       "until": "dpu"
      },
      {
       "id": "mDpuHi",
       "at": "dpu",
-      "ramp": 6,
+      "ramp": 12,
       "until": "how"
      },
      {
       "id": "mGridGlow",
       "at": "how",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s7:start"
      },
      {
       "id": "mTraceFlow",
       "at": "how",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s8:start"
      },
      {
       "id": "mFanSpin",
       "at": "start",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s8:start"
      }
     ],
@@ -2404,10 +2404,10 @@
      }
     ]
    },
-   "durationSec": 7.6,
-   "holdSec": 0.35,
+   "durationSec": 8.1,
+   "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 0.8
   },
   {
    "id": "s7",
@@ -2530,9 +2530,9 @@
      }
     ]
    },
-   "durationSec": 4.4,
-   "holdSec": 0.35,
-   "pauseAfter": 0.35
+   "durationSec": 4.8,
+   "holdSec": 0.8,
+   "pauseAfter": 0.8
   },
   {
    "id": "s8",
@@ -2605,61 +2605,61 @@
      {
       "id": "hGpu0",
       "at": "eight-2",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s10:start"
      },
      {
       "id": "hGpu1",
       "at": "eight+5",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s10:start"
      },
      {
       "id": "hGpu2",
       "at": "eight+12",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s10:start"
      },
      {
       "id": "hGpu3",
       "at": "eight+19",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s10:start"
      },
      {
       "id": "hGpu4",
       "at": "eight+26",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s10:start"
      },
      {
       "id": "hGpu5",
       "at": "eight+33",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s10:start"
      },
      {
       "id": "hGpu6",
       "at": "eight+40",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s10:start"
      },
      {
       "id": "hGpu7",
       "at": "eight+47",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s10:start"
      },
      {
       "id": "hLinkGlow",
       "at": "link",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s10:start"
      },
      {
       "id": "hLinkFlow",
       "at": "link",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s10:start"
      }
     ],
@@ -2723,10 +2723,10 @@
      }
     ]
    },
-   "durationSec": 7.0,
-   "holdSec": 0.35,
+   "durationSec": 7.5,
+   "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 0.8
   },
   {
    "id": "s9",
@@ -2791,7 +2791,7 @@
      {
       "id": "hFanSpin",
       "at": "psu+6",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s10:start"
      }
     ],
@@ -2877,9 +2877,9 @@
      }
     ]
    },
-   "durationSec": 2.9,
-   "holdSec": 0.35,
-   "pauseAfter": 0.35
+   "durationSec": 3.3,
+   "holdSec": 0.8,
+   "pauseAfter": 0.8
   },
   {
    "id": "s10",
@@ -2946,13 +2946,13 @@
      {
       "id": "kConnGlow",
       "at": "deco+8",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s11:start"
      },
      {
       "id": "kKitWhl",
       "at": "s10:kit-14",
-      "ramp": 36,
+      "ramp": 72,
       "until": "s14:end"
      }
     ],
@@ -3018,9 +3018,9 @@
      }
     ]
    },
-   "durationSec": 4.6,
-   "holdSec": 0.35,
-   "pauseAfter": 0.35
+   "durationSec": 5.0,
+   "holdSec": 0.8,
+   "pauseAfter": 0.8
   },
   {
    "id": "s11",
@@ -3100,31 +3100,31 @@
      {
       "id": "vLedL",
       "at": "asus",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s12:start"
      },
      {
       "id": "vLedR",
       "at": "gb",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s12:start"
      },
      {
       "id": "vInL",
       "at": "board",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s12:start"
      },
      {
       "id": "vInR",
       "at": "board",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s12:start"
      },
      {
       "id": "vFanSpin",
       "at": "start",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s12:start"
      }
     ],
@@ -3160,10 +3160,10 @@
      }
     ]
    },
-   "durationSec": 4.4,
-   "holdSec": 0.35,
+   "durationSec": 4.8,
+   "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 0.8
   },
   {
    "id": "s12",
@@ -3237,25 +3237,25 @@
      {
       "id": "lOutGlow",
       "at": "start",
-      "ramp": 4,
+      "ramp": 8,
       "until": "case"
      },
      {
       "id": "lCaseHi",
       "at": "case",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s14:end"
      },
      {
       "id": "lPsuHi",
       "at": "psu-6",
-      "ramp": 4,
+      "ramp": 8,
       "until": "s14:end"
      },
      {
       "id": "lFanSpin",
       "at": "psu+6",
-      "ramp": 6,
+      "ramp": 12,
       "until": "s14:end"
      }
     ],
@@ -3334,10 +3334,10 @@
      }
     ]
    },
-   "durationSec": 3.8,
-   "holdSec": 0.35,
+   "durationSec": 4.2,
+   "holdSec": 0.8,
    "headSec": 0.15,
-   "pauseAfter": 0.35
+   "pauseAfter": 0.8
   },
   {
    "id": "s13",
@@ -3409,8 +3409,8 @@
      }
     ]
    },
-   "durationSec": 3.6,
-   "holdSec": 0.35,
+   "durationSec": 4.0,
+   "holdSec": 0.8,
    "headSec": 0.15
   },
   {

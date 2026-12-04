@@ -52,6 +52,9 @@ S = [
  ["留言「參考設計」", "我把完整解說", "傳給你。"], ["Comment \"reference design\"", "and I'll send you", "the full explainer."],
  [("kw", "參考設計"), ("send", "完整解說")], ["參考設計"], ["示意動畫"], 0.15),
 ]
+# v7（照 tech-upstream run-v7.sh）：TECH_HOLD 幕間停頓（預設 0.35＝舊版；v7 乙案 0.80，tail≈0.95）、TECH_RAMP 動作／推鏡 ramp（預設 6；v7 12）
+HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.35"))
+RAMP = int(os.environ.get("TECH_RAMP", "6"))
 SUBST = json.load(open(os.path.join(HERE, "..", "..", "scripts", "three", "tts-subst.json")))["subst"]
 def tts_of(nar):
     t = nar.replace("AI", "A I")
@@ -66,7 +69,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", ""), (sid, c)
     for b in BAN: assert b not in nar and b not in "".join(zh), ("禁用字", sid, b)
     nch = len(re.sub(r"[，。？！、；：「」\s]", "", nar))
-    hold = 0.35   # tech-andy-fixes 第 47 條：HOLD 0.35、ALIGN_GAP_MAX=0.5（念完到下一幕開口 0.30–0.80）
+    hold = HOLD_SEC   # v6＝0.35；v7 TECH_HOLD=0.80（12-04 乙案）
     dur = round(0.2 + head + nch / 5.2 + hold, 1)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": tts_of(nar),
           "subtitle": {"zh": "\n".join(zh), "en": " | ".join(en)},
@@ -85,7 +88,7 @@ scenes.append({"id": "s14", "beat": "end", "silent": True, "durationSec": 3.2, "
 FAR = "s14:start+400"
 T0 = "s1:start-40"
 def run(i, at, until=None, ramp=6, **kw):
-    d = {"id": i, "at": at, "ramp": ramp}
+    d = {"id": i, "at": at, "ramp": max(1, round(ramp * RAMP / 6))}   # TECH_RAMP 等比放大
     if until: d["until"] = until
     d.update(kw); return d
 def lab(part, text, en, color, at, until, xy=None, **kw):
@@ -94,6 +97,7 @@ def lab(part, text, en, color, at, until, xy=None, **kw):
     d.update(kw); return d
 YAW = [0.0]
 def shot(at, x, y, d, elev, dur=30, yaw=None):
+    if dur > 1: dur = max(dur, RAMP)   # 推鏡最短 TECH_RAMP 幀
     o = {"at": at, "dur": dur, "x": x, "y": y, "d": d, "elev": elev}
     if yaw is not None and abs(yaw - YAW[0]) > 1e-6: o["yaw"] = round(yaw - YAW[0], 4); YAW[0] = yaw
     return o
