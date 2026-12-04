@@ -158,7 +158,7 @@ def arc_grow(name, at, step=2):
         if has(lay):
             # 先把地圖站預設的時間窗拿掉，改成「念到後依序出現、到 s7:next 一起收」
             VIS[:] = [v for v in VIS if v.get("layer") != lay]
-            vis(lay, [(at_off(at, s * step), "s2:start"), ("s4:start", "s4:asm"), ("s5:start", "s5:wis2"), ("s6:start", "s7:next")])
+            vis(lay, [(at_off(at, s * step), "s2:start"), ("s4:start", "s4:asm"), ("s5:start", "s5:wis2"), ("s6:start", "s6:land"), ("s7:start", "s7:next")])   # s6 推近棋子與美墨時不放弧線（近景光點過大）
 arc_grow("Mx", "s1:mx", 2); arc_grow("Tx", "s1:tx", 2)
 def gwin(lay, start):   # 地圖站的層：從 start 起才出現（之後跟著地圖站時間窗）
     if not has(lay): return
@@ -177,7 +177,7 @@ move("gTok", "s6:land", 14, dy=-1.6)   # 棋子從海面下升起（示意）
 P = {}
 # 鏡頭初值（rect-probe 調校後存 shot_tune.json 覆蓋 y、d）
 SH = {
- "d": (DX, 3.0, 165.0, 8), "twMap": (TW[0], 0.0, 16.0, 62), "tok": (round((TW[0] + G["tok"][0]) / 2 + 0.8, 2), 0.0, 30.0, 48), "mxus": (G["mxus"][0], 1.5, 46.0, 52), "pac": (PAC[0], 0.0, 300.0, 70), "k": (I["kWok"][0] + 6, 3.0, 46.0, 20), "kBr": (I["kWin"][1]["x"], 3.0, 78.0, 16),
+ "d": (DX, 3.0, 165.0, 8), "twMap": (TW[0], 0.0, 16.0, 62), "tok": (round((TW[0] + G["tok"][0]) / 2, 2), 0.0, 50.0, 50), "mxus": (G["mxus"][0], 1.5, 46.0, 52), "pac": (PAC[0], 0.0, 300.0, 70), "k": (I["kWok"][0] + 6, 3.0, 46.0, 20), "kBr": (I["kWin"][1]["x"], 3.0, 78.0, 16),
  "p": (PX + 1.5, -1.0, 92.0, 46), "pHub": (PX + 0.5, -7.0, 112.0, 58), "mxMap": (MX[0], 0.0, 70.0, 58), "a": (AX, 9.0, 120.0, 24), "txMap": (TXC[0], 0.0, 95.0, 58),
  "f": (FX, 3.0, 130.0, 24), "c": (CX, 0.0, 85.0, 55), "e": (EX - 4, 8.0, 50.0, 18), "eWide": (EX, 10.0, 100.0, 14),
 }

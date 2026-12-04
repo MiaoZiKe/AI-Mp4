@@ -58,7 +58,7 @@ def prep(ring, eps, minA):
     return r
 def load(fn): return json.load(open(os.path.join(NE, fn)))["features"]
 
-palette = {"gSea": "#A9CBE3", "gSeaEdge": "#9FBFD6", "gLand": "#C9D0DA", "gLandSide": "#C3CAD4", "gTw": "#1FB5A3", "gMx": "#E59A3A", "gUs": "#7F93D9", "gTx": "#4D63C6",
+palette = {"gSea": "#7FB0D8", "gSeaEdge": "#9FBFD6", "gLand": "#EEF0F3", "gLandSide": "#C3CAD4", "gTw": "#1FB5A3", "gMx": "#E59A3A", "gUs": "#7F93D9", "gTx": "#4D63C6",
            "gPinTw": "#0E8C7E", "gPinMx": "#B86A12", "gPinUs": "#3348A8", "gArc": "#FF4FA3", "gDash": "#FFD54A", "gGrid": "#AFC6D8", "gFrame": "#5C6B80", "gWood": "#8A6A4A",
            "gTok": "#F3F5F8", "gTokR": "#5E6B82", "gTower": "#7D8CA6", "gFlow": "#22C2B0"}
 M = lambda kind, color, **o: dict(kind=kind, color=color, **o)
@@ -190,7 +190,7 @@ P(id="gDocLine", layer="gDoc", shape="box", size=[0.8, 0.05, 0.01], rot=[-12, 0,
 P(id="gDocCrack", layer="gDoc", shape="box", size=[1.3, 0.07, 0.01], rot=[-12, 0, 38], pos=[dmx, 1.05, R3(dmz + 0.04)], mat="gArc")
 anchors["gDoc"] = {"layer": "gDoc", "p": [dmx, 1.8, dmz], "dx": 60, "dy": -80}
 actions["gUsHi"] = {"type": "pulse", "_說明": "市場在美國：美國本土亮", "parts": ["gUsLand", "gTxLand"], "color": "gUs", "glow": 0.9, "freq": 0.5, "halo": 0.4}
-actions["gTwHi"] = {"type": "pulse", "parts": ["gTwLand"], "color": "gTw", "glow": 0.8, "freq": 0.8, "halo": 0.6}
+actions["gTwHi"] = {"type": "pulse", "parts": ["gTwLand"], "color": "gTw", "glow": 1.5, "freq": 0.8, "halo": 0.8}
 actions["gMxHi"] = {"type": "pulse", "parts": [f"gMxLand{k}" for k in range(len(mx))], "color": "gMx", "glow": 0.9, "freq": 0.8, "halo": 0.4}
 actions["gTxHi"] = {"type": "pulse", "parts": ["gTxLand"], "color": "gTx", "glow": 0.8, "freq": 0.8, "halo": 0.5}
 anchors.update({"gTw": {"layer": "gTw", "p": W(121, 24.6), "dx": 0, "dy": -100}, "gMx": {"layer": "gMx", "p": W(-102, 24), "dx": 0, "dy": -100}, "gUs": {"layer": "gUs", "p": W(-98, 40), "dx": 0, "dy": -100}})
