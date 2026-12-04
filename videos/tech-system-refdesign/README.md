@@ -72,3 +72,11 @@
 - 建議 1（f1299「散熱」引線壓過合攏中的右側板）：`hFan` 錨點由風扇框右角（GX+12.2）移到中右（GX+8.2），引線在機殼內側落下，不經過右側板。
 - 六項檢查：validate 0 error（210 warning，同類）｜layout-check 0 error、4 warning｜card-overlap 0 error、0 warning｜kinematics 0 error｜flow 0 error（2 條）｜precheck 0 error、0 warning。
 - 抽格（全新資料夾＋FORCE=1，全解析度，本機不進 git）：`out/fix-r4-final/`：1295–1305 逐幀、1314、1670–1696 逐幀、s12 每 15 幀（1611–1746）、1701。1670–1681 托盤都還在畫面下緣外（機櫃空位維持空的），1682–1686 從字卡後方沿滑軌往上推進、全程不透明，1694 到位、1695 交棒無跳動。
+
+## v7（12/04 子室：方案 B 念稿＋乙案步調）
+- 念稿：tw-rotation claude/tc-system-voice-plan-v7 ec13ceb 方案 B（另一套做法／哪幾樣／一百多款，「種」0 筆；主控 12-04 裁示為正本）。
+- 步調：`run-v7.sh`（TECH_HOLD 0.80、TECH_RAMP 12、ALIGN_TRANS 15、SILENCE/GAP 1.0、PACE v7）；genscript 讀 TECH_HOLD／TECH_RAMP。
+- 無聲時間軸 2025 幀＝67.5 秒；tech-checks（ci/check/refdesign-v7）六項 0 error（layout 4 warning、precheck 1 warning）。
+- 無聲預覽：ci/preview/refdesign-v7 cebec2f `out-preview/tech-system-refdesign-silent-720p.mp4`（720×1280、67.5 秒）。
+- 配音：第 1 抽 f0 144.1 不合格（音高高）；第 2 抽 429 未生成，等 12-05 16:00 重置（見 docs/tts-ledger.md）。
+- 待配音後重看：標籤 <45 幀（s7「100 多種組合」43、s9「散熱」36、s12「風扇」41）。
