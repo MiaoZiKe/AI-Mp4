@@ -160,9 +160,9 @@ const Mod: React.FC<P> = ({ o, f, k }) => {
     <text x={24} y={CT + 176} style={zh(34, H.amber, 900)} opacity={al(md)}>運算模組</text>
     <text x={24} y={CT + 220} style={zh(26, H.text2, 800)} opacity={al(md)}>GB300 超級晶片模組</text>
     <g opacity={al(md)}><rect x={x0} y={y0} width={540} height={196} fill="#2F7A4A" stroke="#1F4F33" strokeWidth={3} />
-      {[0, 1].map((i) => <g key={i}><rect x={x0 + 24 + i * 186} y={y0 + 30} width={160} height={136} fill="#C9CED8" stroke="#5E6B82" strokeWidth={3} />
-        <rect x={x0 + 64 + i * 186} y={y0 + 62} width={80} height={72} fill="#3E4A60" />
-        {[0, 1, 2, 3].map((j) => <rect key={j} x={x0 + 36 + i * 186 + (j % 2) * 112} y={y0 + 44 + Math.floor(j / 2) * 64} width={24} height={44} fill="#8D9BB5" />)}</g>)}
+      {[0, 1].map((i) => <g key={i}><rect x={x0 + 24 + i * 186} y={y0 + 24} width={160} height={124} fill="#C9CED8" stroke="#5E6B82" strokeWidth={3} />
+        <rect x={x0 + 64 + i * 186} y={y0 + 50} width={80} height={72} fill="#3E4A60" />
+        {[0, 1, 2, 3].map((j) => <rect key={j} x={x0 + 36 + i * 186 + (j % 2) * 112} y={y0 + 36 + Math.floor(j / 2) * 60} width={24} height={40} fill="#8D9BB5" />)}</g>)}
       <rect x={x0 + 404} y={y0 + 48} width={110} height={100} fill="#C9CED8" stroke="#5E6B82" strokeWidth={3} /><rect x={x0 + 430} y={y0 + 74} width={58} height={48} fill="#3E4A60" />
       <text x={x0 + 190} y={y0 + 190} textAnchor="middle" style={zh(24, "#FFFFFF", 800)}>繪圖晶片 ×2</text><text x={x0 + 459} y={y0 + 190} textAnchor="middle" style={zh(24, "#FFFFFF", 800)}>處理器</text></g>
   </Sv></Card>);
@@ -182,7 +182,7 @@ const Why: React.FC<P> = ({ o, f, k }) => {
 };
 // ── sites-news：看新聞留意兩件事＋層級小圖（常見分法）──
 const News: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, nw = on(f, T(o, "news")), op = on(f, T(o, "open")), ly = on(f, T(o, "layer"));
+  const W = o.w ?? 952, Hh = o.h ?? 330, nw = on(f, T(o, "news")), op = on(f, T(o, "open")), ly = on(f, T(o, "lay"));
   const lv = [["L6", "主板"], ["L10", "整台"], ["L11", "整櫃"]];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <text x={30} y={CT + 44} style={zh(30, H.text2, 800)} opacity={al(nw)}>看到系統廠新聞，留意：</text>
@@ -191,7 +191,7 @@ const News: React.FC<P> = ({ o, f, k }) => {
     <line x1={500} y1={CT + 4} x2={500} y2={CT + 236} stroke={H.lineSoft} strokeWidth={3} />
     {lv.map(([a, b], i) => <g key={a} opacity={al(ly)}><rect x={530} y={CT + 166 - i * 66} width={300} height={56} fill="#FFFFFF" stroke={BLUE} strokeWidth={2.5} />
       <text x={550} y={CT + 204 - i * 66} style={zh(28, BLUE, 900)}>{a}</text><text x={640} y={CT + 204 - i * 66} style={zh(28, H.text, 900)}>{b}</text></g>)}
-    <text x={850} y={CT + 44} textAnchor="middle" style={zh(24, H.text2, 800)} opacity={al(ly)}>常見分法</text>
+    <text x={530} y={CT + 252} style={zh(24, H.text2, 800)} opacity={al(ly)}>常見分法</text>
     <path d={`M850,${CT + 210} V${CT + 76}`} stroke={STEEL} strokeWidth={4} opacity={al(ly)} /><path d={`M850,${CT + 64} l-10,16 h20 Z`} fill={STEEL} opacity={al(ly)} />
   </Sv></Card>);
 };
@@ -203,8 +203,8 @@ const Next: React.FC<P> = ({ o, f, k }) => {
       <path d={`M30,${CT + 192} h300 l-24,22 h-252 Z`} fill="#C9CED8" stroke={STEEL} strokeWidth={3} /></g>
     <text x={180} y={CT + 246} textAnchor="middle" style={zh(28, H.text, 900)} opacity={al(nb)}>組筆電</text>
     <text x={476} y={CT + 136} textAnchor="middle" style={zh(56, H.amber, 900)} opacity={al(df)}>vs</text>
-    <g opacity={al(rk)}><rect x={690} y={CT + 6} width={120} height={214} fill="#2B2F36" stroke={STEEL} strokeWidth={3} />
-      {Array.from({ length: 12 }, (_, i) => <rect key={i} x={700} y={CT + 16 + i * 17} width={100} height={12} fill={i === 5 || i === 6 ? "#5E6B82" : "#8E9BB0"} />)}</g>
+    <g opacity={al(rk)}><rect x={690} y={CT + 6} width={120} height={196} fill="#2B2F36" stroke={STEEL} strokeWidth={3} />
+      {Array.from({ length: 11 }, (_, i) => <rect key={i} x={700} y={CT + 16 + i * 16.5} width={100} height={12} fill={i === 5 || i === 6 ? "#5E6B82" : "#8E9BB0"} />)}</g>
     <text x={750} y={CT + 246} textAnchor="middle" style={zh(28, H.text, 900)} opacity={al(rk)}>組一櫃伺服器</text>
     <text x={476} y={CT + 46} textAnchor="middle" style={zh(30, H.text2, 800)} opacity={al(nx)}>差在哪</text>
   </Sv></Card>);

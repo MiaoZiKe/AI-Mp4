@@ -425,7 +425,7 @@ Object.assign(palette, {
   grassC: "#6F9A5C", leafC: "#4F8B4F", leafD: "#3E7443", barkC: "#6B4A2E", flameC: "#4FA8FF", steamC: "#FFFFFF", foodG: "#5FAF4A", foodO: "#E58A3A", foodR: "#C25E45", soupC: "#D9A04A",
   riceC: "#F4EFE2", shopA: "#A9C9C3", shopB: "#DCC9A2", shopC: "#B3C0D6", awnA: "#3F8C85", awnB: "#C0894A", awnC: "#5A73A0", binC: "#3A73C4", lineW: "#F2F4F7", carA: "#5C6B80", carB: "#C9CED6",
   carC: "#7A8C6E", glassB: "#9CC3E0", nickelC: "#C8CDD3", laptopC: "#B7BDC7", keyC: "#2A2E35", tableC: "#C9B497", tileW: "#F1F3F5", hoodC: "#C9D0D8", interC2: "#4A3F38", warmC: "#FFD9A0",
-  roadC: "#34373D", fenceC: "#7F8A96", signC: "#E9EEF4", stripeK: "#22262E", bpad: "#1E2228", edgeLnC: "#B8C4D4",
+  roadC: "#34373D", fenceC: "#7F8A96", signC: "#E9EEF4", hbmSC: "#C3CAD4", dieKC: "#1E2638", fillC: "#B9A27A", lidEC: "#8A929E", stripeK: "#22262E", bpad: "#1E2228", edgeLnC: "#B8C4D4",
 });
 Object.assign(materials, {
   conc: M("std", "concC", { rough: 0.92, metal: 0 }), concD: M("std", "concD", { rough: 0.9, metal: 0 }), asph: M("std", "asphC", { rough: 0.95, metal: 0 }), asphD: M("std", "asphD", { rough: 0.95, metal: 0 }),
@@ -445,6 +445,8 @@ Object.assign(materials, {
   warm: M("std", "warmC", { emissive: "warmC", ei: 0.8, rough: 0.5, metal: 0 }), road: M("std", "roadC", { rough: 0.95, metal: 0 }), fence: M("std", "fenceC", { rough: 0.5, metal: 0.6, env: 0.3 }),
   sign: M("std", "signC", { emissive: "signC", ei: 0.25, rough: 0.5, metal: 0 }), stripeK: M("std", "stripeK", { rough: 0.6, metal: 0 }), bpad: M("std", "bpad", { rough: 0.95, metal: 0 }),
   edgeLn: M("std", "edgeLnC", { rough: 0.4, metal: 0.6, env: 0.5 }),
+  hbmS: M("std", "hbmSC", { rough: 0.3, metal: 0.75, env: 0.7, tex: "brushed", texScale: 0.5 }), dieK: M("phys", "dieKC", { rough: 0.08, metal: 0.5, clearcoat: 1, env: 1.0 }),
+  wokIn: M("phys", "dark", { rough: 0.25, metal: 0.7, clearcoat: 0.6, env: 0.8 }), fill: M("std", "fillC", { rough: 0.6, metal: 0 }), lidE: M("std", "lidEC", { rough: 0.5, metal: 0.6, env: 0.4 }),
 });
 
 // ═════ S-06 共用積木 ═════
@@ -480,6 +482,8 @@ const CMPFRONT = (p, L, cx, y, zf) => {
   P({ id: `${p}L`, layer: L, shape: "box", size: [0.05, 0.05, 0.02], pos: [R2(cx + 0.66), 0, R2(zf + 0.01)], at: [[0, R2(y + U * 0.7), 0], [0, R2(y + U * 0.3), 0]], mat: "okLamp" });
   P({ id: `${p}T`, layer: L, shape: "box", size: [0.32, 0.07, 0.1], pos: [R2(cx - 1.95), R2(y + U * 0.16), R2(zf + 0.04)], mat: "mark" });
   P({ id: `${p}N`, layer: L, shape: "box", size: [0.36, 0.12, 0.012], pos: [R2(cx + 1.0), R2(y + U * 0.5), R2(zf + 0.006)], mat: "silk" });
+  P({ id: `${p}Ts`, layer: L, shape: "cyl", size: [0.07, 0.08], pos: [0, R2(y + U * 0.5), R2(zf + 0.04)], at: [[R2(cx - 2.13), 0, 0], [R2(cx + 2.13), 0, 0]], mat: "chrome" });
+  P({ id: `${p}Lp`, layer: L, shape: "box", size: [0.5, 0.03, 0.015], pos: [R2(cx + 1.0), R2(y + U * 0.22), R2(zf + 0.006)], mat: "pocket" });
   return `${p}L`;
 };
 // ── 機櫃內的一層（kind：cmp 運算托盤、sw 交換托盤、psu 電源層、tor 管理交換器、blank 盲板）；回傳狀態燈 id ──
@@ -487,8 +491,13 @@ const TD = 9;   // 托盤深 90 cm
 const SLOT = (p, L, kind, cx, y, zf, n = 1) => {
   const h = U * n, zr = zf - TD;
   if (kind === "cmp" || kind === "sw") {
-    BOX(`${p}B`, L, cx - 2.2, cx + 2.2, y + 0.02, y + U - 0.02, zr, zf - 0.06, "rack");
-    P({ id: `${p}S`, layer: L, shape: "box", size: [4.36, 0.012, 0.03], pos: [cx, R2(y + U - 0.014), 0], at: [0.3, 0.62].map((u) => [0, 0, R2(zf - TD * u)]), mat: "seam" });
+    // 12-04 r2：托盤本體改拉絲金屬、上下層之間留 0.07 縫（抽出時看得出一層一層）；上蓋分三片（接縫）、前緣深色壓條＋兩排上蓋螺絲、空白銘板、後段通風槽
+    BOX(`${p}B`, L, cx - 2.2, cx + 2.2, y + 0.035, y + U - 0.035, zr, zf - 0.06, kind === "sw" ? "steel2" : "gunm");
+    P({ id: `${p}S`, layer: L, shape: "box", size: [4.36, 0.012, 0.04], pos: [cx, R2(y + U - 0.03), 0], at: [0.3, 0.62].map((u) => [0, 0, R2(zf - TD * u)]), mat: "pocket" });
+    P({ id: `${p}Lf`, layer: L, shape: "box", size: [4.4, 0.015, 0.25], pos: [cx, R2(y + U - 0.03), R2(zf - 0.19)], mat: "dark" });
+    P({ id: `${p}Ls`, layer: L, shape: "cyl", size: [0.035, 0.012], rot: V, pos: [0, R2(y + U - 0.028), 0], at: [0.3, 0.62].flatMap((u) => [-1.9, -0.6, 0.6, 1.9].map((dx) => [R2(cx + dx), 0, R2(zf - TD * u + 0.1)])), mat: "chrome" });
+    P({ id: `${p}Lb`, layer: L, shape: "box", size: [0.9, 0.01, 0.6], pos: [R2(cx - 1.2), R2(y + U - 0.03), R2(zf - TD * 0.15)], mat: "silk" });
+    P({ id: `${p}Lv`, layer: L, shape: "box", size: [0.08, 0.012, 0.9], pos: [0, R2(y + U - 0.03), R2(zf - TD * 0.82)], at: XS(14, cx - 1.95, 0.3).map((x) => [x, 0, 0]), mat: "pocket" });
     P({ id: `${p}R`, layer: L, shape: "box", size: [0.05, 0.15, R2(TD * 0.92)], pos: [0, R2(y + U * 0.5), R2(zf - TD / 2 - 0.05)], at: [[R2(cx - 2.25), 0, 0], [R2(cx + 2.25), 0, 0]], mat: "steel2" });
     P({ id: `${p}Q`, layer: L, shape: "cyl", size: [0.08, 0.65], pos: [0, R2(y + U * 0.5), R2(zr - 0.325)], at: [[R2(cx - 1.95), 0, 0], [R2(cx + 1.95), 0, 0]], mat: "chrome" });
   }
@@ -725,15 +734,15 @@ P({ id: "dLevS", layer: "dDock", shape: "box", size: [16.05, 0.08, 0.06], pos: [
 // 地面黃色斑馬線（行人穿越區）＋兩側黃色走道線
 P({ id: "dZeb", layer: "dDock", shape: "box", size: [0.8, 0.02, 4.6], pos: [0, 0.01, 13.4], at: XS(32, DX - 24.8, 1.6).map((x) => [x, 0, 0]), mat: "warnY" });
 P({ id: "dZebE", layer: "dDock", shape: "box", size: [52, 0.02, 0.18], pos: [DX, 0.012, 0], at: [[0, 0, 10.9], [0, 0, 15.9]], mat: "warnY" });
-P({ id: "dLane", layer: "dDock", shape: "box", size: [0.25, 0.02, 9.5], pos: [0, 0.012, 5.6], at: [[R2(DX - 7.5), 0, 0], [R2(DX + 7.5), 0, 0]], mat: "warnY" });
+P({ id: "dLane", layer: "dDock", shape: "box", size: [0.25, 0.02, 9.5], pos: [0, 0.012, 5.6], at: [[R2(DX - 13.5), 0, 0], [R2(DX + 13.5), 0, 0]], mat: "warnY" });
 // 牆面（壓型鋼板：分塊接縫、直紋）
-const DOW = 14, DOH = 31;   // 門洞半寬、高
+const DOW = 17, DOH = 31;   // 門洞半寬、高（12-04 r2：加寬到 3.4 m，叉車斜出門時車身也看得到）
 BOX("dWallL", "dDock", DX - 28, DX - DOW, 0, 40, DWZ - 1, DWZ, "ext");
 BOX("dWallR", "dDock", DX + DOW, DX + 28, 0, 40, DWZ - 1, DWZ, "ext");
 BOX("dWallT", "dDock", DX - DOW, DX + DOW, DOH, 40, DWZ - 1, DWZ, "ext");
-P({ id: "dWallRib", layer: "dDock", shape: "box", size: [0.12, 40, 0.06], pos: [0, 20, R2(DWZ + 0.03)], at: [-27, -25.5, -24, -22.5, -21, -19.5, -18, -16.5, -15, 15, 16.5, 18, 19.5, 21, 22.5, 24, 25.5, 27].map((x) => [R2(DX + x), 0, 0]), mat: "seam" });
+P({ id: "dWallRib", layer: "dDock", shape: "box", size: [0.12, 40, 0.06], pos: [0, 20, R2(DWZ + 0.03)], at: XS(37, -27, 1.5).filter((x) => Math.abs(x) > DOW + 0.6).map((x) => [R2(DX + x), 0, 0]), mat: "seam" });
 P({ id: "dWallH", layer: "dDock", shape: "box", size: [56, 0.08, 0.07], pos: [DX, 0, R2(DWZ + 0.035)], at: [13.5, 27].map((y) => [0, y, 0]), mat: "seam" });
-BOX("dWallBase", "dDock", DX - 28, DX + 28, 0, 1.2, DWZ, DWZ + 0.25, "concD");
+P({ id: "dWallBase", layer: "dDock", shape: "box", size: [R2(28 - DOW - 0.5), 1.2, 0.25], pos: [0, 0.6, R2(DWZ + 0.125)], at: [[R2(DX - (28 + DOW + 0.5) / 2), 0, 0], [R2(DX + (28 + DOW + 0.5) / 2), 0, 0]], mat: "concD" });
 // 捲門：門框角鋼、兩側導軌、上方捲軸箱（端蓋、馬達、鏈條）、捲片（橫紋）、底桿＋橡膠條＋拉環
 P({ id: "dFrmV", layer: "dDock", shape: "box", size: [0.5, R2(DOH), 0.35], pos: [0, R2(DOH / 2), R2(DWZ + 0.17)], at: [[R2(DX - DOW - 0.25), 0, 0], [R2(DX + DOW + 0.25), 0, 0]], mat: "steel" });
 BOX("dFrmH", "dDock", DX - DOW - 0.5, DX + DOW + 0.5, DOH, DOH + 0.5, DWZ, DWZ + 0.35, "steel");
@@ -764,15 +773,15 @@ SPH("dLtJ", "dDock", 0.25, R2(DX + DOW + 2.0), 14.6, R2(DWZ + 0.35), "dark");
 BOX("dLtHead", "dDock", DX + DOW + 1.3, DX + DOW + 2.7, 13.6, 14.9, DWZ + 4.0, DWZ + 5.2, "dark");
 P({ id: "dLtLens", layer: "dDock", shape: "cyl", size: [0.5, 0.06], rot: V, pos: [R2(DX + DOW + 2.0), 13.57, R2(DWZ + 4.6)], mat: "ffu" });
 P({ id: "dLtFin", layer: "dDock", shape: "box", size: [1.4, 0.3, 0.05], pos: [R2(DX + DOW + 2.0), 15.05, 0], at: [4.2, 4.5, 4.8, 5.1].map((z) => [0, 0, R2(DWZ + z)]), mat: "dark" });
-P({ id: "dWp", layer: "dDock", shape: "box", size: [1.2, 0.9, 0.7], pos: [0, 37.5, R2(DWZ + 0.35)], at: [[R2(DX - 18), 0, 0], [R2(DX + 18), 0, 0]], mat: "dark" });
-P({ id: "dWpL", layer: "dDock", shape: "box", size: [1.0, 0.06, 0.5], pos: [0, 37.02, R2(DWZ + 0.4)], at: [[R2(DX - 18), 0, 0], [R2(DX + 18), 0, 0]], mat: "ffu" });
+P({ id: "dWp", layer: "dDock", shape: "box", size: [1.2, 0.9, 0.7], pos: [0, 37.5, R2(DWZ + 0.35)], at: [[R2(DX - 21), 0, 0], [R2(DX + 21), 0, 0]], mat: "dark" });
+P({ id: "dWpL", layer: "dDock", shape: "box", size: [1.0, 0.06, 0.5], pos: [0, 37.02, R2(DWZ + 0.4)], at: [[R2(DX - 21), 0, 0], [R2(DX + 21), 0, 0]], mat: "ffu" });
 BOX("dSig", "dDock", DX - DOW - 2.6, DX - DOW - 1.4, 11, 13.4, DWZ, DWZ + 0.5, "dark");
 P({ id: "dSigR", layer: "dDock", shape: "cyl", size: [0.38, 0.08], pos: [R2(DX - DOW - 2.0), 12.8, R2(DWZ + 0.52)], mat: "lampOff" });
 P({ id: "dSigG", layer: "dDock", shape: "cyl", size: [0.38, 0.08], pos: [R2(DX - DOW - 2.0), 11.6, R2(DWZ + 0.52)], mat: "lampG" });
 BOX("dCtl", "dDock", DX - DOW - 2.7, DX - DOW - 1.3, 8.0, 10.0, DWZ, DWZ + 0.5, "panel2");
 P({ id: "dCtlB", layer: "dDock", shape: "cyl", size: [0.16, 0.1], pos: [R2(DX - DOW - 2.0), 0, R2(DWZ + 0.53)], at: [9.5, 9.0, 8.5].map((y) => [0, y, 0]), mat: "dark" });
 P({ id: "dCtlE", layer: "dDock", shape: "cyl", size: [0.2, 0.14], pos: [R2(DX - DOW - 2.0), 8.3, R2(DWZ + 0.55)], mat: "estop" });
-PIPE("dCtlCd", "dDock", [[R2(DX - DOW - 2.0), 10, R2(DWZ + 0.15)], [R2(DX - DOW - 2.0), 30, R2(DWZ + 0.15)]], 0.1, "panel2");
+PIPE("dCtlCd", "dDock", [[R2(DX - DOW - 2.0), 10, R2(DWZ + 0.1)], [R2(DX - DOW - 2.0), 30, R2(DWZ + 0.1)]], 0.1, "panel2");
 // 室內（門後）：後牆、天花燈條、兩組貨架（立柱＋橫梁＋紙箱）
 BOX("dInBack", "dDock", DX - 28, DX + 28, 0, 40, -46, -45, "plaster");
 P({ id: "dInLt", layer: "dDock", shape: "box", size: [0.4, 0.3, 14], pos: [0, 38.5, -20], at: [-9, 0, 9].map((x) => [R2(DX + x), 0, 0]), mat: "ffu" });
@@ -806,7 +815,11 @@ P({ id: "dFoamS", layer: "dMove", shape: "box", size: [0.72, 0.04, 0.72], pos: [
 // 叉車（面朝 +z，貨叉伸進棧板）：車身、配重、座椅、方向盤、護頂架、門架（外內柱、橫梁、起升油缸、鏈條）、貨架擋板、貨叉、前後輪、燈
 const FKM = R2(DPZ - PLD / 2 - 0.6);   // 門架前緣 z
 const FK = (n) => `dFk${n}`;
-BOX(FK("Body"), "dMove", DX - 5.8, DX + 5.8, 1.3, 5.6, FKM - 19, FKM - 1.8, "fork");
+const DMN = parts.length;   // dMove 第一個叉車零件（之後整層一起繞棧板中心轉 D_YAW）
+BOX(FK("Body"), "dMove", DX - 3.9, DX + 3.9, 1.3, 5.6, FKM - 19, FKM - 1.8, "fork");
+P({ id: FK("Skirt"), layer: "dMove", shape: "box", size: [1.9, 4.3, 6.8], pos: [0, 3.45, R2(FKM - 11.0)], at: [[R2(DX - 4.85), 0, 0], [R2(DX + 4.85), 0, 0]], mat: "fork" });
+P({ id: FK("SkirtS"), layer: "dMove", shape: "box", size: [1.92, 0.06, 6.82], pos: [0, 4.6, R2(FKM - 11.0)], at: [[R2(DX - 4.85), 0, 0], [R2(DX + 4.85), 0, 0]], mat: "seam" });
+P({ id: FK("Arch"), layer: "dMove", shape: "box", size: [0.25, 0.25, 5.8], pos: [0, 5.45, R2(FKM - 4.9)], at: [[R2(DX - 3.95), 0, 0], [R2(DX + 3.95), 0, 0]], mat: "dark" });
 P({ id: FK("Cw"), layer: "dMove", shape: "slab", size: [11.6, 7.4, 5.0], r: 1.2, pos: [DX, R2(1.0 + 3.7), R2(FKM - 21.4)], mat: "dark" });
 P({ id: FK("CwS"), layer: "dMove", shape: "box", size: [11.62, 0.08, 0.08], pos: [DX, 0, R2(FKM - 18.92)], at: [3, 6].map((y) => [0, y, 0]), mat: "seam" });
 BOX(FK("Hood"), "dMove", DX - 4.6, DX + 4.6, 5.6, 7.6, FKM - 18.6, FKM - 9.5, "fork");
@@ -816,13 +829,13 @@ P({ id: FK("SeatB"), layer: "dMove", shape: "box", size: [4.2, 4.2, 0.8], rot: [
 P({ id: FK("Col"), layer: "dMove", shape: "cyl", size: [0.3, 5.0], rot: [-60, 0, 0], pos: [DX, 8.2, R2(FKM - 5.4)], mat: "dark" });
 P({ id: FK("Stw"), layer: "dMove", shape: "tube", size: [1.4, 1.15, 0.25], rot: [-60, 0, 0], pos: [DX, 10.4, R2(FKM - 6.7)], mat: "rubber" });
 BOX(FK("Dash"), "dMove", DX - 4.6, DX + 4.6, 5.6, 7.2, FKM - 5.6, FKM - 1.8, "fork");
-BOX(FK("Step"), "dMove", DX - 6.2, DX - 5.8, 2.2, 2.5, FKM - 9, FKM - 5, "grate");
+BOX(FK("Step"), "dMove", DX - 6.3, DX - 5.8, 2.2, 2.5, FKM - 12.5, FKM - 8.5, "grate");
 P({ id: FK("Name"), layer: "dMove", shape: "box", size: [0.04, 1.2, 2.4], pos: [R2(DX + 5.82), 4.2, R2(FKM - 12)], mat: "silk" });
-P({ id: FK("Post"), layer: "dMove", shape: "box", size: [0.5, 15.0, 0.5], pos: [0, 14.1, 0], at: [[DX - 5.4, 0, FKM - 2.6], [DX + 5.4, 0, FKM - 2.6], [DX - 5.4, 0, FKM - 15.8], [DX + 5.4, 0, FKM - 15.8]].map((p) => p.map(R2)), mat: "dark" });
-P({ id: FK("RoofX"), layer: "dMove", shape: "box", size: [11.3, 0.5, 0.5], pos: [DX, 21.6, 0], at: [[0, 0, R2(FKM - 2.6)], [0, 0, R2(FKM - 15.8)]], mat: "dark" });
-P({ id: FK("RoofZ"), layer: "dMove", shape: "box", size: [0.25, 0.25, 13.2], pos: [0, 21.7, R2(FKM - 9.2)], at: XS(10, DX - 5.4, 1.2).map((x) => [x, 0, 0]), mat: "dark" });
+P({ id: FK("Post"), layer: "dMove", shape: "box", size: [0.5, 15.0, 0.5], pos: [0, 14.1, 0], at: [[DX - 4.35, 0, FKM - 2.6], [DX + 4.35, 0, FKM - 2.6], [DX - 4.35, 0, FKM - 15.8], [DX + 4.35, 0, FKM - 15.8]].map((p) => p.map(R2)), mat: "dark" });
+P({ id: FK("RoofX"), layer: "dMove", shape: "box", size: [9.2, 0.5, 0.5], pos: [DX, 21.6, 0], at: [[0, 0, R2(FKM - 2.6)], [0, 0, R2(FKM - 15.8)]], mat: "dark" });
+P({ id: FK("RoofZ"), layer: "dMove", shape: "box", size: [0.25, 0.25, 13.2], pos: [0, 21.7, R2(FKM - 9.2)], at: XS(8, DX - 4.2, 1.2).map((x) => [x, 0, 0]), mat: "dark" });
 P({ id: FK("Beacon"), layer: "dMove", shape: "cyl", size: [0.45, 0.8], rot: V, pos: [R2(DX - 3.6), 22.3, R2(FKM - 14.8)], mat: "lampY" });
-P({ id: FK("Head"), layer: "dMove", shape: "cyl", size: [0.45, 0.4], pos: [0, 19.8, R2(FKM - 2.15)], at: [[R2(DX - 5.4), 0, 0], [R2(DX + 5.4), 0, 0]], mat: "ffu" });
+P({ id: FK("Head"), layer: "dMove", shape: "cyl", size: [0.45, 0.4], pos: [0, 19.8, R2(FKM - 2.15)], at: [[R2(DX - 4.35), 0, 0], [R2(DX + 4.35), 0, 0]], mat: "ffu" });
 P({ id: FK("Tail"), layer: "dMove", shape: "box", size: [0.8, 0.5, 0.1], pos: [0, 6.0, R2(FKM - 23.95)], at: [[R2(DX - 4.2), 0, 0], [R2(DX + 4.2), 0, 0]], mat: "lampR" });
 P({ id: FK("Fend"), layer: "dMove", shape: "box", size: [2.2, 0.3, 6.4], pos: [0, 5.75, R2(FKM - 4.9)], at: [[R2(DX - 5.0), 0, 0], [R2(DX + 5.0), 0, 0]], mat: "dark" });
 // 門架：外柱、內柱、橫梁、起升油缸（缸筒＋活塞桿）、鏈條、傾斜油缸
@@ -843,7 +856,7 @@ P({ id: FK("ForkH"), layer: "dMove", shape: "box", size: [1.2, 0.5, 12.6], pos: 
 // 輪子（軸沿 x；前輪大、後輪小）
 const DFR = 2.6, DRR = 2.0;
 const D_WHL = WJOIN(WHEEL("dWf0", "dMove", DX - 5.0, DFR, FKM - 4.9, DFR, 1.9, "x"), WHEEL("dWf1", "dMove", DX + 5.0, DFR, FKM - 4.9, DFR, 1.9, "x"),
-  WHEEL("dWr0", "dMove", DX - 4.8, DRR, FKM - 17.0, DRR, 1.5, "x"), WHEEL("dWr1", "dMove", DX + 4.8, DRR, FKM - 17.0, DRR, 1.5, "x"));
+  WHEEL("dWr0", "dMove", DX - 4.8, DRR, FKM - 16.6, DRR, 1.5, "x"), WHEEL("dWr1", "dMove", DX + 4.8, DRR, FKM - 16.6, DRR, 1.5, "x"));
 const D_MOVE = 8;
 // 前後輪半徑不同，各自一個轉角：前輪寫在 dWhl、後輪寫在 dWhlR（genscript 同一段 run 觸發兩個）
 { const f = WJOIN(...["dWf0", "dWf1"].map((k) => ({ ids: D_WHL.ids.filter((i) => i.startsWith(k)), piv: {} }))); f.piv = Object.fromEntries(f.ids.map((i) => [i, D_WHL.piv[i]]));
@@ -852,6 +865,25 @@ const D_MOVE = 8;
   WACT("dWhlR", r, "x", D_MOVE, DRR, "叉車後輪（半徑 2.0）：轉角＝位移 8÷2.0；和 dWhl 同一段觸發"); }
 actions.dLed = { type: "pulse", _說明: "機櫃各層狀態燈待命閃爍（出貨前測試完成）", parts: DR.leds, color: "okC", glow: 0.9, freq: 1.2, halo: 0.15 };
 actions.dBeacon = { type: "pulse", _說明: "叉車行駛警示燈", parts: [FK("Beacon")], color: "lampY", glow: 1.2, freq: 1.6, halo: 0.5 };
+// 12-04 r2：叉車＋棧板＋機櫃整組繞棧板中心轉 D_YAW（叉車在機櫃左後方斜出捲門，正面鏡頭看得到車身側面、門架與貨叉）；
+// 行進方向＝車頭方向（sin, 0, cos）×8；輪軸跟著轉（繞 Ry·x 軸正轉＝往車頭方向滾）。genscript 的 dMove 位移請用 info.D.dx／dz。
+const D_YAW = 30;
+const ROTY = (layer, deg, px, pz) => {
+  const t = deg * D2R, c = Math.cos(t), sn = Math.sin(t), ry = (v) => [v[0] * c + v[2] * sn, v[1], -v[0] * sn + v[2] * c];
+  const mul = (A, B) => A.map((r) => [0, 1, 2].map((j) => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j]));
+  const RX = (a) => [[1, 0, 0], [0, Math.cos(a), -Math.sin(a)], [0, Math.sin(a), Math.cos(a)]], RYm = (a) => [[Math.cos(a), 0, Math.sin(a)], [0, 1, 0], [-Math.sin(a), 0, Math.cos(a)]], RZ = (a) => [[Math.cos(a), -Math.sin(a), 0], [Math.sin(a), Math.cos(a), 0], [0, 0, 1]];
+  const P3 = (p) => { const q = ry([p[0] - px, p[1], p[2] - pz]); return [R2(q[0] + px), R2(q[1]), R2(q[2] + pz)]; };
+  for (const q of parts) { if (q.layer !== layer) continue;
+    q.pos = P3(q.pos); if (q.at) q.at = q.at.map((o) => ry([o[0], o[1], o[2] ?? 0]).map(R2));
+    const [a, b, g] = (q.rot ?? [0, 0, 0]).map((d) => d * D2R), Mx = mul(RYm(t), mul(RZ(g), mul(RYm(b), RX(a))));
+    const beta = Math.asin(Math.max(-1, Math.min(1, -Mx[2][0]))); let al, ga;
+    if (Math.abs(Math.cos(beta)) > 1e-6) { al = Math.atan2(Mx[2][1], Mx[2][2]); ga = Math.atan2(Mx[1][0], Mx[0][0]); } else { al = Math.atan2(-Mx[1][2], Mx[1][1]); ga = 0; }
+    q.rot = [al, beta, ga].map((r) => R2(r / D2R)); }
+  return { P3, ry };
+};
+const DROT = ROTY("dMove", D_YAW, DX, DPZ);
+for (const k of ["dWhl", "dWhlR"]) { const ac = actions[k]; ac.axis = DROT.ry([1, 0, 0]).map(R2); for (const id in ac.pivots) ac.pivots[id] = DROT.P3(ac.pivots[id]); ac._說明 += `；整組轉 ${D_YAW}°，輪軸＝${JSON.stringify(ac.axis)}`; }
+const D_DX = R2(D_MOVE * Math.sin(D_YAW * D2R)), D_DZ = R2(D_MOVE * Math.cos(D_YAW * D2R));
 
 // ═════ 站 K：餐廳（x 60；1 單位≈30 cm）═════
 const KX = 60;
@@ -891,11 +923,13 @@ P({ id: "kFlame", layer: "kKitchen", shape: "tube", size: [0.42, 0.33, 0.06], ro
 P({ id: "kFlameT", layer: "kKitchen", shape: "sphere", size: [0.07], scale: [1, 2.6, 1], pos: [0, R2(SH + 0.3), 0], at: BUR.flatMap(([x, z]) => Array.from({ length: 10 }, (_, i) => { const [dx, dz] = pol(i * 36, 0.38); return [R2(x + dx), 0, R2(z + dz)]; })), mat: "flame" });
 // 炒鍋（鍋身分三圈＋鍋底＋油亮內面＋菜＋長柄）、湯鍋
 const [WX, WZ] = BUR[0], WY = R2(SH + 0.24);
-P({ id: "kWok", layer: "kKitchen", shape: "tube", size: [0.75, 0.68, 0.14], rot: V, pos: [WX, R2(WY + 0.07), WZ], mat: "dark" });
-P({ id: "kWok1", layer: "kKitchen", shape: "tube", size: [1.0, 0.92, 0.14], rot: V, pos: [WX, R2(WY + 0.2), WZ], mat: "dark" });
-P({ id: "kWok2", layer: "kKitchen", shape: "tube", size: [1.2, 1.11, 0.14], rot: V, pos: [WX, R2(WY + 0.33), WZ], mat: "dark" });
-P({ id: "kWokRim", layer: "kKitchen", shape: "tube", size: [1.24, 1.14, 0.05], rot: V, pos: [WX, R2(WY + 0.41), WZ], mat: "steel" });
-P({ id: "kWokB", layer: "kKitchen", shape: "cyl", size: [0.7, 0.06], rot: V, pos: [WX, R2(WY + 0.03), WZ], mat: "chromeD" in materials ? "chromeD" : "dark" });
+// 12-04 r2：炒鍋改平滑曲面：五段開口錐面接成弧形鍋身（外面＝鑄鐵深灰；內面用鏡射翻面，從上方看得到油亮內壁），鍋底小平面、捲邊
+const WOKP = [[0.35, 0], [0.62, 0.05], [0.85, 0.13], [1.02, 0.24], [1.14, 0.35], [1.2, 0.45]];
+WOKP.slice(1).forEach(([r1, h1], k) => { const [r0, h0] = WOKP[k], h = R2(h1 - h0), yc = R2(WY + (h0 + h1) / 2);
+  P({ id: `kWokO${k}`, layer: "kKitchen", shape: "cone", size: [r1, r0, h], rot: [-90, 0, 0], pos: [WX, yc, WZ], mat: "dark" });
+  P({ id: `kWokI${k}`, layer: "kKitchen", shape: "cone", size: [r1, r0, h], scale: [-1, 1, 1], rot: [-90, 0, 0], pos: [WX, yc, WZ], mat: "wokIn" }); });
+P({ id: "kWokRim", layer: "kKitchen", shape: "tube", size: [1.23, 1.17, 0.04], rot: V, pos: [WX, R2(WY + 0.45), WZ], mat: "steel" });
+P({ id: "kWokB", layer: "kKitchen", shape: "cyl", size: [0.36, 0.02], rot: V, pos: [WX, R2(WY + 0.01), WZ], mat: "wokIn" });
 P({ id: "kWokF", layer: "kKitchen", shape: "sphere", size: [0.17], scale: [1, 0.6, 1], pos: [WX, R2(WY + 0.17), WZ], at: Array.from({ length: 12 }, (_, i) => { const [dx, dz] = pol(i * 30 + rnd() * 20, 0.2 + (i % 3) * 0.16); return [dx, R2(rnd() * 0.05), dz]; }), mat: "foodG" });
 P({ id: "kWokF2", layer: "kKitchen", shape: "sphere", size: [0.13], scale: [1.3, 0.5, 1], pos: [WX, R2(WY + 0.2), WZ], at: Array.from({ length: 7 }, (_, i) => { const [dx, dz] = pol(i * 51 + 20, 0.3 + (i % 2) * 0.18); return [dx, 0, dz]; }), mat: "foodO" });
 HXC("kWokH", "kKitchen", 0.07, WX + 1.2, WX + 2.9, R2(WY + 0.42), WZ, "steel");
@@ -1122,19 +1156,19 @@ P({ id: "pRkBinF", layer: "pRack", shape: "box", size: [1.6, 0.7, 0.4], pos: [0,
 P({ id: "pRkBinL", layer: "pRack", shape: "box", size: [0.9, 0.35, 0.02], pos: [0, 0.2, 2.01], at: BINS, mat: "paper" });
 P({ id: "pRkBr", layer: "pRack", shape: "box", size: [0.08, 6.0, 0.08], rot: [0, 0, 32], pos: [R2(RKX1 + 0.05), 0, 0], at: [[0, 4.6, -9.0], [0, 12.6, -9.0]], mat: "steel" });
 // 四台推車（初始在組裝區外側；genscript 用 shift 推進）
-const P_CART_D = { pCase: { axis: "x", d: 28 }, pTray: { axis: "x", d: -28 }, pCold: { axis: "z", d: -28 }, pPsu: { axis: "z", d: -28 } };
+const P_CART_D = { pCase: { axis: "x", d: 28 }, pTray: { axis: "x", d: -28 }, pCold: { axis: "x", d: 28 }, pPsu: { axis: "x", d: -28 } };   // 12-04 r2：冷板車、電源車改從側面沿 z＝15.5 推進（不從 2D 卡片底下穿過）
 const PFIN = { pCase: [PX - 5.8, 6.5], pTray: [PX + 5.8, 6.5], pCold: [PX - 2.4, 15.5], pPsu: [PX + 2.6, 15.5] };
 const PST = Object.fromEntries(Object.entries(PFIN).map(([k, [x, z]]) => [k, P_CART_D[k].axis === "x" ? [R2(x - P_CART_D[k].d), z] : [x, R2(z - P_CART_D[k].d)]]));
 { const [x, z] = PST.pCase; LAY("pCase", [6.4, 10, x, 4.5]); const c = CARTS("pCaseK", "pCase", x, z, 5.4, 9.8, { axle: "z", tail: [-1, 0] }); CHASSIS("pCaseI", "pCase", x, c.top, R2(z + 4.3)); WACT("pWhlCase", c.whl, "z", P_CART_D.pCase.d, CR, "機殼推車輪子（軸沿 z）：轉角＝−位移÷0.6（往 +x 推 28 單位）；推完停住"); }
 { const [x, z] = PST.pTray; LAY("pTray", [6.4, 10, x, 4.5]); const c = CARTS("pTrayK", "pTray", x, z, 5.4, 9.8, { axle: "z", tail: [1, 0] }); TRAYOPEN("pTrayI", "pTray", x, c.top, R2(z + 4.3)); WACT("pWhlTray", c.whl, "z", P_CART_D.pTray.d, CR, "托盤推車輪子（軸沿 z）：往 −x 推 28 單位；推完停住"); }
-{ const [x, z] = PST.pCold; LAY("pCold", [5, 10, x, 4.5]); const c = CARTS("pColdK", "pCold", x, z, 4.4, 5.6, { axle: "x", tail: [0, 1] });
+{ const [x, z] = PST.pCold; LAY("pCold", [5, 10, x, 4.5]); const c = CARTS("pColdK", "pCold", x, z, 4.4, 5.6, { axle: "z", tail: [-1, 0] });
   BOX("pColdFm", "pCold", x - 1.9, x + 1.9, c.top, c.top + 0.5, z - 2.3, z + 1.9, "rubber");
   [[-0.95, -1.15], [0.95, -1.15], [-0.95, 0.85], [0.95, 0.85]].forEach(([dx, dz], i) => COLDPLATE(`pColdP${i}`, "pCold", R2(x + dx), R2(c.top + 0.5), R2(z + dz), 1.5));
-  WACT("pWhlCold", c.whl, "x", P_CART_D.pCold.d, CR, "冷板推車輪子（軸沿 x）：往 −z 推 28 單位＝繞 +x 負轉；推完停住"); }
-{ const [x, z] = PST.pPsu; LAY("pPsu", [5, 10, x, 4.5]); const c = CARTS("pPsuK", "pPsu", x, z, 4.4, 7.4, { axle: "x", tail: [0, 1] });
+  WACT("pWhlCold", c.whl, "z", P_CART_D.pCold.d, CR, "冷板推車輪子（軸沿 z）：往 +x 推 28 單位＝繞 +z 負轉（轉角＝位移÷0.6）；推完停住"); }
+{ const [x, z] = PST.pPsu; LAY("pPsu", [5, 10, x, 4.5]); const c = CARTS("pPsuK", "pPsu", x, z, 4.4, 7.4, { axle: "z", tail: [1, 0] });
   [-1.35, -0.45, 0.45, 1.35].forEach((dx, i) => PSUMOD(`pPsuM${i}`, "pPsu", R2(x + dx), c.top, R2(z - 3.2), 0.73, 0.42, 6.0, { wire: 0.3 }));
   P({ id: "pPsuSep", layer: "pPsu", shape: "box", size: [0.08, 0.5, 6.2], pos: [0, R2(c.top + 0.25), R2(z - 0.2)], at: [-1.8, -0.9, 0, 0.9, 1.8].map((dx) => [R2(x + dx), 0, 0]), mat: "foam" });
-  WACT("pWhlPsu", c.whl, "x", P_CART_D.pPsu.d, CR, "電源推車輪子（軸沿 x）：往 −z 推 28 單位；推完停住"); }
+  WACT("pWhlPsu", c.whl, "z", P_CART_D.pPsu.d, CR, "電源推車輪子（軸沿 z）：往 −x 推 28 單位＝繞 +z 正轉；推完停住"); }
 
 // ═════ 站 A：墨西哥整櫃組裝（x 180；1 單位≈10 cm）═════
 const AX = 180, AZ = -3, A_PUSH = 6;
@@ -1269,12 +1303,17 @@ LAY("fTruck", [6, 3, FX + 11, 1.5]);
 // 停車場車輛（車身、車窗、四輪）
 LAY("fCars", [24, 1, FX - 20, 0.5]);
 const CARS = [[FX - 29.35, 4.4, "carA"], [FX - 26.75, 4.4, "carB"], [FX - 22.85, 4.4, "carC"], [FX - 19.0, 4.4, "carB"], [FX - 14.95, 4.4, "carA"], [FX - 27.9, 10.8, "carC"], [FX - 24.2, 10.8, "carA"], [FX - 18.8, 10.8, "carB"], [FX - 13.6, 10.8, "carC"]];
+// 12-04 r2：車輛：下車身、車艙＋車頂、兩側車窗＋B 柱、前擋與後擋玻璃、四顆獨立輪子（輪胎＋輪圈）、尾燈、後保桿、空白車牌（車頭朝建築）
 ["carA", "carB", "carC"].forEach((m) => { const cs = CARS.filter((c) => c[2] === m);
-  P({ id: `fCar${m}`, layer: "fCars", shape: "box", size: [0.9, 0.42, 2.25], pos: [0, 0.38, 0], at: cs.map(([x, z]) => [R2(x), 0, z]), mat: m });
-  P({ id: `fCab${m}`, layer: "fCars", shape: "box", size: [0.8, 0.34, 1.1], pos: [0, 0.75, 0], at: cs.map(([x, z]) => [R2(x), 0, R2(z - 0.1)]), mat: m }); });
-P({ id: "fCarG", layer: "fCars", shape: "box", size: [0.82, 0.24, 1.12], pos: [0, 0.76, 0], at: CARS.map(([x, z]) => [R2(x), 0, R2(z - 0.1)]), mat: "glassDark" });
-P({ id: "fCarW", layer: "fCars", shape: "cyl", size: [0.17, 0.92], rot: HX, pos: [0, 0.17, 0], at: CARS.flatMap(([x, z]) => [[R2(x), 0, R2(z - 0.7)], [R2(x), 0, R2(z + 0.7)]]), mat: "rubber" });
-P({ id: "fCarL", layer: "fCars", shape: "box", size: [0.2, 0.06, 0.02], pos: [0, 0.48, 0], at: CARS.flatMap(([x, z]) => [[R2(x - 0.28), 0, R2(z + 1.13)], [R2(x + 0.28), 0, R2(z + 1.13)]]), mat: "lampR" });
+  P({ id: `fCar${m}`, layer: "fCars", shape: "box", size: [0.9, 0.34, 2.25], pos: [0, 0.37, 0], at: cs.map(([x, z]) => [R2(x), 0, z]), mat: m });
+  P({ id: `fCab${m}`, layer: "fCars", shape: "box", size: [0.8, 0.3, 1.15], pos: [0, 0.69, 0], at: cs.map(([x, z]) => [R2(x), 0, R2(z + 0.05)]), mat: m }); });
+P({ id: "fCarSw", layer: "fCars", shape: "box", size: [0.012, 0.2, 0.46], pos: [0, 0.7, 0], at: CARS.flatMap(([x, z]) => [-1, 1].flatMap((sx) => [-0.25, 0.27].map((dz) => [R2(x + sx * 0.403), 0, R2(z + 0.05 + dz)]))), mat: "glassDark" });
+P({ id: "fCarFw", layer: "fCars", shape: "box", size: [0.7, 0.22, 0.012], pos: [0, 0.7, 0], at: CARS.flatMap(([x, z]) => [[R2(x), 0, R2(z + 0.05 - 0.581)], [R2(x), 0, R2(z + 0.05 + 0.581)]]), mat: "glassDark" });
+P({ id: "fCarW", layer: "fCars", shape: "cyl", size: [0.17, 0.14], rot: HX, pos: [0, 0.17, 0], at: CARS.flatMap(([x, z]) => [-1, 1].flatMap((sx) => [-0.7, 0.7].map((dz) => [R2(x + sx * 0.41), 0, R2(z + dz)]))), mat: "rubber" });
+P({ id: "fCarRim", layer: "fCars", shape: "cyl", size: [0.09, 0.15], rot: HX, pos: [0, 0.17, 0], at: CARS.flatMap(([x, z]) => [-1, 1].flatMap((sx) => [-0.7, 0.7].map((dz) => [R2(x + sx * 0.41), 0, R2(z + dz)]))), mat: "chrome" });
+P({ id: "fCarL", layer: "fCars", shape: "box", size: [0.2, 0.06, 0.02], pos: [0, 0.47, 0], at: CARS.flatMap(([x, z]) => [[R2(x - 0.3), 0, R2(z + 1.13)], [R2(x + 0.3), 0, R2(z + 1.13)]]), mat: "lampR" });
+P({ id: "fCarBp", layer: "fCars", shape: "box", size: [0.92, 0.08, 0.06], pos: [0, 0.25, 0], at: CARS.map(([x, z]) => [R2(x), 0, R2(z + 1.14)]), mat: "dark" });
+P({ id: "fCarPl", layer: "fCars", shape: "box", size: [0.24, 0.08, 0.01], pos: [0, 0.38, 0], at: CARS.map(([x, z]) => [R2(x), 0, R2(z + 1.13)]), mat: "silk" });
 // 圍籬（立柱、上下橫桿、網線）＋大門缺口＋滑門
 LAY("fFence", [64, 2, FX, 1]);
 const FZ = 18.4, GATE = [FX + 1, FX + 7];
@@ -1349,8 +1388,10 @@ GPC.forEach(([gx, gz], k) => {
   P({ id: `${p}Stf`, layer: "cGpu", shape: "ring", size: [R2(GS - 0.3), R2(GS - 0.3), 0.18], wall: 0.45, r: 0.2, rot: [-90, 0, 0], pos: [gx, R2(ys + 0.09), gz], mat: "steel2" });
   const IW = 5.0, ID = 5.4;
   BOX(`${p}Int`, "cGpu", gx - IW / 2, gx + IW / 2, ys, ys + 0.08, gz - ID / 2, gz + ID / 2, "si");
-  P({ id: `${p}Die`, layer: "cGpu", shape: "box", size: [2.3, 0.1, 2.8], pos: [0, R2(ys + 0.13), gz], at: [[R2(gx - 1.2), 0, 0], [R2(gx + 1.2), 0, 0]], mat: "die" });
-  P({ id: `${p}Hbm`, layer: "cGpu", shape: "box", size: [1.05, 0.14, 1.0], pos: [0, R2(ys + 0.15), 0], at: [-1.2, 1.2].flatMap((dx) => [-0.58, 0.58].flatMap((ox) => [-1, 1].map((s) => [R2(gx + dx + ox), 0, R2(gz + s * 2.05)]))), mat: "hbm" });
+  // 12-04 r2：晶粒改深色鏡面矽（底下一圈米色底部填充膠）、記憶體堆疊改淺銀拉絲＋深色分層線，兩者一眼分得開
+  P({ id: `${p}Uf`, layer: "cGpu", shape: "box", size: [2.42, 0.02, 2.92], pos: [0, R2(ys + 0.09), gz], at: [[R2(gx - 1.2), 0, 0], [R2(gx + 1.2), 0, 0]], mat: "fill" });
+  P({ id: `${p}Die`, layer: "cGpu", shape: "box", size: [2.3, 0.09, 2.8], pos: [0, R2(ys + 0.145), gz], at: [[R2(gx - 1.2), 0, 0], [R2(gx + 1.2), 0, 0]], mat: "dieK" });
+  P({ id: `${p}Hbm`, layer: "cGpu", shape: "box", size: [1.05, 0.14, 1.0], pos: [0, R2(ys + 0.15), 0], at: [-1.2, 1.2].flatMap((dx) => [-0.58, 0.58].flatMap((ox) => [-1, 1].map((s) => [R2(gx + dx + ox), 0, R2(gz + s * 2.05)]))), mat: "hbmS" });
   P({ id: `${p}HbmL`, layer: "cGpu", shape: "box", size: [0.9, 0.012, 0.02], pos: [0, R2(ys + 0.226), 0], at: [-1.2, 1.2].flatMap((dx) => [-0.58, 0.58].flatMap((ox) => [-1, 1].flatMap((s) => [-0.2, 0.2].map((oz) => [R2(gx + dx + ox), 0, R2(gz + s * 2.05 + oz)])))), mat: "dram" });
   P({ id: `${p}Cap`, layer: "cGpu", shape: "box", size: [0.16, 0.08, 0.09], pos: [0, R2(ys + 0.04), 0], at: XS(14, gx - 2.6, 0.4).flatMap((x) => [[x, 0, R2(gz - GS / 2 + 0.35)], [x, 0, R2(gz + GS / 2 - 0.35)]]), mat: "ceram" });
   P({ id: `${p}Pin1`, layer: "cGpu", shape: "cyl", size: [0.1, 0.01], rot: V, pos: [R2(gx - GS / 2 + 0.3), R2(ys + 0.005), R2(gz - GS / 2 + 0.3)], mat: "padAu" });
@@ -1361,8 +1402,13 @@ LAY("cCpu", [12, 2, CX, 1.5]);
 { const [x, z] = CPU, y1 = R2(BY1 + 0.08), ys = R2(y1 + 0.18);
   P({ id: "cCpuBall", layer: "cCpu", shape: "sphere", size: [0.05], pos: [0, R2(BY1 + 0.04), 0], at: XS(16, x - CS / 2 + 0.14, (CS - 0.28) / 15).flatMap((xx) => [[xx, 0, R2(z + CS / 2 - 0.14)], [xx, 0, R2(z - CS / 2 + 0.14)]]), mat: "solder" });
   BOX("cCpuSub", "cCpu", x - CS / 2, x + CS / 2, y1, ys, z - CS / 2, z + CS / 2, "sm");
-  BOX("cCpuLid", "cCpu", x - 1.7, x + 1.7, ys, ys + 0.25, z - 1.7, z + 1.7, "lid");
-  P({ id: "cCpuLidE", layer: "cCpu", shape: "box", size: [3.6, 0.05, 3.6], pos: [x, R2(ys + 0.025), z], mat: "steel" });
+  // 12-04 r2：處理器上蓋加細節：黏著邊（深色）、裙邊台階、上蓋中央一圈壓印框、點陣碼小方格（不寫字）、四角小凹點
+  P({ id: "cCpuLidE", layer: "cCpu", shape: "box", size: [3.62, 0.03, 3.62], pos: [x, R2(ys + 0.015), z], mat: "dark" });
+  BOX("cCpuLidS", "cCpu", x - 1.78, x + 1.78, ys + 0.03, ys + 0.1, z - 1.78, z + 1.78, "lidE");
+  BOX("cCpuLid", "cCpu", x - 1.55, x + 1.55, ys + 0.1, ys + 0.28, z - 1.55, z + 1.55, "lid");
+  OUTLINE("cCpuLidO", "cCpu", x - 1.15, x + 1.15, z - 1.15, z + 1.15, R2(ys + 0.285), 0.04, "seam");
+  P({ id: "cCpuDm", layer: "cCpu", shape: "box", size: [0.06, 0.01, 0.06], pos: [0, R2(ys + 0.284), 0], at: Array.from({ length: 64 }, (_, i) => [i % 8, Math.floor(i / 8)]).filter(([a, b]) => (a * 7 + b * 13 + a * b) % 3 !== 0).map(([a, b]) => [R2(x + 0.75 + a * 0.08), 0, R2(z + 0.6 + b * 0.08)]), mat: "dark" });
+  P({ id: "cCpuDp", layer: "cCpu", shape: "cyl", size: [0.05, 0.01], rot: V, pos: [0, R2(ys + 0.284), 0], at: C4(x, z, 1.4, 1.4), mat: "lidE" });
   P({ id: "cCpuCap", layer: "cCpu", shape: "box", size: [0.14, 0.07, 0.08], pos: [0, R2(ys + 0.035), 0], at: XS(9, x - 1.6, 0.4).flatMap((xx) => [[xx, 0, R2(z - CS / 2 + 0.22)], [xx, 0, R2(z + CS / 2 - 0.22)]]), mat: "ceram" });
   OUTLINE("cCpuHi", "cCpu", x - CS / 2, x + CS / 2, z - CS / 2, z + CS / 2, R2(ys + 0.01), 0.06, "edgeLn");
   const LPX = XS(8, x - 6.3, 1.8);
@@ -1446,10 +1492,10 @@ P({ id: "eLpCam", layer: "eLaptop", shape: "cyl", size: [0.03, 0.01], pos: [LPX0
 // ═════ 標註點 ═════
 const RACKC = (r, cx, cz) => [cx, R2(r.yTop - 3), R2(cz + 6)];
 Object.assign(anchors, {
-  dRack: A("dMove", [DX, R2(DR.yTop - 4), R2(DPZ + 6)], 160, -80), dFork: A("dMove", [R2(DX + 5.2), 14, R2(FKM - 8)], 140, 60),
+  dRack: A("dMove", DROT.P3([DX, R2(DR.yTop - 4), R2(DPZ + 6)]), 160, -80), dFork: A("dMove", DROT.P3([R2(DX - 3.4), 12, R2(FKM - 0.9)]), -160, 40),
   kMain: A("kKitchen", [R2(TPX), R2(HY + 1.4), -5], -40, -120), kShop1: A("kShop1", [SHOPX[0], 8.9, 0], 0, -100), kShop2: A("kShop2", [SHOPX[1], 8.9, 0], 0, -100), kShop3: A("kShop3", [SHOPX[2], 8.9, 0], 0, -100),
   pCase: A("pCase", [R2(PFIN.pCase[0] - P_CART_D.pCase.d), 3.0, R2(PFIN.pCase[1])], -120, -60), pTray: A("pTray", [R2(PFIN.pTray[0] - P_CART_D.pTray.d), 3.0, R2(PFIN.pTray[1])], 120, -60),
-  pCold: A("pCold", [R2(PFIN.pCold[0]), 2.8, R2(PFIN.pCold[1] - P_CART_D.pCold.d - 1)], -120, 40), pPsu: A("pPsu", [R2(PFIN.pPsu[0]), 2.8, R2(PFIN.pPsu[1] - P_CART_D.pPsu.d - 1)], 120, 40),
+  pCold: A("pCold", [PST.pCold[0], 2.8, R2(PST.pCold[1] - 1)], -120, 40), pPsu: A("pPsu", [PST.pPsu[0], 2.8, R2(PST.pPsu[1] - 1)], 120, 40),
   pFix: A("pFix", [PX, R2(PTY + 0.6), -6], -120, -80), pScreen: A("pScreen", [MX0, R2(MYc + 1.7), MZ], 100, -60),
   aRack: A("aRack", RACKC(AR, AX, AZ), 150, -80), aTray: A("aTrayMid", [R2(AX + 2.4), R2(ETRAY ? AR.trays[12].y : 10), R2(AZ + 6 + A_PUSH)], 150, 0),
   fBldg: A("fBldg", [FX, R2(FBH + 0.2), FBZ], 0, -120),
@@ -1481,7 +1527,7 @@ const model = {
   fx: { dpr: 1, srcPx: 30, shadows: 0, fog: false, dust: false, vaporSprites: false, shimmer: false },
   info: {
     DX, KX, PX, AX, FX, CX, EX, ERX,
-    D: { move: D_MOVE, wheelR: { front: DFR, rear: DRR }, rackYTop: DR.yTop, palletZ: DPZ, edgeZ: DEDGE, _說明: "dMove 往 +z 平移 move；dWhl＋dWhlR 同一段觸發" },
+    D: { move: D_MOVE, dx: D_DX, dz: D_DZ, yaw: D_YAW, wheelR: { front: DFR, rear: DRR }, rackYTop: DR.yTop, palletZ: DPZ, edgeZ: DEDGE, _說明: "dMove 往 +z 平移 move；dWhl＋dWhlR 同一段觸發" },
     kWin, K_DISH_DZ: KD_DZ, kCard: { x: TPX, y: R2(TPY + 1.95), z: R2(TPZ + 0.42) }, kWok: [WX, WY, WZ],
     P_CART_D, P_FINAL: PFIN, P_CART_R: CR,
     A_PUSH, A_GROUPS: AGL, A_RACK: { cx: AX, cz: AZ, front: R2(AZ + 6), yTop: AR.yTop },

@@ -188,11 +188,11 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}], "shift": VIS,
  "shot": [S_("d", "start-30"), S_("twMap", "line"), S_("pac", "mx")],
  "run": [r for r in [run("dWhl", "start+20", "s2:start", 70), run("dWhlR", "start+20", "s2:start", 70), run("dLed", "start", "s1:line", 6), run("dBeacon", "start", "s1:line", 6), run("gTwHi", "line", "s2:start", 6), run("gPinTwHi", "line", "s2:start", 6),
          run("gArcMxFlow", "mx+16", "s2:start", 6), run("gArcTxFlow", "tx+16", "s2:start", 6)] if r],
- "labels": [lab("gPinTw", "台灣", "Taiwan", "teal", "line+4", "end", xy=[200, 960], flag="TW"),
-            lab("gPinGdl", "墨西哥", "Mexico", "amber", "mx+8", "end", xy=[640, 960], flag="MX"), lab("gPinFw", "德州", "Texas", "blue", "tx", "end", xy=[880, 560], flag="US")],
+ "labels": [lab("gPinTw", "台灣", "Taiwan", "mint", "line+4", "end", xy=[200, 960], flag="TW"),
+            lab("gPinGdl", "墨西哥", "Mexico", "amber", "mx+8", "end", xy=[640, 960], flag="MX"), lab("gPinFw", "德州", "Texas", "blue", "tx-2", "end", xy=[880, 560], flag="US")],
  "overlay": [sec("sites-hook", "start", nxt("s1"), "AI 伺服器都在台灣組？", "", {"q": "q", "line": "line", "mx": "mx", "tx": "tx"}, cut=True)]}
 DM = I.get("D", {}).get("move", 8)
-if has("dMove"): VIS.append({"layer": "dMove", "at": "s1:start+20", "until": FAR, "dur": 70, "dz": DM})   # 叉車把棧板從捲門內往月台（+z）推出 8 單位（加減速 70 幀）
+if has("dMove"): VIS.append({"layer": "dMove", "at": "s1:start+20", "until": FAR, "dur": 70, "dx": I["D"].get("dx", 0), "dz": I["D"].get("dz", DM)})   # 叉車＋棧板＋機櫃整組沿車頭方向（30°）斜出門，加減速 70 幀
 P["s2"] = {"zoom": [{"to": "recipe", "at": CC, "dur": 1}],
  "shot": [S_("k", "start"), S_("kBr", "each", 30)],
  "run": [run("kSteamUp", "start", "s3:start", 6), run("kSteamPuff", "start", "s3:start", 6), run("kFlameHi", "start", "s3:start", 6), run("kBowlSteam", "dish+10", "s3:start", 8)],
@@ -204,13 +204,14 @@ for j in range(3):   # 配方卡複本：念到「各地」從本店出單機沿
     if has(lay): appear(lay, "s2:each+2"); throw(lay, f"s2:each+{8 + j * 5}", 22, 3.0 + j, dx=round(KW[j]["x"] - KC["x"], 2), dy=round(KW[j]["y"] + 0.9 - KC["y"], 2), dz=round(KW[j]["z"] + 0.3 - KC["z"], 2))
 for j in range(3):   # 分店出菜窗：菜從窗內往外（+z）滑出（加減速）
     if has(f"kDish{j + 1}"): VIS.append({"layer": f"kDish{j + 1}", "at": f"s2:diff+{6 + j * 8}", "until": FAR, "dur": 16, "dz": I.get("K_DISH_DZ", 1.3)})
+# s3 標籤：推車到位後才出（nv＋k×4＋34 幀到位）
 P["s3"] = {"zoom": [{"to": "tw", "at": CC, "dur": 1}],
  "shot": [S_("p", "start"), S_("pHub", "nv")],
- "labels": [lab(a, t, e, "blue", f"parts+{dt}", "end", xy=xy) for a, t, e, xy, dt in [("pCase", "機殼", "Chassis", [190, 560], 0), ("pTray", "托盤", "Tray", [890, 560], 8), ("pCold", "冷板", "Cold plate", [200, 900], 16), ("pPsu", "電源", "Power", [890, 900], 24)] if a in MODEL["anchors"]],
+ "labels": [lab(a, t, e, "blue", f"nv+{dt}", "end", xy=xy) for a, t, e, xy, dt in [("pCase", "機殼", "Chassis", [190, 560], 35), ("pTray", "托盤", "Tray", [890, 560], 39), ("pCold", "冷板", "Cold plate", [200, 900], 43), ("pPsu", "電源", "Power", [890, 900], 47)] if a in MODEL["anchors"]],
  "overlay": [sec("sites-tw", C, nxt("s3"), "台灣：量產與新產品導入主力", "", {"wis": "wis", "npi": "npi", "nv": "nv", "parts": "parts", "hub": "hub"}, cut=True)]}
 PRUN = []
 for k, part in enumerate(["pCase", "pTray", "pCold", "pPsu"]):   # 四台推車從畫面外推進中央組裝區（加減速 34 幀；輪子轉角＝位移÷輪半徑，gen-model WHEEL_ACT）
-    cd = I["P_CART_D"][part]; at = f"s3:nv+{6 + k * 6}"
+    cd = I["P_CART_D"][part]; at = f"s3:nv+{k * 4}"
     VIS.append(hid(part, T0, at_off(at, -1)))   # 推進前在畫面外，先藏起來（不影響畫面）
     VIS.append({"layer": part, "at": at, "until": FAR, "dur": 34, ("dx" if cd["axis"] == "x" else "dz"): cd["d"]})
     PRUN.append(run(f"pWhl{part[1:]}", at, "s4:start", 34))
@@ -227,7 +228,7 @@ P["s5"] = {"zoom": [{"to": "tx", "at": CC, "dur": 1}],
  "shot": [S_("txMap", "start"), S_("f", "wis2"), S_("c", "nv2")],
  "run": [r for r in [run("gTxHi", "start", "s5:wis2", 6), run("gPinFwHi", "wis", "s5:wis2", 6), run("gPinHouHi", "fox", "s5:wis2", 6),
          run("cGpuHi", "mod", "s6:start", 8) if "cGpuHi" in MODEL["actions"] else None, run("cCpuHi", "mod+10", "s6:start", 8) if "cCpuHi" in MODEL["actions"] else None] if r],
- "labels": [lab(a, t, e, "blue", at, "end", xy=xy) for a, t, e, xy, at in [("cGpu", "繪圖晶片", "GPU", [260, 330], "mod-4"), ("cCpu", "處理器", "CPU", [820, 330], "mod+1")] if a in MODEL["anchors"]],
+ "labels": [lab(a, t, e, "blue", at, "end", xy=xy) for a, t, e, xy, at in [("cGpu", "繪圖晶片", "GPU", [260, 330], "mod-4"), ("cCpu", "處理器", "CPU", [820, 330], "mod-2")] if a in MODEL["anchors"]],
  "overlay": [sec("sites-tx", C, "s5:wis2", "德州：輝達宣布設廠", "", {"nv": "nv", "y25": "y25", "fox": "fox", "wis": "wis", "set": "set"}, cut=True),
              sec("sites-fw", "s5:wis2", "s5:nv2", "德州：緯創沃斯堡新廠", "", {"wis": "wis2", "fw": "fw", "open": "open"}, cut=True),
              sec("sites-mod", "s5:nv2", nxt("s5"), "德州：做運算模組", "", {"nv": "nvsay", "mod": "mod"}, cut=True)]}
@@ -239,10 +240,10 @@ P["s6"] = {"zoom": [{"to": "why", "at": CC, "dur": 1}],
 P["s7"] = {"zoom": [{"to": "you", "at": CC, "dur": 1}],
  "shot": [S_("pac", "start"), S_("e", "next"), S_("eWide", "rack", 30)],
  "run": [r for r in [run("gPinTwHi", "open", "s7:next", 6), run("gPinGdlHi", "open", "s7:next", 6), run("gPinFwHi", "open", "s7:next", 6)] if r],
- "labels": [lab("gPinTw", "開了沒？", "Open yet?", "teal", "news+10", "s7:next-6", xy=[220, 960], flag="TW"),
+ "labels": [lab("gPinTw", "開了沒？", "Open yet?", "mint", "news+10", "s7:next-6", xy=[220, 960], flag="TW"),
             lab("gPinGdl", "開了沒？", "Open yet?", "amber", "news+25", "s7:next-6", xy=[600, 960], flag="MX"),
             lab("gPinFw", "開了沒？", "Open yet?", "blue", "news+40", "s7:next-6", xy=[860, 330], flag="US")],
- "overlay": [sec("sites-news", C, "s7:next", "看新聞留意兩件事", "", {"news": "news", "open": "open", "layer": "layer"}, cut=True),
+ "overlay": [sec("sites-news", C, "s7:next", "看新聞留意兩件事", "", {"news": "news", "open": "open", "lay": "layer"}, cut=True),
              sec("sites-next", "s7:next", nxt("s7"), "下一集", "", {"next": "next", "nb": "nb", "rack": "rack", "diff": "diff"}, cut=True)]}
 if has("eTray"): VIS.append({"layer": "eTray", "at": "s7:rack+6", "until": FAR, "dur": 18, "dz": float(I.get("E_PULL", 6.0))})   # 托盤沿滑軌抽出一層（加減速）
 P["s7"]["run"].append(run("eLed", "next", "s9:end", 6))

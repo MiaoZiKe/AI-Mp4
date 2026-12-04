@@ -1954,7 +1954,8 @@
       "at": "s1:start+20",
       "until": "s9:start+400",
       "dur": 70,
-      "dz": 8
+      "dx": 4,
+      "dz": 6.928
      },
      {
       "layer": "kCard1",
@@ -2034,13 +2035,13 @@
      {
       "layer": "pCase",
       "at": "s1:start-40",
-      "until": "s3:nv+5",
+      "until": "s3:nv-1",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "pCase",
-      "at": "s3:nv+6",
+      "at": "s3:nv+0",
       "until": "s9:start+400",
       "dur": 34,
       "dx": 28
@@ -2048,13 +2049,13 @@
      {
       "layer": "pTray",
       "at": "s1:start-40",
-      "until": "s3:nv+11",
+      "until": "s3:nv+3",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "pTray",
-      "at": "s3:nv+12",
+      "at": "s3:nv+4",
       "until": "s9:start+400",
       "dur": 34,
       "dx": -28
@@ -2062,30 +2063,30 @@
      {
       "layer": "pCold",
       "at": "s1:start-40",
-      "until": "s3:nv+17",
+      "until": "s3:nv+7",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "pCold",
-      "at": "s3:nv+18",
+      "at": "s3:nv+8",
       "until": "s9:start+400",
       "dur": 34,
-      "dz": -28
+      "dx": 28
      },
      {
       "layer": "pPsu",
       "at": "s1:start-40",
-      "until": "s3:nv+23",
+      "until": "s3:nv+11",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "pPsu",
-      "at": "s3:nv+24",
+      "at": "s3:nv+12",
       "until": "s9:start+400",
       "dur": 34,
-      "dz": -28
+      "dx": -28
      },
      {
       "layer": "aTrayBot",
@@ -2197,7 +2198,7 @@
       "part": "gPinTw",
       "text": "台灣",
       "en": "Taiwan",
-      "color": "teal",
+      "color": "mint",
       "at": "line+4",
       "until": "s2:voice-12",
       "cut": true,
@@ -2226,7 +2227,7 @@
       "text": "德州",
       "en": "Texas",
       "color": "blue",
-      "at": "tx",
+      "at": "tx-2",
       "until": "s2:voice-12",
       "cut": true,
       "xy": [
@@ -2495,7 +2496,7 @@
       "text": "機殼",
       "en": "Chassis",
       "color": "blue",
-      "at": "parts+0",
+      "at": "nv+35",
       "until": "s4:voice-12",
       "cut": true,
       "xy": [
@@ -2508,7 +2509,7 @@
       "text": "托盤",
       "en": "Tray",
       "color": "blue",
-      "at": "parts+8",
+      "at": "nv+39",
       "until": "s4:voice-12",
       "cut": true,
       "xy": [
@@ -2521,7 +2522,7 @@
       "text": "冷板",
       "en": "Cold plate",
       "color": "blue",
-      "at": "parts+16",
+      "at": "nv+43",
       "until": "s4:voice-12",
       "cut": true,
       "xy": [
@@ -2534,7 +2535,7 @@
       "text": "電源",
       "en": "Power",
       "color": "blue",
-      "at": "parts+24",
+      "at": "nv+47",
       "until": "s4:voice-12",
       "cut": true,
       "xy": [
@@ -2579,25 +2580,25 @@
     "run": [
      {
       "id": "pWhlCase",
-      "at": "s3:nv+6",
+      "at": "s3:nv+0",
       "ramp": 34,
       "until": "s4:start"
      },
      {
       "id": "pWhlTray",
-      "at": "s3:nv+12",
+      "at": "s3:nv+4",
       "ramp": 34,
       "until": "s4:start"
      },
      {
       "id": "pWhlCold",
-      "at": "s3:nv+18",
+      "at": "s3:nv+8",
       "ramp": 34,
       "until": "s4:start"
      },
      {
       "id": "pWhlPsu",
-      "at": "s3:nv+24",
+      "at": "s3:nv+12",
       "ramp": 34,
       "until": "s4:start"
      },
@@ -2969,7 +2970,7 @@
       "text": "處理器",
       "en": "CPU",
       "color": "blue",
-      "at": "mod+1",
+      "at": "mod-2",
       "until": "s6:voice-12",
       "cut": true,
       "xy": [
@@ -3306,7 +3307,7 @@
       "part": "gPinTw",
       "text": "開了沒？",
       "en": "Open yet?",
-      "color": "teal",
+      "color": "mint",
       "at": "news+10",
       "until": "s7:next-6",
       "cut": true,
@@ -3365,7 +3366,7 @@
        "open": {
         "at": "open"
        },
-       "layer": {
+       "lay": {
         "at": "layer"
        }
       },
