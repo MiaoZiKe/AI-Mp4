@@ -75,7 +75,7 @@ materials = {
 }
 parts, layers, anchors, actions = [], [], {}, {}
 def P(**o): parts.append(o); return o
-def LAY(i, outline): layers.append({"id": i, "z": 0, "k": 0, "outline": outline})
+def LAY(i, outline): layers.append({"id": i, "z": 0, "k": 0, "outline": outline, **({"bg": True} if i in ("gSea", "gLand") else {})})
 TOP = 0.0   # 海面板上緣 y
 # 海面板：深度 1.2 的台子＋外框木邊＋經緯格線
 u0, v0 = uv(BOX[0], BOX[2]); u1, v1 = uv(BOX[1] - 360, BOX[3])

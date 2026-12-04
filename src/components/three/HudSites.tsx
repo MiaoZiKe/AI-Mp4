@@ -1,5 +1,5 @@
 // 2026/12/04 tech-system-sites：系統廠系列第 6 集「組裝地點」的 2D 示意卡（overlay `section` 的 kind 以 "sites-" 開頭，Hud.tsx 轉過來）。寫法照 HudL6.tsx。
-//   sites-hook 台灣｜墨西哥｜德州｜sites-recipe 本店試做→各地照著做、每家負責的菜不一定一樣｜sites-tw 緯創說法＋輝達說法（台灣小地圖多點匯一點）｜
+//   sites-hook 台灣｜墨西哥｜德州｜sites-recipe 本店定案→各地照著配方做、每家負責的菜不一定一樣｜sites-tw 緯創說法＋輝達說法（台灣小地圖多點匯一點）｜
 //   sites-mx 鴻海＋墨西哥國旗＋瓜達拉哈拉一帶，念到輝達右側亮輝達｜sites-tx 輝達 2025/04 宣布＋鴻海、緯創｜sites-fw 緯創沃斯堡 2026/07 開幕｜
 //   sites-mod 運算模組（輝達）｜sites-why 緯創董事長說的三點（限緯創）｜sites-news 留意兩件事＋常見分法小圖｜sites-next 下一集：筆電 vs 一櫃｜sites-cta 留言「組裝地點」。
 // LOGO 卡只放 LOGO＋公司名；不放「無合作關係」聲明、不放查證日期；不寫產能、金額、櫃數、「最大」；德州不寫「整櫃」、不寫「達拉斯」。
@@ -66,16 +66,16 @@ const Recipe: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, sh = on(f, T(o, "shop")), nw = on(f, T(o, "new")), rc = on(f, T(o, "recipe")), ea = on(f, T(o, "each")), df = on(f, T(o, "diff"));
   const dish = ["整盤", "半成品", "湯品"];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <Box x={30} y={CT + 20} w={220} h={86} t="本店試做" a={nw} hi px={34} />
-    <text x={140} y={CT + 140} textAnchor="middle" style={zh(28, H.text2, 800)} opacity={al(rc)}>配方定了</text>
+    <Box x={30} y={CT + 20} w={220} h={86} t="本店定案" a={nw} hi px={34} />
+    <text x={140} y={CT + 140} textAnchor="middle" style={zh(28, H.text2, 800)} opacity={al(rc)}>寫成配方</text>
     <Arr x1={262} y={CT + 63} x2={330} c={BLUE} />
     {[0, 1, 2].map((i) => <Box key={i} x={344 + i * 196} y={CT + 20} w={180} h={86} t={`分店 ${["甲", "乙", "丙"][i]}`} a={Math.max(sh, ea)} px={30} />)}
-    <text x={344} y={CT + 140} style={zh(28, H.text2, 800)} opacity={al(ea)}>各地照著做</text>
+    <text x={344} y={CT + 140} style={zh(28, H.text2, 800)} opacity={al(ea)}>各地照著配方做</text>
     {[0, 1, 2].map((i) => <Box key={`d${i}`} x={344 + i * 196} y={CT + 160} w={180} h={64} t={dish[i]} a={df} hi px={28} />)}
     <text x={30} y={CT + 204} style={zh(30, H.amber, 900)} opacity={al(df)}>負責的菜不一定一樣</text>
   </Sv></Card>);
 };
-// ── sites-tw：緯創說法（12-04 更正：新產品導入、量產以台灣為主；不寫「試做」）→ 輝達說法（零組件在台灣匯集，台灣小地圖多點匯一點）──
+// ── sites-tw：緯創總經理說法（12-04 定稿 51cbddea：台灣仍是最主要的量產與新產品導入據點；不寫「試做」）→ 輝達說法（零組件在台灣匯集，台灣小地圖多點匯一點）──
 const Tw: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, wi = on(f, T(o, "wis")), np = on(f, T(o, "npi")), nv = on(f, T(o, "nv")), pa = on(f, T(o, "parts")), hb = on(f, T(o, "hub"));
   const ox = 760, oy = CT + 18, kk = 52;   // 台灣小地圖：每度緯度 52px
@@ -83,11 +83,11 @@ const Tw: React.FC<P> = ({ o, f, k }) => {
   const src: [number, number][] = [[121.45, 25.0], [120.25, 22.75], [120.55, 24.6], [121.2, 22.9]].map(([a, b]) => [ox + (a - 120.08) * kk * 0.906, oy + (25.3 - b) * kk]);
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <LogoPlate id="wistron" x={24} y={CT + 10} w={200} h={74} a={wi} lh={34} />
-    <text x={240} y={CT + 46} style={zh(30, H.text, 900)} opacity={al(wi)}>緯創說：</text>
-    <text x={240} y={CT + 86} style={zh(30, H.text, 900)} opacity={al(np)}>（待定稿：緯創說法）</text>
+    <text x={240} y={CT + 46} style={zh(30, H.text, 900)} opacity={al(wi)}>緯創總經理說：</text>
+    <text x={240} y={CT + 86} style={zh(30, H.text, 900)} opacity={al(np)}>台灣仍是量產與新產品導入主力</text>
     <LogoPlate id="nvidia" x={24} y={CT + 118} w={200} h={74} a={nv} lh={34} />
     <text x={240} y={CT + 154} style={zh(30, H.text, 900)} opacity={al(nv)}>輝達說：</text>
-    <text x={240} y={CT + 194} style={zh(30, H.text, 900)} opacity={al(pa)}>新機櫃零組件在台灣匯集</text>
+    <text x={240} y={CT + 194} style={zh(30, H.text, 900)} opacity={al(pa)}>機櫃零件在台灣匯集</text>
     <g opacity={al(Math.max(pa, hb))}><path d={twPath(ox, oy, kk)} fill="#DDF4F0" stroke={TWC} strokeWidth={3} />
       {src.map(([x, y], i) => <g key={i}><line x1={x} y1={y} x2={x + (hub[0] - x) * Math.min(1, hb * 1.0)} y2={y + (hub[1] - y) * Math.min(1, hb)} stroke={TWC} strokeWidth={4} strokeDasharray="8 6" /><circle cx={x} cy={y} r={7} fill={TWC} /></g>)}
       <circle cx={hub[0]} cy={hub[1]} r={11} fill={H.amber} stroke="#FFFFFF" strokeWidth={3} /></g>
@@ -172,12 +172,12 @@ const Why: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, wi = on(f, T(o, "wis")), ld = on(f, T(o, "land")), mk = on(f, T(o, "mkt")), tr = on(f, T(o, "tariff"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <LogoPlate id="wistron" x={24} y={CT + 10} w={240} h={74} a={wi} lh={36} />
-    <text x={144} y={CT + 120} textAnchor="middle" style={zh(28, H.text, 900)} opacity={al(wi)}>緯創董事長說</text>
+    <text x={144} y={CT + 120} textAnchor="middle" style={zh(28, H.text, 900)} opacity={al(wi)}>緯創董事長</text>
     <text x={60} y={CT + 196} style={zh(90, H.lineSoft, 900)} opacity={al(wi)}>“</text>
     <line x1={290} y1={CT + 4} x2={290} y2={CT + 236} stroke={H.lineSoft} strokeWidth={3} />
     <Row x={320} y={CT + 52} t="台灣土地、電力有限" c={TWC} a={ld} px={34} />
-    <Row x={320} y={CT + 128} t="真正的市場在美國" c={USC} a={mk} px={34} />
-    <Row x={320} y={CT + 204} t="美墨關稅風險" c={MXC} a={tr} px={34} />
+    <Row x={320} y={CT + 128} t="市場在美國" c={USC} a={mk} px={34} />
+    <Row x={320} y={CT + 204} t="美墨免稅協議不穩" c={MXC} a={tr} px={34} />
   </Sv></Card>);
 };
 // ── sites-news：看新聞留意兩件事＋層級小圖（常見分法）──
