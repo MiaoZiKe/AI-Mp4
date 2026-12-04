@@ -32,9 +32,10 @@ const Row: React.FC<{ x: number; y: number; t: string; c: string; a: number; px?
 const Arr: React.FC<{ x1: number; y: number; x2: number; c: string; w?: number }> = ({ x1, y, x2, c, w = 4 }) => { const d = Math.sign(x2 - x1) || 1; return (
   <g><line x1={x1} y1={y} x2={x2 - d * 8} y2={y} stroke={c} strokeWidth={w} /><path d={`M${x2},${y} L${x2 - d * 14},${y - 8} L${x2 - d * 14},${y + 8} Z`} fill={c} /></g>); };
 const LogoPlate: React.FC<{ id: string; x: number; y: number; w: number; h: number; a: number; lh?: number }> = ({ id, x, y, w, h, a, lh = 52 }) => {
+  // r3b：LOGO 全彩常駐、不用透明度；未輪到＝細灰框，念到＝橘框
   const lw = Math.min(logoW(id, lh), w - 48), hh = lw < logoW(id, lh) ? lh * lw / logoW(id, lh) : lh;
-  return (<g opacity={al(a)}><rect x={x} y={y} width={w} height={h} fill="#FFFFFF" stroke={a > 0.5 ? H.amber : H.lineSoft} strokeWidth={a > 0.5 ? 4 : 1.5} />
-    {a > 0.5 ? <LogoSvg id={id} x={x + (w - lw) / 2} y={y + (h - hh) / 2} h={hh} /> : null}</g>);
+  return (<g><rect x={x} y={y} width={w} height={h} fill="#FFFFFF" stroke={a > 0.5 ? H.amber : H.lineSoft} strokeWidth={a > 0.5 ? 4 : 1.5} />
+    <LogoSvg id={id} x={x + (w - lw) / 2} y={y + (h - hh) / 2} h={hh} /></g>);
 };
 // 零件小塊：實線＝已裝好、虛線＝還沒裝
 const Part: React.FC<{ x: number; y: number; w: number; h: number; t: string; a: number; done: boolean; px?: number }> = ({ x, y, w, h, t, a, done, px = 28 }) => (<g opacity={al(a)}>
@@ -132,8 +133,10 @@ const Next: React.FC<P> = ({ o, f, k }) => {
     <Part x={300} y={CT + 30} w={200} h={80} t="第二層" a={l2} done px={32} />
     <Row x={30} y={CT + 160} t="把處理器和記憶體裝進去" c={BLUE} a={ld} px={30} />
     <Row x={30} y={CT + 204} t="開機就能用的整台" c={H.amber} a={bt} px={30} />
-    <g opacity={al(l2)}><rect x={560} y={CT + 20} width={150} height={190} fill="none" stroke={STEEL} strokeWidth={4} /><rect x={574} y={CT + 150} width={122} height={46} fill="#FFFFFF" stroke={BLUE} strokeWidth={3} />
-      <rect x={574} y={CT + 94} width={122} height={46} fill={ld > 0.5 ? "#FFF4DC" : "#FFFFFF"} stroke={H.amber} strokeWidth={4} strokeDasharray="10 6" /></g>
+    <g opacity={al(l2)}><rect x={540} y={CT + 40} width={200} height={150} fill="#FFFFFF" stroke={STEEL} strokeWidth={4} />
+      <rect x={556} y={CT + 62} width={56} height={52} fill={ld > 0.5 ? "#FFF4DC" : "#FFFFFF"} stroke={H.amber} strokeWidth={4} strokeDasharray="10 6" />
+      {[0, 1, 2].map((i) => <rect key={i} x={630 + i * 34} y={CT + 52} width={22} height={100} fill={ld > 0.5 ? "#FFF4DC" : "#FFFFFF"} stroke={H.amber} strokeWidth={4} strokeDasharray="8 5" />)}
+      <rect x={556} y={CT + 160} width={168} height={20} fill="#FFFFFF" stroke={BLUE} strokeWidth={3} /></g>
   </Sv></Card>);
 };
 // ── l6-cta：留言「準系統」 ──

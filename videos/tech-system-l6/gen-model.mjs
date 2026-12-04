@@ -193,6 +193,7 @@ Object.assign(palette, { rackC: "#23272F", bezelC: "#2E333C", meshC: "#59606C", 
   tileC: "#E7E1D6", wallC: "#F2EEE6", plasterC: "#D9D2C5", ssC: "#C5CCD4", dashC: "#38D9FF", decorC: "#C9A27A", nvC: "#76B900", nvSoftC: "#8FB36A", gunmC: "#5C6676", thumbC: "#9AA3B0", cableBC: "#2F6FD6", cableYC: "#E8C23A",
   drinkR: "#D9483B", drinkB: "#2F7FE0", screenD: "#1D2433", gasC: "#E2B23A", hoseC: "#5C6470", pinC: "#D8B04A" });
 Object.assign(materials, {
+  dashO: glowM("lampY", 0.95, 1.0),
   rack: M("std", "rackC", { rough: 0.55, metal: 0.5, env: 0.35 }), bezel: M("std", "bezelC", { rough: 0.5, metal: 0.4, env: 0.3 }), mesh: M("std", "meshC", { rough: 0.45, metal: 0.7, env: 0.4 }),
   ledB: M("std", "ledBC", { emissive: "ledBC", ei: 0.9, rough: 0.4, metal: 0 }), bpPaper: M("std", "bpPaperC", { rough: 0.85, metal: 0, emissive: "bpPaperC", ei: 0.25 }),
   bpInk: M("std", "bpInkC", { rough: 0.8, metal: 0, emissive: "bpInkC", ei: 0.55 }), wood: M("std", "woodC", { rough: 0.8, metal: 0 }), woodD: M("std", "woodD", { rough: 0.85, metal: 0 }),
@@ -881,10 +882,10 @@ P({ id: "lUpBlank", layer: "lUp", shape: "box", size: [SW, 0.42, 0.04], pos: [LX
 // 第一層：虛線輪廓（機殼底盤、電源模組、風扇牆）→ 實體
 const L1Y = 1.05, L1H = 3.56, lx0 = LX - SW / 2, lx1 = LX + SW / 2, lzb = LZF - SD;
 // r3（機構複審必改 5）：上層改成真的空位——不再放三台裝滿的伺服器；第二層位置（緊貼第一層上方）只畫虛線框，其餘是機櫃框＋頂部空白擋板
-LAY("lNext", [6, 4, LX, 6.5]);
-VDASH("lNextF", "lNext", lx0 + 0.05, lx1 - 0.05, 4.8, 8.2, LZF + 0.05, 0.06, 0.35, 0.22);
-DASHRECT("lNextB", "lNext", lx0 + 0.05, lx1 - 0.05, LZF - SD, LZF, 4.75, 0.06, 0.4, 0.25);
-P({ id: "lNextRail", layer: "lNext", shape: "box", size: [0.06, 0.5, R2(SD * 0.92)], pos: [0, 6.5, R2(LZF - SD / 2)], at: [[R2(lx0 - 0.03), 0, 0], [R2(lx1 + 0.03), 0, 0]], mat: "steel" });
+LAY("lNext", [6, 4, LX, 2.6]);
+// r3b：第二層不是「再疊一台」，而是同一台裝進處理器、記憶體——在第一層底盤裡畫橘色虛線的處理器位與三條記憶體槽位
+DASHRECT("lNextCpu", "lNext", R2(LX - 1.95), R2(LX - 0.45), R2(LZF - 5.1), R2(LZF - 3.3), R2(L1Y + 0.12), 0.13, 0.26, 0.14, "dashO");
+[0, 1, 2, 3].forEach((i) => DASHRECT(`lNextD${i}`, "lNext", R2(LX + 0.1 + i * 0.6), R2(LX + 0.5 + i * 0.6), R2(LZF - 5.7), R2(LZF - 2.7), R2(L1Y + 0.12), 0.13, 0.26, 0.14, "dashO"));
 LAY("lOut", [6, 4, LX, 3]);
 VDASH("lOutF", "lOut", lx0, lx1, L1Y, L1Y + L1H, LZF + 0.05, 0.06, 0.35, 0.22);
 DASHRECT("lOutB", "lOut", lx0, lx1, lzb, LZF, L1Y + 0.05, 0.06, 0.4, 0.25);
@@ -917,11 +918,11 @@ for (const q of parts.filter((q) => q.layer === "lCase" || q.layer === "lPsu").m
 // 風扇牆：五顆風扇各裝在可抽換的風扇框裡（框、隔板、上方拉片），由上往下扣進托盤
 LAY("lFan", [5, 2, LX, 2.5]);
 const L_FAN = [];
-for (let i = 0; i < 5; i++) L_FAN.push(...FAN(`lFan${i}`, "lFan", R2(lx0 + 0.55 + i * 1.0), R2(L1Y + L1H - 0.7), R2(LZF - 0.1), 0.95));
+for (let i = 0; i < 6; i++) L_FAN.push(...FAN(`lFan${i}`, "lFan", R2(lx0 + 0.46 + i * 0.84), R2(L1Y + L1H - 0.7), R2(LZF - 0.1), 0.78));   // r3b：6 顆，和站 H 一致
 BOX("lFanCg", "lFan", lx0 + 0.05, lx1 - 0.05, L1Y + L1H - 1.2, L1Y + L1H - 0.2, LZF - 0.45, LZF - 0.35, "rubber");
-P({ id: "lFanDiv", layer: "lFan", shape: "box", size: [0.05, 1.05, 0.5], pos: [0, R2(L1Y + L1H - 0.7), R2(LZF - 0.3)], at: Array.from({ length: 6 }, (_, i) => [R2(lx0 + 0.05 + i * 1.0), 0, 0]), mat: "steel2" });
-P({ id: "lFanTab", layer: "lFan", shape: "box", size: [0.3, 0.12, 0.12], pos: [0, R2(L1Y + L1H - 0.12), R2(LZF - 0.3)], at: Array.from({ length: 5 }, (_, i) => [R2(lx0 + 0.55 + i * 1.0), 0, 0]), mat: "mark" });
-P({ id: "lFanCbl", layer: "lFan", shape: "box", size: [0.06, 0.06, 0.9], pos: [0, R2(L1Y + L1H - 1.25), R2(LZF - 0.9)], at: Array.from({ length: 5 }, (_, i) => [R2(lx0 + 0.55 + i * 1.0), 0, 0]), mat: "rubber" });
+P({ id: "lFanDiv", layer: "lFan", shape: "box", size: [0.05, 1.05, 0.5], pos: [0, R2(L1Y + L1H - 0.7), R2(LZF - 0.3)], at: Array.from({ length: 7 }, (_, i) => [R2(lx0 + 0.04 + i * 0.84), 0, 0]), mat: "steel2" });
+P({ id: "lFanTab", layer: "lFan", shape: "box", size: [0.3, 0.12, 0.12], pos: [0, R2(L1Y + L1H - 0.12), R2(LZF - 0.3)], at: Array.from({ length: 6 }, (_, i) => [R2(lx0 + 0.46 + i * 0.84), 0, 0]), mat: "mark" });
+P({ id: "lFanCbl", layer: "lFan", shape: "box", size: [0.06, 0.06, 0.9], pos: [0, R2(L1Y + L1H - 1.25), R2(LZF - 0.9)], at: Array.from({ length: 6 }, (_, i) => [R2(lx0 + 0.46 + i * 0.84), 0, 0]), mat: "rubber" });
 // 鏡頭推近第一層時，上層樓整座淡出；換成只到第一層上方的矮機櫃段（同樣的立柱、立軌方孔、底座）
 LAY("lBase", [7, 6, LX, 3]);
 RACKFRAME("lBaseF", "lBase", LX, LZ, 4.3, 6, 10, { sidePanel: true, top: false });
@@ -1005,7 +1006,7 @@ actions.vLedR = { type: "pulse", parts: V_R.leds, color: "okC", glow: 1.4, freq:
 actions.vInL = { type: "pulse", _說明: "12-04 r3：只亮鰭片頂端外框細線（淡綠、無光暈），鰭片維持淡金屬", parts: ["vSvLInTopX", "vSvLInTopZ"], color: "nvSoftC", glow: 0.7, freq: 0.01, halo: 0, steady: true };
 actions.vInR = { type: "pulse", _說明: "同上", parts: ["vSvRInTopX", "vSvRInTopZ"], color: "nvSoftC", glow: 0.7, freq: 0.01, halo: 0, steady: true };
 actions.vFanSpin = { type: "rotate", parts: [...V_L.fans, ...V_R.fans], axis: [0, 0, 1], rps: 1.2 };
-actions.lNextGlow = { type: "pulse", _說明: "r3：念到「第二層」時，第一層上方的空位虛線框亮起", parts: ["lNextFH", "lNextFV", "lNextBX", "lNextBZ"], color: "dashC", glow: 1.2, freq: 1.0, halo: 0.5 };
+actions.lNextGlow = { type: "pulse", _說明: "r3b：念到「第二層」時，第一層底盤裡處理器、記憶體的橘色虛線位亮起", parts: ["lNextCpuX", "lNextCpuZ", ...[0, 1, 2, 3].flatMap((i) => [`lNextD${i}X`, `lNextD${i}Z`])], color: "lampY", glow: 1.2, freq: 1.0, halo: 0.5 };
 actions.lOutGlow = { type: "pulse", parts: ["lOutFH", "lOutFV", "lOutBX", "lOutBZ"], color: "dashC", glow: 1.2, freq: 1.0, halo: 0.5 };
 actions.lCaseHi = { type: "pulse", parts: ["lCaseFl", "lCaseFlIn"], color: "lampY", glow: 1.0, freq: 0.01, halo: 0.4, steady: true };
 actions.lPsuHi = { type: "pulse", _說明: "12-04 r3：只亮拉把與狀態燈，外殼維持不透明金屬", parts: ["lPsu0Hdl", "lPsu1Hdl", "lPsu0Led", "lPsu1Led", "lPsu0HdlIn", "lPsu1HdlIn", "lPsu0LedIn", "lPsu1LedIn"], color: "lampY", glow: 1.0, freq: 0.01, halo: 0, steady: true };

@@ -195,7 +195,7 @@ P["s6"] = {"zoom": [{"to": "why", "at": CC, "dur": 1}],
  "labels": [lab("hWaitCpu", "處理器", "Processor", "blue", "spec", "end", xy=[885, 700]), lab("hWaitMem", "記憶體", "Memory", "blue", "spec", "end", xy=[885, 900])],
  "overlay": [card("s6", "l6-why", "為什麼先停在這", "我們的整理", {"why": "why", "spec": "spec", "cust": "cust", "keep": "keep"})]}
 P["s7"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
- "shot": [shot(f"voice{PAN0:+d}", LX, 7.42, 110.1, 18, PAN), shot("l2-6", LX, 0.75, 70.0, 26, 30)],
+ "shot": [shot(f"voice{PAN0:+d}", LX, 7.42, 110.1, 18, PAN), shot("l2-6", LX, 2.8, 40.0, 50, 30)],
  "run": [run("lFanSpin", "start", "s9:end", 12), run("lNextGlow", "l2", "s8:end", 6)],
  "labels": [],   # 機櫃又高又窄、引線會整條穿過機櫃正面，第一層只靠 2D 卡標示
  "overlay": [card("s7", "l6-next", "下一集：第二層", "", {"next": "next", "l2": "l2", "load": "load", "boot": "boot"})]}
@@ -224,7 +224,7 @@ out = {"slug": "tech-system-l6", "title": "第一層：先把機殼、電源、�
        "channel": {"name": "科技透明圈", "tag": "系統廠：第一層準系統", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b",
                  "_說明": "旁白金手指第三版；本棒不配音（配音前規劃）；v7 流程見 plan.md"},
-       "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "layout": "fill", "scanBand": 0.3},
+       "hud": {"crosshair": False, "levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "layout": "fill", "scanBand": 0.3},
        "cover": {"title": ["AI 伺服器", "先裝什麼"], "sub": "準系統・第一層・機殼電源風扇", "frame": 40}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
 bad = []
