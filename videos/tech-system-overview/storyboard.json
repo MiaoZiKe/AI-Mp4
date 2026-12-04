@@ -3,15 +3,15 @@
  "styleVersion": 3,
  "fps": 30,
  "timeline": "v2",
- "totalFrames": 1968,
- "totalSec": 65.6,
+ "totalFrames": 2100,
+ "totalSec": 70,
  "scenes": [
   {
    "id": "s1",
    "startFrame": 0,
-   "durationFrames": 258,
+   "durationFrames": 282,
    "startSec": 0,
-   "durationSec": 8.6,
+   "durationSec": 9.4,
    "component": "ThreeScene",
    "beat": "hook",
    "transition": {
@@ -20,731 +20,763 @@
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 9,
+    "endFrame": 265,
+    "pauseAfterSec": 0.35
+   },
    "cues": [
     {
      "id": "phone",
      "text": "手機",
-     "frame": 13,
-     "sceneFrame": 13
+     "frame": 18,
+     "sceneFrame": 18
     },
     {
      "id": "brand",
      "text": "品牌",
-     "frame": 60,
-     "sceneFrame": 60
+     "frame": 64,
+     "sceneFrame": 64
     },
     {
      "id": "asm",
      "text": "組起來",
-     "frame": 80,
-     "sceneFrame": 80
+     "frame": 96,
+     "sceneFrame": 96
     },
     {
      "id": "other",
      "text": "另一家公司",
-     "frame": 127,
-     "sceneFrame": 127
+     "frame": 138,
+     "sceneFrame": 138
     },
     {
      "id": "chip",
      "text": "晶片做好",
-     "frame": 160,
-     "sceneFrame": 160
+     "frame": 182,
+     "sceneFrame": 182
     },
     {
      "id": "who",
      "text": "變成產品",
-     "frame": 220,
-     "sceneFrame": 220
+     "frame": 243,
+     "sceneFrame": 243
     }
    ],
-   "stillFrame": 257,
+   "stillFrame": 272,
    "subtitles": [
     {
      "zh": "你的手機 筆電",
      "en": "Your phone and laptop",
      "startFrame": 0,
-     "endFrame": 36
+     "endFrame": 48
     },
     {
      "zh": "印的是品牌",
      "en": "carry a brand name,",
-     "startFrame": 36,
-     "endFrame": 69
+     "startFrame": 48,
+     "endFrame": 85
     },
     {
      "zh": "但組起來的",
      "en": "but the one who assembled it",
-     "startFrame": 69,
-     "endFrame": 103
+     "startFrame": 85,
+     "endFrame": 119
     },
     {
      "zh": "可能是另一家公司",
      "en": "may be another company.",
-     "startFrame": 103,
-     "endFrame": 156
+     "startFrame": 119,
+     "endFrame": 178
     },
     {
      "zh": "晶片做好後",
      "en": "Once a chip is made,",
-     "startFrame": 156,
-     "endFrame": 190
+     "startFrame": 178,
+     "endFrame": 216
     },
     {
      "zh": "是誰把它變成產品？",
      "en": "who turns it into a product?",
-     "startFrame": 190,
-     "endFrame": 260
+     "startFrame": 216,
+     "endFrame": 279
     }
    ],
    "narration": "你的手機、筆電印的是品牌，但組起來的，可能是另一家公司。晶片做好後，是誰把它變成產品？"
   },
   {
    "id": "s2",
-   "startFrame": 258,
-   "durationFrames": 192,
-   "startSec": 8.6,
-   "durationSec": 6.4,
+   "startFrame": 272,
+   "durationFrames": 229,
+   "startSec": 9.07,
+   "durationSec": 7.63,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 282,
+    "endFrame": 481,
+    "pauseAfterSec": 0.35
+   },
    "cues": [
     {
      "id": "sys",
      "text": "系統廠",
-     "frame": 290,
-     "sceneFrame": 32
+     "frame": 306,
+     "sceneFrame": 34
     },
     {
      "id": "chip",
      "text": "晶片",
-     "frame": 317,
-     "sceneFrame": 59
+     "frame": 341,
+     "sceneFrame": 69
     },
     {
      "id": "pcb",
      "text": "電路板",
-     "frame": 331,
-     "sceneFrame": 73
+     "frame": 363,
+     "sceneFrame": 91
     },
     {
      "id": "bat",
      "text": "電池",
-     "frame": 351,
-     "sceneFrame": 93
+     "frame": 388,
+     "sceneFrame": 116
     },
     {
      "id": "case",
      "text": "外殼",
-     "frame": 365,
-     "sceneFrame": 107
+     "frame": 411,
+     "sceneFrame": 139
     },
     {
      "id": "mach",
      "text": "能用的機器",
-     "frame": 405,
-     "sceneFrame": 147
+     "frame": 456,
+     "sceneFrame": 184
     }
    ],
-   "stillFrame": 449,
+   "stillFrame": 491,
    "subtitles": [
     {
      "zh": "這一關叫系統廠",
      "en": "This step is the system assembler:",
-     "startFrame": 260,
-     "endFrame": 306
+     "startFrame": 279,
+     "endFrame": 332
     },
     {
      "zh": "把晶片 電路板",
      "en": "chips and circuit boards,",
-     "startFrame": 306,
-     "endFrame": 347
+     "startFrame": 332,
+     "endFrame": 384
     },
     {
      "zh": "電池 外殼",
      "en": "batteries and casings",
-     "startFrame": 347,
-     "endFrame": 374
+     "startFrame": 384,
+     "endFrame": 429
     },
     {
      "zh": "組成一台能用的機器",
      "en": "become a working machine.",
-     "startFrame": 374,
-     "endFrame": 452
+     "startFrame": 429,
+     "endFrame": 498
     }
    ],
    "narration": "這一關叫系統廠：把晶片、電路板、電池、外殼，組成一台能用的機器。"
   },
   {
    "id": "s3",
-   "startFrame": 450,
-   "durationFrames": 165,
-   "startSec": 15,
-   "durationSec": 5.5,
+   "startFrame": 491,
+   "durationFrames": 191,
+   "startSec": 16.37,
+   "durationSec": 6.37,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 501,
+    "endFrame": 659,
+    "pauseAfterSec": 0.35
+   },
    "cues": [
     {
      "id": "draw",
      "text": "設計圖誰畫",
-     "frame": 482,
-     "sceneFrame": 32
+     "frame": 528,
+     "sceneFrame": 37
     },
     {
      "id": "bake",
      "text": "麵包店",
-     "frame": 523,
-     "sceneFrame": 73
+     "frame": 583,
+     "sceneFrame": 92
     },
     {
      "id": "eq",
      "text": "就是配方",
-     "frame": 577,
-     "sceneFrame": 127
+     "frame": 637,
+     "sceneFrame": 146
     }
    ],
-   "stillFrame": 614,
+   "stillFrame": 672,
    "subtitles": [
     {
      "zh": "分工差在",
      "en": "The split comes down to",
-     "startFrame": 452,
-     "endFrame": 478
+     "startFrame": 498,
+     "endFrame": 525
     },
     {
      "zh": "設計圖誰畫",
      "en": "who draws the design.",
-     "startFrame": 478,
-     "endFrame": 512
+     "startFrame": 525,
+     "endFrame": 573
     },
     {
      "zh": "用麵包店來想",
      "en": "Think of a bakery:",
-     "startFrame": 512,
-     "endFrame": 553
+     "startFrame": 573,
+     "endFrame": 615
     },
     {
      "zh": "設計圖就是配方",
      "en": "the design is the recipe.",
-     "startFrame": 553,
-     "endFrame": 617
+     "startFrame": 615,
+     "endFrame": 679
     }
    ],
    "narration": "分工差在設計圖誰畫。用麵包店來想，設計圖就是配方。"
   },
   {
    "id": "s4",
-   "startFrame": 615,
-   "durationFrames": 411,
-   "startSec": 20.5,
-   "durationSec": 13.7,
+   "startFrame": 672,
+   "durationFrames": 458,
+   "startSec": 22.4,
+   "durationSec": 15.27,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 682,
+    "endFrame": 1107,
+    "pauseAfterSec": 0.35
+   },
    "cues": [
     {
      "id": "one",
      "text": "第一種",
-     "frame": 620,
-     "sceneFrame": 5
+     "frame": 682,
+     "sceneFrame": 10
     },
     {
      "id": "write",
      "text": "寫好",
-     "frame": 692,
-     "sceneFrame": 77
+     "frame": 746,
+     "sceneFrame": 74
     },
     {
      "id": "baked",
      "text": "烤好",
-     "frame": 706,
+     "frame": 763,
      "sceneFrame": 91
     },
     {
      "id": "sign",
      "text": "招牌",
-     "frame": 739,
-     "sceneFrame": 124
+     "frame": 801,
+     "sceneFrame": 129
     },
     {
      "id": "nb",
      "text": "換成筆電",
-     "frame": 771,
-     "sceneFrame": 156
+     "frame": 842,
+     "sceneFrame": 170
     },
     {
      "id": "req",
      "text": "開需求",
-     "frame": 811,
-     "sceneFrame": 196
+     "frame": 891,
+     "sceneFrame": 219
     },
     {
      "id": "des",
      "text": "從設計",
-     "frame": 844,
-     "sceneFrame": 229
+     "frame": 931,
+     "sceneFrame": 259
     },
     {
      "id": "full",
      "text": "全包",
-     "frame": 883,
-     "sceneFrame": 268
+     "frame": 970,
+     "sceneFrame": 298
     },
     {
      "id": "qt",
      "text": "廣達",
-     "frame": 897,
-     "sceneFrame": 282
+     "frame": 1003,
+     "sceneFrame": 331
     },
     {
      "id": "cp",
      "text": "仁寶",
-     "frame": 910,
-     "sceneFrame": 295
+     "frame": 1015,
+     "sceneFrame": 343
     },
     {
      "id": "odm",
      "text": "設計代工",
-     "frame": 989,
-     "sceneFrame": 374
+     "frame": 1085,
+     "sceneFrame": 413
     }
    ],
-   "stillFrame": 1025,
+   "stillFrame": 1120,
    "subtitles": [
     {
      "zh": "第一種",
      "en": "Type one:",
-     "startFrame": 617,
-     "endFrame": 636
+     "startFrame": 679,
+     "endFrame": 700
     },
     {
      "zh": "工廠連配方",
      "en": "the factory even",
-     "startFrame": 636,
-     "endFrame": 669
+     "startFrame": 700,
+     "endFrame": 730
     },
     {
      "zh": "都幫你寫好 烤好",
      "en": "writes the recipe and bakes it;",
-     "startFrame": 669,
-     "endFrame": 715
+     "startFrame": 730,
+     "endFrame": 781
     },
     {
      "zh": "你貼上招牌就能賣",
      "en": "you just put up your sign and sell.",
-     "startFrame": 715,
-     "endFrame": 767
+     "startFrame": 781,
+     "endFrame": 839
     },
     {
      "zh": "換成筆電",
      "en": "For laptops,",
-     "startFrame": 767,
-     "endFrame": 794
+     "startFrame": 839,
+     "endFrame": 874
     },
     {
      "zh": "品牌開需求",
      "en": "the brand states its needs,",
-     "startFrame": 794,
-     "endFrame": 827
+     "startFrame": 874,
+     "endFrame": 916
     },
     {
      "zh": "工廠從設計",
      "en": "the factory handles everything",
-     "startFrame": 827,
-     "endFrame": 860
+     "startFrame": 916,
+     "endFrame": 949
     },
     {
      "zh": "到組好全包",
      "en": "from design to assembly.",
-     "startFrame": 860,
-     "endFrame": 893
+     "startFrame": 949,
+     "endFrame": 999
     },
     {
      "zh": "廣達 仁寶",
      "en": "Quanta and Compal",
-     "startFrame": 893,
-     "endFrame": 919
+     "startFrame": 999,
+     "endFrame": 1025
     },
     {
      "zh": "都替筆電品牌",
      "en": "have both done this kind of",
-     "startFrame": 919,
-     "endFrame": 958
+     "startFrame": 1025,
+     "endFrame": 1060
     },
     {
      "zh": "做過這類設計代工",
      "en": "design manufacturing for laptop brands.",
-     "startFrame": 958,
-     "endFrame": 1028
+     "startFrame": 1060,
+     "endFrame": 1127
     }
    ],
    "narration": "第一種，工廠連配方都幫你寫好、烤好，你貼上招牌就能賣；換成筆電，品牌開需求，工廠從設計到組好全包。廣達、仁寶都替筆電品牌做過這類設計代工。"
   },
   {
    "id": "s5",
-   "startFrame": 1026,
-   "durationFrames": 393,
-   "startSec": 34.2,
-   "durationSec": 13.1,
+   "startFrame": 1120,
+   "durationFrames": 437,
+   "startSec": 37.33,
+   "durationSec": 14.57,
    "component": "ThreeScene",
    "beat": "mechanism",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1130,
+    "endFrame": 1534,
+    "pauseAfterSec": 0.35
+   },
    "cues": [
     {
      "id": "two",
      "text": "第二種",
-     "frame": 1031,
-     "sceneFrame": 5
+     "frame": 1130,
+     "sceneFrame": 10
     },
     {
      "id": "own",
      "text": "品牌自己的",
-     "frame": 1071,
-     "sceneFrame": 45
+     "frame": 1172,
+     "sceneFrame": 52
     },
     {
      "id": "bake",
      "text": "照著烤",
-     "frame": 1117,
-     "sceneFrame": 91
+     "frame": 1220,
+     "sceneFrame": 100
     },
     {
      "id": "ph",
      "text": "換成手機",
-     "frame": 1137,
-     "sceneFrame": 111
+     "frame": 1251,
+     "sceneFrame": 131
     },
     {
      "id": "des",
      "text": "自己設計",
-     "frame": 1177,
-     "sceneFrame": 151
+     "frame": 1296,
+     "sceneFrame": 176
     },
     {
      "id": "asm",
      "text": "照圖組裝",
-     "frame": 1216,
-     "sceneFrame": 190
+     "frame": 1340,
+     "sceneFrame": 220
     },
     {
      "id": "fx",
      "text": "鴻海",
-     "frame": 1243,
-     "sceneFrame": 217
+     "frame": 1386,
+     "sceneFrame": 266
     },
     {
      "id": "mass",
      "text": "大量組裝",
-     "frame": 1269,
-     "sceneFrame": 243
+     "frame": 1409,
+     "sceneFrame": 289
     },
     {
      "id": "ems",
      "text": "電子製造服務",
-     "frame": 1368,
-     "sceneFrame": 342
+     "frame": 1497,
+     "sceneFrame": 377
     }
    ],
-   "stillFrame": 1418,
+   "stillFrame": 1547,
    "subtitles": [
     {
      "zh": "第二種",
      "en": "Type two:",
-     "startFrame": 1028,
-     "endFrame": 1047
+     "startFrame": 1127,
+     "endFrame": 1151
     },
     {
      "zh": "配方是品牌自己的",
      "en": "the recipe belongs to the brand,",
-     "startFrame": 1047,
-     "endFrame": 1100
+     "startFrame": 1151,
+     "endFrame": 1203
     },
     {
      "zh": "工廠照著烤",
      "en": "the factory just bakes it.",
-     "startFrame": 1100,
-     "endFrame": 1133
+     "startFrame": 1203,
+     "endFrame": 1247
     },
     {
      "zh": "換成手機",
      "en": "For phones,",
-     "startFrame": 1133,
-     "endFrame": 1159
+     "startFrame": 1247,
+     "endFrame": 1281
     },
     {
      "zh": "品牌自己設計",
      "en": "the brand designs it,",
-     "startFrame": 1159,
-     "endFrame": 1199
+     "startFrame": 1281,
+     "endFrame": 1323
     },
     {
      "zh": "工廠照圖組裝",
      "en": "the factory assembles to the drawing.",
-     "startFrame": 1199,
-     "endFrame": 1239
+     "startFrame": 1323,
+     "endFrame": 1383
     },
     {
      "zh": "鴻海這類",
      "en": "Factories like Foxconn",
-     "startFrame": 1239,
-     "endFrame": 1265
+     "startFrame": 1383,
+     "endFrame": 1406
     },
     {
      "zh": "大量組裝電子產品的工廠",
      "en": "that assemble electronics at scale",
-     "startFrame": 1265,
-     "endFrame": 1338
+     "startFrame": 1406,
+     "endFrame": 1471
     },
     {
      "zh": "常被叫做電子製造服務",
      "en": "are often called EMS.",
-     "startFrame": 1338,
-     "endFrame": 1421
+     "startFrame": 1471,
+     "endFrame": 1554
     }
    ],
    "narration": "第二種，配方是品牌自己的，工廠照著烤；換成手機，品牌自己設計，工廠照圖組裝。鴻海這類大量組裝電子產品的工廠，常被叫做電子製造服務。"
   },
   {
    "id": "s6",
-   "startFrame": 1419,
-   "durationFrames": 126,
-   "startSec": 47.3,
-   "durationSec": 4.2,
+   "startFrame": 1547,
+   "durationFrames": 142,
+   "startSec": 51.57,
+   "durationSec": 4.73,
    "component": "ThreeScene",
    "beat": "payoff",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1557,
+    "endFrame": 1666,
+    "pauseAfterSec": 0.35
+   },
    "cues": [
     {
      "id": "draw",
      "text": "畫圖",
-     "frame": 1438,
-     "sceneFrame": 19
+     "frame": 1567,
+     "sceneFrame": 20
     },
     {
      "id": "sign",
      "text": "掛招牌",
-     "frame": 1465,
-     "sceneFrame": 46
+     "frame": 1596,
+     "sceneFrame": 49
     },
     {
      "id": "obm",
      "text": "自有品牌",
-     "frame": 1507,
-     "sceneFrame": 88
+     "frame": 1639,
+     "sceneFrame": 92
     }
    ],
-   "stillFrame": 1544,
+   "stillFrame": 1679,
    "subtitles": [
     {
      "zh": "自己畫圖",
      "en": "Those who draw their own design",
-     "startFrame": 1421,
-     "endFrame": 1448
+     "startFrame": 1554,
+     "endFrame": 1583
     },
     {
      "zh": "自己掛招牌賣的",
      "en": "and sell under their own sign",
-     "startFrame": 1448,
-     "endFrame": 1496
+     "startFrame": 1583,
+     "endFrame": 1628
     },
     {
      "zh": "叫自有品牌",
      "en": "are called own brands.",
-     "startFrame": 1496,
-     "endFrame": 1547
+     "startFrame": 1628,
+     "endFrame": 1686
     }
    ],
    "narration": "自己畫圖、自己掛招牌賣的，叫自有品牌。"
   },
   {
    "id": "s7",
-   "startFrame": 1545,
-   "durationFrames": 216,
-   "startSec": 51.5,
-   "durationSec": 7.2,
+   "startFrame": 1679,
+   "durationFrames": 228,
+   "startSec": 55.97,
+   "durationSec": 7.6,
    "component": "ThreeScene",
    "beat": "payoff",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1689,
+    "endFrame": 1884,
+    "pauseAfterSec": 0.35
+   },
    "cues": [
     {
      "id": "ai",
      "text": "伺服器",
-     "frame": 1563,
-     "sceneFrame": 18
+     "frame": 1699,
+     "sceneFrame": 20
     },
     {
      "id": "same",
      "text": "這樣分工",
-     "frame": 1590,
-     "sceneFrame": 45
+     "frame": 1722,
+     "sceneFrame": 43
     },
     {
      "id": "next",
      "text": "接下來",
-     "frame": 1617,
-     "sceneFrame": 72
+     "frame": 1758,
+     "sceneFrame": 79
     },
     {
      "id": "rack",
      "text": "一櫃",
-     "frame": 1650,
-     "sceneFrame": 105
+     "frame": 1788,
+     "sceneFrame": 109
     },
     {
      "id": "bp",
      "text": "從設計圖",
-     "frame": 1697,
-     "sceneFrame": 152
+     "frame": 1833,
+     "sceneFrame": 154
     },
     {
      "id": "ship",
      "text": "出廠",
-     "frame": 1737,
-     "sceneFrame": 192
+     "frame": 1872,
+     "sceneFrame": 193
     }
    ],
-   "stillFrame": 1760,
+   "stillFrame": 1897,
    "subtitles": [
     {
      "zh": "AI 伺服器",
      "en": "AI servers",
-     "startFrame": 1547,
-     "endFrame": 1579
+     "startFrame": 1686,
+     "endFrame": 1714
     },
     {
      "zh": "也這樣分工",
      "en": "split the work the same way.",
-     "startFrame": 1579,
-     "endFrame": 1613
+     "startFrame": 1714,
+     "endFrame": 1754
     },
     {
      "zh": "接下來",
      "en": "Next,",
-     "startFrame": 1613,
-     "endFrame": 1633
+     "startFrame": 1754,
+     "endFrame": 1774
     },
     {
      "zh": "就用一櫃 AI 伺服器",
      "en": "we'll follow one rack of AI servers",
-     "startFrame": 1633,
-     "endFrame": 1693
+     "startFrame": 1774,
+     "endFrame": 1830
     },
     {
      "zh": "從設計圖",
      "en": "from the design",
-     "startFrame": 1693,
-     "endFrame": 1719
+     "startFrame": 1830,
+     "endFrame": 1858
     },
     {
      "zh": "看到出廠",
      "en": "all the way out the factory door.",
-     "startFrame": 1719,
-     "endFrame": 1763
+     "startFrame": 1858,
+     "endFrame": 1904
     }
    ],
    "narration": "AI 伺服器也這樣分工。接下來，就用一櫃 AI 伺服器，從設計圖看到出廠。"
   },
   {
    "id": "s8",
-   "startFrame": 1761,
-   "durationFrames": 111,
-   "startSec": 58.7,
-   "durationSec": 3.7,
+   "startFrame": 1897,
+   "durationFrames": 117,
+   "startSec": 63.23,
+   "durationSec": 3.9,
    "component": "ThreeScene",
    "beat": "cta",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1907,
+    "endFrame": 1993,
+    "pauseAfterSec": null
+   },
    "cues": [
     {
      "id": "kw",
      "text": "系統廠",
-     "frame": 1780,
-     "sceneFrame": 19
+     "frame": 1920,
+     "sceneFrame": 23
     },
     {
      "id": "send",
      "text": "傳給你",
-     "frame": 1841,
+     "frame": 1977,
      "sceneFrame": 80
     }
    ],
-   "stillFrame": 1871,
+   "stillFrame": 2004,
    "subtitles": [
     {
      "zh": "留言「系統廠」",
      "en": "Comment \"system assembler\"",
-     "startFrame": 1763,
-     "endFrame": 1796
+     "startFrame": 1904,
+     "endFrame": 1940
     },
     {
      "zh": "我把完整解說傳給你",
      "en": "and I'll send you the full notes.",
-     "startFrame": 1796,
-     "endFrame": 1873
+     "startFrame": 1940,
+     "endFrame": 2014
     }
    ],
    "narration": "留言「系統廠」，我把完整解說傳給你。"
   },
   {
    "id": "s9",
-   "startFrame": 1872,
+   "startFrame": 2004,
    "durationFrames": 96,
-   "startSec": 62.4,
+   "startSec": 66.8,
    "durationSec": 3.2,
    "component": "ThreeScene",
    "beat": "end",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 10
    },
    "camera": null,
    "cueEarly": [],
    "voice": null,
    "cues": [],
-   "stillFrame": 1956,
+   "stillFrame": 2088,
    "subtitles": []
   }
  ]
