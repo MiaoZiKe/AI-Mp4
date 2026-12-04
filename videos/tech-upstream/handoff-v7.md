@@ -33,3 +33,12 @@
 - 等 Andy：①「益隆」耳聽（點頭才整支 ≤5 抽，每抽 tone-check＋短檔，--ear-pass 要 Andy）；②S-03 s4／s5 選 A（技嘉官網句／出貨前裝好）或 B（法遵版「通常會先做基本測試…各家切法不同」／「有些機型規格就搭載」）。s1「一台」、s6「可以等買方決定」已定。
 - 進行中：S-03 機構＋物理 r2 獨立複審（寫 docs/reviews/2026-12-04-l6-*-indep-r2.md）；影片規範自查。
 - 待辦：整支配音→render-chunks→art-director 每 0.5 秒審（含換鏡放慢、抽 3 處對照 v6）→換 queue 20270117_upstream mp4／cover（claude/tc-upstream-v6），status draft、排程 2027-01-23 18:00 不改。S-03 配音排明天以後。
+
+## 12-04 18:25 第二棒收尾
+- Andy 親口：S-03 選 B 版；「益隆可以，開始配整支」（指試聽樣本）；旁白間無聲維持 1 秒。
+- 上級第五棒裁定：音高門檻 #96 金手指 126–136（tw-rotation main 8fbc845）；S-03 開場改接 S-02、拿掉 seriesFirst；複審門檻 9.0。
+- 整支：第 1 抽 47749f8 棄（f0 112.3、益低起）；第 2 抽 8b32fc2 棄（f0 121.5、益低起快升再降、FA 0.669）。上游今日用 3／6，剩 3。
+- 無聲 1 秒依 ai-mp4 docs/channels/tech-andy-fixes.md 第 39 條含換幕（holdSec）→ 建議 TECH_HOLD 0.80（tail 0.95）、ALIGN_GAP_MAX 1.0、pace-check v7 tail 0.85–1.00，字速 3.95–4.15 不變（需純說話 ≥103.1 秒；太快備案 atempo 0.97 需改門檻）。未改關卡。
+- 待裁定：①f0 126–136 兩抽都達不到（樣本單句 142.9）→ 調提示詞或區間；②益隆兩抽都低起 → 評估換替身字（如「意隆」）或逐幕補配 s7；之後再抽。
+- S-03：繪圖師在改 B 版念稿＋開場接 S-02＋r2 輕微項＋physics-spec／visual-spec＋hold，改完送 r3（9.0）。
+- 子聊天室：系統廠第三棒 session_018gakVSb7eMWCS5gnTf2UaP（等 tail 數值與第 1 合格抽字速）；S-03 文案 session_018gakVVY3CFGuTyKe8o42pQ（等 S-03 全文）。
