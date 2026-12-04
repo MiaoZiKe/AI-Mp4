@@ -177,8 +177,8 @@ move("gTok", "s6:land", 14, dy=-1.6)   # 棋子從海面下升起（示意）
 P = {}
 # 鏡頭初值（rect-probe 調校後存 shot_tune.json 覆蓋 y、d）
 SH = {
- "d": (DX, 3.0, 165.0, 8), "twMap": (TW[0], 0.0, 16.0, 62), "tok": (round((TW[0] + G["tok"][0]) / 2 + 0.8, 2), 0.0, 30.0, 48), "mxus": (G["mxus"][0], 0.0, 46.0, 52), "pac": (PAC[0], 0.0, 300.0, 70), "k": (I["kWok"][0] + 6, 3.0, 46.0, 20), "kBr": (I["kWin"][1]["x"], 3.0, 78.0, 16),
- "p": (PX + 1.5, -1.0, 92.0, 46), "pHub": (PX + 0.5, -7.0, 112.0, 58), "mxMap": (MX[0], 0.0, 70.0, 58), "a": (AX, 11.0, 90.0, 14), "txMap": (TXC[0], 0.0, 95.0, 58),
+ "d": (DX, 3.0, 165.0, 8), "twMap": (TW[0], 0.0, 16.0, 62), "tok": (round((TW[0] + G["tok"][0]) / 2 + 0.8, 2), 0.0, 30.0, 48), "mxus": (G["mxus"][0], 1.5, 46.0, 52), "pac": (PAC[0], 0.0, 300.0, 70), "k": (I["kWok"][0] + 6, 3.0, 46.0, 20), "kBr": (I["kWin"][1]["x"], 3.0, 78.0, 16),
+ "p": (PX + 1.5, -1.0, 92.0, 46), "pHub": (PX + 0.5, -7.0, 112.0, 58), "mxMap": (MX[0], 0.0, 70.0, 58), "a": (AX, 9.0, 120.0, 24), "txMap": (TXC[0], 0.0, 95.0, 58),
  "f": (FX, 3.0, 130.0, 24), "c": (CX, 0.0, 85.0, 55), "e": (EX - 4, 8.0, 50.0, 18), "eWide": (EX, 10.0, 100.0, 14),
 }
 _lp = MODEL["anchors"].get("eLaptop", {}).get("p", [EX + 6, 8, 0])
@@ -196,7 +196,7 @@ DM = I.get("D", {}).get("move", 8)
 if has("dMove"): VIS.append({"layer": "dMove", "at": "s1:start+20", "until": FAR, "dur": 70, "dx": I["D"].get("dx", 0), "dz": I["D"].get("dz", DM)})   # 叉車＋棧板＋機櫃整組沿車頭方向（30°）斜出門，加減速 70 幀
 P["s2"] = {"zoom": [{"to": "recipe", "at": "start-10", "dur": 1}],   # 鉤子大字在換到廚房前收掉
  "shot": [S_("k", "start"), S_("kBr", "each")],
- "run": [run("kSteamUp", "start", "s3:start", 6), run("kSteamPuff", "start", "s3:start", 6), run("kFlameHi", "start", "s3:start", 6), run("kBowlSteam", "each+80", "s3:start", 8)],
+ "run": [run("kSteamUp", "start", "s3:start", 6), run("kSteamUp2", "start", "s3:start", 6), run("kSteamPuff", "start", "s3:start", 6), run("kFlameHi", "start", "s3:start", 6), run("kBowlSteam", "each+80", "s3:start", 8)],
  "labels": [],
  "overlay": [sec("sites-recipe", C, "s3:start", "比喻：餐廳開分店", "", {"shop": "shop", "new": "new", "recipe": "each", "each": "each", "diff": "diff"}, cut=True)]}
 KW = I["kWin"]; KC = I["kCard"]
