@@ -672,8 +672,10 @@ BOX("mCpuFr", "mSock", CPUC[0] + 0.2, CPUC[1] - 0.2, MB, MB + 0.15, CPUC[2] + 0.
 P({ id: "mCpuPin", layer: "mSock", shape: "box", size: [0.04, 0.06, 0.04], pos: [0, R2(MB + 0.18), 0], at: Array.from({ length: 13 * 15 }, (_, k) => [R2(CPUC[0] + 0.6 + (k % 13) * 0.2), 0, R2(CPUC[2] + 0.6 + Math.floor(k / 13) * 0.19)]), mat: "pin" });
 P({ id: "mCpuLvr", layer: "mSock", shape: "cyl", size: [0.06, 3.2], pos: [R2(CPUC[1] - 0.1), R2(MB + 0.22), CPUZ], mat: "steel" });
 const DPX = R2((DPUC[0] + DPUC[1]) / 2);
-BOX("mDpSl", "mSock", DPX - 1.2, DPX + 1.2, MB, MB + 0.35, DPUC[3] - 0.9, DPUC[3] - 0.55, "dark");
-P({ id: "mDpSlP", layer: "mSock", shape: "box", size: [0.05, 0.02, 0.1], pos: [0, R2(MB + 0.36), R2(DPUC[3] - 0.72)], at: Array.from({ length: 14 }, (_, k) => [R2(DPX - 1.05 + k * 0.16), 0, 0]), mat: "pin" });
+// S-04 機構複審 r1 必改 5：網路卡改成直立插卡——主機板上沿前後方向（z）的插槽（黑色長座＋金色接腳列），卡片垂直插入、檔板貼在後牆內側、網路孔朝後面板
+const NZ0 = R2(mz0 + 0.3), NZ1 = R2(mz0 + 5.0);
+BOX("mDpSl", "mSock", DPX - 0.2, DPX + 0.2, MB, MB + 0.4, NZ0 + 0.5, NZ1 - 0.2, "dark");
+P({ id: "mDpSlP", layer: "mSock", shape: "box", size: [0.1, 0.02, 0.05], pos: [DPX, R2(MB + 0.41), 0], at: Array.from({ length: 22 }, (_, k) => [0, 0, R2(NZ0 + 0.65 + k * 0.17)]), mat: "pin" });
 // 地板走線（銅色細線，連三種位置）
 LAY("mTrace", [20, 1, MX, 1]);
 const TRY = R2(MB + 0.015);
@@ -701,12 +703,16 @@ P({ id: "mCpuHk", layer: "mCpu", shape: "box", size: [3.2, 0.12, 0.3], pos: [CPU
 P({ id: "mCpuHsc", layer: "mCpu", shape: "cyl", size: [0.13, 0.4], rot: V, pos: [0, R2(MB + 0.75), 0], at: [[-1.45, -1.65], [1.45, -1.65], [-1.45, 1.65], [1.45, 1.65]].map(([a, b]) => [R2(CPUX + a), 0, R2(CPUZ + b)]), mat: "chrome" });
 P({ id: "mCpuHs", layer: "mCpu", shape: "box", size: [2.6, 0.06, 3.0], pos: [CPUX, 0, CPUZ], at: Array.from({ length: 8 }, (_, k) => [0, R2(MB + 0.75 + k * 0.16), 0]), mat: "alu" });
 P({ id: "mCpuHp", layer: "mCpu", shape: "cyl", size: [0.12, 2.8], rot: V, pos: [0, R2(MB + 1.3), 0], at: [[CPUX - 0.6, 0, CPUZ - 0.6], [CPUX + 0.6, 0, CPUZ + 0.6]].map(([x, y, z]) => [R2(x), y, R2(z)]), mat: "cu" });
-LAY("mDpu", [3, 1, DPX, 1.4]);
-BOX("mDpuPcb", "mDpu", DPUC[0] + 0.2, DPUC[1] - 0.2, MB + 0.4, MB + 0.5, DPUC[2] + 0.2, DPUC[3] - 0.4, "pcbT");
-CHIP("mDpuC", "mDpu", DPX, R2(MB + 0.5), R2(DPUC[2] + 2.0), 1.3, 1.3, { lid: 0.8, lt: 0.12, lmat: "dram", nb: 6, caps: false });
-P({ id: "mDpuHs", layer: "mDpu", shape: "box", size: [1.4, 0.4, 0.06], pos: [DPX, R2(MB + 1.05), 0], at: Array.from({ length: 6 }, (_, k) => [0, 0, R2(DPUC[2] + 1.45 + k * 0.22)]), mat: "alu" });
-P({ id: "mDpuCage", layer: "mDpu", shape: "box", size: [1.1, 0.7, 1.2], pos: [0, R2(MB + 0.85), R2(DPUC[2] + 0.6)], at: [[R2(DPX - 0.65), 0, 0], [R2(DPX + 0.65), 0, 0]], mat: "steel2" });
-P({ id: "mDpuAu", layer: "mDpu", shape: "box", size: [2.0, 0.1, 0.25], pos: [DPX, R2(MB + 0.45), R2(DPUC[3] - 0.7)], mat: "padAu" });
+LAY("mDpu", [1, 3, DPX, 2.2]);
+BOX("mDpuPcb", "mDpu", DPX - 0.03, DPX + 0.03, MB + 0.42, MB + 3.2, NZ0, NZ1, "pcbT");
+BOX("mDpuAu", "mDpu", DPX - 0.04, DPX + 0.04, MB + 0.3, MB + 0.52, NZ0 + 0.55, NZ1 - 0.3, "padAu");
+P({ id: "mDpuHs", layer: "mDpu", shape: "box", size: [0.45, 1.4, 0.06], pos: [R2(DPX + 0.27), R2(MB + 1.9), 0], at: Array.from({ length: 9 }, (_, k) => [0, 0, R2(NZ0 + 1.9 + k * 0.2)]), mat: "alu" });
+BOX("mDpuHb", "mDpu", DPX + 0.03, DPX + 0.08, MB + 1.2, MB + 2.6, NZ0 + 1.85, NZ0 + 3.65, "cu");
+P({ id: "mDpuSmd", layer: "mDpu", shape: "box", size: [0.05, 0.18, 0.28], pos: [R2(DPX - 0.055), 0, 0], at: Array.from({ length: 10 }, (_, k) => [0, R2(MB + 0.9 + (k % 3) * 0.7), R2(NZ0 + 1.2 + Math.floor(k / 3) * 0.9)]), mat: "dram" });
+BOX("mDpuBr", "mDpu", DPX - 0.12, DPX + 0.55, MB + 0.25, MB + 3.7, mz0 + 0.15, mz0 + 0.21, "steel2");
+P({ id: "mDpuCage", layer: "mDpu", shape: "box", size: [0.5, 0.55, 0.9], pos: [R2(DPX + 0.25), 0, R2(mz0 + 0.6)], at: [[0, R2(MB + 1.5), 0], [0, R2(MB + 2.4), 0]], mat: "steel2" });
+P({ id: "mDpuPort", layer: "mDpu", shape: "box", size: [0.38, 0.4, 0.03], pos: [R2(DPX + 0.25), 0, R2(mz0 + 0.13)], at: [[0, R2(MB + 1.5), 0], [0, R2(MB + 2.4), 0]], mat: "pocket" });
+P({ id: "mDpuLed", layer: "mDpu", shape: "box", size: [0.1, 0.08, 0.03], pos: [R2(DPX + 0.25), 0, R2(mz0 + 0.12)], at: [[0, R2(MB + 3.0), 0]], mat: "okLamp" });
 // 縮圖牆（40 個低面數機殼正視圖，5 列×8 行，灰階只有輪廓）
 // 12-04 r2（物理必改 4）：縮圖牆改成立在機殼後方地面上的展示看板：退到 z −36、底緣離地 2.4，五支立柱＋長底座腳＋斜撐＋橫樑，不再懸在機殼上
 LAY("mWall", [44, 18, MX, 11]);
@@ -1025,10 +1031,11 @@ const SRV2U = (id, layer, cx, y0, zf, o = {}) => {
   P({ id: `${id}Rail`, layer, shape: "box", size: [0.05, 0.16, R2(d * 0.9)], pos: [0, R2(y0 + h * 0.5), R2(zf - d / 2)], at: [[R2(x0 - 0.025), 0, 0], [R2(x1 + 0.025), 0, 0]], mat: "steel2" });
   BOX(`${id}Fr`, layer, x0, x1, y0, y1, zf - 0.06, zf - 0.02, "bezel");
   const nb = 12, bx0 = x0 + 0.12, bw = (w - 0.95) / nb, bh = h - 0.16;
-  P({ id: `${id}Bay`, layer, shape: "box", size: [R2(bw - 0.03), R2(bh), 0.05], pos: [0, R2(y0 + h / 2), R2(zf)], at: Array.from({ length: nb }, (_, i) => [R2(bx0 + bw * (i + 0.5)), 0, 0]), mat: "panel2" });
+  P({ id: `${id}Bay`, layer, shape: "box", size: [R2(bw - 0.03), R2(bh), 0.05], pos: [0, R2(y0 + h / 2), R2(zf)], at: Array.from({ length: nb }, (_, i) => [R2(bx0 + bw * (i + 0.5)), 0, 0]), mat: "bezel" });   // 物理 r1 必改 3：抽取盒外觀和站 M 機殼前面板一致（深色）
   P({ id: `${id}BayH`, layer, shape: "box", size: [R2(bw * 0.55), 0.06, 0.05], pos: [0, R2(y0 + 0.2), R2(zf + 0.04)], at: Array.from({ length: nb }, (_, i) => [R2(bx0 + bw * (i + 0.5)), 0, 0]), mat: "steel" });
   P({ id: `${id}BayG`, layer, shape: "box", size: [R2(bw * 0.5), 0.02, 0.02], pos: [0, 0, R2(zf + 0.03)], at: Array.from({ length: nb * 3 }, (_, i) => [R2(bx0 + bw * ((i % nb) + 0.5)), R2(y0 + 0.36 + Math.floor(i / nb) * 0.08), 0]), mat: "pocket" });
-  P({ id: `${id}Ssd`, layer, shape: "box", size: [0.07, 0.05, 0.03], pos: [0, R2(y1 - 0.15), R2(zf + 0.035)], at: Array.from({ length: nb }, (_, i) => [R2(bx0 + bw * (i + 0.5)), 0, 0]), mat: "lampOff" });
+  // 硬碟燈分奇偶兩組（閃爍頻率不同＝錯開閃），燈放大一點
+  for (const [k, par] of [["A", 0], ["B", 1]]) P({ id: `${id}Ssd${k}`, layer, shape: "box", size: [0.1, 0.07, 0.03], pos: [0, R2(y1 - 0.15), R2(zf + 0.035)], at: Array.from({ length: nb / 2 }, (_, i) => [R2(bx0 + bw * (2 * i + par + 0.5)), 0, 0]), mat: "lampOff" });
   BOX(`${id}EarL`, layer, x0 - ear, x0, y0, y1, zf - 0.07, zf, "steel2"); BOX(`${id}EarR`, layer, x1, x1 + ear, y0, y1, zf - 0.07, zf, "steel2");
   P({ id: `${id}Hdl`, layer, shape: "box", size: [0.09, R2(h * 0.6), 0.1], pos: [0, R2(y0 + h / 2), R2(zf + 0.05)], at: [[R2(x0 - ear * 0.55), 0, 0], [R2(x1 + ear * 0.55), 0, 0]], mat: "dark" });
   P({ id: `${id}Thm`, layer, shape: "cyl", size: [0.05, 0.06], pos: [0, R2(y0 + 0.1), R2(zf + 0.03)], at: [[R2(x0 - ear * 0.5), 0, 0], [R2(x1 + ear * 0.5), 0, 0]], mat: "chrome" });
@@ -1037,11 +1044,12 @@ const SRV2U = (id, layer, cx, y0, zf, o = {}) => {
   BOX(`${id}Ctl`, layer, x1 - 0.78, x1 - 0.06, y0 + 0.06, y1 - 0.06, zf - 0.02, zf + 0.01, "pocket");
   P({ id: `${id}PwrB`, layer, shape: "cyl", size: [0.09, 0.04], pos: [cx1, R2(y0 + h * 0.62), R2(zf + 0.02)], mat: "steel2" });
   P({ id: `${id}Pwr`, layer, shape: "cyl", size: [0.05, 0.05], pos: [cx1, R2(y0 + h * 0.62), R2(zf + 0.03)], mat: "lampOff" });
-  P({ id: `${id}Nic`, layer, shape: "box", size: [0.07, 0.05, 0.03], pos: [0, R2(y0 + h * 0.25), R2(zf + 0.02)], at: [[R2(cx1 - 0.18), 0, 0], [R2(cx1), 0, 0], [R2(cx1 + 0.18), 0, 0]], mat: "lampOff" });
+  P({ id: `${id}NicA`, layer, shape: "box", size: [0.1, 0.07, 0.03], pos: [0, R2(y0 + h * 0.25), R2(zf + 0.02)], at: [[R2(cx1 - 0.18), 0, 0], [R2(cx1 + 0.18), 0, 0]], mat: "lampOff" });
+  P({ id: `${id}NicB`, layer, shape: "box", size: [0.1, 0.07, 0.03], pos: [R2(cx1), R2(y0 + h * 0.25), R2(zf + 0.02)], mat: "lampOff" });
   // 背面：兩顆電源供應器（格柵）＋網路孔
   P({ id: `${id}Psu`, layer, shape: "box", size: [0.9, 0.36, 0.05], pos: [R2(x1 - 0.7), 0, R2(zb - 0.02)], at: [[0, R2(y0 + 0.24), 0], [0, R2(y0 + 0.64), 0]], mat: "dark" });
   P({ id: `${id}Rj`, layer, shape: "box", size: [0.18, 0.14, 0.04], pos: [0, R2(y0 + 0.5), R2(zb - 0.02)], at: [0, 1, 2, 3].map((k) => [R2(x0 + 0.6 + k * 0.3), 0, 0]), mat: "pocket" });
-  return { pwr: [`${id}Pwr`], ssd: [`${id}Ssd`], nic: [`${id}Nic`], w, h, d };
+  return { pwr: [`${id}Pwr`], ssd: [`${id}SsdA`], ssd2: [`${id}SsdB`], nic: [`${id}NicA`], nic2: [`${id}NicB`], w, h, d };
 };
 
 // ── 站 M 調整：記憶體獨立一層（念到記憶體時插入）、前面硬碟抽取盒獨立一層（念到硬碟時推入），空槽位露出深色開口 ──
@@ -1094,8 +1102,9 @@ P({ id: "bSwPort", layer: "bBench", shape: "box", size: [0.2, 0.13, 0.03], pos: 
 LAY("bSrv", [5, 1.2, BBX - 0.6, BTY + 0.5]);
 const B_SRV = SRV2U("bSv", "bSrv", BBX - 0.6, BTY, 3.3, { d: 6.4 });
 // 電源線（黑）從背面電源到排插、網路線（藍）從背面網路孔到交換器
-PIPE("bCblP", "bSrv", [[R2(BBX + 1.1), R2(BTY + 0.3), -3.15], [R2(BBX + 1.1), R2(BTY + 0.15), -2.9], [R2(BBX - 1.6), R2(BTY + 0.12), -2.7], [R2(BBX - 1.6), R2(BTY + 0.25), R2(BZ0 + 0.7)]], 0.06, "rubber", { jmat: "rubber" });
-PIPE("bCblN", "bSrv", [[R2(BBX - 2.0), R2(BTY + 0.5), -3.15], [R2(BBX - 2.0), R2(BTY + 0.12), -2.95], [R2(BBX + 3.0), R2(BTY + 0.12), -2.95], [R2(BBX + 3.0), R2(BTY + 0.22), R2(BZ0 + 2.5)]], 0.05, "cableB", { jmat: "cableB" });
+LAY("bCbl", [8, 1, BX - 7, 8.6]);
+PIPE("bCblP", "bCbl", [[R2(BBX + 1.1), R2(BTY + 0.3), -3.15], [R2(BBX + 1.1), R2(BTY + 0.15), -2.9], [R2(BBX - 1.6), R2(BTY + 0.12), -2.7], [R2(BBX - 1.6), R2(BTY + 0.25), R2(BZ0 + 0.7)]], 0.06, "rubber", { jmat: "rubber" });
+PIPE("bCblN", "bCbl", [[R2(BBX - 2.0), R2(BTY + 0.5), -3.15], [R2(BBX - 2.0), R2(BTY + 0.12), -2.95], [R2(BBX + 3.0), R2(BTY + 0.12), -2.95], [R2(BBX + 3.0), R2(BTY + 0.22), R2(BZ0 + 2.5)]], 0.05, "cableB", { jmat: "cableB" });
 // 螢幕（支架在檯面左後）、鍵盤
 LAY("bMon", [6, 4, BBX - 4.2, BTY + 2.6]);
 const MONX = R2(BBX - 4.4), MONY = R2(BTY + 3.2), MONZ = -1.2;
@@ -1117,7 +1126,7 @@ const BRF = RACKFRAME("bRackF", "bRack", BRX, BRZ, 20, 6, 10);
 const BRZF = R2(BRF.z1 - 0.65);
 const BRY = Array.from({ length: 8 }, (_, i) => R2(1.4 + i * 2.1));
 const B_R = { pwr: [], ssd: [], nic: [] };
-BRY.forEach((y, i) => { LAY(`bR${i}`, [5, 1, BRX, y + 0.45]); const s = SRV2U(`bR${i}`, `bR${i}`, BRX, y, BRZF); B_R.pwr.push(...s.pwr); B_R.ssd.push(...s.ssd); B_R.nic.push(...s.nic); });
+BRY.forEach((y, i) => { LAY(`bR${i}`, [5, 1, BRX, y + 0.45]); const s = SRV2U(`bR${i}`, `bR${i}`, BRX, y, BRZF); B_R.pwr.push(...s.pwr); B_R.ssd.push(...s.ssd, ...s.ssd2); B_R.nic.push(...s.nic, ...s.nic2); });
 const B_SWL = [SWITCH1U("bRSw", "bRack", BRX, 18.6, BRZF, 5.1, 6)];
 // 出貨紙箱（左）：棧板＋瓦楞紙箱（四片上蓋，念到單獨出貨時闔上）＋泡棉護角，箱內一台 2U 伺服器
 LAY("bBox", [8, 4, BX - 19, 2]);
@@ -1135,7 +1144,7 @@ P({ id: "bBoxLblL", layer: "bBox", shape: "box", size: [1.2, 0.06, 0.01], pos: [
 // 泡棉護角（前後兩塊白色泡棉，伺服器卡在中間）
 BOX("bFoamF", "bBox", BOXX - BW2 / 2 + 0.1, BOXX + BW2 / 2 - 0.1, BY2 + 0.08, BY2 + 1.6, BOXZ + BD2 / 2 - 1.2, BOXZ + BD2 / 2 - 0.1, "foam");
 BOX("bFoamB", "bBox", BOXX - BW2 / 2 + 0.1, BOXX + BW2 / 2 - 0.1, BY2 + 0.08, BY2 + 1.6, BOXZ - BD2 / 2 + 0.1, BOXZ - BD2 / 2 + 1.2, "foam");
-{ const n = parts.length; SRV2U("bBoxS", "bBox", BOXX, BY2 + 0.5, R2(BOXZ + BD2 / 2 - 0.7), { d: 6.4 }); }
+// 箱內不預放伺服器：s6 由測試台那台（bSrv）拔線後吊起、平移、放進泡棉之間（機構複審 r1 必改 2）
 // 四片上蓋：模型＝打開（往外翻、立起），念到時繞折線闔上（rotate hold）
 const FLAPS = [];
 const flap = (fid, size, pos, pivot, axis, ang) => { const q = P({ id: fid, layer: "bBox", shape: "box", size, pos, mat: "kraft" }); FLAPS.push({ id: fid, pivot, axis, ang }); return q; };
@@ -1156,7 +1165,7 @@ P({ id: "qFlS", layer: "qRoom", shape: "box", size: [0.03, 0.02, QD], pos: [0, 0
 P({ id: "qFlJ", layer: "qRoom", shape: "box", size: [0.7, 0.02, 0.03], pos: [0, 0.13, 0], at: Array.from({ length: 20 * 3 }, (_, i) => [R2(qx0 + 0.35 + (i % 20) * 0.7), 0, R2(qz0 + 2 + Math.floor(i / 20) * 3.7 + (i % 3) * 1.1)]), mat: "oakD" });
 BOX("qWb", "qRoom", qx0, qx1, 0, QH, qz0 - 0.25, qz0, "wallH");
 BOX("qWl", "qRoom", qx0 - 0.25, qx0, 0, QH, qz0 - 0.25, QD / 2, "wallH");
-const QDZ0 = -1.0, QDZ1 = 2.6, QDH = 6.8;   // 右牆門洞（送貨進門）
+const QDZ0 = -1.6, QDZ1 = 3.4, QDH = 6.8;   // 物理 r1 必改 1：門洞加寬，推車整台（含車台）都在門洞範圍內通過   // 右牆門洞（送貨進門）
 BOX("qWr", "qRoom", qx1, qx1 + 0.25, 0, QH, qz0 - 0.25, QDZ0, "wallH"); BOX("qWr2", "qRoom", qx1, qx1 + 0.25, 0, QH, QDZ1, QD / 2, "wallH");
 BOX("qWrH", "qRoom", qx1, qx1 + 0.25, QDH, QH, QDZ0, QDZ1, "wallH");
 P({ id: "qDoorF", layer: "qRoom", shape: "box", size: [0.34, QDH, 0.12], pos: [R2(qx1 + 0.12), R2(QDH / 2), 0], at: [[0, 0, R2(QDZ0 + 0.06)], [0, 0, R2(QDZ1 - 0.06)]], mat: "woodD" });
@@ -1197,7 +1206,7 @@ P({ id: "qFlrS", layer: "qRoom", shape: "cyl", size: [0.6, 0.8], rot: V, pos: [F
 P({ id: "qFlrBulb", layer: "qRoom", shape: "sphere", size: [0.2], pos: [FLX, 5.05, R2(qz0 + 1.2)], mat: "lampOff" });
 PIPE("qFlrC", "qRoom", [[FLX, 0.15, R2(qz0 + 1.2)], [FLX, 0.15, R2(qz0 + 0.3)], [R2(QX + 1.0), 0.15, R2(qz0 + 0.3)], [R2(QX + 1.0), 1.0, R2(qz0 + 0.12)]], 0.035, "rubber", { jmat: "rubber" });
 // 家具（兩台推車，從右牆門洞外推進來）：沙發（布面、坐墊、靠墊、扶手、木腳）、冰箱（雙門、把手、腳）
-const QSZ = 1.6;
+const QSZ = 0.9;
 LAY("qSofa", [5, 3, QX - 3.2, 1.5]);
 const Q_CS = CART("qSofaC", "qSofa", QX - 3.2, QSZ, 5.4, 2.6, 1);
 { const n = parts.length, sx = QX - 3.2, sw = 4.8, sd = 2.2, z = QSZ;
@@ -1227,8 +1236,10 @@ actions.mCpuIn = { type: "pulse", _說明: "s1 念到處理器：處理器散熱
 actions.mMemIn = { type: "pulse", _說明: "s1 念到記憶體：記憶體條亮", parts: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => `mDm${i}Bd`), color: "lampY", glow: 1.2, freq: 1.2, halo: 0.6 };
 actions.mBareHi = { type: "pulse", _說明: "s2 念到機殼：已裝好的機殼邊、風扇、電源亮一下", parts: ["mWallL", "mWallR", "mWallB", "mPsuR", "mFanCg"], color: "lampY", glow: 0.6, freq: 1.0, halo: 0.3 };
 actions.bPwr = { type: "pulse", _說明: "開機：電源燈恆亮綠", parts: B_SRV.pwr, color: "okC", glow: 1.4, freq: 0.01, halo: 0.6, steady: true };
-actions.bNic = { type: "pulse", _說明: "網路測試：網路燈閃", parts: B_SRV.nic, color: "okC", glow: 1.4, freq: 3.2, halo: 0.5 };
-actions.bSsd = { type: "pulse", _說明: "硬碟測試：抽取盒燈閃（讀寫）", parts: B_SRV.ssd, color: "ledBC", glow: 1.4, freq: 4.0, halo: 0.4 };
+actions.bNic = { type: "pulse", _說明: "網路測試：網路燈閃（兩組頻率不同＝錯開）", parts: B_SRV.nic, color: "okC", glow: 2.2, freq: 3.2, halo: 0.8 };
+actions.bNic2 = { type: "pulse", parts: B_SRV.nic2, color: "okC", glow: 2.2, freq: 2.1, halo: 0.8 };
+actions.bSsd = { type: "pulse", _說明: "硬碟測試：抽取盒燈閃（讀寫；奇偶兩組錯開）", parts: B_SRV.ssd, color: "ledBC", glow: 2.2, freq: 4.0, halo: 0.8 };
+actions.bSsd2 = { type: "pulse", parts: B_SRV.ssd2, color: "ledBC", glow: 2.2, freq: 2.7, halo: 0.8 };
 [0, 1, 2, 3, 4].forEach((i) => { actions[`bRow${i}`] = { type: "pulse", _說明: "螢幕上第 i 項測試通過（綠）", parts: [`bRow${i}`], color: "okC", glow: 1.3, freq: 0.01, halo: 0.3, steady: true }; });
 actions.bBar = { type: "pulse", _說明: "燒機：負載長條亮橘、慢閃（全力跑）", parts: ["bBar"], color: "heatC", glow: 1.3, freq: 0.7, halo: 0.4 };
 actions.bStrip = { type: "pulse", parts: ["bStripL"], color: "okC", glow: 1.0, freq: 0.01, halo: 0.3, steady: true };
@@ -1244,7 +1255,7 @@ actions.qFlr = { type: "pulse", _說明: "落地燈插在插座上，插座通�
 Object.assign(anchors, {
   mCpuC: A("mCpu", [CPUX, R2(MB + 2.6), CPUZ], 0, -120), mMemA: A("mMem", [R2(CPUX + 3.0), R2(MB + 1.6), R2(CPUZ + 2.4)], 0, -120),
   mGpuA: A("mG1", [R2((GPUC[1][0] + GPUC[1][1]) / 2), R2(MB + 1.9), R2(GPUC[1][2] + 1.5)], 0, -120),
-  mSsdA: A("mSsd", [R2(mx0 + 4.0), R2(MY + 3.9), R2(mz1 + 0.1)], 0, 120), mNicA: A("mDpu", [R2(DPUC[1] - 0.2), R2(MB + 1.2), R2(DPUC[2] + 1.0)], 0, -120),
+  mSsdA: A("mSsd", [R2(mx0 + 4.0), R2(MY + 3.9), R2(mz1 + 0.1)], 0, 120), mNicA: A("mDpu", [DPX, R2(MB + 3.2), R2(mz0 + 2.5)], 0, -120),
   bSrvA: A("bSrv", [R2(BBX - 0.6), R2(BTY + 0.9), 3.3], 0, -100), bMonA: A("bMon", [MONX, R2(MONY + 1.4), MONZ], 0, -100),
   bBoxA: A("bBox", [BOXX, R2(BY2 + BH2 + 0.1), BOXZ], 0, -100), bRackA: A("bRack", [BRX, 20.6, BRZ], 0, -100),
   qPnlA: A("qRoom", [PBX, R2(PBY + 1.2), PBZ], 0, -100), qSwA: A("qRoom", [R2(qx0 + 4.75), 4.5, qz0], 0, -100), qSkA: A("qRoom", [R2(QX + 1.0), 1.4, qz0], 0, -100),
@@ -1256,7 +1267,7 @@ Object.assign(anchors, {
   rRack: A("rRack", [RX, 20.6, RZ], 0, -120), rPrint: A("rPrint", [RX, PY1, PZ], 0, -100),
   tPlan: A("tPlan", [TX - 1.2, 6.2, PLZ], -60, -100), tSock: A("tSock", [TSH.sx[2], 2.8, TSH.z0 + 0.3], 80, -100),
   tSmall: A("tSmall", [SMX, 7, -6], 0, -80), tShop: A("tShop", [TX, 7, -6], 0, -80), tLarge: A("tLarge", [LGX, 7, -6], 0, -80),
-  mGpu: A("mGrid", [R2((GPUC[0][0] + GPUC[0][1]) / 2), R2(MB + 1.9), R2(GPUC[0][2] + 1.5)], 0, -120), mCpu: A("mGrid", [R2(CPUC[0] + 0.3), R2(MB + 1.9), R2(CPUC[3] - 0.6)], 0, -120), mDpu: A("mGrid", [R2(DPUC[1] - 0.2), R2(MB + 1.1), R2(DPUC[2] + 1.0)], 0, -120),
+  mGpu: A("mGrid", [R2((GPUC[0][0] + GPUC[0][1]) / 2), R2(MB + 1.9), R2(GPUC[0][2] + 1.5)], 0, -120), mCpu: A("mGrid", [R2(CPUC[0] + 0.3), R2(MB + 1.9), R2(CPUC[3] - 0.6)], 0, -120), mDpu: A("mGrid", [DPX, R2(MB + 1.1), R2(mz0 + 2.5)], 0, -120),
   mWall: A("mWall", [MX, 19.8, WZ - 0.3], 0, -80),
   hCaseTop: A("hCaseB", [GX - 5, hcH, hcz0 + 0.4], 0, -100),
   hWaitCpu: A("hWait", [GX + 24.8, 1.3, -0.8], 80, 0), hWaitMem: A("hWait", [GX + 20.3, 0.75, 2.0], 80, 60),
@@ -1272,7 +1283,7 @@ const model = {
   layers, parts, anchors, actions,
   pose: { yaw0: 0, yawIso: 0, drift: 0 }, camera: { stand: { d: 60, elev: 24, y: 3 } },
   fx: { dpr: 1, srcPx: 30, shadows: 0, fog: false, dust: false, vaporSprites: false, shimmer: false },
-  info: { BX, QX, BBX, BRX, BOXX, BRY, CART_D, RX, TX, MX, HX: GX, VX, LX, KX, SMX, LGX, VL, VR, PY0, PY1, MB, CPUX, DPX, GPUX: [0, 1, 2, 3].map(GCX), HB, L1Y },
+  info: { BOXY: R2(BY2 + 0.5), BOXSZ: R2(BOXZ + BD2 / 2 - 0.7), BTY, BX, QX, BBX, BRX, BOXX, BRY, CART_D, RX, TX, MX, HX: GX, VX, LX, KX, SMX, LGX, VL, VR, PY0, PY1, MB, CPUX, DPX, GPUX: [0, 1, 2, 3].map(GCX), HB, L1Y },
 };
 fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model, null, 1) + "\n");
 console.log(`model.json：${parts.length} 個零件、${layers.length} 層、${Object.keys(actions).length} 個動作`);

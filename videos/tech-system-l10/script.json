@@ -21,6 +21,7 @@
   "_說明": "旁白金手指（#96）；本棒不配音，配音由系統廠配音聊天室負責；到後 align 再跑本檔"
  },
  "hud": {
+  "crosshair": false,
   "levels": [
    {
     "id": "hook",
@@ -190,7 +191,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "技嘉官網術語頁「伺服器製造層級」"
+    "伺服器廠官網術語頁「伺服器製造層級」"
    ],
    "props": {
     "hook": {
@@ -242,8 +243,8 @@
       "layer": "mCpu",
       "at": "s1:room+8",
       "until": "s3:cpu",
-      "dur": 12,
-      "dy": 9.0,
+      "dur": 15,
+      "dy": 18.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -258,8 +259,8 @@
       "layer": "mG0",
       "at": "s1:room+8",
       "until": "s3:gpu+0",
-      "dur": 12,
-      "dy": 9.0,
+      "dur": 15,
+      "dy": 18.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -274,8 +275,8 @@
       "layer": "mG1",
       "at": "s1:room+8",
       "until": "s3:gpu+3",
-      "dur": 12,
-      "dy": 9.0,
+      "dur": 15,
+      "dy": 18.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -290,8 +291,8 @@
       "layer": "mG2",
       "at": "s1:room+8",
       "until": "s3:gpu+6",
-      "dur": 12,
-      "dy": 9.0,
+      "dur": 15,
+      "dy": 18.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -306,8 +307,8 @@
       "layer": "mG3",
       "at": "s1:room+8",
       "until": "s3:gpu+9",
-      "dur": 12,
-      "dy": 9.0,
+      "dur": 15,
+      "dy": 18.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -322,8 +323,8 @@
       "layer": "mMem",
       "at": "s1:room+8",
       "until": "s3:mem",
-      "dur": 12,
-      "dy": 9.0,
+      "dur": 15,
+      "dy": 18.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -352,8 +353,8 @@
       "layer": "mDpu",
       "at": "s1:room+8",
       "until": "s3:nic",
-      "dur": 12,
-      "dy": 9.0,
+      "dur": 15,
+      "dy": 18.0,
       "fallIn": true,
       "bounce": 0.04
      },
@@ -639,6 +640,44 @@
      },
      {
       "layer": "bBox",
+      "at": "s7:voice+6",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bCbl",
+      "at": "s6:done",
+      "until": "s9:start+400",
+      "dur": 10,
+      "dy": -0.28,
+      "fallOut": true,
+      "bounce": 0.0
+     },
+     {
+      "layer": "bSrv",
+      "at": "s6:done+8",
+      "until": "s9:start+400",
+      "dur": 14,
+      "dy": 2.4,
+      "dz": 2.2
+     },
+     {
+      "layer": "bSrv",
+      "at": "s6:done+22",
+      "until": "s9:start+400",
+      "dur": 20,
+      "dx": -9.399999999999977
+     },
+     {
+      "layer": "bSrv",
+      "at": "s6:done+42",
+      "until": "s9:start+400",
+      "dur": 16,
+      "dy": -9.93
+     },
+     {
+      "layer": "bSrv",
       "at": "s7:voice+6",
       "until": "s9:start+400",
       "opacity": 0,
@@ -1352,6 +1391,20 @@
       "dur": 1
      },
      {
+      "layer": "bCbl",
+      "at": "s1:start-40",
+      "until": "s1:fac-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bCbl",
+      "at": "s2:voice+5",
+      "until": "s5:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "bMon",
       "at": "s1:start-40",
       "until": "s1:fac-16",
@@ -1632,8 +1685,20 @@
       "until": "s2:voice+5"
      },
      {
+      "id": "bSsd2",
+      "at": "test+3",
+      "ramp": 4,
+      "until": "s2:voice+5"
+     },
+     {
       "id": "bNic",
       "at": "test+6",
+      "ramp": 4,
+      "until": "s2:voice+5"
+     },
+     {
+      "id": "bNic2",
+      "at": "test+8",
       "ramp": 4,
       "until": "s2:voice+5"
      }
@@ -1720,7 +1785,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "技嘉官網術語頁；Equus、AMAX 分層說明（各廠定義不同）"
+    "伺服器廠與整合商的分層說明（各廠定義不同）"
    ],
    "props": {
     "zoom": [
@@ -1772,7 +1837,7 @@
     ],
     "labels": [
      {
-      "part": "mGpuA",
+      "part": "mGpu",
       "text": "待裝零件的空位",
       "en": "Empty slots for parts",
       "color": "amber",
@@ -1872,7 +1937,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "技嘉官網術語頁（L10 典型作業）"
+    "伺服器廠官網術語頁（L10 典型作業）"
    ],
    "props": {
     "zoom": [
@@ -1893,11 +1958,19 @@
      },
      {
       "at": "order",
-      "dur": 90,
+      "dur": 60,
       "x": 121.0,
       "y": -3.04,
       "d": 135.67,
       "elev": 50
+     },
+     {
+      "at": "ssd-14",
+      "dur": 14,
+      "x": 120,
+      "y": -6.0,
+      "d": 120,
+      "elev": 34
      }
     ],
     "run": [
@@ -2215,7 +2288,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "技嘉官網術語頁（L10 測試項目）"
+    "伺服器廠官網術語頁（L10 測試項目）"
    ],
    "props": {
     "zoom": [
@@ -2262,7 +2335,7 @@
       "id": "bPwr",
       "at": "boot",
       "ramp": 4,
-      "until": "s9:start+400"
+      "until": "s6:done-2"
      },
      {
       "id": "bRow0",
@@ -2280,13 +2353,25 @@
       "id": "bNic",
       "at": "net",
       "ramp": 4,
-      "until": "s9:start+400"
+      "until": "s6:done-2"
+     },
+     {
+      "id": "bNic2",
+      "at": "net+4",
+      "ramp": 4,
+      "until": "s6:done-2"
      },
      {
       "id": "bSsd",
       "at": "disk",
       "ramp": 4,
-      "until": "s9:start+400"
+      "until": "s6:done-2"
+     },
+     {
+      "id": "bSsd2",
+      "at": "disk+3",
+      "ramp": 4,
+      "until": "s6:done-2"
      },
      {
       "id": "bRow2",
@@ -2416,7 +2501,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "技嘉官網術語頁（L10 可單獨出貨或進入 L11）"
+    "伺服器廠官網術語頁（L10 可單獨出貨或進入 L11）"
    ],
    "props": {
     "zoom": [
@@ -2445,25 +2530,25 @@
      },
      {
       "id": "bFlapFCl",
-      "at": "ship+0",
+      "at": "done+60",
       "ramp": 14,
       "until": "s9:start+400"
      },
      {
       "id": "bFlapBCl",
-      "at": "ship+4",
+      "at": "done+65",
       "ramp": 14,
       "until": "s9:start+400"
      },
      {
       "id": "bFlapLCl",
-      "at": "ship+8",
+      "at": "done+70",
       "ramp": 14,
       "until": "s9:start+400"
      },
      {
       "id": "bFlapRCl",
-      "at": "ship+12",
+      "at": "done+75",
       "ramp": 14,
       "until": "s9:start+400"
      }
@@ -2533,7 +2618,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "技嘉官網術語頁（L11 整櫃整合）"
+    "伺服器廠官網術語頁（L11 整櫃整合）"
    ],
    "props": {
     "zoom": [
