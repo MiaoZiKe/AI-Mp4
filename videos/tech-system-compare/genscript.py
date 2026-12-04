@@ -169,14 +169,14 @@ P["s2"] = {"zoom": [{"to": "recipe", "at": "start-10", "dur": 1}],
 T = I["T"]
 VIS.append({"layer": "tKnife", "at": "s3:cut-6", "until": FAR, "dur": 30, "dz": I["T_KNIFE_DZ"]})   # 機構 r1：裁布機站在桌上，念到「一次裁」沿切線推過整疊布（緩起緩停）
 leave("tPiece", "s3:cut+28", 16, dx=1.4)
-VIS.append(hid("tFork", T0, "s3:pick-9", 1))
-arrive("tFork", "s3:pick", 9, rebound=0, dx=7, dy=-9, dz=9)   # 機構 r2：衣叉念到「挑一件」前 0.3 秒才從右前方畫面外伸進來，桿尾一直在畫面外
+VIS.append(hid("tFork", T0, "s3:pick-1", 1))
+arrive("tFork", "s3:pick", 9, rebound=0, dx=9, dy=-11.6, dz=11.6)   # 物理 r4 建議：起點更遠（叉頭從畫面外伸入），pick+9 勾到衣架鉤   # 機構 r2：衣叉念到「挑一件」前 0.3 秒才從右前方畫面外伸進來，桿尾一直在畫面外
 for _l in ("tPick", "tFork"):   # 衣叉勾起衣架（先抬離橫桿、再往前拿走）
-    VIS.append({"layer": _l, "at": "s3:pick", "until": FAR, "dur": 10, "dy": 1.2})
-    VIS.append({"layer": _l, "at": "s3:pick+10", "until": FAR, "dur": 26, "dz": 16})
+    VIS.append({"layer": _l, "at": "s3:pick+9", "until": FAR, "dur": 10, "dy": 1.2})   # 勾到之後才上提
+    VIS.append({"layer": _l, "at": "s3:pick+19", "until": FAR, "dur": 26, "dz": 16})
 P["s3"] = {"zoom": [{"to": "garment", "at": CC, "dur": 1}],
  "shot": [shot("start", TX - 10.0, 8.6, 24.0, 24, 1), shot("size", TX + 12.0, 12.0, 46.0, 8, 1), shot("qty", H0 - 6.0, 9.4, 26.0, 22, 1)],
- "run": [run("tSway", "pick+12", "s3:pick+16", 1)],
+ "run": [run("tSway", "pick+21", "s3:pick+25", 1)],
  "labels": [lab("tStack", "同一張紙樣", "One pattern", "amber", "pattern", "s3:size-4"), lab("tRail", "同尺寸成衣", "Same size", "blue", "size+8", "s3:qty-4")],
  "overlay": [card("s3", "vs-garment", "成衣＝筆電", "", {"garment": "garment", "pattern": "pattern", "cut": "cut", "size": "size", "pick": "pick"}, until="s3:qty"),
              card("s3", "vs-co3", "比的是量", "", {"qty": "qty", "qnt": "qnt", "cmp": "cmp", "ship": "ship"}, at="s3:qty")]}

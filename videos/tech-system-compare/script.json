@@ -1393,7 +1393,7 @@
      {
       "layer": "tFork",
       "at": "s1:start-40",
-      "until": "s3:pick-9",
+      "until": "s3:pick-1",
       "opacity": 0,
       "dur": 1
      },
@@ -1402,34 +1402,34 @@
       "at": "s1:start-40",
       "until": "s3:pick",
       "dur": 9,
-      "dx": 7,
-      "dy": -9,
-      "dz": 9
+      "dx": 9,
+      "dy": -11.6,
+      "dz": 11.6
      },
      {
       "layer": "tPick",
-      "at": "s3:pick",
+      "at": "s3:pick+9",
       "until": "s9:start+400",
       "dur": 10,
       "dy": 1.2
      },
      {
       "layer": "tPick",
-      "at": "s3:pick+10",
+      "at": "s3:pick+19",
       "until": "s9:start+400",
       "dur": 26,
       "dz": 16
      },
      {
       "layer": "tFork",
-      "at": "s3:pick",
+      "at": "s3:pick+9",
       "until": "s9:start+400",
       "dur": 10,
       "dy": 1.2
      },
      {
       "layer": "tFork",
-      "at": "s3:pick+10",
+      "at": "s3:pick+19",
       "until": "s9:start+400",
       "dur": 26,
       "dz": 16
@@ -1977,9 +1977,9 @@
     "run": [
      {
       "id": "tSway",
-      "at": "pick+12",
+      "at": "pick+21",
       "ramp": 1,
-      "until": "s3:pick+16"
+      "until": "s3:pick+25"
      }
     ],
     "labels": [
