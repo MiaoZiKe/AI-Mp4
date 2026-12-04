@@ -1,0 +1,155 @@
+# 含配音的耳聽預覽（12-04 Andy：「你既然有全部旁白 你就開給我含影片內容」）：推到 ci/voiced/** 分支即觸發。不送 TTS、不用金鑰。
+# 分支根目錄 ci-job.txt：第 1 行 slug、第 2 行原始整篇錄音（repo 內路徑，git add -f 帶上）、第 3 行 run 腳本（可空，例 videos/tech-upstream/run-v7.sh：只取其中 export 的步調變數）。
+# prep：放原始錄音到 tts-take 的雜湊路徑 → genscript → tts-take --resplit（fa 對齊切幕）→ align --force（ALIGN_PROVIDER=fa）→ genscript → validate／pace-check（只記錄、不擋）
+# render：8 台交錯分段（render-ranges.mjs，CHUNK_AUDIO=1 各段帶 PCM 人聲）→ merge：接段、照 make-tech.sh 4a～4c 混片尾音、mux
+# 成品 out-preview/<slug>-voiced-preview.mp4（1080×1920）＋ prep.log 以 git add -f 提交回同一分支（[skip ci]）。
+name: voiced-preview
+on:
+  push:
+    branches: ["ci/voiced/**"]
+permissions:
+  contents: write
+concurrency:
+  group: voiced-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PW_VER: "1.63.0"
+jobs:
+  prep:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      slug: ${{ steps.p.outputs.slug }}
+      ranges: ${{ steps.p.outputs.ranges }}
+      n: ${{ steps.p.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        id: nm
+        with:
+          path: node_modules
+          key: nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-mms-300m-1130
+      - name: 安裝 ffmpeg、fa 環境（.venv）
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python -m venv .venv
+          .venv/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          .venv/bin/pip install -q transformers safetensors pypinyin numpy
+      - name: 切幕、對齊、時間軸
+        id: p
+        run: |
+          S=$(sed -n 1p ci-job.txt); TAKE=$(sed -n 2p ci-job.txt); RUN=$(sed -n 3p ci-job.txt)
+          [ -n "$RUN" ] && eval "$(grep -E '^export ' "$RUN")"
+          export ALIGN_PROVIDER=fa
+          mkdir -p out-preview; L=out-preview/$S-prep.log; : > $L
+          step() { echo "== $*" | tee -a $L; "$@" >> $L 2>&1; local e=$?; echo "exit $e" | tee -a $L; return $e; }
+          [ -f videos/$S/genscript.py ] && step python3 videos/$S/genscript.py
+          RAW=public/$(node scripts/tts-take.mjs $S --hash); mkdir -p "$(dirname "$RAW")"; cp "$TAKE" "$RAW"; echo "原始錄音 → $RAW" | tee -a $L
+          step node scripts/tts-take.mjs $S --resplit
+          step npm run align $S -- --force
+          [ -f videos/$S/genscript.py ] && step python3 videos/$S/genscript.py
+          step npm run validate $S || true
+          step python3 scripts/three/pace-check.py $S ${PACE_PROFILE:+--profile=$PACE_PROFILE} || true
+          N=$(python3 -c "import json;print(json.load(open('videos/$S/storyboard.json'))['totalFrames'])")
+          echo "slug=$S" >> $GITHUB_OUTPUT; echo "n=$N" >> $GITHUB_OUTPUT
+          python3 - "$N" >> $GITHUB_OUTPUT <<'PY'
+          import json,sys
+          n=int(sys.argv[1]); C=60; J=8
+          segs=[f"{a}-{min(n,a+C)-1}" for a in range(0,n,C)]
+          print("ranges="+json.dumps([{"k":k,"r":" ".join(segs[k::J])} for k in range(J) if segs[k::J]]))
+          PY
+          cat $L >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prep
+          path: |
+            public/audio/${{ steps.p.outputs.slug }}
+            videos/${{ steps.p.outputs.slug }}/*.json
+            out-preview
+          retention-days: 3
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        j: ${{ fromJson(needs.prep.outputs.ranges) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/cache@v4
+        id: nm
+        with:
+          path: node_modules
+          key: nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - uses: actions/cache@v4
+        id: pw
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ env.PW_VER }}-shell
+      - uses: actions/cache@v4
+        with:
+          path: public/fonts
+          key: fonts-${{ hashFiles('scripts/fetch-fonts.mjs', 'package-lock.json') }}
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: . }
+      - name: 系統字型與瀏覽器
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-jetbrains-mono fonts-wqy-zenhei ffmpeg python3-numpy >/dev/null
+          fc-cache -f >/dev/null
+          [ "${{ steps.pw.outputs.cache-hit }}" = "true" ] || npx -y playwright@$PW_VER install --only-shell chromium
+          B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
+          if ldd "$B" | grep -q "not found"; then npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
+          echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"
+      - name: 渲染
+        run: |
+          export DISABLE_FROM_SURFACE=1 CHUNK_AUDIO=1
+          THREE_CONCURRENCY=2 RENDER_TIMEOUT_MS=180000 node scripts/three/render-ranges.mjs ${{ needs.prep.outputs.slug }} out/chunks ${{ matrix.j.r }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.j.k }}
+          path: out/chunks/c*.*
+          retention-days: 3
+          compression-level: 0
+  merge:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: . }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", path: chunks, merge-multiple: true }
+      - name: 接段、混片尾音、提交
+        run: |
+          set -e
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy >/dev/null
+          S=${{ needs.prep.outputs.slug }}
+          ls chunks/c*.mkv | sort | sed "s/.*/file '&'/; s|chunks/||" > chunks/list.txt
+          ffmpeg -loglevel error -y -f concat -safe 0 -i chunks/list.txt -c copy video.mkv
+          NV=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 video.mkv)
+          [ "$NV" = "${{ needs.prep.outputs.n }}" ] || { echo "::error::幀數 $NV ≠ ${{ needs.prep.outputs.n }}"; exit 1; }
+          ffmpeg -loglevel error -y -i video.mkv -map 0:a -c:a pcm_s16le voice.wav
+          sed -n '/^read AT FADE DUR/,/^PY$/p' scripts/three/make-tech.sh | sed '1s/.*/python3 - "$S" <<'"'"'PY'"'"'/' > /tmp/params.sh
+          read AT FADE DUR <<<$(S=$S bash /tmp/params.sh); echo "片尾音參數：AT=$AT FADE=$FADE DUR=$DUR"
+          python3 scripts/three/sfx-logo-tech.py /tmp/sting.wav
+          G=28 bash scripts/three/mix-endsting.sh voice.wav /tmp/sting.wav $AT $FADE $DUR mix.wav
+          O=out-preview/$S-voiced-preview.mp4
+          ffmpeg -loglevel error -y -i video.mkv -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t $DUR -movflags +faststart $O
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of compact $O | tee -a $GITHUB_STEP_SUMMARY
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f $O out-preview/$S-prep.log && git commit -qm "耳聽預覽 $S（含配音）[skip ci]" && git push
