@@ -699,7 +699,10 @@ const CHASSIS = (p, L, cx, y0, zf, d = 8.6) => {
   CMPFRONT(p, L, cx, y0, zf);
   P({ id: `${p}So`, layer: L, shape: "cyl", size: [0.07, 0.08], rot: V, pos: [0, R2(y0 + 0.08), 0], at: [-1.9, 0, 1.9].flatMap((dx) => [-7.2, -4.3, -1.5].map((dz) => [R2(cx + dx), 0, R2(zf + dz)])), mat: "chrome" });
   P({ id: `${p}Rib`, layer: L, shape: "box", size: [4.2, 0.03, 0.08], pos: [cx, R2(y0 + 0.055), 0], at: [-5.8, -2.9].map((dz) => [0, 0, R2(zf + dz)]), mat: "steel" });
-  BOX(`${p}Duct`, L, cx - 0.3, cx + 0.3, y0 + 0.04, y0 + 0.2, zr + 0.3, zf - 2.5, "dark");
+  // 12-04 r4：中央走線槽改淺色鈑金槽（槽底＋兩側壁＋卡扣），不再是一條黑色實心長條
+  BOX(`${p}Duct`, L, cx - 0.3, cx + 0.3, y0 + 0.04, y0 + 0.06, zr + 0.3, zf - 2.5, "steel2");
+  P({ id: `${p}DuctW`, layer: L, shape: "box", size: [0.02, 0.14, R2(d - 2.8)], pos: [0, R2(y0 + 0.11), R2((zr + 0.3 + zf - 2.5) / 2)], at: [[R2(cx - 0.29), 0, 0], [R2(cx + 0.29), 0, 0]], mat: "steel2" });
+  P({ id: `${p}DuctC`, layer: L, shape: "box", size: [0.6, 0.02, 0.08], pos: [cx, R2(y0 + 0.19), 0], at: XS(4, zr + 0.8, (d - 3.8) / 3).map((z) => [0, 0, R2(z)]), mat: "rubber" });
   // 12-04 r3（機構必改 4）：側板外側通風長孔兩排、側板與導軌螺絲、內部兩道縱向隔板、中段橫向風扇隔牆（四個風扇開口＋護圈）、
   // 後牆電源與網路開孔框、線材束帶座、隔板摺邊
   P({ id: `${p}SV`, layer: L, shape: "box", size: [0.012, 0.06, 0.35], pos: [0, 0, 0], at: [cx - 2.205, cx + 2.205].flatMap((x) => XS(12, zr + 0.8, 0.55).flatMap((z) => [0.16, 0.28].map((y) => [R2(x), R2(y0 + y), z]))), mat: "pocket" });
@@ -755,7 +758,7 @@ BOX("dWallL", "dDock", DX - 28, DX - DOW, 0, 40, DWZ - 1, DWZ, "ext");
 BOX("dWallR", "dDock", DX + DOW, DX + 28, 0, 40, DWZ - 1, DWZ, "ext");
 BOX("dWallT", "dDock", DX - DOW, DX + DOW, DOH, 40, DWZ - 1, DWZ, "ext");
 P({ id: "dWallRib", layer: "dDock", shape: "box", size: [0.12, 40, 0.06], pos: [0, 20, R2(DWZ + 0.03)], at: XS(37, -27, 1.5).filter((x) => Math.abs(x) > DOW + 0.6).map((x) => [R2(DX + x), 0, 0]), mat: "seam" });
-P({ id: "dWallH", layer: "dDock", shape: "box", size: [56, 0.08, 0.07], pos: [DX, 0, R2(DWZ + 0.035)], at: [13.5, 27].map((y) => [0, y, 0]), mat: "seam" });
+P({ id: "dWallH", layer: "dDock", shape: "box", size: [R2(28 - DOW), 0.08, 0.07], pos: [0, 0, R2(DWZ + 0.035)], at: [13.5, 27].flatMap((y) => [[R2(DX - (28 + DOW) / 2), y, 0], [R2(DX + (28 + DOW) / 2), y, 0]]), mat: "seam" });   // 12-04 r4：橫縫在門洞處斷開（原本橫過門洞，看起來像一條線穿過叉車）
 P({ id: "dWallBase", layer: "dDock", shape: "box", size: [R2(28 - DOW - 0.5), 1.2, 0.25], pos: [0, 0.6, R2(DWZ + 0.125)], at: [[R2(DX - (28 + DOW + 0.5) / 2), 0, 0], [R2(DX + (28 + DOW + 0.5) / 2), 0, 0]], mat: "concD" });
 // 捲門：門框角鋼、兩側導軌、上方捲軸箱（端蓋、馬達、鏈條）、捲片（橫紋）、底桿＋橡膠條＋拉環
 P({ id: "dFrmV", layer: "dDock", shape: "box", size: [0.5, R2(DOH), 0.35], pos: [0, R2(DOH / 2), R2(DWZ + 0.17)], at: [[R2(DX - DOW - 0.25), 0, 0], [R2(DX + DOW + 0.25), 0, 0]], mat: "steel" });
@@ -1195,8 +1198,8 @@ P({ id: "pRkBinF", layer: "pRack", shape: "box", size: [1.6, 0.7, 0.4], pos: [0,
 P({ id: "pRkBinL", layer: "pRack", shape: "box", size: [0.9, 0.35, 0.02], pos: [0, 0.2, 2.01], at: BINS, mat: "paper" });
 P({ id: "pRkBr", layer: "pRack", shape: "box", size: [0.08, 6.0, 0.08], rot: [0, 0, 32], pos: [R2(RKX1 + 0.05), 0, 0], at: [[0, 4.6, -9.0], [0, 12.6, -9.0]], mat: "steel" });
 // 四台推車（初始在組裝區外側；genscript 用 shift 推進）
-const P_CART_D = { pCase: { axis: "x", d: 28 }, pTray: { axis: "x", d: -28 }, pCold: { axis: "x", d: 28 }, pPsu: { axis: "x", d: -28 } };   // 12-04 r2：冷板車、電源車改從側面沿 z＝15.5 推進（不從 2D 卡片底下穿過）
-const PFIN = { pCase: [PX - 5.8, 6.5], pTray: [PX + 5.8, 6.5], pCold: [PX - 2.4, 15.5], pPsu: [PX + 2.6, 15.5] };
+const P_CART_D = { pCase: { axis: "x", d: 28 }, pTray: { axis: "x", d: -28 }, pCold: { axis: "x", d: 28 }, pPsu: { axis: "x", d: -28 } };   // 12-04 r2：冷板車、電源車改從側面沿 z＝11.5 推進（不從 2D 卡片底下穿過）
+const PFIN = { pCase: [PX - 7.5, 6.5], pTray: [PX + 7.5, 6.5], pCold: [PX - 2.4, 11.5], pPsu: [PX + 2.4, 11.5] };   // 12-04 r4：冷板、電源車終點往 −z 4 單位（避開下方資訊卡）；機殼、托盤車往兩側讓位
 const PST = Object.fromEntries(Object.entries(PFIN).map(([k, [x, z]]) => [k, P_CART_D[k].axis === "x" ? [R2(x - P_CART_D[k].d), z] : [x, R2(z - P_CART_D[k].d)]]));
 { const [x, z] = PST.pCase; LAY("pCase", [6.4, 10, x, 4.5]); const c = CARTS("pCaseK", "pCase", x, z, 5.4, 9.8, { axle: "z", tail: [-1, 0] }); CHASSIS("pCaseI", "pCase", x, c.top, R2(z + 4.3)); WACT("pWhlCase", c.whl, "z", P_CART_D.pCase.d, CR, "機殼推車輪子（軸沿 z）：轉角＝−位移÷0.6（往 +x 推 28 單位）；推完停住"); }
 { const [x, z] = PST.pTray; LAY("pTray", [6.4, 10, x, 4.5]); const c = CARTS("pTrayK", "pTray", x, z, 5.4, 9.8, { axle: "z", tail: [1, 0] }); TRAYOPEN("pTrayI", "pTray", x, c.top, R2(z + 4.3)); WACT("pWhlTray", c.whl, "z", P_CART_D.pTray.d, CR, "托盤推車輪子（軸沿 z）：往 −x 推 28 單位；推完停住"); }
