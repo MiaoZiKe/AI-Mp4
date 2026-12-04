@@ -797,9 +797,37 @@
       "opacity": 0
      },
      {
-      "layer": "lCase",
+      "layer": "lCaseIn",
       "at": "s1:start-40",
       "until": "s12:case-4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCaseIn",
+      "at": "s1:start-40",
+      "until": "s12:case-4",
+      "dur": 20,
+      "dz": 30.0
+     },
+     {
+      "layer": "lCaseIn",
+      "at": "s1:start-40",
+      "until": "s12:case-4",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "lCaseIn",
+      "at": "s12:case+16",
+      "until": "s14:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCase",
+      "at": "s1:start-40",
+      "until": "s12:case+16",
       "opacity": 0,
       "dur": 1
      },
@@ -808,19 +836,12 @@
       "at": "s1:start-40",
       "until": "s12:case-4",
       "dur": 20,
-      "dz": 5.0
-     },
-     {
-      "layer": "lCase",
-      "at": "s1:start-40",
-      "until": "s12:case-4",
-      "dur": 2,
-      "opacity": 0
+      "dz": 30.0
      },
      {
       "layer": "lPsu",
       "at": "s1:start-40",
-      "until": "s12:case-4",
+      "until": "s12:case+16",
       "opacity": 0,
       "dur": 1
      },
@@ -829,14 +850,7 @@
       "at": "s1:start-40",
       "until": "s12:case-4",
       "dur": 20,
-      "dz": 5.0
-     },
-     {
-      "layer": "lPsu",
-      "at": "s1:start-40",
-      "until": "s12:case-4",
-      "dur": 2,
-      "opacity": 0
+      "dz": 30.0
      },
      {
       "layer": "lFan",
@@ -1591,6 +1605,13 @@
      },
      {
       "layer": "lPsu",
+      "at": "s1:start-40",
+      "until": "s12:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCaseIn",
       "at": "s1:start-40",
       "until": "s12:voice-16",
       "opacity": 0,
@@ -3244,7 +3265,7 @@
       "text": "機殼",
       "en": "Chassis",
       "color": "blue",
-      "at": "case",
+      "at": "case+10",
       "until": "s13:voice-12",
       "cut": true,
       "xy": [

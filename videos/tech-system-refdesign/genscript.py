@@ -161,7 +161,7 @@ def carry(sid):
 
 X = INFO
 # 12-04 r2：滑入起點偏移（起點要在畫面外；數值由 PER=1 rect-probe 量過）
-RPDX, SDX, LDX, HDX, HDZ, LDZ = 30.0, 20.0, 23.0, 22.0, 30.0, 5.0
+RPDX, SDX, LDX, HDX, HDZ, LDZ = 30.0, 20.0, 23.0, 22.0, 30.0, 30.0   # 12-04 r4：LDZ 5→30，托盤起點在畫面下緣外（rect-probe：f1675 上緣 y1992＞1920）
 RX, TX, MX, GX, VX, LX, KX, SMX, LGX = X["RX"], X["TX"], X["MX"], X["HX"], X["VX"], X["LX"], X["KX"], X["SMX"], X["LGX"]
 # ── 站 R（s1–s2）：念到「想怎麼做」三台伺服器各自抽出不同長度；s2 藍圖紙從右側滑進攤開、機櫃退後變淡；念到「選用」藍圖上出現三個小勾 ──
 for lay, dz, k in (("rSv1", 1.6, 0), ("rSv2", 3.0, 1), ("rSv3", 0.9, 2)):
@@ -202,8 +202,13 @@ VIS.append(hid("lUp", "s12:voice+6", FAR, 12, 0.22))
 # 12-04 r2（物理重疊 3）：推近第一層前，上層樓與整座高櫃淡出，換成只到第一層上方的矮櫃段（不伸進頁首與標籤帶）
 VIS.append(hid("lUp", "s12:l1-14", FAR, 12, 0.0)); VIS.append({"layer": "lBase", "at": T0, "until": "s12:l1-14", "dur": 12, "opacity": 0})
 # 托盤沿滑軌從前方（畫面外）推進機櫃、電源從後方插入、風扇模組由上往下扣進
-slide("lCase", "s12:case-4", 20, dz=LDZ)   # 托盤在機櫃正前方（字卡上緣以上）出現後沿滑軌推入
-slide("lPsu", "s12:case-4", 20, dz=LDZ)    # 12-04 r3：前置電源出廠裝在托盤裡，跟托盤一起推入（之前沒接上，電源會先浮在空機櫃裡）
+# 12-04 r4（物理 r3 必改 1：f1675 托盤在畫面中央半透明浮現）：起點改到畫面下緣外（LDZ 30），沿滑軌方向往機櫃推進，
+# 2 幀淡入發生在畫面外。推進途中由同形複本 lCaseIn（背景層）代演，正本 lCase／lPsu 同步移動但隱藏，
+# 到位那一幀（case+16）原地交棒：複本演到 case+16、正本 case+17 起出現，沒有重疊也沒有空格
+slide("lCaseIn", "s12:case-4", 20, dz=LDZ); VIS.append(hid("lCaseIn", "s12:case+16", FAR, 1, 0))
+for lay in ("lCase", "lPsu"):   # 電源出廠裝在托盤裡，跟托盤一起推入
+    vis(lay, [("s12:case+16", FAR)], 1)
+    VIS.append({"layer": lay, "at": T0, "until": "s12:case-4", "dur": 20, "dz": LDZ})
 plug("lFan", [(T0, "s12:psu+4")], dy=1.0, dur=10)
 
 # 12-04 r2（物理必改 7）：換站不再硬切——鏡頭從上一站平移到下一站（voice-14 起 18 幀緩動，站間相隔 60、途中不經過別站），
@@ -279,10 +284,11 @@ P["s11"] = {"zoom": [{"to": "tw", "at": CC, "dur": 1}],
  "run": [run("vLedL", "asus", "s12:start", 4), run("vLedR", "gb", "s12:start", 4), run("vInL", "board", "s12:start", 6), run("vInR", "board", "s12:start", 6), run("vFanSpin", "start", "s12:start", 6)],
  "labels": [],
  "overlay": [card("s11", "ref-tw", "台灣的例子", "公司官網", {"tw": "tw", "asus": "asus", "gb": "gb", "board": "board"})]}
+# 12-04 r4：托盤改從畫面下緣外推進，「機殼」標籤延到 case+10（托盤已進到字卡上方）才出，引線不再往下穿過字卡指到畫面外
 P["s12"] = {"zoom": [{"to": "l1", "at": SC("s12"), "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", LX, 10.0, 52, 18, PAN), shot("l1-6", LX, 2.8, 30, 32, 24)],
  "run": [run("lOutGlow", "start", "case", 4), run("lCaseHi", "case", "s14:end", 4), run("lPsuHi", "psu-6", "s14:end", 4), run("lFanSpin", "psu+6", "s14:end", 6)],
- "labels": [lab("lCase", "機殼", "Chassis", "blue", "case", "end", xy=[220, 330]), lab("lFan", "風扇", "Fans", "amber", "psu+6", "end", xy=[540, 330]), lab("lPsu", "電源", "Power", "blue", "psu-6", "end", xy=[860, 330])],
+ "labels": [lab("lCase", "機殼", "Chassis", "blue", "case+10", "end", xy=[220, 330]), lab("lFan", "風扇", "Fans", "amber", "psu+6", "end", xy=[540, 330]), lab("lPsu", "電源", "Power", "blue", "psu-6", "end", xy=[860, 330])],
  "overlay": [card("s12", "ref-next", "下一集：第一層", "", {"next": "next", "l1": "l1", "case": "case", "psu": "psu", "fan": "fan"})]}
 P["s13"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
  "shot": [shot(CC, LX, 2.8, 30, 32, PAN)],

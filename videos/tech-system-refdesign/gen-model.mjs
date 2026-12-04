@@ -867,6 +867,10 @@ P({ id: "lCaseEarS", layer: "lCase", shape: "cyl", size: [0.06, 0.06], pos: [0, 
 LAY("lPsu", [2, 1, LX + 1.4, 0.6]);
 for (const [k, x] of [[0, 0.85], [1, 1.95]]) { const i0 = parts.length, len = 2.6, zb = R2(LZF - 0.02 - len);
   PSUMOD(`lPsu${k}`, "lPsu", R2(LX + x), R2(L1Y + 0.1), zb, 1.0, 0.9, len, { wire: 0.6, body: "steel" }); MIRZ(i0, R2(zb + len / 2)); }
+// 12-04 r4（物理 r3 必改 1）：托盤＋電源從畫面下緣外沿滑軌推進——推進途中由這份同形複本（lCaseIn，背景層，不算主素材）代演，
+// 到位那一幀和正本（lCase／lPsu，推進途中隱藏）原地交棒；兩者幾何、材質、位置完全相同，交棒看不出來
+LAY("lCaseIn", [6, 4, LX, 2.8], true);
+for (const q of parts.filter((q) => q.layer === "lCase" || q.layer === "lPsu").map((q) => JSON.parse(JSON.stringify(q)))) P({ ...q, id: `${q.id}In`, layer: "lCaseIn" });
 // 風扇牆：五顆風扇各裝在可抽換的風扇框裡（框、隔板、上方拉片），由上往下扣進托盤
 LAY("lFan", [5, 2, LX, 2.5]);
 const L_FAN = [];
@@ -958,8 +962,8 @@ actions.vInL = { type: "pulse", _說明: "12-04 r3：只亮鰭片頂端外框細
 actions.vInR = { type: "pulse", _說明: "同上", parts: ["vSvRInTopX", "vSvRInTopZ"], color: "nvSoftC", glow: 0.7, freq: 0.01, halo: 0, steady: true };
 actions.vFanSpin = { type: "rotate", parts: [...V_L.fans, ...V_R.fans], axis: [0, 0, 1], rps: 1.2 };
 actions.lOutGlow = { type: "pulse", parts: ["lOutFH", "lOutFV", "lOutBX", "lOutBZ"], color: "dashC", glow: 1.2, freq: 1.0, halo: 0.5 };
-actions.lCaseHi = { type: "pulse", parts: ["lCaseFl"], color: "lampY", glow: 1.0, freq: 0.01, halo: 0.4, steady: true };
-actions.lPsuHi = { type: "pulse", _說明: "12-04 r3：只亮拉把與狀態燈，外殼維持不透明金屬", parts: ["lPsu0Hdl", "lPsu1Hdl", "lPsu0Led", "lPsu1Led"], color: "lampY", glow: 1.0, freq: 0.01, halo: 0, steady: true };
+actions.lCaseHi = { type: "pulse", parts: ["lCaseFl", "lCaseFlIn"], color: "lampY", glow: 1.0, freq: 0.01, halo: 0.4, steady: true };
+actions.lPsuHi = { type: "pulse", _說明: "12-04 r3：只亮拉把與狀態燈，外殼維持不透明金屬", parts: ["lPsu0Hdl", "lPsu1Hdl", "lPsu0Led", "lPsu1Led", "lPsu0HdlIn", "lPsu1HdlIn", "lPsu0LedIn", "lPsu1LedIn"], color: "lampY", glow: 1.0, freq: 0.01, halo: 0, steady: true };
 actions.lFanSpin = { type: "rotate", parts: L_FAN, axis: [0, 0, 1], rps: 1.4 };
 actions.kConnGlow = { type: "pulse", parts: ["kShopSkBigD", "kShopSkPipe", "kShopSkA"], color: "lampY", glow: 1.0, freq: 1.2, halo: 0.5 };
 
@@ -972,7 +976,7 @@ Object.assign(anchors, {
   mGpu: A("mGrid", [R2((GPUC[0][0] + GPUC[0][1]) / 2), R2(MB + 1.9), R2(GPUC[0][2] + 1.5)], 0, -120), mCpu: A("mGrid", [R2(CPUC[0] + 0.3), R2(MB + 1.9), R2(CPUC[3] - 0.6)], 0, -120), mDpu: A("mGrid", [R2(DPUC[1] - 0.2), R2(MB + 1.1), R2(DPUC[2] + 1.0)], 0, -120),
   mWall: A("mWall", [MX, 19.8, WZ - 0.3], 0, -80),
   hGpu: A("hG0", [HG[0].x, HB + 3.45, HG[0].z], 0, -120), hLink: A("hSw", [HSW[1], HB + 1.2, 0], 0, -120),
-  hCase: A("hCaseL", [hcx0, hcH, -4], -80, -100), hPsu: A("hPsu", [GX + 6, 2.3, -16.6], 0, -100), hFan: A("hFan", [GX + 12.2, 4.35, 14.3], 60, -100),
+  hCase: A("hCaseL", [hcx0, hcH, -4], -80, -100), hPsu: A("hPsu", [GX + 6, 2.3, -16.6], 0, -100), hFan: A("hFan", [GX + 8.2, 4.35, 14.3], 60, -100),
   lCase: A("lCase", [lx0, L1Y + 0.1, LZF - 2], -80, -60), lPsu: A("lPsu", [LX + 1.95, L1Y + 1.0, LZF - 0.3], 80, -80), lFan: A("lFan", [LX - 1.5, L1Y + L1H - 0.2, LZF - 0.1], 0, -80),
   kKit: A("kKit", [KX, KY + KH + 1.0, KZ], 0, -100),
 });
