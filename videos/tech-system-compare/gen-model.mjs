@@ -531,10 +531,11 @@ PA("tRollC", "tTable", "tube", [0.72, 0.25, 6.55], [[TX0 + 3, 2.4, 0], [TX0 + 5,
 const NPLY = 30, PLY = 0.03, TCUT = TX - 8;
 LAY("tStack", [8, 1, TX - 12, TT + 0.3]); LAY("tPiece", [8, 1, TX - 4, TT + 0.3]);
 const plies = (lay, xa, xb, k) => PA(`tPly${k}`, lay, "box", [xb - xa, PLY * 0.8, 6.2], Array.from({ length: NPLY }, (_, i) => [(xa + xb) / 2, TT + PLY * (i + 0.5), 0]), i2mat(k));
-function i2mat(k) { return k ? "fabB" : "fabA"; }
+function i2mat(k) { return "fabA"; }
 plies("tStack", TX - 16.5, TCUT, 0);
 PA("tPlyAlt0", "tStack", "box", [TCUT - 0.02 - (TX - 16.5), PLY * 0.25, 6.22], Array.from({ length: NPLY / 2 }, (_, i) => [(TX - 16.5 + TCUT) / 2, TT + PLY * (i * 2 + 1), 0]), "fabB");
 plies("tPiece", TCUT, TX - 0.5, 1);
+PA("tPlyAlt1", "tPiece", "box", [TX - 0.5 - TCUT, PLY * 0.25, 6.22], Array.from({ length: NPLY / 2 }, (_, i) => [(TX - 0.5 + TCUT) / 2, TT + PLY * (i * 2 + 1), 0]), "fabB");
 const SY = R2(TT + NPLY * PLY + 0.01);
 // 紙樣（白紙＋墨線：襯衫前片、袖子、領子輪廓）
 BOX("tPat", "tStack", TX - 16.5, TCUT - 0.02, SY, SY + 0.012, -3.1, 3.1, "pat");
@@ -605,10 +606,10 @@ LAY("tPick", [4, 7, SHX[2], RYr - 3]);
 SHX.forEach((x, i) => SH_IDS.push(SHIRT(`tSh${i}`, i === 2 ? "tPick" : "tRail", R2(x), 0)));
 // 物理 r1：取衣叉（長桿＋Ｙ形叉頭）勾住中間那件的衣架鉤，從右前方畫面外伸進來——取走一件的施力物（不畫人）
 LAY("tFork", [2, 10, SHX[2] + 3, RYr - 4], true);
-{ const hx = SHX[2], hy = RYr + 0.15, ex = hx + 7, ey = RYr - 9, ez = 9, L = Math.hypot(ex - hx, ey - hy, ez), cx = (hx + ex) / 2, cy = (hy + ey) / 2, cz = ez / 2;
+{ const hx = SHX[2], hy = RYr + 0.15, ex = hx + 14, ey = RYr - 18, ez = 16, L = Math.hypot(ex - hx, ey - hy, ez), cx = (hx + ex) / 2, cy = (hy + ey) / 2, cz = ez / 2;
   P({ id: "tForkPole", layer: "tFork", shape: "cyl", size: [0.07, R2(L)], pos: [R2(cx), R2(cy), R2(cz)], rot: [R2(Math.asin(-(ey - hy) / L) / D2R), R2(Math.atan2(ex - hx, ez) / D2R), 0], mat: "steel2" });
   PA("tForkY", "tFork", "box", [0.06, 0.4, 0.06], [[hx - 0.12, hy + 0.12, 0.1], [hx + 0.12, hy + 0.12, 0.1]], "steel2", { rot: [0, 0, 0] }); }
-actions.tSway = { type: "rotate", _說明: "取走一件後，旁邊衣架被碰到：繞掛鉤前後擺動、阻尼衰減", parts: [...SH_IDS[1], ...SH_IDS[3]], axis: [1, 0, 0], angle: 30, damp: { f: 1.1, tau: 0.7 },
+actions.tSway = { type: "rotate", _說明: "取走一件往前拉時，旁邊衣架被帶到：先往鏡頭擺、阻尼衰減", parts: [...SH_IDS[1], ...SH_IDS[3]], axis: [1, 0, 0], angle: -10, damp: { f: 1.1, tau: 0.7 },
   pivots: Object.fromEntries([...SH_IDS[1].map((id) => [id, [SHX[1], RYr, 0]]), ...SH_IDS[3].map((id) => [id, [SHX[3], RYr, 0]])]) };
 info.T = { TCUT, KY, SY, SHX, RYr };
 
@@ -632,7 +633,7 @@ PA("sFCast", "sStand", "sphere", [0.25], [90, 210, 330].map((a) => { const [dx, 
 VC("sFPole", "sStand", 0.2, 0.5, FY - 3.4, "formD", { x: SX, z: 0 });
 VC("sFClamp", "sStand", 0.32, 5.2, 5.8, "chrome", { x: SX, z: 0 });
 // 機構 r1／美術 r1：人台改成胸寬、腰收、臀略寬的軀幹（三段橢球疊成），西裝照同一身形放大一圈
-const TOR = [[FY + 1.0, 2.2, 1.9, 1.3], [FY - 1.1, 1.85, 1.55, 1.1], [FY - 2.7, 2.0, 1.2, 1.2]];   // [中心 y, 半寬, 半高, 半深]
+const TOR = [[FY + 0.5, 2.15, 2.6, 1.2], [FY - 1.1, 1.85, 1.55, 1.1], [FY - 2.7, 2.0, 1.2, 1.2]];   // 機構 r2：胸段高而扁   // [中心 y, 半寬, 半高, 半深]
 TOR.slice(0, 2).forEach(([y, w, h, d], i) => P({ id: `sFTorso${i}`, layer: "sForm", shape: "sphere", size: [1], pos: [SX, R2(y), 0], mat: "form", scale: [w * 0.94, h, d * 0.94] }));
 P({ id: "sFNeck", layer: "sForm", shape: "cyl", size: [0.55, 1.2], rot: V, pos: [SX, R2(FY + 3.3), 0], mat: "form" });
 P({ id: "sFCap", layer: "sForm", shape: "cyl", size: [0.62, 0.12], rot: V, pos: [SX, R2(FY + 3.95), 0], mat: "formD" });
@@ -642,14 +643,15 @@ LAY("sSuit", [8, 12, SX, FY]);
 const JT = TOR.map(([y, w, h, d]) => [y, w + 0.18, h + 0.12, d + 0.18]).slice(0, 2);
 JT.forEach(([y, w, h, d], i) => P({ id: `sJBody${i}`, layer: "sSuit", shape: "sphere", size: [1], pos: [SX, R2(y), 0.02], mat: "suit", scale: [w, h, d] }));
 // 下襬：腰線往下微微外擴的斜筒（橢圓截面），不是圓球（美術 r2 自查：原本像雪人）
-P({ id: "sJSkirt", layer: "sSuit", shape: "cone", size: [2.3, 1.98, 2.7], rot: [90, 0, 0], scale: [1, 0.64, 1], pos: [SX, R2(FY - 2.45), 0.02], mat: "suit" });
-P({ id: "sJHem", layer: "sSuit", shape: "tube", size: [2.32, 2.2, 0.12], rot: [90, 0, 0], scale: [1, 0.64, 1], pos: [SX, R2(FY - 3.8), 0.02], mat: "suitL" });
+P({ id: "sJSkirt", layer: "sSuit", shape: "cone", size: [2.2, 2.03, 2.5], rot: [90, 0, 0], scale: [1, 0.62, 1], pos: [SX, R2(FY - 2.6), 0.02], mat: "suit" });   // 下襬近直筒到臀部（只微外擴）
+P({ id: "sJHem", layer: "sSuit", shape: "tube", size: [2.22, 2.1, 0.1], rot: [90, 0, 0], scale: [1, 0.62, 1], pos: [SX, R2(FY - 3.82), 0.02], mat: "suitL" });
+PA("sJCut", "sSuit", "box", [0.05, 1.3, 0.03], [[SX - 0.3, FY - 3.2, 1.38], [SX + 0.3, FY - 3.2, 1.38]], "seam", { rot: [0, 0, 0] });   // 前襟下方斜開（兩條開衩線）
 const JZ = (x, y) => Math.max(...JT.map(([cy, w, h, d]) => { const u = (x - SX) / w, v = (y - cy) / h, q = 1 - u * u - v * v; return q > 0 ? d * Math.sqrt(q) + 0.02 : -9; })) + 0.02;
 for (const sg of [-1, 1]) {
-  P({ id: `sJShoulder${sg > 0 ? "R" : "L"}`, layer: "sSuit", shape: "box", size: [2.5, 0.6, 2.4], pos: [R2(SX + sg * 1.3), R2(FY + 2.62), 0], rot: [0, 0, -sg * 12], mat: "suit", bevel: 0.25 });
-  const tx = SX + sg * 2.55, ty = FY + 2.45, dx = sg * Math.sin(6 * D2R), dy = -Math.cos(6 * D2R);
+  P({ id: `sJShoulder${sg > 0 ? "R" : "L"}`, layer: "sSuit", shape: "box", size: [2.4, 0.35, 1.5], pos: [R2(SX + sg * 1.3), R2(FY + 2.62), 0], rot: [0, 0, -sg * 12], mat: "suit", bevel: 0.15 });   // 機構 r2：薄墊肩、埋進衣身
+  const tx = SX + sg * 2.5, ty = FY + 2.3, dx = sg * Math.sin(6 * D2R), dy = -Math.cos(6 * D2R);
   P({ id: `sJSleeve${sg > 0 ? "R" : "L"}`, layer: "sSuit", shape: "cone", size: [0.52, 0.72, 5.2], rot: [90, 0, sg * 6], pos: [R2(tx + dx * 2.6), R2(ty + dy * 2.6), 0], mat: "suit" });
-  P({ id: `sJSlvCap${sg > 0 ? "R" : "L"}`, layer: "sSuit", shape: "sphere", size: [0.74], pos: [R2(tx), R2(ty), 0], mat: "suit" });
+  P({ id: `sJSlvCap${sg > 0 ? "R" : "L"}`, layer: "sSuit", shape: "sphere", size: [0.6], pos: [R2(tx), R2(ty), 0], mat: "suit" });
   P({ id: `sJCuff${sg > 0 ? "R" : "L"}`, layer: "sSuit", shape: "tube", size: [0.56, 0.42, 0.22], rot: [90, 0, sg * 6], pos: [R2(tx + dx * 5.2), R2(ty + dy * 5.2), 0], mat: "thread" });
   PA(`sJBaste${sg > 0 ? "R" : "L"}`, "sSuit", "box", [0.14, 0.04, 0.03], [-0.3, 0, 0.3].map((o) => [R2(tx + dx * 4.9 + o), R2(ty + dy * 4.9), 0.56]), "thread");   // 袖口未縫邊：疏縫線
   P({ id: `sJLap${sg > 0 ? "R" : "L"}`, layer: "sSuit", shape: "box", size: [0.68, 3.0, 0.08], pos: [R2(SX + sg * 0.62), R2(FY + 1.25), R2(JZ(SX + sg * 0.62, FY + 1.25) + 0.02)], rot: [-22, 0, sg * 18], mat: "suitL" });
@@ -659,7 +661,7 @@ P({ id: "sJShirt", layer: "sSuit", shape: "box", size: [0.9, 2.2, 0.04], pos: [S
 P({ id: "sJTie", layer: "sSuit", shape: "box", size: [0.2, 1.8, 0.04], pos: [SX, R2(FY + 1.45), R2(JZ(SX, FY + 1.45) - 0.03)], mat: "seam", rot: [-26, 0, 0] });
 PA("sJBtn", "sSuit", "cyl", [0.15, 0.08], [[SX, FY - 0.6], [SX, FY - 1.6]].map(([x, y]) => [x, y, R2(JZ(x, y))]), "dark");
 PA("sJFront", "sSuit", "box", [0.03, 3.0, 0.02], [[SX + 0.12, FY - 1.5]].map(([x, y]) => [x, y, R2(JZ(x, y))]), "seam");
-PA("sJPkt", "sSuit", "box", [1.0, 0.12, 0.06], [[SX - 1.25, FY - 2.3], [SX + 1.25, FY - 2.3]].map(([x, y]) => [x, y, R2(JZ(x, y))]), "suitL");
+PA("sJPkt", "sSuit", "box", [1.1, 0.3, 0.06], [[SX - 1.25, FY - 2.3], [SX + 1.25, FY - 2.3]].map(([x, y]) => [x, y, R2(JZ(x, y))]), "suitL");
 P({ id: "sJBreast", layer: "sSuit", shape: "box", size: [0.75, 0.12, 0.06], pos: [R2(SX - 1.2), R2(FY + 0.6), R2(JZ(SX - 1.2, FY + 0.6))], mat: "suitL" });
 PA("sJSeam", "sSuit", "box", [0.04, 1.6, 0.02], [[SX - 1.0, FY - 1.1], [SX + 1.0, FY - 1.1]].map(([x, y]) => [x, y, R2(JZ(x, y))]), "thread");
 const CHK = [[SX - 1.4, FY - 0.1], [SX - 1.4, FY - 0.35], [SX + 1.4, FY - 1.3], [SX + 1.4, FY - 1.55], [SX - 0.6, FY - 3.2]];
@@ -668,7 +670,7 @@ PA("sJChalkX", "sSuit", "box", [0.06, 0.45, 0.02], [[SX + 1.4, FY - 1.42], [SX -
 PA("sJPin", "sSuit", "sphere", [0.09], [[SX - 2.3, FY + 2.6, 0.6], [SX - 1.9, FY + 2.8, 0.2], [SX + 2.1, FY + 2.65, 0.5], [SX + 2.6, FY + 2.0, 0.75]], "pin2");
 // 捲尺（寬 0.4、黃底黑刻度）：念到「照身材」從上方落到兩肩，沿斜肩搭著、右端垂到胸前；隨後第二條沿右袖量袖長；尺盒放在右邊工作桌上
 LAY("sTape", [7, 4, SX, FY + 2]); LAY("sTape2", [1, 6, SX + 2.8, FY]);
-const TPY = (x) => FY + 2.62 + 0.33 - Math.abs(x - SX) * Math.tan(12 * D2R) + (Math.abs(x - SX) < 0.6 ? 0.1 : 0);
+const TPY = (x) => FY + 2.62 + 0.2 - Math.abs(x - SX) * Math.tan(12 * D2R) + (Math.abs(x - SX) < 0.6 ? 0.1 : 0);
 for (const sg of [-1, 1]) {
   P({ id: `sTapeS${sg > 0 ? "R" : "L"}`, layer: "sTape", shape: "box", size: [2.6, 0.04, 0.4], pos: [R2(SX + sg * 1.4), R2(TPY(SX + sg * 1.4) + 0.02), 0.55], rot: [0, 0, -sg * 12], mat: "tape" });
   PA(`sTapeTk${sg > 0 ? "R" : "L"}`, "sTape", "box", [0.035, 0.05, 0.16], Array.from({ length: 12 }, (_, i) => { const x = SX + sg * (0.3 + i * 0.2); return [R2(x), R2(TPY(x) + 0.05), R2(0.42 + (i % 5 ? 0 : 0.05))]; }), "dark");
@@ -676,7 +678,7 @@ for (const sg of [-1, 1]) {
 P({ id: "sTapeHang", layer: "sTape", shape: "box", size: [0.4, 2.6, 0.04], pos: [R2(SX - 2.55), R2(FY + 1.1), R2(JZ(SX - 2.0, FY + 1.1) + 0.25)], mat: "tape" });
 PA("sTapeHangTk", "sTape", "box", [0.16, 0.035, 0.05], Array.from({ length: 12 }, (_, i) => [R2(SX - 2.62 + (i % 5 ? 0 : 0.05)), R2(FY + 2.2 - i * 0.2), R2(JZ(SX - 2.0, FY + 1.1) + 0.28)]), "dark");
 BOX("sTapeEnd", "sTape", SX - 2.75, SX - 2.35, FY - 0.25, FY - 0.15, JZ(SX - 2.0, FY + 1.1) + 0.2, JZ(SX - 2.0, FY + 1.1) + 0.35, "chrome");
-{ const tx = SX + 2.55, ty = FY + 2.45, dx = Math.sin(6 * D2R), dy = -Math.cos(6 * D2R);
+{ const tx = SX + 2.5, ty = FY + 2.3, dx = Math.sin(6 * D2R), dy = -Math.cos(6 * D2R);
   P({ id: "sTape2S", layer: "sTape2", shape: "box", size: [0.4, 5.0, 0.04], pos: [R2(tx + dx * 2.6), R2(ty + dy * 2.6), 0.78], rot: [0, 0, 6], mat: "tape" });
   PA("sTape2Tk", "sTape2", "box", [0.16, 0.035, 0.05], Array.from({ length: 24 }, (_, i) => { const t = 0.2 + i * 0.2; return [R2(tx + dx * t - 0.1), R2(ty + dy * t), 0.81]; }), "dark", { rot: [0, 0, 6] }); }
 actions.sTapeHi = { type: "pulse", _說明: "念到「照身材」捲尺亮起（量肩寬）", parts: parts.filter((q) => q.layer === "sTape").map((q) => q.id), color: "tapeC", glow: 1.0, freq: 0.01, halo: 0.4, steady: true };
@@ -758,12 +760,17 @@ const PXLEDS = PWRX("rPwrX", "rPwrX", RXc, -1, RR0);
 const PXY = [RR0.yb0];
 // 散熱（機構 r1、物理 r1）：較粗的供回水軟管從畫面上方外面降下（緩起緩停、到位小回彈），螺帽套住櫃頂快接頭
 LAY("rHose", [4, 8, RXc, 30], true);   // 管子往上延伸到畫面外：不算主素材框
-const HTOP = 44;
+const HTOP = 27.3;   // 美術 r2：管子接到櫃頂上方的分歧管（y 27.3），不再伸進頂部 HUD
 const QCT = R2(RY0 + 22 + 0.35 + 0.6), RHZ = -5.4;   // 螺帽下緣和快接頭頂端重疊 0.1
 PIPEA("rHoseS", "rHose", [[RXc - 1.4, HTOP, RHZ], [RXc - 1.4, QCT + 0.15, RHZ]], 0.32, "sup");
 PIPEA("rHoseR", "rHose", [[RXc + 1.4, HTOP, RHZ], [RXc + 1.4, QCT + 0.15, RHZ]], 0.32, "ret");
 PA("rHoseNut", "rHose", "tube", [0.42, 0.24, 0.3], [[RXc - 1.4, QCT, RHZ], [RXc + 1.4, QCT, RHZ]], "steel2", { rot: V });
-PA("rHoseClamp", "rHose", "tube", [0.4, 0.32, 0.12], [26, 28.5, 31].flatMap((y) => [[RXc - 1.4, y, RHZ], [RXc + 1.4, y, RHZ]]), "dark", { rot: V });
+PA("rHoseClamp", "rHose", "tube", [0.4, 0.32, 0.12], [25.5, 26.5].flatMap((y) => [[RXc - 1.4, y, RHZ], [RXc + 1.4, y, RHZ]]), "dark", { rot: V });
+LAY("rMani", [30, 2, RXc, 27.5], true);
+P({ id: "rManiS", layer: "rMani", shape: "cyl", size: [0.45, 40], rot: HX, pos: [RXc, HTOP + 0.6, RHZ - 0.55], mat: "sup" });
+P({ id: "rManiR", layer: "rMani", shape: "cyl", size: [0.45, 40], rot: HX, pos: [RXc, HTOP + 0.6, RHZ + 0.55], mat: "ret" });
+PA("rManiTee", "rMani", "cyl", [0.36, 0.8], [[RXc - 1.4, HTOP + 0.2, RHZ], [RXc + 1.4, HTOP + 0.2, RHZ]], "steel2", { rot: V });
+PA("rManiHang", "rMani", "box", [0.12, 3, 0.12], [-12, -4, 4, 12].map((dx) => [RXc + dx, HTOP + 2.3, RHZ]), "steel");
 // 機構：前門（鉸鏈在右緣）開著 70 度，念到「機構」關上
 LAY("rDoor", [7, 23, RXc, 12]);
 const RDOOR = RACKDOOR("rDr", "rDoor", RXc, -1);
@@ -822,10 +829,10 @@ for (const [k, x] of PBX.entries()) {
   // 物理 r1：吸盤臂（從畫面上方外伸下來）夾著筆電放進箱裡，放下後吸盤放開、往上收回
   LAY(`pArm${k}`, [1, 10, x, PBY + 8], true);
   const ty = R2(PBY + 0.1 + 0.16 * 0.95 + 0.07);
-  PA(`pArmCup${k}`, `pArm${k}`, "cyl", [0.22, 0.08], [[x - 0.8, ty + 0.04, -0.2], [x + 0.8, ty + 0.04, -0.2]], "rubber", { rot: V });
+  PA(`pArmCup${k}`, `pArm${k}`, "sphere", [0.24], [[x - 0.8, ty + 0.08, -0.2], [x + 0.8, ty + 0.08, -0.2]], "rubber", { scale: [1, 0.35, 1] });   // 吸盤：朝下的扁圓
   BOX(`pArmBar${k}`, `pArm${k}`, x - 1.0, x + 1.0, ty + 0.08, ty + 0.22, -0.3, -0.1, "steel2");
-  VC(`pArmRod${k}`, `pArm${k}`, 0.09, ty + 0.22, ty + 14, "steel", { x, z: -0.2 });
-  VC(`pArmCyl${k}`, `pArm${k}`, 0.2, ty + 3.0, ty + 14, "motor", { x, z: -0.2 });
+  VC(`pArmRod${k}`, `pArm${k}`, 0.09, ty + 0.22, ty + 4.6, "steel", { x, z: -0.2 });
+  VC(`pArmCyl${k}`, `pArm${k}`, 0.2, ty + 2.6, ty + 4.6, "motor", { x, z: -0.2 });
 }
 // 右：整櫃包膜在棧板上＋油壓拖板車（叉齒在棧板下、舵輪、把手）；念到「整櫃出貨」起步往右拉出（加速、停下輕晃）
 const PRX = PX + 18;
@@ -834,6 +841,12 @@ LAY("pShip", [10, 24, PRX, 12]);
 PA("pPalletSlat", "pShip", "box", [7.2, 0.15, 1.0], Array.from({ length: 7 }, (_, i) => [PRX, 1.325, -5.6 + i * 1.55]), "pallet");
 PA("pPalletBlk", "pShip", "box", [1.2, 0.55, 1.2], [-3.0, 0, 3.0].flatMap((dx) => [-5.5, -1.0, 3.5].map((z) => [PRX + dx, 0.975, z])), "palletD" in materials ? "palletD" : "woodD");
 PA("pPalletStr", "pShip", "box", [7.2, 0.15, 1.2], [-5.5, -1.0, 3.5].map((z) => [PRX, 0.625, z]), "pallet");
+// 機構／美術 r2：吸盤臂掛在箱子上方的橫樑（門型架）上，桿子在樑的套筒裡上下滑，不伸進畫面上方
+LAY("pGantry", [18, 6, PX - 8, PBY + 5], true);
+{ const gy = R2(PBY + 0.1 + 0.16 * 0.95 + 0.07 + 4.0);
+  BOX("pGantryBeam", "pGantry", PX - 16, PX + 0, gy, gy + 0.5, -0.6, 0.2, "jack");
+  PA("pGantryLeg", "pGantry", "box", [0.4, gy + 0.5, 0.4], [[PX - 16.2, (gy + 0.5) / 2, -0.2], [PX + 0.2, (gy + 0.5) / 2, -0.2]], "steel");
+  PA("pGantrySleeve", "pGantry", "box", [0.6, 0.7, 0.6], PBX.map((x) => [x, gy + 0.25, -0.2]), "steel2"); }
 const PR = RACK("pRk", "pShip", PRX, -1, { top: false });
 for (const p of parts.filter((q) => q.layer === "pShip" && q.id.startsWith("pRk"))) p.pos[1] = R2(p.pos[1] + 1.4);   // 腳輪底面落在棧板頂面 1.4
 BOX("pWrap", "pShip", PRX - 3.25, PRX + 3.25, 1.4, 24.4, -6.25, 4.25, "wrap");
@@ -878,6 +891,9 @@ LAY("cBlank0", [6, 4, CRX[0], 20]);
 const CR = CRX.map((x, i) => RACK(`cRk${i}`, "cRacks", x, -2, { pw: 2, ...(i === 0 ? { blankLayer: "cBlank0" } : {}) }));
 LAY("cVar0", [6, 1, CRX[0], 20]); LAY("cVar1", [4, 9, CRX[1], 28], true); LAY("cVar2", [7, 23, CRX[2], 12]);
 const CV0LED = PWRX("cV0", "cVar0", CRX[0], -2, CR[0]);
+LAY("cMani", [30, 2, CX + 9, 27.5], true);
+P({ id: "cManiS", layer: "cMani", shape: "cyl", size: [0.45, 34], rot: HX, pos: [CX + 6, HTOP + 0.6, -6.95], mat: "sup" });
+P({ id: "cManiR", layer: "cMani", shape: "cyl", size: [0.45, 34], rot: HX, pos: [CX + 6, HTOP + 0.6, -5.85], mat: "ret" });
 PIPEA("cV1S", "cVar1", [[CRX[1] - 1.4, HTOP, -6.4], [CRX[1] - 1.4, QCT + 0.15, -6.4]], 0.32, "sup");
 PIPEA("cV1R", "cVar1", [[CRX[1] + 1.4, HTOP, -6.4], [CRX[1] + 1.4, QCT + 0.15, -6.4]], 0.32, "ret");
 PA("cV1Nut", "cVar1", "tube", [0.42, 0.24, 0.3], [[CRX[1] - 1.4, QCT, -6.4], [CRX[1] + 1.4, QCT, -6.4]], "steel2", { rot: V });
@@ -890,9 +906,9 @@ actions.cFlowR = { type: "flow", layer: "cVar1", path: [[CRX[1] + 1.4, QCT + 0.3
 
 // ═════ 站 H 動作 ═════
 // 物理 r1：滾筒表面速度＝筆電速度（rps＝v÷2πR）；s1 筆電 40 幀走 4.4（峰速約 5／秒）→ rps −3.6；s2 80 幀走 4.4（峰速約 2.5／秒）→ rps −1.8
-actions.hRoll = { type: "rotate", _說明: "幕 1 滾筒（起轉加速、停轉減速，和筆電同起同停）", parts: ROLL, axis: [0, 0, 1], rps: -3.6, rampSpin: true, pivots: Object.fromEntries(ROLL.map((id) => [id, ROLLP[id]])) };
-actions.hRoll2 = { type: "rotate", _說明: "幕 2 滾筒", parts: ROLL, axis: [0, 0, 1], rps: -1.8, rampSpin: true, pivots: Object.fromEntries(ROLL.map((id) => [id, ROLLP[id]])) };
-actions.hTip = { type: "rotate", _說明: "物理 r1：推車停下，機櫃因慣性繞底部前緣（左下）微傾再阻尼回正", parts: parts.filter((q) => q.layer === "hRack" && q.id.startsWith("hRk")).map((q) => q.id), axis: [0, 0, 1], angle: 10, damp: { f: 1.2, tau: 0.35 },
+actions.hRoll = { type: "rotate", _說明: "幕 1 滾筒（起轉加速、停轉減速，和筆電同起同停）", parts: ROLL, axis: [0, 0, 1], rps: -5.2, rampSpin: true, pivots: Object.fromEntries(ROLL.map((id) => [id, ROLLP[id]])) };
+actions.hRoll2 = { type: "rotate", _說明: "幕 2 滾筒", parts: ROLL, axis: [0, 0, 1], rps: -2.6, rampSpin: true, pivots: Object.fromEntries(ROLL.map((id) => [id, ROLLP[id]])) };
+actions.hTip = { type: "rotate", _說明: "物理 r1：推車停下，機櫃因慣性繞底部前緣（左下）微傾再阻尼回正", parts: parts.filter((q) => q.layer === "hRack" && q.id.startsWith("hRk")).map((q) => q.id), axis: [0, 0, 1], angle: 3, damp: { f: 1.2, tau: 0.35 },
   pivots: Object.fromEntries(parts.filter((q) => q.layer === "hRack" && q.id.startsWith("hRk")).map((q) => [q.id, [H0 + 11, 0.55, -1]])) };
 actions.hLed = { type: "pulse", parts: HR.leds, color: "okC", glow: 1.0, freq: 0.01, halo: 0.25, steady: true };
 actions.hDollyRoll = { type: "rotate", _說明: "推車輪子：往左推 22 單位，轉角＝位移÷輪半徑（與推車同一段緩動；開場前先轉到起點角度，推進時轉回 0）", parts: HDW, axis: [0, 0, 1], angle: R2(-(22 / HDR) * 180 / Math.PI), hold: false, pivots: Object.fromEntries(HDW.map((id) => { const q = parts.find((p) => p.id === id); return [id, q.pos]; })) };
