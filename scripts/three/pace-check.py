@@ -3,6 +3,10 @@
 用法：python3 scripts/three/pace-check.py <slug> [--atempo=1.0]    不合格 exit 3。只讀 storyboard.json／script.json。"""
 import json, re, sys
 LIM = {"cps": (4.10, 4.45), "tail": (0.30, 0.80), "atempo_max": 1.12}  # 基準 9 支：含停頓 4.11–4.56（中位 4.36）、念完到換幕 0.23–0.47、幕間 0.57–0.80、atempo 1.00–1.23（金手指上限 1.12）
+# v7 規格（plan-v7.md 3.2）：--profile=v7 → 含停頓 3.95–4.15、tail 1.10–1.30、atempo ≤1.05，另查畫面內鏡頭停留（鏡頭 ≥1.5 秒、公司卡 ≥2.0 秒）
+PROFILE = next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--profile=")), "v6")
+if PROFILE == "v7": LIM = {"cps": (3.95, 4.15), "tail": (1.10, 1.30), "atempo_max": 1.05}
+SHOT_MIN, SHOT_MIN_CO = 1.5, 2.0
 slug = sys.argv[1]; at = float(next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--atempo=")), 1.0))
 V = f"videos/{slug}/"; sb = json.load(open(V + "storyboard.json")); sc = json.load(open(V + "script.json")); fps = sb.get("fps", 30)
 S = [s for s in sb["scenes"] if s.get("voice")]
@@ -14,5 +18,15 @@ if not LIM["cps"][0] <= cps <= LIM["cps"][1]: fails.append(f"含停頓 {cps:.2f}
 bad = [round(t, 2) for t in tails if not LIM["tail"][0] <= t <= LIM["tail"][1]]
 if bad: fails.append(f"念完到下一幕開口不在 {LIM['tail'][0]}–{LIM['tail'][1]} 秒：{bad}")
 if at > LIM["atempo_max"]: fails.append(f"atempo {at} >{LIM['atempo_max']}")
+if PROFILE == "v7":
+    # 鏡頭＝cue 間距；cue 若 hl=true（同框高亮跟讀）不算換鏡；co=true 為公司卡。末段＝最後一個換鏡 cue 到幕尾（下一幕開口前 0 幀起算，含本幕 holdSec）
+    short = []
+    for s0 in sb["scenes"]:
+        shots = [c for c in s0.get("cues", []) if not c.get("hl")]
+        ts = [0.0] + [c["sceneFrame"] / fps for c in shots]; end = s0["durationFrames"] / fps; co = [False] + [bool(c.get("co")) for c in shots]
+        for i, t in enumerate(ts):
+            ln = (ts[i + 1] if i + 1 < len(ts) else end) - t
+            if ln < (SHOT_MIN_CO if co[i] else SHOT_MIN) - 1e-6: short.append(f"{s0['id']}@{t:.2f}={ln:.2f}")
+    if short: fails.append(f"鏡頭停留不足（一般 ≥{SHOT_MIN}、公司卡 ≥{SHOT_MIN_CO} 秒）{len(short)} 處：{short[:12]}")
 print(("✔" if not fails else "✖") + f" 語速 {slug}：含停頓 {cps:.2f} 字/秒；念完到換幕 {min(tails):.2f}–{max(tails):.2f} 秒（中位 {sorted(tails)[len(tails)//2]:.2f}）；atempo {at}", *fails, sep="\n  " if fails else "")
 sys.exit(3 if fails else 0)

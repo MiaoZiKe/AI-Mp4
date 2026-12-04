@@ -55,7 +55,8 @@ S = [
  ["To sum up,", "chip design comes in two kinds:", "tools and services—", "design software,", "silicon IP, design services;", "and chips, sorted by use,", "from phones and screens", "to servers and memory—", "Taiwan has companies in each.", "Comment \"design company\"", "for the notes."],
  [("sum", "整理一下"), ("two", "兩類"), ("tool", "賣工具服務"), ("sw", "設計軟體"), ("chip", "賣晶片"), ("use", "照用途分"), ("tw", "台灣都有公司"), ("kw", "留言")], ["兩類", "工具服務", "賣晶片"], ["示意"], 0.15),
 ]
-HOLD = 0.47
+# 幕間停頓（holdSec／pauseAfter）：環境變數 TECH_HOLD 可設，預設 0.35＝v6 行為（重跑 v6 不變）；v7 設 1.05（實際換幕停頓 tail ＝ hold ＋下一幕 headSec 0.15 ＝ 1.2 秒，見 plan-v7.md 3.2）
+HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.35"))
 # 念稿替身字：一律讀 scripts/three/tts-subst.json 全表套用（v6 12/04：v5 寫死三條、漏了義隆→益隆）；字幕、narration 維持原字
 SUBST = json.load(open(os.path.join(HERE, "..", "..", "scripts", "three", "tts-subst.json")))["subst"]
 def tts_of(nar):
@@ -70,7 +71,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     for z in zh[:-1]: assert len(re.sub(r"[ ，。？]", "", z)) >= 3, ("字幕短語 <3 字", sid, z)
     for c in cues: assert c[1] in nar and c[1] in "".join(zh).replace(" ", ""), (sid, c)
     nch = len(re.sub(r"[，。？！、；：\s]", "", nar))
-    hold = 0.35   # tech-andy-fixes 第 47 條：HOLD 0.35、ALIGN_GAP_MAX=0.5（念完到下一幕開口 0.30–0.80）   # 新配音規格（audio_diag_20261130 第六節）：幕間停頓 句號後 0.45、問句後 0.60（實測換幕停≈hold＋0.14）
+    hold = HOLD_SEC   # v6＝0.35（第 47 條，tail 0.47–0.50）；v7 用 TECH_HOLD=1.05（tail 1.2）。實測換幕停頓 tail ＝ hold ＋下一幕 headSec(0.15)
     dur = round(0.2 + head + nch / 5.2 + hold, 1)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": tts_of(nar),
           "subtitle": {"zh": "\n".join(zh), "en": " | ".join(en)},
