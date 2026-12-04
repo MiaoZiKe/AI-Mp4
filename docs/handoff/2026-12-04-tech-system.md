@@ -25,3 +25,9 @@
 
 ## 下一步
 配音收下 → make-tech.sh --take（atempo 依原始字速，4.10–4.45 內用 1.0）→ genscript → subs → 六項檢查 → push-render-assets.sh → 觸發 render-chunks（gh api workflow_dispatch）→ 從 renders/series2 取 mp4 → torn-check／silencedetect／響度 → art-director 每 0.5 秒全幀審 → 回報上級。
+
+## 12-04 11:35 交接（本聊天室到 25 萬 token 上限，收尾）
+- S-01 修正版 0788d7f（無聲時間軸，六項 0 error）；S-02 修正版 0f4478e（已套舊步調配音 1944 幀，六項 0 error）。
+- 兩集修正版已送原獨立評審複審，紀錄會寫在各分支 docs/reviews/2026-12-04-sys*-indep-r2.md（未 commit，接手者請收進 git 並看分數）。
+- 接手順序：①看 r2 分數，未過再修 ②等上級轉 plan-v7.md 與新 lessons，出兩集配音前規劃（目標字速、每幕秒數、讀音候選含「種」字與公司名、外商念名）交上級審 ③審過重配→對齊→六項→push-render-assets→render-chunks→art-director 每 0.5 秒全幀審。正式渲染在 ②審過前一律暫停。
+- 本容器：工作樹 /home/user/ai-mp4-s01、-s02；.venv（CPU torch）在 s01；新容器要重建。
