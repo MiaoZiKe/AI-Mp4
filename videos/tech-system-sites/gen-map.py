@@ -147,8 +147,8 @@ def arc(name, a, b, hmax, nseg=8, per=7):
     return pts
 TW = (120.9, 23.7)
 arcMx = arc("Mx", TW, (-103.35, 20.67), 7.0); arcTx = arc("Tx", TW, (-97.33, 32.75), 8.0)
-actions["gArcMxFlow"] = {"type": "flow", "_說明": "台灣→墨西哥弧線上光點前進（示意）", "layer": "gArcMx7", "path": arcMx[::7], "n": 5, "size": 0.32, "shape": "sphere", "color": "gArc", "speed": 0.35}
-actions["gArcTxFlow"] = {"type": "flow", "_說明": "台灣→德州弧線上光點前進（示意）", "layer": "gArcTx7", "path": arcTx[::7], "n": 5, "size": 0.32, "shape": "sphere", "color": "gArc", "speed": 0.35}
+actions["gArcMxFlow"] = {"type": "flow", "_說明": "台灣→墨西哥弧線上光點前進（示意）", "layer": "gArcMx7", "path": arcMx[::7], "n": 5, "size": 0.32, "shape": "sphere", "color": "gArc", "speed": 0.35, "free": True}
+actions["gArcTxFlow"] = {"type": "flow", "_說明": "台灣→德州弧線上光點前進（示意）", "layer": "gArcTx7", "path": arcTx[::7], "n": 5, "size": 0.32, "shape": "sphere", "color": "gArc", "speed": 0.35, "free": True}
 
 # 台灣島內四點→一點匯集（輝達說法：機櫃零組件在台灣多個廠區匯集；不標廠名、點是示意位置）
 HUB = (120.75, 23.9)
