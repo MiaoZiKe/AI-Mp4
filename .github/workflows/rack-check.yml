@@ -48,7 +48,7 @@ jobs:
       - name: 檢查（版面、卡片重疊、運動學、流動、型別）
         run: |
           mkdir -p out/$SLUG
-          for c in layout-check card-overlap kinematics-check flow-check; do echo "== $c"; node scripts/three/$c.mjs $SLUG 2>&1 | tail -60 | tee out/$SLUG/$c.log || true; done
+          for c in layout-check kinematics-check flow-check;   # card-overlap 要 playwright，在 frames 第 0 台跑 do echo "== $c"; node scripts/three/$c.mjs $SLUG 2>&1 | tail -60 | tee out/$SLUG/$c.log || true; done
           npx tsc --noEmit -p . 2>&1 | tail -30 | tee out/$SLUG/tsc.log || true
       - id: m
         run: |

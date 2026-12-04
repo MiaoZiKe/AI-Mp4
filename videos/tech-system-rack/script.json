@@ -208,7 +208,7 @@
       "at": "start-30",
       "dur": 1,
       "x": 1.5,
-      "y": 11.0,
+      "y": 12.6,
       "d": 66.0,
       "elev": 16,
       "yaw": -0.42
@@ -217,7 +217,7 @@
       "at": "box-4",
       "dur": 30,
       "x": 0.5,
-      "y": 11.6,
+      "y": 13.2,
       "d": 64.0,
       "elev": 16,
       "yaw": 0.12
@@ -226,7 +226,7 @@
       "at": "lc-4",
       "dur": 30,
       "x": 0.0,
-      "y": 11.6,
+      "y": 13.2,
       "d": 73.6,
       "elev": 14,
       "yaw": 0.12
@@ -235,7 +235,7 @@
       "at": "whole-6",
       "dur": 30,
       "x": 0.0,
-      "y": 11.6,
+      "y": 13.2,
       "d": 63.84,
       "elev": 12
      }
@@ -458,6 +458,13 @@
       "dz": 3.0
      },
      {
+      "layer": "rRailMid",
+      "at": "s2:host",
+      "until": "s2:box",
+      "dur": 20,
+      "dz": 2.25
+     },
+     {
       "layer": "rCbl",
       "at": "s2:host+4",
       "until": "s2:cu",
@@ -498,51 +505,51 @@
      },
      {
       "layer": "qPop",
-      "at": "s5:lc+10",
+      "at": "s5:lc+9",
       "until": "s9:start+400",
-      "dur": 6,
+      "dur": 5,
       "dx": -0.76
      },
      {
       "layer": "qSp1",
-      "at": "s5:lc+10",
+      "at": "s5:lc+9",
       "until": "s9:start+400",
-      "dur": 6,
+      "dur": 5,
       "dx": -0.127
      },
      {
       "layer": "qSp2",
-      "at": "s5:lc+10",
+      "at": "s5:lc+9",
       "until": "s9:start+400",
-      "dur": 6,
+      "dur": 5,
       "dx": -0.253
      },
      {
       "layer": "qSp3",
-      "at": "s5:lc+10",
+      "at": "s5:lc+9",
       "until": "s9:start+400",
-      "dur": 6,
+      "dur": 5,
       "dx": -0.38
      },
      {
       "layer": "qSp4",
-      "at": "s5:lc+10",
+      "at": "s5:lc+9",
       "until": "s9:start+400",
-      "dur": 6,
+      "dur": 5,
       "dx": -0.507
      },
      {
       "layer": "qSp5",
-      "at": "s5:lc+10",
+      "at": "s5:lc+9",
       "until": "s9:start+400",
-      "dur": 6,
+      "dur": 5,
       "dx": -0.633
      },
      {
       "layer": "qSp6",
-      "at": "s5:lc+10",
+      "at": "s5:lc+9",
       "until": "s9:start+400",
-      "dur": 6,
+      "dur": 5,
       "dx": -0.76
      },
      {
@@ -599,16 +606,14 @@
       "at": "s1:start-40",
       "until": "s6:plug",
       "dur": 10,
-      "dy": 1.6,
-      "fallIn": true,
-      "bounce": 0.05
+      "dy": -0.45
      },
      {
       "layer": "dHose",
-      "at": "s1:start-40",
-      "until": "s6:plug-2",
-      "dur": 2,
-      "opacity": 0
+      "at": "s6:plug+9",
+      "until": "s6:plug+12",
+      "dur": 3,
+      "dy": -0.06
      },
      {
       "layer": "dWhip",
@@ -649,6 +654,20 @@
      },
      {
       "layer": "rSideR",
+      "at": "s5:us+20",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRailMid",
+      "at": "s3:start+2",
+      "until": "s4:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRailMid",
       "at": "s5:us+20",
       "until": "s7:voice-16",
       "opacity": 0,
@@ -796,6 +815,20 @@
      },
      {
       "layer": "hBench",
+      "at": "s2:box+2",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hTray",
+      "at": "s1:start-40",
+      "until": "s2:host-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hTray",
       "at": "s2:box+2",
       "until": "s9:start+400",
       "opacity": 0,
@@ -1303,8 +1336,8 @@
      },
      {
       "id": "rLedOn",
-      "at": "bus+8",
-      "ramp": 18,
+      "at": "bus+20",
+      "ramp": 12,
       "until": "s4:run"
      },
      {
@@ -1973,6 +2006,19 @@
     ],
     "labels": [
      {
+      "part": "qBody",
+      "text": "剖開示意",
+      "en": "Cutaway view",
+      "color": "blue",
+      "at": "us+24",
+      "until": "s6:voice-16",
+      "cut": true,
+      "xy": [
+       260,
+       400
+      ]
+     },
+     {
       "part": "qRing",
       "text": "快接頭",
       "en": "Quick disconnect",
@@ -2140,7 +2186,7 @@
      },
      {
       "id": "dLedOn",
-      "at": "plug+12",
+      "at": "plug+19",
       "ramp": 18,
       "until": "s7:start"
      },
@@ -2158,7 +2204,7 @@
      },
      {
       "id": "dPow",
-      "at": "plug+10",
+      "at": "plug+17",
       "ramp": 10,
       "until": "s7:start"
      },
@@ -2249,6 +2295,25 @@
        },
        "test": {
         "at": "test"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "rk-qd",
+      "at": "plug-2",
+      "until": "qnt",
+      "x": 700,
+      "y": 560,
+      "w": 316,
+      "h": 330,
+      "avoid": false,
+      "title": "櫃底接水（放大）",
+      "tag": "",
+      "t": {
+       "plug": {
+        "at": "plug"
        }
       },
       "cut": true

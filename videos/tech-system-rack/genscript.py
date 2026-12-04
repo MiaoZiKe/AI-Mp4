@@ -144,6 +144,7 @@ move("yDolly", "s1:lc", FAR, 90, dx=16.0)   # 物理 P2：16 單位、90 幀（�
 # ── s2：「運算主機」右側板掀開、托盤與交換器沿滑軌拉出、背面零件往後分開（爆炸）→「裝進機櫃」托盤推回 → 念到銅線、水管、銅排各自接回（跟讀）──
 for lay, dz in [("rCmpT", 4.5), ("rHero", 6.0), ("rSw", 4.5), ("rCmpB", 4.5), ("rPwrT", 3.0), ("rPwrB", 3.0)]:
     move(lay, "s2:host", "s2:box", 20, dz=dz)
+move("rRailMid", "s2:host", "s2:box", 20, dz=2.25)   # 中軌跟著托盤出來一半
 move("rCbl", "s2:host+4", "s2:cu", 20, dz=-2.6); move("rMan", "s2:host+4", "s2:pipe", 20, dz=-4.4); move("rBus", "s2:host+4", "s2:bus", 20, dz=-6.2)
 P = {}
 YF, DF = 11.6, 92.0   # 正面整櫃（shot-tune 會改）
@@ -156,7 +157,7 @@ YAWX = -0.78
 P["s2"] = {"zoom": [{"to": "rack", "at": CC, "dur": 1}],
  "shot": [shot(CC, 0.0, YF, DF, 12, 24, yaw=-0.18), shot("host", INFO["HX0"], 3.4, 30.0, 38, 1, yaw=0.0), shot("box", 0.5, 12.0, 100.0, 22, 1, yaw=YAWX)],   # 硬切到主角托盤特寫站 H，念到「裝進機櫃」硬切回整櫃
  "run": [run("rSideOpen", "host", None, 24), run("rCmpHi", "host", "sw", 8), run("rSwHi", "sw", "box", 8), run("rCblHi", "cu", "pipe", 6), run("rManHi", "pipe", "bus", 6), run("rBusHi", "bus", "s3:start", 6),
-         run("rLedOn", "bus+8", "s4:run", 18), run("hHeroS", "host", "box", 8), run("hHeroR", "host+4", "box", 8)],   # 物理 P4：托盤和銅排分開時燈熄，銅排接回後再漸亮
+         run("rLedOn", "bus+20", "s4:run", 12), run("hHeroS", "host", "box", 8), run("hHeroR", "host+4", "box", 8)],   # 物理 P4：托盤和銅排分開時燈熄，銅排接回後再漸亮
  "labels": [lab("hCold", "冷板", "Cold plates", "amber", "host+6", "box-1", xy=[800, 430]), lab("rCbl", "銅線", "Copper cables", "amber", "cu", "s3:start-4", xy=[250, 430]), lab("rMan", "水管", "Coolant manifold", "blue", "pipe", "s3:start-4", xy=[800, 470]),
             lab("rBus", "銅排", "Busbar", "amber", "bus", "s3:start-4", xy=[820, 960])],
  "overlay": [card("s2", "rk-ladder", "這一層：整櫃（L11）", "常見分法，各廠不同", {"layer": "layer", "host": "host", "sw": "sw", "box": "box", "cu": "cu", "pipe": "pipe", "bus": "bus"})]}
@@ -175,24 +176,26 @@ P["s4"] = {"zoom": [{"to": "flow", "at": CC, "dur": 1}],
 P["s5"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
  "shot": [shot(CC, RX, YF, DF, 12, 40, yaw=0.0), shot("link-2", RX, YF, DF, 10, 40, yaw=-0.3), shot("cyc-2", RX, YF, DF, 12, 40, yaw=0.0), shot(f"us{PAN0 + 14:+d}", QX + 1.0, 7.8, 30.0, 12, PAN)],
  "run": [run("rLedCycle", "cyc", "us", 8), run("rLedOn", "load", "s6:start", 8), run("rSup", "load", "us+20", 8, speed=1.6), run("rRet", "load", "us+20", 8, speed=1.6), run("qFlow", "lc+18", "s6:start", 10)],
- "labels": [lab("qRing", "快接頭", "Quick disconnect", "blue", "lc", "s6:voice-16", xy=[760, 400])],
+ "labels": [lab("qBody", "剖開示意", "Cutaway view", "blue", "us+24", "s6:voice-16", xy=[260, 400]), lab("qRing", "快接頭", "Quick disconnect", "blue", "lc", "s6:voice-16", xy=[760, 400])],
  "overlay": [card("s5", "rk-asus", "華碩：新一代機櫃驗證", "公司公布", {"asus": "asus", "link": "link", "pwr": "pwr", "cyc": "cyc", "load": "load"}, until="s5:smc"),
              card("s5", "rk-smci", "美超微：每櫃連水冷一起測", "公司公布", {"smc": "smc", "lc": "lc"}, at="smc")]}
 # 快接頭：公端先對準（離開 4.5 cm）→ 念到「水冷」推入（緩起緩停）→ 卡榫環先退再回彈 → 閉合閥被頂開（之後才有水流）
 VIS.append({"layer": "qMale", "at": T0, "until": "s5:lc", "dur": 16, "dx": 4.5})
 VIS.append({"layer": "qRing", "at": "s5:lc+10", "until": "s5:lc+16", "dur": 3, "dx": -0.45, "spring": {"tau": 3, "period": 8}})
-move("qPop", "s5:lc+10", FAR, 6, dx=-0.76)
-for i in range(1, 7): move(f"qSp{i}", "s5:lc+10", FAR, 6, dx=round(-0.76 * i / 6, 3))
+move("qPop", "s5:lc+9", FAR, 5, dx=-0.76)   # 物理 N4：公端碰到閥芯那一幀起退
+for i in range(1, 7): move(f"qSp{i}", "s5:lc+9", FAR, 5, dx=round(-0.76 * i / 6, 3))
 P["s6"] = {"zoom": [{"to": "ship", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", TX - 1.0, 6.2, 96.0, 6, PAN), shot("hall-14", DX + 3.5, 12.0, 84.0, 12, PAN)],
- "run": [run("tRoll", "voice-26", None, 66), run("dLedOn", "plug+12", "s7:start", 18), run("dSup", "use", "s7:start", 10), run("dRet", "use+4", "s7:start", 10), run("dPow", "plug+10", "s7:start", 10), run("dPump", "use", "s7:start", 10), run("dPrim", "qnt", "s7:start", 10), run("dPrim2", "qnt+6", "s7:start", 10)],
+ "run": [run("tRoll", "voice-26", None, 66), run("dLedOn", "plug+19", "s7:start", 18), run("dSup", "use", "s7:start", 10), run("dRet", "use+4", "s7:start", 10), run("dPow", "plug+17", "s7:start", 10), run("dPump", "use", "s7:start", 10), run("dPrim", "qnt", "s7:start", 10), run("dPrim2", "qnt+6", "s7:start", 10)],
  "labels": [lab("dCdu", "冷卻液分配裝置", "CDU", "blue", "use", "s7:voice-16", xy=[700, 330])],
  "overlay": [card("s6", "rk-ship", "測完出貨到機房", "廠商說", {"say": "say", "ship": "ship", "hall": "hall", "plug": "plug", "use": "use"}, until="s6:qnt"),
-             card("s6", "rk-qct", "廣達旗下雲達", "公司公布", {"qnt": "qnt", "qct": "qct", "test": "test"}, at="qnt")]}
+             card("s6", "rk-qct", "廣達旗下雲達", "公司公布", {"qnt": "qnt", "qct": "qct", "test": "test"}, at="qnt"),
+             sec("rk-qd", "plug-2", "qnt", "櫃底接水（放大）", "", {"plug": "plug"}, x=700, y=560, w=316, h=330, cut=True)]}
 VIS.append({"layer": "tTruck", "at": T0, "until": "s6:voice-26", "dur": 66, "dx": -18.0})   # 物理 P1：18 單位、66 幀，輪子轉角同一個數
 vis("rSideR", [(T0, "s3:start")])
 for _l in ["bBldg", "bPipe", "bLamp", "bTick", "bElec"]: vis(_l, [(T0, "s3:enough")])   # 錶特寫是硬切，切過去那一幀起大樓與電箱已在畫面外   # 錶特寫到位後大樓已在畫面外，不再算進主素材框   # 右側板掀開後拆下（幕 3 換站時），幕 4 起看背面不被擋
-plug("dHose", "s6:plug", 1.6, 10); plug("dWhip", "s6:plug+6", 2.0, 10)
+arrive("dHose", "s6:plug", 10, dy=-0.45)   # 機構 N2：地板母端由下往上套住櫃底公端
+plug("dWhip", "s6:plug+6", 2.0, 10)
 P["s7"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", RX, 13.0, 150.0, 16, PAN), shot("next-6", RX, 13.0, 138.0, 16, 40)],
  "run": [run("nLed", "start", "s9:end", 18), run("rLedOn", "start", "s9:end", 1), run("nLink", "row", "s9:end", 12)],
@@ -214,6 +217,7 @@ for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
 _stp = os.path.join(HERE, "shot_tune.json")
 ZOOM = {"s1#1": 0.8, "s1#2": 0.8, "s1#3": 0.76, "s2#0": 0.8, "s2#2": 0.82, "s4#0": 0.8, "s4#1": 0.62, "s5#0": 0.78, "s5#1": 0.78, "s5#2": 0.78}   # art-director r2：shot-tune 把開著的門算進框，機櫃只佔 45–55%，推近
+YOFF = {"s1#0": 1.6, "s1#1": 1.6, "s1#2": 1.6, "s1#3": 1.6}   # art r2：機櫃頂被鉤子標題框蓋住
 FIXED = {"s6#0", "s3#2"}   # 推近特寫與移動中鏡頭：手調，不讓 shot-tune 拉回全景   # 卡車移動中，shot-tune 取的那一幀車還沒到位，手調
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 for sc in scenes:
@@ -221,6 +225,7 @@ for sc in scenes:
         k = f"{sc['id']}#{i}"
         if k in SHOT_TUNE and k not in FIXED: o["y"], o["d"] = SHOT_TUNE[k]
         if k in ZOOM: o["d"] = round(o["d"] * ZOOM[k], 2)
+        if k in YOFF: o["y"] = round(o["y"] + YOFF[k], 2)
 lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": ""}
 levels = [lv("hook", "液冷 AI 機櫃", "LIQUID-COOLED AI RACK", "2 m", "50 cm"), lv("rack", "整櫃（L11）", "RACK LEVEL (L11)", "2 m", "50 cm"),
           lv("bldg", "比喻：整棟驗收", "WHOLE-BUILDING CHECK", "20 m", "5 m"), lv("flow", "整櫃一起跑", "WHOLE RACK RUNNING", "2 m", "50 cm"),

@@ -182,6 +182,18 @@ const Next: React.FC<P> = ({ o, f, k }) => {
       <circle cx={420 + 9 * 34} cy={CT + 96} r={22} fill={H.amber} /><path d={`M${420 + 9 * 34 - 12},${CT + 112} L${420 + 9 * 34},${CT + 134} L${420 + 9 * 34 + 12},${CT + 112} Z`} fill={H.amber} /><circle cx={420 + 9 * 34} cy={CT + 96} r={8} fill="#FFFFFF" /></g>
   </Sv></Card>);
 };
+// ── rk-qd：幕 6 櫃底接水放大框（art-director r2：主素材不推近，改在空牆放大演快接頭）：地板母端由下往上套住櫃底公端、卡上、開始通水 ──
+const Qd: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 316, Hh = o.h ?? 330, u = rise(f, T(o, "plug"), 10), wet = rise(f, T(o, "plug") + 12, 12), cx = W / 2, top = CT + 10;
+  const fy = top + 120 - 34 * u;   // 母端上緣
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    <rect x={cx - 26} y={top} width={52} height={86} fill="#C9CED6" stroke={DARK} strokeWidth={2} /><rect x={cx - 18} y={top + 86} width={36} height={30} fill="#E3E7EC" stroke={DARK} strokeWidth={2} />
+    <line x1={16} y1={top + 120} x2={W - 16} y2={top + 120} stroke={STEEL} strokeWidth={4} strokeDasharray="12 8" />
+    <g><rect x={cx - 30} y={fy} width={60} height={70} fill="#8E9BB0" stroke={DARK} strokeWidth={2} /><rect x={cx - 34} y={fy + 4} width={68} height={12} fill={BLUE} /></g>
+    {wet > 0.02 ? Array.from({ length: 4 }, (_, i) => <circle key={i} cx={cx} cy={top + 190 - ((f * 3 + i * 40) % 170) * wet} r={6} fill={BLUE} opacity={0.85} />) : null}
+    <text x={cx} y={CT + 236} textAnchor="middle" style={zh(30, H.text, 900)} opacity={al(u)}>{u > 0.9 ? "卡上，開始通水" : "由下往上套上"}</text>
+  </Sv></Card>);
+};
 // ── rk-cta：留言「整櫃」 ──
 const Cta: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, kw = on(f, T(o, "kw")), sd = on(f, T(o, "send"));
@@ -195,6 +207,6 @@ const Cta: React.FC<P> = ({ o, f, k }) => {
 
 export const RackSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
-  const M: Record<string, React.FC<P>> = { "rk-hook": Hook, "rk-ladder": Ladder, "rk-bldg": Bldg, "rk-flow": Flow, "rk-asus": Asus, "rk-smci": Smci, "rk-ship": Ship, "rk-qct": Qct, "rk-next": Next, "rk-cta": Cta };
+  const M: Record<string, React.FC<P>> = { "rk-hook": Hook, "rk-ladder": Ladder, "rk-bldg": Bldg, "rk-flow": Flow, "rk-asus": Asus, "rk-smci": Smci, "rk-ship": Ship, "rk-qct": Qct, "rk-next": Next, "rk-cta": Cta, "rk-qd": Qd };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };
