@@ -3,7 +3,7 @@
 念稿：本資料夾 script.md（旁白一字不改；主控另有 tw-rotation social/tc/queue 版時，配音前以該版為準並同步本檔 S 與 script.md）。
 產生：python3 videos/tech-system-l6/genscript.py → node scripts/three/silent-timeline.mjs tech-system-l6 → 再跑一次本檔（cue 來自 timeline.json）。配音後 align 再跑一次本檔。
 2D 卡：src/components/three/HudL6.tsx（l6-*）。來源：plan.md。
-步調（v7，lessons 123 第 4 點）：換幕停頓 1.1 秒＝hold 0.95＋下一幕 headSec 0.15（環境變數 TECH_HOLD 可改，預設 1.05）；段內字速 SPEED 估 4.6 字／秒（S-01 4.65、S-02 4.56 實測）；
+步調（v7，lessons 123 第 4 點）：換幕停頓 0.95 秒＝hold 0.80＋下一幕 headSec 0.15（12-04 乙案：第 39 條換幕也 ≤1 秒；環境變數 TECH_HOLD 可改）；段內字速 SPEED 估 4.6 字／秒（S-01 4.65、S-02 4.56 實測）；
 鏡頭：cue 加 hl＝同卡高亮跟讀（不換鏡）、co＝公司卡；本檔結尾以 timeline.json 驗「換鏡 ≥1.5 秒、公司卡 ≥2.0 秒、外商卡 ≥2.5 秒」。
 Andy 規則：第 38 條不加運作音效；#116 LOGO 照放（Commons 原檔）；#121 不加無合作關係聲明、示意動畫越像越好；#122 tts 逐條套 tts-subst.json；
 lessons 123：外商念名、替身字量聲調、步調放慢；12-04 S-02 r4 建議：「電源」「風扇」牌不早於念到的那一幀、「機殼」引線不貼左立柱。"""
@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 subprocess.run(["node", os.path.join(HERE, "gen-model.mjs")], check=True)
 MODEL = json.load(open(os.path.join(HERE, "model.json")))
 INFO = MODEL["info"]
-HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.95"))
+HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.80"))
 SPEED = float(os.environ.get("TECH_SPEED", "4.6"))
 # 幕格式：(id, beat, 念稿, 中文字幕短語, 英文字幕, cues[(id, 字, 旗標)], 畫面關鍵詞, 出處, headSec)；旗標 "" 換鏡｜"hl" 同卡高亮｜"co" 公司卡
 S = [
