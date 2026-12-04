@@ -1,6 +1,6 @@
 == python3 videos/tech-system-overview/genscript.py
 model.json：938 個零件、95 層、15 個動作
-念稿字數 262 問題 [] 無聲估計片長 65.6 秒
+念稿字數 262 問題 [] 無聲估計片長 69.1 秒
 標籤 <45 幀： [('s2', '晶片', 38), ('s2', '電路板', 22), ('s3', '設計圖', 33), ('s4', '品牌掛招牌', 16), ('s4', '工廠做設計', 43), ('s7', '出廠', 28)]
 公司卡 s4：全亮 4.83 秒（需 ≥3.9）、念完最後一家到幕尾 3.87 秒（需 ≥1.0） OK
 公司卡 s5：全亮 6.40 秒（需 ≥3.5）、念完最後一家到幕尾 5.87 秒（需 ≥1.0） OK
@@ -10,7 +10,7 @@ exit 0
 = 沿用整篇原始音檔 public/audio/tech-system-overview/.take-7bcd862308.raw.wav（念稿、音色、提示都沒變；--resplit 重切）
 ▶ CTC 強制對齊 1 幕（.venv/bin/python scripts/fa.py）…
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 5972.68it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 22068.69it/s]
   fa take: 262/262 字，信心 0.947
 
 幕   秒    信心(最低)  之後停頓
@@ -30,8 +30,7 @@ exit 0
 > NODE_USE_ENV_PROXY=1 node scripts/align.mjs tech-system-overview --force
 
 ▶ CTC 強制對齊 8 幕（.venv/bin/python scripts/fa.py）…
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 5232.20it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 13395.37it/s]
   fa s1: 37/37 字，信心 0.954
   fa s2: 26/26 字，信心 0.893
   fa s3: 22/22 字，信心 0.984
@@ -48,28 +47,28 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 ▶ 06 s6 CTC 對齊 16 字，信心 0.963（最低 0.499），起音誤差中位 10ms
 ▶ 07 s7 CTC 對齊 30 字，信心 0.784（最低 0.003），起音誤差中位 10ms
 ▶ 08 s8 CTC 對齊 14 字，信心 0.985（最低 0.943），起音誤差中位 10ms
-✔ 人聲軌 public/audio/tech-system-overview/voice.wav（整條 loudnorm：輸入 -16.33 LUFS → −16）
+✔ 人聲軌 public/audio/tech-system-overview/voice.wav（整條 loudnorm：輸入 -16.36 LUFS → −16）
 ✔ audio-check public/audio/tech-system-overview/voice.wav：Z 數位靜音 0、C 斷音 0、R 死寂起音 0（前 6 秒 0 處）；起音 0.3 秒
 音訊修補 voice.wav：9 段死寂改成底噪；片頭 0.3 秒淡入、−90 dBFS dither
   填   0.050～  0.265s（215ms）底噪 -65 dBFS
-  填   8.390～  8.870s（480ms）底噪 -60 dBFS
-  填  15.550～ 16.330s（780ms）底噪 -80 dBFS（附近找不到真實底噪，用預設）
-  填  21.565～ 22.200s（635ms）底噪 -64 dBFS
-  填  37.280～ 38.000s（720ms）底噪 -67 dBFS
-  填  51.520～ 52.330s（810ms）底噪 -80 dBFS（附近找不到真實底噪，用預設）
-  填  55.865～ 56.535s（670ms）底噪 -68 dBFS
-  填  63.175～ 63.830s（655ms）底噪 -80 dBFS（附近找不到真實底噪，用預設）
-  填  66.955～ 70.500s（3545ms）底噪 -80 dBFS（附近找不到真實底噪，用預設）
-ℹ 時間軸 v2：2115 幀；換幕人聲間隔 0.53–0.87s（目標 原始錄音的間隔），轉場 15 幀
-✔ 分鏡表 videos/tech-system-overview/storyboard.json（9 幕、2115 幀、46 個 cue）
-✔ videos/tech-system-overview/timeline.json  總長 70.5s（9 幕，ctc-fa）；報告 videos/tech-system-overview/tts-check.md
+  填   8.390～  9.270s（880ms）底噪 -60 dBFS
+  填  15.950～ 16.800s（850ms）底噪 -80 dBFS（附近找不到真實底噪，用預設）
+  填  22.030～ 22.935s（905ms）底噪 -64 dBFS
+  填  38.015～ 38.870s（855ms）底噪 -66 dBFS
+  填  52.390～ 53.265s（875ms）底噪 -58 dBFS
+  填  56.800～ 57.665s（865ms）底噪 -68 dBFS
+  填  64.310～ 65.165s（855ms）底噪 -80 dBFS（附近找不到真實底噪，用預設）
+  填  68.290～ 72.252s（3962ms）底噪 -80 dBFS（附近找不到真實底噪，用預設）
+ℹ 時間軸 v2：2168 幀；換幕人聲間隔 0.90–0.93s（目標 原始錄音的間隔），轉場 15 幀
+✔ 分鏡表 videos/tech-system-overview/storyboard.json（9 幕、2168 幀、46 個 cue）
+✔ videos/tech-system-overview/timeline.json  總長 72.27s（9 幕，ctc-fa）；報告 videos/tech-system-overview/tts-check.md
 exit 0
 == python3 videos/tech-system-overview/genscript.py
 model.json：938 個零件、95 層、15 個動作
-念稿字數 262 問題 [] 無聲估計片長 65.6 秒
-標籤 <45 幀： [('s2', '電路板', 35), ('s3', '設計圖', 43), ('s4', '品牌掛招牌', 29), ('s7', '出廠', 39)]
-公司卡 s4：全亮 5.07 秒（需 ≥3.9）、念完最後一家到幕尾 4.13 秒（需 ≥1.0） OK
-公司卡 s5：全亮 6.30 秒（需 ≥3.5）、念完最後一家到幕尾 5.93 秒（需 ≥1.0） OK
+念稿字數 262 問題 [] 無聲估計片長 69.1 秒
+標籤 <45 幀： [('s2', '電路板', 35), ('s3', '設計圖', 43), ('s4', '品牌掛招牌', 29)]
+公司卡 s4：全亮 5.20 秒（需 ≥3.9）、念完最後一家到幕尾 4.27 秒（需 ≥1.0） OK
+公司卡 s5：全亮 6.37 秒（需 ≥3.5）、念完最後一家到幕尾 6.00 秒（需 ≥1.0） OK
 exit 0
 == npm run validate tech-system-overview
 
@@ -77,7 +76,7 @@ exit 0
 > node scripts/validate.mjs tech-system-overview
 
 ⚠ 缺 research.md
-ℹ 時間軸 v2 實際總長 70.5 秒（以實際時間軸為準，字數估算只當參考）
+ℹ 時間軸 v2 實際總長 72.3 秒（以實際時間軸為準，字數估算只當參考）
 ⚠ model: 零件 938 個（軟體渲染下愈多愈慢，先 node scripts/three/bench-fx.mjs 量時間）
 ⚠ s1: 旁白 37 字 > 26（一鏡 2–4 秒，建議拆開）
 ⚠ s1: props.shift[0].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
@@ -322,17 +321,16 @@ exit 0
 ⚠ s8: props.run[0].until「s9:start+400」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ 沒有 explode（產品台的主動作是沿一個軸一層層分開）
 ⚠ 版面［IG 底部］出處列在 y1716 起，IG 上會被底部漸層蓋住（規則允許，只放出處）
-⚠ 版面［主素材邊緣］鉤子大字 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 0–251 幀）
-⚠ 版面［主素材邊緣］section「系統廠＝把零件組成一台機器」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 265–387 幀）
-⚠ 版面［主素材邊緣］HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 390–392 幀）
-⚠ 版面［主素材邊緣］標籤「工廠寫配方」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 728–749 幀）
-⚠ 版面［主素材邊緣］section「第一類：工廠連配方都寫好」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 750–753 幀）
-⚠ 版面［主素材邊緣］標籤「品牌寫配方」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1231–1258 幀）
+⚠ 版面［主素材邊緣］鉤子大字 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 0–263 幀）
+⚠ 版面［主素材邊緣］section「系統廠＝把零件組成一台機器」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 277–399 幀）
+⚠ 版面［主素材邊緣］HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 402–404 幀）
+⚠ 版面［主素材邊緣］標籤「工廠寫配方」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 750–771 幀）
+⚠ 版面［主素材邊緣］section「第一類：工廠連配方都寫好」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 772–775 幀）
+⚠ 版面［主素材邊緣］標籤「品牌寫配方」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1257–1284 幀）
 0 error(s), 250 warning(s)，9 幕，配音版估 67 秒
 exit 0
 == python3 scripts/three/pace-check.py tech-system-overview --profile=v7
-  鏡頭（非 hl 的 cue＋幕首）共 55 段
-✖ 語速 tech-system-overview：含停頓 3.96 字/秒；念完到換幕 0.53–0.87 秒（中位 0.73）；atempo 1.0
-  念完到下一幕開口不在 0.85–1.0 秒：[0.53, 0.83, 0.67, 0.77, 0.73, 0.73]
-  鏡頭停留不足（一般 ≥1.5、公司卡 ≥2.0 秒）39 處：['s1@0.00=0.53<1.5', 's1@2.10=0.93<1.5', 's1@3.03=1.37<1.5', 's1@4.40=1.33<1.5', 's1@7.60=1.30<1.5', 's2@0.00=1.30<1.5', 's2@1.30=1.20<1.5', 's2@2.50=0.70<1.5', 's2@3.20=0.80<1.5', 's2@4.00=0.77<1.5', 's2@4.77=1.47<1.5', 's3@0.00=1.40<1.5']
+  鏡頭（非 hl 的 cue＋幕首）共 22 段
+✖ 語速 tech-system-overview：含停頓 3.88 字/秒；念完到換幕 0.90–0.93 秒（中位 0.93）；atempo 1.0
+  含停頓 3.88 字/秒不在 3.95–4.15
 exit 3
