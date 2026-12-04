@@ -239,11 +239,11 @@ const NBBOARD = (id, layer, x, y, z, w = 2.6, d = 1.2, o = {}) => {
   P({ id: `${id}Ind`, layer, shape: "box", size: [0.11, 0.06, 0.11], pos: [0, y + 0.06, 0], at: [0, 1, 2, 3].map((i) => [R2(x + w * 0.02 + i * 0.14), 0, R2(z - d * 0.32)]), mat: "ind" });
   P({ id: `${id}Conn`, layer, shape: "box", size: [0.22, 0.05, 0.06], pos: [0, y + 0.055, 0], at: [[R2(x + w * 0.38), 0, R2(z - d * 0.38)], [R2(x - w * 0.42), 0, R2(z + d * 0.4)], [R2(x + w * 0.3), 0, R2(z - d * 0.05)]], mat: "panel2" });
   if (o.cool !== false) {   // 散熱：銅熱管從處理器上方拉到出風口風扇（cool:"fan"＝處理器上方不蓋散熱板，只留風扇與鰭片，幕 1 晶片要浮起來）
-    if (o.cool !== "fan") { BOX(`${id}HsP`, layer, x - w * 0.18 - 0.24, x - w * 0.18 + 0.24, y + 0.11, y + 0.13, z - d * 0.05 - 0.24, z - d * 0.05 + 0.24, "hp");
-    HXC(`${id}Hp`, layer, 0.035, x - w * 0.18, x + w * 0.38, y + 0.14, R2(z - d * 0.05 - 0.08), "hp"); HXC(`${id}Hp2`, layer, 0.035, x - w * 0.18, x + w * 0.38, y + 0.14, R2(z - d * 0.05 + 0.08), "hp"); }
-    VT(`${id}Fan`, layer, 0.3, 0.27, y + 0.03, y + 0.2, "fan", { x: R2(x + w * 0.38), z: R2(z - d * 0.05) }); VC(`${id}FanHub`, layer, 0.09, y + 0.03, y + 0.2, "fan", { x: R2(x + w * 0.38), z: R2(z - d * 0.05) });
-    P({ id: `${id}FanBl`, layer, shape: "box", size: [0.18, 0.12, 0.018], pos: [0, y + 0.115, 0], at: Array.from({ length: 9 }, (_, i) => { const [dx, dz] = pol(i * 40, 0.17); return [R2(x + w * 0.38 + dx), 0, R2(z - d * 0.05 + dz)]; }), rot: [0, 25, 0], mat: "fan" });
-    BOX(`${id}Fin`, layer, x + w * 0.38 + 0.3, x + w * 0.38 + 0.36, y + 0.03, y + 0.2, z - d * 0.05 - 0.28, z - d * 0.05 + 0.28, "alu");
+    if (o.cool !== "fan") { BOX(`${id}HsP`, layer, x - w * 0.18 - 0.24, x - w * 0.18 + 0.24, y + 0.105, y + 0.115, z - d * 0.05 - 0.24, z - d * 0.05 + 0.24, "hp");
+    HXC(`${id}Hp`, layer, 0.02, x - w * 0.18, x + w * 0.38, y + 0.125, R2(z - d * 0.05 - 0.08), "hp"); HXC(`${id}Hp2`, layer, 0.02, x - w * 0.18, x + w * 0.38, y + 0.125, R2(z - d * 0.05 + 0.08), "hp"); }
+    VT(`${id}Fan`, layer, 0.3, 0.27, y + 0.03, y + 0.13, "fan", { x: R2(x + w * 0.38), z: R2(z - d * 0.05) }); VC(`${id}FanHub`, layer, 0.09, y + 0.03, y + 0.13, "fan", { x: R2(x + w * 0.38), z: R2(z - d * 0.05) });
+    P({ id: `${id}FanBl`, layer, shape: "box", size: [0.18, 0.08, 0.018], pos: [0, y + 0.08, 0], at: Array.from({ length: 9 }, (_, i) => { const [dx, dz] = pol(i * 40, 0.17); return [R2(x + w * 0.38 + dx), 0, R2(z - d * 0.05 + dz)]; }), rot: [0, 25, 0], mat: "fan" });
+    BOX(`${id}Fin`, layer, x + w * 0.38 + 0.3, x + w * 0.38 + 0.36, y + 0.03, y + 0.13, z - d * 0.05 - 0.28, z - d * 0.05 + 0.28, "alu");
   }
   if (o.plate) { BOX(`${id}FacP`, o.plateLayer ?? layer, x - w * 0.44, x - w * 0.3, y + 0.03, y + 0.04, z + d * 0.28, z + d * 0.42, "facB"); }   // 工廠色名牌座（無字）
 };
@@ -260,30 +260,31 @@ const BATTERY = (id, layer, x, y, z, w = 2.4, d = 0.75, o = {}) => {
 // ── 筆電（14 吋級，鋁合金機身）：底殼（腳墊、出風口、側邊連接埠）＋上蓋鍵盤面（鍵帽、觸控板、喇叭孔）＋轉軸＋螢幕上蓋（窄邊框、鏡頭、亮起的畫面）──
 //   o.top：鍵盤面另一層（拆開用）；o.lit：亮螢幕另一層；o.badge：品牌貼標（橘）層；o.inner：機身內主機板層
 const LAPTOP = (id, layer, x, y, z, o = {}) => {
-  const W = o.W ?? 3.2, D = o.D ?? 2.2, t = o.tilt ?? 14, top = o.top ?? layer, hz = R2(z - D / 2 + 0.08), hy = R2(y + 0.16), LH = R2(D * 0.94);
+  const W = o.W ?? 3.2, D = o.D ?? 2.2, t = o.tilt ?? 14, top = o.top ?? layer, hz = R2(z - D / 2 + 0.08), hy = R2(y + 0.23), LH = R2(D * 0.94);
   if (o.base !== false) {
-    SLABH(`${id}Bot`, layer, W, D, 0.11, 0.1, x, R2(y + 0.055), z, "alu");
+    SLABH(`${id}Bot`, layer, W, D, 0.04, 0.1, x, R2(y + 0.02), z, "alu");   // 底殼：底板＋四周側牆（裡面放主機板、電池）
+    P({ id: `${id}Wall`, layer, shape: "ring", size: [W, D, 0.15], r: 0.1, wall: 0.06, rot: [90, 0, 0], pos: [x, R2(y + 0.115), z], mat: "alu" });
     P({ id: `${id}Foot`, layer, shape: "box", size: [W * 0.8, 0.02, 0.08], pos: [x, R2(y - 0.005), 0], at: [[0, 0, R2(z - D / 2 + 0.22)], [0, 0, R2(z + D / 2 - 0.22)]], mat: "rubber" });
-    P({ id: `${id}Vent`, layer, shape: "box", size: [0.04, 0.05, 0.012], pos: [0, R2(y + 0.06), R2(z - D / 2 - 0.002)], at: Array.from({ length: 22 }, (_, i) => [R2(x - W * 0.35 + i * W * 0.033), 0, 0]), mat: "dark" });
-    P({ id: `${id}PortL`, layer, shape: "box", size: [0.012, 0.035, 0.13], pos: [R2(x - W / 2 - 0.002), R2(y + 0.06), 0], at: [[0, 0, R2(z - 0.3)], [0, 0, R2(z - 0.1)]], mat: "dark" });
-    BOX(`${id}PortA`, layer, x - W / 2 - 0.004, x - W / 2 + 0.01, y + 0.03, y + 0.09, z + 0.12, z + 0.32, "dark");
-    P({ id: `${id}PortR`, layer, shape: "cyl", size: [0.022, 0.02], rot: HX, pos: [R2(x + W / 2 + 0.002), R2(y + 0.06), R2(z - 0.2)], mat: "dark" });
+    P({ id: `${id}Vent`, layer, shape: "box", size: [0.04, 0.05, 0.012], pos: [0, R2(y + 0.11), R2(z - D / 2 - 0.002)], at: Array.from({ length: 22 }, (_, i) => [R2(x - W * 0.35 + i * W * 0.033), 0, 0]), mat: "dark" });
+    P({ id: `${id}PortL`, layer, shape: "box", size: [0.012, 0.035, 0.13], pos: [R2(x - W / 2 - 0.002), R2(y + 0.11), 0], at: [[0, 0, R2(z - 0.3)], [0, 0, R2(z - 0.1)]], mat: "dark" });
+    BOX(`${id}PortA`, layer, x - W / 2 - 0.004, x - W / 2 + 0.01, y + 0.08, y + 0.14, z + 0.12, z + 0.32, "dark");
+    P({ id: `${id}PortR`, layer, shape: "cyl", size: [0.022, 0.02], rot: HX, pos: [R2(x + W / 2 + 0.002), R2(y + 0.11), R2(z - 0.2)], mat: "dark" });
     P({ id: `${id}Hinge`, layer, shape: "cyl", size: [0.06, 0.55], rot: HX, pos: [0, hy, hz], at: [[R2(x - W * 0.3), 0, 0], [R2(x + W * 0.3), 0, 0]], mat: "dark" });
   }
-  if (o.inner) NBBOARD(`${id}Mb`, o.inner, x, R2(y + 0.012), R2(z - D * 0.18), W * 0.86, D * 0.5, { plate: o.plate, chipLayer: o.chipLayer, cool: o.cool });
-  if (o.inner && o.batt !== false) BATTERY(`${id}Bt`, o.inner, R2(x - 0.2), R2(y + 0.012), R2(z + D * 0.24), W * 0.66, D * 0.32);
+  if (o.inner) NBBOARD(`${id}Mb`, o.inner, x, R2(y + 0.04), R2(z - D * 0.18), W * 0.86, D * 0.5, { plate: o.plate, chipLayer: o.chipLayer, cool: o.cool });
+  if (o.inner && o.batt !== false) BATTERY(`${id}Bt`, o.inner, R2(x - 0.2), R2(y + 0.04), R2(z + D * 0.24), W * 0.66, D * 0.32);
   if (o.deck !== false) {
-    SLABH(`${id}Top`, top, W - 0.01, D - 0.01, 0.05, 0.1, x, R2(y + 0.135), z, "alu2");
-    BOX(`${id}Well`, top, x - W * 0.44, x + W * 0.44, y + 0.16, y + 0.162, z - D * 0.4, z + D * 0.06, "dark");
+    SLABH(`${id}Top`, top, W - 0.01, D - 0.01, 0.05, 0.1, x, R2(y + 0.21), z, "alu2");
+    BOX(`${id}Well`, top, x - W * 0.44, x + W * 0.44, y + 0.23, y + 0.232, z - D * 0.4, z + D * 0.06, "dark");
     const kx = 14, kz = 5, sx = (W * 0.84) / kx, sz = (D * 0.42) / (kz + 1);
-    P({ id: `${id}Key`, layer: top, shape: "box", size: [R2(sx * 0.82), 0.025, R2(sz * 0.8)], pos: [0, R2(y + 0.172), 0], at: GRID(kx, kz, x - W * 0.42 + sx / 2, z - D * 0.38 + sz / 2, sx, sz), mat: "key" });
-    BOX(`${id}Space`, top, x - W * 0.17, x + W * 0.17, y + 0.16, y + 0.185, z - D * 0.38 + sz * 5.1, z - D * 0.38 + sz * 5.1 + sz * 0.8, "key");
-    BOX(`${id}FnRow`, top, x - W * 0.42, x + W * 0.42, y + 0.16, y + 0.178, z - D * 0.4 - 0.02, z - D * 0.4 + sz * 0.5, "key");
-    SLABH(`${id}Pad`, top, W * 0.36, D * 0.3, 0.006, 0.04, x, R2(y + 0.162), R2(z + D * 0.27), "pad");
-    P({ id: `${id}Spk`, layer: top, shape: "cyl", size: [0.012, 0.006], rot: V, pos: [0, R2(y + 0.162), 0], at: GRID(3, 10, x - W * 0.47, z - D * 0.36, 0.05, 0.06).concat(GRID(3, 10, x + W * 0.47 - 0.1, z - D * 0.36, 0.05, 0.06)), mat: "dark" });
-    P({ id: `${id}PwrB`, layer: top, shape: "box", size: [0.12, 0.02, 0.08], pos: [R2(x + W * 0.44), R2(y + 0.17), R2(z - D * 0.44)], mat: "dark" });
+    P({ id: `${id}Key`, layer: top, shape: "box", size: [R2(sx * 0.82), 0.025, R2(sz * 0.8)], pos: [0, R2(y + 0.242), 0], at: GRID(kx, kz, x - W * 0.42 + sx / 2, z - D * 0.38 + sz / 2, sx, sz), mat: "key" });
+    BOX(`${id}Space`, top, x - W * 0.17, x + W * 0.17, y + 0.23, y + 0.255, z - D * 0.38 + sz * 5.1, z - D * 0.38 + sz * 5.1 + sz * 0.8, "key");
+    BOX(`${id}FnRow`, top, x - W * 0.42, x + W * 0.42, y + 0.23, y + 0.248, z - D * 0.4 - 0.02, z - D * 0.4 + sz * 0.5, "key");
+    SLABH(`${id}Pad`, top, W * 0.36, D * 0.3, 0.006, 0.04, x, R2(y + 0.232), R2(z + D * 0.27), "pad");
+    P({ id: `${id}Spk`, layer: top, shape: "cyl", size: [0.012, 0.006], rot: V, pos: [0, R2(y + 0.232), 0], at: GRID(3, 10, x - W * 0.47, z - D * 0.36, 0.05, 0.06).concat(GRID(3, 10, x + W * 0.47 - 0.1, z - D * 0.36, 0.05, 0.06)), mat: "dark" });
+    P({ id: `${id}PwrB`, layer: top, shape: "box", size: [0.12, 0.02, 0.08], pos: [R2(x + W * 0.44), R2(y + 0.24), R2(z - D * 0.44)], mat: "dark" });
   }
-  if (o.badge) SLABH(`${id}Badge`, o.badge, 0.5, 0.2, 0.012, 0.04, R2(x - W * 0.34), R2(y + 0.166), R2(z + D * 0.36), "brandO");   // 品牌貼標（橘，無字）
+  if (o.badge) SLABH(`${id}Badge`, o.badge, 0.5, 0.2, 0.012, 0.04, R2(x - W * 0.34), R2(y + 0.236), R2(z + D * 0.36), "brandO");   // 品牌貼標（橘，無字）
   if (o.lid !== false) {
     const lid = o.lidLayer ?? layer, [cy, cz] = tilt(hy, hz, t, LH / 2, 0);
     P({ id: `${id}Lid`, layer: lid, shape: "slab", size: [W, LH, 0.07], r: 0.1, rot: [-t, 0, 0], pos: [x, cy, cz], mat: "alu" });
@@ -403,8 +404,8 @@ P({ id: "sSignScr", layer: "sSign", shape: "cyl", size: [0.06, 0.03], pos: [0, 0
 LAY("sCaseB", [3.4, 2.4, SX, 0]);
 LAPTOP("sLb", "sCaseB", SX, ST + 0.02, 0.2, { deck: false, lid: false });
 LAY("sPcb", [3, 1.2, SX, -0.2]); LAY("sChip", [0.5, 0.5, SX - 0.5, -0.2]); LAY("sBat", [2.2, 0.8, SX - 0.2, 0.7]); LAY("sDeck", [3.4, 2.4, SX, 0.3]); LAY("sLid", [3.4, 2, SX, -1]); LAY("sLit", [3, 2, SX, -1]);
-NBBOARD("sMb", "sPcb", SX, R2(ST + 0.034), R2(0.2 - 2.2 * 0.18), 3.2 * 0.86, 2.2 * 0.5, { chipLayer: "sChip" });
-BATTERY("sBt", "sBat", R2(SX - 0.2), R2(ST + 0.034), R2(0.2 + 2.2 * 0.24), 3.2 * 0.66, 2.2 * 0.32);
+NBBOARD("sMb", "sPcb", SX, R2(ST + 0.06), R2(0.2 - 2.2 * 0.18), 3.2 * 0.86, 2.2 * 0.5, { chipLayer: "sChip" });
+BATTERY("sBt", "sBat", R2(SX - 0.2), R2(ST + 0.06), R2(0.2 + 2.2 * 0.24), 3.2 * 0.66, 2.2 * 0.32);
 LAPTOP("sLd", "sDeck", SX, ST + 0.02, 0.2, { base: false, lid: false });
 LAPTOP("sLl", "sLid", SX, ST + 0.02, 0.2, { base: false, deck: false, lit: "sLit" });
 
@@ -440,8 +441,8 @@ P({ id: "kPin", layer: "kTable", shape: "cyl", size: [0.12, 1.6], rot: HX, pos: 
 const BREAD = (id, layer, x, y, z) => {
   BOX(`${id}Tray`, layer, x - 1.8, x + 1.8, y, y + 0.05, z - 1.0, z + 1.0, "steel2"); P({ id: `${id}Rim`, layer, shape: "box", size: [3.6, 0.1, 0.04], pos: [x, R2(y + 0.07), 0], at: [[0, 0, R2(z - 1.0)], [0, 0, R2(z + 1.0)]], mat: "steel2" });
   BOX(`${id}Loaf`, layer, x - 1.6, x - 0.2, y + 0.05, y + 0.6, z - 0.45, z + 0.45, "crust");
-  P({ id: `${id}LoafT`, layer, shape: "cyl", size: [0.48, 1.4], rot: HX, scale: [1, 1, 0.55], pos: [R2(x - 0.9), R2(y + 0.6), z], mat: "crust" });
-  P({ id: `${id}LoafS`, layer, shape: "box", size: [1.3, 0.03, 0.06], pos: [R2(x - 0.9), R2(y + 0.84), z], mat: "crumb" });
+  P({ id: `${id}LoafT`, layer, shape: "cyl", size: [0.48, 1.4], rot: HX, scale: [1, 0.55, 1], pos: [R2(x - 0.9), R2(y + 0.6), z], mat: "crust" });
+  P({ id: `${id}LoafS`, layer, shape: "box", size: [1.3, 0.03, 0.06], pos: [R2(x - 0.9), R2(y + 0.865), z], mat: "crumb" });
   P({ id: `${id}Roll`, layer, shape: "sphere", size: [0.36], scale: [1, 0.62, 1], pos: [0, R2(y + 0.24), 0], at: [[x + 0.45, 0, z - 0.45], [x + 1.25, 0, z - 0.45], [x + 0.45, 0, z + 0.45], [x + 1.25, 0, z + 0.45]], mat: "crust" });
   P({ id: `${id}Cut`, layer, shape: "box", size: [0.42, 0.03, 0.05], pos: [0, R2(y + 0.47), 0], at: [[x + 0.45, 0, z - 0.45], [x + 1.25, 0, z - 0.45], [x + 0.45, 0, z + 0.45], [x + 1.25, 0, z + 0.45]], mat: "crumb" });
 };
@@ -515,8 +516,8 @@ VOUT("lBpA", "lBp", LX - 5.6, LX - 3.4, 3.0, 4.3, -1.89, 0.025, "lineW"); VOUT("
 P({ id: "lBpK", layer: "lBp", shape: "box", size: [0.12, 0.08, 0.005], pos: [0, 0, -1.888], at: GRID(10, 1, LX - 5.4, 0, 0.18, 0).flatMap(([a]) => [[a, 2.82, 0], [a, 2.7, 0]]), mat: "lineW" });
 LAY("lAsm1", [3, 1.2, LX - 1.5, -0.2]); LAY("lAsmB", [3.4, 2.4, LX - 1.5, 0]); LAY("lAsm2", [2.2, 0.8, LX - 1.5, 0.6]); LAY("lAsm3", [3.4, 2.4, LX - 1.5, 0.2]);
 LAPTOP("lAb", "lAsmB", LX - 1.5, LB + 0.06, 0.2, { deck: false, lid: false });
-NBBOARD("lAm", "lAsm1", LX - 1.5, R2(LB + 0.074), R2(0.2 - 2.2 * 0.18), 3.2 * 0.86, 2.2 * 0.5, {});
-BATTERY("lAt", "lAsm2", R2(LX - 1.7), R2(LB + 0.074), R2(0.2 + 2.2 * 0.24), 3.2 * 0.66, 2.2 * 0.32);
+NBBOARD("lAm", "lAsm1", LX - 1.5, R2(LB + 0.1), R2(0.2 - 2.2 * 0.18), 3.2 * 0.86, 2.2 * 0.5, {});
+BATTERY("lAt", "lAsm2", R2(LX - 1.7), R2(LB + 0.1), R2(0.2 + 2.2 * 0.24), 3.2 * 0.66, 2.2 * 0.32);
 LAPTOP("lAd", "lAsm3", LX - 1.5, LB + 0.06, 0.2, { base: false });
 LAY("lLap", [3.4, 2.4, LX + 4.5, 0]); LAY("lBadge", [0.5, 0.2, LX + 3.4, 0.9]); LAY("lLit", [3, 2, LX + 4.5, -1]);
 LAPTOP("lLp", "lLap", LX + 4.5, LB + 0.06, 0.2, { badge: "lBadge", lit: "lLit" });

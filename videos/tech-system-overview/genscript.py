@@ -110,8 +110,8 @@ def vis(lay, wins, dur=3):
     if prev != FAR: VIS.append(hid(lay, prev, FAR, dur))
 def fall(lay, at, dy=3.0, dur=14, bounce=0.05):   # 從上方落下（重力），出現前看不到
     VIS.append({"layer": lay, "at": T0, "until": at, "dur": dur, "dy": dy, "fallIn": True, "bounce": bounce, "opacity": 0})
-def rise(lay, at, dy=-3.0, dur=20):   # 由下往上升起（名牌座）
-    VIS.append({"layer": lay, "at": T0, "until": at, "dur": dur, "dy": dy, "opacity": 0})
+def rise(lay, at, dur=12):   # 名牌立牌原地淡入（不從地板下升起，避免穿過地面）
+    VIS.append({"layer": lay, "at": T0, "until": at, "dur": dur, "opacity": 0})
 def drop(lay, at, end, dy=3.0, dur=14, bounce=0.05):
     vis(lay, [(at, end)], 1); fall(lay, at, dy, dur, bounce)
 C = "voice-3"
