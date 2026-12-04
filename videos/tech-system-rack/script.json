@@ -1,0 +1,2204 @@
+{
+ "slug": "tech-system-rack",
+ "title": "整櫃：出廠前整櫃通電、通水再測一次（科技透明圈）",
+ "asOf": "2026/12/04",
+ "stage": "three",
+ "styleVersion": 3,
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "系統廠：整櫃 L11",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "本棒不配音（3D 建模與動畫腳本先行）；配音由上級統一排"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "液冷 AI 機櫃",
+    "en": "LIQUID-COOLED AI RACK",
+    "field": "2 m",
+    "ruler": "50 cm",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "rack",
+    "label": "整櫃（L11）",
+    "en": "RACK LEVEL (L11)",
+    "field": "2 m",
+    "ruler": "50 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "bldg",
+    "label": "比喻：整棟驗收",
+    "en": "WHOLE-BUILDING CHECK",
+    "field": "20 m",
+    "ruler": "5 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "flow",
+    "label": "整櫃一起跑",
+    "en": "WHOLE RACK RUNNING",
+    "field": "2 m",
+    "ruler": "50 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "test",
+    "label": "出廠前整櫃測試",
+    "en": "RACK-LEVEL TEST",
+    "field": "2 m",
+    "ruler": "50 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "ship",
+    "label": "出貨到機房",
+    "en": "SHIP & PLUG IN",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "next",
+    "label": "再往上：L12 多櫃",
+    "en": "NEXT: L12 CLUSTER",
+    "field": "10 m",
+    "ruler": "2 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "整櫃",
+    "en": "RACK",
+    "field": "10 m",
+    "ruler": "2 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "裝進櫃子",
+   "就能出貨？"
+  ],
+  "sub": "",
+  "frame": 150
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "一台台伺服器都開機測過了，裝進櫃子就能出貨嗎？液冷 AI 機櫃，廠商公布的做法是：出廠前整櫃通電、通水，再測一次。",
+   "tts": "一台台伺服器都開機測過了，裝進櫃子就能出貨嗎？液冷 A I 機櫃，廠商公布的做法是：出廠前整櫃通電、通水，再測一次。",
+   "subtitle": {
+    "zh": "一台台伺服器\n都開機測過了\n裝進櫃子就能出貨嗎？\n液冷 AI 機櫃\n廠商公布的做法是\n出廠前整櫃\n通電、通水\n再測一次。",
+    "en": "One server after another passed its power-on test. | Done once they're in the rack? | Ready to ship? | For liquid-cooled AI racks, | makers say the practice is: | before shipping, the whole rack | gets power and coolant, | and is tested again."
+   },
+   "keywords": [
+    "整櫃",
+    "液冷 AI 機櫃"
+   ],
+   "cues": [
+    {
+     "id": "tray",
+     "text": "一台台"
+    },
+    {
+     "id": "test",
+     "text": "開機測過",
+     "hl": true
+    },
+    {
+     "id": "box",
+     "text": "裝進櫃子"
+    },
+    {
+     "id": "ship",
+     "text": "出貨",
+     "hl": true
+    },
+    {
+     "id": "lc",
+     "text": "液冷"
+    },
+    {
+     "id": "way",
+     "text": "做法",
+     "hl": true
+    },
+    {
+     "id": "whole",
+     "text": "整櫃"
+    },
+    {
+     "id": "pwr",
+     "text": "通電",
+     "hl": true
+    },
+    {
+     "id": "water",
+     "text": "通水",
+     "hl": true
+    },
+    {
+     "id": "again",
+     "text": "再測一次",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "華碩伺服器網站 Rack-Scale Validation；美超微 2026-09-23 新聞稿"
+   ],
+   "props": {
+    "hook": {
+     "kicker": "液冷 AI 機櫃",
+     "title": "裝進櫃子就能出貨？",
+     "size": 76,
+     "top": 196
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 1.5,
+      "y": 11.0,
+      "d": 66.0,
+      "elev": 16,
+      "yaw": -0.42
+     },
+     {
+      "at": "box-4",
+      "dur": 30,
+      "x": 0.5,
+      "y": 11.6,
+      "d": 80.0,
+      "elev": 16,
+      "yaw": 0.12
+     },
+     {
+      "at": "lc-4",
+      "dur": 30,
+      "x": 0.0,
+      "y": 11.6,
+      "d": 92.0,
+      "elev": 14,
+      "yaw": 0.12
+     },
+     {
+      "at": "whole-6",
+      "dur": 30,
+      "x": 0.0,
+      "y": 11.6,
+      "d": 84.0,
+      "elev": 12
+     }
+    ],
+    "run": [
+     {
+      "id": "yLed",
+      "at": "start",
+      "ramp": 10,
+      "until": "s1:whole"
+     },
+     {
+      "id": "yRoll",
+      "at": "lc",
+      "ramp": 40
+     },
+     {
+      "id": "rLedOn",
+      "at": "whole",
+      "ramp": 18,
+      "until": "s4:run"
+     },
+     {
+      "id": "rSup",
+      "at": "water",
+      "ramp": 12,
+      "until": "s2:host"
+     },
+     {
+      "id": "rRet",
+      "at": "water",
+      "ramp": 12,
+      "until": "s2:host"
+     }
+    ],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "rk-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "裝進櫃子就能出貨？",
+      "tag": "",
+      "t": {
+       "tray": {
+        "at": "tray"
+       },
+       "test": {
+        "at": "test"
+       },
+       "box": {
+        "at": "box"
+       },
+       "ship": {
+        "at": "ship"
+       },
+       "lc": {
+        "at": "lc"
+       },
+       "whole": {
+        "at": "whole"
+       },
+       "pwr": {
+        "at": "pwr"
+       },
+       "water": {
+        "at": "water"
+       },
+       "again": {
+        "at": "again"
+       }
+      },
+      "cut": true
+     }
+    ],
+    "shift": [
+     {
+      "layer": "rCmpT",
+      "at": "s1:start-40",
+      "until": "s1:box+0",
+      "dur": 26,
+      "dz": 10.6
+     },
+     {
+      "layer": "rCmpT",
+      "at": "s1:box+25",
+      "until": "s1:box+28",
+      "dur": 3,
+      "dz": 0.06
+     },
+     {
+      "layer": "rHero",
+      "at": "s1:start-40",
+      "until": "s1:box+4",
+      "dur": 26,
+      "dz": 10.6
+     },
+     {
+      "layer": "rHero",
+      "at": "s1:box+29",
+      "until": "s1:box+32",
+      "dur": 3,
+      "dz": 0.06
+     },
+     {
+      "layer": "rSw",
+      "at": "s1:start-40",
+      "until": "s1:box+8",
+      "dur": 26,
+      "dz": 10.6
+     },
+     {
+      "layer": "rSw",
+      "at": "s1:box+33",
+      "until": "s1:box+36",
+      "dur": 3,
+      "dz": 0.06
+     },
+     {
+      "layer": "rCmpB",
+      "at": "s1:start-40",
+      "until": "s1:box+12",
+      "dur": 26,
+      "dz": 10.6
+     },
+     {
+      "layer": "rCmpB",
+      "at": "s1:box+37",
+      "until": "s1:box+40",
+      "dur": 3,
+      "dz": 0.06
+     },
+     {
+      "layer": "rPwrT",
+      "at": "s1:start-40",
+      "until": "s1:box+16",
+      "dur": 26,
+      "dz": 10.6
+     },
+     {
+      "layer": "rPwrT",
+      "at": "s1:box+41",
+      "until": "s1:box+44",
+      "dur": 3,
+      "dz": 0.06
+     },
+     {
+      "layer": "rPwrB",
+      "at": "s1:start-40",
+      "until": "s1:box+20",
+      "dur": 26,
+      "dz": 10.6
+     },
+     {
+      "layer": "rPwrB",
+      "at": "s1:box+45",
+      "until": "s1:box+48",
+      "dur": 3,
+      "dz": 0.06
+     },
+     {
+      "layer": "yDolly",
+      "at": "s1:lc",
+      "until": "s9:start+400",
+      "dur": 40,
+      "dx": 24.0
+     },
+     {
+      "layer": "rCmpT",
+      "at": "s2:host",
+      "until": "s2:box",
+      "dur": 20,
+      "dz": 4.5
+     },
+     {
+      "layer": "rHero",
+      "at": "s2:host",
+      "until": "s2:box",
+      "dur": 20,
+      "dz": 6.0
+     },
+     {
+      "layer": "rSw",
+      "at": "s2:host",
+      "until": "s2:box",
+      "dur": 20,
+      "dz": 4.5
+     },
+     {
+      "layer": "rCmpB",
+      "at": "s2:host",
+      "until": "s2:box",
+      "dur": 20,
+      "dz": 4.5
+     },
+     {
+      "layer": "rPwrT",
+      "at": "s2:host",
+      "until": "s2:box",
+      "dur": 20,
+      "dz": 3.0
+     },
+     {
+      "layer": "rPwrB",
+      "at": "s2:host",
+      "until": "s2:box",
+      "dur": 20,
+      "dz": 3.0
+     },
+     {
+      "layer": "rCbl",
+      "at": "s2:host+4",
+      "until": "s2:cu",
+      "dur": 20,
+      "dz": -2.6
+     },
+     {
+      "layer": "rMan",
+      "at": "s2:host+4",
+      "until": "s2:pipe",
+      "dur": 20,
+      "dz": -4.4
+     },
+     {
+      "layer": "rBus",
+      "at": "s2:host+4",
+      "until": "s2:bus",
+      "dur": 20,
+      "dz": -6.2
+     },
+     {
+      "layer": "qMale",
+      "at": "s1:start-40",
+      "until": "s5:lc",
+      "dur": 16,
+      "dx": 4.5
+     },
+     {
+      "layer": "qRing",
+      "at": "s5:lc+3",
+      "until": "s5:lc+12",
+      "dur": 5,
+      "dx": -0.45,
+      "spring": {
+       "tau": 3,
+       "period": 8
+      }
+     },
+     {
+      "layer": "qPop",
+      "at": "s5:lc+9",
+      "until": "s9:start+400",
+      "dur": 7,
+      "dx": -1.5
+     },
+     {
+      "layer": "tTruck",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "dur": 50,
+      "dx": -40.0
+     },
+     {
+      "layer": "dHose",
+      "at": "s1:start-40",
+      "until": "s6:plug",
+      "dur": 10,
+      "dy": 1.6,
+      "fallIn": true,
+      "bounce": 0.05
+     },
+     {
+      "layer": "dHose",
+      "at": "s1:start-40",
+      "until": "s6:plug-2",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "dWhip",
+      "at": "s1:start-40",
+      "until": "s6:plug+6",
+      "dur": 10,
+      "dy": 2.0,
+      "fallIn": true,
+      "bounce": 0.05
+     },
+     {
+      "layer": "dWhip",
+      "at": "s1:start-40",
+      "until": "s6:plug+4",
+      "dur": 2,
+      "opacity": 0
+     },
+     {
+      "layer": "rFrame",
+      "at": "s3:voice+5",
+      "until": "s4:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rFrame",
+      "at": "s5:us+20",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSideR",
+      "at": "s3:voice+5",
+      "until": "s4:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSideR",
+      "at": "s5:us+20",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rPwrB",
+      "at": "s3:voice+5",
+      "until": "s4:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rPwrB",
+      "at": "s5:us+20",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCmpB",
+      "at": "s3:voice+5",
+      "until": "s4:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCmpB",
+      "at": "s5:us+20",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSw",
+      "at": "s3:voice+5",
+      "until": "s4:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSw",
+      "at": "s5:us+20",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCmpT",
+      "at": "s3:voice+5",
+      "until": "s4:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCmpT",
+      "at": "s5:us+20",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rPwrT",
+      "at": "s3:voice+5",
+      "until": "s4:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rPwrT",
+      "at": "s5:us+20",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rHero",
+      "at": "s3:voice+5",
+      "until": "s4:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rHero",
+      "at": "s5:us+20",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCbl",
+      "at": "s3:voice+5",
+      "until": "s4:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCbl",
+      "at": "s5:us+20",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMan",
+      "at": "s3:voice+5",
+      "until": "s4:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMan",
+      "at": "s5:us+20",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBus",
+      "at": "s3:voice+5",
+      "until": "s4:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBus",
+      "at": "s5:us+20",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "yDolly",
+      "at": "s1:lc+44",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nRow",
+      "at": "s1:start-40",
+      "until": "s7:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBldg",
+      "at": "s1:start-40",
+      "until": "s3:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBldg",
+      "at": "s4:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bLamp",
+      "at": "s1:start-40",
+      "until": "s3:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bLamp",
+      "at": "s4:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTick",
+      "at": "s1:start-40",
+      "until": "s3:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTick",
+      "at": "s4:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPipe",
+      "at": "s1:start-40",
+      "until": "s3:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPipe",
+      "at": "s4:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMeter",
+      "at": "s1:start-40",
+      "until": "s3:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMeter",
+      "at": "s4:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qMan",
+      "at": "s1:start-40",
+      "until": "s5:us-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qMan",
+      "at": "s6:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qRing",
+      "at": "s1:start-40",
+      "until": "s5:us-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qRing",
+      "at": "s6:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPop",
+      "at": "s1:start-40",
+      "until": "s5:us-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPop",
+      "at": "s6:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qMale",
+      "at": "s1:start-40",
+      "until": "s5:us-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qMale",
+      "at": "s6:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tRoad",
+      "at": "s1:start-40",
+      "until": "s6:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tRoad",
+      "at": "s6:hall+20",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tTruck",
+      "at": "s1:start-40",
+      "until": "s6:voice-16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tTruck",
+      "at": "s6:hall+20",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHall",
+      "at": "s1:start-40",
+      "until": "s6:hall-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHall",
+      "at": "s7:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRack",
+      "at": "s1:start-40",
+      "until": "s6:hall-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRack",
+      "at": "s7:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dCdu",
+      "at": "s1:start-40",
+      "until": "s6:hall-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dCdu",
+      "at": "s7:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dUnder",
+      "at": "s1:start-40",
+      "until": "s6:hall-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dUnder",
+      "at": "s7:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHose",
+      "at": "s1:start-40",
+      "until": "s6:hall-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHose",
+      "at": "s7:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBus",
+      "at": "s1:start-40",
+      "until": "s6:hall-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBus",
+      "at": "s7:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dWhip",
+      "at": "s1:start-40",
+      "until": "s6:hall-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dWhip",
+      "at": "s7:voice+5",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     }
+    ]
+   },
+   "durationSec": 11.4,
+   "holdSec": 0.8,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s2",
+   "beat": "build",
+   "para": 2,
+   "narration": "這一層，系統廠把運算主機和交換器裝進機櫃，接好銅線、水管和銅排。",
+   "tts": "這一層，系統廠把運算主機和交換器裝進機櫃，接好銅線、水管和銅排。",
+   "subtitle": {
+    "zh": "這一層\n系統廠把運算主機\n和交換器裝進機櫃\n接好銅線、水管\n和銅排。",
+    "en": "At this layer, | system makers put compute trays | and switches into the rack, | then hook up copper cables, coolant pipes | and the busbar."
+   },
+   "keywords": [
+    "L11 整櫃"
+   ],
+   "cues": [
+    {
+     "id": "layer",
+     "text": "這一層"
+    },
+    {
+     "id": "host",
+     "text": "運算主機"
+    },
+    {
+     "id": "sw",
+     "text": "交換器",
+     "hl": true
+    },
+    {
+     "id": "box",
+     "text": "裝進機櫃"
+    },
+    {
+     "id": "cu",
+     "text": "銅線",
+     "hl": true
+    },
+    {
+     "id": "pipe",
+     "text": "水管",
+     "hl": true
+    },
+    {
+     "id": "bus",
+     "text": "銅排",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Klockwood HPC 術語表；美超微機櫃服務手冊；技嘉詞彙表；11/20、11/21、11/22 文章"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "rack",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 24,
+      "x": 0.0,
+      "y": 11.6,
+      "d": 92.0,
+      "elev": 12
+     },
+     {
+      "at": "host-4",
+      "dur": 30,
+      "x": 0.5,
+      "y": 12.0,
+      "d": 100.0,
+      "elev": 22,
+      "yaw": -0.6
+     },
+     {
+      "at": "s2:end-24",
+      "dur": 18,
+      "x": 0.0,
+      "y": 11.6,
+      "d": 92.0,
+      "elev": 12,
+      "yaw": 0.78
+     }
+    ],
+    "run": [
+     {
+      "id": "rSideOpen",
+      "at": "host",
+      "ramp": 24
+     },
+     {
+      "id": "rCmpHi",
+      "at": "host",
+      "ramp": 8,
+      "until": "sw"
+     },
+     {
+      "id": "rSwHi",
+      "at": "sw",
+      "ramp": 8,
+      "until": "box"
+     },
+     {
+      "id": "rCblHi",
+      "at": "cu",
+      "ramp": 6,
+      "until": "pipe"
+     },
+     {
+      "id": "rManHi",
+      "at": "pipe",
+      "ramp": 6,
+      "until": "bus"
+     },
+     {
+      "id": "rBusHi",
+      "at": "bus",
+      "ramp": 6,
+      "until": "s3:start"
+     },
+     {
+      "id": "rLedOn",
+      "at": "start",
+      "ramp": 1,
+      "until": "s4:run"
+     }
+    ],
+    "labels": [
+     {
+      "part": "rCbl",
+      "text": "銅線",
+      "en": "Copper cables",
+      "color": "amber",
+      "at": "cu",
+      "until": "s3:voice-2",
+      "cut": true,
+      "xy": [
+       200,
+       420
+      ]
+     },
+     {
+      "part": "rMan",
+      "text": "水管",
+      "en": "Coolant manifold",
+      "color": "blue",
+      "at": "pipe",
+      "until": "s3:voice-2",
+      "cut": true,
+      "xy": [
+       860,
+       520
+      ]
+     },
+     {
+      "part": "rBus",
+      "text": "銅排",
+      "en": "Busbar",
+      "color": "amber",
+      "at": "bus",
+      "until": "s3:voice-2",
+      "cut": true,
+      "xy": [
+       860,
+       900
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "rk-ladder",
+      "at": "voice-3",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "這一層：整櫃（L11）",
+      "tag": "常見分法，各廠不同",
+      "t": {
+       "layer": {
+        "at": "layer"
+       },
+       "host": {
+        "at": "host"
+       },
+       "sw": {
+        "at": "sw"
+       },
+       "box": {
+        "at": "box"
+       },
+       "cu": {
+        "at": "cu"
+       },
+       "pipe": {
+        "at": "pipe"
+       },
+       "bus": {
+        "at": "bus"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.2,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s3",
+   "beat": "analogy",
+   "para": 3,
+   "narration": "像蓋大樓：每戶水電驗過了，整棟一起開，總水壓、總電量夠不夠，要全棟試才知道。",
+   "tts": "像蓋大樓：每戶水電驗過了，整棟一起開，總水壓、總電量夠不夠，要全棟試才知道。",
+   "subtitle": {
+    "zh": "像蓋大樓\n每戶水電驗過了\n整棟一起開\n總水壓、總電量\n夠不夠\n要全棟試才知道。",
+    "en": "Like a new building: | every unit's plumbing and power passed, | but turn on the whole building at once, | and whether total water pressure and power | hold up | only shows when you test it all."
+   },
+   "keywords": [
+    "整棟水電一起驗收"
+   ],
+   "cues": [
+    {
+     "id": "bldg",
+     "text": "大樓"
+    },
+    {
+     "id": "unit",
+     "text": "每戶",
+     "hl": true
+    },
+    {
+     "id": "all",
+     "text": "整棟一起開"
+    },
+    {
+     "id": "pres",
+     "text": "總水壓"
+    },
+    {
+     "id": "amp",
+     "text": "總電量",
+     "hl": true
+    },
+    {
+     "id": "try",
+     "text": "全棟試",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "我們的比喻"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "bldg",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-14",
+      "dur": 18,
+      "x": 60,
+      "y": 8.6,
+      "d": 62.0,
+      "elev": 14
+     },
+     {
+      "at": "all-6",
+      "dur": 30,
+      "x": 60,
+      "y": 8.6,
+      "d": 56.0,
+      "elev": 10
+     },
+     {
+      "at": "pres-6",
+      "dur": 30,
+      "x": 68,
+      "y": 3.0,
+      "d": 34.0,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "bTick",
+      "at": "unit",
+      "ramp": 10,
+      "until": "s4:start"
+     },
+     {
+      "id": "bLamp",
+      "at": "all",
+      "ramp": 20,
+      "until": "s4:start"
+     },
+     {
+      "id": "bWater0",
+      "at": "all+0",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bWater1",
+      "at": "all+2",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bWater2",
+      "at": "all+4",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bWater3",
+      "at": "all+6",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bWater4",
+      "at": "all+8",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bWater5",
+      "at": "all+10",
+      "ramp": 8,
+      "until": "s4:start"
+     },
+     {
+      "id": "bMainFlow",
+      "at": "all",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "bPowFlow",
+      "at": "all",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "bGwNdl",
+      "at": "pres",
+      "ramp": 30,
+      "until": "s4:start"
+     },
+     {
+      "id": "bGeNdl",
+      "at": "amp",
+      "ramp": 30,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "rk-bldg",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "比喻：整棟水電一起驗收",
+      "tag": "我們的比喻",
+      "t": {
+       "bldg": {
+        "at": "bldg"
+       },
+       "unit": {
+        "at": "unit"
+       },
+       "all": {
+        "at": "all"
+       },
+       "pres": {
+        "at": "pres"
+       },
+       "amp": {
+        "at": "amp"
+       },
+       "try": {
+        "at": "try"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 8.0,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s4",
+   "beat": "mechanism",
+   "para": 4,
+   "narration": "機櫃也一樣：七十二顆繪圖晶片一起傳資料、吃電、共用水冷，整櫃一起跑，才看得出撐不撐得住。",
+   "tts": "機櫃也一樣：七十二顆繪圖晶片一起傳資料、吃電、共用水冷，整櫃一起跑，才看得出撐不撐得住。",
+   "subtitle": {
+    "zh": "機櫃也一樣\n七十二顆繪圖晶片\n一起傳資料\n吃電、共用水冷\n整櫃一起跑\n才看得出\n撐不撐得住。",
+    "en": "Same with the rack: | seventy-two GPUs | move data together, | draw power and share cooling. | Only running the whole rack | shows | whether it holds up."
+   },
+   "keywords": [
+    "72 顆 GPU",
+    "整櫃一起跑"
+   ],
+   "cues": [
+    {
+     "id": "rack",
+     "text": "機櫃"
+    },
+    {
+     "id": "gpu",
+     "text": "七十二顆",
+     "hl": true
+    },
+    {
+     "id": "data",
+     "text": "傳資料"
+    },
+    {
+     "id": "elec",
+     "text": "吃電",
+     "hl": true
+    },
+    {
+     "id": "cool",
+     "text": "共用水冷",
+     "hl": true
+    },
+    {
+     "id": "run",
+     "text": "整櫃一起跑"
+    },
+    {
+     "id": "hold",
+     "text": "撐不撐得住",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "72 顆＝11/20 文章所列出處；撐不撐得住是我們的解釋"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "flow",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-14",
+      "dur": 18,
+      "x": 0,
+      "y": 11.6,
+      "d": 92.0,
+      "elev": 10
+     },
+     {
+      "at": "data-4",
+      "dur": 40,
+      "x": 0,
+      "y": 11.0,
+      "d": 88.0,
+      "elev": 14,
+      "yaw": 3.1416
+     }
+    ],
+    "run": [
+     {
+      "id": "rLedOn",
+      "at": "start",
+      "ramp": 1,
+      "until": "s5:cyc"
+     },
+     {
+      "id": "rData",
+      "at": "data",
+      "ramp": 10,
+      "until": "s5:start"
+     },
+     {
+      "id": "rData2",
+      "at": "data+4",
+      "ramp": 10,
+      "until": "s5:start"
+     },
+     {
+      "id": "rPow",
+      "at": "elec",
+      "ramp": 10,
+      "until": "s5:start"
+     },
+     {
+      "id": "rPow2",
+      "at": "elec+4",
+      "ramp": 10,
+      "until": "s5:start"
+     },
+     {
+      "id": "rSup",
+      "at": "cool",
+      "ramp": 10,
+      "until": "s6:start"
+     },
+     {
+      "id": "rRet",
+      "at": "cool+4",
+      "ramp": 10,
+      "until": "s6:start"
+     },
+     {
+      "id": "rHeroS",
+      "at": "cool",
+      "ramp": 10,
+      "until": "s5:start"
+     },
+     {
+      "id": "rHeroR",
+      "at": "cool+6",
+      "ramp": 10,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "rGpu",
+      "text": "72 顆 GPU",
+      "en": "72 GPUs",
+      "color": "blue",
+      "at": "gpu",
+      "until": "data-6",
+      "cut": true,
+      "xy": [
+       760,
+       420
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "rk-flow",
+      "at": "voice-3",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "整櫃一起跑",
+      "tag": "示意",
+      "t": {
+       "rack": {
+        "at": "rack"
+       },
+       "gpu": {
+        "at": "gpu"
+       },
+       "data": {
+        "at": "data"
+       },
+       "elec": {
+        "at": "elec"
+       },
+       "cool": {
+        "at": "cool"
+       },
+       "run": {
+        "at": "run"
+       },
+       "hold": {
+        "at": "hold"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 9.4,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s5",
+   "beat": "test",
+   "para": 5,
+   "narration": "華碩公布的新一代機櫃驗證，會測整櫃連線、供電，還要反覆開關機、跑高負載；美國的美超微也說，每櫃連水冷一起測。",
+   "tts": "華碩公布的新一代機櫃驗證，會測整櫃連線、供電，還要反覆開關機、跑高負載；美國的美超微也說，每櫃連水冷一起測。",
+   "subtitle": {
+    "zh": "華碩公布的\n新一代機櫃驗證\n會測整櫃連線、供電\n還要反覆開關機\n跑高負載\n美國的美超微也說\n每櫃連水冷一起測。",
+    "en": "ASUS's published | next-gen rack validation | tests rack-wide links and power, | repeated power cycling, | and high-load runs; | US-based Supermicro also says | each rack is tested with liquid cooling."
+   },
+   "keywords": [
+    "華碩",
+    "美超微",
+    "新一代機櫃驗證"
+   ],
+   "cues": [
+    {
+     "id": "asus",
+     "text": "華碩",
+     "co": true
+    },
+    {
+     "id": "link",
+     "text": "整櫃連線",
+     "hl": true
+    },
+    {
+     "id": "pwr",
+     "text": "供電",
+     "hl": true
+    },
+    {
+     "id": "cyc",
+     "text": "反覆開關機",
+     "hl": true
+    },
+    {
+     "id": "load",
+     "text": "高負載",
+     "hl": true
+    },
+    {
+     "id": "us",
+     "text": "美國"
+    },
+    {
+     "id": "smc",
+     "text": "美超微",
+     "co": true
+    },
+    {
+     "id": "lc",
+     "text": "水冷",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "華碩伺服器網站；HPCwire 轉述；美超微 2026-09-23 新聞稿"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "test",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 40,
+      "x": 0,
+      "y": 11.6,
+      "d": 92.0,
+      "elev": 12,
+      "yaw": -3.1416
+     },
+     {
+      "at": "us+0",
+      "dur": 18,
+      "x": 121.0,
+      "y": 7.8,
+      "d": 30.0,
+      "elev": 12
+     }
+    ],
+    "run": [
+     {
+      "id": "rLedCycle",
+      "at": "cyc",
+      "ramp": 8,
+      "until": "us"
+     },
+     {
+      "id": "rLedOn",
+      "at": "load",
+      "ramp": 8,
+      "until": "s6:start"
+     },
+     {
+      "id": "rSup",
+      "at": "load",
+      "ramp": 8,
+      "until": "us+20",
+      "speed": 1.6
+     },
+     {
+      "id": "rRet",
+      "at": "load",
+      "ramp": 8,
+      "until": "us+20",
+      "speed": 1.6
+     },
+     {
+      "id": "qFlow",
+      "at": "lc+18",
+      "ramp": 10,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "qRing",
+      "text": "快接頭",
+      "en": "Quick disconnect",
+      "color": "blue",
+      "at": "lc",
+      "until": "s6:voice-16",
+      "cut": true,
+      "xy": [
+       760,
+       400
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "rk-asus",
+      "at": "voice-3",
+      "until": "s5:smc",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "華碩：新一代機櫃驗證",
+      "tag": "公司公布",
+      "t": {
+       "asus": {
+        "at": "asus"
+       },
+       "link": {
+        "at": "link"
+       },
+       "pwr": {
+        "at": "pwr"
+       },
+       "cyc": {
+        "at": "cyc"
+       },
+       "load": {
+        "at": "load"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "rk-smci",
+      "at": "smc",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "美超微：每櫃連水冷一起測",
+      "tag": "公司公布",
+      "t": {
+       "smc": {
+        "at": "smc"
+       },
+       "lc": {
+        "at": "lc"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 11.4,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s6",
+   "beat": "why",
+   "para": 6,
+   "narration": "廠商說，測完出貨，到機房接上電和水就能開始用。台灣廣達旗下的雲達，也公布過整櫃測試。",
+   "tts": "廠商說，測完出貨，到機房接上電和水就能開始用。台灣廣達旗下的雲達，也公布過整櫃測試。",
+   "subtitle": {
+    "zh": "廠商說\n測完出貨\n到機房接上電和水\n就能開始用。\n台灣廣達旗下的雲達\n也公布過整櫃測試。",
+    "en": "Makers say | once tested and shipped, | plug in power and water at the data center | and it's ready to use. | Taiwan's Quanta, through its unit QCT, | has also published rack-level testing."
+   },
+   "keywords": [
+    "廠商說",
+    "廣達",
+    "雲達"
+   ],
+   "cues": [
+    {
+     "id": "say",
+     "text": "廠商說"
+    },
+    {
+     "id": "ship",
+     "text": "出貨",
+     "hl": true
+    },
+    {
+     "id": "hall",
+     "text": "機房"
+    },
+    {
+     "id": "plug",
+     "text": "接上電和水",
+     "hl": true
+    },
+    {
+     "id": "use",
+     "text": "開始用",
+     "hl": true
+    },
+    {
+     "id": "qnt",
+     "text": "廣達",
+     "co": true
+    },
+    {
+     "id": "qct",
+     "text": "雲達",
+     "co": true
+    },
+    {
+     "id": "test",
+     "text": "整櫃測試",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "美超微機櫃服務手冊；戴爾部落格；雲達部落格 2025-08"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "ship",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-14",
+      "dur": 18,
+      "x": 178,
+      "y": 6.5,
+      "d": 70.0,
+      "elev": 8
+     },
+     {
+      "at": "hall-14",
+      "dur": 18,
+      "x": 243.5,
+      "y": 12.0,
+      "d": 84.0,
+      "elev": 12
+     }
+    ],
+    "run": [
+     {
+      "id": "tRoll",
+      "at": "start",
+      "ramp": 50
+     },
+     {
+      "id": "dLedOn",
+      "at": "plug+12",
+      "ramp": 18,
+      "until": "s7:start"
+     },
+     {
+      "id": "dSup",
+      "at": "use",
+      "ramp": 10,
+      "until": "s7:start"
+     },
+     {
+      "id": "dRet",
+      "at": "use+4",
+      "ramp": 10,
+      "until": "s7:start"
+     },
+     {
+      "id": "dPow",
+      "at": "plug+10",
+      "ramp": 10,
+      "until": "s7:start"
+     },
+     {
+      "id": "dPump",
+      "at": "use",
+      "ramp": 10,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "dCdu",
+      "text": "冷卻液分配裝置",
+      "en": "CDU",
+      "color": "blue",
+      "at": "use",
+      "until": "s7:voice-16",
+      "cut": true,
+      "xy": [
+       760,
+       380
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "rk-ship",
+      "at": "voice-3",
+      "until": "s6:qnt",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "測完出貨到機房",
+      "tag": "廠商說",
+      "t": {
+       "say": {
+        "at": "say"
+       },
+       "ship": {
+        "at": "ship"
+       },
+       "hall": {
+        "at": "hall"
+       },
+       "plug": {
+        "at": "plug"
+       },
+       "use": {
+        "at": "use"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "rk-qct",
+      "at": "qnt",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "廣達旗下雲達",
+      "tag": "公司公布",
+      "t": {
+       "qnt": {
+        "at": "qnt"
+       },
+       "qct": {
+        "at": "qct"
+       },
+       "test": {
+        "at": "test"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 9.2,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s7",
+   "beat": "next",
+   "para": 7,
+   "narration": "再往上，是好幾櫃連成一群。下一集：這些機櫃在哪裡組？",
+   "tts": "再往上，是好幾櫃連成一群。下一集：這些機櫃在哪裡組？",
+   "subtitle": {
+    "zh": "再往上\n是好幾櫃連成一群\n下一集\n這些機櫃在哪裡組？",
+    "en": "One level up, | many racks link into a cluster. | Next episode: | where are these racks assembled?"
+   },
+   "keywords": [
+    "L12 多櫃"
+   ],
+   "cues": [
+    {
+     "id": "up",
+     "text": "再往上"
+    },
+    {
+     "id": "row",
+     "text": "好幾櫃",
+     "hl": true
+    },
+    {
+     "id": "next",
+     "text": "下一集"
+    },
+    {
+     "id": "where",
+     "text": "在哪裡組",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "技嘉詞彙表；美超微機櫃服務手冊；Klockwood 術語表"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "next",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-14",
+      "dur": 18,
+      "x": 0,
+      "y": 13.0,
+      "d": 150.0,
+      "elev": 16
+     },
+     {
+      "at": "next-6",
+      "dur": 40,
+      "x": 0,
+      "y": 13.0,
+      "d": 138.0,
+      "elev": 16
+     }
+    ],
+    "run": [
+     {
+      "id": "nLed",
+      "at": "start",
+      "ramp": 18,
+      "until": "s9:end"
+     },
+     {
+      "id": "rLedOn",
+      "at": "start",
+      "ramp": 1,
+      "until": "s9:end"
+     },
+     {
+      "id": "nLink",
+      "at": "row",
+      "ramp": 12,
+      "until": "s9:end"
+     }
+    ],
+    "labels": [
+     {
+      "part": "nRow",
+      "text": "L12 多櫃",
+      "en": "L12 multi-rack",
+      "color": "blue",
+      "at": "row",
+      "until": "s8:voice-12",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "rk-next",
+      "at": "voice-3",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "再往上：L12 多櫃",
+      "tag": "",
+      "t": {
+       "up": {
+        "at": "up"
+       },
+       "row": {
+        "at": "row"
+       },
+       "next": {
+        "at": "next"
+       },
+       "where": {
+        "at": "where"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.8,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s8",
+   "beat": "cta",
+   "para": 8,
+   "narration": "留言「整櫃」，我把完整解說傳給你。",
+   "tts": "留言「整櫃」，我把完整解說傳給你。",
+   "subtitle": {
+    "zh": "留言「整櫃」\n我把完整解說\n傳給你。",
+    "en": "Comment \"rack\" | and I'll send you | the full explainer."
+   },
+   "keywords": [
+    "整櫃"
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "整櫃"
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "end",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-4",
+      "dur": 18,
+      "x": 0,
+      "y": 13.0,
+      "d": 138.0,
+      "elev": 16
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "rk-cta",
+      "at": "voice-3",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "想看完整解說？",
+      "tag": "",
+      "t": {
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 3.8,
+   "holdSec": 0.8,
+   "headSec": 0.15
+  },
+  {
+   "id": "s9",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "trail": [
+      "整櫃通電通水",
+      "出廠前再測一次"
+     ],
+     "comment": "整櫃",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}
