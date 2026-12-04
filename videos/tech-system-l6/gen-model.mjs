@@ -189,11 +189,11 @@ const PED = (id, layer, x, z, w = 4.2, h = 1.6) => {   // 展示台：台座、�
 
 
 // ═════ 本片材質 ═════
-Object.assign(palette, { dashOC: "#FF8A00", dashOK: "#000000", dashOF: "#FFD9A8", rackC: "#23272F", bezelC: "#2E333C", meshC: "#59606C", ledBC: "#3D8BFF", bpPaperC: "#1F4FA8", bpInkC: "#EAF2FF", woodC: "#B98A55", woodD: "#8E6638",
+Object.assign(palette, { dashOC: "#FF9400", dashOK: "#000000", dashOF: "#FFD9A8", rackC: "#23272F", bezelC: "#2E333C", meshC: "#59606C", ledBC: "#3D8BFF", bpPaperC: "#1F4FA8", bpInkC: "#EAF2FF", woodC: "#B98A55", woodD: "#8E6638",
   tileC: "#E7E1D6", wallC: "#F2EEE6", plasterC: "#D9D2C5", ssC: "#C5CCD4", dashC: "#38D9FF", decorC: "#C9A27A", nvC: "#76B900", nvSoftC: "#8FB36A", gunmC: "#5C6676", thumbC: "#9AA3B0", cableBC: "#2F6FD6", cableYC: "#E8C23A",
   drinkR: "#D9483B", drinkB: "#2F7FE0", screenD: "#1D2433", gasC: "#E2B23A", hoseC: "#5C6470", pinC: "#D8B04A" });
 Object.assign(materials, {
-  dashO: M("std", "dashOK", { rough: 1, metal: 0, emissive: "dashOC", ei: 0.55 }), dashOF: M("std", "dashOF", { rough: 0.8, metal: 0, emissive: "dashOF", ei: 0.25 }),
+  dashO: M("std", "dashOK", { rough: 1, metal: 0, emissive: "dashOC", ei: 0.82 }), dashOF: M("std", "dashOF", { rough: 0.8, metal: 0, emissive: "dashOF", ei: 0.25 }),
   rack: M("std", "rackC", { rough: 0.55, metal: 0.5, env: 0.35 }), bezel: M("std", "bezelC", { rough: 0.5, metal: 0.4, env: 0.3 }), mesh: M("std", "meshC", { rough: 0.45, metal: 0.7, env: 0.4 }),
   ledB: M("std", "ledBC", { emissive: "ledBC", ei: 0.9, rough: 0.4, metal: 0 }), bpPaper: M("std", "bpPaperC", { rough: 0.85, metal: 0, emissive: "bpPaperC", ei: 0.25 }),
   bpInk: M("std", "bpInkC", { rough: 0.8, metal: 0, emissive: "bpInkC", ei: 0.55 }), wood: M("std", "woodC", { rough: 0.8, metal: 0 }), woodD: M("std", "woodD", { rough: 0.85, metal: 0 }),

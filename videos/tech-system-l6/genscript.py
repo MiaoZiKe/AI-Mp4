@@ -197,7 +197,7 @@ P["s6"] = {"zoom": [{"to": "why", "at": CC, "dur": 1}],
  "overlay": [card("s6", "l6-why", "為什麼先停在這", "我們的整理", {"why": "why", "spec": "spec", "cust": "cust", "keep": "keep"})]}
 P["s7"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
  "shot": [shot(f"voice{PAN0:+d}", LX, 7.42, 110.1, 18, PAN), shot("l2-6", LX, 4.6, 76.0, 55, 30)],
- "run": [run("lFanSpin", "start", "s9:end", 12), run("lNextGlow", "l2", "s8:end", 6)],
+ "run": [run("lFanSpin", "start", "s9:end", 12)],
  "labels": [],   # 機櫃又高又窄、引線會整條穿過機櫃正面，第一層只靠 2D 卡標示
  "overlay": [card("s7", "l6-next", "下一集：第二層", "", {"next": "next", "l2": "l2", "load": "load", "boot": "boot"})]}
 P["s8"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
