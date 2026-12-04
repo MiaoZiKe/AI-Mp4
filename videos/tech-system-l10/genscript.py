@@ -216,7 +216,7 @@ P["s2"] = {"zoom": [{"to": "layer", "at": CC, "dur": 1}],
  "labels": [lab("mGpu", "待裝零件的空位", "Empty slots for parts", "amber", "bare", "end", xy=[300, 330])],
  "overlay": [card("s2", "l10-layer", "這一層：第二層", "常見分法，各廠不同", {"common": "common", "l2": "l2", "case": "case", "bare": "bare", "self": "self"})]}
 P["s3"] = {"zoom": [{"to": "install", "at": CC, "dur": 1}],
- "shot": [shot(CC, MX, 1.2, 56, 54, PAN), shot("order", MX + 1.0, 1.2, 54, 50, 60), shot("ssd-14", MX, -6.0, 120, 34, 14)],   # 慢推（同一主體）；念到硬碟前抬低視角看前面板（機構 r1 必改 6，硬碟抽取盒從前方推入要看得見）
+ "shot": [shot(CC, MX + 1.0, 1.2, 54, 50, PAN), shot("ssd-14", MX, -6.0, 120, 34, 14)],   # v7 停留：「依訂單」離幕首 1.47 秒，拿掉這次再推，開幕直接到該框位   # 慢推（同一主體）；念到硬碟前抬低視角看前面板（機構 r1 必改 6，硬碟抽取盒從前方推入要看得見）
  "run": [run("mCpuHi", "cpu", "gpu", 4), run("mGpuHi", "gpu", "mem", 4), run("mDpuHi", "nic", "s4:start", 4)],
  "labels": [],   # 五個零件念得很密（每個 <1.5 秒），3D 標籤會違反「標籤亮 ≥1.5 秒、一次一張」；改由 2D 卡逐項高亮＋零件落下插入本身帶出
  "overlay": [card("s3", "l10-parts", "依訂單裝上", "示意", {"order": "order", "cpu": "cpu", "gpu": "gpu", "mem": "mem", "ssd": "ssd", "nic": "nic"})]}
@@ -251,10 +251,19 @@ for sc in scenes:
     nid = f"s{int(sc['id'][1:]) + 1}"
     for l in sc["props"].get("labels", []):
         if l["until"] == "end": l["until"] = f"{nid}:voice{PAN0 - 2:+d}" if nid in STATION_CHANGE else f"{nid}:voice-12"
+# ── v7 鏡頭停留（pace-check v7：非 hl 的 cue 視為換鏡，≥1.5 秒）：照 S-02 a9a7d06，只有被 shot() 當起點的 cue 才是換鏡，其餘 cue 一律 hl（同框跟讀）──
+for sc in scenes:
+    anchors = set()
+    for o in sc["props"].get("shot", []):
+        m = re.match(r"([A-Za-z][A-Za-z0-9]*)", str(o["at"]))
+        if m and m.group(1) not in ("start", "voice", "end"): anchors.add(m.group(1))
+    for c in sc.get("cues", []):
+        if c["id"] in anchors: c.pop("hl", None)
+        else: c["hl"] = True
 _stp = os.path.join(HERE, "shot_tune.json")
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 # 手調（rect-probe 會把整座測試機櫃算進主素材，工作台與螢幕被縮太小）：這幾鏡的 y、d 以 genscript 內數值為準
-NOTUNE = {"s1#1", "s1#3", "s5#0", "s5#1", "s5#2", "s3#2"}   # s1#3、s5：rect-probe 只顧上下，左右會裁到伺服器與螢幕，改手調   # s1#1＝第 0 幀起的慢推鏡（由 s1#0 的調校值推近 14%，見下）
+NOTUNE = {"s1#1", "s1#3", "s5#0", "s5#1", "s5#2", "s3#1"}   # s3#1＝硬碟前視角（原 s3#2，v7 停留拿掉「依訂單」再推後順位前移）   # s1#3、s5：rect-probe 只顧上下，左右會裁到伺服器與螢幕，改手調   # s1#1＝第 0 幀起的慢推鏡（由 s1#0 的調校值推近 14%，見下）
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):
         k = f"{sc['id']}#{i}"
