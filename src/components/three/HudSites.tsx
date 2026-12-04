@@ -84,7 +84,7 @@ const Tw: React.FC<P> = ({ o, f, k }) => {
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <LogoPlate id="wistron" x={24} y={CT + 10} w={200} h={74} a={wi} lh={34} />
     <text x={240} y={CT + 46} style={zh(30, H.text, 900)} opacity={al(wi)}>緯創說：</text>
-    <text x={240} y={CT + 86} style={zh(30, H.text, 900)} opacity={al(np)}>新產品導入、量產以台灣為主</text>
+    <text x={240} y={CT + 86} style={zh(30, H.text, 900)} opacity={al(np)}>（待定稿：緯創說法）</text>
     <LogoPlate id="nvidia" x={24} y={CT + 118} w={200} h={74} a={nv} lh={34} />
     <text x={240} y={CT + 154} style={zh(30, H.text, 900)} opacity={al(nv)}>輝達說：</text>
     <text x={240} y={CT + 194} style={zh(30, H.text, 900)} opacity={al(pa)}>新機櫃零組件在台灣匯集</text>

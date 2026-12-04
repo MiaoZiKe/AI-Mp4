@@ -205,7 +205,7 @@ P["s3"] = {"zoom": [{"to": "tw", "at": CC, "dur": 1}],
  "shot": [S_("twMap", "start"), S_("p", "wis"), S_("pHub", "nv")],
  "run": [r for r in [run("gHubHi", "start", "s3:wis", 6), *[run(f"gHubFlow{k}", "start", "s3:wis", 6) for k in range(4)]] if r],
  "labels": [lab(a, t, e, "blue", "parts+4", "end", xy=xy) for a, t, e, xy in [("pCase", "機殼", "Chassis", [200, 330]), ("pTray", "托盤", "Tray", [420, 330]), ("pCold", "冷板", "Cold plate", [640, 330]), ("pPsu", "電源", "Power", [860, 330])] if a in MODEL["anchors"]],
- "overlay": [sec("sites-tw", C, nxt("s3"), "台灣：新產品導入、量產據點", "", {"wis": "wis", "npi": "npi", "nv": "nv", "parts": "parts", "hub": "hub"}, cut=True)]}
+ "overlay": [sec("sites-tw", C, nxt("s3"), "台灣（緯創說法待定稿）", "", {"wis": "wis", "npi": "npi", "nv": "nv", "parts": "parts", "hub": "hub"}, cut=True)]}
 for k, part in enumerate(["pCase", "pTray", "pCold", "pPsu"]):
     d = (I.get("P_CART_OFF") or {}).get(part, {"dx": [-30, 30, -30, 30][k]})
     move(part, f"s3:nv+{6 + k * 6}", 34, **d)   # 四台推車從畫面外推進中央組裝區（加減速；輪子轉角見 gen-model WHEEL_ACT）
