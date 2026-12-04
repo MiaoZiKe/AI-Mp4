@@ -1,0 +1,23 @@
+# 一次性：取 voiced-preview 某次 run 的 prep artifact（含配音時間軸 storyboard），用本分支（＝main）的 pace-check 重跑。推到 ci/pace/** 觸發。ci-job.txt：第 1 行 slug、第 2 行 run id。
+name: pace-recheck
+on:
+  push:
+    branches: ["ci/pace/**"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  pace:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: j
+        run: echo "slug=$(sed -n 1p ci-job.txt)" >> $GITHUB_OUTPUT; echo "run=$(sed -n 2p ci-job.txt)" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with: { name: prep, run-id: "${{ steps.j.outputs.run }}", github-token: "${{ github.token }}", path: prep }
+      - run: |
+          S=${{ steps.j.outputs.slug }}; cp prep/videos/$S/storyboard.json prep/videos/$S/script.json videos/$S/
+          mkdir -p ci-result; python3 scripts/three/pace-check.py $S --profile=v7 > ci-result/$S-pace.txt 2>&1; echo "exit $?" >> ci-result/$S-pace.txt; cat ci-result/$S-pace.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f ci-result && git commit -qm "pace-check 重跑 $S [skip ci]" && git push
