@@ -20,3 +20,9 @@
 1. 16:07 起：s7 整句試聽樣本 1 次 → 正式後處理（loudnorm＋20 毫秒淡入淡出）→ 量 f0／IQR／重心 → 決定是否拿掉「語速稍快」→ 同步系統廠第二棒 session_018gakVUDQjeqbCX7fFzd1h8。
 2. 整支 ≤5 抽，每抽 tone-check（exit 3 棄抽）＋ --clips 剪益隆／益華／三個種短檔交上級轉 Andy；點頭才 --ear-pass。
 3. render-chunks → art-director 每 0.5 秒逐幀審 → 換 tw-rotation queue 20270117_upstream mp4／cover（分支 claude/tc-upstream-v6）。status draft、排程 2027-01-23 18:00 不改。
+
+## 12-04 13:20 更新
+- v7 畫面與步調完成：ad3dd87；偏離四點已核准並記 plan-v7 第 6 節（8c8cf96）。審片時另寫「換鏡／轉場是否明顯放慢」並抽 3 處對照 v6。
+- 系統廠 S-03 配音前準備：AI-Mp4 claude/tech-system-l6（03205e0），工作樹 /home/user/ai-mp4-s03。上級：念稿方向可以；配音排明天以後；tw-rotation 端先不做。
+- S-03 複審三項：查證已回（準系統定義成立／中；輝達句部分成立／中，建議改「像技嘉的部分機型…還會把輝達的繪圖晶片基板一起裝好」；「技嘉官網也這樣分」改「技嘉官網也有準系統這個產品分類」；原頁被白名單擋只看摘要）。法遵、機構＋物理複審進行中，完成後彙整一則回報上級。
+- 試聽樣本完成後要同步參數給系統廠第二棒 session_018gakVUDQjeqbCX7fFzd1h8（約 16:30）。
