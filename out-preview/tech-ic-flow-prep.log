@@ -3,14 +3,14 @@ model.json：616 個零件、159 層、45 個動作
 畫面字禁用字掃描：2104 段字串（labels、cards、levels、字幕、HudIcFlow.tsx 全文）× 16 詞，命中 0 筆
 念稿字數 323（AI 算一字＝322）｜替身字問題 []｜禁用字（念稿＋畫面）命中 []｜無聲估計片長 76.7 秒（含片尾卡 3.2）｜說話估 68.0 秒＋換幕 7×0.70＝含停頓字速 4.43 字／秒（目標 4.20–4.45）
 標籤 <45 幀： []
-鏡頭最短 1.93 秒；公司卡最短 3.37 秒；不足：[]
-時間軸總長 74.80 秒
+鏡頭最短 1.73 秒；公司卡最短 3.37 秒；不足：[]
+時間軸總長 72.80 秒
 exit 0
 原始錄音 → public/audio/tech-ic-flow/.take-37011bf8d2.raw.wav
 == node scripts/tts-take.mjs tech-ic-flow --resplit
 = 沿用整篇原始音檔 public/audio/tech-ic-flow/.take-37011bf8d2.raw.wav（念稿、音色、提示都沒變；--resplit 重切）
 ▶ CTC 強制對齊 1 幕（.venv/bin/python scripts/fa.py）…
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 5869.11it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 14651.96it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
   fa take: 323/323 字，信心 0.908
 
@@ -31,7 +31,7 @@ exit 0
 > NODE_USE_ENV_PROXY=1 node scripts/align.mjs tech-ic-flow --force
 
 ▶ CTC 強制對齊 8 幕（.venv/bin/python scripts/fa.py）…
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 5229.40it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 13018.33it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
   fa s1: 40/40 字，信心 0.847
   fa s2: 48/48 字，信心 0.97
@@ -612,25 +612,12 @@ exit 0
 ⚠ 版面［換幕］section「八關總覽」和前一張重疊，自動延後 12 幀進場（舊的退場完才進）
 ⚠ 版面［主素材邊緣］section「一顆晶片，要過哪幾關？」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 257–267 幀）
 ⚠ 版面［主素材邊緣］HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 257–420 幀）
-⚠ 版面［主素材邊緣］HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1179–1182 幀）
-⚠ 版面［主素材邊緣］HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1509–1512 幀）
 ⚠ 版面［主素材邊緣］section「蓋房子＝晶片設計」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 269–418 幀）
 ⚠ 版面［主素材邊緣］section「蓋房子＝晶片設計」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 582–592 幀）
 ⚠ 版面［主素材邊緣］section「設計三關」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 594–842 幀）
-⚠ 版面［主素材邊緣］section「排電路・總驗收」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1025–1070 幀）
-⚠ 版面［主素材邊緣］section「交件・做光罩」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1174–1182 幀）
-⚠ 版面［主素材邊緣］section「交件・做光罩」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1263–1267 幀）
 ⚠ 版面［主素材邊緣］section「交件・做光罩」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1321–1397 幀）
-⚠ 版面［主素材邊緣］section「點亮・改版」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1507–1561 幀）
-⚠ 版面［主素材邊緣］section「點亮・改版」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1565–1598 幀）
-⚠ 版面［主素材邊緣］section「電路授權：力旺」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1775–1780 幀）
-✖ 版面［主素材遮擋］section「交件・做光罩」 蓋到主素材（3D 模型）正中央（第 1183–1262 幀）
-✖ 版面［主素材遮擋］標籤「版本 A0→A1」 蓋到主素材（3D 模型）正中央（第 1510–1552 幀）
-✖ 版面［主素材遮擋］HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）正中央（第 1560–1562 幀）
-✖ 版面［主素材遮擋］HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）正中央（第 1565–1598 幀）
-✖ 版面［主素材遮擋］section「電路授權：力旺」 蓋到主素材（3D 模型）正中央（第 1781–1869 幀）
-5 error(s), 545 warning(s)，9 幕，配音版估 81 秒
-exit 1
+0 error(s), 537 warning(s)，9 幕，配音版估 81 秒
+exit 0
 == python3 scripts/three/pace-check.py tech-ic-flow --profile=v7
   鏡頭（非 hl 的 cue＋幕首）共 31 段
 ✖ 語速 tech-ic-flow：含停頓 4.73 字/秒；念完到換幕 0.67–0.70 秒（中位 0.67）；atempo 1.0
