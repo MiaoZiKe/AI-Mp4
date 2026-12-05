@@ -1,0 +1,36 @@
+== node scripts/three/validate-three.mjs tech-ic-arch
+exit 0
+== node scripts/three/layout-check.mjs tech-ic-arch
+⚠ [IG 底部] 出處列在 y1716 起，IG 上會被底部漸層蓋住（規則允許，只放出處）
+⚠ [換幕] section「接口固定 → 格局配合」和前一張重疊，自動延後 12 幀進場（舊的退場完才進）
+⚠ [換幕] section「台灣的矽智財公司」和前一張重疊，自動延後 12 幀進場（舊的退場完才進）
+⚠ [換幕] section「寫完還要檢查」和前一張重疊，自動延後 12 幀進場（舊的退場完才進）
+⚠ [主素材邊緣] section「晶片裡面怎麼擺？」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 35–124 幀，1.17–4.13 秒）
+⚠ [主素材邊緣] section「第一步：分區」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 126–307 幀，4.20–10.23 秒）
+⚠ [主素材邊緣] section「寫電路：程式語言（示意）」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 648–712 幀，21.60–23.73 秒）
+⚠ [主素材邊緣] section「程式 → 線路（合成，示意）」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 982–992 幀，32.73–33.07 秒）
+⚠ [主素材邊緣] section「現成區塊＝矽智財（IP）」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 994–1242 幀，33.13–41.40 秒）
+⚠ [主素材邊緣] section「省下重寫和重驗（示意，非實際天數）」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1475–1485 幀，49.17–49.50 秒）
+⚠ [主素材邊緣] section「接口固定 → 格局配合」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1487–1668 幀，49.57–55.60 秒）
+⚠ [主素材邊緣] section「台灣的矽智財公司」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1670–1854 幀，55.67–61.80 秒）
+⚠ [主素材邊緣] section「寫完還要檢查」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1856–2056 幀，61.87–68.53 秒）
+✔ 版面檢查 tech-ic-arch：0 error、13 warning（2141 幀、8 張標籤、12 個疊層；頂端空白 0px、底端空白 46px）
+exit 0
+== node scripts/three/card-overlap.mjs tech-ic-arch
+⚠ 沒有 public/fonts/manifest.json（先跑 npm run fonts）：字寬會和成片不同
+✔ 示意卡重疊檢查 tech-ic-arch：0 error、0 warning（12 個疊層、64 個時間點；字型 無）
+exit 0
+== node scripts/three/kinematics-check.mjs tech-ic-arch
+✔ 關節鏈檢查 tech-ic-arch：0 error（0 幀、0 支手臂、0 組舊式關節）
+exit 0
+== node scripts/three/flow-check.mjs tech-ic-arch
+✔ tech-ic-arch：flow 5 條，error 0、警告 0
+exit 0
+== node scripts/three/precheck.mjs tech-ic-arch
+⚠ [F1] -: 抽幀失敗，略過換幕空景檢查：Node.js v22.23.5
+✔ precheck tech-ic-arch：0 error、1 warning
+exit 0
+== python3 scripts/three/pace-check.py tech-ic-arch --profile=v8
+  鏡頭（非 hl 的 cue＋幕首）共 9 段
+✔ 語速 tech-ic-arch：含停頓 4.64 字/秒；念完到換幕 0.70–0.77 秒（中位 0.73）；atempo 1.0
+exit 0
