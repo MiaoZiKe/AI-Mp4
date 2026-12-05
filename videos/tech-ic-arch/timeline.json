@@ -2,77 +2,76 @@
  "version": 2,
  "slug": "tech-ic-arch",
  "fps": 30,
- "totalFrames": 2258,
- "totalSec": 75.27,
- "gapSec": 0,
- "transitionFrames": 0,
- "silent": true,
- "_說明": "無聲時間軸（scripts/three/silent-timeline.mjs 依 durationSec 估算，字平均排開）；有配音後 tts-take → align 會覆蓋",
+ "totalFrames": 2141,
+ "totalSec": 71.37,
+ "gapSec": 0.15,
+ "transitionFrames": 15,
  "scenes": [
   {
    "id": "s1",
-   "audio": null,
-   "audioFrame": 0,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
+   "audio": "audio/tech-ic-arch/01-s1.wav",
+   "audioFrame": 8,
+   "audioSec": 3.32,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
    "startFrame": 0,
-   "durationFrames": 133,
+   "durationFrames": 128,
    "transitionFrames": 0,
    "transition": null,
-   "voiceStartFrame": 0,
-   "voiceEndFrame": 109,
-   "stillFrame": 132,
+   "voiceStartFrame": 9,
+   "voiceEndFrame": 107,
+   "stillFrame": 113,
    "subtitleWindow": [
     0,
-    135
+    125
    ],
    "sourceWindow": [
     0,
-    133
+    121
    ],
+   "pauseAfter": 0.55,
    "lines": [
     {
      "text": "規格定好了",
      "start": 0,
      "chars": [
-      0,
-      4,
-      11,
+      7,
+      13,
       17,
-      24
+      23,
+      27
      ]
     },
     {
      "text": "晶片裡面",
-     "start": 28,
+     "start": 37,
      "chars": [
-      30,
-      36,
-      43,
-      49
+      39,
+      44,
+      49,
+      52
      ]
     },
     {
      "text": "要怎麼擺？",
-     "start": 54,
+     "start": 55,
      "chars": [
-      56,
-      62,
-      69,
-      75,
-      75
+      57,
+      61,
+      65,
+      70,
+      70
      ]
     },
     {
      "text": "先畫藍圖。",
-     "start": 79,
+     "start": 81,
      "chars": [
-      81,
+      83,
       88,
-      94,
-      101,
-      101
+      93,
+      98,
+      98
      ]
     }
    ],
@@ -83,338 +82,968 @@
     },
     {
      "text": "藍圖",
-     "start": 94
+     "start": 93
     }
    ],
    "cues": [
     {
      "id": "spec",
      "text": "規格定好了",
-     "frame": 0
+     "hl": true,
+     "frame": 9,
+     "early": 0
     },
     {
      "id": "chip",
      "text": "晶片裡面",
-     "frame": 32
+     "hl": true,
+     "frame": 40,
+     "early": 0
     },
     {
      "id": "how",
      "text": "怎麼擺",
-     "frame": 64
+     "hl": true,
+     "frame": 63,
+     "early": 0
     },
     {
      "id": "bp",
      "text": "先畫藍圖",
-     "frame": 83
+     "hl": true,
+     "frame": 84,
+     "early": 0
     }
    ],
+   "hash": "2704f554b9ca-0e1ac19ab2",
    "sub": "規格定好了\n晶片裡面\n要怎麼擺？\n先畫藍圖。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.975,
+    "minScore": 0.878,
+    "onsetMedianMs": 25,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 1.1,
+      "start": 1.08,
+      "ch": "晶",
+      "errMs": -20
+     },
+     {
+      "onset": 2.51,
+      "start": 2.54,
+      "ch": "先",
+      "errMs": 30
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "規",
+     "start": 0.02,
+     "end": 0.16,
+     "score": 0.992
+    },
+    {
+     "text": "格",
+     "start": 0.22,
+     "end": 0.28,
+     "score": 0.998
+    },
+    {
+     "text": "定",
+     "start": 0.36,
+     "end": 0.5,
+     "score": 0.994
+    },
+    {
+     "text": "好",
+     "start": 0.54,
+     "end": 0.68,
+     "score": 0.998
+    },
+    {
+     "text": "了",
+     "start": 0.7,
+     "end": 0.78,
+     "score": 0.999
+    },
+    {
+     "text": "晶",
+     "start": 1.08,
+     "end": 1.22,
+     "score": 0.878
+    },
+    {
+     "text": "片",
+     "start": 1.24,
+     "end": 1.38,
+     "score": 0.998
+    },
+    {
+     "text": "裡",
+     "start": 1.42,
+     "end": 1.48,
+     "score": 0.989
+    },
+    {
+     "text": "面",
+     "start": 1.52,
+     "end": 1.64,
+     "score": 0.984
+    },
+    {
+     "text": "要",
+     "start": 1.68,
+     "end": 1.8,
+     "score": 0.999
+    },
+    {
+     "text": "怎",
+     "start": 1.82,
+     "end": 1.92,
+     "score": 0.998
+    },
+    {
+     "text": "麼",
+     "start": 1.96,
+     "end": 2.02,
+     "score": 0.999
+    },
+    {
+     "text": "擺",
+     "start": 2.1,
+     "end": 2.26,
+     "score": 0.907
+    },
+    {
+     "text": "先",
+     "start": 2.54,
+     "end": 2.66,
+     "score": 0.949
+    },
+    {
+     "text": "畫",
+     "start": 2.7,
+     "end": 2.8,
+     "score": 0.994
+    },
+    {
+     "text": "藍",
+     "start": 2.88,
+     "end": 3.02,
+     "score": 0.909
+    },
+    {
+     "text": "圖",
+     "start": 3.06,
+     "end": 3.18,
+     "score": 0.996
+    }
+   ],
+   "charTimes": [
+    0.02,
+    0.22,
+    0.36,
+    0.54,
+    0.7,
+    1.08,
+    1.24,
+    1.42,
+    1.52,
+    1.68,
+    1.82,
+    1.96,
+    2.1,
+    2.54,
+    2.7,
+    2.88,
+    3.06
+   ]
   },
   {
    "id": "s2",
-   "audio": null,
-   "audioFrame": 138,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 133,
-   "durationFrames": 367,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 138,
-   "voiceEndFrame": 476,
-   "stillFrame": 499,
+   "audio": "audio/tech-ic-arch/02-s2.wav",
+   "audioFrame": 127,
+   "audioSec": 12.46,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 113,
+   "durationFrames": 408,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 128,
+   "voiceEndFrame": 500,
+   "stillFrame": 506,
    "subtitleWindow": [
-    135,
-    502
+    125,
+    518
    ],
    "sourceWindow": [
-    133,
-    500
+    121,
+    514
    ],
+   "pauseAfter": 0.55,
    "lines": [
     {
      "text": "第一步分區",
-     "start": 135,
+     "start": 125,
      "chars": [
+      127,
+      132,
       136,
       142,
-      149,
-      155,
-      162
+      149
      ]
     },
     {
      "text": "哪塊負責運算",
-     "start": 166,
+     "start": 167,
      "chars": [
-      168,
+      169,
       174,
-      181,
-      187,
-      193,
-      200
+      180,
+      184,
+      189,
+      195
      ]
     },
     {
      "text": "哪塊存資料",
-     "start": 204,
+     "start": 206,
      "chars": [
-      206,
+      208,
       213,
       219,
       225,
-      232
+      230
      ]
     },
     {
      "text": "哪塊對外傳東西",
-     "start": 236,
+     "start": 241,
      "chars": [
-      238,
-      244,
-      251,
-      257,
-      264,
-      270,
-      276
+      243,
+      249,
+      255,
+      261,
+      266,
+      272,
+      279
      ]
     },
     {
      "text": "像建築師畫格局",
-     "start": 281,
+     "start": 298,
      "chars": [
-      283,
-      289,
-      295,
-      302,
-      308,
-      315,
-      321
+      300,
+      306,
+      312,
+      317,
+      322,
+      328,
+      334
      ]
     },
     {
      "text": "廚房放哪",
-     "start": 325,
+     "start": 350,
      "chars": [
-      327,
-      334,
-      340,
-      346
+      352,
+      357,
+      362,
+      368
      ]
     },
     {
      "text": "決定人要繞多遠",
-     "start": 351,
+     "start": 378,
      "chars": [
-      353,
-      359,
-      366,
-      372,
-      378,
+      380,
       385,
-      391
+      390,
+      395,
+      400,
+      405,
+      411
      ]
     },
     {
      "text": "晶片分區",
-     "start": 395,
+     "start": 429,
      "chars": [
-      397,
-      404,
-      410,
-      417
+      431,
+      436,
+      441,
+      446
      ]
     },
     {
      "text": "決定資料要走多遠。",
-     "start": 421,
+     "start": 456,
      "chars": [
-      423,
-      429,
-      436,
-      442,
-      448,
-      455,
-      461,
-      468,
-      468
+      458,
+      463,
+      469,
+      473,
+      478,
+      483,
+      488,
+      493,
+      493
      ]
     }
    ],
    "keywords": [
     {
      "text": "分區",
-     "start": 155
+     "start": 142
     },
     {
      "text": "格局",
-     "start": 315
+     "start": 328
     }
    ],
    "cues": [
     {
      "id": "zone",
      "text": "第一步分區",
-     "frame": 138
+     "hl": true,
+     "frame": 129,
+     "early": 0
     },
     {
      "id": "comp",
      "text": "負責運算",
-     "frame": 183
+     "hl": true,
+     "frame": 181,
+     "early": 0
     },
     {
      "id": "mem",
      "text": "存資料",
-     "frame": 221
+     "hl": true,
+     "frame": 220,
+     "early": 0
     },
     {
      "id": "io",
      "text": "對外傳",
-     "frame": 253
+     "hl": true,
+     "frame": 256,
+     "early": 0
     },
     {
      "id": "arch",
      "text": "建築師",
-     "frame": 291
+     "hl": true,
+     "frame": 308,
+     "early": 0
     },
     {
      "id": "kit",
      "text": "廚房放哪",
-     "frame": 329
+     "hl": true,
+     "frame": 353,
+     "early": 0
     },
     {
      "id": "far",
      "text": "繞多遠",
-     "frame": 380
+     "hl": true,
+     "frame": 401,
+     "early": 0
     },
     {
      "id": "chipz",
      "text": "晶片分區",
-     "frame": 399
+     "hl": true,
+     "frame": 432,
+     "early": 0
     },
     {
      "id": "dist",
      "text": "資料要走多遠",
-     "frame": 438
+     "hl": true,
+     "frame": 470,
+     "early": 0
     }
    ],
+   "hash": "6366c5194d0c-0e1ac19ab2",
    "sub": "第一步分區\n哪塊負責運算\n哪塊存資料\n哪塊對外傳東西\n像建築師畫格局\n廚房放哪\n決定人要繞多遠\n晶片分區\n決定資料要走多遠。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.948,
+    "minScore": 0.003,
+    "onsetMedianMs": 20,
+    "onsetMaxMs": 20,
+    "onsetCheck": [
+     {
+      "onset": 1.46,
+      "start": 1.44,
+      "ch": "哪",
+      "errMs": -20
+     },
+     {
+      "onset": 2.76,
+      "start": 2.74,
+      "ch": "哪",
+      "errMs": -20
+     },
+     {
+      "onset": 3.94,
+      "start": 3.92,
+      "ch": "哪",
+      "errMs": -20
+     },
+     {
+      "onset": 5.8,
+      "start": 5.82,
+      "ch": "像",
+      "errMs": 20
+     },
+     {
+      "onset": 7.54,
+      "start": 7.54,
+      "ch": "廚",
+      "errMs": 0
+     },
+     {
+      "onset": 8.5,
+      "start": 8.48,
+      "ch": "決",
+      "errMs": -20
+     },
+     {
+      "onset": 10.2,
+      "start": 10.18,
+      "ch": "晶",
+      "errMs": -20
+     },
+     {
+      "onset": 11.11,
+      "start": 11.1,
+      "ch": "決",
+      "errMs": -10
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "第",
+     "start": 0.06,
+     "end": 0.14,
+     "score": 0.919
+    },
+    {
+     "text": "一",
+     "start": 0.2,
+     "end": 0.26,
+     "score": 0.003
+    },
+    {
+     "text": "步",
+     "start": 0.34,
+     "end": 0.42,
+     "score": 0.983
+    },
+    {
+     "text": "分",
+     "start": 0.56,
+     "end": 0.72,
+     "score": 0.998
+    },
+    {
+     "text": "區",
+     "start": 0.78,
+     "end": 0.92,
+     "score": 0.999
+    },
+    {
+     "text": "哪",
+     "start": 1.44,
+     "end": 1.52,
+     "score": 0.999
+    },
+    {
+     "text": "塊",
+     "start": 1.6,
+     "end": 1.74,
+     "score": 0.999
+    },
+    {
+     "text": "負",
+     "start": 1.8,
+     "end": 1.88,
+     "score": 0.999
+    },
+    {
+     "text": "責",
+     "start": 1.94,
+     "end": 2.04,
+     "score": 0.996
+    },
+    {
+     "text": "運",
+     "start": 2.1,
+     "end": 2.24,
+     "score": 0.966
+    },
+    {
+     "text": "算",
+     "start": 2.32,
+     "end": 2.5,
+     "score": 0.906
+    },
+    {
+     "text": "哪",
+     "start": 2.74,
+     "end": 2.82,
+     "score": 0.999
+    },
+    {
+     "text": "塊",
+     "start": 2.92,
+     "end": 3.06,
+     "score": 0.999
+    },
+    {
+     "text": "存",
+     "start": 3.1,
+     "end": 3.24,
+     "score": 0.912
+    },
+    {
+     "text": "資",
+     "start": 3.3,
+     "end": 3.4,
+     "score": 0.998
+    },
+    {
+     "text": "料",
+     "start": 3.48,
+     "end": 3.66,
+     "score": 0.991
+    },
+    {
+     "text": "哪",
+     "start": 3.92,
+     "end": 4,
+     "score": 0.999
+    },
+    {
+     "text": "塊",
+     "start": 4.1,
+     "end": 4.24,
+     "score": 0.982
+    },
+    {
+     "text": "對",
+     "start": 4.3,
+     "end": 4.44,
+     "score": 0.998
+    },
+    {
+     "text": "外",
+     "start": 4.5,
+     "end": 4.64,
+     "score": 0.999
+    },
+    {
+     "text": "傳",
+     "start": 4.68,
+     "end": 4.84,
+     "score": 0.956
+    },
+    {
+     "text": "東",
+     "start": 4.88,
+     "end": 5.04,
+     "score": 0.982
+    },
+    {
+     "text": "西",
+     "start": 5.1,
+     "end": 5.2,
+     "score": 1
+    },
+    {
+     "text": "像",
+     "start": 5.82,
+     "end": 6,
+     "score": 0.999
+    },
+    {
+     "text": "建",
+     "start": 6.02,
+     "end": 6.16,
+     "score": 1
+    },
+    {
+     "text": "築",
+     "start": 6.2,
+     "end": 6.28,
+     "score": 0.792
+    },
+    {
+     "text": "師",
+     "start": 6.38,
+     "end": 6.46,
+     "score": 0.857
+    },
+    {
+     "text": "畫",
+     "start": 6.56,
+     "end": 6.66,
+     "score": 1
+    },
+    {
+     "text": "格",
+     "start": 6.76,
+     "end": 6.84,
+     "score": 0.999
+    },
+    {
+     "text": "局",
+     "start": 6.96,
+     "end": 7.06,
+     "score": 0.999
+    },
+    {
+     "text": "廚",
+     "start": 7.54,
+     "end": 7.64,
+     "score": 0.696
+    },
+    {
+     "text": "房",
+     "start": 7.7,
+     "end": 7.86,
+     "score": 0.96
+    },
+    {
+     "text": "放",
+     "start": 7.88,
+     "end": 8.04,
+     "score": 0.981
+    },
+    {
+     "text": "哪",
+     "start": 8.08,
+     "end": 8.16,
+     "score": 0.998
+    },
+    {
+     "text": "決",
+     "start": 8.48,
+     "end": 8.58,
+     "score": 1
+    },
+    {
+     "text": "定",
+     "start": 8.64,
+     "end": 8.78,
+     "score": 0.965
+    },
+    {
+     "text": "人",
+     "start": 8.82,
+     "end": 8.92,
+     "score": 1
+    },
+    {
+     "text": "要",
+     "start": 8.98,
+     "end": 9.1,
+     "score": 0.999
+    },
+    {
+     "text": "繞",
+     "start": 9.14,
+     "end": 9.28,
+     "score": 0.808
+    },
+    {
+     "text": "多",
+     "start": 9.32,
+     "end": 9.44,
+     "score": 0.945
+    },
+    {
+     "text": "遠",
+     "start": 9.52,
+     "end": 9.68,
+     "score": 0.999
+    },
+    {
+     "text": "晶",
+     "start": 10.18,
+     "end": 10.34,
+     "score": 0.886
+    },
+    {
+     "text": "片",
+     "start": 10.36,
+     "end": 10.48,
+     "score": 0.979
+    },
+    {
+     "text": "分",
+     "start": 10.52,
+     "end": 10.66,
+     "score": 0.999
+    },
+    {
+     "text": "區",
+     "start": 10.7,
+     "end": 10.82,
+     "score": 1
+    },
+    {
+     "text": "決",
+     "start": 11.1,
+     "end": 11.2,
+     "score": 0.999
+    },
+    {
+     "text": "定",
+     "start": 11.24,
+     "end": 11.4,
+     "score": 0.965
+    },
+    {
+     "text": "資",
+     "start": 11.44,
+     "end": 11.52,
+     "score": 0.999
+    },
+    {
+     "text": "料",
+     "start": 11.58,
+     "end": 11.72,
+     "score": 0.957
+    },
+    {
+     "text": "要",
+     "start": 11.74,
+     "end": 11.86,
+     "score": 0.997
+    },
+    {
+     "text": "走",
+     "start": 11.9,
+     "end": 12.02,
+     "score": 0.996
+    },
+    {
+     "text": "多",
+     "start": 12.08,
+     "end": 12.18,
+     "score": 0.906
+    },
+    {
+     "text": "遠",
+     "start": 12.26,
+     "end": 12.4,
+     "score": 0.998
+    }
+   ],
+   "charTimes": [
+    0.06,
+    0.2,
+    0.34,
+    0.56,
+    0.78,
+    1.44,
+    1.6,
+    1.8,
+    1.94,
+    2.1,
+    2.32,
+    2.74,
+    2.92,
+    3.1,
+    3.3,
+    3.48,
+    3.92,
+    4.1,
+    4.3,
+    4.5,
+    4.68,
+    4.88,
+    5.1,
+    5.82,
+    6.02,
+    6.2,
+    6.38,
+    6.56,
+    6.76,
+    6.96,
+    7.54,
+    7.7,
+    7.88,
+    8.08,
+    8.48,
+    8.64,
+    8.82,
+    8.98,
+    9.14,
+    9.32,
+    9.52,
+    10.18,
+    10.36,
+    10.52,
+    10.7,
+    11.1,
+    11.24,
+    11.44,
+    11.58,
+    11.74,
+    11.9,
+    12.08,
+    12.26
+   ]
   },
   {
    "id": "s3",
-   "audio": null,
-   "audioFrame": 505,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 500,
-   "durationFrames": 520,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 505,
-   "voiceEndFrame": 996,
-   "stillFrame": 1019,
+   "audio": "audio/tech-ic-arch/03-s3.wav",
+   "audioFrame": 520,
+   "audioSec": 15.13,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 506,
+   "durationFrames": 490,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 521,
+   "voiceEndFrame": 973,
+   "stillFrame": 981,
    "subtitleWindow": [
-    502,
-    1022
+    518,
+    993
    ],
    "sourceWindow": [
-    500,
-    1020
+    514,
+    989
    ],
+   "pauseAfter": 0.55,
    "lines": [
     {
      "text": "分好區",
-     "start": 502,
+     "start": 518,
      "chars": [
-      503,
-      509,
-      516
+      520,
+      525,
+      529
      ]
     },
     {
      "text": "工程師用",
-     "start": 520,
+     "start": 542,
      "chars": [
-      522,
-      529,
-      535,
-      541
+      544,
+      549,
+      554,
+      559
      ]
     },
     {
      "text": "專門的程式語言",
-     "start": 546,
+     "start": 562,
      "chars": [
-      548,
-      554,
-      560,
-      567,
+      564,
+      569,
       573,
-      580,
-      586
+      577,
+      583,
+      588,
+      592
      ]
     },
     {
      "text": "寫出每一塊",
-     "start": 590,
+     "start": 605,
      "chars": [
-      592,
-      599,
-      605,
+      607,
       611,
-      618
+      616,
+      620,
+      624
      ]
     },
     {
      "text": "什麼時候收資料",
-     "start": 622,
+     "start": 627,
      "chars": [
-      624,
-      631,
+      630,
+      634,
       637,
-      643,
-      650,
-      656,
-      662
+      641,
+      646,
+      651,
+      655
      ]
     },
     {
      "text": "算完交給誰",
-     "start": 667,
+     "start": 666,
      "chars": [
-      669,
-      675,
-      682,
-      688,
-      694
+      668,
+      673,
+      678,
+      684,
+      689
      ]
     },
     {
      "text": "像施工說明",
-     "start": 699,
+     "start": 709,
      "chars": [
-      701,
-      707,
-      713,
-      720,
-      726
+      711,
+      718,
+      723,
+      727,
+      732
      ]
     },
     {
      "text": "只寫「這裡一扇",
-     "start": 731,
+     "start": 734,
      "chars": [
-      733,
-      739,
-      739,
-      745,
-      752,
-      758,
-      764
+      736,
+      742,
+      742,
+      754,
+      759,
+      761,
+      766
      ]
     },
     {
@@ -422,810 +1051,2834 @@
      "start": 769,
      "chars": [
       771,
-      777,
-      784,
+      776,
+      781,
+      786,
       790,
-      796,
-      796
+      790
      ]
     },
     {
      "text": "不畫每根釘子",
      "start": 801,
      "chars": [
-      803,
-      809,
-      815,
-      822,
-      828,
-      835
+      804,
+      807,
+      813,
+      817,
+      821,
+      828
      ]
     },
     {
      "text": "寫的是電路",
-     "start": 839,
+     "start": 843,
      "chars": [
-      841,
-      847,
+      845,
+      850,
       854,
-      860,
-      866
+      859,
+      864
      ]
     },
     {
      "text": "該做什麼",
-     "start": 871,
+     "start": 866,
      "chars": [
+      868,
       873,
       879,
-      886,
-      892
+      883
      ]
     },
     {
      "text": "真正的線路",
-     "start": 896,
+     "start": 894,
      "chars": [
-      898,
-      905,
-      911,
-      917,
-      924
+      896,
+      901,
+      906,
+      909,
+      914
      ]
     },
     {
      "text": "之後由設計軟體",
-     "start": 928,
+     "start": 918,
      "chars": [
-      930,
-      937,
-      943,
-      949,
-      956,
-      962,
-      968
+      920,
+      925,
+      929,
+      935,
+      940,
+      944,
+      949
      ]
     },
     {
      "text": "轉出來。",
-     "start": 973,
+     "start": 953,
      "chars": [
-      975,
-      981,
-      988,
-      988
+      955,
+      961,
+      966,
+      966
      ]
     }
    ],
    "keywords": [
     {
      "text": "RTL",
-     "start": 502
+     "start": 518
     },
     {
      "text": "施工說明",
-     "start": 707
+     "start": 718
     }
    ],
    "cues": [
     {
      "id": "split",
      "text": "分好區",
-     "frame": 505
+     "hl": true,
+     "frame": 521,
+     "early": 0
     },
     {
      "id": "code",
      "text": "程式語言",
-     "frame": 569
+     "hl": true,
+     "frame": 578,
+     "early": 0
     },
     {
      "id": "recv",
      "text": "收資料",
-     "frame": 652
+     "hl": true,
+     "frame": 647,
+     "early": 0
     },
     {
      "id": "hand",
      "text": "交給誰",
-     "frame": 684
+     "hl": true,
+     "frame": 680,
+     "early": 0
     },
     {
      "id": "note",
      "text": "像施工說明",
-     "frame": 703
+     "hl": true,
+     "frame": 713,
+     "early": 0
     },
     {
      "id": "door",
      "text": "一扇往外開的門",
-     "frame": 760
+     "hl": true,
+     "frame": 763,
+     "early": 0
     },
     {
      "id": "nail",
      "text": "不畫每根釘子",
-     "frame": 805
+     "hl": true,
+     "frame": 805,
+     "early": 0
     },
     {
      "id": "real",
      "text": "真正的線路",
-     "frame": 900
+     "hl": true,
+     "frame": 897,
+     "early": 0
     },
     {
      "id": "soft",
      "text": "設計軟體",
-     "frame": 951
+     "hl": true,
+     "frame": 936,
+     "early": 0
     },
     {
      "id": "out",
      "text": "轉出來",
-     "frame": 977
+     "hl": true,
+     "frame": 956,
+     "early": 0
     }
    ],
+   "hash": "ed4711eedb96-0e1ac19ab2",
    "sub": "分好區\n工程師用\n專門的程式語言\n寫出每一塊\n什麼時候收資料\n算完交給誰\n像施工說明\n只寫「這裡一扇\n往外開的門」\n不畫每根釘子\n寫的是電路\n該做什麼\n真正的線路\n之後由設計軟體\n轉出來。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.921,
+    "minScore": 0.029,
+    "onsetMedianMs": 20,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 0.86,
+      "start": 0.84,
+      "ch": "工",
+      "errMs": -20
+     },
+     {
+      "onset": 2.91,
+      "start": 2.94,
+      "ch": "寫",
+      "errMs": 30
+     },
+     {
+      "onset": 4.96,
+      "start": 4.98,
+      "ch": "算",
+      "errMs": 20
+     },
+     {
+      "onset": 6.39,
+      "start": 6.42,
+      "ch": "像",
+      "errMs": 30
+     },
+     {
+      "onset": 7.86,
+      "start": 7.86,
+      "ch": "這",
+      "errMs": 0
+     },
+     {
+      "onset": 9.52,
+      "start": 9.5,
+      "ch": "不",
+      "errMs": -20
+     },
+     {
+      "onset": 10.86,
+      "start": 10.88,
+      "ch": "寫",
+      "errMs": 20
+     },
+     {
+      "onset": 12.58,
+      "start": 12.58,
+      "ch": "真",
+      "errMs": 0
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "分",
+     "start": 0.04,
+     "end": 0.16,
+     "score": 0.999
+    },
+    {
+     "text": "好",
+     "start": 0.2,
+     "end": 0.34,
+     "score": 0.998
+    },
+    {
+     "text": "區",
+     "start": 0.36,
+     "end": 0.48,
+     "score": 1
+    },
+    {
+     "text": "工",
+     "start": 0.84,
+     "end": 0.98,
+     "score": 1
+    },
+    {
+     "text": "程",
+     "start": 1,
+     "end": 1.16,
+     "score": 0.837
+    },
+    {
+     "text": "師",
+     "start": 1.18,
+     "end": 1.28,
+     "score": 0.962
+    },
+    {
+     "text": "用",
+     "start": 1.36,
+     "end": 1.48,
+     "score": 1
+    },
+    {
+     "text": "專",
+     "start": 1.52,
+     "end": 1.64,
+     "score": 0.938
+    },
+    {
+     "text": "門",
+     "start": 1.68,
+     "end": 1.78,
+     "score": 0.666
+    },
+    {
+     "text": "的",
+     "start": 1.82,
+     "end": 1.88,
+     "score": 0.999
+    },
+    {
+     "text": "程",
+     "start": 1.94,
+     "end": 2.12,
+     "score": 0.911
+    },
+    {
+     "text": "式",
+     "start": 2.16,
+     "end": 2.24,
+     "score": 0.999
+    },
+    {
+     "text": "語",
+     "start": 2.32,
+     "end": 2.38,
+     "score": 0.971
+    },
+    {
+     "text": "言",
+     "start": 2.46,
+     "end": 2.62,
+     "score": 0.995
+    },
+    {
+     "text": "寫",
+     "start": 2.94,
+     "end": 3.04,
+     "score": 0.999
+    },
+    {
+     "text": "出",
+     "start": 3.08,
+     "end": 3.18,
+     "score": 0.997
+    },
+    {
+     "text": "每",
+     "start": 3.24,
+     "end": 3.36,
+     "score": 0.999
+    },
+    {
+     "text": "一",
+     "start": 3.38,
+     "end": 3.42,
+     "score": 0.128
+    },
+    {
+     "text": "塊",
+     "start": 3.5,
+     "end": 3.66,
+     "score": 0.999
+    },
+    {
+     "text": "什",
+     "start": 3.7,
+     "end": 3.8,
+     "score": 0.965
+    },
+    {
+     "text": "麼",
+     "start": 3.84,
+     "end": 3.88,
+     "score": 1
+    },
+    {
+     "text": "時",
+     "start": 3.96,
+     "end": 4.02,
+     "score": 0.998
+    },
+    {
+     "text": "候",
+     "start": 4.08,
+     "end": 4.18,
+     "score": 1
+    },
+    {
+     "text": "收",
+     "start": 4.24,
+     "end": 4.36,
+     "score": 0.994
+    },
+    {
+     "text": "資",
+     "start": 4.4,
+     "end": 4.5,
+     "score": 0.999
+    },
+    {
+     "text": "料",
+     "start": 4.56,
+     "end": 4.74,
+     "score": 0.978
+    },
+    {
+     "text": "算",
+     "start": 4.98,
+     "end": 5.12,
+     "score": 0.927
+    },
+    {
+     "text": "完",
+     "start": 5.16,
+     "end": 5.28,
+     "score": 0.998
+    },
+    {
+     "text": "交",
+     "start": 5.32,
+     "end": 5.46,
+     "score": 0.997
+    },
+    {
+     "text": "給",
+     "start": 5.5,
+     "end": 5.6,
+     "score": 0.999
+    },
+    {
+     "text": "誰",
+     "start": 5.68,
+     "end": 5.84,
+     "score": 0.062
+    },
+    {
+     "text": "像",
+     "start": 6.42,
+     "end": 6.6,
+     "score": 0.991
+    },
+    {
+     "text": "施",
+     "start": 6.64,
+     "end": 6.72,
+     "score": 0.875
+    },
+    {
+     "text": "工",
+     "start": 6.8,
+     "end": 6.92,
+     "score": 0.999
+    },
+    {
+     "text": "說",
+     "start": 6.96,
+     "end": 7.04,
+     "score": 0.749
+    },
+    {
+     "text": "明",
+     "start": 7.1,
+     "end": 7.24,
+     "score": 0.898
+    },
+    {
+     "text": "只",
+     "start": 7.26,
+     "end": 7.36,
+     "score": 0.677
+    },
+    {
+     "text": "寫",
+     "start": 7.44,
+     "end": 7.56,
+     "score": 0.998
+    },
+    {
+     "text": "這",
+     "start": 7.86,
+     "end": 7.94,
+     "score": 0.902
+    },
+    {
+     "text": "裡",
+     "start": 8,
+     "end": 8.06,
+     "score": 0.999
+    },
+    {
+     "text": "一",
+     "start": 8.1,
+     "end": 8.14,
+     "score": 0.029
+    },
+    {
+     "text": "扇",
+     "start": 8.24,
+     "end": 8.38,
+     "score": 0.862
+    },
+    {
+     "text": "往",
+     "start": 8.42,
+     "end": 8.56,
+     "score": 0.995
+    },
+    {
+     "text": "外",
+     "start": 8.6,
+     "end": 8.72,
+     "score": 0.998
+    },
+    {
+     "text": "開",
+     "start": 8.76,
+     "end": 8.9,
+     "score": 0.999
+    },
+    {
+     "text": "的",
+     "start": 8.92,
+     "end": 8.98,
+     "score": 0.999
+    },
+    {
+     "text": "門",
+     "start": 9.04,
+     "end": 9.18,
+     "score": 0.999
+    },
+    {
+     "text": "不",
+     "start": 9.5,
+     "end": 9.56,
+     "score": 0.999
+    },
+    {
+     "text": "畫",
+     "start": 9.62,
+     "end": 9.72,
+     "score": 1
+    },
+    {
+     "text": "每",
+     "start": 9.82,
+     "end": 9.92,
+     "score": 0.999
+    },
+    {
+     "text": "根",
+     "start": 9.94,
+     "end": 10.06,
+     "score": 0.998
+    },
+    {
+     "text": "釘",
+     "start": 10.1,
+     "end": 10.26,
+     "score": 0.955
+    },
+    {
+     "text": "子",
+     "start": 10.3,
+     "end": 10.4,
+     "score": 1
+    },
+    {
+     "text": "寫",
+     "start": 10.88,
+     "end": 10.98,
+     "score": 0.998
+    },
+    {
+     "text": "的",
+     "start": 11.04,
+     "end": 11.1,
+     "score": 0.998
+    },
+    {
+     "text": "是",
+     "start": 11.18,
+     "end": 11.26,
+     "score": 0.998
+    },
+    {
+     "text": "電",
+     "start": 11.34,
+     "end": 11.48,
+     "score": 1
+    },
+    {
+     "text": "路",
+     "start": 11.52,
+     "end": 11.58,
+     "score": 0.999
+    },
+    {
+     "text": "該",
+     "start": 11.66,
+     "end": 11.78,
+     "score": 0.997
+    },
+    {
+     "text": "做",
+     "start": 11.82,
+     "end": 11.92,
+     "score": 0.999
+    },
+    {
+     "text": "什",
+     "start": 12,
+     "end": 12.12,
+     "score": 0.997
+    },
+    {
+     "text": "麼",
+     "start": 12.14,
+     "end": 12.2,
+     "score": 1
+    },
+    {
+     "text": "真",
+     "start": 12.58,
+     "end": 12.7,
+     "score": 0.995
+    },
+    {
+     "text": "正",
+     "start": 12.74,
+     "end": 12.88,
+     "score": 0.828
+    },
+    {
+     "text": "的",
+     "start": 12.9,
+     "end": 12.96,
+     "score": 0.999
+    },
+    {
+     "text": "線",
+     "start": 13.02,
+     "end": 13.16,
+     "score": 0.999
+    },
+    {
+     "text": "路",
+     "start": 13.2,
+     "end": 13.28,
+     "score": 0.999
+    },
+    {
+     "text": "之",
+     "start": 13.38,
+     "end": 13.46,
+     "score": 0.671
+    },
+    {
+     "text": "後",
+     "start": 13.54,
+     "end": 13.66,
+     "score": 1
+    },
+    {
+     "text": "由",
+     "start": 13.7,
+     "end": 13.82,
+     "score": 1
+    },
+    {
+     "text": "設",
+     "start": 13.88,
+     "end": 13.96,
+     "score": 0.985
+    },
+    {
+     "text": "計",
+     "start": 14.04,
+     "end": 14.12,
+     "score": 0.998
+    },
+    {
+     "text": "軟",
+     "start": 14.2,
+     "end": 14.32,
+     "score": 0.499
+    },
+    {
+     "text": "體",
+     "start": 14.36,
+     "end": 14.46,
+     "score": 0.999
+    },
+    {
+     "text": "轉",
+     "start": 14.54,
+     "end": 14.68,
+     "score": 0.732
+    },
+    {
+     "text": "出",
+     "start": 14.74,
+     "end": 14.84,
+     "score": 0.962
+    },
+    {
+     "text": "來",
+     "start": 14.9,
+     "end": 15.06,
+     "score": 0.999
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.2,
+    0.36,
+    0.84,
+    1,
+    1.18,
+    1.36,
+    1.52,
+    1.68,
+    1.82,
+    1.94,
+    2.16,
+    2.32,
+    2.46,
+    2.94,
+    3.08,
+    3.24,
+    3.38,
+    3.5,
+    3.7,
+    3.84,
+    3.96,
+    4.08,
+    4.24,
+    4.4,
+    4.56,
+    4.98,
+    5.16,
+    5.32,
+    5.5,
+    5.68,
+    6.42,
+    6.64,
+    6.8,
+    6.96,
+    7.1,
+    7.26,
+    7.44,
+    7.86,
+    8,
+    8.1,
+    8.24,
+    8.42,
+    8.6,
+    8.76,
+    8.92,
+    9.04,
+    9.5,
+    9.62,
+    9.82,
+    9.94,
+    10.1,
+    10.3,
+    10.88,
+    11.04,
+    11.18,
+    11.34,
+    11.52,
+    11.66,
+    11.82,
+    12,
+    12.14,
+    12.58,
+    12.74,
+    12.9,
+    13.02,
+    13.2,
+    13.38,
+    13.54,
+    13.7,
+    13.88,
+    14.04,
+    14.2,
+    14.36,
+    14.54,
+    14.74,
+    14.9
+   ]
   },
   {
    "id": "s4",
-   "audio": null,
-   "audioFrame": 1025,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 1020,
-   "durationFrames": 507,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1025,
-   "voiceEndFrame": 1503,
-   "stillFrame": 1526,
+   "audio": "audio/tech-ic-arch/04-s4.wav",
+   "audioFrame": 995,
+   "audioSec": 15.76,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 981,
+   "durationFrames": 508,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 996,
+   "voiceEndFrame": 1467,
+   "stillFrame": 1474,
    "subtitleWindow": [
-    1022,
-    1529
+    993,
+    1486
    ],
    "sourceWindow": [
-    1020,
-    1527
+    989,
+    1482
    ],
+   "pauseAfter": 0.55,
    "lines": [
     {
      "text": "不是每塊",
-     "start": 1022,
+     "start": 993,
      "chars": [
-      1023,
-      1029,
-      1036,
-      1042
+      995,
+      999,
+      1003,
+      1007
      ]
     },
     {
      "text": "都自己寫",
-     "start": 1046,
+     "start": 1011,
      "chars": [
-      1048,
-      1055,
-      1061,
-      1068
+      1013,
+      1017,
+      1022,
+      1028
      ]
     },
     {
      "text": "處理器核心",
-     "start": 1072,
+     "start": 1046,
      "chars": [
-      1074,
-      1080,
-      1087,
-      1093,
-      1099
+      1048,
+      1053,
+      1057,
+      1062,
+      1067
      ]
     },
     {
      "text": "接USB這些",
-     "start": 1104,
+     "start": 1078,
      "chars": [
-      1106,
-      1112,
-      1119,
-      1125,
-      1131,
-      1138
+      1081,
+      1087,
+      1090,
+      1096,
+      1101,
+      1106
      ]
     },
     {
      "text": "很多晶片",
-     "start": 1142,
+     "start": 1110,
      "chars": [
-      1144,
-      1150,
-      1157,
-      1163
+      1112,
+      1116,
+      1120,
+      1125
      ]
     },
     {
      "text": "都要的區塊",
-     "start": 1168,
+     "start": 1128,
      "chars": [
-      1170,
-      1176,
-      1182,
-      1189,
-      1195
+      1130,
+      1134,
+      1138,
+      1142,
+      1147
      ]
     },
     {
      "text": "可以付授權費",
-     "start": 1199,
+     "start": 1159,
      "chars": [
-      1201,
-      1208,
-      1214,
-      1221,
-      1227,
-      1233
+      1161,
+      1165,
+      1169,
+      1174,
+      1179,
+      1184
      ]
     },
     {
      "text": "買現成的",
-     "start": 1238,
+     "start": 1188,
      "chars": [
-      1240,
-      1246,
-      1252,
-      1259
+      1190,
+      1196,
+      1201,
+      1207
      ]
     },
     {
      "text": "像樂高零件包",
-     "start": 1263,
+     "start": 1225,
      "chars": [
-      1265,
-      1272,
-      1278,
-      1284,
-      1291,
-      1297
+      1227,
+      1233,
+      1237,
+      1242,
+      1247,
+      1253
      ]
     },
     {
      "text": "零件做好",
-     "start": 1301,
+     "start": 1265,
      "chars": [
-      1303,
-      1310,
-      1316,
-      1323
+      1267,
+      1272,
+      1278,
+      1283
      ]
     },
     {
      "text": "接口對得上",
-     "start": 1327,
+     "start": 1292,
      "chars": [
-      1329,
-      1335,
-      1342,
-      1348,
-      1354
+      1294,
+      1299,
+      1304,
+      1309,
+      1313
      ]
     },
     {
      "text": "拼上就能用",
-     "start": 1359,
+     "start": 1323,
      "chars": [
-      1361,
-      1367,
-      1374,
-      1380,
-      1386
+      1325,
+      1331,
+      1336,
+      1340,
+      1345
      ]
     },
     {
      "text": "晶片買現成區塊",
-     "start": 1391,
+     "start": 1366,
      "chars": [
+      1368,
+      1373,
+      1379,
+      1384,
+      1388,
       1393,
-      1399,
-      1405,
-      1412,
-      1418,
-      1425,
-      1431
+      1399
      ]
     },
     {
      "text": "省下重寫",
-     "start": 1435,
+     "start": 1410,
      "chars": [
-      1437,
-      1444,
-      1450,
-      1456
+      1412,
+      1417,
+      1423,
+      1429
      ]
     },
     {
      "text": "和重驗的時間。",
-     "start": 1461,
+     "start": 1432,
      "chars": [
-      1463,
-      1469,
-      1476,
-      1482,
-      1488,
-      1495,
-      1495
+      1434,
+      1439,
+      1445,
+      1449,
+      1453,
+      1458,
+      1458
      ]
     }
    ],
    "keywords": [
     {
      "text": "矽智財（IP）",
-     "start": 1022
+     "start": 993
     },
     {
      "text": "現成區塊",
-     "start": 1412
+     "start": 1384
     }
    ],
    "cues": [
     {
      "id": "hole",
      "text": "不是每塊",
-     "frame": 1025
+     "hl": true,
+     "frame": 996,
+     "early": 0
     },
     {
      "id": "core",
      "text": "處理器核心",
-     "frame": 1076
+     "hl": true,
+     "frame": 1050,
+     "early": 0
     },
     {
      "id": "usb",
      "text": "USB",
-     "frame": 1114
+     "hl": true,
+     "frame": 1088,
+     "early": 0
     },
     {
      "id": "fee",
      "text": "授權費",
-     "frame": 1223
+     "hl": true,
+     "frame": 1176,
+     "early": 0
     },
     {
      "id": "buy",
      "text": "買現成的",
-     "frame": 1242
+     "hl": true,
+     "frame": 1192,
+     "early": 0
     },
     {
      "id": "pack",
      "text": "零件包",
-     "frame": 1286
+     "hl": true,
+     "frame": 1243,
+     "early": 0
     },
     {
      "id": "fit",
      "text": "接口對得上",
-     "frame": 1331
+     "hl": true,
+     "frame": 1296,
+     "early": 0
     },
     {
      "id": "snap",
      "text": "拼上就能用",
-     "frame": 1363
+     "hl": true,
+     "frame": 1326,
+     "early": 0
     },
     {
      "id": "save",
      "text": "省下重寫",
-     "frame": 1439
+     "hl": true,
+     "frame": 1413,
+     "early": 0
     },
     {
      "id": "redo",
      "text": "重驗",
-     "frame": 1471
+     "hl": true,
+     "frame": 1440,
+     "early": 0
     }
    ],
+   "hash": "122dc4dc1efe-0e1ac19ab2",
    "sub": "不是每塊\n都自己寫\n處理器核心\n接USB這些\n很多晶片\n都要的區塊\n可以付授權費\n買現成的\n像樂高零件包\n零件做好\n接口對得上\n拼上就能用\n晶片買現成區塊\n省下重寫\n和重驗的時間。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.936,
+    "minScore": 0.089,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 20,
+    "onsetCheck": [
+     {
+      "onset": 1.82,
+      "start": 1.82,
+      "ch": "處",
+      "errMs": 0
+     },
+     {
+      "onset": 2.9,
+      "start": 2.9,
+      "ch": "接",
+      "errMs": 0
+     },
+     {
+      "onset": 5.58,
+      "start": 5.58,
+      "ch": "可",
+      "errMs": 0
+     },
+     {
+      "onset": 7.76,
+      "start": 7.78,
+      "ch": "像",
+      "errMs": 20
+     },
+     {
+      "onset": 9.14,
+      "start": 9.12,
+      "ch": "零",
+      "errMs": -20
+     },
+     {
+      "onset": 10.04,
+      "start": 10.02,
+      "ch": "接",
+      "errMs": -20
+     },
+     {
+      "onset": 11.05,
+      "start": 11.04,
+      "ch": "拼",
+      "errMs": -10
+     },
+     {
+      "onset": 12.49,
+      "start": 12.48,
+      "ch": "晶",
+      "errMs": -10
+     },
+     {
+      "onset": 13.92,
+      "start": 13.94,
+      "ch": "省",
+      "errMs": 20
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "不",
+     "start": 0.04,
+     "end": 0.12,
+     "score": 1
+    },
+    {
+     "text": "是",
+     "start": 0.18,
+     "end": 0.26,
+     "score": 0.999
+    },
+    {
+     "text": "每",
+     "start": 0.32,
+     "end": 0.42,
+     "score": 0.999
+    },
+    {
+     "text": "塊",
+     "start": 0.46,
+     "end": 0.6,
+     "score": 0.999
+    },
+    {
+     "text": "都",
+     "start": 0.64,
+     "end": 0.74,
+     "score": 0.699
+    },
+    {
+     "text": "自",
+     "start": 0.78,
+     "end": 0.88,
+     "score": 0.999
+    },
+    {
+     "text": "己",
+     "start": 0.94,
+     "end": 1.02,
+     "score": 0.999
+    },
+    {
+     "text": "寫",
+     "start": 1.14,
+     "end": 1.26,
+     "score": 0.997
+    },
+    {
+     "text": "處",
+     "start": 1.82,
+     "end": 1.92,
+     "score": 0.904
+    },
+    {
+     "text": "理",
+     "start": 1.98,
+     "end": 2.04,
+     "score": 0.998
+    },
+    {
+     "text": "器",
+     "start": 2.1,
+     "end": 2.2,
+     "score": 0.993
+    },
+    {
+     "text": "核",
+     "start": 2.28,
+     "end": 2.36,
+     "score": 0.999
+    },
+    {
+     "text": "心",
+     "start": 2.46,
+     "end": 2.64,
+     "score": 1
+    },
+    {
+     "text": "接",
+     "start": 2.9,
+     "end": 3,
+     "score": 0.987
+    },
+    {
+     "text": "U",
+     "start": 3.1,
+     "end": 3.18,
+     "score": 0.089
+    },
+    {
+     "text": "S",
+     "start": 3.22,
+     "end": 3.32,
+     "score": 0.959
+    },
+    {
+     "text": "B",
+     "start": 3.42,
+     "end": 3.5,
+     "score": 0.975
+    },
+    {
+     "text": "這",
+     "start": 3.58,
+     "end": 3.66,
+     "score": 0.539
+    },
+    {
+     "text": "些",
+     "start": 3.74,
+     "end": 3.84,
+     "score": 0.997
+    },
+    {
+     "text": "很",
+     "start": 3.94,
+     "end": 4.04,
+     "score": 1
+    },
+    {
+     "text": "多",
+     "start": 4.08,
+     "end": 4.16,
+     "score": 0.986
+    },
+    {
+     "text": "晶",
+     "start": 4.22,
+     "end": 4.36,
+     "score": 0.928
+    },
+    {
+     "text": "片",
+     "start": 4.38,
+     "end": 4.52,
+     "score": 0.967
+    },
+    {
+     "text": "都",
+     "start": 4.54,
+     "end": 4.64,
+     "score": 0.936
+    },
+    {
+     "text": "要",
+     "start": 4.68,
+     "end": 4.8,
+     "score": 0.999
+    },
+    {
+     "text": "的",
+     "start": 4.82,
+     "end": 4.88,
+     "score": 0.999
+    },
+    {
+     "text": "區",
+     "start": 4.94,
+     "end": 5.04,
+     "score": 1
+    },
+    {
+     "text": "塊",
+     "start": 5.12,
+     "end": 5.3,
+     "score": 0.999
+    },
+    {
+     "text": "可",
+     "start": 5.58,
+     "end": 5.66,
+     "score": 1
+    },
+    {
+     "text": "以",
+     "start": 5.7,
+     "end": 5.76,
+     "score": 1
+    },
+    {
+     "text": "付",
+     "start": 5.84,
+     "end": 5.92,
+     "score": 0.999
+    },
+    {
+     "text": "授",
+     "start": 6.02,
+     "end": 6.14,
+     "score": 0.907
+    },
+    {
+     "text": "權",
+     "start": 6.18,
+     "end": 6.32,
+     "score": 0.997
+    },
+    {
+     "text": "費",
+     "start": 6.36,
+     "end": 6.5,
+     "score": 1
+    },
+    {
+     "text": "買",
+     "start": 6.56,
+     "end": 6.7,
+     "score": 0.972
+    },
+    {
+     "text": "現",
+     "start": 6.74,
+     "end": 6.88,
+     "score": 0.999
+    },
+    {
+     "text": "成",
+     "start": 6.92,
+     "end": 7.08,
+     "score": 0.851
+    },
+    {
+     "text": "的",
+     "start": 7.1,
+     "end": 7.18,
+     "score": 0.999
+    },
+    {
+     "text": "像",
+     "start": 7.78,
+     "end": 7.94,
+     "score": 0.996
+    },
+    {
+     "text": "樂",
+     "start": 7.98,
+     "end": 8.04,
+     "score": 0.987
+    },
+    {
+     "text": "高",
+     "start": 8.12,
+     "end": 8.26,
+     "score": 0.998
+    },
+    {
+     "text": "零",
+     "start": 8.28,
+     "end": 8.42,
+     "score": 0.851
+    },
+    {
+     "text": "件",
+     "start": 8.44,
+     "end": 8.58,
+     "score": 0.999
+    },
+    {
+     "text": "包",
+     "start": 8.64,
+     "end": 8.82,
+     "score": 0.998
+    },
+    {
+     "text": "零",
+     "start": 9.12,
+     "end": 9.28,
+     "score": 0.897
+    },
+    {
+     "text": "件",
+     "start": 9.28,
+     "end": 9.42,
+     "score": 0.936
+    },
+    {
+     "text": "做",
+     "start": 9.48,
+     "end": 9.58,
+     "score": 0.998
+    },
+    {
+     "text": "好",
+     "start": 9.66,
+     "end": 9.82,
+     "score": 0.999
+    },
+    {
+     "text": "接",
+     "start": 10.02,
+     "end": 10.12,
+     "score": 0.995
+    },
+    {
+     "text": "口",
+     "start": 10.18,
+     "end": 10.32,
+     "score": 0.999
+    },
+    {
+     "text": "對",
+     "start": 10.34,
+     "end": 10.46,
+     "score": 1
+    },
+    {
+     "text": "得",
+     "start": 10.5,
+     "end": 10.56,
+     "score": 0.997
+    },
+    {
+     "text": "上",
+     "start": 10.64,
+     "end": 10.82,
+     "score": 0.994
+    },
+    {
+     "text": "拼",
+     "start": 11.04,
+     "end": 11.18,
+     "score": 0.942
+    },
+    {
+     "text": "上",
+     "start": 11.24,
+     "end": 11.38,
+     "score": 0.988
+    },
+    {
+     "text": "就",
+     "start": 11.4,
+     "end": 11.5,
+     "score": 0.991
+    },
+    {
+     "text": "能",
+     "start": 11.54,
+     "end": 11.68,
+     "score": 0.932
+    },
+    {
+     "text": "用",
+     "start": 11.72,
+     "end": 11.88,
+     "score": 0.998
+    },
+    {
+     "text": "晶",
+     "start": 12.48,
+     "end": 12.62,
+     "score": 0.924
+    },
+    {
+     "text": "片",
+     "start": 12.64,
+     "end": 12.8,
+     "score": 0.872
+    },
+    {
+     "text": "買",
+     "start": 12.84,
+     "end": 12.94,
+     "score": 0.996
+    },
+    {
+     "text": "現",
+     "start": 13,
+     "end": 13.12,
+     "score": 0.999
+    },
+    {
+     "text": "成",
+     "start": 13.16,
+     "end": 13.3,
+     "score": 0.917
+    },
+    {
+     "text": "區",
+     "start": 13.32,
+     "end": 13.42,
+     "score": 1
+    },
+    {
+     "text": "塊",
+     "start": 13.5,
+     "end": 13.68,
+     "score": 0.993
+    },
+    {
+     "text": "省",
+     "start": 13.94,
+     "end": 14.1,
+     "score": 0.858
+    },
+    {
+     "text": "下",
+     "start": 14.12,
+     "end": 14.22,
+     "score": 1
+    },
+    {
+     "text": "重",
+     "start": 14.3,
+     "end": 14.46,
+     "score": 0.6
+    },
+    {
+     "text": "寫",
+     "start": 14.5,
+     "end": 14.62,
+     "score": 0.908
+    },
+    {
+     "text": "和",
+     "start": 14.7,
+     "end": 14.76,
+     "score": 0.5
+    },
+    {
+     "text": "重",
+     "start": 14.84,
+     "end": 15,
+     "score": 0.601
+    },
+    {
+     "text": "驗",
+     "start": 15.04,
+     "end": 15.16,
+     "score": 0.998
+    },
+    {
+     "text": "的",
+     "start": 15.18,
+     "end": 15.24,
+     "score": 0.999
+    },
+    {
+     "text": "時",
+     "start": 15.32,
+     "end": 15.42,
+     "score": 0.906
+    },
+    {
+     "text": "間",
+     "start": 15.48,
+     "end": 15.66,
+     "score": 0.981
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.18,
+    0.32,
+    0.46,
+    0.64,
+    0.78,
+    0.94,
+    1.14,
+    1.82,
+    1.98,
+    2.1,
+    2.28,
+    2.46,
+    2.9,
+    3.1,
+    3.22,
+    3.42,
+    3.58,
+    3.74,
+    3.94,
+    4.08,
+    4.22,
+    4.38,
+    4.54,
+    4.68,
+    4.82,
+    4.94,
+    5.12,
+    5.58,
+    5.7,
+    5.84,
+    6.02,
+    6.18,
+    6.36,
+    6.56,
+    6.74,
+    6.92,
+    7.1,
+    7.78,
+    7.98,
+    8.12,
+    8.28,
+    8.44,
+    8.64,
+    9.12,
+    9.28,
+    9.48,
+    9.66,
+    10.02,
+    10.18,
+    10.34,
+    10.5,
+    10.64,
+    11.04,
+    11.24,
+    11.4,
+    11.54,
+    11.72,
+    12.48,
+    12.64,
+    12.84,
+    13,
+    13.16,
+    13.32,
+    13.5,
+    13.94,
+    14.12,
+    14.3,
+    14.5,
+    14.7,
+    14.84,
+    15.04,
+    15.18,
+    15.32,
+    15.48
+   ]
   },
   {
    "id": "s5",
-   "audio": null,
-   "audioFrame": 1532,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 1527,
-   "durationFrames": 214,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1532,
-   "voiceEndFrame": 1717,
-   "stillFrame": 1740,
+   "audio": "audio/tech-ic-arch/05-s5.wav",
+   "audioFrame": 1488,
+   "audioSec": 5.4,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1474,
+   "durationFrames": 198,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1489,
+   "voiceEndFrame": 1649,
+   "stillFrame": 1657,
    "subtitleWindow": [
-    1529,
-    1743
+    1486,
+    1669
    ],
    "sourceWindow": [
-    1527,
-    1741
+    1482,
+    1665
    ],
+   "pauseAfter": 0.55,
    "lines": [
     {
      "text": "要買哪幾塊",
-     "start": 1529,
+     "start": 1486,
      "chars": [
-      1530,
-      1536,
-      1543,
-      1549,
-      1556
+      1488,
+      1493,
+      1497,
+      1502,
+      1506
      ]
     },
     {
      "text": "分區時就得決定",
-     "start": 1560,
+     "start": 1516,
      "chars": [
-      1562,
-      1568,
-      1575,
-      1581,
-      1587,
-      1594,
-      1600
+      1518,
+      1523,
+      1528,
+      1532,
+      1537,
+      1541,
+      1547
      ]
     },
     {
      "text": "因為買來的",
-     "start": 1605,
+     "start": 1560,
      "chars": [
-      1607,
-      1613,
-      1619,
-      1626,
-      1632
+      1562,
+      1566,
+      1571,
+      1575,
+      1579
      ]
     },
     {
      "text": "接口是固定的",
-     "start": 1636,
+     "start": 1580,
      "chars": [
-      1638,
-      1645,
-      1651,
-      1658,
-      1664,
-      1670
+      1582,
+      1587,
+      1592,
+      1596,
+      1600,
+      1605
      ]
     },
     {
      "text": "格局要配合它。",
-     "start": 1675,
+     "start": 1616,
      "chars": [
-      1677,
-      1683,
-      1689,
-      1696,
-      1702,
-      1709,
-      1709
+      1618,
+      1623,
+      1626,
+      1631,
+      1636,
+      1640,
+      1640
      ]
     }
    ],
    "keywords": [
     {
      "text": "我們的整理",
-     "start": 1529
+     "start": 1486
     }
    ],
    "cues": [
     {
      "id": "which",
      "text": "要買哪幾塊",
-     "frame": 1532
+     "hl": true,
+     "frame": 1489,
+     "early": 0
     },
     {
      "id": "when",
      "text": "分區時",
-     "frame": 1564
+     "hl": true,
+     "frame": 1520,
+     "early": 0
     },
     {
      "id": "fixed",
      "text": "接口是固定的",
-     "frame": 1640
+     "hl": true,
+     "frame": 1583,
+     "early": 0
     },
     {
      "id": "fit",
      "text": "格局要配合它",
-     "frame": 1679
+     "hl": true,
+     "frame": 1619,
+     "early": 0
     }
    ],
+   "hash": "d465bb79ffbb-0e1ac19ab2",
    "sub": "要買哪幾塊\n分區時就得決定\n因為買來的\n接口是固定的\n格局要配合它。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.972,
+    "minScore": 0.651,
+    "onsetMedianMs": 10,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 1.07,
+      "start": 1.06,
+      "ch": "分",
+      "errMs": -10
+     },
+     {
+      "onset": 2.55,
+      "start": 2.52,
+      "ch": "因",
+      "errMs": -30
+     },
+     {
+      "onset": 4.39,
+      "start": 4.38,
+      "ch": "格",
+      "errMs": -10
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "要",
+     "start": 0.04,
+     "end": 0.16,
+     "score": 0.739
+    },
+    {
+     "text": "買",
+     "start": 0.2,
+     "end": 0.3,
+     "score": 0.998
+    },
+    {
+     "text": "哪",
+     "start": 0.34,
+     "end": 0.4,
+     "score": 0.997
+    },
+    {
+     "text": "幾",
+     "start": 0.5,
+     "end": 0.58,
+     "score": 0.999
+    },
+    {
+     "text": "塊",
+     "start": 0.64,
+     "end": 0.84,
+     "score": 0.999
+    },
+    {
+     "text": "分",
+     "start": 1.06,
+     "end": 1.16,
+     "score": 0.999
+    },
+    {
+     "text": "區",
+     "start": 1.2,
+     "end": 1.28,
+     "score": 1
+    },
+    {
+     "text": "時",
+     "start": 1.38,
+     "end": 1.46,
+     "score": 0.891
+    },
+    {
+     "text": "就",
+     "start": 1.52,
+     "end": 1.64,
+     "score": 0.651
+    },
+    {
+     "text": "得",
+     "start": 1.68,
+     "end": 1.74,
+     "score": 0.997
+    },
+    {
+     "text": "決",
+     "start": 1.82,
+     "end": 1.92,
+     "score": 0.999
+    },
+    {
+     "text": "定",
+     "start": 2,
+     "end": 2.16,
+     "score": 0.998
+    },
+    {
+     "text": "因",
+     "start": 2.52,
+     "end": 2.62,
+     "score": 0.999
+    },
+    {
+     "text": "為",
+     "start": 2.66,
+     "end": 2.76,
+     "score": 1
+    },
+    {
+     "text": "買",
+     "start": 2.8,
+     "end": 2.92,
+     "score": 0.999
+    },
+    {
+     "text": "來",
+     "start": 2.94,
+     "end": 3.04,
+     "score": 0.997
+    },
+    {
+     "text": "的",
+     "start": 3.08,
+     "end": 3.14,
+     "score": 0.998
+    },
+    {
+     "text": "接",
+     "start": 3.18,
+     "end": 3.28,
+     "score": 0.996
+    },
+    {
+     "text": "口",
+     "start": 3.36,
+     "end": 3.46,
+     "score": 0.998
+    },
+    {
+     "text": "是",
+     "start": 3.52,
+     "end": 3.6,
+     "score": 0.992
+    },
+    {
+     "text": "固",
+     "start": 3.64,
+     "end": 3.72,
+     "score": 0.999
+    },
+    {
+     "text": "定",
+     "start": 3.78,
+     "end": 3.94,
+     "score": 0.994
+    },
+    {
+     "text": "的",
+     "start": 3.96,
+     "end": 4.04,
+     "score": 0.999
+    },
+    {
+     "text": "格",
+     "start": 4.38,
+     "end": 4.46,
+     "score": 1
+    },
+    {
+     "text": "局",
+     "start": 4.54,
+     "end": 4.6,
+     "score": 0.997
+    },
+    {
+     "text": "要",
+     "start": 4.66,
+     "end": 4.78,
+     "score": 0.998
+    },
+    {
+     "text": "配",
+     "start": 4.8,
+     "end": 4.94,
+     "score": 0.975
+    },
+    {
+     "text": "合",
+     "start": 4.98,
+     "end": 5.04,
+     "score": 1
+    },
+    {
+     "text": "它",
+     "start": 5.12,
+     "end": 5.22,
+     "score": 0.973
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.2,
+    0.34,
+    0.5,
+    0.64,
+    1.06,
+    1.2,
+    1.38,
+    1.52,
+    1.68,
+    1.82,
+    2,
+    2.52,
+    2.66,
+    2.8,
+    2.94,
+    3.08,
+    3.18,
+    3.36,
+    3.52,
+    3.64,
+    3.78,
+    3.96,
+    4.38,
+    4.54,
+    4.66,
+    4.8,
+    4.98,
+    5.12
+   ]
   },
   {
    "id": "s6",
-   "audio": null,
-   "audioFrame": 1746,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 1741,
-   "durationFrames": 214,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1746,
-   "voiceEndFrame": 1931,
-   "stillFrame": 1954,
+   "audio": "audio/tech-ic-arch/06-s6.wav",
+   "audioFrame": 1671,
+   "audioSec": 5.51,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1657,
+   "durationFrames": 201,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1672,
+   "voiceEndFrame": 1836,
+   "stillFrame": 1843,
    "subtitleWindow": [
-    1743,
-    1957
+    1669,
+    1855
    ],
    "sourceWindow": [
-    1741,
-    1955
+    1665,
+    1851
    ],
+   "pauseAfter": 0.55,
    "lines": [
     {
      "text": "台灣的晶心科",
-     "start": 1743,
+     "start": 1669,
      "chars": [
-      1744,
-      1750,
-      1757,
-      1763,
-      1770,
-      1776
+      1671,
+      1676,
+      1680,
+      1683,
+      1688,
+      1694
      ]
     },
     {
      "text": "賣處理器核心",
-     "start": 1780,
+     "start": 1697,
      "chars": [
-      1782,
-      1789,
-      1795,
-      1801,
-      1808,
-      1814
+      1699,
+      1705,
+      1709,
+      1713,
+      1719,
+      1725
      ]
     },
     {
      "text": "力旺賣存",
-     "start": 1819,
+     "start": 1738,
      "chars": [
-      1821,
-      1827,
-      1833,
-      1840
+      1740,
+      1745,
+      1751,
+      1757
      ]
     },
     {
      "text": "加密金鑰",
-     "start": 1844,
+     "start": 1761,
      "chars": [
-      1846,
-      1852,
-      1859,
-      1865
+      1763,
+      1768,
+      1773,
+      1778
      ]
     },
     {
      "text": "設定值的",
-     "start": 1870,
+     "start": 1788,
      "chars": [
-      1872,
-      1878,
-      1884,
-      1891
+      1790,
+      1794,
+      1800,
+      1804
      ]
     },
     {
      "text": "小記憶區塊。",
-     "start": 1895,
+     "start": 1806,
      "chars": [
-      1897,
-      1903,
-      1910,
-      1916,
-      1923,
-      1923
+      1808,
+      1814,
+      1818,
+      1823,
+      1828,
+      1828
      ]
     }
    ],
    "keywords": [
     {
      "text": "晶心科",
-     "start": 1763
+     "start": 1683
     },
     {
      "text": "力旺",
-     "start": 1821
+     "start": 1740
     }
    ],
    "cues": [
     {
      "id": "tw",
      "text": "台灣的",
-     "frame": 1746
+     "hl": true,
+     "frame": 1672,
+     "early": 0
     },
     {
      "id": "andes",
      "text": "晶心科",
-     "frame": 1765
+     "hl": true,
+     "frame": 1685,
+     "early": 0
     },
     {
      "id": "core",
      "text": "處理器核心",
-     "frame": 1791
+     "hl": true,
+     "frame": 1706,
+     "early": 0
     },
     {
      "id": "ememory",
      "text": "力旺",
-     "frame": 1823
+     "co": true,
+     "frame": 1742,
+     "early": 0
     },
     {
      "id": "key",
      "text": "加密金鑰",
-     "frame": 1848
+     "hl": true,
+     "frame": 1765,
+     "early": 0
     },
     {
      "id": "set",
      "text": "設定值",
-     "frame": 1874
+     "hl": true,
+     "frame": 1792,
+     "early": 0
     },
     {
      "id": "mem",
      "text": "小記憶區塊",
-     "frame": 1899
+     "hl": true,
+     "frame": 1810,
+     "early": 0
     }
    ],
+   "hash": "69c77f608fc6-0e1ac19ab2",
    "sub": "台灣的晶心科\n賣處理器核心\n力旺賣存\n加密金鑰\n設定值的\n小記憶區塊。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.946,
+    "minScore": 0.437,
+    "onsetMedianMs": 20,
+    "onsetMaxMs": 30,
+    "onsetCheck": [
+     {
+      "onset": 2.37,
+      "start": 2.36,
+      "ch": "力",
+      "errMs": -10
+     },
+     {
+      "onset": 3.99,
+      "start": 4.02,
+      "ch": "設",
+      "errMs": 30
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "台",
+     "start": 0.04,
+     "end": 0.16,
+     "score": 0.998
+    },
+    {
+     "text": "灣",
+     "start": 0.2,
+     "end": 0.3,
+     "score": 0.999
+    },
+    {
+     "text": "的",
+     "start": 0.34,
+     "end": 0.4,
+     "score": 0.998
+    },
+    {
+     "text": "晶",
+     "start": 0.46,
+     "end": 0.6,
+     "score": 0.936
+    },
+    {
+     "text": "心",
+     "start": 0.62,
+     "end": 0.74,
+     "score": 1
+    },
+    {
+     "text": "科",
+     "start": 0.8,
+     "end": 0.88,
+     "score": 1
+    },
+    {
+     "text": "賣",
+     "start": 0.98,
+     "end": 1.14,
+     "score": 0.889
+    },
+    {
+     "text": "處",
+     "start": 1.18,
+     "end": 1.28,
+     "score": 0.837
+    },
+    {
+     "text": "理",
+     "start": 1.32,
+     "end": 1.4,
+     "score": 0.997
+    },
+    {
+     "text": "器",
+     "start": 1.46,
+     "end": 1.56,
+     "score": 0.995
+    },
+    {
+     "text": "核",
+     "start": 1.66,
+     "end": 1.74,
+     "score": 0.999
+    },
+    {
+     "text": "心",
+     "start": 1.84,
+     "end": 2,
+     "score": 1
+    },
+    {
+     "text": "力",
+     "start": 2.36,
+     "end": 2.44,
+     "score": 0.994
+    },
+    {
+     "text": "旺",
+     "start": 2.52,
+     "end": 2.7,
+     "score": 0.903
+    },
+    {
+     "text": "賣",
+     "start": 2.72,
+     "end": 2.86,
+     "score": 0.999
+    },
+    {
+     "text": "存",
+     "start": 2.9,
+     "end": 3.06,
+     "score": 0.997
+    },
+    {
+     "text": "加",
+     "start": 3.12,
+     "end": 3.22,
+     "score": 0.998
+    },
+    {
+     "text": "密",
+     "start": 3.28,
+     "end": 3.36,
+     "score": 0.988
+    },
+    {
+     "text": "金",
+     "start": 3.44,
+     "end": 3.56,
+     "score": 0.999
+    },
+    {
+     "text": "鑰",
+     "start": 3.62,
+     "end": 3.8,
+     "score": 0.983
+    },
+    {
+     "text": "設",
+     "start": 4.02,
+     "end": 4.1,
+     "score": 0.893
+    },
+    {
+     "text": "定",
+     "start": 4.16,
+     "end": 4.32,
+     "score": 0.889
+    },
+    {
+     "text": "值",
+     "start": 4.34,
+     "end": 4.44,
+     "score": 0.745
+    },
+    {
+     "text": "的",
+     "start": 4.48,
+     "end": 4.54,
+     "score": 0.998
+    },
+    {
+     "text": "小",
+     "start": 4.62,
+     "end": 4.78,
+     "score": 0.999
+    },
+    {
+     "text": "記",
+     "start": 4.82,
+     "end": 4.9,
+     "score": 0.996
+    },
+    {
+     "text": "憶",
+     "start": 4.96,
+     "end": 5.02,
+     "score": 0.437
+    },
+    {
+     "text": "區",
+     "start": 5.1,
+     "end": 5.2,
+     "score": 0.999
+    },
+    {
+     "text": "塊",
+     "start": 5.28,
+     "end": 5.44,
+     "score": 0.973
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.2,
+    0.34,
+    0.46,
+    0.62,
+    0.8,
+    0.98,
+    1.18,
+    1.32,
+    1.46,
+    1.66,
+    1.84,
+    2.36,
+    2.52,
+    2.72,
+    2.9,
+    3.12,
+    3.28,
+    3.44,
+    3.62,
+    4.02,
+    4.16,
+    4.34,
+    4.48,
+    4.62,
+    4.82,
+    4.96,
+    5.1,
+    5.28
+   ]
   },
   {
    "id": "s7",
-   "audio": null,
-   "audioFrame": 1960,
-   "audioSec": 0,
-   "headSilSec": 0,
-   "tailSilSec": 0,
-   "startFrame": 1955,
-   "durationFrames": 207,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 1960,
-   "voiceEndFrame": 2138,
-   "stillFrame": 2161,
+   "audio": "audio/tech-ic-arch/07-s7.wav",
+   "audioFrame": 1857,
+   "audioSec": 5.74,
+   "headSilSec": 0.04,
+   "tailSilSec": 0.04,
+   "startFrame": 1843,
+   "durationFrames": 217,
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 1858,
+   "voiceEndFrame": 2028,
+   "stillFrame": 2045,
    "subtitleWindow": [
-    1957,
-    2163
+    1855,
+    2060
    ],
    "sourceWindow": [
-    1955,
-    2162
+    1851,
+    2053
    ],
    "lines": [
     {
      "text": "藍圖寫完",
-     "start": 1957,
+     "start": 1855,
      "chars": [
-      1958,
-      1964,
-      1971,
-      1977
+      1857,
+      1862,
+      1867,
+      1872
      ]
     },
     {
      "text": "還要確認",
-     "start": 1981,
+     "start": 1882,
      "chars": [
-      1983,
-      1990,
-      1996,
-      2003
+      1884,
+      1887,
+      1892,
+      1898
      ]
     },
     {
      "text": "有沒有寫錯",
-     "start": 2007,
+     "start": 1901,
      "chars": [
-      2009,
-      2015,
-      2022,
-      2028,
-      2034
+      1903,
+      1907,
+      1910,
+      1913,
+      1919
      ]
     },
     {
      "text": "留言「電路藍圖」",
-     "start": 2039,
+     "start": 1938,
      "chars": [
-      2041,
-      2047,
-      2047,
-      2053,
-      2060,
-      2066,
-      2072,
-      2072
+      1940,
+      1946,
+      1946,
+      1953,
+      1958,
+      1963,
+      1968,
+      1968
      ]
     },
     {
      "text": "我把完整解說",
-     "start": 2077,
+     "start": 1978,
      "chars": [
-      2079,
-      2085,
-      2092,
-      2098,
-      2104,
-      2111
+      1980,
+      1985,
+      1991,
+      1995,
+      2001,
+      2006
      ]
     },
     {
      "text": "傳給你。",
-     "start": 2115,
+     "start": 2009,
      "chars": [
-      2117,
-      2123,
-      2130,
-      2130
+      2012,
+      2018,
+      2022,
+      2022
      ]
     }
    ],
    "keywords": [
     {
      "text": "電路藍圖",
-     "start": 2053
+     "start": 1953
     }
    ],
    "cues": [
     {
      "id": "done",
      "text": "藍圖寫完",
-     "frame": 1960
+     "hl": true,
+     "frame": 1858,
+     "early": 0
     },
     {
      "id": "check",
      "text": "確認",
-     "frame": 1998
+     "hl": true,
+     "frame": 1894,
+     "early": 0
     },
     {
      "id": "wrong",
      "text": "寫錯",
-     "frame": 2030
+     "hl": true,
+     "frame": 1915,
+     "early": 0
     },
     {
      "id": "kw",
      "text": "電路藍圖",
-     "frame": 2055
+     "hl": true,
+     "frame": 1954,
+     "early": 0
     },
     {
      "id": "send",
      "text": "完整解說",
-     "frame": 2094
+     "hl": true,
+     "frame": 1992,
+     "early": 0
     }
    ],
+   "hash": "a9394977c8cc-0e1ac19ab2",
    "sub": "藍圖寫完\n還要確認\n有沒有寫錯\n留言「電路藍圖」\n我把完整解說\n傳給你。",
-   "silentEstimate": true
+   "provider": "ctc-fa",
+   "cer": null,
+   "fa": {
+    "confidence": 0.96,
+    "minScore": 0.574,
+    "onsetMedianMs": 20,
+    "onsetMaxMs": 40,
+    "onsetCheck": [
+     {
+      "onset": 0.96,
+      "start": 0.96,
+      "ch": "還",
+      "errMs": 0
+     },
+     {
+      "onset": 2.84,
+      "start": 2.82,
+      "ch": "留",
+      "errMs": -20
+     },
+     {
+      "onset": 4.2,
+      "start": 4.16,
+      "ch": "我",
+      "errMs": -40
+     }
+    ]
+   },
+   "transcript": "",
+   "words": [
+    {
+     "text": "藍",
+     "start": 0.04,
+     "end": 0.16,
+     "score": 0.974
+    },
+    {
+     "text": "圖",
+     "start": 0.2,
+     "end": 0.28,
+     "score": 0.999
+    },
+    {
+     "text": "寫",
+     "start": 0.38,
+     "end": 0.48,
+     "score": 0.998
+    },
+    {
+     "text": "完",
+     "start": 0.56,
+     "end": 0.72,
+     "score": 0.999
+    },
+    {
+     "text": "還",
+     "start": 0.96,
+     "end": 1.06,
+     "score": 0.933
+    },
+    {
+     "text": "要",
+     "start": 1.06,
+     "end": 1.2,
+     "score": 0.99
+    },
+    {
+     "text": "確",
+     "start": 1.22,
+     "end": 1.34,
+     "score": 0.992
+    },
+    {
+     "text": "認",
+     "start": 1.42,
+     "end": 1.54,
+     "score": 1
+    },
+    {
+     "text": "有",
+     "start": 1.58,
+     "end": 1.68,
+     "score": 0.999
+    },
+    {
+     "text": "沒",
+     "start": 1.7,
+     "end": 1.78,
+     "score": 0.991
+    },
+    {
+     "text": "有",
+     "start": 1.8,
+     "end": 1.88,
+     "score": 0.785
+    },
+    {
+     "text": "寫",
+     "start": 1.92,
+     "end": 2.02,
+     "score": 0.986
+    },
+    {
+     "text": "錯",
+     "start": 2.1,
+     "end": 2.24,
+     "score": 0.945
+    },
+    {
+     "text": "留",
+     "start": 2.82,
+     "end": 2.96,
+     "score": 0.996
+    },
+    {
+     "text": "言",
+     "start": 3,
+     "end": 3.14,
+     "score": 0.995
+    },
+    {
+     "text": "電",
+     "start": 3.24,
+     "end": 3.4,
+     "score": 1
+    },
+    {
+     "text": "路",
+     "start": 3.42,
+     "end": 3.5,
+     "score": 0.986
+    },
+    {
+     "text": "藍",
+     "start": 3.58,
+     "end": 3.7,
+     "score": 0.974
+    },
+    {
+     "text": "圖",
+     "start": 3.76,
+     "end": 3.86,
+     "score": 0.999
+    },
+    {
+     "text": "我",
+     "start": 4.16,
+     "end": 4.24,
+     "score": 0.999
+    },
+    {
+     "text": "把",
+     "start": 4.3,
+     "end": 4.38,
+     "score": 0.976
+    },
+    {
+     "text": "完",
+     "start": 4.5,
+     "end": 4.62,
+     "score": 0.998
+    },
+    {
+     "text": "整",
+     "start": 4.66,
+     "end": 4.82,
+     "score": 0.894
+    },
+    {
+     "text": "解",
+     "start": 4.84,
+     "end": 4.94,
+     "score": 0.999
+    },
+    {
+     "text": "說",
+     "start": 5.02,
+     "end": 5.2,
+     "score": 0.574
+    },
+    {
+     "text": "傳",
+     "start": 5.2,
+     "end": 5.34,
+     "score": 0.923
+    },
+    {
+     "text": "給",
+     "start": 5.4,
+     "end": 5.5,
+     "score": 0.999
+    },
+    {
+     "text": "你",
+     "start": 5.56,
+     "end": 5.62,
+     "score": 0.986
+    }
+   ],
+   "charTimes": [
+    0.04,
+    0.2,
+    0.38,
+    0.56,
+    0.96,
+    1.06,
+    1.22,
+    1.42,
+    1.58,
+    1.7,
+    1.8,
+    1.92,
+    2.1,
+    2.82,
+    3,
+    3.24,
+    3.42,
+    3.58,
+    3.76,
+    4.16,
+    4.3,
+    4.5,
+    4.66,
+    4.84,
+    5.02,
+    5.2,
+    5.4,
+    5.56
+   ]
   },
   {
    "id": "s8",
    "audio": null,
-   "audioFrame": 2166,
+   "audioFrame": 2045,
    "audioSec": 0,
    "headSilSec": 0,
    "tailSilSec": 0,
-   "startFrame": 2162,
+   "startFrame": 2045,
    "durationFrames": 96,
-   "transitionFrames": 0,
-   "transition": null,
-   "voiceStartFrame": 2166,
-   "voiceEndFrame": 2248,
-   "stillFrame": 2246,
-   "subtitleWindow": [
-    2163,
-    2258
-   ],
+   "transitionFrames": 15,
+   "transition": {
+    "type": "fade",
+    "frames": 15,
+    "exit": [
+     0,
+     5
+    ],
+    "enter": [
+     3,
+     8
+    ]
+   },
+   "voiceStartFrame": 2060,
+   "voiceEndFrame": 2060,
+   "stillFrame": 2129,
+   "silent": true,
+   "subtitleWindow": null,
    "sourceWindow": [
-    2162,
-    2258
+    2053,
+    2141
    ],
    "lines": [],
    "keywords": [],
    "cues": [],
-   "sub": "",
-   "silentEstimate": true
+   "sub": ""
   }
- ]
+ ],
+ "voice": {
+  "file": "audio/tech-ic-arch/voice.wav",
+  "lufsIn": -15.35,
+  "lufs": -16,
+  "sec": 71.367
+ }
 }
