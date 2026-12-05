@@ -18,8 +18,6 @@ jobs:
         var: [base, nowall, nofloor, dpr2, msaaoff]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { name: icspec-prep, path: . }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - id: nm
