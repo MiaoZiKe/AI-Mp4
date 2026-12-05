@@ -65,6 +65,9 @@ def main(path):
         "pauses": pauses,
         "f0Median": round(float(np.median(f0)), 1) if len(f0) else None,
         "f0Iqr": round(float(np.percentile(f0, 75) - np.percentile(f0, 25)), 1) if len(f0) else None,
+        "f0IqrSemi": round(float(12 * np.log2(np.percentile(f0, 75) / np.percentile(f0, 25))), 2) if len(f0) else None,  # 12-06 #134 起伏改用半音（≥6.5）
+        "f0Range1090Semi": round(float(12 * np.log2(np.percentile(f0, 90) / np.percentile(f0, 10))), 2) if len(f0) else None,  # 10–90%（≥12）
+        "pureSpeechSec": round(speech - sum(pauses), 2),  # 純說話＝去頭尾後再扣句中停頓（≥0.15 秒）
         "voicedFrames": int(len(f0)),
     }
     print(json.dumps(out))
