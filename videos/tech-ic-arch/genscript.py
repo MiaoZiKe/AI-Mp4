@@ -158,7 +158,7 @@ for i in range(3): VIS.append(hid(f"cG{i}", T0, at_off("s3:out", 8 * i), 6))
 VIS.append(hid("cWire", T0, "s3:out+26", 6)); VIS.append(hid("cMag", T0, "s7:check-4", 4))
 leave("cMag", "s7:check", 90, dx=6.0, dy=-6.5)
 P["s3"] = {"zoom": [{"to": "code", "at": CC, "dur": 1}],
- "shot": [shot("start", C0, 12.0, 68.0, 8, 1), shot("recv", C0 - 8.0, 13.2, 34.0, 8, 1), shot("note", C0, 12.0, 68.0, 8, 1), shot("real", C0 + 3.0, 8.0, 46.0, 8, 1)],
+ "shot": [shot("start", C0, 12.0, 68.0, 8, 1), shot("recv", C0 - 8.0, 13.2, 34.0, 8, 1), shot("note", C0, 12.0, 68.0, 8, 1), shot("real", C0 + 3.0, 8.0, 56.0, 8, 1)],
  "run": [run("cFlowData", "recv", "s3:note", 6), run("cGear", "soft", "s4:start", 6)],
  "labels": [lab("cWin", "RTL（暫存器傳輸層）", "RTL", "blue", "code", "s3:note-4"), lab("cTile", "運算區", "Compute block", "amber", "recv", "s3:note-4")],
  "overlay": [card("s3", "ia-code", "寫電路：程式語言（示意）", "RTL", {"split": "split", "code": "code", "recv": "recv", "hand": "hand"}, until="s3:note"),
@@ -171,7 +171,7 @@ VIS.append(hid("aIpCore", T0, "s4:core-2", 1)); VIS.append(hid("aIpUsb", T0, "s4
 arrive("aIpCore", "s4:core", 18, rebound=0.06, dy=9.0); arrive("aIpUsb", "s4:usb", 18, rebound=0.06, dy=9.0)
 arrive("lBrick", "s4:pack+8", 24, rebound=0.05, dy=8.0); arrive("lIp", "s4:fit", 28, rebound=0.04, dx=8.0)
 P["s4"] = {"zoom": [{"to": "buy", "at": CC, "dur": 1}],
- "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("pack", L0 - 1.0, 0.5, 66.0, 52, 1), shot("fit", L0 + 4.0, 0.5, 40.0, 58, 1)],
+ "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("pack", L0 - 1.0, 0.5, 66.0, 52, 1), shot("fit", L0 + 4.0, 0.5, 54.0, 58, 1)],
  "run": [run("aCoreLed", "core+16", "s4:pack", 6), run("aUsbLed", "usb+16", "s4:pack", 6), run("lPins", "fit+28", "s5:start", 6)],
  "labels": [lab("aIpC", "處理器核心", "Processor core", "blue", "core+14", "s4:pack-4"), lab("aIpU", "USB", "USB", "amber", "usb+14", "s4:pack-4")],
  "overlay": [card("s4", "ia-buy", "現成區塊＝矽智財（IP）", "IP", {"hole": "hole", "core": "core", "usb": "usb", "fee": "fee", "buy": "buy"}, until="s4:pack"),
@@ -189,7 +189,7 @@ P["s6"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
  "overlay": [card("s6", "ia-co", "台灣的矽智財公司", "公司", {"andes": "andes", "core": "core", "ememory": "ememory", "key": "key", "set": "set", "mem": "mem"}, at="start")]}
 # ── s7：C 站：放大鏡掃過一行行程式（確認有沒有寫錯）；慢拉遠；留言「電路藍圖」──
 P["s7"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot("start-30", C0 + 2.0, 12.0, 62.0, 8, 1), shot("start", C0 + 2.0, 12.0, 80.0, 8, 90)],
+ "shot": [shot("start-30", C0 + 2.0, 12.0, 84.0, 8, 1), shot("start", C0 + 2.0, 12.0, 100.0, 8, 90)],
  "overlay": [card("s7", "ia-end", "寫完還要檢查", "留言", {"done": "done", "check": "check", "wrong": "wrong", "kw": "kw", "send": "send"}, at="start")]}
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])

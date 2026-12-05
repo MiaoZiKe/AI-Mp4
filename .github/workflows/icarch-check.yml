@@ -142,7 +142,7 @@ jobs:
           mkdir -p ci-frames && python3 -c "
           import glob,os
           from PIL import Image
-          for p in glob.glob('sheets/*.png'):
+          for p in glob.glob('sheets/*.jpg'):
               Image.open(p).convert('RGB').save('ci-frames/'+os.path.basename(p)[:-4]+'.jpg', quality=72)
           "
           cp dl/icarch-prep/out/tech-ic-arch/*.log ci-frames/ 2>/dev/null || true

@@ -5,18 +5,25 @@ OUT, J = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True); os.makedirs(os.path.dirname(J) or ".", exist_ok=True)
 UA = {"User-Agent": "ai-mp4-logo-fetch/1.0 (GitHub Actions; educational video)"}
 def get(u, raw=False):
-    for i in range(6):   # Commons 429 限流：等久一點重試（2、4、8、16、32 秒）
+    for i in range(7):   # Commons 429 限流：等久一點重試（5、10、20、40、60、60 秒）
         try:
             r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read()
             return r if raw else r.decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
-            if e.code not in (429, 503) or i == 5: raise
-            time.sleep(2 ** (i + 1))
+            if e.code not in (429, 503) or i == 6: raise
+            time.sleep(min(60, 5 * 2 ** i))
 def png_wh(b): return struct.unpack(">II", b[16:24])
 def commons(title):
     q = urllib.parse.urlencode({"action": "query", "titles": title, "prop": "imageinfo", "iiprop": "url|size", "iiurlwidth": 960, "format": "json"})
     p = list(json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))["query"]["pages"].values())[0]
     return p["imageinfo"][0] if "imageinfo" in p else None
+def wiki_logo_titles(host, page):
+    try:
+        q = urllib.parse.urlencode({"action": "query", "titles": page, "prop": "images", "imlimit": 50, "format": "json"})
+        p = list(json.loads(get(f"https://{host}/w/api.php?" + q))["query"]["pages"].values())[0]
+        return [x["title"] for x in p.get("images", []) if re.search(r"(?i)logo", x["title"])]
+    except Exception:
+        return []
 def search(q):
     qs = urllib.parse.urlencode({"action": "query", "list": "search", "srnamespace": 6, "srsearch": q, "srlimit": 8, "format": "json"})
     return [x["title"] for x in json.loads(get("https://commons.wikimedia.org/w/api.php?" + qs))["query"]["search"]]
@@ -32,6 +39,9 @@ for key, name, titles, qs in WANT:
     got = None
     try:
         cands = list(titles)
+        if key == "ememory":
+            for host, pg in (("zh.wikipedia.org", "力旺電子"), ("en.wikipedia.org", "EMemory"), ("en.wikipedia.org", "EMemory Technology")):
+                cands += wiki_logo_titles(host, pg); time.sleep(3)
         for q in qs:
             cands += [t for t in search(q) if re.search(r"(?i)\.(svg|png)$", t) and re.search(r"(?i)logo", t) and re.search(r"(?i)andes|ememory", t)]
         for t in cands:
