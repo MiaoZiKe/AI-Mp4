@@ -149,6 +149,7 @@ jobs:
           cp dl/icflow-prep/out/tech-ic-flow-*.log ci-frames/ 2>/dev/null || true
           cp dl/icflow-prep/videos/tech-ic-flow/shot_tune.json videos/tech-ic-flow/ 2>/dev/null || true
           mkdir -p ci-frames/full && cp dl/icflow-frames-*/full/*.png ci-frames/full/ 2>/dev/null || true
+          cp dl/icflow-frames-0/full/card-overlap.log ci-frames/ 2>/dev/null || true
           git add -f ci-frames videos/tech-ic-flow/shot_tune.json
           git commit -qm "ic-flow-check 抽格總表 run ${{ github.run_number }} [skip ci]" && git push -q origin $B
       - uses: actions/upload-artifact@v4
