@@ -1,0 +1,38 @@
+# 配音量測（12-04 Andy：能給 GitHub Actions 就放上去做）：推到 ci/measure/** 分支即觸發。
+# 分支上要有 ci-job.txt（一行：工作資料夾路徑，資料夾內 job.json＋原始 wav 以 git add -f 帶上）。
+# 跑 scripts/three/ci-measure.sh，把 result/ 提交回同一分支（[skip ci]），聊天室只讀結果檔。不送 TTS、不用金鑰。
+name: tts-measure
+on:
+  push:
+    branches: ["ci/measure/**"]
+permissions:
+  contents: write
+concurrency:
+  group: measure-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  measure:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-mms-300m-1130
+      - name: 安裝
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          pip install -q transformers safetensors pypinyin numpy
+      - name: 量測
+        run: bash scripts/three/ci-measure.sh "$(head -1 ci-job.txt)"
+      - name: 結果提交回分支
+        run: |
+          D=$(head -1 ci-job.txt)
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -f "$D/result" && git commit -qm "量測結果 $D [skip ci]" && git push
+          cat "$D/result/measure.txt" "$D/result/tone.log" >> $GITHUB_STEP_SUMMARY
