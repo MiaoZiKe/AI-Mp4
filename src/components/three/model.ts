@@ -14,7 +14,7 @@ export type MatDef = {
   color: string; rough?: number; metal?: number; clearcoat?: number; clearcoatRough?: number;
   emissive?: string; ei?: number; env?: number; opacity?: number;
   /** 程式產生的紋理：wick 毛細網、traces 線路、brushed 髮絲紋；texScale＝一格紋理多大（模型單位）；bump＝凹凸強度 */
-  tex?: "wick" | "traces" | "brushed"; texScale?: number; bump?: number;
+  tex?: string; texScale?: number; bump?: number;
   /** 2026/11/24 tech-mask2：貼圖檔（public 底下的路徑，例如 "logos/dnp.png"：公司官方 LOGO 原檔轉的 PNG、程式畫的國旗）。
    *  只用在 unlit 材質；零件用 shape "plane"＋uv01: true（整張圖貼滿一面，不重複、不拉伸要自己照圖的比例給尺寸） */
   img?: string;
@@ -171,6 +171,18 @@ const gray = (v: number) => { const x = Math.round(Math.max(0, Math.min(255, v))
 const drawTex = (kind: string, size: number) => {
   const cv = document.createElement("canvas"); cv.width = cv.height = size;
   const c = cv.getContext("2d") as CanvasRenderingContext2D, r = seeded(kind.length * 7919 + 13);
+  if (kind.startsWith("txt:")) {
+    // 文字貼圖（2026/12/05 tech-ic-spec）：txt:行1/行2|面寬高比|底色|字色|框色；面被拉伸時照比例預先壓扁，字才不變形
+    const [tx, asp, bg, fg, bd] = kind.slice(4).split("|"), a = Number(asp) || 1, lines = tx.split("/");
+    c.fillStyle = bg || "#FFFFFF"; c.fillRect(0, 0, size, size);
+    if (bd) { c.strokeStyle = bd; c.lineWidth = size * 0.04; c.strokeRect(size * 0.04, size * 0.04, size * 0.92, size * 0.92); }
+    c.save(); c.scale(1, a);
+    const maxC = Math.max(...lines.map((l) => l.length)), f = Math.min((size * 0.84) / maxC, (size / a * 0.8) / (lines.length * 1.15));
+    c.font = `900 ${f}px "Noto Sans TC","WenQuanYi Zen Hei",sans-serif`; c.fillStyle = fg || "#1F2A44"; c.textAlign = "center"; c.textBaseline = "middle";
+    lines.forEach((l, i) => c.fillText(l, size / 2, size / (2 * a) + (i - (lines.length - 1) / 2) * f * 1.15));
+    c.restore();
+    return cv;
+  }
   if (kind === "wick") {
     // 毛細結構：細密的交錯網點（亮點＝凸起的顆粒，暗線＝縫）
     c.fillStyle = gray(150); c.fillRect(0, 0, size, size);
@@ -205,7 +217,7 @@ const texture = (kind: string, scale: number) => {
   const key = `${kind}/${scale}`;
   let t = texCache.get(key);
   if (!t) {
-    t = new THREE.CanvasTexture(drawTex(kind, 256));
+    t = new THREE.CanvasTexture(drawTex(kind, kind.startsWith("txt:") ? 512 : 256));
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / scale, 1 / scale); t.colorSpace = THREE.SRGBColorSpace;
     texCache.set(key, t);
   }

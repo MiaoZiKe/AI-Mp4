@@ -10,6 +10,7 @@ on:
     inputs:
       step: { description: "抽格間隔（幀）", required: false, default: "15" }
       scale: { description: "抽格畫布倍率", required: false, default: "0.5" }
+      render: { description: "要不要分段渲染成 MP4（false＝只出抽格聯絡表，省時間）", required: false, default: "true" }
       extra: { description: "另外抽的幀（逗號分隔，全尺寸）", required: false, default: "" }
 permissions:
   contents: write
@@ -126,6 +127,7 @@ jobs:
             out/full
   render:
     needs: prepare
+    if: github.event_name != 'workflow_dispatch' || inputs.render != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -185,6 +187,7 @@ jobs:
         with: { name: icspec-sheets, path: sheets }
   join:
     needs: [prepare, render]
+    if: github.event_name != 'workflow_dispatch' || inputs.render != 'false'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -206,7 +209,7 @@ jobs:
         with: { name: icspec-mp4, path: "tech-ic-spec-silent.mp4\nmp4-info.txt\ntorn-info.json", compression-level: 0 }
   publish:
     needs: [prepare, frames, sheet, join]
-    if: always() && needs.prepare.result == 'success'
+    if: always() && needs.prepare.result == 'success' && needs.frames.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

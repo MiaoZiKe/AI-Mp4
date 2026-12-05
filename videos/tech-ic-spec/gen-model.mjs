@@ -287,8 +287,9 @@ Object.assign(materials, {
 });
 const ROTX = (p, a) => { const c = Math.cos(a * D2R), s = Math.sin(a * D2R); return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]; };
 const add = (a, b, k = 1) => [R2(a[0] + b[0] * k), R2(a[1] + b[1] * k), R2(a[2] + b[2] * k)];
+Object.assign(palette, { texW: "#FFFFFF" });
+const TXM = (name, text, asp, bg, fg, bd) => { materials[name] = M("std", "texW", { rough: 0.7, metal: 0, emissive: "texW", ei: 0.22, tex: `txt:${text}|${asp}|${bg}|${fg}${bd ? "|" + bd : ""}`, texScale: 1 }); return name; };
 const info = {};
-
 // ═════ 本片材質（IC 規格書）═════
 Object.assign(palette, { redT: "#C8372D", clothC: "#F7F4EC", chairC: "#D9483B", vegG: "#4FA84A", vegO: "#E8832B", vegP: "#7B4FA3", chiliC: "#D2301F", menuC: "#FFF3D6", bookC: "#2F5FA8", bookD: "#1F3F73", tabA: "#F2B632", tabB: "#E5484D", tabC: "#2FBF71", tabD: "#4FA3E8",
   wokC: "#2E3036", sandC: "#E8B85A", coinC: "#E3B93C", coinD: "#B88A1E", waferC: "#7E8CA6", crossC: "#E5242B", maskPl: "#CFE9EE", rackSl: "#49546A", stampC: "#D93A2B", gateC: "#8E9BB0", tentC: "#F2F4F8", lanternC: "#E8503A" });
@@ -312,7 +313,7 @@ const BOOK = (id, layer, x, y, z, w = 5, d = 7, t = 0.9) => {
   PA(`${id}Ln`, layer, "box", [w * 0.5, 0.02, 0.12], [[x + 0.3, y + t + 0.005, z - d * 0.25], [x + 0.3, y + t + 0.005, z - d * 0.1]], "bpW");
   PA(`${id}Tab`, layer, "box", [0.5, t * 0.22, 0.5], [0, 1, 2, 3].map((i) => [x + w / 2 + 0.25, y + t * 0.2 + (i % 2) * t * 0.3, z - d * 0.3 + i * d * 0.2]), "tabA");
   PA(`${id}Tab2`, layer, "box", [0.5, t * 0.22, 0.5], [[x + w / 2 + 0.25, y + t * 0.5, z - d * 0.1], [x + w / 2 + 0.25, y + t * 0.2, z + d * 0.3]], "tabD");
-  PA(`${id}Lb`, layer, "box", [w * 0.62, 0.02, d * 0.2], [[x + 0.1, y + t + 0.012, z + d * 0.1]], "paper");
+  BOX(`${id}Lb`, layer, x - w * 0.4, x + w * 0.4, y + t, y + t + 0.03, z - d * 0.15, z + d * 0.19, TXM(`tx${id}`, "規格書", R2((w * 0.8) / (d * 0.34)), "#2F5FA8", "#FFFFFF", "#FFFFFF"));
 };
 // 晶片裸晶：基板＋格線（空白）；filled 才有電路塊
 const DIEFRAME = (id, layer, x, y, z, s, filled = false) => {
@@ -327,7 +328,7 @@ const DIEFRAME = (id, layer, x, y, z, s, filled = false) => {
 const DX = 0, KX = 60, BX = 120, FX = 180, TX = 240, MX = 300, RX = 360;
 
 // ═════ 站 D：設計桌（x 0）：空白裸晶、規格書、繪圖桌與藍圖捲軸、蓋章 ═════
-FLOORBG("d", DX, 40, "woodF");
+FLOORBG("d", DX, 64, "woodF");
 PA("dPeg", "dRoom", "box", [0.18, 0.18, 0.1], Array.from({ length: 60 }, (_, i) => [DX - 18 + (i % 15) * 2.4, 12 + Math.floor(i / 15) * 3, -13.95]), "seam");
 BOX("dShelf", "dRoom", DX - 18, DX - 6, 22, 22.4, -14, -12, "wood");
 PA("dShBook", "dRoom", "box", [0.8, 3.4, 2], Array.from({ length: 8 }, (_, i) => [DX - 17 + i * 1.1, 24.2, -13]), "frp");
@@ -349,15 +350,15 @@ PA("dDrLeg", "dDraw", "box", [0.5, 6, 0.5], [[DX + 11, 3, -3], [DX + 23, 3, -3],
 BOX("dDrTop", "dDraw", DX + 10.5, DX + 23.5, 6, 6.4, -3.5, 3.5, "board");
 BOX("dDrPaper", "dDraw", DX + 11.2, DX + 22.8, 6.4, 6.46, -3, 3, "bp2");
 PA("dDrLn", "dDraw", "box", [10, 0.02, 0.06], Array.from({ length: 5 }, (_, i) => [DX + 17, 6.48, -2 + i * 1]), "bpW");
-P({ id: "dRoll", layer: "dDraw", shape: "cyl", size: [0.55, 5.5], rot: HX, pos: [DX + 17, 7.0, -3.2], mat: "bpW" });
-P({ id: "dRollC", layer: "dDraw", shape: "cyl", size: [0.58, 0.3], rot: HX, pos: [DX + 14.3, 7.0, -3.2], mat: "steel" });
+P({ id: "dRoll", layer: "dDraw", shape: "cyl", size: [1.0, 6.5], rot: HX, pos: [DX + 17, 7.45, -2.0], mat: "bpW" });
+P({ id: "dRollC", layer: "dDraw", shape: "cyl", size: [1.04, 0.3], rot: HX, pos: [DX + 13.6, 7.45, -2.0], mat: "steel" });
 P({ id: "dRule", layer: "dDraw", shape: "box", size: [6, 0.08, 0.6], pos: [DX + 17, 6.5, 2.3], mat: "rul" });
 LAY("dStamp", [3, 4, DX + 7, 14]);
 P({ id: "dStH", layer: "dStamp", shape: "cyl", size: [0.3, 2.2], rot: V, pos: [DX + 7, 9.0, 0.5], mat: "dark" });
 P({ id: "dStK", layer: "dStamp", shape: "sphere", size: [0.55], pos: [DX + 7, 10.2, 0.5], mat: "dark" });
 BOX("dStB", "dStamp", DX + 6.1, DX + 7.9, 7.8, 8.0, -0.4, 1.4, "stamp");
 LAY("dMark", [3.4, 1, DX + 7, 7.8]);
-BOX("dMk", "dMark", DX + 6.1, DX + 7.9, 7.72, 7.76, -0.4, 1.4, "stamp");   // 蓋章後留在封面上的紅色印記（先隱藏，章落下後顯現）
+BOX("dMk", "dMark", DX + 6.1, DX + 7.9, 7.72, 7.76, -0.4, 1.4, TXM("txStamp", "定案", 1, "#D93A2B", "#FFFFFF", "#FFFFFF"));   // 蓋章後留在封面上的紅色印記（先隱藏，章落下後顯現）
 info.D = { DX };
 actions.dPencilMove = { type: "rotate", _說明: "鉛筆靠近裸晶又停住（輕微轉）", parts: ["dPcl", "dPclT", "dPclE"], axis: [0, 1, 0], angle: 14, hold: false, pivots: Object.fromEntries(["dPcl", "dPclT", "dPclE"].map((id) => [id, [DX + 1.5, 7.15, 3.2]])) };
 actions.dBkTilt = { type: "pulse", parts: ["dBkLb"], color: "tabA", glow: 0.9, freq: 0.01, halo: 0.2, steady: true };
@@ -421,7 +422,7 @@ PA("bBeamZ", "bTent", "box", [0.4, 0.4, 18], [[BX - 24, 22, -1], [BX + 24, 22, -
 PA("bValance", "bTent", "box", [48, 1.4, 0.1], [[BX, 21, 8.05]], "redT");
 P({ id: "bLan", layer: "bTent", shape: "sphere", size: [0.7], pos: [0, 0, 0], at: Array.from({ length: 9 }, (_, i) => [R2(BX - 22 + i * 5.5), 20, 7.4]), mat: "lantern", scale: [1, 1.25, 1] });
 PA("bLanS", "bTent", "cyl", [0.04, 1.4], Array.from({ length: 9 }, (_, i) => [R2(BX - 22 + i * 5.5), 21.3, 7.4]), "dark", { rot: V });
-const TBL = [[BX - 20, -4], [BX - 6, -4], [BX - 20, 5.5], [BX - 6, 5.5]];
+const TBL = [[BX - 20, -7], [BX - 6, -7], [BX - 20, 1], [BX - 6, 1]];
 const CHAIRS = (id, layer, cx, cz) => {
   const pts = Array.from({ length: 6 }, (_, i) => { const [dx, dz] = pol(i * 60 + 30, 3.4); return [R2(cx + dx), R2(cz + dz), i * 60 + 30]; });
   PA(`${id}Seat`, layer, "box", [1.5, 0.2, 1.5], pts.map(([x, z]) => [x, 2.2, z]), "chair");
@@ -501,23 +502,21 @@ FLOORBG("t", TX, 54, "tile");
 LAY("tScale", [14, 10, TX - 15, 8]);
 BOX("tBase", "tScale", TX - 19, TX - 11, 0, 0.6, -2.5, 2.5, "steel2");
 VC("tPost", "tScale", 0.4, 0.6, 12, "steel", { x: TX - 15, z: 0 });
-const BEAM = [];
-const bm = (o) => { BEAM.push(P(o).id); };
-bm({ id: "tBeam", layer: "tScale", shape: "box", size: [12.4, 0.5, 0.5], pos: [TX - 15, 12.2, 0], mat: "gold" });
-bm({ id: "tChL", layer: "tScale", shape: "cyl", size: [0.05, 5], rot: V, pos: [TX - 20.8, 9.7, 0], mat: "steel" });
-bm({ id: "tChR", layer: "tScale", shape: "cyl", size: [0.05, 5], rot: V, pos: [TX - 9.2, 9.7, 0], mat: "steel" });
-bm({ id: "tPanL", layer: "tScale", shape: "cyl", size: [2.6, 0.2], rot: V, pos: [TX - 20.8, 7.2, 0], mat: "gold" });
-bm({ id: "tPanR", layer: "tScale", shape: "cyl", size: [2.6, 0.2], rot: V, pos: [TX - 9.2, 7.2, 0], mat: "gold" });
-bm({ id: "tPanRt", layer: "tScale", shape: "box", size: [2.4, 0.5, 1.4], pos: [TX - 9.2, 7.55, 0], mat: "tag" });
+LAY("tPanL", [6, 6, TX - 20.8, 8]); LAY("tPanR", [6, 6, TX - 9.2, 8]);
+P({ id: "tBeam", layer: "tScale", shape: "box", size: [12.4, 0.5, 0.5], pos: [TX - 15, 12.2, 0], mat: "gold" });
 P({ id: "tPiv", layer: "tScale", shape: "sphere", size: [0.55], pos: [TX - 15, 12.2, 0.3], mat: "gold" });
-actions.tBeamSwing = { type: "rotate", _說明: "天平：左盤加菜後下沉再回穩", parts: BEAM, axis: [0, 0, 1], angle: 7, hold: false, pivots: Object.fromEntries(BEAM.map((id) => [id, [TX - 15, 12.2, 0]])) };
+P({ id: "tChL", layer: "tPanL", shape: "cyl", size: [0.05, 5], rot: V, pos: [TX - 20.8, 9.7, 0], mat: "steel" });
+P({ id: "tPanLd", layer: "tPanL", shape: "cyl", size: [2.6, 0.2], rot: V, pos: [TX - 20.8, 7.2, 0], mat: "gold" });
+P({ id: "tChR", layer: "tPanR", shape: "cyl", size: [0.05, 5], rot: V, pos: [TX - 9.2, 9.7, 0], mat: "steel" });
+P({ id: "tPanRd", layer: "tPanR", shape: "cyl", size: [2.6, 0.2], rot: V, pos: [TX - 9.2, 7.2, 0], mat: "gold" });
+P({ id: "tPanRt", layer: "tPanR", shape: "box", size: [2.4, 0.5, 1.4], pos: [TX - 9.2, 7.55, 0], mat: "tag" });
+actions.tBeamSwing = { type: "rotate", _說明: "天平橫樑單獨轉（盤與鏈由 shift 平移，保持水平）：左盤加菜後下沉並維持", parts: ["tBeam"], axis: [0, 0, 1], angle: 7, hold: true, pivots: { tBeam: [TX - 15, 12.2, 0] } };
 for (let i = 0; i < 3; i++) { LAY(`tDish${i}`, [3, 2, TX - 20.8, 8]);
   P({ id: `tDs${i}`, layer: `tDish${i}`, shape: "cyl", size: [1.0 + (i === 1 ? 0.1 : 0), 0.25], rot: V, pos: [R2(TX - 20.8 + (i - 1) * 1.1), R2(7.5 + i * 0.1), (i - 1) * 0.5], mat: ["panel", "tabB", "vegG"][i] }); }
-// 食材等級牌：高級（金）→ 普通（灰）翻面
 const GRADE = [];
 const gp = (o) => { GRADE.push(P(o).id); };
-gp({ id: "tGrdF", layer: "tScale", shape: "box", size: [2.2, 0.12, 1.2], pos: [TX - 9.2, 8.1, 0], mat: "gold" });
-gp({ id: "tGrdB", layer: "tScale", shape: "box", size: [2.2, 0.1, 1.2], pos: [TX - 9.2, 7.97, 0], mat: "steel" });
+gp({ id: "tGrdF", layer: "tPanR", shape: "box", size: [2.2, 0.12, 1.2], pos: [TX - 9.2, 8.1, 0], mat: "gold" });
+gp({ id: "tGrdB", layer: "tPanR", shape: "box", size: [2.2, 0.1, 1.2], pos: [TX - 9.2, 7.97, 0], mat: "steel" });
 actions.tGradeFlip = { type: "rotate", parts: GRADE, axis: [1, 0, 0], angle: 180, hold: true, pivots: Object.fromEntries(GRADE.map((id) => [id, [TX - 9.2, 8.04, 0]])) };
 // 晶片與三滑桿（右）
 const CX0 = TX + 8;
@@ -525,14 +524,14 @@ LAY("tChip", [12, 3, CX0, 3]);
 DIEFRAME("tDie", "tChip", CX0, 0.5, -2, 8, true);
 LAY("tDieBig", [14, 3, CX0, 3]);
 DIEFRAME("tDieB", "tDieBig", CX0, 0.5, -2, 11, true);
-LAY("tSink", [10, 4, CX0, 3]);
-BOX("tSkB", "tSink", CX0 - 4, CX0 + 4, 1.1, 1.4, -9.8, -6.2, "alu");
-PA("tFin", "tSink", "box", [0.25, 1.6, 3.4], Array.from({ length: 12 }, (_, i) => [R2(CX0 - 3.7 + i * 0.67), 2.2, -8]), "alu");
-LAY("tSinkB", [12, 4, CX0, 3]);
-BOX("tSkB2", "tSinkB", CX0 - 5.5, CX0 + 5.5, 1.1, 1.4, -12.6, -8.0, "alu");
-PA("tFin2", "tSinkB", "box", [0.25, 1.9, 4.4], Array.from({ length: 16 }, (_, i) => [R2(CX0 - 5.2 + i * 0.69), 2.4, -10.3]), "alu");
+LAY("tSink", [6, 3, CX0, 2]);
+BOX("tSkB", "tSink", CX0 - 2.0, CX0 + 2.0, 1.0, 1.3, -4.0, 0.0, "alu");
+PA("tFin", "tSink", "box", [0.22, 1.5, 3.6], Array.from({ length: 8 }, (_, i) => [R2(CX0 - 1.75 + i * 0.5), 2.05, -2]), "alu");
+LAY("tSinkB", [8, 3, CX0, 2]);
+BOX("tSkB2", "tSinkB", CX0 - 3.0, CX0 + 3.0, 1.0, 1.3, -5.0, 1.0, "alu");
+PA("tFin2", "tSinkB", "box", [0.22, 2.0, 5.6], Array.from({ length: 12 }, (_, i) => [R2(CX0 - 2.75 + i * 0.5), 2.3, -2]), "alu");
 for (let i = 0; i < 3; i++) { LAY(`tPuff${i}`, [3, 2, CX0, 4.6 + i * 1.6]);
-  PA(`tPf${i}`, `tPuff${i}`, "sphere", [0.7 + i * 0.2], [[CX0 - 1.8 + i * 1.6, 4.6 + i * 1.7, -8.4 + i * 0.3], [CX0 + 1.4 - i * 1.2, 5.2 + i * 1.7, -8.1]], "plume"); }
+  PA(`tPf${i}`, `tPuff${i}`, "sphere", [0.7 + i * 0.2], [[CX0 - 1.2 + i * 1.1, 4.2 + i * 1.5, -2.4 + i * 0.3], [CX0 + 1.0 - i * 0.8, 4.8 + i * 1.5, -1.8]], "plume"); }
 // 三支滑桿（立在晶片後方）：速度／面積／耗電，旋鈕可上下移
 LAY("tSliders", [14, 9, CX0, 9], true);
 const SLX = [CX0 - 4.5, CX0, CX0 + 4.5], SLC = ["tabB", "tabC", "tabA"];
@@ -543,37 +542,33 @@ SLX.forEach((x, i) => { BOX(`tSlRail${i}`, "tSliders", x - 0.12, x + 0.12, 7.5, 
 SLX.forEach((x, i) => { LAY(`tKnob${i}`, [1.6, 1.2, x, 10]);
   BOX(`tKn${i}`, `tKnob${i}`, x - 0.75, x + 0.75, 10.0, 10.8, -8.6, -7.4, SLC[i]); BOX(`tKn${i}G`, `tKnob${i}`, x - 0.4, x + 0.4, 10.35, 10.45, -7.38, -7.3, "panel"); });
 // 電量表（立式，右前）：6 格，最後幾格隨耗電上升亮起
-LAY("tBat", [8, 4, CX0 + 12, 3]);
-OUTLINE("tBatO", "tBat", CX0 + 8.4, CX0 + 15.6, -1.4, 1.4, 1.2, 0.18, "ink");
-BOX("tBatN", "tBat", CX0 + 15.6, CX0 + 16.2, 1.12, 1.3, -0.5, 0.5, "ink");
-for (let i = 0; i < 6; i++) { LAY(`tCell${i}`, [1, 2, CX0 + 9.2 + i * 1.1, 1.2]);
-  BOX(`tCl${i}`, `tCell${i}`, CX0 + 8.8 + i * 1.1, CX0 + 9.7 + i * 1.1, 1.18, 1.34, -1.0, 1.0, i < 3 ? "battDot" : "powDot2"); }
+LAY("tBat", [8, 2, CX0, 1]);
+OUTLINE("tBatO", "tBat", CX0 - 3.8, CX0 + 3.8, 5.0, 7.0, 0.2, 0.14, "ink");
+BOX("tBatN", "tBat", CX0 + 3.8, CX0 + 4.4, 0.14, 0.3, 5.6, 6.4, "ink");
+for (let i = 0; i < 6; i++) { LAY(`tCell${i}`, [1, 2, CX0 - 2.9 + i * 1.1, 1]);
+  BOX(`tCl${i}`, `tCell${i}`, CX0 - 3.4 + i * 1.1, CX0 - 2.5 + i * 1.1, 0.18, 0.34, 5.3, 6.7, i < 2 ? "battDot" : "powDot2"); }
 LAY("tSheet", [5, 1, CX0 - 6, 3]);
 BOX("tSh", "tSheet", CX0 - 9, CX0 - 4, 0.02, 0.1, 2.6, 5.4, "paper");
 PA("tShLn", "tSheet", "box", [3.6, 0.02, 0.1], [0, 1, 2].map((i) => [CX0 - 6.5, 0.12, 3.2 + i * 0.7]), "ink");
 P({ id: "tShOk", layer: "tSheet", shape: "cyl", size: [0.3, 0.04], rot: V, pos: [CX0 - 8.2, 0.13, 3.2], mat: "okGlow" });
 info.T = { TX, CX0, SLX };
 
-// ═════ 站 M：需求匯流（x 300）：客戶／市場收件匣、兩條軌道、直立規格書；卡片直立、面朝鏡頭 ═════
-FLOORBG("m", MX, 50, "epoxy");
-LAY("mRig", [26, 18, MX - 4, 8], true);
-BOX("mRailU", "mRig", MX - 10, MX + 2, 10.4, 10.7, -1.2, 1.2, "steel2"); BOX("mRailL", "mRig", MX - 10, MX + 2, 3.4, 3.7, -1.2, 1.2, "steel2");
-PA("mRailPost", "mRig", "box", [0.4, 10.7, 0.4], [[MX - 9, 5.35, -1], [MX - 4, 5.35, -1], [MX + 1, 5.35, -1]], "steel");
-BOX("mBinC", "mRig", MX - 15, MX - 10, 10.4, 14.4, -1.8, 1.8, "frp"); BOX("mBinM", "mRig", MX - 15, MX - 10, 3.4, 7.4, -1.8, 1.8, "tabA");
-PA("mBinLbl", "mRig", "box", [3.4, 0.7, 0.05], [[MX - 12.5, 12.4, 1.84], [MX - 12.5, 5.4, 1.84]], "paper");
-// 直立規格書（右）：立在底座上，書口朝左有兩個收件槽（客戶在上、市場在下）
-LAY("mBookL", [8, 16, MX + 5.5, 8]);
-BOX("mBkBase", "mBookL", MX + 1.5, MX + 9.5, 0, 0.6, -3, 3, "steel2");
-BOX("mBkCv", "mBookL", MX + 2.0, MX + 9.0, 0.6, 15.6, -0.6, 0.6, "book");
-BOX("mBkPg", "mBookL", MX + 2.0, MX + 9.0, 0.6, 15.6, 0.6, 2.2, "paper");
-BOX("mBkSlU", "mBookL", MX + 1.6, MX + 2.0, 10.5, 14.1, -1.4, 1.4, "dark"); BOX("mBkSlL", "mBookL", MX + 1.6, MX + 2.0, 3.5, 7.1, -1.4, 1.4, "dark");
-BOX("mBkTab", "mBookL", MX + 9.0, MX + 9.6, 9.0, 13.0, 0, 1.8, "tabA");
-PA("mBkLn", "mBookL", "box", [5, 0.1, 0.05], [0, 1, 2].map((i) => [MX + 5.5, 8.6 - i * 1.0, 2.25]), "ink");
-for (let i = 0; i < 6; i++) { const u = i < 3, y0 = u ? 10.7 : 3.7, z = (i % 3 - 1) * 0.45;
-  LAY(`mCard${i}`, [3, 3, MX - 8, y0 + 1.4]);
-  BOX(`mCd${i}`, `mCard${i}`, MX - 9.2, MX - 6.8, y0, y0 + 2.8, z - 0.1, z + 0.1, u ? "frp" : "tabA");
-  BOX(`mCdT${i}`, `mCard${i}`, MX - 9.2, MX - 8.0, y0 + 2.8, y0 + 3.2, z - 0.1, z + 0.1, u ? "frp" : "tabA");
-  PA(`mCdL${i}`, `mCard${i}`, "box", [1.8, 0.14, 0.04], [0, 1, 2].map((k) => [MX - 8, y0 + 0.6 + k * 0.7, z + 0.12]), u ? "paper" : "ink"); }
+// ═════ 站 M：需求匯流（x 300）：客戶（藍）／市場（橘）各 3 張有字的需求卡，沿托盤流進直立的規格書（封面朝鏡頭、有字）═════
+FLOORBG("m", MX, 56, "epoxy");
+LAY("mRig", [26, 12, MX - 4, 5], true);
+BOX("mTrayC", "mRig", MX - 10.4, MX + 1.2, 4.8, 5.1, -1.2, 1.2, "frp"); BOX("mTrayM", "mRig", MX - 10.4, MX + 1.2, 0.3, 0.6, -1.2, 1.2, "tabA");
+PA("mTrayLip", "mRig", "box", [11.6, 0.3, 0.12], [[MX - 4.6, 5.25, 1.2], [MX - 4.6, 0.75, 1.2]], "steel2");
+LAY("mBookL", [8, 9, MX + 4.7, 5]);
+BOX("mBkBase", "mBookL", MX + 0.9, MX + 8.5, 0, 0.6, -2.2, 2.2, "steel2");
+BOX("mBkCv", "mBookL", MX + 1.2, MX + 8.2, 0.6, 9.0, -0.6, 0.6, "bookD");
+BOX("mBkPg", "mBookL", MX + 1.2, MX + 8.2, 0.6, 9.0, -1.6, -0.6, "paper");
+BOX("mBkSlU", "mBookL", MX + 1.0, MX + 1.2, 5.3, 8.9, -1.0, 1.0, "dark"); BOX("mBkSlL", "mBookL", MX + 1.0, MX + 1.2, 0.8, 4.4, -1.0, 1.0, "dark");
+BOX("mBkFace", "mBookL", MX + 1.5, MX + 7.9, 1.0, 8.6, 0.6, 0.66, TXM("txMbk", "規格書", R2(6.4 / 7.6), "#2F5FA8", "#FFFFFF", "#FFFFFF"));
+LAY("mCover2", [7, 8, MX + 4.7, 5]);
+BOX("mBkFace2", "mCover2", MX + 1.5, MX + 7.9, 1.0, 8.6, 0.67, 0.72, TXM("txMbk2", "規格書", R2(6.4 / 7.6), "#1F3F73", "#FFFFFF", "#FFFFFF"));
+for (let i = 0; i < 6; i++) { const u = i < 3, y0 = u ? 5.1 : 0.6, x0 = MX - 10.0 + (i % 3) * 2.9;
+  LAY(`mCard${i}`, [3, 4, x0 + 1.35, y0 + 1.8]);
+  BOX(`mCd${i}`, `mCard${i}`, x0, x0 + 2.7, y0, y0 + 3.5, -0.1, 0.1, TXM(`txC${i}`, u ? "客戶/需求" : "市場/需求", R2(2.7 / 3.5), u ? "#CFE2FF" : "#FFE0A8", u ? "#17407F" : "#7A4A06", u ? "#2F7FE0" : "#E8B21A")); }
 info.M = { MX };
 
 // ═════ 站 R：光罩重做（x 360）：晶圓與紅叉、光罩架、沙漏、錢幣堆 ═════
@@ -586,24 +581,29 @@ P({ id: "rWfDie", layer: "rWafer", shape: "box", size: [0.58, 0.05, 0.58], pos: 
 LAY("rCross", [8, 1, RX - 12, 5]);
 P({ id: "rX1", layer: "rCross", shape: "box", size: [8, 0.5, 0.5], rot: [0, 45, 0], pos: [RX - 12, 1.2, 0], mat: "cross" });
 P({ id: "rX2", layer: "rCross", shape: "box", size: [8, 0.5, 0.5], rot: [0, -45, 0], pos: [RX - 12, 1.2, 0], mat: "cross" });
-// 光罩架：外框＋六格槽；六片光罩（在架上）＋六片新的（從左進場）。每片＝石英板＋圖形格線
-LAY("rCab", [10, 14, RX + 4, 8], true);
-BOX("rCabB", "rCab", RX - 1, RX + 9, 0, 0.6, -2.5, 2.5, "steel2");
-PA("rCabP", "rCab", "box", [0.5, 14, 4.6], [[RX - 0.75, 7.3, 0], [RX + 8.75, 7.3, 0]], "rackSl");
-BOX("rCabT", "rCab", RX - 1, RX + 9, 14.3, 14.8, -2.5, 2.5, "rackSl");
-PA("rCabSl", "rCab", "box", [8.6, 0.12, 4.0], Array.from({ length: 6 }, (_, i) => [RX + 4, 2.0 + i * 2.0, 0]), "steel");
-const MASK = (id, layer, x, y, z) => {
-  BOX(`${id}Q`, layer, x - 3.6, x + 3.6, y, y + 0.35, z - 1.7, z + 1.7, "maskPl");
-  PA(`${id}G`, layer, "box", [4.4, 0.04, 0.12], [-0.9, -0.3, 0.3, 0.9].map((k) => [x, y + 0.37, z + k]), "ink");
-  PA(`${id}C`, layer, "box", [0.5, 0.05, 0.5], [[x - 3.2, y + 0.38, z - 1.3], [x + 3.2, y + 0.38, z - 1.3], [x - 3.2, y + 0.38, z + 1.3], [x + 3.2, y + 0.38, z + 1.3]], "ink"); };
+// 光罩架：外框＋六格槽；六片光罩（在架上）＋六片新的（從前方進場）。光罩＝正方形石英板（邊長約晶圓一半）、中央圖形區、四角對位標記
+LAY("rCab", [7, 14, RX + 4, 8], true);
+BOX("rCabB", "rCab", RX + 0.8, RX + 7.2, 0, 0.6, -3.2, 3.2, "steel2");
+PA("rCabP", "rCab", "box", [0.5, 14, 5.8], [[RX + 1.05, 7.3, 0], [RX + 6.95, 7.3, 0]], "rackSl");
+BOX("rCabT", "rCab", RX + 0.8, RX + 7.2, 14.3, 14.8, -3.2, 3.2, "rackSl");
+PA("rCabSl", "rCab", "box", [5.4, 0.12, 5.2], Array.from({ length: 6 }, (_, i) => [RX + 4, 1.9 + i * 2.0, 0]), "steel");
+const MASK = (id, layer, x, y, z, frame) => {
+  BOX(`${id}Q`, layer, x - 2.1, x + 2.1, y, y + 0.3, z - 2.1, z + 2.1, "maskPl");
+  BOX(`${id}G`, layer, x - 1.2, x + 1.2, y + 0.31, y + 0.34, z - 1.2, z + 1.2, "ink");
+  PA(`${id}G2`, layer, "box", [1.8, 0.04, 0.1], [-0.4, 0, 0.4].map((k) => [x, y + 0.36, z + k]), "panel");
+  PA(`${id}C`, layer, "box", [0.4, 0.04, 0.4], [[x - 1.8, y + 0.32, z - 1.8], [x + 1.8, y + 0.32, z - 1.8], [x - 1.8, y + 0.32, z + 1.8], [x + 1.8, y + 0.32, z + 1.8]], "ink");
+  if (frame) OUTLINE(`${id}F`, layer, x - 2.2, x + 2.2, z - 2.2, z + 2.2, y + 0.33, 0.14, frame); };
 for (let i = 0; i < 6; i++) {
-  LAY(`rMask${i}`, [8, 1, RX + 4, 2.2 + i * 2]); MASK(`rMk${i}`, `rMask${i}`, RX + 4, 2.1 + i * 2.0, 0);
-  LAY(`rNew${i}`, [8, 1, RX + 4, 2.2 + i * 2]); MASK(`rNw${i}`, `rNew${i}`, RX + 4, 2.1 + i * 2.0, 0); }
+  LAY(`rMask${i}`, [5, 1, RX + 4, 2.2 + i * 2]); MASK(`rMk${i}`, `rMask${i}`, RX + 4, 1.9 + i * 2.0, 0, null);
+  LAY(`rNew${i}`, [5, 1, RX + 4, 2.2 + i * 2]); MASK(`rNw${i}`, `rNew${i}`, RX + 4, 1.9 + i * 2.0, 0, "okGlow");
+  LAY(`rBad${i}`, [4, 1, RX + 4, 2.2 + i * 2]);
+  P({ id: `rBd${i}a`, layer: `rBad${i}`, shape: "box", size: [4.6, 0.12, 0.4], rot: [0, 45, 0], pos: [RX + 4, 2.3 + i * 2.0, 0], mat: "cross" });
+  P({ id: `rBd${i}b`, layer: `rBad${i}`, shape: "box", size: [4.6, 0.12, 0.4], rot: [0, -45, 0], pos: [RX + 4, 2.3 + i * 2.0, 0], mat: "cross" }); }
 // 沙漏（右）：兩端板、兩側立柱、上下玻璃泡、沙；翻轉
-LAY("rGlass", [5, 9, RX + 13.5, 5]);
+LAY("rGlass", [5, 9, RX + 12.5, 5]);
 const HG = [];
 const hg = (o) => { HG.push(P(o).id); };
-const HGX = RX + 13.5, HGY = 5.4;
+const HGX = RX + 12.5, HGY = 5.4;
 hg({ id: "rHgT", layer: "rGlass", shape: "cyl", size: [1.9, 0.3], rot: V, pos: [HGX, HGY + 4.1, 0], mat: "woodD" });
 hg({ id: "rHgB", layer: "rGlass", shape: "cyl", size: [1.9, 0.3], rot: V, pos: [HGX, HGY - 4.1, 0], mat: "woodD" });
 hg({ id: "rHgP1", layer: "rGlass", shape: "cyl", size: [0.12, 8], rot: V, pos: [HGX - 1.5, HGY, 0], mat: "steel" });
@@ -615,19 +615,19 @@ hg({ id: "rSdU", layer: "rGlass", shape: "sphere", size: [1.1], pos: [HGX, HGY +
 hg({ id: "rSdL", layer: "rGlass", shape: "sphere", size: [0.7], pos: [HGX, HGY - 3.2, 0], scale: [1, 0.5, 1], mat: "sand" });
 actions.rHgFlip = { type: "rotate", _說明: "沙漏翻轉 180 度（繞 z 軸）", parts: HG, axis: [0, 0, 1], angle: 180, hold: true, pivots: Object.fromEntries(HG.map((id) => [id, [HGX, HGY, 0]])) };
 // 錢幣堆（沙漏右邊）：四段，由上往下消失＝變矮
-for (let i = 0; i < 4; i++) { LAY(`rCoin${i}`, [4, 2, RX + 18.6, 1 + i]);
-  PA(`rCn${i}`, `rCoin${i}`, "cyl", [1.5, 0.28], [0, 1].flatMap((k) => [[RX + 17.8, 0.15 + (i * 2 + k) * 0.3, 0.2], [RX + 19.4, 0.15 + (i * 2 + k) * 0.3, -0.3]]), i % 2 ? "coinD" : "coin", { rot: V }); }
-BOX("rCnBase", "rCab", RX + 16, RX + 21, 0, 0.1, -2, 2, "steel2");
+for (let i = 0; i < 4; i++) { LAY(`rCoin${i}`, [4, 2, RX + 17.1, 1 + i]);
+  PA(`rCn${i}`, `rCoin${i}`, "cyl", [1.5, 0.28], [0, 1].flatMap((k) => [[RX + 16.3, 0.15 + (i * 2 + k) * 0.3, 0.2], [RX + 17.9, 0.15 + (i * 2 + k) * 0.3, -0.3]]), i % 2 ? "coinD" : "coin", { rot: V }); }
+BOX("rCnBase", "rCab", RX + 15, RX + 19.5, 0, 0.1, -2, 2, "steel2");
 info.R = { RX };
 
 Object.assign(anchors, {
-  dDie: A("dDie", [DX - 6, 7.4, -1], -80, -120), dBook: A("dBook", [DX + 9.5, 7.7, 0.5], 80, -120),
+  dDie: A("dDie", [DX - 6, 7.4, -1], 0, -270), dBook: A("dBook", [DX + 9.5, 7.7, 0.5], 80, -120),
   kList: A("kList", [KX - 8, 1, -6.2], -60, -120), kDial: A("kDial", [DLX, 1.3, DLZ], -60, 120), kBat: A("kBat", [KX + 6.6, 1.0, -5.6], 60, -120), kTag: A("kTag", [TGX, 1.2, TGZ], 60, 120),
-  bTbl: A("bTbl0", [BX - 20, 3.6, -4], -60, -140), bMenu: A("bMenu", [BX + 3, 11.8, 3.7], 40, -120), bWok: A("bCook", [BX + 10, 8.8, -3], 60, -140),
+  bTbl: A("bTbl0", [BX - 20, 3.6, -7], -60, -140), bMenu: A("bMenu", [BX + 3, 11.8, 3.7], 40, -120), bWok: A("bCook", [BX + 10, 8.8, -3], 60, -140),
   fGate: A("fGate2", [GATES[2], 9.8, 0], 60, -140), fBook: A("fBook", [FX - 10.5, 3.2, 0], -60, 120),
   tScale: A("tScale", [TX - 15, 12.8, 0], -60, -120), tDie: A("tChip", [CX0, 1.2, -2], 60, 120), tSl: A("tSliders", [CX0, 15.6, -8], 40, -120),
-  mBook: A("mBookL", [MX + 5.5, 15.8, 0], 40, -120),
-  rWafer: A("rWafer", [RX - 12, 1.4, 0], -60, -120), rCab: A("rCab", [RX + 4, 14.8, 0], 40, -120), rGlass: A("rGlass", [RX + 13.5, 9.8, 0], 40, -120),
+  mBook: A("mBookL", [MX + 4.7, 9.0, 0], 30, -110),
+  rWafer: A("rWafer", [RX - 12, 1.4, 0], -60, -120), rCab: A("rCab", [RX + 4, 14.8, 0], 40, -120), rGlass: A("rGlass", [RX + 12.5, 9.8, 0], 40, -120),
 });
 const model = {
   name: "示意 晶片規格書：設計桌、規格書四欄、辦桌、流程軌、取捨天平與滑桿、需求匯流、光罩重做",

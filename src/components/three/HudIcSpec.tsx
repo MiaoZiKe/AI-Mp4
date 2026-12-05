@@ -23,6 +23,7 @@ const Card: React.FC<{ o: Overlay3D; k: number; W: number; Hh: number; children:
 const on = (f: number, at: number, d = 10) => tween(f, at, d, EASE.enter);
 const grow = (f: number, at: number, d = 24) => tween(f, at, d, EASE.move);
 const BLUE = "#2F7FE0", RED = "#D9484D", GREEN = "#2FBF71", STEEL = "#8E9BB0", DARK = "#2B2F36", BOOK = "#2F5FA8";
+const GRAY = "#4A5568";
 const al = (a: number) => 0.55 + 0.45 * a;
 const Sv: React.FC<{ W: number; Hh: number; children: React.ReactNode }> = ({ W, Hh, children }) => <svg width={W} height={Hh} style={{ position: "absolute", inset: 0 }}>{children}</svg>;
 const Arr: React.FC<{ x1: number; y: number; x2: number; c: string; w?: number }> = ({ x1, y, x2, c, w = 4 }) => { const d = Math.sign(x2 - x1) || 1; return (
@@ -42,7 +43,7 @@ const WH = (o: Overlay3D) => [o.w ?? 952, o.h ?? 330] as const;
 const Hook: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), dr = on(f, T(o, "draw")), dc = on(f, T(o, "doc")), sp = on(f, T(o, "spec"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <Chip x={30} y={CT + 30} w={250} h={80} t="畫電路" a={dr} c={RED} px={40} /><Cross cx={326} cy={CT + 70} a={dr > 0.5 ? 1 : 0.3} />
-    {TX(30, CT + 160, "不是先畫電路", 30, dr, H.text2)}
+    {TX(30, CT + 160, "不是先畫電路", 30, dr, GRAY)}
     <Arr x1={380} y={CT + 70} x2={450} c={BLUE} />
     <Doc x={470} y={CT + 10} a={dc} />{TX(470, CT + 176, "先寫一份文件", 30, dc)}
     <Chip x={620} y={CT + 30} w={300} h={80} t="規格書" a={sp} px={44} /></Sv></Card>); };
@@ -64,38 +65,38 @@ const Rule: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), ch = on(f, T
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <Chip x={30} y={CT + 6} w={270} h={64} t="辦桌單" a={ch} px={34} />{TX(340, CT + 50, "＝", 44, ch, H.text, "middle")}<Chip x={380} y={CT + 6} w={270} h={64} t="規格書" a={ch} px={34} />
     {[0, 1, 2, 3, 4].map((i) => { const lit = gt > 0.5 && f > T(o, "gate") + 6 + i * 12; return (<g key={i} opacity={al(gt)}><rect x={30 + i * 186} y={CT + 100} width={160} height={70} fill={lit ? "#E8F8EE" : "#FFFFFF"} stroke={lit ? GREEN : STEEL} strokeWidth={lit ? 4 : 2} />
-      <circle cx={110 + i * 186} cy={CT + 126} r={12} fill={lit ? GREEN : "#C9CFD8"} />{TX(110 + i * 186, CT + 160, `第 ${i + 1} 關`, 26, gt, H.text2, "middle")}</g>); })}
+      <circle cx={110 + i * 186} cy={CT + 126} r={12} fill={lit ? GREEN : "#C9CFD8"} />{TX(110 + i * 186, CT + 160, `第 ${i + 1} 關`, 28, gt, GRAY, "middle")}</g>); })}
     {TX(30, CT + 230, "後面每一關，都照規格書做", 32, sp)}</Sv></Card>); };
 const Budget: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), pl = on(f, T(o, "pull")), fx = on(f, T(o, "fixed")), ds = on(f, T(o, "dish")), ch = on(f, T(o, "cheap"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <Chip x={30} y={CT + 10} w={300} h={64} t="預算固定" a={fx} px={36} />{TX(380, CT + 54, "兩件事互相拉扯", 32, pl, H.text2)}
+    <Chip x={30} y={CT + 10} w={300} h={64} t="預算固定" a={fx} px={36} />{TX(380, CT + 54, "兩件事互相拉扯", 32, pl, GRAY)}
     <Chip x={30} y={CT + 110} w={400} h={70} t="多上幾道菜　↑" a={ds} px={36} /><Arr x1={444} y={CT + 145} x2={520} c={RED} /><Chip x={532} y={CT + 110} w={390} h={70} t="料換便宜　↓" a={ch} px={36} c={RED} />
-    {TX(30, CT + 232, "比喻：辦桌", 28, 1, H.text2)}</Sv></Card>); };
+    {TX(30, CT + 232, "比喻：辦桌", 28, 1, GRAY)}</Sv></Card>); };
 const Ppa: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o); const it: [string, string, string][] = [["fast", "速度 ↑", "#E5484D"], ["area", "面積 ↑", "#2FBF71"], ["power", "耗電 ↑", "#E8B21A"]], mr = on(f, T(o, "more"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>{it.map(([id, t, c], i) => { const a = on(f, T(o, id)), g = grow(f, T(o, id) + 4, 24), x = 30 + i * 304;
     return (<g key={id}><Chip x={x} y={CT + 6} w={280} h={64} t={t} a={a} px={36} c={c} /><rect x={x} y={CT + 100} width={280} height={26} fill="#EEF1F5" opacity={al(a)} /><rect x={x} y={CT + 100} width={280 * (0.35 + 0.6 * g)} height={26} fill={c} opacity={al(a)} /></g>); })}
-    {TX(30, CT + 190, "塞更多電路", 32, mr)}{TX(300, CT + 190, "→ 面積變大、也更耗電", 32, mr)}{TX(30, CT + 236, "PPA：效能、功耗、面積", 26, 1, H.text2)}</Sv></Card>); };
+    {TX(30, CT + 190, "塞更多電路", 32, mr)}{TX(300, CT + 190, "→ 面積變大、也更耗電", 32, mr)}{TX(30, CT + 236, "PPA：效能、功耗、面積", 28, 1, GRAY)}</Sv></Card>); };
 const Trade: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), sp = on(f, T(o, "spec")), tr = on(f, T(o, "trade")), g = grow(f, T(o, "trade"), 24);
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     {[0, 1, 2].map((i) => <g key={i} opacity={al(sp)}><rect x={80 + i * 120} y={CT + 10} width={14} height={150} fill="#D5DBE3" stroke={DARK} strokeWidth={2} /><rect x={66 + i * 120} y={CT + 100 - 40 * g + (i === 1 ? 10 : 0)} width={42} height={22} fill={["#E5484D", "#2FBF71", "#E8B21A"][i]} stroke={DARK} strokeWidth={2} /></g>)}
-    {TX(80, CT + 196, "速度　面積　耗電", 26, sp, H.text2)}
+    {TX(80, CT + 196, "速度　面積　耗電", 28, sp, GRAY)}
     <Chip x={470} y={CT + 30} w={450} h={90} t="寫規格　＝　取捨" a={tr} px={46} />{TX(470, CT + 176, "找到三者的平衡點，寫定數值", 30, tr)}</Sv></Card>); };
 const Need: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), cd = on(f, T(o, "cond")), cu = on(f, T(o, "cust")), mk = on(f, T(o, "mkt")), nd = on(f, T(o, "need"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <Chip x={30} y={CT + 10} w={330} h={74} t="客戶的需求" a={cu} px={38} c={BLUE} /><Chip x={30} y={CT + 106} w={330} h={74} t="市場的需求" a={mk} px={38} />
     <Arr x1={376} y={CT + 47} x2={560} c={BLUE} /><Arr x1={376} y={CT + 143} x2={560} c={H.amber} />
     <Doc x={600} y={CT + 26} a={nd} />{TX(730, CT + 100, "規格書", 40, nd)}
-    {TX(30, CT + 232, "這些條件，通常不是工程師自己想的", 30, cd, H.text2)}</Sv></Card>); };
+    {TX(30, CT + 232, "這些條件，通常不是工程師自己想的", 30, cd, GRAY)}</Sv></Card>); };
 const Late: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), wr = on(f, T(o, "wrong")), ws = on(f, T(o, "waste")), md = on(f, T(o, "made"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <Chip x={30} y={CT + 10} w={260} h={74} t="規格寫錯" a={wr} px={38} c={RED} /><Arr x1={302} y={CT + 47} x2={366} c={RED} /><Chip x={378} y={CT + 10} w={260} h={74} t="後面的工作" a={ws} px={36} /><Arr x1={650} y={CT + 47} x2={714} c={RED} /><Chip x={726} y={CT + 10} w={196} h={74} t="可能白做" a={ws} px={34} c={RED} />
-    {TX(30, CT + 150, "晶片做出來才發現", 38, md)}{TX(30, CT + 214, "就更難挽回", 32, md, H.text2)}</Sv></Card>); };
+    {TX(30, CT + 150, "晶片做出來才發現", 38, md)}{TX(30, CT + 214, "就更難挽回", 32, md, GRAY)}</Sv></Card>); };
 const Cost: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), mk = on(f, T(o, "mask")), ag = on(f, T(o, "again")), tm = on(f, T(o, "time")), tw = on(f, T(o, "twice")); const bars: [string, number, number][] = [["規格", 40, 0.2], ["設計", 90, 0.5], ["晶片", 170, 1]];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    {bars.map(([t, h, u], i) => { const g = grow(f, T(o, "mask") - 20 + i * 8, 24); return (<g key={t}><rect x={40 + i * 150} y={CT + 196 - h * g} width={110} height={h * g} fill={["#2FBF71", "#E8B21A", "#E5484D"][i]} />{TX(95 + i * 150, CT + 232, t, 26, 1, H.text2, "middle")}</g>); })}
-    {TX(40, CT + 24, "發現得越晚，成本越高", 26, 1, H.text2)}
+    {bars.map(([t, h, u], i) => { const g = grow(f, T(o, "mask") - 20 + i * 8, 24); return (<g key={t}><rect x={40 + i * 150} y={CT + 196 - h * g} width={110} height={h * g} fill={["#2FBF71", "#E8B21A", "#E5484D"][i]} />{TX(95 + i * 150, CT + 232, t, 28, 1, GRAY, "middle")}</g>); })}
+    {TX(40, CT + 24, "發現得越晚，成本越高", 28, 1, GRAY)}
     <Chip x={520} y={CT + 20} w={400} h={70} t="光罩往往得再做一次" a={Math.max(mk, ag)} px={32} c={RED} />
-    <Chip x={520} y={CT + 116} w={400} h={70} t="時間和錢都再花一遍" a={Math.max(tm, tw)} px={32} c={RED} /></Sv></Card>); };
+    <Chip x={520} y={CT + 116} w={400} h={70} t="時間和錢都再花一遍" a={Math.max(tm, tw)} px={32} c={RED} />{TX(520, CT + 232, "只重做其中幾片光罩", 30, ag, RED)}</Sv></Card>); };
 const Stamp: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), dc = on(f, T(o, "doc")), ag = on(f, T(o, "argue")), pl = on(f, T(o, "plan"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <Doc x={50} y={CT + 10} a={dc} />
@@ -106,7 +107,7 @@ const Stamp: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), dc = on(f, 
 const Cta: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), kw = on(f, T(o, "kw")), sd = on(f, T(o, "send"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <g opacity={al(kw)}><rect x={30} y={CT + 40} width={560} height={120} fill="#FFF4DC" stroke={H.amber} strokeWidth={4} />{TX(310, CT + 120, "留言「規格書」", 56, kw, H.text, "middle")}</g>
-    <g opacity={al(sd)}>{[0, 1, 2, 3].map((i) => <line key={i} x1={640} y1={CT + 50 + i * 30} x2={640 + 260 - (i % 2) * 70} y2={CT + 50 + i * 30} stroke={H.text2} strokeWidth={6} strokeDasharray="14 10" />)}{TX(640, CT + 196, "完整解說傳給你", 30, sd)}</g></Sv></Card>); };
+    <g opacity={al(sd)}>{[0, 1, 2, 3].map((i) => <line key={i} x1={640} y1={CT + 50 + i * 30} x2={640 + 260 - (i % 2) * 70} y2={CT + 50 + i * 30} stroke={GRAY} strokeWidth={6} strokeDasharray="14 10" />)}{TX(640, CT + 196, "完整解說傳給你", 30, sd)}</g></Sv></Card>); };
 
 export const IcSpecSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
