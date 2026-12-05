@@ -139,13 +139,13 @@ VIS.append(hid("aPaper", T0, "s1:bp", 8))
 for z, c in (("aZ0", "comp"), ("aZ1", "mem"), ("aZ2", "io")): VIS.append(hid(z, T0, f"s2:{c}", 6))
 VIS.append(hid("aOtp", T0, "s2:mem", 6)); VIS.append(hid("aSep", T0, "s2:zone", 8))
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", A0, 0.6, 52.0, 52, 1), shot("start", A0, 0.6, 36.0, 66, 80)],
+ "shot": [shot("start-30", A0, 0.6, 92.0, 55, 1), shot("start", A0, 0.6, 66.0, 66, 80)],
  "overlay": [card("s1", "ia-hook", "晶片裡面怎麼擺？", "架構設計", {"bp": "bp"}, at="start")]}
 # ── s2：2a 三區依序亮（運算青、存資料黃、對外傳輸紫靠邊緣）→ 2b 格局對照（B 站）→ 廚房移到門邊、運算區移近出口，路徑變短 ──
 leave("bKit", "s2:kit", 28, dz=11.0); VIS.append(hid("bPHS", T0, "s2:kit+14", 4)); VIS.append(hid("bPHL", "s2:kit+14", FAR, 4))
 leave("bCmp", "s2:chipz", 28, dz=4.0); VIS.append(hid("bPCS", T0, "s2:chipz+14", 4)); VIS.append(hid("bPCL", "s2:chipz+14", FAR, 4))
 P["s2"] = {"zoom": [{"to": "zone", "at": "start-10", "dur": 1}],
- "shot": [shot("start", A0, 0.6, 30.0, 70, 1), shot("arch", B0 + 0.2, 0.0, 46.0, 80, 1)],
+ "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("arch", B0 + 0.2, 0.0, 84.0, 80, 1)],
  "run": [run("bFlowHL", "arch", "s2:kit+14", 6), run("bFlowHS", "kit+14", "s3:start", 6), run("bFlowCL", "arch", "s2:chipz+14", 6), run("bFlowCS", "chipz+14", "s3:start", 6)],
  "labels": [lab("aZ0", "運算", "Compute", "blue", "comp", "s2:arch-4"), lab("aZ1", "存資料", "Storage", "amber", "mem", "s2:arch-4"), lab("aZ2", "對外傳輸", "I/O", "blue", "io-10", "s2:arch")],
  "overlay": [card("s2", "ia-zone", "第一步：分區", "架構", {"zone": "zone", "comp": "comp", "mem": "mem", "io": "io"}, until="s2:arch"),
@@ -158,7 +158,7 @@ for i in range(3): VIS.append(hid(f"cG{i}", T0, at_off("s3:out", 8 * i), 6))
 VIS.append(hid("cWire", T0, "s3:out+26", 6)); VIS.append(hid("cMag", T0, "s7:check-4", 4))
 leave("cMag", "s7:check", 90, dx=6.0, dy=-6.5)
 P["s3"] = {"zoom": [{"to": "code", "at": CC, "dur": 1}],
- "shot": [shot("start", C0, 12.0, 40.0, 8, 1), shot("recv", C0 - 8.0, 13.2, 24.0, 8, 1), shot("note", C0, 12.0, 40.0, 8, 1), shot("real", C0 + 3.0, 8.0, 32.0, 8, 1)],
+ "shot": [shot("start", C0, 12.0, 68.0, 8, 1), shot("recv", C0 - 8.0, 13.2, 34.0, 8, 1), shot("note", C0, 12.0, 68.0, 8, 1), shot("real", C0 + 3.0, 8.0, 46.0, 8, 1)],
  "run": [run("cFlowData", "recv", "s3:note", 6), run("cGear", "soft", "s4:start", 6)],
  "labels": [lab("cWin", "RTL（暫存器傳輸層）", "RTL", "blue", "code", "s3:note-4"), lab("cTile", "運算區", "Compute block", "amber", "recv", "s3:note-4")],
  "overlay": [card("s3", "ia-code", "寫電路：程式語言（示意）", "RTL", {"split": "split", "code": "code", "recv": "recv", "hand": "hand"}, until="s3:note"),
@@ -171,7 +171,7 @@ VIS.append(hid("aIpCore", T0, "s4:core-2", 1)); VIS.append(hid("aIpUsb", T0, "s4
 arrive("aIpCore", "s4:core", 18, rebound=0.06, dy=9.0); arrive("aIpUsb", "s4:usb", 18, rebound=0.06, dy=9.0)
 arrive("lBrick", "s4:pack+8", 24, rebound=0.05, dy=8.0); arrive("lIp", "s4:fit", 28, rebound=0.04, dx=8.0)
 P["s4"] = {"zoom": [{"to": "buy", "at": CC, "dur": 1}],
- "shot": [shot("start", A0, 0.6, 30.0, 70, 1), shot("pack", L0 - 1.0, 0.5, 30.0, 52, 1), shot("fit", L0 + 4.0, 0.5, 24.0, 58, 1)],
+ "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("pack", L0 - 1.0, 0.5, 66.0, 52, 1), shot("fit", L0 + 4.0, 0.5, 40.0, 58, 1)],
  "run": [run("aCoreLed", "core+16", "s4:pack", 6), run("aUsbLed", "usb+16", "s4:pack", 6), run("lPins", "fit+28", "s5:start", 6)],
  "labels": [lab("aIpC", "處理器核心", "Processor core", "blue", "core+14", "s4:pack-4"), lab("aIpU", "USB", "USB", "amber", "usb+14", "s4:pack-4")],
  "overlay": [card("s4", "ia-buy", "現成區塊＝矽智財（IP）", "IP", {"hole": "hole", "core": "core", "usb": "usb", "fee": "fee", "buy": "buy"}, until="s4:pack"),
@@ -180,16 +180,16 @@ P["s4"] = {"zoom": [{"to": "buy", "at": CC, "dur": 1}],
 # ── s5：接口固定的區塊放進格局，周圍格局線退讓、重畫（鉛筆分隔線與存資料區往右讓開）──
 leave("aSep", "s5:fixed", 24, dx=0.8); leave("aZ1", "s5:fixed", 24, dx=0.6); leave("aOtp", "s5:fixed", 24, dx=0.6)
 P["s5"] = {"zoom": [{"to": "fix", "at": CC, "dur": 1}],
- "shot": [shot("start", A0, 0.6, 30.0, 70, 1)],
+ "shot": [shot("start", A0, 0.6, 62.0, 70, 1)],
  "overlay": [card("s5", "ia-fix", "接口固定 → 格局配合", "我們的整理", {"which": "which", "when": "when", "fixed": "fixed", "fit": "fit"}, at="start")]}
 # ── s6：公司卡（晶心科、力旺 LOGO 同卡跟讀）；整幕單一靜止鏡頭，晶片上處理器區塊、小記憶格依序亮起 ──
 P["s6"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
- "shot": [shot("start", A0, 0.6, 30.0, 70, 1)],
+ "shot": [shot("start", A0, 0.6, 62.0, 70, 1)],
  "run": [run("aCoreHi", "andes", "s7:start", 6), run("aOtpLed", "ememory", "s7:start", 6), run("aCoreLed", "start", "s7:start", 6), run("aUsbLed", "start", "s7:start", 6)],
  "overlay": [card("s6", "ia-co", "台灣的矽智財公司", "公司", {"andes": "andes", "core": "core", "ememory": "ememory", "key": "key", "set": "set", "mem": "mem"}, at="start")]}
 # ── s7：C 站：放大鏡掃過一行行程式（確認有沒有寫錯）；慢拉遠；留言「電路藍圖」──
 P["s7"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot("start-30", C0 + 2.0, 12.0, 30.0, 8, 1), shot("start", C0 + 2.0, 12.0, 46.0, 8, 90)],
+ "shot": [shot("start-30", C0 + 2.0, 12.0, 62.0, 8, 1), shot("start", C0 + 2.0, 12.0, 80.0, 8, 90)],
  "overlay": [card("s7", "ia-end", "寫完還要檢查", "留言", {"done": "done", "check": "check", "wrong": "wrong", "kw": "kw", "send": "send"}, at="start")]}
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])

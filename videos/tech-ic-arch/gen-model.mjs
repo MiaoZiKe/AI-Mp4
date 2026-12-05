@@ -410,10 +410,10 @@ LAY("bCmp", [6, 5, B0 + 6, -4]); BOX("bCmpB", "bCmp", B0 + 3.2, B0 + 9.4, 0.78, 
 const CPC = B0 + 6.3;
 DOTLINE("bPCL", "bPCL", CPC, -2.2, CPC, 4.4, 1.15);   // 長：運算區遠 → 對外
 DOTLINE("bPCS", "bPCS", CPC, 1.8, CPC, 4.4, 1.15);    // 短：運算區移近後（運算區下移 4 單位）
-actions.bFlowHL = { type: "flow", layer: "bPHL", path: [[KC[0], 0.45, -4.6], [KC[0], 0.45, PZ], [B0 - 8.4, 0.45, PZ], [B0 - 8.4, 0.45, 6.8]], n: 7, size: 0.3, shape: "dot", rate: 0.22, color: "powC", track: false };
-actions.bFlowHS = { type: "flow", layer: "bPHS", path: [[KC[0], 0.45, PZ], [B0 - 8.4, 0.45, PZ], [B0 - 8.4, 0.45, 6.8]], n: 4, size: 0.3, shape: "dot", rate: 0.22, color: "powC", track: false };
-actions.bFlowCL = { type: "flow", layer: "bPCL", path: [[CPC, 1.4, -2.2], [CPC, 1.4, 4.4]], n: 5, size: 0.3, shape: "dot", rate: 0.3, color: "powC", track: false };
-actions.bFlowCS = { type: "flow", layer: "bPCS", path: [[CPC, 1.4, 1.8], [CPC, 1.4, 4.4]], n: 3, size: 0.3, shape: "dot", rate: 0.3, color: "powC", track: false };
+actions.bFlowHL = { type: "flow", layer: "bPHL", path: [[KC[0], 0.3, -4.6], [KC[0], 0.3, PZ], [B0 - 8.4, 0.3, PZ], [B0 - 8.4, 0.3, 6.8]], n: 7, size: 0.3, shape: "dot", rate: 0.22, color: "powC", track: false };
+actions.bFlowHS = { type: "flow", layer: "bPHS", path: [[KC[0], 0.3, PZ], [B0 - 8.4, 0.3, PZ], [B0 - 8.4, 0.3, 6.8]], n: 4, size: 0.3, shape: "dot", rate: 0.22, color: "powC", track: false };
+actions.bFlowCL = { type: "flow", layer: "bPCL", path: [[CPC, 1.22, -2.2], [CPC, 1.22, 4.4]], n: 5, size: 0.3, shape: "dot", rate: 0.3, color: "powC", track: false };
+actions.bFlowCS = { type: "flow", layer: "bPCS", path: [[CPC, 1.22, 1.8], [CPC, 1.22, 4.4]], n: 3, size: 0.3, shape: "dot", rate: 0.3, color: "powC", track: false };
 info.B = { B0, KC };
 
 // ═════ 站 C：程式編輯牆（x 120）═════
@@ -424,7 +424,7 @@ BOX("cFloorC", "cWall", C0 - 22, C0 + 22, -0.3, 0, -6, 4, "tableT");
 LAY("cTile", [12, 11, C0 - 8, 13]);
 BOX("cTileB", "cTile", C0 - 14, C0 - 2, 8, 19, -1.5, -1.0, "zCyan");
 BOX("cTR0", "cTile", C0 - 13, C0 - 11, 11, 15.5, -1.0, -0.7, "dieTop"); BOX("cTAlu", "cTile", C0 - 9.5, C0 - 6.5, 10, 16.5, -1.0, -0.7, "dieTop"); BOX("cTR1", "cTile", C0 - 5, C0 - 3, 11, 15.5, -1.0, -0.7, "dieTop");
-PA("cTW", "cTile", "box", [1.6, 0.14, 0.1], [[C0 - 10.2, 13.2, -0.65], [C0 - 4.2, 13.2, -0.65]], "wireB");
+PA("cTW", "cTile", "box", [9.0, 0.14, 0.1], [[C0 - 8.0, 13.2, -0.65]], "wireB");
 actions.cFlowData = { type: "flow", layer: "cTile", path: [[C0 - 12.5, 13.2, -0.5], [C0 - 8, 13.2, -0.5], [C0 - 3.5, 13.2, -0.5]], n: 4, size: 0.34, shape: "dot", rate: 0.3, color: "powC", track: false };
 LAY("cWin", [14, 13, C0 + 7, 14]);
 BOX("cWinB", "cWin", C0 + 0.5, C0 + 13.5, 8, 20, -1.5, -1.0, "win");
@@ -454,7 +454,7 @@ LAY("cMag", [4, 4, C0 + 4, 16]);
 P({ id: "cMagR", layer: "cMag", shape: "tube", size: [1.7, 1.45, 0.25], pos: [C0 + 3, 17, -0.4], mat: "steel2" });
 P({ id: "cMagL", layer: "cMag", shape: "cyl", size: [1.45, 0.08], rot: [90, 0, 0], pos: [C0 + 3, 17, -0.4], mat: "window" });
 P({ id: "cMagH", layer: "cMag", shape: "box", size: [0.45, 3.2, 0.4], rot: [0, 0, -45], pos: [C0 + 4.7, 15.0, -0.4], mat: "dark" });
-anchors.cWin = A("cWin", [C0 + 13.5, 20, -0.9], 40, -150); anchors.cTile = A("cTile", [C0 - 8, 19, -1.0], -40, -150);
+anchors.cWin = A("cWin", [C0 + 10, 20, -0.9], 0, -110); anchors.cTile = A("cTile", [C0 - 8, 19, -1.0], 0, -110);
 
 // ═════ 站 L：通用積木（x 180）═════
 const L0 = LXs;
@@ -476,8 +476,8 @@ actions.lPins = { type: "pulse", parts: ["lIpPin"], color: "ipPinC", glow: 1.6, 
 anchors.lIp = A("lIp", [L0 + 5, 1.2, 0], -120, -120);
 
 Object.assign(anchors, {
-  aZ0: A("aZ0", [-2.7, ZT, -2.2], -60, -130), aZ1: A("aZ1", [3.2, ZT, -2.2], 60, -130), aZ2: A("aZ2", [0, ZT, 4.0], 60, 120),
-  aIpC: A("aIpCore", [-3.5, IPY + 0.6, -3.7], -80, -130), aIpU: A("aIpUsb", [4.0, IPY + 0.6, 3.5], 80, 110),
+  aZ0: A("aZ0", [-2.7, ZT, -2.2], -130, -160), aZ1: A("aZ1", [3.2, ZT, -2.2], 130, -160), aZ2: A("aZ2", [0, ZT, 4.0], 0, 130),
+  aIpC: A("aIpCore", [-3.5, IPY + 0.6, -3.7], -130, -150), aIpU: A("aIpUsb", [4.0, IPY + 0.6, 3.5], 130, 120),
 });
 const model = {
   name: "示意 IC 上游第 3 集 畫藍圖：晶片（銲墊環、走線）、描圖紙與三區、住宅格局對照、程式編輯牆（示意）與設計軟體、通用積木與晶片槽",

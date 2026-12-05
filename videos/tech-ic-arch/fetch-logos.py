@@ -1,12 +1,17 @@
 """python3 videos/tech-ic-arch/fetch-logos.py <public/logos> <輸出 logos.json>：在 GitHub Actions 抓本片 LOGO 原檔（本機對 Wikimedia 會被 429 限流）。
 規則（video_rules #4、lessons #116）：只用 Wikimedia Commons 或官網原檔，不重畫、不改色；Commons 取官方 960px PNG 轉檔。抓到就在 Brand.tsx 的 LOGOS 補一筆（已有就不動），來源寫進 logos.json。"""
-import json, os, re, sys, struct, urllib.request, urllib.parse
+import json, os, re, sys, struct, time, urllib.request, urllib.parse, urllib.error
 OUT, J = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True); os.makedirs(os.path.dirname(J) or ".", exist_ok=True)
 UA = {"User-Agent": "ai-mp4-logo-fetch/1.0 (GitHub Actions; educational video)"}
 def get(u, raw=False):
-    r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read()
-    return r if raw else r.decode("utf-8", "replace")
+    for i in range(6):   # Commons 429 限流：等久一點重試（2、4、8、16、32 秒）
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read()
+            return r if raw else r.decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or i == 5: raise
+            time.sleep(2 ** (i + 1))
 def png_wh(b): return struct.unpack(">II", b[16:24])
 def commons(title):
     q = urllib.parse.urlencode({"action": "query", "titles": title, "prop": "imageinfo", "iiprop": "url|size", "iiurlwidth": 960, "format": "json"})
@@ -16,8 +21,8 @@ def search(q):
     qs = urllib.parse.urlencode({"action": "query", "list": "search", "srnamespace": 6, "srsearch": q, "srlimit": 8, "format": "json"})
     return [x["title"] for x in json.loads(get("https://commons.wikimedia.org/w/api.php?" + qs))["query"]["search"]]
 WANT = [("andes", "晶心科 Andes Technology", ["File:Andes Technology logo.svg", "File:Andes Technology Corporation logo.svg", "File:AndesTech logo.svg"], ["Andes Technology logo", "Andes Technology", "Andestech logo"]),
-        ("ememory", "力旺 eMemory Technology", ["File:EMemory logo.svg", "File:EMemory Technology logo.svg", "File:Ememory logo.svg"], ["eMemory logo", "eMemory Technology", "ememory"])]
-SITES = {"andes": ["https://www.andestech.com/", "https://www.andestech.com/en/"], "ememory": ["https://www.ememory.com/", "https://www.ememory.com/zh-tw/"]}
+        ("ememory", "力旺 eMemory Technology", ["File:EMemory logo.svg", "File:EMemory Technology logo.svg", "File:Ememory logo.svg"], ["eMemory logo", "eMemory Technology", "eMemory", "ememory logo svg"])]
+SITES = {"andes": ["https://www.andestech.com/", "https://www.andestech.com/en/"], "ememory": ["https://www.ememory.com/", "https://www.ememory.com/zh-tw/", "https://www.ememory.com.tw/", "https://en.wikipedia.org/wiki/EMemory"]}
 res = {}
 brand_p = os.path.join(os.path.dirname(__file__), "..", "..", "src", "components", "three", "Brand.tsx")
 brand = open(brand_p).read()
