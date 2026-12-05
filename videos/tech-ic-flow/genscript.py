@@ -195,7 +195,7 @@ for i in range(8): VIS.append(hid(f"mPp{i}", T0, at_off("s5:wrong", i * 4), 1));
 kmark("m", 6, "s5:mask+36")
 for l in ["mFab", "mMaskBase", "mPress", "mFilm", "mS6", "mK6"] + [f"mMk{k}" for k in range(5)] + [f"mPp{i}" for i in range(8)]: VIS.append(hid(l, "s5:made-9", FAR, 10))   # 鏡頭移到晶圓時，工廠牆、光罩、印刷機淡出（讓 shot-tune 只框晶圓、時鐘、錢幣）
 P["s5"] = {"zoom": [{"to": "mask", "at": CC, "dur": 1}],
- "shot": [shot("start", XM - 3.0, 4.5, 76.0, 14, 1), shot("film+6", PRX - 1.0, 4.5, 30.0, 16, 30), shot("made-8", WFX, 2.7, 46.0, 38, 30)],
+ "shot": [shot("start", XM - 3.0, 4.5, 76.0, 14, 1), shot("film+6", PRX - 1.0, 4.5, 30.0, 16, 30), shot("made-8", WFX, 1.8, 40.0, 36, 30)],
  "run": [run("mLit6", "mask", "s6:start", 6), run("mPrRoll", "film", "s5:made", 20), run("mLoop", "redo", "s6:start", 20), run("mClk", "cost", "s6:start", 10)],
  "labels": [lab("mFilm", "底片", "Film", "amber", "film+8", "made-10")],
  "overlay": [card("s5", "icf-mask", "交件・做光罩", "", {"sub": "sub", "mask": "mask", "film": "film", "redo": "redo", "loop": "loop", "cost": "cost"}, at="start")]}

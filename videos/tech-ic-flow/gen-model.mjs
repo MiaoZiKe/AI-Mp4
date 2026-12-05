@@ -551,7 +551,7 @@ for (let i = 0; i < 8; i++) { LAY(`mPp${i}`, [3.2, 0.3, PRX + 4.4, 0.7 + i * 0.1
 actions.mPrRoll = { type: "rotate", _說明: "印刷機滾筒起轉加速、停轉減速", parts: [0, 1, 2].map((i) => `mPrRl${i}`), axis: [1, 0, 0], rps: -1.6, rampSpin: true, pivots: Object.fromEntries([0, 1, 2].map((i) => [`mPrRl${i}`, [PRX - 1.0, 1.4 + i * 0.7, 1.45]])) };
 // 晶圓（紅框錯處）、換光罩繞回再跑一輪的圈、時鐘與錢幣
 const WFX = XM - 4;
-LAY("mWafer", [7, 1, WFX, 0.6]); LAY("mBug", [1.4, 0.4, WFX + 1.2, 0.8]); LAY("mLoop", [8, 1, WFX, 0.5]); LAY("mClock", [3, 3, WFX - 5, 6]); LAY("mCoin", [3, 3, WFX + 5, 6]);
+LAY("mWafer", [7, 1, WFX, 0.6]); LAY("mBug", [1.4, 0.4, WFX + 1.2, 0.8]); LAY("mLoop", [8, 1, WFX, 0.5]); LAY("mClock", [3, 3, WFX - 5, 3.8]); LAY("mCoin", [3, 3, WFX + 5, 3.8]);
 VC("mWfD", "mWafer", 3.2, 0.1, 0.3, "si", { x: WFX, z: 0.4 }); VC("mWfG", "mWafer", 3.2, 0.3, 0.34, "die2", { x: WFX, z: 0.4 });
 { const dies = []; for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) if (Math.hypot(i * 0.5, j * 0.5) < 2.8) dies.push([R2(WFX + i * 0.52), 0.36, R2(0.4 + j * 0.52)]);
   PA("mWfDie", "mWafer", "box", [0.44, 0.04, 0.44], dies, "inter"); }
@@ -562,16 +562,16 @@ P({ id: "mLpRing", layer: "mLoop", shape: "tube", size: [4.6, 4.3, 0.12], rot: V
 SPH("mLpDot", "mLoop", 0.35, WFX + 4.45, 0.4, 0.4, "okGlow");
 P({ id: "mLpHd", layer: "mLoop", shape: "box", size: [0.9, 0.12, 0.35], pos: [R2(WFX + 4.45), 0.4, R2(0.4 - 0.5)], rot: [0, 0, 0], mat: "okGlow" });
 actions.mLoop = { type: "rotate", _說明: "箭頭繞回⑥再跑一輪：勻速繞圈", parts: ["mLpDot", "mLpHd"], axis: [0, 1, 0], rps: 0.5, rampSpin: true, pivots: { mLpDot: [WFX, 0.4, 0.4], mLpHd: [WFX, 0.4, 0.4] } };
-ZC("mClkF", "mClock", 1.5, -0.1, 0.2, WFX - 5, 6, "dial"); ZC("mClkR", "mClock", 1.62, -0.14, 0.12, WFX - 5, 6, "chrome");
-P({ id: "mClkH", layer: "mClock", shape: "box", size: [0.14, 0.9, 0.05], pos: [WFX - 5, 6.4, 0.24], mat: "ink" }); P({ id: "mClkM", layer: "mClock", shape: "box", size: [0.1, 1.2, 0.05], pos: [WFX - 5, 6.55, 0.28], mat: "cross" });
-actions.mClk = { type: "rotate", _說明: "時鐘分針轉動", parts: ["mClkM"], axis: [0, 0, 1], rps: -0.35, rampSpin: true, pivots: { mClkM: [WFX - 5, 6, 0.28] } };
-for (let i = 0; i < 3; i++) ZC(`mCn${i}`, "mCoin", 0.95, -0.1 - i * 0.18, 0.1 - i * 0.18, WFX + 5 + i * 0.15, 6 - i * 0.15, "gold");
-ZC("mCnR", "mCoin", 0.62, 0.1, 0.14, WFX + 5, 6, "padAu");
+ZC("mClkF", "mClock", 1.5, -0.1, 0.2, WFX - 5, 3.8, "dial"); ZC("mClkR", "mClock", 1.62, -0.14, 0.12, WFX - 5, 3.8, "chrome");
+P({ id: "mClkH", layer: "mClock", shape: "box", size: [0.14, 0.9, 0.05], pos: [WFX - 5, 4.2, 0.24], mat: "ink" }); P({ id: "mClkM", layer: "mClock", shape: "box", size: [0.1, 1.2, 0.05], pos: [WFX - 5, 4.35, 0.28], mat: "cross" });
+actions.mClk = { type: "rotate", _說明: "時鐘分針轉動", parts: ["mClkM"], axis: [0, 0, 1], rps: -0.35, rampSpin: true, pivots: { mClkM: [WFX - 5, 3.8, 0.28] } };
+for (let i = 0; i < 3; i++) ZC(`mCn${i}`, "mCoin", 0.95, -0.1 - i * 0.18, 0.1 - i * 0.18, WFX + 5 + i * 0.15, 3.8 - i * 0.15, "gold");
+ZC("mCnR", "mCoin", 0.62, 0.1, 0.14, WFX + 5, 3.8, "padAu");
 SIGN("m", 6, MKX, -8.8, 9.0);
 Object.assign(anchors, { mMask: A("mMk4", [MKX, 4.6, 0.2], 60, -100), mFilm: A("mFilm", [PRX - 3, 7.8, 0.0], -60, -100), mWafer: A("mWafer", [WFX, 0.6, -2.8], 0, -110) });
 
 // ═════ 站 B：點亮・改版（x 300）═════
-FL("b", XB, 24);
+FL("b", XB, 32);
 // 測試板（晶片插在座上、電源線、四顆指示燈）＋第一批晶片托盤
 const TBX = XB - 8, TBZ = -2.2;
 LAY("bBoard", [11, 3, TBX, 1.2]); LAY("bLeds", [3, 1, TBX + 3.6, 1.6]); LAY("bTray", [5, 1, TBX, 0.4]);
