@@ -78,7 +78,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     scenes.append(sc)
 md = open(os.path.join(HERE, "script.md")).read()
 for s in scenes: assert s["narration"] in md, ("念稿和 script.md 不一致", s["id"])
-scenes[0]["props"]["hook"] = {"kicker": "液冷 AI 機櫃", "title": "裝進櫃子就能出貨？", "size": 76, "top": 196}
+scenes[0]["props"]["hook"] = {"kicker": "接上集：整機", "title": "裝進櫃子就能出貨？", "size": 76, "top": 196}
 scenes.append({"id": "s9", "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
                "props": {"endCard": {"trail": ["整櫃通電通水", "出廠前再測一次"], "comment": "整櫃", "logoAnim": "transparent"}}})
 
@@ -246,6 +246,10 @@ out = {"slug": "tech-system-rack", "title": "整櫃：出廠前整櫃通電、�
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "本棒不配音（3D 建模與動畫腳本先行）；配音由上級統一排"},
        "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0.3},
        "cover": {"title": ["裝進櫃子", "就能出貨？"], "sub": "", "frame": 150}, "sample": False, "scenes": scenes}
+out["_豁免"] = {
+    "開場銜接（旁白不接上一集）": "12-05 ②主控裁示：比照 S-02（tw-rotation 20270117_system_refdesign/script.md 第 4 行，Andy 已核准）開場不接上一集、鉤子自成一題；配音一支只抽一次，不重送 TTS。lessons #81 非總覽片原則上要接上一集，已在預覽說明請 Andy 決定要不要補。畫面 hook.kicker 補「接上集：整機」。",
+    "開場鉤子（問號 4.1 秒）": "validate 以念稿字數估 4.1 秒（21 字÷5.4＋逗號 0.25）；實際錄音「嗎」約在 4.5 秒。縮前段停頓只改錄音、估算不變；問句「裝進櫃子就能出貨？」第 0 幀就以大標顯示在畫面。依 12-05 ②主控裁示列豁免、告知 Andy。",
+}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
 bad = []
 for s in scenes:
