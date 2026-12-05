@@ -482,7 +482,7 @@ BOX("fBelt", "fRail", FX - 24, FX + 24, 1.6, 1.9, -1.8, 1.8, "belt");
 PA("fSide", "fRail", "box", [48, 0.6, 0.2], [[FX, 2.2, -2.0], [FX, 2.2, 2.0]], "guide");
 P({ id: "fRoll", layer: "fRail", shape: "cyl", size: [0.28, 3.4], pos: [0, 1.4, 0], at: Array.from({ length: 33 }, (_, i) => [R2(FX - 24 + i * 1.5), 1.4, 0]), rot: [0, 0, 0], mat: "roller" });
 PA("fLeg", "fRail", "box", [0.5, 1.4, 3.6], Array.from({ length: 9 }, (_, i) => [R2(FX - 24 + i * 6), 0.7, 0]), "steel");
-const GATES = [-4, -1, 2, 5, 8].map((g) => FX + g);
+const GATES = [-4, -1, 2, 5, 7.2].map((g) => FX + g);
 const gLamp = [];
 GATES.forEach((gx, i) => { LAY(`fGate${i}`, [3, 9, gx, 5]);
   PA(`fG${i}P`, `fGate${i}`, "box", [0.6, 8, 0.6], [[gx, 4.0 + 0.6, -3.0], [gx, 4.0 + 0.6, 3.0]], "gate");

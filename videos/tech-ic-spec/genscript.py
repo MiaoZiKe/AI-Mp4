@@ -17,7 +17,7 @@ S = [
 ("s1", "hook", "設計一顆晶片，第一步不是畫電路，是先寫一份文件：規格書。",
  ["設計一顆晶片", "第一步不是畫電路", "是先寫一份文件", "規格書。"],
  ["Designing a chip:", "the first step isn't drawing circuits,", "it's writing a document first:", "the spec sheet."],
- [("chip", "設計一顆晶片", ""), ("draw", "畫電路", "hl"), ("doc", "先寫一份文件", "hl"), ("spec", "規格書", "hl")],
+ [("chip", "設計一顆晶片", "hl"), ("draw", "畫電路", "hl"), ("doc", "先寫一份文件", "hl"), ("spec", "規格書", "hl")],
  ["規格書"], ["EDA 廠商技術文", "ASIC 設計流程指南"], 0.0),
 ("s2", "what", "規格書寫明這顆晶片要做哪些事、算多快、耗多少電、一顆成本多少。",
  ["規格書寫明", "這顆晶片", "要做哪些事", "算多快", "耗多少電", "一顆成本多少。"],
@@ -27,7 +27,7 @@ S = [
 ("s3", "feast", "像辦桌前，先跟廚師講好幾桌、預算多少、誰不吃辣；廚師照這張單子，決定買什麼菜、備多少。晶片也一樣，後面每一關，都照著規格書去做。",
  ["像辦桌前", "先跟廚師講好", "幾桌、預算多少", "誰不吃辣", "廚師照這張單子", "決定買什麼菜", "備多少。", "晶片也一樣", "後面每一關", "都照著規格書去做。"],
  ["Like a banquet:", "first tell the chef", "how many tables, the budget,", "who can't eat spicy;", "the chef follows this order", "to decide what to buy", "and how much to prep.", "Chips are the same:", "every later step", "follows the spec sheet."],
- [("feast", "辦桌前", ""), ("count", "幾桌", "hl"), ("budget", "預算多少", "hl"), ("chili", "不吃辣", "hl"), ("cook", "廚師照這張單子", "hl"), ("buy", "買什麼菜", "hl"), ("chip", "晶片也一樣", "hl"), ("gate", "每一關", "hl"), ("spec", "規格書去做", "hl")],
+ [("feast", "辦桌前", "hl"), ("count", "幾桌", "hl"), ("budget", "預算多少", "hl"), ("chili", "不吃辣", "hl"), ("cook", "廚師照這張單子", "hl"), ("buy", "買什麼菜", "hl"), ("chip", "晶片也一樣", "hl"), ("gate", "每一關", "hl"), ("spec", "規格書去做", "hl")],
  ["辦桌單＝規格書"], ["我們的比喻（Andy 選題清單）"], 0.15),
 ("s4", "trade", "麻煩的是，這幾項會互相拉扯。預算固定，想多上幾道菜，料就得換便宜的；晶片想算得更快，通常要塞更多電路，面積變大，也更耗電。所以寫規格，其實是在取捨。",
  ["麻煩的是", "這幾項會互相拉扯", "預算固定", "想多上幾道菜", "料就得換便宜的", "晶片想算得更快", "通常要塞更多電路", "面積變大", "也更耗電", "所以寫規格", "其實是在取捨。"],
@@ -37,7 +37,7 @@ S = [
 ("s5", "origin", "這些條件通常不是工程師自己想的，多半是從客戶和市場的需求來。",
  ["這些條件", "通常不是", "工程師自己想的", "多半是從", "客戶和市場", "的需求來。"],
  ["These requirements", "usually aren't", "something engineers dream up;", "they mostly come", "from customers and the market's", "needs."],
- [("cond", "這些條件", ""), ("cust", "客戶", "hl"), ("mkt", "市場", "hl"), ("need", "需求來", "hl")],
+ [("cond", "這些條件", "hl"), ("cust", "客戶", "hl"), ("mkt", "市場", "hl"), ("need", "需求來", "hl")],
  ["客戶需求", "市場需求"], ["市場需求文件寫作指南", "半導體 PRD 指南"], 0.15),
 ("s6", "late", "規格寫錯，後面的工作可能都白做；要是晶片做出來才發現，光罩往往得再做一次，時間和錢都再花一遍。",
  ["規格寫錯", "後面的工作", "可能都白做", "要是晶片做出來", "才發現", "光罩往往得", "再做一次", "時間和錢", "都再花一遍。"],
@@ -47,7 +47,7 @@ S = [
 ("s7", "close", "所以這份文件要先吵清楚，才輪到畫藍圖。",
  ["所以這份文件", "要先吵清楚", "才輪到畫藍圖。"],
  ["So this document must be", "hashed out first,", "before the blueprint is drawn."],
- [("doc", "這份文件", ""), ("argue", "先吵清楚", "hl"), ("plan", "畫藍圖", "hl")],
+ [("doc", "這份文件", "hl"), ("argue", "先吵清楚", "hl"), ("plan", "畫藍圖", "hl")],
  ["定案章"], ["流程順序同幕 1 出處"], 0.15),
 ("s8", "cta", "留言「規格書」，我把完整解說傳給你。",
  ["留言「規格書」", "我把完整解說", "傳給你。"], ["Comment \"spec sheet\"", "and I'll send you", "the full explainer."],
@@ -156,10 +156,10 @@ for i in range(6):
     VIS.append(hid(f"bVeg{i}", T0, at_off("s3:cook", 6 + i * 7), 2))
     arrive(f"bVeg{i}", at_off("s3:cook", 8 + i * 7), 12, rebound=0.0, dy=7)
 arrive("fBook", "s3:chip", 1, rebound=0, dx=0) if False else None
-VIS.append({"layer": "fBook", "at": "s3:chip+6", "until": FAR, "dur": 70, "dx": 19})
+VIS.append({"layer": "fBook", "at": "s3:chip+6", "until": FAR, "dur": 92, "dx": 19})
 P["s3"] = {"zoom": [{"to": "feast", "at": "start-10", "dur": 1}],
  "shot": [shot("start", BX - 13.0, 2.0, 66.0, 34, 1), shot("count", BX + 3.0, 7.0, 24.0, 22, 30), shot("cook", BX + 10.0, 4.5, 84.0, 30, 30), shot("chip", FX - 1.5, 1.0, 62.0, 22, 30)],
- "run": [run("bWokPulse", "cook", "s3:chip", 6)] + [run(f"fLamp{i}", at_off("chip", 25 + i * 10), "s4:start", 6) for i in range(5)],
+ "run": [run("bWokPulse", "cook", "s3:chip", 6)] + [run(f"fLamp{i}", at_off("chip", f_), "s4:start", 6) for i, f_ in enumerate((34, 46, 54, 63, 75))],
  "labels": [lab("bTbl", "圓桌", "Round table", "blue", "feast", "count"), lab("bMenu", "點菜單", "Order sheet", "amber", "count", "cook-14"), lab("bWok", "廚師工作台", "Chef's station", "blue", "cook+6", "chip"), lab("fGate", "每一關", "Each stage", "amber", "gate", "end")],
  "overlay": [card("s3", "sp-menu", "辦桌單", "我們的比喻", {"feast": "feast", "count": "count", "budget": "budget", "chili": "chili", "cook": "cook", "buy": "buy"}, at="start", until="s3:chip"),
              card("s3", "sp-rule", "辦桌單＝規格書", "我們的比喻", {"chip": "chip", "gate": "gate", "spec": "spec"}, at="chip")]}

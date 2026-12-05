@@ -22,7 +22,7 @@ function checkModel(script, E, W) {
   for (const [k, d] of Object.entries(mats)) {
     if (!d.color) E(`model.materials「${k}」缺 color`);
     if (d.kind && !["std", "phys", "screen", "unlit"].includes(d.kind)) E(`model.materials「${k}」kind「${d.kind}」不存在（std／phys／screen／unlit）`);
-    if (d.tex && !["wick", "traces", "brushed"].includes(d.tex)) E(`model.materials「${k}」tex「${d.tex}」不存在（wick／traces／brushed）`);
+    if (d.tex && !["wick", "traces", "brushed"].includes(d.tex) && !String(d.tex).startsWith("txt:")) E(`model.materials「${k}」tex「${d.tex}」不存在（wick／traces／brushed）`);
   }
   (m.parts ?? []).forEach((p, i) => {
     const tag = `model.parts「${p.id ?? i}」`;
