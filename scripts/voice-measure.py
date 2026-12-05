@@ -1,5 +1,6 @@
 """試聽音檔量測：總長、去頭尾靜音後的說話長度、句中停頓、平均音高（自相關法估 F0）。
 用法：.venv/bin/python -I scripts/voice-measure.py <file.wav>  → 印出 JSON
+加 --gate：起伏關卡（lessons 134：四分位距 ≥6.5、10–90% ≥12 半音），不足結束碼 3。
 只用 numpy + 標準庫 wave；音高是估算值（男聲約 90–160Hz、女聲約 160–280Hz），供比較用。"""
 import json
 import sys
@@ -71,6 +72,11 @@ def main(path):
         "voicedFrames": int(len(f0)),
     }
     print(json.dumps(out))
+    if "--gate" in sys.argv:  # 12-06 lessons #134：起伏關卡，四分位距 ≥6.5 半音、10–90% ≥12 半音，不足 exit 3（不交件）
+        bad = [f"四分位距 {out['f0IqrSemi']} <6.5 半音" for _ in [0] if (out["f0IqrSemi"] or 0) < 6.5]
+        bad += [f"10–90% 範圍 {out['f0Range1090Semi']} <12 半音" for _ in [0] if (out["f0Range1090Semi"] or 0) < 12]
+        print(("✖ 起伏不足：" + "；".join(bad)) if bad else "✔ 起伏合格", file=sys.stderr)
+        sys.exit(3 if bad else 0)
 
 
 if __name__ == "__main__":

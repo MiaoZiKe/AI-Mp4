@@ -42,7 +42,7 @@ jobs:
           run node scripts/three/flow-check.mjs $S
           run node scripts/three/precheck.mjs $S
           if python3 -c "import json,sys;sys.exit(0 if any(x.get('voice') for x in json.load(open('videos/$S/storyboard.json'))['scenes']) else 1)"; then
-            run python3 scripts/three/pace-check.py $S --profile=$(sed -n 2p ci-job.txt | grep -E "^v[0-9]+$" || echo v7)   # ci-job.txt 第 2 行可指定門檻（例 v8）
+            run python3 scripts/three/pace-check.py $S --profile=$(sed -n 2p ci-job.txt | grep -E "^v[0-9]+$" || echo v8)   # ci-job.txt 第 2 行可指定門檻（例 v8）
           else echo "== pace-check：無配音時間軸，略過（genscript 內建字速／鏡頭估算為準）" | tee -a $O; fi
           cat $O >> $GITHUB_STEP_SUMMARY
       - name: 結果提交回分支
