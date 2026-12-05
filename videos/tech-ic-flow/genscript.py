@@ -158,7 +158,8 @@ for j, l in enumerate(("hBp0", "hBp1", "hBp2")): VIS += [hid(l, T0, at_off("s2:d
 VIS += [hid("hStamp", T0, at_off("s2:check", -8), 1), hid("hStamp", "s2:chip", FAR, 6), hid("hOk", T0, at_off("s2:check", 8), 1), hid("hFl2", T0, "s2:build+20", 10), hid("hPc", T0, "s2:chip", 8), hid("hFile", T0, "s2:pc", 6)]
 arrive("hStamp", at_off("s2:check", -6), 14, rebound=0.05, dz=5.0)
 leave("hFile", "s2:fab", 50, dx=34.0)
-leave("hStamp", at_off("s2:check", 40), 16, dz=5.0)   # 蓋完章抬離圖紙
+leave("hStamp", at_off("s2:check", 40), 12, dz=2.5, dy=3.0)   # 蓋完章抬離圖紙後淡出
+VIS.append(hid("hStamp", at_off("s2:check", 54), FAR, 4))
 P["s2"] = {"zoom": [{"to": "house", "at": "start-10", "dur": 1}],
  "shot": [shot("start", XH - 8.0, 5.9, 44.0, 14, 1), shot("build-8", XH + 3.5, 7.5, 95.0, 14, 30)],
  "run": [run("hCrane", "build", None, 36), run("hBpHi", "chip", "s3:start", 6)],
@@ -196,7 +197,7 @@ for i in range(8): VIS.append(hid(f"mPp{i}", T0, at_off("s5:wrong", i * 4), 1));
 kmark("m", 6, "s5:mask+36")
 for l in ["mFab", "mMaskBase", "mPress", "mFilm", "mS6", "mK6"] + [f"mMk{k}" for k in range(5)] + [f"mPp{i}" for i in range(8)]: VIS.append(hid(l, "s5:made-9", FAR, 10))   # 鏡頭移到晶圓時，工廠牆、光罩、印刷機淡出（讓 shot-tune 只框晶圓、時鐘、錢幣）
 P["s5"] = {"zoom": [{"to": "mask", "at": CC, "dur": 1}],
- "shot": [shot("start", XM - 3.0, 4.5, 76.0, 14, 1), shot("film+6", PRX - 1.0, 4.5, 30.0, 16, 30), shot("made-8", WFX, 1.8, 40.0, 36, 30)],
+ "shot": [shot("start", XM - 3.0, 4.5, 76.0, 14, 1), shot("film+6", PRX - 1.0, 4.5, 30.0, 16, 30), shot("made-8", WFX, 0.9, 40.0, 36, 30)],
  "run": [run("mLit6", "mask", "s6:start", 6), run("mPrRoll", "film", "s5:made", 20), run("mLoop", "redo", "s6:start", 20), run("mClk", "cost", "s6:start", 10)],
  "labels": [lab("mFilm", "底片", "Film", "amber", "film+8", "made-10")],
  "overlay": [card("s5", "icf-mask", "交件・做光罩", "", {"sub": "sub", "mask": "mask", "film": "film", "redo": "redo", "loop": "loop", "cost": "cost"}, at="start")]}
