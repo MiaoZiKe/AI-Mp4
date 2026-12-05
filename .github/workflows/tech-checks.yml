@@ -34,7 +34,7 @@ jobs:
       - name: 檢查
         run: |
           S=$(head -1 ci-job.txt); mkdir -p ci-result; O=ci-result/$S.txt; : > $O
-          run() { echo "== $*" | tee -a $O; "$@" >> $O 2>&1; echo "exit $?" | tee -a $O; }
+          run() { echo "== $*" | tee -a $O; "$@" >> $O 2>&1 && e=0 || e=$?; echo "exit $e" | tee -a $O; }   # 12-06：失敗也要寫結果並回推（原寫法在 bash -e 下第一個失敗就中止）
           run node scripts/three/validate-three.mjs $S
           run node scripts/three/layout-check.mjs $S
           run node scripts/three/card-overlap.mjs $S
@@ -42,7 +42,7 @@ jobs:
           run node scripts/three/flow-check.mjs $S
           run node scripts/three/precheck.mjs $S
           if python3 -c "import json,sys;sys.exit(0 if any(x.get('voice') for x in json.load(open('videos/$S/storyboard.json'))['scenes']) else 1)"; then
-            run python3 scripts/three/pace-check.py $S --profile=v7
+            run python3 scripts/three/pace-check.py $S --profile=$(sed -n 2p ci-job.txt | grep -E "^v[0-9]+$" || echo v7)   # ci-job.txt 第 2 行可指定門檻（例 v8）
           else echo "== pace-check：無配音時間軸，略過（genscript 內建字速／鏡頭估算為準）" | tee -a $O; fi
           cat $O >> $GITHUB_STEP_SUMMARY
       - name: 結果提交回分支
