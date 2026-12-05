@@ -175,9 +175,9 @@ VIS.append(hid("tSheet", T0, "s4:spec+10", 8))
 for lay, dy in (("tPanL", -0.76), ("tPanR", 0.76), ("tDish0", -0.76), ("tDish1", -0.76), ("tDish2", -0.76)): VIS.append({"layer": lay, "at": "s4:dish+10", "until": FAR, "dur": 30, "dy": dy})
 for i in range(3): VIS.append(hid(f"tPuff{i}", T0, at_off("s4:fast", 10 + i * 10), 8))
 P["s4"] = {"zoom": [{"to": "trade", "at": "start-10", "dur": 1}],
- "shot": [shot("start", TX - 15.0, 8.6, 26.0, 20, 1), shot("fast", CX0, 3.0, 60.0, 24, 36), shot("spec", CX0, 3.0, 66.0, 20, 36)],
+ "shot": [shot("start", TX - 15.0, 8.6, 26.0, 20, 1), shot("fast", CX0 - 2.5, 0.0, 66.0, 24, 36), shot("spec", CX0 - 2.5, 0.0, 72.0, 20, 36)],
  "run": [run("tBeamSwing", "dish+10", "s5:start", 30), run("tGradeFlip", "cheap", "s5:start", 26)],
- "labels": [lab("tScale", "辦桌天平（比喻）", "Banquet scale (analogy)", "amber", "start+10", "fast"), lab("tSl", "三支滑桿", "Three sliders", "blue", "fast", "spec"), lab("tDie", "晶片面積", "Die area", "amber", "area", "power-10")],
+ "labels": [lab("tScale", "辦桌天平（比喻）", "Banquet scale (analogy)", "amber", "start+10", "fast"), lab("tSl", "三支滑桿", "Three sliders", "blue", "fast", "area-6"), lab("tDie", "晶片面積", "Die area", "amber", "area", "power-10")],
  "overlay": [card("s4", "sp-budget", "預算固定", "我們的比喻", {"pull": "pull", "fixed": "fixed", "dish": "dish", "cheap": "cheap"}, at="start", until="s4:fast"),
              card("s4", "sp-ppa", "速度↑ → 面積↑、耗電↑", "PPA", {"fast": "fast", "more": "more", "area": "area", "power": "power"}, at="fast", until="s4:spec"),
              card("s4", "sp-trade", "寫規格就是取捨", "", {"spec": "spec", "trade": "trade"}, at="spec")]}
@@ -195,7 +195,7 @@ P["s5"] = {"zoom": [{"to": "origin", "at": "start-10", "dur": 1}],
  "run": [], "labels": [lab("mBook", "規格書", "Spec sheet", "amber", "cust", "end")],
  "overlay": [card("s5", "sp-need", "條件從哪來", "", {"cond": "cond", "cust": "cust", "mkt": "mkt", "need": "need"}, at="start")]}
 # ── s6：晶圓紅叉蓋章 → 光罩架上幾片滑出、再一片片放入；沙漏翻轉、錢幣堆變矮 ──
-VIS.append(hid("rCross", T0, "s6:wrong-8", 1)); arrive("rCross", "s6:wrong", 10, rebound=0.05, dy=6)
+VIS.append(hid("rCross", T0, "s6:wrong-8", 1)); arrive("rCross", "s6:wrong", 10, rebound=0.05, dy=3.5)
 for i in (0, 1, 5): VIS.append(hid(f"rNew{i}", T0, FAR, 1)); VIS.append(hid(f"rBad{i}", T0, FAR, 1))
 for k, i in enumerate((2, 3, 4)):
     leave(f"rMask{i}", at_off("s6:mask", k * 6), 20, dz=16)
@@ -204,9 +204,9 @@ for k, i in enumerate((2, 3, 4)):
     VIS.append(hid(f"rNew{i}", T0, at_off("s6:again", k * 9 - 2), 2)); arrive(f"rNew{i}", at_off("s6:again", k * 9), 18, rebound=0.04, dz=16)
 for k, i in enumerate((3, 2, 1)): VIS.append(hid(f"rCoin{i}", at_off("s6:twice", k * 8), FAR, 6))
 P["s6"] = {"zoom": [{"to": "late", "at": "start-10", "dur": 1}],
- "shot": [shot("start", RX - 12.0, -2.5, 44.0, 36, 1), shot("mask", RX + 10.2, 5.5, 74.0, 18, 36)],
+ "shot": [shot("start", RX - 12.0, -2.2, 52.0, 36, 1), shot("mask", RX + 10.2, 5.5, 74.0, 18, 36)],
  "run": [run("rHgFlip", "time", "s7:start", 30)],
- "labels": [lab("rWafer", "晶圓", "Wafer", "blue", "start+10", "mask"), lab("rCab", "光罩架", "Mask rack", "amber", "mask", "time-20"), lab("rGlass", "時間", "Time", "blue", "time+4", "end")],
+ "labels": [lab("rWafer", "晶圓", "Wafer", "blue", "start+10", "mask"), lab("rGlass", "時間", "Time", "blue", "time+4", "end")],
  "overlay": [card("s6", "sp-late", "寫錯的代價", "", {"wrong": "wrong", "waste": "waste", "made": "made"}, at="start", until="s6:mask"),
              card("s6", "sp-cost", "越晚發現越貴（示意）", "", {"mask": "mask", "again": "again", "time": "time", "twice": "twice"}, at="mask")]}
 # ── s7：規格書蓋「定案」章，推到繪圖桌（藍圖）──

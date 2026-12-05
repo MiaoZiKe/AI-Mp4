@@ -288,7 +288,7 @@ Object.assign(materials, {
 const ROTX = (p, a) => { const c = Math.cos(a * D2R), s = Math.sin(a * D2R); return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]; };
 const add = (a, b, k = 1) => [R2(a[0] + b[0] * k), R2(a[1] + b[1] * k), R2(a[2] + b[2] * k)];
 Object.assign(palette, { texW: "#FFFFFF" });
-const TXM = (name, text, asp, bg, fg, bd) => { materials[name] = M("std", "texW", { rough: 0.7, metal: 0, emissive: "texW", ei: 0.22, tex: `txt:${text}|${asp}|${bg}|${fg}${bd ? "|" + bd : ""}`, texScale: 1 }); return name; };
+const TXM = (name, text, asp, bg, fg, bd) => { materials[name] = M("std", "texW", { rough: 0.6, metal: 0, tex: `txt:${text}|${asp}|${bg}|${fg}${bd ? "|" + bd : ""}`, texScale: 1 }); return name; };
 const info = {};
 // ═════ 本片材質（IC 規格書）═════
 Object.assign(palette, { redT: "#C8372D", clothC: "#F7F4EC", chairC: "#D9483B", vegG: "#4FA84A", vegO: "#E8832B", vegP: "#7B4FA3", chiliC: "#D2301F", menuC: "#FFF3D6", bookC: "#2F5FA8", bookD: "#1F3F73", tabA: "#F2B632", tabB: "#E5484D", tabC: "#2FBF71", tabD: "#4FA3E8",
@@ -531,22 +531,22 @@ LAY("tSinkB", [8, 3, CX0, 2]);
 BOX("tSkB2", "tSinkB", CX0 - 3.0, CX0 + 3.0, 1.0, 1.3, -5.0, 1.0, "alu");
 PA("tFin2", "tSinkB", "box", [0.22, 2.0, 5.6], Array.from({ length: 12 }, (_, i) => [R2(CX0 - 2.75 + i * 0.5), 2.3, -2]), "alu");
 for (let i = 0; i < 3; i++) { LAY(`tPuff${i}`, [3, 2, CX0, 4.6 + i * 1.6]);
-  PA(`tPf${i}`, `tPuff${i}`, "sphere", [0.7 + i * 0.2], [[CX0 - 1.2 + i * 1.1, 4.2 + i * 1.5, -2.4 + i * 0.3], [CX0 + 1.0 - i * 0.8, 4.8 + i * 1.5, -1.8]], "plume"); }
+  PA(`tPf${i}`, `tPuff${i}`, "sphere", [0.7 + i * 0.2], [[CX0 - 1.2 + i * 1.1, 4.0 + i * 1.0, -2.4 + i * 0.3], [CX0 + 1.0 - i * 0.8, 4.4 + i * 1.0, -1.8]], "plume"); }
 // 三支滑桿（立在晶片後方）：速度／面積／耗電，旋鈕可上下移
 LAY("tSliders", [14, 9, CX0, 9], true);
 const SLX = [CX0 - 4.5, CX0, CX0 + 4.5], SLC = ["tabB", "tabC", "tabA"];
-BOX("tSlBase", "tSliders", CX0 - 7, CX0 + 7, 7.2, 7.5, -9, -7, "dark");
-PA("tSlLeg", "tSliders", "box", [0.5, 7.2, 0.5], [[CX0 - 6.4, 3.6, -8], [CX0 + 6.4, 3.6, -8]], "steel");
-SLX.forEach((x, i) => { BOX(`tSlRail${i}`, "tSliders", x - 0.12, x + 0.12, 7.5, 15.5, -8.2, -7.8, "steel2");
-  PA(`tSlTick${i}`, "tSliders", "box", [0.9, 0.05, 0.08], Array.from({ length: 9 }, (_, k) => [x, 8.0 + k, -7.74]), "ink"); });
-SLX.forEach((x, i) => { LAY(`tKnob${i}`, [1.6, 1.2, x, 10]);
-  BOX(`tKn${i}`, `tKnob${i}`, x - 0.75, x + 0.75, 10.0, 10.8, -8.6, -7.4, SLC[i]); BOX(`tKn${i}G`, `tKnob${i}`, x - 0.4, x + 0.4, 10.35, 10.45, -7.38, -7.3, "panel"); });
+BOX("tSlBase", "tSliders", CX0 - 7, CX0 + 7, 5.4, 5.7, -9, -7, "dark");
+PA("tSlLeg", "tSliders", "box", [0.5, 5.4, 0.5], [[CX0 - 6.4, 2.7, -8], [CX0 + 6.4, 2.7, -8]], "steel");
+SLX.forEach((x, i) => { BOX(`tSlRail${i}`, "tSliders", x - 0.12, x + 0.12, 5.7, 13.7, -8.2, -7.8, "steel2");
+  PA(`tSlTick${i}`, "tSliders", "box", [0.9, 0.05, 0.08], Array.from({ length: 9 }, (_, k) => [x, 6.2 + k, -7.74]), "ink"); });
+SLX.forEach((x, i) => { LAY(`tKnob${i}`, [1.6, 1.2, x, 8.4]);
+  BOX(`tKn${i}`, `tKnob${i}`, x - 0.75, x + 0.75, 8.2, 9.0, -8.6, -7.4, SLC[i]); BOX(`tKn${i}G`, `tKnob${i}`, x - 0.4, x + 0.4, 8.55, 8.65, -7.38, -7.3, "panel"); });
 // 電量表（立式，右前）：6 格，最後幾格隨耗電上升亮起
-LAY("tBat", [8, 2, CX0, 1]);
-OUTLINE("tBatO", "tBat", CX0 - 3.8, CX0 + 3.8, 5.0, 7.0, 0.2, 0.14, "ink");
-BOX("tBatN", "tBat", CX0 + 3.8, CX0 + 4.4, 0.14, 0.3, 5.6, 6.4, "ink");
-for (let i = 0; i < 6; i++) { LAY(`tCell${i}`, [1, 2, CX0 - 2.9 + i * 1.1, 1]);
-  BOX(`tCl${i}`, `tCell${i}`, CX0 - 3.4 + i * 1.1, CX0 - 2.5 + i * 1.1, 0.18, 0.34, 5.3, 6.7, i < 2 ? "battDot" : "powDot2"); }
+LAY("tBat", [8, 2, CX0 - 8.4, 1]);
+OUTLINE("tBatO", "tBat", CX0 - 11.8, CX0 - 5.0, -3.2, -0.8, 0.2, 0.14, "ink");
+BOX("tBatN", "tBat", CX0 - 5.0, CX0 - 4.4, 0.14, 0.3, -2.4, -1.6, "ink");
+for (let i = 0; i < 6; i++) { LAY(`tCell${i}`, [1, 2, CX0 - 11 + i * 1.1, 1]);
+  BOX(`tCl${i}`, `tCell${i}`, CX0 - 11.4 + i * 1.1, CX0 - 10.5 + i * 1.1, 0.18, 0.34, -2.8, -1.2, i < 2 ? "battDot" : "powDot2"); }
 LAY("tSheet", [5, 1, CX0 - 6, 3]);
 BOX("tSh", "tSheet", CX0 - 9, CX0 - 4, 0.02, 0.1, 2.6, 5.4, "paper");
 PA("tShLn", "tSheet", "box", [3.6, 0.02, 0.1], [0, 1, 2].map((i) => [CX0 - 6.5, 0.12, 3.2 + i * 0.7]), "ink");
@@ -625,7 +625,7 @@ Object.assign(anchors, {
   kList: A("kList", [KX - 8, 1, -6.2], -60, -120), kDial: A("kDial", [DLX, 1.3, DLZ], -60, 120), kBat: A("kBat", [KX + 6.6, 1.0, -5.6], 60, -120), kTag: A("kTag", [TGX, 1.2, TGZ], 60, 120),
   bTbl: A("bTbl0", [BX - 20, 3.6, -7], -60, -140), bMenu: A("bMenu", [BX + 3, 11.8, 3.7], 40, -120), bWok: A("bCook", [BX + 10, 8.8, -3], 60, -140),
   fGate: A("fGate2", [GATES[2], 9.8, 0], 60, -140), fBook: A("fBook", [FX - 10.5, 3.2, 0], -60, 120),
-  tScale: A("tScale", [TX - 15, 12.8, 0], -60, -120), tDie: A("tChip", [CX0, 1.2, -2], 60, 120), tSl: A("tSliders", [CX0, 15.6, -8], 40, -120),
+  tScale: A("tScale", [TX - 15, 12.8, 0], -60, -120), tDie: A("tChip", [CX0, 1.2, -2], 60, 120), tSl: A("tSliders", [CX0, 13.8, -8], 40, -120),
   mBook: A("mBookL", [MX + 4.7, 9.0, 0], 30, -110),
   rWafer: A("rWafer", [RX - 12, 1.4, 0], -60, -120), rCab: A("rCab", [RX + 4, 14.8, 0], 40, -120), rGlass: A("rGlass", [RX + 12.5, 9.8, 0], 40, -120),
 });

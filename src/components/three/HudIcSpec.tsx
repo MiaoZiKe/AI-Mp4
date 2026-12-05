@@ -65,7 +65,7 @@ const Rule: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), ch = on(f, T
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <Chip x={30} y={CT + 6} w={270} h={64} t="辦桌單" a={ch} px={34} />{TX(340, CT + 50, "＝", 44, ch, H.text, "middle")}<Chip x={380} y={CT + 6} w={270} h={64} t="規格書" a={ch} px={34} />
     {[0, 1, 2, 3, 4].map((i) => { const lit = gt > 0.5 && f > T(o, "gate") + 6 + i * 12; return (<g key={i} opacity={al(gt)}><rect x={30 + i * 186} y={CT + 100} width={160} height={70} fill={lit ? "#E8F8EE" : "#FFFFFF"} stroke={lit ? GREEN : STEEL} strokeWidth={lit ? 4 : 2} />
-      <circle cx={110 + i * 186} cy={CT + 126} r={12} fill={lit ? GREEN : "#C9CFD8"} />{TX(110 + i * 186, CT + 160, `第 ${i + 1} 關`, 28, gt, GRAY, "middle")}</g>); })}
+      <circle cx={110 + i * 186} cy={CT + 120} r={10} fill={lit ? GREEN : "#C9CFD8"} />{TX(110 + i * 186, CT + 164, `第 ${i + 1} 關`, 28, gt, GRAY, "middle")}</g>); })}
     {TX(30, CT + 230, "後面每一關，都照規格書做", 32, sp)}</Sv></Card>); };
 const Budget: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), pl = on(f, T(o, "pull")), fx = on(f, T(o, "fixed")), ds = on(f, T(o, "dish")), ch = on(f, T(o, "cheap"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
