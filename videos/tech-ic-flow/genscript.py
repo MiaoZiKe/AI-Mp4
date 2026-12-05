@@ -178,10 +178,10 @@ P["s3"] = {"zoom": [{"to": "design", "at": CC, "dur": 1}],
 for g in range(4):
     VIS.append(hid(f"lCell{g}", T0, at_off("s4:place", g * 9), 1)); arrive(f"lCell{g}", at_off("s4:place", g * 9), 14, rebound=0.04, dy=5.0)
 for g in range(3): VIS.append(hid(f"lWire{g}", T0, at_off("s4:wire", g * 10), 5))
-for i in range(5): VIS.append(hid(f"lTk{i}", T0, at_off("s4:acc", i * 4), 4))
+for i in range(5): VIS.append(hid(f"lTk{i}", T0, at_off("s4:acc", 8 + i * 3), 4))
 VIS.append(hid("lPass", T0, "s4:pass", 1)); arrive("lPass", "s4:pass", 12, rebound=0.05, dy=4.0)
 kmark("l", 4, "s4:wire+24"); kmark("l", 5, "s4:pass+16")
-for l in ["lList", "lS5"]: VIS.append(hid(l, T0, "s4:acc-2", 8))   # 版圖鏡頭時先不顯示清單（清單在畫面外但會撐大主素材框）
+for l in ["lList", "lS5"]: VIS.append(hid(l, T0, "s4:acc+6", 8))   # 版圖鏡頭時先不顯示清單（清單在畫面外但會撐大主素材框）
 for l in ["lDie", "lMacro", "lS4", "lK4"] + [f"lCell{g}" for g in range(4)] + [f"lWire{g}" for g in range(3)]: VIS.append(hid(l, "s4:acc-8", FAR, 10))   # 鏡頭移到驗收清單時版圖淡出（讓 shot-tune 只框清單）
 P["s4"] = {"zoom": [{"to": "layout", "at": CC, "dur": 1}],
  "shot": [shot("start", FPX, 1.0, 56.0, 55, 1), shot("acc-8", CKX, 7.4, 52.0, 12, 30)],
