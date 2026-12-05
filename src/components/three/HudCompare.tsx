@@ -172,7 +172,7 @@ const Ship: React.FC<P> = ({ o, f, k }) => {
       <text x={30} y={CT + 172} style={zh(32, H.text, 900)} opacity={al(one)}>一台一台出貨</text></g>
     <line x1={420} y1={CT + 4} x2={420} y2={CT + 216} stroke={H.lineSoft} strokeWidth={3} />
     <g opacity={al(ai)}><text x={450} y={CT + 36} style={zh(30, H.text, 900)}>AI 伺服器（有的）</text>
-      <Rack x={460} y={CT + 30} s={0.72} /><rect x={452} y={CT + 162} width={60} height={10} fill="#B98A55" />
+      <Rack x={460} y={CT + 40} s={0.72} /><rect x={452} y={CT + 172} width={60} height={10} fill="#B98A55" />
       <g opacity={al(rk)}><Chip x={560} y={CT + 70} w={210} t="整櫃出貨" a={rk} /><text x={560} y={CT + 172} style={zh(26, H.text2, 700)}>L11，常見分法</text></g></g>
   </Sv></Card>);
 };

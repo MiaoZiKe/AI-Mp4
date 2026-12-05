@@ -156,7 +156,7 @@ arrive("hRack", "s1:rack+2", 70, rebound=0, dx=I["H_PUSH"])   # 物理 r1：推 
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "shot": [shot("start-30", HH[0] - 2.0, 8.0, 30.0, 16, 1), shot("start", HH[0] - 1.0, 8.2, 25.0, 16, 70), shot("rack", H0 + 6.5, 12.0, 118.0, 10)],
  "run": [run("hRoll", "nb-40", "s1:nb-20", 20), run("hDollyRoll", T0, "s1:rack+2", 70), run("hTip", "rack+72", "s1:rack+75", 1), run("hLed", "start", "s2:start", 6)],
- "labels": [lab("hLap", "一台筆電", "One laptop", "blue", "nb+4", "end"), lab("hRack", "一整櫃 AI 伺服器", "A full AI server rack", "amber", "rack+40", "end")],
+ "labels": [lab("hLap", "一台筆電", "One laptop", "blue", "nb+4", "rack+36"), lab("hRack", "一整櫃 AI 伺服器", "A full AI server rack", "amber", "rack+40", "end")],
  "overlay": [card("s1", "vs-hook", "一台 vs 一整櫃", "", {"nb": "nb", "rack": "rack", "diff": "diff"}, at="start")]}
 # ── s2：配方卡（正面配方）→ 念到「筆電常是」翻成筆電設計圖 → 念到「型號定好」切回產線，同型號筆電一台接一台往前走 ──
 for _l in ("hLaps", "hRow"): leave(_l, "s2:model+6", 80, dx=4.4)
