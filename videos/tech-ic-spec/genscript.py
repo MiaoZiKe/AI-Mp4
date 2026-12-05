@@ -174,7 +174,7 @@ for i in range(3, 6): VIS.append(hid(f"tCell{i}", T0, at_off("s4:power", (i - 3)
 VIS.append(hid("tSheet", T0, "s4:spec+10", 8))
 for i in range(3): VIS.append(hid(f"tPuff{i}", T0, at_off("s4:fast", 10 + i * 10), 8))
 P["s4"] = {"zoom": [{"to": "trade", "at": "start-10", "dur": 1}],
- "shot": [shot("start", TX - 15.0, 8.6, 26.0, 20, 1), shot("fast", CX0 + 3.0, 7.4, 44.0, 24, 36), shot("spec", TX - 1.0, 8.0, 70.0, 18, 36)],
+ "shot": [shot("start", TX - 15.0, 8.6, 26.0, 20, 1), shot("fast", CX0 + 5.0, 7.4, 44.0, 24, 36), shot("spec", TX - 1.0, 8.0, 70.0, 18, 36)],
  "run": [run("tBeamSwing", "dish+10", "s4:cheap", 30), run("tGradeFlip", "cheap", "s5:start", 26)],
  "labels": [lab("tScale", "辦桌天平（比喻）", "Banquet scale (analogy)", "amber", "start+10", "fast"), lab("tSl", "三支滑桿", "Three sliders", "blue", "fast", "spec"), lab("tDie", "晶片面積", "Die area", "amber", "area", "spec")],
  "overlay": [card("s4", "sp-budget", "預算固定", "我們的比喻", {"pull": "pull", "fixed": "fixed", "dish": "dish", "cheap": "cheap"}, at="start", until="s4:fast"),
@@ -186,7 +186,7 @@ for i in range(6):
     arrive(f"mCard{i}", at_off(base, (i % 3) * 9 + 30), 36, rebound=0, dx=-21)
     VIS.append(hid(f"mCard{i}", at_off(base, (i % 3) * 9 + 68), FAR, 4))
 P["s5"] = {"zoom": [{"to": "origin", "at": "start-10", "dur": 1}],
- "shot": [shot("start", MX - 3.0, 7.0, 58.0, 16, 1)],
+ "shot": [shot("start", MX - 2.0, 7.5, 80.0, 16, 1)],
  "run": [], "labels": [lab("mBook", "規格書", "Spec sheet", "amber", "cust", "end")],
  "overlay": [card("s5", "sp-need", "條件從哪來", "", {"cond": "cond", "cust": "cust", "mkt": "mkt", "need": "need"}, at="start")]}
 # ── s6：晶圓紅叉蓋章 → 光罩架上幾片滑出、再一片片放入；沙漏翻轉、錢幣堆變矮 ──
@@ -209,7 +209,7 @@ arrive("dStamp", "s7:argue", 10, rebound=0.0, dy=6); leave("dStamp", "s7:argue+1
 for l in ("dBook", "dMark"): VIS.append({"layer": l, "at": "s7:plan", "until": FAR, "dur": 30, "dx": 10, "dy": -0.4})
 P["s7"] = {"zoom": [{"to": "close", "at": "start-10", "dur": 1}],
  "shot": [shot("start", DX + 5.0, 8.6, 32.0, 30, 1), shot("plan-24", DX + 11.0, 4.0, 56.0, 30, 36)],
- "labels": [lab("dBook", "規格書", "Spec sheet", "amber", "doc", "plan")],
+ "labels": [lab("dBook", "規格書", "Spec sheet", "amber", "doc", "plan-34")],
  "overlay": [card("s7", "sp-stamp", "先把規格吵清楚", "", {"doc": "doc", "argue": "argue", "plan": "plan"}, at="start")]}
 # ── s8：同一張桌子慢拉遠，留言「規格書」 ──
 P["s8"] = {"zoom": [{"to": "end", "at": "start-10", "dur": 1}],
