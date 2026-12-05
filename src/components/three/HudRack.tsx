@@ -80,7 +80,7 @@ const Hook: React.FC<P> = ({ o, f, k }) => {
 };
 // ── rk-ladder：分層階梯（常見分法，各廠不同）＋接好銅線、水管、銅排 ──
 const Ladder: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, ly = on(f, T(o, "layer")), ho = on(f, T(o, "host")), sw = on(f, T(o, "sw")), bx = on(f, T(o, "box")), cu = on(f, T(o, "cu")), pp = on(f, T(o, "pipe")), bs = on(f, T(o, "bus"));
+  const W = o.w ?? 952, Hh = o.h ?? 330, ly = on(f, T(o, "lyr")), ho = on(f, T(o, "host")), sw = on(f, T(o, "sw")), bx = on(f, T(o, "box")), cu = on(f, T(o, "cu")), pp = on(f, T(o, "pipe")), bs = on(f, T(o, "bus"));
   const steps = [["L6", "準系統"], ["L10", "整機"], ["L11", "整櫃"], ["L12", "多櫃"]];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     {steps.map(([c, n], i) => { const x = 24 + i * 120, y = CT + 150 - i * 46, hi = i === 2, gray = i === 3;
@@ -155,12 +155,12 @@ const Ship: React.FC<P> = ({ o, f, k }) => {
     <text x={24} y={CT + 196} style={zh(30, H.text2, 800)} opacity={al(on(f, T(o, "say")))}>廠商說：接上電和水就能用</text>
     {/* 櫃底接水放大（art-director r2：主素材不推近，在卡片裡演快接頭由下往上套上、卡上、通水） */}
     {(() => { const u = rise(f, T(o, "plug"), 10), wet = rise(f, T(o, "plug") + 12, 12), x0 = 600, y0 = CT + 150; if (on(f, T(o, "plug")) < 0.02) return null;
-      return (<g><rect x={x0} y={y0} width={330} height={74} fill="#FFFFFF" stroke={H.lineSoft} strokeWidth={2} />
+      return (<g><rect x={x0} y={y0} width={330} height={86} fill="#FFFFFF" stroke={H.lineSoft} strokeWidth={2} />
         <rect x={x0 + 20} y={y0 + 10} width={70} height={24} fill="#C9CED6" stroke={DARK} strokeWidth={2} />
         <rect x={x0 + 20 + 90 - 60 * u} y={y0 + 8} width={84} height={28} fill="#8E9BB0" stroke={DARK} strokeWidth={2} /><rect x={x0 + 20 + 90 - 60 * u + 8} y={y0 + 8} width={12} height={28} fill={BLUE} />
         {wet > 0.02 ? Array.from({ length: 3 }, (_, i) => <circle key={i} cx={x0 + 30 + ((f * 4 + i * 50) % 140) * wet} cy={y0 + 22} r={5} fill={BLUE} />) : null}
         <text x={x0 + 200} y={y0 + 32} style={zh(30, H.text, 900)}>{u > 0.9 ? "卡上通水" : "套上"}</text>
-        <text x={x0 + 20} y={y0 + 66} style={zh(30, H.text2, 700)}>櫃底快接頭（放大）</text></g>); })()}
+        <text x={x0 + 20} y={y0 + 76} style={zh(30, H.text2, 700)}>櫃底快接頭（放大）</text></g>); })()}
   </Sv></Card>);
 };
 // ── rk-qct：廣達＋雲達 LOGO 同卡＋台灣國旗（念到哪家亮哪家） ──

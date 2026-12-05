@@ -36,7 +36,8 @@ function checkModel(script, E, W) {
   if (m.thermal && !layers.has(m.thermal.layer)) E(`model.thermal.layer「${m.thermal.layer}」不在 layers 裡`);
   // 運作動畫（actions）：type、指到的零件／層／標註點／色票要存在
   const partIds = new Set((m.parts ?? []).map((p) => p.id).filter(Boolean)), acts = m.actions ?? {};
-  const ptOk = (pt, d) => Array.isArray(pt) ? (d.layer ? layers.has(d.layer) : false) : pt && layers.has(pt.layer) && Array.isArray(pt.p);
+  // 豁免（12-05 S-05 tech-system-rack）：動作標 world: true＝點是世界座標、不掛任何層（engine.opPoint 沒有 layer 就不加位移），陣列點不必有 layer
+  const ptOk = (pt, d) => Array.isArray(pt) ? (d.layer ? layers.has(d.layer) : d.world === true) : pt && layers.has(pt.layer) && Array.isArray(pt.p);
   for (const [k, d] of Object.entries(acts)) {
     const tag = `model.actions「${k}」`;
     if (!ACTION_TYPES.includes(d.type)) { E(`${tag} type「${d.type}」不存在（${ACTION_TYPES.join("／")}）`); continue; }

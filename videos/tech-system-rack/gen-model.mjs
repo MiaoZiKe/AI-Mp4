@@ -288,6 +288,8 @@ const ALLTRAY = [...U_CMPB, ...U_SW, ...U_CMPT, U_HERO];
 
 // ── 1 機櫃框架（立柱方孔、前後門格柵、底部腳輪與水平腳座、頂部走線孔）──
 LAY("rFrame", [7, 23, 0, 11]);
+// 打開的前後門獨立一層、標 bg：門往兩側展開，AABB 會把版面檢查的「主素材框」撐到整個畫面（12-05 layout-check 主素材遮擋 10 處的成因）；bg 只影響版面檢查，不影響渲染；可見時段同 r 前綴（STA）
+LAY("rDoor", [7, 23, 0, 11], true);
 BOX("rPlinth", "rFrame", rx0 + 0.1, rx1 - 0.1, 0.12, YB, rz0 + 0.9, rz1 - 0.1, "rack");   // 機構 N2：背側留 0.9 缺口給總水管下地
 BOX("rPlinthBk", "rFrame", rx0 + 0.1, rx1 - 0.1, 0.12, YB, rz0 + 0.1, rz0 + 0.22, "rack");   // 機構 A2：不碰總水管（外緣 z−5.76）
 PA("rPlinthSide", "rFrame", "box", [0.5, R2(YB - 0.12), 0.8], [[-2.65, (YB + 0.12) / 2, rz0 + 0.5], [2.65, (YB + 0.12) / 2, rz0 + 0.5]], "rack");   // 側梁：承托後腳輪與腳座
@@ -310,13 +312,13 @@ PA("rSideLV", "rFrame", "box", [0.02, 0.05, 1.4], Array.from({ length: 26 }, (_,
 // 門（打開的狀態）：鉸鏈在 (hx, hz)，往方向角 a（度，xz 平面由 +x 量起）展開；門板滿佈通風孔格柵、把手、鉸鏈
 const DOOR = (id, hx, hz, a, w = 6, h = RH) => {
   const c = Math.cos(a * D2R), s = Math.sin(a * D2R), nx = -s * 0.035, nz = c * 0.035, rot = [0, -a, 0];
-  P({ id: `${id}P`, layer: "rFrame", shape: "box", size: [w, h, 0.03], rot, pos: [R2(hx + c * w / 2), R2(YB + h / 2), R2(hz + s * w / 2)], mat: "doorMesh" });   // 網孔門：半透明，不擋後面
-  P({ id: `${id}Fr`, layer: "rFrame", shape: "box", size: [w, 0.16, 0.08], rot, pos: [R2(hx + c * w / 2), 0, R2(hz + s * w / 2)], at: [[0, YB + 0.08, 0], [0, YB + h - 0.08, 0]], mat: "rack" });
-  P({ id: `${id}Fs`, layer: "rFrame", shape: "box", size: [0.16, h, 0.08], rot: [0, 0, 0], pos: [0, R2(YB + h / 2), 0], at: [[hx, 0, hz], [R2(hx + c * (w - 0.08)), 0, R2(hz + s * (w - 0.08))]], mat: "rack" });
+  P({ id: `${id}P`, layer: "rDoor", shape: "box", size: [w, h, 0.03], rot, pos: [R2(hx + c * w / 2), R2(YB + h / 2), R2(hz + s * w / 2)], mat: "doorMesh" });   // 網孔門：半透明，不擋後面
+  P({ id: `${id}Fr`, layer: "rDoor", shape: "box", size: [w, 0.16, 0.08], rot, pos: [R2(hx + c * w / 2), 0, R2(hz + s * w / 2)], at: [[0, YB + 0.08, 0], [0, YB + h - 0.08, 0]], mat: "rack" });
+  P({ id: `${id}Fs`, layer: "rDoor", shape: "box", size: [0.16, h, 0.08], rot: [0, 0, 0], pos: [0, R2(YB + h / 2), 0], at: [[hx, 0, hz], [R2(hx + c * (w - 0.08)), 0, R2(hz + s * (w - 0.08))]], mat: "rack" });
   const dots = []; for (let i = 0; i < 9; i++) for (let j = 0; j < 34; j++) { const u = 0.7 + i * 0.58, y = YB + 0.9 + j * 0.6; dots.push([hx + c * u + nx, y, hz + s * u + nz]); }
-  PA(`${id}Dot`, "rFrame", "box", [0.3, 0.3, 0.02], dots, "pocket", { rot });   // 粗點陣網孔（遠看可辨）
-  PA(`${id}Hinge`, "rFrame", "cyl", [0.07, 0.5], [3, 11, 19].map((y) => [hx, YB + y, hz]), "chrome", { rot: V });
-  P({ id: `${id}Hdl`, layer: "rFrame", shape: "box", size: [0.08, 1.1, 0.16], rot, pos: [R2(hx + c * (w - 0.3) + nx * 4), YB + h * 0.5, R2(hz + s * (w - 0.3) + nz * 4)], mat: "chrome" });
+  PA(`${id}Dot`, "rDoor", "box", [0.3, 0.3, 0.02], dots, "pocket", { rot });   // 粗點陣網孔（遠看可辨）
+  PA(`${id}Hinge`, "rDoor", "cyl", [0.07, 0.5], [3, 11, 19].map((y) => [hx, YB + y, hz]), "chrome", { rot: V });
+  P({ id: `${id}Hdl`, layer: "rDoor", shape: "box", size: [0.08, 1.1, 0.16], rot, pos: [R2(hx + c * (w - 0.3) + nx * 4), YB + h * 0.5, R2(hz + s * (w - 0.3) + nz * 4)], mat: "chrome" });
 };
 DOOR("rDoorF", rx0, rz1 + 0.12, 112);
 DOOR("rDoorR", rx0, rz0 - 0.12, -112);
@@ -795,6 +797,9 @@ Object.assign(anchors, {
   nRow: A("nRow", [0, 25.6, 1.2], 0, -100),
 });
 
+// 世界座標動作（12-05）：沒有 layer、點直接寫世界座標的動作（大樓出水、總管、快接頭、機房一次側），engine.opPoint 沒有 layer 就不加位移＝世界座標；
+// 標 world: true 讓 validate-three 認得（之前被當成「缺 layer」誤報 27 處）。渲染不讀這個欄位。
+for (const d of Object.values(actions)) if (!d.layer && ["path", "from", "to", "at"].some((q) => Array.isArray(d[q]) && (q !== "path" || Array.isArray(d[q][0])))) d.world = true;
 const model = {
   name: "示意 液冷整櫃（L11）：整櫃（框架、運算托盤、交換器托盤、電源層、背面銅線束、總水管、快接頭、托盤冷板與水管、銅排）、托盤推車、鄰櫃一排；大樓剖面比喻；快接頭特寫；出廠卡車；機房（CDU、地板下接點、電源匯流排）",
   unit: "示意", size: { w: 40, h: 24, r: 0.6, t: 30 }, palette, materials, partNames: {},
