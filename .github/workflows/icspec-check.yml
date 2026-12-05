@@ -109,6 +109,18 @@ jobs:
           B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
           if ldd "$B" | grep -q "not found"; then npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
           echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"
+      - name: 配音版時間軸指到的音檔放靜音佔位（只為讓抽格程式載入；畫面不依賴音檔）
+        run: |
+          python3 - <<'PY'
+          import json, os, wave
+          tl = json.load(open("videos/tech-ic-spec/timeline.json"))
+          for s in tl["scenes"]:
+              a = s.get("audio")
+              if a:
+                  p = os.path.join("public", a); os.makedirs(os.path.dirname(p), exist_ok=True)
+                  if not os.path.exists(p):
+                      w = wave.open(p, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(b"\x00\x00" * 24000); w.close()
+          PY
       - name: 卡片重疊檢查（要 playwright，放在第 0 台）
         if: matrix.k == 0
         run: |
