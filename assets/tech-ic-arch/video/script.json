@@ -459,6 +459,111 @@
       "dur": 1
      },
      {
+      "layer": "aSepH",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aSepH",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aSepH",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aKeep0",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aKeep0",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aKeep0",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aKeep1",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aKeep1",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aKeep1",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aCoreG",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aCoreG",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aCoreG",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aOtpG",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aOtpG",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aOtpG",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "bFloor",
       "at": "s1:start-40",
       "until": "s2:arch",
@@ -1314,6 +1419,20 @@
       "dur": 4
      },
      {
+      "layer": "aKeep0",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aKeep1",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "aIpCore",
       "at": "s1:start-40",
       "until": "s4:core-2",
@@ -1374,35 +1493,105 @@
       "at": "s1:start-40",
       "until": "s4:fit",
       "dur": 28,
-      "dx": 8.0
+      "dy": 9.0
      },
      {
       "layer": "lIp",
       "at": "s4:fit+27",
       "until": "s4:fit+30",
       "dur": 3,
-      "dx": 0.04
+      "dy": 0.04
+     },
+     {
+      "layer": "aIpCore",
+      "at": "s5:which",
+      "until": "s5:which+16",
+      "dur": 8,
+      "dy": 2.6
+     },
+     {
+      "layer": "aIpUsb",
+      "at": "s5:when",
+      "until": "s5:when+16",
+      "dur": 8,
+      "dy": 2.6
+     },
+     {
+      "layer": "aKeep0",
+      "at": "s1:start-40",
+      "until": "s5:fixed",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "aKeep1",
+      "at": "s1:start-40",
+      "until": "s5:fixed+14",
+      "opacity": 0,
+      "dur": 6
      },
      {
       "layer": "aSep",
-      "at": "s5:fixed",
+      "at": "s5:fit",
       "until": "s8:start+400",
-      "dur": 24,
-      "dx": 0.8
+      "dur": 26,
+      "dx": 0.7
      },
      {
       "layer": "aZ1",
-      "at": "s5:fixed",
+      "at": "s5:fit",
       "until": "s8:start+400",
-      "dur": 24,
-      "dx": 0.6
+      "dur": 26,
+      "dx": 0.7
      },
      {
       "layer": "aOtp",
-      "at": "s5:fixed",
+      "at": "s5:fit",
       "until": "s8:start+400",
-      "dur": 24,
-      "dx": 0.6
+      "dur": 26,
+      "dx": 0.7
+     },
+     {
+      "layer": "aSepH",
+      "at": "s5:fit",
+      "until": "s5:fit+14",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "aCoreG",
+      "at": "s1:start-40",
+      "until": "s6:andes",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "aOtpG",
+      "at": "s1:start-40",
+      "until": "s6:ememory",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "aCoreG",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aOtpG",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aOtpG",
+      "at": "s5:fit",
+      "until": "s8:start+400",
+      "dur": 26,
+      "dx": 0.7
      }
     ]
    },
@@ -1473,7 +1662,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "Perforce、劍橋大學 SoC 設計模式"
+    "劍橋大學 SoC 設計講義"
    ],
    "props": {
     "zoom": [
@@ -1497,7 +1686,7 @@
       "dur": 1,
       "x": 60.2,
       "y": 0.0,
-      "d": 112.0,
+      "d": 100.0,
       "elev": 80
      }
     ],
@@ -1566,6 +1755,15 @@
        540,
        300
       ]
+     },
+     {
+      "part": "bKit",
+      "text": "廚房",
+      "en": "Kitchen",
+      "color": "amber",
+      "at": "arch+4",
+      "until": "s2:kit+20",
+      "cut": true
      }
     ],
     "overlay": [
@@ -1703,7 +1901,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "新思科技 RTL／合成說明"
+    "設計軟體業者說明、美國專利文件"
    ],
    "props": {
     "zoom": [
@@ -1874,8 +2072,8 @@
    "narration": "不是每塊都自己寫。處理器核心、接USB這些很多晶片都要的區塊，可以付授權費買現成的。像樂高零件包，零件做好、接口對得上，拼上就能用；晶片買現成區塊，省下重寫和重驗的時間。",
    "tts": "不是每塊都自己寫。處理器核心、接U S B這些很多晶片都要的區塊，可以付授權費買現成的。像樂高零件包，零件做好、接口對得上，拼上就能用；晶片買現成區塊，省下重寫和重驗的時間。",
    "subtitle": {
-    "zh": "不是每塊\n都自己寫\n處理器核心\n接USB\n這些很多晶片\n都要的區塊\n可以付授權費\n買現成的\n像樂高零件包\n零件做好\n接口對得上\n拼上就能用\n晶片買現成區塊\n省下重寫\n和重驗的時間。",
-    "en": "Not every block | is written in-house. | A processor core, | a USB interface, | blocks many chips need, | can be bought ready-made | by paying a license fee, | ready-made. | Like a parts kit: | parts are built, | interfaces match, | snap on and it works; | buying ready-made blocks | saves rewriting | and re-verifying time."
+    "zh": "不是每塊\n都自己寫\n處理器核心\n接USB這些\n很多晶片\n都要的區塊\n可以付授權費\n買現成的\n像樂高零件包\n零件做好\n接口對得上\n拼上就能用\n晶片買現成區塊\n省下重寫\n和重驗的時間。",
+    "en": "Not every block | is written in-house. | A processor core, | a USB interface, | that many chips | all need, | can be licensed | and bought ready-made. | Like a parts kit: | parts are built, | interfaces match, | snap on and it works; | buying ready-made blocks | saves rewriting | and re-verifying time."
    },
    "keywords": [
     "矽智財（IP）",
@@ -1956,10 +2154,10 @@
      {
       "at": "pack",
       "dur": 1,
-      "x": 180.5,
+      "x": 180,
       "y": 0.5,
-      "d": 70.0,
-      "elev": 52
+      "d": 98.0,
+      "elev": 70
      }
     ],
     "run": [
@@ -2133,7 +2331,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "Cadence、SemiWiki；我們的整理"
+    "設計軟體業者部落格、SemiWiki；我們的整理"
    ],
    "props": {
     "zoom": [
@@ -2263,12 +2461,6 @@
     ],
     "run": [
      {
-      "id": "aCoreHi",
-      "at": "andes",
-      "ramp": 6,
-      "until": "s7:start"
-     },
-     {
       "id": "aOtpLed",
       "at": "ememory",
       "ramp": 6,
@@ -2380,19 +2572,11 @@
     ],
     "shot": [
      {
-      "at": "start-30",
+      "at": "start",
       "dur": 1,
       "x": 122.0,
       "y": 12.0,
-      "d": 90.0,
-      "elev": 8
-     },
-     {
-      "at": "start",
-      "dur": 90,
-      "x": 122.0,
-      "y": 12.0,
-      "d": 110.0,
+      "d": 100.0,
       "elev": 8
      }
     ],
