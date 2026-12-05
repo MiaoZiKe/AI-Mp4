@@ -4,10 +4,11 @@ import json, os, re, sys, struct, time, urllib.request, urllib.parse, urllib.err
 OUT, J = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True); os.makedirs(os.path.dirname(J) or ".", exist_ok=True)
 UA = {"User-Agent": "ai-mp4-logo-fetch/1.0 (GitHub Actions; educational video)"}
-def get(u, raw=False):
+BROWSER = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept": "text/html,image/*,*/*"}
+def get(u, raw=False, hdr=None):
     for i in range(7):   # Commons 429 限流：等久一點重試（5、10、20、40、60、60 秒）
         try:
-            r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read()
+            r = urllib.request.urlopen(urllib.request.Request(u, headers=hdr or UA), timeout=40).read()
             return r if raw else r.decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
             if e.code not in (429, 503) or i == 6: raise
@@ -42,7 +43,7 @@ def search(q):
     return [x["title"] for x in json.loads(get("https://commons.wikimedia.org/w/api.php?" + qs))["query"]["search"]]
 WANT = [("andes", "晶心科 Andes Technology", ["File:Andes Technology logo.svg", "File:Andes Technology Corporation logo.svg", "File:AndesTech logo.svg"], ["Andes Technology logo", "Andes Technology", "Andestech logo"]),
         ("ememory", "力旺 eMemory Technology", ["File:EMemory logo.svg", "File:EMemory Technology logo.svg", "File:Ememory logo.svg"], ["eMemory logo", "eMemory Technology", "eMemory", "ememory logo svg"])]
-SITES = {"andes": ["https://www.andestech.com/", "https://www.andestech.com/en/"], "ememory": ["https://www.ememory.com/", "https://www.ememory.com/zh-tw/", "https://www.ememory.com.tw/", "https://en.wikipedia.org/wiki/EMemory"]}
+SITES = {"andes": ["https://www.andestech.com/", "https://www.andestech.com/en/"], "ememory": ["https://www.ememory.com/", "https://www.ememory.com/zh-tw/", "https://www.ememory.com/en/", "https://www.ememory.com.tw/zh-tw/", "https://www.ememory.com.tw/", "https://en.wikipedia.org/wiki/EMemory"]}
 res = {}
 brand_p = os.path.join(os.path.dirname(__file__), "..", "..", "src", "components", "three", "Brand.tsx")
 brand = open(brand_p).read()
@@ -70,11 +71,11 @@ for key, name, titles, qs in WANT:
     if not got:   # 官網原檔（Commons 沒有時）
         for base in SITES[key]:
             try:
-                html = get(base)
+                html = get(base, hdr=BROWSER)
                 urls = re.findall(r"""(?:src|href|content)=["']([^"']*logo[^"']*\.(?:svg|png))["']""", html, re.I)
                 res.setdefault(key, {})["siteCandidates"] = urls[:10]
                 for u in urls:
-                    u = urllib.parse.urljoin(base, u); b = get(u, raw=True)
+                    u = urllib.parse.urljoin(base, u); b = get(u, raw=True, hdr=BROWSER)
                     if u.lower().endswith(".svg") and b.lstrip().startswith(b"<"):
                         sv = b.decode("utf-8", "replace"); m = re.search(r'viewBox="[\d.\-]+ [\d.\-]+ ([\d.]+) ([\d.]+)"', sv)
                         if not m: continue
