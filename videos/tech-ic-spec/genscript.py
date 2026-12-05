@@ -185,7 +185,7 @@ for i in range(6):
     arrive(f"mCard{i}", at_off(base, (i % 3) * 9 + 30), 36, rebound=0, dx=-21)
     VIS.append(hid(f"mCard{i}", at_off(base, (i % 3) * 9 + 68), FAR, 4))
 P["s5"] = {"zoom": [{"to": "origin", "at": "start-10", "dur": 1}],
- "shot": [shot("start", MX - 6.0, 6.4, 40.0, 16, 1)],
+ "shot": [shot("start", MX - 6.0, 5.6, 62.0, 16, 1)],
  "run": [], "labels": [lab("mBook", "規格書", "Spec sheet", "amber", "cust", "end")],
  "overlay": [card("s5", "sp-need", "條件從哪來", "", {"cond": "cond", "cust": "cust", "mkt": "mkt", "need": "need"}, at="start")]}
 # ── s6：晶圓紅叉蓋章 → 光罩架上幾片滑出、再一片片放入；沙漏翻轉、錢幣堆變矮 ──
@@ -207,12 +207,12 @@ VIS.append(hid("dMark", T0, "s7:argue+8", 2)); VIS.append(hid("dStamp", T0, "s7:
 arrive("dStamp", "s7:argue", 10, rebound=0.0, dy=6); leave("dStamp", "s7:argue+16", 12, dy=6)
 for l in ("dBook", "dMark"): VIS.append({"layer": l, "at": "s7:plan", "until": FAR, "dur": 30, "dx": 10, "dy": -0.4})
 P["s7"] = {"zoom": [{"to": "close", "at": "start-10", "dur": 1}],
- "shot": [shot("start", DX + 5.0, 8.6, 32.0, 30, 1), shot("plan", DX + 11.0, 8.4, 36.0, 30, 36)],
+ "shot": [shot("start", DX + 5.0, 8.6, 32.0, 30, 1), shot("plan-24", DX + 11.0, 4.0, 56.0, 30, 36)],
  "labels": [lab("dBook", "規格書", "Spec sheet", "amber", "doc", "plan")],
  "overlay": [card("s7", "sp-stamp", "先把規格吵清楚", "", {"doc": "doc", "argue": "argue", "plan": "plan"}, at="start")]}
 # ── s8：同一張桌子慢拉遠，留言「規格書」 ──
 P["s8"] = {"zoom": [{"to": "end", "at": "start-10", "dur": 1}],
- "shot": [shot("start-30", DX + 9.0, 8.6, 34.0, 28, 1), shot("start", DX + 9.0, 9.0, 44.0, 26, 80)],
+ "shot": [shot("start-30", DX + 9.0, 4.5, 70.0, 28, 1), shot("start", DX + 9.0, 5.0, 84.0, 26, 80)],
  "overlay": [card("s8", "sp-cta", "想看完整解說？", "", {"kw": "kw", "send": "send"})]}
 P["s1"]["shift"] = VIS
 for sc in scenes:
@@ -221,7 +221,7 @@ for sc in scenes:
     for l in sc["props"].get("labels", []):
         if l["until"] == "end": l["until"] = f"{nid}:voice-12"
 _stp = os.path.join(HERE, "shot_tune.json")
-FIXED = {"s1#0", "s1#1", "s1#2", "s2#0", "s2#1", "s3#1", "s3#2", "s3#3", "s4#0", "s4#1", "s4#2", "s5#0", "s6#0", "s6#1", "s7#0", "s7#1", "s8#0", "s8#1"}   # 全部手調：站內物件尺寸差很大，shot-tune 自動算會裁到
+FIXED = {"s5#0", "s7#1", "s8#0", "s8#1"}   # 全部手調：站內物件尺寸差很大，shot-tune 自動算會裁到
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):
