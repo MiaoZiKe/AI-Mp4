@@ -67,7 +67,7 @@ for sid, a, b in scenes:
     r = {"scene": sid, "F_p95": round(float(np.percentile(f, 95)), 3), "F_mean": round(float(np.mean(f)), 3), "J_p95": round(float(np.percentile(j, 95)), 3), "J_mean": round(float(np.mean(j)), 3), "J_max": round(max(j), 3), "E_mean": round(float(np.mean(s)), 3), "frames": len(f)}
     rows.append(r); print(f"{sid}: 平坦區塊幀差 p95 {r['F_p95']} 平均 {r['F_mean']}｜邊緣抖動 p95 {r['J_p95']} 平均 {r['J_mean']} 最大 {r['J_max']}｜橫紋能量均 {r['E_mean']}（{len(f)} 幀）")
     if sid != "s9" and r["J_mean"] > TH_J: bad.append(sid)
-res = {"frames": i, "thFlat": TH_F, "thJitter": TH_J, "scenes": rows, "bad": bad}
+res = {"perFrameJ": [round(v, 2) for v in Js], "perFrameF": [round(v, 2) for v in Fs], "frames": i, "thFlat": TH_F, "thJitter": TH_J, "scenes": rows, "bad": bad}
 if opt.get("json"): json.dump(res, open(opt["json"], "w"), ensure_ascii=False, indent=1)
 print(("✖ 閃爍／抖動超門檻：" + "、".join(bad)) if bad else f"✔ 閃爍檢查 {i} 幀：每幕 J_mean≤{TH_J}px")
 sys.exit(3 if bad else 0)
