@@ -43,7 +43,7 @@ for key, name, titles, qs in WANT:
             for host, pg in (("zh.wikipedia.org", "力旺電子"), ("en.wikipedia.org", "EMemory"), ("en.wikipedia.org", "EMemory Technology")):
                 cands += wiki_logo_titles(host, pg); time.sleep(3)
         for q in qs:
-            cands += [t for t in search(q) if re.search(r"(?i)\.(svg|png)$", t) and re.search(r"(?i)logo", t) and re.search(r"(?i)andes|ememory", t)]
+            cands += [t for t in search(q) if re.search(r"(?i)\.(svg|png)$", t) and (re.search(r"(?i)logo", t) or key == "ememory") and re.search(r"(?i)andes|ememory", t)]
         for t in cands:
             ii = commons(t)
             if not ii: continue

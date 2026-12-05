@@ -151,6 +151,7 @@ jobs:
           cp dl/icarch-prep/public/logos/andes.* dl/icarch-prep/public/logos/ememory.* public/logos/ 2>/dev/null || true
           cp dl/icarch-prep/src/components/three/Brand.tsx src/components/three/Brand.tsx 2>/dev/null || true
           cp dl/icarch-prep/videos/tech-ic-arch/shot_tune.json videos/tech-ic-arch/ 2>/dev/null || true
+          cp dl/icarch-frames-0/full/card-overlap.log ci-frames/ 2>/dev/null || true
           mkdir -p ci-frames/full && cp dl/icarch-frames-*/full/*.png ci-frames/full/ 2>/dev/null || true
           git add -f ci-frames public/logos src/components/three/Brand.tsx videos/tech-ic-arch/shot_tune.json
           git commit -qm "icarch-check 抽格總表 run ${{ github.run_number }} [skip ci]" && git push -q origin $B
