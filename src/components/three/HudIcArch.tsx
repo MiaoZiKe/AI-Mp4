@@ -172,7 +172,7 @@ const Pack: React.FC<P> = ({ o, f, k }) => {
     <g opacity={al(ft)}><rect x={470} y={CT + 6} width={270} height={216} fill="#2F7A4A" stroke={DARK} strokeWidth={3} /><rect x={520} y={CT + 40} width={150} height={150} fill="none" stroke={BLUE} strokeWidth={3} strokeDasharray="10 6" />
       {Array.from({ length: 5 }, (_, i) => <rect key={i} x={494} y={CT + 56 + i * 28} width={22} height={14} fill="#2B2F36" />)}
       <g transform={`translate(${(1 - ft) * 190},0)`}><rect x={540} y={CT + 40} width={130} height={150} fill={INK} stroke={H.amber} strokeWidth={3} />{Array.from({ length: 5 }, (_, i) => <rect key={i} x={520} y={CT + 56 + i * 28} width={22} height={14} fill={ft > 0.95 ? "#FFD34D" : "#D8B04A"} />)}</g></g>
-    <text x={770} y={CT + 190} style={zh(30, H.text, 900)} opacity={al(ft)}>接口對得上</text><text x={770} y={CT + 226} style={zh(30, H.text, 900)} opacity={al(sn)}>拼上就能用</text>
+    <text x={770} y={CT + 208} style={zh(30, H.text, 900)} opacity={al(ft)}>接口對得上</text><text x={770} y={CT + 242} style={zh(30, H.text, 900)} opacity={al(sn)}>拼上就能用</text>
   </Sv></Card>);
 };
 // ── ia-time：省下重寫和重驗（示意）──
