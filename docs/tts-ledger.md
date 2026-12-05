@@ -13,7 +13,7 @@
 | 2026-12-05 | S-02 tech-system-refdesign | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b（另 2 次 400 金鑰未注入、未達專案） | 144.1 | 63.7 | 1766 | 3.98（原始 65.8 秒） | 不合格 | 音高高（+6%，>5%）→ 12-05 門檻放寬 126–150 後改判合格、Andy 選用 | Andy：「聽起來是女生」（不重配；atempo 1.10 只改速不改音高） |
 | 2026-12-05 | S-02 tech-system-refdesign | 2 | 同上（另 1 次 429 配額用盡未生成；本抽依 Andy「旁白配音在試試」） | 122.4 | 48.6 | 1462 | 4.15（原始 63.2 秒） | 低 2.9%（≤5% 可後處理）；+5% 試算 128.3 | 音高低 | Andy 選第 1 抽；第 2 抽不用 |
 | 2026-12-05 | S-04 tech-system-l10 | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b（一次請求 200，67.93 秒；Andy 12-05「配音在試試看，省點用」只抽 1 次） | 135.0 | 64.2 | 1847 | 待 voiced-preview pace-check v7 | 合格（126–136 內，不校音高） | — | 通過（12-05「都OK」：記憶體 3 處短檔耳聽可接受） |
-| 2026-12-05 | S-06 tech-system-sites | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b（16:07 台北，一次請求 200，67.13 秒；無 429、無重送） | 118.8 | 51.7 | 1397 | 原音 atempo 1.09 時 pace v7 4.18 → 改 atempo 1.07（估 4.10） | 音高低 −5.7%（>5%）；男聲；依 12-05 一支只抽一次不重抽 | 音高低 | 待 Andy 耳聽 A（原音高＋atempo 1.07）／B（保留共振峰升到 127.0 Hz＋atempo 1.07，須 Andy 同意才用） |
+| 2026-12-05 | S-06 tech-system-sites | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b（16:07 台北，一次請求 200，67.13 秒；無 429、無重送） | 118.8 | 51.7 | 1397 | 原音 atempo 1.09 時 pace v7 4.18 → 改 atempo 1.07（估 4.10） | 音高低 −5.7%（>5%）；男聲；依 12-05 一支只抽一次不重抽 | 音高低 | **Andy 12-05 選 A**（原音高 119 Hz＋atempo 1.07，含停頓 4.11 字/秒）；B 升調版不用 |
 
 ## 讀音觀察（下次配音前要處理）
 - S-06 第 1 抽：toneWatch 0 處（稿內無監看字）；3.8–5.4 kHz 窄帶突起 ≤2.2 dB，無金屬嗡聲（S-03 第 1 抽後段 5.6–6.6 dB）。
