@@ -1,0 +1,37 @@
+== node scripts/three/validate-three.mjs tech-ic-arch
+exit 0
+== node scripts/three/layout-check.mjs tech-ic-arch
+⚠ [IG 底部] 出處列在 y1716 起，IG 上會被底部漸層蓋住（規則允許，只放出處）
+⚠ [換幕] section「接口固定 → 格局配合」和前一張重疊，自動延後 2 幀進場（舊的退場完才進）
+⚠ [換幕] section「台灣的矽智財公司」和前一張重疊，自動延後 2 幀進場（舊的退場完才進）
+⚠ [換幕] section「寫完還要檢查」和前一張重疊，自動延後 2 幀進場（舊的退場完才進）
+⚠ [主素材邊緣] section「晶片裡面怎麼擺？」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 35–134 幀，1.17–4.47 秒）
+⚠ [主素材邊緣] section「第一步：分區」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 136–290 幀，4.53–9.67 秒）
+⚠ [主素材邊緣] section「寫電路：程式語言（示意）」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 653–702 幀，21.77–23.40 秒）
+⚠ [主素材邊緣] section「程式 → 線路（合成，示意）」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1021–1021 幀，34.03–34.03 秒）
+⚠ [主素材邊緣] section「現成區塊＝矽智財（IP）」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1023–1285 幀，34.10–42.83 秒）
+⚠ [主素材邊緣] section「零件包＝接口對得上」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1301–1438 幀，43.37–47.93 秒）
+⚠ [主素材邊緣] section「省下重寫和重驗（示意，非實際天數）」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1440–1528 幀，48.00–50.93 秒）
+⚠ [主素材邊緣] section「接口固定 → 格局配合」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1530–1742 幀，51.00–58.07 秒）
+⚠ [主素材邊緣] section「台灣的矽智財公司」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1744–1925 幀，58.13–64.17 秒）
+⚠ [主素材邊緣] section「台灣的矽智財公司」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1956–1956 幀，65.20–65.20 秒）
+⚠ [主素材邊緣] section「寫完還要檢查」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1958–2024 幀，65.27–67.47 秒）
+✔ 版面檢查 tech-ic-arch：0 error、15 warning（2258 幀、7 張標籤、12 個疊層；頂端空白 0px、底端空白 46px）
+exit 0
+== node scripts/three/card-overlap.mjs tech-ic-arch
+⚠ 沒有 public/fonts/manifest.json（先跑 npm run fonts）：字寬會和成片不同
+✖ [字壓線] 疊層 #7 ia-pack「零件包＝接口對得上」：「接口對得上」被一條線段（rect）穿過（約 x926 y1317）（第 1298 幀；框 [835,1316,986,1347]）
+✖ [字壓色塊] 疊層 #7 ia-pack「零件包＝接口對得上」：「接口對得上」一半壓在色塊（rect）上、一半在外面（第 1298 幀；框 [835,1316,986,1347]）
+✖ 示意卡重疊檢查 tech-ic-arch：2 error、0 warning（12 個疊層、64 個時間點；字型 無）
+exit 1
+== node scripts/three/kinematics-check.mjs tech-ic-arch
+✔ 關節鏈檢查 tech-ic-arch：0 error（0 幀、0 支手臂、0 組舊式關節）
+exit 0
+== node scripts/three/flow-check.mjs tech-ic-arch
+✔ tech-ic-arch：flow 5 條，error 0、警告 0
+exit 0
+== node scripts/three/precheck.mjs tech-ic-arch
+⚠ [F1] -: 像素統計失敗：ModuleNotFoundError: No module named 'PIL'
+✔ precheck tech-ic-arch：0 error、1 warning
+exit 0
+== pace-check：無配音時間軸，略過（genscript 內建字速／鏡頭估算為準）
