@@ -1,0 +1,254 @@
+# tech-ic-flow（IC 上游系列第 1 集：一顆晶片要過哪幾關）檢查＋無聲預覽流程（2026-12-05）：Andy「能給 Github Action 就放上去做，避免浪費 Token」。
+# push 到 claude/tech-ic-flow（改到本片檔案）或手動觸發：產 model／script → 無聲時間軸 → 鏡頭調校（shot-tune）→ 版面、卡片重疊、運動學、流動檢查 →
+# 每 0.5 秒抽一格（6 台平行，畫布 0.5 倍）→ 合成抽格總表；同時分段渲染無聲預覽（10 台平行）→ 接成 mp4 推到素材分支 renders/tech-ic-flow。
+# 全程不送 TTS、不用金鑰（只用內建 GITHUB_TOKEN）；成品放 artifact「ic-flow-check」「tech-ic-flow.silent」。
+name: ic-flow-check
+on:
+  push:
+    branches: [claude/tech-ic-flow]
+    paths: ["videos/tech-ic-flow/**", "src/components/three/HudIcFlow.tsx", "src/components/three/Hud.tsx", ".github/workflows/ic-flow-check.yml"]
+  workflow_dispatch:
+    inputs:
+      step: { description: "抽格間隔（幀）", required: false, default: "15" }
+      scale: { description: "抽格畫布倍率", required: false, default: "0.5" }
+      extra: { description: "另外抽的幀（逗號分隔，全尺寸）", required: false, default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: ic-flow-check
+  cancel-in-progress: true
+env:
+  PW_VER: "1.63.0"
+  SLUG: tech-ic-flow
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      rmatrix: ${{ steps.m.outputs.rmatrix }}
+      nframes: ${{ steps.m.outputs.nframes }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: nm
+        uses: actions/cache@v4
+        with: { path: node_modules, key: "nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}" }
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - name: 產生 model／script／無聲時間軸／鏡頭調校
+        run: |
+          set -e
+          python3 videos/$SLUG/genscript.py
+          node scripts/three/silent-timeline.mjs $SLUG
+          python3 videos/$SLUG/genscript.py
+          node scripts/three/shot-tune.mjs $SLUG | tee out/$SLUG-shot-tune.log
+          python3 videos/$SLUG/genscript.py | tee out/$SLUG-genscript.log
+          node scripts/three/silent-timeline.mjs $SLUG
+      - name: 檢查（版面、卡片重疊、運動學、流動、型別）
+        run: |
+          mkdir -p out/$SLUG
+          # card-overlap 要 playwright，在 frames 第 0 台跑
+          for c in layout-check kinematics-check flow-check; do echo "== $c"; node scripts/three/$c.mjs $SLUG 2>&1 | tail -60 | tee out/$SLUG/$c.log || true; done
+          npx tsc --noEmit -p . 2>&1 | tail -30 | tee out/$SLUG/tsc.log || true
+      - id: m
+        run: |
+          python3 - "${{ inputs.step || '15' }}" "${{ inputs.extra }}" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          tl = json.load(open("videos/tech-ic-flow/timeline.json"))
+          n = max(s["startFrame"] + s["durationFrames"] for s in tl["scenes"])
+          fr = list(range(0, n, int(sys.argv[1])))
+          J = 6
+          print("matrix=" + json.dumps({"include": [{"k": k, "frames": ",".join(map(str, fr[k::J]))} for k in range(J)]}))
+          step = 40; segs = [f"{a}-{min(a + step - 1, n - 1)}" for a in range(0, n, step)]; RJ = 10
+          print("rmatrix=" + json.dumps({"include": [{"k": k, "ranges": " ".join(segs[k::RJ])} for k in range(RJ)]}))
+          print(f"nframes={n}")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: icflow-prep
+          path: |
+            videos/tech-ic-flow/*.json
+            videos/tech-ic-flow/_tts.txt
+            out/tech-ic-flow*
+  frames:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: icflow-prep, path: . }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: nm
+        uses: actions/cache@v4
+        with: { path: node_modules, key: "nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}" }
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - id: pw
+        uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "pw-${{ env.PW_VER }}-shell" }
+      - uses: actions/cache@v4
+        with: { path: public/fonts, key: "fonts-${{ hashFiles('scripts/fetch-fonts.mjs', 'package-lock.json') }}" }
+      - id: sysf
+        uses: actions/cache@v4
+        with: { path: ~/.local/share/fonts, key: sysfonts-jbmono-wqy-v1 }
+      - run: |
+          if [ "${{ steps.sysf.outputs.cache-hit }}" != "true" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-jetbrains-mono fonts-wqy-zenhei >/dev/null
+            mkdir -p ~/.local/share/fonts && cp -r /usr/share/fonts/truetype/jetbrains-mono /usr/share/fonts/truetype/wqy ~/.local/share/fonts/
+          fi
+          fc-cache -f >/dev/null
+      - run: |
+          [ "${{ steps.pw.outputs.cache-hit }}" = "true" ] || npx -y playwright@$PW_VER install --only-shell chromium
+          B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
+          if ldd "$B" | grep -q "not found"; then npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
+          echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"
+      - name: 卡片重疊檢查（要 playwright，放在第 0 台）
+        if: matrix.k == 0
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@$PW_VER >/dev/null
+          mkdir -p out/full && node scripts/three/card-overlap.mjs $SLUG 2>&1 | tail -40 | tee out/full/card-overlap.log || true
+      - name: 抽格
+        run: |
+          node scripts/three/frames-dump.mjs $SLUG out/frames "${{ matrix.frames }}" --scale ${{ inputs.scale || '0.5' }}
+          if [ "${{ matrix.k }}" = "0" ] && [ -n "${{ inputs.extra }}" ]; then node scripts/three/frames-dump.mjs $SLUG out/full "${{ inputs.extra }}" --scale 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: "icflow-frames-${{ matrix.k }}"
+          if-no-files-found: ignore
+          path: |
+            out/frames
+            out/full
+  sheet:
+    needs: [prepare, frames]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "icflow-*", path: dl }
+      - run: |
+          pip install -q pillow
+          python3 videos/$SLUG/contact-sheet.py dl sheets
+          ls sheets | head -50
+      - name: 總表、LOGO、檢查紀錄推回 ci/frames/icflow-<run>（本機抓不到 artifact）
+        run: |
+          set -e
+          B=ci/frames/icflow-${{ github.run_number }}
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q -b $B
+          mkdir -p ci-frames && python3 -c "
+          import glob,os
+          from PIL import Image
+          for p in glob.glob('sheets/*.png'):
+              Image.open(p).convert('RGB').save('ci-frames/'+os.path.basename(p)[:-4]+'.jpg', quality=72)
+          "
+          cp dl/icflow-prep/out/tech-ic-flow/*.log ci-frames/ 2>/dev/null || true
+          cp dl/icflow-prep/out/tech-ic-flow-*.log ci-frames/ 2>/dev/null || true
+          cp dl/icflow-prep/videos/tech-ic-flow/shot_tune.json videos/tech-ic-flow/ 2>/dev/null || true
+          mkdir -p ci-frames/full && cp dl/icflow-frames-*/full/*.png ci-frames/full/ 2>/dev/null || true
+          git add -f ci-frames videos/tech-ic-flow/shot_tune.json
+          git commit -qm "ic-flow-check 抽格總表 run ${{ github.run_number }} [skip ci]" && git push -q origin $B
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ic-flow-check
+          path: |
+            sheets
+            dl/icflow-prep
+            dl/icflow-frames-*/full
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.prepare.outputs.rmatrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: icflow-prep, path: . }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: nm
+        uses: actions/cache@v4
+        with: { path: node_modules, key: "nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}" }
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - id: pw
+        uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "pw-${{ env.PW_VER }}-shell" }
+      - uses: actions/cache@v4
+        with: { path: public/fonts, key: "fonts-${{ hashFiles('scripts/fetch-fonts.mjs', 'package-lock.json') }}" }
+      - id: sysf
+        uses: actions/cache@v4
+        with: { path: ~/.local/share/fonts, key: sysfonts-jbmono-wqy-v1 }
+      - run: |
+          if [ "${{ steps.sysf.outputs.cache-hit }}" != "true" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-jetbrains-mono fonts-wqy-zenhei >/dev/null
+            mkdir -p ~/.local/share/fonts && cp -r /usr/share/fonts/truetype/jetbrains-mono /usr/share/fonts/truetype/wqy ~/.local/share/fonts/
+          fi
+          fc-cache -f >/dev/null
+      - run: |
+          [ "${{ steps.pw.outputs.cache-hit }}" = "true" ] || npx -y playwright@$PW_VER install --only-shell chromium
+          B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
+          if ldd "$B" | grep -q "not found"; then npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
+          echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"
+      - name: 渲染 ${{ matrix.ranges }}（無聲）
+        run: |
+          python3 -c "import numpy" 2>/dev/null || pip3 install -q --user numpy || sudo apt-get install -y -qq python3-numpy >/dev/null
+          export DISABLE_FROM_SURFACE=1
+          T0=$(date +%s)
+          THREE_CONCURRENCY=2 RENDER_TIMEOUT_MS=180000 node scripts/three/render-ranges.mjs $SLUG out/chunks ${{ matrix.ranges }}
+          echo "渲染共 $(( $(date +%s)-T0 )) 秒（$(nproc) 核）"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: icflow-chunk-${{ matrix.k }}
+          path: out/chunks/c*.mp4
+          retention-days: 3
+          compression-level: 0
+  merge:
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "icflow-chunk-*", path: chunks, merge-multiple: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy >/dev/null
+      - id: mux
+        run: |
+          set -e
+          ls chunks/c*.mp4 | sort | sed "s/.*/file '&'/; s|chunks/||" > chunks/list.txt
+          echo "段數 $(wc -l < chunks/list.txt)"
+          ffmpeg -loglevel error -y -f concat -safe 0 -i chunks/list.txt -c copy "$RUNNER_TEMP/silent.mp4"
+          NV=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$RUNNER_TEMP/silent.mp4")
+          [ "$NV" = "${{ needs.prepare.outputs.nframes }}" ] || { echo "::error::幀數 $NV ≠ ${{ needs.prepare.outputs.nframes }}"; exit 1; }
+          set +e; python3 scripts/three/torn-check.py "$RUNNER_TEMP/silent.mp4" --json "$RUNNER_TEMP/torn.json"; TC=$?; set -e
+          [ $TC = 0 ] || { echo "::error::撕裂幀"; cat "$RUNNER_TEMP/torn.json" | head -c 600; exit 1; }
+          L=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$RUNNER_TEMP/silent.mp4"); M=$(md5sum "$RUNNER_TEMP/silent.mp4" | cut -d' ' -f1); SZ=$(stat -c %s "$RUNNER_TEMP/silent.mp4")
+          echo "✔ 無聲預覽｜$NV 幀｜撕裂幀 0｜片長 ${L}s｜$((SZ/1024)) KB｜md5 $M"
+          echo "$NV 幀｜片長 ${L}s｜$SZ bytes｜md5 $M｜run ${{ github.run_number }}" > "$RUNNER_TEMP/silent.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tech-ic-flow.silent
+          path: |
+            ${{ runner.temp }}/silent.mp4
+            ${{ runner.temp }}/silent.txt
+          compression-level: 0
+      - name: 推到素材分支 renders/tech-ic-flow（renders/tech-ic-flow.silent.mp4）
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin renders/tech-ic-flow >/dev/null; then git fetch -q origin renders/tech-ic-flow; git checkout -q -B renders/tech-ic-flow FETCH_HEAD
+          else git checkout -q --orphan renders/tech-ic-flow; git rm -rqf . ; printf '# renders/tech-ic-flow\n科技透明圈 IC-1 無聲預覽（ic-flow-check.yml 產生）。\n' > README.md; git add README.md; fi
+          mkdir -p renders; cp "$RUNNER_TEMP/silent.mp4" renders/tech-ic-flow.silent.mp4; cp "$RUNNER_TEMP/silent.txt" renders/tech-ic-flow.silent.txt
+          git add -f renders
+          git commit -qm "無聲預覽：tech-ic-flow（run ${{ github.run_number }}，程式碼 ${GITHUB_SHA::7}）[skip ci]"
+          for i in 1 2 3 4 5; do git push -q origin HEAD:renders/tech-ic-flow && exit 0; git fetch -q origin renders/tech-ic-flow; git rebase -q FETCH_HEAD || true; sleep 5; done
+          exit 1
