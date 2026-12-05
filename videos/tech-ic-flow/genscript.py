@@ -148,7 +148,7 @@ P = {}
 VIS += [hid("aRow0", T0, "s1:mass", 6), hid("aRow1", T0, at_off("s1:mass", 8), 6)]
 leave("aPhone", "s1:road-8", 30, dx=3.4, dz=-1.4); leave("aDisp", "s1:road-8", 30, dx=-3.6, dz=-1.4)
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", XA - 1.0, 5.0, 38.0, 30, 1), shot("start", XA, 5.0, 33.0, 26, 90), shot("road-14", XA + 0.5, 5.0, 40.0, 20, 40)],
+ "shot": [shot("start-30", XA - 1.0, 5.0, 38.0, 30, 1), shot("start", XA, 5.0, 33.0, 26, 90), shot("road-14", XA + 0.5, 4.0, 48.0, 22, 40)],
  "run": [run("aPhHi", "phone", "s2:start", 6), run("aSvHi", "srv", "s2:start", 6), run("aDpHi", "disp", "s2:start", 6), run("aRoadHi", "road", "s2:start", 12)],
  "labels": [lab("aPh", "手機", "Phone", "blue", "phone", "road-14"), lab("aSv", "AI 伺服器", "AI server", "amber", "srv", "road-14"), lab("aDp", "螢幕", "Display", "blue", "disp", "road-14")],
  "overlay": [card("s1", "icf-hook", "一顆晶片，要過哪幾關？", "", {"chip": "chip", "mass": "mass", "gates": "gates", "phone": "phone", "srv": "srv", "disp": "disp", "road": "road"}, at="start")]}
@@ -159,7 +159,7 @@ VIS += [hid("hStamp", T0, at_off("s2:check", -8), 1), hid("hStamp", "s2:chip", F
 arrive("hStamp", at_off("s2:check", -6), 14, rebound=0.05, dz=5.0)
 leave("hFile", "s2:fab", 50, dx=34.0)
 P["s2"] = {"zoom": [{"to": "house", "at": "start-10", "dur": 1}],
- "shot": [shot("start-30", XH - 8.0, 6.0, 30.0, 14, 1), shot("build-8", XH + 3.0, 7.0, 52.0, 14, 30)],
+ "shot": [shot("start", XH - 8.0, 6.0, 30.0, 14, 1), shot("build-8", XH + 3.0, 7.0, 52.0, 14, 30)],
  "run": [run("hCrane", "build", None, 36), run("hBpHi", "chip", "s3:start", 6)],
  "labels": [lab("hNote", "需求", "Needs", "amber", "need", "build-8"), lab("hBp", "藍圖", "Blueprint", "blue", "draw+8", "build-8"), lab("hSite", "營造廠", "Builder", "amber", "build+4", "fab-4"), lab("hPc", "電腦裡", "On a computer", "blue", "chip+6", "fab-8")],
  "overlay": [card("s2", "icf-house", "蓋房子＝晶片設計", "", {"house": "house", "build": "build", "chip": "chip", "pc": "pc", "fab": "fab"}, at="start")]}
@@ -169,7 +169,7 @@ for i in range(3): VIS.append(hid(f"dZ{i}", T0, at_off("s3:bp", i * 10), 5)); VI
 VIS += [hid("dBad0", T0, "s3:chk", 1), hid("dBad0", "s3:sim", FAR, 1), hid("dOk0", T0, "s3:sim", 1), hid("dBad1", T0, "s3:wrong", 1), hid("dBad1", "s3:wrong+28", FAR, 1), hid("dOk1", T0, "s3:wrong+28", 1)]
 kmark("d", 1, "s3:spec+10"); kmark("d", 2, "s3:bp+22"); kmark("d", 3, "s3:wrong+28")
 P["s3"] = {"zoom": [{"to": "design", "at": CC, "dur": 1}],
- "shot": [shot("start-30", SPX, 6.5, 26.0, 12, 1), shot("bp-8", (RBX + SMX - 4) / 2 - 3.0, 6.5, 40.0, 12, 30), shot("chk-8", SMX, 6.5, 24.0, 12, 30)],
+ "shot": [shot("start", SPX, 6.5, 26.0, 12, 1), shot("bp-8", (RBX + SMX - 4) / 2 - 3.0, 6.5, 40.0, 12, 30), shot("chk-8", SMX, 6.5, 24.0, 12, 30)],
  "run": [run("dLit1", "spec", "s4:start", 6), run("dLit2", "bp", "s4:start", 6), run("dLit3", "chk", "s4:start", 6)],
  "labels": [],
  "overlay": [card("s3", "icf-design", "設計三關", "", {"think": "think", "spec": "spec", "bp": "bp", "chk": "chk", "sim": "sim"}, at="start")]}
@@ -181,7 +181,7 @@ for i in range(5): VIS.append(hid(f"lTk{i}", T0, at_off("s4:acc", i * 4), 4))
 VIS.append(hid("lPass", T0, "s4:pass", 1)); arrive("lPass", "s4:pass", 12, rebound=0.05, dy=4.0)
 kmark("l", 4, "s4:wire+24"); kmark("l", 5, "s4:pass+16")
 P["s4"] = {"zoom": [{"to": "layout", "at": CC, "dur": 1}],
- "shot": [shot("start-30", FPX, 1.0, 30.0, 55, 1), shot("acc-8", CKX, 6.5, 24.0, 12, 30)],
+ "shot": [shot("start", FPX, 1.0, 30.0, 55, 1), shot("acc-8", CKX, 6.5, 24.0, 12, 30)],
  "run": [run("lLit4", "lay", "s5:start", 6), run("lLit5", "acc", "s5:start", 6)],
  "labels": [],
  "overlay": [card("s4", "icf-layout", "排電路・總驗收", "", {"lay": "lay", "place": "place", "wire": "wire", "acc": "acc", "pass": "pass"}, at="start")]}
@@ -192,7 +192,7 @@ for k in range(5): VIS.append(hid(f"mMk{k}", T0, at_off("s5:mask", k * 6), 1)); 
 for i in range(8): VIS.append(hid(f"mPp{i}", T0, at_off("s5:wrong", i * 4), 1)); arrive(f"mPp{i}", at_off("s5:wrong", i * 4), 10, rebound=0, dx=-3.5)
 kmark("m", 6, "s5:mask+36")
 P["s5"] = {"zoom": [{"to": "mask", "at": CC, "dur": 1}],
- "shot": [shot("start-30", XM - 4.5, 4.5, 34.0, 14, 1), shot("film+6", PRX - 1.0, 4.5, 30.0, 16, 30), shot("made-8", WFX, 3.5, 26.0, 32, 30)],
+ "shot": [shot("start", XM - 4.5, 4.5, 34.0, 14, 1), shot("film+6", PRX - 1.0, 4.5, 30.0, 16, 30), shot("made-8", WFX, 3.5, 26.0, 32, 30)],
  "run": [run("mLit6", "mask", "s6:start", 6), run("mPrRoll", "film", "s5:made", 20), run("mLoop", "redo", "s6:start", 20), run("mClk", "cost", "s6:start", 10)],
  "labels": [lab("mFilm", "底片", "Film", "amber", "film+8", "made-10")],
  "overlay": [card("s5", "icf-mask", "交件・做光罩", "", {"sub": "sub", "mask": "mask", "film": "film", "redo": "redo", "loop": "loop", "cost": "cost"}, at="start")]}
@@ -203,7 +203,7 @@ leave("bLens", "s6:find-14", 24, dx=7.7, dy=-2.6)
 for k in range(6): VIS.append(hid(f"bW{k}", T0, at_off("s6:pass", k * 7), 1)); arrive(f"bW{k}", at_off("s6:pass", k * 7), 14, rebound=0, dx=14.0)
 kmark("b", 7, "s6:rev+24"); kmark("b", 8, "s6:mass+12")
 P["s6"] = {"zoom": [{"to": "bring", "at": CC, "dur": 1}],
- "shot": [shot("start-30", XB - 2.0, 3.5, 40.0, 16, 1), shot("find-8", XB - 6.5, 3.0, 26.0, 20, 30), shot("pass-8", WSX, 2.0, 24.0, 22, 30)],
+ "shot": [shot("start", XB - 2.0, 3.5, 40.0, 16, 1), shot("find-8", XB - 6.5, 3.0, 26.0, 20, 30), shot("pass-8", WSX, 2.0, 24.0, 22, 30)],
  "run": [run("bPwr", "pwr", "s7:start", 6), run("bChipHi", "pwr", "s7:start", 6), run("bBugHi", "find+8", "s7:start", 6), run("bFlip", "rev", None, 22), run("bLit7", "pwr", "s7:start", 6), run("bLit8", "mass", "s7:start", 6)],
  "labels": [lab("bBoard", "測試板", "Test board", "blue", "back+6", "find-10"), lab("bVer", "版本 A0→A1", "Version A0 to A1", "amber", "pwr+10", "pass-10")],
  "overlay": [card("s6", "icf-bring", "點亮・改版", "", {"back": "back", "pwr": "pwr", "find": "find", "rev": "rev", "pass": "pass", "mass": "mass"}, at="start")]}
@@ -216,7 +216,7 @@ for n in range(4, 9): kmark("c", n, at_off("s7:start", 8 + (n - 4) * 4))
 kmark("c", 2, "s7:ip+12")
 for k in range(3): VIS.append(hid(f"cBk{k}", T0, at_off("s7:ready", k * 10), 1)); arrive(f"cBk{k}", at_off("s7:ready", k * 10), 16, rebound=0.04, dy=6.0)
 P["s7"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
- "shot": [shot("start-30", XC + 5.5, 7.0, 44.0, 10, 1), shot("ip", CBX, 7.0, 30.0, 10, 30)],
+ "shot": [shot("start", XC + 5.5, 7.0, 44.0, 10, 1), shot("ip", CBX, 7.0, 30.0, 10, 30)],
  "run": [run("cLit4", "start", "s8:start", 6), run("cLit5", "start+4", "s8:start", 6), run("cLit6", "start+8", "s8:start", 6), run("cLit7", "start+12", "s8:start", 6), run("cLit8", "start+16", "s8:start", 6),
          run("cBrHi", "guc", "s7:ip", 6), run("cIpHi", "ip", "s8:start", 6), run("cLit2", "ip", "s8:start", 6)],
  "labels": [lab("cBrace", "設計服務", "Design services", "blue", "guc", "ip"), lab("cIp", "矽智財", "IP blocks", "amber", "ip+10", "end")],
@@ -225,7 +225,7 @@ P["s7"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
 # ── s8：拉遠，八關站牌由左到右依序亮起、打勾；念到「規格書」①再亮一次 ──
 for n in range(1, 9): kmark("r", n, at_off("s8:start", (n - 1) * 5 + 8))
 P["s8"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot("start-30", XR, 5.0, 48.0, 12, 1)],
+ "shot": [shot("start", XR, 5.0, 48.0, 12, 1)],
  "run": [run(f"rLit{n}", at_off("start", (n - 1) * 5), "s9:end", 6) for n in range(1, 9)] + [run("rS1Hi", "spec", "s9:end", 6), run("rRoadHi", "start", "s9:end", 12)],
  "overlay": [card("s8", "icf-recap", "八關總覽", "", {"eight": "eight", "one": "one", "spec": "spec"}, at="start", until="s8:kw"), card("s8", "icf-cta", "想看完整解說？", "", {"kw": "kw", "send": "send"}, at="kw")]}
 P["s1"]["shift"] = VIS

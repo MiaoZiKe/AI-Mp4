@@ -40,6 +40,7 @@ jobs:
       - name: 產生 model／script／無聲時間軸／鏡頭調校
         run: |
           set -e
+          mkdir -p out/$SLUG
           python3 videos/$SLUG/genscript.py
           node scripts/three/silent-timeline.mjs $SLUG
           python3 videos/$SLUG/genscript.py
