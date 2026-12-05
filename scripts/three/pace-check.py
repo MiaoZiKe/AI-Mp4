@@ -6,6 +6,7 @@ LIM = {"cps": (4.10, 4.45), "tail": (0.30, 0.80), "atempo_max": 1.12}  # 基準 
 # v7 規格（plan-v7.md 3.2）：--profile=v7 → 含停頓 3.95–4.15、tail 0.85–1.00（12-04 乙案；原 1.10–1.30）、atempo ≤1.05，另查畫面內鏡頭停留（鏡頭 ≥1.5 秒、公司卡 ≥2.0 秒）
 PROFILE = next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--profile=")), "v6")
 if PROFILE == "v7": LIM = {"cps": (4.20, 4.45), "tail": (0.85, 1.00), "atempo_max": 1.10}  # 12-05 Andy（第 48 條）：語速可以快點，cps 3.95–4.15 → 4.20–4.45、atempo 上限 1.10、不准放慢；  # 12-04 乙案：tail 1.10–1.30 → 0.85–1.00（第 39 條換幕也 ≤1 秒）
+if PROFILE == "v8": LIM = {"cps": (4.55, 4.85), "tail": (0.60, 0.80), "atempo_max": 1.18}  # 12-06 tw-rotation lessons #134 第 4 點：含停頓 4.55–4.85、換幕只留 0.6–0.8 秒、整篇加速上限 1.18（不准放慢）；鏡頭停留檢查同 v7
 SHOT_MIN, SHOT_MIN_CO = 1.5, 2.0
 slug = sys.argv[1]; at = float(next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--atempo=")), 1.0))
 V = f"videos/{slug}/"; sb = json.load(open(V + "storyboard.json")); sc = json.load(open(V + "script.json")); fps = sb.get("fps", 30)
@@ -18,8 +19,8 @@ if not LIM["cps"][0] <= cps <= LIM["cps"][1]: fails.append(f"含停頓 {cps:.2f}
 bad = [round(t, 2) for t in tails if not LIM["tail"][0] - 1e-6 <= t <= LIM["tail"][1] + 1e-6]
 if bad: fails.append(f"念完到下一幕開口不在 {LIM['tail'][0]}–{LIM['tail'][1]} 秒：{bad}")
 if at > LIM["atempo_max"]: fails.append(f"atempo {at} >{LIM['atempo_max']}")
-if PROFILE == "v7" and at < 1.0: fails.append(f"atempo {at} <1.0（第 48 條：不准用 atempo 放慢）")
-if PROFILE == "v7":
+if PROFILE in ("v7", "v8") and at < 1.0: fails.append(f"atempo {at} <1.0（第 48 條：不准用 atempo 放慢）")
+if PROFILE in ("v7", "v8"):
     # 鏡頭＝cue 間距；cue 若 hl=true（同框高亮跟讀）不算換鏡；co=true 為公司卡。末段＝最後一個換鏡 cue 到幕尾（下一幕開口前 0 幀起算，含本幕 holdSec）
     short = []; nshot = 0
     for s0 in sb["scenes"]:
