@@ -2,15 +2,15 @@
 model.json：157 個零件、59 層、10 個動作
 念稿字數 308（AI 算一字＝308）｜替身字問題 []｜無聲估計片長 73.5 秒（含片尾卡 3.2）｜說話估 65.5 秒＋換幕 6×0.70＝含停頓字速 4.42 字／秒（目標 4.20–4.45）
 標籤 <45 幀： []
-鏡頭最短 1.70 秒；公司卡最短 4.40 秒；不足：[]
-時間軸總長 75.27 秒
+鏡頭最短 2.20 秒；公司卡最短 3.77 秒；不足：[]
+時間軸總長 71.37 秒
 exit 0
 原始錄音 → public/audio/tech-ic-arch/.take-0e1ac19ab2.raw.wav
 == node scripts/tts-take.mjs tech-ic-arch --resplit
 = 沿用整篇原始音檔 public/audio/tech-ic-arch/.take-0e1ac19ab2.raw.wav（念稿、音色、提示都沒變；--resplit 重切）
 ▶ CTC 強制對齊 1 幕（.venv/bin/python scripts/fa.py）…
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 9388.54it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 41642.78it/s]
   fa take: 308/308 字，信心 0.943
 
 幕   秒    信心(最低)  之後停頓
@@ -29,7 +29,7 @@ exit 0
 > NODE_USE_ENV_PROXY=1 node scripts/align.mjs tech-ic-arch --force
 
 ▶ CTC 強制對齊 7 幕（.venv/bin/python scripts/fa.py）…
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 7579.06it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 7225.05it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
   fa s1: 17/17 字，信心 0.975
   fa s2: 53/53 字，信心 0.948
