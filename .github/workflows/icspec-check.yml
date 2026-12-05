@@ -26,6 +26,7 @@ jobs:
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
       rmatrix: ${{ steps.m.outputs.rmatrix }}
+      total: ${{ steps.m.outputs.total }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -198,7 +199,7 @@ jobs:
           ffmpeg -loglevel error -y -f concat -safe 0 -i seg/list.txt -c copy tech-ic-spec-silent.mp4
           NV=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 tech-ic-spec-silent.mp4)
           [ "$NV" = "${{ needs.prepare.outputs.total }}" ] || { echo "::error::幀數 $NV 不等於 ${{ needs.prepare.outputs.total }}"; exit 1; }
-          set +e; python3 _tools/scripts/three/torn-check.py tech-ic-spec-silent.mp4 --json torn.json | tail -3; TC=$?; set -e
+          set +e; python3 _tools/scripts/three/torn-check.py tech-ic-spec-silent.mp4 --json torn.json | tail -3; TC=${PIPESTATUS[0]}; set -e
           { echo "frames=$NV"; echo "torn_exit=$TC"; ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames:format=duration -of default=nw=1 tech-ic-spec-silent.mp4; md5sum tech-ic-spec-silent.mp4; } | tee mp4-info.txt
           cp torn.json torn-info.json 2>/dev/null || true
       - uses: actions/upload-artifact@v4
@@ -221,6 +222,7 @@ jobs:
           cp dl/icspec-prep/out/tech-ic-spec-*.log $O/ 2>/dev/null || true
           cp dl/icspec-frames-*/full/*.log $O/ 2>/dev/null || true
           cp dl/icspec-frames-*/full/*.png $O/full/ 2>/dev/null || true
+          pip install -q pillow
           python3 - <<'PY'
           import glob, os
           from PIL import Image
