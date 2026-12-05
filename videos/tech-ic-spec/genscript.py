@@ -209,7 +209,6 @@ arrive("dStamp", "s7:argue", 10, rebound=0.0, dy=6); leave("dStamp", "s7:argue+1
 for l in ("dBook", "dMark"): VIS.append({"layer": l, "at": "s7:plan", "until": FAR, "dur": 30, "dx": 10, "dy": -0.4})
 P["s7"] = {"zoom": [{"to": "close", "at": "start-10", "dur": 1}],
  "shot": [shot("start", DX + 5.0, 8.6, 32.0, 30, 1), shot("plan-24", DX + 11.0, 4.0, 56.0, 30, 36)],
- "labels": [lab("dBook", "規格書", "Spec sheet", "amber", "doc", "plan-34")],
  "overlay": [card("s7", "sp-stamp", "先把規格吵清楚", "", {"doc": "doc", "argue": "argue", "plan": "plan"}, at="start")]}
 # ── s8：同一張桌子慢拉遠，留言「規格書」 ──
 P["s8"] = {"zoom": [{"to": "end", "at": "start-10", "dur": 1}],
