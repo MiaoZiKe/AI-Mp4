@@ -1,0 +1,2466 @@
+{
+ "slug": "tech-ic-arch",
+ "title": "IC 上游第 3 集：畫藍圖，先分區再寫電路、常用的買現成（科技透明圈）",
+ "asOf": "2026/12/05",
+ "stage": "three",
+ "styleVersion": 3,
+ "seriesFirst": true,
+ "_開場豁免": "IC 上游系列主線第 3 集：開場用問句鉤子（#104 精神，不說前一集／上集）→ kicker 寫「IC 上游系列」。validate-three 開場三條（接上集、問號 4 秒內、kicker 接上集）若報錯照 storyboard.md 規則對照記錄、請上級裁定，不改念稿",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "IC 上游：畫藍圖",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "晶片裡面怎麼擺？",
+    "en": "CHIP FLOORPLAN",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "zone",
+    "label": "分區",
+    "en": "ZONING",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "code",
+    "label": "寫電路",
+    "en": "RTL",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "buy",
+    "label": "買現成區塊",
+    "en": "BUY IP",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "fix",
+    "label": "我們的整理",
+    "en": "OUR TAKE",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "co",
+    "label": "台灣公司",
+    "en": "TAIWAN",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "電路藍圖",
+    "en": "CIRCUIT BLUEPRINT",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "晶片裡面",
+   "怎麼擺？"
+  ],
+  "sub": "先畫藍圖",
+  "frame": 150
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "規格定好了，晶片裡面要怎麼擺？先畫藍圖。",
+   "tts": "規格定好了，晶片裡面要怎麼擺？先畫藍圖。",
+   "subtitle": {
+    "zh": "規格定好了\n晶片裡面\n要怎麼擺？\n先畫藍圖。",
+    "en": "The spec is set, | so how is the chip | laid out inside? | Draw the blueprint first."
+   },
+   "keywords": [
+    "架構設計",
+    "藍圖"
+   ],
+   "cues": [
+    {
+     "id": "spec",
+     "text": "規格定好了"
+    },
+    {
+     "id": "chip",
+     "text": "晶片裡面",
+     "hl": true
+    },
+    {
+     "id": "how",
+     "text": "怎麼擺",
+     "hl": true
+    },
+    {
+     "id": "bp",
+     "text": "先畫藍圖",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "（無出處：開場問句）"
+   ],
+   "props": {
+    "hook": {
+     "kicker": "IC 上游系列",
+     "title": "晶片裡面怎麼擺？先畫藍圖",
+     "size": 58,
+     "top": 196
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 0,
+      "y": 0.6,
+      "d": 92.0,
+      "elev": 55
+     },
+     {
+      "at": "start",
+      "dur": 80,
+      "x": 0,
+      "y": 0.6,
+      "d": 66.0,
+      "elev": 66
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ia-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "晶片裡面怎麼擺？",
+      "tag": "架構設計",
+      "t": {
+       "bp": {
+        "at": "bp"
+       }
+      },
+      "cut": true
+     }
+    ],
+    "shift": [
+     {
+      "layer": "aFloor",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aFloor",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aFloor",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aChip",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aChip",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aChip",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aPaper",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aPaper",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aPaper",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aZ0",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aZ0",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aZ0",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aZ1",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aZ1",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aZ1",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aZ2",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aZ2",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aZ2",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aOtp",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aOtp",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aOtp",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aHole0",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aHole0",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aHole0",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aHole1",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aHole1",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aHole1",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aIpCore",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aIpCore",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aIpCore",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aIpUsb",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aIpUsb",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aIpUsb",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aSep",
+      "at": "s2:arch",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aSep",
+      "at": "s4:pack",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aSep",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bFloor",
+      "at": "s1:start-40",
+      "until": "s2:arch",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bFloor",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bHouse",
+      "at": "s1:start-40",
+      "until": "s2:arch",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bHouse",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bDoor",
+      "at": "s1:start-40",
+      "until": "s2:arch",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bDoor",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bKit",
+      "at": "s1:start-40",
+      "until": "s2:arch",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bKit",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPHL",
+      "at": "s1:start-40",
+      "until": "s2:arch",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPHL",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPHS",
+      "at": "s1:start-40",
+      "until": "s2:arch",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPHS",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPCL",
+      "at": "s1:start-40",
+      "until": "s2:arch",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPCL",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPCS",
+      "at": "s1:start-40",
+      "until": "s2:arch",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPCS",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bChip",
+      "at": "s1:start-40",
+      "until": "s2:arch",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bChip",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMem",
+      "at": "s1:start-40",
+      "until": "s2:arch",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMem",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bIo",
+      "at": "s1:start-40",
+      "until": "s2:arch",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bIo",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bCmp",
+      "at": "s1:start-40",
+      "until": "s2:arch",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bCmp",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cWall",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cWall",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTile",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTile",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cWin",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cWin",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL0",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL0",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL1",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL1",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL2",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL2",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL3",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL3",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL4",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL4",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL5",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL5",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL6",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL6",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL7",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL7",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL8",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL8",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL9",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL9",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL10",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL10",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL11",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL11",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL12",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL12",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL13",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cL13",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cCur",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cCur",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cGear",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cGear",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cG0",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cG0",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cG1",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cG1",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cG2",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cG2",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cWire",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cWire",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cMag",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cMag",
+      "at": "s4:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lFloor",
+      "at": "s1:start-40",
+      "until": "s4:pack",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lFloor",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBase",
+      "at": "s1:start-40",
+      "until": "s4:pack",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBase",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lTray",
+      "at": "s1:start-40",
+      "until": "s4:pack",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lTray",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBrick",
+      "at": "s1:start-40",
+      "until": "s4:pack",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBrick",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSlot",
+      "at": "s1:start-40",
+      "until": "s4:pack",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSlot",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lIp",
+      "at": "s1:start-40",
+      "until": "s4:pack",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lIp",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aPaper",
+      "at": "s1:start-40",
+      "until": "s1:bp",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "aZ0",
+      "at": "s1:start-40",
+      "until": "s2:comp",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "aZ1",
+      "at": "s1:start-40",
+      "until": "s2:mem",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "aZ2",
+      "at": "s1:start-40",
+      "until": "s2:io",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "aOtp",
+      "at": "s1:start-40",
+      "until": "s2:mem",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "aSep",
+      "at": "s1:start-40",
+      "until": "s2:zone",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "bKit",
+      "at": "s2:kit",
+      "until": "s8:start+400",
+      "dur": 28,
+      "dz": 11.0
+     },
+     {
+      "layer": "bPHS",
+      "at": "s1:start-40",
+      "until": "s2:kit+14",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "bPHL",
+      "at": "s2:kit+14",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "bCmp",
+      "at": "s2:chipz",
+      "until": "s8:start+400",
+      "dur": 28,
+      "dz": 4.0
+     },
+     {
+      "layer": "bPCS",
+      "at": "s1:start-40",
+      "until": "s2:chipz+14",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "bPCL",
+      "at": "s2:chipz+14",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "cL0",
+      "at": "s1:start-40",
+      "until": "s3:code+0",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cL1",
+      "at": "s1:start-40",
+      "until": "s3:code+5",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cL2",
+      "at": "s1:start-40",
+      "until": "s3:code+10",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cL3",
+      "at": "s1:start-40",
+      "until": "s3:code+15",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cL4",
+      "at": "s1:start-40",
+      "until": "s3:code+20",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cL5",
+      "at": "s1:start-40",
+      "until": "s3:code+25",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cL6",
+      "at": "s1:start-40",
+      "until": "s3:code+30",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cL7",
+      "at": "s1:start-40",
+      "until": "s3:code+35",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cL8",
+      "at": "s1:start-40",
+      "until": "s3:code+40",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cL9",
+      "at": "s1:start-40",
+      "until": "s3:code+45",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cL10",
+      "at": "s1:start-40",
+      "until": "s3:code+50",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cL11",
+      "at": "s1:start-40",
+      "until": "s3:code+55",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cL12",
+      "at": "s1:start-40",
+      "until": "s3:code+60",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cL13",
+      "at": "s1:start-40",
+      "until": "s3:code+65",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "cCur",
+      "at": "s3:hand+10",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "cGear",
+      "at": "s1:start-40",
+      "until": "s3:soft",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "cG0",
+      "at": "s1:start-40",
+      "until": "s3:out+0",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "cG1",
+      "at": "s1:start-40",
+      "until": "s3:out+8",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "cG2",
+      "at": "s1:start-40",
+      "until": "s3:out+16",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "cWire",
+      "at": "s1:start-40",
+      "until": "s3:out+26",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "cMag",
+      "at": "s1:start-40",
+      "until": "s7:check-4",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "cMag",
+      "at": "s7:check",
+      "until": "s8:start+400",
+      "dur": 90,
+      "dx": 6.0,
+      "dy": -6.5
+     },
+     {
+      "layer": "aHole0",
+      "at": "s1:start-40",
+      "until": "s4:hole",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "aHole1",
+      "at": "s1:start-40",
+      "until": "s4:hole",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "aHole0",
+      "at": "s4:core+8",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "aHole1",
+      "at": "s4:usb+8",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "aIpCore",
+      "at": "s1:start-40",
+      "until": "s4:core-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aIpUsb",
+      "at": "s1:start-40",
+      "until": "s4:usb-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aIpCore",
+      "at": "s1:start-40",
+      "until": "s4:core",
+      "dur": 18,
+      "dy": 9.0
+     },
+     {
+      "layer": "aIpCore",
+      "at": "s4:core+17",
+      "until": "s4:core+20",
+      "dur": 3,
+      "dy": 0.06
+     },
+     {
+      "layer": "aIpUsb",
+      "at": "s1:start-40",
+      "until": "s4:usb",
+      "dur": 18,
+      "dy": 9.0
+     },
+     {
+      "layer": "aIpUsb",
+      "at": "s4:usb+17",
+      "until": "s4:usb+20",
+      "dur": 3,
+      "dy": 0.06
+     },
+     {
+      "layer": "lBrick",
+      "at": "s1:start-40",
+      "until": "s4:pack+8",
+      "dur": 24,
+      "dy": 8.0
+     },
+     {
+      "layer": "lBrick",
+      "at": "s4:pack+31",
+      "until": "s4:pack+34",
+      "dur": 3,
+      "dy": 0.05
+     },
+     {
+      "layer": "lIp",
+      "at": "s1:start-40",
+      "until": "s4:fit",
+      "dur": 28,
+      "dx": 8.0
+     },
+     {
+      "layer": "lIp",
+      "at": "s4:fit+27",
+      "until": "s4:fit+30",
+      "dur": 3,
+      "dx": 0.04
+     },
+     {
+      "layer": "aSep",
+      "at": "s5:fixed",
+      "until": "s8:start+400",
+      "dur": 24,
+      "dx": 0.8
+     },
+     {
+      "layer": "aZ1",
+      "at": "s5:fixed",
+      "until": "s8:start+400",
+      "dur": 24,
+      "dx": 0.6
+     },
+     {
+      "layer": "aOtp",
+      "at": "s5:fixed",
+      "until": "s8:start+400",
+      "dur": 24,
+      "dx": 0.6
+     }
+    ]
+   },
+   "durationSec": 4.42,
+   "holdSec": 0.8,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s2",
+   "beat": "zone",
+   "para": 2,
+   "narration": "第一步分區：哪塊負責運算、哪塊存資料、哪塊對外傳東西。像建築師畫格局，廚房放哪，決定人要繞多遠；晶片分區，決定資料要走多遠。",
+   "tts": "第一步分區：哪塊負責運算、哪塊存資料、哪塊對外傳東西。像建築師畫格局，廚房放哪，決定人要繞多遠；晶片分區，決定資料要走多遠。",
+   "subtitle": {
+    "zh": "第一步分區\n哪塊負責運算\n哪塊存資料\n哪塊對外傳東西\n像建築師畫格局\n廚房放哪\n決定人要繞多遠\n晶片分區\n決定資料要走多遠。",
+    "en": "Step one: split into zones: | which block computes, | which stores data, | which talks to the outside. | Like an architect drawing a floor plan, | where the kitchen goes | decides how far people walk; | chip zoning | decides how far data travels."
+   },
+   "keywords": [
+    "分區",
+    "格局"
+   ],
+   "cues": [
+    {
+     "id": "zone",
+     "text": "第一步分區",
+     "hl": true
+    },
+    {
+     "id": "comp",
+     "text": "負責運算",
+     "hl": true
+    },
+    {
+     "id": "mem",
+     "text": "存資料",
+     "hl": true
+    },
+    {
+     "id": "io",
+     "text": "對外傳",
+     "hl": true
+    },
+    {
+     "id": "arch",
+     "text": "建築師",
+     "hl": true
+    },
+    {
+     "id": "kit",
+     "text": "廚房放哪",
+     "hl": true
+    },
+    {
+     "id": "far",
+     "text": "繞多遠",
+     "hl": true
+    },
+    {
+     "id": "chipz",
+     "text": "晶片分區",
+     "hl": true
+    },
+    {
+     "id": "dist",
+     "text": "資料要走多遠",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "research.md 出處 1"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "zone",
+      "at": "start-10",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 0,
+      "y": 0.6,
+      "d": 62.0,
+      "elev": 70
+     },
+     {
+      "at": "arch",
+      "dur": 1,
+      "x": 60.2,
+      "y": 0.0,
+      "d": 112.0,
+      "elev": 80
+     }
+    ],
+    "run": [
+     {
+      "id": "bFlowHL",
+      "at": "arch",
+      "ramp": 6,
+      "until": "s2:kit+14"
+     },
+     {
+      "id": "bFlowHS",
+      "at": "kit+14",
+      "ramp": 6,
+      "until": "s3:start"
+     },
+     {
+      "id": "bFlowCL",
+      "at": "arch",
+      "ramp": 6,
+      "until": "s2:chipz+14"
+     },
+     {
+      "id": "bFlowCS",
+      "at": "chipz+14",
+      "ramp": 6,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "aZ0",
+      "text": "運算",
+      "en": "Compute",
+      "color": "blue",
+      "at": "comp",
+      "until": "s2:arch-9",
+      "cut": true,
+      "xy": [
+       200,
+       300
+      ]
+     },
+     {
+      "part": "aZ1",
+      "text": "存資料",
+      "en": "Storage",
+      "color": "amber",
+      "at": "mem",
+      "until": "s2:arch-9",
+      "cut": true,
+      "xy": [
+       880,
+       300
+      ]
+     },
+     {
+      "part": "aZ2",
+      "text": "對外傳輸",
+      "en": "I/O",
+      "color": "blue",
+      "at": "io-16",
+      "until": "s2:arch-9",
+      "cut": true,
+      "xy": [
+       540,
+       300
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ia-zone",
+      "at": "voice-3",
+      "until": "s2:arch",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "第一步：分區",
+      "tag": "架構",
+      "t": {
+       "zone": {
+        "at": "zone"
+       },
+       "comp": {
+        "at": "comp"
+       },
+       "mem": {
+        "at": "mem"
+       },
+       "io": {
+        "at": "io"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "ia-plan",
+      "at": "s2:arch",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "格局＝資料要走多遠",
+      "tag": "比喻",
+      "t": {
+       "arch": {
+        "at": "arch"
+       },
+       "kit": {
+        "at": "kit"
+       },
+       "far": {
+        "at": "far"
+       },
+       "chipz": {
+        "at": "chipz"
+       },
+       "dist": {
+        "at": "dist"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 12.23,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s3",
+   "beat": "rtl",
+   "para": 3,
+   "narration": "分好區，工程師用專門的程式語言，寫出每一塊什麼時候收資料、算完交給誰。像施工說明只寫「這裡一扇往外開的門」，不畫每根釘子；寫的是電路該做什麼，真正的線路之後由設計軟體轉出來。",
+   "tts": "分好區，工程師用專門的程式語言，寫出每一塊什麼時候收資料、算完交給誰。像施工說明只寫「這裡一扇往外開的門」，不畫每根釘子；寫的是電路該做什麼，真正的線路之後由設計軟體轉出來。",
+   "subtitle": {
+    "zh": "分好區\n工程師用\n專門的程式語言\n寫出每一塊\n什麼時候收資料\n算完交給誰\n像施工說明\n只寫「這裡一扇\n往外開的門」\n不畫每根釘子\n寫的是電路\n該做什麼\n真正的線路\n之後由設計軟體\n轉出來。",
+    "en": "Once zoned, | engineers use a | dedicated programming language | to write, for each block, | when it takes in data | and who gets the result. | Like a construction note | that only says \"a door here | that opens outward\", | not every nail; | it says what the circuit does, | what it should do; | the real wiring | is later produced by | design software."
+   },
+   "keywords": [
+    "RTL",
+    "施工說明"
+   ],
+   "cues": [
+    {
+     "id": "split",
+     "text": "分好區",
+     "hl": true
+    },
+    {
+     "id": "code",
+     "text": "程式語言",
+     "hl": true
+    },
+    {
+     "id": "recv",
+     "text": "收資料",
+     "hl": true
+    },
+    {
+     "id": "hand",
+     "text": "交給誰",
+     "hl": true
+    },
+    {
+     "id": "note",
+     "text": "像施工說明",
+     "hl": true
+    },
+    {
+     "id": "door",
+     "text": "一扇往外開的門",
+     "hl": true
+    },
+    {
+     "id": "nail",
+     "text": "不畫每根釘子",
+     "hl": true
+    },
+    {
+     "id": "real",
+     "text": "真正的線路",
+     "hl": true
+    },
+    {
+     "id": "soft",
+     "text": "設計軟體",
+     "hl": true
+    },
+    {
+     "id": "out",
+     "text": "轉出來",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "research.md 出處 2"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "code",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 120,
+      "y": 12.0,
+      "d": 86.0,
+      "elev": 8
+     },
+     {
+      "at": "recv",
+      "dur": 1,
+      "x": 112.0,
+      "y": 13.2,
+      "d": 42.0,
+      "elev": 8
+     },
+     {
+      "at": "note",
+      "dur": 1,
+      "x": 120,
+      "y": 12.0,
+      "d": 86.0,
+      "elev": 8
+     },
+     {
+      "at": "real",
+      "dur": 1,
+      "x": 123.0,
+      "y": 8.0,
+      "d": 64.0,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "cFlowData",
+      "at": "recv",
+      "ramp": 6,
+      "until": "s3:note"
+     },
+     {
+      "id": "cGear",
+      "at": "soft",
+      "ramp": 6,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "cWin",
+      "text": "RTL（暫存器傳輸層）",
+      "en": "RTL",
+      "color": "blue",
+      "at": "split+10",
+      "until": "s3:recv-6",
+      "cut": true
+     },
+     {
+      "part": "cTile",
+      "text": "運算區",
+      "en": "Compute block",
+      "color": "amber",
+      "at": "recv",
+      "until": "s3:note-4",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ia-code",
+      "at": "voice-3",
+      "until": "s3:note",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "寫電路：程式語言（示意）",
+      "tag": "RTL",
+      "t": {
+       "split": {
+        "at": "split"
+       },
+       "code": {
+        "at": "code"
+       },
+       "recv": {
+        "at": "recv"
+       },
+       "hand": {
+        "at": "hand"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "ia-note",
+      "at": "s3:note",
+      "until": "s3:real",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "施工說明＝電路說明",
+      "tag": "比喻",
+      "t": {
+       "note": {
+        "at": "note"
+       },
+       "door": {
+        "at": "door"
+       },
+       "nail": {
+        "at": "nail"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "ia-synth",
+      "at": "s3:real",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "程式 → 線路（合成，示意）",
+      "tag": "示意",
+      "t": {
+       "real": {
+        "at": "real"
+       },
+       "soft": {
+        "at": "soft"
+       },
+       "out": {
+        "at": "out"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 17.33,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s4",
+   "beat": "ip",
+   "para": 4,
+   "narration": "不是每塊都自己寫。處理器核心、接USB這些很多晶片都要的區塊，可以付授權費買現成的。像樂高零件包，零件做好、接口對得上，拼上就能用；晶片買現成區塊，省下重寫和重驗的時間。",
+   "tts": "不是每塊都自己寫。處理器核心、接U S B這些很多晶片都要的區塊，可以付授權費買現成的。像樂高零件包，零件做好、接口對得上，拼上就能用；晶片買現成區塊，省下重寫和重驗的時間。",
+   "subtitle": {
+    "zh": "不是每塊\n都自己寫\n處理器核心\n接USB\n這些很多晶片\n都要的區塊\n可以付授權費\n買現成的\n像樂高零件包\n零件做好\n接口對得上\n拼上就能用\n晶片買現成區塊\n省下重寫\n和重驗的時間。",
+    "en": "Not every block | is written in-house. | A processor core, | a USB interface, | blocks many chips need, | can be bought ready-made | by paying a license fee, | ready-made. | Like a parts kit: | parts are built, | interfaces match, | snap on and it works; | buying ready-made blocks | saves rewriting | and re-verifying time."
+   },
+   "keywords": [
+    "矽智財（IP）",
+    "現成區塊"
+   ],
+   "cues": [
+    {
+     "id": "hole",
+     "text": "不是每塊"
+    },
+    {
+     "id": "core",
+     "text": "處理器核心",
+     "hl": true
+    },
+    {
+     "id": "usb",
+     "text": "USB",
+     "hl": true
+    },
+    {
+     "id": "fee",
+     "text": "授權費",
+     "hl": true
+    },
+    {
+     "id": "buy",
+     "text": "買現成的",
+     "hl": true
+    },
+    {
+     "id": "pack",
+     "text": "零件包",
+     "hl": true
+    },
+    {
+     "id": "fit",
+     "text": "接口對得上",
+     "hl": true
+    },
+    {
+     "id": "snap",
+     "text": "拼上就能用",
+     "hl": true
+    },
+    {
+     "id": "save",
+     "text": "省下重寫",
+     "hl": true
+    },
+    {
+     "id": "redo",
+     "text": "重驗",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "research.md 出處 3"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "buy",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 0,
+      "y": 0.6,
+      "d": 62.0,
+      "elev": 70
+     },
+     {
+      "at": "pack",
+      "dur": 1,
+      "x": 180.5,
+      "y": 0.5,
+      "d": 70.0,
+      "elev": 52
+     }
+    ],
+    "run": [
+     {
+      "id": "aCoreLed",
+      "at": "core+16",
+      "ramp": 6,
+      "until": "s4:pack"
+     },
+     {
+      "id": "aUsbLed",
+      "at": "usb+16",
+      "ramp": 6,
+      "until": "s4:pack"
+     },
+     {
+      "id": "lPins",
+      "at": "fit+28",
+      "ramp": 6,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "aIpC",
+      "text": "處理器核心",
+      "en": "Processor core",
+      "color": "blue",
+      "at": "core+14",
+      "until": "s4:pack-12",
+      "cut": true,
+      "xy": [
+       260,
+       300
+      ]
+     },
+     {
+      "part": "aIpU",
+      "text": "USB",
+      "en": "USB",
+      "color": "amber",
+      "at": "usb+14",
+      "until": "s4:pack-12",
+      "cut": true,
+      "xy": [
+       860,
+       300
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ia-buy",
+      "at": "voice-3",
+      "until": "s4:pack",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "現成區塊＝矽智財（IP）",
+      "tag": "IP",
+      "t": {
+       "hole": {
+        "at": "hole"
+       },
+       "core": {
+        "at": "core"
+       },
+       "usb": {
+        "at": "usb"
+       },
+       "fee": {
+        "at": "fee"
+       },
+       "buy": {
+        "at": "buy"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "ia-pack",
+      "at": "s4:pack",
+      "until": "s4:save",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "零件包＝接口對得上",
+      "tag": "比喻",
+      "t": {
+       "pack": {
+        "at": "pack"
+       },
+       "fit": {
+        "at": "fit"
+       },
+       "snap": {
+        "at": "snap"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "ia-time",
+      "at": "s4:save",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "省下重寫和重驗（示意，非實際天數）",
+      "tag": "示意",
+      "t": {
+       "save": {
+        "at": "save"
+       },
+       "redo": {
+        "at": "redo"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 16.91,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s5",
+   "beat": "decide",
+   "para": 5,
+   "narration": "要買哪幾塊，分區時就得決定，因為買來的接口是固定的，格局要配合它。",
+   "tts": "要買哪幾塊，分區時就得決定，因為買來的接口是固定的，格局要配合它。",
+   "subtitle": {
+    "zh": "要買哪幾塊\n分區時就得決定\n因為買來的\n接口是固定的\n格局要配合它。",
+    "en": "Which blocks to buy | must be decided when zoning, | because bought-in interfaces | are fixed, | so the layout must fit them."
+   },
+   "keywords": [
+    "我們的整理"
+   ],
+   "cues": [
+    {
+     "id": "which",
+     "text": "要買哪幾塊",
+     "hl": true
+    },
+    {
+     "id": "when",
+     "text": "分區時",
+     "hl": true
+    },
+    {
+     "id": "fixed",
+     "text": "接口是固定的",
+     "hl": true
+    },
+    {
+     "id": "fit",
+     "text": "格局要配合它",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "research.md 出處 4（依白話整理，角標「我們的整理」）"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "fix",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 0,
+      "y": 0.6,
+      "d": 62.0,
+      "elev": 70
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ia-fix",
+      "at": "start",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "接口固定 → 格局配合",
+      "tag": "我們的整理",
+      "t": {
+       "which": {
+        "at": "which"
+       },
+       "when": {
+        "at": "when"
+       },
+       "fixed": {
+        "at": "fixed"
+       },
+       "fit": {
+        "at": "fit"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.12,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s6",
+   "beat": "tw",
+   "para": 6,
+   "narration": "台灣的晶心科賣處理器核心，力旺賣存加密金鑰、設定值的小記憶區塊。",
+   "tts": "台灣的晶心科賣處理器核心，力旺賣存加密金鑰、設定值的小記憶區塊。",
+   "subtitle": {
+    "zh": "台灣的晶心科\n賣處理器核心\n力旺賣存\n加密金鑰\n設定值的\n小記憶區塊。",
+    "en": "In Taiwan, Andes sells | processor cores; | eMemory sells | encryption keys and | settings stored in | small memory blocks."
+   },
+   "keywords": [
+    "晶心科",
+    "力旺"
+   ],
+   "cues": [
+    {
+     "id": "tw",
+     "text": "台灣的"
+    },
+    {
+     "id": "andes",
+     "text": "晶心科",
+     "co": true
+    },
+    {
+     "id": "core",
+     "text": "處理器核心",
+     "hl": true
+    },
+    {
+     "id": "ememory",
+     "text": "力旺",
+     "co": true
+    },
+    {
+     "id": "key",
+     "text": "加密金鑰",
+     "hl": true
+    },
+    {
+     "id": "set",
+     "text": "設定值",
+     "hl": true
+    },
+    {
+     "id": "mem",
+     "text": "小記憶區塊",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "research.md 出處 5、6"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "co",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 0,
+      "y": 0.6,
+      "d": 62.0,
+      "elev": 70
+     }
+    ],
+    "run": [
+     {
+      "id": "aCoreHi",
+      "at": "andes",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "aOtpLed",
+      "at": "ememory",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "aCoreLed",
+      "at": "start",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "aUsbLed",
+      "at": "start",
+      "ramp": 6,
+      "until": "s7:start"
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ia-co",
+      "at": "start",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "台灣的矽智財公司",
+      "tag": "公司",
+      "t": {
+       "andes": {
+        "at": "andes"
+       },
+       "core": {
+        "at": "core"
+       },
+       "ememory": {
+        "at": "ememory"
+       },
+       "key": {
+        "at": "key"
+       },
+       "set": {
+        "at": "set"
+       },
+       "mem": {
+        "at": "mem"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.12,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s7",
+   "beat": "end",
+   "para": 7,
+   "narration": "藍圖寫完，還要確認有沒有寫錯。留言「電路藍圖」，我把完整解說傳給你。",
+   "tts": "藍圖寫完，還要確認有沒有寫錯。留言「電路藍圖」，我把完整解說傳給你。",
+   "subtitle": {
+    "zh": "藍圖寫完\n還要確認\n有沒有寫錯\n留言「電路藍圖」\n我把完整解說\n傳給你。",
+    "en": "The blueprint is written, | but we still must check | whether anything is wrong. | Comment \"circuit blueprint\" | and I'll send you | the full explainer."
+   },
+   "keywords": [
+    "電路藍圖"
+   ],
+   "cues": [
+    {
+     "id": "done",
+     "text": "藍圖寫完",
+     "hl": true
+    },
+    {
+     "id": "check",
+     "text": "確認",
+     "hl": true
+    },
+    {
+     "id": "wrong",
+     "text": "寫錯",
+     "hl": true
+    },
+    {
+     "id": "kw",
+     "text": "電路藍圖"
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "end",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 122.0,
+      "y": 12.0,
+      "d": 90.0,
+      "elev": 8
+     },
+     {
+      "at": "start",
+      "dur": 90,
+      "x": 122.0,
+      "y": 12.0,
+      "d": 110.0,
+      "elev": 8
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ia-end",
+      "at": "start",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "寫完還要檢查",
+      "tag": "留言",
+      "t": {
+       "done": {
+        "at": "done"
+       },
+       "check": {
+        "at": "check"
+       },
+       "wrong": {
+        "at": "wrong"
+       },
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.91,
+   "holdSec": 0.8,
+   "headSec": 0.15
+  },
+  {
+   "id": "s8",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "trail": [
+      "先分區・再寫電路",
+      "買現成的區塊"
+     ],
+     "comment": "電路藍圖",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}
