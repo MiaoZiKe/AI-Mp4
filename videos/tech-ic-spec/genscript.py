@@ -177,7 +177,7 @@ for i in range(3): VIS.append(hid(f"tPuff{i}", T0, at_off("s4:fast", 10 + i * 10
 P["s4"] = {"zoom": [{"to": "trade", "at": "start-10", "dur": 1}],
  "shot": [shot("start", TX - 15.0, 8.6, 26.0, 20, 1), shot("fast", CX0 - 2.5, 0.0, 66.0, 24, 36), shot("spec", CX0 - 2.5, 0.0, 72.0, 20, 36)],
  "run": [run("tBeamSwing", "dish+10", "s5:start", 30), run("tGradeFlip", "cheap", "s5:start", 26)],
- "labels": [lab("tScale", "辦桌天平（比喻）", "Banquet scale (analogy)", "amber", "start+10", "fast"), lab("tSl", "三支滑桿", "Three sliders", "blue", "fast", "area-6"), lab("tDie", "晶片面積", "Die area", "amber", "area", "power-10")],
+ "labels": [lab("tScale", "辦桌天平（比喻）", "Banquet scale (analogy)", "amber", "start+10", "fast"), lab("tSl", "三支滑桿", "Three sliders", "blue", "fast+36", "area-6"), lab("tDie", "晶片面積", "Die area", "amber", "area", "power-10")],
  "overlay": [card("s4", "sp-budget", "預算固定", "我們的比喻", {"pull": "pull", "fixed": "fixed", "dish": "dish", "cheap": "cheap"}, at="start", until="s4:fast"),
              card("s4", "sp-ppa", "速度↑ → 面積↑、耗電↑", "PPA", {"fast": "fast", "more": "more", "area": "area", "power": "power"}, at="fast", until="s4:spec"),
              card("s4", "sp-trade", "寫規格就是取捨", "", {"spec": "spec", "trade": "trade"}, at="spec")]}
