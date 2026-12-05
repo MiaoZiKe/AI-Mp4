@@ -334,23 +334,23 @@ const SIGN = (p, n, x, z = -8.8, y0 = 8.6) => {
 
 // ═════ 站 A：起點（x 0）═════
 FL("a", XA, 21);
-LAY("aPhone", [5, 1.6, XA - 9, 0.6]); LAY("aSrv", [9, 2, XA, 1.0]); LAY("aDisp", [13, 1.2, XA + 10, 0.5]);
-CHIP("aPh", "aPhone", XA - 9, 0.08, 1.8, 4.6, 4.6, { t: 0.2, lid: 0.74, lt: 0.26, nb: 12, lmat: "die" });
-BOX("aPhLz", "aPhone", XA - 9 - 0.8, XA - 9 + 0.8, 0.54, 0.556, 1.8 - 0.8, 1.8 + 0.8, "steel2");   // 雷射刻字區（空白）
+LAY("aPhone", [5, 1.6, XA - 8.6, 0.6]); LAY("aSrv", [9, 2, XA, 1.0]); LAY("aDisp", [2.4, 13, XA + 9.5, 0.5]);
+CHIP("aPh", "aPhone", XA - 8.6, 0.08, 1.8, 4.6, 4.6, { t: 0.2, lid: 0.74, lt: 0.26, nb: 12, lmat: "die" });
+BOX("aPhLz", "aPhone", XA - 8.6 - 0.8, XA - 8.6 + 0.8, 0.54, 0.556, 1.8 - 0.8, 1.8 + 0.8, "steel2");   // 雷射刻字區（空白）
 CHIP("aSv", "aSrv", XA, 0.08, 0.4, 8.8, 8.8, { t: 0.26, lid: 0.9, lt: 0.85, nb: 16, lmat: "lid" });
 PA("aSvScr", "aSrv", "cyl", [0.16, 0.06], [[-3.4, -3.4], [3.4, -3.4], [-3.4, 3.4], [3.4, 3.4]].map(([a, b]) => [XA + a, 1.22, 0.4 + b]), "steel");
 PA("aSvGr", "aSrv", "box", [6.8, 0.02, 0.1], [-2.4, -1.2, 0, 1.2, 2.4].map((d) => [XA, 1.2, 0.4 + d]), "seam");
 BOX("aSvLz", "aSrv", XA - 1.6, XA + 1.6, 1.2, 1.215, 0.4 - 1.0, 0.4 + 1.0, "steel2");
-CHIP("aDp", "aDisp", XA + 10, 0.08, 1.8, 13, 2.2, { t: 0.16, lid: 0.9, lt: 0.18, nb: 6, lmat: "die" });
-PA("aDpPad", "aDisp", "box", [0.32, 0.03, 0.14], Array.from({ length: 22 }, (_, i) => [XA + 4.6 + i * 0.55, 0.28, 1.8 + 0.96]), "padAu");
+CHIP("aDp", "aDisp", XA + 9.5, 0.08, 0.4, 2.2, 13, { t: 0.16, lid: 0.9, lt: 0.18, nb: 6, lmat: "die" });
+PA("aDpPad", "aDisp", "box", [0.12, 0.03, 0.3], Array.from({ length: 24 }, (_, i) => [XA + 9.5 + (i % 2 ? 1.04 : -1.04), 0.27, 0.4 - 5.75 + Math.floor(i / 2) * 1.0]), "padAu");
 LAY("aRow0", [18, 1, XA - 9, 0.3]); LAY("aRow1", [18, 1, XA + 9, 0.3]);
 for (const k of [0, 1]) {
-  const pts = Array.from({ length: 5 }, (_, i) => [XA - 17 + (k * 5 + i) * 3.5, 0.16, -6.2]);
-  PA(`aRs${k}`, `aRow${k}`, "box", [2.3, 0.16, 2.3], pts, "sm");
-  PA(`aRl${k}`, `aRow${k}`, "box", [1.6, 0.2, 1.6], pts.map(([a, b, c]) => [a, 0.34, c]), "die");
+  const pts = Array.from({ length: 5 }, (_, i) => [XA - 10.8 + (k * 5 + i) * 2.4, 0.16, -6.4]);
+  PA(`aRs${k}`, `aRow${k}`, "box", [1.9, 0.16, 1.9], pts, "sm");
+  PA(`aRl${k}`, `aRow${k}`, "box", [1.3, 0.2, 1.3], pts.map(([a, b, c]) => [a, 0.34, c]), "die");
 }
 for (const [id, lid] of [["aPhHi", "aPhLid"], ["aSvHi", "aSvLid"], ["aDpHi", "aDpLid"]]) actions[id] = { type: "pulse", _說明: "念到哪顆晶片就亮哪顆（亮了留到幕尾）", parts: [lid], color: "bpC", glow: 1.1, freq: 0.01, halo: 0.5, steady: true };
-Object.assign(anchors, { aPh: A("aPhone", [XA - 9, 0.7, 1.8], -60, -120), aSv: A("aSrv", [XA, 1.2, 0.4], 0, -140), aDp: A("aDisp", [XA + 10, 0.5, 1.8], 60, -120) });
+Object.assign(anchors, { aPh: A("aPhone", [XA - 8.6, 0.7, 1.8], -60, -120), aSv: A("aSrv", [XA, 1.2, 0.4], 0, -140), aDp: A("aDisp", [XA + 9.5, 0.5, 0.4], 60, -120) });
 
 // ═════ 站 H：蓋房子（x 60）═════
 FL("h", XH, 21);
@@ -387,7 +387,7 @@ BOX("hOkW", "hOk", BPX + 0.85, BPX + 2.35, 5.45, 5.85, BPZ + 0.1, BPZ + 0.12, "s
 // 電腦螢幕（念到「電腦裡」藍圖疊進螢幕）與送走的檔案
 LAY("hPc", [8, 6, BPX, 6.9]);
 BOX("hPcBz", "hPc", BPX - 3.9, BPX + 3.9, 4.6, 9.6, BPZ - 0.15, BPZ + 0.25, "bezel");
-BOX("hPcSc", "hPc", BPX - 3.6, BPX + 3.6, 4.9, 9.3, BPZ + 0.25, BPZ + 0.29, "screenD");
+BOX("hPcSc", "hPc", BPX - 3.6, BPX + 3.6, 4.9, 9.3, BPZ + 0.25, BPZ + 0.29, "bpPaper");
 VOUT("hPcBp", "hPc", BPX - 3.0, BPX + 3.0, 5.4, 8.8, BPZ + 0.3, 0.06, "bpDash");
 PA("hPcRm", "hPc", "box", [0.05, 2.4, 0.03], [[BPX - 0.4, 7.0, BPZ + 0.31], [BPX + 1.2, 7.0, BPZ + 0.31]], "bpDash");
 BOX("hPcNk", "hPc", BPX - 0.4, BPX + 0.4, 3.8, 4.6, BPZ - 0.1, BPZ + 0.1, "steel");
@@ -481,7 +481,7 @@ Object.assign(anchors, { dSp: A("dSpec", [SPX, 10.3, SPZ], -40, -110), dRt: A("d
 
 // ═════ 站 L：排電路（x 180）═════
 FL("l", XL, 22);
-const FPX = XL - 8, FPZ = 0.5;   // 晶片版圖（俯視、平放）
+const FPX = XL - 8, FPZ = -2.0;   // 晶片版圖（俯視、平放）
 LAY("lDie", [11.4, 1, FPX, 0.4]); LAY("lMacro", [8, 1, FPX, 0.8]);
 BOX("lDieB", "lDie", FPX - 5.7, FPX + 5.7, 0.05, 0.3, FPZ - 5.2, FPZ + 5.2, "sm");
 BOX("lDieC", "lDie", FPX - 5.2, FPX + 5.2, 0.3, 0.45, FPZ - 4.7, FPZ + 4.7, "die2");
@@ -556,7 +556,7 @@ VC("mWfD", "mWafer", 3.2, 0.1, 0.3, "si", { x: WFX, z: 0.4 }); VC("mWfG", "mWafe
 { const dies = []; for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) if (Math.hypot(i * 0.5, j * 0.5) < 2.8) dies.push([R2(WFX + i * 0.52), 0.36, R2(0.4 + j * 0.52)]);
   PA("mWfDie", "mWafer", "box", [0.44, 0.04, 0.44], dies, "inter"); }
 BOX("mWfFl", "mWafer", WFX - 0.8, WFX + 0.8, 0.1, 0.3, 0.4 + 3.1, 0.4 + 3.3, "dark");
-OUTLINE("mBgF", "mBug", WFX + 0.9, WFX + 1.5, 0.15, 0.75, 0.42, 0.07, "cross");
+OUTLINE("mBgF", "mBug", WFX + 0.7, WFX + 1.7, -0.1, 0.9, 0.42, 0.09, "cross");
 BOX("mBgD", "mBug", WFX + 1.05, WFX + 1.35, 0.36, 0.46, 0.3, 0.6, "cross");
 P({ id: "mLpRing", layer: "mLoop", shape: "tube", size: [4.6, 4.3, 0.12], rot: V, pos: [WFX, 0.22, 0.4], mat: "steel2" });
 SPH("mLpDot", "mLoop", 0.35, WFX + 4.45, 0.4, 0.4, "okGlow");
@@ -651,11 +651,21 @@ SIGN("c", 2, CBX - 7.4, -8.8, 5.6);
 Object.assign(anchors, { cBrace: A("cBrace", [XC + 5.5, 14.8, -2], 0, -100), cIp: A("cIpSign", [CBX, 13.4, CBZ], 0, -100), cBp: A("cBp", [CBX, 9.8, CBZ], 70, -90) });
 
 // ═════ 站 R：回顧（x 420）═════
-FL("r", XR, 26);
-const RSX = Array.from({ length: 8 }, (_, i) => XR - 16.1 + i * 4.6);
-for (let i = 0; i < 8; i++) SIGN("r", i + 1, RSX[i], -8.8, 6.2);
-LAY("rGate", [40, 4, XR, 3]);
-BOX("rGtA", "rGate", XR - 20.4, XR - 19.6, 0, 3.4, 1.6, 2.4, "steel2"); BOX("rGtB", "rGate", XR + 19.6, XR + 20.4, 0, 3.4, 1.6, 2.4, "steel2");
+FL("r", XR, 22);
+// 八座站牌排成兩列（①～④ 後排高、⑤～⑧ 前排低），每座牌上方放一個小道具（規格書、藍圖、波形螢幕、版圖、驗收清單、光罩、測試板、晶圓）
+const RPROP = (n, x, y, z) => {
+  const L = `rS${n}`, id = `rP${n}`;
+  if (n === 1) { BOX(`${id}a`, L, x - 0.9, x + 0.9, y, y + 2.2, z - 0.05, z + 0.05, "paper"); PA(`${id}b`, L, "box", [1.4, 0.12, 0.04], [0, 1, 2].map((i) => [x, y + 0.5 + i * 0.55, z + 0.07]), "ink"); BOX(`${id}c`, L, x - 0.7, x + 0.7, y + 1.85, y + 2.0, z + 0.05, z + 0.09, "tape"); }
+  if (n === 2) { BOX(`${id}a`, L, x - 1.2, x + 1.2, y, y + 1.9, z - 0.05, z + 0.05, "bpPaper"); VOUT(`${id}b`, L, x - 1.0, x + 1.0, y + 0.15, y + 1.75, z + 0.06, 0.05, "bpInk"); }
+  if (n === 3) { BOX(`${id}a`, L, x - 0.4, x + 0.4, y, y + 0.4, z - 0.2, z + 0.2, "steel"); BOX(`${id}b`, L, x - 1.2, x + 1.2, y + 0.4, y + 1.9, z - 0.1, z + 0.1, "bezel"); BOX(`${id}c`, L, x - 1.05, x + 1.05, y + 0.55, y + 1.75, z + 0.1, z + 0.13, "screenD"); PA(`${id}d`, L, "box", [0.4, 0.07, 0.03], [[x - 0.6, y + 1.3, z + 0.15], [x - 0.2, y + 0.8, z + 0.15], [x + 0.2, y + 1.3, z + 0.15], [x + 0.6, y + 0.8, z + 0.15]], "sigDot"); }
+  if (n === 4) { BOX(`${id}a`, L, x - 1.1, x + 1.1, y, y + 2.1, z - 0.05, z + 0.05, "sm"); PA(`${id}b`, L, "box", [0.5, 0.5, 0.04], Array.from({ length: 9 }, (_, i) => [x - 0.65 + (i % 3) * 0.65, y + 0.5 + Math.floor(i / 3) * 0.55, z + 0.07]), "legoB"); PA(`${id}c`, L, "box", [0.5, 0.5, 0.04], [[x + 0.0, y + 1.05, z + 0.07], [x + 0.65, y + 1.6, z + 0.07]], "legoY"); }
+  if (n === 5) { BOX(`${id}a`, L, x - 0.9, x + 0.9, y, y + 2.2, z - 0.06, z, "board"); BOX(`${id}b`, L, x - 0.75, x + 0.75, y + 0.15, y + 1.95, z, z + 0.04, "paper"); PA(`${id}c`, L, "box", [0.2, 0.2, 0.04], [0, 1, 2].map((i) => [x - 0.45, y + 1.5 - i * 0.55, z + 0.06]), "tick"); PA(`${id}d`, L, "box", [0.8, 0.08, 0.03], [0, 1, 2].map((i) => [x + 0.2, y + 1.5 - i * 0.55, z + 0.06]), "seam"); }
+  if (n === 6) { BOX(`${id}a`, L, x - 1.1, x + 1.1, y + 0.1, y + 2.1, z - 0.06, z + 0.06, "quartz"); PA(`${id}b`, L, "box", [0.6, 0.5, 0.03], [[x - 0.4, y + 1.4, z + 0.08], [x + 0.4, y + 1.4, z + 0.08], [x - 0.4, y + 0.7, z + 0.08], [x + 0.4, y + 0.7, z + 0.08]], "chrome"); }
+  if (n === 7) { BOX(`${id}a`, L, x - 1.3, x + 1.3, y, y + 0.2, z - 0.8, z + 0.8, "pcb"); BOX(`${id}b`, L, x - 0.4, x + 0.4, y + 0.2, y + 0.5, z - 0.4, z + 0.4, "die"); PA(`${id}c`, L, "box", [0.2, 0.1, 0.2], [0, 1, 2].map((i) => [x + 0.5 + i * 0.28, y + 0.25, z + 0.55]), "lampG"); }
+  if (n === 8) { ZC(`${id}a`, L, 1.1, z - 0.05, z + 0.05, x, y + 1.2, "si"); PA(`${id}b`, L, "box", [0.3, 0.3, 0.03], Array.from({ length: 16 }, (_, i) => [x - 0.6 + (i % 4) * 0.4, y + 0.6 + Math.floor(i / 4) * 0.4, z + 0.07]), "inter"); }
+};
+for (let i = 0; i < 8; i++) { const row = Math.floor(i / 4), col = i % 4, x = XR - 9.3 + col * 6.2, z = row ? 3.6 : -8.8, y0 = row ? 2.4 : 8.6;
+  SIGN("r", i + 1, x, z, y0); RPROP(i + 1, x, y0 + 2.35, z); }
 actions.rS1Hi = { type: "pulse", _說明: "念到「規格書」①再亮一次（琥珀色）", parts: ["rS1La", "rS1Rim", "rS1Pl"], color: "lampY", glow: 1.4, freq: 0.01, halo: 0.8, steady: true };
 
 // ═════ 站 H 動作＋輸出 ═════

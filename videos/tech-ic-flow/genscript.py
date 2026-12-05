@@ -180,6 +180,7 @@ for g in range(3): VIS.append(hid(f"lWire{g}", T0, at_off("s4:wire", g * 10), 5)
 for i in range(5): VIS.append(hid(f"lTk{i}", T0, at_off("s4:acc", i * 4), 4))
 VIS.append(hid("lPass", T0, "s4:pass", 1)); arrive("lPass", "s4:pass", 12, rebound=0.05, dy=4.0)
 kmark("l", 4, "s4:wire+24"); kmark("l", 5, "s4:pass+16")
+for l in ["lDie", "lMacro", "lS4", "lK4"] + [f"lCell{g}" for g in range(4)] + [f"lWire{g}" for g in range(3)]: VIS.append(hid(l, "s4:acc-8", FAR, 10))   # 鏡頭移到驗收清單時版圖淡出（讓 shot-tune 只框清單）
 P["s4"] = {"zoom": [{"to": "layout", "at": CC, "dur": 1}],
  "shot": [shot("start", FPX, 2.0, 50.0, 55, 1), shot("acc-8", CKX, 7.4, 52.0, 12, 30)],
  "run": [run("lLit4", "lay", "s5:start", 6), run("lLit5", "acc", "s5:start", 6)],
@@ -235,7 +236,7 @@ for sc in scenes:
     for l in sc["props"].get("labels", []):
         if l["until"] == "end": l["until"] = f"{nid}:voice-12"
 _stp = os.path.join(HERE, "shot_tune.json")
-FIXED = {"s1#0", "s1#1", "s1#2", "s2#0", "s2#1", "s3#0", "s3#1", "s3#2", "s4#0", "s4#1", "s6#0", "s7#0", "s8#0"}   # 鏡頭只對齊垂直範圍會把平面物件推得太近、寬站別對不到區域：這幾個手調（d≈0.35×視寬）
+FIXED = {"s1#0", "s1#1", "s1#2", "s2#0", "s2#1", "s3#0", "s3#1", "s3#2", "s4#0", "s6#0", "s7#0", "s8#0"}   # 鏡頭只對齊垂直範圍會把平面物件推得太近、寬站別對不到區域：這幾個手調（d≈0.35×視寬）
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):
