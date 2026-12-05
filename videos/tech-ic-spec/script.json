@@ -1,0 +1,3404 @@
+{
+ "slug": "tech-ic-spec",
+ "title": "想清楚要做什麼：晶片的規格書（IC 上游第 2 集）（科技透明圈）",
+ "asOf": "2026/12/05",
+ "stage": "three",
+ "styleVersion": 3,
+ "seriesFirst": false,
+ "_開場豁免": "IC 上游第 2 集：開場用獨立問句鉤子（#104，不說上一集、不重講總覽）→ kicker 寫「IC 上游」；片尾只說「才輪到畫藍圖」，不導向下一集（#122）。",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "IC 上游：規格書",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "本版為無聲預覽，不配音、不送 TTS；金手指（#96）配音另案申請"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "晶片的規格書",
+    "en": "THE SPEC SHEET",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "fields",
+    "label": "規格書四欄",
+    "en": "FOUR FIELDS",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "feast",
+    "label": "比喻：辦桌",
+    "en": "BANQUET",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "trade",
+    "label": "取捨",
+    "en": "TRADE-OFFS",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "origin",
+    "label": "條件從哪來",
+    "en": "REQUIREMENTS",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "late",
+    "label": "寫錯的代價",
+    "en": "COST OF ERROR",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "close",
+    "label": "先吵清楚",
+    "en": "SETTLE FIRST",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "規格書",
+    "en": "SPEC SHEET",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "晶片的",
+   "規格書"
+  ],
+  "sub": "第一步先寫什麼？",
+  "frame": 150
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "設計一顆晶片，第一步不是畫電路，是先寫一份文件：規格書。",
+   "tts": "設計一顆晶片，第一步不是畫電路，是先寫一份文件：規格書。",
+   "subtitle": {
+    "zh": "設計一顆晶片\n第一步不是畫電路\n是先寫一份文件\n規格書。",
+    "en": "Designing a chip: | the first step isn't drawing circuits, | it's writing a document first: | the spec sheet."
+   },
+   "keywords": [
+    "規格書"
+   ],
+   "cues": [
+    {
+     "id": "chip",
+     "text": "設計一顆晶片"
+    },
+    {
+     "id": "draw",
+     "text": "畫電路",
+     "hl": true
+    },
+    {
+     "id": "doc",
+     "text": "先寫一份文件",
+     "hl": true
+    },
+    {
+     "id": "spec",
+     "text": "規格書",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Synopsys〈What is ASIC Design?〉",
+    "AnySilicon〈ASIC Design Flow〉"
+   ],
+   "props": {
+    "hook": {
+     "kicker": "IC 上游",
+     "title": "設計晶片，第一步做什麼？",
+     "size": 58,
+     "top": 196
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": -4.0,
+      "y": 8.4,
+      "d": 30.0,
+      "elev": 30
+     },
+     {
+      "at": "start",
+      "dur": 80,
+      "x": -3.0,
+      "y": 8.2,
+      "d": 26.0,
+      "elev": 30
+     },
+     {
+      "at": "doc",
+      "dur": 30,
+      "x": 2.5,
+      "y": 8.6,
+      "d": 32.0,
+      "elev": 28
+     }
+    ],
+    "run": [
+     {
+      "id": "dPencilMove",
+      "at": "draw",
+      "ramp": 20,
+      "until": "s1:doc"
+     },
+     {
+      "id": "dBkTilt",
+      "at": "doc+20",
+      "ramp": 6,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "dDie",
+      "text": "空白晶片（示意）",
+      "en": "Blank die (schematic)",
+      "color": "blue",
+      "at": "start+10",
+      "until": "doc",
+      "cut": true
+     },
+     {
+      "part": "dBook",
+      "text": "規格書",
+      "en": "Spec sheet",
+      "color": "amber",
+      "at": "spec",
+      "until": "s2:voice-12",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sp-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "設計晶片，第一步做什麼？",
+      "tag": "",
+      "t": {
+       "chip": {
+        "at": "chip"
+       },
+       "draw": {
+        "at": "draw"
+       },
+       "doc": {
+        "at": "doc"
+       },
+       "spec": {
+        "at": "spec"
+       }
+      },
+      "cut": true
+     }
+    ],
+    "shift": [
+     {
+      "layer": "dRoom",
+      "at": "s2:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dDesk",
+      "at": "s2:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dDie",
+      "at": "s2:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dPencil",
+      "at": "s2:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBook",
+      "at": "s2:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dDraw",
+      "at": "s2:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dStamp",
+      "at": "s2:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dMark",
+      "at": "s2:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kRoom",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kRoom",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kBook",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kBook",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kList",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kList",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kTick0",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kTick0",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kTick1",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kTick1",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kTick2",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kTick2",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kTick3",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kTick3",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kDial",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kDial",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kBat",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kBat",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kCell0",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kCell0",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kCell1",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kCell1",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kCell2",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kCell2",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kCell3",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kCell3",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kCell4",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kCell4",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kCell5",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kCell5",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kTag",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kTag",
+      "at": "s3:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bRoom",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bRoom",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTent",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTent",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTbl0",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTbl0",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTbl1",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTbl1",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTbl2",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTbl2",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTbl3",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTbl3",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bCook",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bCook",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMenu",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMenu",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bCross",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bCross",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBasket",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBasket",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bVeg0",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bVeg0",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bVeg1",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bVeg1",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bVeg2",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bVeg2",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bVeg3",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bVeg3",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bVeg4",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bVeg4",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bVeg5",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bVeg5",
+      "at": "s3:chip",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fRoom",
+      "at": "s1:start-40",
+      "until": "s3:chip",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fRoom",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fRail",
+      "at": "s1:start-40",
+      "until": "s3:chip",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fRail",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fGate0",
+      "at": "s1:start-40",
+      "until": "s3:chip",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fGate0",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fGate1",
+      "at": "s1:start-40",
+      "until": "s3:chip",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fGate1",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fGate2",
+      "at": "s1:start-40",
+      "until": "s3:chip",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fGate2",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fGate3",
+      "at": "s1:start-40",
+      "until": "s3:chip",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fGate3",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fGate4",
+      "at": "s1:start-40",
+      "until": "s3:chip",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fGate4",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fBook",
+      "at": "s1:start-40",
+      "until": "s3:chip",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fBook",
+      "at": "s4:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tRoom",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tRoom",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tScale",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tScale",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tDish0",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tDish0",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tDish1",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tDish1",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tDish2",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tDish2",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tChip",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tChip",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tDieBig",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tDieBig",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSink",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSink",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSinkB",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSinkB",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSliders",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSliders",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tKnob0",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tKnob0",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tKnob1",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tKnob1",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tKnob2",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tKnob2",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBat",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBat",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell0",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell0",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell1",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell1",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell2",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell2",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell3",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell3",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell4",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell4",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell5",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell5",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSheet",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSheet",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mRoom",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mRoom",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mRig",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mRig",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mBookL",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mBookL",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCard0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCard0",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCard1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCard1",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCard2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCard2",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCard3",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCard3",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCard4",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCard4",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCard5",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mCard5",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoom",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoom",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rWafer",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rWafer",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCross",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCross",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCab",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCab",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMask0",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMask0",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew0",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew0",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMask1",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMask1",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew1",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew1",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMask2",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMask2",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew2",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew2",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMask3",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMask3",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew3",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew3",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMask4",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMask4",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew4",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew4",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMask5",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMask5",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew5",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew5",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rGlass",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rGlass",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCoin0",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCoin0",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCoin1",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCoin1",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCoin2",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCoin2",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCoin3",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCoin3",
+      "at": "s7:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBook",
+      "at": "s1:start-40",
+      "until": "s1:doc+4",
+      "dur": 26,
+      "dx": 14
+     },
+     {
+      "layer": "dBook",
+      "at": "s1:doc+29",
+      "until": "s1:doc+32",
+      "dur": 3,
+      "dx": 0.05
+     },
+     {
+      "layer": "kTick0",
+      "at": "s1:start-40",
+      "until": "s2:what+0",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "kTick1",
+      "at": "s1:start-40",
+      "until": "s2:what+14",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "kTick2",
+      "at": "s1:start-40",
+      "until": "s2:what+28",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "kTick3",
+      "at": "s1:start-40",
+      "until": "s2:what+42",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "kCell4",
+      "at": "s1:start-40",
+      "until": "s2:pwr+10",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "kCell5",
+      "at": "s1:start-40",
+      "until": "s2:pwr+20",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "kCell0",
+      "at": "s1:start-40",
+      "until": "s2:pwr-4",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "kCell1",
+      "at": "s1:start-40",
+      "until": "s2:pwr+0",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "kCell2",
+      "at": "s1:start-40",
+      "until": "s2:pwr+4",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "kCell3",
+      "at": "s1:start-40",
+      "until": "s2:pwr+8",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bTbl0",
+      "at": "s1:start-40",
+      "until": "s3:feast-12",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "bTbl1",
+      "at": "s1:start-40",
+      "until": "s3:feast-4",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "bTbl2",
+      "at": "s1:start-40",
+      "until": "s3:feast+4",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "bTbl3",
+      "at": "s1:start-40",
+      "until": "s3:feast+12",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "bCross",
+      "at": "s1:start-40",
+      "until": "s3:chili",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bVeg0",
+      "at": "s1:start-40",
+      "until": "s3:buy-14",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "bVeg0",
+      "at": "s1:start-40",
+      "until": "s3:buy+0",
+      "dur": 12,
+      "dy": 7
+     },
+     {
+      "layer": "bVeg1",
+      "at": "s1:start-40",
+      "until": "s3:buy-4",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "bVeg1",
+      "at": "s1:start-40",
+      "until": "s3:buy+10",
+      "dur": 12,
+      "dy": 7
+     },
+     {
+      "layer": "bVeg2",
+      "at": "s1:start-40",
+      "until": "s3:buy+6",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "bVeg2",
+      "at": "s1:start-40",
+      "until": "s3:buy+20",
+      "dur": 12,
+      "dy": 7
+     },
+     {
+      "layer": "bVeg3",
+      "at": "s1:start-40",
+      "until": "s3:buy+16",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "bVeg3",
+      "at": "s1:start-40",
+      "until": "s3:buy+30",
+      "dur": 12,
+      "dy": 7
+     },
+     {
+      "layer": "bVeg4",
+      "at": "s1:start-40",
+      "until": "s3:buy+26",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "bVeg4",
+      "at": "s1:start-40",
+      "until": "s3:buy+40",
+      "dur": 12,
+      "dy": 7
+     },
+     {
+      "layer": "bVeg5",
+      "at": "s1:start-40",
+      "until": "s3:buy+36",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "bVeg5",
+      "at": "s1:start-40",
+      "until": "s3:buy+50",
+      "dur": 12,
+      "dy": 7
+     },
+     {
+      "layer": "fBook",
+      "at": "s3:chip+6",
+      "until": "s9:start+400",
+      "dur": 70,
+      "dx": 40
+     },
+     {
+      "layer": "tDish0",
+      "at": "s1:start-40",
+      "until": "s4:dish+0",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "tDish0",
+      "at": "s1:start-40",
+      "until": "s4:dish+2",
+      "dur": 12,
+      "dy": 6
+     },
+     {
+      "layer": "tDish1",
+      "at": "s1:start-40",
+      "until": "s4:dish+12",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "tDish1",
+      "at": "s1:start-40",
+      "until": "s4:dish+14",
+      "dur": 12,
+      "dy": 6
+     },
+     {
+      "layer": "tDish2",
+      "at": "s1:start-40",
+      "until": "s4:dish+24",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "tDish2",
+      "at": "s1:start-40",
+      "until": "s4:dish+26",
+      "dur": 12,
+      "dy": 6
+     },
+     {
+      "layer": "tKnob0",
+      "at": "s4:fast",
+      "until": "s4:spec",
+      "dur": 26,
+      "dy": 4.2
+     },
+     {
+      "layer": "tKnob0",
+      "at": "s4:spec",
+      "until": "s9:start+400",
+      "dur": 26,
+      "dy": 1.2
+     },
+     {
+      "layer": "tKnob1",
+      "at": "s4:area",
+      "until": "s4:spec",
+      "dur": 26,
+      "dy": 3.6
+     },
+     {
+      "layer": "tKnob1",
+      "at": "s4:spec",
+      "until": "s9:start+400",
+      "dur": 26,
+      "dy": 1.0
+     },
+     {
+      "layer": "tKnob2",
+      "at": "s4:power",
+      "until": "s4:spec",
+      "dur": 26,
+      "dy": 4.0
+     },
+     {
+      "layer": "tKnob2",
+      "at": "s4:spec",
+      "until": "s9:start+400",
+      "dur": 26,
+      "dy": 1.2
+     },
+     {
+      "layer": "tDieBig",
+      "at": "s1:start-40",
+      "until": "s4:area",
+      "opacity": 0,
+      "dur": 10
+     },
+     {
+      "layer": "tChip",
+      "at": "s4:area",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 10
+     },
+     {
+      "layer": "tSinkB",
+      "at": "s1:start-40",
+      "until": "s4:area",
+      "opacity": 0,
+      "dur": 10
+     },
+     {
+      "layer": "tSink",
+      "at": "s4:area",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 10
+     },
+     {
+      "layer": "tCell3",
+      "at": "s1:start-40",
+      "until": "s4:power+0",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "tCell4",
+      "at": "s1:start-40",
+      "until": "s4:power+8",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "tCell5",
+      "at": "s1:start-40",
+      "until": "s4:power+16",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "tSheet",
+      "at": "s1:start-40",
+      "until": "s4:spec+10",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "mCard0",
+      "at": "s1:start-40",
+      "until": "s5:cust+30",
+      "dur": 36,
+      "dx": -21
+     },
+     {
+      "layer": "mCard0",
+      "at": "s5:cust+68",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "mCard1",
+      "at": "s1:start-40",
+      "until": "s5:cust+39",
+      "dur": 36,
+      "dx": -21
+     },
+     {
+      "layer": "mCard1",
+      "at": "s5:cust+77",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "mCard2",
+      "at": "s1:start-40",
+      "until": "s5:cust+48",
+      "dur": 36,
+      "dx": -21
+     },
+     {
+      "layer": "mCard2",
+      "at": "s5:cust+86",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "mCard3",
+      "at": "s1:start-40",
+      "until": "s5:mkt+30",
+      "dur": 36,
+      "dx": -21
+     },
+     {
+      "layer": "mCard3",
+      "at": "s5:mkt+68",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "mCard4",
+      "at": "s1:start-40",
+      "until": "s5:mkt+39",
+      "dur": 36,
+      "dx": -21
+     },
+     {
+      "layer": "mCard4",
+      "at": "s5:mkt+77",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "mCard5",
+      "at": "s1:start-40",
+      "until": "s5:mkt+48",
+      "dur": 36,
+      "dx": -21
+     },
+     {
+      "layer": "mCard5",
+      "at": "s5:mkt+86",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "rCross",
+      "at": "s1:start-40",
+      "until": "s6:wrong-8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCross",
+      "at": "s1:start-40",
+      "until": "s6:wrong",
+      "dur": 10,
+      "dy": 6
+     },
+     {
+      "layer": "rCross",
+      "at": "s6:wrong+9",
+      "until": "s6:wrong+12",
+      "dur": 3,
+      "dy": 0.05
+     },
+     {
+      "layer": "rNew0",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew1",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rNew5",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMask2",
+      "at": "s6:mask+0",
+      "until": "s9:start+400",
+      "dur": 20,
+      "dz": 9
+     },
+     {
+      "layer": "rMask2",
+      "at": "s6:mask+28",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "rNew2",
+      "at": "s1:start-40",
+      "until": "s6:again-2",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "rNew2",
+      "at": "s1:start-40",
+      "until": "s6:again+0",
+      "dur": 18,
+      "dz": 9
+     },
+     {
+      "layer": "rNew2",
+      "at": "s6:again+17",
+      "until": "s6:again+20",
+      "dur": 3,
+      "dz": 0.04
+     },
+     {
+      "layer": "rMask3",
+      "at": "s6:mask+6",
+      "until": "s9:start+400",
+      "dur": 20,
+      "dz": 9
+     },
+     {
+      "layer": "rMask3",
+      "at": "s6:mask+34",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "rNew3",
+      "at": "s1:start-40",
+      "until": "s6:again+7",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "rNew3",
+      "at": "s1:start-40",
+      "until": "s6:again+9",
+      "dur": 18,
+      "dz": 9
+     },
+     {
+      "layer": "rNew3",
+      "at": "s6:again+26",
+      "until": "s6:again+29",
+      "dur": 3,
+      "dz": 0.04
+     },
+     {
+      "layer": "rMask4",
+      "at": "s6:mask+12",
+      "until": "s9:start+400",
+      "dur": 20,
+      "dz": 9
+     },
+     {
+      "layer": "rMask4",
+      "at": "s6:mask+40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "rNew4",
+      "at": "s1:start-40",
+      "until": "s6:again+16",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "rNew4",
+      "at": "s1:start-40",
+      "until": "s6:again+18",
+      "dur": 18,
+      "dz": 9
+     },
+     {
+      "layer": "rNew4",
+      "at": "s6:again+35",
+      "until": "s6:again+38",
+      "dur": 3,
+      "dz": 0.04
+     },
+     {
+      "layer": "rCoin3",
+      "at": "s6:twice+0",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "rCoin2",
+      "at": "s6:twice+8",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "rCoin1",
+      "at": "s6:twice+16",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dMark",
+      "at": "s1:start-40",
+      "until": "s7:argue+8",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "dStamp",
+      "at": "s1:start-40",
+      "until": "s7:argue-12",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "dStamp",
+      "at": "s1:start-40",
+      "until": "s7:argue",
+      "dur": 10,
+      "dy": 6
+     },
+     {
+      "layer": "dStamp",
+      "at": "s7:argue+16",
+      "until": "s9:start+400",
+      "dur": 12,
+      "dy": 6
+     },
+     {
+      "layer": "dBook",
+      "at": "s7:plan",
+      "until": "s9:start+400",
+      "dur": 30,
+      "dx": 10,
+      "dy": -0.4
+     },
+     {
+      "layer": "dMark",
+      "at": "s7:plan",
+      "until": "s9:start+400",
+      "dur": 30,
+      "dx": 10,
+      "dy": -0.4
+     }
+    ]
+   },
+   "durationSec": 5.8,
+   "holdSec": 0.8,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s2",
+   "beat": "what",
+   "para": 2,
+   "narration": "規格書寫明這顆晶片要做哪些事、算多快、耗多少電、一顆成本多少。",
+   "tts": "規格書寫明這顆晶片要做哪些事、算多快、耗多少電、一顆成本多少。",
+   "subtitle": {
+    "zh": "規格書寫明\n這顆晶片\n要做哪些事\n算多快\n耗多少電\n一顆成本多少。",
+    "en": "The spec sheet states | what this chip | must do, | how fast it computes, | how much power it uses, | and what each chip costs."
+   },
+   "keywords": [
+    "功能",
+    "速度",
+    "耗電",
+    "成本"
+   ],
+   "cues": [
+    {
+     "id": "what",
+     "text": "哪些事",
+     "hl": true
+    },
+    {
+     "id": "fast",
+     "text": "算多快",
+     "hl": true
+    },
+    {
+     "id": "pwr",
+     "text": "多少電",
+     "hl": true
+    },
+    {
+     "id": "cost",
+     "text": "成本",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Synopsys 繁中〈什麼是客製化 IC〉",
+    "AnySilicon〈ASIC Design Flow〉"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "fields",
+      "at": "start-10",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 60,
+      "y": 1.0,
+      "d": 46.0,
+      "elev": 62
+     },
+     {
+      "at": "pwr",
+      "dur": 40,
+      "x": 61.0,
+      "y": 1.0,
+      "d": 40.0,
+      "elev": 56
+     }
+    ],
+    "run": [
+     {
+      "id": "kNeedleRun",
+      "at": "fast",
+      "ramp": 40,
+      "until": "s2:pwr"
+     },
+     {
+      "id": "kTagFlip",
+      "at": "cost",
+      "ramp": 24,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "kList",
+      "text": "功能清單",
+      "en": "Functions",
+      "color": "blue",
+      "at": "what",
+      "until": "fast",
+      "cut": true
+     },
+     {
+      "part": "kDial",
+      "text": "速度表",
+      "en": "Speed",
+      "color": "amber",
+      "at": "fast",
+      "until": "pwr",
+      "cut": true
+     },
+     {
+      "part": "kBat",
+      "text": "電量",
+      "en": "Power",
+      "color": "amber",
+      "at": "pwr",
+      "until": "cost",
+      "cut": true
+     },
+     {
+      "part": "kTag",
+      "text": "成本",
+      "en": "Cost",
+      "color": "blue",
+      "at": "cost",
+      "until": "s3:voice-12",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sp-fields",
+      "at": "start",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "規格書的四欄",
+      "tag": "",
+      "t": {
+       "what": {
+        "at": "what"
+       },
+       "fast": {
+        "at": "fast"
+       },
+       "pwr": {
+        "at": "pwr"
+       },
+       "cost": {
+        "at": "cost"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.58,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s3",
+   "beat": "feast",
+   "para": 3,
+   "narration": "像辦桌前，先跟廚師講好幾桌、預算多少、誰不吃辣；廚師照這張單子，決定買什麼菜、備多少。晶片也一樣，後面每一關，都照著規格書去做。",
+   "tts": "像辦桌前，先跟廚師講好幾桌、預算多少、誰不吃辣；廚師照這張單子，決定買什麼菜、備多少。晶片也一樣，後面每一關，都照著規格書去做。",
+   "subtitle": {
+    "zh": "像辦桌前\n先跟廚師講好\n幾桌 預算多少\n誰不吃辣\n廚師照這張單子\n決定買什麼菜\n備多少。\n晶片也一樣\n後面每一關\n都照著規格書去做。",
+    "en": "Like a banquet: | first tell the chef | how many tables, the budget, | who can't eat spicy; | the chef follows this order | to decide what to buy | and how much to prep. | Chips are the same: | every later step | follows the spec sheet."
+   },
+   "keywords": [
+    "辦桌單＝規格書"
+   ],
+   "cues": [
+    {
+     "id": "feast",
+     "text": "辦桌前"
+    },
+    {
+     "id": "count",
+     "text": "幾桌",
+     "hl": true
+    },
+    {
+     "id": "budget",
+     "text": "預算多少",
+     "hl": true
+    },
+    {
+     "id": "chili",
+     "text": "不吃辣",
+     "hl": true
+    },
+    {
+     "id": "cook",
+     "text": "廚師照這張單子",
+     "hl": true
+    },
+    {
+     "id": "buy",
+     "text": "買什麼菜",
+     "hl": true
+    },
+    {
+     "id": "chip",
+     "text": "晶片也一樣",
+     "hl": true
+    },
+    {
+     "id": "gate",
+     "text": "每一關",
+     "hl": true
+    },
+    {
+     "id": "spec",
+     "text": "規格書去做",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "我們的比喻（Andy 選題清單）"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "feast",
+      "at": "start-10",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 107.0,
+      "y": 5.2,
+      "d": 36.0,
+      "elev": 34
+     },
+     {
+      "at": "count",
+      "dur": 30,
+      "x": 123.0,
+      "y": 7.0,
+      "d": 24.0,
+      "elev": 22
+     },
+     {
+      "at": "cook",
+      "dur": 30,
+      "x": 133.0,
+      "y": 5.0,
+      "d": 26.0,
+      "elev": 30
+     },
+     {
+      "at": "chip",
+      "dur": 30,
+      "x": 177.0,
+      "y": 5.4,
+      "d": 62.0,
+      "elev": 22
+     }
+    ],
+    "run": [
+     {
+      "id": "bWokPulse",
+      "at": "cook",
+      "ramp": 6,
+      "until": "s3:chip"
+     },
+     {
+      "id": "bSteam",
+      "at": "cook",
+      "ramp": 10,
+      "until": "s3:chip"
+     },
+     {
+      "id": "fLamp0",
+      "at": "chip+22",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "fLamp1",
+      "at": "chip+34",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "fLamp2",
+      "at": "chip+46",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "fLamp3",
+      "at": "chip+58",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "fLamp4",
+      "at": "chip+70",
+      "ramp": 6,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "bTbl",
+      "text": "圓桌",
+      "en": "Round table",
+      "color": "blue",
+      "at": "feast",
+      "until": "count",
+      "cut": true
+     },
+     {
+      "part": "bMenu",
+      "text": "點菜單",
+      "en": "Order sheet",
+      "color": "amber",
+      "at": "count",
+      "until": "cook",
+      "cut": true
+     },
+     {
+      "part": "bWok",
+      "text": "廚師工作台",
+      "en": "Chef's station",
+      "color": "blue",
+      "at": "cook",
+      "until": "chip",
+      "cut": true
+     },
+     {
+      "part": "fGate",
+      "text": "每一關",
+      "en": "Each stage",
+      "color": "amber",
+      "at": "gate",
+      "until": "s4:voice-12",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sp-menu",
+      "at": "start",
+      "until": "s3:chip",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "辦桌單",
+      "tag": "我們的比喻",
+      "t": {
+       "feast": {
+        "at": "feast"
+       },
+       "count": {
+        "at": "count"
+       },
+       "budget": {
+        "at": "budget"
+       },
+       "chili": {
+        "at": "chili"
+       },
+       "cook": {
+        "at": "cook"
+       },
+       "buy": {
+        "at": "buy"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "sp-rule",
+      "at": "chip",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "辦桌單＝規格書",
+      "tag": "我們的比喻",
+      "t": {
+       "chip": {
+        "at": "chip"
+       },
+       "gate": {
+        "at": "gate"
+       },
+       "spec": {
+        "at": "spec"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 12.2,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s4",
+   "beat": "trade",
+   "para": 4,
+   "narration": "麻煩的是，這幾項會互相拉扯。預算固定，想多上幾道菜，料就得換便宜的；晶片想算得更快，通常要塞更多電路，面積變大，也更耗電。所以寫規格，其實是在取捨。",
+   "tts": "麻煩的是，這幾項會互相拉扯。預算固定，想多上幾道菜，料就得換便宜的；晶片想算得更快，通常要塞更多電路，面積變大，也更耗電。所以寫規格，其實是在取捨。",
+   "subtitle": {
+    "zh": "麻煩的是\n這幾項會互相拉扯\n預算固定\n想多上幾道菜\n料就得換便宜的\n晶片想算得更快\n通常要塞更多電路\n面積變大\n也更耗電\n所以寫規格\n其實是在取捨。",
+    "en": "The catch: | these items pull against each other. | With a fixed budget, | adding more dishes | means cheaper ingredients; | for a chip to run faster, | it usually needs more circuits, | so the area grows | and it burns more power. | So writing the spec | is really about trade-offs."
+   },
+   "keywords": [
+    "取捨",
+    "PPA"
+   ],
+   "cues": [
+    {
+     "id": "pull",
+     "text": "互相拉扯",
+     "hl": true
+    },
+    {
+     "id": "fixed",
+     "text": "預算固定",
+     "hl": true
+    },
+    {
+     "id": "dish",
+     "text": "多上幾道菜",
+     "hl": true
+    },
+    {
+     "id": "cheap",
+     "text": "換便宜的",
+     "hl": true
+    },
+    {
+     "id": "fast",
+     "text": "算得更快",
+     "hl": true
+    },
+    {
+     "id": "more",
+     "text": "塞更多電路",
+     "hl": true
+    },
+    {
+     "id": "area",
+     "text": "面積變大",
+     "hl": true
+    },
+    {
+     "id": "power",
+     "text": "更耗電",
+     "hl": true
+    },
+    {
+     "id": "spec",
+     "text": "所以寫規格"
+    },
+    {
+     "id": "trade",
+     "text": "取捨",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Synopsys〈What is PPA〉",
+    "Cadence 部落格〈HLS PPA〉"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "trade",
+      "at": "start-10",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 225.0,
+      "y": 8.6,
+      "d": 26.0,
+      "elev": 20
+     },
+     {
+      "at": "fast",
+      "dur": 36,
+      "x": 251.0,
+      "y": 7.4,
+      "d": 44.0,
+      "elev": 24
+     },
+     {
+      "at": "spec",
+      "dur": 36,
+      "x": 239.0,
+      "y": 8.0,
+      "d": 70.0,
+      "elev": 18
+     }
+    ],
+    "run": [
+     {
+      "id": "tBeamSwing",
+      "at": "dish+10",
+      "ramp": 30,
+      "until": "s4:cheap"
+     },
+     {
+      "id": "tGradeFlip",
+      "at": "cheap",
+      "ramp": 26,
+      "until": "s5:start"
+     },
+     {
+      "id": "tHeat",
+      "at": "fast",
+      "ramp": 10,
+      "until": "s4:area"
+     },
+     {
+      "id": "tHeatB",
+      "at": "area",
+      "ramp": 10,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "tScale",
+      "text": "辦桌天平（比喻）",
+      "en": "Banquet scale (analogy)",
+      "color": "amber",
+      "at": "start+10",
+      "until": "fast",
+      "cut": true
+     },
+     {
+      "part": "tSl",
+      "text": "三支滑桿",
+      "en": "Three sliders",
+      "color": "blue",
+      "at": "fast",
+      "until": "spec",
+      "cut": true
+     },
+     {
+      "part": "tDie",
+      "text": "晶片面積",
+      "en": "Die area",
+      "color": "amber",
+      "at": "area",
+      "until": "spec",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sp-budget",
+      "at": "start",
+      "until": "s4:fast",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "預算固定",
+      "tag": "我們的比喻",
+      "t": {
+       "pull": {
+        "at": "pull"
+       },
+       "fixed": {
+        "at": "fixed"
+       },
+       "dish": {
+        "at": "dish"
+       },
+       "cheap": {
+        "at": "cheap"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "sp-ppa",
+      "at": "fast",
+      "until": "s4:spec",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "速度↑ → 面積↑、耗電↑",
+      "tag": "PPA",
+      "t": {
+       "fast": {
+        "at": "fast"
+       },
+       "more": {
+        "at": "more"
+       },
+       "area": {
+        "at": "area"
+       },
+       "power": {
+        "at": "power"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "sp-trade",
+      "at": "spec",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "寫規格就是取捨",
+      "tag": "",
+      "t": {
+       "spec": {
+        "at": "spec"
+       },
+       "trade": {
+        "at": "trade"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 14.08,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s5",
+   "beat": "origin",
+   "para": 5,
+   "narration": "這些條件通常不是工程師自己想的，多半是從客戶和市場的需求來。",
+   "tts": "這些條件通常不是工程師自己想的，多半是從客戶和市場的需求來。",
+   "subtitle": {
+    "zh": "這些條件\n通常不是\n工程師自己想的\n多半是從\n客戶和市場\n的需求來。",
+    "en": "These requirements | usually aren't | something engineers dream up; | they mostly come | from customers and the market's | needs."
+   },
+   "keywords": [
+    "客戶需求",
+    "市場需求"
+   ],
+   "cues": [
+    {
+     "id": "cond",
+     "text": "這些條件"
+    },
+    {
+     "id": "cust",
+     "text": "客戶",
+     "hl": true
+    },
+    {
+     "id": "mkt",
+     "text": "市場",
+     "hl": true
+    },
+    {
+     "id": "need",
+     "text": "需求來",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Pragmatic Institute〈Writing the Market Requirements Document〉",
+    "QRA〈Semiconductor PRD〉"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "origin",
+      "at": "start-10",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 294.0,
+      "y": 6.4,
+      "d": 40.0,
+      "elev": 16
+     }
+    ],
+    "run": [],
+    "labels": [
+     {
+      "part": "mBook",
+      "text": "規格書",
+      "en": "Spec sheet",
+      "color": "amber",
+      "at": "cust",
+      "until": "s6:voice-12",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sp-need",
+      "at": "start",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "條件從哪來",
+      "tag": "",
+      "t": {
+       "cond": {
+        "at": "cond"
+       },
+       "cust": {
+        "at": "cust"
+       },
+       "mkt": {
+        "at": "mkt"
+       },
+       "need": {
+        "at": "need"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.78,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s6",
+   "beat": "late",
+   "para": 6,
+   "narration": "規格寫錯，後面的工作可能都白做；要是晶片做出來才發現，光罩往往得再做一次，時間和錢都再花一遍。",
+   "tts": "規格寫錯，後面的工作可能都白做；要是晶片做出來才發現，光照往往得再做一次，時間和錢都再花一遍。",
+   "subtitle": {
+    "zh": "規格寫錯\n後面的工作\n可能都白做\n要是晶片做出來\n才發現\n光罩往往得\n再做一次\n時間和錢\n都再花一遍。",
+    "en": "If the spec is wrong, | the work after it | may all be wasted; | if it's only found | after the chip is made, | the masks often have to | be made again, | and time and money | are spent all over again."
+   },
+   "keywords": [
+    "越晚發現越貴"
+   ],
+   "cues": [
+    {
+     "id": "wrong",
+     "text": "規格寫錯",
+     "hl": true
+    },
+    {
+     "id": "waste",
+     "text": "可能都白做"
+    },
+    {
+     "id": "made",
+     "text": "晶片做出來"
+    },
+    {
+     "id": "mask",
+     "text": "光罩往往得",
+     "hl": true
+    },
+    {
+     "id": "again",
+     "text": "再做一次",
+     "hl": true
+    },
+    {
+     "id": "time",
+     "text": "時間和錢",
+     "hl": true
+    },
+    {
+     "id": "twice",
+     "text": "再花一遍",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "All About Circuits〈First-pass silicon success…〉",
+    "AnySilicon〈ASIC Design Flow〉"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "late",
+      "at": "start-10",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 348.0,
+      "y": 3.0,
+      "d": 26.0,
+      "elev": 36
+     },
+     {
+      "at": "mask",
+      "dur": 36,
+      "x": 370.0,
+      "y": 6.4,
+      "d": 50.0,
+      "elev": 18
+     }
+    ],
+    "run": [
+     {
+      "id": "rHgFlip",
+      "at": "time",
+      "ramp": 30,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "rWafer",
+      "text": "晶圓",
+      "en": "Wafer",
+      "color": "blue",
+      "at": "start+10",
+      "until": "mask",
+      "cut": true
+     },
+     {
+      "part": "rCab",
+      "text": "光罩架",
+      "en": "Mask rack",
+      "color": "amber",
+      "at": "mask",
+      "until": "time",
+      "cut": true
+     },
+     {
+      "part": "rGlass",
+      "text": "時間",
+      "en": "Time",
+      "color": "blue",
+      "at": "time",
+      "until": "s7:voice-12",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sp-late",
+      "at": "start",
+      "until": "s6:mask",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "寫錯的代價",
+      "tag": "",
+      "t": {
+       "wrong": {
+        "at": "wrong"
+       },
+       "waste": {
+        "at": "waste"
+       },
+       "made": {
+        "at": "made"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "sp-cost",
+      "at": "mask",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "越晚發現越貴（示意）",
+      "tag": "",
+      "t": {
+       "mask": {
+        "at": "mask"
+       },
+       "again": {
+        "at": "again"
+       },
+       "time": {
+        "at": "time"
+       },
+       "twice": {
+        "at": "twice"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 9.7,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s7",
+   "beat": "close",
+   "para": 7,
+   "narration": "所以這份文件要先吵清楚，才輪到畫藍圖。",
+   "tts": "所以這份文件要先吵清楚，才輪到畫藍圖。",
+   "subtitle": {
+    "zh": "所以這份文件\n要先吵清楚\n才輪到畫藍圖。",
+    "en": "So this document must be | hashed out first, | before the blueprint is drawn."
+   },
+   "keywords": [
+    "定案章"
+   ],
+   "cues": [
+    {
+     "id": "doc",
+     "text": "這份文件"
+    },
+    {
+     "id": "argue",
+     "text": "先吵清楚",
+     "hl": true
+    },
+    {
+     "id": "plan",
+     "text": "畫藍圖",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "流程順序同幕 1 出處"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "close",
+      "at": "start-10",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 5.0,
+      "y": 8.6,
+      "d": 32.0,
+      "elev": 30
+     },
+     {
+      "at": "plan",
+      "dur": 36,
+      "x": 11.0,
+      "y": 8.4,
+      "d": 36.0,
+      "elev": 30
+     }
+    ],
+    "labels": [
+     {
+      "part": "dBook",
+      "text": "規格書",
+      "en": "Spec sheet",
+      "color": "amber",
+      "at": "doc",
+      "until": "plan",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sp-stamp",
+      "at": "start",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "先把規格吵清楚",
+      "tag": "",
+      "t": {
+       "doc": {
+        "at": "doc"
+       },
+       "argue": {
+        "at": "argue"
+       },
+       "plan": {
+        "at": "plan"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.49,
+   "holdSec": 0.8,
+   "headSec": 0.15,
+   "pauseAfter": 0.8
+  },
+  {
+   "id": "s8",
+   "beat": "cta",
+   "para": 8,
+   "narration": "留言「規格書」，我把完整解說傳給你。",
+   "tts": "留言「規格書」，我把完整解說傳給你。",
+   "subtitle": {
+    "zh": "留言「規格書」\n我把完整解說\n傳給你。",
+    "en": "Comment \"spec sheet\" | and I'll send you | the full explainer."
+   },
+   "keywords": [
+    "規格書"
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "規格書"
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "end",
+      "at": "start-10",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 9.0,
+      "y": 8.6,
+      "d": 34.0,
+      "elev": 28
+     },
+     {
+      "at": "start",
+      "dur": 80,
+      "x": 9.0,
+      "y": 9.0,
+      "d": 44.0,
+      "elev": 26
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "sp-cta",
+      "at": "voice-3",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "想看完整解說？",
+      "tag": "",
+      "t": {
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 3.87,
+   "holdSec": 0.8,
+   "headSec": 0.15
+  },
+  {
+   "id": "s9",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "trail": [
+      "先把規格想清楚",
+      "再畫藍圖"
+     ],
+     "comment": "規格書",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}

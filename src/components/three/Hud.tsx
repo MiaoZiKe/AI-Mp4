@@ -79,6 +79,7 @@ import { RefdesignSection } from "./HudRefdesign";
 import { L6Section } from "./HudL6";
 import { RackSection } from "./HudRack";
 import { CompareSection } from "./HudCompare";
+import { IcSpecSection } from "./HudIcSpec";
 import { MatureSection } from "./HudMature";
 import { PartsSection } from "./HudParts";
 import { FanoutSection } from "./HudFanout";
@@ -795,6 +796,7 @@ const HudSection: React.FC<{ o: Overlay3D; f: number; k: number; m: Model3D; s: 
   if (String((o as any).kind ?? "").startsWith("glass-")) return <GlassSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/28 tech-glass（HudGlass.tsx）
   if (String((o as any).kind ?? "").startsWith("l6-")) return <L6Section o={o} f={f} k={k} m={m} s={s} />; // 2026/12/04 tech-system-l6（HudL6.tsx）
   if (String((o as any).kind ?? "").startsWith("vs-")) return <CompareSection o={o} f={f} k={k} m={m} s={s} />; // 2026/12/04 tech-system-compare（HudCompare.tsx）
+  if (String((o as any).kind ?? "").startsWith("sp-")) return <IcSpecSection o={o} f={f} k={k} m={m} s={s} />; // 2026/12/05 tech-ic-spec（HudIcSpec.tsx）
   if (String((o as any).kind ?? "").startsWith("rk-")) return <RackSection o={o} f={f} k={k} m={m} s={s} />; // 2026/12/04 tech-system-rack（HudRack.tsx）
   if (String((o as any).kind ?? "").startsWith("ref-")) return <RefdesignSection o={o} f={f} k={k} m={m} s={s} />; // 2026/12/04 tech-system-refdesign（HudRefdesign.tsx）
   if (String((o as any).kind ?? "").startsWith("up-")) return <UpstreamSection o={o} f={f} k={k} m={m} s={s} />; // 2026/11/30 tech-upstream（HudUpstream.tsx）
