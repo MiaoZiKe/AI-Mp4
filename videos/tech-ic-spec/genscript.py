@@ -18,12 +18,12 @@ S = [
  ["設計一顆晶片", "第一步不是畫電路", "是先寫一份文件", "規格書。"],
  ["Designing a chip:", "the first step isn't drawing circuits,", "it's writing a document first:", "the spec sheet."],
  [("chip", "設計一顆晶片", ""), ("draw", "畫電路", "hl"), ("doc", "先寫一份文件", "hl"), ("spec", "規格書", "hl")],
- ["規格書"], ["Synopsys〈What is ASIC Design?〉", "AnySilicon〈ASIC Design Flow〉"], 0.0),
+ ["規格書"], ["EDA 廠商技術文", "ASIC 設計流程指南"], 0.0),
 ("s2", "what", "規格書寫明這顆晶片要做哪些事、算多快、耗多少電、一顆成本多少。",
  ["規格書寫明", "這顆晶片", "要做哪些事", "算多快", "耗多少電", "一顆成本多少。"],
  ["The spec sheet states", "what this chip", "must do,", "how fast it computes,", "how much power it uses,", "and what each chip costs."],
  [("what", "哪些事", "hl"), ("fast", "算多快", "hl"), ("pwr", "多少電", "hl"), ("cost", "成本", "hl")],
- ["功能", "速度", "耗電", "成本"], ["Synopsys 繁中〈什麼是客製化 IC〉", "AnySilicon〈ASIC Design Flow〉"], 0.15),
+ ["功能", "速度", "耗電", "成本"], ["EDA 廠商技術文", "ASIC 設計流程指南"], 0.15),
 ("s3", "feast", "像辦桌前，先跟廚師講好幾桌、預算多少、誰不吃辣；廚師照這張單子，決定買什麼菜、備多少。晶片也一樣，後面每一關，都照著規格書去做。",
  ["像辦桌前", "先跟廚師講好", "幾桌、預算多少", "誰不吃辣", "廚師照這張單子", "決定買什麼菜", "備多少。", "晶片也一樣", "後面每一關", "都照著規格書去做。"],
  ["Like a banquet:", "first tell the chef", "how many tables, the budget,", "who can't eat spicy;", "the chef follows this order", "to decide what to buy", "and how much to prep.", "Chips are the same:", "every later step", "follows the spec sheet."],
@@ -33,17 +33,17 @@ S = [
  ["麻煩的是", "這幾項會互相拉扯", "預算固定", "想多上幾道菜", "料就得換便宜的", "晶片想算得更快", "通常要塞更多電路", "面積變大", "也更耗電", "所以寫規格", "其實是在取捨。"],
  ["The catch:", "these items pull against each other.", "With a fixed budget,", "adding more dishes", "means cheaper ingredients;", "for a chip to run faster,", "it usually needs more circuits,", "so the area grows", "and it burns more power.", "So writing the spec", "is really about trade-offs."],
  [("pull", "互相拉扯", "hl"), ("fixed", "預算固定", "hl"), ("dish", "多上幾道菜", "hl"), ("cheap", "換便宜的", "hl"), ("fast", "算得更快", "hl"), ("more", "塞更多電路", "hl"), ("area", "面積變大", "hl"), ("power", "更耗電", "hl"), ("spec", "所以寫規格", ""), ("trade", "取捨", "hl")],
- ["取捨", "PPA"], ["Synopsys〈What is PPA〉", "Cadence 部落格〈HLS PPA〉"], 0.15),
+ ["取捨", "PPA"], ["EDA 廠商 PPA 說明", "設計技術部落格"], 0.15),
 ("s5", "origin", "這些條件通常不是工程師自己想的，多半是從客戶和市場的需求來。",
  ["這些條件", "通常不是", "工程師自己想的", "多半是從", "客戶和市場", "的需求來。"],
  ["These requirements", "usually aren't", "something engineers dream up;", "they mostly come", "from customers and the market's", "needs."],
  [("cond", "這些條件", ""), ("cust", "客戶", "hl"), ("mkt", "市場", "hl"), ("need", "需求來", "hl")],
- ["客戶需求", "市場需求"], ["Pragmatic Institute〈Writing the Market Requirements Document〉", "QRA〈Semiconductor PRD〉"], 0.15),
+ ["客戶需求", "市場需求"], ["市場需求文件寫作指南", "半導體 PRD 指南"], 0.15),
 ("s6", "late", "規格寫錯，後面的工作可能都白做；要是晶片做出來才發現，光罩往往得再做一次，時間和錢都再花一遍。",
  ["規格寫錯", "後面的工作", "可能都白做", "要是晶片做出來", "才發現", "光罩往往得", "再做一次", "時間和錢", "都再花一遍。"],
  ["If the spec is wrong,", "the work after it", "may all be wasted;", "if it's only found", "after the chip is made,", "the masks often have to", "be made again,", "and time and money", "are spent all over again."],
  [("wrong", "規格寫錯", "hl"), ("waste", "可能都白做", ""), ("made", "晶片做出來", ""), ("mask", "光罩往往得", "hl"), ("again", "再做一次", "hl"), ("time", "時間和錢", "hl"), ("twice", "再花一遍", "hl")],
- ["越晚發現越貴"], ["All About Circuits〈First-pass silicon success…〉", "AnySilicon〈ASIC Design Flow〉"], 0.15),
+ ["越晚發現越貴"], ["電子業技術文章", "ASIC 設計流程指南"], 0.15),
 ("s7", "close", "所以這份文件要先吵清楚，才輪到畫藍圖。",
  ["所以這份文件", "要先吵清楚", "才輪到畫藍圖。"],
  ["So this document must be", "hashed out first,", "before the blueprint is drawn."],
@@ -156,11 +156,11 @@ for i in range(6):
     VIS.append(hid(f"bVeg{i}", T0, at_off("s3:buy", i * 10 - 14), 2))
     arrive(f"bVeg{i}", at_off("s3:buy", i * 10), 12, rebound=0.0, dy=7)
 arrive("fBook", "s3:chip", 1, rebound=0, dx=0) if False else None
-VIS.append({"layer": "fBook", "at": "s3:chip+6", "until": FAR, "dur": 70, "dx": 40})
+VIS.append({"layer": "fBook", "at": "s3:chip+6", "until": FAR, "dur": 70, "dx": 22})
 P["s3"] = {"zoom": [{"to": "feast", "at": "start-10", "dur": 1}],
- "shot": [shot("start", BX - 13.0, 5.2, 36.0, 34, 1), shot("count", BX + 3.0, 7.0, 24.0, 22, 30), shot("cook", BX + 13.0, 5.0, 26.0, 30, 30), shot("chip", FX - 3.0, 5.4, 62.0, 22, 30)],
- "run": [run("bWokPulse", "cook", "s3:chip", 6), run("bSteam", "cook", "s3:chip", 10)] + [run(f"fLamp{i}", at_off("chip", 22 + i * 12), "s4:start", 6) for i in range(5)],
- "labels": [lab("bTbl", "圓桌", "Round table", "blue", "feast", "count"), lab("bMenu", "點菜單", "Order sheet", "amber", "count", "cook"), lab("bWok", "廚師工作台", "Chef's station", "blue", "cook", "chip"), lab("fGate", "每一關", "Each stage", "amber", "gate", "end")],
+ "shot": [shot("start", BX - 13.0, 4.0, 64.0, 34, 1), shot("count", BX + 3.0, 7.0, 24.0, 22, 30), shot("cook", BX + 13.0, 5.0, 26.0, 30, 30), shot("chip", FX + 1.0, 5.0, 78.0, 22, 30)],
+ "run": [run("bWokPulse", "cook", "s3:chip", 6)] + [run(f"fLamp{i}", at_off("chip", 26 + i * 11), "s4:start", 6) for i in range(5)],
+ "labels": [lab("bTbl", "圓桌", "Round table", "blue", "feast", "count"), lab("bMenu", "點菜單", "Order sheet", "amber", "count", "cook-14"), lab("bWok", "廚師工作台", "Chef's station", "blue", "cook+6", "chip"), lab("fGate", "每一關", "Each stage", "amber", "gate", "end")],
  "overlay": [card("s3", "sp-menu", "辦桌單", "我們的比喻", {"feast": "feast", "count": "count", "budget": "budget", "chili": "chili", "cook": "cook", "buy": "buy"}, at="start", until="s3:chip"),
              card("s3", "sp-rule", "辦桌單＝規格書", "我們的比喻", {"chip": "chip", "gate": "gate", "spec": "spec"}, at="chip")]}
 # ── s4：天平（菜多了、料換便宜）→ 速度推高、面積長大、電量上升、散熱片冒熱氣 → 滑桿回到平衡點、規格書寫定 ──
@@ -172,9 +172,10 @@ VIS.append({"layer": "tKnob2", "at": "s4:power", "until": "s4:spec", "dur": 26, 
 VIS.append(hid("tDieBig", T0, "s4:area", 10)); VIS.append(hid("tChip", "s4:area", FAR, 10)); VIS.append(hid("tSinkB", T0, "s4:area", 10)); VIS.append(hid("tSink", "s4:area", FAR, 10))
 for i in range(3, 6): VIS.append(hid(f"tCell{i}", T0, at_off("s4:power", (i - 3) * 8), 6))
 VIS.append(hid("tSheet", T0, "s4:spec+10", 8))
+for i in range(3): VIS.append(hid(f"tPuff{i}", T0, at_off("s4:fast", 10 + i * 10), 8))
 P["s4"] = {"zoom": [{"to": "trade", "at": "start-10", "dur": 1}],
  "shot": [shot("start", TX - 15.0, 8.6, 26.0, 20, 1), shot("fast", CX0 + 3.0, 7.4, 44.0, 24, 36), shot("spec", TX - 1.0, 8.0, 70.0, 18, 36)],
- "run": [run("tBeamSwing", "dish+10", "s4:cheap", 30), run("tGradeFlip", "cheap", "s5:start", 26), run("tHeat", "fast", "s4:area", 10), run("tHeatB", "area", "s5:start", 10)],
+ "run": [run("tBeamSwing", "dish+10", "s4:cheap", 30), run("tGradeFlip", "cheap", "s5:start", 26)],
  "labels": [lab("tScale", "辦桌天平（比喻）", "Banquet scale (analogy)", "amber", "start+10", "fast"), lab("tSl", "三支滑桿", "Three sliders", "blue", "fast", "spec"), lab("tDie", "晶片面積", "Die area", "amber", "area", "spec")],
  "overlay": [card("s4", "sp-budget", "預算固定", "我們的比喻", {"pull": "pull", "fixed": "fixed", "dish": "dish", "cheap": "cheap"}, at="start", until="s4:fast"),
              card("s4", "sp-ppa", "速度↑ → 面積↑、耗電↑", "PPA", {"fast": "fast", "more": "more", "area": "area", "power": "power"}, at="fast", until="s4:spec"),
@@ -185,7 +186,7 @@ for i in range(6):
     arrive(f"mCard{i}", at_off(base, (i % 3) * 9 + 30), 36, rebound=0, dx=-21)
     VIS.append(hid(f"mCard{i}", at_off(base, (i % 3) * 9 + 68), FAR, 4))
 P["s5"] = {"zoom": [{"to": "origin", "at": "start-10", "dur": 1}],
- "shot": [shot("start", MX - 6.0, 5.6, 62.0, 16, 1)],
+ "shot": [shot("start", MX - 3.0, 7.0, 58.0, 16, 1)],
  "run": [], "labels": [lab("mBook", "規格書", "Spec sheet", "amber", "cust", "end")],
  "overlay": [card("s5", "sp-need", "條件從哪來", "", {"cond": "cond", "cust": "cust", "mkt": "mkt", "need": "need"}, at="start")]}
 # ── s6：晶圓紅叉蓋章 → 光罩架上幾片滑出、再一片片放入；沙漏翻轉、錢幣堆變矮 ──
@@ -197,14 +198,14 @@ for k, i in enumerate((2, 3, 4)):
     VIS.append(hid(f"rNew{i}", T0, at_off("s6:again", k * 9 - 2), 2)); arrive(f"rNew{i}", at_off("s6:again", k * 9), 18, rebound=0.04, dz=9)
 for k, i in enumerate((3, 2, 1)): VIS.append(hid(f"rCoin{i}", at_off("s6:twice", k * 8), FAR, 6))
 P["s6"] = {"zoom": [{"to": "late", "at": "start-10", "dur": 1}],
- "shot": [shot("start", RX - 12.0, 3.0, 26.0, 36, 1), shot("mask", RX + 10.0, 6.4, 50.0, 18, 36)],
+ "shot": [shot("start", RX - 13.0, 3.0, 62.0, 36, 1), shot("mask", RX + 9.0, 5.5, 72.0, 18, 36)],
  "run": [run("rHgFlip", "time", "s7:start", 30)],
- "labels": [lab("rWafer", "晶圓", "Wafer", "blue", "start+10", "mask"), lab("rCab", "光罩架", "Mask rack", "amber", "mask", "time"), lab("rGlass", "時間", "Time", "blue", "time", "end")],
+ "labels": [lab("rWafer", "晶圓", "Wafer", "blue", "start+10", "mask"), lab("rCab", "光罩架", "Mask rack", "amber", "mask", "time-20"), lab("rGlass", "時間", "Time", "blue", "time+4", "end")],
  "overlay": [card("s6", "sp-late", "寫錯的代價", "", {"wrong": "wrong", "waste": "waste", "made": "made"}, at="start", until="s6:mask"),
              card("s6", "sp-cost", "越晚發現越貴（示意）", "", {"mask": "mask", "again": "again", "time": "time", "twice": "twice"}, at="mask")]}
 # ── s7：規格書蓋「定案」章，推到繪圖桌（藍圖）──
 VIS.append(hid("dMark", T0, "s7:argue+8", 2)); VIS.append(hid("dStamp", T0, "s7:argue-12", 2))
-arrive("dStamp", "s7:argue", 10, rebound=0.0, dy=6); leave("dStamp", "s7:argue+16", 12, dy=6)
+arrive("dStamp", "s7:argue", 10, rebound=0.0, dy=6); leave("dStamp", "s7:argue+16", 12, dy=6); VIS.append(hid("dStamp", "s7:argue+30", FAR, 2))
 for l in ("dBook", "dMark"): VIS.append({"layer": l, "at": "s7:plan", "until": FAR, "dur": 30, "dx": 10, "dy": -0.4})
 P["s7"] = {"zoom": [{"to": "close", "at": "start-10", "dur": 1}],
  "shot": [shot("start", DX + 5.0, 8.6, 32.0, 30, 1), shot("plan-24", DX + 11.0, 4.0, 56.0, 30, 36)],
@@ -221,7 +222,7 @@ for sc in scenes:
     for l in sc["props"].get("labels", []):
         if l["until"] == "end": l["until"] = f"{nid}:voice-12"
 _stp = os.path.join(HERE, "shot_tune.json")
-FIXED = {"s5#0", "s7#1", "s8#0", "s8#1"}   # 全部手調：站內物件尺寸差很大，shot-tune 自動算會裁到
+FIXED = {"s3#0", "s3#3", "s5#0", "s6#0", "s6#1", "s7#1", "s8#0", "s8#1"}   # 全部手調：站內物件尺寸差很大，shot-tune 自動算會裁到
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):

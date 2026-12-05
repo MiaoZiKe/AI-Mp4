@@ -98,10 +98,11 @@ const Cost: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), mk = on(f, T
     <Chip x={520} y={CT + 116} w={400} h={70} t="時間和錢都再花一遍" a={Math.max(tm, tw)} px={32} c={RED} /></Sv></Card>); };
 const Stamp: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), dc = on(f, T(o, "doc")), ag = on(f, T(o, "argue")), pl = on(f, T(o, "plan"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <Doc x={50} y={CT + 10} a={dc} /><g opacity={ag}><rect x={64} y={CT + 52} width={70} height={36} fill="none" stroke={RED} strokeWidth={4} /></g>{TX(99, CT + 78, "定案", 26, ag, RED, "middle")}
-    {TX(30, CT + 176, "先吵清楚", 36, ag)}<Arr x1={200} y={CT + 70} x2={330} c={BLUE} />
-    <rect x={350} y={CT + 20} width={220} height={120} fill="#1F4FA8" stroke={DARK} strokeWidth={2.5} opacity={al(pl)} /><g stroke="#EAF2FF" strokeWidth={2} fill="none" opacity={al(pl)}><rect x={366} y={CT + 36} width={188} height={88} />{[0, 1, 2].map((i) => <line key={i} x1={376} y1={CT + 60 + i * 24} x2={540} y2={CT + 60 + i * 24} />)}</g>
-    {TX(350, CT + 176, "才輪到畫藍圖", 36, pl)}</Sv></Card>); };
+    <Doc x={50} y={CT + 10} a={dc} />
+    <g opacity={al(ag)}><rect x={190} y={CT + 30} width={130} height={56} fill="#FFFFFF" stroke={RED} strokeWidth={5} />{TX(255, CT + 68, "定案", 36, ag, RED, "middle")}</g>
+    {TX(30, CT + 176, "先吵清楚", 36, ag)}<Arr x1={340} y={CT + 58} x2={460} c={BLUE} />
+    <rect x={480} y={CT + 20} width={220} height={120} fill="#1F4FA8" stroke={DARK} strokeWidth={2.5} opacity={al(pl)} /><g stroke="#EAF2FF" strokeWidth={2} fill="none" opacity={al(pl)}><rect x={496} y={CT + 36} width={188} height={88} />{[0, 1, 2].map((i) => <line key={i} x1={506} y1={CT + 60 + i * 24} x2={674} y2={CT + 60 + i * 24} />)}</g>
+    {TX(480, CT + 176, "才輪到畫藍圖", 36, pl)}</Sv></Card>); };
 const Cta: React.FC<P> = ({ o, f, k }) => { const [W, Hh] = WH(o), kw = on(f, T(o, "kw")), sd = on(f, T(o, "send"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <g opacity={al(kw)}><rect x={30} y={CT + 40} width={560} height={120} fill="#FFF4DC" stroke={H.amber} strokeWidth={4} />{TX(310, CT + 120, "留言「規格書」", 56, kw, H.text, "middle")}</g>

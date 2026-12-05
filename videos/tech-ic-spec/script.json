@@ -161,8 +161,8 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "Synopsys〈What is ASIC Design?〉",
-    "AnySilicon〈ASIC Design Flow〉"
+    "EDA 廠商技術文",
+    "ASIC 設計流程指南"
    ],
    "props": {
     "hook": {
@@ -1012,6 +1012,48 @@
       "dur": 1
      },
      {
+      "layer": "tPuff0",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPuff0",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPuff1",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPuff1",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPuff2",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPuff2",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "tSliders",
       "at": "s1:start-40",
       "until": "s4:start",
@@ -1807,7 +1849,7 @@
       "at": "s3:chip+6",
       "until": "s9:start+400",
       "dur": 70,
-      "dx": 40
+      "dx": 22
      },
      {
       "layer": "tDish0",
@@ -1946,6 +1988,27 @@
       "layer": "tSheet",
       "at": "s1:start-40",
       "until": "s4:spec+10",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "tPuff0",
+      "at": "s1:start-40",
+      "until": "s4:fast+10",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "tPuff1",
+      "at": "s1:start-40",
+      "until": "s4:fast+20",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "tPuff2",
+      "at": "s1:start-40",
+      "until": "s4:fast+30",
       "opacity": 0,
       "dur": 8
      },
@@ -2230,6 +2293,13 @@
       "dy": 6
      },
      {
+      "layer": "dStamp",
+      "at": "s7:argue+30",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
       "layer": "dBook",
       "at": "s7:plan",
       "until": "s9:start+400",
@@ -2291,8 +2361,8 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "Synopsys 繁中〈什麼是客製化 IC〉",
-    "AnySilicon〈ASIC Design Flow〉"
+    "EDA 廠商技術文",
+    "ASIC 設計流程指南"
    ],
    "props": {
     "zoom": [
@@ -2484,8 +2554,8 @@
       "at": "start",
       "dur": 1,
       "x": 107.0,
-      "y": 3.06,
-      "d": 31.92,
+      "y": 4.0,
+      "d": 64.0,
       "elev": 34
      },
      {
@@ -2507,9 +2577,9 @@
      {
       "at": "chip",
       "dur": 30,
-      "x": 177.0,
-      "y": 4.07,
-      "d": 55.88,
+      "x": 181.0,
+      "y": 5.0,
+      "d": 78.0,
       "elev": 22
      }
     ],
@@ -2521,32 +2591,26 @@
       "until": "s3:chip"
      },
      {
-      "id": "bSteam",
-      "at": "cook",
-      "ramp": 10,
-      "until": "s3:chip"
-     },
-     {
       "id": "fLamp0",
-      "at": "chip+22",
+      "at": "chip+26",
       "ramp": 6,
       "until": "s4:start"
      },
      {
       "id": "fLamp1",
-      "at": "chip+34",
+      "at": "chip+37",
       "ramp": 6,
       "until": "s4:start"
      },
      {
       "id": "fLamp2",
-      "at": "chip+46",
+      "at": "chip+48",
       "ramp": 6,
       "until": "s4:start"
      },
      {
       "id": "fLamp3",
-      "at": "chip+58",
+      "at": "chip+59",
       "ramp": 6,
       "until": "s4:start"
      },
@@ -2573,7 +2637,7 @@
       "en": "Order sheet",
       "color": "amber",
       "at": "count",
-      "until": "cook",
+      "until": "cook-14",
       "cut": true
      },
      {
@@ -2581,7 +2645,7 @@
       "text": "廚師工作台",
       "en": "Chef's station",
       "color": "blue",
-      "at": "cook",
+      "at": "cook+6",
       "until": "chip",
       "cut": true
      },
@@ -2729,8 +2793,8 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "Synopsys〈What is PPA〉",
-    "Cadence 部落格〈HLS PPA〉"
+    "EDA 廠商 PPA 說明",
+    "設計技術部落格"
    ],
    "props": {
     "zoom": [
@@ -2777,18 +2841,6 @@
       "id": "tGradeFlip",
       "at": "cheap",
       "ramp": 26,
-      "until": "s5:start"
-     },
-     {
-      "id": "tHeat",
-      "at": "fast",
-      "ramp": 10,
-      "until": "s4:area"
-     },
-     {
-      "id": "tHeatB",
-      "at": "area",
-      "ramp": 10,
       "until": "s5:start"
      }
     ],
@@ -2944,8 +2996,8 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "Pragmatic Institute〈Writing the Market Requirements Document〉",
-    "QRA〈Semiconductor PRD〉"
+    "市場需求文件寫作指南",
+    "半導體 PRD 指南"
    ],
    "props": {
     "zoom": [
@@ -2959,9 +3011,9 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 294.0,
-      "y": 5.6,
-      "d": 62.0,
+      "x": 297.0,
+      "y": 7.0,
+      "d": 58.0,
       "elev": 16
      }
     ],
@@ -3063,8 +3115,8 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "All About Circuits〈First-pass silicon success…〉",
-    "AnySilicon〈ASIC Design Flow〉"
+    "電子業技術文章",
+    "ASIC 設計流程指南"
    ],
    "props": {
     "zoom": [
@@ -3078,17 +3130,17 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 348.0,
-      "y": 3.15,
-      "d": 67.99,
+      "x": 347.0,
+      "y": 3.0,
+      "d": 62.0,
       "elev": 36
      },
      {
       "at": "mask",
       "dur": 36,
-      "x": 370.0,
-      "y": 4.73,
-      "d": 61.1,
+      "x": 369.0,
+      "y": 5.5,
+      "d": 72.0,
       "elev": 18
      }
     ],
@@ -3116,7 +3168,7 @@
       "en": "Mask rack",
       "color": "amber",
       "at": "mask",
-      "until": "time",
+      "until": "time-20",
       "cut": true
      },
      {
@@ -3124,7 +3176,7 @@
       "text": "時間",
       "en": "Time",
       "color": "blue",
-      "at": "time",
+      "at": "time+4",
       "until": "s7:voice-12",
       "cut": true
      }
