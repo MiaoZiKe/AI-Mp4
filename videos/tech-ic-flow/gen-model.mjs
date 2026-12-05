@@ -7,7 +7,7 @@
 //   L 排電路（x 180）：④晶片版圖元件落位＋金屬線由短到長 ⑤驗收清單逐項打勾＋「全過」章（s4）
 //   M 光罩（x 240）：⑥檔案交件→光罩一層一片疊成一套；印刷底片錯一筆整疊都錯；晶圓出現紅框錯處→箭頭繞回再跑一輪、時鐘與錢幣（s5）
 //   B 點亮（x 300）：⑦測試板通電、示波器波形；放大鏡找問題、版本牌翻面 ⑧晶圓一片片出廠堆疊（s6）
-//   C 公司（x 360）：設計服務括號罩住④～⑧路段；矽智財區塊拼進②藍圖站（s7）
+//   C 公司（x 360）：設計服務括號罩住④～⑧路段；電路授權區塊拼進②藍圖站（s7）
 //   R 回顧（x 420）：八關站牌全亮，①再亮一次（s8）
 // 外觀擬真、無品牌、不畫任何人；3D 全程不放文字貼圖（文字只在 2D 卡與標籤）。隨機一律用 seeded rnd。
 import fs from "node:fs";
@@ -334,15 +334,15 @@ const SIGN = (p, n, x, z = -8.8, y0 = 8.6) => {
 
 // ═════ 站 A：起點（x 0）═════
 FL("a", XA, 21);
-LAY("aPhone", [5, 1.6, XA - 8.6, 0.6]); LAY("aSrv", [9, 2, XA, 1.0]); LAY("aDisp", [2.4, 13, XA + 9.5, 0.5]);
+LAY("aPhone", [5, 1.6, XA - 8.6, 0.6]); LAY("aSrv", [9, 2, XA, 1.0]); LAY("aDisp", [10.4, 2.4, XA + 10.2, 0.5]);
 CHIP("aPh", "aPhone", XA - 8.6, 0.08, 1.8, 4.6, 4.6, { t: 0.2, lid: 0.74, lt: 0.26, nb: 12, lmat: "die" });
 BOX("aPhLz", "aPhone", XA - 8.6 - 0.8, XA - 8.6 + 0.8, 0.54, 0.556, 1.8 - 0.8, 1.8 + 0.8, "steel2");   // 雷射刻字區（空白）
 CHIP("aSv", "aSrv", XA, 0.08, 0.4, 8.8, 8.8, { t: 0.26, lid: 0.9, lt: 0.85, nb: 16, lmat: "lid" });
 PA("aSvScr", "aSrv", "cyl", [0.16, 0.06], [[-3.4, -3.4], [3.4, -3.4], [-3.4, 3.4], [3.4, 3.4]].map(([a, b]) => [XA + a, 1.22, 0.4 + b]), "steel");
 PA("aSvGr", "aSrv", "box", [6.8, 0.02, 0.1], [-2.4, -1.2, 0, 1.2, 2.4].map((d) => [XA, 1.2, 0.4 + d]), "seam");
 BOX("aSvLz", "aSrv", XA - 1.6, XA + 1.6, 1.2, 1.215, 0.4 - 1.0, 0.4 + 1.0, "steel2");
-CHIP("aDp", "aDisp", XA + 9.5, 0.08, 0.4, 2.2, 13, { t: 0.16, lid: 0.9, lt: 0.18, nb: 6, lmat: "die" });
-PA("aDpPad", "aDisp", "box", [0.12, 0.03, 0.3], Array.from({ length: 24 }, (_, i) => [XA + 9.5 + (i % 2 ? 1.04 : -1.04), 0.27, 0.4 - 5.75 + Math.floor(i / 2) * 1.0]), "padAu");
+CHIP("aDp", "aDisp", XA + 10.2, 0.08, 0.4, 10.4, 2.2, { t: 0.16, lid: 0.9, lt: 0.18, nb: 6, lmat: "die" });
+PA("aDpPad", "aDisp", "box", [0.3, 0.03, 0.12], Array.from({ length: 24 }, (_, i) => [XA + 10.2 - 4.6 + Math.floor(i / 2) * 0.84, 0.27, 0.4 + (i % 2 ? 1.04 : -1.04)]), "padAu");
 LAY("aRow0", [18, 1, XA - 9, 0.3]); LAY("aRow1", [18, 1, XA + 9, 0.3]);
 for (const k of [0, 1]) {
   const pts = Array.from({ length: 5 }, (_, i) => [XA - 10.8 + (k * 5 + i) * 2.4, 0.16, -6.4]);
@@ -350,7 +350,7 @@ for (const k of [0, 1]) {
   PA(`aRl${k}`, `aRow${k}`, "box", [1.3, 0.2, 1.3], pts.map(([a, b, c]) => [a, 0.34, c]), "die");
 }
 for (const [id, lid] of [["aPhHi", "aPhLid"], ["aSvHi", "aSvLid"], ["aDpHi", "aDpLid"]]) actions[id] = { type: "pulse", _說明: "念到哪顆晶片就亮哪顆（亮了留到幕尾）", parts: [lid], color: "bpC", glow: 1.1, freq: 0.01, halo: 0.5, steady: true };
-Object.assign(anchors, { aPh: A("aPhone", [XA - 8.6, 0.7, 1.8], -60, -110), aSv: A("aSrv", [XA, 1.2, 0.4], 0, -120), aDp: A("aDisp", [XA + 9.5, 0.5, 0.4], 0, -170) });
+Object.assign(anchors, { aPh: A("aPhone", [XA - 8.6, 0.7, 1.8], -60, -110), aSv: A("aSrv", [XA, 1.2, 0.4], 0, -120), aDp: A("aDisp", [XA + 10.2, 0.5, 0.4], 40, -110) });
 
 // ═════ 站 H：蓋房子（x 60）═════
 FL("h", XH, 21);
@@ -540,10 +540,10 @@ PA("mPrLg", "mPress", "box", [0.5, 0.4, 0.5], [[PRX - 4.2, 0.2, -2.3], [PRX + 2.
 for (let i = 0; i < 3; i++) HXC(`mPrRl${i}`, "mPress", 0.55, PRX - 4.0, PRX + 2.0, 1.4 + i * 0.7, 1.45, "roller");
 BOX("mPrSl", "mPress", PRX - 4.4, PRX - 3.2, 0.9, 1.0, 1.4, 4.2, "steel2");   // 進紙板
 BOX("mPrOut", "mPress", PRX + 2.5, PRX + 6.2, 0.45, 0.55, -1.0, 1.8, "steel2");  // 出紙盤
-BOX("mFlmB", "mFilm", PRX - 5.0, PRX - 1.0, 4.4, 7.8, 0.0, 0.05, "pet");
-PA("mFlmL", "mFilm", "box", [0.8, 0.5, 0.02], [[PRX - 4.2, 7.0, 0.06], [PRX - 3.0, 7.0, 0.06], [PRX - 4.2, 5.8, 0.06], [PRX - 3.0, 5.8, 0.06], [PRX - 1.8, 6.4, 0.06]], "ink");
-P({ id: "mFlmX", layer: "mFilm", shape: "box", size: [1.2, 0.12, 0.03], pos: [R2(PRX - 1.8), 5.0, 0.07], rot: [0, 0, 30], mat: "cross" });
-P({ id: "mFlmY", layer: "mFilm", shape: "box", size: [1.2, 0.12, 0.03], pos: [R2(PRX - 1.8), 5.0, 0.07], rot: [0, 0, -30], mat: "cross" });
+BOX("mFlmB", "mFilm", PRX - 5.0, PRX - 1.0, 3.7, 7.1, 0.0, 0.05, "paper");
+PA("mFlmL", "mFilm", "box", [0.8, 0.5, 0.02], [[PRX - 4.2, 6.3, 0.06], [PRX - 3.0, 6.3, 0.06], [PRX - 4.2, 5.1, 0.06], [PRX - 3.0, 5.1, 0.06], [PRX - 1.8, 5.7, 0.06]], "ink");
+P({ id: "mFlmX", layer: "mFilm", shape: "box", size: [1.2, 0.12, 0.03], pos: [R2(PRX - 1.8), 4.3, 0.07], rot: [0, 0, 30], mat: "cross" });
+P({ id: "mFlmY", layer: "mFilm", shape: "box", size: [1.2, 0.12, 0.03], pos: [R2(PRX - 1.8), 4.3, 0.07], rot: [0, 0, -30], mat: "cross" });
 for (let i = 0; i < 8; i++) { LAY(`mPp${i}`, [3.2, 0.3, PRX + 4.4, 0.7 + i * 0.1]);
   BOX(`mPpS${i}`, `mPp${i}`, PRX + 2.9, PRX + 5.9, 0.55 + i * 0.1, 0.63 + i * 0.1, -0.8, 1.6, "paper");
   P({ id: `mPpA${i}`, layer: `mPp${i}`, shape: "box", size: [1.0, 0.02, 0.1], pos: [R2(PRX + 4.4), R2(0.65 + i * 0.1), 0.4], rot: [0, 30, 0], mat: "cross" });
@@ -551,7 +551,7 @@ for (let i = 0; i < 8; i++) { LAY(`mPp${i}`, [3.2, 0.3, PRX + 4.4, 0.7 + i * 0.1
 actions.mPrRoll = { type: "rotate", _說明: "印刷機滾筒起轉加速、停轉減速", parts: [0, 1, 2].map((i) => `mPrRl${i}`), axis: [1, 0, 0], rps: -1.6, rampSpin: true, pivots: Object.fromEntries([0, 1, 2].map((i) => [`mPrRl${i}`, [PRX - 1.0, 1.4 + i * 0.7, 1.45]])) };
 // 晶圓（紅框錯處）、換光罩繞回再跑一輪的圈、時鐘與錢幣
 const WFX = XM - 4;
-LAY("mWafer", [7, 1, WFX, 0.6]); LAY("mBug", [1.4, 0.4, WFX + 1.2, 0.8]); LAY("mLoop", [8, 1, WFX, 0.5]); LAY("mClock", [3, 3, WFX - 5, 3.8]); LAY("mCoin", [3, 3, WFX + 5, 3.8]);
+LAY("mWafer", [7, 1, WFX, 0.6]); LAY("mBug", [1.4, 0.4, WFX + 1.2, 0.8]); LAY("mLoop", [8, 1, WFX, 0.5]); LAY("mClock", [3, 3, WFX - 4.4, 3.8]); LAY("mCoin", [3, 3, WFX + 4.4, 3.8]);
 VC("mWfD", "mWafer", 3.2, 0.1, 0.3, "si", { x: WFX, z: 0.4 }); VC("mWfG", "mWafer", 3.2, 0.3, 0.34, "die2", { x: WFX, z: 0.4 });
 { const dies = []; for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) if (Math.hypot(i * 0.5, j * 0.5) < 2.8) dies.push([R2(WFX + i * 0.52), 0.36, R2(0.4 + j * 0.52)]);
   PA("mWfDie", "mWafer", "box", [0.44, 0.04, 0.44], dies, "inter"); }
@@ -562,13 +562,13 @@ P({ id: "mLpRing", layer: "mLoop", shape: "tube", size: [4.6, 4.3, 0.12], rot: V
 SPH("mLpDot", "mLoop", 0.35, WFX + 4.45, 0.4, 0.4, "okGlow");
 P({ id: "mLpHd", layer: "mLoop", shape: "box", size: [0.9, 0.12, 0.35], pos: [R2(WFX + 4.45), 0.4, R2(0.4 - 0.5)], rot: [0, 0, 0], mat: "okGlow" });
 actions.mLoop = { type: "rotate", _說明: "箭頭繞回⑥再跑一輪：勻速繞圈", parts: ["mLpDot", "mLpHd"], axis: [0, 1, 0], rps: 0.5, rampSpin: true, pivots: { mLpDot: [WFX, 0.4, 0.4], mLpHd: [WFX, 0.4, 0.4] } };
-ZC("mClkF", "mClock", 1.5, -0.1, 0.2, WFX - 5, 3.8, "dial"); ZC("mClkR", "mClock", 1.62, -0.14, 0.12, WFX - 5, 3.8, "chrome");
-P({ id: "mClkH", layer: "mClock", shape: "box", size: [0.14, 0.9, 0.05], pos: [WFX - 5, 4.2, 0.24], mat: "ink" }); P({ id: "mClkM", layer: "mClock", shape: "box", size: [0.1, 1.2, 0.05], pos: [WFX - 5, 4.35, 0.28], mat: "cross" });
-actions.mClk = { type: "rotate", _說明: "時鐘分針轉動", parts: ["mClkM"], axis: [0, 0, 1], rps: -0.35, rampSpin: true, pivots: { mClkM: [WFX - 5, 3.8, 0.28] } };
-for (let i = 0; i < 3; i++) ZC(`mCn${i}`, "mCoin", 0.95, -0.1 - i * 0.18, 0.1 - i * 0.18, WFX + 5 + i * 0.15, 3.8 - i * 0.15, "gold");
-ZC("mCnR", "mCoin", 0.62, 0.1, 0.14, WFX + 5, 3.8, "padAu");
+ZC("mClkF", "mClock", 1.5, -0.1, 0.2, WFX - 4.4, 3.8, "dial"); ZC("mClkR", "mClock", 1.62, -0.14, 0.12, WFX - 4.4, 3.8, "chrome");
+P({ id: "mClkH", layer: "mClock", shape: "box", size: [0.14, 0.9, 0.05], pos: [WFX - 4.4, 4.2, 0.24], mat: "ink" }); P({ id: "mClkM", layer: "mClock", shape: "box", size: [0.1, 1.2, 0.05], pos: [WFX - 4.4, 4.35, 0.28], mat: "cross" });
+actions.mClk = { type: "rotate", _說明: "時鐘分針轉動", parts: ["mClkM"], axis: [0, 0, 1], rps: -0.35, rampSpin: true, pivots: { mClkM: [WFX - 4.4, 3.8, 0.28] } };
+for (let i = 0; i < 3; i++) ZC(`mCn${i}`, "mCoin", 0.95, -0.1 - i * 0.18, 0.1 - i * 0.18, WFX + 4.4 + i * 0.15, 3.8 - i * 0.15, "gold");
+ZC("mCnR", "mCoin", 0.62, 0.1, 0.14, WFX + 4.4, 3.8, "padAu");
 SIGN("m", 6, MKX, -8.8, 9.0);
-Object.assign(anchors, { mMask: A("mMk4", [MKX, 4.6, 0.2], 60, -100), mFilm: A("mFilm", [PRX - 3, 7.8, 0.0], -60, -100), mWafer: A("mWafer", [WFX, 0.6, -2.8], 0, -110) });
+Object.assign(anchors, { mMask: A("mMk4", [MKX, 4.6, 0.2], 60, -100), mFilm: A("mFilm", [PRX - 3, 7.1, 0.0], -60, -100), mWafer: A("mWafer", [WFX, 0.6, -2.8], 0, -110) });
 
 // ═════ 站 B：點亮・改版（x 300）═════
 FL("b", XB, 32);
@@ -646,7 +646,7 @@ PA("cIpPl", "cIpSign", "box", [0.14, 2.6, 0.14], [[CBX - 2.0, 10.1, CBZ - 0.1], 
 BOX("cArS", "cArrow", CBX - 0.14, CBX + 0.14, 9.2, 11.0, CBZ + 0.2, CBZ + 0.4, "mark");
 P({ id: "cArH", layer: "cArrow", shape: "box", size: [0.8, 0.8, 0.2], pos: [CBX, 9.0, CBZ + 0.3], rot: [0, 0, 45], mat: "mark" });
 actions.cBrHi = { type: "pulse", _說明: "設計服務括號亮起", parts: ["cBrSg"], color: "bpC", glow: 0.9, freq: 0.01, halo: 0.4, steady: true };
-actions.cIpHi = { type: "pulse", _說明: "矽智財招牌亮起", parts: ["cIpS"], color: "bpC", glow: 0.9, freq: 0.01, halo: 0.4, steady: true };
+actions.cIpHi = { type: "pulse", _說明: "電路授權招牌亮起", parts: ["cIpS"], color: "bpC", glow: 0.9, freq: 0.01, halo: 0.4, steady: true };
 SIGN("c", 2, CBX - 7.4, -8.8, 5.6);
 Object.assign(anchors, { cBrace: A("cBrace", [XC + 5.5, 14.8, -2], 0, -100), cIp: A("cIpSign", [CBX, 13.4, CBZ], 0, -100), cBp: A("cBp", [CBX, 9.8, CBZ], 70, -90) });
 
@@ -670,7 +670,7 @@ actions.rS1Hi = { type: "pulse", _說明: "念到「規格書」①再亮一次�
 
 // ═════ 站 H 動作＋輸出 ═════
 const model = {
-  name: "示意 IC 流程：晶片之路八關（起點三顆晶片、蓋房子工地、設計桌、版圖與驗收清單、光罩與印刷底片、點亮測試與晶圓出廠、設計服務與矽智財招牌、八關回顧）",
+  name: "示意 IC 流程：晶片之路八關（起點三顆晶片、蓋房子工地、設計桌、版圖與驗收清單、光罩與印刷底片、點亮測試與晶圓出廠、設計服務與電路授權招牌、八關回顧）",
   unit: "示意", size: { w: 40, h: 24, r: 0.6, t: 30 }, palette, materials, partNames: {},
   layers, parts, anchors, actions,
   pose: { yaw0: 0, yawIso: 0, drift: 0 }, camera: { stand: { d: 70, elev: 20, y: 11 } },

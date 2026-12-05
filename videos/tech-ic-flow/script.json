@@ -85,7 +85,7 @@
    },
    {
     "id": "co",
-    "label": "設計服務與矽智財",
+    "label": "設計服務與電路授權",
     "en": "SERVICES AND IP",
     "field": "6 m",
     "ruler": "2 m",
@@ -198,25 +198,25 @@
      {
       "at": "start-30",
       "dur": 1,
-      "x": -0.2,
+      "x": 2.0,
       "y": 0.0,
-      "d": 78.0,
+      "d": 80.0,
       "elev": 45
      },
      {
       "at": "start",
       "dur": 90,
-      "x": -0.2,
+      "x": 2.0,
       "y": 0.0,
-      "d": 72.0,
+      "d": 74.0,
       "elev": 40
      },
      {
       "at": "road-14",
       "dur": 40,
-      "x": -0.2,
+      "x": 2.0,
       "y": 0.0,
-      "d": 76.0,
+      "d": 78.0,
       "elev": 34
      }
     ],
@@ -262,6 +262,15 @@
       "en": "AI server",
       "color": "amber",
       "at": "srv",
+      "until": "road-14",
+      "cut": true
+     },
+     {
+      "part": "aDp",
+      "text": "螢幕",
+      "en": "Display",
+      "color": "blue",
+      "at": "disp-6",
       "until": "road-14",
       "cut": true
      }
@@ -4328,7 +4337,7 @@
       "dur": 30,
       "x": 236,
       "y": 0.9,
-      "d": 40.0,
+      "d": 32.0,
       "elev": 36
      }
     ],
@@ -4746,8 +4755,8 @@
      },
      {
       "part": "cIp",
-      "text": "矽智財",
-      "en": "IP blocks",
+      "text": "現成電路區塊",
+      "en": "Ready-made blocks",
       "color": "amber",
       "at": "ip+10",
       "until": "s8:voice-12",
@@ -4790,7 +4799,7 @@
       "w": 952,
       "h": 330,
       "avoid": false,
-      "title": "矽智財：力旺",
+      "title": "電路授權：力旺",
       "tag": "",
       "t": {
        "ip": {

@@ -1,7 +1,7 @@
 // 2026/12/05 tech-ic-flow：IC 上游系列第 1 集「一顆晶片從想法到大量生產，要過哪幾關？」的 2D 示意卡（overlay `section` 的 kind 以 "icf-" 開頭，Hud.tsx 轉過來）。寫法照 HudCompare.tsx。
 //   icf-hook 封面問句＋三顆晶片＋一條路｜icf-house 蓋房子＝晶片設計、營造廠＝晶圓廠、前幾關都在電腦裡｜icf-design ①規格書 ②畫藍圖（RTL）③反覆檢查（驗證）｜
 //   icf-layout ④排電路（擺放、繞線）⑤總驗收（簽核）｜icf-mask ⑥交件・做光罩（投片）、光罩＝底片、改光罩＝花時間也花錢｜icf-bring ⑦點亮・改版 ⑧大量生產｜
-//   icf-co1 設計服務：創意電子、世芯（罩住④～⑧）｜icf-co2 矽智財：力旺（指向②藍圖）｜icf-recap 八關總覽條（①規格書再亮一次）｜icf-cta 留言「晶片流程」。
+//   icf-co1 設計服務：創意電子、世芯（罩住④～⑧）｜icf-co2 電路授權：力旺（指向②藍圖）｜icf-recap 八關總覽條（①規格書再亮一次）｜icf-cta 留言「晶片流程」。
 // 公司名只有創意電子、世芯、力旺三家；Commons 與官網都沒有原檔（tech-upstream assets.md 同結論）→ 白底深色字文字名牌，不仿商標、不重畫 LOGO。不畫人、不放英文句子（RTL 只放標籤）。
 import React from "react";
 import { FONT_ZH } from "../../theme";
@@ -173,7 +173,7 @@ const Co1: React.FC<P> = ({ o, f, k }) => {
       <text x={630} y={CT + 242} textAnchor="middle" style={zh(28, H.text, 900)}>排電路到大量生產（4～8）</text></g>
   </Sv></Card>);
 };
-// ── icf-co2：矽智財：力旺（現成的記憶體電路區塊拼進②藍圖）──
+// ── icf-co2：電路授權：力旺（現成的記憶體電路區塊拼進②藍圖）──
 const Co2: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, a1 = on(f, T(o, "ip")), rd = grow(f, T(o, "ready"), 30), me = on(f, T(o, "mem"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>

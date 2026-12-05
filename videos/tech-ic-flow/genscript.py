@@ -148,9 +148,9 @@ P = {}
 VIS += [hid("aRow0", T0, "s1:mass", 6), hid("aRow1", T0, at_off("s1:mass", 8), 6)]
 leave("aPhone", "s1:road-8", 30, dx=2.2, dz=-1.4); leave("aDisp", "s1:road-8", 30, dx=-2.2)
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", XA - 0.2, 0.0, 78.0, 45, 1), shot("start", XA - 0.2, 0.0, 72.0, 40, 90), shot("road-14", XA - 0.2, 0.0, 76.0, 34, 40)],
+ "shot": [shot("start-30", XA + 2.0, 0.0, 80.0, 45, 1), shot("start", XA + 2.0, 0.0, 74.0, 40, 90), shot("road-14", XA + 2.0, 0.0, 78.0, 34, 40)],
  "run": [run("aPhHi", "phone", "s2:start", 6), run("aSvHi", "srv", "s2:start", 6), run("aDpHi", "disp", "s2:start", 6), run("aRoadHi", "road", "s2:start", 12)],
- "labels": [lab("aPh", "手機", "Phone", "blue", "phone", "road-14"), lab("aSv", "AI 伺服器", "AI server", "amber", "srv", "road-14")],
+ "labels": [lab("aPh", "手機", "Phone", "blue", "phone", "road-14"), lab("aSv", "AI 伺服器", "AI server", "amber", "srv", "road-14"), lab("aDp", "螢幕", "Display", "blue", "disp-6", "road-14")],
  "overlay": [card("s1", "icf-hook", "一顆晶片，要過哪幾關？", "", {"chip": "chip", "mass": "mass", "gates": "gates", "phone": "phone", "srv": "srv", "disp": "disp", "road": "road"}, at="start")]}
 # ── s2：需求便條→藍圖一層層畫出→驗圖章壓下（回彈）→ 營造廠塔吊起轉、樓板上去 → 藍圖疊進電腦螢幕、檔案沿路送往遠方 ──
 VIS += [hid("hNote", T0, "s2:need", 6), hid("hEasel", T0, "s2:draw-8", 6), hid("hEasel", "s2:chip", FAR, 8)]
@@ -197,7 +197,7 @@ for i in range(8): VIS.append(hid(f"mPp{i}", T0, at_off("s5:wrong", i * 4), 1));
 kmark("m", 6, "s5:mask+36")
 for l in ["mFab", "mMaskBase", "mPress", "mFilm", "mS6", "mK6"] + [f"mMk{k}" for k in range(5)] + [f"mPp{i}" for i in range(8)]: VIS.append(hid(l, "s5:made-9", FAR, 10))   # 鏡頭移到晶圓時，工廠牆、光罩、印刷機淡出（讓 shot-tune 只框晶圓、時鐘、錢幣）
 P["s5"] = {"zoom": [{"to": "mask", "at": CC, "dur": 1}],
- "shot": [shot("start", XM - 3.0, 4.5, 76.0, 14, 1), shot("film+6", PRX - 1.0, 4.5, 30.0, 16, 30), shot("made-8", WFX, 0.9, 40.0, 36, 30)],
+ "shot": [shot("start", XM - 3.0, 4.5, 76.0, 14, 1), shot("film+6", PRX - 1.0, 4.5, 30.0, 16, 30), shot("made-8", WFX, 0.9, 32.0, 36, 30)],
  "run": [run("mLit6", "mask", "s6:start", 6), run("mPrRoll", "film", "s5:made", 20), run("mLoop", "redo", "s6:start", 20), run("mClk", "cost", "s6:start", 10)],
  "labels": [lab("mFilm", "底片", "Film", "amber", "film+8", "made-10")],
  "overlay": [card("s5", "icf-mask", "交件・做光罩", "", {"sub": "sub", "mask": "mask", "film": "film", "redo": "redo", "loop": "loop", "cost": "cost"}, at="start")]}
@@ -224,9 +224,9 @@ P["s7"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
  "shot": [shot("start", XC + 5.5, 6.0, 76.0, 10, 1), shot("ip", CBX, 7.0, 30.0, 10, 30)],
  "run": [run("cLit4", "start", "s7:ip", 6), run("cLit5", "start+4", "s7:ip", 6), run("cLit6", "start+8", "s7:ip", 6), run("cLit7", "start+12", "s7:ip", 6), run("cLit8", "start+16", "s7:ip", 6),
          run("cBrHi", "guc", "s7:ip", 6), run("cIpHi", "ip", "s8:start", 6), run("cLit2", "ip", "s8:start", 6)],
- "labels": [lab("cBrace", "設計服務", "Design services", "blue", "guc", "ip"), lab("cIp", "矽智財", "IP blocks", "amber", "ip+10", "end")],
+ "labels": [lab("cBrace", "設計服務", "Design services", "blue", "guc", "ip"), lab("cIp", "現成電路區塊", "Ready-made blocks", "amber", "ip+10", "end")],
  "overlay": [card("s7", "icf-co1", "設計服務：創意電子、世芯", "", {"guc": "guc", "alc": "alc", "lay": "lay"}, at="start", until="s7:ip"),
-             card("s7", "icf-co2", "矽智財：力旺", "", {"ip": "ip", "ready": "ready", "mem": "mem"}, at="ip")]}
+             card("s7", "icf-co2", "電路授權：力旺", "", {"ip": "ip", "ready": "ready", "mem": "mem"}, at="ip")]}
 # ── s8：拉遠，八關站牌由左到右依序亮起、打勾；念到「規格書」①再亮一次 ──
 for n in range(1, 9): kmark("r", n, at_off("s8:start", (n - 1) * 5 + 8))
 P["s8"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
@@ -249,7 +249,7 @@ for sc in scenes:
 lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": ""}
 levels = [lv("hook", "一顆晶片要過哪幾關", "CHIP JOURNEY", "5 m", "1 m"), lv("house", "比喻：蓋房子", "BUILDING A HOUSE", "5 m", "1 m"), lv("design", "設計三關", "DESIGN GATES", "4 m", "1 m"),
           lv("layout", "排電路與總驗收", "LAYOUT AND SIGN-OFF", "4 m", "1 m"), lv("mask", "光罩與印刷底片", "MASK AND FILM", "5 m", "1 m"), lv("bring", "點亮與改版", "BRING-UP", "5 m", "1 m"),
-          lv("co", "設計服務與矽智財", "SERVICES AND IP", "6 m", "2 m"), lv("end", "八關回顧", "EIGHT GATES", "8 m", "2 m")]
+          lv("co", "設計服務與電路授權", "SERVICES AND IP", "6 m", "2 m"), lv("end", "八關回顧", "EIGHT GATES", "8 m", "2 m")]
 levels[0]["handoff3D"] = True
 out = {"slug": SLUG, "title": "一顆晶片從想法到大量生產，要過哪幾關？（IC 上游系列第 1 集）（科技透明圈）", "asOf": "2026/12/05", "stage": "three", "styleVersion": 3, "seriesFirst": True,
        "_開場豁免": "IC 上游系列第 1 集（系列第一支，#103）：獨立開場、不接上一集（#104），開場用問句鉤子；kicker 寫「IC 上游系列・流程總覽」。",
@@ -259,9 +259,18 @@ out = {"slug": SLUG, "title": "一顆晶片從想法到大量生產，要過哪�
        "cover": {"title": ["一顆晶片", "要過哪幾關？"], "sub": "八關總覽", "frame": 150}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
 # ── 禁用字（畫面字＋念稿，#122②）：script.json 全文＋HudIcFlow.tsx 全文 ──
-BAN_SCREEN = ["大廠", "龍頭", "最大", "最高", "冠軍", "主要是", "專做", "下一集", "下一支", "下一步", "接著看", "前一集", "上集"]
-_blob = open(os.path.join(HERE, "script.json")).read() + open(os.path.join(HERE, "..", "..", "src", "components", "three", "HudIcFlow.tsx")).read()
+BAN_SCREEN = ["大廠", "龍頭", "最大", "最高", "冠軍", "主要是", "專做", "下一集", "下一支", "下一步", "接著看", "前一集", "上集", "矽", "量產", "種"]
+def _leaves(o):
+    if isinstance(o, str): yield o
+    elif isinstance(o, dict):
+        for k, v in o.items(): yield from _leaves(v)
+    elif isinstance(o, list):
+        for v in o: yield from _leaves(v)
+_tsx = open(os.path.join(HERE, "..", "..", "src", "components", "three", "HudIcFlow.tsx")).read()
+_screen = list(_leaves(out)) + [_tsx]   # labels、cards、levels、chapter、字幕、HUD 內文（HudIcFlow.tsx 全文）
+_blob = "\n".join(_screen)
 hits = [b for b in BAN_SCREEN if b in _blob]
+print(f"畫面字禁用字掃描：{len(_screen)} 段字串（labels、cards、levels、字幕、HudIcFlow.tsx 全文）× {len(BAN_SCREEN)} 詞，命中 {len(hits)} 筆")
 bad = []
 for s in scenes:
     t = s.get("tts") or ""
