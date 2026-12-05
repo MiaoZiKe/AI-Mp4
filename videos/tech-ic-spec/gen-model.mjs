@@ -303,7 +303,7 @@ Object.assign(materials, {
   rackSl: M("std", "rackSl", { rough: 0.5, metal: 0.5, env: 0.4 }), stamp: M("std", "stampC", { rough: 0.5, metal: 0.1, emissive: "stampC", ei: 0.3 }), gate: M("std", "gateC", { rough: 0.4, metal: 0.6, env: 0.5 }), tent: M("std", "tentC", { rough: 0.8, metal: 0 }), lantern: M("std", "lanternC", { rough: 0.5, metal: 0, emissive: "lanternC", ei: 0.5 }),
 });
 const FLOORBG = (pre, X, w, mat = "floor") => { LAY(`${pre}Room`, [w, 2, X, 0], true); BOX(`${pre}Floor`, `${pre}Room`, X - w / 2, X + w / 2, -0.05, 0, -14, 16, mat); BOX(`${pre}Wall`, `${pre}Room`, X - w / 2, X + w / 2, 0, 36, -14.4, -14, "wall");
-  PA(`${pre}Seam`, `${pre}Room`, "box", [w, 0.01, 0.05], Array.from({ length: 10 }, (_, i) => [X, 0.003, -13 + i * 3]), "seam"); };
+  /* 12-06：地板縫線（0.01×0.05 的細長板，與地板共面、逐幀閃爍）已移除 */ };
 // 規格書（合上）：封面、書背、紙頁側邊、側邊索引標籤；底面中心 (x,y,z)，寬 w 高 h（立面）厚 t；平放（封面朝 +y）
 const BOOK = (id, layer, x, y, z, w = 5, d = 7, t = 0.9) => {
   BOX(`${id}Pg`, layer, x - w / 2, x + w / 2, y + 0.08, y + t - 0.08, z - d / 2 + 0.1, z + d / 2 - 0.05, "paper");
@@ -636,7 +636,7 @@ const model = {
   unit: "示意", size: { w: 40, h: 24, r: 0.6, t: 30 }, palette, materials, partNames: {},
   layers, parts, anchors, actions,
   pose: { yaw0: 0, yawIso: 0, drift: 0 }, camera: { stand: { d: 70, elev: 20, y: 11 } },
-  fx: { dpr: 1, srcPx: 30, shadows: 0, fog: false, dust: false, vaporSprites: false, shimmer: false },
+  fx: { dpr: 1, srcPx: 30, shadows: 0, fog: false, dust: false, vaporSprites: false, shimmer: false, msaa: true },
   info: { DX, KX, BX, FX, TX, MX, RX, ...info },
 };
 fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model, null, 1) + "\n");

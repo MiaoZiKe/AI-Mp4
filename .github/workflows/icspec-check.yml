@@ -175,8 +175,21 @@ jobs:
           B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
           if ldd "$B" | grep -q "not found"; then npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
           echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"
+      - name: 配音版時間軸指到的音檔放靜音佔位（只為讓抽格程式載入；畫面不依賴音檔）
+        run: |
+          python3 - <<'PY'
+          import json, os, wave
+          tl = json.load(open("videos/tech-ic-spec/timeline.json"))
+          for s in tl["scenes"]:
+              a = s.get("audio")
+              if a:
+                  p = os.path.join("public", a); os.makedirs(os.path.dirname(p), exist_ok=True)
+                  if not os.path.exists(p):
+                      w = wave.open(p, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(b"\x00\x00" * 24000); w.close()
+          PY
       - name: 渲染這一段（無聲；render-ranges 內含逐段撕裂幀檢查）
         run: |
+          set -o pipefail
           mkdir -p out/seg
           export DISABLE_FROM_SURFACE=1
           python3 -c "import numpy" 2>/dev/null || pip3 install -q --user numpy
@@ -205,7 +218,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: "icspec-seg-*", path: seg, merge-multiple: true }
       - uses: actions/checkout@v4
-        with: { path: _tools, sparse-checkout: scripts/three }
+        with:
+          path: _tools
+          sparse-checkout: |
+            scripts/three
+            videos/tech-ic-spec/timeline.json
+            videos/tech-ic-spec/ci/voiced/tech-ic-spec-voiced-preview.mp4
       - name: 接起來（1080x1920、30fps、無聲）、驗幀數、整支再查撕裂幀、算 md5
         run: |
           set -e
@@ -215,10 +233,14 @@ jobs:
           NV=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 tech-ic-spec-silent.mp4)
           [ "$NV" = "${{ needs.prepare.outputs.total }}" ] || { echo "::error::幀數 $NV 不等於 ${{ needs.prepare.outputs.total }}"; exit 1; }
           set +e; python3 _tools/scripts/three/torn-check.py tech-ic-spec-silent.mp4 --json torn.json | tail -3; TC=${PIPESTATUS[0]}; set -e
+          # 旁白已核准（lessons #134）：音軌直接沿用 fce6684 有聲預覽裡那條（-c:a copy），不重配、不重對齊、不動 cue 時間
+          ffmpeg -loglevel error -y -i tech-ic-spec-silent.mp4 -i _tools/videos/tech-ic-spec/ci/voiced/tech-ic-spec-voiced-preview.mp4 -map 0:v -map 1:a -c:v copy -c:a copy -movflags +faststart tech-ic-spec-voiced-v2.mp4
+          set +e; (cd _tools && python3 scripts/three/flicker-check.py ../tech-ic-spec-voiced-v2.mp4 --slug=tech-ic-spec --json=../flicker.json) | tee flicker.log; FC=${PIPESTATUS[0]}; set -e
+          { echo "flicker_exit=$FC"; md5sum tech-ic-spec-voiced-v2.mp4; ffprobe -v error -show_entries format=duration -of default=nw=1 tech-ic-spec-voiced-v2.mp4; } | tee -a mp4-info.txt
           { echo "frames=$NV"; echo "torn_exit=$TC"; ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames:format=duration -of default=nw=1 tech-ic-spec-silent.mp4; md5sum tech-ic-spec-silent.mp4; } | tee mp4-info.txt
           cp torn.json torn-info.json 2>/dev/null || true
       - uses: actions/upload-artifact@v4
-        with: { name: icspec-mp4, path: "tech-ic-spec-silent.mp4\nmp4-info.txt\ntorn-info.json", compression-level: 0 }
+        with: { name: icspec-mp4, path: "tech-ic-spec-silent.mp4\ntech-ic-spec-voiced-v2.mp4\nmp4-info.txt\ntorn-info.json\nflicker.json\nflicker.log", compression-level: 0 }
   publish:
     needs: [prepare, frames, sheet, join]
     if: always() && needs.prepare.result == 'success' && needs.frames.result == 'success'
