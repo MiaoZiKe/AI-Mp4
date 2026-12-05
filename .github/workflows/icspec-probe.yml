@@ -1,0 +1,88 @@
+# 抖動根因排查（12-06）：推到 ci/probe/** 分支即觸發。同一幀在不同變體下渲染（無牆、無地板、dpr2、關 msaa），量背景逐列雜訊與二階差，結果印在 log。
+name: icspec-probe
+on:
+  push:
+    branches: ["ci/probe/**"]
+permissions:
+  contents: read
+env:
+  PW_VER: "1.63.0"
+  SLUG: tech-ic-spec
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        var: [base, nowall, nofloor, dpr2, msaaoff]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: icspec-prep, path: . }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: nm
+        uses: actions/cache@v4
+        with: { path: node_modules, key: "nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}" }
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - id: pw
+        uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "pw-${{ env.PW_VER }}-shell" }
+      - uses: actions/cache@v4
+        with: { path: public/fonts, key: "fonts-${{ hashFiles('scripts/fetch-fonts.mjs', 'package-lock.json') }}" }
+      - id: sysf
+        uses: actions/cache@v4
+        with: { path: ~/.local/share/fonts, key: sysfonts-jbmono-wqy-v1 }
+      - run: |
+          if [ "${{ steps.sysf.outputs.cache-hit }}" != "true" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-jetbrains-mono fonts-wqy-zenhei >/dev/null
+            mkdir -p ~/.local/share/fonts && cp -r /usr/share/fonts/truetype/jetbrains-mono /usr/share/fonts/truetype/wqy ~/.local/share/fonts/
+          fi
+          fc-cache -f >/dev/null
+      - run: |
+          [ "${{ steps.pw.outputs.cache-hit }}" = "true" ] || npx -y playwright@$PW_VER install --only-shell chromium
+          B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
+          if ldd "$B" | grep -q "not found"; then npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
+          echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"
+      - name: 配音版時間軸指到的音檔放靜音佔位（只為讓抽格程式載入；畫面不依賴音檔）
+        run: |
+          python3 - <<'PY'
+          import json, os, wave
+          tl = json.load(open("videos/tech-ic-spec/timeline.json"))
+          for s in tl["scenes"]:
+              a = s.get("audio")
+              if a:
+                  p = os.path.join("public", a); os.makedirs(os.path.dirname(p), exist_ok=True)
+                  if not os.path.exists(p):
+                      w = wave.open(p, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(b"\x00\x00" * 24000); w.close()
+          PY
+      - name: 產生 script／model（變體）並抽 1290、1330 幀
+        run: |
+          set -e
+          export ICVAR=${{ matrix.var }}
+          mkdir -p out/$SLUG
+          python3 videos/$SLUG/genscript.py > /dev/null
+          python3 - <<'PY'
+          import json, os, wave
+          tl = json.load(open("videos/tech-ic-spec/timeline.json"))
+          for s in tl["scenes"]:
+              a = s.get("audio")
+              if a:
+                  p = os.path.join("public", a); os.makedirs(os.path.dirname(p), exist_ok=True)
+                  if not os.path.exists(p):
+                      w = wave.open(p, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(b"\x00\x00" * 24000); w.close()
+          PY
+          node scripts/three/frames-dump.mjs $SLUG out/pf "1290,1330" --scale 1
+          pip install -q pillow numpy
+          python3 - <<'PY'
+          import numpy as np
+          from PIL import Image
+          import glob
+          for p in sorted(glob.glob("out/pf/*.png")):
+              a = np.asarray(Image.open(p).convert("L")).astype(float)
+              z = a[230:330, 700:1000]; r = z.mean(axis=1); r = r - np.convolve(r, np.ones(7) / 7, "same")
+              b = a[152:1040, :]; e = np.abs(b[2:] - 2 * b[1:-1] + b[:-2]).mean()
+              print("PROBE", "${{ matrix.var }}", p, "牆面列雜訊 std", round(float(r[4:-4].std()), 3), "全區二階差", round(float(e), 3))
+          PY
