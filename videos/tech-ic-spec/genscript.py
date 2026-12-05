@@ -242,7 +242,7 @@ out = {"slug": SLUG, "title": "想清楚要做什麼：晶片的規格書（IC �
        "_開場豁免": "IC 上游第 2 集：開場用獨立問句鉤子（#104，不說上一集、不重講總覽）→ kicker 寫「IC 上游」；片尾只說「才輪到畫藍圖」，不導向下一集（#122）。",
        "channel": {"name": "科技透明圈", "tag": "IC 上游：規格書", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "本版為無聲預覽，不配音、不送 TTS；金手指（#96）配音另案申請"},
-       "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0.3},
+       "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0, "scanLines": False},
        "cover": {"title": ["晶片的", "規格書"], "sub": "第一步先寫什麼？", "frame": 150}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
 bad = []

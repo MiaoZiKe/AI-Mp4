@@ -257,6 +257,6 @@ Andy 2026/11/24 原話：「往後只要有修正，會被我點出來的地方�
    - 擋：`scripts/three/pace-check.py --profile=v7`（cps 4.20–4.45、atempo 1.0–1.10，atempo <1 判不合格），make-tech.sh 2e 與 voiced-preview 的 prep 都會跑。
 
 49. **畫面抖動、細橫紋閃爍：成片要過「靜止區域閃爍／抖動檢查」**（12-06，Andy 看 IC-2 規格書 有聲預覽後：「核准 90 分」「旁白 OK」，但「為何出現畫面抖動，加入以後檢查項目，畫面需要再處理」，附圖為幕 5 條件從哪來，整個畫面一條條水平細線、在抖）
-   - 根因：3D 畫面沒有抗鋸齒（`fx.msaa` 未開），鏡頭緩推時軌道、托盤、桌邊、地板縫線這類橫向長線逐幀跳 1 格、爬行；地板縫線另外是 0.01 厚的薄板與地板共面。撕裂檢查（第 45 條 torn-check）量的是「同一幀上下兩半來自不同時間」，這種畫面每幀都完整，所以 0／2030 抓不到。
-   - 以後：model.json 的 `fx` 一律 `msaa: true`；地板不放與地面共面的細縫線；細線厚度至少 0.2 單位。
-   - 擋：`python3 scripts/three/flicker-check.py <成片.mp4> --slug=<slug>`，逐幀追蹤橫向長線的垂直位置，量位置二階差（邊緣抖動 J）；**每幕 J 平均 ≤ 1.5 px**，超過 exit 3。同時列出平坦區塊幀差 F、橫紋能量 E 供對照。已接進 icspec-check.yml（join）與 voiced-preview.yml（merge 後，先推成片再判成敗），以後每支科技片都跑，回報要寫每幕最大值。
+   - 根因：Hud.tsx 在 3D 舞台上蓋一層「掃描細線」（每 H.scan.gap 像素一條 1px 橫線，strokeOpacity H.scan.opacity，另有一條掃過的亮帶），整個畫面因此一條條水平細線；1px 細線經 h264 壓縮、鏡頭緩推時逐幀閃爍，看起來在抖。量測：背景平坦區塊的橫紋能量 E 在 IC-2 全片 2.1–3.2 灰階，沒有 3D 的片尾卡只有 0.9；同一螢幕列的雜訊樣式在不同幕相關係數 0.89–0.99（螢幕座標固定、不是 3D 材質）；關掉牆、地板、MSAA、dpr2 排查 4 種變體，列雜訊 std 都是 1.794，證明不在 3D。撕裂檢查（torn-check，第 45 條）量的是「同一幀上下兩半來自不同時間」，這種畫面每幀都完整，所以 0/2030 抓不到。
+   - 以後：script.json 的 hud 設 `"scanLines": false`、`"scanBand": 0`（Hud.tsx 已加 scanLines 開關）；model.json 的 `fx` 開 `msaa: true`；地板不放與地面共面的細縫線。
+   - 擋：`python3 scripts/three/flicker-check.py <成片.mp4> --slug=<slug>`：只看 3D 區 y150–1040 的平坦區塊，量垂直二階差（橫紋能量 E）；**每幕 E 平均 ≤ 1.6 灰階**，超過 exit 3，同時列出相鄰幀差 F。已接進 icspec-check.yml 與 voiced-preview.yml（先推成片再判成敗），以後每支科技片都跑，回報要寫每幕最大值。
