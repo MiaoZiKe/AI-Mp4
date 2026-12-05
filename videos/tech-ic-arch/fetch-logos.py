@@ -24,6 +24,19 @@ def wiki_logo_titles(host, page):
         return [x["title"] for x in p.get("images", []) if re.search(r"(?i)logo", x["title"])]
     except Exception:
         return []
+def wikidata_logo(name):   # Wikidata 的 logo 屬性（P154）指到的 Commons 檔名；只用來找檔名，圖仍只從 Commons 抓
+    out = []
+    try:
+        for lang in ("en", "zh"):
+            q = urllib.parse.urlencode({"action": "wbsearchentities", "search": name, "language": lang, "format": "json", "limit": 3})
+            for e in json.loads(get("https://www.wikidata.org/w/api.php?" + q)).get("search", []):
+                q2 = urllib.parse.urlencode({"action": "wbgetentities", "ids": e["id"], "props": "claims", "format": "json"})
+                cl = json.loads(get("https://www.wikidata.org/w/api.php?" + q2))["entities"][e["id"]]["claims"]
+                for c in cl.get("P154", []): out.append("File:" + c["mainsnak"]["datavalue"]["value"])
+            time.sleep(3)
+    except Exception:
+        pass
+    return out
 def search(q):
     qs = urllib.parse.urlencode({"action": "query", "list": "search", "srnamespace": 6, "srsearch": q, "srlimit": 8, "format": "json"})
     return [x["title"] for x in json.loads(get("https://commons.wikimedia.org/w/api.php?" + qs))["query"]["search"]]
@@ -40,6 +53,7 @@ for key, name, titles, qs in WANT:
     try:
         cands = list(titles)
         if key == "ememory":
+            cands += wikidata_logo("eMemory Technology") + wikidata_logo("力旺電子")
             for host, pg in (("zh.wikipedia.org", "力旺電子"), ("en.wikipedia.org", "EMemory"), ("en.wikipedia.org", "EMemory Technology")):
                 cands += wiki_logo_titles(host, pg); time.sleep(3)
         for q in qs:

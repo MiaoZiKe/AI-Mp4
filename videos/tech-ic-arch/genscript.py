@@ -147,7 +147,7 @@ leave("bCmp", "s2:chipz", 28, dz=4.0); VIS.append(hid("bPCS", T0, "s2:chipz+14",
 P["s2"] = {"zoom": [{"to": "zone", "at": "start-10", "dur": 1}],
  "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("arch", B0 + 0.2, 0.0, 112.0, 80, 1)],
  "run": [run("bFlowHL", "arch", "s2:kit+14", 6), run("bFlowHS", "kit+14", "s3:start", 6), run("bFlowCL", "arch", "s2:chipz+14", 6), run("bFlowCS", "chipz+14", "s3:start", 6)],
- "labels": [lab("aZ0", "運算", "Compute", "blue", "comp", "s2:arch-4", xy=[200, 300]), lab("aZ1", "存資料", "Storage", "amber", "mem", "s2:arch-4", xy=[880, 300]), lab("aZ2", "對外傳輸", "I/O", "blue", "io-14", "s2:arch-4", xy=[540, 300])],
+ "labels": [lab("aZ0", "運算", "Compute", "blue", "comp", "s2:arch-9", xy=[200, 300]), lab("aZ1", "存資料", "Storage", "amber", "mem", "s2:arch-9", xy=[880, 300]), lab("aZ2", "對外傳輸", "I/O", "blue", "io-16", "s2:arch-9", xy=[540, 300])],
  "overlay": [card("s2", "ia-zone", "第一步：分區", "架構", {"zone": "zone", "comp": "comp", "mem": "mem", "io": "io"}, until="s2:arch"),
              card("s2", "ia-plan", "格局＝資料要走多遠", "比喻", {"arch": "arch", "kit": "kit", "far": "far", "chipz": "chipz", "dist": "dist"}, at="s2:arch")]}
 # ── s3：C 站：左運算區方塊（收→算→交）、右編輯視窗逐行打出（示意）；施工說明；程式→齒輪→邏輯閘（合成，示意）──
