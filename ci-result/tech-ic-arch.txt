@@ -20,10 +20,8 @@ exit 0
 exit 0
 == node scripts/three/card-overlap.mjs tech-ic-arch
 ⚠ 沒有 public/fonts/manifest.json（先跑 npm run fonts）：字寬會和成片不同
-✖ [字壓線] 疊層 #7 ia-pack「零件包＝接口對得上」：「接口對得上」被一條線段（rect）穿過（約 x926 y1317）（第 1298 幀；框 [835,1316,986,1347]）
-✖ [字壓色塊] 疊層 #7 ia-pack「零件包＝接口對得上」：「接口對得上」一半壓在色塊（rect）上、一半在外面（第 1298 幀；框 [835,1316,986,1347]）
-✖ 示意卡重疊檢查 tech-ic-arch：2 error、0 warning（12 個疊層、64 個時間點；字型 無）
-exit 1
+✔ 示意卡重疊檢查 tech-ic-arch：0 error、0 warning（12 個疊層、64 個時間點；字型 無）
+exit 0
 == node scripts/three/kinematics-check.mjs tech-ic-arch
 ✔ 關節鏈檢查 tech-ic-arch：0 error（0 幀、0 支手臂、0 組舊式關節）
 exit 0
