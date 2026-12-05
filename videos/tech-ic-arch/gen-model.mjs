@@ -370,13 +370,18 @@ const IPB = (id, layer, b, nPin) => {
 LAY("aIpCore", [4, 4, -3.5, -3.7]); LAY("aIpUsb", [3, 3, 4, 3.5]);
 const PIN0 = IPB("aIpC", "aIpCore", HOLE0, 7), PIN1 = IPB("aIpU", "aIpUsb", HOLE1, 5);
 // 5a 格局線：分隔線（區與區之間的鉛筆線），念到「格局要配合它」跟著退讓重畫
-LAY("aSep", [12, 12, 0, 0]);
-PA("aSepV", "aSep", "box", [0.1, 0.05, 6.8], [[0.5, PY + 0.07, -2.2]], "pencil"); PA("aSepH", "aSep", "box", [11.4, 0.05, 0.1], [[0, PY + 0.07, 1.55]], "pencil");
+LAY("aSep", [12, 12, 0, 0]); LAY("aSepH", [12, 1, 0, 0]);
+PA("aSepV", "aSep", "box", [0.1, 0.05, 6.8], [[0.5, PY + 0.07, -2.2]], "pencil"); PA("aSepHB", "aSepH", "box", [11.4, 0.05, 0.1], [[0, PY + 0.07, 1.55]], "pencil");
+LAY("aKeep0", [4, 4, -3.5, -3.7]); LAY("aKeep1", [3, 3, 4, 3.5]);   // 5a：固定接口區塊周圍的禁區框（鉛筆黃虛線）
+DASHRECT("aKP0", "aKeep0", HOLE0[0] - 0.5, HOLE0[1] + 0.5, HOLE0[2] - 0.5, HOLE0[3] + 0.5, PY + 0.1, 0.1, 0.4, 0.25);
+DASHRECT("aKP1", "aKeep1", HOLE1[0] - 0.5, HOLE1[1] + 0.5, HOLE1[2] - 0.5, HOLE1[3] + 0.5, PY + 0.1, 0.1, 0.4, 0.25);
+// 6：高亮用發光外框（保留區塊深藍本體）
+LAY("aCoreG", [4, 4, -3.5, -3.7]); OUTLINE("aCoreGF", "aCoreG", HOLE0[0] - 0.25, HOLE0[1] + 0.25, HOLE0[2] - 0.25, HOLE0[3] + 0.25, IPY + 0.75, 0.16, "dash");
+LAY("aOtpG", [2, 2, 4.7, -4.7]); OUTLINE("aOtpGF", "aOtpG", 3.85, 5.75, -5.75, -3.65, ZT + 0.5, 0.14, "dash");
 info.A = { ZONES, HOLE0, HOLE1 };
 actions.aCoreLed = { type: "pulse", parts: [PIN0], color: "ipPinC", glow: 1.4, freq: 0.02, halo: 0.4, steady: true };
 actions.aUsbLed = { type: "pulse", parts: [PIN1], color: "ipPinC", glow: 1.4, freq: 0.02, halo: 0.4, steady: true };
-actions.aOtpLed = { type: "pulse", parts: ["aOtpC"], color: "ipPinC", glow: 1.6, freq: 0.02, halo: 0.5, steady: true };
-actions.aCoreHi = { type: "pulse", parts: ["aIpCB"], color: "zCyanC", glow: 0.8, freq: 0.012, halo: 0.3, steady: true };
+actions.aOtpLed = { type: "pulse", parts: ["aOtpC", "aOtpB"], color: "ipPinC", glow: 1.6, freq: 0.02, halo: 0.5, steady: true };
 
 // ═════ 站 B：格局對照（x 60）═════
 const B0 = BXs;
@@ -437,10 +442,12 @@ LAY("cCur", [0.4, 0.5, C0 + 4, 18]); BOX("cCurB", "cCur", C0 + 1.4, C0 + 1.7, 17
 // 設計軟體：齒輪（面向 +z），轉動
 LAY("cGear", [3, 3, C0 + 7, 5.4]);
 const GP = [C0 + 7, 5.4, -0.6];
-P({ id: "cGearB", layer: "cGear", shape: "cyl", size: [1.1, 0.45], rot: [90, 0, 0], pos: GP, mat: "steel2" });
-P({ id: "cGearT", layer: "cGear", shape: "box", size: [0.5, 0.5, 0.45], pos: [0, 0, 0], at: Array.from({ length: 8 }, (_, i) => { const [x, y] = pol(i * 45, 1.3); return [R2(GP[0] + x), R2(GP[1] + y), GP[2]]; }), mat: "steel2" });
-P({ id: "cGearH", layer: "cGear", shape: "cyl", size: [0.35, 0.5], rot: [90, 0, 0], pos: GP, mat: "dark" });
-actions.cGear = { type: "rotate", parts: ["cGearB", "cGearT", "cGearH"], axis: [0, 0, 1], rps: 0.25, pivots: { cGearB: GP, cGearT: GP, cGearH: GP } };
+P({ id: "cGearB", layer: "cGear", shape: "cyl", size: [1.2, 0.45], rot: [90, 0, 0], pos: GP, mat: "steel2" });
+const GT = [];
+for (let i = 0; i < 8; i++) { const [x, y] = pol(i * 45, 1.3); const id = `cGearT${i}`; GT.push(id);   // 齒：徑向長方塊，內端埋進輪體（r 0.95～1.65），和輪子同一實體一起轉
+  P({ id, layer: "cGear", shape: "box", size: [0.7, 0.55, 0.45], rot: [0, 0, i * 45], pos: [R2(GP[0] + x), R2(GP[1] + y), GP[2]], mat: "steel2" }); }
+P({ id: "cGearH", layer: "cGear", shape: "cyl", size: [0.4, 0.5], rot: [90, 0, 0], pos: GP, mat: "dark" });
+actions.cGear = { type: "rotate", parts: ["cGearB", ...GT, "cGearH"], axis: [0, 0, 1], rps: 0.25, pivots: Object.fromEntries(["cGearB", ...GT, "cGearH"].map((id) => [id, GP])) };
 // 下方長出邏輯閘與連線（合成，示意）
 const GATES = [[C0 + 1.2, 1.6], [C0 + 5.2, 1.6], [C0 + 9.2, 1.6], [C0 + 5.2, -0.0]];
 for (let i = 0; i < 3; i++) {
@@ -462,9 +469,9 @@ LAY("lFloor", [40, 2, L0, 0], true); BOX("lDesk", "lFloor", L0 - 20, L0 + 20, -0
 LAY("lBase", [10, 8, L0 - 8, 0]); BOX("lBaseB", "lBase", L0 - 13, L0 - 3, 0, 0.5, -4, 4, "baseG");
 PA("lBaseSt", "lBase", "cyl", [0.24, 0.16], Array.from({ length: 10 * 8 }, (_, i) => [R2(L0 - 12.5 + (i % 10) * 1.0), 0.58, R2(-3.5 + Math.floor(i / 10) * 1.0)]), "baseG");
 BLOCK("lBkA", "lBase", L0 - 11.5, 0.5, -2.0, 3.0, 2.0, 0.9, "brA");   // 已經拼好的一塊（通用積木，無字無標誌）
-LAY("lTray", [8, 4, L0 - 8, 6]); BOX("lTrayB", "lTray", L0 - 12, L0 - 4, 0, 0.18, 4.6, 8.4, "baseG");
-BOX("lTrayW", "lTray", L0 - 12, L0 - 4, 0.18, 0.5, 8.2, 8.4, "baseG");
-BLOCK("lTr0", "lTray", L0 - 10.5, 0.18, 6.5, 2.0, 1.6, 0.8, "brC"); BLOCK("lTr1", "lTray", L0 - 7.8, 0.18, 6.5, 2.0, 1.6, 0.8, "brD"); BLOCK("lTr2", "lTray", L0 - 5.3, 0.18, 6.5, 1.6, 1.6, 0.8, "brA");
+LAY("lTray", [8, 4, L0 - 8, 0]); BOX("lTrayB", "lTray", L0 - 12, L0 - 4, 0, 0.18, -8.4, -4.6, "baseG");
+BOX("lTrayW", "lTray", L0 - 12, L0 - 4, 0.18, 0.5, -8.4, -8.2, "baseG");
+BLOCK("lTr0", "lTray", L0 - 10.5, 0.18, -6.5, 2.0, 1.6, 0.8, "brC"); BLOCK("lTr1", "lTray", L0 - 7.8, 0.18, -6.5, 2.0, 1.6, 0.8, "brD"); BLOCK("lTr2", "lTray", L0 - 5.3, 0.18, -6.5, 1.6, 1.6, 0.8, "brA");
 LAY("lBrick", [3, 2, L0 - 8, 0.5]); BLOCK("lBkB", "lBrick", L0 - 7.2, 0.5, -2.0, 3.0, 2.0, 0.9, "brB");   // 落下的那塊（凸點對準底板凸點）
 LAY("lSlot", [11, 9, L0 + 8, 0]); BOX("lSubB", "lSlot", L0 + 2.6, L0 + 13.4, 0, 0.35, -4.6, 4.6, "sm");
 DASHRECT("lSlotD", "lSlot", L0 + 4.8, L0 + 10.6, -3.0, 3.0, 0.42, 0.1, 0.5, 0.3);
@@ -476,6 +483,7 @@ actions.lPins = { type: "pulse", parts: ["lIpPin"], color: "ipPinC", glow: 1.6, 
 anchors.lIp = A("lIp", [L0 + 5, 1.2, 0], -120, -120);
 
 Object.assign(anchors, {
+  bKit: A("bKit", [KC[0], 0.9, -5.9], -100, -100),
   aZ0: A("aZ0", [-2.7, ZT, -2.2], -130, -160), aZ1: A("aZ1", [3.2, ZT, -2.2], 130, -160), aZ2: A("aZ2", [0, ZT, 4.0], 0, 130),
   aIpC: A("aIpCore", [-3.5, IPY + 0.6, -3.7], -130, -150), aIpU: A("aIpUsb", [4.0, IPY + 0.6, 3.5], 130, 120),
 });

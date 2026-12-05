@@ -10,7 +10,7 @@ import { EASE, tween } from "../anim";
 import type { Model3D, Overlay3D, State3D } from "./engine";
 import { LOGOS, LogoSvg, logoW } from "./Brand";
 
-const zh = (px: number, color: string = H.text, w = 800): React.CSSProperties => ({ fontFamily: FONT_ZH, fontSize: px, fill: color, color, fontWeight: w, whiteSpace: "nowrap" });
+const zh = (px: number, color: string = H.text, w = 800): React.CSSProperties => ({ fontFamily: FONT_ZH, fontSize: Math.max(px, 32), fill: color, color, fontWeight: w, whiteSpace: "nowrap" });
 const onC = (bg: string) => (bg === H.amber ? ((H as any).onAmber ?? H.onAccent) : H.onAccent);
 type P = { o: Overlay3D; f: number; k: number; m: Model3D; s?: State3D };
 const T = (o: Overlay3D, n: string) => ((o as any).t?.[n]?.at ?? o.at) as number;
@@ -97,14 +97,14 @@ const Plan: React.FC<P> = ({ o, f, k }) => {
   </Sv></Card>);
 };
 // ── ia-code：寫電路（示意程式碼）＋收→算→交 ──
-const CODE = ["// 示意，非真實程式", "module core_unit (", "  input  [7:0] data_in,", "  output [7:0] result", ");", "  // 收到資料 → 算 → 交給下一塊", "  always @(posedge clk) begin", "    if (data_valid)", "      result <= compute(data_in);", "  end"];
+const CODE = ["// 示意，非真實程式", "module core_unit (", "  input  [7:0] data_in,", "  output [7:0] result", ");", "  always @(posedge clk) begin", "    if (data_valid)", "      result <= compute(data_in);"];
 const CodeC: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, t0 = T(o, "split"), n = Math.max(0, Math.min(CODE.length, Math.floor((f - t0) / 9) + 1)), rc = on(f, T(o, "recv")), hd = on(f, T(o, "hand")), cd = on(f, T(o, "code"));
   const mv = tween(f, T(o, "recv"), 40, EASE.move) * 0.5 + tween(f, T(o, "hand"), 40, EASE.move) * 0.5;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <rect x={26} y={CT + 2} width={470} height={236} fill="#1D2433" stroke={DARK} strokeWidth={3} /><rect x={26} y={CT + 2} width={470} height={26} fill="#3E4A60" />
     {[0, 1, 2].map((i) => <circle key={i} cx={44 + i * 18} cy={CT + 15} r={5} fill={["#E5484D", "#F2B632", "#2FBF71"][i]} />)}
-    {CODE.slice(0, n).map((c, i) => <text key={i} x={38} y={CT + 52 + i * 19} style={{ ...MONO, fontSize: 17, fill: i === 0 ? "#FFC857" : i % 3 === 1 ? "#4FD8F0" : "#EAF2FF" }}>{c}</text>)}
+    {CODE.slice(0, n).map((c, i) => <text key={i} x={38} y={CT + 54 + i * 22} style={{ ...MONO, fontSize: 20, fill: i === 0 ? "#FFC857" : i % 3 === 1 ? "#4FD8F0" : "#EAF2FF" }}>{c}</text>)}
     <Chip x={520} y={CT + 2} w={400} h={52} t="RTL（暫存器傳輸層）" a={cd} c={BLUE} px={28} />
     {[["收", 530, rc], ["算", 668, Math.max(rc, hd)], ["交", 806, hd]].map(([t, x, a]) => (<g key={String(t)}><rect x={x as number} y={CT + 100} width={100} height={84} fill={(a as number) > 0.5 ? "#FFF4DC" : "#FFFFFF"} stroke={(a as number) > 0.5 ? H.amber : STEEL} strokeWidth={(a as number) > 0.5 ? 4 : 2} /><text x={(x as number) + 50} y={CT + 158} textAnchor="middle" style={zh(48, H.text, 900)}>{t as string}</text></g>))}
     <Arr x1={634} y={CT + 142} x2={662} c={BLUE} w={3} /><Arr x1={772} y={CT + 142} x2={800} c={BLUE} w={3} />

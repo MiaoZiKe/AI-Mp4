@@ -23,22 +23,22 @@ S = [
  ["第一步分區", "哪塊負責運算", "哪塊存資料", "哪塊對外傳東西", "像建築師畫格局", "廚房放哪", "決定人要繞多遠", "晶片分區", "決定資料要走多遠。"],
  ["Step one: split into zones:", "which block computes,", "which stores data,", "which talks to the outside.", "Like an architect drawing a floor plan,", "where the kitchen goes", "decides how far people walk;", "chip zoning", "decides how far data travels."],
  [("zone", "第一步分區", "hl"), ("comp", "負責運算", "hl"), ("mem", "存資料", "hl"), ("io", "對外傳", "hl"), ("arch", "建築師", "hl"), ("kit", "廚房放哪", "hl"), ("far", "繞多遠", "hl"), ("chipz", "晶片分區", "hl"), ("dist", "資料要走多遠", "hl")],
- ["分區", "格局"], ["Perforce、劍橋大學 SoC 設計模式"], 0.15),
+ ["分區", "格局"], ["劍橋大學 SoC 設計講義"], 0.15),
 ("s3", "rtl", "分好區，工程師用專門的程式語言，寫出每一塊什麼時候收資料、算完交給誰。像施工說明只寫「這裡一扇往外開的門」，不畫每根釘子；寫的是電路該做什麼，真正的線路之後由設計軟體轉出來。",
  ["分好區", "工程師用", "專門的程式語言", "寫出每一塊", "什麼時候收資料", "算完交給誰", "像施工說明", "只寫「這裡一扇", "往外開的門」", "不畫每根釘子", "寫的是電路", "該做什麼", "真正的線路", "之後由設計軟體", "轉出來。"],
  ["Once zoned,", "engineers use a", "dedicated programming language", "to write, for each block,", "when it takes in data", "and who gets the result.", "Like a construction note", "that only says \"a door here", "that opens outward\",", "not every nail;", "it says what the circuit does,", "what it should do;", "the real wiring", "is later produced by", "design software."],
  [("split", "分好區", "hl"), ("code", "程式語言", "hl"), ("recv", "收資料", "hl"), ("hand", "交給誰", "hl"), ("note", "像施工說明", "hl"), ("door", "一扇往外開的門", "hl"), ("nail", "不畫每根釘子", "hl"), ("real", "真正的線路", "hl"), ("soft", "設計軟體", "hl"), ("out", "轉出來", "hl")],
- ["RTL", "施工說明"], ["新思科技 RTL／合成說明"], 0.15),
+ ["RTL", "施工說明"], ["設計軟體業者說明、美國專利文件"], 0.15),
 ("s4", "ip", "不是每塊都自己寫。處理器核心、接USB這些很多晶片都要的區塊，可以付授權費買現成的。像樂高零件包，零件做好、接口對得上，拼上就能用；晶片買現成區塊，省下重寫和重驗的時間。",
- ["不是每塊", "都自己寫", "處理器核心", "接USB", "這些很多晶片", "都要的區塊", "可以付授權費", "買現成的", "像樂高零件包", "零件做好", "接口對得上", "拼上就能用", "晶片買現成區塊", "省下重寫", "和重驗的時間。"],
- ["Not every block", "is written in-house.", "A processor core,", "a USB interface,", "blocks many chips need,", "can be bought ready-made", "by paying a license fee,", "ready-made.", "Like a parts kit:", "parts are built,", "interfaces match,", "snap on and it works;", "buying ready-made blocks", "saves rewriting", "and re-verifying time."],
+ ["不是每塊", "都自己寫", "處理器核心", "接USB這些", "很多晶片", "都要的區塊", "可以付授權費", "買現成的", "像樂高零件包", "零件做好", "接口對得上", "拼上就能用", "晶片買現成區塊", "省下重寫", "和重驗的時間。"],
+ ["Not every block", "is written in-house.", "A processor core,", "a USB interface,", "that many chips", "all need,", "can be licensed", "and bought ready-made.", "Like a parts kit:", "parts are built,", "interfaces match,", "snap on and it works;", "buying ready-made blocks", "saves rewriting", "and re-verifying time."],
  [("hole", "不是每塊", ""), ("core", "處理器核心", "hl"), ("usb", "USB", "hl"), ("fee", "授權費", "hl"), ("buy", "買現成的", "hl"), ("pack", "零件包", "hl"), ("fit", "接口對得上", "hl"), ("snap", "拼上就能用", "hl"), ("save", "省下重寫", "hl"), ("redo", "重驗", "hl")],
  ["矽智財（IP）", "現成區塊"], ["SemiWiki、Design & Reuse"], 0.15),
 ("s5", "decide", "要買哪幾塊，分區時就得決定，因為買來的接口是固定的，格局要配合它。",
  ["要買哪幾塊", "分區時就得決定", "因為買來的", "接口是固定的", "格局要配合它。"],
  ["Which blocks to buy", "must be decided when zoning,", "because bought-in interfaces", "are fixed,", "so the layout must fit them."],
  [("which", "要買哪幾塊", "hl"), ("when", "分區時", "hl"), ("fixed", "接口是固定的", "hl"), ("fit", "格局要配合它", "hl")],
- ["我們的整理"], ["Cadence、SemiWiki；我們的整理"], 0.15),
+ ["我們的整理"], ["設計軟體業者部落格、SemiWiki；我們的整理"], 0.15),
 ("s6", "tw", "台灣的晶心科賣處理器核心，力旺賣存加密金鑰、設定值的小記憶區塊。",
  ["台灣的晶心科", "賣處理器核心", "力旺賣存", "加密金鑰", "設定值的", "小記憶區塊。"],
  ["In Taiwan, Andes sells", "processor cores;", "eMemory sells", "encryption keys and", "settings stored in", "small memory blocks."],
@@ -145,9 +145,9 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
 leave("bKit", "s2:kit", 28, dz=11.0); VIS.append(hid("bPHS", T0, "s2:kit+14", 4)); VIS.append(hid("bPHL", "s2:kit+14", FAR, 4))
 leave("bCmp", "s2:chipz", 28, dz=4.0); VIS.append(hid("bPCS", T0, "s2:chipz+14", 4)); VIS.append(hid("bPCL", "s2:chipz+14", FAR, 4))
 P["s2"] = {"zoom": [{"to": "zone", "at": "start-10", "dur": 1}],
- "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("arch", B0 + 0.2, 0.0, 112.0, 80, 1)],
+ "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("arch", B0 + 0.2, 0.0, 100.0, 80, 1)],
  "run": [run("bFlowHL", "arch", "s2:kit+14", 6), run("bFlowHS", "kit+14", "s3:start", 6), run("bFlowCL", "arch", "s2:chipz+14", 6), run("bFlowCS", "chipz+14", "s3:start", 6)],
- "labels": [lab("aZ0", "運算", "Compute", "blue", "comp", "s2:arch-9", xy=[200, 300]), lab("aZ1", "存資料", "Storage", "amber", "mem", "s2:arch-9", xy=[880, 300]), lab("aZ2", "對外傳輸", "I/O", "blue", "io-16", "s2:arch-9", xy=[540, 300])],
+ "labels": [lab("aZ0", "運算", "Compute", "blue", "comp", "s2:arch-9", xy=[200, 300]), lab("aZ1", "存資料", "Storage", "amber", "mem", "s2:arch-9", xy=[880, 300]), lab("aZ2", "對外傳輸", "I/O", "blue", "io-16", "s2:arch-9", xy=[540, 300]), lab("bKit", "廚房", "Kitchen", "amber", "arch+4", "s2:kit+20")],
  "overlay": [card("s2", "ia-zone", "第一步：分區", "架構", {"zone": "zone", "comp": "comp", "mem": "mem", "io": "io"}, until="s2:arch"),
              card("s2", "ia-plan", "格局＝資料要走多遠", "比喻", {"arch": "arch", "kit": "kit", "far": "far", "chipz": "chipz", "dist": "dist"}, at="s2:arch")]}
 # ── s3：C 站：左運算區方塊（收→算→交）、右編輯視窗逐行打出（示意）；施工說明；程式→齒輪→邏輯閘（合成，示意）──
@@ -167,29 +167,34 @@ P["s3"] = {"zoom": [{"to": "code", "at": CC, "dur": 1}],
 # ── s4：4a 晶片留兩個空格（虛線）→ 處理器核心、USB 落下扣進、接腳發光 → L 站：通用積木零件包（凸點對準）與接口對準卡入 → 時間條 ──
 VIS.append(hid("aHole0", T0, "s4:hole", 6)); VIS.append(hid("aHole1", T0, "s4:hole", 6))
 VIS.append(hid("aHole0", "s4:core+8", FAR, 4)); VIS.append(hid("aHole1", "s4:usb+8", FAR, 4))
+VIS.append(hid("aKeep0", "s6:start", FAR, 1)); VIS.append(hid("aKeep1", "s6:start", FAR, 1))
 VIS.append(hid("aIpCore", T0, "s4:core-2", 1)); VIS.append(hid("aIpUsb", T0, "s4:usb-2", 1))
 arrive("aIpCore", "s4:core", 18, rebound=0.06, dy=9.0); arrive("aIpUsb", "s4:usb", 18, rebound=0.06, dy=9.0)
-arrive("lBrick", "s4:pack+8", 24, rebound=0.05, dy=8.0); arrive("lIp", "s4:fit", 28, rebound=0.04, dx=8.0)
+arrive("lBrick", "s4:pack+8", 24, rebound=0.05, dy=8.0); arrive("lIp", "s4:fit", 28, rebound=0.04, dy=9.0)
 P["s4"] = {"zoom": [{"to": "buy", "at": CC, "dur": 1}],
- "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("pack", L0 + 0.5, 0.5, 70.0, 52, 1)],
+ "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("pack", L0, 0.5, 98.0, 70, 1)],
  "run": [run("aCoreLed", "core+16", "s4:pack", 6), run("aUsbLed", "usb+16", "s4:pack", 6), run("lPins", "fit+28", "s5:start", 6)],
  "labels": [lab("aIpC", "處理器核心", "Processor core", "blue", "core+14", "s4:pack-12", xy=[260, 300]), lab("aIpU", "USB", "USB", "amber", "usb+14", "s4:pack-12", xy=[860, 300])],
  "overlay": [card("s4", "ia-buy", "現成區塊＝矽智財（IP）", "IP", {"hole": "hole", "core": "core", "usb": "usb", "fee": "fee", "buy": "buy"}, until="s4:pack"),
              card("s4", "ia-pack", "零件包＝接口對得上", "比喻", {"pack": "pack", "fit": "fit", "snap": "snap"}, at="s4:pack", until="s4:save"),
              card("s4", "ia-time", "省下重寫和重驗（示意，非實際天數）", "示意", {"save": "save", "redo": "redo"}, at="s4:save")]}
 # ── s5：接口固定的區塊放進格局，周圍格局線退讓、重畫（鉛筆分隔線與存資料區往右讓開）──
-leave("aSep", "s5:fixed", 24, dx=0.8); leave("aZ1", "s5:fixed", 24, dx=0.6); leave("aOtp", "s5:fixed", 24, dx=0.6)
+VIS.append({"layer": "aIpCore", "at": "s5:which", "until": "s5:which+16", "dur": 8, "dy": 2.6}); VIS.append({"layer": "aIpUsb", "at": "s5:when", "until": "s5:when+16", "dur": 8, "dy": 2.6})   # 5a：接口固定的區塊先抬起再放上去
+VIS.append(hid("aKeep0", T0, "s5:fixed", 6)); VIS.append(hid("aKeep1", T0, "s5:fixed+14", 6))   # 念到「接口是固定的」：兩塊周圍浮出禁區虛線框
+leave("aSep", "s5:fit", 26, dx=0.7); leave("aZ1", "s5:fit", 26, dx=0.7); leave("aOtp", "s5:fit", 26, dx=0.7); VIS.append(hid("aSepH", "s5:fit", "s5:fit+14", 4))   # 念到「格局要配合它」：邊線退讓、橫線擦掉重畫
 P["s5"] = {"zoom": [{"to": "fix", "at": CC, "dur": 1}],
  "shot": [shot("start", A0, 0.6, 62.0, 70, 1)],
  "overlay": [card("s5", "ia-fix", "接口固定 → 格局配合", "我們的整理", {"which": "which", "when": "when", "fixed": "fixed", "fit": "fit"}, at="start")]}
 # ── s6：公司卡（晶心科、力旺 LOGO 同卡跟讀）；整幕單一靜止鏡頭，晶片上處理器區塊、小記憶格依序亮起 ──
+VIS.append(hid("aCoreG", T0, "s6:andes", 6)); VIS.append(hid("aOtpG", T0, "s6:ememory", 6)); VIS.append(hid("aCoreG", "s7:start", FAR, 1)); VIS.append(hid("aOtpG", "s7:start", FAR, 1))
+leave("aOtpG", "s5:fit", 26, dx=0.7)
 P["s6"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
  "shot": [shot("start", A0, 0.6, 62.0, 70, 1)],
- "run": [run("aCoreHi", "andes", "s7:start", 6), run("aOtpLed", "ememory", "s7:start", 6), run("aCoreLed", "start", "s7:start", 6), run("aUsbLed", "start", "s7:start", 6)],
+ "run": [run("aOtpLed", "ememory", "s7:start", 6), run("aCoreLed", "start", "s7:start", 6), run("aUsbLed", "start", "s7:start", 6)],
  "overlay": [card("s6", "ia-co", "台灣的矽智財公司", "公司", {"andes": "andes", "core": "core", "ememory": "ememory", "key": "key", "set": "set", "mem": "mem"}, at="start")]}
 # ── s7：C 站：放大鏡掃過一行行程式（確認有沒有寫錯）；慢拉遠；留言「電路藍圖」──
 P["s7"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot("start-30", C0 + 2.0, 12.0, 90.0, 8, 1), shot("start", C0 + 2.0, 12.0, 110.0, 8, 90)],
+ "shot": [shot("start", C0 + 2.0, 12.0, 100.0, 8, 1)],
  "overlay": [card("s7", "ia-end", "寫完還要檢查", "留言", {"done": "done", "check": "check", "wrong": "wrong", "kw": "kw", "send": "send"}, at="start")]}
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
