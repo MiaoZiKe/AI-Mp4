@@ -42,7 +42,7 @@ S = [
 ("s6", "late", "規格寫錯，後面的工作可能都白做；要是晶片做出來才發現，光罩往往得再做一次，時間和錢都再花一遍。",
  ["規格寫錯", "後面的工作", "可能都白做", "要是晶片做出來", "才發現", "光罩往往得", "再做一次", "時間和錢", "都再花一遍。"],
  ["If the spec is wrong,", "the work after it", "may all be wasted;", "if it's only found", "after the chip is made,", "the masks often have to", "be made again,", "and time and money", "are spent all over again."],
- [("wrong", "規格寫錯", "hl"), ("waste", "可能都白做", ""), ("made", "晶片做出來", ""), ("mask", "光罩往往得", "hl"), ("again", "再做一次", "hl"), ("time", "時間和錢", "hl"), ("twice", "再花一遍", "hl")],
+ [("wrong", "規格寫錯", "hl"), ("waste", "可能都白做", "hl"), ("made", "晶片做出來", ""), ("mask", "光罩往往得", "hl"), ("again", "再做一次", "hl"), ("time", "時間和錢", "hl"), ("twice", "再花一遍", "hl")],
  ["越晚發現越貴"], ["電子業技術文章", "ASIC 設計流程指南"], 0.15),
 ("s7", "close", "所以這份文件要先吵清楚，才輪到畫藍圖。",
  ["所以這份文件", "要先吵清楚", "才輪到畫藍圖。"],

@@ -42,11 +42,11 @@ jobs:
           set -e
           mkdir -p out/$SLUG
           python3 videos/$SLUG/genscript.py
-          node scripts/three/silent-timeline.mjs $SLUG
+          [ -f videos/$SLUG/voiced.flag ] || node scripts/three/silent-timeline.mjs $SLUG
           python3 videos/$SLUG/genscript.py
           node scripts/three/shot-tune.mjs $SLUG | tee out/$SLUG-shot-tune.log
           python3 videos/$SLUG/genscript.py | tee out/$SLUG-genscript.log
-          node scripts/three/silent-timeline.mjs $SLUG
+          [ -f videos/$SLUG/voiced.flag ] || node scripts/three/silent-timeline.mjs $SLUG
       - name: 檢查（版面、卡片重疊、運動學、流動、型別）
         run: |
           mkdir -p out/$SLUG
