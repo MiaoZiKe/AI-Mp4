@@ -3,15 +3,15 @@
  "styleVersion": 3,
  "fps": 30,
  "timeline": "v2",
- "totalFrames": 2360,
- "totalSec": 78.67,
+ "totalFrames": 2244,
+ "totalSec": 74.8,
  "scenes": [
   {
    "id": "s1",
    "startFrame": 0,
-   "durationFrames": 277,
+   "durationFrames": 278,
    "startSec": 0,
-   "durationSec": 9.23,
+   "durationSec": 9.27,
    "component": "ThreeScene",
    "beat": "hook",
    "transition": {
@@ -20,971 +20,1045 @@
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 9,
+    "endFrame": 250,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "chip",
      "text": "一顆晶片",
-     "frame": 0,
-     "sceneFrame": 0
+     "frame": 9,
+     "sceneFrame": 9
     },
     {
      "id": "idea",
      "text": "一個想法",
-     "frame": 32,
-     "sceneFrame": 32
+     "frame": 37,
+     "sceneFrame": 37
     },
     {
      "id": "mass",
      "text": "大量生產",
-     "frame": 63,
-     "sceneFrame": 63
+     "hl": true,
+     "frame": 67,
+     "sceneFrame": 67
     },
     {
      "id": "gates",
      "text": "哪幾關",
-     "frame": 101,
-     "sceneFrame": 101
+     "hl": true,
+     "frame": 105,
+     "sceneFrame": 105
     },
     {
      "id": "phone",
      "text": "手機",
-     "frame": 120,
-     "sceneFrame": 120
-    },
-    {
-     "id": "srv",
-     "text": "AI 伺服器",
      "frame": 133,
      "sceneFrame": 133
     },
     {
+     "id": "srv",
+     "text": "AI 伺服器",
+     "frame": 152,
+     "sceneFrame": 152
+    },
+    {
      "id": "disp",
      "text": "螢幕裡",
-     "frame": 164,
-     "sceneFrame": 164
+     "frame": 180,
+     "sceneFrame": 180
     },
     {
      "id": "road",
      "text": "同一條路",
-     "frame": 228,
-     "sceneFrame": 228
+     "hl": true,
+     "frame": 233,
+     "sceneFrame": 233
     }
    ],
-   "stillFrame": 276,
+   "stillFrame": 263,
    "subtitles": [
     {
      "zh": "一顆晶片",
      "en": "One chip,",
      "startFrame": 0,
-     "endFrame": 21
+     "endFrame": 29
     },
     {
      "zh": "從一個想法",
      "en": "from an idea",
-     "startFrame": 21,
-     "endFrame": 53
+     "startFrame": 29,
+     "endFrame": 57
     },
     {
      "zh": "到大量生產",
      "en": "to mass production —",
-     "startFrame": 53,
-     "endFrame": 85
+     "startFrame": 57,
+     "endFrame": 90
     },
     {
      "zh": "要過哪幾關？",
      "en": "how many gates?",
-     "startFrame": 85,
-     "endFrame": 116
+     "startFrame": 90,
+     "endFrame": 129
     },
     {
      "zh": "手機 AI 伺服器",
      "en": "Phones, AI servers,",
-     "startFrame": 116,
-     "endFrame": 160
+     "startFrame": 129,
+     "endFrame": 177
     },
     {
      "zh": "螢幕裡的晶片",
      "en": "chips inside screens:",
-     "startFrame": 160,
-     "endFrame": 198
+     "startFrame": 177,
+     "endFrame": 207
     },
     {
      "zh": "大致都走",
      "en": "they all walk",
-     "startFrame": 198,
-     "endFrame": 224
+     "startFrame": 207,
+     "endFrame": 229
     },
     {
      "zh": "同一條路",
      "en": "the same road.",
-     "startFrame": 224,
-     "endFrame": 279
+     "startFrame": 229,
+     "endFrame": 275
     }
    ],
    "narration": "一顆晶片，從一個想法到大量生產，要過哪幾關？手機、AI 伺服器、螢幕裡的晶片，大致都走同一條路。"
   },
   {
    "id": "s2",
-   "startFrame": 277,
-   "durationFrames": 332,
-   "startSec": 9.23,
-   "durationSec": 11.07,
+   "startFrame": 263,
+   "durationFrames": 348,
+   "startSec": 8.77,
+   "durationSec": 11.6,
    "component": "ThreeScene",
    "beat": "house",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 278,
+    "endFrame": 583,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "house",
      "text": "蓋房子",
-     "frame": 314,
-     "sceneFrame": 37
+     "hl": true,
+     "frame": 302,
+     "sceneFrame": 39
     },
     {
      "id": "need",
      "text": "需求",
-     "frame": 345,
-     "sceneFrame": 68
+     "frame": 339,
+     "sceneFrame": 76
     },
     {
      "id": "draw",
      "text": "畫圖",
-     "frame": 358,
-     "sceneFrame": 81
+     "frame": 354,
+     "sceneFrame": 91
     },
     {
      "id": "check",
      "text": "驗圖",
-     "frame": 370,
-     "sceneFrame": 93
+     "hl": true,
+     "frame": 372,
+     "sceneFrame": 109
     },
     {
      "id": "ok",
      "text": "沒問題",
-     "frame": 383,
-     "sceneFrame": 106
+     "frame": 396,
+     "sceneFrame": 133
     },
     {
      "id": "build",
      "text": "營造廠",
-     "frame": 421,
-     "sceneFrame": 144
+     "hl": true,
+     "frame": 425,
+     "sceneFrame": 162
     },
     {
      "id": "chip",
      "text": "晶片也是",
-     "frame": 452,
-     "sceneFrame": 175
+     "frame": 466,
+     "sceneFrame": 203
     },
     {
      "id": "pc",
      "text": "電腦裡",
-     "frame": 516,
-     "sceneFrame": 239
+     "hl": true,
+     "frame": 523,
+     "sceneFrame": 260
     },
     {
      "id": "fab",
      "text": "晶圓廠",
-     "frame": 566,
-     "sceneFrame": 289
+     "hl": true,
+     "frame": 567,
+     "sceneFrame": 304
     }
    ],
-   "stillFrame": 608,
+   "stillFrame": 596,
    "subtitles": [
     {
      "zh": "這條路",
      "en": "This road is like",
-     "startFrame": 279,
-     "endFrame": 297
+     "startFrame": 275,
+     "endFrame": 288
     },
     {
      "zh": "很像蓋房子",
      "en": "building a house:",
-     "startFrame": 297,
-     "endFrame": 329
+     "startFrame": 288,
+     "endFrame": 324
     },
     {
      "zh": "先談需求",
      "en": "talk needs first,",
-     "startFrame": 329,
-     "endFrame": 354
+     "startFrame": 324,
+     "endFrame": 351
     },
     {
      "zh": "畫圖 驗圖",
      "en": "draw, check the drawings,",
-     "startFrame": 354,
-     "endFrame": 379
+     "startFrame": 351,
+     "endFrame": 392
     },
     {
      "zh": "沒問題才交給",
      "en": "only then hand over",
-     "startFrame": 379,
-     "endFrame": 417
+     "startFrame": 392,
+     "endFrame": 421
     },
     {
      "zh": "營造廠動工",
      "en": "to the builder.",
-     "startFrame": 417,
-     "endFrame": 448
+     "startFrame": 421,
+     "endFrame": 462
     },
     {
      "zh": "晶片也是",
      "en": "Chips work the same:",
-     "startFrame": 448,
-     "endFrame": 474
+     "startFrame": 462,
+     "endFrame": 491
     },
     {
      "zh": "前面幾關",
      "en": "the early gates",
-     "startFrame": 474,
-     "endFrame": 499
+     "startFrame": 491,
+     "endFrame": 510
     },
     {
      "zh": "都在電腦裡做完",
      "en": "all finish on a computer,",
-     "startFrame": 499,
-     "endFrame": 543
+     "startFrame": 510,
+     "endFrame": 548
     },
     {
      "zh": "才交給晶圓廠",
      "en": "then go to the fab.",
-     "startFrame": 543,
-     "endFrame": 611
+     "startFrame": 548,
+     "endFrame": 608
     }
    ],
    "narration": "這條路很像蓋房子：先談需求、畫圖、驗圖，沒問題才交給營造廠動工。晶片也是，前面幾關都在電腦裡做完，才交給晶圓廠。"
   },
   {
    "id": "s3",
-   "startFrame": 609,
-   "durationFrames": 281,
-   "startSec": 20.3,
-   "durationSec": 9.37,
+   "startFrame": 596,
+   "durationFrames": 283,
+   "startSec": 19.87,
+   "durationSec": 9.43,
    "component": "ThreeScene",
    "beat": "design",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 611,
+    "endFrame": 852,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "think",
      "text": "想清楚",
-     "frame": 620,
-     "sceneFrame": 11
+     "frame": 616,
+     "sceneFrame": 20
     },
     {
      "id": "spec",
      "text": "規格書",
-     "frame": 677,
-     "sceneFrame": 68
+     "hl": true,
+     "frame": 667,
+     "sceneFrame": 71
     },
     {
      "id": "bp",
      "text": "畫藍圖",
-     "frame": 702,
-     "sceneFrame": 93
+     "hl": true,
+     "frame": 698,
+     "sceneFrame": 102
     },
     {
      "id": "lang",
      "text": "專門的語言",
-     "frame": 727,
-     "sceneFrame": 118
+     "frame": 730,
+     "sceneFrame": 134
     },
     {
      "id": "ckt",
      "text": "寫出電路",
-     "frame": 759,
-     "sceneFrame": 150
+     "hl": true,
+     "frame": 752,
+     "sceneFrame": 156
     },
     {
      "id": "chk",
      "text": "反覆檢查",
-     "frame": 797,
-     "sceneFrame": 188
+     "hl": true,
+     "frame": 792,
+     "sceneFrame": 196
     },
     {
      "id": "sim",
      "text": "模擬",
-     "frame": 822,
-     "sceneFrame": 213
+     "frame": 818,
+     "sceneFrame": 222
     },
     {
      "id": "wrong",
      "text": "畫錯",
-     "frame": 853,
-     "sceneFrame": 244
+     "frame": 839,
+     "sceneFrame": 243
     }
    ],
-   "stillFrame": 889,
+   "stillFrame": 864,
    "subtitles": [
     {
      "zh": "先想清楚",
      "en": "First, get clear",
-     "startFrame": 611,
-     "endFrame": 635
+     "startFrame": 608,
+     "endFrame": 629
     },
     {
      "zh": "要做什麼",
      "en": "on what to build,",
-     "startFrame": 635,
-     "endFrame": 660
+     "startFrame": 629,
+     "endFrame": 654
     },
     {
      "zh": "寫成規格書",
      "en": "write it as a spec;",
-     "startFrame": 660,
-     "endFrame": 692
+     "startFrame": 654,
+     "endFrame": 689
     },
     {
      "zh": "再畫藍圖",
      "en": "then draw the blueprint,",
-     "startFrame": 692,
-     "endFrame": 717
+     "startFrame": 689,
+     "endFrame": 720
     },
     {
      "zh": "用專門的語言",
      "en": "using a special language",
-     "startFrame": 717,
-     "endFrame": 755
+     "startFrame": 720,
+     "endFrame": 748
     },
     {
      "zh": "寫出電路",
      "en": "to write out the circuit;",
-     "startFrame": 755,
-     "endFrame": 780
+     "startFrame": 748,
+     "endFrame": 778
     },
     {
      "zh": "接著反覆檢查",
      "en": "then check again and again,",
-     "startFrame": 780,
-     "endFrame": 818
+     "startFrame": 778,
+     "endFrame": 815
     },
     {
      "zh": "模擬有沒有",
      "en": "simulating to see",
-     "startFrame": 818,
-     "endFrame": 849
+     "startFrame": 815,
+     "endFrame": 836
     },
     {
      "zh": "畫錯",
      "en": "if anything is wrong.",
-     "startFrame": 849,
-     "endFrame": 892
+     "startFrame": 836,
+     "endFrame": 876
     }
    ],
    "narration": "先想清楚要做什麼，寫成規格書；再畫藍圖，用專門的語言寫出電路；接著反覆檢查，模擬有沒有畫錯。"
   },
   {
    "id": "s4",
-   "startFrame": 890,
-   "durationFrames": 237,
-   "startSec": 29.67,
-   "durationSec": 7.9,
+   "startFrame": 864,
+   "durationFrames": 251,
+   "startSec": 28.8,
+   "durationSec": 8.37,
    "component": "ThreeScene",
    "beat": "layout",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 879,
+    "endFrame": 1087,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "ok",
      "text": "確定沒錯",
-     "frame": 895,
-     "sceneFrame": 5
+     "frame": 880,
+     "sceneFrame": 16
     },
     {
      "id": "lay",
      "text": "排成真正的",
-     "frame": 945,
-     "sceneFrame": 55
+     "hl": true,
+     "frame": 927,
+     "sceneFrame": 63
     },
     {
      "id": "place",
      "text": "擺好元件",
-     "frame": 996,
-     "sceneFrame": 106
+     "hl": true,
+     "frame": 973,
+     "sceneFrame": 109
     },
     {
      "id": "wire",
      "text": "拉好線",
-     "frame": 1021,
-     "sceneFrame": 131
+     "hl": true,
+     "frame": 1000,
+     "sceneFrame": 136
     },
     {
      "id": "acc",
      "text": "總驗收",
-     "frame": 1053,
-     "sceneFrame": 163
+     "hl": true,
+     "frame": 1035,
+     "sceneFrame": 171
     },
     {
      "id": "pass",
      "text": "全過",
-     "frame": 1071,
-     "sceneFrame": 181
+     "hl": true,
+     "frame": 1057,
+     "sceneFrame": 193
     }
    ],
-   "stillFrame": 1126,
+   "stillFrame": 1100,
    "subtitles": [
     {
      "zh": "確定沒錯",
      "en": "Once it's confirmed,",
-     "startFrame": 892,
-     "endFrame": 916
+     "startFrame": 876,
+     "endFrame": 902
     },
     {
      "zh": "再把藍圖",
      "en": "turn the blueprint",
-     "startFrame": 916,
-     "endFrame": 941
+     "startFrame": 902,
+     "endFrame": 923
     },
     {
      "zh": "排成真正的",
      "en": "into a real",
-     "startFrame": 941,
-     "endFrame": 973
+     "startFrame": 923,
+     "endFrame": 946
     },
     {
      "zh": "電路圖",
      "en": "circuit layout,",
-     "startFrame": 973,
-     "endFrame": 992
+     "startFrame": 946,
+     "endFrame": 970
     },
     {
      "zh": "擺好元件",
      "en": "place the parts,",
-     "startFrame": 992,
-     "endFrame": 1017
+     "startFrame": 970,
+     "endFrame": 996
     },
     {
      "zh": "拉好線",
      "en": "route the wires,",
-     "startFrame": 1017,
-     "endFrame": 1036
+     "startFrame": 996,
+     "endFrame": 1021
     },
     {
      "zh": "最後總驗收",
      "en": "then a final acceptance;",
-     "startFrame": 1036,
-     "endFrame": 1067
+     "startFrame": 1021,
+     "endFrame": 1054
     },
     {
      "zh": "全過才交件",
      "en": "pass all, then hand in.",
-     "startFrame": 1067,
-     "endFrame": 1129
+     "startFrame": 1054,
+     "endFrame": 1112
     }
    ],
    "narration": "確定沒錯，再把藍圖排成真正的電路圖，擺好元件、拉好線，最後總驗收，全過才交件。"
   },
   {
    "id": "s5",
-   "startFrame": 1127,
-   "durationFrames": 344,
-   "startSec": 37.57,
-   "durationSec": 11.47,
+   "startFrame": 1100,
+   "durationFrames": 350,
+   "startSec": 36.67,
+   "durationSec": 11.67,
    "component": "ThreeScene",
    "beat": "mask",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1115,
+    "endFrame": 1422,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "sub",
      "text": "交件後",
-     "frame": 1132,
-     "sceneFrame": 5
+     "frame": 1115,
+     "sceneFrame": 15
     },
     {
      "id": "mask",
      "text": "先做光罩",
-     "frame": 1164,
-     "sceneFrame": 37
+     "hl": true,
+     "frame": 1147,
+     "sceneFrame": 47
     },
     {
      "id": "film",
      "text": "印刷的底片",
-     "frame": 1195,
-     "sceneFrame": 68
+     "hl": true,
+     "frame": 1182,
+     "sceneFrame": 82
     },
     {
      "id": "wrong",
      "text": "底片錯了",
-     "frame": 1227,
-     "sceneFrame": 100
+     "hl": true,
+     "frame": 1217,
+     "sceneFrame": 117
     },
     {
      "id": "all",
      "text": "全錯",
-     "frame": 1277,
-     "sceneFrame": 150
+     "hl": true,
+     "frame": 1257,
+     "sceneFrame": 157
     },
     {
      "id": "made",
      "text": "晶片做出來",
-     "frame": 1290,
-     "sceneFrame": 163
+     "frame": 1283,
+     "sceneFrame": 183
     },
     {
      "id": "found",
      "text": "才發現錯",
-     "frame": 1321,
-     "sceneFrame": 194
+     "hl": true,
+     "frame": 1305,
+     "sceneFrame": 205
     },
     {
      "id": "redo",
      "text": "改光罩",
-     "frame": 1365,
-     "sceneFrame": 238
+     "hl": true,
+     "frame": 1348,
+     "sceneFrame": 248
     },
     {
      "id": "loop",
      "text": "再跑一輪",
-     "frame": 1384,
-     "sceneFrame": 257
+     "hl": true,
+     "frame": 1364,
+     "sceneFrame": 264
     },
     {
      "id": "cost",
      "text": "花時間",
-     "frame": 1409,
-     "sceneFrame": 282
+     "hl": true,
+     "frame": 1387,
+     "sceneFrame": 287
     }
    ],
-   "stillFrame": 1470,
+   "stillFrame": 1435,
    "subtitles": [
     {
      "zh": "交件後",
      "en": "After hand-in,",
-     "startFrame": 1129,
-     "endFrame": 1147
+     "startFrame": 1112,
+     "endFrame": 1133
     },
     {
      "zh": "工廠先做光罩",
      "en": "the fab first makes the mask,",
-     "startFrame": 1147,
-     "endFrame": 1185
+     "startFrame": 1133,
+     "endFrame": 1173
     },
     {
      "zh": "像印刷的底片",
      "en": "like printing film:",
-     "startFrame": 1185,
-     "endFrame": 1223
+     "startFrame": 1173,
+     "endFrame": 1214
     },
     {
      "zh": "底片錯了",
      "en": "a wrong film",
-     "startFrame": 1223,
-     "endFrame": 1248
+     "startFrame": 1214,
+     "endFrame": 1236
     },
     {
      "zh": "印出來就全錯",
      "en": "prints everything wrong.",
-     "startFrame": 1248,
-     "endFrame": 1286
+     "startFrame": 1236,
+     "endFrame": 1279
     },
     {
      "zh": "晶片做出來",
      "en": "A chip made,",
-     "startFrame": 1286,
-     "endFrame": 1317
+     "startFrame": 1279,
+     "endFrame": 1301
     },
     {
      "zh": "才發現錯",
      "en": "then found wrong,",
-     "startFrame": 1317,
-     "endFrame": 1342
+     "startFrame": 1301,
+     "endFrame": 1329
     },
     {
      "zh": "常常得改光罩",
      "en": "often means remaking the mask,",
-     "startFrame": 1342,
-     "endFrame": 1380
+     "startFrame": 1329,
+     "endFrame": 1361
     },
     {
      "zh": "再跑一輪",
      "en": "running it again,",
-     "startFrame": 1380,
-     "endFrame": 1405
+     "startFrame": 1361,
+     "endFrame": 1383
     },
     {
      "zh": "花時間也花錢",
      "en": "costing time and money.",
-     "startFrame": 1405,
-     "endFrame": 1473
+     "startFrame": 1383,
+     "endFrame": 1447
     }
    ],
    "narration": "交件後，工廠先做光罩，像印刷的底片：底片錯了，印出來就全錯。晶片做出來才發現錯，常常得改光罩再跑一輪，花時間也花錢。"
   },
   {
    "id": "s6",
-   "startFrame": 1471,
-   "durationFrames": 237,
-   "startSec": 49.03,
-   "durationSec": 7.9,
+   "startFrame": 1435,
+   "durationFrames": 223,
+   "startSec": 47.83,
+   "durationSec": 7.43,
    "component": "ThreeScene",
    "beat": "bring",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1450,
+    "endFrame": 1630,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "back",
      "text": "第一批",
-     "frame": 1476,
-     "sceneFrame": 5
+     "frame": 1452,
+     "sceneFrame": 17
     },
     {
      "id": "pwr",
      "text": "通電",
-     "frame": 1571,
-     "sceneFrame": 100
+     "hl": true,
+     "frame": 1521,
+     "sceneFrame": 86
     },
     {
      "id": "find",
      "text": "找問題",
-     "frame": 1583,
-     "sceneFrame": 112
+     "hl": true,
+     "frame": 1537,
+     "sceneFrame": 102
     },
     {
      "id": "rev",
      "text": "改版",
-     "frame": 1627,
-     "sceneFrame": 156
+     "hl": true,
+     "frame": 1580,
+     "sceneFrame": 145
     },
     {
      "id": "pass",
      "text": "過關",
-     "frame": 1640,
-     "sceneFrame": 169
+     "hl": true,
+     "frame": 1595,
+     "sceneFrame": 160
     },
     {
      "id": "mass",
      "text": "大量生產",
-     "frame": 1659,
-     "sceneFrame": 188
+     "hl": true,
+     "frame": 1611,
+     "sceneFrame": 176
     }
    ],
-   "stillFrame": 1707,
+   "stillFrame": 1643,
    "subtitles": [
     {
      "zh": "第一批晶片回來",
      "en": "The first chips are back,",
-     "startFrame": 1473,
-     "endFrame": 1516
+     "startFrame": 1447,
+     "endFrame": 1483
     },
     {
      "zh": "設計公司",
      "en": "the design company",
-     "startFrame": 1516,
-     "endFrame": 1541
+     "startFrame": 1483,
+     "endFrame": 1501
     },
     {
      "zh": "還要自己通電",
      "en": "still powers them up itself,",
-     "startFrame": 1541,
-     "endFrame": 1579
+     "startFrame": 1501,
+     "endFrame": 1533
     },
     {
      "zh": "找問題",
      "en": "hunts for problems,",
-     "startFrame": 1579,
-     "endFrame": 1598
+     "startFrame": 1533,
+     "endFrame": 1560
     },
     {
      "zh": "有問題就改版",
      "en": "revises if there are any,",
-     "startFrame": 1598,
-     "endFrame": 1636
+     "startFrame": 1560,
+     "endFrame": 1592
     },
     {
      "zh": "過關才",
      "en": "and only after passing",
-     "startFrame": 1636,
-     "endFrame": 1655
+     "startFrame": 1592,
+     "endFrame": 1607
     },
     {
      "zh": "大量生產",
      "en": "goes to mass production.",
-     "startFrame": 1655,
-     "endFrame": 1710
+     "startFrame": 1607,
+     "endFrame": 1655
     }
    ],
    "narration": "第一批晶片回來，設計公司還要自己通電、找問題，有問題就改版，過關才大量生產。"
   },
   {
    "id": "s7",
-   "startFrame": 1708,
-   "durationFrames": 319,
-   "startSec": 56.93,
-   "durationSec": 10.63,
+   "startFrame": 1643,
+   "durationFrames": 294,
+   "startSec": 54.77,
+   "durationSec": 9.8,
    "component": "ThreeScene",
    "beat": "co",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1658,
+    "endFrame": 1909,
+    "pauseAfterSec": 0.8
+   },
    "cues": [
     {
      "id": "out",
      "text": "外包",
-     "frame": 1751,
-     "sceneFrame": 43
+     "hl": true,
+     "frame": 1683,
+     "sceneFrame": 40
     },
     {
      "id": "guc",
      "text": "創意電子",
-     "frame": 1763,
-     "sceneFrame": 55
+     "co": true,
+     "frame": 1704,
+     "sceneFrame": 61
     },
     {
      "id": "alc",
      "text": "世芯",
-     "frame": 1789,
-     "sceneFrame": 81
+     "hl": true,
+     "frame": 1727,
+     "sceneFrame": 84
     },
     {
      "id": "cust",
      "text": "幫客戶",
-     "frame": 1801,
-     "sceneFrame": 93
+     "frame": 1739,
+     "sceneFrame": 96
     },
     {
      "id": "lay",
      "text": "排電路",
-     "frame": 1826,
-     "sceneFrame": 118
+     "hl": true,
+     "frame": 1759,
+     "sceneFrame": 116
     },
     {
      "id": "ship",
      "text": "出貨",
-     "frame": 1858,
-     "sceneFrame": 150
+     "hl": true,
+     "frame": 1782,
+     "sceneFrame": 139
     },
     {
      "id": "ip",
      "text": "力旺",
-     "frame": 1871,
-     "sceneFrame": 163
+     "co": true,
+     "frame": 1805,
+     "sceneFrame": 162
     },
     {
      "id": "ready",
      "text": "現成的",
-     "frame": 1896,
-     "sceneFrame": 188
+     "hl": true,
+     "frame": 1826,
+     "sceneFrame": 183
     },
     {
      "id": "mem",
      "text": "記憶體電路區塊",
-     "frame": 1915,
-     "sceneFrame": 207
+     "hl": true,
+     "frame": 1839,
+     "sceneFrame": 196
     }
    ],
-   "stillFrame": 2026,
+   "stillFrame": 1922,
    "subtitles": [
     {
      "zh": "有些關卡",
      "en": "Some gates",
-     "startFrame": 1710,
-     "endFrame": 1734
+     "startFrame": 1655,
+     "endFrame": 1673
     },
     {
      "zh": "可以外包",
      "en": "can be outsourced:",
-     "startFrame": 1734,
-     "endFrame": 1759
+     "startFrame": 1673,
+     "endFrame": 1701
     },
     {
      "zh": "創意電子 世芯",
      "en": "two service firms",
-     "startFrame": 1759,
-     "endFrame": 1797
+     "startFrame": 1701,
+     "endFrame": 1735
     },
     {
      "zh": "幫客戶",
      "en": "help customers",
-     "startFrame": 1797,
-     "endFrame": 1816
+     "startFrame": 1735,
+     "endFrame": 1749
     },
     {
      "zh": "從排電路",
      "en": "from layout",
-     "startFrame": 1816,
-     "endFrame": 1841
+     "startFrame": 1749,
+     "endFrame": 1770
     },
     {
      "zh": "做到出貨",
      "en": "through to shipping;",
-     "startFrame": 1841,
-     "endFrame": 1867
+     "startFrame": 1770,
+     "endFrame": 1802
     },
     {
      "zh": "力旺授權",
      "en": "one firm licenses",
-     "startFrame": 1867,
-     "endFrame": 1892
+     "startFrame": 1802,
+     "endFrame": 1823
     },
     {
      "zh": "現成的",
      "en": "ready-made",
-     "startFrame": 1892,
-     "endFrame": 1911
+     "startFrame": 1823,
+     "endFrame": 1836
     },
     {
      "zh": "記憶體電路區塊",
      "en": "memory circuit blocks,",
-     "startFrame": 1911,
-     "endFrame": 1955
+     "startFrame": 1836,
+     "endFrame": 1874
     },
     {
      "zh": "不必每塊自己寫",
      "en": "so you needn't write each.",
-     "startFrame": 1955,
-     "endFrame": 2029
+     "startFrame": 1874,
+     "endFrame": 1934
     }
    ],
    "narration": "有些關卡可以外包：創意電子、世芯幫客戶從排電路做到出貨；力旺授權現成的記憶體電路區塊，不必每塊自己寫。"
   },
   {
    "id": "s8",
-   "startFrame": 2027,
-   "durationFrames": 237,
-   "startSec": 67.57,
-   "durationSec": 7.9,
+   "startFrame": 1922,
+   "durationFrames": 241,
+   "startSec": 64.07,
+   "durationSec": 8.03,
    "component": "ThreeScene",
    "beat": "cta",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1937,
+    "endFrame": 2124,
+    "pauseAfterSec": null
+   },
    "cues": [
     {
      "id": "eight",
      "text": "八關",
-     "frame": 2038,
-     "sceneFrame": 11
+     "hl": true,
+     "frame": 1941,
+     "sceneFrame": 19
     },
     {
      "id": "series",
      "text": "系列",
-     "frame": 2051,
-     "sceneFrame": 24
+     "frame": 1958,
+     "sceneFrame": 36
     },
     {
      "id": "one",
      "text": "拆一關",
-     "frame": 2082,
-     "sceneFrame": 55
+     "hl": true,
+     "frame": 1980,
+     "sceneFrame": 58
     },
     {
      "id": "spec",
      "text": "規格書",
-     "frame": 2114,
-     "sceneFrame": 87
+     "hl": true,
+     "frame": 2013,
+     "sceneFrame": 91
     },
     {
      "id": "kw",
      "text": "晶片流程",
-     "frame": 2158,
-     "sceneFrame": 131
+     "frame": 2056,
+     "sceneFrame": 134
     },
     {
      "id": "send",
      "text": "完整解說",
-     "frame": 2196,
-     "sceneFrame": 169
+     "hl": true,
+     "frame": 2090,
+     "sceneFrame": 168
     }
    ],
-   "stillFrame": 2263,
+   "stillFrame": 2148,
    "subtitles": [
     {
      "zh": "這八關",
      "en": "These eight gates:",
-     "startFrame": 2029,
-     "endFrame": 2047
+     "startFrame": 1934,
+     "endFrame": 1955
     },
     {
      "zh": "系列會一集",
      "en": "the series takes one",
-     "startFrame": 2047,
-     "endFrame": 2078
+     "startFrame": 1955,
+     "endFrame": 1977
     },
     {
      "zh": "拆一關",
      "en": "gate per episode,",
-     "startFrame": 2078,
-     "endFrame": 2097
+     "startFrame": 1977,
+     "endFrame": 1998
     },
     {
      "zh": "先從規格書開始",
      "en": "starting with the spec.",
-     "startFrame": 2097,
-     "endFrame": 2141
+     "startFrame": 1998,
+     "endFrame": 2043
     },
     {
      "zh": "留言「晶片流程」",
      "en": "Comment \"chip flow\"",
-     "startFrame": 2141,
-     "endFrame": 2179
+     "startFrame": 2043,
+     "endFrame": 2078
     },
     {
      "zh": "我把完整解說",
      "en": "and I'll send you",
-     "startFrame": 2179,
-     "endFrame": 2217
+     "startFrame": 2078,
+     "endFrame": 2106
     },
     {
      "zh": "傳給你",
      "en": "the full explainer.",
-     "startFrame": 2217,
-     "endFrame": 2265
+     "startFrame": 2106,
+     "endFrame": 2163
     }
    ],
    "narration": "這八關，系列會一集拆一關，先從規格書開始。留言「晶片流程」，我把完整解說傳給你。"
   },
   {
    "id": "s9",
-   "startFrame": 2264,
+   "startFrame": 2148,
    "durationFrames": 96,
-   "startSec": 75.47,
+   "startSec": 71.6,
    "durationSec": 3.2,
    "component": "ThreeScene",
    "beat": "end",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
    "voice": null,
    "cues": [],
-   "stillFrame": 2348,
+   "stillFrame": 2232,
    "subtitles": []
   }
  ]
