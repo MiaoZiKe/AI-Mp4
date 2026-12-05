@@ -306,11 +306,11 @@ Object.assign(materials, {
 const info = {};
 const XA = 0, XH = 60, XD = 120, XL = 180, XM = 240, XB = 300, XC = 360, XR = 420;
 // 站別地板＋一段「晶片之路」（路面、虛線、白邊）＋後牆；虛線單獨一層（路亮起用）
-const FL = (p, X, W = 18) => {
+const FL = (p, X, W = 18, WH = 26) => {
   const L = `${p}Bg`; LAY(L, [2 * W, 24, X, 10], true);
   BOX(`${p}Floor`, L, X - W, X + W, -0.06, 0, -10, 9, "floor");
   BOX(`${p}Road`, L, X - W, X + W, 0, 0.05, -3, 3, "road");
-  BOX(`${p}Wall`, L, X - W, X + W, 0, 26, -10.4, -10, "panel");
+  BOX(`${p}Wall`, L, X - W, X + W, 0, WH, -10.4, -10, "panel");
   BOX(`${p}Skirt`, L, X - W, X + W, 0, 0.5, -10, -9.9, "band");
   PA(`${p}Edge`, L, "box", [2 * W, 0.012, 0.1], [[X, 0.056, -2.8], [X, 0.056, 2.8]], "ln");
   LAY(`${p}Rl`, [2 * W, 1, X, 0.1]);
@@ -350,7 +350,7 @@ for (const k of [0, 1]) {
   PA(`aRl${k}`, `aRow${k}`, "box", [1.3, 0.2, 1.3], pts.map(([a, b, c]) => [a, 0.34, c]), "die");
 }
 for (const [id, lid] of [["aPhHi", "aPhLid"], ["aSvHi", "aSvLid"], ["aDpHi", "aDpLid"]]) actions[id] = { type: "pulse", _說明: "念到哪顆晶片就亮哪顆（亮了留到幕尾）", parts: [lid], color: "bpC", glow: 1.1, freq: 0.01, halo: 0.5, steady: true };
-Object.assign(anchors, { aPh: A("aPhone", [XA - 8.6, 0.7, 1.8], -90, -100), aSv: A("aSrv", [XA, 1.2, 0.4], 0, -180), aDp: A("aDisp", [XA + 9.5, 0.5, 0.4], 90, -90) });
+Object.assign(anchors, { aPh: A("aPhone", [XA - 8.6, 0.7, 1.8], -60, -110), aSv: A("aSrv", [XA, 1.2, 0.4], 0, -120), aDp: A("aDisp", [XA + 9.5, 0.5, 0.4], 0, -170) });
 
 // ═════ 站 H：蓋房子（x 60）═════
 FL("h", XH, 21);
@@ -480,7 +480,7 @@ SIGN("d", 1, SPX, -8.8, 11.4); SIGN("d", 2, RBX, -8.8, 11.4); SIGN("d", 3, SMX, 
 Object.assign(anchors, { dSp: A("dSpec", [SPX, 10.3, SPZ], -40, -110), dRt: A("dRtl", [RBX, 10.3, RBZ], 0, -110), dSm: A("dSim", [SMX, 9.6, SMZ], 40, -110) });
 
 // ═════ 站 L：排電路（x 180）═════
-FL("l", XL, 22);
+FL("l", XL, 22, 10);
 const FPX = XL - 8, FPZ = -2.0;   // 晶片版圖（俯視、平放）
 LAY("lDie", [11.4, 1, FPX, 0.4]); LAY("lMacro", [8, 1, FPX, 0.8]);
 BOX("lDieB", "lDie", FPX - 5.7, FPX + 5.7, 0.05, 0.3, FPZ - 5.2, FPZ + 5.2, "sm");
