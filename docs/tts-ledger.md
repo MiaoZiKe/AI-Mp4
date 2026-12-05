@@ -14,6 +14,7 @@
 | 2026-12-05 | S-02 tech-system-refdesign | 2 | 同上（另 1 次 429 配額用盡未生成；本抽依 Andy「旁白配音在試試」） | 122.4 | 48.6 | 1462 | 4.15（原始 63.2 秒） | 低 2.9%（≤5% 可後處理）；+5% 試算 128.3 | 音高低 | Andy 選第 1 抽；第 2 抽不用 |
 | 2026-12-05 | S-04 tech-system-l10 | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b（一次請求 200，67.93 秒；Andy 12-05「配音在試試看，省點用」只抽 1 次） | 135.0 | 64.2 | 1847 | 待 voiced-preview pace-check v7 | 合格（126–136 內，不校音高） | — | 通過（12-05「都OK」：記憶體 3 處短檔耳聽可接受） |
 | 2026-12-05 | S-05 tech-system-rack | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b（16:12 台北，一次請求 200，63.93 秒） | 120.5 | 54.8 | 1694 | 4.05（pace-check v7，atempo 1.0） | 音高低 4.4%（≤5% 可後處理）；升音高 5% 候選 125.7 Hz | 音高低 | Andy 選原音（12-05「用原音」），不後處理 |
+| 2026-12-05 | S-07 tech-system-compare | 1 | gemini-2.5-flash-preview-tts／Iapetus／cmn-TW／tech-b（22:08 台北，64.53 秒、272 字） | 116.8 | — | — | 4.12（atempo 0.97 後；原始 4.23） | 音高低（未後處理，照原音）；atempo 0.97 只改速不改音高 | 音高低 | Andy 核准原音成片（12-05「這篇OK 核准」，並要求後續語速快點→tech-andy-fixes 第 48 條） |
 
 ## 讀音觀察（下次配音前要處理）
 - 「招」（招牌）：S-01 第 3 抽 fa 0.498、Andy 耳聽不佳 → 下次含「招」的稿，配音前評估替身字或改寫。
