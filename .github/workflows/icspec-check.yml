@@ -117,7 +117,7 @@ jobs:
       - name: 抽格
         run: |
           node scripts/three/frames-dump.mjs $SLUG out/frames "${{ matrix.frames }}" --scale ${{ inputs.scale || '0.5' }}
-          if [ "${{ matrix.k }}" = "0" ] && [ -n "${{ inputs.extra }}" ]; then node scripts/three/frames-dump.mjs $SLUG out/full "${{ inputs.extra }}" --scale 1; fi
+          if [ "${{ matrix.k }}" = "0" ]; then node scripts/three/frames-dump.mjs $SLUG out/full "${{ inputs.extra || '1386,1410,1470' }}" --scale 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: "icspec-frames-${{ matrix.k }}"

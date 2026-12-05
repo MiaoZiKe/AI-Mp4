@@ -482,7 +482,7 @@ BOX("fBelt", "fRail", FX - 24, FX + 24, 1.6, 1.9, -1.8, 1.8, "belt");
 PA("fSide", "fRail", "box", [48, 0.6, 0.2], [[FX, 2.2, -2.0], [FX, 2.2, 2.0]], "guide");
 P({ id: "fRoll", layer: "fRail", shape: "cyl", size: [0.28, 3.4], pos: [0, 1.4, 0], at: Array.from({ length: 33 }, (_, i) => [R2(FX - 24 + i * 1.5), 1.4, 0]), rot: [0, 0, 0], mat: "roller" });
 PA("fLeg", "fRail", "box", [0.5, 1.4, 3.6], Array.from({ length: 9 }, (_, i) => [R2(FX - 24 + i * 6), 0.7, 0]), "steel");
-const GATES = [-6, -2, 2, 6, 10].map((g) => FX + g);
+const GATES = [-4, -1, 2, 5, 8].map((g) => FX + g);
 const gLamp = [];
 GATES.forEach((gx, i) => { LAY(`fGate${i}`, [3, 9, gx, 5]);
   PA(`fG${i}P`, `fGate${i}`, "box", [0.6, 8, 0.6], [[gx, 4.0 + 0.6, -3.0], [gx, 4.0 + 0.6, 3.0]], "gate");
@@ -491,9 +491,11 @@ GATES.forEach((gx, i) => { LAY(`fGate${i}`, [3, 9, gx, 5]);
   P({ id: `fG${i}L`, layer: `fGate${i}`, shape: "sphere", size: [0.55], pos: [gx, 10.2, 0], mat: "lampOff" }); gLamp.push(`fG${i}L`);
   actions[`fLamp${i}`] = { type: "pulse", parts: [`fG${i}L`], color: "okC2", glow: 1.4, freq: 0.01, halo: 0.6, steady: true };
   P({ id: `fG${i}Sc`, layer: `fGate${i}`, shape: "box", size: [0.1, 1.2, 1.2], pos: [gx - 0.45, 8.0, 0], mat: "panelD" }); });
-LAY("fBook", [8, 2, FX - 10.5, 3]);
-BOX("fTray", "fBook", FX - 14, FX - 7, 1.9, 2.15, -1.6, 1.6, "chrome");
-BOOK("fBk", "fBook", FX - 10.5, 2.15, 0, 4.4, 3, 0.9);
+LAY("fBook", [3, 4, FX - 8, 3.5]);
+BOX("fTray", "fBook", FX - 11, FX - 5, 1.9, 2.15, -1.6, 1.6, "chrome");
+BOX("fBkPg", "fBook", FX - 9.2, FX - 6.8, 2.15, 5.0, -0.9, -0.1, "paper");
+BOX("fBkCv", "fBook", FX - 9.3, FX - 6.7, 2.15, 5.1, -0.1, 0.3, "bookD");
+BOX("fBkFace", "fBook", FX - 9.2, FX - 6.8, 2.25, 5.0, 0.3, 0.36, TXM("txFbk", "規格書", R2(2.4 / 2.75), "#2F5FA8", "#FFFFFF", "#FFFFFF"));
 info.F = { FX, GATES };
 
 // ═════ 站 T：取捨（x 240）：左辦桌天平、右晶片三滑桿 ═════
@@ -531,7 +533,7 @@ LAY("tSinkB", [8, 3, CX0, 2]);
 BOX("tSkB2", "tSinkB", CX0 - 3.0, CX0 + 3.0, 1.0, 1.3, -5.0, 1.0, "alu");
 PA("tFin2", "tSinkB", "box", [0.22, 2.0, 5.6], Array.from({ length: 12 }, (_, i) => [R2(CX0 - 2.75 + i * 0.5), 2.3, -2]), "alu");
 for (let i = 0; i < 3; i++) { LAY(`tPuff${i}`, [3, 2, CX0, 4.6 + i * 1.6]);
-  PA(`tPf${i}`, `tPuff${i}`, "sphere", [0.7 + i * 0.2], [[CX0 - 1.2 + i * 1.1, 4.0 + i * 1.0, -2.4 + i * 0.3], [CX0 + 1.0 - i * 0.8, 4.4 + i * 1.0, -1.8]], "plume"); }
+  PA(`tPf${i}`, `tPuff${i}`, "sphere", [0.5 + i * 0.12], [[CX0 - 1.2 + i * 1.1, 3.2 + i * 0.55, -2.4 + i * 0.3], [CX0 + 1.0 - i * 0.8, 3.5 + i * 0.55, -1.8]], "plume"); }
 // 三支滑桿（立在晶片後方）：速度／面積／耗電，旋鈕可上下移
 LAY("tSliders", [14, 9, CX0, 9], true);
 const SLX = [CX0 - 4.5, CX0, CX0 + 4.5], SLC = ["tabB", "tabC", "tabA"];
@@ -542,11 +544,11 @@ SLX.forEach((x, i) => { BOX(`tSlRail${i}`, "tSliders", x - 0.12, x + 0.12, 5.7, 
 SLX.forEach((x, i) => { LAY(`tKnob${i}`, [1.6, 1.2, x, 8.4]);
   BOX(`tKn${i}`, `tKnob${i}`, x - 0.75, x + 0.75, 8.2, 9.0, -8.6, -7.4, SLC[i]); BOX(`tKn${i}G`, `tKnob${i}`, x - 0.4, x + 0.4, 8.55, 8.65, -7.38, -7.3, "panel"); });
 // 電量表（立式，右前）：6 格，最後幾格隨耗電上升亮起
-LAY("tBat", [8, 2, CX0 - 8.4, 1]);
-OUTLINE("tBatO", "tBat", CX0 - 11.8, CX0 - 5.0, -3.2, -0.8, 0.2, 0.14, "ink");
-BOX("tBatN", "tBat", CX0 - 5.0, CX0 - 4.4, 0.14, 0.3, -2.4, -1.6, "ink");
-for (let i = 0; i < 6; i++) { LAY(`tCell${i}`, [1, 2, CX0 - 11 + i * 1.1, 1]);
-  BOX(`tCl${i}`, `tCell${i}`, CX0 - 11.4 + i * 1.1, CX0 - 10.5 + i * 1.1, 0.18, 0.34, -2.8, -1.2, i < 2 ? "battDot" : "powDot2"); }
+LAY("tBat", [8, 2, CX0 - 11.4, 1]);
+OUTLINE("tBatO", "tBat", CX0 - 14.8, CX0 - 8.0, -3.2, -0.8, 0.2, 0.14, "ink");
+BOX("tBatN", "tBat", CX0 - 8.0, CX0 - 7.4, 0.14, 0.3, -2.4, -1.6, "ink");
+for (let i = 0; i < 6; i++) { LAY(`tCell${i}`, [1, 2, CX0 - 14 + i * 1.1, 1]);
+  BOX(`tCl${i}`, `tCell${i}`, CX0 - 14.4 + i * 1.1, CX0 - 13.5 + i * 1.1, 0.18, 0.34, -2.8, -1.2, i < 2 ? "battDot" : "powDot2"); }
 LAY("tSheet", [5, 1, CX0 - 6, 3]);
 BOX("tSh", "tSheet", CX0 - 9, CX0 - 4, 0.02, 0.1, 2.6, 5.4, "paper");
 PA("tShLn", "tSheet", "box", [3.6, 0.02, 0.1], [0, 1, 2].map((i) => [CX0 - 6.5, 0.12, 3.2 + i * 0.7]), "ink");
@@ -579,8 +581,8 @@ VC("rWfR", "rWafer", 4.3, 0.2, 0.4, "steel2", { x: RX - 12, z: 0 });
 BOX("rWfBase", "rWafer", RX - 17, RX - 7, 0, 0.2, -5, 5, "steel");
 P({ id: "rWfDie", layer: "rWafer", shape: "box", size: [0.58, 0.05, 0.58], pos: [0, 0.73, 0], at: Array.from({ length: 49 }, (_, i) => { const a = (i % 7) - 3, b = Math.floor(i / 7) - 3; return Math.hypot(a, b) < 3.6 ? [R2(RX - 12 + a * 0.98), 0.73, R2(b * 0.98)] : [R2(RX - 12), 0.73, 99]; }).filter((p) => p[2] < 50), mat: "die" });
 LAY("rCross", [8, 1, RX - 12, 5]);
-P({ id: "rX1", layer: "rCross", shape: "box", size: [8, 0.5, 0.5], rot: [0, 45, 0], pos: [RX - 12, 1.2, 0], mat: "cross" });
-P({ id: "rX2", layer: "rCross", shape: "box", size: [8, 0.5, 0.5], rot: [0, -45, 0], pos: [RX - 12, 1.2, 0], mat: "cross" });
+P({ id: "rX1", layer: "rCross", shape: "box", size: [8, 0.16, 0.5], rot: [0, 45, 0], pos: [RX - 12, 2.2, 0], mat: "cross" });
+P({ id: "rX2", layer: "rCross", shape: "box", size: [8, 0.16, 0.5], rot: [0, -45, 0], pos: [RX - 12, 2.3, 0], mat: "cross" });
 // 光罩架：外框＋六格槽；六片光罩（在架上）＋六片新的（從前方進場）。光罩＝正方形石英板（邊長約晶圓一半）、中央圖形區、四角對位標記
 LAY("rCab", [7, 14, RX + 4, 8], true);
 BOX("rCabB", "rCab", RX + 0.8, RX + 7.2, 0, 0.6, -3.2, 3.2, "steel2");
@@ -621,12 +623,12 @@ BOX("rCnBase", "rCab", RX + 15, RX + 19.5, 0, 0.1, -2, 2, "steel2");
 info.R = { RX };
 
 Object.assign(anchors, {
-  dDie: A("dDie", [DX - 6, 7.4, -1], 0, -270), dBook: A("dBook", [DX + 9.5, 7.7, 0.5], 80, -120),
+  dDie: A("dDie", [DX - 6, 7.4, -1], 0, -270), dBook: A("dBook", [DX + 9.5, 7.7, 0.5], 80, -180),
   kList: A("kList", [KX - 8, 1, -6.2], -60, -120), kDial: A("kDial", [DLX, 1.3, DLZ], -60, 120), kBat: A("kBat", [KX + 6.6, 1.0, -5.6], 60, -120), kTag: A("kTag", [TGX, 1.2, TGZ], 60, 120),
   bTbl: A("bTbl0", [BX - 20, 3.6, -7], -60, -140), bMenu: A("bMenu", [BX + 3, 11.8, 3.7], 40, -120), bWok: A("bCook", [BX + 10, 8.8, -3], 60, -140),
-  fGate: A("fGate2", [GATES[2], 9.8, 0], 60, -140), fBook: A("fBook", [FX - 10.5, 3.2, 0], -60, 120),
+  fGate: A("fGate2", [GATES[2], 9.8, 0], 60, -140), fBook: A("fBook", [FX - 8, 5.2, 0], -60, 120),
   tScale: A("tScale", [TX - 15, 12.8, 0], -60, -120), tDie: A("tChip", [CX0, 1.2, -2], 60, 120), tSl: A("tSliders", [CX0, 13.8, -8], 40, -120),
-  mBook: A("mBookL", [MX + 4.7, 9.0, 0], 30, -110),
+  mBook: A("mBookL", [MX + 4.7, 9.0, 0], 30, -150),
   rWafer: A("rWafer", [RX - 12, 1.4, 0], -60, -120), rCab: A("rCab", [RX + 4, 14.8, 0], 40, -120), rGlass: A("rGlass", [RX + 12.5, 9.8, 0], 40, -120),
 });
 const model = {

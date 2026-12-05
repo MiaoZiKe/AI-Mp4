@@ -156,10 +156,10 @@ for i in range(6):
     VIS.append(hid(f"bVeg{i}", T0, at_off("s3:cook", 6 + i * 7), 2))
     arrive(f"bVeg{i}", at_off("s3:cook", 8 + i * 7), 12, rebound=0.0, dy=7)
 arrive("fBook", "s3:chip", 1, rebound=0, dx=0) if False else None
-VIS.append({"layer": "fBook", "at": "s3:chip+6", "until": FAR, "dur": 70, "dx": 22})
+VIS.append({"layer": "fBook", "at": "s3:chip+6", "until": FAR, "dur": 70, "dx": 19})
 P["s3"] = {"zoom": [{"to": "feast", "at": "start-10", "dur": 1}],
- "shot": [shot("start", BX - 13.0, 2.0, 66.0, 34, 1), shot("count", BX + 3.0, 7.0, 24.0, 22, 30), shot("cook", BX + 10.0, 4.5, 84.0, 30, 30), shot("chip", FX + 1.0, 5.0, 78.0, 22, 30)],
- "run": [run("bWokPulse", "cook", "s3:chip", 6)] + [run(f"fLamp{i}", at_off("chip", 26 + i * 11), "s4:start", 6) for i in range(5)],
+ "shot": [shot("start", BX - 13.0, 2.0, 66.0, 34, 1), shot("count", BX + 3.0, 7.0, 24.0, 22, 30), shot("cook", BX + 10.0, 4.5, 84.0, 30, 30), shot("chip", FX - 1.5, 1.0, 62.0, 22, 30)],
+ "run": [run("bWokPulse", "cook", "s3:chip", 6)] + [run(f"fLamp{i}", at_off("chip", 25 + i * 10), "s4:start", 6) for i in range(5)],
  "labels": [lab("bTbl", "圓桌", "Round table", "blue", "feast", "count"), lab("bMenu", "點菜單", "Order sheet", "amber", "count", "cook-14"), lab("bWok", "廚師工作台", "Chef's station", "blue", "cook+6", "chip"), lab("fGate", "每一關", "Each stage", "amber", "gate", "end")],
  "overlay": [card("s3", "sp-menu", "辦桌單", "我們的比喻", {"feast": "feast", "count": "count", "budget": "budget", "chili": "chili", "cook": "cook", "buy": "buy"}, at="start", until="s3:chip"),
              card("s3", "sp-rule", "辦桌單＝規格書", "我們的比喻", {"chip": "chip", "gate": "gate", "spec": "spec"}, at="chip")]}
@@ -175,7 +175,7 @@ VIS.append(hid("tSheet", T0, "s4:spec+10", 8))
 for lay, dy in (("tPanL", -0.76), ("tPanR", 0.76), ("tDish0", -0.76), ("tDish1", -0.76), ("tDish2", -0.76)): VIS.append({"layer": lay, "at": "s4:dish+10", "until": FAR, "dur": 30, "dy": dy})
 for i in range(3): VIS.append(hid(f"tPuff{i}", T0, at_off("s4:fast", 10 + i * 10), 8))
 P["s4"] = {"zoom": [{"to": "trade", "at": "start-10", "dur": 1}],
- "shot": [shot("start", TX - 15.0, 8.6, 26.0, 20, 1), shot("fast", CX0 - 2.5, 0.0, 66.0, 24, 36), shot("spec", CX0 - 2.5, 0.0, 72.0, 20, 36)],
+ "shot": [shot("start", TX - 15.0, 8.6, 26.0, 20, 1), shot("fast", CX0 - 3.8, -1.6, 74.0, 24, 36), shot("spec", CX0 - 3.8, -1.6, 78.0, 20, 36)],
  "run": [run("tBeamSwing", "dish+10", "s5:start", 30), run("tGradeFlip", "cheap", "s5:start", 26)],
  "labels": [lab("tScale", "辦桌天平（比喻）", "Banquet scale (analogy)", "amber", "start+10", "fast"), lab("tSl", "三支滑桿", "Three sliders", "blue", "fast+36", "area-6"), lab("tDie", "晶片面積", "Die area", "amber", "area", "power-10")],
  "overlay": [card("s4", "sp-budget", "預算固定", "我們的比喻", {"pull": "pull", "fixed": "fixed", "dish": "dish", "cheap": "cheap"}, at="start", until="s4:fast"),
@@ -191,15 +191,15 @@ for i in range(6):
     for L_ in ("mBookL", "mCover2"): VIS.append({"layer": L_, "at": at_off(st, 16), "until": at_off(st, 20), "dur": 3, "dy": 0.3})
 VIS.append(hid("mCover2", T0, at_off("s5:mkt", 28), 10))
 P["s5"] = {"zoom": [{"to": "origin", "at": "start-10", "dur": 1}],
- "shot": [shot("start-30", MX, -1.0, 66.0, 28, 1), shot("start", MX, -1.0, 62.0, 28, 150)],
+ "shot": [shot("start-30", MX, 1.4, 66.0, 28, 1), shot("start", MX, 1.2, 62.0, 28, 150)],
  "run": [], "labels": [lab("mBook", "規格書", "Spec sheet", "amber", "cust", "end")],
  "overlay": [card("s5", "sp-need", "條件從哪來", "", {"cond": "cond", "cust": "cust", "mkt": "mkt", "need": "need"}, at="start")]}
 # ── s6：晶圓紅叉蓋章 → 光罩架上幾片滑出、再一片片放入；沙漏翻轉、錢幣堆變矮 ──
 VIS.append(hid("rCross", T0, "s6:wrong-8", 1)); arrive("rCross", "s6:wrong", 10, rebound=0.05, dy=3.5)
 for i in (0, 1, 5): VIS.append(hid(f"rNew{i}", T0, FAR, 1)); VIS.append(hid(f"rBad{i}", T0, FAR, 1))
 for k, i in enumerate((2, 3, 4)):
-    leave(f"rMask{i}", at_off("s6:mask", k * 6), 20, dz=16)
-    VIS.append(hid(f"rBad{i}", T0, at_off("s6:mask", k * 6 - 2), 2)); leave(f"rBad{i}", at_off("s6:mask", k * 6), 20, dz=16); VIS.append(hid(f"rBad{i}", at_off("s6:mask", k * 6 + 28), FAR, 4))
+    leave(f"rMask{i}", at_off("s6:mask", k * 6), 20, dz=14 + 5 * k, dx=-1.5 + 1.5 * k)
+    VIS.append(hid(f"rBad{i}", T0, at_off("s6:mask", k * 6 - 2), 2)); leave(f"rBad{i}", at_off("s6:mask", k * 6), 20, dz=14 + 5 * k, dx=-1.5 + 1.5 * k); VIS.append(hid(f"rBad{i}", at_off("s6:mask", k * 6 + 28), FAR, 4))
     VIS.append(hid(f"rMask{i}", at_off("s6:mask", k * 6 + 28), FAR, 4))
     VIS.append(hid(f"rNew{i}", T0, at_off("s6:again", k * 9 - 2), 2)); arrive(f"rNew{i}", at_off("s6:again", k * 9), 18, rebound=0.04, dz=16)
 for k, i in enumerate((3, 2, 1)): VIS.append(hid(f"rCoin{i}", at_off("s6:twice", k * 8), FAR, 6))
