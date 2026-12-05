@@ -19,37 +19,37 @@ S = [
  ["一顆晶片", "從一個想法", "到大量生產", "要過哪幾關？", "手機 AI 伺服器", "螢幕裡的晶片", "大致都走", "同一條路。"],
  ["One chip,", "from an idea", "to mass production —", "how many gates?", "Phones, AI servers,", "chips inside screens:", "they all walk", "the same road."],
  [("chip", "一顆晶片", ""), ("idea", "一個想法", ""), ("mass", "大量生產", "hl"), ("gates", "哪幾關", "hl"), ("phone", "手機", ""), ("srv", "AI 伺服器", ""), ("disp", "螢幕裡", ""), ("road", "同一條路", "hl")],
- ["晶片", "同一條路"], ["SemiAnalysis〈The EDA primer: from RTL to silicon〉", "維基百科〈積體電路設計〉"], 0.0),
+ ["晶片", "同一條路"], ["SemiAnalysis、維基百科"], 0.0),
 ("s2", "house", "這條路很像蓋房子：先談需求、畫圖、驗圖，沒問題才交給營造廠動工。晶片也是，前面幾關都在電腦裡做完，才交給晶圓廠。",
  ["這條路", "很像蓋房子", "先談需求", "畫圖 驗圖", "沒問題才交給", "營造廠動工。", "晶片也是", "前面幾關", "都在電腦裡做完", "才交給晶圓廠。"],
  ["This road is like", "building a house:", "talk needs first,", "draw, check the drawings,", "only then hand over", "to the builder.", "Chips work the same:", "the early gates", "all finish on a computer,", "then go to the fab."],
  [("house", "蓋房子", "hl"), ("need", "需求", ""), ("draw", "畫圖", ""), ("check", "驗圖", "hl"), ("ok", "沒問題", ""), ("build", "營造廠", "hl"), ("chip", "晶片也是", ""), ("pc", "電腦裡", "hl"), ("fab", "晶圓廠", "hl")],
- ["蓋房子＝晶片設計", "營造廠＝晶圓廠"], ["同上；比喻＝我們的比喻"], 0.15),
+ ["蓋房子＝晶片設計", "營造廠＝晶圓廠"], ["我們的比喻"], 0.15),
 ("s3", "design", "先想清楚要做什麼，寫成規格書；再畫藍圖，用專門的語言寫出電路；接著反覆檢查，模擬有沒有畫錯。",
  ["先想清楚", "要做什麼", "寫成規格書", "再畫藍圖", "用專門的語言", "寫出電路", "接著反覆檢查", "模擬有沒有", "畫錯。"],
  ["First, get clear", "on what to build,", "write it as a spec;", "then draw the blueprint,", "using a special language", "to write out the circuit;", "then check again and again,", "simulating to see", "if anything is wrong."],
  [("think", "想清楚", ""), ("spec", "規格書", "hl"), ("bp", "畫藍圖", "hl"), ("lang", "專門的語言", ""), ("ckt", "寫出電路", "hl"), ("chk", "反覆檢查", "hl"), ("sim", "模擬", ""), ("wrong", "畫錯", "")],
- ["規格書", "畫藍圖", "反覆檢查"], ["SemiAnalysis 同上", "DZone〈How does the ASIC design flow cycle work〉"], 0.15),
+ ["規格書", "畫藍圖", "反覆檢查"], ["SemiAnalysis、DZone"], 0.15),
 ("s4", "layout", "確定沒錯，再把藍圖排成真正的電路圖，擺好元件、拉好線，最後總驗收，全過才交件。",
  ["確定沒錯", "再把藍圖", "排成真正的", "電路圖", "擺好元件", "拉好線", "最後總驗收", "全過才交件。"],
  ["Once it's confirmed,", "turn the blueprint", "into a real", "circuit layout,", "place the parts,", "route the wires,", "then a final acceptance;", "pass all, then hand in."],
  [("ok", "確定沒錯", ""), ("lay", "排成真正的", "hl"), ("place", "擺好元件", "hl"), ("wire", "拉好線", "hl"), ("acc", "總驗收", "hl"), ("pass", "全過", "hl")],
- ["排電路", "總驗收"], ["同上"], 0.15),
+ ["排電路", "總驗收"], ["同 s3"], 0.15),
 ("s5", "mask", "交件後，工廠先做光罩，像印刷的底片：底片錯了，印出來就全錯。晶片做出來才發現錯，常常得改光罩再跑一輪，花時間也花錢。",
  ["交件後", "工廠先做光罩", "像印刷的底片", "底片錯了", "印出來就全錯。", "晶片做出來", "才發現錯", "常常得改光罩", "再跑一輪", "花時間也花錢。"],
  ["After hand-in,", "the fab first makes the mask,", "like printing film:", "a wrong film", "prints everything wrong.", "A chip made,", "then found wrong,", "often means remaking the mask,", "running it again,", "costing time and money."],
  [("sub", "交件後", ""), ("mask", "先做光罩", "hl"), ("film", "印刷的底片", "hl"), ("wrong", "底片錯了", "hl"), ("all", "全錯", "hl"), ("made", "晶片做出來", ""), ("found", "才發現錯", "hl"), ("redo", "改光罩", "hl"), ("loop", "再跑一輪", "hl"), ("cost", "花時間", "hl")],
- ["光罩＝底片", "改光罩"], ["AllAboutCircuits〈First-pass silicon success at advanced nodes〉", "SemiAnalysis〈The dark side of the semiconductor〉", "比喻＝我們的比喻"], 0.15),
+ ["光罩＝底片", "改光罩"], ["AllAboutCircuits、SemiAnalysis"], 0.15),
 ("s6", "bring", "第一批晶片回來，設計公司還要自己通電、找問題，有問題就改版，過關才大量生產。",
  ["第一批晶片回來", "設計公司", "還要自己通電", "找問題", "有問題就改版", "過關才", "大量生產。"],
  ["The first chips are back,", "the design company", "still powers them up itself,", "hunts for problems,", "revises if there are any,", "and only after passing", "goes to mass production."],
  [("back", "第一批", ""), ("pwr", "通電", "hl"), ("find", "找問題", "hl"), ("rev", "改版", "hl"), ("pass", "過關", "hl"), ("mass", "大量生產", "hl")],
- ["點亮", "改版"], ["維基百科同上", "AllAboutCircuits 同上"], 0.15),
+ ["點亮", "改版"], ["維基百科、AllAboutCircuits"], 0.15),
 ("s7", "co", "有些關卡可以外包：創意電子、世芯幫客戶從排電路做到出貨；力旺授權現成的記憶體電路區塊，不必每塊自己寫。",
  ["有些關卡", "可以外包", "創意電子 世芯", "幫客戶", "從排電路", "做到出貨", "力旺授權", "現成的", "記憶體電路區塊", "不必每塊自己寫。"],
  ["Some gates", "can be outsourced:", "two service firms", "help customers", "from layout", "through to shipping;", "one firm licenses", "ready-made", "memory circuit blocks,", "so you needn't write each."],
  [("out", "外包", "hl"), ("guc", "創意電子", "co"), ("alc", "世芯", "hl"), ("cust", "幫客戶", ""), ("lay", "排電路", "hl"), ("ship", "出貨", "hl"), ("ip", "力旺", "co"), ("ready", "現成的", "hl"), ("mem", "記憶體電路區塊", "hl")],
- ["創意電子", "世芯", "力旺"], ["創意電子、世芯官網；台積電 OIP 價值鏈聯盟頁", "數位時代 77247", "力旺：鉅亨網公司簡介、iThome"], 0.15),
+ ["創意電子", "世芯", "力旺"], ["公司官網、台積電 OIP"], 0.15),
 ("s8", "cta", "這八關，系列會一集拆一關，先從規格書開始。留言「晶片流程」，我把完整解說傳給你。",
  ["這八關", "系列會一集", "拆一關", "先從規格書開始。", "留言「晶片流程」", "我把完整解說", "傳給你。"],
  ["These eight gates:", "the series takes one", "gate per episode,", "starting with the spec.", "Comment \"chip flow\"", "and I'll send you", "the full explainer."],
@@ -148,7 +148,7 @@ P = {}
 VIS += [hid("aRow0", T0, "s1:mass", 6), hid("aRow1", T0, at_off("s1:mass", 8), 6)]
 leave("aPhone", "s1:road-8", 30, dx=3.4, dz=-1.4); leave("aDisp", "s1:road-8", 30, dx=-3.6, dz=-1.4)
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", XA - 1.0, 5.0, 38.0, 30, 1), shot("start", XA, 5.0, 33.0, 26, 90), shot("road-14", XA + 0.5, 4.0, 48.0, 22, 40)],
+ "shot": [shot("start-30", XA + 0.5, 1.5, 84.0, 30, 1), shot("start", XA + 0.5, 1.5, 74.0, 26, 90), shot("road-14", XA + 0.5, 1.5, 78.0, 22, 40)],
  "run": [run("aPhHi", "phone", "s2:start", 6), run("aSvHi", "srv", "s2:start", 6), run("aDpHi", "disp", "s2:start", 6), run("aRoadHi", "road", "s2:start", 12)],
  "labels": [lab("aPh", "手機", "Phone", "blue", "phone", "road-14"), lab("aSv", "AI 伺服器", "AI server", "amber", "srv", "road-14"), lab("aDp", "螢幕", "Display", "blue", "disp", "road-14")],
  "overlay": [card("s1", "icf-hook", "一顆晶片，要過哪幾關？", "", {"chip": "chip", "mass": "mass", "gates": "gates", "phone": "phone", "srv": "srv", "disp": "disp", "road": "road"}, at="start")]}
@@ -159,7 +159,7 @@ VIS += [hid("hStamp", T0, at_off("s2:check", -8), 1), hid("hStamp", "s2:chip", F
 arrive("hStamp", at_off("s2:check", -6), 14, rebound=0.05, dz=5.0)
 leave("hFile", "s2:fab", 50, dx=34.0)
 P["s2"] = {"zoom": [{"to": "house", "at": "start-10", "dur": 1}],
- "shot": [shot("start", XH - 8.0, 6.0, 30.0, 14, 1), shot("build-8", XH + 3.0, 7.0, 52.0, 14, 30)],
+ "shot": [shot("start", XH - 8.0, 5.9, 44.0, 14, 1), shot("build-8", XH + 3.5, 7.5, 95.0, 14, 30)],
  "run": [run("hCrane", "build", None, 36), run("hBpHi", "chip", "s3:start", 6)],
  "labels": [lab("hNote", "需求", "Needs", "amber", "need", "build-8"), lab("hBp", "藍圖", "Blueprint", "blue", "draw+8", "build-8"), lab("hSite", "營造廠", "Builder", "amber", "build+4", "fab-4"), lab("hPc", "電腦裡", "On a computer", "blue", "chip+6", "fab-8")],
  "overlay": [card("s2", "icf-house", "蓋房子＝晶片設計", "", {"house": "house", "build": "build", "chip": "chip", "pc": "pc", "fab": "fab"}, at="start")]}
@@ -169,7 +169,7 @@ for i in range(3): VIS.append(hid(f"dZ{i}", T0, at_off("s3:bp", i * 10), 5)); VI
 VIS += [hid("dBad0", T0, "s3:chk", 1), hid("dBad0", "s3:sim", FAR, 1), hid("dOk0", T0, "s3:sim", 1), hid("dBad1", T0, "s3:wrong", 1), hid("dBad1", "s3:wrong+28", FAR, 1), hid("dOk1", T0, "s3:wrong+28", 1)]
 kmark("d", 1, "s3:spec+10"); kmark("d", 2, "s3:bp+22"); kmark("d", 3, "s3:wrong+28")
 P["s3"] = {"zoom": [{"to": "design", "at": CC, "dur": 1}],
- "shot": [shot("start", SPX, 6.5, 26.0, 12, 1), shot("bp-8", (RBX + SMX - 4) / 2 - 3.0, 6.5, 40.0, 12, 30), shot("chk-8", SMX, 6.5, 24.0, 12, 30)],
+ "shot": [shot("start", SPX, 7.4, 52.0, 12, 1), shot("bp-8", XD + 2.6, 7.4, 52.0, 12, 30), shot("chk-8", SMX, 7.2, 48.0, 12, 30)],
  "run": [run("dLit1", "spec", "s4:start", 6), run("dLit2", "bp", "s4:start", 6), run("dLit3", "chk", "s4:start", 6)],
  "labels": [],
  "overlay": [card("s3", "icf-design", "設計三關", "", {"think": "think", "spec": "spec", "bp": "bp", "chk": "chk", "sim": "sim"}, at="start")]}
@@ -181,7 +181,7 @@ for i in range(5): VIS.append(hid(f"lTk{i}", T0, at_off("s4:acc", i * 4), 4))
 VIS.append(hid("lPass", T0, "s4:pass", 1)); arrive("lPass", "s4:pass", 12, rebound=0.05, dy=4.0)
 kmark("l", 4, "s4:wire+24"); kmark("l", 5, "s4:pass+16")
 P["s4"] = {"zoom": [{"to": "layout", "at": CC, "dur": 1}],
- "shot": [shot("start", FPX, 1.0, 30.0, 55, 1), shot("acc-8", CKX, 6.5, 24.0, 12, 30)],
+ "shot": [shot("start", FPX, 2.0, 50.0, 55, 1), shot("acc-8", CKX, 7.4, 52.0, 12, 30)],
  "run": [run("lLit4", "lay", "s5:start", 6), run("lLit5", "acc", "s5:start", 6)],
  "labels": [],
  "overlay": [card("s4", "icf-layout", "排電路・總驗收", "", {"lay": "lay", "place": "place", "wire": "wire", "acc": "acc", "pass": "pass"}, at="start")]}
@@ -203,7 +203,7 @@ leave("bLens", "s6:find-14", 24, dx=7.7, dy=-2.6)
 for k in range(6): VIS.append(hid(f"bW{k}", T0, at_off("s6:pass", k * 7), 1)); arrive(f"bW{k}", at_off("s6:pass", k * 7), 14, rebound=0, dx=14.0)
 kmark("b", 7, "s6:rev+24"); kmark("b", 8, "s6:mass+12")
 P["s6"] = {"zoom": [{"to": "bring", "at": CC, "dur": 1}],
- "shot": [shot("start", XB - 2.0, 3.5, 40.0, 16, 1), shot("find-8", XB - 6.5, 3.0, 26.0, 20, 30), shot("pass-8", WSX, 2.0, 24.0, 22, 30)],
+ "shot": [shot("start", XB - 3.0, 3.5, 62.0, 16, 1), shot("find-8", XB - 6.5, 3.0, 26.0, 20, 30), shot("pass-8", WSX, 2.0, 24.0, 22, 30)],
  "run": [run("bPwr", "pwr", "s7:start", 6), run("bChipHi", "pwr", "s7:start", 6), run("bBugHi", "find+8", "s7:start", 6), run("bFlip", "rev", None, 22), run("bLit7", "pwr", "s7:start", 6), run("bLit8", "mass", "s7:start", 6)],
  "labels": [lab("bBoard", "測試板", "Test board", "blue", "back+6", "find-10"), lab("bVer", "版本 A0→A1", "Version A0 to A1", "amber", "pwr+10", "pass-10")],
  "overlay": [card("s6", "icf-bring", "點亮・改版", "", {"back": "back", "pwr": "pwr", "find": "find", "rev": "rev", "pass": "pass", "mass": "mass"}, at="start")]}
@@ -216,7 +216,7 @@ for n in range(4, 9): kmark("c", n, at_off("s7:start", 8 + (n - 4) * 4))
 kmark("c", 2, "s7:ip+12")
 for k in range(3): VIS.append(hid(f"cBk{k}", T0, at_off("s7:ready", k * 10), 1)); arrive(f"cBk{k}", at_off("s7:ready", k * 10), 16, rebound=0.04, dy=6.0)
 P["s7"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
- "shot": [shot("start", XC + 5.5, 7.0, 44.0, 10, 1), shot("ip", CBX, 7.0, 30.0, 10, 30)],
+ "shot": [shot("start", XC + 5.5, 6.0, 76.0, 10, 1), shot("ip", CBX, 7.0, 30.0, 10, 30)],
  "run": [run("cLit4", "start", "s8:start", 6), run("cLit5", "start+4", "s8:start", 6), run("cLit6", "start+8", "s8:start", 6), run("cLit7", "start+12", "s8:start", 6), run("cLit8", "start+16", "s8:start", 6),
          run("cBrHi", "guc", "s7:ip", 6), run("cIpHi", "ip", "s8:start", 6), run("cLit2", "ip", "s8:start", 6)],
  "labels": [lab("cBrace", "設計服務", "Design services", "blue", "guc", "ip"), lab("cIp", "矽智財", "IP blocks", "amber", "ip+10", "end")],
@@ -225,7 +225,7 @@ P["s7"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
 # ── s8：拉遠，八關站牌由左到右依序亮起、打勾；念到「規格書」①再亮一次 ──
 for n in range(1, 9): kmark("r", n, at_off("s8:start", (n - 1) * 5 + 8))
 P["s8"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot("start", XR, 5.0, 48.0, 12, 1)],
+ "shot": [shot("start", XR, 3.0, 110.0, 12, 1)],
  "run": [run(f"rLit{n}", at_off("start", (n - 1) * 5), "s9:end", 6) for n in range(1, 9)] + [run("rS1Hi", "spec", "s9:end", 6), run("rRoadHi", "start", "s9:end", 12)],
  "overlay": [card("s8", "icf-recap", "八關總覽", "", {"eight": "eight", "one": "one", "spec": "spec"}, at="start", until="s8:kw"), card("s8", "icf-cta", "想看完整解說？", "", {"kw": "kw", "send": "send"}, at="kw")]}
 P["s1"]["shift"] = VIS
@@ -235,7 +235,7 @@ for sc in scenes:
     for l in sc["props"].get("labels", []):
         if l["until"] == "end": l["until"] = f"{nid}:voice-12"
 _stp = os.path.join(HERE, "shot_tune.json")
-FIXED = set()
+FIXED = {"s1#0", "s1#1", "s1#2", "s2#0", "s2#1", "s3#0", "s3#1", "s3#2", "s4#0", "s4#1", "s6#0", "s7#0", "s8#0"}   # 鏡頭只對齊垂直範圍會把平面物件推得太近、寬站別對不到區域：這幾個手調（d≈0.35×視寬）
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):

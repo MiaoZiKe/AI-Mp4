@@ -144,12 +144,7 @@ jobs:
           B=ci/frames/icflow-${{ github.run_number }}
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
           git checkout -q -b $B
-          mkdir -p ci-frames && python3 -c "
-          import glob,os
-          from PIL import Image
-          for p in glob.glob('sheets/*.png'):
-              Image.open(p).convert('RGB').save('ci-frames/'+os.path.basename(p)[:-4]+'.jpg', quality=72)
-          "
+          mkdir -p ci-frames && cp sheets/*.jpg ci-frames/
           cp dl/icflow-prep/out/tech-ic-flow/*.log ci-frames/ 2>/dev/null || true
           cp dl/icflow-prep/out/tech-ic-flow-*.log ci-frames/ 2>/dev/null || true
           cp dl/icflow-prep/videos/tech-ic-flow/shot_tune.json videos/tech-ic-flow/ 2>/dev/null || true
