@@ -350,7 +350,7 @@ for (const k of [0, 1]) {
   PA(`aRl${k}`, `aRow${k}`, "box", [1.3, 0.2, 1.3], pts.map(([a, b, c]) => [a, 0.34, c]), "die");
 }
 for (const [id, lid] of [["aPhHi", "aPhLid"], ["aSvHi", "aSvLid"], ["aDpHi", "aDpLid"]]) actions[id] = { type: "pulse", _說明: "念到哪顆晶片就亮哪顆（亮了留到幕尾）", parts: [lid], color: "bpC", glow: 1.1, freq: 0.01, halo: 0.5, steady: true };
-Object.assign(anchors, { aPh: A("aPhone", [XA - 8.6, 0.7, 1.8], -60, -120), aSv: A("aSrv", [XA, 1.2, 0.4], 0, -140), aDp: A("aDisp", [XA + 9.5, 0.5, 0.4], 60, -120) });
+Object.assign(anchors, { aPh: A("aPhone", [XA - 8.6, 0.7, 1.8], -90, -100), aSv: A("aSrv", [XA, 1.2, 0.4], 0, -180), aDp: A("aDisp", [XA + 9.5, 0.5, 0.4], 90, -90) });
 
 // ═════ 站 H：蓋房子（x 60）═════
 FL("h", XH, 21);
@@ -510,7 +510,7 @@ for (let i = 0; i < 5; i++) { const yc = 8.7 - i * 1.0; LAY(`lTk${i}`, [0.9, 0.9
 BOX("lPsB", "lPass", CKX - 2.3, CKX + 2.3, 4.5, 6.3, CKZ + 0.1, CKZ + 0.3, "okGlow");
 P({ id: "lPsA", layer: "lPass", shape: "box", size: [0.3, 1.2, 0.08], pos: [R2(CKX + 0.4), 5.45, R2(CKZ + 0.34)], rot: [0, 0, -42], mat: "silk" });
 P({ id: "lPsC", layer: "lPass", shape: "box", size: [0.3, 0.64, 0.08], pos: [R2(CKX - 0.4), 5.15, R2(CKZ + 0.34)], rot: [0, 0, 48], mat: "silk" });
-SIGN("l", 4, FPX, -8.8, 9.6); SIGN("l", 5, CKX, -8.8, 11.6);
+SIGN("l", 4, FPX, -8.8, 3.6); SIGN("l", 5, CKX, -8.8, 11.6);
 Object.assign(anchors, { lDie: A("lDie", [FPX, 0.8, FPZ - 4.5], -60, -110), lList: A("lList", [CKX, 10.0, CKZ], 40, -100) });
 
 // ═════ 站 M：光罩（x 240）═════

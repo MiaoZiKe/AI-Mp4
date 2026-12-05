@@ -148,7 +148,7 @@ P = {}
 VIS += [hid("aRow0", T0, "s1:mass", 6), hid("aRow1", T0, at_off("s1:mass", 8), 6)]
 leave("aPhone", "s1:road-8", 30, dx=2.2, dz=-1.4); leave("aDisp", "s1:road-8", 30, dx=-2.2)
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", XA - 0.2, 0.0, 66.0, 45, 1), shot("start", XA - 0.2, 0.0, 60.0, 40, 90), shot("road-14", XA - 0.2, 0.0, 64.0, 34, 40)],
+ "shot": [shot("start-30", XA - 0.2, 0.0, 78.0, 45, 1), shot("start", XA - 0.2, 0.0, 72.0, 40, 90), shot("road-14", XA - 0.2, 0.0, 76.0, 34, 40)],
  "run": [run("aPhHi", "phone", "s2:start", 6), run("aSvHi", "srv", "s2:start", 6), run("aDpHi", "disp", "s2:start", 6), run("aRoadHi", "road", "s2:start", 12)],
  "labels": [lab("aPh", "手機", "Phone", "blue", "phone", "road-14"), lab("aSv", "AI 伺服器", "AI server", "amber", "srv", "road-14"), lab("aDp", "螢幕", "Display", "blue", "disp", "road-14")],
  "overlay": [card("s1", "icf-hook", "一顆晶片，要過哪幾關？", "", {"chip": "chip", "mass": "mass", "gates": "gates", "phone": "phone", "srv": "srv", "disp": "disp", "road": "road"}, at="start")]}
@@ -195,7 +195,7 @@ for i in range(8): VIS.append(hid(f"mPp{i}", T0, at_off("s5:wrong", i * 4), 1));
 kmark("m", 6, "s5:mask+36")
 for l in ["mFab", "mMaskBase", "mPress", "mFilm", "mS6", "mK6"] + [f"mMk{k}" for k in range(5)] + [f"mPp{i}" for i in range(8)]: VIS.append(hid(l, "s5:made-9", FAR, 10))   # 鏡頭移到晶圓時，工廠牆、光罩、印刷機淡出（讓 shot-tune 只框晶圓、時鐘、錢幣）
 P["s5"] = {"zoom": [{"to": "mask", "at": CC, "dur": 1}],
- "shot": [shot("start", XM - 3.0, 4.5, 76.0, 14, 1), shot("film+6", PRX - 1.0, 4.5, 30.0, 16, 30), shot("made-8", WFX, 3.5, 26.0, 32, 30)],
+ "shot": [shot("start", XM - 3.0, 4.5, 76.0, 14, 1), shot("film+6", PRX - 1.0, 4.5, 30.0, 16, 30), shot("made-8", WFX, 2.7, 46.0, 38, 30)],
  "run": [run("mLit6", "mask", "s6:start", 6), run("mPrRoll", "film", "s5:made", 20), run("mLoop", "redo", "s6:start", 20), run("mClk", "cost", "s6:start", 10)],
  "labels": [lab("mFilm", "底片", "Film", "amber", "film+8", "made-10")],
  "overlay": [card("s5", "icf-mask", "交件・做光罩", "", {"sub": "sub", "mask": "mask", "film": "film", "redo": "redo", "loop": "loop", "cost": "cost"}, at="start")]}
@@ -238,7 +238,7 @@ for sc in scenes:
     for l in sc["props"].get("labels", []):
         if l["until"] == "end": l["until"] = f"{nid}:voice-12"
 _stp = os.path.join(HERE, "shot_tune.json")
-FIXED = {"s5#0", "s1#0", "s1#1", "s1#2", "s2#0", "s2#1", "s3#0", "s3#1", "s3#2", "s4#0", "s6#0", "s7#0", "s8#0"}   # 鏡頭只對齊垂直範圍會把平面物件推得太近、寬站別對不到區域：這幾個手調（d≈0.35×視寬）
+FIXED = {"s5#0", "s5#2", "s1#0", "s1#1", "s1#2", "s2#0", "s2#1", "s3#0", "s3#1", "s3#2", "s4#0", "s6#0", "s7#0", "s8#0"}   # 鏡頭只對齊垂直範圍會把平面物件推得太近、寬站別對不到區域：這幾個手調（d≈0.35×視寬）
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 for sc in scenes:
     for i, o in enumerate(sc["props"].get("shot", [])):

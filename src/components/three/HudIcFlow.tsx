@@ -34,8 +34,8 @@ const Plate: React.FC<{ name: string; x: number; y: number; w: number; h: number
 // 關卡小牌：圓圈號碼＋名稱；亮起＝琥珀粗框
 const Gate: React.FC<{ n: number; name: string; x: number; y: number; w: number; h?: number; a: number; px?: number; hi?: boolean }> = ({ n, name, x, y, w, h = 62, a, px = 28, hi = false }) => (<g opacity={al(a)}>
   <rect x={x} y={y} width={w} height={h} fill={a > 0.5 ? "#FFF4DC" : "#FFFFFF"} stroke={hi ? RED : a > 0.5 ? H.amber : STEEL} strokeWidth={hi ? 6 : a > 0.5 ? 4 : 2} />
-  <circle cx={x + 28} cy={y + h / 2} r={19} fill={a > 0.5 ? H.amber : STEEL} /><text x={x + 28} y={y + h / 2 + 9} textAnchor="middle" style={zh(26, "#FFFFFF", 900)}>{n}</text>
-  <text x={x + 56} y={y + h / 2 + px * 0.36} style={zh(px, H.text, 900)}>{name}</text></g>);
+  <circle cx={x + 30} cy={y + h / 2} r={25} fill={a > 0.5 ? H.amber : STEEL} /><text x={x + 30} y={y + h / 2 + 9} textAnchor="middle" style={zh(26, "#FFFFFF", 900)}>{n}</text>
+  <text x={x + 64} y={y + h / 2 + px * 0.36} style={zh(px, H.text, 900)}>{name}</text></g>);
 const GATES = ["規格書", "畫藍圖", "反覆檢查", "排電路", "總驗收", "交件做光罩", "點亮改版", "大量生產"];
 // ── 小圖示 ──
 const ChipIc: React.FC<{ x: number; y: number; w: number; h: number; pins?: number; c?: string }> = ({ x, y, w, h, pins = 5, c = "#4A5466" }) => (<g>
@@ -95,8 +95,8 @@ const Design: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, th = on(f, T(o, "think")), bp = on(f, T(o, "bp")), ck = on(f, T(o, "chk")), sm = on(f, T(o, "sim")), cw = 290, gp = 18, x0 = 22;
   const cell = (i: number, a: number, n: number, name: string, sub: string, hi: number) => { const x = x0 + i * (cw + gp), y = CT + 10; return (<g key={n} opacity={al(a)}>
     <rect x={x} y={y} width={cw} height={196} fill={a > 0.5 ? "#FFF4DC" : "#FFFFFF"} stroke={a > 0.5 ? H.amber : STEEL} strokeWidth={a > 0.5 ? 5 : 2} />
-    <circle cx={x + 34} cy={y + 38} r={24} fill={a > 0.5 ? H.amber : STEEL} /><text x={x + 34} y={y + 48} textAnchor="middle" style={zh(30, "#FFFFFF", 900)}>{n}</text>
-    <text x={x + 70} y={y + 50} style={zh(30, H.text, 900)}>{name}</text><text x={x + 20} y={y + 100} style={zh(26, H.text2, 800)}>{sub}</text>
+    <circle cx={x + 32} cy={y + 38} r={24} fill={a > 0.5 ? H.amber : STEEL} /><text x={x + 32} y={y + 47} textAnchor="middle" style={zh(26, "#FFFFFF", 900)}>{n}</text>
+    <text x={x + 62} y={y + 48} style={zh(26, H.text, 900)}>{name}</text><text x={x + 20} y={y + 100} style={zh(26, H.text2, 800)}>{sub}</text>
     {n === 1 ? <g>{[0, 1, 2, 3].map((r) => <g key={r}><rect x={x + 20} y={y + 122 + r * 16} width={80} height={11} fill="#EEF1F5" /><rect x={x + 108} y={y + 122 + r * 16} width={(150 * Math.min(1, hi * 4 - r)) > 0 ? 150 * Math.max(0, Math.min(1, hi * 4 - r)) : 0} height={11} fill={["#F2C94C", BLUE, GREEN, "#E8743B"][r]} /></g>)}</g> : null}
     {n === 2 ? <g><rect x={x + 20} y={y + 122} width={120} height={64} fill={BP} /><rect x={x + 26} y={y + 128} width={52} height={52} fill="none" stroke="#EAF2FF" strokeWidth={2} /><rect x={x + 82} y={y + 128} width={52} height={24} fill="none" stroke="#EAF2FF" strokeWidth={2} /><rect x={x + 82} y={y + 156} width={52} height={24} fill="none" stroke="#EAF2FF" strokeWidth={2} />
       {[0, 1, 2, 3].map((r) => <rect key={r} x={x + 156} y={y + 128 + r * 16} width={60 + ((r * 37) % 50)} height={9} fill={["#7FE3E8", "#FFD34D", "#9CC6FF", "#7FE3E8"][r]} opacity={Math.min(1, hi * 5 - r)} />)}</g> : null}
@@ -121,8 +121,8 @@ const Layout: React.FC<P> = ({ o, f, k }) => {
     <g opacity={al(ac)}><rect x={490} y={CT + 10} width={440} height={210} fill={ac > 0.5 ? "#FFF4DC" : "#FFFFFF"} stroke={ac > 0.5 ? H.amber : STEEL} strokeWidth={ac > 0.5 ? 5 : 2} />
       <circle cx={524} cy={CT + 46} r={24} fill={H.amber} /><text x={524} y={CT + 56} textAnchor="middle" style={zh(30, "#FFFFFF", 900)}>5</text><text x={560} y={CT + 56} style={zh(30, H.text, 900)}>總驗收</text>
       <text x={510} y={CT + 100} style={zh(26, H.text2, 800)}>簽核，全過才交件</text>
-      {[0, 1, 2, 3, 4].map((i) => <g key={i}><rect x={720} y={CT + 26 + i * 34} width={26} height={26} fill="#FFFFFF" stroke={DARK} strokeWidth={2.5} /><rect x={756} y={CT + 35 + i * 34} width={100} height={9} fill="#D5DBE3" />
-        {ac * 5 - i > 0.2 ? <Tick x={724} y={CT + 40 + i * 34} s={0.7} /> : null}</g>)}
+      {[0, 1, 2, 3, 4].map((i) => <g key={i}><rect x={758} y={CT + 26 + i * 34} width={26} height={26} fill="#FFFFFF" stroke={DARK} strokeWidth={2.5} /><rect x={794} y={CT + 35 + i * 34} width={100} height={9} fill="#D5DBE3" />
+        {ac * 5 - i > 0.2 ? <Tick x={762} y={CT + 40 + i * 34} s={0.7} /> : null}</g>)}
       <g opacity={pa}><rect x={520} y={CT + 130} width={170} height={64} fill={GREEN} /><text x={605} y={CT + 176} textAnchor="middle" style={zh(40, "#FFFFFF", 900)}>全過</text></g></g>
   </Sv></Card>);
 };
