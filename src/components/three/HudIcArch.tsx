@@ -207,7 +207,8 @@ const Co: React.FC<P> = ({ o, f, k }) => {
     <LogoPlate id="andes" name="晶心科" x={30} y={CT + 6} w={420} h={92} a={an} lh={60} />
     <Chip x={30} y={CT + 116} w={420} h={64} t="處理器核心" a={cr} c={BLUE} px={34} />
     <LogoPlate id="ememory" name="力旺" x={500} y={CT + 6} w={420} h={92} a={em} lh={60} />
-    <Chip x={500} y={CT + 116} w={420} h={64} t="存金鑰、設定值的小記憶區塊" a={Math.max(ke, se, me)} c={BLUE} px={28} />
+    {(() => { const a2 = Math.max(ke, se, me); return (<g opacity={al(a2)}><rect x={500} y={CT + 116} width={420} height={92} fill={a2 > 0.5 ? "#FFF4DC" : "#FFFFFF"} stroke={a2 > 0.5 ? BLUE : STEEL} strokeWidth={a2 > 0.5 ? 4 : 2} />
+      <text x={710} y={CT + 156} textAnchor="middle" style={zh(32, H.text, 900)}>存金鑰、設定值</text><text x={710} y={CT + 194} textAnchor="middle" style={zh(32, H.text, 900)}>的小記憶區塊</text></g>); })()}
     <text x={30} y={CT + 226} style={zh(24, H.text2, 700)} opacity={al(an)}>台灣公司賣現成區塊（矽智財）</text>
   </Sv></Card>);
 };

@@ -181,13 +181,13 @@ P["s4"] = {"zoom": [{"to": "buy", "at": CC, "dur": 1}],
 # ── s5：接口固定的區塊放進格局，周圍格局線退讓、重畫（鉛筆分隔線與存資料區往右讓開）──
 VIS.append({"layer": "aIpCore", "at": "s5:which", "until": "s5:which+16", "dur": 8, "dy": 2.6}); VIS.append({"layer": "aIpUsb", "at": "s5:when", "until": "s5:when+16", "dur": 8, "dy": 2.6})   # 5a：接口固定的區塊先抬起再放上去
 VIS.append(hid("aKeep0", T0, "s5:fixed", 6)); VIS.append(hid("aKeep1", T0, "s5:fixed+14", 6))   # 念到「接口是固定的」：兩塊周圍浮出禁區虛線框
-leave("aSep", "s5:fit", 26, dx=0.7); leave("aZ1", "s5:fit", 26, dx=0.7); leave("aOtp", "s5:fit", 26, dx=0.7); VIS.append(hid("aSepH", "s5:fit", "s5:fit+14", 4))   # 念到「格局要配合它」：邊線退讓、橫線擦掉重畫
+leave("aSep", "s5:fit", 26, dx=1.0); leave("aZ1", "s5:fit", 26, dx=1.0); leave("aOtp", "s5:fit", 26, dx=1.0); VIS.append(hid("aSepH", "s5:fit", "s5:fit+14", 4))   # 念到「格局要配合它」：邊線退讓、橫線擦掉重畫
 P["s5"] = {"zoom": [{"to": "fix", "at": CC, "dur": 1}],
  "shot": [shot("start", A0, 0.6, 62.0, 70, 1)],
  "overlay": [card("s5", "ia-fix", "接口固定 → 格局配合", "我們的整理", {"which": "which", "when": "when", "fixed": "fixed", "fit": "fit"}, at="start")]}
 # ── s6：公司卡（晶心科、力旺 LOGO 同卡跟讀）；整幕單一靜止鏡頭，晶片上處理器區塊、小記憶格依序亮起 ──
 VIS.append(hid("aCoreG", T0, "s6:andes", 6)); VIS.append(hid("aOtpG", T0, "s6:ememory", 6)); VIS.append(hid("aCoreG", "s7:start", FAR, 1)); VIS.append(hid("aOtpG", "s7:start", FAR, 1))
-leave("aOtpG", "s5:fit", 26, dx=0.7)
+leave("aOtpG", "s5:fit", 26, dx=1.0)
 P["s6"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
  "shot": [shot("start", A0, 0.6, 62.0, 70, 1)],
  "run": [run("aOtpLed", "ememory", "s7:start", 6), run("aCoreLed", "start", "s7:start", 6), run("aUsbLed", "start", "s7:start", 6)],

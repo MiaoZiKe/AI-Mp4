@@ -442,12 +442,13 @@ LAY("cCur", [0.4, 0.5, C0 + 4, 18]); BOX("cCurB", "cCur", C0 + 1.4, C0 + 1.7, 17
 // 設計軟體：齒輪（面向 +z），轉動
 LAY("cGear", [3, 3, C0 + 7, 5.4]);
 const GP = [C0 + 7, 5.4, -0.6];
-P({ id: "cGearB", layer: "cGear", shape: "cyl", size: [1.2, 0.45], rot: [90, 0, 0], pos: GP, mat: "steel2" });
-const GT = [];
-for (let i = 0; i < 8; i++) { const [x, y] = pol(i * 45, 1.3); const id = `cGearT${i}`; GT.push(id);   // 齒：徑向長方塊，內端埋進輪體（r 0.95～1.65），和輪子同一實體一起轉
+const GB = ["cGearB0", "cGearB1", "cGearB2", "cGearB3"], GT = [];   // 全部只用「繞 z 軸轉過角度」的長方塊，同平面、同軸、同一個 pivot：輪盤＝四塊 2.2 見方依 0／22.5／45／67.5 度疊成圓盤，齒＝8 塊徑向長方塊（r 1.1～1.8，內端埋進輪盤）
+GB.forEach((id, i) => P({ id, layer: "cGear", shape: "box", size: [2.2, 2.2, 0.45], rot: [0, 0, i * 22.5], pos: GP, mat: "steel2" }));
+for (let i = 0; i < 8; i++) { const [x, y] = pol(i * 45, 1.45); const id = `cGearT${i}`; GT.push(id);
   P({ id, layer: "cGear", shape: "box", size: [0.7, 0.55, 0.45], rot: [0, 0, i * 45], pos: [R2(GP[0] + x), R2(GP[1] + y), GP[2]], mat: "steel2" }); }
-P({ id: "cGearH", layer: "cGear", shape: "cyl", size: [0.4, 0.5], rot: [90, 0, 0], pos: GP, mat: "dark" });
-actions.cGear = { type: "rotate", parts: ["cGearB", ...GT, "cGearH"], axis: [0, 0, 1], rps: 0.25, pivots: Object.fromEntries(["cGearB", ...GT, "cGearH"].map((id) => [id, GP])) };
+P({ id: "cGearH", layer: "cGear", shape: "box", size: [0.7, 0.7, 0.5], rot: [0, 0, 0], pos: GP, mat: "dark" });
+const GALL = [...GB, ...GT, "cGearH"];
+actions.cGear = { type: "rotate", parts: GALL, axis: [0, 0, 1], rps: 0.25, pivots: Object.fromEntries(GALL.map((id) => [id, GP])) };
 // 下方長出邏輯閘與連線（合成，示意）
 const GATES = [[C0 + 1.2, 1.6], [C0 + 5.2, 1.6], [C0 + 9.2, 1.6], [C0 + 5.2, -0.0]];
 for (let i = 0; i < 3; i++) {
