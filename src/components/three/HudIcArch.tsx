@@ -88,8 +88,8 @@ const Plan: React.FC<P> = ({ o, f, k }) => {
     <g opacity={al(ar)}>
       <rect x={350} y={CT + 4} width={250} height={200} fill="#9FB0CE" stroke={DARK} strokeWidth={3} />
       <rect x={364} y={cy} width={130} height={62} fill={CY} /><text x={429} y={cy + 38} textAnchor="middle" style={zh(26, H.text, 900)}>運算</text>
-      <rect x={516} y={CT + 16} width={70} height={100} fill={YL} /><rect x={364} y={CT + 156} width={222} height={38} fill={PU} /><text x={475} y={CT + 184} textAnchor="middle" style={zh(24, H.text, 900)}>對外傳輸</text>
-      {cy + 62 < CT + 150 ? <line x1={429} y1={cy + 64} x2={429} y2={CT + 154} stroke={H.amber} strokeWidth={5} strokeDasharray="10 7" /> : null}
+      <rect x={516} y={CT + 16} width={70} height={100} fill={YL} /><rect x={364} y={CT + 148} width={222} height={50} fill={PU} /><text x={475} y={CT + 184} textAnchor="middle" style={zh(24, H.text, 900)}>對外傳輸</text>
+      {cy + 62 < CT + 150 ? <line x1={429} y1={cy + 64} x2={429} y2={CT + 146} stroke={H.amber} strokeWidth={5} strokeDasharray="10 7" /> : null}
       <text x={475} y={cap} textAnchor="middle" style={zh(28, H.text, 900)}>運算 → 對外</text></g>
     <g opacity={al(ch)}><rect x={640} y={CT + 4} width={282} height={200} fill="#FFF4DC" stroke={H.amber} strokeWidth={4} />
       <text x={781} y={CT + 62} textAnchor="middle" style={zh(34, H.text, 900)}>分區決定</text><text x={781} y={CT + 114} textAnchor="middle" style={zh(40, H.text, 900)}>資料要走多遠</text>
@@ -122,7 +122,7 @@ const Note: React.FC<P> = ({ o, f, k }) => {
       <g transform={`translate(420,${CT + 112})`}><rect x={0} y={0} width={70} height={104} fill="none" stroke={DARK} strokeWidth={4} />
         <g transform={`rotate(${-ang} 0 104)`} opacity={dr > 0 ? 1 : 0}><rect x={0} y={0} width={70} height={104} fill="#C8843E" stroke={DARK} strokeWidth={3} /><circle cx={58} cy={56} r={4} fill="#FFD34D" /></g>
         <path d={`M0,104 Q${70 * dr},${104 - 20 * dr} ${70 * dr},104`} fill="none" stroke={H.amber} strokeWidth={3} strokeDasharray="6 4" /></g>
-      <text x={50} y={CT + 150} style={zh(26, H.text2, 700)}>只寫「做什麼」</text><text x={50} y={CT + 192} style={zh(26, H.text2, 700)}>線路之後由軟體轉出</text></g>
+      <text x={50} y={CT + 150} style={zh(26, H.text2, 700)}>只寫「做什麼」</text><text x={50} y={CT + 192} style={zh(26, H.text2, 700)}>線路由軟體轉出</text></g>
     <g opacity={al(nl)}><rect x={580} y={CT + 2} width={340} height={238} fill="#FFFFFF" stroke={STEEL} strokeWidth={2} />
       {Array.from({ length: 12 }, (_, i) => <g key={i} opacity={1 - 0.55 * nl}><rect x={604 + (i % 6) * 48} y={CT + 40 + Math.floor(i / 6) * 50} width={6} height={30} fill="#8E9BB0" /><circle cx={607 + (i % 6) * 48} cy={CT + 38 + Math.floor(i / 6) * 50} r={7} fill="#8E9BB0" /></g>)}
       <line x1={600} y1={CT + 30} x2={900} y2={CT + 130} stroke={RED} strokeWidth={8} /><line x1={900} y1={CT + 30} x2={600} y2={CT + 130} stroke={RED} strokeWidth={8} />
@@ -215,9 +215,9 @@ const Co: React.FC<P> = ({ o, f, k }) => {
 const End: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, dn = on(f, T(o, "done")), ck = grow(f, T(o, "check"), 40), wr = on(f, T(o, "wrong")), kw = on(f, T(o, "kw")), sd = on(f, T(o, "send"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <g opacity={al(dn)}><rect x={30} y={CT + 6} width={330} height={210} fill="#1D2433" stroke={DARK} strokeWidth={3} />
+    <g opacity={al(dn)}><rect x={30} y={CT + 6} width={330} height={190} fill="#1D2433" stroke={DARK} strokeWidth={3} />
       {Array.from({ length: 8 }, (_, i) => <rect key={i} x={48 + (i % 3) * 12} y={CT + 24 + i * 23} width={80 + ((i * 41) % 170)} height={9} fill={["#4FD8F0", "#FFC857", "#EAF2FF", "#6FE3A0"][i % 4]} />)}
-      <g transform={`translate(${70 + ck * 150},${CT + 66 + ck * 80})`}><circle r={44} fill="#FFFFFF" opacity={0.18} stroke="#CFE3F5" strokeWidth={8} /><line x1={32} y1={32} x2={74} y2={74} stroke="#CFE3F5" strokeWidth={10} strokeLinecap="round" /></g></g>
+      <g transform={`translate(${70 + ck * 150},${CT + 56 + ck * 60})`}><circle r={44} fill="#FFFFFF" opacity={0.18} stroke="#CFE3F5" strokeWidth={8} /><line x1={32} y1={32} x2={74} y2={74} stroke="#CFE3F5" strokeWidth={10} strokeLinecap="round" /></g></g>
     <text x={190} y={CT + 246} textAnchor="middle" style={zh(28, H.text, 900)} opacity={al(wr)}>確認有沒有寫錯</text>
     <g opacity={al(kw)}><rect x={400} y={CT + 30} width={520} height={100} fill="#FFF4DC" stroke={H.amber} strokeWidth={4} /><text x={660} y={CT + 94} textAnchor="middle" style={zh(48, H.text, 900)}>留言「電路藍圖」</text></g>
     <g opacity={al(sd)}><text x={400} y={CT + 190} style={zh(30, H.text, 900)}>完整解說傳給你</text></g>
