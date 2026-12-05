@@ -147,7 +147,7 @@ leave("bCmp", "s2:chipz", 28, dz=4.0); VIS.append(hid("bPCS", T0, "s2:chipz+14",
 P["s2"] = {"zoom": [{"to": "zone", "at": "start-10", "dur": 1}],
  "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("arch", B0 + 0.2, 0.0, 84.0, 80, 1)],
  "run": [run("bFlowHL", "arch", "s2:kit+14", 6), run("bFlowHS", "kit+14", "s3:start", 6), run("bFlowCL", "arch", "s2:chipz+14", 6), run("bFlowCS", "chipz+14", "s3:start", 6)],
- "labels": [lab("aZ0", "運算", "Compute", "blue", "comp", "s2:arch-4"), lab("aZ1", "存資料", "Storage", "amber", "mem", "s2:arch-4"), lab("aZ2", "對外傳輸", "I/O", "blue", "io-10", "s2:arch")],
+ "labels": [lab("aZ0", "運算", "Compute", "blue", "comp", "s2:arch-4", xy=[200, 300]), lab("aZ1", "存資料", "Storage", "amber", "mem", "s2:arch-4", xy=[880, 300]), lab("aZ2", "對外傳輸", "I/O", "blue", "io-10", "s2:arch", xy=[540, 300])],
  "overlay": [card("s2", "ia-zone", "第一步：分區", "架構", {"zone": "zone", "comp": "comp", "mem": "mem", "io": "io"}, until="s2:arch"),
              card("s2", "ia-plan", "格局＝資料要走多遠", "比喻", {"arch": "arch", "kit": "kit", "far": "far", "chipz": "chipz", "dist": "dist"}, at="s2:arch")]}
 # ── s3：C 站：左運算區方塊（收→算→交）、右編輯視窗逐行打出（示意）；施工說明；程式→齒輪→邏輯閘（合成，示意）──
@@ -171,9 +171,9 @@ VIS.append(hid("aIpCore", T0, "s4:core-2", 1)); VIS.append(hid("aIpUsb", T0, "s4
 arrive("aIpCore", "s4:core", 18, rebound=0.06, dy=9.0); arrive("aIpUsb", "s4:usb", 18, rebound=0.06, dy=9.0)
 arrive("lBrick", "s4:pack+8", 24, rebound=0.05, dy=8.0); arrive("lIp", "s4:fit", 28, rebound=0.04, dx=8.0)
 P["s4"] = {"zoom": [{"to": "buy", "at": CC, "dur": 1}],
- "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("pack", L0 - 1.0, 0.5, 66.0, 52, 1), shot("fit", L0 + 4.0, 0.5, 54.0, 58, 1)],
+ "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("pack", L0 + 0.5, 0.5, 70.0, 52, 1)],
  "run": [run("aCoreLed", "core+16", "s4:pack", 6), run("aUsbLed", "usb+16", "s4:pack", 6), run("lPins", "fit+28", "s5:start", 6)],
- "labels": [lab("aIpC", "處理器核心", "Processor core", "blue", "core+14", "s4:pack-4"), lab("aIpU", "USB", "USB", "amber", "usb+14", "s4:pack-4")],
+ "labels": [lab("aIpC", "處理器核心", "Processor core", "blue", "core+14", "s4:pack-4", xy=[260, 300]), lab("aIpU", "USB", "USB", "amber", "usb+14", "s4:pack-4", xy=[860, 300])],
  "overlay": [card("s4", "ia-buy", "現成區塊＝矽智財（IP）", "IP", {"hole": "hole", "core": "core", "usb": "usb", "fee": "fee", "buy": "buy"}, until="s4:pack"),
              card("s4", "ia-pack", "零件包＝接口對得上", "比喻", {"pack": "pack", "fit": "fit", "snap": "snap"}, at="s4:pack", until="s4:save"),
              card("s4", "ia-time", "省下重寫和重驗（示意，非實際天數）", "示意", {"save": "save", "redo": "redo"}, at="s4:save")]}

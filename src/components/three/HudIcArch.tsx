@@ -169,10 +169,10 @@ const Pack: React.FC<P> = ({ o, f, k }) => {
       <Brick x={44} y={CT + 108} w={108} c="#2F6FD6" /><Brick x={44 + 160} y={CT + 74 + dy * 0.0 + 34 + dy * 0} w={108} c="#1FA39A" a={0} />
       <Brick x={204} y={CT + 108 + dy} w={108} c="#1FA39A" />
       <Brick x={60} y={CT + 214} w={80} c="#E8B21A" /><Brick x={160} y={CT + 214} w={80} c="#D9484D" /><text x={300} y={CT + 244} style={zh(26, H.text2, 700)}>零件包</text></g>
-    <g opacity={al(ft)}><rect x={500} y={CT + 6} width={420} height={216} fill="#2F7A4A" stroke={DARK} strokeWidth={3} /><rect x={540} y={CT + 40} width={150} height={150} fill="none" stroke={BLUE} strokeWidth={3} strokeDasharray="10 6" />
-      {Array.from({ length: 5 }, (_, i) => <rect key={i} x={520} y={CT + 56 + i * 28} width={22} height={14} fill="#2B2F36" />)}
-      <g transform={`translate(${(1 - ft) * 150},0)`}><rect x={560} y={CT + 40} width={130} height={150} fill={INK} stroke={H.amber} strokeWidth={3} />{Array.from({ length: 5 }, (_, i) => <rect key={i} x={540} y={CT + 56 + i * 28} width={22} height={14} fill={ft > 0.95 ? "#FFD34D" : "#D8B04A"} />)}</g>
-      <text x={760} y={CT + 100} style={zh(30, H.text, 900)} opacity={al(ft)}>接口對得上</text><text x={760} y={CT + 150} style={zh(30, H.text, 900)} opacity={al(sn)}>拼上就能用</text></g>
+    <g opacity={al(ft)}><rect x={470} y={CT + 6} width={270} height={216} fill="#2F7A4A" stroke={DARK} strokeWidth={3} /><rect x={520} y={CT + 40} width={150} height={150} fill="none" stroke={BLUE} strokeWidth={3} strokeDasharray="10 6" />
+      {Array.from({ length: 5 }, (_, i) => <rect key={i} x={494} y={CT + 56 + i * 28} width={22} height={14} fill="#2B2F36" />)}
+      <g transform={`translate(${(1 - ft) * 190},0)`}><rect x={540} y={CT + 40} width={130} height={150} fill={INK} stroke={H.amber} strokeWidth={3} />{Array.from({ length: 5 }, (_, i) => <rect key={i} x={520} y={CT + 56 + i * 28} width={22} height={14} fill={ft > 0.95 ? "#FFD34D" : "#D8B04A"} />)}</g></g>
+    <text x={770} y={CT + 100} style={zh(30, H.text, 900)} opacity={al(ft)}>接口對得上</text><text x={770} y={CT + 150} style={zh(30, H.text, 900)} opacity={al(sn)}>拼上就能用</text>
   </Sv></Card>);
 };
 // ── ia-time：省下重寫和重驗（示意）──
