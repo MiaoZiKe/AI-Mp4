@@ -150,7 +150,7 @@ leave("aPhone", "s1:road-8", 30, dx=2.2, dz=-1.4); leave("aDisp", "s1:road-8", 3
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "shot": [shot("start-30", XA - 0.2, 0.0, 78.0, 45, 1), shot("start", XA - 0.2, 0.0, 72.0, 40, 90), shot("road-14", XA - 0.2, 0.0, 76.0, 34, 40)],
  "run": [run("aPhHi", "phone", "s2:start", 6), run("aSvHi", "srv", "s2:start", 6), run("aDpHi", "disp", "s2:start", 6), run("aRoadHi", "road", "s2:start", 12)],
- "labels": [lab("aPh", "手機", "Phone", "blue", "phone", "road-14"), lab("aSv", "AI 伺服器", "AI server", "amber", "srv", "road-14"), lab("aDp", "螢幕", "Display", "blue", "disp", "road-14")],
+ "labels": [lab("aPh", "手機", "Phone", "blue", "phone", "road-14"), lab("aSv", "AI 伺服器", "AI server", "amber", "srv", "road-14")],
  "overlay": [card("s1", "icf-hook", "一顆晶片，要過哪幾關？", "", {"chip": "chip", "mass": "mass", "gates": "gates", "phone": "phone", "srv": "srv", "disp": "disp", "road": "road"}, at="start")]}
 # ── s2：需求便條→藍圖一層層畫出→驗圖章壓下（回彈）→ 營造廠塔吊起轉、樓板上去 → 藍圖疊進電腦螢幕、檔案沿路送往遠方 ──
 VIS += [hid("hNote", T0, "s2:need", 6), hid("hEasel", T0, "s2:draw-8", 6), hid("hEasel", "s2:chip", FAR, 8)]
@@ -181,6 +181,7 @@ for g in range(3): VIS.append(hid(f"lWire{g}", T0, at_off("s4:wire", g * 10), 5)
 for i in range(5): VIS.append(hid(f"lTk{i}", T0, at_off("s4:acc", i * 4), 4))
 VIS.append(hid("lPass", T0, "s4:pass", 1)); arrive("lPass", "s4:pass", 12, rebound=0.05, dy=4.0)
 kmark("l", 4, "s4:wire+24"); kmark("l", 5, "s4:pass+16")
+for l in ["lList", "lPass", "lS5", "lK5"] + [f"lTk{i}" for i in range(5)]: VIS.append(hid(l, T0, "s4:acc-14", 10))   # 版圖鏡頭時先不顯示清單（清單在畫面外但會撐大主素材框）
 for l in ["lDie", "lMacro", "lS4", "lK4"] + [f"lCell{g}" for g in range(4)] + [f"lWire{g}" for g in range(3)]: VIS.append(hid(l, "s4:acc-8", FAR, 10))   # 鏡頭移到驗收清單時版圖淡出（讓 shot-tune 只框清單）
 P["s4"] = {"zoom": [{"to": "layout", "at": CC, "dur": 1}],
  "shot": [shot("start", FPX, 1.0, 56.0, 55, 1), shot("acc-8", CKX, 7.4, 52.0, 12, 30)],
