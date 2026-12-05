@@ -145,7 +145,7 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
 leave("bKit", "s2:kit", 28, dz=11.0); VIS.append(hid("bPHS", T0, "s2:kit+14", 4)); VIS.append(hid("bPHL", "s2:kit+14", FAR, 4))
 leave("bCmp", "s2:chipz", 28, dz=4.0); VIS.append(hid("bPCS", T0, "s2:chipz+14", 4)); VIS.append(hid("bPCL", "s2:chipz+14", FAR, 4))
 P["s2"] = {"zoom": [{"to": "zone", "at": "start-10", "dur": 1}],
- "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("arch", B0 + 0.2, 0.0, 84.0, 80, 1)],
+ "shot": [shot("start", A0, 0.6, 62.0, 70, 1), shot("arch", B0 + 0.2, 0.0, 112.0, 80, 1)],
  "run": [run("bFlowHL", "arch", "s2:kit+14", 6), run("bFlowHS", "kit+14", "s3:start", 6), run("bFlowCL", "arch", "s2:chipz+14", 6), run("bFlowCS", "chipz+14", "s3:start", 6)],
  "labels": [lab("aZ0", "運算", "Compute", "blue", "comp", "s2:arch-4", xy=[200, 300]), lab("aZ1", "存資料", "Storage", "amber", "mem", "s2:arch-4", xy=[880, 300]), lab("aZ2", "對外傳輸", "I/O", "blue", "io-10", "s2:arch", xy=[540, 300])],
  "overlay": [card("s2", "ia-zone", "第一步：分區", "架構", {"zone": "zone", "comp": "comp", "mem": "mem", "io": "io"}, until="s2:arch"),
@@ -158,7 +158,7 @@ for i in range(3): VIS.append(hid(f"cG{i}", T0, at_off("s3:out", 8 * i), 6))
 VIS.append(hid("cWire", T0, "s3:out+26", 6)); VIS.append(hid("cMag", T0, "s7:check-4", 4))
 leave("cMag", "s7:check", 90, dx=6.0, dy=-6.5)
 P["s3"] = {"zoom": [{"to": "code", "at": CC, "dur": 1}],
- "shot": [shot("start", C0, 12.0, 68.0, 8, 1), shot("recv", C0 - 8.0, 13.2, 34.0, 8, 1), shot("note", C0, 12.0, 68.0, 8, 1), shot("real", C0 + 3.0, 8.0, 56.0, 8, 1)],
+ "shot": [shot("start", C0, 12.0, 86.0, 8, 1), shot("recv", C0 - 8.0, 13.2, 42.0, 8, 1), shot("note", C0, 12.0, 86.0, 8, 1), shot("real", C0 + 3.0, 8.0, 64.0, 8, 1)],
  "run": [run("cFlowData", "recv", "s3:note", 6), run("cGear", "soft", "s4:start", 6)],
  "labels": [lab("cWin", "RTL（暫存器傳輸層）", "RTL", "blue", "code", "s3:note-4"), lab("cTile", "運算區", "Compute block", "amber", "recv", "s3:note-4")],
  "overlay": [card("s3", "ia-code", "寫電路：程式語言（示意）", "RTL", {"split": "split", "code": "code", "recv": "recv", "hand": "hand"}, until="s3:note"),
@@ -189,7 +189,7 @@ P["s6"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
  "overlay": [card("s6", "ia-co", "台灣的矽智財公司", "公司", {"andes": "andes", "core": "core", "ememory": "ememory", "key": "key", "set": "set", "mem": "mem"}, at="start")]}
 # ── s7：C 站：放大鏡掃過一行行程式（確認有沒有寫錯）；慢拉遠；留言「電路藍圖」──
 P["s7"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot("start-30", C0 + 2.0, 12.0, 84.0, 8, 1), shot("start", C0 + 2.0, 12.0, 100.0, 8, 90)],
+ "shot": [shot("start-30", C0 + 2.0, 12.0, 90.0, 8, 1), shot("start", C0 + 2.0, 12.0, 110.0, 8, 90)],
  "overlay": [card("s7", "ia-end", "寫完還要檢查", "留言", {"done": "done", "check": "check", "wrong": "wrong", "kw": "kw", "send": "send"}, at="start")]}
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
