@@ -34,7 +34,7 @@ jobs:
       - name: 檢查
         run: |
           S=$(head -1 ci-job.txt); mkdir -p ci-result; O=ci-result/$S.txt; : > $O
-          run() { echo "== $*" | tee -a $O; "$@" >> $O 2>&1; echo "exit $?" | tee -a $O; }
+          run() { echo "== $*" | tee -a $O; "$@" >> $O 2>&1 && rc=0 || rc=$?; echo "exit $rc" | tee -a $O; }
           run node scripts/three/validate-three.mjs $S
           run node scripts/three/layout-check.mjs $S
           run node scripts/three/card-overlap.mjs $S
