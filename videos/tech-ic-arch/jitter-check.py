@@ -9,7 +9,7 @@ mp4, sbp, out = sys.argv[1:4]; os.makedirs(out, exist_ok=True)
 W, H = 1080, 1920
 sb = json.load(open(sbp)) if sbp != "-" else {"scenes": []}; starts = [s["startFrame"] for s in sb["scenes"]]
 ROI = {"標題列（右側標籤，不含轉動的 LOGO）": (40, 120, 700, 1040, True), "字幕卡左留白": (1470, 1690, 70, 230, False), "字幕卡右留白": (1470, 1690, 850, 1010, False), "出處列": (1722, 1762, 60, 800, False),
-       "頁尾左側": (1805, 1855, 60, 520, True), "背景格線左緣": (1250, 1850, 0, 40, True)}
+       "頁尾左側": (1805, 1855, 60, 520, True), "背景格線左緣": (1520, 1850, 0, 40, True)}  # 12-06 接手室：原 1250 起會框到片頭推鏡時 3D 舞台地板下緣（幀 22～24 位移 3px 是地板平滑移動，非抖動；地板下緣最低約 1490），改從 1520 起
 STAGE = (400, 1040, 0, 1080)
 p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", mp4, "-vf", "format=gray", "-f", "rawvideo", "-"], stdout=subprocess.PIPE, bufsize=W * H * 4)
 def shift(a, b):   # 一維剖面位移（b 相對 a），拋物線內插
