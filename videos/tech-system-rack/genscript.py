@@ -214,6 +214,16 @@ for pre, wins in STA.items():
 P["s1"]["shift"] = VIS
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
+# ── v7 鏡頭停留（照 S-02 a9a7d06）：pace-check v7 把非 hl 的 cue 當換鏡。只有被 shot() 當起點的 cue 才是換鏡；
+#    其餘 cue（亮燈、標籤、高亮、公司卡、字卡步驟）是同框跟讀 → hl。公司卡停留另由下方「公司卡」檢查（≥2.0／外商 ≥2.5）。
+for sc in scenes:
+    anchors = set()
+    for o in sc["props"].get("shot", []):
+        m = re.match(r"([A-Za-z][A-Za-z0-9]*)", str(o["at"]))
+        if m and m.group(1) not in ("start", "voice", "end", "free_"): anchors.add(m.group(1))
+    for c in sc.get("cues", []):
+        if c["id"] not in anchors: c["hl"] = True
+    sc["shotCues"] = sorted(anchors & {c["id"] for c in sc.get("cues", [])})
 _stp = os.path.join(HERE, "shot_tune.json")
 ZOOM = {"s1#1": 0.8, "s1#2": 0.8, "s1#3": 0.76, "s2#0": 0.8, "s2#2": 0.82, "s4#0": 0.8, "s4#1": 0.62, "s5#0": 0.78, "s5#1": 0.78, "s5#2": 0.78}   # art-director r2：shot-tune 把開著的門算進框，機櫃只佔 45–55%，推近
 YOFF = {"s1#0": 2.4, "s1#1": 2.4, "s1#2": 2.4, "s1#3": 2.4}   # art r2：機櫃頂被鉤子標題框蓋住
