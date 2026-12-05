@@ -5,6 +5,7 @@
 2D 卡：src/components/three/HudSites.tsx（sites-*）。動畫腳本：plan.md。地圖：gen-map.py（Natural Earth）。
 步調（12-04 Andy 定）：換幕停頓 0.95 秒（上限 1.0）＝hold 0.80＋下一幕 headSec 0.15；段內字速 SPEED 估 4.64 字／秒（script.md 口徑）。
 鏡頭：cue 旗標 hl＝同卡高亮跟讀（不換鏡）、co＝公司卡（換卡、可換鏡）；本檔結尾以 timeline.json 驗「換鏡 ≥1.5 秒、公司卡 ≥2.0 秒、輝達卡 ≥2.5 秒」，
+12-05 配音後（S-06 第 1 抽）：cue 旗標以「實際有沒有換鏡」為準——hlco＝公司卡但不換鏡（pace-check 視同 hl、本檔仍以公司卡驗停留）；s4 輝達 LOGO 提前到「組裝」亮（換鏡與換卡同幀，照 S-03 s5 錨「規格」前例，停留 ≥2.5 秒）；s6「市場在美國」實際換鏡改非 hl；標籤 until "end" 改到下一幕轉場開始前（start-6，含淡出 5 幀），避免轉場 15 幀內標籤與引線蓋到下一幕。
 公司卡期間單一靜止鏡頭（tech-review-deductions：flipchip 公司卡換鏡扣分）→ 每張公司卡從出現到下一張卡（或幕尾）之間不排鏡頭關鍵格。
 規則：#101 無查證日期框；#116 LOGO（Commons 原檔）；#121 無合作聲明、示意越像越好；#122 tts 逐條套 tts-subst.json、禁用字；#123 外商只有輝達、輝達卡 ≥2.5 秒。"""
 import json, re, os, subprocess
@@ -31,23 +32,23 @@ S = [
 ("s3", "taiwan", "緯創總經理說，台灣仍是最主要的量產與新產品導入據點；輝達說，機櫃零件在台灣匯集。",
  ["緯創總經理說", "台灣仍是最主要的", "量產與新產品導入據點", "輝達說", "機櫃零件在台灣匯集。"],
  ["Wistron's president says", "Taiwan is still the main base", "for mass production and new product introduction;", "NVIDIA says", "rack parts come together in Taiwan."],
- [("wis", "緯創", "co"), ("tw", "台灣", "hl"), ("npi", "新產品導入", "hl"), ("nv", "輝達", "co"), ("parts", "機櫃零件", "hl"), ("hub", "匯集", "hl")], ["緯創", "輝達", "台灣"],
+ [("wis", "緯創", "hlco"), ("tw", "台灣", "hl"), ("npi", "新產品導入", "hl"), ("nv", "輝達", "co"), ("parts", "機櫃零件", "hl"), ("hub", "匯集", "hl")], ["緯創", "輝達", "台灣"],
  ["聯合報、工商時報（緯創總經理）", "輝達部落格"], 0.15),
 ("s4", "mexico", "墨西哥這站，鴻海在瓜達拉哈拉一帶，組裝輝達的整櫃伺服器。",
  ["墨西哥這站", "鴻海在瓜達拉哈拉一帶", "組裝輝達的", "整櫃伺服器。"],
  ["In Mexico,", "Foxconn, around Guadalajara,", "assembles NVIDIA's", "full-rack servers."],
- [("mx", "墨西哥", "hl"), ("fox", "鴻海", "co"), ("gdl", "瓜達拉哈拉", "hl"), ("asm", "組裝", ""), ("nv", "輝達", "co"), ("rack", "整櫃", "hl")], ["鴻海", "墨西哥", "輝達"],
+ [("mx", "墨西哥", "hl"), ("fox", "鴻海", "co"), ("gdl", "瓜達拉哈拉", "hl"), ("asm", "組裝", "co"), ("nv", "輝達", "hl"), ("rack", "整櫃", "hl")], ["鴻海", "墨西哥", "輝達"],
  ["路透 2024-10", "Expansión 2025-04"], 0.15),
 ("s5", "texas", "德州這站，輝達二〇二五年宣布與鴻海、緯創在德州設廠；緯創沃斯堡新廠二〇二六年七月開幕，做輝達運算模組。",
  ["德州這站", "輝達二〇二五年宣布", "與鴻海 緯創在德州設廠", "緯創沃斯堡新廠", "二〇二六年七月開幕", "做輝達運算模組。"],
  ["In Texas,", "NVIDIA announced in 2025", "plants with Foxconn and Wistron;", "Wistron's new Fort Worth plant", "opened in July 2026,", "making NVIDIA compute modules."],
- [("tx", "德州", "hl"), ("nv", "輝達", "co"), ("y25", "二〇二五年宣布", "hl"), ("fox", "鴻海", "hl"), ("wis", "緯創", "hl"), ("set", "設廠", "hl"),
+ [("tx", "德州", "hl"), ("nv", "輝達", "hlco"), ("y25", "二〇二五年宣布", "hl"), ("fox", "鴻海", "hl"), ("wis", "緯創", "hl"), ("set", "設廠", "hl"),
   ("wis2", "緯創沃斯堡", "co"), ("fw", "沃斯堡", "hl"), ("open", "七月", "hl"), ("nv2", "開幕", "co"), ("nvsay", "做輝達", "hl"), ("mod", "運算模組", "hl")], ["輝達", "鴻海", "緯創", "沃斯堡"],
  ["輝達部落格 2025-04、2026-07", "中央社 2026-07"], 0.15),
 ("s6", "reason", "為什麼去美國？緯創董事長提到三點：台灣土地電力有限、市場在美國、美墨免稅協議不穩。",
  ["為什麼去美國？", "緯創董事長提到三點", "台灣土地電力有限", "市場在美國", "美墨免稅協議不穩。"],
  ["Why the U.S.?", "Wistron's chairman cited three points:", "Taiwan's land and power are limited,", "the market is in the U.S.,", "and the U.S.–Mexico duty-free deal is unstable."],
- [("why", "為什麼", ""), ("wis", "緯創", "co"), ("land", "土地電力", "hl"), ("mkt", "市場在美國", "hl"), ("tariff", "免稅協議", "hl")], ["緯創", "免稅協議"],
+ [("why", "為什麼", "hl"), ("wis", "緯創", "hlco"), ("land", "土地電力", "hl"), ("mkt", "市場在美國", ""), ("tariff", "免稅協議", "hl")], ["緯創", "免稅協議"],
  ["商業週刊", "數位時代", "中央社 2025-08"], 0.15),
 ("s7", "you", "所以看到系統廠新聞，留意海外廠開了沒、做哪一層。下一集：組筆電和組一櫃伺服器，差在哪。",
  ["所以看到系統廠新聞", "留意海外廠", "開了沒 做哪一層。", "下一集", "組筆電和", "組一櫃伺服器", "差在哪。"],
@@ -56,7 +57,7 @@ S = [
  ["開了沒", "做哪一層"], ["我們的整理"], 0.15),
 ("s8", "cta", "留言「組裝地點」，我把完整解說傳給你。",
  ["留言「組裝地點」", "我把完整解說", "傳給你。"], ["Comment \"assembly sites\"", "and I'll send you", "the full explainer."],
- [("kw", "組裝地點", ""), ("send", "完整解說", "hl")], ["組裝地點"], ["示意動畫"], 0.15),
+ [("kw", "組裝地點", "hl"), ("send", "完整解說", "hl")], ["組裝地點"], ["示意動畫"], 0.15),
 ]
 SUBST = json.load(open(os.path.join(HERE, "..", "..", "scripts", "three", "tts-subst.json")))["subst"]
 def tts_of(nar):
@@ -76,7 +77,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     dur = round(head + nch / SPEED + HOLD_SEC, 2)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": tts_of(nar),
           "subtitle": {"zh": "\n".join(zh), "en": " | ".join(en)},
-          "keywords": kws, "cues": [dict({"id": c[0], "text": c[1]}, **({"hl": True} if c[2] == "hl" else {"co": True} if c[2] == "co" else {}), **({"occurrence": c[3]} if len(c) > 3 else {})) for c in cues],
+          "keywords": kws, "cues": [dict({"id": c[0], "text": c[1]}, **({"hl": True} if c[2] == "hl" else {"co": True} if c[2] == "co" else {"hl": True, "coCard": True} if c[2] == "hlco" else {}), **({"occurrence": c[3]} if len(c) > 3 else {})) for c in cues],
           "component": "ThreeScene", "sources": src, "props": {}, "durationSec": dur, "holdSec": HOLD_SEC}
     if head > 0: sc["headSec"] = head
     if i < len(S) - 1: sc["pauseAfter"] = HOLD_SEC
@@ -252,7 +253,7 @@ P["s4"] = {"zoom": [{"to": "mx", "at": CC, "dur": 1}],
  "run": [run("gPinGdlHi", "start", "s4:asm", 6), run("aLed", "asm", "s5:start", 6)],
  "labels": [lab("gPinGdl", "墨西哥・瓜達拉哈拉一帶", "Guadalajara area, Mexico", "amber", "start+6", "s4:asm-5", xy=[560, 1000], flag="MX")] + ([lab("aRack", "整櫃", "Full rack", "amber", "rack", "end", xy=[860, 330])] if "aRack" in MODEL["anchors"] else []),
  "overlay": [sec("sites-mxa", C, "s4:asm", "墨西哥這站", "", {"fox": "fox", "gdl": "gdl"}, cut=True),
-             sec("sites-mx", "s4:asm", nxt("s4"), "墨西哥：組整櫃", "", {"fox": "asm", "gdl": "asm", "asm": "asm", "nv": "nv", "rack": "rack"}, cut=True)]}
+             sec("sites-mx", "s4:asm", nxt("s4"), "墨西哥：組整櫃", "", {"fox": "asm", "gdl": "asm", "asm": "asm", "nv": "asm", "rack": "rack"}, cut=True)]}
 if has("aPush"):
     pv = I.get("A_PUSH_VEC", [0, 6])
     move("aPush", "s4:asm+12", 24, dx=pv[0], dz=pv[1])   # 托盤建在插入終點；開場到 asm+12 停在推車上，之後沿滑軌（機櫃法線）推入，加減速
@@ -286,7 +287,7 @@ for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
     nid = f"s{int(sc['id'][1:]) + 1}"
     for l in sc["props"].get("labels", []):
-        if l["until"] == "end": l["until"] = f"{nid}:voice-9" if sc["id"] == "s6" else f"{nid}:voice-12"   # s6 地圖標籤留到換幕
+        if l["until"] == "end": l["until"] = f"{nid}:start-6"   # s6 地圖標籤留到換幕
 _stp = os.path.join(HERE, "shot_tune.json")
 SHOT_TUNE = json.load(open(_stp)) if os.path.exists(_stp) else {}
 for sc in scenes:
@@ -338,11 +339,11 @@ if os.path.exists(_tlp):
         mins = min(mins, min(segs))
         for a, b in zip(keys, keys[1:] + [end]):
             if (b - a) < 45: bad_shot.append((s["id"], "鏡頭", a, round((b - a) / 30, 2)))
-        co = [c for c in s["cues"] if c.get("co")]
+        co = [c for c in s["cues"] if c.get("co") or c.get("coCard")]
         bnd = sorted({fr(s["id"], c["id"]) for c in co} | {fr(s["id"], o["at"]) for o in s["props"].get("overlay", [])} | {min(end, fr(s["id"], o["until"])) for o in s["props"].get("overlay", [])} | {end})
         for j, c in enumerate(co):
             a = fr(s["id"], c["id"]); b = fr(s["id"], co[j + 1]["id"]) if j + 1 < len(co) else end
-            d = (b - a) / 30; minco = min(minco, d); need = 2.5 if c["id"] in ("nv", "nv2") else 2.0   # nv2：換到運算模組卡（輝達 LOGO）在「開幕」那一幀，比念到「輝達」早約 0.4 秒
+            d = (b - a) / 30; minco = min(minco, d); need = 2.5 if c["id"] in ("nv", "nv2") or (s["id"], c["id"]) == ("s4", "asm") else 2.0   # nv2：換到運算模組卡（輝達 LOGO）在「開幕」那一幀，比念到「輝達」早約 0.4 秒
             if d < need: bad_shot.append((s["id"], c["text"], "公司卡", round(d, 2), "<", need))
             b2 = next(x for x in bnd if x > a)   # 這家公司亮著的那一段（到下一家、換卡或幕尾）
             inside = [k for k in keys if a < k < b2]

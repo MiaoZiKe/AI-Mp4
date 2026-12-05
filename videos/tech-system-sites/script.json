@@ -2126,7 +2126,7 @@
       "en": "Mexico",
       "color": "amber",
       "at": "mx+4",
-      "until": "s2:voice-12",
+      "until": "s2:start-6",
       "cut": true,
       "xy": [
        800,
@@ -2140,7 +2140,7 @@
       "en": "Texas, U.S.",
       "color": "blue",
       "at": "tx-2",
-      "until": "s2:voice-12",
+      "until": "s2:start-6",
       "cut": true,
       "xy": [
        300,
@@ -2349,7 +2349,8 @@
     {
      "id": "wis",
      "text": "緯創",
-     "co": true
+     "hl": true,
+     "coCard": true
     },
     {
      "id": "tw",
@@ -2415,7 +2416,7 @@
       "en": "Chassis",
       "color": "blue",
       "at": "nv+35",
-      "until": "s4:voice-12",
+      "until": "s4:start-6",
       "cut": true,
       "xy": [
        190,
@@ -2428,7 +2429,7 @@
       "en": "Tray",
       "color": "blue",
       "at": "nv+39",
-      "until": "s4:voice-12",
+      "until": "s4:start-6",
       "cut": true,
       "xy": [
        890,
@@ -2441,7 +2442,7 @@
       "en": "Cold plate",
       "color": "blue",
       "at": "nv+43",
-      "until": "s4:voice-12",
+      "until": "s4:start-6",
       "cut": true,
       "xy": [
        200,
@@ -2454,7 +2455,7 @@
       "en": "Power",
       "color": "blue",
       "at": "nv+47",
-      "until": "s4:voice-12",
+      "until": "s4:start-6",
       "cut": true,
       "xy": [
        890,
@@ -2566,12 +2567,13 @@
     },
     {
      "id": "asm",
-     "text": "組裝"
+     "text": "組裝",
+     "co": true
     },
     {
      "id": "nv",
      "text": "輝達",
-     "co": true
+     "hl": true
     },
     {
      "id": "rack",
@@ -2645,7 +2647,7 @@
       "en": "Full rack",
       "color": "amber",
       "at": "rack",
-      "until": "s5:voice-12",
+      "until": "s5:start-6",
       "cut": true,
       "xy": [
        860,
@@ -2699,7 +2701,7 @@
         "at": "asm"
        },
        "nv": {
-        "at": "nv"
+        "at": "asm"
        },
        "rack": {
         "at": "rack"
@@ -2739,7 +2741,8 @@
     {
      "id": "nv",
      "text": "輝達",
-     "co": true
+     "hl": true,
+     "coCard": true
     },
     {
      "id": "y25",
@@ -2906,7 +2909,7 @@
       "en": "GPU",
       "color": "blue",
       "at": "mod-4",
-      "until": "s6:voice-12",
+      "until": "s6:start-6",
       "cut": true,
       "xy": [
        260,
@@ -2919,7 +2922,7 @@
       "en": "CPU",
       "color": "blue",
       "at": "mod-2",
-      "until": "s6:voice-12",
+      "until": "s6:start-6",
       "cut": true,
       "xy": [
        820,
@@ -3030,12 +3033,14 @@
    "cues": [
     {
      "id": "why",
-     "text": "為什麼"
+     "text": "為什麼",
+     "hl": true
     },
     {
      "id": "wis",
      "text": "緯創",
-     "co": true
+     "hl": true,
+     "coCard": true
     },
     {
      "id": "land",
@@ -3044,8 +3049,7 @@
     },
     {
      "id": "mkt",
-     "text": "市場在美國",
-     "hl": true
+     "text": "市場在美國"
     },
     {
      "id": "tariff",
@@ -3114,7 +3118,7 @@
       "en": "U.S.",
       "color": "blue",
       "at": "mkt+2",
-      "until": "s7:voice-9",
+      "until": "s7:start-6",
       "cut": true,
       "xy": [
        850,
@@ -3128,7 +3132,7 @@
       "en": "Mexico",
       "color": "amber",
       "at": "tariff",
-      "until": "s7:voice-9",
+      "until": "s7:start-6",
       "cut": true,
       "xy": [
        800,
@@ -3428,7 +3432,8 @@
    "cues": [
     {
      "id": "kw",
-     "text": "組裝地點"
+     "text": "組裝地點",
+     "hl": true
     },
     {
      "id": "send",
