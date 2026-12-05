@@ -9,12 +9,12 @@
 # 數值出處：plan.md 3.2（換幕停頓 tail 0.95 秒＝hold 0.80＋headSec 0.15（12-04 乙案，第 39 條換幕也 ≤1 秒）；SILENCE_MAX 1.0、GAP_MAX 1.0）、3.5（轉場 15 幀、推鏡 12 幀）。
 set -eu
 cd "$(dirname "$0")/../.."
-export TECH_HOLD=0.80        # genscript 幕間 hold（v6＝0.35；12-04 上級裁定乙：換幕也 ≤1 秒，tail ≈0.95）
+export TECH_HOLD=0.55        # 12-06 #134：換幕只留 0.6–0.8 秒（hold 0.55＋headSec 0.15＝0.70）
 export TECH_RAMP=12          # genscript 推鏡／動作 ramp 幀數（v6＝6）
-export TECH_SPEED=4.75       # 12-05 Andy 新規：含停頓 4.20–4.45 字/秒（genscript 估 4.33）；pace-check v7 已改，atempo 上限 1.10、不准放慢
+export TECH_SPEED=4.75
 export ALIGN_TRANS=15        # align 轉場幀數（其他片預設 10）
-export ALIGN_SILENCE_MAX=1.0 # align 旁白間最長無聲（12-04 Andy：維持 1 秒）
-export ALIGN_GAP_MAX=1.0     # align 原始錄音間隔上限（預設 0.8；不得大於 tail；12-04 乙案 1.0）
+export ALIGN_SILENCE_MAX=0.9
+export ALIGN_GAP_MAX=0.7
 export PACE_PROFILE=v7       # make-tech 的語速關卡改用 v7 門檻
 SLUG=tech-ic-flow
 case "${1:-}" in
