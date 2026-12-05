@@ -631,12 +631,14 @@ Object.assign(anchors, {
   mBook: A("mBookL", [MX + 4.7, 9.0, 0], 30, -150),
   rWafer: A("rWafer", [RX - 12, 1.4, 0], -60, -120), rCab: A("rCab", [RX + 4, 14.8, 0], 40, -120), rGlass: A("rGlass", [RX + 12.5, 9.8, 0], 40, -120),
 });
+const ICVAR = process.env.ICVAR ?? "";   // 抖動根因排查用（icspec-probe.yml）；正式渲染不設
+for (const [flag, suf] of [["nowall", "Wall"], ["nofloor", "Floor"]]) if (ICVAR.includes(flag)) for (let i = parts.length - 1; i >= 0; i--) if (parts[i].id.endsWith(suf)) parts.splice(i, 1);
 const model = {
   name: "示意 晶片規格書：設計桌、規格書四欄、辦桌、流程軌、取捨天平與滑桿、需求匯流、光罩重做",
   unit: "示意", size: { w: 40, h: 24, r: 0.6, t: 30 }, palette, materials, partNames: {},
   layers, parts, anchors, actions,
   pose: { yaw0: 0, yawIso: 0, drift: 0 }, camera: { stand: { d: 70, elev: 20, y: 11 } },
-  fx: { dpr: 1, srcPx: 30, shadows: 0, fog: false, dust: false, vaporSprites: false, shimmer: false, msaa: true },
+  fx: { dpr: ICVAR.includes("dpr2") ? 2 : 1, srcPx: 30, shadows: 0, fog: false, dust: false, vaporSprites: false, shimmer: false, msaa: !ICVAR.includes("msaaoff") },
   info: { DX, KX, BX, FX, TX, MX, RX, ...info },
 };
 fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model, null, 1) + "\n");
