@@ -3,15 +3,15 @@
  "styleVersion": 3,
  "fps": 30,
  "timeline": "v2",
- "totalFrames": 2258,
- "totalSec": 75.27,
+ "totalFrames": 2141,
+ "totalSec": 71.37,
  "scenes": [
   {
    "id": "s1",
    "startFrame": 0,
-   "durationFrames": 133,
+   "durationFrames": 128,
    "startSec": 0,
-   "durationSec": 4.43,
+   "durationSec": 4.27,
    "component": "ThreeScene",
    "beat": "hook",
    "transition": {
@@ -20,317 +20,352 @@
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 9,
+    "endFrame": 107,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "spec",
      "text": "規格定好了",
-     "frame": 0,
-     "sceneFrame": 0
+     "hl": true,
+     "frame": 9,
+     "sceneFrame": 9
     },
     {
      "id": "chip",
      "text": "晶片裡面",
-     "frame": 32,
-     "sceneFrame": 32
+     "hl": true,
+     "frame": 40,
+     "sceneFrame": 40
     },
     {
      "id": "how",
      "text": "怎麼擺",
-     "frame": 64,
-     "sceneFrame": 64
+     "hl": true,
+     "frame": 63,
+     "sceneFrame": 63
     },
     {
      "id": "bp",
      "text": "先畫藍圖",
-     "frame": 83,
-     "sceneFrame": 83
+     "hl": true,
+     "frame": 84,
+     "sceneFrame": 84
     }
    ],
-   "stillFrame": 132,
+   "stillFrame": 113,
    "subtitles": [
     {
      "zh": "規格定好了",
      "en": "The spec is set,",
      "startFrame": 0,
-     "endFrame": 28
+     "endFrame": 37
     },
     {
      "zh": "晶片裡面",
      "en": "so how is the chip",
-     "startFrame": 28,
-     "endFrame": 54
+     "startFrame": 37,
+     "endFrame": 55
     },
     {
      "zh": "要怎麼擺？",
      "en": "laid out inside?",
-     "startFrame": 54,
-     "endFrame": 79
+     "startFrame": 55,
+     "endFrame": 81
     },
     {
      "zh": "先畫藍圖",
      "en": "Draw the blueprint first.",
-     "startFrame": 79,
-     "endFrame": 135
+     "startFrame": 81,
+     "endFrame": 125
     }
    ],
    "narration": "規格定好了，晶片裡面要怎麼擺？先畫藍圖。"
   },
   {
    "id": "s2",
-   "startFrame": 133,
-   "durationFrames": 367,
-   "startSec": 4.43,
-   "durationSec": 12.23,
+   "startFrame": 113,
+   "durationFrames": 408,
+   "startSec": 3.77,
+   "durationSec": 13.6,
    "component": "ThreeScene",
    "beat": "zone",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 128,
+    "endFrame": 500,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "zone",
      "text": "第一步分區",
-     "frame": 138,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 129,
+     "sceneFrame": 16
     },
     {
      "id": "comp",
      "text": "負責運算",
-     "frame": 183,
-     "sceneFrame": 50
+     "hl": true,
+     "frame": 181,
+     "sceneFrame": 68
     },
     {
      "id": "mem",
      "text": "存資料",
-     "frame": 221,
-     "sceneFrame": 88
+     "hl": true,
+     "frame": 220,
+     "sceneFrame": 107
     },
     {
      "id": "io",
      "text": "對外傳",
-     "frame": 253,
-     "sceneFrame": 120
+     "hl": true,
+     "frame": 256,
+     "sceneFrame": 143
     },
     {
      "id": "arch",
      "text": "建築師",
-     "frame": 291,
-     "sceneFrame": 158
+     "hl": true,
+     "frame": 308,
+     "sceneFrame": 195
     },
     {
      "id": "kit",
      "text": "廚房放哪",
-     "frame": 329,
-     "sceneFrame": 196
+     "hl": true,
+     "frame": 353,
+     "sceneFrame": 240
     },
     {
      "id": "far",
      "text": "繞多遠",
-     "frame": 380,
-     "sceneFrame": 247
+     "hl": true,
+     "frame": 401,
+     "sceneFrame": 288
     },
     {
      "id": "chipz",
      "text": "晶片分區",
-     "frame": 399,
-     "sceneFrame": 266
+     "hl": true,
+     "frame": 432,
+     "sceneFrame": 319
     },
     {
      "id": "dist",
      "text": "資料要走多遠",
-     "frame": 438,
-     "sceneFrame": 305
+     "hl": true,
+     "frame": 470,
+     "sceneFrame": 357
     }
    ],
-   "stillFrame": 499,
+   "stillFrame": 506,
    "subtitles": [
     {
      "zh": "第一步分區",
      "en": "Step one: split into zones:",
-     "startFrame": 135,
-     "endFrame": 166
+     "startFrame": 125,
+     "endFrame": 167
     },
     {
      "zh": "哪塊負責運算",
      "en": "which block computes,",
-     "startFrame": 166,
-     "endFrame": 204
+     "startFrame": 167,
+     "endFrame": 206
     },
     {
      "zh": "哪塊存資料",
      "en": "which stores data,",
-     "startFrame": 204,
-     "endFrame": 236
+     "startFrame": 206,
+     "endFrame": 241
     },
     {
      "zh": "哪塊對外傳東西",
      "en": "which talks to the outside.",
-     "startFrame": 236,
-     "endFrame": 281
+     "startFrame": 241,
+     "endFrame": 298
     },
     {
      "zh": "像建築師畫格局",
      "en": "Like an architect drawing a floor plan,",
-     "startFrame": 281,
-     "endFrame": 325
+     "startFrame": 298,
+     "endFrame": 350
     },
     {
      "zh": "廚房放哪",
      "en": "where the kitchen goes",
-     "startFrame": 325,
-     "endFrame": 351
+     "startFrame": 350,
+     "endFrame": 378
     },
     {
      "zh": "決定人要繞多遠",
      "en": "decides how far people walk;",
-     "startFrame": 351,
-     "endFrame": 395
+     "startFrame": 378,
+     "endFrame": 429
     },
     {
      "zh": "晶片分區",
      "en": "chip zoning",
-     "startFrame": 395,
-     "endFrame": 421
+     "startFrame": 429,
+     "endFrame": 456
     },
     {
      "zh": "決定資料要走多遠",
      "en": "decides how far data travels.",
-     "startFrame": 421,
-     "endFrame": 502
+     "startFrame": 456,
+     "endFrame": 518
     }
    ],
    "narration": "第一步分區：哪塊負責運算、哪塊存資料、哪塊對外傳東西。像建築師畫格局，廚房放哪，決定人要繞多遠；晶片分區，決定資料要走多遠。"
   },
   {
    "id": "s3",
-   "startFrame": 500,
-   "durationFrames": 520,
-   "startSec": 16.67,
-   "durationSec": 17.33,
+   "startFrame": 506,
+   "durationFrames": 490,
+   "startSec": 16.87,
+   "durationSec": 16.33,
    "component": "ThreeScene",
    "beat": "rtl",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 521,
+    "endFrame": 973,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "split",
      "text": "分好區",
-     "frame": 505,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 521,
+     "sceneFrame": 15
     },
     {
      "id": "code",
      "text": "程式語言",
-     "frame": 569,
-     "sceneFrame": 69
+     "hl": true,
+     "frame": 578,
+     "sceneFrame": 72
     },
     {
      "id": "recv",
      "text": "收資料",
-     "frame": 652,
-     "sceneFrame": 152
+     "hl": true,
+     "frame": 647,
+     "sceneFrame": 141
     },
     {
      "id": "hand",
      "text": "交給誰",
-     "frame": 684,
-     "sceneFrame": 184
+     "hl": true,
+     "frame": 680,
+     "sceneFrame": 174
     },
     {
      "id": "note",
      "text": "像施工說明",
-     "frame": 703,
-     "sceneFrame": 203
+     "hl": true,
+     "frame": 713,
+     "sceneFrame": 207
     },
     {
      "id": "door",
      "text": "一扇往外開的門",
-     "frame": 760,
-     "sceneFrame": 260
+     "hl": true,
+     "frame": 763,
+     "sceneFrame": 257
     },
     {
      "id": "nail",
      "text": "不畫每根釘子",
+     "hl": true,
      "frame": 805,
-     "sceneFrame": 305
+     "sceneFrame": 299
     },
     {
      "id": "real",
      "text": "真正的線路",
-     "frame": 900,
-     "sceneFrame": 400
+     "hl": true,
+     "frame": 897,
+     "sceneFrame": 391
     },
     {
      "id": "soft",
      "text": "設計軟體",
-     "frame": 951,
-     "sceneFrame": 451
+     "hl": true,
+     "frame": 936,
+     "sceneFrame": 430
     },
     {
      "id": "out",
      "text": "轉出來",
-     "frame": 977,
-     "sceneFrame": 477
+     "hl": true,
+     "frame": 956,
+     "sceneFrame": 450
     }
    ],
-   "stillFrame": 1019,
+   "stillFrame": 981,
    "subtitles": [
     {
      "zh": "分好區",
      "en": "Once zoned,",
-     "startFrame": 502,
-     "endFrame": 520
+     "startFrame": 518,
+     "endFrame": 542
     },
     {
      "zh": "工程師用",
      "en": "engineers use a",
-     "startFrame": 520,
-     "endFrame": 546
+     "startFrame": 542,
+     "endFrame": 562
     },
     {
      "zh": "專門的程式語言",
      "en": "dedicated programming language",
-     "startFrame": 546,
-     "endFrame": 590
+     "startFrame": 562,
+     "endFrame": 605
     },
     {
      "zh": "寫出每一塊",
      "en": "to write, for each block,",
-     "startFrame": 590,
-     "endFrame": 622
+     "startFrame": 605,
+     "endFrame": 627
     },
     {
      "zh": "什麼時候收資料",
      "en": "when it takes in data",
-     "startFrame": 622,
-     "endFrame": 667
+     "startFrame": 627,
+     "endFrame": 666
     },
     {
      "zh": "算完交給誰",
      "en": "and who gets the result.",
-     "startFrame": 667,
-     "endFrame": 699
+     "startFrame": 666,
+     "endFrame": 709
     },
     {
      "zh": "像施工說明",
      "en": "Like a construction note",
-     "startFrame": 699,
-     "endFrame": 731
+     "startFrame": 709,
+     "endFrame": 734
     },
     {
      "zh": "只寫「這裡一扇",
      "en": "that only says \"a door here",
-     "startFrame": 731,
+     "startFrame": 734,
      "endFrame": 769
     },
     {
@@ -343,494 +378,536 @@
      "zh": "不畫每根釘子",
      "en": "not every nail;",
      "startFrame": 801,
-     "endFrame": 839
+     "endFrame": 843
     },
     {
      "zh": "寫的是電路",
      "en": "it says what the circuit does,",
-     "startFrame": 839,
-     "endFrame": 871
+     "startFrame": 843,
+     "endFrame": 866
     },
     {
      "zh": "該做什麼",
      "en": "what it should do;",
-     "startFrame": 871,
-     "endFrame": 896
+     "startFrame": 866,
+     "endFrame": 894
     },
     {
      "zh": "真正的線路",
      "en": "the real wiring",
-     "startFrame": 896,
-     "endFrame": 928
+     "startFrame": 894,
+     "endFrame": 918
     },
     {
      "zh": "之後由設計軟體",
      "en": "is later produced by",
-     "startFrame": 928,
-     "endFrame": 973
+     "startFrame": 918,
+     "endFrame": 953
     },
     {
      "zh": "轉出來",
      "en": "design software.",
-     "startFrame": 973,
-     "endFrame": 1022
+     "startFrame": 953,
+     "endFrame": 993
     }
    ],
    "narration": "分好區，工程師用專門的程式語言，寫出每一塊什麼時候收資料、算完交給誰。像施工說明只寫「這裡一扇往外開的門」，不畫每根釘子；寫的是電路該做什麼，真正的線路之後由設計軟體轉出來。"
   },
   {
    "id": "s4",
-   "startFrame": 1020,
-   "durationFrames": 507,
-   "startSec": 34,
-   "durationSec": 16.9,
+   "startFrame": 981,
+   "durationFrames": 508,
+   "startSec": 32.7,
+   "durationSec": 16.93,
    "component": "ThreeScene",
    "beat": "ip",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 996,
+    "endFrame": 1467,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "hole",
      "text": "不是每塊",
-     "frame": 1025,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 996,
+     "sceneFrame": 15
     },
     {
      "id": "core",
      "text": "處理器核心",
-     "frame": 1076,
-     "sceneFrame": 56
+     "hl": true,
+     "frame": 1050,
+     "sceneFrame": 69
     },
     {
      "id": "usb",
      "text": "USB",
-     "frame": 1114,
-     "sceneFrame": 94
+     "hl": true,
+     "frame": 1088,
+     "sceneFrame": 107
     },
     {
      "id": "fee",
      "text": "授權費",
-     "frame": 1223,
-     "sceneFrame": 203
+     "hl": true,
+     "frame": 1176,
+     "sceneFrame": 195
     },
     {
      "id": "buy",
      "text": "買現成的",
-     "frame": 1242,
-     "sceneFrame": 222
+     "hl": true,
+     "frame": 1192,
+     "sceneFrame": 211
     },
     {
      "id": "pack",
      "text": "零件包",
-     "frame": 1286,
-     "sceneFrame": 266
+     "hl": true,
+     "frame": 1243,
+     "sceneFrame": 262
     },
     {
      "id": "fit",
      "text": "接口對得上",
-     "frame": 1331,
-     "sceneFrame": 311
+     "hl": true,
+     "frame": 1296,
+     "sceneFrame": 315
     },
     {
      "id": "snap",
      "text": "拼上就能用",
-     "frame": 1363,
-     "sceneFrame": 343
+     "hl": true,
+     "frame": 1326,
+     "sceneFrame": 345
     },
     {
      "id": "save",
      "text": "省下重寫",
-     "frame": 1439,
-     "sceneFrame": 419
+     "hl": true,
+     "frame": 1413,
+     "sceneFrame": 432
     },
     {
      "id": "redo",
      "text": "重驗",
-     "frame": 1471,
-     "sceneFrame": 451
+     "hl": true,
+     "frame": 1440,
+     "sceneFrame": 459
     }
    ],
-   "stillFrame": 1526,
+   "stillFrame": 1474,
    "subtitles": [
     {
      "zh": "不是每塊",
      "en": "Not every block",
-     "startFrame": 1022,
-     "endFrame": 1046
+     "startFrame": 993,
+     "endFrame": 1011
     },
     {
      "zh": "都自己寫",
      "en": "is written in-house.",
-     "startFrame": 1046,
-     "endFrame": 1072
+     "startFrame": 1011,
+     "endFrame": 1046
     },
     {
      "zh": "處理器核心",
      "en": "A processor core,",
-     "startFrame": 1072,
-     "endFrame": 1104
+     "startFrame": 1046,
+     "endFrame": 1078
     },
     {
      "zh": "接USB這些",
      "en": "a USB interface,",
-     "startFrame": 1104,
-     "endFrame": 1142
+     "startFrame": 1078,
+     "endFrame": 1110
     },
     {
      "zh": "很多晶片",
      "en": "that many chips",
-     "startFrame": 1142,
-     "endFrame": 1168
+     "startFrame": 1110,
+     "endFrame": 1128
     },
     {
      "zh": "都要的區塊",
      "en": "all need,",
-     "startFrame": 1168,
-     "endFrame": 1199
+     "startFrame": 1128,
+     "endFrame": 1159
     },
     {
      "zh": "可以付授權費",
      "en": "can be licensed",
-     "startFrame": 1199,
-     "endFrame": 1238
+     "startFrame": 1159,
+     "endFrame": 1188
     },
     {
      "zh": "買現成的",
      "en": "and bought ready-made.",
-     "startFrame": 1238,
-     "endFrame": 1263
+     "startFrame": 1188,
+     "endFrame": 1225
     },
     {
      "zh": "像樂高零件包",
      "en": "Like a parts kit:",
-     "startFrame": 1263,
-     "endFrame": 1301
+     "startFrame": 1225,
+     "endFrame": 1265
     },
     {
      "zh": "零件做好",
      "en": "parts are built,",
-     "startFrame": 1301,
-     "endFrame": 1327
+     "startFrame": 1265,
+     "endFrame": 1292
     },
     {
      "zh": "接口對得上",
      "en": "interfaces match,",
-     "startFrame": 1327,
-     "endFrame": 1359
+     "startFrame": 1292,
+     "endFrame": 1323
     },
     {
      "zh": "拼上就能用",
      "en": "snap on and it works;",
-     "startFrame": 1359,
-     "endFrame": 1391
+     "startFrame": 1323,
+     "endFrame": 1366
     },
     {
      "zh": "晶片買現成區塊",
      "en": "buying ready-made blocks",
-     "startFrame": 1391,
-     "endFrame": 1435
+     "startFrame": 1366,
+     "endFrame": 1410
     },
     {
      "zh": "省下重寫",
      "en": "saves rewriting",
-     "startFrame": 1435,
-     "endFrame": 1461
+     "startFrame": 1410,
+     "endFrame": 1432
     },
     {
      "zh": "和重驗的時間",
      "en": "and re-verifying time.",
-     "startFrame": 1461,
-     "endFrame": 1529
+     "startFrame": 1432,
+     "endFrame": 1486
     }
    ],
    "narration": "不是每塊都自己寫。處理器核心、接USB這些很多晶片都要的區塊，可以付授權費買現成的。像樂高零件包，零件做好、接口對得上，拼上就能用；晶片買現成區塊，省下重寫和重驗的時間。"
   },
   {
    "id": "s5",
-   "startFrame": 1527,
-   "durationFrames": 214,
-   "startSec": 50.9,
-   "durationSec": 7.13,
+   "startFrame": 1474,
+   "durationFrames": 198,
+   "startSec": 49.13,
+   "durationSec": 6.6,
    "component": "ThreeScene",
    "beat": "decide",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1489,
+    "endFrame": 1649,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "which",
      "text": "要買哪幾塊",
-     "frame": 1532,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 1489,
+     "sceneFrame": 15
     },
     {
      "id": "when",
      "text": "分區時",
-     "frame": 1564,
-     "sceneFrame": 37
+     "hl": true,
+     "frame": 1520,
+     "sceneFrame": 46
     },
     {
      "id": "fixed",
      "text": "接口是固定的",
-     "frame": 1640,
-     "sceneFrame": 113
+     "hl": true,
+     "frame": 1583,
+     "sceneFrame": 109
     },
     {
      "id": "fit",
      "text": "格局要配合它",
-     "frame": 1679,
-     "sceneFrame": 152
+     "hl": true,
+     "frame": 1619,
+     "sceneFrame": 145
     }
    ],
-   "stillFrame": 1740,
+   "stillFrame": 1657,
    "subtitles": [
     {
      "zh": "要買哪幾塊",
      "en": "Which blocks to buy",
-     "startFrame": 1529,
-     "endFrame": 1560
+     "startFrame": 1486,
+     "endFrame": 1516
     },
     {
      "zh": "分區時就得決定",
      "en": "must be decided when zoning,",
-     "startFrame": 1560,
-     "endFrame": 1605
+     "startFrame": 1516,
+     "endFrame": 1560
     },
     {
      "zh": "因為買來的",
      "en": "because bought-in interfaces",
-     "startFrame": 1605,
-     "endFrame": 1636
+     "startFrame": 1560,
+     "endFrame": 1580
     },
     {
      "zh": "接口是固定的",
      "en": "are fixed,",
-     "startFrame": 1636,
-     "endFrame": 1675
+     "startFrame": 1580,
+     "endFrame": 1616
     },
     {
      "zh": "格局要配合它",
      "en": "so the layout must fit them.",
-     "startFrame": 1675,
-     "endFrame": 1743
+     "startFrame": 1616,
+     "endFrame": 1669
     }
    ],
    "narration": "要買哪幾塊，分區時就得決定，因為買來的接口是固定的，格局要配合它。"
   },
   {
    "id": "s6",
-   "startFrame": 1741,
-   "durationFrames": 214,
-   "startSec": 58.03,
-   "durationSec": 7.13,
+   "startFrame": 1657,
+   "durationFrames": 201,
+   "startSec": 55.23,
+   "durationSec": 6.7,
    "component": "ThreeScene",
    "beat": "tw",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1672,
+    "endFrame": 1836,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "tw",
      "text": "台灣的",
-     "frame": 1746,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 1672,
+     "sceneFrame": 15
     },
     {
      "id": "andes",
      "text": "晶心科",
-     "frame": 1765,
-     "sceneFrame": 24
+     "hl": true,
+     "frame": 1685,
+     "sceneFrame": 28
     },
     {
      "id": "core",
      "text": "處理器核心",
-     "frame": 1791,
-     "sceneFrame": 50
+     "hl": true,
+     "frame": 1706,
+     "sceneFrame": 49
     },
     {
      "id": "ememory",
      "text": "力旺",
-     "frame": 1823,
-     "sceneFrame": 82
+     "co": true,
+     "frame": 1742,
+     "sceneFrame": 85
     },
     {
      "id": "key",
      "text": "加密金鑰",
-     "frame": 1848,
-     "sceneFrame": 107
+     "hl": true,
+     "frame": 1765,
+     "sceneFrame": 108
     },
     {
      "id": "set",
      "text": "設定值",
-     "frame": 1874,
-     "sceneFrame": 133
+     "hl": true,
+     "frame": 1792,
+     "sceneFrame": 135
     },
     {
      "id": "mem",
      "text": "小記憶區塊",
-     "frame": 1899,
-     "sceneFrame": 158
+     "hl": true,
+     "frame": 1810,
+     "sceneFrame": 153
     }
    ],
-   "stillFrame": 1954,
+   "stillFrame": 1843,
    "subtitles": [
     {
      "zh": "台灣的晶心科",
      "en": "In Taiwan, Andes sells",
-     "startFrame": 1743,
-     "endFrame": 1780
+     "startFrame": 1669,
+     "endFrame": 1697
     },
     {
      "zh": "賣處理器核心",
      "en": "processor cores;",
-     "startFrame": 1780,
-     "endFrame": 1819
+     "startFrame": 1697,
+     "endFrame": 1738
     },
     {
      "zh": "力旺賣存",
      "en": "eMemory sells",
-     "startFrame": 1819,
-     "endFrame": 1844
+     "startFrame": 1738,
+     "endFrame": 1761
     },
     {
      "zh": "加密金鑰",
      "en": "encryption keys and",
-     "startFrame": 1844,
-     "endFrame": 1870
+     "startFrame": 1761,
+     "endFrame": 1788
     },
     {
      "zh": "設定值的",
      "en": "settings stored in",
-     "startFrame": 1870,
-     "endFrame": 1895
+     "startFrame": 1788,
+     "endFrame": 1806
     },
     {
      "zh": "小記憶區塊",
      "en": "small memory blocks.",
-     "startFrame": 1895,
-     "endFrame": 1957
+     "startFrame": 1806,
+     "endFrame": 1855
     }
    ],
    "narration": "台灣的晶心科賣處理器核心，力旺賣存加密金鑰、設定值的小記憶區塊。"
   },
   {
    "id": "s7",
-   "startFrame": 1955,
-   "durationFrames": 207,
-   "startSec": 65.17,
-   "durationSec": 6.9,
+   "startFrame": 1843,
+   "durationFrames": 217,
+   "startSec": 61.43,
+   "durationSec": 7.23,
    "component": "ThreeScene",
    "beat": "end",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1858,
+    "endFrame": 2028,
+    "pauseAfterSec": null
+   },
    "cues": [
     {
      "id": "done",
      "text": "藍圖寫完",
-     "frame": 1960,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 1858,
+     "sceneFrame": 15
     },
     {
      "id": "check",
      "text": "確認",
-     "frame": 1998,
-     "sceneFrame": 43
+     "hl": true,
+     "frame": 1894,
+     "sceneFrame": 51
     },
     {
      "id": "wrong",
      "text": "寫錯",
-     "frame": 2030,
-     "sceneFrame": 75
+     "hl": true,
+     "frame": 1915,
+     "sceneFrame": 72
     },
     {
      "id": "kw",
      "text": "電路藍圖",
-     "frame": 2055,
-     "sceneFrame": 100
+     "hl": true,
+     "frame": 1954,
+     "sceneFrame": 111
     },
     {
      "id": "send",
      "text": "完整解說",
-     "frame": 2094,
-     "sceneFrame": 139
+     "hl": true,
+     "frame": 1992,
+     "sceneFrame": 149
     }
    ],
-   "stillFrame": 2161,
+   "stillFrame": 2045,
    "subtitles": [
     {
      "zh": "藍圖寫完",
      "en": "The blueprint is written,",
-     "startFrame": 1957,
-     "endFrame": 1981
+     "startFrame": 1855,
+     "endFrame": 1882
     },
     {
      "zh": "還要確認",
      "en": "but we still must check",
-     "startFrame": 1981,
-     "endFrame": 2007
+     "startFrame": 1882,
+     "endFrame": 1901
     },
     {
      "zh": "有沒有寫錯",
      "en": "whether anything is wrong.",
-     "startFrame": 2007,
-     "endFrame": 2039
+     "startFrame": 1901,
+     "endFrame": 1938
     },
     {
      "zh": "留言「電路藍圖」",
      "en": "Comment \"circuit blueprint\"",
-     "startFrame": 2039,
-     "endFrame": 2077
+     "startFrame": 1938,
+     "endFrame": 1978
     },
     {
      "zh": "我把完整解說",
      "en": "and I'll send you",
-     "startFrame": 2077,
-     "endFrame": 2115
+     "startFrame": 1978,
+     "endFrame": 2009
     },
     {
      "zh": "傳給你",
      "en": "the full explainer.",
-     "startFrame": 2115,
-     "endFrame": 2163
+     "startFrame": 2009,
+     "endFrame": 2060
     }
    ],
    "narration": "藍圖寫完，還要確認有沒有寫錯。留言「電路藍圖」，我把完整解說傳給你。"
   },
   {
    "id": "s8",
-   "startFrame": 2162,
+   "startFrame": 2045,
    "durationFrames": 96,
-   "startSec": 72.07,
+   "startSec": 68.17,
    "durationSec": 3.2,
    "component": "ThreeScene",
    "beat": "end",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
    "voice": null,
    "cues": [],
-   "stillFrame": 2246,
+   "stillFrame": 2129,
    "subtitles": []
   }
  ]
