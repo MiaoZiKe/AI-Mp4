@@ -1,0 +1,308 @@
+== python3 videos/tech-ic-signoff/genscript.py
+model.json：394 個零件、68 層、39 個動作、29 個錨點
+念稿字數 197｜替身字問題 []｜無聲估計片長 45.1 秒（含片尾卡 3.2）｜說話估 37.9 秒（段內 5.20 字／秒）＋換幕 5×0.70＝含停頓字速 4.76 字／秒（v8 目標 4.55–4.85）
+標籤 <45 幀： []
+鏡頭最短 1.73 秒；不足：[]
+時間軸總長 45.17 秒
+exit 0
+原始錄音 → public/audio/tech-ic-signoff/.take-901a8544ee.raw.wav
+== node scripts/tts-take.mjs tech-ic-signoff --resplit
+= 沿用整篇原始音檔 public/audio/tech-ic-signoff/.take-901a8544ee.raw.wav（念稿、音色、提示都沒變；--resplit 重切）
+▶ CTC 強制對齊 1 幕（.venv/bin/python scripts/fa.py）…
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 6557.18it/s]
+  fa take: 197/197 字，信心 0.941
+
+幕   秒    信心(最低)  之後停頓
+s1   4.69  0.936(0.04)  0.77
+s2  10.29  0.899(0.00)  0.81
+s3   7.38  0.955(0.76)  0.82
+s4   7.79  0.950(0.00)  0.76
+s5   3.67  0.950(0.03)  0.74
+s6   5.67  0.982(0.89)  —
+✔ 6 幕，說話 42.91s（原始 43.22s，開口前 0.26s、收聲後 0.05s），整篇信心 0.941 → videos/tech-ic-signoff/tts-manifest.json
+exit 0
+== npm run align tech-ic-signoff -- --force
+
+> ai-mp4@1.0.0 align
+> NODE_USE_ENV_PROXY=1 node scripts/align.mjs tech-ic-signoff --force
+
+▶ CTC 強制對齊 6 幕（.venv/bin/python scripts/fa.py）…
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 5074.12it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  fa s1: 26/26 字，信心 0.933
+  fa s2: 49/49 字，信心 0.914
+  fa s3: 33/33 字，信心 0.973
+  fa s4: 40/40 字，信心 0.95
+  fa s5: 21/21 字，信心 0.945
+  fa s6: 28/28 字，信心 0.964
+▶ 01 s1 CTC 對齊 26 字，信心 0.933（最低 0.019），起音誤差中位 10ms
+▶ 02 s2 CTC 對齊 49 字，信心 0.914（最低 0），起音誤差中位 20ms
+▶ 03 s3 CTC 對齊 33 字，信心 0.973（最低 0.841），起音誤差中位 20ms
+▶ 04 s4 CTC 對齊 40 字，信心 0.95（最低 0.003），起音誤差中位 10ms
+▶ 05 s5 CTC 對齊 21 字，信心 0.945（最低 0.011），起音誤差中位 20ms
+▶ 06 s6 CTC 對齊 28 字，信心 0.964（最低 0.753），起音誤差中位 20ms
+✔ 人聲軌 public/audio/tech-ic-signoff/voice.wav（整條 loudnorm：輸入 -17.78 LUFS → −16）
+✔ audio-check public/audio/tech-ic-signoff/voice.wav：Z 數位靜音 0、C 斷音 0、R 死寂起音 0（前 6 秒 0 處）；起音 0.31 秒
+音訊修補 voice.wav：7 段死寂改成底噪；片頭 0.3 秒淡入、−90 dBFS dither
+  填   0.050～  0.265s（215ms）底噪 -80 dBFS（附近找不到真實底噪，用預設）
+  填   4.960～  5.635s（675ms）底噪 -62 dBFS
+  填  15.925～ 16.665s（740ms）底噪 -63 dBFS
+  填  24.050～ 24.765s（715ms）底噪 -80 dBFS（附近找不到真實底噪，用預設）
+  填  32.560～ 33.230s（670ms）底噪 -80 dBFS（附近找不到真實底噪，用預設）
+  填  36.905～ 37.565s（660ms）底噪 -57 dBFS
+  填  43.240～ 46.952s（3712ms）底噪 -80 dBFS（附近找不到真實底噪，用預設）
+ℹ 時間軸 v2：1409 幀；換幕人聲間隔 0.73–0.80s（目標 原始錄音的間隔），轉場 15 幀
+✔ 分鏡表 videos/tech-ic-signoff/storyboard.json（7 幕、1409 幀、26 個 cue）
+✔ videos/tech-ic-signoff/timeline.json  總長 46.97s（7 幕，ctc-fa）；報告 videos/tech-ic-signoff/tts-check.md
+exit 0
+== python3 videos/tech-ic-signoff/genscript.py
+model.json：394 個零件、68 層、39 個動作、29 個錨點
+念稿字數 197｜替身字問題 []｜無聲估計片長 45.1 秒（含片尾卡 3.2）｜說話估 37.9 秒（段內 5.20 字／秒）＋換幕 5×0.70＝含停頓字速 4.76 字／秒（v8 目標 4.55–4.85）
+標籤 <45 幀： []
+鏡頭最短 1.67 秒；不足：[]
+時間軸總長 46.97 秒
+exit 0
+== npm run validate tech-ic-signoff
+
+> ai-mp4@1.0.0 validate
+> node scripts/validate.mjs tech-ic-signoff
+
+ℹ 時間軸 v2 實際總長 47.0 秒（以實際時間軸為準，字數估算只當參考）
+⚠ model: 零件 394 個（軟體渲染下愈多愈慢，先 node scripts/three/bench-fx.mjs 量時間）
+⚠ s1: 關鍵詞「簽核」不在字幕裡
+⚠ s1: props.shift[0].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[1].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[2].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[3].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[4].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[5].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[6].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[7].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[8].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[9].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[10].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[11].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[12].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[13].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[14].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[15].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[16].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[17].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[18].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[19].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[20].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[21].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[22].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[23].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[24].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[25].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[26].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[27].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[28].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[29].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[30].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[31].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[32].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[33].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[34].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[35].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[36].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[37].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[38].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[39].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[40].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[41].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[42].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[43].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[44].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[45].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[46].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[47].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[48].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[49].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[50].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[51].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[52].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[53].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[54].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[55].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[56].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[57].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[58].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[59].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[60].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[61].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[62].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[63].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[64].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[65].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[66].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[67].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[68].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[69].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[70].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[71].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[72].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[73].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[74].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[75].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[76].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[77].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[78].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[79].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[80].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[81].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[82].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[83].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[84].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[85].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[86].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[87].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[88].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[89].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[90].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[91].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[92].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[93].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[94].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[95].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[96].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[97].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[98].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[99].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[100].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[101].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[102].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[103].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[104].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[105].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[106].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[107].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[108].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[109].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[110].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[111].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[112].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[113].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[114].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[115].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[116].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[117].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[118].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[120].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[121].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[122].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[123].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[124].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[125].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[126].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[127].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[128].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[129].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[129].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[130].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[131].at「s2:time+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[131].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[132].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[132].until「s2:time+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[133].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[134].at「s2:power+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[134].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[135].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[135].until「s2:power+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[136].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[137].at「s2:space+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[137].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[138].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[138].until「s2:space+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[139].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[140].at「s2:match+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[140].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[141].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[141].until「s2:match+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[142].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[143].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[144].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[145].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[145].until「s3:tick+42」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[146].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[146].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[147].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[148].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[149].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[151].until「s7:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[152].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[153].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[154].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[155].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[156].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[157].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[158].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[160].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[161].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[163].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[165].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[166].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[167].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[168].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[169].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[170].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[170].until「s6:pass+45」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[171].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[171].until「s6:pass+50」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[172].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[172].until「s6:pass+50」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[173].at「s6:pass+63」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[173].until「s6:pass+66」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[174].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[174].until「s6:give+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s2: 旁白 49 字 > 26（一鏡 2–4 秒，建議拆開）
+⚠ s2: props.run[2].until「time+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s2: props.run[3].at「time+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s2: props.run[5].until「power+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s2: props.run[6].at「power+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s2: props.run[7].until「space+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s2: props.run[8].at「space+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s2: props.run[10].until「match+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s2: props.run[11].at「match+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s2: 一幕新增的標籤建議 ≤2 個
+⚠ s3: 旁白 33 字 > 26（一鏡 2–4 秒，建議拆開）
+⚠ s3: 一幕新增的標籤建議 ≤2 個
+⚠ s4: 旁白 40 字 > 26（一鏡 2–4 秒，建議拆開）
+⚠ s4: 關鍵詞「測試電路」不在字幕裡
+⚠ s4: props.overlay[0].title「預留檢修孔＝先留測試電路」12 字 > 8（標籤要短）
+⚠ s5: 關鍵詞「各家不同」不在字幕裡
+⚠ s5: props.labels[0].text「流程（示意，不是固定順序）」10 字 > 8（標籤要短）
+⚠ s5: props.overlay[0].title「放在哪一關：各家不同」9 字 > 8（標籤要短）
+⚠ s6: 旁白 28 字 > 26（一鏡 2–4 秒，建議拆開）
+⚠ s6: props.run[1].at「pass+45」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s6: props.run[4].at「give+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s6: props.run[5].at「give+40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s6: props.overlay[0].title「全過 → 簽名 → 交給晶圓廠」11 字 > 8（標籤要短）
+⚠ 沒有 explode（產品台的主動作是沿一個軸一層層分開）
+⚠ 版面［IG 底部］出處列在 y1716 起，IG 上會被底部漸層蓋住（規則允許，只放出處）
+⚠ 版面［換幕］section「全過 → 簽名 → 交給晶圓廠」和前一張重疊，自動延後 12 幀進場（舊的退場完才進）
+⚠ 版面［主素材邊緣］鉤子大字 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 87–96 幀）
+⚠ 版面［主素材邊緣］鉤子大字 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 123–155 幀）
+⚠ 版面［主素材邊緣］HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 87–92 幀）
+⚠ 版面［主素材邊緣］標籤「待簽核（示意）」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 98–150 幀）
+⚠ 版面［主素材邊緣］標籤「驗收單」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 579–668 幀）
+⚠ 版面［主素材邊緣］section「驗屋：一項項打勾」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 730–740 幀）
+⚠ 版面［主素材邊緣］section「預留檢修孔＝先留測試電路」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 742–848 幀）
+⚠ 版面［主素材邊緣］section「預留檢修孔＝先留測試電路」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 934–983 幀）
+✖ 版面［引線穿過標籤］標籤「間距」的引線穿過 標籤「時序」（第 487–494 幀）
+✖ 版面［引線穿過標籤］標籤「對圖」的引線穿過 標籤「耗電」（第 487–494 幀）
+2 error(s), 222 warning(s)，7 幕，配音版估 51 秒
+exit 1
+== python3 scripts/three/pace-check.py tech-ic-signoff --profile=v8
+  鏡頭（非 hl 的 cue＋幕首）共 7 段
+✔ 語速 tech-ic-signoff：含停頓 4.64 字/秒；念完到換幕 0.73–0.80 秒（中位 0.73）；atempo 1.0
+exit 0
+✔ 過 s1：26 字，錯 2（8%），最長連續錯 1｜強制對齊信心 0.933（最低 0.019）
+✔ 過 s2：49 字，錯 4（8%），最長連續錯 1｜強制對齊信心 0.914（最低 0）
+✔ 過 s3：33 字，錯 0（0%），最長連續錯 0｜強制對齊信心 0.973（最低 0.841）
+✔ 過 s4：40 字，錯 2（5%），最長連續錯 1｜強制對齊信心 0.95（最低 0.003）
+✔ 過 s5：21 字，錯 1（5%），最長連續錯 1｜強制對齊信心 0.945（最低 0.011）
+✔ 過 s6：28 字，錯 0（0%），最長連續錯 0｜強制對齊信心 0.964（最低 0.753）
+✔ 轉文字比稿：6 幕全過
