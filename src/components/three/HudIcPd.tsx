@@ -72,9 +72,9 @@ const City: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, ct = on(f, T(o, "city")), ld = on(f, T(o, "land")), hs = grow(f, T(o, "house"), 40), rd = grow(f, T(o, "road"), 24);
   const hx = [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1]];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <rect x={40} y={CT + 10} width={420} height={216} fill="#DDE6D0" stroke={DARK} strokeWidth={3} opacity={al(ld)} />
-    {hx.map(([c, r], i) => <rect key={i} x={64 + c * 98} y={CT + 30 + r * 100} width={72} height={64} fill={SQ[i % 4]} stroke={DARK} strokeWidth={2} opacity={Math.min(1, Math.max(0, hs * 9 - i))} />)}
-    <g opacity={rd}><line x1={52} x2={448} y1={CT + 110} y2={CT + 110} stroke="#5F6B80" strokeWidth={8} strokeDasharray="14 8" /></g>
+    <rect x={40} y={CT + 10} width={420} height={190} fill="#DDE6D0" stroke={DARK} strokeWidth={3} opacity={al(ld)} />
+    {hx.map(([c, r], i) => <rect key={i} x={64 + c * 98} y={CT + 24 + r * 84} width={72} height={64} fill={SQ[i % 4]} stroke={DARK} strokeWidth={2} opacity={Math.min(1, Math.max(0, hs * 9 - i))} />)}
+    <g opacity={rd}><line x1={52} x2={448} y1={CT + 105} y2={CT + 105} stroke="#5F6B80" strokeWidth={8} strokeDasharray="14 8" /></g>
     <Lbl x={250} y={CT + 246} t="一小塊地" a={ld} anchor="middle" />
     <Pill x={520} y={CT + 16} w={400} t="像都市規劃" a={ct} />
     <Pill x={520} y={CT + 100} w={400} t="房子：塞進去" a={hs} />
