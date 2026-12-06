@@ -173,7 +173,7 @@ VIS.append(hid("lHot", "s4:crowd", "s4:hot", 4)); VIS.append(hid("lCool", T0, FA
 for i in range(9):
     t = I["L"]["TOFF"][f"lBlk{i}"]; VIS.append({"layer": f"lBlk{i}", "at": T0, "until": FAR, "dur": 1, "dx": t["x"], "dz": t["z"]})
 P["s4"] = {"zoom": [{"to": "trade", "at": CC, "dur": 1}],
- "shot": [shot("start", LX - 8.5, 1.5, 62.0, 42, 1), shot("wire", LX - 9.0, 1.5, 34.0, 38, 24), shot("crowd", LX + 10.0, 1.5, 36.0, 50, 1), shot("chip", LX + 10.0, 1.5, 26.0, 52, 24)],
+ "shot": [shot("start", LX - 8.5, 1.5, 62.0, 42, 1), shot("wire", LX - 9.0, 1.5, 34.0, 38, 24), shot("crowd", LX + 10.0, 1.5, 36.0, 50, 1)],
  "run": [run("lCarLong", "longroad", "s4:crowd"), run("lTick", "wire", "s4:crowd"), run("lLateBlink", "late", "s4:crowd"),
          run("lHotGlow", "hot", "s5:start"), run("lHotBub", "hot", "s5:start")],
  "labels": [lab("lClk", "節拍（示意）", "Clock beat", "blue", "wire", "s4:crowd-4"), lab("lHot", "擠在一起：發熱（示意）", "Crowded: hot", "amber", "hot", "s4:end-3")],
