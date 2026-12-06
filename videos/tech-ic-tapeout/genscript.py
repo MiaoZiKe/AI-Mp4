@@ -166,13 +166,13 @@ pop("iPlate", "s5:pool", 5)
 for k in range(4): pop(f"iD{k}", f"s5:pool+{k * 10}", 5); pop(f"iSh{k}", f"s5:share+{k * 8}", 5)
 gone("iFull", "s5:share")
 P["s5"] = {"zoom": [{"to": "mpw", "at": CC, "dur": 1}],
- "shot": [shot("start", 475.0, 4.0, 64.0, 30, 1), shot("pool-6", 481.5, 4.6, 72.0, 28, 24)],
+ "shot": [shot("start", 474.0, 4.0, 64.0, 30, 1), shot("pool-6", 480.5, 4.6, 72.0, 28, 24)],
  "run": [],
  "labels": [lab("iFull", "整套的錢（示意）", "Full set cost", "amber", "small", "pool-3"), lab("iPlate", "同一套光罩（示意）", "One shared set", "blue", "pool+20", "s5:end-3")],
  "overlay": [card("s5", "tp-mpw", "多案共乘：拼一套光罩分攤", "比喻", {"small": "small", "pool": "pool", "share": "share", "mpw": "mpw", "year": "year"})]}
 # ── s6：檔案已送到晶圓廠，廠房亮燈；等第一批晶片回來 ──
 P["s6"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot("start", 303.0, 3.0, 76.0, 34, 1)],
+ "shot": [shot("start", 300.0, 2.0, 86.0, 34, 1)],
  "run": [run("eFileFly", "start", "s7:start", ramp=2), run("eTickGlow", "start", "s7:start"), run("eFormOkGlow", "start", "s7:start"), run("eFabGlow", "start", "s7:start"), run("eSmoke", "start", "s7:start")],
  "labels": [lab("eFab", "等第一批晶片（示意）", "Waiting for first chips", "blue", "wait", "s6:end-3")],
  "overlay": [card("s6", "tp-end", "檔案交出去 → 等晶片回來", "留言", {"sent": "sent", "wait": "wait", "kw": "kw", "send": "send"}, at="start")]}

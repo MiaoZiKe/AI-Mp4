@@ -800,15 +800,15 @@ Object.assign(materials, {
   tpA: M("std", "tpA", { rough: 0.4, metal: 0.1 }), tpB: M("std", "tpB", { rough: 0.4, metal: 0.1 }), tpC: M("std", "tpC", { rough: 0.4, metal: 0.1 }),
   tpD: M("std", "tpD", { rough: 0.4, metal: 0.1 }), tpE: M("std", "tpE", { rough: 0.4, metal: 0.1 }), tpF: M("std", "tpF", { rough: 0.4, metal: 0.1 }),
   maskG: M("phys", "maskG", { rough: 0.05, metal: 0, clearcoat: 1, opacity: 0.35, env: 0.7 }), coin: M("std", "coinC", { rough: 0.25, metal: 0.85, env: 0.8 }),
-  ghost: glowM("ghostC", 0.28, 0.5),
+  ghost: glowM("ghostC", 0.5, 1.0),
 });
 const QH = 360, QG = 420, QI = 480, TPM = ["tpA", "tpB", "tpC", "tpD", "tpE", "tpF"];
 const COIN = (id, L, x, z, n, r = 1.0) => { for (let k = 0; k < n; k++) VC(`${id}_${k}`, L, r, R2(0.02 + k * 0.34), R2(0.02 + k * 0.34 + 0.3), "coin", { x, z }); };
 // 站 h：空的晶片位置（虛線＋淡光暈＝還沒出生）、左邊五疊金幣由低到高
 FLOOR("h", QH);
 LAY("hGhost", [10, 10, QH + 7, 0]);
-DASHRECT("hDash", "hGhost", QH + 3, QH + 11, -4, 4, 0.05, 0.1, 0.6, 0.35);
-BOX("hGhostB", "hGhost", QH + 3, QH + 11, 0.02, 0.9, -4, 4, "ghost");
+DASHRECT("hDash", "hGhost", QH + 3, QH + 11, -4, 4, 0.05, 0.2, 0.8, 0.4, "roadZ");
+BOX("hGhostB", "hGhost", QH + 3, QH + 11, 0.02, 1.4, -4, 4, "ghost");
 for (let i = 0; i < 5; i++) { LAY(`hCoin${i}`, [2.6, 2.6, QH - 13 + i * 3.2, 0]); COIN(`hCn${i}`, `hCoin${i}`, QH - 13 + i * 3.2, 0, 3 + i * 2, 1.15); }
 info.H = { X: QH, GHOST: [QH + 7, 0], COIN: [QH - 13, QH + 0], CAM: cam(QH - 2, 3.2, 0, 62, 34) };
 // 站 g：六片光罩（一層一片）、依序疊放在托盤上；gTray 是「一整套」的托盤
@@ -816,7 +816,7 @@ FLOOR("g", QG);
 LAY("gTray", [14, 6, QG, -3]);
 BOX("gTrayB", "gTray", QG - 6, QG + 9, 0, 0.5, -10, 3, "steel2");
 BOX("gTrayF", "gTray", QG - 6, QG + 9, 0.5, 1.1, 2.3, 3, "dark");
-BOX("gTrayR", "gTray", QG - 6, QG + 9, 0.5, 9.8, -10, -9.4, "dark");
+BOX("gTrayR", "gTray", QG - 6, QG + 9, 0.5, 2.2, -10, -9.4, "dark");
 for (let i = 0; i < 6; i++) {
   const L = `gP${i}`, x0 = QG - 4.4 + i * 2.1, z0 = 1.6 - i * 1.9, y0 = 1.1 + i * 0.25;
   LAY(L, [8, 8, x0 + 3.5, z0]);
@@ -840,13 +840,13 @@ for (let k = 0; k < 4; k++) {
   BOX(`iD${k}B`, `iD${k}`, qx + 0.5, qx + 2.3, qy + 0.5, qy + 2.9, -2.7, -2.62, "panel");
   BOX(`iD${k}C`, `iD${k}`, qx + 3.0, qx + 6.2, qy + 1.5, qy + 2.0, -2.7, -2.62, "panel");
 }
-LAY("iFull", [3.2, 8, QI - 12, 0]); COIN("iFl", "iFull", QI - 12, 1.2, 22, 1.5);
+LAY("iFull", [3.2, 8, QI - 9, 0]); COIN("iFl", "iFull", QI - 9, 1.2, 22, 1.5);
 for (let k = 0; k < 4; k++) { const sx = QI - 2 + k * 4.2; LAY(`iSh${k}`, [3, 3, sx, 3.5]); COIN(`iShc${k}`, `iSh${k}`, sx, 3.5, 6, 0.95); }
-info.I = { X: QI, PLATE: [QI + 3, -3], FULL: [QI - 12, 1.2], CAM: cam(QI - 1, 4.6, 0, 66, 28) };
+info.I = { X: QI, PLATE: [QI + 3, -3], FULL: [QI - 9, 1.2], CAM: cam(QI - 1, 4.6, 0, 66, 28) };
 Object.assign(anchors, {
   hGhost: A("hGhost", [QH + 7, 1.2, 0], 0, -110), hCoin4: A("hCoin4", [QH - 13 + 4 * 3.2, 3.6, 0], 0, -100),
   gP5: A("gP5", [QG - 4.4 + 5 * 2.1 + 3.5, 1.1 + 5 * 0.25 + 7.2, 1.6 - 5 * 1.9], 0, -90), gTray: A("gTray", [QG + 1.5, 0.3, 2.6], 0, 100),
-  iPlate: A("iPlate", [QI + 3, 10.6, -3], 0, -90), iFull: A("iFull", [QI - 12, 9, 1.2], 0, -90), iShare: A("iSh1", [QI - 2 + 4.2, 2.6, 3.5], 0, 100),
+  iPlate: A("iPlate", [QI + 3, 10.6, -3], 0, -90), iFull: A("iFull", [QI - 9, 9, 1.2], 0, -90), iShare: A("iSh1", [QI - 2 + 4.2, 2.6, 3.5], 0, 100),
 });
 
 // ═════ 標註點（2D 標籤用）═════

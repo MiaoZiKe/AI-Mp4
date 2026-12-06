@@ -19,7 +19,7 @@
 - layers：iFloor、iPlate、iD0、iD1、iD2、iD3、iFull、iSh0、iSh1、iSh2、iSh3
 - actions：
 - anchors：iPlate、iFull、iShare
-- info.I：{"X":480,"PLATE":[483,-3],"FULL":[468,1.2],"CAM":{"x":479,"y":4.6,"z":0,"d":66,"elev":28}}
+- info.I：{"X":480,"PLATE":[483,-3],"FULL":[471,1.2],"CAM":{"x":479,"y":4.6,"z":0,"d":66,"elev":28}}
 
 ## a｜s1 鉤子（x 0）
 - layers：aFloor、aChip、aCity、aWire、aStamp、aForm
