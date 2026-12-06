@@ -153,7 +153,7 @@ for i, c in enumerate(["film", "one", "one+14", "many", "many+12", "many+24"]): 
 P["s3"] = {"zoom": [{"to": "mask", "at": CC, "dur": 1}],
  "shot": [shot("start", 423.0, 4.6, 66.0, 28, 1), shot("set-6", 424.5, 4.2, 72.0, 26, 24)],
  "run": [],
- "labels": [lab("gP5", "光罩：一層一片（示意）", "One mask per layer", "blue", "one", "set-3"), lab("gTray", "一整套（示意）", "A full set", "amber", "set", "end")],
+ "labels": [lab("gP5", "光罩：一層一片（示意）", "One mask per layer", "blue", "one", "set-3"), lab("gTray", "一整套（示意）", "A full set", "amber", "set", "end-14")],
  "overlay": [card("s3", "tp-mask", "光罩＝印刷底片，一層一片", "比喻", {"film": "film", "one": "one", "many": "many", "set": "set", "ready": "ready"})]}
 # ── s4：空晶片位置＋金幣已堆好；一個「估計」標籤 ──
 P["s4"] = {"zoom": [{"to": "cost", "at": CC, "dur": 1}],
