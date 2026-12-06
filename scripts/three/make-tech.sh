@@ -46,7 +46,13 @@ run "2a tts-take --resplit" node scripts/tts-take.mjs "$SLUG" --resplit
 run "2b align --force" npm run align "$SLUG" -- --force
 run "2c validate" npm run validate "$SLUG"
 run "2d layout-check" node scripts/three/layout-check.mjs "$SLUG"
-run "2e 語速關卡" python3 scripts/three/pace-check.py "$SLUG" --atempo=$ATEMPO --profile=${PACE_PROFILE:-v8}   # PACE_PROFILE=v7（tech-upstream v7）；不設＝v6 行為
+if [ "${PACE_SHOT_WARN:-0}" = 1 ]; then   # 鏡頭停留不足只警告（核准畫面沿用，cue 照字詞時間；其餘語速項照擋）
+  STEP="2e 語速關卡"; LOG="$LOGD/2e_pace.log"; echo "▶ $STEP"
+  python3 scripts/three/pace-check.py "$SLUG" --atempo=$ATEMPO --profile=${PACE_PROFILE:-v8} >"$LOG" 2>&1; rc=$?
+  if [ $rc -ne 0 ] && ! grep -v "鏡頭停留不足" "$LOG" | grep -q "^  .*不在\|atempo [0-9.]* >\|<1.0"; then echo "  ⚠ 只有鏡頭停留不足，放行"; else [ $rc -ne 0 ] && fail; fi
+else
+run "2e 語速關卡" python3 scripts/three/pace-check.py "$SLUG" --atempo=$ATEMPO --profile=${PACE_PROFILE:-v8}
+fi   # PACE_PROFILE=v7（tech-upstream v7）；不設＝v6 行為
 grep -E "error|warning" "$LOG" | tail -3
 
 # 片尾音參數（以 storyboard 為準）
