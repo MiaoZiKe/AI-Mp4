@@ -67,6 +67,11 @@ jobs:
           [ -f videos/$S/genscript.py ] && { step python3 videos/$S/genscript.py || exit 1; }
           step npm run validate $S || true
           step python3 scripts/three/pace-check.py $S --profile=${PACE_PROFILE:-v8} || true
+          # 轉文字比稿關卡（IC 檢查關卡 A）：每幕音檔自由解碼成拼音，逐字對念稿拼音；連續 ≥3 字對不上或錯字率超標 → 擋件（ASR_GATE=off 可關）
+          if [ "${ASR_GATE:-on}" != "off" ]; then
+            .venv/bin/python scripts/asr-gate.py $S --json=out-preview/$S-asr-gate.json 2>&1 | grep -vE "Loading weights|HF_TOKEN" | tee -a $L; AG=${PIPESTATUS[0]}
+            if [ "$AG" != "0" ]; then echo "::error::轉文字比稿沒過（見 out-preview/$S-prep.log 的 asr-gate 段）：配音念走樣，請重配或改稿，不渲染"; cat $L >> $GITHUB_STEP_SUMMARY; exit 1; fi
+          fi
           N=$(python3 -c "import json;print(json.load(open('videos/$S/storyboard.json'))['totalFrames'])")
           echo "slug=$S" >> $GITHUB_OUTPUT; echo "n=$N" >> $GITHUB_OUTPUT
           # ci-job.txt 第 4 行 pace-only：只跑到 pace-check，把時間軸 json＋prep.log 提交回分支，不渲染（調鏡頭停留用，免額度）
@@ -167,4 +172,7 @@ jobs:
           ffmpeg -loglevel error -y -i video.mkv -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t $DUR -movflags +faststart $O
           ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of compact $O | tee -a $GITHUB_STEP_SUMMARY
           git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -f $O out-preview/$S-prep.log && git commit -qm "耳聽預覽 $S（含配音）[skip ci]" && git push
+          # 靜止區域閃爍／抖動檢查（tech-andy-fixes 第 49 條）：先把成片推回分支，再依檢查結果決定這支 job 成敗
+          set +e; python3 scripts/three/flicker-check.py $O --slug=$S --json=out-preview/$S-flicker.json | tee out-preview/$S-flicker.log; FC=${PIPESTATUS[0]}; set -e
+          git add -f $O out-preview/$S-prep.log out-preview/$S-flicker.* && git commit -qm "耳聽預覽 $S（含配音）[skip ci]" && git push
+          [ "$FC" = "0" ] || { echo "::error::閃爍／抖動檢查沒過（見 out-preview/$S-flicker.log）"; exit 1; }
