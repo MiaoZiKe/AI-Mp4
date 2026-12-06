@@ -61,10 +61,10 @@ const Four: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, a1 = on(f, T(o, "time")), a2 = on(f, T(o, "power")), a3 = on(f, T(o, "space")), a4 = on(f, T(o, "match")), a0 = on(f, T(o, "sign"));
   const items = [["訊號不遲到", a1], ["耗電沒超標", a2], ["線距夠遠", a3], ["對得上藍圖", a4]] as const;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    {items.map(([t, a], i) => (<g key={i}><rect x={40 + (i % 2) * 450} y={CT + 6 + Math.floor(i / 2) * 100} width={420} height={84} fill={a > 0.5 ? "#EAF7EF" : "#FFFFFF"} stroke={a > 0.5 ? GREEN : STEEL} strokeWidth={a > 0.5 ? 4 : 2} opacity={al(a)} />
-      <text x={64 + (i % 2) * 450} y={CT + 60 + Math.floor(i / 2) * 100} style={zh(40, H.text, 900)} opacity={al(a)}>{t}</text>
-      <Check x={410 + (i % 2) * 450} y={CT + 48 + Math.floor(i / 2) * 100} a={a} /></g>))}
-    <Pill x={290} y={CT + 214} w={380} t="四項都過才簽核" a={a0} px={36} />
+    {items.map(([t, a], i) => (<g key={i}><rect x={40 + (i % 2) * 450} y={CT + 6 + Math.floor(i / 2) * 80} width={420} height={70} fill={a > 0.5 ? "#EAF7EF" : "#FFFFFF"} stroke={a > 0.5 ? GREEN : STEEL} strokeWidth={a > 0.5 ? 4 : 2} opacity={al(a)} />
+      <text x={64 + (i % 2) * 450} y={CT + 52 + Math.floor(i / 2) * 80} style={zh(40, H.text, 900)} opacity={al(a)}>{t}</text>
+      <Check x={410 + (i % 2) * 450} y={CT + 41 + Math.floor(i / 2) * 80} a={a} /></g>))}
+    <Pill x={290} y={CT + 170} w={380} t="四項都過才簽核" a={a0} px={36} />
   </Sv></Card>);
 };
 // ── so-house：驗屋打勾，一項沒過不能交件 ──
@@ -95,9 +95,9 @@ const Hatch: React.FC<P> = ({ o, f, k }) => {
     <g opacity={al(ch)}><rect x={490} y={CT + 10} width={260} height={200} fill="#1D2433" stroke={DARK} strokeWidth={3} />
       {[0, 1, 2, 3].map((i) => <rect key={i} x={520 + i * 38} y={CT + 140} width={28} height={28} fill="#F5B83D" stroke="#FFFFFF" strokeWidth={1.5} />)}
       <rect x={530} y={CT + 40} width={80} height={60} fill="#2F6FD6" stroke="#FFFFFF" strokeWidth={1.5} /><rect x={630} y={CT + 40} width={80} height={60} fill="#1FA39A" stroke="#FFFFFF" strokeWidth={1.5} /></g>
-    <Lbl x={620} y={CT + 246} t="先留測試用的電路" a={ch} anchor="middle" />
+    <Lbl x={620} y={CT + 246} t="先留測試電路" a={ch} anchor="middle" />
     <g opacity={al(ts)}><circle cx={850} cy={CT + 150} r={26} fill={GREEN} /><path d={`M850,${CT + 126} V${CT + 60}`} stroke={STEEL} strokeWidth={6} /><path d={`M752,${CT + 154} H824`} stroke={BLUE} strokeWidth={5} strokeDasharray="10 7" /></g>
-    <Lbl x={850} y={CT + 246} t="做好後從這查" a={ts} anchor="middle" />
+    <Lbl x={850} y={CT + 246} t="從這裡查" a={ts} anchor="middle" />
   </Sv></Card>);
 };
 // ── so-where：測試電路放在哪一關，各家不同（三個位置同等重量）──

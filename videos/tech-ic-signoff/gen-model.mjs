@@ -456,7 +456,7 @@ CITY("aC", AX, 0, () => "aCity", () => "aWire", { road: "cuB", stub: "cuB" });
 actions.aWireGlow = { type: "pulse", parts: idsOf("aWire").filter((id) => !id.includes("Via")), color: "cuBrightC", glow: 1.3, freq: 0.02, halo: 0, steady: true };
 CARP(AX, TOP + 0.2).forEach((p, i) => { actions[`aSig${i}`] = { type: "flow", layer: "aWire", path: p, n: 4, size: 0.26, shape: "dot", rate: 0.25, color: "powC", track: false, ...(i ? { phase: i * 0.33 } : {}) }; });
 // 待簽核章型板（直立、在晶片後方半空）：淡紙底、粗外框、細內框、左邊圓章、右邊三條粗槓（代表字，不寫字）
-const STP = [AX - 4.6, 8.2, -11.2];
+const STP = [AX - 4.6, 4.9, -11.2];
 LAY("aStamp", [9.4, 0.6, STP[0], STP[2]]);
 BOX("aStampBk", "aStamp", STP[0] - 4.6, STP[0] + 4.6, STP[1] - 2.4, STP[1] + 2.4, STP[2] - 0.1, STP[2], "stampBack");
 const SZ = STP[2] + 0.08;
@@ -470,7 +470,7 @@ actions.aStampPulse = { type: "pulse", parts: STAMP_IDS, color: "stampC", glow: 
 // 四格空白驗收單（直立、立柱撐著）
 const AFX = AX + 6.6;
 LAY("aForm", [5.4, 0.8, AFX, -11.3]);
-const AF = FORM("aForm", "aForm", AFX, 8.2, -11.2, 1.0, 4);
+const AF = FORM("aForm", "aForm", AFX, 5.2, -11.2, 1.0, 4);
 BOX("aFormPost", "aForm", AFX - 0.15, AFX + 0.15, 0, AF.yb, -11.55, -11.25, "steel2");
 BOX("aFormFoot", "aForm", AFX - 0.9, AFX + 0.9, 0, 0.1, -12.1, -10.7, "dark");
 info.A = { X: AX, CHIP: [AX, 0], DH, TOP, STAMP: STP, STAMP_DROP_DY: 6, FORM: { x: AFX, fx: AF.fx, ys: AF.ys, z: AF.zf }, CAM: cam(AX, 3.0, -2, 64, 40) };

@@ -7,7 +7,7 @@
 - layers：aFloor、aChip、aCity、aWire、aStamp、aForm
 - actions：aWireGlow（穩亮）、aSig0（dot 流）、aSig1（dot 流）、aSig2（dot 流）、aStampPulse（閃 0.6Hz）
 - anchors：aChip、aStamp、aForm
-- info.A：{"X":0,"CHIP":[0,0],"DH":8,"TOP":1.07,"STAMP":[-4.6,8.2,-11.2],"STAMP_DROP_DY":6,"FORM":{"x":6.6,"fx":5.2,"ys":[9.95,8.7,7.45,6.2],"z":-11.07},"CAM":{"x":0,"y":3,"z":-2,"d":64,"elev":40}}
+- info.A：{"X":0,"CHIP":[0,0],"DH":8,"TOP":1.07,"STAMP":[-4.6,4.9,-11.2],"STAMP_DROP_DY":6,"FORM":{"x":6.6,"fx":5.2,"ys":[6.95,5.7,4.45,3.2],"z":-11.07},"CAM":{"x":0,"y":3,"z":-2,"d":64,"elev":40}}
 
 ## b｜s2 簽核四項（x 60）
 - layers：bFloor、bTime、bTimeOn、bTimeOk、bTimeLate、bTimeCar、bPow、bPowOn、bPowOk、bGap、bGapOn、bGapOk、bGapRuler、bMatch、bMatchOn、bMatchOk、bMatchOver

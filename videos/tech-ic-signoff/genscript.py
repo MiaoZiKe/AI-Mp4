@@ -23,7 +23,7 @@ S = [
  ["這一關叫簽核", "要驗四件事", "訊號會不會遲到", "耗電有沒有超標", "線和線有沒有靠太近", "排出來的電路圖", "跟藍圖對不對得上。"],
  ["This stage is called sign-off,", "four things to check.", "Will the signal be late?", "Is power use over budget?", "Are wires too close together?", "Does the finished circuit", "match the blueprint?"],
  [("sign", "簽核", "hl"), ("time", "訊號會不會遲到", "hl"), ("power", "耗電有沒有超標", "hl"), ("space", "線和線有沒有靠太近", "hl"), ("match", "跟藍圖對不對得上", "hl")],
- ["簽核", "四件事"], ["半導體設計流程資料（簽核項目：時序、功耗、間距規則、與設計意圖比對）", "示意動畫"], 0.15),
+ ["簽核", "四件事"], ["半導體設計流程公開資料（簽核項目）", "示意動畫"], 0.15),
 ("s3", "house", "像交屋前驗屋。水電、門窗，一項項打勾，全過才簽名。晶片只要一項沒過，就不能交件。",
  ["像交屋前驗屋", "水電、門窗", "一項項打勾", "全過才簽名", "晶片只要一項沒過", "就不能交件。"],
  ["Like inspecting a house before handover:", "plumbing, wiring, doors,", "ticked off one by one,", "sign only if all pass.", "If one chip item fails,", "it cannot be handed in."],
@@ -33,12 +33,12 @@ S = [
  ["設計時", "還會先留一些", "測試用的電路", "像在牆上預留檢修孔", "晶片做好以後", "要檢查", "就能從這裡下手。"],
  ["During design,", "some extra", "test circuits are left in,", "like access hatches in a wall.", "After the chip is made,", "to inspect it,", "you can start from here."],
  [("chip", "測試用的電路", "hl"), ("wall", "牆上預留", "hl"), ("hatch", "檢修孔", "hl"), ("test", "從這裡下手", "hl")],
- ["測試電路", "檢修孔"], ["半導體可測試設計資料（設計時加入測試電路）", "示意動畫"], 0.15),
+ ["測試電路", "檢修孔"], ["半導體可測試設計公開資料", "示意動畫"], 0.15),
 ("s5", "where", "這些測試用的電路，在哪一關放進去，各家做法不同。",
  ["這些測試用的電路", "在哪一關放進去", "各家做法不同。"],
  ["These test circuits:", "at which stage they go in", "differs by company."],
  [("flow", "這些測試用的電路", "hl"), ("early", "在哪一關", "hl"), ("mid", "放進去", "hl"), ("late", "各家做法", "hl"), ("differ", "不同", "hl")],
- ["各家不同"], ["半導體可測試設計資料（放入時機各家不同）", "示意動畫，不代表固定順序"], 0.15),
+ ["各家不同"], ["半導體可測試設計公開資料", "示意，非固定順序"], 0.15),
 ("s6", "end", "驗收全過，檔案才能交給晶圓廠。留言「晶片驗收」，我把完整解說傳給你。",
  ["驗收全過", "檔案才能", "交給晶圓廠", "留言「晶片驗收」", "我把完整解說", "傳給你。"],
  ["Once every check passes,", "the file can be", "handed to the foundry.", "Comment \"chip sign-off\"", "and I'll send you", "the full explainer."],
@@ -138,9 +138,9 @@ P = {}
 # ── s1：電路圖底板＋走線發光；念到「還不行」待簽核章落下；念到「最後一關驗收」驗收單出現 ──
 drop("aStamp", "s1:no", 18, dy=I["A"]["STAMP_DROP_DY"]); pop("aForm", "s1:check", 6)
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", 0.0, 3.0, 64.0, 40, 1), shot("check", 1.5, 3.0, 62.0, 44, 24)],
+ "shot": [shot("start-30", 0.0, 0.0, 80.0, 40, 1), shot("check", 0.0, 0.0, 80.0, 44, 24)],
  "run": [run("aWireGlow", "start", "s2:start"), run("aSig0", "start", "s2:start"), run("aSig1", "start+8", "s2:start"), run("aSig2", "start+16", "s2:start"), run("aStampPulse", "no+18", "s2:start")],
- "labels": [lab("aChip", "排好的電路圖", "Laid-out circuit", "blue", "circuit", "no-3"), lab("aStamp", "待簽核（示意）", "Awaiting sign-off", "amber", "no+8", "s1:end-3")],
+ "labels": [lab("aStamp", "待簽核（示意）", "Awaiting sign-off", "amber", "no+8", "s1:end-3")],
  "overlay": [card("s1", "so-hook", "電路圖 → 驗收", "簽核", {"circuit": "circuit", "no": "no", "check": "check"}, at="start")]}
 # ── s2：四個驗收站：念到哪一項，那一站亮燈、動一下，隨後轉綠 ──
 for l in ["bTimeOn", "bTimeOk", "bPowOn", "bPowOk", "bGapOn", "bGapOk", "bMatchOn", "bMatchOk"]: VIS.append(hid(l, T0, "s2:sign", 1))
@@ -148,12 +148,12 @@ never("bTimeLate")
 for nm, cue in [("Time", "time"), ("Pow", "power"), ("Gap", "space"), ("Match", "match")]:
     pop(f"b{nm}On", f"s2:{cue}", 4); gone(f"b{nm}On", f"s2:{cue}+40"); pop(f"b{nm}Ok", f"s2:{cue}+40", 4)
 P["s2"] = {"zoom": [{"to": "four", "at": CC, "dur": 1}],
- "shot": [shot("start", 60.0, 2.5, 64.0, 34, 1)],
+ "shot": [shot("start", 60.0, -2.0, 88.0, 34, 1)],
  "run": [run("bTimeDrive", "time", "s3:start", ramp=30), run("bTimePulse", "time", "s3:start"), run("bTimeOnGlow", "time", "time+40"), run("bTimeOkGlow", "time+40", "s3:start"),
          run("bPowNeedle", "power", "s3:start", ramp=30), run("bPowOnGlow", "power", "power+40"), run("bPowOkGlow", "power+40", "s3:start"),
          run("bGapOnGlow", "space", "space+40"), run("bGapOkGlow", "space+40", "s3:start"),
          run("bMatchSlide", "match", "s3:start", ramp=30), run("bMatchOnGlow", "match", "match+40"), run("bMatchOkGlow", "match+40", "s3:start")],
- "labels": [lab("bTime", "時序", "Timing", "blue", "time", "end"), lab("bPow", "耗電", "Power", "blue", "power", "end"), lab("bGap", "間距", "Spacing", "blue", "space", "end"), lab("bMatch", "對圖", "Match", "blue", "match", "end")],
+ "labels": [lab("bTimeCar", "時序", "Timing", "blue", "time", "end"), lab("bPow", "耗電", "Power", "blue", "power", "end"), lab("bGap", "間距", "Spacing", "blue", "space", "end"), lab("bMatch", "對圖", "Match", "blue", "match", "end")],
  "overlay": [card("s2", "so-four", "簽核：四項都要驗", "示意", {"sign": "sign", "time": "time", "power": "power", "space": "space", "match": "match"})]}
 # ── s3：房子驗收板逐項打勾 → 全過簽名章 → 一項沒過出現叉 → 念到「不能交件」擋桿放下 ──
 for l in ["cTick0", "cTick1", "cTick2", "cTick3"]: pass
@@ -162,7 +162,7 @@ never("cTick4"); gone_cross = "s3:fail"; pop("cCross4", "s3:fail", 4)
 drop("cSign", "s3:sign", 14, dy=3.0); gone("cSign", "s3:fail")
 pop("cBar", "s3:stop", 4)
 P["s3"] = {"zoom": [{"to": "house", "at": CC, "dur": 1}],
- "shot": [shot("start", 118.3, 4.5, 64.0, 36, 1)],
+ "shot": [shot("start", 118.0, -2.0, 98.0, 36, 1)],
  "run": [run("cTickGlow", "tick", "s4:start"), run("cCrossBlink", "fail", "s4:start"), run("cBarLower", "stop", "s4:start", ramp=20), run("cBarBlink", "stop", "s4:start")],
  "labels": [lab("cHouse", "交屋驗收（比喻）", "House check", "blue", "house", "fail-3"), lab("cBoard", "驗收單", "Checklist", "blue", "tick", "fail-3"), lab("cCross4", "沒過", "Failed", "amber", "fail", "end")],
  "overlay": [card("s3", "so-house", "驗屋：一項項打勾", "比喻", {"house": "house", "tick": "tick", "fail": "fail", "sign": "sign"})]}
@@ -171,7 +171,7 @@ for l in ["dBeam", "dTest", "dLead", "dTap", "dTapNeedle", "dTapOk"]: pass
 pop("dTest", "s4:chip", 4); pop("dLead", "s4:chip+12", 4); pop("dBeam", "s4:hatch+30", 4)
 pop("dTap", "s4:test-20", 4); drop("dTapNeedle", "s4:test", 14, dy=2.5); pop("dTapOk", "s4:test+24", 4)
 P["s4"] = {"zoom": [{"to": "hatch", "at": CC, "dur": 1}],
- "shot": [shot("start", 187.0, 1.0, 62.0, 52, 1), shot("wall", 172.5, 4.5, 62.0, 32, 24), shot("test-24", 187.0, 1.0, 62.0, 52, 24)],
+ "shot": [shot("start", 187.0, 1.0, 62.0, 52, 1), shot("wall", 172.5, 3.0, 78.0, 32, 24), shot("test-24", 187.0, 1.0, 62.0, 52, 24)],
  "run": [run("dTestGlow", "chip", "s5:start"), run("dLidOpen", "hatch", "s5:start", ramp=24), run("dProbeIn", "hatch+30", "s5:start", ramp=30), run("dProbeLight", "hatch+30", "s5:start"),
          run("dTapSig", "test-20", "s5:start"), run("dTapOkGlow", "test+24", "s5:start")],
  "labels": [lab("dHatch", "檢修孔（比喻）", "Access hatch", "blue", "hatch", "test-30"), lab("dTap", "探測點（示意）", "Probe point", "amber", "test-16", "end")],
@@ -190,7 +190,7 @@ for i in range(4): pop(f"eTick{i}", f"s6:pass+{i * 10}", 4)
 pop("eFormOk", "s6:pass+45", 4); drop("eSeal", "s6:pass+50", 14, dy=3.0)
 pop("eFabLit", "s6:give+40", 4)
 P["s6"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot("start", 300.0, 3.5, 66.0, 34, 1)],
+ "shot": [shot("start", 300.0, 2.0, 86.0, 34, 1)],
  "run": [run("eTickGlow", "pass", "s7:start"), run("eFormOkGlow", "pass+45", "s7:start"), run("eFileFly", "give", "s7:start", ramp=40), run("eChuteFlow", "give", "s7:start"),
          run("eFabGlow", "give+40", "s7:start"), run("eSmoke", "give+40", "s7:start")],
  "labels": [lab("eFab", "晶圓廠（示意）", "Foundry", "blue", "give+10", "s6:end-3")],
