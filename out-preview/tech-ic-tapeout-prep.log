@@ -7,7 +7,7 @@ exit 0
 = 沿用整篇原始音檔 public/audio/tech-ic-tapeout/.take-11f0b94e69.raw.wav（念稿、音色、提示都沒變；--resplit 重切）
 ▶ CTC 強制對齊 1 幕（.venv/bin/python scripts/fa.py）…
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 38346.78it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 5825.84it/s]
   fa take: 211/211 字，信心 0.93
 
 幕   秒    信心(最低)  之後停頓
@@ -25,7 +25,7 @@ exit 0
 > NODE_USE_ENV_PROXY=1 node scripts/align.mjs tech-ic-tapeout --force
 
 ▶ CTC 強制對齊 6 幕（.venv/bin/python scripts/fa.py）…
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 9849.12it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 5194.91it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
   fa s1: 27/27 字，信心 0.904
   fa s2: 38/38 字，信心 0.948
@@ -65,7 +65,6 @@ exit 0
 > ai-mp4@1.0.0 validate
 > node scripts/validate.mjs tech-ic-tapeout
 
-⚠ 缺 research.md
 ℹ 時間軸 v2 實際總長 48.1 秒（以實際時間軸為準，字數估算只當參考）
 ⚠ model: 零件 541 個（軟體渲染下愈多愈慢，先 node scripts/three/bench-fx.mjs 量時間）
 ⚠ s1: 旁白 27 字 > 26（一鏡 2–4 秒，建議拆開）
