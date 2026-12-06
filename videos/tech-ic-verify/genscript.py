@@ -4,7 +4,7 @@
 步調（v8，12-06 #134）：含停頓 4.55–4.85 字／秒、換幕 0.70 秒（TECH_HOLD 0.55＋headSec 0.15）、鏡頭 ≥1.5 秒、轉場 15 幀、推鏡 ramp 12 幀。
   段內字速 TECH_SPEED：PACE_PROFILE=v8 時預設 5.20（v8 的含停頓目標換算回段內字速；4.70 算出來只有約 4.3 字／秒，達不到 v8），其他預設 4.70。
 產生：python3 genscript.py → node scripts/three/silent-timeline.mjs tech-ic-verify → 再跑本檔（cue 來自 timeline.json）。不跑 shot-tune（鏡頭全部手調）。
-2D 卡：src/components/three/HudIcVerify.tsx（iv-*）。畫面不放任何公司名稱與 LOGO（新思、益華、西門子只念不放）；示意圖案自己畫；占比卡寫「最高約七成，非平均」。"""
+2D 卡：src/components/three/HudIcVerify.tsx（iv-*）。s6 的 iv-eda 卡放新思、益華、西門子官方 LOGO（Andy 12-07，依念稿 cue syn／cad／sie 亮起）；示意圖案自己畫；占比卡寫「最高約七成，非平均」。"""
 import json, re, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = "tech-ic-verify"
@@ -13,7 +13,7 @@ MODEL = json.load(open(os.path.join(HERE, "model.json")))
 INFO = MODEL["info"]
 HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.55"))
 SPEED = float(os.environ.get("TECH_SPEED", "5.20" if os.environ.get("PACE_PROFILE", "v8") == "v8" else "4.70"))
-FOREIGN = set()   # 本片沒有公司卡（外商只念不放）
+FOREIGN = set()   # 沒有 co 公司卡機制；三家 LOGO 在 s6 的 iv-eda 卡內依 cue 亮起
 S = [
 ("s1", "hook", "設計一顆晶片，最花時間的是什麼？答案不是畫，是檢查。",
  ["設計一顆晶片", "最花時間的", "是什麼？", "答案不是畫", "是檢查。"],

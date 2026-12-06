@@ -1,12 +1,13 @@
 // 2026/12/06 tech-ic-verify：IC 上游系列第 4 集「反覆檢查：驗證」的 2D 示意卡（overlay `section` 的 kind 以 "iv-" 開頭，Hud.tsx 轉過來）。寫法照 HudIcArch.tsx。
 //   iv-hook 晶片設計最花時間的是檢查｜iv-sim 輸入 → 藍圖 → 輸出對答案（示意）｜iv-proof 稿紙三校＋改錯成本階梯（示意，非實際金額）｜
-//   iv-mask 做好才發現錯 → 舊光罩作廢 → 換新光罩 → 再跑一輪｜iv-ratio 檢查占工時：最高約七成，非平均｜iv-eda 設計軟體（模擬、找錯、對答案，不列公司名）｜
+//   iv-mask 做好才發現錯 → 舊光罩作廢 → 換新光罩 → 再跑一輪｜iv-ratio 檢查占工時：最高約七成，非平均｜iv-eda 設計軟體（模擬、找錯、對答案＋三家公司 LOGO 依念稿順序亮起）｜
 //   iv-end 確認沒錯 → 藍圖排成電路＋留言「晶片校對」。
-// 畫面不放任何公司名稱與 LOGO；成本只用長條高低表示；字級一律 ≥32px（zh() 下限）。
+// 公司只在 iv-eda 出現（新思、益華、西門子，官方 LOGO 原檔，Brand.tsx；不重畫、不改色、不淡化）；成本只用長條高低表示；字級一律 ≥32px（zh() 下限）。
 import React from "react";
 import { FONT_ZH } from "../../theme";
 import { H, L, CARD_HEAD, CARD_CONTENT_TOP, cardTitleBox } from "./hudSkin";
 import { EASE, tween } from "../anim";
+import { LogoSvg, logoW } from "./Brand";
 import type { Model3D, Overlay3D, State3D } from "./engine";
 
 const zh = (px: number, color: string = H.text, w = 800): React.CSSProperties => ({ fontFamily: FONT_ZH, fontSize: Math.max(px, 32), fill: color, color, fontWeight: w, whiteSpace: "nowrap" });
@@ -148,22 +149,26 @@ const Ratio: React.FC<P> = ({ o, f, k }) => {
       <text x={480} y={CT + 236} textAnchor="middle" style={zh(34, H.text, 900)}>大半花在找錯</text></g>
   </Sv></Card>);
 };
-// ── iv-eda：設計軟體（模擬、找錯、對答案；不列公司名）──
+const LogoPlate: React.FC<{ id: string; x: number; y: number; w: number; h: number; a: number; lh?: number }> = ({ id, x, y, w, h, a, lh = 52 }) => {
+  const lw0 = logoW(id, lh), sc = Math.min(1, (w - 20) / lw0, (h - 8) / lh), lw = lw0 * sc, hh = lh * sc;
+  return (<g><rect x={x} y={y} width={w} height={h} fill="#FFFFFF" stroke={a > 0.5 ? H.amber : "#9AA3B2"} strokeWidth={a > 0.5 ? 5 : 1.5} />
+    <LogoSvg id={id} x={x + (w - lw) / 2} y={y + (h - hh) / 2} h={hh} /></g>);
+};
+// ── iv-eda：設計軟體（模擬、找錯、對答案；三家公司 LOGO 依念稿順序亮起）──
 const Eda: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, fd = on(f, T(o, "find")), sf = on(f, T(o, "soft")), sl = on(f, T(o, "sell"));
   const blk: [string, number][] = [["模擬", on(f, T(o, "soft"))], ["找錯", Math.max(fd, on(f, T(o, "soft") + 8))], ["對答案", on(f, T(o, "soft") + 16)]];
   const co = [on(f, T(o, "syn")), on(f, T(o, "cad")), on(f, T(o, "sie"))];
-  const wave = Array.from({ length: 30 }, (_, i) => `${i ? "L" : "M"}${52 + i * 13},${CT + 196 + 16 * Math.sin(i * 0.8 + f / 6)}`).join(" ");
+  const wave = Array.from({ length: 28 }, (_, i) => `${i ? "L" : "M"}${52 + i * 13},${CT + 196 + 16 * Math.sin(i * 0.8 + f / 6)}`).join(" ");
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <g opacity={al(sf)}><rect x={30} y={CT + 6} width={440} height={240} fill="#1D2433" stroke={DARK} strokeWidth={3} /><rect x={30} y={CT + 6} width={440} height={30} fill="#3E4A60" />
+    <g opacity={al(sf)}><rect x={30} y={CT + 6} width={400} height={240} fill="#1D2433" stroke={DARK} strokeWidth={3} /><rect x={30} y={CT + 6} width={400} height={30} fill="#3E4A60" />
       {[0, 1, 2].map((i) => <circle key={i} cx={50 + i * 20} cy={CT + 21} r={6} fill={["#E5484D", "#F2B632", "#2FBF71"][i]} />)}
-      {blk.map(([t, a], i) => (<g key={t}><rect x={46 + i * 140} y={CT + 56} width={128} height={90} fill={a > 0.5 ? "#2F6FD6" : "#3E4A60"} stroke={a > 0.5 ? H.amber : STEEL} strokeWidth={a > 0.5 ? 4 : 2} />
-        <text x={110 + i * 140} y={CT + 112} textAnchor="middle" style={zh(32, "#FFFFFF", 900)}>{t}</text></g>))}
+      {blk.map(([t, a], i) => (<g key={t}><rect x={40 + i * 122} y={CT + 56} width={114} height={90} fill={a > 0.5 ? "#2F6FD6" : "#3E4A60"} stroke={a > 0.5 ? H.amber : STEEL} strokeWidth={a > 0.5 ? 4 : 2} />
+        <text x={97 + i * 122} y={CT + 112} textAnchor="middle" style={zh(32, "#FFFFFF", 900)}>{t}</text></g>))}
       <path d={wave} fill="none" stroke="#4FD8F0" strokeWidth={3} /></g>
-    <text x={500} y={CT + 46} style={zh(34, H.text, 900)} opacity={al(fd)}>找錯也用設計軟體</text>
-    {co.map((a, i) => (<g key={i} opacity={al(a)}><rect x={500 + i * 140} y={CT + 76} width={124} height={110} fill={a > 0.5 ? "#FFF4DC" : "#FFFFFF"} stroke={a > 0.5 ? H.amber : STEEL} strokeWidth={a > 0.5 ? 4 : 2} />
-      <rect x={530 + i * 140} y={CT + 110} width={30} height={60} fill={STEEL} /><rect x={566 + i * 140} y={CT + 94} width={30} height={76} fill={NAVY} /><rect x={536 + i * 140} y={CT + 120} width={8} height={8} fill="#FFFFFF" /><rect x={574 + i * 140} y={CT + 106} width={8} height={8} fill="#FFFFFF" /></g>))}
-    <text x={500} y={CT + 236} style={zh(32, H.text, 900)} opacity={al(sl)}>有公司專門在賣</text>
+    <text x={450} y={CT + 46} style={zh(34, H.text, 900)} opacity={al(fd)}>找錯也用設計軟體</text>
+    {(["synopsys", "cadence", "siemens"] as const).map((id, i) => <LogoPlate key={id} id={id} x={450 + i * 162} y={CT + 76} w={150} h={110} a={co[i]} />)}
+    <text x={450} y={CT + 236} style={zh(32, H.text, 900)} opacity={al(sl)}>有公司專門在賣</text>
   </Sv></Card>);
 };
 // ── iv-end：確認沒錯 → 藍圖排成電路＋留言「晶片校對」──
