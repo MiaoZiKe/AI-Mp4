@@ -75,7 +75,7 @@ const City: React.FC<P> = ({ o, f, k }) => {
     <rect x={40} y={CT + 10} width={420} height={216} fill="#DDE6D0" stroke={DARK} strokeWidth={3} opacity={al(ld)} />
     {hx.map(([c, r], i) => <rect key={i} x={64 + c * 98} y={CT + 30 + r * 100} width={72} height={64} fill={SQ[i % 4]} stroke={DARK} strokeWidth={2} opacity={Math.min(1, Math.max(0, hs * 9 - i))} />)}
     <g opacity={rd}><line x1={52} x2={448} y1={CT + 110} y2={CT + 110} stroke="#5F6B80" strokeWidth={8} strokeDasharray="14 8" /></g>
-    <Lbl x={250} y={CT + 262} t="一小塊地" a={ld} anchor="middle" />
+    <Lbl x={250} y={CT + 246} t="一小塊地" a={ld} anchor="middle" />
     <Pill x={520} y={CT + 16} w={400} t="像都市規劃" a={ct} />
     <Pill x={520} y={CT + 100} w={400} t="房子：塞進去" a={hs} />
     <Pill x={520} y={CT + 184} w={400} t="道路：拉好" a={rd} />
@@ -90,10 +90,10 @@ const Trade: React.FC<P> = ({ o, f, k }) => {
     <g opacity={al(lr)}><path d={`M40,${CT + 40} H220 V${CT + 130} H60 V${CT + 190} H420`} fill="none" stroke="#5F6B80" strokeWidth={8} />
       <rect x={30 + run * 140} y={CT + 22} width={32} height={32} fill={BLUE} stroke={DARK} strokeWidth={2} opacity={run < 0.99 ? 1 : 0} /></g>
     <circle cx={440} cy={CT + 190} r={22} fill={lt > 0.5 ? RED : "#C9CFD8"} stroke={DARK} strokeWidth={2} opacity={al(lt)} />
-    <Lbl x={30} y={CT + 252} t="線太長：訊號遲到" a={Math.max(wi, ck)} />
+    <Lbl x={30} y={CT + 244} t="線太長：訊號遲到" a={Math.max(wi, ck)} />
     {[0, 1, 2, 3].map((i) => <rect key={i} x={560 + (i % 2) * 70 + (1 - cr) * (i % 2 ? 60 : -60)} y={CT + 20 + Math.floor(i / 2) * 70} width={60} height={60} fill={cp > 0.5 ? "#F0803C" : SQ[i]} stroke={DARK} strokeWidth={2} opacity={al(cr)} />)}
     {ho > 0.01 ? <circle cx={625} cy={CT + 85} r={95 + 8 * pulse} fill={RED} opacity={0.22 * ho} /> : null}
-    <Lbl x={560} y={CT + 252} t="元件太擠：發燙" a={Math.max(bn, cp)} />
+    <Lbl x={560} y={CT + 244} t="元件太擠：發燙" a={Math.max(bn, cp)} />
   </Sv></Card>);
 };
 // ── ip-loop：反覆調整、晶片越大調得越久 ──
@@ -123,10 +123,10 @@ const Eda: React.FC<P> = ({ o, f, k }) => {
       <path d={`M70,${CT + 150} L110,${CT + 70} L150,${CT + 140} L200,${CT + 60} L250,${CT + 120}`} fill="none" stroke="#6B7384" strokeWidth={5} />
       {hd > 0.5 ? <path d={`M50,${CT + 24} L280,${CT + 184} M280,${CT + 24} L50,${CT + 184}`} stroke={RED} strokeWidth={9} strokeLinecap="round" /> : null}
       <Lbl x={165} y={CT + 236} t="沒辦法手畫" a={hd} anchor="middle" /></g>
-    <g opacity={al(sf)}><rect x={340} y={CT + 6} width={290} height={200} fill="#1D2433" stroke={DARK} strokeWidth={3} /><rect x={340} y={CT + 6} width={290} height={30} fill="#3E4A60" />
+    <g opacity={al(sf)}><rect x={340} y={CT + 6} width={290} height={186} fill="#1D2433" stroke={DARK} strokeWidth={3} /><rect x={340} y={CT + 6} width={290} height={30} fill="#3E4A60" />
       {[0, 1, 2].map((i) => <circle key={i} cx={360 + i * 20} cy={CT + 21} r={6} fill={["#E5484D", "#F2B632", "#2FBF71"][i]} />)}
       {[0, 1, 2, 3].map((i) => <rect key={i} x={360 + (i % 2) * 130} y={CT + 56 + Math.floor(i / 2) * 64} width={110} height={44} fill={SQ[i]} stroke="#FFFFFF" strokeWidth={1.5} />)}
-      <Lbl x={485} y={CT + 236} t="設計軟體算" a={sf} anchor="middle" /></g>
+      <Lbl x={485} y={CT + 242} t="設計軟體算" a={sf} anchor="middle" /></g>
     <Pill x={680} y={CT + 70} w={250} t="要花錢買" a={py} />
     <Lbl x={805} y={CT + 168} t="大多如此" a={py} px={32} anchor="middle" />
   </Sv></Card>);
