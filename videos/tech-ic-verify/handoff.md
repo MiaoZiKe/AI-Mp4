@@ -1,22 +1,23 @@
-# IC-4 驗證集 交接（2026-12-06，第十二棒主控裁示：停工、由新室改稿重做）
+# IC-4 交接：公司與 LOGO 清單（2026-12-06 夜，Andy 12-07 核准但要求「公司需要附上 LOGO」）
 
 ## 狀態
-- 分支 claude/tech-ic-verify，最新內容 commit 1233748（念稿＋查證＋3D 四站＋7 張 iv- 卡＋icverify-check 流程；本機六關 0 error：validate、layout-check、card-overlap、kinematics、flow、precheck）。
-- 沒有成片、沒有可用配音。ci/voiced/tech-ic-verify-p1 是失敗的 pace-only 試跑分支，可刪。
+- 成片：ci/voiced/tech-ic-verify-p2（commit 5adb293）out-preview/tech-ic-verify-voiced-preview.mp4，52.133 秒，md5 44f6f357bbab68d8adfafec1c4ec8f15；封面 PNG 在本分支 out-preview/tech-ic-verify-cover.png。
+- 配音只送 1 次請求，原始 take 在本分支 videos/tech-ic-verify/take/take2.orig.wav（t110＝atempo 1.10 版）。補 LOGO 只改畫面，不用重配音。
+- 已知：語速含停頓 4.47 字/秒（門檻 4.55–4.85）；音高中位 119.4 Hz，兩項 Andy 核准時未提，照實列。
 
-## 配音 take1（只送過 1 次 TTS，第 2 次被權限擋下、未送）
-- 檔案：videos/tech-ic-verify/take/take1.orig.wav（原始）、take1.t105.wav（atempo 1.05）；tts-pitch.json 有紀錄。
-- 過：f0 128.3 Hz（115–135）、起伏（voice-measure --gate，IQR 11.2 半音）。
-- 未過：語速關卡（含停頓 3.88 字/秒，v8 要 4.55–4.85；加速上限 1.12 也只到約 4.1）；asr-gate 第 1 幕擋件（17 字錯 4，錯字率 24% > 22%）。
-- 原因推測：念稿只有 208 字、7 幕，原音幕內停頓偏多。新稿重做就要重配。
+## 念到或出現的公司（成片時間軸）
+| 幕 | 念稿 | 公司 | 念到時間（秒） | 畫面現況 |
+|---|---|---|---|---|
+| s6（34.50–39.23 秒） | 找錯用的也是設計軟體，新思、益華、西門子都有在賣。 | 新思 Synopsys | 36.57 | 沒有 LOGO、沒有名稱 |
+| s6 | 同上 | 益華 Cadence | 36.97 | 同上 |
+| s6 | 同上 | 西門子 Siemens | 37.33 | 同上 |
+- 其他幕沒有公司名。s5 的調查來源 SemiAnalysis 只在出處清單，不念、不上片。
+- 台灣公司：無。
 
-## 待改處（Andy 退件 IC-5 的同一規則：lessons #63、#117、#119）
-1. s1「設計一顆晶片，最花時間的不是畫，是檢查。」是陳述句、不合規；開頭與封面要用鉤子試問法（問句鉤子）。
-2. 封面不要小字（現在 hook 卡有小字「驗證」）。
-3. 其餘念稿（s2–s7）、查證、3D 可沿用，改稿後重跑 genscript、silent-timeline、validate、layout-check、card-overlap，再重配（≤3 次，需 Andy 批准 tts-pitch-take.sh）。
-
-## 其他未結事項
-- 英文副字幕公司名（新思／益華／西門子）：主控裁定照 IC-1～3 已核准寫法，舊片有就留、沒有就拿掉（尚未改）。
-- 「賠上的是」照念稿，配音後 asr-gate＋人耳確認。
-- SemiAnalysis 原文（2026-05-12 EDA primer，70% 數字源自 Siemens）這環境連不上，只引到搜尋摘要；列進發文前人工確認清單。
-- 交件規則：給 Andy 看的檔案一律 HTML；影片註明是否最新、md5、秒數。
+## LOGO 建議
+- LOGO 檔與登記表已存在：src/components/three/Brand.tsx 的 LOGOS 有 synopsys、cadence、siemens（官方 Commons 原檔 PNG 在 public/logos/，各檔 source 欄有網址）。照規範不重畫、不改色、2D 卡上不用透明度。
+- 位置：s6 的 2D 卡（HudIcVerify.tsx 的 iv-* 卡，s6 對應的「找錯也靠設計軟體」卡）加一排三個 LOGO，依念稿順序由左到右（新思、益華、西門子），各在對應 cue 時亮起：syn@1097、cad@1109、sie@1120（絕對幀，30fps）。未輪到的用細灰框，不淡化 LOGO 本身（規範）。
+- genscript.py 第 16 行 FOREIGN 目前為空；若要用「外商公司卡」機制，把 s6 對應卡 id 放進 FOREIGN（卡片時間下限會由 2.0 升到 2.5 秒；s6 現在只有 4.73 秒，要注意不要壓到其他卡）。
+- 要同步改：script.md 第 6 幕畫面標籤（現在寫「無公司名」）、頭部說明「畫面不放任何公司名稱與 LOGO」、videos/tech-ic-verify/assets.md 記三個 LOGO 來源、research.md。
+- 改完要重跑：genscript、silent-timeline、validate、layout-check、card-overlap（LOGO 不能壓字、壓線），再用現有 take 重出有聲預覽（ci/voiced 分支 ci-job.txt 指向 take2.t110.wav，不送 TTS）。
+- 注意：hook-gate 只檢查 s1 與封面，補 LOGO 不影響。
