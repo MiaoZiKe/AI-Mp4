@@ -143,14 +143,14 @@ P = {}
 # ── s1：A 站：藍圖文字稿（紙疊）浮現 → 念到「怎麼變成」虛線箭頭由紙跑向晶片 ──
 pop("aPaper", "s1:bp", 8); pop("aBpL", "s1:text", 6); pop("aGuide", "s1:how", 6)
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", -7.0, 1.0, 66.0, 38, 1), shot("how", -6.0, 1.0, 44.0, 46, 1)],
+ "shot": [shot("start-30", -7.0, 1.0, 66.0, 38, 1), shot("how", -6.0, 1.0, 62.0, 46, 1)],
  "run": [run("aToChip", "how", "s2:start")],
  "labels": [lab("aPaper", "文字藍圖", "Text blueprint", "blue", "text", "s1:end-3")],
  "overlay": [card("s1", "ip-hook", "文字藍圖 → 電路圖", "實體設計", {"bp": "bp", "text": "text", "how": "how"}, at="start")]}
 # ── s2：T 站：文字稿進轉換機 → 四排標準小元件沿輸送帶出來，排進待擺放區 ──
 for i in range(4): pop(f"tCell{i}", f"s2:cell+{i * 10}", 3)
 P["s2"] = {"zoom": [{"to": "parts", "at": CC, "dur": 1}],
- "shot": [shot("start", TX - 2.0, 1.5, 66.0, 32, 1), shot("cell", TX + 8.0, 1.0, 36.0, 42, 24)],
+ "shot": [shot("start", TX - 2.0, 1.5, 66.0, 32, 1), shot("cell", TX + 8.0, 1.0, 62.0, 42, 24)],
  "run": [run("tGear", "start", "s3:start"), run("tFeed", "soft", "s3:start"), run("tBelt", "soft", "s3:start"),
          run("tOutA", "cell", "s3:start"), run("tOutB", "cell+8", "s3:start"), run("tOutC", "cell+16", "s3:start"), run("tOutP", "cell+24", "s3:start")],
  "labels": [lab("tStage", "標準小元件", "Standard cells", "blue", "cell+10", "s2:end-3")],
@@ -160,7 +160,7 @@ pop("dPlot", "s3:land", 8)
 for i in range(14): drop(f"dHouse{i}", f"s3:house+{i * 5}", 16, dy=5.0)
 for i in range(7): pop(f"dRoad{i}", f"s3:road+{i * 6}", 6)
 P["s3"] = {"zoom": [{"to": "city", "at": CC, "dur": 1}],
- "shot": [shot("start", DX, 0.5, 42.0, 56, 1), shot("house", DX, 0.5, 36.0, 62, 24)],
+ "shot": [shot("start", DX, 0.5, 62.0, 56, 1), shot("house", DX, 0.5, 64.0, 64, 24)],
  "run": [run("dRoadGlow", "road", "s4:start"), run("dCar0", "road+30", "s4:start"), run("dCar1", "road+36", "s4:start"), run("dCar2", "road+42", "s4:start")],
  "labels": [lab("dChip", "一小塊地（示意）", "A small plot", "blue", "land", "s3:house+60")],
  "overlay": [card("s3", "ip-city", "都市規劃：塞房子、拉道路", "比喻", {"city": "city", "land": "land", "house": "house", "road": "road"})]}
@@ -173,7 +173,7 @@ VIS.append(hid("lHot", "s4:crowd", "s4:hot", 4)); VIS.append(hid("lCool", T0, FA
 for i in range(9):
     t = I["L"]["TOFF"][f"lBlk{i}"]; VIS.append({"layer": f"lBlk{i}", "at": T0, "until": FAR, "dur": 1, "dx": t["x"], "dz": t["z"]})
 P["s4"] = {"zoom": [{"to": "trade", "at": CC, "dur": 1}],
- "shot": [shot("start", LX - 8.5, 1.5, 62.0, 42, 1), shot("wire", LX - 9.0, 1.5, 34.0, 38, 24), shot("crowd", LX + 10.0, 1.5, 36.0, 50, 1)],
+ "shot": [shot("start", LX - 8.5, 1.5, 62.0, 42, 1), shot("wire", LX - 9.0, 1.5, 62.0, 38, 24), shot("crowd", LX + 10.0, 1.5, 62.0, 50, 1)],
  "run": [run("lCarLong", "longroad", "s4:crowd"), run("lTick", "wire", "s4:crowd"), run("lLateBlink", "late", "s4:crowd"),
          run("lHotGlow", "hot", "s5:start"), run("lHotBub", "hot", "s5:start")],
  "labels": [lab("lClk", "節拍（示意）", "Clock beat", "blue", "wire", "s4:crowd-4"), lab("lHot", "擠在一起：發熱（示意）", "Crowded: hot", "amber", "hot", "s4:end-3")],
@@ -187,7 +187,7 @@ for i, dx in enumerate([0.6, -0.5]): VIS.append({"layer": f"rMove{i}", "at": "s5
 pop("rRound0", "s5:move+6", 3); pop("rRound1", "s5:tune+12", 3)
 for i in range(5): pop(f"rRound{i + 2}", f"s5:big+{i * 12}", 3)
 P["s5"] = {"zoom": [{"to": "loop", "at": CC, "dur": 1}],
- "shot": [shot("start", RX - 10.5, 1.0, 24.0, 52, 1), shot("big", RX + 8.5, 1.0, 34.0, 52, 1)],
+ "shot": [shot("start", RX - 10.5, 1.0, 62.0, 52, 1), shot("big", RX + 8.5, 1.0, 64.0, 52, 1)],
  "run": [run("rLoopS", "start", "s5:big"), run("rRoundS", "move", "s5:big"), run("rLoopB", "big", "s6:start"), run("rRoundB", "big", "s6:start")],
  "labels": [lab("rSmall", "小晶片（示意）", "Small chip", "blue", "start", "s5:big-4"), lab("rBig", "大晶片：輪數更多（示意）", "Big chip: more rounds", "amber", "big", "s5:end-3")],
  "overlay": [card("s5", "ip-loop", "反覆調整：越大調越久", "示意", {"move": "move", "tune": "tune", "big": "big", "long": "long"})]}
@@ -196,14 +196,14 @@ pop("sX", "s6:hand+18", 4)
 for l in ["sWin", "sCur", "sGear"]: drop(l, "s6:soft", 18, dy=2.5)
 pop("sRoute", "s6:soft+22", 4)
 P["s6"] = {"zoom": [{"to": "eda", "at": CC, "dur": 1}],
- "shot": [shot("start", SX - 2.0, 4.0, 56.0, 22, 1), shot("soft", SX + 3.0, 7.0, 24.0, 10, 24), shot("pay", SX + 13.0, 3.5, 18.0, 10, 24)],
+ "shot": [shot("start", SX - 2.0, 4.0, 62.0, 22, 1), shot("soft", SX + 3.0, 7.0, 62.0, 18, 24), shot("pay", SX + 13.0, 3.5, 64.0, 20, 24)],
  "run": [run("sCalc", "soft+22", "s7:start"), run("sCurBlink", "soft", "s7:start"), run("sGear", "soft", "s7:start"), run("sGearS", "soft", "s7:start")],
  "labels": [lab("sWin", "設計軟體（示意）", "Design software", "blue", "soft+10", "s6:end-3")],
  "overlay": [card("s6", "ip-eda", "手畫不行：靠設計軟體算", "設計軟體", {"hand": "hand", "soft": "soft", "pay": "pay"})]}
 # ── s7：E 站：排好的電路圖（房子＋發光走線）、訊號沿線跑 → 驗收板最後一格亮綠（預告總驗收）──
 pop("eCheckOn", "s7:check+8", 4)
 P["s7"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot("start", EX, 2.0, 56.0, 38, 1), shot("check", EX + 11.0, 6.0, 20.0, 10, 24)],
+ "shot": [shot("start", EX, 2.0, 62.0, 38, 1), shot("check", EX + 11.0, 6.0, 62.0, 18, 24)],
  "run": [run("eWireGlow", "start", "s8:start+90"), run("eSig0", "start", "s8:start+90"), run("eSig1", "start+8", "s8:start+90"), run("eSig2", "start+16", "s8:start+90"), run("eCheckGlow", "check+8", "s8:start+90")],
  "labels": [lab("eWire", "排好的電路圖（示意）", "Finished layout", "blue", "done", "s7:check-4"), lab("eCheck", "總驗收（預告）", "Final check", "amber", "check+10", "s7:end-3")],
  "overlay": [card("s7", "ip-end", "排好 → 總驗收", "留言", {"done": "done", "check": "check", "kw": "kw", "send": "send"}, at="start")]}
