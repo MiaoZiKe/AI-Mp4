@@ -28,6 +28,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: 鉤子試問法關卡（hook-gate，#145；不過不渲染）
+        run: |
+          S=$(sed -n 1p ci-job.txt)
+          if [ -f scripts/hook-gate.mjs ]; then node scripts/hook-gate.mjs "$S" || { echo "::error::hook-gate 不通過：s1 第一句要是提問、封面主句要是提問（≤16 字）且不放小字。不渲染。"; exit 1; }; else echo "::error::找不到 scripts/hook-gate.mjs，不准渲染"; exit 1; fi
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/cache@v4

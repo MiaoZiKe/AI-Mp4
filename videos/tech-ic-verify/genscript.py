@@ -15,9 +15,9 @@ HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.55"))
 SPEED = float(os.environ.get("TECH_SPEED", "5.20" if os.environ.get("PACE_PROFILE", "v8") == "v8" else "4.70"))
 FOREIGN = set()   # 本片沒有公司卡（外商只念不放）
 S = [
-("s1", "hook", "設計一顆晶片，最花時間的不是畫，是檢查。",
- ["設計一顆晶片", "最花時間的", "不是畫", "是檢查。"],
- ["Designing a chip,", "what takes the most time", "isn't the drawing,", "it's the checking."],
+("s1", "hook", "設計一顆晶片，最花時間的是什麼？答案不是畫，是檢查。",
+ ["設計一顆晶片", "最花時間的", "是什麼？", "答案不是畫", "是檢查。"],
+ ["Designing a chip,", "what takes the most time?", "The answer isn't", "the drawing,", "it's the checking."],
  [("chip", "設計一顆晶片", "hl"), ("most", "最花時間", "hl"), ("draw", "不是畫", "hl"), ("check", "是檢查", "hl")],
  ["驗證", "檢查"], [], 0.0),
 ("s2", "sim", "藍圖寫完，工程師要在電腦裡模擬很多狀況，確認不管輸入什麼，結果都是對的。",
@@ -76,7 +76,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     scenes.append(sc)
 md = open(os.path.join(HERE, "script.md")).read()
 for s in scenes: assert s["narration"] in md, ("念稿和 script.md 不一致", s["id"])
-scenes[0]["props"]["hook"] = {"kicker": "IC 上游系列", "title": "設計晶片最花時間的是檢查", "size": 56, "top": 196}
+scenes[0]["props"]["hook"] = {"kicker": "IC 上游系列", "title": "設計晶片最花時間的是？", "size": 56, "top": 196}
 TRAIL = ["電腦裡模擬很多輸入", "錯越早抓越省"]
 for b in BAN + ["下一集", "下一步", "接著看"]: assert all(b not in t for t in TRAIL), ("片尾禁用字", b)
 scenes.append({"id": "s8", "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
@@ -215,7 +215,7 @@ out = {"slug": SLUG, "title": "IC 上游第 4 集：反覆檢查，設計最花�
        "channel": {"name": "科技透明圈", "tag": "IC 上游：反覆檢查", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"},
        "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0.3},
-       "cover": {"title": ["設計晶片", "最花時間的是？"], "sub": "檢查", "frame": 110}, "sample": False, "scenes": scenes}
+       "cover": {"title": ["晶片設計", "最費時的是？"], "sub": "", "frame": 110}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
 
 bad = []

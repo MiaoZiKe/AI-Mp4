@@ -38,6 +38,17 @@ jobs:
           ref: ${{ inputs.asset_branch }}
           sparse-checkout: assets/${{ inputs.slug }}
           path: _assets
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/hook-gate.mjs
+          path: _gate
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.src_ref || github.ref }}
+          sparse-checkout: videos/${{ inputs.slug }}
+          path: _src
+      - name: 鉤子試問法關卡（hook-gate，#145；不過不渲染）
+        run: node _gate/scripts/hook-gate.mjs "${{ inputs.slug }}" --dir "_src/videos/${{ inputs.slug }}"
       - id: m
         run: |
           set -e

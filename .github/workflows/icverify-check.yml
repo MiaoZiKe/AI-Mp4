@@ -34,6 +34,8 @@ jobs:
         with: { path: node_modules, key: "nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}" }
       - if: steps.nm.outputs.cache-hit != 'true'
         run: npm ci --no-audit --no-fund
+      - name: 鉤子試問法關卡（hook-gate，#145）
+        run: node scripts/hook-gate.mjs $SLUG
       - name: 產生 model／script／無聲時間軸
         run: |
           set -e
