@@ -111,7 +111,7 @@ const Mpw: React.FC<P> = ({ o, f, k }) => {
     <g opacity={al(sh)}>{cs.map((c, i) => <g key={i}><Coins x={570 + i * 72} y={CT + 150} n={2} a={1} w={50} /><rect x={570 + i * 72} y={CT + 160} width={50} height={14} fill={c} /></g>)}</g>
     <Lbl x={720} y={CT + 246} t="像共乘分攤車資" a={sh} anchor="middle" />
     <Pill x={640} y={CT + 14} w={290} t="多案共乘 MPW" a={mp} px={34} />
-    <Lbl x={780} y={CT + 112} t="1998 年起（官網）" a={yr} anchor="middle" px={32} />
+    <Lbl x={780} y={CT + 112} t="台積電官網" a={yr} anchor="middle" px={32} />
   </Sv></Card>);
 };
 const End: React.FC<P> = ({ o, f, k }) => {
