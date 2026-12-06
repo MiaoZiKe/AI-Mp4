@@ -4,8 +4,8 @@
 name: icspec-check
 on:
   push:
-    branches: [claude/tech-ic-spec]
-    paths: ["videos/tech-ic-spec/**", "src/components/three/HudIcSpec.tsx", ".github/workflows/icspec-check.yml"]
+    branches: [claude/tech-ic-spec, claude/tech-ic-spec-fix2]
+    paths: ["videos/tech-ic-spec/**", "src/components/three/HudIcSpec.tsx", "src/components/three/model.ts", "scripts/three/flicker-check.py", ".github/workflows/icspec-check.yml"]
   workflow_dispatch:
     inputs:
       step: { description: "抽格間隔（幀）", required: false, default: "15" }
@@ -234,20 +234,23 @@ jobs:
           [ "$NV" = "${{ needs.prepare.outputs.total }}" ] || { echo "::error::幀數 $NV 不等於 ${{ needs.prepare.outputs.total }}"; exit 1; }
           set +e; python3 _tools/scripts/three/torn-check.py tech-ic-spec-silent.mp4 --json torn.json | tail -3; TC=${PIPESTATUS[0]}; set -e
           # 旁白已核准（lessons #134）：音軌直接沿用 fce6684 有聲預覽裡那條（-c:a copy），不重配、不重對齊、不動 cue 時間
-          ffmpeg -loglevel error -y -i tech-ic-spec-silent.mp4 -i _tools/videos/tech-ic-spec/ci/voiced/tech-ic-spec-voiced-preview.mp4 -map 0:v -map 1:a -c:v copy -c:a copy -movflags +faststart tech-ic-spec-voiced-v2.mp4
-          set +e; (cd _tools && python3 scripts/three/flicker-check.py ../tech-ic-spec-voiced-v2.mp4 --slug=tech-ic-spec --json=../flicker.json) | tee flicker.log; FC=${PIPESTATUS[0]}; set -e
-          { echo "flicker_exit=$FC"; md5sum tech-ic-spec-voiced-v2.mp4; ffprobe -v error -show_entries format=duration -of default=nw=1 tech-ic-spec-voiced-v2.mp4; } | tee -a mp4-info.txt
-          { echo "frames=$NV"; echo "torn_exit=$TC"; ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames:format=duration -of default=nw=1 tech-ic-spec-silent.mp4; md5sum tech-ic-spec-silent.mp4; } | tee mp4-info.txt
+          ffmpeg -loglevel error -y -i tech-ic-spec-silent.mp4 -i _tools/videos/tech-ic-spec/ci/voiced/tech-ic-spec-voiced-preview.mp4 -map 0:v -map 1:a -c:v copy -c:a copy -movflags +faststart tech-ic-spec-voiced-v3.mp4
+          # 音軌逐位元驗證：成片的音訊封包 md5 必須等於核准版（fce6684）有聲預覽的音訊封包 md5
+          A1=$(ffmpeg -loglevel error -i tech-ic-spec-voiced-v3.mp4 -map 0:a -c copy -f md5 -); A0=$(ffmpeg -loglevel error -i _tools/videos/tech-ic-spec/ci/voiced/tech-ic-spec-voiced-preview.mp4 -map 0:a -c copy -f md5 -)
+          echo "audio_md5_v3=$A1"; echo "audio_md5_approved=$A0"; [ "$A1" = "$A0" ] && echo "audio_identical=1" || echo "audio_identical=0"
+          set +e; (cd _tools && python3 scripts/three/flicker-check.py ../tech-ic-spec-voiced-v3.mp4 --slug=tech-ic-spec --json=../flicker.json) | tee flicker.log; FC=${PIPESTATUS[0]}; set -e
+          { echo "flicker_exit=$FC"; md5sum tech-ic-spec-voiced-v3.mp4; ffprobe -v error -show_entries format=duration -of default=nw=1 tech-ic-spec-voiced-v3.mp4; } | tee -a mp4-info.txt
+          { echo "frames=$NV"; echo "torn_exit=$TC"; ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames:format=duration -of default=nw=1 tech-ic-spec-silent.mp4; md5sum tech-ic-spec-silent.mp4; } | tee -a mp4-info.txt
           cp torn.json torn-info.json 2>/dev/null || true
       - uses: actions/upload-artifact@v4
-        with: { name: icspec-mp4, path: "tech-ic-spec-silent.mp4\ntech-ic-spec-voiced-v2.mp4\nmp4-info.txt\ntorn-info.json\nflicker.json\nflicker.log", compression-level: 0 }
+        with: { name: icspec-mp4, path: "tech-ic-spec-silent.mp4\ntech-ic-spec-voiced-v3.mp4\nmp4-info.txt\ntorn-info.json\nflicker.json\nflicker.log", compression-level: 0 }
   publish:
     needs: [prepare, frames, sheet, join]
     if: always() && needs.prepare.result == 'success' && needs.frames.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { ref: claude/tech-ic-spec }
+        with: { ref: "${{ github.ref_name }}" }
       - uses: actions/download-artifact@v4
         with: { pattern: "icspec-{prep,sheets,mp4,frames-*}", path: dl }
       - name: 回寫同分支（[skip ci]）：調校檔、檢查紀錄、聯絡表、無聲預覽 MP4
@@ -270,4 +273,4 @@ jobs:
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
           git add -f videos/tech-ic-spec
           git commit -qm "icspec-check 結果（run ${{ github.run_number }}）：調校檔、檢查紀錄、聯絡表、無聲預覽 [skip ci]" || { echo "沒有變更"; exit 0; }
-          for i in 1 2 3 4 5; do git push -q origin HEAD:claude/tech-ic-spec && exit 0; git pull -q --rebase origin claude/tech-ic-spec; sleep 5; done; exit 1
+          for i in 1 2 3 4 5; do git push -q origin HEAD:${{ github.ref_name }} && exit 0; git pull -q --rebase origin ${{ github.ref_name }}; sleep 5; done; exit 1

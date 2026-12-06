@@ -9,12 +9,21 @@
   任一幕 E_mean > th-stripe（預設 1.6 灰階）→ 結束碼 3（片尾卡 s9 不查）。F 只列出供對照（物件合法移動也會讓 F 升高）。
 和撕裂檢查（torn-check.py）的差別：torn-check 量的是「同一幀上下兩半來自不同時間（編碼或渲染撕裂）」，
   畫面逐幀都完整但細紋逐幀走動、閃爍，它量不到。本檢查量的是相鄰幀的內容變化，兩者互補。
+
+【2026-12-06 第二道：奇偶交替（A-B-A-B）檢查，IC-2「抖動依舊」的根因檢查】
+  上面 E／F 只看「平坦區塊」，文字、細線、邊緣所在的區塊都被遮罩排除，所以量不到「字體粗細逐幀交替」這種抖動
+  （IC-2 v2：3D 卡片上的字在粗體／細體間每幀切換，肉眼＝整排字閃爍抖動；E 0.23–0.9、F 全合格，但 osc 數高出 10 倍以上）。
+  O 交替區塊數＝整張畫面（1080×1920）切成 40×40 區塊，某區塊同時滿足：|x(t)−x(t−1)|>1、|x(t−1)−x(t−2)|>1、而 |x(t)−x(t−2)|<前兩者的一半
+  （＝這一幀像上上一幀、不像上一幀：A、B、A、B 交替）。真正的運動（鏡頭推近、物件移動）三項差都大，不會被算進來。
+  每幕取 O 平均與最大；任一幕 O_mean > th-alt（預設 ALT_TH）→ 結束碼 4。--no-alt 可關掉（較慢，整張畫面逐幀讀）。
+  結果同時列出交替最多的畫面區塊位置（y 帶），方便對回是哪個元件。
 只讀成片，不渲染。"""
 import json, subprocess, sys, os
 import numpy as np
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 opt = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
-mp4 = args[0]; TH_F = float(opt.get("th-flat", 1.0)); TH_E = float(opt.get("th-stripe", 1.6))
+ALT_TH = 8.0
+mp4 = args[0]; TH_ALT = float(opt.get("th-alt", ALT_TH)); TH_F = float(opt.get("th-flat", 1.0)); TH_E = float(opt.get("th-stripe", 1.6))
 W, H0, H1 = 1080, 150, 1040; h = H1 - H0; B = 16
 pr = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", mp4, "-vf", f"crop={W}:{h}:0:{H0},format=gray", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
 def blocks(x):  # 平坦區塊遮罩與二階差橫紋能量（每區塊）
@@ -56,4 +65,33 @@ for sid, a, b in scenes:
 res = {"perFrameE": [round(v, 2) for v in Ss], "perFrameF": [round(v, 2) for v in Fs], "frames": i, "thFlat": TH_F, "thStripe": TH_E, "scenes": rows, "bad": bad}
 if opt.get("json"): json.dump(res, open(opt["json"], "w"), ensure_ascii=False, indent=1)
 print(("✖ 閃爍／抖動超門檻：" + "、".join(bad)) if bad else f"✔ 閃爍檢查 {i} 幀：每幕 E_mean≤{TH_E}")
-sys.exit(3 if bad else 0)
+# ── 第二道：奇偶交替 ──
+alt_bad = []
+if "--no-alt" not in sys.argv:
+    FW, FH, FB = 1080, 1920, 40
+    pr2 = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", mp4, "-vf", "format=gray", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+    blk = lambda a: a.reshape(FH // FB, FB, FW // FB, FB).mean(axis=(1, 3))
+    h3 = []; O = []; ybands = {}
+    while True:
+        buf = pr2.stdout.read(FW * FH)
+        if len(buf) < FW * FH: break
+        h3.append(np.frombuffer(buf, dtype=np.uint8).reshape(FH, FW).astype(np.float32))
+        if len(h3) > 3: h3.pop(0)
+        if len(h3) < 3: O.append(0); continue
+        d1 = blk(np.abs(h3[2] - h3[1])); d1b = blk(np.abs(h3[1] - h3[0])); d2 = blk(np.abs(h3[2] - h3[0]))
+        osc = (d1 > 1.0) & (d1b > 1.0) & (d2 < 0.5 * np.minimum(d1, d1b))
+        O.append(int(osc.sum()))
+        for yy in np.argwhere(osc)[:, 0]: ybands[int(yy) * FB] = ybands.get(int(yy) * FB, 0) + 1
+    arows = []
+    for sid, a, b in scenes:
+        v = O[a:b]
+        if not v: continue
+        r = {"scene": sid, "O_mean": round(float(np.mean(v)), 2), "O_max": int(max(v)), "frames_ge3": int(sum(1 for x in v if x >= 3)), "frames": len(v)}
+        arows.append(r); print(f"{sid}: 奇偶交替區塊 O 平均 {r['O_mean']} 最大 {r['O_max']}｜≥3 區塊的幀 {r['frames_ge3']}/{r['frames']}")
+        if r["O_mean"] > TH_ALT: alt_bad.append(sid)
+    top = sorted(ybands.items(), key=lambda kv: -kv[1])[:6]
+    print("交替最多的 y 帶（y 起點:累計區塊）：" + "、".join(f"{y}:{n}" for y, n in top))
+    res["alt"] = {"th": TH_ALT, "scenes": arows, "bad": alt_bad, "perFrameO": O}
+    if opt.get("json"): json.dump(res, open(opt["json"], "w"), ensure_ascii=False, indent=1)
+    print(("✖ 奇偶交替（A-B-A-B 逐幀閃爍）超門檻：" + "、".join(alt_bad)) if alt_bad else f"✔ 奇偶交替檢查：每幕 O_mean≤{TH_ALT}")
+sys.exit(3 if bad else (4 if alt_bad else 0))

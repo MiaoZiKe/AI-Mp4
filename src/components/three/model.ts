@@ -168,8 +168,8 @@ export const buildGeo = (p: PartDef): THREE.BufferGeometry => {
 // ── 程式產生的紋理（灰階，乘在材質顏色上；固定 seed） ──
 const texCache = new Map<string, THREE.Texture>();
 const gray = (v: number) => { const x = Math.round(Math.max(0, Math.min(255, v))); return `rgb(${x},${x},${x})`; };
-const drawTex = (kind: string, size: number) => {
-  const cv = document.createElement("canvas"); cv.width = cv.height = size;
+const drawTex = (kind: string, size: number, reuse?: HTMLCanvasElement) => {
+  const cv = reuse ?? document.createElement("canvas"); cv.width = cv.height = size;
   const c = cv.getContext("2d") as CanvasRenderingContext2D, r = seeded(kind.length * 7919 + 13);
   if (kind.startsWith("txt:")) {
     // 文字貼圖（2026/12/05 tech-ic-spec）：txt:行1/行2|面寬高比|底色|字色|框色；面被拉伸時照比例預先壓扁，字才不變形
@@ -217,8 +217,18 @@ const texture = (kind: string, scale: number) => {
   const key = `${kind}/${scale}`;
   let t = texCache.get(key);
   if (!t) {
-    t = new THREE.CanvasTexture(drawTex(kind, kind.startsWith("txt:") ? 512 : 256));
+    const isTxt = kind.startsWith("txt:");
+    const cv = drawTex(kind, isTxt ? 512 : 256);
+    t = new THREE.CanvasTexture(cv);
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / scale, 1 / scale); t.colorSpace = THREE.SRGBColorSpace;
+    // 2026/12/06 IC-2 抖動根因：文字貼圖在元件第一次掛上時就畫進 canvas，那時 Noto Sans TC 900 的字型子集常還沒載入完（各分頁快慢不一），
+    // 畫成備援字型（細體）後被 texCache 永久快取；Remotion 2 個分頁輪流渲染奇偶幀 → 文字粗細逐幀交替。
+    // 修法：字型載入完成（document.fonts.load 針對這幾個字）後原地重畫同一張 canvas，並用 delayRender 擋住截圖直到重畫完成。
+    if (isTxt && typeof document !== "undefined" && (document as any).fonts?.load) {
+      const txt = kind.slice(4).split("|")[0].replace(/\//g, ""), tex = t, h = delayRender(`txt-font ${txt}`);
+      const redraw = () => { try { drawTex(kind, 512, cv); tex.needsUpdate = true; } finally { continueRender(h); } };
+      (document as any).fonts.load(`900 64px "Noto Sans TC"`, txt).then(redraw, redraw);
+    }
     texCache.set(key, t);
   }
   return t;
