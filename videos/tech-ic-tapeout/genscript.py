@@ -35,7 +35,7 @@ S = [
  ["小公司", "付不起一整套", "怎麼辦", "很多家把設計", "拼在同一套光罩上", "一起做", "像共乘分攤車資", "這叫多案共乘", "台積電從一九九八年", "就有這項服務。"],
  ["A small company", "can't afford a full set.", "What now?", "Many firms put designs", "on the same set of masks,", "made together,", "like sharing a ride's fare.", "This is multi-project wafer.", "TSMC has offered it since 1998.", "(per TSMC's website)"],
  [("small", "小公司", "hl"), ("pool", "很多家把設計", "hl"), ("share", "共乘分攤車資", "hl"), ("mpw", "多案共乘", "hl"), ("year", "一九九八年", "hl")],
- ["多案共乘", "拼團"], ["台積電官網 CyberShuttle 頁（1998 年起）", "台積電新聞稿 1998 年 0.25 微米 MPW 服務"], 0.15),
+ ["多案共乘", "拼團"], ["台積電官網（1998 年起）"], 0.15),
 ("s6", "end", "檔案交出去，就是等第一批晶片回來。留言「投片」，我把完整解說傳給你。",
  ["檔案交出去", "就是等第一批晶片回來", "留言「投片」", "我把完整解說", "傳給你。"],
  ["Once the file is out,", "we wait for the first chips.", "Comment \"tape-out\"", "and I'll send you", "the full explainer."],
@@ -138,7 +138,7 @@ pop("hGhost", "s1:born", 6)
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "shot": [shot("start-30", 358.0, 2.4, 66.0, 34, 1), shot("money-6", 353.0, 2.6, 54.0, 32, 24)],
  "run": [],
- "labels": [lab("hGhost", "還沒出生（示意）", "Not born yet", "amber", "born+6", "money-3"), lab("hCoin4", "先花掉的錢（示意）", "Money spent", "blue", "money+30", "s1:end-3")],
+ "labels": [lab("hGhost", "還沒出生（示意）", "Not born yet", "amber", "born+6", "money+30"), lab("hCoin4", "先花掉的錢（示意）", "Money spent", "blue", "money+45", "s1:end-3")],
  "overlay": [card("s1", "tp-hook", "晶片還沒出生，錢先花掉", "示意", {"born": "born", "money": "money", "why": "why"}, at="start")]}
 # ── s2：投片＝驗收過的檔案送去晶圓廠（沿用站 e 的驗收單、檔案、滑道、廠房）──
 pop("eFabLit", "s2:give+40", 4)

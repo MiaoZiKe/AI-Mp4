@@ -66,8 +66,8 @@ const Hook: React.FC<P> = ({ o, f, k }) => {
 const Submit: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, fl = on(f, T(o, "file")), gv = on(f, T(o, "give")), tp = on(f, T(o, "tape")), md = on(f, T(o, "mold")), mk = on(f, T(o, "mask"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <FileIc x={50} y={CT + 30} a={al(fl)} /><Lbl x={95} y={CT + 246} t="驗收過的檔案" a={fl} anchor="middle" px={32} />
-    <Arr x1={170} y={CT + 85} x2={330} c={BLUE} w={6} />
+    <FileIc x={70} y={CT + 30} a={al(fl)} /><Lbl x={115} y={CT + 246} t="驗收過的檔案" a={fl} anchor="middle" px={32} />
+    <Arr x1={190} y={CT + 85} x2={330} c={BLUE} w={6} />
     <Factory x={350} y={CT + 10} a={al(gv)} /><Lbl x={430} y={CT + 246} t="晶圓廠" a={gv} anchor="middle" />
     <Pill x={560} y={CT + 14} w={150} t="投片" a={tp} px={38} />
     <g opacity={al(md)}><rect x={560} y={CT + 110} width={150} height={80} fill="#EFE3CC" stroke={DARK} strokeWidth={3} /><rect x={590} y={CT + 128} width={90} height={44} fill="#C9B27A" stroke={DARK} strokeWidth={2} /></g>
@@ -94,7 +94,7 @@ const Cost: React.FC<P> = ({ o, f, k }) => {
     <Lbl x={125} y={CT + 246} t="先花錢" a={sp} anchor="middle" />
     <g opacity={al(co)}><Slide x={270} y={CT + 40} c="#2F6FD6" a={1} /><text x={420} y={CT + 106} style={zh(64, H.text, 900)}>＝ ？</text></g>
     <Lbl x={350} y={CT + 246} t="光罩要多少錢" a={co} anchor="middle" />
-    {[0, 1, 2].map((i) => <rect key={i} x={610 + i * 100} y={CT + 150 - (i === 1 ? 110 : i === 0 ? 60 : 90)} width={70} height={(i === 1 ? 110 : i === 0 ? 60 : 90)} fill={["#8B7CFF", "#2F6FD6", "#1FA39A"][i]} opacity={al(df)} stroke={DARK} strokeWidth={3} />)}
+    {[0, 1, 2].map((i) => <rect key={i} x={610 + i * 100} y={CT + 195 - [66, 36, 54][i]} width={70} height={[66, 36, 54][i]} fill={["#8B7CFF", "#2F6FD6", "#1FA39A"][i]} opacity={al(df)} stroke={DARK} strokeWidth={3} />)}
     <Lbl x={760} y={CT + 246} t="各家估計差很多" a={df} anchor="middle" px={32} />
     <Pill x={770} y={CT + 14} w={160} t="估計" a={es} px={36} />
   </Sv></Card>);
