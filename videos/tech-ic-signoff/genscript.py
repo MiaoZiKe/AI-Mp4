@@ -153,7 +153,7 @@ P["s2"] = {"zoom": [{"to": "four", "at": CC, "dur": 1}],
          run("bPowNeedle", "power", "s3:start", ramp=30), run("bPowOnGlow", "power", "power+40"), run("bPowOkGlow", "power+40", "s3:start"),
          run("bGapOnGlow", "space", "space+40"), run("bGapOkGlow", "space+40", "s3:start"),
          run("bMatchSlide", "match", "s3:start", ramp=30), run("bMatchOnGlow", "match", "match+40"), run("bMatchOkGlow", "match+40", "s3:start")],
- "labels": [lab("bTimeCar", "時序", "Timing", "blue", "time", "end"), lab("bPow", "耗電", "Power", "blue", "power", "end"), lab("bGap", "間距", "Spacing", "blue", "space", "end"), lab("bMatch", "對圖", "Match", "blue", "match", "end")],
+ "labels": [lab("bTimeCar", "時序", "Timing", "blue", "time", "power+12"), lab("bPow", "耗電", "Power", "blue", "power", "space+12"), lab("bGap", "間距", "Spacing", "blue", "space", "match+12"), lab("bMatch", "對圖", "Match", "blue", "match", "end")],
  "overlay": [card("s2", "so-four", "簽核：四項都要驗", "示意", {"sign": "sign", "time": "time", "power": "power", "space": "space", "match": "match"})]}
 # ── s3：房子驗收板逐項打勾 → 全過簽名章 → 一項沒過出現叉 → 念到「不能交件」擋桿放下 ──
 for l in ["cTick0", "cTick1", "cTick2", "cTick3"]: pass
