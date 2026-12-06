@@ -1263,7 +1263,7 @@ export const VideoHud: React.FC<Script & { timeline: TimelineV2 }> = (props) => 
 export const CoverHud: React.FC<Script & { coverCrop?: number }> = (props) => {
   const { cover, scenes, timeline, channel, coverCrop } = props;
   const hud = (props as any).hud as HudSpec;
-  const c = (cover ?? {}) as { title?: string[]; sub?: string; frame?: number };
+  const c = (cover ?? {}) as { title?: string[]; sub?: string; frame?: number; size?: number };
   setHudSkin((props as any).hudSkin, (hud as any).smallPx);
   setHudLayout(hud.layout);
   const keys = useMemo(() => (timeline ? zoomKeys(scenes, timeline as TimelineV2, hud) : []), [scenes, timeline, hud]);
@@ -1276,7 +1276,7 @@ export const CoverHud: React.FC<Script & { coverCrop?: number }> = (props) => {
       <div style={{ position: "absolute", inset: 0, transform: "translateY(260px)" }}><ZoomArt hud={hud} z={z} f={0} /></div>
       <div style={{ position: "absolute", inset: 0, transform: `translateY(${shift}px)` }}><HudHeader name={channel?.name ?? "科技"} tag={channel?.tag ?? "放大來看"} total={1} f={0} corner={(hud as any).logoCorner} /></div>
       <div style={{ position: "absolute", left: L.X, top: 360, width: L.INNER_W }}>
-        {(c.title ?? []).map((t, i) => <div key={i} style={{ ...zh(150, i === 1 ? H.amber : H.text), lineHeight: 1.18 }}>{t}</div>)}
+        {(c.title ?? []).map((t, i) => <div key={i} style={{ ...zh(c.size ?? 150, i === 1 ? H.amber : H.text), lineHeight: 1.18 }}>{t}</div>)}
         {c.sub ? <div style={{ display: "inline-block", ...zh(46, onC(H.line), 800), background: H.line, padding: "8px 30px", marginTop: 22 }}>{c.sub}</div> : null}
       </div>
     </AbsoluteFill>
