@@ -196,14 +196,14 @@ pop("sX", "s6:hand+18", 4)
 for l in ["sWin", "sCur", "sGear"]: drop(l, "s6:soft", 18, dy=2.5)
 pop("sRoute", "s6:soft+22", 4)
 P["s6"] = {"zoom": [{"to": "eda", "at": CC, "dur": 1}],
- "shot": [shot("start", SX - 2.0, 4.0, 62.0, 22, 1), shot("soft", SX + 3.0, 7.0, 62.0, 18, 24), shot("pay", SX + 13.0, 3.5, 64.0, 20, 24)],
+ "shot": [shot("start", SX - 2.0, 4.0, 76.0, 34, 1), shot("soft", SX + 3.0, 7.0, 74.0, 36, 24), shot("pay", SX + 11.0, 3.5, 76.0, 36, 24)],
  "run": [run("sCalc", "soft+22", "s7:start"), run("sCurBlink", "soft", "s7:start"), run("sGear", "soft", "s7:start"), run("sGearS", "soft", "s7:start")],
  "labels": [lab("sWin", "設計軟體（示意）", "Design software", "blue", "soft+10", "s6:end-3")],
  "overlay": [card("s6", "ip-eda", "手畫不行：靠設計軟體算", "設計軟體", {"hand": "hand", "soft": "soft", "pay": "pay"})]}
 # ── s7：E 站：排好的電路圖（房子＋發光走線）、訊號沿線跑 → 驗收板最後一格亮綠（預告總驗收）──
 pop("eCheckOn", "s7:check+8", 4)
 P["s7"] = {"zoom": [{"to": "end", "at": CC, "dur": 1}],
- "shot": [shot("start", EX, 2.0, 62.0, 38, 1), shot("check", EX + 11.0, 6.0, 62.0, 18, 24)],
+ "shot": [shot("start", EX, 2.0, 62.0, 38, 1), shot("check", EX + 11.0, 6.0, 74.0, 36, 24)],
  "run": [run("eWireGlow", "start", "s8:start+90"), run("eSig0", "start", "s8:start+90"), run("eSig1", "start+8", "s8:start+90"), run("eSig2", "start+16", "s8:start+90"), run("eCheckGlow", "check+8", "s8:start+90")],
  "labels": [lab("eWire", "排好的電路圖（示意）", "Finished layout", "blue", "done", "s7:check-4"), lab("eCheck", "總驗收（預告）", "Final check", "amber", "check+10", "s7:end-3")],
  "overlay": [card("s7", "ip-end", "排好 → 總驗收", "留言", {"done": "done", "check": "check", "kw": "kw", "send": "send"}, at="start")]}
