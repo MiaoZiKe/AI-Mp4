@@ -6,8 +6,8 @@ exit 0
 == node scripts/tts-take.mjs tech-ic-pd --resplit
 = 沿用整篇原始音檔 public/audio/tech-ic-pd/.take-9b5214d83a.raw.wav（念稿、音色、提示都沒變；--resplit 重切）
 ▶ CTC 強制對齊 1 幕（.venv/bin/python scripts/fa.py）…
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 8746.92it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 6238.25it/s]
   fa take: 199/199 字，信心 0.908
 
 幕   秒    信心(最低)  之後停頓
@@ -26,7 +26,7 @@ exit 0
 > NODE_USE_ENV_PROXY=1 node scripts/align.mjs tech-ic-pd --force
 
 ▶ CTC 強制對齊 7 幕（.venv/bin/python scripts/fa.py）…
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 5610.12it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 7606.75it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
   fa s1: 23/23 字，信心 0.911
   fa s2: 30/30 字，信心 0.903
@@ -461,10 +461,8 @@ exit 0
 ⚠ 版面［主素材邊緣］標籤「大晶片：輪數更多（示意）」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 878–924 幀）
 ⚠ 版面［主素材邊緣］section「手畫不行：靠設計軟體算」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 974–1150 幀）
 ⚠ 版面［主素材邊緣］section「排好 → 總驗收」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1152–1355 幀）
-✖ 示意卡［字壓線］疊層 #2 ip-city「都市規劃：塞房子、拉道路」：「一小塊地」被一條線段（rect）穿過（約 x379 y1360）（第 359、371、401、446、488、512 幀）
-✖ 示意卡［字壓色塊］疊層 #2 ip-city「都市規劃：塞房子、拉道路」：「一小塊地」一半壓在色塊（rect）上、一半在外面（第 359、371、401、446、488、512 幀）
-2 error(s), 391 warning(s)，8 幕，配音版估 52 秒
-exit 1
+0 error(s), 391 warning(s)，8 幕，配音版估 52 秒
+exit 0
 == python3 scripts/three/pace-check.py tech-ic-pd --profile=v8
   鏡頭（非 hl 的 cue＋幕首）共 8 段
 ✔ 語速 tech-ic-pd：含停頓 4.58 字/秒；念完到換幕 0.67–0.70 秒（中位 0.67）；atempo 1.0
