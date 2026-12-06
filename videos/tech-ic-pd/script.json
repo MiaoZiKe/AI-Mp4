@@ -107,10 +107,10 @@
  },
  "cover": {
   "title": [
-   "藍圖變電路圖",
-   "怎麼擺、怎麼拉？"
+   "藍圖要怎麼",
+   "變成電路圖？"
   ],
-  "sub": "實體設計",
+  "sub": "",
   "frame": 110
  },
  "sample": false,
@@ -119,11 +119,11 @@
    "id": "s1",
    "beat": "hook",
    "para": 1,
-   "narration": "驗完的藍圖，現在還是一份文字。怎麼變成真正的電路圖？",
-   "tts": "驗完的藍圖，現在還是一份文字。怎麼變成真正的電路圖？",
+   "narration": "驗完的藍圖，怎麼變成電路圖？現在它還只是一份文字。",
+   "tts": "驗完的藍圖，怎麼變成電路圖？現在它還只是一份文字。",
    "subtitle": {
-    "zh": "驗完的藍圖\n現在還是一份文字\n怎麼變成\n真正的電路圖？",
-    "en": "The verified blueprint | is still just text. | How does it become | a real circuit diagram?"
+    "zh": "驗完的藍圖\n怎麼變成\n電路圖？\n現在它還只是\n一份文字。",
+    "en": "The verified blueprint, | how does it become | a circuit diagram? | Right now it is only | a text file."
    },
    "keywords": [
     "實體設計",
@@ -136,13 +136,13 @@
      "hl": true
     },
     {
-     "id": "text",
-     "text": "一份文字",
+     "id": "how",
+     "text": "怎麼變成",
      "hl": true
     },
     {
-     "id": "how",
-     "text": "怎麼變成",
+     "id": "text",
+     "text": "一份文字",
      "hl": true
     }
    ],
@@ -166,7 +166,7 @@
      {
       "at": "start-30",
       "dur": 1,
-      "x": -7.0,
+      "x": -10.0,
       "y": 1.0,
       "d": 66.0,
       "elev": 38
@@ -174,7 +174,7 @@
      {
       "at": "how",
       "dur": 1,
-      "x": -6.0,
+      "x": -11.0,
       "y": 1.0,
       "d": 62.0,
       "elev": 46
@@ -194,7 +194,7 @@
       "text": "文字藍圖",
       "en": "Text blueprint",
       "color": "blue",
-      "at": "text",
+      "at": "bp",
       "until": "s1:end-3",
       "cut": true
      }
@@ -2449,6 +2449,34 @@
       "dur": 4
      },
      {
+      "layer": "sSheet",
+      "at": "s6:soft+4",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 14
+     },
+     {
+      "layer": "sDraw",
+      "at": "s6:soft+4",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 14
+     },
+     {
+      "layer": "sPen",
+      "at": "s6:soft+4",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 14
+     },
+     {
+      "layer": "sX",
+      "at": "s6:soft+4",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 14
+     },
+     {
       "layer": "sWin",
       "at": "s1:start-40",
       "until": "s6:soft",
@@ -2527,7 +2555,7 @@
      }
     ]
    },
-   "durationSec": 4.97,
+   "durationSec": 4.78,
    "holdSec": 0.55,
    "pauseAfter": 0.55
   },
@@ -3218,7 +3246,7 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 298.0,
+      "x": 292.0,
       "y": 4.0,
       "d": 76.0,
       "elev": 34

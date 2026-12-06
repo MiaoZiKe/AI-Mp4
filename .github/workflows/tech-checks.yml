@@ -35,6 +35,7 @@ jobs:
         run: |
           S=$(head -1 ci-job.txt); mkdir -p ci-result; O=ci-result/$S.txt; : > $O
           run() { echo "== $*" | tee -a $O; "$@" >> $O 2>&1 && e=0 || e=$?; echo "exit $e" | tee -a $O; }   # 12-06：失敗也要寫結果並回推（原寫法在 bash -e 下第一個失敗就中止）
+          run node scripts/hook-gate.mjs $S   # #145 鉤子試問法關卡（失敗會留在結果檔，主控交件前必看）
           run node scripts/three/validate-three.mjs $S
           run node scripts/three/layout-check.mjs $S
           run node scripts/three/card-overlap.mjs $S

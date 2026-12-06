@@ -403,7 +403,7 @@ const segsOf = (pts) => pts.slice(0, -1).map((p, i) => [p[0], p[1], pts[i + 1][0
 // ═════ 站 A：晶片底板＋藍圖文字稿（x 0）═════
 FLOOR("a", AX);
 LAY("aChip", [20, 20, AX, 0]); BASE("aChip", "aChip", AX, 0);
-const APX = AX - 18.5;
+const APX = AX - 16;
 LAY("aPaper", [6.4, 8.4, APX + 0.2, -0.2]);
 for (let k = 0; k < 4; k++) BOX(`aPaperS${k}`, "aPaper", APX - 3 + k * 0.12, APX + 3 + k * 0.12, k * 0.06, k * 0.06 + 0.04, -4 - k * 0.1, 4 - k * 0.1, "bpPaper");
 const TEXTLINES = (id, L, x0, x1, z0, z1, y, rows, mat) => {   // 文字行（像程式碼：縮排＋幾個長短不一的字串），無真實文字

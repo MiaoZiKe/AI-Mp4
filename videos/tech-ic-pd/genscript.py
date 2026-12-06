@@ -14,10 +14,10 @@ HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.55"))
 SPEED = float(os.environ.get("TECH_SPEED", "5.20" if os.environ.get("PACE_PROFILE", "v8") == "v8" else "4.70"))
 FOREIGN = set()   # 本片沒有公司卡
 S = [
-("s1", "hook", "驗完的藍圖，現在還是一份文字。怎麼變成真正的電路圖？",
- ["驗完的藍圖", "現在還是一份文字", "怎麼變成", "真正的電路圖？"],
- ["The verified blueprint", "is still just text.", "How does it become", "a real circuit diagram?"],
- [("bp", "藍圖", "hl"), ("text", "一份文字", "hl"), ("how", "怎麼變成", "hl")],
+("s1", "hook", "驗完的藍圖，怎麼變成電路圖？現在它還只是一份文字。",
+ ["驗完的藍圖", "怎麼變成", "電路圖？", "現在它還只是", "一份文字。"],
+ ["The verified blueprint,", "how does it become", "a circuit diagram?", "Right now it is only", "a text file."],
+ [("bp", "藍圖", "hl"), ("how", "怎麼變成", "hl"), ("text", "一份文字", "hl")],
  ["實體設計", "藍圖"], [], 0.0),
 ("s2", "parts", "軟體先把文字，轉成一個個標準小元件，再決定每個元件擺哪裡、線怎麼拉。",
  ["軟體先把文字", "轉成一個個", "標準小元件", "再決定每個元件", "擺哪裡", "線怎麼拉。"],
@@ -143,9 +143,9 @@ P = {}
 # ── s1：A 站：藍圖文字稿（紙疊）浮現 → 念到「怎麼變成」虛線箭頭由紙跑向晶片 ──
 pop("aPaper", "s1:bp", 8); pop("aBpL", "s1:text", 6); pop("aGuide", "s1:how", 6)
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", -7.0, 1.0, 66.0, 38, 1), shot("how", -6.0, 1.0, 62.0, 46, 1)],
+ "shot": [shot("start-30", -10.0, 1.0, 66.0, 38, 1), shot("how", -11.0, 1.0, 62.0, 46, 1)],
  "run": [run("aToChip", "how", "s2:start")],
- "labels": [lab("aPaper", "文字藍圖", "Text blueprint", "blue", "text", "s1:end-3")],
+ "labels": [lab("aPaper", "文字藍圖", "Text blueprint", "blue", "bp", "s1:end-3")],
  "overlay": [card("s1", "ip-hook", "文字藍圖 → 電路圖", "實體設計", {"bp": "bp", "text": "text", "how": "how"}, at="start")]}
 # ── s2：T 站：文字稿進轉換機 → 四排標準小元件沿輸送帶出來，排進待擺放區 ──
 for i in range(4): pop(f"tCell{i}", f"s2:cell+{i * 10}", 3)
@@ -193,10 +193,11 @@ P["s5"] = {"zoom": [{"to": "loop", "at": CC, "dur": 1}],
  "overlay": [card("s5", "ip-loop", "反覆調整：越大調越久", "示意", {"move": "move", "tune": "tune", "big": "big", "long": "long"})]}
 # ── s6：S 站：手繪稿被打叉 → 念到「設計軟體算」軟體視窗升起、方塊與走線自動排出、齒輪轉、游標閃 ──
 pop("sX", "s6:hand+18", 4)
+for l in ["sSheet", "sDraw", "sPen", "sX"]: gone(l, "s6:soft+4", 14)   # 鏡頭推向軟體視窗時手繪稿淡出，不再被左緣裁切
 for l in ["sWin", "sCur", "sGear"]: drop(l, "s6:soft", 18, dy=2.5)
 pop("sRoute", "s6:soft+22", 4)
 P["s6"] = {"zoom": [{"to": "eda", "at": CC, "dur": 1}],
- "shot": [shot("start", SX - 2.0, 4.0, 76.0, 34, 1), shot("soft", SX + 2.0, 4.0, 80.0, 42, 24)],
+ "shot": [shot("start", SX - 8.0, 4.0, 76.0, 34, 1), shot("soft", SX + 2.0, 4.0, 80.0, 42, 24)],
  "run": [run("sCalc", "soft+22", "s7:start"), run("sCurBlink", "soft", "s7:start"), run("sGear", "soft", "s7:start"), run("sGearS", "soft", "s7:start")],
  "labels": [lab("sWin", "設計軟體（示意）", "Design software", "blue", "soft+10", "s6:end-3")],
  "overlay": [card("s6", "ip-eda", "手畫不行：靠設計軟體算", "設計軟體", {"hand": "hand", "soft": "soft", "pay": "pay"})]}
@@ -223,7 +224,7 @@ out = {"slug": SLUG, "title": "IC 上游第 5 集：把藍圖排成電路圖（�
        "channel": {"name": "科技透明圈", "tag": "IC 上游：實體設計", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"},
        "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0.3},
-       "cover": {"title": ["藍圖變電路圖", "怎麼擺、怎麼拉？"], "sub": "實體設計", "frame": 110}, "sample": False, "scenes": scenes}
+       "cover": {"title": ["藍圖要怎麼", "變成電路圖？"], "sub": "", "frame": 110}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
 
 bad = []
