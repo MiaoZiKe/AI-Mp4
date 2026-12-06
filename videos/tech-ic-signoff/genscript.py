@@ -211,7 +211,7 @@ out = {"slug": SLUG, "title": "IC 上游第 6 集：交件前最後驗收（科�
        "channel": {"name": "科技透明圈", "tag": "IC 上游：簽核", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"},
        "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0.3},
-       "cover": {"title": ["交件前驗收", "驗什麼、怎麼驗？"], "sub": "簽核", "frame": 110}, "sample": False, "scenes": scenes}
+       "cover": {"title": ["電路圖排好了", "還要驗什麼？"], "sub": "", "frame": 110}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
 
 bad = []
