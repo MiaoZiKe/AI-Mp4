@@ -1,0 +1,3496 @@
+{
+ "slug": "tech-ic-pd",
+ "title": "IC 上游第 5 集：把藍圖排成電路圖（科技透明圈）",
+ "asOf": "2026/12/06",
+ "stage": "three",
+ "styleVersion": 3,
+ "seriesFirst": true,
+ "_開場豁免": "IC 上游系列主線第 5 集：開場用鉤子大字（#104 精神，不說前一集／上集）→ kicker 寫「IC 上游系列」。validate-three 開場三條若報錯照 IC-3／IC-4 記錄、請上級裁定，不改念稿",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "IC 上游：實體設計",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "藍圖變電路圖",
+    "en": "PHYSICAL DESIGN",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "parts",
+    "label": "標準小元件",
+    "en": "STANDARD CELLS",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "city",
+    "label": "都市規劃",
+    "en": "PLACEMENT",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "trade",
+    "label": "取捨",
+    "en": "TRADE-OFF",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "loop",
+    "label": "反覆調整",
+    "en": "ITERATION",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "eda",
+    "label": "設計軟體",
+    "en": "EDA",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "晶片排線",
+    "en": "CHIP LAYOUT",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "藍圖變電路圖",
+   "怎麼擺、怎麼拉？"
+  ],
+  "sub": "實體設計",
+  "frame": 110
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "驗完的藍圖，還只是一份文字。怎麼變成真正的電路圖？",
+   "tts": "驗完的藍圖，還只是一份文字。怎麼變成真正的電路圖？",
+   "subtitle": {
+    "zh": "驗完的藍圖\n還只是一份文字\n怎麼變成\n真正的電路圖？",
+    "en": "The verified blueprint | is still just text. | How does it become | a real circuit diagram?"
+   },
+   "keywords": [
+    "實體設計",
+    "藍圖"
+   ],
+   "cues": [
+    {
+     "id": "bp",
+     "text": "藍圖",
+     "hl": true
+    },
+    {
+     "id": "text",
+     "text": "一份文字",
+     "hl": true
+    },
+    {
+     "id": "how",
+     "text": "怎麼變成",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "hook": {
+     "kicker": "IC 上游系列",
+     "title": "藍圖怎麼變成電路圖",
+     "size": 56,
+     "top": 196
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": -7.0,
+      "y": 1.0,
+      "d": 66.0,
+      "elev": 38
+     },
+     {
+      "at": "how",
+      "dur": 1,
+      "x": -6.0,
+      "y": 1.0,
+      "d": 44.0,
+      "elev": 46
+     }
+    ],
+    "run": [
+     {
+      "id": "aToChip",
+      "at": "how",
+      "ramp": 12,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "aPaper",
+      "text": "文字藍圖",
+      "en": "Text blueprint",
+      "color": "blue",
+      "at": "text",
+      "until": "s1:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ip-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "文字藍圖 → 電路圖",
+      "tag": "實體設計",
+      "t": {
+       "bp": {
+        "at": "bp"
+       },
+       "text": {
+        "at": "text"
+       },
+       "how": {
+        "at": "how"
+       }
+      },
+      "cut": true
+     }
+    ],
+    "shift": [
+     {
+      "layer": "aFloor",
+      "at": "s2:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aChip",
+      "at": "s2:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aPaper",
+      "at": "s2:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aBpL",
+      "at": "s2:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aGuide",
+      "at": "s2:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tFloor",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tFloor",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPaper",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tPaper",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tLine",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tLine",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBox",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBox",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tConv",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tConv",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tStage",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tStage",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell0",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell0",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell1",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell1",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell2",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell2",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell3",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCell3",
+      "at": "s3:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dFloor",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dFloor",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dChip",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dChip",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dPlot",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dPlot",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse0",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse0",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse1",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse1",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse2",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse2",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse3",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse3",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse4",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse4",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse5",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse5",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse6",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse6",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse7",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse7",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse8",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse8",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse9",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse9",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse10",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse10",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse11",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse11",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse12",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse12",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse13",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse13",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad0",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad0",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad1",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad1",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad2",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad2",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad3",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad3",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad4",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad4",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad5",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad5",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad6",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dRoad6",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lFloor",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lFloor",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBoard",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBoard",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lEnds",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lEnds",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lLong",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lLong",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lShort",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lShort",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lClk",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lClk",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lLate",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lLate",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lOnTime",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lOnTime",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lHeatB",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lHeatB",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk0",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk0",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk1",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk1",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk2",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk2",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk3",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk3",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk4",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk4",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk5",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk5",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk6",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk6",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk7",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk7",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk8",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk8",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lHot",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lHot",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCool",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCool",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rFloor",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rFloor",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSmall",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSmall",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove0",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove1",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove2",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove3",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove3",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute0",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute1",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBig",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBig",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBigBlk",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBigBlk",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove4",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove4",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove5",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove5",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute2",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute3",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute3",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBarS",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBarS",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound0",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound1",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBarB",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBarB",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound2",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound3",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound3",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound4",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound4",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound5",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound5",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound6",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound6",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rLoopS",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rLoopS",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rLoopB",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rLoopB",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sFloor",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sFloor",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sSheet",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sSheet",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sDraw",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sDraw",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sPen",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sPen",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sX",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sX",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sWin",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sWin",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sCur",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sCur",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sRoute",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sRoute",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sGear",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sGear",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFloor",
+      "at": "s1:start-40",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eChip",
+      "at": "s1:start-40",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eCity",
+      "at": "s1:start-40",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eWire",
+      "at": "s1:start-40",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eCheck",
+      "at": "s1:start-40",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eCheckOn",
+      "at": "s1:start-40",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aPaper",
+      "at": "s1:start-40",
+      "until": "s1:bp",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "aBpL",
+      "at": "s1:start-40",
+      "until": "s1:text",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "aGuide",
+      "at": "s1:start-40",
+      "until": "s1:how",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "tCell0",
+      "at": "s1:start-40",
+      "until": "s2:cell+0",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tCell1",
+      "at": "s1:start-40",
+      "until": "s2:cell+10",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tCell2",
+      "at": "s1:start-40",
+      "until": "s2:cell+20",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tCell3",
+      "at": "s1:start-40",
+      "until": "s2:cell+30",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "dPlot",
+      "at": "s1:start-40",
+      "until": "s3:land",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "dHouse0",
+      "at": "s1:start-40",
+      "until": "s3:house+0",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse0",
+      "at": "s1:start-40",
+      "until": "s3:house+0",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse0",
+      "at": "s3:house+15",
+      "until": "s3:house+18",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dHouse1",
+      "at": "s1:start-40",
+      "until": "s3:house+5",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse1",
+      "at": "s1:start-40",
+      "until": "s3:house+5",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse1",
+      "at": "s3:house+20",
+      "until": "s3:house+23",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dHouse2",
+      "at": "s1:start-40",
+      "until": "s3:house+10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse2",
+      "at": "s1:start-40",
+      "until": "s3:house+10",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse2",
+      "at": "s3:house+25",
+      "until": "s3:house+28",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dHouse3",
+      "at": "s1:start-40",
+      "until": "s3:house+15",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse3",
+      "at": "s1:start-40",
+      "until": "s3:house+15",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse3",
+      "at": "s3:house+30",
+      "until": "s3:house+33",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dHouse4",
+      "at": "s1:start-40",
+      "until": "s3:house+20",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse4",
+      "at": "s1:start-40",
+      "until": "s3:house+20",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse4",
+      "at": "s3:house+35",
+      "until": "s3:house+38",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dHouse5",
+      "at": "s1:start-40",
+      "until": "s3:house+25",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse5",
+      "at": "s1:start-40",
+      "until": "s3:house+25",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse5",
+      "at": "s3:house+40",
+      "until": "s3:house+43",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dHouse6",
+      "at": "s1:start-40",
+      "until": "s3:house+30",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse6",
+      "at": "s1:start-40",
+      "until": "s3:house+30",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse6",
+      "at": "s3:house+45",
+      "until": "s3:house+48",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dHouse7",
+      "at": "s1:start-40",
+      "until": "s3:house+35",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse7",
+      "at": "s1:start-40",
+      "until": "s3:house+35",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse7",
+      "at": "s3:house+50",
+      "until": "s3:house+53",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dHouse8",
+      "at": "s1:start-40",
+      "until": "s3:house+40",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse8",
+      "at": "s1:start-40",
+      "until": "s3:house+40",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse8",
+      "at": "s3:house+55",
+      "until": "s3:house+58",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dHouse9",
+      "at": "s1:start-40",
+      "until": "s3:house+45",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse9",
+      "at": "s1:start-40",
+      "until": "s3:house+45",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse9",
+      "at": "s3:house+60",
+      "until": "s3:house+63",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dHouse10",
+      "at": "s1:start-40",
+      "until": "s3:house+50",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse10",
+      "at": "s1:start-40",
+      "until": "s3:house+50",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse10",
+      "at": "s3:house+65",
+      "until": "s3:house+68",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dHouse11",
+      "at": "s1:start-40",
+      "until": "s3:house+55",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse11",
+      "at": "s1:start-40",
+      "until": "s3:house+55",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse11",
+      "at": "s3:house+70",
+      "until": "s3:house+73",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dHouse12",
+      "at": "s1:start-40",
+      "until": "s3:house+60",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse12",
+      "at": "s1:start-40",
+      "until": "s3:house+60",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse12",
+      "at": "s3:house+75",
+      "until": "s3:house+78",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dHouse13",
+      "at": "s1:start-40",
+      "until": "s3:house+65",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHouse13",
+      "at": "s1:start-40",
+      "until": "s3:house+65",
+      "dur": 16,
+      "dy": 5.0
+     },
+     {
+      "layer": "dHouse13",
+      "at": "s3:house+80",
+      "until": "s3:house+83",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dRoad0",
+      "at": "s1:start-40",
+      "until": "s3:road+0",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dRoad1",
+      "at": "s1:start-40",
+      "until": "s3:road+6",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dRoad2",
+      "at": "s1:start-40",
+      "until": "s3:road+12",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dRoad3",
+      "at": "s1:start-40",
+      "until": "s3:road+18",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dRoad4",
+      "at": "s1:start-40",
+      "until": "s3:road+24",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dRoad5",
+      "at": "s1:start-40",
+      "until": "s3:road+30",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dRoad6",
+      "at": "s1:start-40",
+      "until": "s3:road+36",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "lBoard",
+      "at": "s4:crowd",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lEnds",
+      "at": "s4:crowd",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lLong",
+      "at": "s4:crowd",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lShort",
+      "at": "s4:crowd",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lClk",
+      "at": "s4:crowd",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lLate",
+      "at": "s4:crowd",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lOnTime",
+      "at": "s4:crowd",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lShort",
+      "at": "s1:start-40",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lOnTime",
+      "at": "s1:start-40",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lLate",
+      "at": "s1:start-40",
+      "until": "s4:late",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "lHeatB",
+      "at": "s1:start-40",
+      "until": "s4:crowd",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lHot",
+      "at": "s1:start-40",
+      "until": "s4:crowd",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk0",
+      "at": "s1:start-40",
+      "until": "s4:crowd",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk1",
+      "at": "s1:start-40",
+      "until": "s4:crowd",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk2",
+      "at": "s1:start-40",
+      "until": "s4:crowd",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk3",
+      "at": "s1:start-40",
+      "until": "s4:crowd",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk4",
+      "at": "s1:start-40",
+      "until": "s4:crowd",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk5",
+      "at": "s1:start-40",
+      "until": "s4:crowd",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk6",
+      "at": "s1:start-40",
+      "until": "s4:crowd",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk7",
+      "at": "s1:start-40",
+      "until": "s4:crowd",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk8",
+      "at": "s1:start-40",
+      "until": "s4:crowd",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lHot",
+      "at": "s4:crowd",
+      "until": "s4:hot",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "lCool",
+      "at": "s1:start-40",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBlk0",
+      "at": "s1:start-40",
+      "until": "s8:start+400",
+      "dur": 1,
+      "dx": 1.64,
+      "dz": 1.64
+     },
+     {
+      "layer": "lBlk1",
+      "at": "s1:start-40",
+      "until": "s8:start+400",
+      "dur": 1,
+      "dx": 0,
+      "dz": 1.64
+     },
+     {
+      "layer": "lBlk2",
+      "at": "s1:start-40",
+      "until": "s8:start+400",
+      "dur": 1,
+      "dx": -1.64,
+      "dz": 1.64
+     },
+     {
+      "layer": "lBlk3",
+      "at": "s1:start-40",
+      "until": "s8:start+400",
+      "dur": 1,
+      "dx": 1.64,
+      "dz": 0
+     },
+     {
+      "layer": "lBlk4",
+      "at": "s1:start-40",
+      "until": "s8:start+400",
+      "dur": 1,
+      "dx": 0,
+      "dz": 0
+     },
+     {
+      "layer": "lBlk5",
+      "at": "s1:start-40",
+      "until": "s8:start+400",
+      "dur": 1,
+      "dx": -1.64,
+      "dz": 0
+     },
+     {
+      "layer": "lBlk6",
+      "at": "s1:start-40",
+      "until": "s8:start+400",
+      "dur": 1,
+      "dx": 1.64,
+      "dz": -1.64
+     },
+     {
+      "layer": "lBlk7",
+      "at": "s1:start-40",
+      "until": "s8:start+400",
+      "dur": 1,
+      "dx": 0,
+      "dz": -1.64
+     },
+     {
+      "layer": "lBlk8",
+      "at": "s1:start-40",
+      "until": "s8:start+400",
+      "dur": 1,
+      "dx": -1.64,
+      "dz": -1.64
+     },
+     {
+      "layer": "rBig",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBigBlk",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove4",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove5",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute2",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute3",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBarB",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rLoopB",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound2",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound3",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound4",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound5",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound6",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSmall",
+      "at": "s5:big",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove0",
+      "at": "s5:big",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove1",
+      "at": "s5:big",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove2",
+      "at": "s5:big",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove3",
+      "at": "s5:big",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute0",
+      "at": "s5:big",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute1",
+      "at": "s5:big",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBarS",
+      "at": "s5:big",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rLoopS",
+      "at": "s5:big",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound0",
+      "at": "s5:big",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRound1",
+      "at": "s5:big",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute1",
+      "at": "s1:start-40",
+      "until": "s5:tune+12",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute0",
+      "at": "s5:move",
+      "until": "s5:tune",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute0",
+      "at": "s5:tune",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute2",
+      "at": "s1:start-40",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute3",
+      "at": "s5:big",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rRoute3",
+      "at": "s1:start-40",
+      "until": "s5:big",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rMove0",
+      "at": "s5:move",
+      "until": "s5:tune",
+      "dur": 12,
+      "dx": 0.6
+     },
+     {
+      "layer": "rMove1",
+      "at": "s5:move",
+      "until": "s5:tune",
+      "dur": 12,
+      "dx": -0.5
+     },
+     {
+      "layer": "rRound0",
+      "at": "s1:start-40",
+      "until": "s5:move+6",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "rRound1",
+      "at": "s1:start-40",
+      "until": "s5:tune+12",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "rRound2",
+      "at": "s1:start-40",
+      "until": "s5:big+0",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "rRound3",
+      "at": "s1:start-40",
+      "until": "s5:big+12",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "rRound4",
+      "at": "s1:start-40",
+      "until": "s5:big+24",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "rRound5",
+      "at": "s1:start-40",
+      "until": "s5:big+36",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "rRound6",
+      "at": "s1:start-40",
+      "until": "s5:big+48",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "sX",
+      "at": "s1:start-40",
+      "until": "s6:hand+18",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "sWin",
+      "at": "s1:start-40",
+      "until": "s6:soft",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sWin",
+      "at": "s1:start-40",
+      "until": "s6:soft",
+      "dur": 18,
+      "dy": 2.5
+     },
+     {
+      "layer": "sWin",
+      "at": "s6:soft+17",
+      "until": "s6:soft+20",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "sCur",
+      "at": "s1:start-40",
+      "until": "s6:soft",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sCur",
+      "at": "s1:start-40",
+      "until": "s6:soft",
+      "dur": 18,
+      "dy": 2.5
+     },
+     {
+      "layer": "sCur",
+      "at": "s6:soft+17",
+      "until": "s6:soft+20",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "sGear",
+      "at": "s1:start-40",
+      "until": "s6:soft",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "sGear",
+      "at": "s1:start-40",
+      "until": "s6:soft",
+      "dur": 18,
+      "dy": 2.5
+     },
+     {
+      "layer": "sGear",
+      "at": "s6:soft+17",
+      "until": "s6:soft+20",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "sRoute",
+      "at": "s1:start-40",
+      "until": "s6:soft+22",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "eCheckOn",
+      "at": "s1:start-40",
+      "until": "s7:check+8",
+      "opacity": 0,
+      "dur": 4
+     }
+    ]
+   },
+   "durationSec": 4.78,
+   "holdSec": 0.55,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s2",
+   "beat": "parts",
+   "para": 2,
+   "narration": "軟體先把文字，轉成一個個標準小元件，再決定每個元件擺哪裡、線怎麼拉。",
+   "tts": "軟體先把文字，轉成一個個標準小元件，再決定每個元件擺哪裡、線怎麼拉。",
+   "subtitle": {
+    "zh": "軟體先把文字\n轉成一個個\n標準小元件\n再決定每個元件\n擺哪裡\n線怎麼拉。",
+    "en": "Software first turns the text | into one by one | standard small parts, | then decides where each part | goes | and how wires run."
+   },
+   "keywords": [
+    "標準小元件",
+    "擺位置",
+    "拉線"
+   ],
+   "cues": [
+    {
+     "id": "soft",
+     "text": "軟體先把文字",
+     "hl": true
+    },
+    {
+     "id": "cell",
+     "text": "標準小元件",
+     "hl": true
+    },
+    {
+     "id": "place",
+     "text": "擺哪裡",
+     "hl": true
+    },
+    {
+     "id": "wire",
+     "text": "線怎麼拉",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "開源晶片實體設計流程、學術論文（擺放與拉線）"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "parts",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 58.0,
+      "y": 1.5,
+      "d": 66.0,
+      "elev": 32
+     },
+     {
+      "at": "cell",
+      "dur": 24,
+      "x": 68.0,
+      "y": 1.0,
+      "d": 36.0,
+      "elev": 42
+     }
+    ],
+    "run": [
+     {
+      "id": "tGear",
+      "at": "start",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "tFeed",
+      "at": "soft",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "tBelt",
+      "at": "soft",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "tOutA",
+      "at": "cell",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "tOutB",
+      "at": "cell+8",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "tOutC",
+      "at": "cell+16",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "tOutP",
+      "at": "cell+24",
+      "ramp": 12,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "tStage",
+      "text": "標準小元件",
+      "en": "Standard cells",
+      "color": "blue",
+      "at": "cell+10",
+      "until": "s2:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ip-parts",
+      "at": "voice-3",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "文字 → 標準小元件 → 擺放、拉線",
+      "tag": "示意",
+      "t": {
+       "soft": {
+        "at": "soft"
+       },
+       "cell": {
+        "at": "cell"
+       },
+       "place": {
+        "at": "place"
+       },
+       "wire": {
+        "at": "wire"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.47,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s3",
+   "beat": "city",
+   "para": 3,
+   "narration": "像都市規劃。一小塊地，要塞進數不清的房子，還得拉好道路。",
+   "tts": "像都市規劃。一小塊地，要塞進數不清的房子，還得拉好道路。",
+   "subtitle": {
+    "zh": "像都市規劃\n一小塊地\n要塞進數不清的房子\n還得拉好道路。",
+    "en": "It's like city planning: | one small plot of land | must fit countless houses | and also have roads laid."
+   },
+   "keywords": [
+    "都市規劃",
+    "比喻"
+   ],
+   "cues": [
+    {
+     "id": "city",
+     "text": "都市規劃",
+     "hl": true
+    },
+    {
+     "id": "land",
+     "text": "一小塊地",
+     "hl": true
+    },
+    {
+     "id": "house",
+     "text": "數不清的房子",
+     "hl": true
+    },
+    {
+     "id": "road",
+     "text": "拉好道路",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫，不是量測"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "city",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 120,
+      "y": 0.5,
+      "d": 42.0,
+      "elev": 56
+     },
+     {
+      "at": "house",
+      "dur": 24,
+      "x": 120,
+      "y": 0.5,
+      "d": 36.0,
+      "elev": 62
+     }
+    ],
+    "run": [
+     {
+      "id": "dRoadGlow",
+      "at": "road",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "dCar0",
+      "at": "road+30",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "dCar1",
+      "at": "road+36",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "dCar2",
+      "at": "road+42",
+      "ramp": 12,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "dChip",
+      "text": "一小塊地（示意）",
+      "en": "A small plot",
+      "color": "blue",
+      "at": "land",
+      "until": "s3:house+60",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ip-city",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "都市規劃：塞房子、拉道路",
+      "tag": "比喻",
+      "t": {
+       "city": {
+        "at": "city"
+       },
+       "land": {
+        "at": "land"
+       },
+       "house": {
+        "at": "house"
+       },
+       "road": {
+        "at": "road"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.32,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s4",
+   "beat": "trade",
+   "para": 4,
+   "narration": "路太長，車會遲到。線拉太長，訊號就趕不上節拍。房子太擠，會過熱。元件擠在一起，晶片就會發燙。",
+   "tts": "路太長，車會遲到。線拉太長，訊號就趕不上節拍。房子太擠，會過熱。元件擠在一起，晶片就會發燙。",
+   "subtitle": {
+    "zh": "路太長\n車會遲到\n線拉太長\n訊號就趕不上節拍\n房子太擠\n會過熱\n元件擠在一起\n晶片就會發燙。",
+    "en": "A road too long, | the car arrives late. | A wire too long, | and the signal misses the beat. | Houses too crowded, | it overheats. | Parts packed together, | the chip gets hot."
+   },
+   "keywords": [
+    "遲到",
+    "發燙"
+   ],
+   "cues": [
+    {
+     "id": "longroad",
+     "text": "路太長",
+     "hl": true
+    },
+    {
+     "id": "late",
+     "text": "車會遲到",
+     "hl": true
+    },
+    {
+     "id": "wire",
+     "text": "線拉太長",
+     "hl": true
+    },
+    {
+     "id": "clk",
+     "text": "趕不上節拍",
+     "hl": true
+    },
+    {
+     "id": "crowd",
+     "text": "房子太擠",
+     "hl": true
+    },
+    {
+     "id": "hot",
+     "text": "會過熱",
+     "hl": true
+    },
+    {
+     "id": "chip",
+     "text": "元件擠在一起",
+     "hl": true
+    },
+    {
+     "id": "burn",
+     "text": "發燙",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "學術論文（擺放目標：線長、壅塞、時序、功耗）",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "trade",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 171.5,
+      "y": 1.5,
+      "d": 62.0,
+      "elev": 42
+     },
+     {
+      "at": "wire",
+      "dur": 24,
+      "x": 171.0,
+      "y": 1.5,
+      "d": 34.0,
+      "elev": 38
+     },
+     {
+      "at": "crowd",
+      "dur": 1,
+      "x": 190.0,
+      "y": 1.5,
+      "d": 36.0,
+      "elev": 50
+     },
+     {
+      "at": "chip",
+      "dur": 24,
+      "x": 190.0,
+      "y": 1.5,
+      "d": 26.0,
+      "elev": 52
+     }
+    ],
+    "run": [
+     {
+      "id": "lCarLong",
+      "at": "longroad",
+      "ramp": 12,
+      "until": "s4:crowd"
+     },
+     {
+      "id": "lTick",
+      "at": "wire",
+      "ramp": 12,
+      "until": "s4:crowd"
+     },
+     {
+      "id": "lLateBlink",
+      "at": "late",
+      "ramp": 12,
+      "until": "s4:crowd"
+     },
+     {
+      "id": "lHotGlow",
+      "at": "hot",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
+      "id": "lHotBub",
+      "at": "hot",
+      "ramp": 12,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "lClk",
+      "text": "節拍（示意）",
+      "en": "Clock beat",
+      "color": "blue",
+      "at": "wire",
+      "until": "s4:crowd-4",
+      "cut": true
+     },
+     {
+      "part": "lHot",
+      "text": "擠在一起：發熱（示意）",
+      "en": "Crowded: hot",
+      "color": "amber",
+      "at": "hot",
+      "until": "s4:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ip-trade",
+      "at": "voice-3",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "太長會遲到、太擠會發燙",
+      "tag": "取捨",
+      "t": {
+       "longroad": {
+        "at": "longroad"
+       },
+       "late": {
+        "at": "late"
+       },
+       "wire": {
+        "at": "wire"
+       },
+       "clk": {
+        "at": "clk"
+       },
+       "crowd": {
+        "at": "crowd"
+       },
+       "hot": {
+        "at": "hot"
+       },
+       "chip": {
+        "at": "chip"
+       },
+       "burn": {
+        "at": "burn"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 8.01,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s5",
+   "beat": "loop",
+   "para": 5,
+   "narration": "所以擺位置和拉線，要反覆調整。晶片越大，調得越久。",
+   "tts": "所以擺位置和拉線，要反覆調整。晶片越大，調得越久。",
+   "subtitle": {
+    "zh": "所以擺位置\n和拉線\n要反覆調整\n晶片越大\n調得越久。",
+    "en": "So placing parts | and routing wires | must be tuned again and again. | The bigger the chip, | the longer the tuning."
+   },
+   "keywords": [
+    "反覆調整"
+   ],
+   "cues": [
+    {
+     "id": "move",
+     "text": "擺位置",
+     "hl": true
+    },
+    {
+     "id": "tune",
+     "text": "反覆調整",
+     "hl": true
+    },
+    {
+     "id": "big",
+     "text": "晶片越大",
+     "hl": true
+    },
+    {
+     "id": "long",
+     "text": "調得越久",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "開源晶片實體設計流程、學術論文",
+    "示意動畫，輪數不是實測"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "loop",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 229.5,
+      "y": 1.0,
+      "d": 24.0,
+      "elev": 52
+     },
+     {
+      "at": "big",
+      "dur": 1,
+      "x": 248.5,
+      "y": 1.0,
+      "d": 34.0,
+      "elev": 52
+     }
+    ],
+    "run": [
+     {
+      "id": "rLoopS",
+      "at": "start",
+      "ramp": 12,
+      "until": "s5:big"
+     },
+     {
+      "id": "rRoundS",
+      "at": "move",
+      "ramp": 12,
+      "until": "s5:big"
+     },
+     {
+      "id": "rLoopB",
+      "at": "big",
+      "ramp": 12,
+      "until": "s6:start"
+     },
+     {
+      "id": "rRoundB",
+      "at": "big",
+      "ramp": 12,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "rSmall",
+      "text": "小晶片（示意）",
+      "en": "Small chip",
+      "color": "blue",
+      "at": "start",
+      "until": "s5:big-4",
+      "cut": true
+     },
+     {
+      "part": "rBig",
+      "text": "大晶片：輪數更多（示意）",
+      "en": "Big chip: more rounds",
+      "color": "amber",
+      "at": "big",
+      "until": "s5:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ip-loop",
+      "at": "voice-3",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "反覆調整：越大調越久",
+      "tag": "示意",
+      "t": {
+       "move": {
+        "at": "move"
+       },
+       "tune": {
+        "at": "tune"
+       },
+       "big": {
+        "at": "big"
+       },
+       "long": {
+        "at": "long"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.74,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s6",
+   "beat": "eda",
+   "para": 6,
+   "narration": "這一步沒辦法手畫，全靠設計軟體算，也是晶片公司，大多要花錢買設計軟體的原因。",
+   "tts": "這一步沒辦法手畫，全靠設計軟體算，也是晶片公司，大多要花錢買設計軟體的原因。",
+   "subtitle": {
+    "zh": "這一步沒辦法手畫\n全靠設計軟體算\n也是晶片公司\n大多要花錢買\n設計軟體的原因。",
+    "en": "This step can't be drawn by hand; | it's all computed by design software, | which is why chip companies | mostly pay for | design software."
+   },
+   "keywords": [
+    "設計軟體"
+   ],
+   "cues": [
+    {
+     "id": "hand",
+     "text": "沒辦法手畫",
+     "hl": true
+    },
+    {
+     "id": "soft",
+     "text": "設計軟體算",
+     "hl": true
+    },
+    {
+     "id": "pay",
+     "text": "花錢買",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "各家設計軟體官網產品頁",
+    "開源流程亦存在，故寫「大多」"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "eda",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 298.0,
+      "y": 4.0,
+      "d": 56.0,
+      "elev": 22
+     },
+     {
+      "at": "soft",
+      "dur": 24,
+      "x": 303.0,
+      "y": 7.0,
+      "d": 24.0,
+      "elev": 10
+     },
+     {
+      "at": "pay",
+      "dur": 24,
+      "x": 313.0,
+      "y": 3.5,
+      "d": 18.0,
+      "elev": 10
+     }
+    ],
+    "run": [
+     {
+      "id": "sCalc",
+      "at": "soft+22",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "sCurBlink",
+      "at": "soft",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "sGear",
+      "at": "soft",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "sGearS",
+      "at": "soft",
+      "ramp": 12,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "sWin",
+      "text": "設計軟體（示意）",
+      "en": "Design software",
+      "color": "blue",
+      "at": "soft+10",
+      "until": "s6:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ip-eda",
+      "at": "voice-3",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "手畫不行：靠設計軟體算",
+      "tag": "設計軟體",
+      "t": {
+       "hand": {
+        "at": "hand"
+       },
+       "soft": {
+        "at": "soft"
+       },
+       "pay": {
+        "at": "pay"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.24,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s7",
+   "beat": "end",
+   "para": 7,
+   "narration": "排好之後，交件前還有一次總驗收。留言「晶片排線」，我把完整解說傳給你。",
+   "tts": "排好之後，交件前還有一次總驗收。留言「晶片排線」，我把完整解說傳給你。",
+   "subtitle": {
+    "zh": "排好之後\n交件前還有\n一次總驗收\n留言「晶片排線」\n我把完整解說\n傳給你。",
+    "en": "Once it's laid out, | before handing it in | there's one final check. | Comment \"chip layout\" | and I'll send you | the full explainer."
+   },
+   "keywords": [
+    "晶片排線"
+   ],
+   "cues": [
+    {
+     "id": "done",
+     "text": "排好之後",
+     "hl": true
+    },
+    {
+     "id": "check",
+     "text": "總驗收",
+     "hl": true
+    },
+    {
+     "id": "kw",
+     "text": "晶片排線",
+     "hl": true
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "end",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 360,
+      "y": 2.0,
+      "d": 56.0,
+      "elev": 38
+     },
+     {
+      "at": "check",
+      "dur": 24,
+      "x": 371.0,
+      "y": 6.0,
+      "d": 20.0,
+      "elev": 10
+     }
+    ],
+    "run": [
+     {
+      "id": "eWireGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s8:start+90"
+     },
+     {
+      "id": "eSig0",
+      "at": "start",
+      "ramp": 12,
+      "until": "s8:start+90"
+     },
+     {
+      "id": "eSig1",
+      "at": "start+8",
+      "ramp": 12,
+      "until": "s8:start+90"
+     },
+     {
+      "id": "eSig2",
+      "at": "start+16",
+      "ramp": 12,
+      "until": "s8:start+90"
+     },
+     {
+      "id": "eCheckGlow",
+      "at": "check+8",
+      "ramp": 12,
+      "until": "s8:start+90"
+     }
+    ],
+    "labels": [
+     {
+      "part": "eWire",
+      "text": "排好的電路圖（示意）",
+      "en": "Finished layout",
+      "color": "blue",
+      "at": "done",
+      "until": "s7:check-4",
+      "cut": true
+     },
+     {
+      "part": "eCheck",
+      "text": "總驗收（預告）",
+      "en": "Final check",
+      "color": "amber",
+      "at": "check+10",
+      "until": "s7:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ip-end",
+      "at": "start",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "排好 → 總驗收",
+      "tag": "留言",
+      "t": {
+       "done": {
+        "at": "done"
+       },
+       "check": {
+        "at": "check"
+       },
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.28,
+   "holdSec": 0.55,
+   "headSec": 0.15
+  },
+  {
+   "id": "s8",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "trail": [
+      "擺位置、拉線",
+      "排好再總驗收"
+     ],
+     "comment": "晶片排線",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}
