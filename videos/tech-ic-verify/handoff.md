@@ -21,3 +21,8 @@
 - 要同步改：script.md 第 6 幕畫面標籤（現在寫「無公司名」）、頭部說明「畫面不放任何公司名稱與 LOGO」、videos/tech-ic-verify/assets.md 記三個 LOGO 來源、research.md。
 - 改完要重跑：genscript、silent-timeline、validate、layout-check、card-overlap（LOGO 不能壓字、壓線），再用現有 take 重出有聲預覽（ci/voiced 分支 ci-job.txt 指向 take2.t110.wav，不送 TTS）。
 - 注意：hook-gate 只檢查 s1 與封面，補 LOGO 不影響。
+
+## 12-07 補 LOGO 完成（claude/tech-ic-verify-logo → ci/voiced/tech-ic-verify-p3）
+- 新成片 ci/voiced/tech-ic-verify-p3 c8fe937 `out-preview/tech-ic-verify-voiced-preview.mp4`：52.133 秒，md5 9a56ee7b8158f38cb50853dbe4d2c0b3；音軌封包 md5 與 p2 相同（ea8285fb…），沒重配音。
+- 真實時間軸 LOGO 亮起：新思約 39.7 秒、益華約 40.2 秒、西門子約 40.8 秒（本檔上方「念到時間」表是靜音估計，與有聲成片差約 3 秒）。截圖 videos/tech-ic-verify/logo-frames/。
+- 關卡：hook-gate 過；奇偶交替 O 全幕 0.0；E 平均 2.6–3.1（依裁定不擋，workflow 因 E 結束碼 1，成片已提交）；卡片重疊 0 error 0 warning；版面 0 error；轉文字比稿 7 幕全過；語速 4.47（同 p2，Andy 核准時已知）。
