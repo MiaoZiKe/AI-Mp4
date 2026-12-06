@@ -14,8 +14,8 @@ HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.55"))
 SPEED = float(os.environ.get("TECH_SPEED", "5.20" if os.environ.get("PACE_PROFILE", "v8") == "v8" else "4.70"))
 FOREIGN = set()   # 本片沒有公司卡
 S = [
-("s1", "hook", "驗完的藍圖，還只是一份文字。怎麼變成真正的電路圖？",
- ["驗完的藍圖", "還只是一份文字", "怎麼變成", "真正的電路圖？"],
+("s1", "hook", "驗完的藍圖，現在還是一份文字。怎麼變成真正的電路圖？",
+ ["驗完的藍圖", "現在還是一份文字", "怎麼變成", "真正的電路圖？"],
  ["The verified blueprint", "is still just text.", "How does it become", "a real circuit diagram?"],
  [("bp", "藍圖", "hl"), ("text", "一份文字", "hl"), ("how", "怎麼變成", "hl")],
  ["實體設計", "藍圖"], [], 0.0),
