@@ -1,0 +1,801 @@
+{
+ "version": 2,
+ "slug": "tech-ic-signoff",
+ "fps": 30,
+ "totalFrames": 1355,
+ "totalSec": 45.17,
+ "gapSec": 0,
+ "transitionFrames": 0,
+ "silent": true,
+ "_說明": "無聲時間軸（scripts/three/silent-timeline.mjs 依 durationSec 估算，字平均排開）；有配音後 tts-take → align 會覆蓋",
+ "scenes": [
+  {
+   "id": "s1",
+   "audio": null,
+   "audioFrame": 0,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 0,
+   "durationFrames": 167,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 0,
+   "voiceEndFrame": 150,
+   "stillFrame": 166,
+   "subtitleWindow": [
+    0,
+    169
+   ],
+   "sourceWindow": [
+    0,
+    167
+   ],
+   "lines": [
+    {
+     "text": "電路圖排好了",
+     "start": 0,
+     "chars": [
+      0,
+      4,
+      10,
+      15,
+      21,
+      27
+     ]
+    },
+    {
+     "text": "能直接交給工廠嗎",
+     "start": 31,
+     "chars": [
+      33,
+      38,
+      44,
+      50,
+      56,
+      61,
+      67,
+      73
+     ]
+    },
+    {
+     "text": "還不行",
+     "start": 77,
+     "chars": [
+      79,
+      85,
+      90
+     ]
+    },
+    {
+     "text": "要先過最後一關驗收。",
+     "start": 94,
+     "chars": [
+      96,
+      102,
+      108,
+      113,
+      119,
+      125,
+      131,
+      136,
+      142,
+      142
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "簽核",
+     "start": 0
+    },
+    {
+     "text": "驗收",
+     "start": 136
+    }
+   ],
+   "cues": [
+    {
+     "id": "circuit",
+     "text": "電路圖排好了",
+     "frame": 0
+    },
+    {
+     "id": "no",
+     "text": "還不行",
+     "frame": 81
+    },
+    {
+     "id": "check",
+     "text": "最後一關驗收",
+     "frame": 115
+    }
+   ],
+   "sub": "電路圖排好了\n能直接交給工廠嗎\n還不行\n要先過最後一關驗收。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s2",
+   "audio": null,
+   "audioFrame": 172,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 167,
+   "durationFrames": 304,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 172,
+   "voiceEndFrame": 454,
+   "stillFrame": 470,
+   "subtitleWindow": [
+    169,
+    473
+   ],
+   "sourceWindow": [
+    167,
+    471
+   ],
+   "lines": [
+    {
+     "text": "這一關叫簽核",
+     "start": 169,
+     "chars": [
+      170,
+      176,
+      182,
+      187,
+      193,
+      199
+     ]
+    },
+    {
+     "text": "要驗四件事",
+     "start": 203,
+     "chars": [
+      205,
+      210,
+      216,
+      222,
+      228
+     ]
+    },
+    {
+     "text": "訊號會不會遲到",
+     "start": 231,
+     "chars": [
+      233,
+      239,
+      245,
+      251,
+      256,
+      262,
+      268
+     ]
+    },
+    {
+     "text": "耗電有沒有超標",
+     "start": 272,
+     "chars": [
+      274,
+      279,
+      285,
+      291,
+      297,
+      302,
+      308
+     ]
+    },
+    {
+     "text": "線和線有沒有靠太近",
+     "start": 312,
+     "chars": [
+      314,
+      320,
+      325,
+      331,
+      337,
+      343,
+      348,
+      354,
+      360
+     ]
+    },
+    {
+     "text": "排出來的電路圖",
+     "start": 364,
+     "chars": [
+      366,
+      371,
+      377,
+      383,
+      389,
+      394,
+      400
+     ]
+    },
+    {
+     "text": "跟藍圖對不對得上。",
+     "start": 404,
+     "chars": [
+      406,
+      412,
+      417,
+      423,
+      429,
+      435,
+      440,
+      446,
+      446
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "簽核",
+     "start": 193
+    },
+    {
+     "text": "四件事",
+     "start": 216
+    }
+   ],
+   "cues": [
+    {
+     "id": "sign",
+     "text": "簽核",
+     "frame": 195
+    },
+    {
+     "id": "time",
+     "text": "訊號會不會遲到",
+     "frame": 235
+    },
+    {
+     "id": "power",
+     "text": "耗電有沒有超標",
+     "frame": 276
+    },
+    {
+     "id": "space",
+     "text": "線和線有沒有靠太近",
+     "frame": 316
+    },
+    {
+     "id": "match",
+     "text": "跟藍圖對不對得上",
+     "frame": 408
+    }
+   ],
+   "sub": "這一關叫簽核\n要驗四件事\n訊號會不會遲到\n耗電有沒有超標\n線和線有沒有靠太近\n排出來的電路圖\n跟藍圖對不對得上。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s3",
+   "audio": null,
+   "audioFrame": 476,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 471,
+   "durationFrames": 212,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 476,
+   "voiceEndFrame": 666,
+   "stillFrame": 682,
+   "subtitleWindow": [
+    473,
+    685
+   ],
+   "sourceWindow": [
+    471,
+    683
+   ],
+   "lines": [
+    {
+     "text": "像交屋前驗屋",
+     "start": 473,
+     "chars": [
+      474,
+      480,
+      486,
+      491,
+      497,
+      503
+     ]
+    },
+    {
+     "text": "水電 門窗",
+     "start": 507,
+     "chars": [
+      509,
+      514,
+      514,
+      520,
+      526
+     ]
+    },
+    {
+     "text": "一項項打勾",
+     "start": 530,
+     "chars": [
+      532,
+      537,
+      543,
+      549,
+      555
+     ]
+    },
+    {
+     "text": "全過才簽名",
+     "start": 558,
+     "chars": [
+      560,
+      566,
+      572,
+      578,
+      583
+     ]
+    },
+    {
+     "text": "晶片只要一項沒過",
+     "start": 587,
+     "chars": [
+      589,
+      595,
+      601,
+      606,
+      612,
+      618,
+      624,
+      629
+     ]
+    },
+    {
+     "text": "就不能交件。",
+     "start": 633,
+     "chars": [
+      635,
+      641,
+      647,
+      652,
+      658,
+      658
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "驗屋",
+     "start": 497
+    },
+    {
+     "text": "打勾",
+     "start": 549
+    }
+   ],
+   "cues": [
+    {
+     "id": "house",
+     "text": "交屋前驗屋",
+     "frame": 482
+    },
+    {
+     "id": "tick",
+     "text": "一項項打勾",
+     "frame": 534
+    },
+    {
+     "id": "sign",
+     "text": "全過才簽名",
+     "frame": 562
+    },
+    {
+     "id": "fail",
+     "text": "只要一項沒過",
+     "frame": 603
+    },
+    {
+     "id": "stop",
+     "text": "不能交件",
+     "frame": 643
+    }
+   ],
+   "sub": "像交屋前驗屋\n水電 門窗\n一項項打勾\n全過才簽名\n晶片只要一項沒過\n就不能交件。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s4",
+   "audio": null,
+   "audioFrame": 688,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 683,
+   "durationFrames": 252,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 688,
+   "voiceEndFrame": 918,
+   "stillFrame": 934,
+   "subtitleWindow": [
+    685,
+    937
+   ],
+   "sourceWindow": [
+    683,
+    935
+   ],
+   "lines": [
+    {
+     "text": "設計時",
+     "start": 685,
+     "chars": [
+      686,
+      692,
+      698
+     ]
+    },
+    {
+     "text": "還會先留一些",
+     "start": 701,
+     "chars": [
+      703,
+      709,
+      715,
+      721,
+      726,
+      732
+     ]
+    },
+    {
+     "text": "測試用的電路",
+     "start": 736,
+     "chars": [
+      738,
+      744,
+      749,
+      755,
+      761,
+      767
+     ]
+    },
+    {
+     "text": "像在牆上預留檢修孔",
+     "start": 770,
+     "chars": [
+      772,
+      778,
+      784,
+      790,
+      795,
+      801,
+      807,
+      813,
+      818
+     ]
+    },
+    {
+     "text": "晶片做好以後",
+     "start": 822,
+     "chars": [
+      824,
+      830,
+      836,
+      841,
+      847,
+      853
+     ]
+    },
+    {
+     "text": "要檢查",
+     "start": 857,
+     "chars": [
+      859,
+      864,
+      870
+     ]
+    },
+    {
+     "text": "就能從這裡下手。",
+     "start": 874,
+     "chars": [
+      876,
+      882,
+      887,
+      893,
+      899,
+      905,
+      910,
+      910
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "測試電路",
+     "start": 685
+    },
+    {
+     "text": "檢修孔",
+     "start": 807
+    }
+   ],
+   "cues": [
+    {
+     "id": "chip",
+     "text": "測試用的電路",
+     "frame": 740
+    },
+    {
+     "id": "wall",
+     "text": "牆上預留",
+     "frame": 786
+    },
+    {
+     "id": "hatch",
+     "text": "檢修孔",
+     "frame": 809
+    },
+    {
+     "id": "test",
+     "text": "從這裡下手",
+     "frame": 889
+    }
+   ],
+   "sub": "設計時\n還會先留一些\n測試用的電路\n像在牆上預留檢修孔\n晶片做好以後\n要檢查\n就能從這裡下手。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s5",
+   "audio": null,
+   "audioFrame": 940,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 935,
+   "durationFrames": 142,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 940,
+   "voiceEndFrame": 1060,
+   "stillFrame": 1076,
+   "subtitleWindow": [
+    937,
+    1079
+   ],
+   "sourceWindow": [
+    935,
+    1077
+   ],
+   "lines": [
+    {
+     "text": "這些測試用的電路",
+     "start": 937,
+     "chars": [
+      938,
+      944,
+      949,
+      955,
+      961,
+      967,
+      972,
+      978
+     ]
+    },
+    {
+     "text": "在哪一關放進去",
+     "start": 982,
+     "chars": [
+      984,
+      989,
+      995,
+      1001,
+      1007,
+      1012,
+      1018
+     ]
+    },
+    {
+     "text": "各家做法不同。",
+     "start": 1022,
+     "chars": [
+      1024,
+      1029,
+      1035,
+      1041,
+      1047,
+      1052,
+      1052
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "各家不同",
+     "start": 937
+    }
+   ],
+   "cues": [
+    {
+     "id": "flow",
+     "text": "這些測試用的電路",
+     "frame": 940
+    },
+    {
+     "id": "early",
+     "text": "在哪一關",
+     "frame": 986
+    },
+    {
+     "id": "mid",
+     "text": "放進去",
+     "frame": 1009
+    },
+    {
+     "id": "late",
+     "text": "各家做法",
+     "frame": 1026
+    },
+    {
+     "id": "differ",
+     "text": "不同",
+     "frame": 1049
+    }
+   ],
+   "sub": "這些測試用的電路\n在哪一關放進去\n各家做法不同。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s6",
+   "audio": null,
+   "audioFrame": 1082,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1077,
+   "durationFrames": 182,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1082,
+   "voiceEndFrame": 1242,
+   "stillFrame": 1258,
+   "subtitleWindow": [
+    1079,
+    1260
+   ],
+   "sourceWindow": [
+    1077,
+    1259
+   ],
+   "lines": [
+    {
+     "text": "驗收全過",
+     "start": 1079,
+     "chars": [
+      1080,
+      1086,
+      1091,
+      1097
+     ]
+    },
+    {
+     "text": "檔案才能",
+     "start": 1101,
+     "chars": [
+      1103,
+      1109,
+      1114,
+      1120
+     ]
+    },
+    {
+     "text": "交給晶圓廠",
+     "start": 1124,
+     "chars": [
+      1126,
+      1131,
+      1137,
+      1143,
+      1149
+     ]
+    },
+    {
+     "text": "留言「晶片驗收」",
+     "start": 1152,
+     "chars": [
+      1154,
+      1160,
+      1160,
+      1166,
+      1171,
+      1177,
+      1183,
+      1183
+     ]
+    },
+    {
+     "text": "我把完整解說",
+     "start": 1187,
+     "chars": [
+      1189,
+      1194,
+      1200,
+      1206,
+      1211,
+      1217
+     ]
+    },
+    {
+     "text": "傳給你。",
+     "start": 1221,
+     "chars": [
+      1223,
+      1229,
+      1234,
+      1234
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "晶片驗收",
+     "start": 1166
+    }
+   ],
+   "cues": [
+    {
+     "id": "pass",
+     "text": "驗收全過",
+     "frame": 1082
+    },
+    {
+     "id": "give",
+     "text": "交給晶圓廠",
+     "frame": 1128
+    },
+    {
+     "id": "kw",
+     "text": "晶片驗收",
+     "frame": 1168
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "frame": 1202
+    }
+   ],
+   "sub": "驗收全過\n檔案才能\n交給晶圓廠\n留言「晶片驗收」\n我把完整解說\n傳給你。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s7",
+   "audio": null,
+   "audioFrame": 1263,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1259,
+   "durationFrames": 96,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1263,
+   "voiceEndFrame": 1345,
+   "stillFrame": 1343,
+   "subtitleWindow": [
+    1260,
+    1355
+   ],
+   "sourceWindow": [
+    1259,
+    1355
+   ],
+   "lines": [],
+   "keywords": [],
+   "cues": [],
+   "sub": "",
+   "silentEstimate": true
+  }
+ ]
+}

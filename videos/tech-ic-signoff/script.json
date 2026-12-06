@@ -1,0 +1,2326 @@
+{
+ "slug": "tech-ic-signoff",
+ "title": "IC 上游第 6 集：交件前最後驗收（科技透明圈）",
+ "asOf": "2026/12/06",
+ "stage": "three",
+ "styleVersion": 3,
+ "seriesFirst": true,
+ "_開場豁免": "IC 上游系列主線第 6 集：開場用鉤子大字（#104 精神，不說前一集／上集）→ kicker 寫「IC 上游系列」。validate-three 開場三條若報錯照 IC-3／IC-4 記錄、請上級裁定，不改念稿",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "IC 上游：簽核",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "最後驗收",
+    "en": "SIGN-OFF",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "four",
+    "label": "簽核四項",
+    "en": "FOUR CHECKS",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "house",
+    "label": "驗屋",
+    "en": "INSPECTION",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "hatch",
+    "label": "檢修孔",
+    "en": "TEST ACCESS",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "where",
+    "label": "各家不同",
+    "en": "VARIES",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "晶片驗收",
+    "en": "CHIP SIGN-OFF",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "交件前驗收",
+   "驗什麼、怎麼驗？"
+  ],
+  "sub": "簽核",
+  "frame": 110
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "電路圖排好了，能直接交給工廠嗎？還不行，要先過最後一關驗收。",
+   "tts": "電路圖排好了，能直接交給工廠嗎？還不行，要先過最後一關驗收。",
+   "subtitle": {
+    "zh": "電路圖排好了\n能直接交給工廠嗎\n還不行\n要先過最後一關驗收。",
+    "en": "The circuit is laid out. | Can it go straight to the factory? | Not yet. | It must pass one last check first."
+   },
+   "keywords": [
+    "簽核",
+    "驗收"
+   ],
+   "cues": [
+    {
+     "id": "circuit",
+     "text": "電路圖排好了",
+     "hl": true
+    },
+    {
+     "id": "no",
+     "text": "還不行",
+     "hl": true
+    },
+    {
+     "id": "check",
+     "text": "最後一關驗收",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "hook": {
+     "kicker": "IC 上游系列",
+     "title": "交件前最後驗收",
+     "size": 56,
+     "top": 196
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 0.0,
+      "y": 3.0,
+      "d": 64.0,
+      "elev": 40
+     },
+     {
+      "at": "check",
+      "dur": 24,
+      "x": 1.5,
+      "y": 3.0,
+      "d": 62.0,
+      "elev": 44
+     }
+    ],
+    "run": [
+     {
+      "id": "aWireGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s2:start"
+     },
+     {
+      "id": "aSig0",
+      "at": "start",
+      "ramp": 12,
+      "until": "s2:start"
+     },
+     {
+      "id": "aSig1",
+      "at": "start+8",
+      "ramp": 12,
+      "until": "s2:start"
+     },
+     {
+      "id": "aSig2",
+      "at": "start+16",
+      "ramp": 12,
+      "until": "s2:start"
+     },
+     {
+      "id": "aStampPulse",
+      "at": "no+18",
+      "ramp": 12,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "aChip",
+      "text": "排好的電路圖",
+      "en": "Laid-out circuit",
+      "color": "blue",
+      "at": "circuit",
+      "until": "no-3",
+      "cut": true
+     },
+     {
+      "part": "aStamp",
+      "text": "待簽核（示意）",
+      "en": "Awaiting sign-off",
+      "color": "amber",
+      "at": "no+8",
+      "until": "s1:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "so-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "電路圖 → 驗收",
+      "tag": "簽核",
+      "t": {
+       "circuit": {
+        "at": "circuit"
+       },
+       "no": {
+        "at": "no"
+       },
+       "check": {
+        "at": "check"
+       }
+      },
+      "cut": true
+     }
+    ],
+    "shift": [
+     {
+      "layer": "aFloor",
+      "at": "s2:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aChip",
+      "at": "s2:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aCity",
+      "at": "s2:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aWire",
+      "at": "s2:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aStamp",
+      "at": "s2:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aForm",
+      "at": "s2:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bFloor",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bFloor",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTime",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTime",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeOn",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeOn",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeOk",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeOk",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeLate",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeLate",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeCar",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeCar",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPow",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPow",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPowOn",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPowOn",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPowOk",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPowOk",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGap",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGap",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapOn",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapOn",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapOk",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapOk",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapRuler",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapRuler",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatch",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatch",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOn",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOn",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOk",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOk",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOver",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOver",
+      "at": "s3:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cFloor",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cFloor",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cHouse",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cHouse",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBar",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBar",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBoard",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBoard",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick0",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick0",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick1",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick1",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick2",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick2",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick3",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick3",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick4",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick4",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cCross4",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cCross4",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cSign",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cSign",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dFloor",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dFloor",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dWall",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dWall",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHatchIn",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHatchIn",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLid",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLid",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dProbe",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dProbe",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBeam",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBeam",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dChip",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dChip",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTest",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTest",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLead",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLead",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTap",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTap",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTapNeedle",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTapNeedle",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTapOk",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTapOk",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fFloor",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fFloor",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fRoute",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fRoute",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt0",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt1",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt2",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt3",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt3",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest0",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest1",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest2",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFloor",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eForm",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick0",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick1",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick2",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick3",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFormOk",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eSeal",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "ePad",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFile",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eChute",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFab",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFabLit",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aStamp",
+      "at": "s1:start-40",
+      "until": "s1:no",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aStamp",
+      "at": "s1:start-40",
+      "until": "s1:no",
+      "dur": 18,
+      "dy": 6
+     },
+     {
+      "layer": "aStamp",
+      "at": "s1:no+17",
+      "until": "s1:no+20",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "aForm",
+      "at": "s1:start-40",
+      "until": "s1:check",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bTimeOn",
+      "at": "s1:start-40",
+      "until": "s2:sign",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeOk",
+      "at": "s1:start-40",
+      "until": "s2:sign",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPowOn",
+      "at": "s1:start-40",
+      "until": "s2:sign",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPowOk",
+      "at": "s1:start-40",
+      "until": "s2:sign",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapOn",
+      "at": "s1:start-40",
+      "until": "s2:sign",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapOk",
+      "at": "s1:start-40",
+      "until": "s2:sign",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOn",
+      "at": "s1:start-40",
+      "until": "s2:sign",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOk",
+      "at": "s1:start-40",
+      "until": "s2:sign",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeLate",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeOn",
+      "at": "s1:start-40",
+      "until": "s2:time",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "bTimeOn",
+      "at": "s2:time+40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeOk",
+      "at": "s1:start-40",
+      "until": "s2:time+40",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "bPowOn",
+      "at": "s1:start-40",
+      "until": "s2:power",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "bPowOn",
+      "at": "s2:power+40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPowOk",
+      "at": "s1:start-40",
+      "until": "s2:power+40",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "bGapOn",
+      "at": "s1:start-40",
+      "until": "s2:space",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "bGapOn",
+      "at": "s2:space+40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapOk",
+      "at": "s1:start-40",
+      "until": "s2:space+40",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "bMatchOn",
+      "at": "s1:start-40",
+      "until": "s2:match",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "bMatchOn",
+      "at": "s2:match+40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOk",
+      "at": "s1:start-40",
+      "until": "s2:match+40",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "cTick0",
+      "at": "s1:start-40",
+      "until": "s3:tick+0",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "cTick1",
+      "at": "s1:start-40",
+      "until": "s3:tick+14",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "cTick2",
+      "at": "s1:start-40",
+      "until": "s3:tick+28",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "cTick3",
+      "at": "s1:start-40",
+      "until": "s3:tick+42",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "cTick4",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cCross4",
+      "at": "s1:start-40",
+      "until": "s3:fail",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "cSign",
+      "at": "s1:start-40",
+      "until": "s3:sign",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cSign",
+      "at": "s1:start-40",
+      "until": "s3:sign",
+      "dur": 14,
+      "dy": 3.0
+     },
+     {
+      "layer": "cSign",
+      "at": "s3:sign+13",
+      "until": "s3:sign+16",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "cSign",
+      "at": "s3:fail",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBar",
+      "at": "s1:start-40",
+      "until": "s3:stop",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "dTest",
+      "at": "s1:start-40",
+      "until": "s4:chip",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "dLead",
+      "at": "s1:start-40",
+      "until": "s4:chip+12",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "dBeam",
+      "at": "s1:start-40",
+      "until": "s4:hatch+30",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "dTap",
+      "at": "s1:start-40",
+      "until": "s4:test-20",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "dTapNeedle",
+      "at": "s1:start-40",
+      "until": "s4:test",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTapNeedle",
+      "at": "s1:start-40",
+      "until": "s4:test",
+      "dur": 14,
+      "dy": 2.5
+     },
+     {
+      "layer": "dTapNeedle",
+      "at": "s4:test+13",
+      "until": "s4:test+16",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "dTapOk",
+      "at": "s1:start-40",
+      "until": "s4:test+24",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "fTest0",
+      "at": "s1:start-40",
+      "until": "s5:early",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "fTest0",
+      "at": "s5:mid",
+      "until": "s5:differ",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "fTest1",
+      "at": "s1:start-40",
+      "until": "s5:mid",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "fTest1",
+      "at": "s5:late",
+      "until": "s5:differ",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "fTest2",
+      "at": "s1:start-40",
+      "until": "s5:late",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "eTick0",
+      "at": "s1:start-40",
+      "until": "s6:pass+0",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "eTick1",
+      "at": "s1:start-40",
+      "until": "s6:pass+10",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "eTick2",
+      "at": "s1:start-40",
+      "until": "s6:pass+20",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "eTick3",
+      "at": "s1:start-40",
+      "until": "s6:pass+30",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "eFormOk",
+      "at": "s1:start-40",
+      "until": "s6:pass+45",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "eSeal",
+      "at": "s1:start-40",
+      "until": "s6:pass+50",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eSeal",
+      "at": "s1:start-40",
+      "until": "s6:pass+50",
+      "dur": 14,
+      "dy": 3.0
+     },
+     {
+      "layer": "eSeal",
+      "at": "s6:pass+63",
+      "until": "s6:pass+66",
+      "dur": 3,
+      "dy": 0.04
+     },
+     {
+      "layer": "eFabLit",
+      "at": "s1:start-40",
+      "until": "s6:give+40",
+      "opacity": 0,
+      "dur": 4
+     }
+    ]
+   },
+   "durationSec": 5.55,
+   "holdSec": 0.55,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s2",
+   "beat": "four",
+   "para": 2,
+   "narration": "這一關叫簽核，要驗四件事。訊號會不會遲到，耗電有沒有超標，線和線有沒有靠太近，排出來的電路圖，跟藍圖對不對得上。",
+   "tts": "這一關叫簽核，要驗四件事。訊號會不會遲到，耗電有沒有超標，線和線有沒有靠太近，排出來的電路圖，跟藍圖對不對得上。",
+   "subtitle": {
+    "zh": "這一關叫簽核\n要驗四件事\n訊號會不會遲到\n耗電有沒有超標\n線和線有沒有靠太近\n排出來的電路圖\n跟藍圖對不對得上。",
+    "en": "This stage is called sign-off, | four things to check. | Will the signal be late? | Is power use over budget? | Are wires too close together? | Does the finished circuit | match the blueprint?"
+   },
+   "keywords": [
+    "簽核",
+    "四件事"
+   ],
+   "cues": [
+    {
+     "id": "sign",
+     "text": "簽核",
+     "hl": true
+    },
+    {
+     "id": "time",
+     "text": "訊號會不會遲到",
+     "hl": true
+    },
+    {
+     "id": "power",
+     "text": "耗電有沒有超標",
+     "hl": true
+    },
+    {
+     "id": "space",
+     "text": "線和線有沒有靠太近",
+     "hl": true
+    },
+    {
+     "id": "match",
+     "text": "跟藍圖對不對得上",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "半導體設計流程資料（簽核項目：時序、功耗、間距規則、與設計意圖比對）",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "four",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 60.0,
+      "y": 2.5,
+      "d": 64.0,
+      "elev": 34
+     }
+    ],
+    "run": [
+     {
+      "id": "bTimeDrive",
+      "at": "time",
+      "ramp": 30,
+      "until": "s3:start"
+     },
+     {
+      "id": "bTimePulse",
+      "at": "time",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "bTimeOnGlow",
+      "at": "time",
+      "ramp": 12,
+      "until": "time+40"
+     },
+     {
+      "id": "bTimeOkGlow",
+      "at": "time+40",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "bPowNeedle",
+      "at": "power",
+      "ramp": 30,
+      "until": "s3:start"
+     },
+     {
+      "id": "bPowOnGlow",
+      "at": "power",
+      "ramp": 12,
+      "until": "power+40"
+     },
+     {
+      "id": "bPowOkGlow",
+      "at": "power+40",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "bGapOnGlow",
+      "at": "space",
+      "ramp": 12,
+      "until": "space+40"
+     },
+     {
+      "id": "bGapOkGlow",
+      "at": "space+40",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "bMatchSlide",
+      "at": "match",
+      "ramp": 30,
+      "until": "s3:start"
+     },
+     {
+      "id": "bMatchOnGlow",
+      "at": "match",
+      "ramp": 12,
+      "until": "match+40"
+     },
+     {
+      "id": "bMatchOkGlow",
+      "at": "match+40",
+      "ramp": 12,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "bTime",
+      "text": "時序",
+      "en": "Timing",
+      "color": "blue",
+      "at": "time",
+      "until": "s3:voice-12",
+      "cut": true
+     },
+     {
+      "part": "bPow",
+      "text": "耗電",
+      "en": "Power",
+      "color": "blue",
+      "at": "power",
+      "until": "s3:voice-12",
+      "cut": true
+     },
+     {
+      "part": "bGap",
+      "text": "間距",
+      "en": "Spacing",
+      "color": "blue",
+      "at": "space",
+      "until": "s3:voice-12",
+      "cut": true
+     },
+     {
+      "part": "bMatch",
+      "text": "對圖",
+      "en": "Match",
+      "color": "blue",
+      "at": "match",
+      "until": "s3:voice-12",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "so-four",
+      "at": "voice-3",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "簽核：四項都要驗",
+      "tag": "示意",
+      "t": {
+       "sign": {
+        "at": "sign"
+       },
+       "time": {
+        "at": "time"
+       },
+       "power": {
+        "at": "power"
+       },
+       "space": {
+        "at": "space"
+       },
+       "match": {
+        "at": "match"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 10.12,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s3",
+   "beat": "house",
+   "para": 3,
+   "narration": "像交屋前驗屋。水電、門窗，一項項打勾，全過才簽名。晶片只要一項沒過，就不能交件。",
+   "tts": "像交屋前驗屋。水電、門窗，一項項打勾，全過才簽名。晶片只要一項沒過，就不能交件。",
+   "subtitle": {
+    "zh": "像交屋前驗屋\n水電 門窗\n一項項打勾\n全過才簽名\n晶片只要一項沒過\n就不能交件。",
+    "en": "Like inspecting a house before handover: | plumbing, wiring, doors, | ticked off one by one, | sign only if all pass. | If one chip item fails, | it cannot be handed in."
+   },
+   "keywords": [
+    "驗屋",
+    "打勾"
+   ],
+   "cues": [
+    {
+     "id": "house",
+     "text": "交屋前驗屋",
+     "hl": true
+    },
+    {
+     "id": "tick",
+     "text": "一項項打勾",
+     "hl": true
+    },
+    {
+     "id": "sign",
+     "text": "全過才簽名",
+     "hl": true
+    },
+    {
+     "id": "fail",
+     "text": "只要一項沒過",
+     "hl": true
+    },
+    {
+     "id": "stop",
+     "text": "不能交件",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "比喻，不需出處",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "house",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 118.3,
+      "y": 4.5,
+      "d": 64.0,
+      "elev": 36
+     }
+    ],
+    "run": [
+     {
+      "id": "cTickGlow",
+      "at": "tick",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "cCrossBlink",
+      "at": "fail",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "cBarLower",
+      "at": "stop",
+      "ramp": 20,
+      "until": "s4:start"
+     },
+     {
+      "id": "cBarBlink",
+      "at": "stop",
+      "ramp": 12,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "cHouse",
+      "text": "交屋驗收（比喻）",
+      "en": "House check",
+      "color": "blue",
+      "at": "house",
+      "until": "fail-3",
+      "cut": true
+     },
+     {
+      "part": "cBoard",
+      "text": "驗收單",
+      "en": "Checklist",
+      "color": "blue",
+      "at": "tick",
+      "until": "fail-3",
+      "cut": true
+     },
+     {
+      "part": "cCross4",
+      "text": "沒過",
+      "en": "Failed",
+      "color": "amber",
+      "at": "fail",
+      "until": "s4:voice-12",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "so-house",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "驗屋：一項項打勾",
+      "tag": "比喻",
+      "t": {
+       "house": {
+        "at": "house"
+       },
+       "tick": {
+        "at": "tick"
+       },
+       "fail": {
+        "at": "fail"
+       },
+       "sign": {
+        "at": "sign"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.05,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s4",
+   "beat": "hatch",
+   "para": 4,
+   "narration": "設計時，還會先留一些測試用的電路，像在牆上預留檢修孔。晶片做好以後，要檢查，就能從這裡下手。",
+   "tts": "設計時，還會先留一些測試用的電路，像在牆上預留檢修孔。晶片做好以後，要檢查，就能從這裡下手。",
+   "subtitle": {
+    "zh": "設計時\n還會先留一些\n測試用的電路\n像在牆上預留檢修孔\n晶片做好以後\n要檢查\n就能從這裡下手。",
+    "en": "During design, | some extra | test circuits are left in, | like access hatches in a wall. | After the chip is made, | to inspect it, | you can start from here."
+   },
+   "keywords": [
+    "測試電路",
+    "檢修孔"
+   ],
+   "cues": [
+    {
+     "id": "chip",
+     "text": "測試用的電路",
+     "hl": true
+    },
+    {
+     "id": "wall",
+     "text": "牆上預留",
+     "hl": true
+    },
+    {
+     "id": "hatch",
+     "text": "檢修孔",
+     "hl": true
+    },
+    {
+     "id": "test",
+     "text": "從這裡下手",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "半導體可測試設計資料（設計時加入測試電路）",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "hatch",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 187.0,
+      "y": 1.0,
+      "d": 62.0,
+      "elev": 52
+     },
+     {
+      "at": "wall",
+      "dur": 24,
+      "x": 172.5,
+      "y": 4.5,
+      "d": 62.0,
+      "elev": 32
+     },
+     {
+      "at": "test-24",
+      "dur": 24,
+      "x": 187.0,
+      "y": 1.0,
+      "d": 62.0,
+      "elev": 52
+     }
+    ],
+    "run": [
+     {
+      "id": "dTestGlow",
+      "at": "chip",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
+      "id": "dLidOpen",
+      "at": "hatch",
+      "ramp": 24,
+      "until": "s5:start"
+     },
+     {
+      "id": "dProbeIn",
+      "at": "hatch+30",
+      "ramp": 30,
+      "until": "s5:start"
+     },
+     {
+      "id": "dProbeLight",
+      "at": "hatch+30",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
+      "id": "dTapSig",
+      "at": "test-20",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
+      "id": "dTapOkGlow",
+      "at": "test+24",
+      "ramp": 12,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "dHatch",
+      "text": "檢修孔（比喻）",
+      "en": "Access hatch",
+      "color": "blue",
+      "at": "hatch",
+      "until": "test-30",
+      "cut": true
+     },
+     {
+      "part": "dTap",
+      "text": "探測點（示意）",
+      "en": "Probe point",
+      "color": "amber",
+      "at": "test-16",
+      "until": "s5:voice-12",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "so-hatch",
+      "at": "voice-3",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "預留檢修孔＝先留測試電路",
+      "tag": "示意",
+      "t": {
+       "chip": {
+        "at": "chip"
+       },
+       "wall": {
+        "at": "wall"
+       },
+       "hatch": {
+        "at": "hatch"
+       },
+       "test": {
+        "at": "test"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 8.39,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s5",
+   "beat": "where",
+   "para": 5,
+   "narration": "這些測試用的電路，在哪一關放進去，各家做法不同。",
+   "tts": "這些測試用的電路，在哪一關放進去，各家做法不同。",
+   "subtitle": {
+    "zh": "這些測試用的電路\n在哪一關放進去\n各家做法不同。",
+    "en": "These test circuits: | at which stage they go in | differs by company."
+   },
+   "keywords": [
+    "各家不同"
+   ],
+   "cues": [
+    {
+     "id": "flow",
+     "text": "這些測試用的電路",
+     "hl": true
+    },
+    {
+     "id": "early",
+     "text": "在哪一關",
+     "hl": true
+    },
+    {
+     "id": "mid",
+     "text": "放進去",
+     "hl": true
+    },
+    {
+     "id": "late",
+     "text": "各家做法",
+     "hl": true
+    },
+    {
+     "id": "differ",
+     "text": "不同",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "半導體可測試設計資料（放入時機各家不同）",
+    "示意動畫，不代表固定順序"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "where",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 240.0,
+      "y": 2.5,
+      "d": 64.0,
+      "elev": 34
+     }
+    ],
+    "run": [
+     {
+      "id": "fFlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s6:start"
+     },
+     {
+      "id": "fTest0Glow",
+      "at": "early",
+      "ramp": 12,
+      "until": "s6:start"
+     },
+     {
+      "id": "fTest1Glow",
+      "at": "mid",
+      "ramp": 12,
+      "until": "s6:start"
+     },
+     {
+      "id": "fTest2Glow",
+      "at": "late",
+      "ramp": 12,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "fRoute",
+      "text": "流程（示意，不是固定順序）",
+      "en": "Flow (illustrative)",
+      "color": "blue",
+      "at": "flow",
+      "until": "s5:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "so-where",
+      "at": "voice-3",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "放在哪一關：各家不同",
+      "tag": "示意",
+      "t": {
+       "flow": {
+        "at": "flow"
+       },
+       "early": {
+        "at": "early"
+       },
+       "mid": {
+        "at": "mid"
+       },
+       "late": {
+        "at": "late"
+       },
+       "differ": {
+        "at": "differ"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.74,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s6",
+   "beat": "end",
+   "para": 6,
+   "narration": "驗收全過，檔案才能交給晶圓廠。留言「晶片驗收」，我把完整解說傳給你。",
+   "tts": "驗收全過，檔案才能交給晶圓廠。留言「晶片驗收」，我把完整解說傳給你。",
+   "subtitle": {
+    "zh": "驗收全過\n檔案才能\n交給晶圓廠\n留言「晶片驗收」\n我把完整解說\n傳給你。",
+    "en": "Once every check passes, | the file can be | handed to the foundry. | Comment \"chip sign-off\" | and I'll send you | the full explainer."
+   },
+   "keywords": [
+    "晶片驗收"
+   ],
+   "cues": [
+    {
+     "id": "pass",
+     "text": "驗收全過",
+     "hl": true
+    },
+    {
+     "id": "give",
+     "text": "交給晶圓廠",
+     "hl": true
+    },
+    {
+     "id": "kw",
+     "text": "晶片驗收",
+     "hl": true
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "end",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 300.0,
+      "y": 3.5,
+      "d": 66.0,
+      "elev": 34
+     }
+    ],
+    "run": [
+     {
+      "id": "eTickGlow",
+      "at": "pass",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "eFormOkGlow",
+      "at": "pass+45",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "eFileFly",
+      "at": "give",
+      "ramp": 40,
+      "until": "s7:start"
+     },
+     {
+      "id": "eChuteFlow",
+      "at": "give",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "eFabGlow",
+      "at": "give+40",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "eSmoke",
+      "at": "give+40",
+      "ramp": 12,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "eFab",
+      "text": "晶圓廠（示意）",
+      "en": "Foundry",
+      "color": "blue",
+      "at": "give+10",
+      "until": "s6:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "so-end",
+      "at": "start",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "全過 → 簽名 → 交給晶圓廠",
+      "tag": "留言",
+      "t": {
+       "pass": {
+        "at": "pass"
+       },
+       "give": {
+        "at": "give"
+       },
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.08,
+   "holdSec": 0.55,
+   "headSec": 0.15
+  },
+  {
+   "id": "s7",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "trail": [
+      "簽核、可測試設計",
+      "驗收全過才交件"
+     ],
+     "comment": "晶片驗收",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}

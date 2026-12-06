@@ -1,0 +1,14289 @@
+{
+ "name": "示意 IC 上游第 6 集 簽核與可測試設計：排好的電路圖與待簽核章型板、簽核四項小站台（時序、耗電、間距、對圖）、驗屋（房子、擋桿、驗收板打勾與紅叉、簽名章）、牆上檢修孔與晶片測試電路、測試電路在流程中的三個可能位置、驗收全綠後檔案飛向晶圓廠",
+ "unit": "示意",
+ "size": {
+  "w": 40,
+  "h": 24,
+  "r": 0.6,
+  "t": 30
+ },
+ "palette": {
+  "floorC": "#C9D2DE",
+  "panel": "#F3F5F8",
+  "panel2": "#E2E8F0",
+  "extC": "#D9DEE6",
+  "seam": "#8E9BB0",
+  "band": "#24324C",
+  "steel": "#7D8CA6",
+  "steel2": "#A9B5C7",
+  "dark": "#3E4A60",
+  "glassC": "#BFD3F2",
+  "lampY": "#F2B632",
+  "lampG": "#2FBF71",
+  "lampR": "#E5484D",
+  "screen": "#5B8DEF",
+  "rubber": "#2B2F36",
+  "gold": "#C9A24A",
+  "estop": "#D93A2B",
+  "frpC": "#3F7FC4",
+  "carbonC": "#4A4F58",
+  "roC": "#F4F6F8",
+  "waterC": "#4FA3E8",
+  "upwC": "#BFE9FF",
+  "rawC": "#C9B27A",
+  "impC": "#D9822B",
+  "ionC": "#E5484D",
+  "orgC": "#7A5A3A",
+  "bactC": "#3FBF4F",
+  "uvC": "#9B7CFF",
+  "quartzC": "#E6F2F6",
+  "beadA": "#E8A33C",
+  "beadB": "#B8562E",
+  "motorR": "#C8443A",
+  "motorB": "#3E7BD6",
+  "pipeW": "#E9EEF4",
+  "pipeCl": "#CFE7FA",
+  "gasPipe": "#D7DEE8",
+  "cableO": "#E8862B",
+  "powC": "#FFD34D",
+  "battC": "#2E3440",
+  "battG": "#3FD07A",
+  "porcC": "#8A4B2E",
+  "transC": "#6F8197",
+  "upsC": "#4A5468",
+  "aluC": "#C8CED8",
+  "lnC": "#F4F7FA",
+  "frostC": "#FFFFFF",
+  "n2C": "#7FE3E8",
+  "liqC": "#3A7BD5",
+  "soilC": "#B7946A",
+  "markY": "#F2B632",
+  "warnY": "#F2B632",
+  "chillC": "#3B8FE0",
+  "condC": "#E8743B",
+  "plumeC": "#FFFFFF",
+  "heatC": "#E5602B",
+  "pcbC": "#2F7A4A",
+  "ceramC": "#E8E2D4",
+  "siC": "#5E6B82",
+  "dieC": "#8D9BB5",
+  "padAu": "#D8B04A",
+  "needleC": "#D9DEE6",
+  "roofC": "#B9C2CF",
+  "grateC": "#9AA6B8",
+  "ffuC": "#F7FAFF",
+  "towerC": "#DCE3EC",
+  "markC": "#E8613C",
+  "insulC": "#D5DBE3",
+  "soilD": "#8B6B45",
+  "tankC": "#B9C9D8",
+  "n2wC": "#1F6A78",
+  "abfC": "#EFE4C8",
+  "abfCureC": "#D9C79A",
+  "siO2C": "#FFFFFF",
+  "cuC": "#C8743A",
+  "cuBrightC": "#E39A5C",
+  "coreC": "#C9C08A",
+  "fiberC": "#A89F68",
+  "smC": "#2E6B47",
+  "pcbC2": "#2F7A4A",
+  "resistC": "#3E6FD8",
+  "petC": "#D6ECF7",
+  "coverC": "#9FD0EE",
+  "laserC": "#FF3B30",
+  "plumeC2": "#B7B7B7",
+  "hbmC": "#5D6A80",
+  "dieC2": "#3B4658",
+  "interC": "#8D97A8",
+  "solderC": "#C9CDD4",
+  "ionC2": "#E39A5C",
+  "heaterC": "#F07A2B",
+  "etchC": "#7FD1C7",
+  "glassCoreC": "#A8DCD4",
+  "glassEdgeC": "#6FB8AE",
+  "modC": "#9FE8FF",
+  "kraftC": "#C9A66B",
+  "trayC": "#414A5A",
+  "pocketC": "#151922",
+  "housC": "#3A4150",
+  "peiC": "#D8C49A",
+  "okC": "#2FBF71",
+  "badC": "#E5484D",
+  "sig2C": "#4FD8F0",
+  "lidC": "#B9C2CF",
+  "coldC": "#3B8FE0",
+  "bpC": "#3D8BFF",
+  "bpLine": "#9CC6FF",
+  "deskC": "#C9A77C",
+  "legoB": "#2F6FD6",
+  "legoT": "#1FA39A",
+  "legoP": "#7E5BD6",
+  "legoY": "#F2B632",
+  "legoG": "#8E9BB0",
+  "paperC": "#FFFDF7",
+  "inkC": "#2B3A55",
+  "maskC": "#DDEFF3",
+  "chromeC": "#3B4250",
+  "housePl": "#E9F1FF",
+  "okC2": "#2FBF71",
+  "silkC": "#F4F6F8",
+  "dramC": "#22262E",
+  "indC": "#59606C",
+  "capC": "#A9B5C7",
+  "cofC": "#D99A2B",
+  "panelC": "#1D2433",
+  "fabC": "#E9EEF4",
+  "rackC": "#4A5466",
+  "bezelC": "#2F3642",
+  "meshC": "#59606C",
+  "ledBC": "#3D8BFF",
+  "bpPaperC": "#1F4FA8",
+  "bpInkC": "#EAF2FF",
+  "woodC": "#B98A55",
+  "woodD": "#8E6638",
+  "tileC": "#E7E1D6",
+  "wallC": "#F2EEE6",
+  "plasterC": "#D9D2C5",
+  "ssC": "#C5CCD4",
+  "dashC": "#38D9FF",
+  "decorC": "#C9A27A",
+  "nvC": "#76B900",
+  "nvSoftC": "#8FB36A",
+  "gunmC": "#5C6676",
+  "thumbC": "#9AA3B0",
+  "cableBC": "#2F6FD6",
+  "cableYC": "#E8C23A",
+  "drinkR": "#D9483B",
+  "drinkB": "#2F7FE0",
+  "screenD": "#1D2433",
+  "gasC": "#E2B23A",
+  "hoseC": "#5C6470",
+  "pinC": "#D8B04A",
+  "supC": "#2F7FE0",
+  "retC": "#D9484D",
+  "supDC": "#8FD0FF",
+  "retDC": "#FF8E86",
+  "dataC": "#D6F7FF",
+  "busCoverC": "#F2B632",
+  "crateC": "#C9A66B",
+  "roadC": "#3A3F48",
+  "truckC": "#E9EEF4",
+  "cabC": "#2F6FD6",
+  "tileFC": "#D5DBE3",
+  "concC": "#C9C2B6",
+  "glassBC": "#9FC4E8",
+  "waterFC": "#7FCBFF",
+  "lampWC": "#FFE9A8",
+  "tickC": "#2FBF71",
+  "needleRC": "#E5484D",
+  "plateC": "#D8DEE6",
+  "dialC": "#F7F8FA",
+  "primC": "#5FA37A",
+  "epoxyC": "#BFC8D4",
+  "beltC": "#2B2F36",
+  "rollerC": "#A9B5C7",
+  "guideC": "#F2B632",
+  "lapC": "#B8C0CC",
+  "lapD": "#3A4150",
+  "keyC": "#262A31",
+  "padC": "#9EA7B4",
+  "scrC": "#4F86E8",
+  "scrUiC": "#CFE2FF",
+  "woodF": "#C9A77C",
+  "counterC": "#E9DFCF",
+  "crustC": "#C8843E",
+  "crustD": "#9A5A24",
+  "breadIn": "#F1D9A6",
+  "cardP": "#FFF8E8",
+  "cardInk": "#6B4A2B",
+  "tableT": "#E7E2D8",
+  "fabA": "#7DA7D9",
+  "fabB": "#3F6FAE",
+  "patC": "#F4EFE2",
+  "knifeC": "#D5DBE3",
+  "motorC": "#3E4A60",
+  "shirtC": "#7FA8DC",
+  "shirtS": "#F4F6F8",
+  "hangC": "#8E6638",
+  "tagC": "#F2B632",
+  "formC": "#E8DCC8",
+  "formD": "#6F5B46",
+  "suitC": "#2E3A55",
+  "suitL": "#3D4B6B",
+  "chalkC": "#FFFFFF",
+  "tapeC": "#F2C94C",
+  "pinC2": "#E5484D",
+  "threadC": "#F4F6F8",
+  "boardC": "#DCE3EC",
+  "bpC2": "#1F4FA8",
+  "bpW": "#EAF2FF",
+  "rulC": "#F2C94C",
+  "rulHiC": "#FFB020",
+  "boxC": "#C9A66B",
+  "boxD": "#A8844F",
+  "wrapC": "#CFE3F5",
+  "jackC": "#E5484D",
+  "palletC": "#B98A55",
+  "zCyanC": "#27B6C9",
+  "zYelC": "#EDB92C",
+  "zPurC": "#8B6CD9",
+  "paperBC": "#BCD6FF",
+  "gridC": "#56637C",
+  "pencilC": "#3B4558",
+  "ipC": "#2E3A55",
+  "ipPinC": "#FFD34D",
+  "dieTopC": "#9FB0CE",
+  "winC": "#1D2433",
+  "ln1C": "#4FD8F0",
+  "ln2C": "#FFC857",
+  "ln3C": "#EAF2FF",
+  "ln4C": "#6FE3A0",
+  "gateC": "#5B8DEF",
+  "wireC": "#2F6FD6",
+  "brickA": "#2F6FD6",
+  "brickB": "#1FA39A",
+  "brickC": "#E8B21A",
+  "brickD": "#D9484D",
+  "baseG": "#8E9BB0",
+  "cyanLight": "#9FEFF8",
+  "redInkC": "#D93A2B",
+  "sheetC": "#FFFDF7",
+  "sheetLineC": "#9AA6B8",
+  "maskQC": "#CFE9F2",
+  "maskCrC": "#3B4250",
+  "loopC": "#38D9FF",
+  "costC": "#E8613C",
+  "costLoC": "#A9B5C7",
+  "costMidC": "#8E9BB0",
+  "plotC": "#38D9FF",
+  "roadZC": "#4FD8F0",
+  "roadXC": "#FFC857",
+  "hRoofC": "#EAF2FF",
+  "hotC": "#FF6A2B",
+  "hotBubC": "#FFB020",
+  "coolC": "#3B8FE0",
+  "roundC": "#38D9FF",
+  "gridScrC": "#9FC4E8",
+  "curC": "#FFFFFF",
+  "longC": "#FFC857",
+  "shortC": "#4FD8F0",
+  "carC": "#FFD34D",
+  "stampC": "#D93A2B",
+  "sealC": "#C8302A",
+  "beamC": "#FFF1B8",
+  "fabWinC": "#FFE9A8",
+  "testC": "#F2B632",
+  "stripeWC": "#F4F6F8",
+  "okBandC": "#2FBF71"
+ },
+ "materials": {
+  "floor": {
+   "kind": "std",
+   "color": "floorC",
+   "rough": 0.7,
+   "metal": 0.3,
+   "tex": "brushed",
+   "texScale": 3
+  },
+  "panel": {
+   "kind": "std",
+   "color": "panel",
+   "rough": 0.55,
+   "metal": 0.05,
+   "env": 0.25
+  },
+  "panel2": {
+   "kind": "std",
+   "color": "panel2",
+   "rough": 0.6,
+   "metal": 0.05,
+   "env": 0.2
+  },
+  "ext": {
+   "kind": "std",
+   "color": "extC",
+   "rough": 0.6,
+   "metal": 0.1,
+   "env": 0.25
+  },
+  "seam": {
+   "kind": "std",
+   "color": "seam",
+   "rough": 0.6,
+   "metal": 0.3
+  },
+  "band": {
+   "kind": "std",
+   "color": "band",
+   "rough": 0.4,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "steel": {
+   "kind": "std",
+   "color": "steel",
+   "rough": 0.35,
+   "metal": 0.85,
+   "env": 0.5
+  },
+  "steel2": {
+   "kind": "std",
+   "color": "steel2",
+   "rough": 0.3,
+   "metal": 0.8,
+   "env": 0.6,
+   "tex": "brushed",
+   "texScale": 2
+  },
+  "steelCut": {
+   "kind": "phys",
+   "color": "steel2",
+   "rough": 0.3,
+   "metal": 0.6,
+   "opacity": 0.42,
+   "env": 0.6
+  },
+  "dark": {
+   "kind": "std",
+   "color": "dark",
+   "rough": 0.5,
+   "metal": 0.4,
+   "env": 0.3
+  },
+  "rubber": {
+   "kind": "std",
+   "color": "rubber",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "gold": {
+   "kind": "std",
+   "color": "gold",
+   "rough": 0.3,
+   "metal": 0.9,
+   "env": 0.8
+  },
+  "window": {
+   "kind": "phys",
+   "color": "glassC",
+   "rough": 0.05,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.3,
+   "env": 0.6
+  },
+  "glassDark": {
+   "kind": "std",
+   "color": "band",
+   "rough": 0.1,
+   "metal": 0.4,
+   "env": 0.9
+  },
+  "lampY": {
+   "kind": "std",
+   "color": "lampY",
+   "emissive": "lampY",
+   "ei": 0.4,
+   "rough": 0.4,
+   "metal": 0
+  },
+  "lampG": {
+   "kind": "std",
+   "color": "lampG",
+   "emissive": "lampG",
+   "ei": 0.5,
+   "rough": 0.4,
+   "metal": 0
+  },
+  "lampR": {
+   "kind": "std",
+   "color": "lampR",
+   "emissive": "lampR",
+   "ei": 0.9,
+   "rough": 0.4,
+   "metal": 0
+  },
+  "lampOff": {
+   "kind": "std",
+   "color": "seam",
+   "rough": 0.4,
+   "metal": 0.1
+  },
+  "estop": {
+   "kind": "std",
+   "color": "estop",
+   "rough": 0.4,
+   "metal": 0,
+   "emissive": "estop",
+   "ei": 0.15
+  },
+  "screen": {
+   "kind": "std",
+   "color": "screen",
+   "emissive": "screen",
+   "ei": 0.5,
+   "rough": 0.3,
+   "metal": 0
+  },
+  "frp": {
+   "kind": "std",
+   "color": "frpC",
+   "rough": 0.45,
+   "metal": 0.05,
+   "env": 0.35
+  },
+  "carbon": {
+   "kind": "std",
+   "color": "carbonC",
+   "rough": 0.6,
+   "metal": 0.2
+  },
+  "ro": {
+   "kind": "std",
+   "color": "roC",
+   "rough": 0.4,
+   "metal": 0.05,
+   "env": 0.3
+  },
+  "pipeW": {
+   "kind": "std",
+   "color": "pipeW",
+   "rough": 0.35,
+   "metal": 0.05,
+   "env": 0.3
+  },
+  "pipeCl": {
+   "kind": "phys",
+   "color": "pipeCl",
+   "rough": 0.1,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.4,
+   "env": 0.6
+  },
+  "gasPipe": {
+   "kind": "phys",
+   "color": "gasPipe",
+   "rough": 0.2,
+   "metal": 0.6,
+   "clearcoat": 0.6,
+   "opacity": 0.45,
+   "env": 0.8
+  },
+  "pipeBlue": {
+   "kind": "std",
+   "color": "frpC",
+   "rough": 0.35,
+   "metal": 0.4,
+   "env": 0.4
+  },
+  "pipeGreen": {
+   "kind": "std",
+   "color": "pcbC",
+   "rough": 0.35,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "water": {
+   "kind": "phys",
+   "color": "waterC",
+   "rough": 0.05,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.45,
+   "env": 0.6
+  },
+  "upwDot": {
+   "kind": "std",
+   "color": "upwC",
+   "emissive": "upwC",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "rawDot": {
+   "kind": "std",
+   "color": "rawC",
+   "emissive": "rawC",
+   "ei": 0.4,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "impDot": {
+   "kind": "std",
+   "color": "impC",
+   "emissive": "impC",
+   "ei": 0.6,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "ionDot": {
+   "kind": "std",
+   "color": "ionC",
+   "emissive": "ionC",
+   "ei": 0.6,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "orgDot": {
+   "kind": "std",
+   "color": "orgC",
+   "emissive": "orgC",
+   "ei": 0.3,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "bact": {
+   "kind": "std",
+   "color": "bactC",
+   "emissive": "bactC",
+   "ei": 0.6,
+   "rough": 0.8,
+   "metal": 0
+  },
+  "uv": {
+   "kind": "std",
+   "color": "uvC",
+   "emissive": "uvC",
+   "ei": 1.2,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "quartz": {
+   "kind": "phys",
+   "color": "quartzC",
+   "rough": 0.05,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.55,
+   "env": 0.8
+  },
+  "beadA": {
+   "kind": "std",
+   "color": "beadA",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "beadB": {
+   "kind": "std",
+   "color": "beadB",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "motorR": {
+   "kind": "std",
+   "color": "motorR",
+   "rough": 0.4,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "motorB": {
+   "kind": "std",
+   "color": "motorB",
+   "rough": 0.4,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "cable": {
+   "kind": "std",
+   "color": "cableO",
+   "rough": 0.5,
+   "metal": 0.1
+  },
+  "powDot": {
+   "kind": "std",
+   "color": "powC",
+   "emissive": "powC",
+   "ei": 1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "battDot": {
+   "kind": "std",
+   "color": "battG",
+   "emissive": "battG",
+   "ei": 1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "porc": {
+   "kind": "std",
+   "color": "porcC",
+   "rough": 0.25,
+   "metal": 0,
+   "env": 0.6
+  },
+  "trans": {
+   "kind": "std",
+   "color": "transC",
+   "rough": 0.45,
+   "metal": 0.4,
+   "env": 0.4
+  },
+  "ups": {
+   "kind": "std",
+   "color": "upsC",
+   "rough": 0.5,
+   "metal": 0.3,
+   "env": 0.3
+  },
+  "batt": {
+   "kind": "std",
+   "color": "battC",
+   "rough": 0.7,
+   "metal": 0.1
+  },
+  "alu": {
+   "kind": "std",
+   "color": "aluC",
+   "rough": 0.3,
+   "metal": 0.8,
+   "env": 0.6,
+   "tex": "brushed",
+   "texScale": 2
+  },
+  "aluCut": {
+   "kind": "phys",
+   "color": "aluC",
+   "rough": 0.3,
+   "metal": 0.5,
+   "opacity": 0.32,
+   "env": 0.6
+  },
+  "ln": {
+   "kind": "std",
+   "color": "lnC",
+   "rough": 0.35,
+   "metal": 0.2,
+   "env": 0.5
+  },
+  "frost": {
+   "kind": "std",
+   "color": "frostC",
+   "rough": 1,
+   "metal": 0,
+   "opacity": 0.85
+  },
+  "n2Dot": {
+   "kind": "std",
+   "color": "n2C",
+   "emissive": "n2C",
+   "ei": 0.8,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "liqDot": {
+   "kind": "std",
+   "color": "liqC",
+   "emissive": "liqC",
+   "ei": 0.6,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "soil": {
+   "kind": "phys",
+   "color": "soilC",
+   "rough": 0.9,
+   "metal": 0,
+   "opacity": 0.42
+  },
+  "soilD": {
+   "kind": "std",
+   "color": "soilD",
+   "rough": 0.95,
+   "metal": 0
+  },
+  "chill": {
+   "kind": "std",
+   "color": "chillC",
+   "rough": 0.4,
+   "metal": 0.4,
+   "env": 0.4
+  },
+  "cond": {
+   "kind": "std",
+   "color": "condC",
+   "rough": 0.4,
+   "metal": 0.4,
+   "env": 0.4
+  },
+  "insul": {
+   "kind": "std",
+   "color": "insulC",
+   "rough": 0.5,
+   "metal": 0.6,
+   "env": 0.6
+  },
+  "plume": {
+   "kind": "std",
+   "color": "plumeC",
+   "emissive": "plumeC",
+   "ei": 0.2,
+   "opacity": 0.75,
+   "rough": 1,
+   "metal": 0
+  },
+  "chillDot": {
+   "kind": "std",
+   "color": "chillC",
+   "emissive": "chillC",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "condDot": {
+   "kind": "std",
+   "color": "condC",
+   "emissive": "condC",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "heat": {
+   "kind": "std",
+   "color": "heatC",
+   "emissive": "heatC",
+   "ei": 0.9,
+   "opacity": 0.9,
+   "rough": 1,
+   "metal": 0
+  },
+  "pcb": {
+   "kind": "std",
+   "color": "pcbC",
+   "rough": 0.5,
+   "metal": 0.1
+  },
+  "ceram": {
+   "kind": "std",
+   "color": "ceramC",
+   "rough": 0.5,
+   "metal": 0
+  },
+  "si": {
+   "kind": "std",
+   "color": "siC",
+   "rough": 0.35,
+   "metal": 0.55,
+   "env": 0.7
+  },
+  "die": {
+   "kind": "std",
+   "color": "dieC",
+   "rough": 0.3,
+   "metal": 0.5,
+   "env": 0.7
+  },
+  "padAu": {
+   "kind": "std",
+   "color": "padAu",
+   "rough": 0.3,
+   "metal": 0.9,
+   "env": 0.8
+  },
+  "needle": {
+   "kind": "std",
+   "color": "needleRC",
+   "rough": 0.4,
+   "metal": 0.2
+  },
+  "roof": {
+   "kind": "std",
+   "color": "roofC",
+   "rough": 0.7,
+   "metal": 0.1
+  },
+  "grate": {
+   "kind": "std",
+   "color": "grateC",
+   "rough": 0.5,
+   "metal": 0.6,
+   "env": 0.4
+  },
+  "ffu": {
+   "kind": "std",
+   "color": "ffuC",
+   "rough": 0.4,
+   "metal": 0,
+   "emissive": "ffuC",
+   "ei": 0.15
+  },
+  "tankP": {
+   "kind": "std",
+   "color": "tankC",
+   "rough": 0.45,
+   "metal": 0.35,
+   "env": 0.45
+  },
+  "tower": {
+   "kind": "std",
+   "color": "towerC",
+   "rough": 0.6,
+   "metal": 0.05,
+   "env": 0.25
+  },
+  "mark": {
+   "kind": "std",
+   "color": "markC",
+   "rough": 0.5,
+   "metal": 0,
+   "emissive": "markC",
+   "ei": 0.25
+  },
+  "warnY": {
+   "kind": "std",
+   "color": "warnY",
+   "rough": 0.5,
+   "metal": 0,
+   "emissive": "warnY",
+   "ei": 0.2
+  },
+  "airDot": {
+   "kind": "std",
+   "color": "upwC",
+   "emissive": "upwC",
+   "ei": 0.5,
+   "opacity": 0.85,
+   "rough": 1,
+   "metal": 0
+  },
+  "edge": {
+   "kind": "std",
+   "color": "ffuC",
+   "emissive": "ffuC",
+   "ei": 0.5,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "abf": {
+   "kind": "std",
+   "color": "abfC",
+   "rough": 0.8,
+   "metal": 0,
+   "env": 0.15
+  },
+  "abfCure": {
+   "kind": "std",
+   "color": "abfCureC",
+   "rough": 0.7,
+   "metal": 0,
+   "env": 0.2
+  },
+  "siO2": {
+   "kind": "std",
+   "color": "siO2C",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "cu": {
+   "kind": "std",
+   "color": "cuC",
+   "rough": 0.3,
+   "metal": 0.9,
+   "env": 0.8
+  },
+  "cuB": {
+   "kind": "std",
+   "color": "cuBrightC",
+   "rough": 0.25,
+   "metal": 0.9,
+   "env": 0.9,
+   "emissive": "cuBrightC",
+   "ei": 0.15
+  },
+  "core": {
+   "kind": "std",
+   "color": "coreC",
+   "rough": 0.7,
+   "metal": 0,
+   "env": 0.15
+  },
+  "fiber": {
+   "kind": "std",
+   "color": "fiberC",
+   "rough": 0.6,
+   "metal": 0,
+   "env": 0.2
+  },
+  "sm": {
+   "kind": "std",
+   "color": "smC",
+   "rough": 0.4,
+   "metal": 0.05,
+   "env": 0.4
+  },
+  "resist": {
+   "kind": "std",
+   "color": "resistC",
+   "rough": 0.5,
+   "metal": 0,
+   "env": 0.3
+  },
+  "pet": {
+   "kind": "phys",
+   "color": "petC",
+   "rough": 0.05,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.45,
+   "env": 0.7
+  },
+  "cover": {
+   "kind": "phys",
+   "color": "coverC",
+   "rough": 0.1,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.6,
+   "env": 0.6
+  },
+  "laser": {
+   "kind": "std",
+   "color": "laserC",
+   "emissive": "laserC",
+   "ei": 1.4,
+   "rough": 1,
+   "metal": 0,
+   "opacity": 0.8
+  },
+  "laserDot": {
+   "kind": "std",
+   "color": "laserC",
+   "emissive": "laserC",
+   "ei": 1.2,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "plumeDot": {
+   "kind": "std",
+   "color": "plumeC2",
+   "emissive": "plumeC2",
+   "ei": 0.2,
+   "opacity": 0.8,
+   "rough": 1,
+   "metal": 0
+  },
+  "hbm": {
+   "kind": "std",
+   "color": "hbmC",
+   "rough": 0.4,
+   "metal": 0.5,
+   "env": 0.5
+  },
+  "die2": {
+   "kind": "std",
+   "color": "dieC2",
+   "rough": 0.3,
+   "metal": 0.6,
+   "env": 0.7
+  },
+  "inter": {
+   "kind": "std",
+   "color": "interC",
+   "rough": 0.35,
+   "metal": 0.6,
+   "env": 0.6
+  },
+  "solder": {
+   "kind": "std",
+   "color": "solderC",
+   "rough": 0.25,
+   "metal": 0.95,
+   "env": 0.9
+  },
+  "ionDot2": {
+   "kind": "std",
+   "color": "ionC2",
+   "emissive": "ionC2",
+   "ei": 0.8,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "heater": {
+   "kind": "std",
+   "color": "heaterC",
+   "emissive": "heaterC",
+   "ei": 0.5,
+   "rough": 0.5,
+   "metal": 0
+  },
+  "etchDot": {
+   "kind": "std",
+   "color": "etchC",
+   "emissive": "etchC",
+   "ei": 0.6,
+   "opacity": 0.9,
+   "rough": 1,
+   "metal": 0
+  },
+  "etchFilm": {
+   "kind": "std",
+   "color": "etchC",
+   "emissive": "etchC",
+   "ei": 0.3,
+   "opacity": 0.35,
+   "rough": 1,
+   "metal": 0
+  },
+  "kraft": {
+   "kind": "std",
+   "color": "kraftC",
+   "rough": 0.85,
+   "metal": 0
+  },
+  "glassCore": {
+   "kind": "phys",
+   "color": "glassCoreC",
+   "rough": 0.04,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.5,
+   "env": 0.9
+  },
+  "glassEdge": {
+   "kind": "std",
+   "color": "glassEdgeC",
+   "rough": 0.1,
+   "metal": 0,
+   "env": 0.8,
+   "opacity": 0.85
+  },
+  "modDot": {
+   "kind": "std",
+   "color": "modC",
+   "emissive": "modC",
+   "ei": 1.2,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "crack": {
+   "kind": "std",
+   "color": "laserC",
+   "emissive": "laserC",
+   "ei": 0.6,
+   "rough": 0.6,
+   "metal": 0
+  },
+  "hot": {
+   "kind": "std",
+   "color": "heaterC",
+   "emissive": "heaterC",
+   "ei": 0.9,
+   "opacity": 0.9,
+   "rough": 1,
+   "metal": 0
+  },
+  "coolDot": {
+   "kind": "std",
+   "color": "chillC",
+   "emissive": "chillC",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "sigDot": {
+   "kind": "std",
+   "color": "powC",
+   "emissive": "powC",
+   "ei": 1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "hole": {
+   "kind": "std",
+   "color": "rubber",
+   "rough": 1,
+   "metal": 0
+  },
+  "tray": {
+   "kind": "std",
+   "color": "trayC",
+   "rough": 0.7,
+   "metal": 0.05
+  },
+  "pocket": {
+   "kind": "std",
+   "color": "pocketC",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "hous": {
+   "kind": "phys",
+   "color": "housC",
+   "rough": 0.3,
+   "metal": 0.1,
+   "clearcoat": 0.6,
+   "opacity": 0.36,
+   "env": 0.6
+  },
+  "pei": {
+   "kind": "std",
+   "color": "peiC",
+   "rough": 0.55,
+   "metal": 0,
+   "env": 0.2
+  },
+  "barrelCut": {
+   "kind": "phys",
+   "color": "padAu",
+   "rough": 0.25,
+   "metal": 0.7,
+   "opacity": 0.4,
+   "env": 0.8
+  },
+  "okLamp": {
+   "kind": "std",
+   "color": "okC",
+   "emissive": "okC",
+   "ei": 0.6,
+   "rough": 0.4,
+   "metal": 0
+  },
+  "badLamp": {
+   "kind": "std",
+   "color": "badC",
+   "emissive": "badC",
+   "ei": 0.6,
+   "rough": 0.4,
+   "metal": 0
+  },
+  "sig2Dot": {
+   "kind": "std",
+   "color": "sig2C",
+   "emissive": "sig2C",
+   "ei": 1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "lid": {
+   "kind": "std",
+   "color": "lidC",
+   "rough": 0.3,
+   "metal": 0.85,
+   "env": 0.7,
+   "tex": "brushed",
+   "texScale": 1
+  },
+  "conn": {
+   "kind": "std",
+   "color": "rubber",
+   "rough": 0.6,
+   "metal": 0.1
+  },
+  "kraftD": {
+   "kind": "std",
+   "color": "kraftC",
+   "rough": 0.95,
+   "metal": 0,
+   "emissive": "kraftC",
+   "ei": 0
+  },
+  "cold": {
+   "kind": "std",
+   "color": "coldC",
+   "rough": 0.35,
+   "metal": 0.6,
+   "env": 0.6
+  },
+  "pcbT": {
+   "kind": "std",
+   "color": "pcbC",
+   "rough": 0.5,
+   "metal": 0.1,
+   "tex": "traces",
+   "texScale": 2
+  },
+  "bp": {
+   "kind": "std",
+   "color": "bpC",
+   "emissive": "bpC",
+   "ei": 0.9,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "bpSoft": {
+   "kind": "std",
+   "color": "bpLine",
+   "emissive": "bpLine",
+   "ei": 0.5,
+   "opacity": 0.55,
+   "rough": 1,
+   "metal": 0
+  },
+  "desk": {
+   "kind": "std",
+   "color": "deskC",
+   "rough": 0.6,
+   "metal": 0
+  },
+  "legoB": {
+   "kind": "std",
+   "color": "legoB",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "legoT": {
+   "kind": "std",
+   "color": "legoT",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "legoP": {
+   "kind": "std",
+   "color": "legoP",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "legoY": {
+   "kind": "std",
+   "color": "legoY",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "legoG": {
+   "kind": "std",
+   "color": "legoG",
+   "rough": 0.35,
+   "metal": 0.1,
+   "env": 0.4
+  },
+  "paper": {
+   "kind": "std",
+   "color": "paperC",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "ink": {
+   "kind": "std",
+   "color": "inkC",
+   "rough": 0.8,
+   "metal": 0
+  },
+  "mask": {
+   "kind": "phys",
+   "color": "maskC",
+   "rough": 0.05,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.75,
+   "env": 0.8
+  },
+  "chrome": {
+   "kind": "std",
+   "color": "chromeC",
+   "rough": 0.2,
+   "metal": 0.9,
+   "env": 0.8
+  },
+  "okGlow": {
+   "kind": "std",
+   "color": "okC2",
+   "emissive": "okC2",
+   "ei": 0.9,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "silk": {
+   "kind": "std",
+   "color": "silkC",
+   "rough": 0.6,
+   "metal": 0
+  },
+  "dram": {
+   "kind": "std",
+   "color": "dramC",
+   "rough": 0.45,
+   "metal": 0.1,
+   "env": 0.3
+  },
+  "ind": {
+   "kind": "std",
+   "color": "indC",
+   "rough": 0.4,
+   "metal": 0.5,
+   "env": 0.5
+  },
+  "cap": {
+   "kind": "std",
+   "color": "capC",
+   "rough": 0.3,
+   "metal": 0.8,
+   "env": 0.6
+  },
+  "cof": {
+   "kind": "phys",
+   "color": "cofC",
+   "rough": 0.3,
+   "metal": 0,
+   "clearcoat": 0.6,
+   "opacity": 0.85,
+   "env": 0.5
+  },
+  "panelD": {
+   "kind": "std",
+   "color": "panelC",
+   "rough": 0.2,
+   "metal": 0.2,
+   "env": 0.7
+  },
+  "fab": {
+   "kind": "std",
+   "color": "fabC",
+   "rough": 0.6,
+   "metal": 0.05,
+   "env": 0.25
+  },
+  "rack": {
+   "kind": "std",
+   "color": "rackC",
+   "rough": 0.55,
+   "metal": 0.5,
+   "env": 0.35
+  },
+  "bezel": {
+   "kind": "std",
+   "color": "bezelC",
+   "rough": 0.5,
+   "metal": 0.4,
+   "env": 0.3
+  },
+  "mesh": {
+   "kind": "std",
+   "color": "meshC",
+   "rough": 0.45,
+   "metal": 0.7,
+   "env": 0.4
+  },
+  "ledB": {
+   "kind": "std",
+   "color": "ledBC",
+   "emissive": "ledBC",
+   "ei": 0.9,
+   "rough": 0.4,
+   "metal": 0
+  },
+  "bpPaper": {
+   "kind": "std",
+   "color": "bpPaperC",
+   "rough": 0.85,
+   "metal": 0,
+   "emissive": "bpPaperC",
+   "ei": 0.25
+  },
+  "bpInk": {
+   "kind": "std",
+   "color": "bpInkC",
+   "rough": 0.8,
+   "metal": 0,
+   "emissive": "bpInkC",
+   "ei": 0.55
+  },
+  "wood": {
+   "kind": "std",
+   "color": "woodC",
+   "rough": 0.8,
+   "metal": 0
+  },
+  "woodD": {
+   "kind": "std",
+   "color": "woodD",
+   "rough": 0.85,
+   "metal": 0
+  },
+  "gunm": {
+   "kind": "std",
+   "color": "gunmC",
+   "rough": 0.35,
+   "metal": 0.7,
+   "env": 0.5,
+   "tex": "brushed",
+   "texScale": 2
+  },
+  "tile": {
+   "kind": "std",
+   "color": "tileC",
+   "rough": 0.6,
+   "metal": 0,
+   "env": 0.2
+  },
+  "wall": {
+   "kind": "std",
+   "color": "wallC",
+   "rough": 0.85,
+   "metal": 0
+  },
+  "plaster": {
+   "kind": "std",
+   "color": "plasterC",
+   "rough": 0.95,
+   "metal": 0
+  },
+  "ss": {
+   "kind": "std",
+   "color": "ssC",
+   "rough": 0.3,
+   "metal": 0.85,
+   "env": 0.7,
+   "tex": "brushed",
+   "texScale": 2
+  },
+  "dash": {
+   "kind": "std",
+   "color": "dashC",
+   "emissive": "dashC",
+   "ei": 1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "decor": {
+   "kind": "std",
+   "color": "decorC",
+   "rough": 0.7,
+   "metal": 0
+  },
+  "nvGlow": {
+   "kind": "std",
+   "color": "nvC",
+   "emissive": "nvC",
+   "ei": 1.1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "thumb": {
+   "kind": "std",
+   "color": "thumbC",
+   "rough": 0.6,
+   "metal": 0.3,
+   "env": 0.3
+  },
+  "cableB": {
+   "kind": "std",
+   "color": "cableBC",
+   "rough": 0.5,
+   "metal": 0.1
+  },
+  "cableY": {
+   "kind": "std",
+   "color": "cableYC",
+   "rough": 0.5,
+   "metal": 0.1
+  },
+  "drinkR": {
+   "kind": "std",
+   "color": "drinkR",
+   "rough": 0.35,
+   "metal": 0.2,
+   "env": 0.5
+  },
+  "drinkB": {
+   "kind": "std",
+   "color": "drinkB",
+   "rough": 0.35,
+   "metal": 0.2,
+   "env": 0.5
+  },
+  "screenD": {
+   "kind": "std",
+   "color": "screenD",
+   "rough": 0.2,
+   "metal": 0.2,
+   "env": 0.7
+  },
+  "gas": {
+   "kind": "std",
+   "color": "gasC",
+   "rough": 0.4,
+   "metal": 0.5,
+   "env": 0.5
+  },
+  "hose": {
+   "kind": "std",
+   "color": "hoseC",
+   "rough": 0.6,
+   "metal": 0.2
+  },
+  "pin": {
+   "kind": "std",
+   "color": "pinC",
+   "rough": 0.3,
+   "metal": 0.9,
+   "env": 0.8
+  },
+  "lidClear": {
+   "kind": "phys",
+   "color": "glassBC",
+   "rough": 0.05,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.16,
+   "env": 0.6
+  },
+  "doorMesh": {
+   "kind": "phys",
+   "color": "rackC",
+   "rough": 0.5,
+   "metal": 0.4,
+   "opacity": 0.22,
+   "env": 0.4
+  },
+  "sup": {
+   "kind": "std",
+   "color": "supC",
+   "rough": 0.35,
+   "metal": 0.55,
+   "env": 0.5
+  },
+  "ret": {
+   "kind": "std",
+   "color": "retC",
+   "rough": 0.35,
+   "metal": 0.55,
+   "env": 0.5
+  },
+  "prim": {
+   "kind": "std",
+   "color": "primC",
+   "rough": 0.4,
+   "metal": 0.5,
+   "env": 0.4
+  },
+  "supDot": {
+   "kind": "std",
+   "color": "supDC",
+   "emissive": "supDC",
+   "ei": 1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "retDot": {
+   "kind": "std",
+   "color": "retDC",
+   "emissive": "retDC",
+   "ei": 1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "dataDot": {
+   "kind": "std",
+   "color": "dataC",
+   "emissive": "dataC",
+   "ei": 1.1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "powDot2": {
+   "kind": "std",
+   "color": "powC",
+   "emissive": "powC",
+   "ei": 1.1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "busCover": {
+   "kind": "phys",
+   "color": "busCoverC",
+   "rough": 0.3,
+   "metal": 0,
+   "clearcoat": 0.6,
+   "opacity": 0.38,
+   "env": 0.5
+  },
+  "crate": {
+   "kind": "std",
+   "color": "crateC",
+   "rough": 0.85,
+   "metal": 0
+  },
+  "road": {
+   "kind": "std",
+   "color": "roadC",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "truck": {
+   "kind": "std",
+   "color": "truckC",
+   "rough": 0.4,
+   "metal": 0.3,
+   "env": 0.5
+  },
+  "cab": {
+   "kind": "std",
+   "color": "cabC",
+   "rough": 0.35,
+   "metal": 0.3,
+   "env": 0.5
+  },
+  "tileF": {
+   "kind": "std",
+   "color": "tileFC",
+   "rough": 0.6,
+   "metal": 0.2,
+   "env": 0.3
+  },
+  "conc": {
+   "kind": "std",
+   "color": "concC",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "glassB": {
+   "kind": "phys",
+   "color": "glassBC",
+   "rough": 0.05,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.32,
+   "env": 0.7
+  },
+  "lampW": {
+   "kind": "std",
+   "color": "lampWC",
+   "emissive": "lampWC",
+   "ei": 0.12,
+   "rough": 0.4,
+   "metal": 0
+  },
+  "tick": {
+   "kind": "std",
+   "color": "tickC",
+   "emissive": "tickC",
+   "ei": 0.9,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "plate": {
+   "kind": "std",
+   "color": "plateC",
+   "rough": 0.5,
+   "metal": 0.4,
+   "env": 0.4
+  },
+  "dial": {
+   "kind": "std",
+   "color": "dialC",
+   "rough": 0.5,
+   "metal": 0,
+   "env": 0.3
+  },
+  "ledOff": {
+   "kind": "std",
+   "color": "seam",
+   "rough": 0.4,
+   "metal": 0.1
+  },
+  "epoxy": {
+   "kind": "std",
+   "color": "epoxyC",
+   "rough": 0.55,
+   "metal": 0.1,
+   "env": 0.3
+  },
+  "belt": {
+   "kind": "std",
+   "color": "beltC",
+   "rough": 0.85,
+   "metal": 0
+  },
+  "roller": {
+   "kind": "std",
+   "color": "rollerC",
+   "rough": 0.3,
+   "metal": 0.85,
+   "env": 0.6
+  },
+  "guide": {
+   "kind": "std",
+   "color": "guideC",
+   "rough": 0.5,
+   "metal": 0.1
+  },
+  "lap": {
+   "kind": "std",
+   "color": "lapC",
+   "rough": 0.32,
+   "metal": 0.75,
+   "env": 0.6,
+   "tex": "brushed",
+   "texScale": 1
+  },
+  "lapD": {
+   "kind": "std",
+   "color": "lapD",
+   "rough": 0.4,
+   "metal": 0.4,
+   "env": 0.4
+  },
+  "key": {
+   "kind": "std",
+   "color": "keyC",
+   "rough": 0.6,
+   "metal": 0.05
+  },
+  "pad": {
+   "kind": "std",
+   "color": "padC",
+   "rough": 0.25,
+   "metal": 0.3,
+   "env": 0.5
+  },
+  "scr": {
+   "kind": "screen",
+   "color": "scrC",
+   "ei": 0.75
+  },
+  "scrUi": {
+   "kind": "std",
+   "color": "scrUiC",
+   "emissive": "scrUiC",
+   "ei": 0.6,
+   "rough": 0.5,
+   "metal": 0
+  },
+  "woodF": {
+   "kind": "std",
+   "color": "woodF",
+   "rough": 0.75,
+   "metal": 0
+  },
+  "counter": {
+   "kind": "std",
+   "color": "counterC",
+   "rough": 0.6,
+   "metal": 0,
+   "env": 0.2
+  },
+  "crust": {
+   "kind": "std",
+   "color": "crustC",
+   "rough": 0.7,
+   "metal": 0
+  },
+  "crustD": {
+   "kind": "std",
+   "color": "crustD",
+   "rough": 0.8,
+   "metal": 0
+  },
+  "breadIn": {
+   "kind": "std",
+   "color": "breadIn",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "cardP": {
+   "kind": "std",
+   "color": "cardP",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "cardInk": {
+   "kind": "std",
+   "color": "cardInk",
+   "rough": 0.8,
+   "metal": 0
+  },
+  "tableT": {
+   "kind": "std",
+   "color": "tableT",
+   "rough": 0.7,
+   "metal": 0
+  },
+  "fabA": {
+   "kind": "std",
+   "color": "fabA",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "fabB": {
+   "kind": "std",
+   "color": "fabB",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "pat": {
+   "kind": "std",
+   "color": "patC",
+   "rough": 0.95,
+   "metal": 0
+  },
+  "knife": {
+   "kind": "std",
+   "color": "knifeC",
+   "rough": 0.2,
+   "metal": 0.95,
+   "env": 0.9
+  },
+  "motor": {
+   "kind": "std",
+   "color": "motorC",
+   "rough": 0.45,
+   "metal": 0.4,
+   "env": 0.4
+  },
+  "shirt": {
+   "kind": "std",
+   "color": "shirtC",
+   "rough": 0.85,
+   "metal": 0
+  },
+  "shirtS": {
+   "kind": "std",
+   "color": "shirtS",
+   "rough": 0.85,
+   "metal": 0
+  },
+  "hang": {
+   "kind": "std",
+   "color": "hangC",
+   "rough": 0.6,
+   "metal": 0
+  },
+  "tag": {
+   "kind": "std",
+   "color": "tagC",
+   "rough": 0.6,
+   "metal": 0
+  },
+  "form": {
+   "kind": "std",
+   "color": "formC",
+   "rough": 0.8,
+   "metal": 0
+  },
+  "formD": {
+   "kind": "std",
+   "color": "formD",
+   "rough": 0.5,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "suit": {
+   "kind": "std",
+   "color": "suitC",
+   "rough": 0.8,
+   "metal": 0
+  },
+  "suitL": {
+   "kind": "std",
+   "color": "suitL",
+   "rough": 0.45,
+   "metal": 0.1,
+   "env": 0.3
+  },
+  "chalk": {
+   "kind": "std",
+   "color": "chalkC",
+   "rough": 1,
+   "metal": 0,
+   "emissive": "chalkC",
+   "ei": 0.15
+  },
+  "tape": {
+   "kind": "std",
+   "color": "tapeC",
+   "rough": 0.5,
+   "metal": 0
+  },
+  "pin2": {
+   "kind": "std",
+   "color": "pinC2",
+   "rough": 0.3,
+   "metal": 0.2
+  },
+  "thread": {
+   "kind": "std",
+   "color": "threadC",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "board": {
+   "kind": "std",
+   "color": "boardC",
+   "rough": 0.6,
+   "metal": 0.1
+  },
+  "bp2": {
+   "kind": "std",
+   "color": "bpC2",
+   "rough": 0.85,
+   "metal": 0,
+   "emissive": "bpC2",
+   "ei": 0.25
+  },
+  "bpW": {
+   "kind": "std",
+   "color": "bpW",
+   "rough": 0.8,
+   "metal": 0,
+   "emissive": "bpW",
+   "ei": 0.6
+  },
+  "bpDash": {
+   "kind": "std",
+   "color": "bpW",
+   "emissive": "bpW",
+   "ei": 0.8,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "rul": {
+   "kind": "std",
+   "color": "rulC",
+   "rough": 0.5,
+   "metal": 0
+  },
+  "rulG": {
+   "kind": "std",
+   "color": "steel2",
+   "rough": 0.5,
+   "metal": 0.2
+  },
+  "box": {
+   "kind": "std",
+   "color": "boxC",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "boxD": {
+   "kind": "std",
+   "color": "boxD",
+   "rough": 0.9,
+   "metal": 0
+  },
+  "wrap": {
+   "kind": "phys",
+   "color": "wrapC",
+   "rough": 0.05,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.28,
+   "env": 0.7
+  },
+  "jack": {
+   "kind": "std",
+   "color": "jackC",
+   "rough": 0.4,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "pallet": {
+   "kind": "std",
+   "color": "palletC",
+   "rough": 0.85,
+   "metal": 0
+  },
+  "zCyan": {
+   "kind": "std",
+   "color": "zCyanC",
+   "rough": 0.5,
+   "metal": 0.05,
+   "opacity": 0.78,
+   "env": 0.3
+  },
+  "zYel": {
+   "kind": "std",
+   "color": "zYelC",
+   "rough": 0.5,
+   "metal": 0.05,
+   "opacity": 0.78,
+   "env": 0.3
+  },
+  "zPur": {
+   "kind": "std",
+   "color": "zPurC",
+   "rough": 0.5,
+   "metal": 0.05,
+   "opacity": 0.78,
+   "env": 0.3
+  },
+  "paperB": {
+   "kind": "phys",
+   "color": "paperBC",
+   "rough": 0.9,
+   "metal": 0,
+   "opacity": 0.4
+  },
+  "gridL": {
+   "kind": "std",
+   "color": "gridC",
+   "rough": 0.6,
+   "metal": 0.4
+  },
+  "pencil": {
+   "kind": "std",
+   "color": "pencilC",
+   "rough": 0.7,
+   "metal": 0.1
+  },
+  "ip": {
+   "kind": "std",
+   "color": "ipC",
+   "rough": 0.35,
+   "metal": 0.3,
+   "env": 0.5
+  },
+  "ipPin": {
+   "kind": "std",
+   "color": "ipPinC",
+   "rough": 0.3,
+   "metal": 0.9,
+   "env": 0.8
+  },
+  "dieTop": {
+   "kind": "std",
+   "color": "dieTopC",
+   "rough": 0.3,
+   "metal": 0.5,
+   "env": 0.7
+  },
+  "win": {
+   "kind": "std",
+   "color": "winC",
+   "rough": 0.5,
+   "metal": 0.2,
+   "env": 0.4
+  },
+  "ln1": {
+   "kind": "std",
+   "color": "ln1C",
+   "emissive": "ln1C",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "ln2": {
+   "kind": "std",
+   "color": "ln2C",
+   "emissive": "ln2C",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "ln3": {
+   "kind": "std",
+   "color": "ln3C",
+   "emissive": "ln3C",
+   "ei": 0.5,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "ln4": {
+   "kind": "std",
+   "color": "ln4C",
+   "emissive": "ln4C",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "gate": {
+   "kind": "std",
+   "color": "gateC",
+   "rough": 0.4,
+   "metal": 0.2,
+   "env": 0.5
+  },
+  "wireB": {
+   "kind": "std",
+   "color": "wireC",
+   "emissive": "wireC",
+   "ei": 0.8,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "brA": {
+   "kind": "std",
+   "color": "brickA",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "brB": {
+   "kind": "std",
+   "color": "brickB",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "brC": {
+   "kind": "std",
+   "color": "brickC",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "brD": {
+   "kind": "std",
+   "color": "brickD",
+   "rough": 0.3,
+   "metal": 0,
+   "env": 0.5
+  },
+  "baseG": {
+   "kind": "std",
+   "color": "baseG",
+   "rough": 0.5,
+   "metal": 0.1,
+   "env": 0.3
+  },
+  "cyanL": {
+   "kind": "std",
+   "color": "cyanLight",
+   "emissive": "cyanLight",
+   "ei": 0.4,
+   "opacity": 0.5,
+   "rough": 1,
+   "metal": 0
+  },
+  "redInk": {
+   "kind": "std",
+   "color": "redInkC",
+   "rough": 0.5,
+   "metal": 0,
+   "emissive": "redInkC",
+   "ei": 0.25
+  },
+  "sheet": {
+   "kind": "std",
+   "color": "sheetC",
+   "rough": 0.95,
+   "metal": 0
+  },
+  "sheetLine": {
+   "kind": "std",
+   "color": "sheetLineC",
+   "rough": 0.8,
+   "metal": 0
+  },
+  "maskQ": {
+   "kind": "phys",
+   "color": "maskQC",
+   "rough": 0.04,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.55,
+   "env": 0.9
+  },
+  "maskCr": {
+   "kind": "std",
+   "color": "maskCrC",
+   "rough": 0.2,
+   "metal": 0.9,
+   "env": 0.8
+  },
+  "loop": {
+   "kind": "std",
+   "color": "loopC",
+   "emissive": "loopC",
+   "ei": 1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "costHi": {
+   "kind": "std",
+   "color": "costC",
+   "rough": 0.4,
+   "metal": 0.1,
+   "env": 0.4
+  },
+  "costLo": {
+   "kind": "std",
+   "color": "costLoC",
+   "rough": 0.4,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "costMid": {
+   "kind": "std",
+   "color": "costMidC",
+   "rough": 0.4,
+   "metal": 0.3,
+   "env": 0.4
+  },
+  "plot": {
+   "kind": "std",
+   "color": "plotC",
+   "emissive": "plotC",
+   "ei": 0.35,
+   "opacity": 0.32,
+   "rough": 1,
+   "metal": 0
+  },
+  "roadZ": {
+   "kind": "std",
+   "color": "roadZC",
+   "emissive": "roadZC",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "roadX": {
+   "kind": "std",
+   "color": "roadXC",
+   "emissive": "roadXC",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "hRoof": {
+   "kind": "std",
+   "color": "hRoofC",
+   "rough": 0.5,
+   "metal": 0.1,
+   "env": 0.4
+  },
+  "hotBub": {
+   "kind": "std",
+   "color": "hotBubC",
+   "emissive": "hotBubC",
+   "ei": 1,
+   "opacity": 0.85,
+   "rough": 1,
+   "metal": 0
+  },
+  "hotRing": {
+   "kind": "std",
+   "color": "hotC",
+   "emissive": "hotC",
+   "ei": 1,
+   "opacity": 0.8,
+   "rough": 1,
+   "metal": 0
+  },
+  "coolRing": {
+   "kind": "std",
+   "color": "coolC",
+   "emissive": "coolC",
+   "ei": 0.8,
+   "opacity": 0.85,
+   "rough": 1,
+   "metal": 0
+  },
+  "longW": {
+   "kind": "std",
+   "color": "longC",
+   "emissive": "longC",
+   "ei": 0.7,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "shortW": {
+   "kind": "std",
+   "color": "shortC",
+   "emissive": "shortC",
+   "ei": 0.8,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "roundOn": {
+   "kind": "std",
+   "color": "roundC",
+   "emissive": "roundC",
+   "ei": 1.1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "scrGrid": {
+   "kind": "std",
+   "color": "gridScrC",
+   "emissive": "gridScrC",
+   "ei": 0.35,
+   "opacity": 0.55,
+   "rough": 1,
+   "metal": 0
+  },
+  "cursor": {
+   "kind": "std",
+   "color": "curC",
+   "emissive": "curC",
+   "ei": 0.8,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "stamp": {
+   "kind": "std",
+   "color": "stampC",
+   "rough": 0.5,
+   "metal": 0,
+   "emissive": "stampC",
+   "ei": 0.35
+  },
+  "stampBack": {
+   "kind": "phys",
+   "color": "sheetC",
+   "rough": 0.9,
+   "metal": 0,
+   "opacity": 0.85
+  },
+  "seal": {
+   "kind": "std",
+   "color": "sealC",
+   "rough": 0.5,
+   "metal": 0,
+   "emissive": "sealC",
+   "ei": 0.3
+  },
+  "beam": {
+   "kind": "std",
+   "color": "beamC",
+   "emissive": "beamC",
+   "ei": 0.9,
+   "opacity": 0.35,
+   "rough": 1,
+   "metal": 0
+  },
+  "okBand": {
+   "kind": "std",
+   "color": "okBandC",
+   "emissive": "okBandC",
+   "ei": 0.6,
+   "opacity": 0.45,
+   "rough": 1,
+   "metal": 0
+  },
+  "test": {
+   "kind": "std",
+   "color": "testC",
+   "rough": 0.35,
+   "metal": 0,
+   "env": 0.5,
+   "emissive": "testC",
+   "ei": 0.15
+  },
+  "stripeW": {
+   "kind": "std",
+   "color": "stripeWC",
+   "rough": 0.5,
+   "metal": 0
+  },
+  "fabWin": {
+   "kind": "std",
+   "color": "fabWinC",
+   "emissive": "fabWinC",
+   "ei": 0.25,
+   "rough": 0.4,
+   "metal": 0
+  }
+ },
+ "partNames": {},
+ "layers": [
+  {
+   "id": "aFloor",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    40,
+    2,
+    0,
+    0
+   ],
+   "bg": true
+  },
+  {
+   "id": "aChip",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    20,
+    20,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "aCity",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    14,
+    14,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "aWire",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    14,
+    14,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "aStamp",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    9.4,
+    0.6,
+    -4.6,
+    -11.2
+   ]
+  },
+  {
+   "id": "aForm",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    5.4,
+    0.8,
+    6.6,
+    -11.3
+   ]
+  },
+  {
+   "id": "bFloor",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    40,
+    2,
+    60,
+    0
+   ],
+   "bg": true
+  },
+  {
+   "id": "bTime",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    6,
+    50.1,
+    0
+   ]
+  },
+  {
+   "id": "bTimeOn",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.8,
+    0.3,
+    51.5,
+    -2.3
+   ]
+  },
+  {
+   "id": "bTimeOk",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.8,
+    0.3,
+    52.5,
+    -2.3
+   ]
+  },
+  {
+   "id": "bTimeLate",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.8,
+    0.3,
+    52.5,
+    -2.3
+   ]
+  },
+  {
+   "id": "bTimeCar",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1,
+    0.8,
+    48.1,
+    0.6
+   ]
+  },
+  {
+   "id": "bPow",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    6,
+    56.7,
+    0
+   ]
+  },
+  {
+   "id": "bPowOn",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.8,
+    0.3,
+    58.1,
+    -2.3
+   ]
+  },
+  {
+   "id": "bPowOk",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.8,
+    0.3,
+    59.1,
+    -2.3
+   ]
+  },
+  {
+   "id": "bGap",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    6,
+    63.3,
+    0
+   ]
+  },
+  {
+   "id": "bGapOn",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.8,
+    0.3,
+    64.7,
+    -2.3
+   ]
+  },
+  {
+   "id": "bGapOk",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.8,
+    0.3,
+    65.7,
+    -2.3
+   ]
+  },
+  {
+   "id": "bGapRuler",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.6,
+    3.6,
+    62.4,
+    0.5
+   ]
+  },
+  {
+   "id": "bMatch",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    6,
+    69.9,
+    0
+   ]
+  },
+  {
+   "id": "bMatchOn",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.8,
+    0.3,
+    71.30000000000001,
+    -2.3
+   ]
+  },
+  {
+   "id": "bMatchOk",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.8,
+    0.3,
+    72.30000000000001,
+    -2.3
+   ]
+  },
+  {
+   "id": "bMatchOver",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2.2,
+    0.3,
+    68.1,
+    -0.6
+   ]
+  },
+  {
+   "id": "cFloor",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    40,
+    2,
+    120,
+    0
+   ],
+   "bg": true
+  },
+  {
+   "id": "cHouse",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    11.2,
+    7.2,
+    112,
+    -0.5
+   ]
+  },
+  {
+   "id": "cBar",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    4.4,
+    0.8,
+    111.9,
+    4
+   ]
+  },
+  {
+   "id": "cBoard",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6.6,
+    0.8,
+    127,
+    -1.1
+   ]
+  },
+  {
+   "id": "cTick0",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.4,
+    0.3,
+    125.25,
+    -0.9
+   ]
+  },
+  {
+   "id": "cTick1",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.4,
+    0.3,
+    125.25,
+    -0.9
+   ]
+  },
+  {
+   "id": "cTick2",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.4,
+    0.3,
+    125.25,
+    -0.9
+   ]
+  },
+  {
+   "id": "cTick3",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.4,
+    0.3,
+    125.25,
+    -0.9
+   ]
+  },
+  {
+   "id": "cTick4",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.4,
+    0.3,
+    125.25,
+    -0.9
+   ]
+  },
+  {
+   "id": "cCross4",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.4,
+    0.3,
+    125.25,
+    -0.9
+   ]
+  },
+  {
+   "id": "cSign",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.8,
+    0.3,
+    128.6,
+    -0.9
+   ]
+  },
+  {
+   "id": "dFloor",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    40,
+    2,
+    180,
+    0
+   ],
+   "bg": true
+  },
+  {
+   "id": "dWall",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    11,
+    0.8,
+    172.5,
+    -1.3
+   ]
+  },
+  {
+   "id": "dHatchIn",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    4,
+    4,
+    172.5,
+    -3.5
+   ]
+  },
+  {
+   "id": "dLid",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    4,
+    0.3,
+    172.5,
+    -0.9
+   ]
+  },
+  {
+   "id": "dProbe",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.4,
+    7,
+    173,
+    3.8
+   ]
+  },
+  {
+   "id": "dBeam",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2.6,
+    2.6,
+    173,
+    -1.3
+   ]
+  },
+  {
+   "id": "dChip",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    11,
+    11,
+    187,
+    0
+   ]
+  },
+  {
+   "id": "dTest",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    3.2,
+    3.2,
+    189,
+    2.2
+   ]
+  },
+  {
+   "id": "dLead",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.6,
+    4.5,
+    189,
+    5.95
+   ]
+  },
+  {
+   "id": "dTap",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.8,
+    1.8,
+    189,
+    8.2
+   ]
+  },
+  {
+   "id": "dTapNeedle",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    3.2,
+    1,
+    190.2,
+    8.2
+   ]
+  },
+  {
+   "id": "dTapOk",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.8,
+    0.8,
+    191.45,
+    8.2
+   ]
+  },
+  {
+   "id": "fFloor",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    40,
+    2,
+    240,
+    0
+   ],
+   "bg": true
+  },
+  {
+   "id": "fRoute",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    26,
+    2.4,
+    240,
+    0
+   ]
+  },
+  {
+   "id": "fSt0",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    3,
+    3,
+    229.5,
+    0
+   ]
+  },
+  {
+   "id": "fSt1",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    3,
+    3,
+    236.5,
+    0
+   ]
+  },
+  {
+   "id": "fSt2",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    3,
+    3,
+    243.5,
+    0
+   ]
+  },
+  {
+   "id": "fSt3",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    3,
+    3,
+    250.5,
+    0
+   ]
+  },
+  {
+   "id": "fTest0",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2.4,
+    1.6,
+    233,
+    0
+   ]
+  },
+  {
+   "id": "fTest1",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2.4,
+    1.6,
+    240,
+    0
+   ]
+  },
+  {
+   "id": "fTest2",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2.4,
+    1.6,
+    247,
+    0
+   ]
+  },
+  {
+   "id": "eFloor",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    40,
+    2,
+    300,
+    0
+   ],
+   "bg": true
+  },
+  {
+   "id": "eForm",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    5.8,
+    0.8,
+    290,
+    -2.1
+   ]
+  },
+  {
+   "id": "eTick0",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.4,
+    0.3,
+    288.46,
+    -1.9
+   ]
+  },
+  {
+   "id": "eTick1",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.4,
+    0.3,
+    288.46,
+    -1.9
+   ]
+  },
+  {
+   "id": "eTick2",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.4,
+    0.3,
+    288.46,
+    -1.9
+   ]
+  },
+  {
+   "id": "eTick3",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.4,
+    0.3,
+    288.46,
+    -1.9
+   ]
+  },
+  {
+   "id": "eFormOk",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    5.8,
+    0.3,
+    290,
+    -1.9
+   ]
+  },
+  {
+   "id": "eSeal",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.6,
+    0.3,
+    291.4,
+    -1.9
+   ]
+  },
+  {
+   "id": "ePad",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2.2,
+    2.6,
+    295,
+    1
+   ]
+  },
+  {
+   "id": "eFile",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2,
+    2.6,
+    295,
+    1
+   ]
+  },
+  {
+   "id": "eChute",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    7.9,
+    2.8,
+    300.05,
+    1
+   ]
+  },
+  {
+   "id": "eFab",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6.6,
+    7.5,
+    309.8,
+    -1.25
+   ]
+  },
+  {
+   "id": "eFabLit",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    5.8,
+    0.3,
+    309.8,
+    2.5
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "id": "aDesk",
+   "layer": "aFloor",
+   "shape": "box",
+   "size": [
+    48,
+    0.18,
+    26
+   ],
+   "pos": [
+    0,
+    -0.11,
+    -1
+   ],
+   "mat": "tableT"
+  },
+  {
+   "id": "aChipSub",
+   "layer": "aChip",
+   "shape": "box",
+   "size": [
+    20,
+    0.35,
+    20
+   ],
+   "pos": [
+    0,
+    0.175,
+    0
+   ],
+   "mat": "sm"
+  },
+  {
+   "id": "aChipSubF",
+   "layer": "aChip",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.04,
+    0.34
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -8.913,
+     0.37,
+     -9.3
+    ],
+    [
+     -8.913,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     -8.913
+    ],
+    [
+     9.3,
+     0.37,
+     -8.913
+    ],
+    [
+     -8.138,
+     0.37,
+     -9.3
+    ],
+    [
+     -8.138,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     -8.138
+    ],
+    [
+     9.3,
+     0.37,
+     -8.138
+    ],
+    [
+     -7.363,
+     0.37,
+     -9.3
+    ],
+    [
+     -7.363,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     -7.363
+    ],
+    [
+     9.3,
+     0.37,
+     -7.363
+    ],
+    [
+     -6.587,
+     0.37,
+     -9.3
+    ],
+    [
+     -6.587,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     -6.587
+    ],
+    [
+     9.3,
+     0.37,
+     -6.587
+    ],
+    [
+     -5.812,
+     0.37,
+     -9.3
+    ],
+    [
+     -5.812,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     -5.812
+    ],
+    [
+     9.3,
+     0.37,
+     -5.812
+    ],
+    [
+     -5.038,
+     0.37,
+     -9.3
+    ],
+    [
+     -5.038,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     -5.038
+    ],
+    [
+     9.3,
+     0.37,
+     -5.038
+    ],
+    [
+     -4.262,
+     0.37,
+     -9.3
+    ],
+    [
+     -4.262,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     -4.262
+    ],
+    [
+     9.3,
+     0.37,
+     -4.262
+    ],
+    [
+     -3.488,
+     0.37,
+     -9.3
+    ],
+    [
+     -3.488,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     -3.488
+    ],
+    [
+     9.3,
+     0.37,
+     -3.488
+    ],
+    [
+     -2.713,
+     0.37,
+     -9.3
+    ],
+    [
+     -2.713,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     -2.713
+    ],
+    [
+     9.3,
+     0.37,
+     -2.713
+    ],
+    [
+     -1.938,
+     0.37,
+     -9.3
+    ],
+    [
+     -1.938,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     -1.938
+    ],
+    [
+     9.3,
+     0.37,
+     -1.938
+    ],
+    [
+     -1.162,
+     0.37,
+     -9.3
+    ],
+    [
+     -1.162,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     -1.162
+    ],
+    [
+     9.3,
+     0.37,
+     -1.162
+    ],
+    [
+     -0.388,
+     0.37,
+     -9.3
+    ],
+    [
+     -0.388,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     -0.388
+    ],
+    [
+     9.3,
+     0.37,
+     -0.388
+    ],
+    [
+     0.387,
+     0.37,
+     -9.3
+    ],
+    [
+     0.387,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     0.387
+    ],
+    [
+     9.3,
+     0.37,
+     0.387
+    ],
+    [
+     1.162,
+     0.37,
+     -9.3
+    ],
+    [
+     1.162,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     1.162
+    ],
+    [
+     9.3,
+     0.37,
+     1.162
+    ],
+    [
+     1.938,
+     0.37,
+     -9.3
+    ],
+    [
+     1.938,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     1.938
+    ],
+    [
+     9.3,
+     0.37,
+     1.938
+    ],
+    [
+     2.713,
+     0.37,
+     -9.3
+    ],
+    [
+     2.713,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     2.713
+    ],
+    [
+     9.3,
+     0.37,
+     2.713
+    ],
+    [
+     3.487,
+     0.37,
+     -9.3
+    ],
+    [
+     3.487,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     3.487
+    ],
+    [
+     9.3,
+     0.37,
+     3.487
+    ],
+    [
+     4.262,
+     0.37,
+     -9.3
+    ],
+    [
+     4.262,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     4.262
+    ],
+    [
+     9.3,
+     0.37,
+     4.262
+    ],
+    [
+     5.038,
+     0.37,
+     -9.3
+    ],
+    [
+     5.038,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     5.038
+    ],
+    [
+     9.3,
+     0.37,
+     5.038
+    ],
+    [
+     5.813,
+     0.37,
+     -9.3
+    ],
+    [
+     5.813,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     5.813
+    ],
+    [
+     9.3,
+     0.37,
+     5.813
+    ],
+    [
+     6.588,
+     0.37,
+     -9.3
+    ],
+    [
+     6.588,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     6.588
+    ],
+    [
+     9.3,
+     0.37,
+     6.588
+    ],
+    [
+     7.363,
+     0.37,
+     -9.3
+    ],
+    [
+     7.363,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     7.363
+    ],
+    [
+     9.3,
+     0.37,
+     7.363
+    ],
+    [
+     8.137,
+     0.37,
+     -9.3
+    ],
+    [
+     8.137,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     8.137
+    ],
+    [
+     9.3,
+     0.37,
+     8.137
+    ],
+    [
+     8.913,
+     0.37,
+     -9.3
+    ],
+    [
+     8.913,
+     0.37,
+     9.3
+    ],
+    [
+     -9.3,
+     0.37,
+     8.913
+    ],
+    [
+     9.3,
+     0.37,
+     8.913
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "aChipSealX",
+   "layer": "aChip",
+   "shape": "box",
+   "size": [
+    16.6,
+    0.15,
+    0.3
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     0,
+     0.425,
+     -8.15
+    ],
+    [
+     0,
+     0.425,
+     8.15
+    ]
+   ],
+   "mat": "gold"
+  },
+  {
+   "id": "aChipSealZ",
+   "layer": "aChip",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.15,
+    16
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -8.15,
+     0.425,
+     0
+    ],
+    [
+     8.15,
+     0.425,
+     0
+    ]
+   ],
+   "mat": "gold"
+  },
+  {
+   "id": "aChipDie",
+   "layer": "aChip",
+   "shape": "box",
+   "size": [
+    16,
+    0.7,
+    16
+   ],
+   "pos": [
+    0,
+    0.7,
+    0
+   ],
+   "mat": "dieTop"
+  },
+  {
+   "id": "aChipPad",
+   "layer": "aChip",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.04,
+    0.42
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -7.078,
+     1.07,
+     -7.45
+    ],
+    [
+     -7.078,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     -7.078
+    ],
+    [
+     7.45,
+     1.07,
+     -7.078
+    ],
+    [
+     -6.333,
+     1.07,
+     -7.45
+    ],
+    [
+     -6.333,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     -6.333
+    ],
+    [
+     7.45,
+     1.07,
+     -6.333
+    ],
+    [
+     -5.587,
+     1.07,
+     -7.45
+    ],
+    [
+     -5.587,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     -5.587
+    ],
+    [
+     7.45,
+     1.07,
+     -5.587
+    ],
+    [
+     -4.842,
+     1.07,
+     -7.45
+    ],
+    [
+     -4.842,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     -4.842
+    ],
+    [
+     7.45,
+     1.07,
+     -4.842
+    ],
+    [
+     -4.097,
+     1.07,
+     -7.45
+    ],
+    [
+     -4.097,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     -4.097
+    ],
+    [
+     7.45,
+     1.07,
+     -4.097
+    ],
+    [
+     -3.352,
+     1.07,
+     -7.45
+    ],
+    [
+     -3.352,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     -3.352
+    ],
+    [
+     7.45,
+     1.07,
+     -3.352
+    ],
+    [
+     -2.607,
+     1.07,
+     -7.45
+    ],
+    [
+     -2.607,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     -2.607
+    ],
+    [
+     7.45,
+     1.07,
+     -2.607
+    ],
+    [
+     -1.862,
+     1.07,
+     -7.45
+    ],
+    [
+     -1.862,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     -1.862
+    ],
+    [
+     7.45,
+     1.07,
+     -1.862
+    ],
+    [
+     -1.118,
+     1.07,
+     -7.45
+    ],
+    [
+     -1.118,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     -1.118
+    ],
+    [
+     7.45,
+     1.07,
+     -1.118
+    ],
+    [
+     -0.373,
+     1.07,
+     -7.45
+    ],
+    [
+     -0.373,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     -0.373
+    ],
+    [
+     7.45,
+     1.07,
+     -0.373
+    ],
+    [
+     0.372,
+     1.07,
+     -7.45
+    ],
+    [
+     0.372,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     0.372
+    ],
+    [
+     7.45,
+     1.07,
+     0.372
+    ],
+    [
+     1.118,
+     1.07,
+     -7.45
+    ],
+    [
+     1.118,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     1.118
+    ],
+    [
+     7.45,
+     1.07,
+     1.118
+    ],
+    [
+     1.862,
+     1.07,
+     -7.45
+    ],
+    [
+     1.862,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     1.862
+    ],
+    [
+     7.45,
+     1.07,
+     1.862
+    ],
+    [
+     2.607,
+     1.07,
+     -7.45
+    ],
+    [
+     2.607,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     2.607
+    ],
+    [
+     7.45,
+     1.07,
+     2.607
+    ],
+    [
+     3.353,
+     1.07,
+     -7.45
+    ],
+    [
+     3.353,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     3.353
+    ],
+    [
+     7.45,
+     1.07,
+     3.353
+    ],
+    [
+     4.097,
+     1.07,
+     -7.45
+    ],
+    [
+     4.097,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     4.097
+    ],
+    [
+     7.45,
+     1.07,
+     4.097
+    ],
+    [
+     4.843,
+     1.07,
+     -7.45
+    ],
+    [
+     4.843,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     4.843
+    ],
+    [
+     7.45,
+     1.07,
+     4.843
+    ],
+    [
+     5.587,
+     1.07,
+     -7.45
+    ],
+    [
+     5.587,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     5.587
+    ],
+    [
+     7.45,
+     1.07,
+     5.587
+    ],
+    [
+     6.333,
+     1.07,
+     -7.45
+    ],
+    [
+     6.333,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     6.333
+    ],
+    [
+     7.45,
+     1.07,
+     6.333
+    ],
+    [
+     7.078,
+     1.07,
+     -7.45
+    ],
+    [
+     7.078,
+     1.07,
+     7.45
+    ],
+    [
+     -7.45,
+     1.07,
+     7.078
+    ],
+    [
+     7.45,
+     1.07,
+     7.078
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "aChipFineX",
+   "layer": "aChip",
+   "shape": "box",
+   "size": [
+    13.6,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     0,
+     1.06,
+     -6.8
+    ],
+    [
+     0,
+     1.06,
+     -6
+    ],
+    [
+     0,
+     1.06,
+     -5.2
+    ],
+    [
+     0,
+     1.06,
+     -4.4
+    ],
+    [
+     0,
+     1.06,
+     -3.6
+    ],
+    [
+     0,
+     1.06,
+     -2.8
+    ],
+    [
+     0,
+     1.06,
+     -2
+    ],
+    [
+     0,
+     1.06,
+     -1.2
+    ],
+    [
+     0,
+     1.06,
+     -0.4
+    ],
+    [
+     0,
+     1.06,
+     0.4
+    ],
+    [
+     0,
+     1.06,
+     1.2
+    ],
+    [
+     0,
+     1.06,
+     2
+    ],
+    [
+     0,
+     1.06,
+     2.8
+    ],
+    [
+     0,
+     1.06,
+     3.6
+    ],
+    [
+     0,
+     1.06,
+     4.4
+    ],
+    [
+     0,
+     1.06,
+     5.2
+    ],
+    [
+     0,
+     1.06,
+     6
+    ],
+    [
+     0,
+     1.06,
+     6.8
+    ]
+   ],
+   "mat": "gridL"
+  },
+  {
+   "id": "aChipFineZ",
+   "layer": "aChip",
+   "shape": "box",
+   "size": [
+    0.02,
+    0.02,
+    13.6
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -6.8,
+     1.06,
+     0
+    ],
+    [
+     -6,
+     1.06,
+     0
+    ],
+    [
+     -5.2,
+     1.06,
+     0
+    ],
+    [
+     -4.4,
+     1.06,
+     0
+    ],
+    [
+     -3.6,
+     1.06,
+     0
+    ],
+    [
+     -2.8,
+     1.06,
+     0
+    ],
+    [
+     -2,
+     1.06,
+     0
+    ],
+    [
+     -1.2,
+     1.06,
+     0
+    ],
+    [
+     -0.4,
+     1.06,
+     0
+    ],
+    [
+     0.4,
+     1.06,
+     0
+    ],
+    [
+     1.2,
+     1.06,
+     0
+    ],
+    [
+     2,
+     1.06,
+     0
+    ],
+    [
+     2.8,
+     1.06,
+     0
+    ],
+    [
+     3.6,
+     1.06,
+     0
+    ],
+    [
+     4.4,
+     1.06,
+     0
+    ],
+    [
+     5.2,
+     1.06,
+     0
+    ],
+    [
+     6,
+     1.06,
+     0
+    ],
+    [
+     6.8,
+     1.06,
+     0
+    ]
+   ],
+   "mat": "gridL"
+  },
+  {
+   "id": "aCH0B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.7,
+    1.3,
+    3.7
+   ],
+   "pos": [
+    -4.85,
+    1.74,
+    -4.85
+   ],
+   "mat": "brA"
+  },
+  {
+   "id": "aCH0C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.08,
+    3.4
+   ],
+   "pos": [
+    -4.85,
+    2.43,
+    -4.85
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH0R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -4.85,
+     2.485,
+     -6.221
+    ],
+    [
+     -4.85,
+     2.485,
+     -5.764
+    ],
+    [
+     -4.85,
+     2.485,
+     -5.307
+    ],
+    [
+     -4.85,
+     2.485,
+     -4.85
+    ],
+    [
+     -4.85,
+     2.485,
+     -4.393
+    ],
+    [
+     -4.85,
+     2.485,
+     -3.936
+    ],
+    [
+     -4.85,
+     2.485,
+     -3.479
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCH1B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.9,
+    1.7
+   ],
+   "pos": [
+    0,
+    1.54,
+    -5.85
+   ],
+   "mat": "brB"
+  },
+  {
+   "id": "aCH1C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.08,
+    1.4
+   ],
+   "pos": [
+    0,
+    2.03,
+    -5.85
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH1R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     0,
+     2.085,
+     -6.15
+    ],
+    [
+     0,
+     2.085,
+     -5.55
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCH2B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.9,
+    1.6
+   ],
+   "pos": [
+    0,
+    1.54,
+    -3.8
+   ],
+   "mat": "legoP"
+  },
+  {
+   "id": "aCH2C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.08,
+    1.3
+   ],
+   "pos": [
+    0,
+    2.03,
+    -3.8
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH2R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     0,
+     2.085,
+     -4.075
+    ],
+    [
+     0,
+     2.085,
+     -3.525
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCH3B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.7,
+    0.9,
+    1.7
+   ],
+   "pos": [
+    4.85,
+    1.54,
+    -5.85
+   ],
+   "mat": "brB"
+  },
+  {
+   "id": "aCH3C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.08,
+    1.4
+   ],
+   "pos": [
+    4.85,
+    2.03,
+    -5.85
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH3R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     4.85,
+     2.085,
+     -6.15
+    ],
+    [
+     4.85,
+     2.085,
+     -5.55
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCH4B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.7,
+    0.9,
+    1.6
+   ],
+   "pos": [
+    4.85,
+    1.54,
+    -3.8
+   ],
+   "mat": "brB"
+  },
+  {
+   "id": "aCH4C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.08,
+    1.3
+   ],
+   "pos": [
+    4.85,
+    2.03,
+    -3.8
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH4R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     4.85,
+     2.085,
+     -4.075
+    ],
+    [
+     4.85,
+     2.085,
+     -3.525
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCH5B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.7,
+    0.9,
+    3.2
+   ],
+   "pos": [
+    -4.85,
+    1.54,
+    0
+   ],
+   "mat": "brB"
+  },
+  {
+   "id": "aCH5C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.08,
+    2.9
+   ],
+   "pos": [
+    -4.85,
+    2.03,
+    0
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH5R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -4.85,
+     2.085,
+     -1.125
+    ],
+    [
+     -4.85,
+     2.085,
+     -0.675
+    ],
+    [
+     -4.85,
+     2.085,
+     -0.225
+    ],
+    [
+     -4.85,
+     2.085,
+     0.225
+    ],
+    [
+     -4.85,
+     2.085,
+     0.675
+    ],
+    [
+     -4.85,
+     2.085,
+     1.125
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCH6B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.2,
+    1.3,
+    3.2
+   ],
+   "pos": [
+    0,
+    1.74,
+    0
+   ],
+   "mat": "brA"
+  },
+  {
+   "id": "aCH6C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.08,
+    2.9
+   ],
+   "pos": [
+    0,
+    2.43,
+    0
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH6R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     0,
+     2.485,
+     -1.125
+    ],
+    [
+     0,
+     2.485,
+     -0.675
+    ],
+    [
+     0,
+     2.485,
+     -0.225
+    ],
+    [
+     0,
+     2.485,
+     0.225
+    ],
+    [
+     0,
+     2.485,
+     0.675
+    ],
+    [
+     0,
+     2.485,
+     1.125
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCH7B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    1.65,
+    0.55,
+    3.2
+   ],
+   "pos": [
+    3.825,
+    1.365,
+    0
+   ],
+   "mat": "brC"
+  },
+  {
+   "id": "aCH7C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    1.35,
+    0.08,
+    2.9
+   ],
+   "pos": [
+    3.825,
+    1.68,
+    0
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH7R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    1.05,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     3.825,
+     1.735,
+     -1.125
+    ],
+    [
+     3.825,
+     1.735,
+     -0.675
+    ],
+    [
+     3.825,
+     1.735,
+     -0.225
+    ],
+    [
+     3.825,
+     1.735,
+     0.225
+    ],
+    [
+     3.825,
+     1.735,
+     0.675
+    ],
+    [
+     3.825,
+     1.735,
+     1.125
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCH8B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    1.65,
+    0.55,
+    3.2
+   ],
+   "pos": [
+    5.875,
+    1.365,
+    0
+   ],
+   "mat": "brC"
+  },
+  {
+   "id": "aCH8C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    1.35,
+    0.08,
+    2.9
+   ],
+   "pos": [
+    5.875,
+    1.68,
+    0
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH8R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    1.05,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     5.875,
+     1.735,
+     -1.125
+    ],
+    [
+     5.875,
+     1.735,
+     -0.675
+    ],
+    [
+     5.875,
+     1.735,
+     -0.225
+    ],
+    [
+     5.875,
+     1.735,
+     0.225
+    ],
+    [
+     5.875,
+     1.735,
+     0.675
+    ],
+    [
+     5.875,
+     1.735,
+     1.125
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCH9B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.7,
+    1.3,
+    3.7
+   ],
+   "pos": [
+    -4.85,
+    1.74,
+    4.85
+   ],
+   "mat": "brA"
+  },
+  {
+   "id": "aCH9C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.08,
+    3.4
+   ],
+   "pos": [
+    -4.85,
+    2.43,
+    4.85
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH9R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -4.85,
+     2.485,
+     3.479
+    ],
+    [
+     -4.85,
+     2.485,
+     3.936
+    ],
+    [
+     -4.85,
+     2.485,
+     4.393
+    ],
+    [
+     -4.85,
+     2.485,
+     4.85
+    ],
+    [
+     -4.85,
+     2.485,
+     5.307
+    ],
+    [
+     -4.85,
+     2.485,
+     5.764
+    ],
+    [
+     -4.85,
+     2.485,
+     6.221
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCH10B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.55,
+    1.6
+   ],
+   "pos": [
+    -0.9,
+    1.365,
+    3.8
+   ],
+   "mat": "brC"
+  },
+  {
+   "id": "aCH10C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.08,
+    1.3
+   ],
+   "pos": [
+    -0.9,
+    1.68,
+    3.8
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH10R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -0.9,
+     1.735,
+     3.525
+    ],
+    [
+     -0.9,
+     1.735,
+     4.075
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCH11B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.55,
+    1.6
+   ],
+   "pos": [
+    0.9,
+    1.365,
+    3.8
+   ],
+   "mat": "brC"
+  },
+  {
+   "id": "aCH11C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.08,
+    1.3
+   ],
+   "pos": [
+    0.9,
+    1.68,
+    3.8
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH11R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     0.9,
+     1.735,
+     3.525
+    ],
+    [
+     0.9,
+     1.735,
+     4.075
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCH12B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.9,
+    1.7
+   ],
+   "pos": [
+    0,
+    1.54,
+    5.85
+   ],
+   "mat": "legoP"
+  },
+  {
+   "id": "aCH12C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.08,
+    1.4
+   ],
+   "pos": [
+    0,
+    2.03,
+    5.85
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH12R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     0,
+     2.085,
+     5.55
+    ],
+    [
+     0,
+     2.085,
+     6.15
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCH13B",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.7,
+    1.3,
+    3.7
+   ],
+   "pos": [
+    4.85,
+    1.74,
+    4.85
+   ],
+   "mat": "brA"
+  },
+  {
+   "id": "aCH13C",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.08,
+    3.4
+   ],
+   "pos": [
+    4.85,
+    2.43,
+    4.85
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "aCH13R",
+   "layer": "aCity",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.03,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     4.85,
+     2.485,
+     3.479
+    ],
+    [
+     4.85,
+     2.485,
+     3.936
+    ],
+    [
+     4.85,
+     2.485,
+     4.393
+    ],
+    [
+     4.85,
+     2.485,
+     4.85
+    ],
+    [
+     4.85,
+     2.485,
+     5.307
+    ],
+    [
+     4.85,
+     2.485,
+     5.764
+    ],
+    [
+     4.85,
+     2.485,
+     6.221
+    ]
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "aCRd0_0",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.05,
+    14
+   ],
+   "pos": [
+    -2.3,
+    1.095,
+    0
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCRd1_0",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.34,
+    0.05,
+    14
+   ],
+   "pos": [
+    2.3,
+    1.095,
+    0
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCRd2_0",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    14,
+    0.05,
+    0.34
+   ],
+   "pos": [
+    0,
+    1.165,
+    -2.3
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCVia2",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.03,
+    0.42
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -2.3,
+     1.205,
+     -2.3
+    ],
+    [
+     2.3,
+     1.205,
+     -2.3
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "aCRd3_0",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    14,
+    0.05,
+    0.34
+   ],
+   "pos": [
+    0,
+    1.165,
+    2.3
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCVia3",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.03,
+    0.42
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     -2.3,
+     1.205,
+     2.3
+    ],
+    [
+     2.3,
+     1.205,
+     2.3
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "aCSt0_0",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.53,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    -2.735,
+    1.095,
+    -4.8
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt0_1",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.53,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    -1.865,
+    1.095,
+    -5.85
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt0_2",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.53,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    -2.735,
+    1.095,
+    0.6
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt0_3",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.53,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    -1.865,
+    1.095,
+    -0.6
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt0_4",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.53,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    -2.735,
+    1.095,
+    4.8
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt0_5",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.53,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    -1.865,
+    1.095,
+    3.8
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt1_0",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.53,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    1.865,
+    1.095,
+    -3.8
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt1_1",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.53,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    2.735,
+    1.095,
+    -3.8
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt1_2",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.53,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    1.865,
+    1.095,
+    0.6
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt1_3",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.53,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    2.735,
+    1.095,
+    -0.6
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt1_4",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.53,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    1.865,
+    1.095,
+    5.85
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt1_5",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.53,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    2.735,
+    1.095,
+    4.8
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt1_6",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.53,
+    0.05,
+    0.2
+   ],
+   "pos": [
+    1.865,
+    1.095,
+    3.8
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt2_0",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.05,
+    0.53
+   ],
+   "pos": [
+    4.85,
+    1.095,
+    -2.735
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt2_1",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.05,
+    0.53
+   ],
+   "pos": [
+    5.85,
+    1.095,
+    -1.865
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt2_2",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.05,
+    0.53
+   ],
+   "pos": [
+    5.85,
+    1.095,
+    1.865
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt2_3",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.05,
+    0.53
+   ],
+   "pos": [
+    -4.85,
+    1.095,
+    2.735
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aCSt2_4",
+   "layer": "aWire",
+   "shape": "box",
+   "size": [
+    0.2,
+    0.05,
+    0.53
+   ],
+   "pos": [
+    -4.85,
+    1.095,
+    1.865
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "aStampBk",
+   "layer": "aStamp",
+   "shape": "box",
+   "size": [
+    9.2,
+    4.8,
+    0.1
+   ],
+   "pos": [
+    -4.6,
+    8.2,
+    -11.25
+   ],
+   "mat": "stampBack"
+  },
+  {
+   "id": "aStampO",
+   "layer": "aStamp",
+   "shape": "ring",
+   "size": [
+    9,
+    4.6,
+    0.14
+   ],
+   "wall": 0.42,
+   "r": 0.5,
+   "pos": [
+    -4.6,
+    8.2,
+    -11.12
+   ],
+   "mat": "stamp"
+  },
+  {
+   "id": "aStampI",
+   "layer": "aStamp",
+   "shape": "ring",
+   "size": [
+    8,
+    3.6,
+    0.12
+   ],
+   "wall": 0.12,
+   "r": 0.3,
+   "pos": [
+    -4.6,
+    8.2,
+    -11.12
+   ],
+   "mat": "stamp"
+  },
+  {
+   "id": "aStampC",
+   "layer": "aStamp",
+   "shape": "tube",
+   "size": [
+    1.15,
+    0.9,
+    0.12
+   ],
+   "pos": [
+    -7.1,
+    8.2,
+    -11.12
+   ],
+   "mat": "stamp"
+  },
+  {
+   "id": "aStampS",
+   "layer": "aStamp",
+   "shape": "poly",
+   "size": [
+    1.3,
+    1.3,
+    0.12
+   ],
+   "pts": [
+    [
+     0,
+     0.62
+    ],
+    [
+     -0.153,
+     0.21
+    ],
+    [
+     -0.59,
+     0.192
+    ],
+    [
+     -0.247,
+     -0.08
+    ],
+    [
+     -0.364,
+     -0.502
+    ],
+    [
+     0,
+     -0.26
+    ],
+    [
+     0.364,
+     -0.502
+    ],
+    [
+     0.247,
+     -0.08
+    ],
+    [
+     0.59,
+     0.192
+    ],
+    [
+     0.153,
+     0.21
+    ]
+   ],
+   "pos": [
+    -7.1,
+    8.2,
+    -11.12
+   ],
+   "mat": "stamp"
+  },
+  {
+   "id": "aStampBar0",
+   "layer": "aStamp",
+   "shape": "box",
+   "size": [
+    4,
+    0.42,
+    0.12
+   ],
+   "pos": [
+    -3.4,
+    9.1,
+    -11.12
+   ],
+   "mat": "stamp"
+  },
+  {
+   "id": "aStampBar1",
+   "layer": "aStamp",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.42,
+    0.12
+   ],
+   "pos": [
+    -3.4,
+    8.2,
+    -11.12
+   ],
+   "mat": "stamp"
+  },
+  {
+   "id": "aStampBar2",
+   "layer": "aStamp",
+   "shape": "box",
+   "size": [
+    4,
+    0.42,
+    0.12
+   ],
+   "pos": [
+    -3.4,
+    7.3,
+    -11.12
+   ],
+   "mat": "stamp"
+  },
+  {
+   "id": "aFormBd",
+   "layer": "aForm",
+   "shape": "box",
+   "size": [
+    5.2,
+    6.6,
+    0.2
+   ],
+   "pos": [
+    6.6,
+    8.2,
+    -11.3
+   ],
+   "mat": "kraft"
+  },
+  {
+   "id": "aFormPp",
+   "layer": "aForm",
+   "shape": "box",
+   "size": [
+    4.6,
+    5.75,
+    0.04
+   ],
+   "pos": [
+    6.6,
+    8.025,
+    -11.18
+   ],
+   "mat": "sheet"
+  },
+  {
+   "id": "aFormCl",
+   "layer": "aForm",
+   "shape": "box",
+   "size": [
+    2,
+    0.9,
+    0.14
+   ],
+   "pos": [
+    6.6,
+    11.2,
+    -11.09
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "aFormK",
+   "layer": "aForm",
+   "shape": "ring",
+   "size": [
+    0.95,
+    0.95,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     5.2,
+     9.95,
+     -11.13
+    ],
+    [
+     5.2,
+     8.7,
+     -11.13
+    ],
+    [
+     5.2,
+     7.45,
+     -11.13
+    ],
+    [
+     5.2,
+     6.2,
+     -11.13
+    ]
+   ],
+   "mat": "steel2",
+   "wall": 0.11,
+   "r": 0.08
+  },
+  {
+   "id": "aFormLn",
+   "layer": "aForm",
+   "shape": "box",
+   "size": [
+    2.4,
+    0.15,
+    0.03
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     7.35,
+     10.15,
+     -11.145
+    ],
+    [
+     7.05,
+     9.75,
+     -11.145
+    ],
+    [
+     7.35,
+     8.9,
+     -11.145
+    ],
+    [
+     7.05,
+     8.5,
+     -11.145
+    ],
+    [
+     7.35,
+     7.65,
+     -11.145
+    ],
+    [
+     7.05,
+     7.25,
+     -11.145
+    ],
+    [
+     7.35,
+     6.4,
+     -11.145
+    ],
+    [
+     7.05,
+     6,
+     -11.145
+    ]
+   ],
+   "mat": "sheetLine"
+  },
+  {
+   "id": "aFormPost",
+   "layer": "aForm",
+   "shape": "box",
+   "size": [
+    0.3,
+    4.9,
+    0.3
+   ],
+   "pos": [
+    6.6,
+    2.45,
+    -11.4
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "aFormFoot",
+   "layer": "aForm",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.1,
+    1.4
+   ],
+   "pos": [
+    6.6,
+    0.05,
+    -11.4
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "bDesk",
+   "layer": "bFloor",
+   "shape": "box",
+   "size": [
+    48,
+    0.18,
+    26
+   ],
+   "pos": [
+    60,
+    -0.11,
+    -1
+   ],
+   "mat": "tableT"
+  },
+  {
+   "id": "bTimeBase",
+   "layer": "bTime",
+   "shape": "box",
+   "size": [
+    6,
+    0.4,
+    6
+   ],
+   "pos": [
+    50.1,
+    0.2,
+    0
+   ],
+   "mat": "plate"
+  },
+  {
+   "id": "bTimeEdge",
+   "layer": "bTime",
+   "shape": "box",
+   "size": [
+    6,
+    0.16,
+    0.03
+   ],
+   "pos": [
+    50.1,
+    0.2,
+    3.015
+   ],
+   "mat": "band"
+  },
+  {
+   "id": "bTimePost",
+   "layer": "bTime",
+   "shape": "box",
+   "size": [
+    0.3,
+    4.5,
+    0.3
+   ],
+   "pos": [
+    52,
+    2.65,
+    -2.3
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "bTimeLpH",
+   "layer": "bTime",
+   "shape": "box",
+   "size": [
+    2,
+    1,
+    0.4
+   ],
+   "pos": [
+    52,
+    5.4,
+    -2.3
+   ],
+   "mat": "bezel"
+  },
+  {
+   "id": "bTimeLpO",
+   "layer": "bTime",
+   "shape": "cyl",
+   "size": [
+    0.34,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     51.5,
+     5.4,
+     -2.07
+    ],
+    [
+     52.5,
+     5.4,
+     -2.07
+    ]
+   ],
+   "mat": "ledOff"
+  },
+  {
+   "id": "bTimeOnL",
+   "layer": "bTimeOn",
+   "shape": "cyl",
+   "size": [
+    0.35,
+    0.06
+   ],
+   "pos": [
+    51.5,
+    5.4,
+    -2.04
+   ],
+   "mat": "lampY"
+  },
+  {
+   "id": "bTimeOkL",
+   "layer": "bTimeOk",
+   "shape": "cyl",
+   "size": [
+    0.35,
+    0.06
+   ],
+   "pos": [
+    52.5,
+    5.4,
+    -2.04
+   ],
+   "mat": "okLamp"
+  },
+  {
+   "id": "bTimeLateL",
+   "layer": "bTimeLate",
+   "shape": "cyl",
+   "size": [
+    0.35,
+    0.06
+   ],
+   "pos": [
+    52.5,
+    5.4,
+    -2.01
+   ],
+   "mat": "lampR"
+  },
+  {
+   "id": "bTimeTrk",
+   "layer": "bTime",
+   "shape": "box",
+   "size": [
+    4.1,
+    0.06,
+    0.4
+   ],
+   "pos": [
+    49.35,
+    0.43,
+    0.6
+   ],
+   "mat": "shortW"
+  },
+  {
+   "id": "bTimeStart",
+   "layer": "bTime",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.04,
+    1
+   ],
+   "pos": [
+    48.1,
+    0.42,
+    0.6
+   ],
+   "mat": "brA"
+  },
+  {
+   "id": "bTimeGate",
+   "layer": "bTime",
+   "shape": "box",
+   "size": [
+    0.2,
+    1.6,
+    0.2
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     51.2,
+     1.2,
+     -0.05
+    ],
+    [
+     51.2,
+     1.2,
+     1.25
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "bTimeGateT",
+   "layer": "bTime",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.25,
+    1.6
+   ],
+   "pos": [
+    51.2,
+    2.125,
+    0.6
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "bTimeFlagK",
+   "layer": "bTime",
+   "shape": "box",
+   "size": [
+    0.04,
+    0.12,
+    0.27
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     51.03,
+     2.065,
+     -0.065
+    ],
+    [
+     51.03,
+     2.065,
+     0.475
+    ],
+    [
+     51.03,
+     2.065,
+     1.015
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "bTimeFlagW",
+   "layer": "bTime",
+   "shape": "box",
+   "size": [
+    0.04,
+    0.12,
+    0.27
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     51.03,
+     2.065,
+     0.205
+    ],
+    [
+     51.03,
+     2.065,
+     0.745
+    ]
+   ],
+   "mat": "stripeW"
+  },
+  {
+   "id": "bTimeCarB",
+   "layer": "bTimeCar",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.34,
+    0.6
+   ],
+   "pos": [
+    48.1,
+    0.76,
+    0.6
+   ],
+   "mat": "legoY"
+  },
+  {
+   "id": "bTimeCarC",
+   "layer": "bTimeCar",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.22,
+    0.4
+   ],
+   "pos": [
+    48.05,
+    1.04,
+    0.6
+   ],
+   "mat": "cab"
+  },
+  {
+   "id": "bTimeCarW0",
+   "layer": "bTimeCar",
+   "shape": "cyl",
+   "size": [
+    0.15,
+    0.08
+   ],
+   "pos": [
+    47.82,
+    0.58,
+    0.27
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "bTimeCarW1",
+   "layer": "bTimeCar",
+   "shape": "cyl",
+   "size": [
+    0.15,
+    0.08
+   ],
+   "pos": [
+    48.38,
+    0.58,
+    0.27
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "bTimeCarW2",
+   "layer": "bTimeCar",
+   "shape": "cyl",
+   "size": [
+    0.15,
+    0.08
+   ],
+   "pos": [
+    47.82,
+    0.58,
+    0.93
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "bTimeCarW3",
+   "layer": "bTimeCar",
+   "shape": "cyl",
+   "size": [
+    0.15,
+    0.08
+   ],
+   "pos": [
+    48.38,
+    0.58,
+    0.93
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "bPowBase",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    6,
+    0.4,
+    6
+   ],
+   "pos": [
+    56.7,
+    0.2,
+    0
+   ],
+   "mat": "plate"
+  },
+  {
+   "id": "bPowEdge",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    6,
+    0.16,
+    0.03
+   ],
+   "pos": [
+    56.7,
+    0.2,
+    3.015
+   ],
+   "mat": "band"
+  },
+  {
+   "id": "bPowPost",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.3,
+    4.5,
+    0.3
+   ],
+   "pos": [
+    58.6,
+    2.65,
+    -2.3
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "bPowLpH",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    2,
+    1,
+    0.4
+   ],
+   "pos": [
+    58.6,
+    5.4,
+    -2.3
+   ],
+   "mat": "bezel"
+  },
+  {
+   "id": "bPowLpO",
+   "layer": "bPow",
+   "shape": "cyl",
+   "size": [
+    0.34,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     58.1,
+     5.4,
+     -2.07
+    ],
+    [
+     59.1,
+     5.4,
+     -2.07
+    ]
+   ],
+   "mat": "ledOff"
+  },
+  {
+   "id": "bPowOnL",
+   "layer": "bPowOn",
+   "shape": "cyl",
+   "size": [
+    0.35,
+    0.06
+   ],
+   "pos": [
+    58.1,
+    5.4,
+    -2.04
+   ],
+   "mat": "lampY"
+  },
+  {
+   "id": "bPowOkL",
+   "layer": "bPowOk",
+   "shape": "cyl",
+   "size": [
+    0.35,
+    0.06
+   ],
+   "pos": [
+    59.1,
+    5.4,
+    -2.04
+   ],
+   "mat": "okLamp"
+  },
+  {
+   "id": "bPowHs",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    4.2,
+    4.4,
+    0.4
+   ],
+   "pos": [
+    56,
+    2.6,
+    -1.1
+   ],
+   "mat": "bezel"
+  },
+  {
+   "id": "bPowDial",
+   "layer": "bPow",
+   "shape": "cyl",
+   "size": [
+    1.75,
+    0.1
+   ],
+   "pos": [
+    56,
+    2.65,
+    -0.85
+   ],
+   "mat": "dial"
+  },
+  {
+   "id": "bPowRim",
+   "layer": "bPow",
+   "shape": "tube",
+   "size": [
+    1.9,
+    1.75,
+    0.16
+   ],
+   "pos": [
+    56,
+    2.65,
+    -0.82
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "bPowZg0",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    10
+   ],
+   "pos": [
+    55.766,
+    3.979,
+    -0.77
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "bPowZg1",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "pos": [
+    55.538,
+    3.919,
+    -0.77
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "bPowZg2",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "pos": [
+    55.325,
+    3.819,
+    -0.77
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "bPowZg3",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    40
+   ],
+   "pos": [
+    55.132,
+    3.684,
+    -0.77
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "bPowZg4",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    50
+   ],
+   "pos": [
+    54.966,
+    3.518,
+    -0.77
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "bPowZg5",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "pos": [
+    54.831,
+    3.325,
+    -0.77
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "bPowZg6",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    70
+   ],
+   "pos": [
+    54.731,
+    3.112,
+    -0.77
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "bPowZy0",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "pos": [
+    56.675,
+    3.819,
+    -0.77
+   ],
+   "mat": "lampY"
+  },
+  {
+   "id": "bPowZy1",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "pos": [
+    56.462,
+    3.919,
+    -0.77
+   ],
+   "mat": "lampY"
+  },
+  {
+   "id": "bPowZy2",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    -10
+   ],
+   "pos": [
+    56.234,
+    3.979,
+    -0.77
+   ],
+   "mat": "lampY"
+  },
+  {
+   "id": "bPowZy3",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    56,
+    4,
+    -0.77
+   ],
+   "mat": "lampY"
+  },
+  {
+   "id": "bPowZr0",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    -70
+   ],
+   "pos": [
+    57.269,
+    3.112,
+    -0.77
+   ],
+   "mat": "lampR"
+  },
+  {
+   "id": "bPowZr1",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "pos": [
+    57.169,
+    3.325,
+    -0.77
+   ],
+   "mat": "lampR"
+  },
+  {
+   "id": "bPowZr2",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    -50
+   ],
+   "pos": [
+    57.034,
+    3.518,
+    -0.77
+   ],
+   "mat": "lampR"
+  },
+  {
+   "id": "bPowZr3",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.42,
+    0.22,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    -40
+   ],
+   "pos": [
+    56.868,
+    3.684,
+    -0.77
+   ],
+   "mat": "lampR"
+  },
+  {
+   "id": "bPowNeedle",
+   "layer": "bPow",
+   "shape": "box",
+   "size": [
+    0.09,
+    1.25,
+    0.04
+   ],
+   "rot": [
+    0,
+    0,
+    85
+   ],
+   "pos": [
+    55.382,
+    2.704,
+    -0.72
+   ],
+   "mat": "needle"
+  },
+  {
+   "id": "bPowHub",
+   "layer": "bPow",
+   "shape": "cyl",
+   "size": [
+    0.16,
+    0.06
+   ],
+   "pos": [
+    56,
+    2.65,
+    -0.69
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "bGapBase",
+   "layer": "bGap",
+   "shape": "box",
+   "size": [
+    6,
+    0.4,
+    6
+   ],
+   "pos": [
+    63.3,
+    0.2,
+    0
+   ],
+   "mat": "plate"
+  },
+  {
+   "id": "bGapEdge",
+   "layer": "bGap",
+   "shape": "box",
+   "size": [
+    6,
+    0.16,
+    0.03
+   ],
+   "pos": [
+    63.3,
+    0.2,
+    3.015
+   ],
+   "mat": "band"
+  },
+  {
+   "id": "bGapPost",
+   "layer": "bGap",
+   "shape": "box",
+   "size": [
+    0.3,
+    4.5,
+    0.3
+   ],
+   "pos": [
+    65.2,
+    2.65,
+    -2.3
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "bGapLpH",
+   "layer": "bGap",
+   "shape": "box",
+   "size": [
+    2,
+    1,
+    0.4
+   ],
+   "pos": [
+    65.2,
+    5.4,
+    -2.3
+   ],
+   "mat": "bezel"
+  },
+  {
+   "id": "bGapLpO",
+   "layer": "bGap",
+   "shape": "cyl",
+   "size": [
+    0.34,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     64.7,
+     5.4,
+     -2.07
+    ],
+    [
+     65.7,
+     5.4,
+     -2.07
+    ]
+   ],
+   "mat": "ledOff"
+  },
+  {
+   "id": "bGapOnL",
+   "layer": "bGapOn",
+   "shape": "cyl",
+   "size": [
+    0.35,
+    0.06
+   ],
+   "pos": [
+    64.7,
+    5.4,
+    -2.04
+   ],
+   "mat": "lampY"
+  },
+  {
+   "id": "bGapOkL",
+   "layer": "bGapOk",
+   "shape": "cyl",
+   "size": [
+    0.35,
+    0.06
+   ],
+   "pos": [
+    65.7,
+    5.4,
+    -2.04
+   ],
+   "mat": "okLamp"
+  },
+  {
+   "id": "bGapPl",
+   "layer": "bGap",
+   "shape": "box",
+   "size": [
+    3.8,
+    0.15,
+    4
+   ],
+   "pos": [
+    62.4,
+    0.475,
+    0.4
+   ],
+   "mat": "die2"
+  },
+  {
+   "id": "bGapCu",
+   "layer": "bGap",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.1,
+    0.45
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     62.4,
+     0.6,
+     -0.2
+    ],
+    [
+     62.4,
+     0.6,
+     1.2
+    ]
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "bGapRulerB",
+   "layer": "bGapRuler",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.06,
+    3.6
+   ],
+   "pos": [
+    62.4,
+    0.7,
+    0.5
+   ],
+   "mat": "rul"
+  },
+  {
+   "id": "bGapRulerT",
+   "layer": "bGapRuler",
+   "shape": "box",
+   "size": [
+    0.25,
+    0.03,
+    0.04
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     62.3,
+     0.745,
+     -1.15
+    ],
+    [
+     62.3,
+     0.745,
+     -0.85
+    ],
+    [
+     62.3,
+     0.745,
+     -0.55
+    ],
+    [
+     62.3,
+     0.745,
+     -0.25
+    ],
+    [
+     62.3,
+     0.745,
+     0.05
+    ],
+    [
+     62.3,
+     0.745,
+     0.35
+    ],
+    [
+     62.3,
+     0.745,
+     0.65
+    ],
+    [
+     62.3,
+     0.745,
+     0.95
+    ],
+    [
+     62.3,
+     0.745,
+     1.25
+    ],
+    [
+     62.3,
+     0.745,
+     1.55
+    ],
+    [
+     62.3,
+     0.745,
+     1.85
+    ],
+    [
+     62.3,
+     0.745,
+     2.15
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "bGapBand",
+   "layer": "bGapOk",
+   "shape": "box",
+   "size": [
+    3.4,
+    0.02,
+    0.9
+   ],
+   "pos": [
+    62.4,
+    0.565,
+    0.5
+   ],
+   "mat": "okBand"
+  },
+  {
+   "id": "bMatchBase",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    6,
+    0.4,
+    6
+   ],
+   "pos": [
+    69.9,
+    0.2,
+    0
+   ],
+   "mat": "plate"
+  },
+  {
+   "id": "bMatchEdge",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    6,
+    0.16,
+    0.03
+   ],
+   "pos": [
+    69.9,
+    0.2,
+    3.015
+   ],
+   "mat": "band"
+  },
+  {
+   "id": "bMatchPost",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.3,
+    4.5,
+    0.3
+   ],
+   "pos": [
+    71.8,
+    2.65,
+    -2.3
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "bMatchLpH",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    2,
+    1,
+    0.4
+   ],
+   "pos": [
+    71.8,
+    5.4,
+    -2.3
+   ],
+   "mat": "bezel"
+  },
+  {
+   "id": "bMatchLpO",
+   "layer": "bMatch",
+   "shape": "cyl",
+   "size": [
+    0.34,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     71.3,
+     5.4,
+     -2.07
+    ],
+    [
+     72.3,
+     5.4,
+     -2.07
+    ]
+   ],
+   "mat": "ledOff"
+  },
+  {
+   "id": "bMatchOnL",
+   "layer": "bMatchOn",
+   "shape": "cyl",
+   "size": [
+    0.35,
+    0.06
+   ],
+   "pos": [
+    71.30000000000001,
+    5.4,
+    -2.04
+   ],
+   "mat": "lampY"
+  },
+  {
+   "id": "bMatchOkL",
+   "layer": "bMatchOk",
+   "shape": "cyl",
+   "size": [
+    0.35,
+    0.06
+   ],
+   "pos": [
+    72.30000000000001,
+    5.4,
+    -2.04
+   ],
+   "mat": "okLamp"
+  },
+  {
+   "id": "bMatchP0",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    2.2,
+    2.8,
+    0.1
+   ],
+   "pos": [
+    68.1,
+    2.4,
+    -0.65
+   ],
+   "mat": "bpPaper"
+  },
+  {
+   "id": "bMatchF0",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.6,
+    0.2
+   ],
+   "pos": [
+    68.1,
+    0.7,
+    -0.85
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "bMatchP1",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    2.2,
+    2.8,
+    0.1
+   ],
+   "pos": [
+    70.5,
+    2.4,
+    -0.65
+   ],
+   "mat": "die2"
+  },
+  {
+   "id": "bMatchF1",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.6,
+    0.2
+   ],
+   "pos": [
+    70.5,
+    0.7,
+    -0.85
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "bMatchBl0H",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    67.55,
+    0,
+    -0.57
+   ],
+   "at": [
+    [
+     0,
+     2.725,
+     0
+    ],
+    [
+     0,
+     3.275,
+     0
+    ]
+   ],
+   "mat": "bpInk"
+  },
+  {
+   "id": "bMatchBl0V",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.55,
+    0.05
+   ],
+   "pos": [
+    0,
+    3,
+    -0.57
+   ],
+   "at": [
+    [
+     67.2,
+     0,
+     0
+    ],
+    [
+     67.89999999999999,
+     0,
+     0
+    ]
+   ],
+   "mat": "bpInk"
+  },
+  {
+   "id": "bMatchBl1H",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    68.6,
+    0,
+    -0.57
+   ],
+   "at": [
+    [
+     0,
+     2.8249999999999997,
+     0
+    ],
+    [
+     0,
+     3.275,
+     0
+    ]
+   ],
+   "mat": "bpInk"
+  },
+  {
+   "id": "bMatchBl1V",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.45,
+    0.05
+   ],
+   "pos": [
+    0,
+    3.05,
+    -0.57
+   ],
+   "at": [
+    [
+     68.3,
+     0,
+     0
+    ],
+    [
+     68.89999999999999,
+     0,
+     0
+    ]
+   ],
+   "mat": "bpInk"
+  },
+  {
+   "id": "bMatchBl2H",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    68.1,
+    0,
+    -0.57
+   ],
+   "at": [
+    [
+     0,
+     1.5,
+     0
+    ],
+    [
+     0,
+     2,
+     0
+    ]
+   ],
+   "mat": "bpInk"
+  },
+  {
+   "id": "bMatchBl2V",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.5,
+    0.05
+   ],
+   "pos": [
+    0,
+    1.75,
+    -0.57
+   ],
+   "at": [
+    [
+     67.44999999999999,
+     0,
+     0
+    ],
+    [
+     68.75,
+     0,
+     0
+    ]
+   ],
+   "mat": "bpInk"
+  },
+  {
+   "id": "bMatchBn0",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.05,
+    0.04
+   ],
+   "pos": [
+    68.1,
+    3.02,
+    -0.57
+   ],
+   "mat": "bpInk"
+  },
+  {
+   "id": "bMatchBn1",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.72,
+    0.04
+   ],
+   "pos": [
+    67.55,
+    2.36,
+    -0.57
+   ],
+   "mat": "bpInk"
+  },
+  {
+   "id": "bMatchBn2",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.82,
+    0.04
+   ],
+   "pos": [
+    68.6,
+    2.41,
+    -0.57
+   ],
+   "mat": "bpInk"
+  },
+  {
+   "id": "bMatchCk0",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.55,
+    0.05
+   ],
+   "pos": [
+    69.95,
+    3,
+    -0.575
+   ],
+   "mat": "brA"
+  },
+  {
+   "id": "bMatchCk1",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.45,
+    0.05
+   ],
+   "pos": [
+    71,
+    3.05,
+    -0.575
+   ],
+   "mat": "brB"
+  },
+  {
+   "id": "bMatchCk2",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "pos": [
+    70.5,
+    1.75,
+    -0.575
+   ],
+   "mat": "brC"
+  },
+  {
+   "id": "bMatchCw0",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.08,
+    0.04
+   ],
+   "pos": [
+    70.5,
+    3.02,
+    -0.57
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "bMatchCw1",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.72,
+    0.04
+   ],
+   "pos": [
+    69.95,
+    2.36,
+    -0.57
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "bMatchCw2",
+   "layer": "bMatch",
+   "shape": "box",
+   "size": [
+    0.08,
+    0.82,
+    0.04
+   ],
+   "pos": [
+    71,
+    2.41,
+    -0.57
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "bMatchOv0H",
+   "layer": "bMatchOver",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    67.55,
+    0,
+    -0.48
+   ],
+   "at": [
+    [
+     0,
+     2.725,
+     0
+    ],
+    [
+     0,
+     3.275,
+     0
+    ]
+   ],
+   "mat": "bpDash"
+  },
+  {
+   "id": "bMatchOv0V",
+   "layer": "bMatchOver",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.55,
+    0.06
+   ],
+   "pos": [
+    0,
+    3,
+    -0.48
+   ],
+   "at": [
+    [
+     67.2,
+     0,
+     0
+    ],
+    [
+     67.89999999999999,
+     0,
+     0
+    ]
+   ],
+   "mat": "bpDash"
+  },
+  {
+   "id": "bMatchOv1H",
+   "layer": "bMatchOver",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    68.6,
+    0,
+    -0.48
+   ],
+   "at": [
+    [
+     0,
+     2.8249999999999997,
+     0
+    ],
+    [
+     0,
+     3.275,
+     0
+    ]
+   ],
+   "mat": "bpDash"
+  },
+  {
+   "id": "bMatchOv1V",
+   "layer": "bMatchOver",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.45,
+    0.06
+   ],
+   "pos": [
+    0,
+    3.05,
+    -0.48
+   ],
+   "at": [
+    [
+     68.3,
+     0,
+     0
+    ],
+    [
+     68.89999999999999,
+     0,
+     0
+    ]
+   ],
+   "mat": "bpDash"
+  },
+  {
+   "id": "bMatchOv2H",
+   "layer": "bMatchOver",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    68.1,
+    0,
+    -0.48
+   ],
+   "at": [
+    [
+     0,
+     1.5,
+     0
+    ],
+    [
+     0,
+     2,
+     0
+    ]
+   ],
+   "mat": "bpDash"
+  },
+  {
+   "id": "bMatchOv2V",
+   "layer": "bMatchOver",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.5,
+    0.06
+   ],
+   "pos": [
+    0,
+    1.75,
+    -0.48
+   ],
+   "at": [
+    [
+     67.44999999999999,
+     0,
+     0
+    ],
+    [
+     68.75,
+     0,
+     0
+    ]
+   ],
+   "mat": "bpDash"
+  },
+  {
+   "id": "bMatchOn0",
+   "layer": "bMatchOver",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.06,
+    0.04
+   ],
+   "pos": [
+    68.1,
+    3.02,
+    -0.48
+   ],
+   "mat": "bpDash"
+  },
+  {
+   "id": "bMatchOn1",
+   "layer": "bMatchOver",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.72,
+    0.04
+   ],
+   "pos": [
+    67.55,
+    2.36,
+    -0.48
+   ],
+   "mat": "bpDash"
+  },
+  {
+   "id": "bMatchOn2",
+   "layer": "bMatchOver",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.82,
+    0.04
+   ],
+   "pos": [
+    68.6,
+    2.41,
+    -0.48
+   ],
+   "mat": "bpDash"
+  },
+  {
+   "id": "bMatchRing",
+   "layer": "bMatchOk",
+   "shape": "ring",
+   "size": [
+    2.5,
+    3.1,
+    0.06
+   ],
+   "wall": 0.12,
+   "r": 0.1,
+   "pos": [
+    70.5,
+    2.4,
+    -0.5499999999999999
+   ],
+   "mat": "okGlow"
+  },
+  {
+   "id": "cDesk",
+   "layer": "cFloor",
+   "shape": "box",
+   "size": [
+    48,
+    0.18,
+    26
+   ],
+   "pos": [
+    120,
+    -0.11,
+    -1
+   ],
+   "mat": "tableT"
+  },
+  {
+   "id": "cHouseFd",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    10.4,
+    0.3,
+    6.4
+   ],
+   "pos": [
+    112,
+    0.15,
+    -0.5
+   ],
+   "mat": "conc"
+  },
+  {
+   "id": "cHouseW",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    10,
+    4.3,
+    6
+   ],
+   "pos": [
+    112,
+    2.45,
+    -0.5
+   ],
+   "mat": "wall"
+  },
+  {
+   "id": "cHouseBb",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    10.04,
+    0.3,
+    6.04
+   ],
+   "pos": [
+    112,
+    0.45,
+    -0.5
+   ],
+   "mat": "plaster"
+  },
+  {
+   "id": "cHouseRf",
+   "layer": "cHouse",
+   "shape": "poly",
+   "size": [
+    11.2,
+    2.7,
+    6.8
+   ],
+   "pts": [
+    [
+     -5.6,
+     -1.35
+    ],
+    [
+     5.6,
+     -1.35
+    ],
+    [
+     0,
+     1.35
+    ]
+   ],
+   "pos": [
+    112,
+    5.95,
+    -0.5
+   ],
+   "mat": "crustD"
+  },
+  {
+   "id": "cHouseRfE",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    11.4,
+    0.12,
+    7
+   ],
+   "pos": [
+    112,
+    4.64,
+    -0.5
+   ],
+   "mat": "woodD"
+  },
+  {
+   "id": "cDoor",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    1.8,
+    2.8,
+    0.08
+   ],
+   "pos": [
+    112,
+    1.7,
+    2.54
+   ],
+   "mat": "woodD"
+  },
+  {
+   "id": "cDoorFH",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    2,
+    0.12,
+    0.12
+   ],
+   "pos": [
+    112,
+    0,
+    2.56
+   ],
+   "at": [
+    [
+     0,
+     0.3,
+     0
+    ],
+    [
+     0,
+     3.2,
+     0
+    ]
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cDoorFV",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    0.12,
+    2.9,
+    0.12
+   ],
+   "pos": [
+    0,
+    1.75,
+    2.56
+   ],
+   "at": [
+    [
+     111,
+     0,
+     0
+    ],
+    [
+     113,
+     0,
+     0
+    ]
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cDoorK",
+   "layer": "cHouse",
+   "shape": "sphere",
+   "size": [
+    0.1
+   ],
+   "pos": [
+    112.6,
+    1.7,
+    2.66
+   ],
+   "mat": "gold"
+  },
+  {
+   "id": "cStep",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    2.6,
+    0.3,
+    0.7
+   ],
+   "pos": [
+    112,
+    0.15,
+    2.85
+   ],
+   "mat": "conc"
+  },
+  {
+   "id": "cWinG0",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    1.7,
+    1.3,
+    0.04
+   ],
+   "pos": [
+    109,
+    2.9,
+    2.52
+   ],
+   "mat": "glassB"
+  },
+  {
+   "id": "cWinF0",
+   "layer": "cHouse",
+   "shape": "ring",
+   "size": [
+    1.9,
+    1.5,
+    0.1
+   ],
+   "wall": 0.12,
+   "r": 0.02,
+   "pos": [
+    109,
+    2.9,
+    2.56
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cWinV0",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    0.06,
+    1.3,
+    0.05
+   ],
+   "pos": [
+    109,
+    2.9,
+    2.565
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cWinH0",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    1.7,
+    0.06,
+    0.05
+   ],
+   "pos": [
+    109,
+    2.9,
+    2.565
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cWinS0",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.15,
+    0.25
+   ],
+   "pos": [
+    109,
+    2.075,
+    2.625
+   ],
+   "mat": "panel2"
+  },
+  {
+   "id": "cWinG1",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    1.7,
+    1.3,
+    0.04
+   ],
+   "pos": [
+    115.5,
+    2.9,
+    2.52
+   ],
+   "mat": "glassB"
+  },
+  {
+   "id": "cWinF1",
+   "layer": "cHouse",
+   "shape": "ring",
+   "size": [
+    1.9,
+    1.5,
+    0.1
+   ],
+   "wall": 0.12,
+   "r": 0.02,
+   "pos": [
+    115.5,
+    2.9,
+    2.56
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cWinV1",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    0.06,
+    1.3,
+    0.05
+   ],
+   "pos": [
+    115.5,
+    2.9,
+    2.565
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cWinH1",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    1.7,
+    0.06,
+    0.05
+   ],
+   "pos": [
+    115.5,
+    2.9,
+    2.565
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "cWinS1",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    2.1,
+    0.15,
+    0.25
+   ],
+   "pos": [
+    115.5,
+    2.075,
+    2.625
+   ],
+   "mat": "panel2"
+  },
+  {
+   "id": "cOutP",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    0.56,
+    0.8,
+    0.05
+   ],
+   "pos": [
+    109,
+    1.1,
+    2.525
+   ],
+   "mat": "silk"
+  },
+  {
+   "id": "cOutS",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    0.07,
+    0.24,
+    0.03
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     108.9,
+     1.18,
+     2.565
+    ],
+    [
+     109.1,
+     1.18,
+     2.565
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cOutG",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.1,
+    0.03
+   ],
+   "pos": [
+    109,
+    0.91,
+    2.565
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cTapF",
+   "layer": "cHouse",
+   "shape": "cyl",
+   "size": [
+    0.16,
+    0.08
+   ],
+   "pos": [
+    116.2,
+    1.3,
+    2.54
+   ],
+   "mat": "ss"
+  },
+  {
+   "id": "cTapP",
+   "layer": "cHouse",
+   "shape": "cyl",
+   "size": [
+    0.09,
+    0.5
+   ],
+   "pos": [
+    116.2,
+    1.3,
+    2.75
+   ],
+   "mat": "ss"
+  },
+  {
+   "id": "cTapS",
+   "layer": "cHouse",
+   "shape": "cyl",
+   "size": [
+    0.08,
+    0.3
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    116.2,
+    1.15,
+    2.96
+   ],
+   "mat": "ss"
+  },
+  {
+   "id": "cTapH",
+   "layer": "cHouse",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.08,
+    0.08
+   ],
+   "pos": [
+    116.2,
+    1.46,
+    2.76
+   ],
+   "mat": "drinkB"
+  },
+  {
+   "id": "cBarBase",
+   "layer": "cBar",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.12,
+    0.8
+   ],
+   "pos": [
+    113.7,
+    0.06,
+    4
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cBarPost",
+   "layer": "cBar",
+   "shape": "box",
+   "size": [
+    0.36,
+    2.18,
+    0.36
+   ],
+   "pos": [
+    113.7,
+    1.21,
+    4
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cBarLamp",
+   "layer": "cBar",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "pos": [
+    113.7,
+    2.5,
+    4
+   ],
+   "mat": "lampR"
+  },
+  {
+   "id": "cBarHub",
+   "layer": "cBar",
+   "shape": "cyl",
+   "size": [
+    0.24,
+    0.3
+   ],
+   "pos": [
+    113.7,
+    2,
+    4.15
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cBarArm0",
+   "layer": "cBar",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.6,
+    0.12
+   ],
+   "pos": [
+    113.7,
+    2.45,
+    4.3
+   ],
+   "mat": "stamp"
+  },
+  {
+   "id": "cBarArm1",
+   "layer": "cBar",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.6,
+    0.12
+   ],
+   "pos": [
+    113.7,
+    3.05,
+    4.3
+   ],
+   "mat": "stripeW"
+  },
+  {
+   "id": "cBarArm2",
+   "layer": "cBar",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.6,
+    0.12
+   ],
+   "pos": [
+    113.7,
+    3.65,
+    4.3
+   ],
+   "mat": "stamp"
+  },
+  {
+   "id": "cBarArm3",
+   "layer": "cBar",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.6,
+    0.12
+   ],
+   "pos": [
+    113.7,
+    4.25,
+    4.3
+   ],
+   "mat": "stripeW"
+  },
+  {
+   "id": "cBarArm4",
+   "layer": "cBar",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.6,
+    0.12
+   ],
+   "pos": [
+    113.7,
+    4.85,
+    4.3
+   ],
+   "mat": "stamp"
+  },
+  {
+   "id": "cBarArm5",
+   "layer": "cBar",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.6,
+    0.12
+   ],
+   "pos": [
+    113.7,
+    5.45,
+    4.3
+   ],
+   "mat": "stripeW"
+  },
+  {
+   "id": "cBoardBd",
+   "layer": "cBoard",
+   "shape": "box",
+   "size": [
+    6.5,
+    10.8,
+    0.2
+   ],
+   "pos": [
+    127,
+    6,
+    -1.1
+   ],
+   "mat": "kraft"
+  },
+  {
+   "id": "cBoardPp",
+   "layer": "cBoard",
+   "shape": "box",
+   "size": [
+    5.75,
+    9.738,
+    0.04
+   ],
+   "pos": [
+    127,
+    5.781,
+    -0.98
+   ],
+   "mat": "sheet"
+  },
+  {
+   "id": "cBoardCl",
+   "layer": "cBoard",
+   "shape": "box",
+   "size": [
+    2.5,
+    1.125,
+    0.14
+   ],
+   "pos": [
+    127,
+    11.025,
+    -0.89
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "cBoardK",
+   "layer": "cBoard",
+   "shape": "ring",
+   "size": [
+    1.188,
+    1.188,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     125.25,
+     9.463,
+     -0.93
+    ],
+    [
+     125.25,
+     7.9,
+     -0.93
+    ],
+    [
+     125.25,
+     6.338,
+     -0.93
+    ],
+    [
+     125.25,
+     4.775,
+     -0.93
+    ],
+    [
+     125.25,
+     3.213,
+     -0.93
+    ]
+   ],
+   "mat": "steel2",
+   "wall": 0.138,
+   "r": 0.08
+  },
+  {
+   "id": "cBoardLn",
+   "layer": "cBoard",
+   "shape": "box",
+   "size": [
+    3,
+    0.188,
+    0.03
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     127.938,
+     9.713,
+     -0.945
+    ],
+    [
+     127.563,
+     9.213,
+     -0.945
+    ],
+    [
+     127.938,
+     8.15,
+     -0.945
+    ],
+    [
+     127.563,
+     7.65,
+     -0.945
+    ],
+    [
+     127.938,
+     6.588,
+     -0.945
+    ],
+    [
+     127.563,
+     6.088,
+     -0.945
+    ],
+    [
+     127.938,
+     5.025,
+     -0.945
+    ],
+    [
+     127.563,
+     4.525,
+     -0.945
+    ],
+    [
+     127.938,
+     3.463,
+     -0.945
+    ],
+    [
+     127.563,
+     2.963,
+     -0.945
+    ]
+   ],
+   "mat": "sheetLine"
+  },
+  {
+   "id": "cBoardLeg",
+   "layer": "cBoard",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.6,
+    0.3
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     124.4,
+     0.3,
+     -1.1
+    ],
+    [
+     129.6,
+     0.3,
+     -1.1
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "cBoardFt",
+   "layer": "cBoard",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.08,
+    1.4
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     124.4,
+     0.04,
+     -1.1
+    ],
+    [
+     129.6,
+     0.04,
+     -1.1
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "cBoardSig",
+   "layer": "cBoard",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.12,
+    0.02
+   ],
+   "pos": [
+    126.05,
+    1.51,
+    -0.95
+   ],
+   "mat": "sheetLine"
+  },
+  {
+   "id": "cTick0a",
+   "layer": "cTick0",
+   "shape": "box",
+   "size": [
+    0.625,
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "pos": [
+    125,
+    9.363,
+    -0.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "cTick0b",
+   "layer": "cTick0",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    52
+   ],
+   "pos": [
+    125.475,
+    9.638,
+    -0.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "cTick1a",
+   "layer": "cTick1",
+   "shape": "box",
+   "size": [
+    0.625,
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "pos": [
+    125,
+    7.8,
+    -0.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "cTick1b",
+   "layer": "cTick1",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    52
+   ],
+   "pos": [
+    125.475,
+    8.075,
+    -0.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "cTick2a",
+   "layer": "cTick2",
+   "shape": "box",
+   "size": [
+    0.625,
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "pos": [
+    125,
+    6.238,
+    -0.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "cTick2b",
+   "layer": "cTick2",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    52
+   ],
+   "pos": [
+    125.475,
+    6.513,
+    -0.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "cTick3a",
+   "layer": "cTick3",
+   "shape": "box",
+   "size": [
+    0.625,
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "pos": [
+    125,
+    4.675,
+    -0.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "cTick3b",
+   "layer": "cTick3",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    52
+   ],
+   "pos": [
+    125.475,
+    4.95,
+    -0.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "cTick4a",
+   "layer": "cTick4",
+   "shape": "box",
+   "size": [
+    0.625,
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "pos": [
+    125,
+    3.113,
+    -0.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "cTick4b",
+   "layer": "cTick4",
+   "shape": "box",
+   "size": [
+    1.25,
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    52
+   ],
+   "pos": [
+    125.475,
+    3.388,
+    -0.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "cCross40",
+   "layer": "cCross4",
+   "shape": "box",
+   "size": [
+    1.313,
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "pos": [
+    125.25,
+    3.213,
+    -0.86
+   ],
+   "mat": "lampR"
+  },
+  {
+   "id": "cCross41",
+   "layer": "cCross4",
+   "shape": "box",
+   "size": [
+    1.313,
+    0.2,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "pos": [
+    125.25,
+    3.213,
+    -0.86
+   ],
+   "mat": "lampR"
+  },
+  {
+   "id": "cSignO",
+   "layer": "cSign",
+   "shape": "tube",
+   "size": [
+    0.8,
+    0.64,
+    0.08
+   ],
+   "pos": [
+    128.6,
+    1.7,
+    -0.87
+   ],
+   "mat": "seal"
+  },
+  {
+   "id": "cSignI",
+   "layer": "cSign",
+   "shape": "tube",
+   "size": [
+    0.496,
+    0.4,
+    0.08
+   ],
+   "pos": [
+    128.6,
+    1.7,
+    -0.87
+   ],
+   "mat": "seal"
+  },
+  {
+   "id": "cSignS",
+   "layer": "cSign",
+   "shape": "poly",
+   "size": [
+    0.64,
+    0.64,
+    0.08
+   ],
+   "pts": [
+    [
+     0,
+     0.32
+    ],
+    [
+     -0.08,
+     0.11
+    ],
+    [
+     -0.304,
+     0.099
+    ],
+    [
+     -0.129,
+     -0.042
+    ],
+    [
+     -0.188,
+     -0.259
+    ],
+    [
+     0,
+     -0.136
+    ],
+    [
+     0.188,
+     -0.259
+    ],
+    [
+     0.129,
+     -0.042
+    ],
+    [
+     0.304,
+     0.099
+    ],
+    [
+     0.08,
+     0.11
+    ]
+   ],
+   "pos": [
+    128.6,
+    1.7,
+    -0.87
+   ],
+   "mat": "seal"
+  },
+  {
+   "id": "dDesk",
+   "layer": "dFloor",
+   "shape": "box",
+   "size": [
+    48,
+    0.18,
+    26
+   ],
+   "pos": [
+    180,
+    -0.11,
+    -1
+   ],
+   "mat": "tableT"
+  },
+  {
+   "id": "dWallL",
+   "layer": "dWall",
+   "shape": "box",
+   "size": [
+    3.5,
+    10,
+    0.6
+   ],
+   "pos": [
+    168.75,
+    5,
+    -1.3
+   ],
+   "mat": "wall"
+  },
+  {
+   "id": "dWallR",
+   "layer": "dWall",
+   "shape": "box",
+   "size": [
+    3.5,
+    10,
+    0.6
+   ],
+   "pos": [
+    176.25,
+    5,
+    -1.3
+   ],
+   "mat": "wall"
+  },
+  {
+   "id": "dWallB",
+   "layer": "dWall",
+   "shape": "box",
+   "size": [
+    4,
+    3.2,
+    0.6
+   ],
+   "pos": [
+    172.5,
+    1.6,
+    -1.3
+   ],
+   "mat": "wall"
+  },
+  {
+   "id": "dWallT",
+   "layer": "dWall",
+   "shape": "box",
+   "size": [
+    4,
+    2.8,
+    0.6
+   ],
+   "pos": [
+    172.5,
+    8.6,
+    -1.3
+   ],
+   "mat": "wall"
+  },
+  {
+   "id": "dWallBb",
+   "layer": "dWall",
+   "shape": "box",
+   "size": [
+    11,
+    0.35,
+    0.06
+   ],
+   "pos": [
+    172.5,
+    0.175,
+    -0.97
+   ],
+   "mat": "plaster"
+  },
+  {
+   "id": "dWallSm",
+   "layer": "dWall",
+   "shape": "box",
+   "size": [
+    11,
+    0.04,
+    0.03
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     172.5,
+     2.5,
+     -0.985
+    ],
+    [
+     172.5,
+     7.5,
+     -0.985
+    ],
+    [
+     172.5,
+     9,
+     -0.985
+    ]
+   ],
+   "mat": "plaster"
+  },
+  {
+   "id": "dHatchFr",
+   "layer": "dWall",
+   "shape": "ring",
+   "size": [
+    4.5,
+    4.5,
+    0.1
+   ],
+   "wall": 0.25,
+   "r": 0.05,
+   "pos": [
+    172.5,
+    5.2,
+    -0.95
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "dHatchHg",
+   "layer": "dWall",
+   "shape": "cyl",
+   "size": [
+    0.12,
+    0.6
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     170.45,
+     6.4,
+     -0.88
+    ],
+    [
+     170.45,
+     4,
+     -0.88
+    ]
+   ],
+   "mat": "steel",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "dInBack",
+   "layer": "dHatchIn",
+   "shape": "box",
+   "size": [
+    4,
+    4,
+    0.2
+   ],
+   "pos": [
+    172.5,
+    5.2,
+    -5.6
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "dInSideX",
+   "layer": "dHatchIn",
+   "shape": "box",
+   "size": [
+    4,
+    0.1,
+    3.9
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     172.5,
+     3.25,
+     -3.55
+    ],
+    [
+     172.5,
+     7.15,
+     -3.55
+    ]
+   ],
+   "mat": "plaster"
+  },
+  {
+   "id": "dInSideY",
+   "layer": "dHatchIn",
+   "shape": "box",
+   "size": [
+    0.1,
+    4,
+    3.9
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     170.55,
+     5.2,
+     -3.55
+    ],
+    [
+     174.45,
+     5.2,
+     -3.55
+    ]
+   ],
+   "mat": "plaster"
+  },
+  {
+   "id": "dPipeC",
+   "layer": "dHatchIn",
+   "shape": "cyl",
+   "size": [
+    0.22,
+    3.8
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "pos": [
+    172.5,
+    4.1,
+    -4
+   ],
+   "mat": "sup"
+  },
+  {
+   "id": "dPipeH",
+   "layer": "dHatchIn",
+   "shape": "cyl",
+   "size": [
+    0.22,
+    3.8
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "pos": [
+    172.5,
+    6.300000000000001,
+    -4
+   ],
+   "mat": "ret"
+  },
+  {
+   "id": "dConduit",
+   "layer": "dHatchIn",
+   "shape": "cyl",
+   "size": [
+    0.13,
+    3.8
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    171.3,
+    5.2,
+    -4.6
+   ],
+   "mat": "cable"
+  },
+  {
+   "id": "dJbox",
+   "layer": "dHatchIn",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.9,
+    0.4
+   ],
+   "pos": [
+    173.55,
+    5.15,
+    -5.3
+   ],
+   "mat": "panel2"
+  },
+  {
+   "id": "dLidP",
+   "layer": "dLid",
+   "shape": "box",
+   "size": [
+    3.9,
+    3.9,
+    0.15
+   ],
+   "pos": [
+    172.5,
+    5.2,
+    -0.925
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "dLidS0",
+   "layer": "dLid",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    0.06
+   ],
+   "pos": [
+    170.9,
+    3.6,
+    -0.82
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "dLidS1",
+   "layer": "dLid",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    0.06
+   ],
+   "pos": [
+    174.1,
+    3.6,
+    -0.82
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "dLidS2",
+   "layer": "dLid",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    0.06
+   ],
+   "pos": [
+    170.9,
+    6.8,
+    -0.82
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "dLidS3",
+   "layer": "dLid",
+   "shape": "cyl",
+   "size": [
+    0.14,
+    0.06
+   ],
+   "pos": [
+    174.1,
+    6.8,
+    -0.82
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "dLidHd",
+   "layer": "dLid",
+   "shape": "box",
+   "size": [
+    0.2,
+    1.2,
+    0.15
+   ],
+   "pos": [
+    173.9,
+    5.2,
+    -0.775
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "dProbeBs",
+   "layer": "dProbe",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.12,
+    1.2
+   ],
+   "pos": [
+    173,
+    0.06,
+    5
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "dProbePo",
+   "layer": "dProbe",
+   "shape": "cyl",
+   "size": [
+    0.12,
+    5.08
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    173,
+    2.66,
+    5
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "dProbeRod",
+   "layer": "dProbe",
+   "shape": "cyl",
+   "size": [
+    0.12,
+    5.4
+   ],
+   "pos": [
+    173,
+    5.2,
+    3.8
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "dProbeGrip",
+   "layer": "dProbe",
+   "shape": "cyl",
+   "size": [
+    0.2,
+    1.4
+   ],
+   "pos": [
+    173,
+    5.2,
+    7.2
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "dProbeHead",
+   "layer": "dProbe",
+   "shape": "cyl",
+   "size": [
+    0.3,
+    0.5
+   ],
+   "pos": [
+    173,
+    5.2,
+    0.85
+   ],
+   "mat": "cab"
+  },
+  {
+   "id": "dProbeLens",
+   "layer": "dProbe",
+   "shape": "cyl",
+   "size": [
+    0.24,
+    0.04
+   ],
+   "pos": [
+    173,
+    5.2,
+    0.58
+   ],
+   "mat": "lampW"
+  },
+  {
+   "id": "dBeamC",
+   "layer": "dBeam",
+   "shape": "cone",
+   "size": [
+    0.22,
+    1.25,
+    2.6
+   ],
+   "pos": [
+    173,
+    5.2,
+    -0.74
+   ],
+   "mat": "beam"
+  },
+  {
+   "id": "dChipSub",
+   "layer": "dChip",
+   "shape": "box",
+   "size": [
+    11,
+    0.3,
+    11
+   ],
+   "pos": [
+    187,
+    0.15,
+    0
+   ],
+   "mat": "sm"
+  },
+  {
+   "id": "dChipDie",
+   "layer": "dChip",
+   "shape": "box",
+   "size": [
+    8.8,
+    0.45,
+    8.8
+   ],
+   "pos": [
+    187,
+    0.525,
+    0
+   ],
+   "mat": "dieTop"
+  },
+  {
+   "id": "dChipPad",
+   "layer": "dChip",
+   "shape": "box",
+   "size": [
+    0.36,
+    0.04,
+    0.36
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     183.445,
+     0.77,
+     -3.95
+    ],
+    [
+     183.445,
+     0.77,
+     3.95
+    ],
+    [
+     183.05,
+     0.77,
+     -3.555
+    ],
+    [
+     190.95,
+     0.77,
+     -3.555
+    ],
+    [
+     184.235,
+     0.77,
+     -3.95
+    ],
+    [
+     184.235,
+     0.77,
+     3.95
+    ],
+    [
+     183.05,
+     0.77,
+     -2.765
+    ],
+    [
+     190.95,
+     0.77,
+     -2.765
+    ],
+    [
+     185.025,
+     0.77,
+     -3.95
+    ],
+    [
+     185.025,
+     0.77,
+     3.95
+    ],
+    [
+     183.05,
+     0.77,
+     -1.975
+    ],
+    [
+     190.95,
+     0.77,
+     -1.975
+    ],
+    [
+     185.815,
+     0.77,
+     -3.95
+    ],
+    [
+     185.815,
+     0.77,
+     3.95
+    ],
+    [
+     183.05,
+     0.77,
+     -1.185
+    ],
+    [
+     190.95,
+     0.77,
+     -1.185
+    ],
+    [
+     186.605,
+     0.77,
+     -3.95
+    ],
+    [
+     186.605,
+     0.77,
+     3.95
+    ],
+    [
+     183.05,
+     0.77,
+     -0.395
+    ],
+    [
+     190.95,
+     0.77,
+     -0.395
+    ],
+    [
+     187.395,
+     0.77,
+     -3.95
+    ],
+    [
+     187.395,
+     0.77,
+     3.95
+    ],
+    [
+     183.05,
+     0.77,
+     0.395
+    ],
+    [
+     190.95,
+     0.77,
+     0.395
+    ],
+    [
+     188.185,
+     0.77,
+     -3.95
+    ],
+    [
+     188.185,
+     0.77,
+     3.95
+    ],
+    [
+     183.05,
+     0.77,
+     1.185
+    ],
+    [
+     190.95,
+     0.77,
+     1.185
+    ],
+    [
+     188.975,
+     0.77,
+     -3.95
+    ],
+    [
+     188.975,
+     0.77,
+     3.95
+    ],
+    [
+     183.05,
+     0.77,
+     1.975
+    ],
+    [
+     190.95,
+     0.77,
+     1.975
+    ],
+    [
+     189.765,
+     0.77,
+     -3.95
+    ],
+    [
+     189.765,
+     0.77,
+     3.95
+    ],
+    [
+     183.05,
+     0.77,
+     2.765
+    ],
+    [
+     190.95,
+     0.77,
+     2.765
+    ],
+    [
+     190.555,
+     0.77,
+     -3.95
+    ],
+    [
+     190.555,
+     0.77,
+     3.95
+    ],
+    [
+     183.05,
+     0.77,
+     3.555
+    ],
+    [
+     190.95,
+     0.77,
+     3.555
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "dChipGX",
+   "layer": "dChip",
+   "shape": "box",
+   "size": [
+    6.8,
+    0.02,
+    0.02
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     187,
+     0.76,
+     -3.4
+    ],
+    [
+     187,
+     0.76,
+     -2.6
+    ],
+    [
+     187,
+     0.76,
+     -1.8
+    ],
+    [
+     187,
+     0.76,
+     -1
+    ],
+    [
+     187,
+     0.76,
+     -0.2
+    ],
+    [
+     187,
+     0.76,
+     0.6
+    ],
+    [
+     187,
+     0.76,
+     1.4
+    ],
+    [
+     187,
+     0.76,
+     2.2
+    ],
+    [
+     187,
+     0.76,
+     3
+    ]
+   ],
+   "mat": "gridL"
+  },
+  {
+   "id": "dChipGZ",
+   "layer": "dChip",
+   "shape": "box",
+   "size": [
+    0.02,
+    0.02,
+    6.8
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     183.6,
+     0.76,
+     0
+    ],
+    [
+     184.4,
+     0.76,
+     0
+    ],
+    [
+     185.2,
+     0.76,
+     0
+    ],
+    [
+     186,
+     0.76,
+     0
+    ],
+    [
+     186.8,
+     0.76,
+     0
+    ],
+    [
+     187.6,
+     0.76,
+     0
+    ],
+    [
+     188.4,
+     0.76,
+     0
+    ],
+    [
+     189.2,
+     0.76,
+     0
+    ],
+    [
+     190,
+     0.76,
+     0
+    ]
+   ],
+   "mat": "gridL"
+  },
+  {
+   "id": "dChipK0",
+   "layer": "dChip",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.5,
+    1.8
+   ],
+   "pos": [
+    185,
+    1,
+    -1.8
+   ],
+   "mat": "brA"
+  },
+  {
+   "id": "dChipKc0",
+   "layer": "dChip",
+   "shape": "box",
+   "size": [
+    1.96,
+    0.05,
+    1.56
+   ],
+   "pos": [
+    185,
+    1.275,
+    -1.8
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "dChipK1",
+   "layer": "dChip",
+   "shape": "box",
+   "size": [
+    2,
+    0.5,
+    1.2
+   ],
+   "pos": [
+    188.5,
+    1,
+    -2.2
+   ],
+   "mat": "brB"
+  },
+  {
+   "id": "dChipKc1",
+   "layer": "dChip",
+   "shape": "box",
+   "size": [
+    1.76,
+    0.05,
+    0.96
+   ],
+   "pos": [
+    188.5,
+    1.275,
+    -2.2
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "dChipK2",
+   "layer": "dChip",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.5,
+    1.6
+   ],
+   "pos": [
+    184.8,
+    1,
+    1.6
+   ],
+   "mat": "legoP"
+  },
+  {
+   "id": "dChipKc2",
+   "layer": "dChip",
+   "shape": "box",
+   "size": [
+    1.36,
+    0.05,
+    1.36
+   ],
+   "pos": [
+    184.8,
+    1.275,
+    1.6
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "dChipK3",
+   "layer": "dChip",
+   "shape": "box",
+   "size": [
+    1.2,
+    0.5,
+    1
+   ],
+   "pos": [
+    186.8,
+    1,
+    0
+   ],
+   "mat": "brB"
+  },
+  {
+   "id": "dChipKc3",
+   "layer": "dChip",
+   "shape": "box",
+   "size": [
+    0.96,
+    0.05,
+    0.76
+   ],
+   "pos": [
+    186.8,
+    1.275,
+    0
+   ],
+   "mat": "hRoof"
+  },
+  {
+   "id": "dTestQ",
+   "layer": "dTest",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.4,
+    0.45
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     188.2,
+     0.95,
+     1.75
+    ],
+    [
+     189,
+     0.95,
+     1.75
+    ],
+    [
+     189.8,
+     0.95,
+     1.75
+    ],
+    [
+     189.8,
+     0.95,
+     2.65
+    ],
+    [
+     189,
+     0.95,
+     2.65
+    ],
+    [
+     188.2,
+     0.95,
+     2.65
+    ]
+   ],
+   "mat": "test"
+  },
+  {
+   "id": "dTestL0",
+   "layer": "dTest",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.06,
+    0.12
+   ],
+   "pos": [
+    188.6,
+    0.88,
+    1.75
+   ],
+   "mat": "test"
+  },
+  {
+   "id": "dTestL1",
+   "layer": "dTest",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.06,
+    0.12
+   ],
+   "pos": [
+    189.4,
+    0.88,
+    1.75
+   ],
+   "mat": "test"
+  },
+  {
+   "id": "dTestL2",
+   "layer": "dTest",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.06,
+    0.9
+   ],
+   "pos": [
+    189.8,
+    0.88,
+    2.2
+   ],
+   "mat": "test"
+  },
+  {
+   "id": "dTestL3",
+   "layer": "dTest",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.06,
+    0.12
+   ],
+   "pos": [
+    189.4,
+    0.88,
+    2.65
+   ],
+   "mat": "test"
+  },
+  {
+   "id": "dTestL4",
+   "layer": "dTest",
+   "shape": "box",
+   "size": [
+    0.8,
+    0.06,
+    0.12
+   ],
+   "pos": [
+    188.6,
+    0.88,
+    2.65
+   ],
+   "mat": "test"
+  },
+  {
+   "id": "dTestRp",
+   "layer": "dTest",
+   "shape": "box",
+   "size": [
+    0.26,
+    0.05,
+    0.26
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     188.167,
+     0.78,
+     0.95
+    ],
+    [
+     188.167,
+     0.78,
+     3.45
+    ],
+    [
+     187.75,
+     0.78,
+     1.367
+    ],
+    [
+     190.25,
+     0.78,
+     1.367
+    ],
+    [
+     189,
+     0.78,
+     0.95
+    ],
+    [
+     189,
+     0.78,
+     3.45
+    ],
+    [
+     187.75,
+     0.78,
+     2.2
+    ],
+    [
+     190.25,
+     0.78,
+     2.2
+    ],
+    [
+     189.833,
+     0.78,
+     0.95
+    ],
+    [
+     189.833,
+     0.78,
+     3.45
+    ],
+    [
+     187.75,
+     0.78,
+     3.033
+    ],
+    [
+     190.25,
+     0.78,
+     3.033
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "dTestFrX",
+   "layer": "dTest",
+   "shape": "box",
+   "size": [
+    3,
+    0.05,
+    0.05
+   ],
+   "pos": [
+    189,
+    0.78,
+    0
+   ],
+   "at": [
+    [
+     0,
+     0,
+     0.7000000000000002
+    ],
+    [
+     0,
+     0,
+     3.7
+    ]
+   ],
+   "mat": "warnY"
+  },
+  {
+   "id": "dTestFrZ",
+   "layer": "dTest",
+   "shape": "box",
+   "size": [
+    0.05,
+    0.05,
+    3
+   ],
+   "pos": [
+    0,
+    0.78,
+    2.2
+   ],
+   "at": [
+    [
+     187.5,
+     0,
+     0
+    ],
+    [
+     190.5,
+     0,
+     0
+    ]
+   ],
+   "mat": "warnY"
+  },
+  {
+   "id": "dLeadR",
+   "layer": "dLead",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.04,
+    3
+   ],
+   "pos": [
+    189,
+    0.73,
+    5.9
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "dLeadSp",
+   "layer": "dLead",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.71,
+    0.4
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     189,
+     0.355,
+     6.4
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "dLeadD",
+   "layer": "dLead",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.06,
+    0.45
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     189,
+     0.79,
+     4.025
+    ],
+    [
+     189,
+     0.79,
+     4.775
+    ],
+    [
+     189,
+     0.79,
+     5.525
+    ],
+    [
+     189,
+     0.79,
+     6.275
+    ],
+    [
+     189,
+     0.79,
+     7.025
+    ]
+   ],
+   "mat": "dash"
+  },
+  {
+   "id": "dTapPd",
+   "layer": "dTap",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.75,
+    1.6
+   ],
+   "pos": [
+    189,
+    0.375,
+    8.2
+   ],
+   "mat": "plate"
+  },
+  {
+   "id": "dTapAu",
+   "layer": "dTap",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.04,
+    0.7
+   ],
+   "pos": [
+    189,
+    0.77,
+    8.2
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "dTapNP",
+   "layer": "dTapNeedle",
+   "shape": "box",
+   "size": [
+    0.3,
+    3.6,
+    0.3
+   ],
+   "pos": [
+    191.45,
+    1.8,
+    8.2
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "dTapNA",
+   "layer": "dTapNeedle",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.25,
+    0.3
+   ],
+   "pos": [
+    190.15,
+    3.725,
+    8.2
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "dTapNH",
+   "layer": "dTapNeedle",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.7,
+    0.5
+   ],
+   "pos": [
+    189,
+    3.25,
+    8.2
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "dTapNN",
+   "layer": "dTapNeedle",
+   "shape": "cyl",
+   "size": [
+    0.06,
+    2.11
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    189,
+    1.845,
+    8.2
+   ],
+   "mat": "needle"
+  },
+  {
+   "id": "dTapOkL",
+   "layer": "dTapOk",
+   "shape": "sphere",
+   "size": [
+    0.3
+   ],
+   "pos": [
+    191.45,
+    4.15,
+    8.2
+   ],
+   "mat": "okLamp"
+  },
+  {
+   "id": "fDesk",
+   "layer": "fFloor",
+   "shape": "box",
+   "size": [
+    48,
+    0.18,
+    26
+   ],
+   "pos": [
+    240,
+    -0.11,
+    -1
+   ],
+   "mat": "tableT"
+  },
+  {
+   "id": "fRouteB",
+   "layer": "fRoute",
+   "shape": "box",
+   "size": [
+    26,
+    0.3,
+    2.4
+   ],
+   "pos": [
+    240,
+    0.15,
+    0
+   ],
+   "mat": "road"
+  },
+  {
+   "id": "fRouteE",
+   "layer": "fRoute",
+   "shape": "box",
+   "size": [
+    26,
+    0.06,
+    0.12
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     240,
+     0.33,
+     -1.1
+    ],
+    [
+     240,
+     0.33,
+     1.1
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "fSt0P",
+   "layer": "fSt0",
+   "shape": "box",
+   "size": [
+    3,
+    0.9,
+    3
+   ],
+   "pos": [
+    229.5,
+    0.75,
+    0
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "fSt0T",
+   "layer": "fSt0",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.15,
+    3.1
+   ],
+   "pos": [
+    229.5,
+    1.275,
+    0
+   ],
+   "mat": "frp"
+  },
+  {
+   "id": "fSt1P",
+   "layer": "fSt1",
+   "shape": "box",
+   "size": [
+    3,
+    0.9,
+    3
+   ],
+   "pos": [
+    236.5,
+    0.75,
+    0
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "fSt1T",
+   "layer": "fSt1",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.15,
+    3.1
+   ],
+   "pos": [
+    236.5,
+    1.275,
+    0
+   ],
+   "mat": "brB"
+  },
+  {
+   "id": "fSt2P",
+   "layer": "fSt2",
+   "shape": "box",
+   "size": [
+    3,
+    0.9,
+    3
+   ],
+   "pos": [
+    243.5,
+    0.75,
+    0
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "fSt2T",
+   "layer": "fSt2",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.15,
+    3.1
+   ],
+   "pos": [
+    243.5,
+    1.275,
+    0
+   ],
+   "mat": "okLamp"
+  },
+  {
+   "id": "fSt3P",
+   "layer": "fSt3",
+   "shape": "box",
+   "size": [
+    3,
+    0.9,
+    3
+   ],
+   "pos": [
+    250.5,
+    0.75,
+    0
+   ],
+   "mat": "panel"
+  },
+  {
+   "id": "fSt3T",
+   "layer": "fSt3",
+   "shape": "box",
+   "size": [
+    3.1,
+    0.15,
+    3.1
+   ],
+   "pos": [
+    250.5,
+    1.275,
+    0
+   ],
+   "mat": "kraft"
+  },
+  {
+   "id": "fSt0S0",
+   "layer": "fSt0",
+   "shape": "box",
+   "size": [
+    2,
+    0.05,
+    2.4
+   ],
+   "pos": [
+    229.5,
+    1.375,
+    0
+   ],
+   "mat": "bpPaper"
+  },
+  {
+   "id": "fSt0S1",
+   "layer": "fSt0",
+   "shape": "box",
+   "size": [
+    2,
+    0.05,
+    2.4
+   ],
+   "pos": [
+    229.58,
+    1.455,
+    -0.05
+   ],
+   "mat": "bpPaper"
+  },
+  {
+   "id": "fSt0S2",
+   "layer": "fSt0",
+   "shape": "box",
+   "size": [
+    2,
+    0.05,
+    2.4
+   ],
+   "pos": [
+    229.66,
+    1.535,
+    -0.1
+   ],
+   "mat": "bpPaper"
+  },
+  {
+   "id": "fSt0L",
+   "layer": "fSt0",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.02,
+    0.1
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     229.56,
+     1.62,
+     -0.6
+    ],
+    [
+     229.56,
+     1.62,
+     -0.2
+    ],
+    [
+     229.56,
+     1.62,
+     0.2
+    ],
+    [
+     229.56,
+     1.62,
+     0.6
+    ]
+   ],
+   "mat": "bpInk"
+  },
+  {
+   "id": "fSt1D",
+   "layer": "fSt1",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.25,
+    2.2
+   ],
+   "pos": [
+    236.5,
+    1.475,
+    0
+   ],
+   "mat": "die2"
+  },
+  {
+   "id": "fSt1W0",
+   "layer": "fSt1",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.05,
+    0.14
+   ],
+   "pos": [
+    236.5,
+    1.625,
+    -0.5
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "fSt1W1",
+   "layer": "fSt1",
+   "shape": "box",
+   "size": [
+    1,
+    0.05,
+    0.14
+   ],
+   "pos": [
+    236.2,
+    1.625,
+    0.5
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "fSt1W2",
+   "layer": "fSt1",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.05,
+    1
+   ],
+   "pos": [
+    236.7,
+    1.625,
+    0
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "fSt1W3",
+   "layer": "fSt1",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.05,
+    1.8
+   ],
+   "pos": [
+    236.1,
+    1.625,
+    0
+   ],
+   "mat": "cuB"
+  },
+  {
+   "id": "fSt2Pp",
+   "layer": "fSt2",
+   "shape": "box",
+   "size": [
+    2,
+    0.05,
+    2.6
+   ],
+   "pos": [
+    243.5,
+    1.375,
+    0
+   ],
+   "mat": "sheet"
+  },
+  {
+   "id": "fSt2K",
+   "layer": "fSt2",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.05,
+    0.5
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     243,
+     1.43,
+     -0.75
+    ],
+    [
+     243,
+     1.43,
+     0
+    ],
+    [
+     243,
+     1.43,
+     0.75
+    ]
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "fSt2Ln",
+   "layer": "fSt2",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.03,
+    0.12
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     243.85,
+     1.42,
+     -0.75
+    ],
+    [
+     243.85,
+     1.42,
+     0
+    ],
+    [
+     243.85,
+     1.42,
+     0.75
+    ]
+   ],
+   "mat": "sheetLine"
+  },
+  {
+   "id": "fSt3B",
+   "layer": "fSt3",
+   "shape": "box",
+   "size": [
+    2,
+    1.2,
+    1.8
+   ],
+   "pos": [
+    250.5,
+    1.95,
+    0
+   ],
+   "mat": "box"
+  },
+  {
+   "id": "fSt3T",
+   "layer": "fSt3",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.03,
+    1.84
+   ],
+   "pos": [
+    250.5,
+    2.565,
+    0
+   ],
+   "mat": "tape"
+  },
+  {
+   "id": "fSt3T2",
+   "layer": "fSt3",
+   "shape": "box",
+   "size": [
+    0.4,
+    1.2,
+    0.02
+   ],
+   "pos": [
+    250.5,
+    1.95,
+    0.91
+   ],
+   "mat": "tape"
+  },
+  {
+   "id": "fTest0B",
+   "layer": "fTest0",
+   "shape": "box",
+   "size": [
+    2.4,
+    0.35,
+    1.6
+   ],
+   "pos": [
+    233,
+    4.775,
+    0
+   ],
+   "mat": "test"
+  },
+  {
+   "id": "fTest0Q",
+   "layer": "fTest0",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.45,
+    0.45
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     232.3,
+     5.175,
+     0
+    ],
+    [
+     233,
+     5.175,
+     0
+    ],
+    [
+     233.7,
+     5.175,
+     0
+    ]
+   ],
+   "mat": "test"
+  },
+  {
+   "id": "fTest0L",
+   "layer": "fTest0",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.1,
+    0.12
+   ],
+   "pos": [
+    233,
+    5.05,
+    0
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "fTest0D",
+   "layer": "fTest0",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.4,
+    0.1
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     233,
+     4.15,
+     0
+    ],
+    [
+     233,
+     3.4,
+     0
+    ],
+    [
+     233,
+     2.65,
+     0
+    ],
+    [
+     233,
+     1.9,
+     0
+    ],
+    [
+     233,
+     1.15,
+     0
+    ]
+   ],
+   "mat": "dash"
+  },
+  {
+   "id": "fTest0R",
+   "layer": "fTest0",
+   "shape": "tube",
+   "size": [
+    0.9,
+    0.75,
+    0.04
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    233,
+    0.33,
+    0
+   ],
+   "mat": "dash"
+  },
+  {
+   "id": "fTest1B",
+   "layer": "fTest1",
+   "shape": "box",
+   "size": [
+    2.4,
+    0.35,
+    1.6
+   ],
+   "pos": [
+    240,
+    4.775,
+    0
+   ],
+   "mat": "test"
+  },
+  {
+   "id": "fTest1Q",
+   "layer": "fTest1",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.45,
+    0.45
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     239.3,
+     5.175,
+     0
+    ],
+    [
+     240,
+     5.175,
+     0
+    ],
+    [
+     240.7,
+     5.175,
+     0
+    ]
+   ],
+   "mat": "test"
+  },
+  {
+   "id": "fTest1L",
+   "layer": "fTest1",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.1,
+    0.12
+   ],
+   "pos": [
+    240,
+    5.05,
+    0
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "fTest1D",
+   "layer": "fTest1",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.4,
+    0.1
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     240,
+     4.15,
+     0
+    ],
+    [
+     240,
+     3.4,
+     0
+    ],
+    [
+     240,
+     2.65,
+     0
+    ],
+    [
+     240,
+     1.9,
+     0
+    ],
+    [
+     240,
+     1.15,
+     0
+    ]
+   ],
+   "mat": "dash"
+  },
+  {
+   "id": "fTest1R",
+   "layer": "fTest1",
+   "shape": "tube",
+   "size": [
+    0.9,
+    0.75,
+    0.04
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    240,
+    0.33,
+    0
+   ],
+   "mat": "dash"
+  },
+  {
+   "id": "fTest2B",
+   "layer": "fTest2",
+   "shape": "box",
+   "size": [
+    2.4,
+    0.35,
+    1.6
+   ],
+   "pos": [
+    247,
+    4.775,
+    0
+   ],
+   "mat": "test"
+  },
+  {
+   "id": "fTest2Q",
+   "layer": "fTest2",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.45,
+    0.45
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     246.3,
+     5.175,
+     0
+    ],
+    [
+     247,
+     5.175,
+     0
+    ],
+    [
+     247.7,
+     5.175,
+     0
+    ]
+   ],
+   "mat": "test"
+  },
+  {
+   "id": "fTest2L",
+   "layer": "fTest2",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.1,
+    0.12
+   ],
+   "pos": [
+    247,
+    5.05,
+    0
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "fTest2D",
+   "layer": "fTest2",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.4,
+    0.1
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     247,
+     4.15,
+     0
+    ],
+    [
+     247,
+     3.4,
+     0
+    ],
+    [
+     247,
+     2.65,
+     0
+    ],
+    [
+     247,
+     1.9,
+     0
+    ],
+    [
+     247,
+     1.15,
+     0
+    ]
+   ],
+   "mat": "dash"
+  },
+  {
+   "id": "fTest2R",
+   "layer": "fTest2",
+   "shape": "tube",
+   "size": [
+    0.9,
+    0.75,
+    0.04
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    247,
+    0.33,
+    0
+   ],
+   "mat": "dash"
+  },
+  {
+   "id": "eDesk",
+   "layer": "eFloor",
+   "shape": "box",
+   "size": [
+    48,
+    0.18,
+    26
+   ],
+   "pos": [
+    300,
+    -0.11,
+    -1
+   ],
+   "mat": "tableT"
+  },
+  {
+   "id": "eFormBd",
+   "layer": "eForm",
+   "shape": "box",
+   "size": [
+    5.72,
+    8.14,
+    0.2
+   ],
+   "pos": [
+    290,
+    4.67,
+    -2.1
+   ],
+   "mat": "kraft"
+  },
+  {
+   "id": "eFormPp",
+   "layer": "eForm",
+   "shape": "box",
+   "size": [
+    5.06,
+    7.205,
+    0.04
+   ],
+   "pos": [
+    290,
+    4.478,
+    -1.98
+   ],
+   "mat": "sheet"
+  },
+  {
+   "id": "eFormCl",
+   "layer": "eForm",
+   "shape": "box",
+   "size": [
+    2.2,
+    0.99,
+    0.14
+   ],
+   "pos": [
+    290,
+    8.41,
+    -1.89
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "eFormK",
+   "layer": "eForm",
+   "shape": "ring",
+   "size": [
+    1.045,
+    1.045,
+    0.06
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     288.46,
+     7.035,
+     -1.93
+    ],
+    [
+     288.46,
+     5.66,
+     -1.93
+    ],
+    [
+     288.46,
+     4.285,
+     -1.93
+    ],
+    [
+     288.46,
+     2.91,
+     -1.93
+    ]
+   ],
+   "mat": "steel2",
+   "wall": 0.121,
+   "r": 0.08
+  },
+  {
+   "id": "eFormLn",
+   "layer": "eForm",
+   "shape": "box",
+   "size": [
+    2.64,
+    0.165,
+    0.03
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     290.825,
+     7.255,
+     -1.945
+    ],
+    [
+     290.495,
+     6.815,
+     -1.945
+    ],
+    [
+     290.825,
+     5.88,
+     -1.945
+    ],
+    [
+     290.495,
+     5.44,
+     -1.945
+    ],
+    [
+     290.825,
+     4.505,
+     -1.945
+    ],
+    [
+     290.495,
+     4.065,
+     -1.945
+    ],
+    [
+     290.825,
+     3.13,
+     -1.945
+    ],
+    [
+     290.495,
+     2.69,
+     -1.945
+    ]
+   ],
+   "mat": "sheetLine"
+  },
+  {
+   "id": "eFormLeg",
+   "layer": "eForm",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.6,
+    0.3
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     287.8,
+     0.3,
+     -2.1
+    ],
+    [
+     292.2,
+     0.3,
+     -2.1
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "eFormFt",
+   "layer": "eForm",
+   "shape": "box",
+   "size": [
+    0.5,
+    0.08,
+    1.4
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     287.8,
+     0.04,
+     -2.1
+    ],
+    [
+     292.2,
+     0.04,
+     -2.1
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "eFormSig",
+   "layer": "eForm",
+   "shape": "box",
+   "size": [
+    2.7,
+    0.12,
+    0.02
+   ],
+   "pos": [
+    289.15,
+    1.51,
+    -1.95
+   ],
+   "mat": "sheetLine"
+  },
+  {
+   "id": "eTick0a",
+   "layer": "eTick0",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.176,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "pos": [
+    288.24,
+    6.947,
+    -1.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "eTick0b",
+   "layer": "eTick0",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.176,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    52
+   ],
+   "pos": [
+    288.658,
+    7.189,
+    -1.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "eTick1a",
+   "layer": "eTick1",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.176,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "pos": [
+    288.24,
+    5.572,
+    -1.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "eTick1b",
+   "layer": "eTick1",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.176,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    52
+   ],
+   "pos": [
+    288.658,
+    5.814,
+    -1.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "eTick2a",
+   "layer": "eTick2",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.176,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "pos": [
+    288.24,
+    4.197,
+    -1.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "eTick2b",
+   "layer": "eTick2",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.176,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    52
+   ],
+   "pos": [
+    288.658,
+    4.439,
+    -1.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "eTick3a",
+   "layer": "eTick3",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.176,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -45
+   ],
+   "pos": [
+    288.24,
+    2.822,
+    -1.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "eTick3b",
+   "layer": "eTick3",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.176,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    52
+   ],
+   "pos": [
+    288.658,
+    3.064,
+    -1.87
+   ],
+   "mat": "tick"
+  },
+  {
+   "id": "eFormOkR",
+   "layer": "eFormOk",
+   "shape": "ring",
+   "size": [
+    6.02,
+    8.44,
+    0.06
+   ],
+   "wall": 0.16,
+   "r": 0.2,
+   "pos": [
+    290,
+    4.67,
+    -1.93
+   ],
+   "mat": "okGlow"
+  },
+  {
+   "id": "eSealO",
+   "layer": "eSeal",
+   "shape": "tube",
+   "size": [
+    0.7,
+    0.56,
+    0.08
+   ],
+   "pos": [
+    291.4,
+    1.6,
+    -1.87
+   ],
+   "mat": "seal"
+  },
+  {
+   "id": "eSealI",
+   "layer": "eSeal",
+   "shape": "tube",
+   "size": [
+    0.434,
+    0.35,
+    0.08
+   ],
+   "pos": [
+    291.4,
+    1.6,
+    -1.87
+   ],
+   "mat": "seal"
+  },
+  {
+   "id": "eSealS",
+   "layer": "eSeal",
+   "shape": "poly",
+   "size": [
+    0.56,
+    0.56,
+    0.08
+   ],
+   "pts": [
+    [
+     0,
+     0.28
+    ],
+    [
+     -0.07,
+     0.096
+    ],
+    [
+     -0.266,
+     0.087
+    ],
+    [
+     -0.113,
+     -0.037
+    ],
+    [
+     -0.165,
+     -0.227
+    ],
+    [
+     0,
+     -0.119
+    ],
+    [
+     0.165,
+     -0.227
+    ],
+    [
+     0.113,
+     -0.037
+    ],
+    [
+     0.266,
+     0.087
+    ],
+    [
+     0.07,
+     0.096
+    ]
+   ],
+   "pos": [
+    291.4,
+    1.6,
+    -1.87
+   ],
+   "mat": "seal"
+  },
+  {
+   "id": "ePadB",
+   "layer": "ePad",
+   "shape": "box",
+   "size": [
+    2.2,
+    1,
+    2.6
+   ],
+   "pos": [
+    295,
+    0.5,
+    1
+   ],
+   "mat": "plate"
+  },
+  {
+   "id": "eFileK",
+   "layer": "eFile",
+   "shape": "box",
+   "size": [
+    2,
+    0.05,
+    2.6
+   ],
+   "pos": [
+    295,
+    1.025,
+    1
+   ],
+   "mat": "kraft"
+  },
+  {
+   "id": "eFileS0",
+   "layer": "eFile",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.04,
+    2.4
+   ],
+   "pos": [
+    295,
+    1.07,
+    1
+   ],
+   "mat": "sheet"
+  },
+  {
+   "id": "eFileS1",
+   "layer": "eFile",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.04,
+    2.4
+   ],
+   "pos": [
+    295.05,
+    1.12,
+    0.96
+   ],
+   "mat": "sheet"
+  },
+  {
+   "id": "eFileS2",
+   "layer": "eFile",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.04,
+    2.4
+   ],
+   "pos": [
+    295.1,
+    1.17,
+    0.92
+   ],
+   "mat": "sheet"
+  },
+  {
+   "id": "eFileDie",
+   "layer": "eFile",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.06,
+    0.9
+   ],
+   "pos": [
+    295,
+    1.23,
+    1
+   ],
+   "mat": "die2"
+  },
+  {
+   "id": "eFilePin0",
+   "layer": "eFile",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.03,
+    0.1
+   ],
+   "pos": [
+    295,
+    1.215,
+    0.45
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "eFilePin1",
+   "layer": "eFile",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.03,
+    0.1
+   ],
+   "pos": [
+    295,
+    1.215,
+    1.55
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "eFilePin2",
+   "layer": "eFile",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.03,
+    1.1
+   ],
+   "pos": [
+    294.45,
+    1.215,
+    1
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "eFilePin3",
+   "layer": "eFile",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.03,
+    1.1
+   ],
+   "pos": [
+    295.55,
+    1.215,
+    1
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "eChuteR",
+   "layer": "eChute",
+   "shape": "cyl",
+   "size": [
+    0.18,
+    2.4
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     296.45,
+     0.82,
+     1
+    ],
+    [
+     297.05,
+     0.82,
+     1
+    ],
+    [
+     297.65,
+     0.82,
+     1
+    ],
+    [
+     298.25,
+     0.82,
+     1
+    ],
+    [
+     298.85,
+     0.82,
+     1
+    ],
+    [
+     299.45,
+     0.82,
+     1
+    ],
+    [
+     300.05,
+     0.82,
+     1
+    ],
+    [
+     300.65,
+     0.82,
+     1
+    ],
+    [
+     301.25,
+     0.82,
+     1
+    ],
+    [
+     301.85,
+     0.82,
+     1
+    ],
+    [
+     302.45,
+     0.82,
+     1
+    ],
+    [
+     303.05,
+     0.82,
+     1
+    ],
+    [
+     303.65,
+     0.82,
+     1
+    ]
+   ],
+   "mat": "roller"
+  },
+  {
+   "id": "eChuteS",
+   "layer": "eChute",
+   "shape": "box",
+   "size": [
+    7.9,
+    0.35,
+    0.15
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     300.05,
+     0.875,
+     -0.3
+    ],
+    [
+     300.05,
+     0.875,
+     2.3
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "eChuteLg",
+   "layer": "eChute",
+   "shape": "box",
+   "size": [
+    0.25,
+    0.7,
+    0.25
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     296.6,
+     0.35,
+     -0.3
+    ],
+    [
+     296.6,
+     0.35,
+     2.3
+    ],
+    [
+     300.05,
+     0.35,
+     -0.3
+    ],
+    [
+     300.05,
+     0.35,
+     2.3
+    ],
+    [
+     303.5,
+     0.35,
+     -0.3
+    ],
+    [
+     303.5,
+     0.35,
+     2.3
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "eDock",
+   "layer": "eChute",
+   "shape": "box",
+   "size": [
+    2.4,
+    1,
+    2.6
+   ],
+   "pos": [
+    305.2,
+    0.5,
+    1
+   ],
+   "mat": "conc"
+  },
+  {
+   "id": "eFabM",
+   "layer": "eFab",
+   "shape": "box",
+   "size": [
+    6.4,
+    5,
+    7.5
+   ],
+   "pos": [
+    309.8,
+    2.5,
+    -1.25
+   ],
+   "mat": "fab"
+  },
+  {
+   "id": "eFabRf",
+   "layer": "eFab",
+   "shape": "box",
+   "size": [
+    6.6,
+    0.25,
+    7.7
+   ],
+   "pos": [
+    309.8,
+    5.125,
+    -1.25
+   ],
+   "mat": "roof"
+  },
+  {
+   "id": "eFabOf",
+   "layer": "eFab",
+   "shape": "box",
+   "size": [
+    2.8,
+    2.35,
+    3.6
+   ],
+   "pos": [
+    311.6,
+    6.425,
+    -3.2
+   ],
+   "mat": "tower"
+  },
+  {
+   "id": "eFabUnit",
+   "layer": "eFab",
+   "shape": "box",
+   "size": [
+    1.4,
+    0.7,
+    1.2
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     307.8,
+     5.6,
+     0.6
+    ],
+    [
+     309.6,
+     5.6,
+     0.6
+    ]
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "eFabCh",
+   "layer": "eFab",
+   "shape": "cyl",
+   "size": [
+    0.55,
+    5.25
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    308.40000000000003,
+    7.875,
+    -3.4
+   ],
+   "mat": "ss"
+  },
+  {
+   "id": "eFabChB",
+   "layer": "eFab",
+   "shape": "tube",
+   "size": [
+    0.6,
+    0.5,
+    0.25
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     308.4,
+     9.6,
+     -3.4
+    ],
+    [
+     308.4,
+     10.2,
+     -3.4
+    ]
+   ],
+   "mat": "stamp",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "eFabWin",
+   "layer": "eFab",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.9,
+    0.04
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     307.5,
+     1.6,
+     2.52
+    ],
+    [
+     308.65,
+     1.6,
+     2.52
+    ],
+    [
+     309.8,
+     1.6,
+     2.52
+    ],
+    [
+     310.95,
+     1.6,
+     2.52
+    ],
+    [
+     312.1,
+     1.6,
+     2.52
+    ],
+    [
+     307.5,
+     3.3,
+     2.52
+    ],
+    [
+     308.65,
+     3.3,
+     2.52
+    ],
+    [
+     309.8,
+     3.3,
+     2.52
+    ],
+    [
+     310.95,
+     3.3,
+     2.52
+    ],
+    [
+     312.1,
+     3.3,
+     2.52
+    ]
+   ],
+   "mat": "glassB"
+  },
+  {
+   "id": "eFabDoor",
+   "layer": "eFab",
+   "shape": "box",
+   "size": [
+    0.08,
+    2.4,
+    2.2
+   ],
+   "pos": [
+    306.56,
+    1.2,
+    1
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "eFabDoorL",
+   "layer": "eFab",
+   "shape": "box",
+   "size": [
+    0.03,
+    0.05,
+    2.1
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     306.5,
+     0.5,
+     1
+    ],
+    [
+     306.5,
+     1,
+     1
+    ],
+    [
+     306.5,
+     1.5,
+     1
+    ],
+    [
+     306.5,
+     2,
+     1
+    ]
+   ],
+   "mat": "steel"
+  },
+  {
+   "id": "eFabLitW",
+   "layer": "eFabLit",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.9,
+    0.04
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     307.5,
+     1.6,
+     2.55
+    ],
+    [
+     308.65,
+     1.6,
+     2.55
+    ],
+    [
+     309.8,
+     1.6,
+     2.55
+    ],
+    [
+     310.95,
+     1.6,
+     2.55
+    ],
+    [
+     312.1,
+     1.6,
+     2.55
+    ],
+    [
+     307.5,
+     3.3,
+     2.55
+    ],
+    [
+     308.65,
+     3.3,
+     2.55
+    ],
+    [
+     309.8,
+     3.3,
+     2.55
+    ],
+    [
+     310.95,
+     3.3,
+     2.55
+    ],
+    [
+     312.1,
+     3.3,
+     2.55
+    ]
+   ],
+   "mat": "fabWin"
+  }
+ ],
+ "anchors": {
+  "aChip": {
+   "layer": "aChip",
+   "p": [
+    0,
+    1.05,
+    -6
+   ],
+   "dx": 0,
+   "dy": -150
+  },
+  "aStamp": {
+   "layer": "aStamp",
+   "p": [
+    -4.6,
+    10.6,
+    -11.2
+   ],
+   "dx": 0,
+   "dy": -90
+  },
+  "aForm": {
+   "layer": "aForm",
+   "p": [
+    6.6,
+    11.5,
+    -11.2
+   ],
+   "dx": 0,
+   "dy": -90
+  },
+  "bTime": {
+   "layer": "bTime",
+   "p": [
+    49.300000000000004,
+    2.2,
+    0.6
+   ],
+   "dx": 0,
+   "dy": -110
+  },
+  "bTimeCar": {
+   "layer": "bTimeCar",
+   "p": [
+    47.5,
+    1.2,
+    0.6
+   ],
+   "dx": -40,
+   "dy": -90
+  },
+  "bPow": {
+   "layer": "bPow",
+   "p": [
+    56,
+    4.9,
+    -0.9
+   ],
+   "dx": 0,
+   "dy": -110
+  },
+  "bGap": {
+   "layer": "bGap",
+   "p": [
+    62.4,
+    0.75,
+    2.3
+   ],
+   "dx": 0,
+   "dy": 100
+  },
+  "bMatch": {
+   "layer": "bMatch",
+   "p": [
+    69.30000000000001,
+    3.8,
+    -0.6
+   ],
+   "dx": 0,
+   "dy": -110
+  },
+  "cHouse": {
+   "layer": "cHouse",
+   "p": [
+    112,
+    7.3,
+    -0.5
+   ],
+   "dx": 0,
+   "dy": -110
+  },
+  "cBar": {
+   "layer": "cBar",
+   "p": [
+    111.9,
+    2,
+    4.3
+   ],
+   "dx": 0,
+   "dy": 100
+  },
+  "cBoard": {
+   "layer": "cBoard",
+   "p": [
+    127,
+    11.4,
+    -1
+   ],
+   "dx": 0,
+   "dy": -90
+  },
+  "cCross4": {
+   "layer": "cCross4",
+   "p": [
+    125.25,
+    3.213,
+    -0.87
+   ],
+   "dx": -90,
+   "dy": 0
+  },
+  "cSign": {
+   "layer": "cSign",
+   "p": [
+    128.6,
+    1.7,
+    -0.87
+   ],
+   "dx": 90,
+   "dy": 0
+  },
+  "dWall": {
+   "layer": "dWall",
+   "p": [
+    172.5,
+    10,
+    -1
+   ],
+   "dx": 0,
+   "dy": -100
+  },
+  "dHatch": {
+   "layer": "dLid",
+   "p": [
+    172.5,
+    7.2,
+    -1
+   ],
+   "dx": 0,
+   "dy": -100
+  },
+  "dProbe": {
+   "layer": "dProbe",
+   "p": [
+    173,
+    5.5,
+    3
+   ],
+   "dx": 60,
+   "dy": -90
+  },
+  "dChip": {
+   "layer": "dChip",
+   "p": [
+    187,
+    0.75,
+    -5.5
+   ],
+   "dx": 0,
+   "dy": -130
+  },
+  "dTest": {
+   "layer": "dTest",
+   "p": [
+    189,
+    1.15,
+    2.2
+   ],
+   "dx": 60,
+   "dy": -110
+  },
+  "dTap": {
+   "layer": "dTap",
+   "p": [
+    189,
+    3.85,
+    8.2
+   ],
+   "dx": 70,
+   "dy": -60
+  },
+  "fRoute": {
+   "layer": "fRoute",
+   "p": [
+    240,
+    0.3,
+    1.2
+   ],
+   "dx": 0,
+   "dy": 110
+  },
+  "fSt0": {
+   "layer": "fSt0",
+   "p": [
+    229.5,
+    1.7,
+    0
+   ],
+   "dx": 0,
+   "dy": 90
+  },
+  "fSt3": {
+   "layer": "fSt3",
+   "p": [
+    250.5,
+    2.5999999999999996,
+    0
+   ],
+   "dx": 0,
+   "dy": 90
+  },
+  "fTest0": {
+   "layer": "fTest0",
+   "p": [
+    233,
+    5.3999999999999995,
+    0
+   ],
+   "dx": 0,
+   "dy": -90
+  },
+  "fTest1": {
+   "layer": "fTest1",
+   "p": [
+    240,
+    5.3999999999999995,
+    0
+   ],
+   "dx": 0,
+   "dy": -90
+  },
+  "fTest2": {
+   "layer": "fTest2",
+   "p": [
+    247,
+    5.3999999999999995,
+    0
+   ],
+   "dx": 0,
+   "dy": -90
+  },
+  "eForm": {
+   "layer": "eForm",
+   "p": [
+    290,
+    8.74,
+    -2
+   ],
+   "dx": 0,
+   "dy": -90
+  },
+  "eSeal": {
+   "layer": "eSeal",
+   "p": [
+    291.4,
+    1.6,
+    -1.87
+   ],
+   "dx": 90,
+   "dy": 0
+  },
+  "eFile": {
+   "layer": "eFile",
+   "p": [
+    295,
+    1.3,
+    1
+   ],
+   "dx": 0,
+   "dy": -90
+  },
+  "eFab": {
+   "layer": "eFab",
+   "p": [
+    309.8,
+    7.6,
+    -1.25
+   ],
+   "dx": 0,
+   "dy": -110
+  }
+ },
+ "actions": {
+  "aWireGlow": {
+   "type": "pulse",
+   "parts": [
+    "aCRd0_0",
+    "aCRd1_0",
+    "aCRd2_0",
+    "aCRd3_0",
+    "aCSt0_0",
+    "aCSt0_1",
+    "aCSt0_2",
+    "aCSt0_3",
+    "aCSt0_4",
+    "aCSt0_5",
+    "aCSt1_0",
+    "aCSt1_1",
+    "aCSt1_2",
+    "aCSt1_3",
+    "aCSt1_4",
+    "aCSt1_5",
+    "aCSt1_6",
+    "aCSt2_0",
+    "aCSt2_1",
+    "aCSt2_2",
+    "aCSt2_3",
+    "aCSt2_4"
+   ],
+   "color": "cuBrightC",
+   "glow": 1.3,
+   "freq": 0.02,
+   "halo": 0,
+   "steady": true
+  },
+  "aSig0": {
+   "type": "flow",
+   "layer": "aWire",
+   "path": [
+    [
+     -2.3,
+     1.27,
+     -7
+    ],
+    [
+     -2.3,
+     1.27,
+     2.3
+    ],
+    [
+     2.3,
+     1.27,
+     2.3
+    ],
+    [
+     2.3,
+     1.27,
+     7
+    ]
+   ],
+   "n": 4,
+   "size": 0.26,
+   "shape": "dot",
+   "rate": 0.25,
+   "color": "powC",
+   "track": false
+  },
+  "aSig1": {
+   "type": "flow",
+   "layer": "aWire",
+   "path": [
+    [
+     -7,
+     1.27,
+     -2.3
+    ],
+    [
+     2.3,
+     1.27,
+     -2.3
+    ],
+    [
+     2.3,
+     1.27,
+     -7
+    ]
+   ],
+   "n": 4,
+   "size": 0.26,
+   "shape": "dot",
+   "rate": 0.25,
+   "color": "powC",
+   "track": false,
+   "phase": 0.33
+  },
+  "aSig2": {
+   "type": "flow",
+   "layer": "aWire",
+   "path": [
+    [
+     7,
+     1.27,
+     2.3
+    ],
+    [
+     -2.3,
+     1.27,
+     2.3
+    ],
+    [
+     -2.3,
+     1.27,
+     7
+    ]
+   ],
+   "n": 4,
+   "size": 0.26,
+   "shape": "dot",
+   "rate": 0.25,
+   "color": "powC",
+   "track": false,
+   "phase": 0.66
+  },
+  "aStampPulse": {
+   "type": "pulse",
+   "parts": [
+    "aStampO",
+    "aStampI",
+    "aStampC",
+    "aStampS",
+    "aStampBar0",
+    "aStampBar1",
+    "aStampBar2"
+   ],
+   "color": "stampC",
+   "glow": 0.9,
+   "freq": 0.6,
+   "halo": 0
+  },
+  "bTimeDrive": {
+   "type": "rotate",
+   "parts": [
+    "bTimeCarB",
+    "bTimeCarC",
+    "bTimeCarW0",
+    "bTimeCarW1",
+    "bTimeCarW2",
+    "bTimeCarW3"
+   ],
+   "level": [
+    "bTimeCarB",
+    "bTimeCarC",
+    "bTimeCarW0",
+    "bTimeCarW1",
+    "bTimeCarW2",
+    "bTimeCarW3"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "pivot": [
+    49.3,
+    -119.4
+   ],
+   "hang": [
+    [
+     48.1,
+     0.6
+    ],
+    [
+     48.1,
+     0.6
+    ]
+   ],
+   "angle": -1.146,
+   "hold": true
+  },
+  "bTimePulse": {
+   "type": "flow",
+   "layer": "bTime",
+   "path": [
+    [
+     47.4,
+     0.52,
+     0.6
+    ],
+    [
+     51.300000000000004,
+     0.52,
+     0.6
+    ]
+   ],
+   "n": 3,
+   "size": 0.24,
+   "shape": "dot",
+   "rate": 0.45,
+   "color": "carC",
+   "track": false
+  },
+  "bTimeOnGlow": {
+   "type": "pulse",
+   "parts": [
+    "bTimeOnL"
+   ],
+   "color": "lampY",
+   "glow": 1.2,
+   "freq": 0.02,
+   "halo": 1,
+   "steady": true
+  },
+  "bTimeOkGlow": {
+   "type": "pulse",
+   "parts": [
+    "bTimeOkL"
+   ],
+   "color": "okC",
+   "glow": 1.4,
+   "freq": 0.02,
+   "halo": 1.4,
+   "steady": true
+  },
+  "bTimeLateBlink": {
+   "type": "pulse",
+   "parts": [
+    "bTimeLateL"
+   ],
+   "color": "lampR",
+   "glow": 1.6,
+   "freq": 1.5,
+   "halo": 1.5
+  },
+  "bPowNeedle": {
+   "type": "rotate",
+   "parts": [
+    "bPowNeedle"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": -45,
+   "hold": true,
+   "pivots": {
+    "bPowNeedle": [
+     56,
+     2.65,
+     -0.72
+    ]
+   }
+  },
+  "bPowWobble": {
+   "type": "rotate",
+   "parts": [
+    "bPowNeedle"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "swing": 4,
+   "freq": 1.2,
+   "pivots": {
+    "bPowNeedle": [
+     56,
+     2.65,
+     -0.72
+    ]
+   }
+  },
+  "bPowOnGlow": {
+   "type": "pulse",
+   "parts": [
+    "bPowOnL"
+   ],
+   "color": "lampY",
+   "glow": 1.2,
+   "freq": 0.02,
+   "halo": 1,
+   "steady": true
+  },
+  "bPowOkGlow": {
+   "type": "pulse",
+   "parts": [
+    "bPowOkL"
+   ],
+   "color": "okC",
+   "glow": 1.4,
+   "freq": 0.02,
+   "halo": 1.4,
+   "steady": true
+  },
+  "bGapOnGlow": {
+   "type": "pulse",
+   "parts": [
+    "bGapOnL"
+   ],
+   "color": "lampY",
+   "glow": 1.2,
+   "freq": 0.02,
+   "halo": 1,
+   "steady": true
+  },
+  "bGapOkGlow": {
+   "type": "pulse",
+   "parts": [
+    "bGapOkL"
+   ],
+   "color": "okC",
+   "glow": 1.4,
+   "freq": 0.02,
+   "halo": 1.4,
+   "steady": true
+  },
+  "bMatchSlide": {
+   "type": "rotate",
+   "parts": [
+    "bMatchOv0H",
+    "bMatchOv0V",
+    "bMatchOv1H",
+    "bMatchOv1V",
+    "bMatchOv2H",
+    "bMatchOv2V",
+    "bMatchOn0",
+    "bMatchOn1",
+    "bMatchOn2"
+   ],
+   "level": [
+    "bMatchOv0H",
+    "bMatchOv0V",
+    "bMatchOv1H",
+    "bMatchOv1V",
+    "bMatchOv2H",
+    "bMatchOv2V",
+    "bMatchOn0",
+    "bMatchOn1",
+    "bMatchOn2"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "pivot": [
+    69.3,
+    -117.6
+   ],
+   "hang": [
+    [
+     68.1,
+     2.4
+    ],
+    [
+     68.1,
+     2.4
+    ]
+   ],
+   "angle": -1.146,
+   "hold": true
+  },
+  "bMatchOnGlow": {
+   "type": "pulse",
+   "parts": [
+    "bMatchOnL"
+   ],
+   "color": "lampY",
+   "glow": 1.2,
+   "freq": 0.02,
+   "halo": 1,
+   "steady": true
+  },
+  "bMatchOkGlow": {
+   "type": "pulse",
+   "parts": [
+    "bMatchOkL"
+   ],
+   "color": "okC",
+   "glow": 1.4,
+   "freq": 0.02,
+   "halo": 1.4,
+   "steady": true
+  },
+  "cBarLower": {
+   "type": "rotate",
+   "parts": [
+    "cBarArm0",
+    "cBarArm1",
+    "cBarArm2",
+    "cBarArm3",
+    "cBarArm4",
+    "cBarArm5"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "angle": 90,
+   "pivots": {
+    "cBarArm0": [
+     113.7,
+     2,
+     4.3
+    ],
+    "cBarArm1": [
+     113.7,
+     2,
+     4.3
+    ],
+    "cBarArm2": [
+     113.7,
+     2,
+     4.3
+    ],
+    "cBarArm3": [
+     113.7,
+     2,
+     4.3
+    ],
+    "cBarArm4": [
+     113.7,
+     2,
+     4.3
+    ],
+    "cBarArm5": [
+     113.7,
+     2,
+     4.3
+    ]
+   }
+  },
+  "cBarBlink": {
+   "type": "pulse",
+   "parts": [
+    "cBarLamp"
+   ],
+   "color": "lampR",
+   "glow": 1.6,
+   "freq": 1.5,
+   "halo": 1.4
+  },
+  "cCrossBlink": {
+   "type": "pulse",
+   "parts": [
+    "cCross40",
+    "cCross41"
+   ],
+   "color": "lampR",
+   "glow": 1.2,
+   "freq": 1,
+   "halo": 0
+  },
+  "cTickGlow": {
+   "type": "pulse",
+   "parts": [
+    "cTick0a",
+    "cTick0b",
+    "cTick1a",
+    "cTick1b",
+    "cTick2a",
+    "cTick2b",
+    "cTick3a",
+    "cTick3b",
+    "cTick4a",
+    "cTick4b"
+   ],
+   "color": "okC2",
+   "glow": 1,
+   "freq": 0.02,
+   "halo": 0,
+   "steady": true
+  },
+  "dLidOpen": {
+   "type": "rotate",
+   "parts": [
+    "dLidP",
+    "dLidS0",
+    "dLidS1",
+    "dLidS2",
+    "dLidS3",
+    "dLidHd"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": -80,
+   "pivots": {
+    "dLidP": [
+     170.5,
+     5.2,
+     -0.92
+    ],
+    "dLidS0": [
+     170.5,
+     5.2,
+     -0.92
+    ],
+    "dLidS1": [
+     170.5,
+     5.2,
+     -0.92
+    ],
+    "dLidS2": [
+     170.5,
+     5.2,
+     -0.92
+    ],
+    "dLidS3": [
+     170.5,
+     5.2,
+     -0.92
+    ],
+    "dLidHd": [
+     170.5,
+     5.2,
+     -0.92
+    ]
+   }
+  },
+  "dProbeIn": {
+   "type": "rotate",
+   "parts": [
+    "dProbeBs",
+    "dProbePo",
+    "dProbeRod",
+    "dProbeGrip",
+    "dProbeHead",
+    "dProbeLens",
+    "dBeamC"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "angle": -4.589,
+   "pivots": {
+    "dProbeBs": [
+     213,
+     5.2,
+     3
+    ],
+    "dProbePo": [
+     213,
+     5.2,
+     3
+    ],
+    "dProbeRod": [
+     213,
+     5.2,
+     3
+    ],
+    "dProbeGrip": [
+     213,
+     5.2,
+     3
+    ],
+    "dProbeHead": [
+     213,
+     5.2,
+     3
+    ],
+    "dProbeLens": [
+     213,
+     5.2,
+     3
+    ],
+    "dBeamC": [
+     213,
+     5.2,
+     3
+    ]
+   }
+  },
+  "dProbeLight": {
+   "type": "pulse",
+   "parts": [
+    "dProbeLens",
+    "dBeamC"
+   ],
+   "color": "beamC",
+   "glow": 1.2,
+   "freq": 0.02,
+   "halo": 1.2,
+   "steady": true
+  },
+  "dTestGlow": {
+   "type": "pulse",
+   "parts": [
+    "dTestQ"
+   ],
+   "color": "testC",
+   "glow": 0.9,
+   "freq": 0.5,
+   "halo": 0
+  },
+  "dTapSig": {
+   "type": "flow",
+   "layer": "dLead",
+   "path": [
+    [
+     189,
+     0.87,
+     3.8000000000000003
+    ],
+    [
+     189,
+     0.87,
+     7.299999999999999
+    ]
+   ],
+   "n": 3,
+   "size": 0.24,
+   "shape": "dot",
+   "rate": 0.4,
+   "color": "testC",
+   "track": false
+  },
+  "dTapOkGlow": {
+   "type": "pulse",
+   "parts": [
+    "dTapOkL"
+   ],
+   "color": "okC",
+   "glow": 1.4,
+   "freq": 0.02,
+   "halo": 1.4,
+   "steady": true
+  },
+  "fFlow": {
+   "type": "flow",
+   "layer": "fRoute",
+   "path": [
+    [
+     227.4,
+     0.4,
+     0
+    ],
+    [
+     252.6,
+     0.4,
+     0
+    ]
+   ],
+   "n": 10,
+   "size": 0.36,
+   "shape": "arrow",
+   "rate": 0.08,
+   "color": "dashC",
+   "track": false
+  },
+  "fTest0Glow": {
+   "type": "pulse",
+   "parts": [
+    "fTest0B",
+    "fTest0Q"
+   ],
+   "color": "testC",
+   "glow": 0.9,
+   "freq": 0.02,
+   "halo": 0.8,
+   "steady": true
+  },
+  "fTest1Glow": {
+   "type": "pulse",
+   "parts": [
+    "fTest1B",
+    "fTest1Q"
+   ],
+   "color": "testC",
+   "glow": 0.9,
+   "freq": 0.02,
+   "halo": 0.8,
+   "steady": true
+  },
+  "fTest2Glow": {
+   "type": "pulse",
+   "parts": [
+    "fTest2B",
+    "fTest2Q"
+   ],
+   "color": "testC",
+   "glow": 0.9,
+   "freq": 0.02,
+   "halo": 0.8,
+   "steady": true
+  },
+  "eTickGlow": {
+   "type": "pulse",
+   "parts": [
+    "eTick0a",
+    "eTick0b",
+    "eTick1a",
+    "eTick1b",
+    "eTick2a",
+    "eTick2b",
+    "eTick3a",
+    "eTick3b"
+   ],
+   "color": "okC2",
+   "glow": 1,
+   "freq": 0.02,
+   "halo": 0,
+   "steady": true
+  },
+  "eFormOkGlow": {
+   "type": "pulse",
+   "parts": [
+    "eFormOkR"
+   ],
+   "color": "okC2",
+   "glow": 1.2,
+   "freq": 0.02,
+   "halo": 0,
+   "steady": true
+  },
+  "eFileFly": {
+   "type": "rotate",
+   "parts": [
+    "eFileK",
+    "eFileS0",
+    "eFileS1",
+    "eFileS2",
+    "eFileDie",
+    "eFilePin0",
+    "eFilePin1",
+    "eFilePin2",
+    "eFilePin3"
+   ],
+   "level": [
+    "eFileK",
+    "eFileS0",
+    "eFileS1",
+    "eFileS2",
+    "eFileDie",
+    "eFilePin0",
+    "eFilePin1",
+    "eFilePin2",
+    "eFilePin3"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "pivot": [
+    300.1,
+    -12
+   ],
+   "hang": [
+    [
+     295,
+     1
+    ],
+    [
+     295,
+     1
+    ]
+   ],
+   "angle": -42.841,
+   "hold": true
+  },
+  "eChuteFlow": {
+   "type": "flow",
+   "layer": "eChute",
+   "path": [
+    [
+     296.40000000000003,
+     1.1,
+     1
+    ],
+    [
+     303.7,
+     1.1,
+     1
+    ]
+   ],
+   "n": 5,
+   "size": 0.3,
+   "shape": "arrow",
+   "rate": 0.25,
+   "color": "dashC",
+   "track": false
+  },
+  "eFabGlow": {
+   "type": "pulse",
+   "parts": [
+    "eFabLitW"
+   ],
+   "color": "fabWinC",
+   "glow": 1,
+   "freq": 0.02,
+   "halo": 0,
+   "steady": true
+  },
+  "eSmoke": {
+   "type": "flow",
+   "layer": "eFab",
+   "path": [
+    [
+     308.40000000000003,
+     10.7,
+     -3.4
+    ],
+    [
+     309.00000000000006,
+     12.2,
+     -3.4
+    ]
+   ],
+   "n": 4,
+   "size": 0.45,
+   "shape": "dot",
+   "rate": 0.2,
+   "color": "plumeC",
+   "track": false,
+   "free": true
+  }
+ },
+ "pose": {
+  "yaw0": 0,
+  "yawIso": 0,
+  "drift": 0
+ },
+ "camera": {
+  "stand": {
+   "d": 64,
+   "elev": 36,
+   "y": 3
+  }
+ },
+ "fx": {
+  "dpr": 1,
+  "srcPx": 30,
+  "shadows": 0,
+  "fog": false,
+  "dust": false,
+  "vaporSprites": false,
+  "shimmer": false
+ },
+ "info": {
+  "AX": 0,
+  "BX": 60,
+  "CX": 120,
+  "DX": 180,
+  "FX": 240,
+  "EX": 300,
+  "A": {
+   "X": 0,
+   "CHIP": [
+    0,
+    0
+   ],
+   "DH": 8,
+   "TOP": 1.07,
+   "STAMP": [
+    -4.6,
+    8.2,
+    -11.2
+   ],
+   "STAMP_DROP_DY": 6,
+   "FORM": {
+    "x": 6.6,
+    "fx": 5.2,
+    "ys": [
+     9.95,
+     8.7,
+     7.45,
+     6.2
+    ],
+    "z": -11.07
+   },
+   "CAM": {
+    "x": 0,
+    "y": 3,
+    "z": -2,
+    "d": 64,
+    "elev": 40
+   }
+  },
+  "B": {
+   "X": 60,
+   "CX": [
+    50.1,
+    56.7,
+    63.3,
+    69.9
+   ],
+   "LAMP": {
+    "dx": 1.9,
+    "y": 5.4,
+    "z": -2.3
+   },
+   "TIME": {
+    "cx": 50.1,
+    "car": [
+     48.1,
+     0.6,
+     0.6
+    ],
+    "carDX": 2.4,
+    "gateX": 51.2
+   },
+   "POW": {
+    "cx": 56.7,
+    "gauge": [
+     56,
+     2.65,
+     -0.8
+    ],
+    "restDeg": 175,
+    "okDeg": 130,
+    "green": [
+     100,
+     160
+    ]
+   },
+   "GAP": {
+    "cx": 63.3,
+    "lines": [
+     -0.2,
+     1.2
+    ],
+    "ruler": [
+     62.4,
+     0.7,
+     0.5
+    ]
+   },
+   "MATCH": {
+    "cx": 69.9,
+    "left": [
+     68.1,
+     2.4,
+     -0.6
+    ],
+    "right": [
+     70.5,
+     2.4,
+     -0.6
+    ],
+    "slideDX": 2.4
+   },
+   "CAM": {
+    "x": 60,
+    "y": 2.5,
+    "z": 0,
+    "d": 64,
+    "elev": 34
+   }
+  },
+  "C": {
+   "X": 120,
+   "HOUSE": {
+    "x": [
+     107,
+     117
+    ],
+    "z": [
+     -3.5,
+     2.5
+    ],
+    "wallY": 4.6,
+    "peakY": 7.3,
+    "door": [
+     112,
+     2.5
+    ]
+   },
+   "BAR": {
+    "pivot": [
+     113.7,
+     2,
+     4.3
+    ],
+    "len": 3.6,
+    "lowered": [
+     110.1,
+     113.7
+    ]
+   },
+   "BOARD": {
+    "x": 127,
+    "fx": 125.25,
+    "ys": [
+     9.463,
+     7.9,
+     6.338,
+     4.775,
+     3.213
+    ],
+    "z": -0.87,
+    "top": 11.4,
+    "sign": [
+     128.6,
+     1.7
+    ]
+   },
+   "CAM": {
+    "x": 118.3,
+    "y": 4.5,
+    "z": 0,
+    "d": 64,
+    "elev": 36
+   }
+  },
+  "D": {
+   "X": 180,
+   "WALL": [
+    167,
+    178,
+    10
+   ],
+   "HATCH": {
+    "c": [
+     172.5,
+     5.2
+    ],
+    "half": 2,
+    "zFront": -1,
+    "back": -5.5
+   },
+   "LID_PIVOT": [
+    170.5,
+    5.2,
+    -0.92
+   ],
+   "PROBE": {
+    "x": 173,
+    "y": 5.2,
+    "tipOut": 0.6,
+    "tipIn": -2.6
+   },
+   "CHIP": {
+    "c": [
+     187,
+     0
+    ],
+    "sub": 5.5,
+    "die": 4.4,
+    "top": 0.75
+   },
+   "TEST": [
+    189,
+    2.2
+   ],
+   "TAP": [
+    189,
+    0.75,
+    8.2
+   ],
+   "CAM": {
+    "x": 179.7,
+    "y": 3.5,
+    "z": 0,
+    "d": 64,
+    "elev": 42
+   },
+   "CAM_WALL": {
+    "x": 172.5,
+    "y": 4.5,
+    "z": 0,
+    "d": 62,
+    "elev": 32
+   },
+   "CAM_CHIP": {
+    "x": 187,
+    "y": 1,
+    "z": 2,
+    "d": 62,
+    "elev": 52
+   }
+  },
+  "F": {
+   "X": 240,
+   "STATIONS": [
+    229.5,
+    236.5,
+    243.5,
+    250.5
+   ],
+   "ORDER": [
+    "藍圖",
+    "電路圖",
+    "驗收",
+    "交件"
+   ],
+   "TEST_X": [
+    233,
+    240,
+    247
+   ],
+   "TEST_Y": 4.6,
+   "CAM": {
+    "x": 240,
+    "y": 2.5,
+    "z": 0,
+    "d": 64,
+    "elev": 34
+   }
+  },
+  "E": {
+   "X": 300,
+   "FORM": {
+    "x": 290,
+    "fx": 288.46,
+    "ys": [
+     7.035,
+     5.66,
+     4.285,
+     2.91
+    ],
+    "z": -1.87,
+    "top": 8.74
+   },
+   "SEAL": [
+    291.4,
+    1.6
+   ],
+   "FILE": {
+    "from": [
+     295,
+     1,
+     1
+    ],
+    "to": [
+     305.2,
+     1,
+     1
+    ],
+    "arcTop": 0.965
+   },
+   "CHUTE": [
+    296.1,
+    304
+   ],
+   "FAB": {
+    "x": [
+     306.6,
+     313
+    ],
+    "z": [
+     -5,
+     2.5
+    ],
+    "h": 5,
+    "chimney": [
+     308.4,
+     10.5,
+     -3.4
+    ]
+   },
+   "CAM": {
+    "x": 300,
+    "y": 3.5,
+    "z": 0,
+    "d": 66,
+    "elev": 34
+   }
+  }
+ }
+}

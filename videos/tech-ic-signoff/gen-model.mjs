@@ -1,13 +1,12 @@
-// node videos/tech-ic-pd/gen-model.mjs → 寫 videos/tech-ic-pd/model.json（IC 上游第 5 集「把藍圖排成電路圖：擺位置、拉線（實體設計）」，2026/12/06）。1 單位≈10 cm（晶片放大示意）。
-// 共用積木（材質、BOX／PA／SEGS／GEAR／GRID 等）照抄 tech-ic-verify/gen-model.mjs 第 8–333 行；以下站點全部新寫。鏡頭一律從 +z 看 −z，俯視靠 elev。
-//   A 晶片底板（x 0）：基板＋晶粒（銲墊環、金封環、細格線）＝一塊要規劃的地；左側一疊藍色描圖紙＋文字行（藍圖文字稿）、虛線箭頭指向晶片
-//   T 標準小元件（x 60）：文字稿一疊 → 轉換機（齒輪轉）→ 輸送帶（四色小元件）→ 待擺放區（四種標準小元件各一排）
-//   D 都市擺放（x 120）：同款底板；地塊淡格、十四棟房子（大中小）逐棟落下、主幹道兩層（沿 z 下層、沿 x 上層＋通孔）、支線三組；車流沿路跑
-//   L 取捨（x 180）：左＝長繞線車慢到、節拍時鐘紅燈／短直線準時、綠燈；右＝九塊擠在一起發熱（熱環、熱泡）、拉開後轉冷色（冷環）
-//   R 反覆（x 240）：小版圖（四塊可挪、舊線／新線）vs 大版圖（十六塊、兩塊可挪、舊線／新線）；輪次燈（小兩盞、大五盞，不放數字）＋循環軌道
-//   S 軟體（x 300）：手繪稿＋筆、紅色大叉；設計軟體視窗（深色螢幕、空白格線、游標，無字無標誌）＋自動擺出的方塊與走線、兩個齒輪
-//   E 收尾（x 360）：排好的完整電路圖（同 D 的座標，銅色發光走線＋訊號跑）、驗收打勾框（五格空框，最後一格亮起打勾）
-// 畫面不放任何公司名稱與 LOGO、不放數字、不畫人；沒有文字貼圖（不需要等字型）。隨機一律用 seeded rnd。
+// node videos/tech-ic-signoff/gen-model.mjs → 寫 videos/tech-ic-signoff/model.json＋model-notes.md（IC 上游第 6 集「交件前最後驗收：驗屋，順便預留體檢孔（簽核、可測試設計）」，2026/12/06）。1 單位≈10 cm（示意）。
+// 共用積木（材質、BOX／PA／SEGS／GRID、晶片底板 BASE、都市版圖 CITY）沿用 tech-ic-pd/gen-model.mjs；以下六站全部新寫。鏡頭一律從 +z 看 −z。
+//   a 鉤子（x 0）：排好的電路圖（銅線發光、訊號跑）；紅色「待簽核」章型板（純圖形）浮在板後上方；旁邊四格空白驗收單
+//   b 簽核四項（x 60）：由左到右 時序（跑道＋小車、終點門）／耗電（指針錶）／間距（兩條銅線＋量尺）／對圖（藍圖紙 vs 電路圖、疊對）；每站燈號 On（黃）／Ok（綠），時序另有 Late（紅）
+//   c 驗屋（x 120）：小房子（牆、屋頂、門、窗、插座、水龍頭）＋門口擋桿（放下／升起）；右邊驗收板五格：逐格打勾、最後一格紅叉、簽名章
+//   d 檢修孔（x 180）：左＝牆上檢修孔蓋板（鉸鏈打開）露出管線、手電筒探桿伸入；右＝晶粒上的測試電路（黃色方塊鏈＋一圈引出點）拉虛線到外面的探測點（探針接上亮燈）
+//   f 先後（x 240）：流程路線條上四個色塊站（藍圖／電路圖／驗收／交件，無字）；黃色測試電路小方塊可在前段／中段／後段三個位置各出現（同樣大小、同樣亮度，不畫強調箭頭）
+//   e 收尾（x 300）：四格驗收單全綠＋簽名章；檔案（紙疊＋晶片圖示）沿滑道飛到右邊的晶圓廠建築輪廓（純幾何、煙囪，無字無標誌）
+// 畫面不放任何公司名稱與 LOGO、不放數字、不放文字；沒有文字貼圖。隨機一律用 seeded rnd。
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -344,11 +343,19 @@ Object.assign(materials, {
   scrGrid: glowM("gridScrC", 0.55, 0.35), cursor: glowM("curC", 0.95, 0.8),
 });
 
-// 站別中心（各站相隔 60，桌面 ±24：硬切時間窗切換，鏡頭不會同時拍到兩站）
-const AX = 0, TX = 60, DX = 120, LX = 180, RX = 240, SX = 300, EX = 360;
+// ═════ IC-6 材質 ═════
+Object.assign(palette, { stampC: "#D93A2B", sealC: "#C8302A", beamC: "#FFF1B8", fabWinC: "#FFE9A8", testC: "#F2B632", stripeWC: "#F4F6F8", okBandC: "#2FBF71" });
+Object.assign(materials, {
+  stamp: M("std", "stampC", { rough: 0.5, metal: 0, emissive: "stampC", ei: 0.35 }), stampBack: M("phys", "sheetC", { rough: 0.9, metal: 0, opacity: 0.85 }),
+  seal: M("std", "sealC", { rough: 0.5, metal: 0, emissive: "sealC", ei: 0.3 }), beam: glowM("beamC", 0.35, 0.9), okBand: glowM("okBandC", 0.45, 0.6),
+  test: M("std", "testC", { rough: 0.35, metal: 0, env: 0.5, emissive: "testC", ei: 0.15 }), stripeW: M("std", "stripeWC", { rough: 0.5, metal: 0 }),
+  fabWin: M("std", "fabWinC", { emissive: "fabWinC", ei: 0.25, rough: 0.4, metal: 0 }),
+});
+
+// 站別中心（各站相隔 60，桌面 ±24；genscript 依前綴硬切時間窗，鏡頭不會同時拍到兩站）
+const AX = 0, BX = 60, CX = 120, DX = 180, FX = 240, EX = 300;
 const FLOOR = (pre, X) => { LAY(`${pre}Floor`, [40, 2, X, 0], true); BOX(`${pre}Desk`, `${pre}Floor`, X - 24, X + 24, -0.2, -0.02, -14, 12, "tableT"); };
-// 晶片底板（一塊要規劃的地）：基板、外圈接點、金色封環（框在晶粒外，不穿進晶粒）、晶粒、銲墊環、表面細格線
-const DH = 8, SUBH = 0.35, DIE_T = 1.05, TOP = DIE_T + 0.02, HB = TOP + 0.02, RW = 0.34;   // TOP＝格線頂面＝道路底；HB＝房子底（地塊薄片之上）
+const DH = 8, SUBH = 0.35, DIE_T = 1.05, TOP = DIE_T + 0.02, HB = TOP + 0.02, RW = 0.34;
 const BASE = (pre, L, cx, cz) => {
   BOX(`${pre}Sub`, L, cx - DH - 2, cx + DH + 2, 0, SUBH, cz - DH - 2, cz + DH + 2, "sm");
   PA(`${pre}SubF`, L, "box", [0.34, 0.04, 0.34], ringPts(cx, cz, DH + 1.3, 24, SUBH + 0.02, 0), "padAu");
@@ -358,7 +365,7 @@ const BASE = (pre, L, cx, cz) => {
   PA(`${pre}Pad`, L, "box", [0.42, 0.04, 0.42], ringPts(cx, cz, DH - 0.55, 20, DIE_T + 0.02, 0), "padAu");
   GRID(`${pre}Fine`, L, cx, cz, DH - 1.2, 0.8, DIE_T + 0.01, "gridL", 0.02);
 };
-// 都市版圖（D 站逐棟、E 站整片共用同一組座標）：[x0, x1, z0, z1, 大小 0 大／1 中／2 小]，房子間留 0.4 縫、道路走 ±2.3 的通道
+// 都市式版圖（IC-5 的排好電路圖，座標照抄）
 const HOUSES = [
   [-6.7, -3.0, -6.7, -3.0, 0], [-1.6, 1.6, -6.7, -5.0, 1], [-1.6, 1.6, -4.6, -3.0, 1], [3.0, 6.7, -6.7, -5.0, 1], [3.0, 6.7, -4.6, -3.0, 1],
   [-6.7, -3.0, -1.6, 1.6, 1], [-1.6, 1.6, -1.6, 1.6, 0], [3.0, 4.65, -1.6, 1.6, 2], [5.05, 6.7, -1.6, 1.6, 2],
@@ -366,13 +373,13 @@ const HOUSES = [
 ];
 const KH = [1.3, 0.9, 0.55];
 const HMAT = HOUSES.map(([, , , , k], i) => (k === 0 ? "brA" : k === 2 ? "brC" : i === 2 || i === 12 ? "legoP" : "brB"));
-const ROADS = [[-2.3, -7.0, -2.3, 7.0], [2.3, -7.0, 2.3, 7.0], [-7.0, -2.3, 7.0, -2.3], [-7.0, 2.3, 7.0, 2.3]];   // 0、1 沿 z（下層）；2、3 沿 x（上層，跨過下層）
-const STUBS = [   // 房子邊緣接到主幹道的支線（三組，各一層）
+const ROADS = [[-2.3, -7.0, -2.3, 7.0], [2.3, -7.0, 2.3, 7.0], [-7.0, -2.3, 7.0, -2.3], [-7.0, 2.3, 7.0, 2.3]];
+const STUBS = [
   [[-3.0, -4.8, -2.47, -4.8], [-2.13, -5.85, -1.6, -5.85], [-3.0, 0.6, -2.47, 0.6], [-2.13, -0.6, -1.6, -0.6], [-3.0, 4.8, -2.47, 4.8], [-2.13, 3.8, -1.6, 3.8]],
   [[1.6, -3.8, 2.13, -3.8], [2.47, -3.8, 3.0, -3.8], [1.6, 0.6, 2.13, 0.6], [2.47, -0.6, 3.0, -0.6], [1.6, 5.85, 2.13, 5.85], [2.47, 4.8, 3.0, 4.8], [1.6, 3.8, 2.13, 3.8]],
   [[4.85, -3.0, 4.85, -2.47], [5.85, -2.13, 5.85, -1.6], [5.85, 1.6, 5.85, 2.13], [-4.85, 2.47, -4.85, 3.0], [-4.85, 1.6, -4.85, 2.13]],
 ];
-const HOUSE = (id, L, cx, cz, h, mat) => {   // 房子＝區塊：本體、淺色屋頂、屋頂上一排排標準元件列
+const HOUSE = (id, L, cx, cz, h, mat) => {
   const [x0, x1, z0, z1, k] = h, H = KH[k], X0 = cx + x0, X1 = cx + x1, Z0 = cz + z0, Z1 = cz + z1;
   BOX(`${id}B`, L, X0, X1, HB, HB + H, Z0, Z1, mat);
   BOX(`${id}C`, L, X0 + 0.15, X1 - 0.15, HB + H, HB + H + 0.08, Z0 + 0.15, Z1 - 0.15, "hRoof");
@@ -384,341 +391,460 @@ const CITY = (pre, cx, cz, HL, RL, o = {}) => {
   ROADS.forEach((r, k) => {
     const up = k >= 2;
     SEGS(`${pre}Rd${k}_`, RL(k), [r], cx, cz, up ? TOP + 0.07 : TOP, RW, 0.05, o.road ?? (up ? "roadX" : "roadZ"));
-    if (up) PA(`${pre}Via${k}`, RL(k), "box", [0.42, 0.03, 0.42], [-2.3, 2.3].map((x) => [cx + x, TOP + 0.135, cz + r[1]]), "padAu");   // 交叉口通孔
+    if (up) PA(`${pre}Via${k}`, RL(k), "box", [0.42, 0.03, 0.42], [-2.3, 2.3].map((x) => [cx + x, TOP + 0.135, cz + r[1]]), "padAu");
   });
   STUBS.forEach((g, j) => SEGS(`${pre}St${j}_`, RL(4 + j), g, cx, cz, TOP, 0.2, 0.05, o.stub ?? "roadZ"));
 };
-const CARP = (cx, y) => [   // 沿道路跑的三條路徑（D 站車流、E 站訊號共用）
+const CARP = (cx, y) => [
   [[cx - 2.3, y, -7.0], [cx - 2.3, y, 2.3], [cx + 2.3, y, 2.3], [cx + 2.3, y, 7.0]],
   [[cx - 7.0, y, -2.3], [cx + 2.3, y, -2.3], [cx + 2.3, y, -7.0]],
   [[cx + 7.0, y, 2.3], [cx - 2.3, y, 2.3], [cx - 2.3, y, 7.0]],
 ];
-const XYSEGS = (id, L, segs, z, w, d, mat) => segs.forEach(([x0, y0, x1, y1], i) => {   // 直立面上的線段（螢幕上的走線）
+const segsOf = (pts) => pts.slice(0, -1).map((p, i) => [p[0], p[1], pts[i + 1][0], pts[i + 1][1]]);
+const XYSEGS = (id, L, segs, z, w, d, mat) => segs.forEach(([x0, y0, x1, y1], i) => {   // 直立面上的線段
   const hy = Math.abs(y1 - y0) < 1e-6;
   BOX(`${id}${i}`, L, Math.min(x0, x1) - (hy ? 0 : w / 2), Math.max(x0, x1) + (hy ? 0 : w / 2), Math.min(y0, y1) - (hy ? w / 2 : 0), Math.max(y0, y1) + (hy ? w / 2 : 0), z - d / 2, z + d / 2, mat);
 });
-const JOINTS = (id, L, pts, cx, cz, y, w, h, mat) => PA(id, L, "box", [w, h, w], pts.slice(1, -1).map(([x, z]) => [cx + x, y + h / 2, cz + z]), mat);   // 折線轉角補方塊
-const segsOf = (pts) => pts.slice(0, -1).map((p, i) => [p[0], p[1], pts[i + 1][0], pts[i + 1][1]]);
 
-// ═════ 站 A：晶片底板＋藍圖文字稿（x 0）═════
+// ── 本片共用圖形（全部純幾何、無字）──
+// 驗收單（直立、面向 +z）：硬紙板、白紙、上方夾子、rows 個空勾框＋右邊兩條橫線；hk＝紙板高（×s），多出來的高度留在下方（簽名章位置）
+const FORM = (id, L, cx, cy, z, s, rows = 4, hk = 6.6) => {
+  const W = 5.2 * s, H = hk * s, yt = cy + H / 2, yb = cy - H / 2;
+  BOX(`${id}Bd`, L, cx - W / 2, cx + W / 2, yb, yt, z - 0.2, z, "kraft");
+  BOX(`${id}Pp`, L, cx - W / 2 + 0.3 * s, cx + W / 2 - 0.3 * s, yb + 0.25 * s, yt - 0.6 * s, z, z + 0.04, "sheet");
+  BOX(`${id}Cl`, L, cx - 1.0 * s, cx + 1.0 * s, yt - 0.75 * s, yt + 0.15 * s, z + 0.04, z + 0.18, "steel");
+  const fx = R2(cx - W / 2 + 1.2 * s), ys = Array.from({ length: rows }, (_, i) => R2(yt - 1.55 * s - i * 1.25 * s));
+  PA(`${id}K`, L, "ring", [0.95 * s, 0.95 * s, 0.06], ys.map((y) => [fx, y, z + 0.07]), "steel2", { wall: R2(0.11 * s), r: 0.08 });
+  PA(`${id}Ln`, L, "box", [2.4 * s, 0.15 * s, 0.03], ys.flatMap((y) => [[cx + 0.75 * s, y + 0.2 * s, z + 0.055], [cx + 0.45 * s, y - 0.2 * s, z + 0.055]]), "sheetLine");
+  return { fx, ys, zf: R2(z + 0.13), W, H, yb, yt };
+};
+const TICK = (id, L, x, y, z, s, mat = "tick") => {   // 綠勾（兩筆）
+  P({ id: `${id}a`, layer: L, shape: "box", size: [R2(0.5 * s), R2(0.16 * s), 0.06], rot: [0, 0, -45], pos: [R2(x - 0.2 * s), R2(y - 0.08 * s), z], mat });
+  P({ id: `${id}b`, layer: L, shape: "box", size: [R2(1.0 * s), R2(0.16 * s), 0.06], rot: [0, 0, 52], pos: [R2(x + 0.18 * s), R2(y + 0.14 * s), z], mat });
+  return [`${id}a`, `${id}b`];
+};
+const XMARK = (id, L, x, y, z, s) => [45, -45].map((a, i) => (P({ id: `${id}${i}`, layer: L, shape: "box", size: [R2(1.05 * s), R2(0.16 * s), 0.06], rot: [0, 0, a], pos: [x, y, z], mat: "lampR" }), `${id}${i}`));
+const STAR = (rO, rI) => Array.from({ length: 10 }, (_, i) => pol(90 + i * 36, i % 2 ? rI : rO));
+const SEAL = (id, L, x, y, z, r) => {   // 圓形簽名章：外圈、內圈、五角星（面向 +z）
+  P({ id: `${id}O`, layer: L, shape: "tube", size: [r, R2(r * 0.8), 0.08], pos: [x, y, z], mat: "seal" });
+  P({ id: `${id}I`, layer: L, shape: "tube", size: [R2(r * 0.62), R2(r * 0.5), 0.08], pos: [x, y, z], mat: "seal" });
+  P({ id: `${id}S`, layer: L, shape: "poly", size: [R2(r * 0.8), R2(r * 0.8), 0.08], pts: STAR(R2(r * 0.4), R2(r * 0.17)), pos: [x, y, z], mat: "seal" });
+  return [`${id}O`, `${id}I`, `${id}S`];
+};
+// 燈頭（面向 +z）：左＝On（黃）、右＝Ok（綠），late＝右座再疊一顆紅燈；燈頭與熄燈在 base 層，亮燈各一層
+const LAMP2 = (base, pre, hx, hy, hz, late = false) => {
+  BOX(`${pre}LpH`, base, hx - 1.0, hx + 1.0, hy - 0.5, hy + 0.5, hz - 0.2, hz + 0.2, "bezel");
+  PA(`${pre}LpO`, base, "cyl", [0.34, 0.06], [[hx - 0.5, hy, hz + 0.23], [hx + 0.5, hy, hz + 0.23]], "ledOff");
+  const L = [[`${pre}On`, hx - 0.5, "lampY", 0.26], [`${pre}Ok`, hx + 0.5, "okLamp", 0.26]].concat(late ? [[`${pre}Late`, hx + 0.5, "lampR", 0.29]] : []);
+  L.forEach(([id, x, m, dz]) => { LAY(id, [0.8, 0.3, x, hz]); P({ id: `${id}L`, layer: id, shape: "cyl", size: [0.35, 0.06], pos: [x, hy, R2(hz + dz)], mat: m }); });
+};
+const lampActs = (pre, late = false) => {
+  actions[`${pre}OnGlow`] = { type: "pulse", parts: [`${pre}OnL`], color: "lampY", glow: 1.2, freq: 0.02, halo: 1.0, steady: true };
+  actions[`${pre}OkGlow`] = { type: "pulse", parts: [`${pre}OkL`], color: "okC", glow: 1.4, freq: 0.02, halo: 1.4, steady: true };
+  if (late) actions[`${pre}LateBlink`] = { type: "pulse", parts: [`${pre}LateL`], color: "lampR", glow: 1.6, freq: 1.5, halo: 1.5 };
+};
+// 平移（不轉）：rotate＋level，轉軸在正下方 H 處、左右對稱 → 起訖等高、中間拱起 sqrt(H²+(dx/2)²)−H；hold＝到位後停在那裡（run 的 ramp 幀數＝移動時間）
+const SLIDE = (parts, x0, y0, dx, H = 120, o = {}) => ({ type: "rotate", parts, level: parts, axis: [0, 0, 1], pivot: [R2(x0 + dx / 2), R2(y0 - H)], hang: [[x0, y0], [x0, y0]], angle: R2((-2 * Math.atan(dx / 2 / H)) / D2R), hold: true, ...o });
+const piv = (ids, p) => Object.fromEntries(ids.map((id) => [id, p]));
+const cam = (x, y, z, d, elev) => ({ x, y, z, d, elev });
+
+// ═════ 站 a：s1 鉤子（x 0）：排好的電路圖＋待簽核章型板＋四格空白驗收單 ═════
 FLOOR("a", AX);
 LAY("aChip", [20, 20, AX, 0]); BASE("aChip", "aChip", AX, 0);
-const APX = AX - 18.5;
-LAY("aPaper", [6.4, 8.4, APX + 0.2, -0.2]);
-for (let k = 0; k < 4; k++) BOX(`aPaperS${k}`, "aPaper", APX - 3 + k * 0.12, APX + 3 + k * 0.12, k * 0.06, k * 0.06 + 0.04, -4 - k * 0.1, 4 - k * 0.1, "bpPaper");
-const TEXTLINES = (id, L, x0, x1, z0, z1, y, rows, mat) => {   // 文字行（像程式碼：縮排＋幾個長短不一的字串），無真實文字
-  const pts = []; const step = (z1 - z0) / rows;
-  for (let r = 0; r < rows; r++) {
-    let x = x0 + [0, 0.5, 1.0, 0.5, 0, 0.5][r % 6]; const z = z0 + step * (r + 0.5), nw = 2 + Math.floor(rnd() * 3);
-    for (let w = 0; w < nw; w++) { const len = R2(0.5 + rnd() * 0.9); if (x + len > x1) break; pts.push([len, [R2(x + len / 2), y, R2(z)]]); x += len + 0.25; }
-  }
-  const byLen = {}; pts.forEach(([len, p]) => (byLen[len] ??= []).push(p));
-  Object.entries(byLen).forEach(([len, ps], i) => PA(`${id}${i}`, L, "box", [Number(len), 0.02, 0.16], ps, mat));
+LAY("aCity", [14, 14, AX, 0]); LAY("aWire", [14, 14, AX, 0]);
+CITY("aC", AX, 0, () => "aCity", () => "aWire", { road: "cuB", stub: "cuB" });
+actions.aWireGlow = { type: "pulse", parts: idsOf("aWire").filter((id) => !id.includes("Via")), color: "cuBrightC", glow: 1.3, freq: 0.02, halo: 0, steady: true };
+CARP(AX, TOP + 0.2).forEach((p, i) => { actions[`aSig${i}`] = { type: "flow", layer: "aWire", path: p, n: 4, size: 0.26, shape: "dot", rate: 0.25, color: "powC", track: false, ...(i ? { phase: i * 0.33 } : {}) }; });
+// 待簽核章型板（直立、在晶片後方半空）：淡紙底、粗外框、細內框、左邊圓章、右邊三條粗槓（代表字，不寫字）
+const STP = [AX - 4.6, 8.2, -11.2];
+LAY("aStamp", [9.4, 0.6, STP[0], STP[2]]);
+BOX("aStampBk", "aStamp", STP[0] - 4.6, STP[0] + 4.6, STP[1] - 2.4, STP[1] + 2.4, STP[2] - 0.1, STP[2], "stampBack");
+const SZ = STP[2] + 0.08;
+P({ id: "aStampO", layer: "aStamp", shape: "ring", size: [9.0, 4.6, 0.14], wall: 0.42, r: 0.5, pos: [STP[0], STP[1], SZ], mat: "stamp" });
+P({ id: "aStampI", layer: "aStamp", shape: "ring", size: [8.0, 3.6, 0.12], wall: 0.12, r: 0.3, pos: [STP[0], STP[1], SZ], mat: "stamp" });
+P({ id: "aStampC", layer: "aStamp", shape: "tube", size: [1.15, 0.9, 0.12], pos: [R2(STP[0] - 2.5), STP[1], SZ], mat: "stamp" });
+P({ id: "aStampS", layer: "aStamp", shape: "poly", size: [1.3, 1.3, 0.12], pts: STAR(0.62, 0.26), pos: [R2(STP[0] - 2.5), STP[1], SZ], mat: "stamp" });
+[[4.0, 0.9], [3.2, 0], [4.0, -0.9]].forEach(([w, dy], i) => BOX(`aStampBar${i}`, "aStamp", STP[0] + 1.2 - w / 2, STP[0] + 1.2 + w / 2, STP[1] + dy - 0.21, STP[1] + dy + 0.21, SZ - 0.06, SZ + 0.06, "stamp"));
+const STAMP_IDS = idsOf("aStamp").filter((id) => id !== "aStampBk");
+actions.aStampPulse = { type: "pulse", parts: STAMP_IDS, color: "stampC", glow: 0.9, freq: 0.6, halo: 0 };
+// 四格空白驗收單（直立、立柱撐著）
+const AFX = AX + 6.6;
+LAY("aForm", [5.4, 0.8, AFX, -11.3]);
+const AF = FORM("aForm", "aForm", AFX, 8.2, -11.2, 1.0, 4);
+BOX("aFormPost", "aForm", AFX - 0.15, AFX + 0.15, 0, AF.yb, -11.55, -11.25, "steel2");
+BOX("aFormFoot", "aForm", AFX - 0.9, AFX + 0.9, 0, 0.1, -12.1, -10.7, "dark");
+info.A = { X: AX, CHIP: [AX, 0], DH, TOP, STAMP: STP, STAMP_DROP_DY: 6, FORM: { x: AFX, fx: AF.fx, ys: AF.ys, z: AF.zf }, CAM: cam(AX, 3.0, -2, 64, 40) };
+
+// ═════ 站 b：s2 簽核四項（x 60）═════
+FLOOR("b", BX);
+const BCX = [-9.9, -3.3, 3.3, 9.9].map((d) => BX + d), BLH = 5.4, BLZ = -2.3, BLX = 1.9;
+const BSTA = (L, cx) => {   // 小站台：底板、前緣色條、燈柱
+  LAY(L, [6, 6, cx, 0]);
+  BOX(`${L}Base`, L, cx - 3.0, cx + 3.0, 0, 0.4, -3, 3, "plate");
+  BOX(`${L}Edge`, L, cx - 3.0, cx + 3.0, 0.12, 0.28, 3, 3.03, "band");
+  BOX(`${L}Post`, L, cx + BLX - 0.15, cx + BLX + 0.15, 0.4, BLH - 0.5, BLZ - 0.15, BLZ + 0.15, "steel2");
+  LAMP2(L, L, cx + BLX, BLH, BLZ, L === "bTime");
 };
-LAY("aBpL", [5.4, 7.4, APX + 0.36, -0.3]);
-TEXTLINES("aBpL", "aBpL", APX - 2.4, APX + 3.0, -3.9, 3.3, 0.23, 11, "bpInk");
-LAY("aGuide", [4.4, 1, AX - 12.6, 0]);
-PA("aGuideD", "aGuide", "box", [0.5, 0.04, 0.12], Array.from({ length: 6 }, (_, i) => [R2(AX - 14.6 + i * 0.8), 0.0, 0]), "dash");
-actions.aToChip = { type: "flow", layer: "aGuide", path: [[AX - 14.8, 0.2, 0], [AX - 10.3, 0.2, 0]], n: 3, size: 0.4, shape: "arrow", rate: 0.35, color: "dashC", track: false };
-info.A = { PAPER: [APX, 0], DH, TOP };
-
-// ═════ 站 T：文字稿→標準小元件（x 60）═════
-const T0 = TX; FLOOR("t", T0);
-const TPX = T0 - 18.5;
-LAY("tPaper", [5.4, 7.4, TPX + 0.15, -0.15]);
-for (let k = 0; k < 4; k++) BOX(`tPaperS${k}`, "tPaper", TPX - 2.5 + k * 0.1, TPX + 2.5 + k * 0.1, k * 0.06, k * 0.06 + 0.04, -3.5 - k * 0.1, 3.5 - k * 0.1, "bpPaper");
-LAY("tLine", [4.6, 6.4, TPX + 0.3, -0.3]);
-TEXTLINES("tLine", "tLine", TPX - 1.9, TPX + 2.5, -3.4, 2.9, 0.23, 9, "bpInk");
-// 轉換機：機身、頂帶、進紙口（左）、出料口（右）、前面指示燈、齒輪
-const BX0 = T0 - 14.5, BX1 = T0 - 9.5, TGP = [T0 - 12, 1.4, 2.4];
-LAY("tBox", [5, 3.2, T0 - 12, 0]);
-BOX("tBoxB", "tBox", BX0, BX1, 0, 3.0, -2.2, 2.2, "panel");
-BOX("tBoxT", "tBox", BX0 - 0.1, BX1 + 0.1, 3.0, 3.2, -2.3, 2.3, "band");
-BOX("tBoxIn", "tBox", BX0 - 0.03, BX0, 0.12, 0.62, -1.6, 1.6, "hole");
-BOX("tBoxOut", "tBox", BX1, BX1 + 0.03, 0.85, 1.55, -1.4, 1.4, "hole");
-PA("tBoxL", "tBox", "box", [0.5, 0.22, 0.06], [0, 1, 2, 3].map((i) => [R2(T0 - 13.4 + i * 0.95), 2.7, 2.23]), "lampG");
-BOX("tFeedP", "tBox", TPX + 2.9, BX0 - 0.03, 0, 0.2, -1.6, 1.6, "steel2");
-const TG = GEAR("tGear", "tBox", TGP, 0.7);
-actions.tGear = { type: "rotate", parts: TG, axis: [0, 0, 1], rps: 0.3, pivots: Object.fromEntries(TG.map((id) => [id, TGP])) };
-actions.tFeed = { type: "flow", layer: "tBox", path: [[TPX - 1.5, 0.3, 0], [BX0 + 0.1, 0.3, 0]], n: 3, size: 0.32, shape: "flake", rate: 0.25, color: "bpLine", track: false };
-// 輸送帶（照 IC-4）：皮帶、肋條、側欄、滾輪、框、腳、馬達
-const CX0 = T0 - 9.1, CX1 = T0 + 1.5;
-LAY("tConv", [10.6, 3, (CX0 + CX1) / 2, 0]);
-BOX("tBelt", "tConv", CX0, CX1, 0.95, 1.15, -1.3, 1.3, "belt");
-PA("tBeltRib", "tConv", "box", [0.08, 0.03, 2.5], Array.from({ length: 21 }, (_, i) => [R2(CX0 + 0.25 + i * 0.49), 1.16, 0]), "rubber");
-PA("tRail", "tConv", "box", [R2(CX1 - CX0), 0.75, 0.3], [[R2((CX0 + CX1) / 2), 1.08, -1.45], [R2((CX0 + CX1) / 2), 1.08, 1.45]], "steel2");
-PA("tRailB", "tConv", "cyl", [0.1, 0.06], Array.from({ length: 8 }, (_, i) => [R2(CX0 + 1.6 + i * 1.2), 1.2, 1.63]), "steel");
-ZC("tRol0", "tConv", 0.42, -1.3, 1.3, CX0, 0.75, "roller"); ZC("tRol1", "tConv", 0.42, -1.3, 1.3, CX1, 0.75, "roller");
-BOX("tFrame", "tConv", CX0 + 0.5, CX1 - 0.5, 0.38, 0.55, -1.2, 1.2, "steel2");
-PA("tLeg", "tConv", "box", [0.35, 0.36, 0.35], [[CX0 + 0.8, 0.18, -1.0], [CX0 + 0.8, 0.18, 1.0], [CX1 - 0.8, 0.18, -1.0], [CX1 - 0.8, 0.18, 1.0]], "dark");
-ZC("tMot", "tConv", 0.55, 1.62, 2.9, CX0 + 0.9, 0.75, "motor"); ZC("tMotC", "tConv", 0.6, 2.9, 3.1, CX0 + 0.9, 0.75, "steel");
-actions.tBelt = { type: "rotate", parts: ["tRol0", "tRol1"], axis: [0, 0, 1], rps: 0.5, pivots: { tRol0: [CX0, 0.75, 0], tRol1: [CX1, 0.75, 0] } };
-const CPATH = [[BX1 + 0.2, 1.35, 0], [CX1 - 0.1, 1.35, 0]];
-[["tOutA", "brickA", 0], ["tOutB", "brickB", 0.12], ["tOutC", "brickC", 0.24], ["tOutP", "legoP", 0.36]].forEach(([id, c, ph]) => {
-  actions[id] = { type: "flow", layer: "tConv", path: CPATH, n: 2, size: 0.4, shape: "grit", rate: 0.2, color: c, track: false, ...(ph ? { phase: ph } : {}) };
-});
-// 待擺放區：托盤、圍邊、四排虛線格；四種標準小元件各一排（tCell0..3，可逐排出現）
-const SX0 = T0 + 3, SX1 = T0 + 17, SCX = T0 + 10, ROWZ = [-4.2, -1.4, 1.4, 4.2];
-LAY("tStage", [14, 12, SCX, 0]);
-BOX("tStageB", "tStage", SX0, SX1, 0, 0.25, -6, 6, "tray");
-PA("tStageWx", "tStage", "box", [14, 0.35, 0.2], [[SCX, 0.425, -5.9], [SCX, 0.425, 5.9]], "tray");
-PA("tStageWz", "tStage", "box", [0.2, 0.35, 11.6], [[SX0 + 0.1, 0.425, 0], [SX1 - 0.1, 0.425, 0]], "tray");
-ROWZ.forEach((z, r) => DASHRECT(`tSlot${r}`, "tStage", SX0 + 0.4, SX1 - 0.4, z - 0.7, z + 0.7, 0.27, 0.04, 0.5, 0.3));
-const CELLT = [[0.9, 0.6, "brA"], [1.5, 0.6, "brB"], [2.1, 0.6, "brC"], [0.9, 1.0, "legoP"]];
-const CELLX = [];
-CELLT.forEach(([w, h, m], r) => {
-  const L = `tCell${r}`, pitch = w + 0.4, n = Math.floor((13 + 0.4) / pitch), tot = n * pitch - 0.4, z = ROWZ[r];
-  const xs = Array.from({ length: n }, (_, i) => R2(SCX - tot / 2 + w / 2 + i * pitch)); CELLX.push(xs);
-  LAY(L, [tot, 0.9, SCX, z]);
-  PA(`${L}B`, L, "box", [w, h, 0.9], xs.map((x) => [x, 0.25 + h / 2, z]), m);
-  PA(`${L}Pw`, L, "box", [w - 0.1, 0.03, 0.08], xs.flatMap((x) => [[x, 0.25 + h + 0.015, z - 0.33], [x, 0.25 + h + 0.015, z + 0.33]]), "padAu");   // 上下電源軌
-  PA(`${L}Pin`, L, "box", [0.14, 0.03, 0.14], xs.map((x) => [x, 0.25 + h + 0.015, z]), "dark");
-});
-info.T = { T0, CX0, CX1, ROWZ, CELLX, STAGE: [SX0, SX1, -6, 6] };
-
-// ═════ 站 D：都市擺放與拉線（x 120）═════
-const D0 = DX; FLOOR("d", D0);
-LAY("dChip", [20, 20, D0, 0]); BASE("dChip", "dChip", D0, 0);
-LAY("dPlot", [14, 14, D0, 0]);   // 地塊（房子落下前先亮的淡色格）
-HOUSES.forEach(([x0, x1, z0, z1], i) => BOX(`dPlot${i}`, "dPlot", D0 + x0, D0 + x1, TOP, TOP + 0.02, z0, z1, "plot"));
-HOUSES.forEach(([x0, x1, z0, z1, k], i) => LAY(`dHouse${i}`, [R2(x1 - x0), KH[k], R2(D0 + (x0 + x1) / 2), R2((z0 + z1) / 2)]));
-ROADS.forEach(([x0, z0, x1, z1], k) => LAY(`dRoad${k}`, [R2(Math.abs(x1 - x0) || RW), R2(Math.abs(z1 - z0) || RW), R2(D0 + (x0 + x1) / 2), R2((z0 + z1) / 2)]));
-STUBS.forEach((_, j) => LAY(`dRoad${4 + j}`, [14, 14, D0, 0]));
-CITY("dC", D0, 0, (i) => `dHouse${i}`, (k) => `dRoad${k}`);
-CARP(D0, TOP + 0.2).forEach((p, i) => { actions[`dCar${i}`] = { type: "flow", layer: `dRoad${i === 0 ? 0 : i === 1 ? 2 : 3}`, path: p, n: 3, size: 0.26, shape: "grit", rate: 0.12, color: "carC", track: false, ...(i ? { phase: i * 0.3 } : {}) }; });
-actions.dRoadGlow = { type: "pulse", parts: [0, 1, 2, 3].map((k) => `dCRd${k}_0`), color: "roadZC", glow: 1.1, freq: 0.02, halo: 0, steady: true };
-info.D = { D0, HOUSES, ROADS, STUBS, TOP, HB, KH, ROADY: { z: TOP, x: TOP + 0.07 } };
-
-// ═════ 站 L：取捨（x 180）═════
-const L0 = LX; FLOOR("l", L0);
-// 左半：時序。底板、起點（藍）與終點（青）區塊、長繞線／短直線、終點的節拍時鐘＋紅綠燈
-LAY("lBoard", [14.5, 11.4, L0 - 8.75, -1.9]);
-BOX("lBoardB", "lBoard", L0 - 16, L0 - 1.5, 0, 0.3, -7.6, 3.8, "dieTop");
-GRID("lBoardG", "lBoard", L0 - 8.75, -1.9, 5.4, 0.9, 0.31, "gridL", 0.02);
-const BTOP = 0.32;
-LAY("lEnds", [12.4, 2.4, L0 - 9, 0]);
-[["lSrc", -14, "brA"], ["lDst", -4, "brB"]].forEach(([id, x, m]) => {
-  BOX(`${id}B`, "lEnds", L0 + x - 1.2, L0 + x + 1.2, BTOP, BTOP + 1.0, -1.2, 1.2, m);
-  BOX(`${id}C`, "lEnds", L0 + x - 1.05, L0 + x + 1.05, BTOP + 1.0, BTOP + 1.08, -1.05, 1.05, "hRoof");
-});
-const LONG = [[-14, -1.2], [-14, -6.5], [-11, -6.5], [-11, -3.2], [-8.6, -3.2], [-8.6, -6.5], [-4, -6.5], [-4, -1.2]];
-const SHORT = [[-12.8, 0], [-5.2, 0]];
-LAY("lLong", [10.3, 5.6, L0 - 9, -3.9]);
-SEGS("lLongW", "lLong", segsOf(LONG), L0, 0, BTOP, 0.26, 0.06, "longW"); JOINTS("lLongJ", "lLong", LONG, L0, 0, BTOP, 0.26, 0.06, "longW");
-LAY("lShort", [7.6, 0.3, L0 - 9, 0]);
-SEGS("lShortW", "lShort", segsOf(SHORT), L0, 0, BTOP, 0.3, 0.06, "shortW");
-const plen = (pts) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0), CAR_V = 3;   // 車速相同：rate＝速度／路長
-actions.lCarLong = { type: "flow", layer: "lLong", path: LONG.map(([x, z]) => [L0 + x, BTOP + 0.2, z]), n: 1, size: 0.36, shape: "grit", rate: R2(CAR_V / plen(LONG)), color: "carC", track: false };
-actions.lCarShort = { type: "flow", layer: "lShort", path: SHORT.map(([x, z]) => [L0 + x, BTOP + 0.2, z]), n: 1, size: 0.36, shape: "grit", rate: R2(CAR_V / plen(SHORT)), color: "carC", track: false };
-// 節拍時鐘：立柱、錶盤、外框、刻度、指針（轉）、燈座；紅燈 lLate、綠燈 lOnTime 各一層
-const CK = [L0 - 4, 3.2, 2.62], LMP = [L0 - 4, 5.2];
-LAY("lClk", [3, 5.4, L0 - 4, 2.7]);
-BOX("lClkP", "lClk", L0 - 4.25, L0 - 3.75, BTOP, 5.4, 2.25, 2.55, "steel2");
-P({ id: "lClkD", layer: "lClk", shape: "cyl", size: [1.2, 0.12], pos: CK, mat: "dial" });
-P({ id: "lClkRim", layer: "lClk", shape: "tube", size: [1.32, 1.2, 0.18], pos: [CK[0], CK[1], 2.65], mat: "steel2" });
-PA("lClkT", "lClk", "box", [0.08, 0.22, 0.04], Array.from({ length: 12 }, (_, i) => { const [x, y] = pol(i * 30, 0.95); return [CK[0] + x, CK[1] + y, 2.7]; }), "dark");
-P({ id: "lClkHand", layer: "lClk", shape: "box", size: [0.08, 0.72, 0.04], pos: [CK[0], R2(CK[1] + 0.3), 2.73], mat: "needle" });
-P({ id: "lClkHub", layer: "lClk", shape: "cyl", size: [0.1, 0.06], pos: [CK[0], CK[1], 2.74], mat: "dark" });
-P({ id: "lLampB", layer: "lClk", shape: "cyl", size: [0.5, 0.12], pos: [LMP[0], LMP[1], 2.62], mat: "steel2" });
-P({ id: "lLampO", layer: "lClk", shape: "cyl", size: [0.42, 0.1], pos: [LMP[0], LMP[1], 2.73], mat: "ledOff" });
-LAY("lLate", [1, 1, LMP[0], LMP[1]]); P({ id: "lLateL", layer: "lLate", shape: "cyl", size: [0.43, 0.1], pos: [LMP[0], LMP[1], 2.735], mat: "lampR" });
-LAY("lOnTime", [1, 1, LMP[0], LMP[1]]); P({ id: "lOnTimeL", layer: "lOnTime", shape: "cyl", size: [0.43, 0.1], pos: [LMP[0], LMP[1], 2.74], mat: "okLamp" });
-actions.lTick = { type: "rotate", parts: ["lClkHand"], axis: [0, 0, 1], rps: -0.5, pivots: { lClkHand: [CK[0], CK[1], 2.73] } };
-actions.lLateBlink = { type: "pulse", parts: ["lLateL"], color: "lampR", glow: 1.6, freq: 0.15, halo: 1.6 };
-actions.lOnTimeGlow = { type: "pulse", parts: ["lOnTimeL"], color: "okC", glow: 1.4, freq: 0.02, halo: 1.4, steady: true };
-// 右半：擠／散。底板、九個區塊（lBlk0..8 各一層，定位＝拉開後的位置；info.L.TIGHT＝擠在一起時的位移）、熱環＋熱泡（lHot）、冷環（lCool）
-const HC = [L0 + 10, -1.9], LOOSE = 3.4, TIGHT = 1.76, BW = 1.6, BLKM = ["brA", "brB", "brC", "legoP", "brA", "brB", "brC", "legoP", "brB"];
-LAY("lHeatB", [16, 11.4, HC[0], HC[1]]);
-BOX("lHeatBB", "lHeatB", L0 + 2, L0 + 18, 0, 0.3, -7.6, 3.8, "dieTop");
-GRID("lHeatBG", "lHeatB", HC[0], HC[1], 5.4, 0.9, 0.31, "gridL", 0.02);
-const LB = [], TOFF = {};
-for (let i = 0; i < 9; i++) {
-  const c = (i % 3) - 1, r = Math.floor(i / 3) - 1, x = R2(HC[0] + c * LOOSE), z = R2(HC[1] + r * LOOSE), L = `lBlk${i}`;
-  LAY(L, [BW, BW, x, z]); LB.push(`${L}B`);
-  BOX(`${L}B`, L, x - BW / 2, x + BW / 2, BTOP, BTOP + 0.9, z - BW / 2, z + BW / 2, BLKM[i]);
-  BOX(`${L}C`, L, x - BW / 2 + 0.15, x + BW / 2 - 0.15, BTOP + 0.9, BTOP + 0.96, z - BW / 2 + 0.15, z + BW / 2 - 0.15, "hRoof");
-  TOFF[L] = { x: R2(c * (TIGHT - LOOSE)), z: R2(r * (TIGHT - LOOSE)) };
+// ① 時序：跑道（青色發光條）、起點墊、終點門（兩柱＋橫樑＋黑白格）、小車（bTimeCar；bTimeDrive 開到終點）、脈衝光點
+{
+  const cx = BCX[0]; BSTA("bTime", cx);
+  BOX("bTimeTrk", "bTime", cx - 2.8, cx + 1.3, 0.4, 0.46, 0.4, 0.8, "shortW");
+  BOX("bTimeStart", "bTime", cx - 2.9, cx - 1.1, 0.4, 0.44, 0.1, 1.1, "brA");
+  PA("bTimeGate", "bTime", "box", [0.2, 1.6, 0.2], [[cx + 1.1, 1.2, -0.05], [cx + 1.1, 1.2, 1.25]], "steel2");
+  BOX("bTimeGateT", "bTime", cx + 0.95, cx + 1.25, 2.0, 2.25, -0.2, 1.4, "steel2");
+  PA("bTimeFlagK", "bTime", "box", [0.04, 0.12, 0.27], [0, 2, 4].map((k) => [cx + 0.93, 2.065, -0.065 + k * 0.27]), "dark");
+  PA("bTimeFlagW", "bTime", "box", [0.04, 0.12, 0.27], [1, 3].map((k) => [cx + 0.93, 2.065, -0.065 + k * 0.27]), "stripeW");
+  LAY("bTimeCar", [1.0, 0.8, cx - 2.0, 0.6]);
+  const CXC = cx - 2.0, CY = 0.03;
+  BOX("bTimeCarB", "bTimeCar", CXC - 0.45, CXC + 0.45, 0.56 + CY, 0.9 + CY, 0.3, 0.9, "legoY");
+  BOX("bTimeCarC", "bTimeCar", CXC - 0.25, CXC + 0.15, 0.9 + CY, 1.12 + CY, 0.4, 0.8, "cab");
+  const wh = [[-0.28, 0.27], [0.28, 0.27], [-0.28, 0.93], [0.28, 0.93]].map(([dx, z], i) => (P({ id: `bTimeCarW${i}`, layer: "bTimeCar", shape: "cyl", size: [0.15, 0.08], pos: [R2(CXC + dx), R2(0.55 + CY), z], mat: "rubber" }), `bTimeCarW${i}`));
+  actions.bTimeDrive = SLIDE(["bTimeCarB", "bTimeCarC", ...wh], CXC, 0.6, 2.4);
+  actions.bTimePulse = { type: "flow", layer: "bTime", path: [[cx - 2.7, 0.52, 0.6], [cx + 1.2, 0.52, 0.6]], n: 3, size: 0.24, shape: "dot", rate: 0.45, color: "carC", track: false };
+  lampActs("bTime", true);
+  info.B = { X: BX, CX: BCX, LAMP: { dx: BLX, y: BLH, z: BLZ }, TIME: { cx, car: [CXC, 0.6, 0.6], carDX: 2.4, gateX: cx + 1.1 } };
 }
-LAY("lHot", [8, 8, HC[0], HC[1]]);
-P({ id: "lHotR", layer: "lHot", shape: "tube", size: [4.0, 3.8, 0.04], rot: V, pos: [HC[0], BTOP + 0.02, HC[1]], mat: "hotRing" });
-const BUB = [[-1.2, 2.0, -0.6, 0.32], [0.4, 2.5, 0.8, 0.26], [1.1, 2.1, -1.1, 0.22], [-0.4, 3.0, 0.2, 0.2], [0.9, 3.3, 0.5, 0.16], [-1.0, 2.7, 1.1, 0.18]];
-BUB.forEach(([dx, y, dz, r], i) => SPH(`lHotU${i}`, "lHot", r, R2(HC[0] + dx), y, R2(HC[1] + dz), "hotBub"));
-actions.lHotGlow = { type: "pulse", parts: LB, color: "hotC", glow: 1.4, freq: 0.1, halo: 7 };
-actions.lHotBub = { type: "pulse", parts: BUB.map((_, i) => `lHotU${i}`), color: "hotBubC", glow: 1.2, freq: 0.15, halo: 0 };
-LAY("lCool", [10, 10, HC[0], HC[1]]);
-PA("lCoolR", "lCool", "tube", [1.45, 1.3, 0.04], Array.from({ length: 9 }, (_, i) => [R2(HC[0] + ((i % 3) - 1) * LOOSE), BTOP + 0.02, R2(HC[1] + (Math.floor(i / 3) - 1) * LOOSE)]), "coolRing", { rot: V });
-actions.lCoolGlow = { type: "pulse", parts: LB, color: "coolC", glow: 0.9, freq: 0.02, halo: 0, steady: true };
-info.L = { L0, LONG, SHORT, HC, LOOSE, TIGHT, TOFF, CLOCK: CK, LAMP: LMP };
-
-// ═════ 站 R：反覆（x 240）═════
-const R0 = RX; FLOOR("r", R0);
-const RTOP = 0.52;
-const MINI = (id, L, c, half) => {   // 小晶片底板：基板、晶粒、細格線
-  BOX(`${id}Sub`, L, c[0] - half - 0.5, c[0] + half + 0.5, 0, 0.25, c[1] - half - 0.5, c[1] + half + 0.5, "sm");
-  BOX(`${id}Die`, L, c[0] - half, c[0] + half, 0.25, 0.5, c[1] - half, c[1] + half, "dieTop");
-  GRID(`${id}G`, L, c[0], c[1], half - 0.3, 0.9, 0.51, "gridL", 0.02);
-};
-const RBLK = (id, L, x, z, w, d, h, m) => {
-  BOX(`${id}B`, L, x - w / 2, x + w / 2, RTOP, RTOP + h, z - d / 2, z + d / 2, m);
-  BOX(`${id}C`, L, x - w / 2 + 0.12, x + w / 2 - 0.12, RTOP + h, RTOP + h + 0.06, z - d / 2 + 0.12, z + d / 2 - 0.12, "hRoof");
-};
-// 小版圖（左）
-const SC = [R0 - 11, -1];
-LAY("rSmall", [10, 10, SC[0], SC[1]]); MINI("rSmall", "rSmall", SC, 4.5);
-const SBLK = [[-2.6, -2.6, 2.4, 2.4, "brA"], [2.4, -2.6, 2.0, 1.6, "brB"], [-2.4, 2.4, 2.0, 2.0, "brC"], [2.6, 2.4, 2.4, 2.0, "legoP"]];
-SBLK.forEach(([x, z, w, d, m], i) => { LAY(`rMove${i}`, [w, d, SC[0] + x, SC[1] + z]); RBLK(`rMove${i}`, `rMove${i}`, SC[0] + x, SC[1] + z, w, d, 0.8, m); });
-const SOLD = [[-1.4, -3.2, -0.4, -3.2], [-0.4, -3.2, -0.4, -0.4], [-0.4, -0.4, 0.6, -0.4], [0.6, -0.4, 0.6, -2.0], [0.6, -2.0, 1.4, -2.0],
-  [-3.4, -1.4, -3.4, 0.6], [-3.4, 0.6, -1.8, 0.6], [-1.8, 0.6, -1.8, 1.4],
-  [-1.4, 3.0, -0.2, 3.0], [-0.2, 3.0, -0.2, 0.9], [-0.2, 0.9, 0.8, 0.9], [0.8, 0.9, 0.8, 1.8], [0.8, 1.8, 1.4, 1.8],
-  [3.2, -1.8, 3.2, -0.8], [3.2, -0.8, 4.1, -0.8], [4.1, -0.8, 4.1, 0.8], [4.1, 0.8, 3.2, 0.8], [3.2, 0.8, 3.2, 1.4]];
-const SNEW = [[-1.4, -2.6, 1.4, -2.6], [-2.5, -1.4, -2.5, 1.4], [-1.4, 2.4, 1.4, 2.4], [2.6, -1.8, 2.6, 1.4]];
-LAY("rRoute0", [9, 9, SC[0], SC[1]]); SEGS("rRoute0W", "rRoute0", SOLD, SC[0], SC[1], RTOP, 0.18, 0.05, "longW");
-LAY("rRoute1", [9, 9, SC[0], SC[1]]); SEGS("rRoute1W", "rRoute1", SNEW, SC[0], SC[1], RTOP + 0.01, 0.22, 0.05, "shortW");
-// 大版圖（右）：十六塊區塊（中間兩塊可挪 rMove4、rMove5），舊線 rRoute2、新線 rRoute3 走在通道裡
-const BC = [R0 + 8, -1], BG = [-4.5, -1.5, 1.5, 4.5], BSZ = [[2.2, 1.8], [1.8, 2.2], [2.0, 2.0], [2.2, 1.6], [1.6, 2.0], [1.8, 1.8], [2.2, 2.2], [2.0, 1.6], [1.8, 2.0], [2.2, 2.0], [1.8, 1.8], [1.6, 2.2], [2.0, 1.8], [2.2, 1.8], [1.8, 1.6], [2.0, 2.2]];
-const BMAT = ["brA", "brB", "brC", "legoP"];
-LAY("rBig", [14, 14, BC[0], BC[1]]); MINI("rBig", "rBig", BC, 6.5);
-LAY("rBigBlk", [13, 13, BC[0], BC[1]]);
-for (let i = 0; i < 16; i++) {
-  const x = BC[0] + BG[i % 4], z = BC[1] + BG[Math.floor(i / 4)];
-  const mv = i === 5 ? 4 : i === 10 ? 5 : -1, [w, d] = mv >= 0 ? [1.8, 1.8] : BSZ[i];
-  if (mv >= 0) { LAY(`rMove${mv}`, [w, d, x, z]); RBLK(`rMove${mv}`, `rMove${mv}`, x, z, w, d, 0.8, BMAT[i % 4]); }
-  else RBLK(`rBigK${i}`, "rBigBlk", x, z, w, d, [0.8, 0.6, 1.0][i % 3], BMAT[(i + Math.floor(i / 4)) % 4]);
+// ② 耗電：指針錶（錶盤、外圈、綠黃紅弧段、指針 bPowNeedle 從左邊轉進綠區）
+{
+  const cx = BCX[1]; BSTA("bPow", cx);
+  const G = [R2(cx - 0.7), 2.65, -0.8];
+  BOX("bPowHs", "bPow", G[0] - 2.1, G[0] + 2.1, 0.4, 4.8, -1.3, -0.9, "bezel");
+  P({ id: "bPowDial", layer: "bPow", shape: "cyl", size: [1.75, 0.1], pos: [G[0], G[1], -0.85], mat: "dial" });
+  P({ id: "bPowRim", layer: "bPow", shape: "tube", size: [1.9, 1.75, 0.16], pos: [G[0], G[1], -0.82], mat: "steel2" });
+  const arc = (lo, hi) => { const a = []; for (let d = lo; d <= hi; d += 10) { const [x, y] = pol(d, 1.35); a.push([G[0] + x, G[1] + y, -0.77]); } return a; };
+  [["bPowZg", 100, 160, "tick"], ["bPowZy", 60, 90, "lampY"], ["bPowZr", 20, 50, "lampR"]].forEach(([id, lo, hi, m]) => arc(lo, hi).forEach((p, i) => {
+    const a = lo + i * 10; P({ id: `${id}${i}`, layer: "bPow", shape: "box", size: [0.42, 0.22, 0.04], rot: [0, 0, a - 90], pos: p.map(R2), mat: m });
+  }));
+  const [nx, ny] = pol(175, 0.62);
+  P({ id: "bPowNeedle", layer: "bPow", shape: "box", size: [0.09, 1.25, 0.04], rot: [0, 0, 85], pos: [R2(G[0] + nx), R2(G[1] + ny), -0.72], mat: "needle" });
+  P({ id: "bPowHub", layer: "bPow", shape: "cyl", size: [0.16, 0.06], pos: [G[0], G[1], -0.69], mat: "dark" });
+  actions.bPowNeedle = { type: "rotate", parts: ["bPowNeedle"], axis: [0, 0, 1], angle: -45, hold: true, pivots: { bPowNeedle: [G[0], G[1], -0.72] } };
+  actions.bPowWobble = { type: "rotate", parts: ["bPowNeedle"], axis: [0, 0, 1], swing: 4, freq: 1.2, pivots: { bPowNeedle: [G[0], G[1], -0.72] } };
+  lampActs("bPow");
+  info.B.POW = { cx, gauge: G, restDeg: 175, okDeg: 130, green: [100, 160] };
 }
-const BOLD = [[-6, -3, 0, -3], [0, -3, 0, 3], [0, 3, 6, 3], [-3, -6, -3, 6], [3, -6, 3, 0], [3, 0, 6, 0]];
-const BNEW = [[-6, 0, 6, 0], [0, -6, 0, 6], [-6, 3, -3, 3], [3, -6, 3, -3], [-3, -6, -3, -3], [3, 3, 3, 6]];
-LAY("rRoute2", [12, 12, BC[0], BC[1]]); SEGS("rRoute2W", "rRoute2", BOLD, BC[0], BC[1], RTOP, 0.16, 0.05, "longW");
-LAY("rRoute3", [12, 12, BC[0], BC[1]]); SEGS("rRoute3W", "rRoute3", BNEW, BC[0], BC[1], RTOP + 0.01, 0.2, 0.05, "shortW");
-// 輪次指示燈（不放數字）：小版圖兩盞、大版圖五盞；底座與熄燈在 rBarS／rBarB，亮燈各一層 rRound0..6
-const RB = [["rBarS", SC[0], 6.2, 2, 0], ["rBarB", BC[0], 8.2, 5, 2]];
-const RLX = {};
-RB.forEach(([L, cx, z, n, k0]) => {
-  const xs = Array.from({ length: n }, (_, i) => R2(cx + (i - (n - 1) / 2) * 1.6)); RLX[L] = xs;
-  LAY(L, [n * 1.6 + 0.6, 0.8, cx, z]);
-  BOX(`${L}B`, L, xs[0] - 1.1, xs[n - 1] + 1.1, 0, 0.4, z - 0.4, z + 0.4, "bezel");
-  PA(`${L}O`, L, "cyl", [0.4, 0.08], xs.map((x) => [x, 0.44, z]), "ledOff", { rot: V });
-  xs.forEach((x, i) => { const id = `rRound${k0 + i}`; LAY(id, [0.9, 0.9, x, z]); PA(`${id}L`, id, "cyl", [0.42, 0.12], [[x, 0.46, z]], "roundOn", { rot: V }); });
+// ③ 間距：深色晶粒小板、兩條平行銅線、黃色量尺（bGapRuler）；Ok 時兩線之間亮綠帶
+{
+  const cx = BCX[2]; BSTA("bGap", cx);
+  BOX("bGapPl", "bGap", cx - 2.8, cx + 1.0, 0.4, 0.55, -1.6, 2.4, "die2");
+  PA("bGapCu", "bGap", "box", [3.5, 0.1, 0.45], [[cx - 0.9, 0.6, -0.2], [cx - 0.9, 0.6, 1.2]], "cuB");
+  LAY("bGapRuler", [0.6, 3.6, cx - 0.9, 0.5]);
+  BOX("bGapRulerB", "bGapRuler", cx - 1.175, cx - 0.625, 0.67, 0.73, -1.3, 2.3, "rul");
+  PA("bGapRulerT", "bGapRuler", "box", [0.25, 0.03, 0.04], Array.from({ length: 12 }, (_, i) => [cx - 1.0, 0.745, R2(-1.15 + i * 0.3)]), "dark");
+  P({ id: "bGapBand", layer: "bGapOk", shape: "box", size: [3.4, 0.02, 0.9], pos: [R2(cx - 0.9), 0.565, 0.5], mat: "okBand" });
+  lampActs("bGap");
+  info.B.GAP = { cx, lines: [-0.2, 1.2], ruler: [cx - 0.9, 0.7, 0.5] };
+}
+// ④ 對圖：左＝藍圖紙（線框）、右＝電路圖（色塊＋銅線）；bMatchOver＝藍圖線框的發光副本，bMatchSlide 從左圖滑到右圖疊上
+{
+  const cx = BCX[3]; BSTA("bMatch", cx);
+  const PL = R2(cx - 1.8), PR = R2(cx + 0.6), PY = 2.4, PZ = -0.6;
+  const BL = [[-0.55, 0.6, 0.7, 0.55], [0.5, 0.65, 0.6, 0.45], [0, -0.65, 1.3, 0.5]], LN = [[-0.2, 0.62, 0.2, 0.62], [-0.55, 0.32, -0.55, -0.4], [0.5, 0.42, 0.5, -0.4]];
+  [PL, PR].forEach((x, k) => {
+    BOX(`bMatchP${k}`, "bMatch", x - 1.1, x + 1.1, PY - 1.4, PY + 1.4, PZ - 0.1, PZ, k ? "die2" : "bpPaper");
+    BOX(`bMatchF${k}`, "bMatch", x - 0.8, x + 0.8, 0.4, PY - 1.4, PZ - 0.35, PZ - 0.15, "steel2");
+  });
+  BL.forEach(([u, v, w, h], i) => VOUT(`bMatchBl${i}`, "bMatch", PL + u - w / 2, PL + u + w / 2, PY + v - h / 2, PY + v + h / 2, PZ + 0.03, 0.05, "bpInk"));
+  XYSEGS("bMatchBn", "bMatch", LN.map(([a, b, c, d]) => [PL + a, PY + b, PL + c, PY + d]), PZ + 0.03, 0.05, 0.04, "bpInk");
+  BL.forEach(([u, v, w, h], i) => BOX(`bMatchCk${i}`, "bMatch", PR + u - w / 2, PR + u + w / 2, PY + v - h / 2, PY + v + h / 2, PZ, PZ + 0.05, ["brA", "brB", "brC"][i]));
+  XYSEGS("bMatchCw", "bMatch", LN.map(([a, b, c, d]) => [PR + a, PY + b, PR + c, PY + d]), PZ + 0.03, 0.08, 0.04, "cuB");
+  LAY("bMatchOver", [2.2, 0.3, PL, PZ]);
+  BL.forEach(([u, v, w, h], i) => VOUT(`bMatchOv${i}`, "bMatchOver", PL + u - w / 2, PL + u + w / 2, PY + v - h / 2, PY + v + h / 2, PZ + 0.12, 0.06, "bpDash"));
+  XYSEGS("bMatchOn", "bMatchOver", LN.map(([a, b, c, d]) => [PL + a, PY + b, PL + c, PY + d]), PZ + 0.12, 0.06, 0.04, "bpDash");
+  actions.bMatchSlide = SLIDE(idsOf("bMatchOver"), PL, PY, R2(PR - PL));
+  P({ id: "bMatchRing", layer: "bMatchOk", shape: "ring", size: [2.5, 3.1, 0.06], wall: 0.12, r: 0.1, pos: [PR, PY, PZ + 0.05], mat: "okGlow" });
+  lampActs("bMatch");
+  info.B.MATCH = { cx, left: [PL, PY, PZ], right: [PR, PY, PZ], slideDX: R2(PR - PL) };
+}
+info.B.CAM = cam(BX, 2.5, 0, 64, 34);
+
+// ═════ 站 c：s3 驗屋（x 120）：小房子＋門口擋桿；右邊驗收板（五格：勾、勾、勾、勾、紅叉→勾）＋簽名章 ═════
+FLOOR("c", CX);
+const HX0 = CX - 13, HX1 = CX - 3, HZ0 = -3.5, HZ1 = 2.5, HWY = 4.6, HCX = CX - 8;
+LAY("cHouse", [11.2, 7.2, HCX, -0.5]);
+BOX("cHouseFd", "cHouse", HX0 - 0.2, HX1 + 0.2, 0, 0.3, HZ0 - 0.2, HZ1 + 0.2, "conc");
+BOX("cHouseW", "cHouse", HX0, HX1, 0.3, HWY, HZ0, HZ1, "wall");
+BOX("cHouseBb", "cHouse", HX0 - 0.02, HX1 + 0.02, 0.3, 0.6, HZ0 - 0.02, HZ1 + 0.02, "plaster");
+P({ id: "cHouseRf", layer: "cHouse", shape: "poly", size: [11.2, 2.7, 6.8], pts: [[-5.6, -1.35], [5.6, -1.35], [0, 1.35]], pos: [HCX, R2(HWY + 1.35), -0.5], mat: "crustD" });
+P({ id: "cHouseRfE", layer: "cHouse", shape: "box", size: [11.4, 0.12, 7.0], pos: [HCX, R2(HWY + 0.04), -0.5], mat: "woodD" });
+// 門（木門、門框、門把）、台階
+BOX("cDoor", "cHouse", CX - 8.9, CX - 7.1, 0.3, 3.1, HZ1, HZ1 + 0.08, "woodD");
+VOUT("cDoorF", "cHouse", CX - 9.0, CX - 7.0, 0.3, 3.2, HZ1 + 0.06, 0.12, "panel");
+SPH("cDoorK", "cHouse", 0.1, CX - 7.4, 1.7, HZ1 + 0.16, "gold");
+BOX("cStep", "cHouse", CX - 9.3, CX - 6.7, 0, 0.3, HZ1, HZ1 + 0.7, "conc");
+// 窗（玻璃、窗框、十字窗格、窗台）
+[CX - 11.0, CX - 4.5].forEach((x, i) => {
+  BOX(`cWinG${i}`, "cHouse", x - 0.85, x + 0.85, 2.25, 3.55, HZ1, HZ1 + 0.04, "glassB");
+  P({ id: `cWinF${i}`, layer: "cHouse", shape: "ring", size: [1.9, 1.5, 0.1], wall: 0.12, r: 0.02, pos: [x, 2.9, HZ1 + 0.06], mat: "panel" });
+  BOX(`cWinV${i}`, "cHouse", x - 0.03, x + 0.03, 2.25, 3.55, HZ1 + 0.04, HZ1 + 0.09, "panel");
+  BOX(`cWinH${i}`, "cHouse", x - 0.85, x + 0.85, 2.87, 2.93, HZ1 + 0.04, HZ1 + 0.09, "panel");
+  BOX(`cWinS${i}`, "cHouse", x - 1.05, x + 1.05, 2.0, 2.15, HZ1, HZ1 + 0.25, "panel2");
 });
-// 一輪一輪的循環軌道（桌面發光細線＋箭頭）
-const LPS = [R0 - 17, R0 - 5, -7, 5], LPB = [R0 + 0, R0 + 16, -9, 7];
-[["rLoopS", LPS], ["rLoopB", LPB]].forEach(([id, [x0, x1, z0, z1]]) => {
-  LAY(id, [x1 - x0, z1 - z0, (x0 + x1) / 2, (z0 + z1) / 2]);
-  OUTLINE(`${id}O`, id, x0, x1, z0, z1, 0.06, 0.14, "loop");
-  actions[id] = { type: "flow", layer: id, path: [[x0, 0.12, z1], [x1, 0.12, z1], [x1, 0.12, z0], [x0, 0.12, z0], [x0, 0.12, z1]], n: 8, size: 0.5, shape: "arrow", rate: 0.12, color: "loopC", track: false };
+// 插座（左窗下）、水龍頭（右下角）
+BOX("cOutP", "cHouse", CX - 11.28, CX - 10.72, 0.7, 1.5, HZ1, HZ1 + 0.05, "silk");
+PA("cOutS", "cHouse", "box", [0.07, 0.24, 0.03], [[CX - 11.1, 1.18, HZ1 + 0.065], [CX - 10.9, 1.18, HZ1 + 0.065]], "dark");
+BOX("cOutG", "cHouse", CX - 11.05, CX - 10.95, 0.86, 0.96, HZ1 + 0.05, HZ1 + 0.08, "dark");
+P({ id: "cTapF", layer: "cHouse", shape: "cyl", size: [0.16, 0.08], pos: [CX - 3.8, 1.3, HZ1 + 0.04], mat: "ss" });
+ZC("cTapP", "cHouse", 0.09, HZ1, HZ1 + 0.5, CX - 3.8, 1.3, "ss");
+VC("cTapS", "cHouse", 0.08, 1.0, 1.3, "ss", { x: CX - 3.8, z: HZ1 + 0.46 });
+BOX("cTapH", "cHouse", CX - 4.05, CX - 3.55, 1.42, 1.5, HZ1 + 0.22, HZ1 + 0.3, "drinkB");
+// 門口擋桿（cBar）：立柱、底座、頂燈（閃紅）、轉軸、紅白相間橫桿（預設直立；cBarLower 放下橫擋在門前，until 後升起）
+const BPX = CX - 6.3, BPZ = 4.0, BPY = 2.0, BAZ = BPZ + 0.3;
+LAY("cBar", [4.4, 0.8, CX - 8.1, BPZ]);
+BOX("cBarBase", "cBar", BPX - 0.4, BPX + 0.4, 0, 0.12, BPZ - 0.4, BPZ + 0.4, "dark");
+BOX("cBarPost", "cBar", BPX - 0.18, BPX + 0.18, 0.12, 2.3, BPZ - 0.18, BPZ + 0.18, "steel2");
+SPH("cBarLamp", "cBar", 0.2, BPX, 2.5, BPZ, "lampR");
+P({ id: "cBarHub", layer: "cBar", shape: "cyl", size: [0.24, 0.3], pos: [BPX, BPY, R2(BPZ + 0.15)], mat: "dark" });
+const BARM = Array.from({ length: 6 }, (_, k) => (BOX(`cBarArm${k}`, "cBar", BPX - 0.11, BPX + 0.11, BPY + 0.15 + k * 0.6, BPY + 0.75 + k * 0.6, BAZ - 0.06, BAZ + 0.06, k % 2 ? "stripeW" : "stamp"), `cBarArm${k}`));
+actions.cBarLower = { type: "rotate", parts: BARM, axis: [0, 0, 1], angle: 90, pivots: piv(BARM, [BPX, BPY, BAZ]) };
+actions.cBarBlink = { type: "pulse", parts: ["cBarLamp"], color: "lampR", glow: 1.6, freq: 1.5, halo: 1.4 };
+// 驗收板（直立、兩腳）
+const CBX = CX + 7;
+LAY("cBoard", [6.6, 0.8, CBX, -1.1]);
+const CF = FORM("cBoard", "cBoard", CBX, 6.0, -1.0, 1.25, 5, 8.64);
+PA("cBoardLeg", "cBoard", "box", [0.3, CF.yb, 0.3], [[CBX - 2.6, CF.yb / 2, -1.1], [CBX + 2.6, CF.yb / 2, -1.1]], "steel2");
+PA("cBoardFt", "cBoard", "box", [0.5, 0.08, 1.4], [[CBX - 2.6, 0.04, -1.1], [CBX + 2.6, 0.04, -1.1]], "dark");
+BOX("cBoardSig", "cBoard", CBX - 2.5, CBX + 0.6, CF.yb + 0.85, CF.yb + 0.97, -0.96, -0.94, "sheetLine");
+CF.ys.forEach((y, i) => { LAY(`cTick${i}`, [1.4, 0.3, CF.fx, -0.9]); TICK(`cTick${i}`, `cTick${i}`, CF.fx, y, CF.zf, 1.25); });
+LAY("cCross4", [1.4, 0.3, CF.fx, -0.9]); XMARK("cCross4", "cCross4", CF.fx, CF.ys[4], R2(CF.zf + 0.01), 1.25);
+const SGX = R2(CBX + 1.6), SGY = R2(CF.yb + 1.1);
+LAY("cSign", [1.8, 0.3, SGX, -0.9]); SEAL("cSign", "cSign", SGX, SGY, CF.zf, 0.8);
+actions.cCrossBlink = { type: "pulse", parts: ["cCross40", "cCross41"], color: "lampR", glow: 1.2, freq: 1.0, halo: 0 };
+actions.cTickGlow = { type: "pulse", parts: CF.ys.flatMap((_, i) => [`cTick${i}a`, `cTick${i}b`]), color: "okC2", glow: 1.0, freq: 0.02, halo: 0, steady: true };
+info.C = { X: CX, HOUSE: { x: [HX0, HX1], z: [HZ0, HZ1], wallY: HWY, peakY: R2(HWY + 2.7), door: [CX - 8, HZ1] }, BAR: { pivot: [BPX, BPY, BAZ], len: 3.6, lowered: [BPX - 3.6, BPX] },
+  BOARD: { x: CBX, fx: CF.fx, ys: CF.ys, z: CF.zf, top: R2(CF.yt), sign: [SGX, SGY] }, CAM: cam(CX - 1.7, 4.5, 0, 64, 36) };
+
+// ═════ 站 d：s4 檢修孔（x 180）：左＝牆＋檢修孔（蓋板鉸鏈開、管線、手電筒探桿伸入）；右＝晶粒上的測試電路→虛線→外面的探測點 ═════
+FLOOR("d", DX);
+const WX0 = DX - 13, WX1 = DX - 2, WT = 10, WZF = -1.0, WZB = -1.6, HC = [DX - 7.5, 5.2], HH = 2.0, HZB = -5.5;
+LAY("dWall", [11, 0.8, DX - 7.5, -1.3]);
+BOX("dWallL", "dWall", WX0, HC[0] - HH, 0, WT, WZB, WZF, "wall");
+BOX("dWallR", "dWall", HC[0] + HH, WX1, 0, WT, WZB, WZF, "wall");
+BOX("dWallB", "dWall", HC[0] - HH, HC[0] + HH, 0, HC[1] - HH, WZB, WZF, "wall");
+BOX("dWallT", "dWall", HC[0] - HH, HC[0] + HH, HC[1] + HH, WT, WZB, WZF, "wall");
+BOX("dWallBb", "dWall", WX0, WX1, 0, 0.35, WZF, WZF + 0.06, "plaster");
+PA("dWallSm", "dWall", "box", [11, 0.04, 0.03], [2.5, 7.5, 9.0].map((y) => [DX - 7.5, y, WZF + 0.015]), "plaster");
+P({ id: "dHatchFr", layer: "dWall", shape: "ring", size: [4.5, 4.5, 0.1], wall: 0.25, r: 0.05, pos: [HC[0], HC[1], R2(WZF + 0.05)], mat: "steel2" });
+PA("dHatchHg", "dWall", "cyl", [0.12, 0.6], [[HC[0] - HH - 0.05, HC[1] + 1.2, WZF + 0.12], [HC[0] - HH - 0.05, HC[1] - 1.2, WZF + 0.12]], "steel", { rot: V });
+// 孔內：凹室（背板、四面側壁）、冷熱水管、橘色線管、接線盒
+LAY("dHatchIn", [4, 4, HC[0], -3.5]);
+BOX("dInBack", "dHatchIn", HC[0] - HH, HC[0] + HH, HC[1] - HH, HC[1] + HH, HZB - 0.2, HZB, "dark");
+PA("dInSideX", "dHatchIn", "box", [2 * HH, 0.1, R2(WZB - HZB)], [[HC[0], HC[1] - HH + 0.05, R2((WZB + HZB) / 2)], [HC[0], HC[1] + HH - 0.05, R2((WZB + HZB) / 2)]], "plaster");
+PA("dInSideY", "dHatchIn", "box", [0.1, 2 * HH, R2(WZB - HZB)], [[HC[0] - HH + 0.05, HC[1], R2((WZB + HZB) / 2)], [HC[0] + HH - 0.05, HC[1], R2((WZB + HZB) / 2)]], "plaster");
+HXC("dPipeC", "dHatchIn", 0.22, HC[0] - HH + 0.1, HC[0] + HH - 0.1, HC[1] - 1.1, -4.0, "sup");
+HXC("dPipeH", "dHatchIn", 0.22, HC[0] - HH + 0.1, HC[0] + HH - 0.1, HC[1] + 1.1, -4.0, "ret");
+VC("dConduit", "dHatchIn", 0.13, HC[1] - HH + 0.1, HC[1] + HH - 0.1, "cable", { x: HC[0] - 1.2, z: -4.6 });
+BOX("dJbox", "dHatchIn", HC[0] + 0.6, HC[0] + 1.5, HC[1] - 0.5, HC[1] + 0.4, HZB, HZB + 0.4, "panel2");
+// 蓋板（dLid）：方板、四顆螺絲、右側把手；鉸鏈在左緣，dLidOpen 繞直立軸往鏡頭打開
+LAY("dLid", [4, 0.3, HC[0], -0.9]);
+BOX("dLidP", "dLid", HC[0] - HH + 0.05, HC[0] + HH - 0.05, HC[1] - HH + 0.05, HC[1] + HH - 0.05, WZF, WZF + 0.15, "panel");
+const LIDS = ["dLidP"];
+[[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b], i) => { P({ id: `dLidS${i}`, layer: "dLid", shape: "cyl", size: [0.14, 0.06], pos: [R2(HC[0] + a * 1.6), R2(HC[1] + b * 1.6), R2(WZF + 0.18)], mat: "steel" }); LIDS.push(`dLidS${i}`); });
+BOX("dLidHd", "dLid", HC[0] + 1.3, HC[0] + 1.5, HC[1] - 0.6, HC[1] + 0.6, WZF + 0.15, WZF + 0.3, "dark"); LIDS.push("dLidHd");
+const LIDPV = [HC[0] - HH, HC[1], R2(WZF + 0.08)];
+actions.dLidOpen = { type: "rotate", parts: LIDS, axis: [0, 1, 0], angle: -80, pivots: piv(LIDS, LIDPV) };
+// 手電筒探桿（dProbe）：底座、立柱、水平桿、握把、燈頭；放在「伸出來」的位置，dProbeIn 往 −z 伸入孔內（約 3.2 單位，遠端轉軸＝近似直線）
+const PRX = HC[0] + 0.5, PRY = HC[1], PTIP = 0.6;
+LAY("dProbe", [1.4, 7, PRX, 3.8]);
+const PROBE = [];
+const pp = (o) => { P(o); PROBE.push(o.id); };
+pp({ id: "dProbeBs", layer: "dProbe", shape: "box", size: [1.2, 0.12, 1.2], pos: [PRX, 0.06, 5.0], mat: "dark" });
+pp({ id: "dProbePo", layer: "dProbe", shape: "cyl", size: [0.12, R2(PRY - 0.12)], rot: V, pos: [PRX, R2((PRY + 0.12) / 2), 5.0], mat: "steel2" });
+pp({ id: "dProbeRod", layer: "dProbe", shape: "cyl", size: [0.12, 5.4], pos: [PRX, PRY, R2(PTIP + 0.5 + 2.7)], mat: "steel2" });
+pp({ id: "dProbeGrip", layer: "dProbe", shape: "cyl", size: [0.2, 1.4], pos: [PRX, PRY, R2(PTIP + 0.5 + 5.4 + 0.7)], mat: "rubber" });
+pp({ id: "dProbeHead", layer: "dProbe", shape: "cyl", size: [0.3, 0.5], pos: [PRX, PRY, R2(PTIP + 0.25)], mat: "cab" });
+pp({ id: "dProbeLens", layer: "dProbe", shape: "cyl", size: [0.24, 0.04], pos: [PRX, PRY, R2(PTIP - 0.02)], mat: "lampW" });
+// 光束（dBeam，伸入後才顯示）：燈頭往孔內的光錐，跟探桿一起動
+LAY("dBeam", [2.6, 2.6, PRX, -1.3]);
+pp({ id: "dBeamC", layer: "dBeam", shape: "cone", size: [0.22, 1.25, 2.6], pos: [PRX, PRY, R2(PTIP - 0.04 - 1.3)], mat: "beam" });
+const INDZ = -3.2, RPV = 40;   // 伸入 3.2：轉軸在右方 40 處，轉 asin(3.2/40)
+actions.dProbeIn = { type: "rotate", parts: PROBE, axis: [0, 1, 0], angle: R2(-Math.asin(-INDZ / RPV) / D2R), pivots: piv(PROBE, [PRX + RPV, PRY, 3.0]) };
+actions.dProbeLight = { type: "pulse", parts: ["dProbeLens", "dBeamC"], color: "beamC", glow: 1.2, freq: 0.02, halo: 1.2, steady: true };
+// 右半：晶片（俯視）：基板、晶粒、銲墊環、細格線、一般電路區塊；黃色測試電路（方塊鏈＋一圈引出點）→ 虛線 → 探測點
+const KC = [DX + 7, 0], KS = 5.5, KD = 4.4, KT = 0.75;
+LAY("dChip", [11, 11, KC[0], KC[1]]);
+BOX("dChipSub", "dChip", KC[0] - KS, KC[0] + KS, 0, 0.3, KC[1] - KS, KC[1] + KS, "sm");
+BOX("dChipDie", "dChip", KC[0] - KD, KC[0] + KD, 0.3, KT, KC[1] - KD, KC[1] + KD, "dieTop");
+PA("dChipPad", "dChip", "box", [0.36, 0.04, 0.36], ringPts(KC[0], KC[1], KD - 0.45, 10, KT + 0.02, 0), "padAu");
+GRID("dChipG", "dChip", KC[0], KC[1], KD - 1.0, 0.8, KT + 0.01, "gridL", 0.02);
+[[-2.0, -1.8, 2.2, 1.8, "brA"], [1.5, -2.2, 2.0, 1.2, "brB"], [-2.2, 1.6, 1.6, 1.6, "legoP"], [-0.2, 0.0, 1.2, 1.0, "brB"]].forEach(([x, z, w, d, m], i) => {
+  BOX(`dChipK${i}`, "dChip", KC[0] + x - w / 2, KC[0] + x + w / 2, KT, KT + 0.5, KC[1] + z - d / 2, KC[1] + z + d / 2, m);
+  BOX(`dChipKc${i}`, "dChip", KC[0] + x - w / 2 + 0.12, KC[0] + x + w / 2 - 0.12, KT + 0.5, KT + 0.55, KC[1] + z - d / 2 + 0.12, KC[1] + z + d / 2 - 0.12, "hRoof");
 });
-actions.rRoundS = { type: "pulse", parts: ["rRound0L", "rRound1L"], color: "roundC", glow: 1.3, freq: 0.02, halo: 0.8, steady: true };
-actions.rRoundB = { type: "pulse", parts: [2, 3, 4, 5, 6].map((k) => `rRound${k}L`), color: "roundC", glow: 1.3, freq: 0.02, halo: 0.8, steady: true };
-info.R = { R0, SC, BC, SBLK: SBLK.map(([x, z, w, d]) => [SC[0] + x, SC[1] + z, w, d]), MOVE_MAX: { small: 0.6, big: 0.3 }, ROUNDX: RLX, LOOPS: LPS, LOOPB: LPB };
+const TC = [KC[0] + 2.0, KC[1] + 2.2], TH = 1.5;   // 測試電路區塊中心（晶粒右前角）
+LAY("dTest", [3.2, 3.2, TC[0], TC[1]]);
+const CH = [[-0.8, -0.45], [0, -0.45], [0.8, -0.45], [0.8, 0.45], [0, 0.45], [-0.8, 0.45]];
+PA("dTestQ", "dTest", "box", [0.45, 0.4, 0.45], CH.map(([x, z]) => [TC[0] + x, KT + 0.2, TC[1] + z]), "test");
+SEGS("dTestL", "dTest", segsOf(CH), TC[0], TC[1], KT + 0.1, 0.12, 0.06, "test");
+PA("dTestRp", "dTest", "box", [0.26, 0.05, 0.26], ringPts(TC[0], TC[1], 1.25, 3, KT + 0.03, 0), "padAu");
+OUTLINE("dTestFr", "dTest", TC[0] - TH, TC[0] + TH, TC[1] - TH, TC[1] + TH, KT + 0.03, 0.05, "warnY");
+actions.dTestGlow = { type: "pulse", parts: ["dTestQ"], color: "testC", glow: 0.9, freq: 0.5, halo: 0 };
+// 引出線：晶粒邊到探測台一條細帶（離開晶粒後由小墊塊撐著）＋發光虛線
+const PZ0 = TC[1] + TH, PZ1 = 8.2, PDX = TC[0];
+LAY("dLead", [0.6, R2(PZ1 - PZ0), PDX, R2((PZ0 + PZ1) / 2)]);
+BOX("dLeadR", "dLead", PDX - 0.25, PDX + 0.25, KT - 0.04, KT, KC[1] + KD, PZ1 - 0.8, "dark");
+PA("dLeadSp", "dLead", "box", [0.4, KT - 0.04, 0.4], [[PDX, (KT - 0.04) / 2, 6.4]], "dark");
+const dz = []; for (let z = PZ0 + 0.1; z + 0.45 <= PZ1 - 0.8; z += 0.75) dz.push([PDX, KT + 0.04, R2(z + 0.225)]);
+PA("dLeadD", "dLead", "box", [0.14, 0.06, 0.45], dz, "dash");
+actions.dTapSig = { type: "flow", layer: "dLead", path: [[PDX, KT + 0.12, PZ0 + 0.1], [PDX, KT + 0.12, PZ1 - 0.9]], n: 3, size: 0.24, shape: "dot", rate: 0.4, color: "testC", track: false };
+// 探測點：台座、金墊；探針（dTapNeedle：立柱、橫臂、針）、燈（dTapOk）
+LAY("dTap", [1.8, 1.8, PDX, PZ1]);
+BOX("dTapPd", "dTap", PDX - 0.8, PDX + 0.8, 0, KT, PZ1 - 0.8, PZ1 + 0.8, "plate");
+BOX("dTapAu", "dTap", PDX - 0.35, PDX + 0.35, KT, KT + 0.04, PZ1 - 0.35, PZ1 + 0.35, "padAu");
+LAY("dTapNeedle", [3.2, 1, PDX + 1.2, PZ1]);
+BOX("dTapNP", "dTapNeedle", PDX + 2.3, PDX + 2.6, 0, 3.6, PZ1 - 0.15, PZ1 + 0.15, "steel2");
+BOX("dTapNA", "dTapNeedle", PDX - 0.3, PDX + 2.6, 3.6, 3.85, PZ1 - 0.15, PZ1 + 0.15, "steel2");
+BOX("dTapNH", "dTapNeedle", PDX - 0.25, PDX + 0.25, 2.9, 3.6, PZ1 - 0.25, PZ1 + 0.25, "dark");
+VC("dTapNN", "dTapNeedle", 0.06, KT + 0.04, 2.9, "needle", { x: PDX, z: PZ1 });
+LAY("dTapOk", [0.8, 0.8, PDX + 2.45, PZ1]);
+SPH("dTapOkL", "dTapOk", 0.3, PDX + 2.45, 3.85 + 0.3, PZ1, "okLamp");
+actions.dTapOkGlow = { type: "pulse", parts: ["dTapOkL"], color: "okC", glow: 1.4, freq: 0.02, halo: 1.4, steady: true };
+info.D = { X: DX, WALL: [WX0, WX1, WT], HATCH: { c: HC, half: HH, zFront: WZF, back: HZB }, LID_PIVOT: LIDPV, PROBE: { x: PRX, y: PRY, tipOut: PTIP, tipIn: R2(PTIP + INDZ) },
+  CHIP: { c: KC, sub: KS, die: KD, top: KT }, TEST: TC, TAP: [PDX, KT, PZ1], CAM: cam(DX - 0.3, 3.5, 0, 64, 42), CAM_WALL: cam(DX - 7.5, 4.5, 0, 62, 32), CAM_CHIP: cam(KC[0], 1.0, 2.0, 62, 52) };
 
-// ═════ 站 S：手畫不行、靠設計軟體（x 300）═════
-const S0 = SX; FLOOR("s", S0);
-// 手繪稿：稿紙、歪歪扭扭的鉛筆線（方塊與連線），旁邊一支筆；紅色大叉 sX
-LAY("sSheet", [8, 9, S0 - 13, -0.5]);
-BOX("sSheetP", "sSheet", S0 - 17, S0 - 9, 0, 0.05, -5, 4, "sheet");
-const STROKE = (id, L, pts, y, w = 0.09) => {
-  const q = [];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [x0, z0] = pts[i], [x1, z1] = pts[i + 1], len = Math.hypot(x1 - x0, z1 - z0), n = Math.max(2, Math.round(len / 0.7)), nx = -(z1 - z0) / len, nz = (x1 - x0) / len;
-    for (let k = i ? 1 : 0; k <= n; k++) { const u = k / n, j = k === 0 || k === n ? 0 : (rnd() - 0.5) * 0.22; q.push([x0 + (x1 - x0) * u + nx * j, z0 + (z1 - z0) * u + nz * j]); }
-  }
-  for (let i = 0; i < q.length - 1; i++) {
-    const [x0, z0] = q[i], [x1, z1] = q[i + 1], dx = x1 - x0, dz = z1 - z0;
-    P({ id: `${id}${i}`, layer: L, shape: "box", size: [R2(Math.hypot(dx, dz) + w), 0.02, w], rot: [0, R2(Math.atan2(-dz, dx) / D2R), 0], pos: [R2((x0 + x1) / 2), y, R2((z0 + z1) / 2)], mat: "pencil" });
-  }
-};
-const SK = (x, z) => [S0 - 13 + x, z];
-LAY("sDraw", [7, 6.6, S0 - 13, -1.1]);
-STROKE("sDrawA", "sDraw", [SK(-3.2, -4.2), SK(-0.8, -4.2), SK(-0.8, -2.2), SK(-3.2, -2.2), SK(-3.2, -4.2)], 0.06);
-STROKE("sDrawB", "sDraw", [SK(0.8, -1.2), SK(3.2, -1.2), SK(3.2, 1.6), SK(0.8, 1.6), SK(0.8, -1.2)], 0.06);
-STROKE("sDrawC", "sDraw", [SK(-0.8, -3.2), SK(0.0, -3.2), SK(0.0, -0.2), SK(0.8, -0.2)], 0.06);
-STROKE("sDrawD", "sDraw", [SK(-3.2, 0.4), SK(-1.6, 0.4), SK(-1.6, 2.0), SK(-0.2, 2.0)], 0.06);
-LAY("sPen", [5, 0.5, S0 - 12.6, 2.9]);
-HXC("sPenB", "sPen", 0.2, S0 - 14, S0 - 10.6, 0.25, 2.9, "cab"); HXC("sPenC", "sPen", 0.23, S0 - 15, S0 - 14, 0.28, 2.9, "dark");
-HXC("sPenF", "sPen", 0.21, S0 - 10.6, S0 - 10.3, 0.26, 2.9, "padAu"); SPH("sPenT", "sPen", 0.12, S0 - 10.2, 0.17, 2.9, "pencil");
-LAY("sX", [10, 8, S0 - 13, -0.5]);
-P({ id: "sX0", layer: "sX", shape: "box", size: [11, 0.1, 0.55], rot: [0, 40, 0], pos: [S0 - 13, 0.62, -0.5], mat: "lampR" });
-P({ id: "sX1", layer: "sX", shape: "box", size: [11, 0.1, 0.55], rot: [0, -40, 0], pos: [S0 - 13, 0.74, -0.5], mat: "lampR" });
-// 設計軟體視窗（無字無標誌）：腳座、支架、外框、深色螢幕、標題列、空白格線、游標；sRoute＝軟體自動擺出的方塊與走線
-const WZ = -5;
-LAY("sWin", [14, 9, S0 + 3, 7]);
-BOX("sWinF", "sWin", S0 + 1, S0 + 5, 0, 0.2, WZ - 1.2, WZ + 1.0, "dark");
-BOX("sWinN", "sWin", S0 + 2.7, S0 + 3.3, 0.2, 2.6, WZ - 0.4, WZ - 0.1, "steel");
-BOX("sWinBz", "sWin", S0 - 4, S0 + 10, 2.6, 11.4, WZ - 0.1, WZ + 0.2, "bezel");
-BOX("sWinG", "sWin", S0 - 3.6, S0 + 9.6, 3.0, 11.0, WZ + 0.2, WZ + 0.26, "screenD");
-BOX("sWinT", "sWin", S0 - 3.6, S0 + 9.6, 10.3, 11.0, WZ + 0.26, WZ + 0.32, "steel");
-PA("sWinD", "sWin", "cyl", [0.16, 0.06], [0, 1, 2].map((k) => [R2(S0 - 3.1 + k * 0.5), 10.65, WZ + 0.35]), "padAu");
-PA("sWinGv", "sWin", "box", [0.03, 6.5, 0.03], Array.from({ length: 16 }, (_, i) => [R2(S0 - 3.0 + i * 0.8), 6.65, WZ + 0.28]), "scrGrid");
-PA("sWinGh", "sWin", "box", [12.4, 0.03, 0.03], Array.from({ length: 9 }, (_, i) => [S0 + 3, R2(3.4 + i * 0.8), WZ + 0.28]), "scrGrid");
-LAY("sCur", [1, 1.2, S0 + 6.9, 7.6]);
-P({ id: "sCurA", layer: "sCur", shape: "poly", size: [1, 1, 0.05], pts: [[0, 0], [0, -1.0], [0.28, -0.75], [0.5, -1.15], [0.65, -1.08], [0.44, -0.68], [0.8, -0.68]], pos: [S0 + 6.5, 8.2, WZ + 0.33], mat: "cursor" });
-const SR = [[-2.2, -0.6, 4.0, 5.4], [1.6, 3.4, 7.6, 9.2], [6.4, 8.4, 3.8, 5.2], [4.4, 5.8, 6.0, 7.0]];
-const SRW = [[-0.6, 4.7, 1.0, 4.7], [1.0, 4.7, 1.0, 8.4], [1.0, 8.4, 1.6, 8.4], [3.4, 8.4, 5.1, 8.4], [5.1, 8.4, 5.1, 7.0], [5.1, 6.0, 5.1, 4.5], [5.1, 4.5, 6.4, 4.5]];
-LAY("sRoute", [11, 5.4, S0 + 3, 6.6]);
-SR.forEach(([x0, x1, y0, y1], i) => BOX(`sRouteK${i}`, "sRoute", S0 + x0, S0 + x1, y0, y1, WZ + 0.295, WZ + 0.325, "scrUi"));
-XYSEGS("sRouteW", "sRoute", SRW.map(([a, b, c, d]) => [S0 + a, b, S0 + c, d]), WZ + 0.31, 0.12, 0.02, "shortW");
-actions.sCalc = { type: "flow", layer: "sRoute", path: [[-0.6, 4.7], [1.0, 4.7], [1.0, 8.4], [5.1, 8.4], [5.1, 4.5], [6.4, 4.5]].map(([x, y]) => [S0 + x, y, WZ + 0.45]), n: 4, size: 0.3, shape: "dot", rate: 0.2, color: "shortC", track: false };
-actions.sCurBlink = { type: "pulse", parts: ["sCurA"], color: "curC", glow: 1.0, freq: 0.5, halo: 0 };
-// 齒輪：大小兩個（各自立柱），不咬合但緊鄰，反向轉
-const GP1 = [S0 + 13, 4.6, -4.4], GP2 = [S0 + 15.5, 2.2, -4.4];
-LAY("sGear", [6, 6.6, S0 + 14, 3.3]);
-BOX("sGearBase", "sGear", S0 + 11, S0 + 17, 0, 0.15, -5.4, -3.4, "dark");
-BOX("sGearP1", "sGear", S0 + 12.75, S0 + 13.25, 0.15, 4.6, -4.9, -4.6, "steel");
-BOX("sGearP2", "sGear", S0 + 15.25, S0 + 15.75, 0.15, 2.2, -4.9, -4.6, "steel");
-const SG1 = GEAR("sGearL", "sGear", GP1, 1.6), SG2 = GEAR("sGearS", "sGear", GP2, 1.0);
-actions.sGear = { type: "rotate", parts: SG1, axis: [0, 0, 1], rps: 0.2, pivots: Object.fromEntries(SG1.map((id) => [id, GP1])) };
-actions.sGearS = { type: "rotate", parts: SG2, axis: [0, 0, 1], rps: -0.32, pivots: Object.fromEntries(SG2.map((id) => [id, GP2])) };
-info.S = { S0, WZ, SCREEN: [S0 - 3.6, S0 + 9.6, 3.0, 11.0], GEARS: [GP1, GP2] };
+// ═════ 站 f：s5 先後（x 240）：流程路線條＋四個色塊站；黃色測試電路小方塊在三個位置（同樣視覺權重）═════
+FLOOR("f", FX);
+LAY("fRoute", [26, 2.4, FX, 0]);
+BOX("fRouteB", "fRoute", FX - 13, FX + 13, 0, 0.3, -1.2, 1.2, "road");
+PA("fRouteE", "fRoute", "box", [26, 0.06, 0.12], [[FX, 0.33, -1.1], [FX, 0.33, 1.1]], "steel2");
+actions.fFlow = { type: "flow", layer: "fRoute", path: [[FX - 12.6, 0.4, 0], [FX + 12.6, 0.4, 0]], n: 10, size: 0.36, shape: "arrow", rate: 0.08, color: "dashC", track: false };
+const FST = [-10.5, -3.5, 3.5, 10.5].map((d) => FX + d), PLH = 1.2, FTOP = ["frp", "brB", "okLamp", "kraft"];
+FST.forEach((x, i) => {
+  const L = `fSt${i}`; LAY(L, [3.0, 3.0, x, 0]);
+  BOX(`${L}P`, L, x - 1.5, x + 1.5, 0.3, PLH, -1.5, 1.5, "panel");
+  BOX(`${L}T`, L, x - 1.55, x + 1.55, PLH, PLH + 0.15, -1.55, 1.55, FTOP[i]);
+});
+{ const x = FST[0]; [0, 1, 2].forEach((k) => BOX(`fSt0S${k}`, "fSt0", x - 1.0 + k * 0.08, x + 1.0 + k * 0.08, PLH + 0.15 + k * 0.08, PLH + 0.2 + k * 0.08, -1.2 - k * 0.05, 1.2 - k * 0.05, "bpPaper"));
+  PA("fSt0L", "fSt0", "box", [1.4, 0.02, 0.1], [-0.6, -0.2, 0.2, 0.6].map((z) => [x + 0.06, PLH + 0.42, z]), "bpInk"); }
+{ const x = FST[1]; BOX("fSt1D", "fSt1", x - 1.1, x + 1.1, PLH + 0.15, PLH + 0.4, -1.1, 1.1, "die2");
+  SEGS("fSt1W", "fSt1", [[-0.8, -0.5, 0.8, -0.5], [-0.8, 0.5, 0.2, 0.5], [0.2, 0.5, 0.2, -0.5], [-0.4, -0.9, -0.4, 0.9]], x, 0, PLH + 0.4, 0.14, 0.05, "cuB"); }
+{ const x = FST[2]; BOX("fSt2Pp", "fSt2", x - 1.0, x + 1.0, PLH + 0.15, PLH + 0.2, -1.3, 1.3, "sheet");
+  PA("fSt2K", "fSt2", "box", [0.5, 0.05, 0.5], [-0.75, 0, 0.75].map((z) => [x - 0.5, PLH + 0.23, z]), "tick");
+  PA("fSt2Ln", "fSt2", "box", [0.9, 0.03, 0.12], [-0.75, 0, 0.75].map((z) => [x + 0.35, PLH + 0.22, z]), "sheetLine"); }
+{ const x = FST[3]; BOX("fSt3B", "fSt3", x - 1.0, x + 1.0, PLH + 0.15, PLH + 1.35, -0.9, 0.9, "box");
+  BOX("fSt3T", "fSt3", x - 0.2, x + 0.2, PLH + 1.35, PLH + 1.38, -0.92, 0.92, "tape"); BOX("fSt3T2", "fSt3", x - 0.2, x + 0.2, PLH + 0.15, PLH + 1.35, 0.9, 0.92, "tape"); }
+// 測試電路小方塊（三個位置一模一樣）：黃色底盤＋三顆小方塊相連＋往下的虛線＋路線上的落點環
+const FTX = [FX - 7, FX, FX + 7], FTY = 4.6;
+FTX.forEach((x, i) => {
+  const L = `fTest${i}`; LAY(L, [2.4, 1.6, x, 0]);
+  BOX(`${L}B`, L, x - 1.2, x + 1.2, FTY, FTY + 0.35, -0.8, 0.8, "test");
+  PA(`${L}Q`, L, "box", [0.45, 0.45, 0.45], [-0.7, 0, 0.7].map((d) => [x + d, FTY + 0.575, 0]), "test");
+  BOX(`${L}L`, L, x - 0.7, x + 0.7, FTY + 0.4, FTY + 0.5, -0.06, 0.06, "dark");
+  PA(`${L}D`, L, "box", [0.1, 0.4, 0.1], Array.from({ length: 5 }, (_, k) => [x, R2(FTY - 0.45 - k * 0.75), 0]), "dash");
+  P({ id: `${L}R`, layer: L, shape: "tube", size: [0.9, 0.75, 0.04], rot: V, pos: [x, 0.33, 0], mat: "dash" });
+  actions[`${L}Glow`] = { type: "pulse", parts: [`${L}B`, `${L}Q`], color: "testC", glow: 0.9, freq: 0.02, halo: 0.8, steady: true };
+});
+info.F = { X: FX, STATIONS: FST, ORDER: ["藍圖", "電路圖", "驗收", "交件"], TEST_X: FTX, TEST_Y: FTY, CAM: cam(FX, 2.5, 0, 64, 34) };
 
-// ═════ 站 E：排好的電路圖＋總驗收（x 360）═════
-const E0 = EX; FLOOR("e", E0);
-const EC = E0 - 4;
-LAY("eChip", [20, 20, EC, 0]); BASE("eChip", "eChip", EC, 0);
-LAY("eCity", [14, 14, EC, 0]); LAY("eWire", [14, 14, EC, 0]);
-CITY("eC", EC, 0, () => "eCity", () => "eWire", { road: "cuB", stub: "cuB" });
-actions.eWireGlow = { type: "pulse", parts: idsOf("eWire").filter((id) => !id.includes("Via")), color: "cuBrightC", glow: 1.3, freq: 0.02, halo: 0, steady: true };
-CARP(EC, TOP + 0.2).forEach((p, i) => { actions[`eSig${i}`] = { type: "flow", layer: "eWire", path: p, n: 4, size: 0.26, shape: "dot", rate: 0.25, color: "powC", track: false, ...(i ? { phase: i * 0.33 } : {}) }; });
-// 驗收打勾框：腳座、立板、五個空框＋旁邊的橫線（無字）；最後一格 eCheckOn 亮起打勾
-const KX = E0 + 12, KZ = -1.5, KY = [10.2, 8.0, 5.8, 3.6, 1.4];
-LAY("eCheck", [6.4, 11.8, KX + 0.4, 6]);
-BOX("eCheckF", "eCheck", KX - 2.8, KX + 3.6, 0, 0.3, KZ - 1.2, KZ + 1.0, "dark");
-BOX("eCheckP", "eCheck", KX - 2.6, KX + 3.4, 0.3, 11.6, KZ - 0.2, KZ, "bezel");
-PA("eCheckK", "eCheck", "ring", [1.5, 1.5, 0.1], KY.map((y) => [KX - 1.4, y, KZ + 0.05]), "steel2", { wall: 0.16, r: 0.12 });
-PA("eCheckLn", "eCheck", "box", [2.8, 0.2, 0.06], KY.flatMap((y) => [[KX + 1.4, R2(y + 0.3), KZ + 0.03], [KX + 1.0, R2(y - 0.3), KZ + 0.03]]), "sheetLine");
-const KL = KY[KY.length - 1];
-LAY("eCheckOn", [1.5, 1.5, KX - 1.4, KL]);
-BOX("eCheckOnF", "eCheckOn", KX - 1.95, KX - 0.85, KL - 0.55, KL + 0.55, KZ + 0.01, KZ + 0.07, "okGlow");
-P({ id: "eCheckOnT0", layer: "eCheckOn", shape: "box", size: [0.45, 0.14, 0.08], rot: [0, 0, -45], pos: [R2(KX - 1.62), R2(KL - 0.08), KZ + 0.12], mat: "chalk" });
-P({ id: "eCheckOnT1", layer: "eCheckOn", shape: "box", size: [0.85, 0.14, 0.08], rot: [0, 0, 52], pos: [R2(KX - 1.2), R2(KL + 0.1), KZ + 0.12], mat: "chalk" });
-actions.eCheckGlow = { type: "pulse", parts: ["eCheckOnF"], color: "okC2", glow: 1.3, freq: 0.02, halo: 1.2, steady: true };
-info.E = { E0, EC, CHECK: { x: KX - 1.4, ys: KY, z: KZ } };
+// ═════ 站 e：s6 收尾（x 300）：四格驗收單全綠＋簽名章；檔案沿滑道飛到晶圓廠 ═════
+FLOOR("e", EX);
+const EFX = EX - 10, EFS = 1.1, EFH = 7.4, EFY = R2(0.6 + (EFH * EFS) / 2);
+LAY("eForm", [5.8, 0.8, EFX, -2.1]);
+const EF = FORM("eForm", "eForm", EFX, EFY, -2.0, EFS, 4, EFH);
+PA("eFormLeg", "eForm", "box", [0.3, EF.yb, 0.3], [[EFX - 2.2, EF.yb / 2, -2.1], [EFX + 2.2, EF.yb / 2, -2.1]], "steel2");
+PA("eFormFt", "eForm", "box", [0.5, 0.08, 1.4], [[EFX - 2.2, 0.04, -2.1], [EFX + 2.2, 0.04, -2.1]], "dark");
+BOX("eFormSig", "eForm", EFX - 2.2, EFX + 0.5, EF.yb + 0.85, EF.yb + 0.97, -1.96, -1.94, "sheetLine");
+const ETK = [];
+EF.ys.forEach((y, i) => { LAY(`eTick${i}`, [1.4, 0.3, EF.fx, -1.9]); ETK.push(...TICK(`eTick${i}`, `eTick${i}`, EF.fx, y, EF.zf, EFS)); });
+LAY("eFormOk", [5.8, 0.3, EFX, -1.9]);
+P({ id: "eFormOkR", layer: "eFormOk", shape: "ring", size: [R2(EF.W + 0.3), R2(EF.H + 0.3), 0.06], wall: 0.16, r: 0.2, pos: [EFX, EFY, -1.93], mat: "okGlow" });
+const ESX = R2(EFX + 1.4), ESY = R2(EF.yb + 1.0);
+LAY("eSeal", [1.6, 0.3, ESX, -1.9]); SEAL("eSeal", "eSeal", ESX, ESY, EF.zf, 0.7);
+actions.eTickGlow = { type: "pulse", parts: ETK, color: "okC2", glow: 1.0, freq: 0.02, halo: 0, steady: true };
+actions.eFormOkGlow = { type: "pulse", parts: ["eFormOkR"], color: "okC2", glow: 1.2, freq: 0.02, halo: 0, steady: true };
+// 發射台、檔案（牛皮夾＋三張紙＋晶片圖示）；eFileFly 沿拱形飛到碼頭（hold，停在那裡）
+const FL0 = EX - 5.0, FLY = 1.0, FLZ = 1.0, FDX = 10.2;
+LAY("ePad", [2.2, 2.6, FL0, FLZ]);
+BOX("ePadB", "ePad", FL0 - 1.1, FL0 + 1.1, 0, FLY, FLZ - 1.3, FLZ + 1.3, "plate");
+LAY("eFile", [2.0, 2.6, FL0, FLZ]);
+const FILE = [];
+const fb = (id, x0, x1, y0, y1, z0, z1, m) => { BOX(id, "eFile", x0, x1, y0, y1, z0, z1, m); FILE.push(id); };
+fb("eFileK", FL0 - 1.0, FL0 + 1.0, FLY, FLY + 0.05, FLZ - 1.3, FLZ + 1.3, "kraft");
+[0, 1, 2].forEach((k) => fb(`eFileS${k}`, FL0 - 0.9 + k * 0.05, FL0 + 0.9 + k * 0.05, FLY + 0.05 + k * 0.05, FLY + 0.09 + k * 0.05, FLZ - 1.2 - k * 0.04, FLZ + 1.2 - k * 0.04, "sheet"));
+fb("eFileDie", FL0 - 0.45, FL0 + 0.45, FLY + 0.2, FLY + 0.26, FLZ - 0.45, FLZ + 0.45, "die2");
+[[0, -0.55, 1.1, 0.1], [0, 0.55, 1.1, 0.1], [-0.55, 0, 0.1, 1.1], [0.55, 0, 0.1, 1.1]].forEach(([x, z, w, d], i) => fb(`eFilePin${i}`, FL0 + x - w / 2, FL0 + x + w / 2, FLY + 0.2, FLY + 0.23, FLZ + z - d / 2, FLZ + z + d / 2, "padAu"));
+actions.eFileFly = SLIDE(FILE, FL0, FLY, FDX, 13);
+// 滑道（滾輪床、兩側欄、腳）與碼頭
+const CH0 = FL0 + 1.1, CH1 = EX + 4.0;
+LAY("eChute", [R2(CH1 - CH0), 2.8, R2((CH0 + CH1) / 2), FLZ]);
+const rl = []; for (let x = CH0 + 0.35; x <= CH1 - 0.1; x += 0.6) rl.push([R2(x), 0.82, FLZ]);
+PA("eChuteR", "eChute", "cyl", [0.18, 2.4], rl, "roller");
+PA("eChuteS", "eChute", "box", [R2(CH1 - CH0), 0.35, 0.15], [[R2((CH0 + CH1) / 2), 0.875, FLZ - 1.3], [R2((CH0 + CH1) / 2), 0.875, FLZ + 1.3]], "steel2");
+PA("eChuteLg", "eChute", "box", [0.25, 0.7, 0.25], [CH0 + 0.5, (CH0 + CH1) / 2, CH1 - 0.5].flatMap((x) => [[R2(x), 0.35, FLZ - 1.3], [R2(x), 0.35, FLZ + 1.3]]), "dark");
+actions.eChuteFlow = { type: "flow", layer: "eChute", path: [[CH0 + 0.3, 1.1, FLZ], [CH1 - 0.3, 1.1, FLZ]], n: 5, size: 0.3, shape: "arrow", rate: 0.25, color: "dashC", track: false };
+BOX("eDock", "eChute", CH1, EX + 6.4, 0, FLY, FLZ - 1.3, FLZ + 1.3, "conc");
+// 晶圓廠輪廓（純幾何）：主廠房、屋頂邊、後方辦公棟、屋頂機組、煙囪、正面窗帶、左側捲門
+const FB0 = EX + 6.6, FB1 = EX + 13.0, FBZ0 = -5, FBZ1 = 2.5, FBH = 5;
+LAY("eFab", [6.6, 7.5, R2((FB0 + FB1) / 2), -1.25]);
+BOX("eFabM", "eFab", FB0, FB1, 0, FBH, FBZ0, FBZ1, "fab");
+BOX("eFabRf", "eFab", FB0 - 0.1, FB1 + 0.1, FBH, FBH + 0.25, FBZ0 - 0.1, FBZ1 + 0.1, "roof");
+BOX("eFabOf", "eFab", FB1 - 2.8, FB1, FBH + 0.25, FBH + 2.6, FBZ0, FBZ0 + 3.6, "tower");
+PA("eFabUnit", "eFab", "box", [1.4, 0.7, 1.2], [[FB0 + 1.2, FBH + 0.6, 0.6], [FB0 + 3.0, FBH + 0.6, 0.6]], "steel2");
+const CHX = FB0 + 1.8, CHZ = -3.4;
+VC("eFabCh", "eFab", 0.55, FBH + 0.25, 10.5, "ss", { x: CHX, z: CHZ });
+PA("eFabChB", "eFab", "tube", [0.6, 0.5, 0.25], [[CHX, 9.6, CHZ], [CHX, 10.2, CHZ]], "stamp", { rot: V });
+const WINP = []; for (let r = 0; r < 2; r++) for (let c = 0; c < 5; c++) WINP.push([R2(FB0 + 0.9 + c * 1.15), R2(1.6 + r * 1.7), FBZ1 + 0.02]);
+PA("eFabWin", "eFab", "box", [0.95, 0.9, 0.04], WINP, "glassB");
+BOX("eFabDoor", "eFab", FB0 - 0.08, FB0, 0, 2.4, FLZ - 1.1, FLZ + 1.1, "dark");
+PA("eFabDoorL", "eFab", "box", [0.03, 0.05, 2.1], [0.5, 1.0, 1.5, 2.0].map((y) => [FB0 - 0.1, y, FLZ]), "steel");
+LAY("eFabLit", [5.8, 0.3, R2((FB0 + FB1) / 2), FBZ1]);
+PA("eFabLitW", "eFabLit", "box", [0.95, 0.9, 0.04], WINP.map(([x, y, z]) => [x, y, R2(z + 0.03)]), "fabWin");
+actions.eFabGlow = { type: "pulse", parts: ["eFabLitW"], color: "fabWinC", glow: 1.0, freq: 0.02, halo: 0, steady: true };
+actions.eSmoke = { type: "flow", layer: "eFab", path: [[CHX, 10.7, CHZ], [CHX + 0.6, 12.2, CHZ]], n: 4, size: 0.45, shape: "dot", rate: 0.2, color: "plumeC", track: false, free: true };
+info.E = { X: EX, FORM: { x: EFX, fx: EF.fx, ys: EF.ys, z: EF.zf, top: R2(EF.yt) }, SEAL: [ESX, ESY], FILE: { from: [FL0, FLY, FLZ], to: [FL0 + FDX, FLY, FLZ], arcTop: R2(Math.hypot(13, FDX / 2) - 13) },
+  CHUTE: [CH0, CH1], FAB: { x: [FB0, FB1], z: [FBZ0, FBZ1], h: FBH, chimney: [CHX, 10.5, CHZ] }, CAM: cam(EX, 3.5, 0, 66, 34) };
 
-// ═════ 標註點 ═════
+// ═════ 標註點（2D 標籤用）═════
+const BI = info.B;
 Object.assign(anchors, {
-  aChip: A("aChip", [AX, DIE_T, -4], 0, -170), aPaper: A("aPaper", [APX, 0.3, -3.6], 0, -120), aBpL: A("aBpL", [APX, 0.25, 0], 0, -140),
-  tPaper: A("tPaper", [TPX, 0.3, -3.4], 0, -120), tBox: A("tBox", [T0 - 12, 3.2, 0], 0, -110), tConv: A("tConv", [(CX0 + CX1) / 2, 1.3, 0], 0, -140),
-  tStage: A("tStage", [SCX, 0.6, -6], 0, -150), tCell0: A("tCell0", [CELLX[0][0], 0.85, ROWZ[0]], -60, -110), tCell1: A("tCell1", [CELLX[1][0], 0.85, ROWZ[1]], -60, -110),
-  tCell2: A("tCell2", [CELLX[2][0], 0.85, ROWZ[2]], -60, -110), tCell3: A("tCell3", [CELLX[3][0], 1.25, ROWZ[3]], -60, -110),
-  dChip: A("dChip", [D0, DIE_T, -8], 0, -150), dPlot: A("dPlot", [D0 - 4.85, TOP, -4.85], -60, -120), dHouse0: A("dHouse0", [D0 - 4.85, HB + 1.3, -4.85], -60, -120),
-  dHouse6: A("dHouse6", [D0, HB + 1.3, 0], 0, -140), dHouse7: A("dHouse7", [D0 + 3.83, HB + 0.55, 0], 40, -120), dHouse13: A("dHouse13", [D0 + 4.85, HB + 1.3, 4.85], 60, -100),
-  dRoad0: A("dRoad0", [D0 - 2.3, TOP, 4.0], -60, -110), dRoad2: A("dRoad2", [D0 + 5.0, TOP + 0.07, -2.3], 60, -120), dRoad4: A("dRoad4", [D0 - 2.7, TOP, -4.8], -60, -120),
-  lEnds: A("lEnds", [L0 - 14, BTOP + 1.0, 0], -40, -120), lDst: A("lEnds", [L0 - 4, BTOP + 1.0, 0], 40, -140), lLong: A("lLong", [L0 - 9.8, BTOP, -6.5], 0, -120),
-  lShort: A("lShort", [L0 - 9, BTOP, 0], 0, -120), lClk: A("lClk", [CK[0], 4.5, 2.7], 0, -110), lLate: A("lLate", [LMP[0], LMP[1] + 0.45, 2.73], 0, -90), lOnTime: A("lOnTime", [LMP[0], LMP[1] + 0.45, 2.74], 0, -90),
-  lHot: A("lHot", [HC[0], 3.3, HC[1]], 0, -120), lCool: A("lCool", [HC[0], BTOP, HC[1] + LOOSE + 1.4], 0, 90), lBlk4: A("lBlk4", [HC[0], BTOP + 0.96, HC[1]], 0, -150),
-  rSmall: A("rSmall", [SC[0], 0.5, SC[1] - 4.5], 0, -140), rBig: A("rBig", [BC[0], 0.5, BC[1] - 6.5], 0, -140), rMove0: A("rMove0", [SC[0] - 2.6, RTOP + 0.86, SC[1] - 2.6], -50, -110),
-  rRoute1: A("rRoute1", [SC[0], RTOP, SC[1] + 2.4], 0, 100), rRoute3: A("rRoute3", [BC[0], RTOP, BC[1]], 0, -150), rRound0: A("rRound0", [RLX.rBarS[0], 0.52, 6.2], 0, 90), rRound2: A("rRound2", [RLX.rBarB[0], 0.52, 8.2], 0, 90),
-  rBarB: A("rBarB", [BC[0], 0.52, 8.2], 0, 90),
-  sSheet: A("sSheet", [S0 - 13, 0.05, -5], 0, -120), sX: A("sX", [S0 - 13, 0.74, -0.5], 0, -150), sPen: A("sPen", [S0 - 12.5, 0.45, 2.9], 0, 90),
-  sWin: A("sWin", [S0 + 3, 11.4, WZ], 0, -100), sRoute: A("sRoute", [S0 + 2.5, 9.2, WZ + 0.3], 0, -110), sGear: A("sGear", [GP1[0], GP1[1] + 2.0, GP1[2]], 30, -100),
-  eChip: A("eChip", [EC, DIE_T, -8], 0, -150), eCity: A("eCity", [EC, HB + 1.3, 0], 0, -150), eWire: A("eWire", [EC - 2.3, TOP, 5.0], -60, -110),
-  eCheck: A("eCheck", [KX + 0.4, 11.6, KZ], 0, -100), eCheckOn: A("eCheckOn", [KX - 1.4, KL, KZ + 0.1], -90, 0),
+  aChip: A("aChip", [AX, DIE_T, -6], 0, -150), aStamp: A("aStamp", [STP[0], STP[1] + 2.4, STP[2]], 0, -90), aForm: A("aForm", [AFX, AF.yt, -11.2], 0, -90),
+  bTime: A("bTime", [BCX[0] - 0.8, 2.2, 0.6], 0, -110), bTimeCar: A("bTimeCar", [BCX[0] - 2.6, 1.2, 0.6], -40, -90), bPow: A("bPow", [BI.POW.gauge[0], 4.9, -0.9], 0, -110),
+  bGap: A("bGap", [BCX[2] - 0.9, 0.75, 2.3], 0, 100), bMatch: A("bMatch", [BCX[3] - 0.6, 3.8, -0.6], 0, -110),
+  cHouse: A("cHouse", [HCX, R2(HWY + 2.7), -0.5], 0, -110), cBar: A("cBar", [BPX - 1.8, BPY, BAZ], 0, 100), cBoard: A("cBoard", [CBX, R2(CF.yt), -1.0], 0, -90),
+  cCross4: A("cCross4", [CF.fx, CF.ys[4], CF.zf], -90, 0), cSign: A("cSign", [SGX, SGY, CF.zf], 90, 0),
+  dWall: A("dWall", [HC[0], WT, WZF], 0, -100), dHatch: A("dLid", [HC[0], HC[1] + HH, WZF], 0, -100), dProbe: A("dProbe", [PRX, PRY + 0.3, 3.0], 60, -90),
+  dChip: A("dChip", [KC[0], KT, KC[1] - KS], 0, -130), dTest: A("dTest", [TC[0], KT + 0.4, TC[1]], 60, -110), dTap: A("dTap", [PDX, 3.85, PZ1], 70, -60),
+  fRoute: A("fRoute", [FX, 0.3, 1.2], 0, 110), fSt0: A("fSt0", [FST[0], PLH + 0.5, 0], 0, 90), fSt3: A("fSt3", [FST[3], PLH + 1.4, 0], 0, 90),
+  fTest0: A("fTest0", [FTX[0], FTY + 0.8, 0], 0, -90), fTest1: A("fTest1", [FTX[1], FTY + 0.8, 0], 0, -90), fTest2: A("fTest2", [FTX[2], FTY + 0.8, 0], 0, -90),
+  eForm: A("eForm", [EFX, R2(EF.yt), -2.0], 0, -90), eSeal: A("eSeal", [ESX, ESY, EF.zf], 90, 0), eFile: A("eFile", [FL0, FLY + 0.3, FLZ], 0, -90), eFab: A("eFab", [R2((FB0 + FB1) / 2), FBH + 2.6, -1.25], 0, -110),
 });
 const model = {
-  name: "示意 IC 上游第 5 集 實體設計：晶片底板與藍圖文字稿、文字稿變標準小元件（轉換機、輸送帶、待擺放區）、都市式擺放與拉線、長線遲到與元件擠熱的取捨、小版圖與大版圖反覆調整、手繪打叉與設計軟體視窗、排好的電路圖與驗收打勾框",
+  name: "示意 IC 上游第 6 集 簽核與可測試設計：排好的電路圖與待簽核章型板、簽核四項小站台（時序、耗電、間距、對圖）、驗屋（房子、擋桿、驗收板打勾與紅叉、簽名章）、牆上檢修孔與晶片測試電路、測試電路在流程中的三個可能位置、驗收全綠後檔案飛向晶圓廠",
   unit: "示意", size: { w: 40, h: 24, r: 0.6, t: 30 }, palette, materials, partNames: {},
   layers, parts, anchors, actions,
-  pose: { yaw0: 0, yawIso: 0, drift: 0 }, camera: { stand: { d: 70, elev: 20, y: 11 } },
+  pose: { yaw0: 0, yawIso: 0, drift: 0 }, camera: { stand: { d: 64, elev: 36, y: 3 } },
   fx: { dpr: 1, srcPx: 30, shadows: 0, fog: false, dust: false, vaporSprites: false, shimmer: false },
-  info: { AX, TX, DX, LX, RX, SX, EX, ...info },
+  info: JSON.parse(JSON.stringify({ AX, BX, CX, DX, FX, EX, ...info }), (k, v) => (typeof v === "number" ? R2(v) : v)),
 };
 fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model, null, 1) + "\n");
-console.log(`model.json：${parts.length} 個零件、${layers.length} 層、${Object.keys(actions).length} 個動作`);
+
+// ── model-notes.md（給 genscript 用的速查）──
+const byPre = (p) => layers.map((l) => l.id).filter((id) => new RegExp(`^${p}[A-Z0-9]`).test(id));
+const actPre = (p) => Object.keys(actions).filter((id) => id.startsWith(p));
+const actLine = (id) => { const d = actions[id]; const x = d.type === "rotate" ? (d.level ? `平移 hold（SLIDE）` : d.angle !== undefined ? `轉到 ${d.angle}°${d.hold ? " hold" : "，until 後轉回"}` : d.swing ? `擺 ±${d.swing}°` : `轉 ${d.rps} rps`) : d.type === "pulse" ? (d.steady ? "穩亮" : `閃 ${d.freq}Hz`) : d.type === "flow" ? `${d.shape} 流${d.free ? "（free）" : ""}` : d.type; return `${id}（${x}）`; };
+const ST = [["a", "s1 鉤子", AX], ["b", "s2 簽核四項", BX], ["c", "s3 驗屋", CX], ["d", "s4 檢修孔", DX], ["f", "s5 先後", FX], ["e", "s6 收尾", EX]];
+const NI = model.info;
+const notes = [
+  "# tech-ic-signoff model 速查（gen-model.mjs 產生，勿手改）", "",
+  `零件 ${parts.length}、層 ${layers.length}、動作 ${Object.keys(actions).length}、錨點 ${Object.keys(anchors).length}。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。`,
+  "鏡頭建議（info.<站>.CAM：x, y, z, d, elev）；rotate 角度型動作的移動時間＝run 的 ramp 幀數（預設 THEME_3D.ops.ramp），開車、飛檔案建議 ramp 24–45。", "",
+];
+ST.forEach(([p, name, X]) => {
+  const k = p.toUpperCase(), I = NI[k];
+  notes.push(`## ${p}｜${name}（x ${X}）`);
+  notes.push(`- layers：${byPre(p).join("、")}`);
+  notes.push(`- actions：${actPre(p).map(actLine).join("、")}`);
+  notes.push(`- anchors：${Object.keys(anchors).filter((a) => a.startsWith(p)).join("、")}`);
+  notes.push(`- info.${k}：${JSON.stringify(I)}`);
+  notes.push("");
+});
+notes.push("## 用法提示",
+  "- 預設全部可見；要逐步出現的層（燈號 On/Ok/Late、勾、叉、章、測試方塊、光束、探針…）在 genscript 先 hid 再 pop。",
+  "- a：aStamp 用 drop(dy=info.A.STAMP_DROP_DY)；aForm pop。aSig0–2＋aWireGlow 讓電路板在動。",
+  "- b：四站 bTime/bPow/bGap/bMatch 可逐個 pop；bTimeLate 與 bTimeOk 疊在同一燈座（hide 切換，遲到＝bTimeLate＋bTimeLateBlink，準時＝bTimeOk＋bTimeOkGlow）；bTimeDrive 把小車開到終點（+info.B.TIME.carDX）；bPowNeedle 指針轉進綠區；bMatchSlide 把 bMatchOver 從藍圖滑到電路圖上；bGapRuler pop 量尺。",
+  "- c：cTick0–3 依序 pop、cCross4 先出現（cCrossBlink）＋cBar 出現＋cBarLower 放下（until＝升起）；之後 hide cCross4、pop cTick4、cSign 蓋章（drop）。",
+  "- d：dLidOpen 開蓋（until 後關回）；dProbeIn 探桿伸入 3.2（until 後退出），伸入後 pop dBeam＋dProbeLight；右半 dTestGlow、dTapSig 沿虛線跑；dTapNeedle 可 drop、dTapOk pop＋dTapOkGlow。",
+  "- f：fTest0/1/2 三個位置完全同款（同大小、同亮度），一次只 pop 一個（或依序換），不要用箭頭或推鏡強調其中一個；fFlow 是整條路線的方向，不屬於任何一個位置。",
+  "- e：eTick0–3＋eFormOk 全綠、eSeal drop 蓋章；eFileFly 拱形飛到碼頭（hold）、eChuteFlow 箭頭；到達後 pop eFabLit＋eFabGlow，eSmoke 煙。");
+fs.writeFileSync(path.join(HERE, "model-notes.md"), notes.join("\n") + "\n");
+console.log(`model.json：${parts.length} 個零件、${layers.length} 層、${Object.keys(actions).length} 個動作、${Object.keys(anchors).length} 個錨點`);
