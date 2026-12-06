@@ -1,6 +1,6 @@
 """tech-ic-tapeout 腳本產生器：python3 videos/tech-ic-tapeout/genscript.py → script.json＋_tts.txt（自動先跑 gen-model.mjs 產 model.json）
 科技透明圈 IC 上游系列第 7 集「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」。寫法照 tech-ic-signoff/genscript.py（IC-6）。
-念稿單一來源：script.md。步調 v8。畫面不放公司名與 LOGO、不放數字。"""
+念稿單一來源：script.md。步調 v8。s5 的 tp-mpw 卡附台積電官方 LOGO（Andy 12-07）、不放數字。"""
 import json, re, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = "tech-ic-tapeout"

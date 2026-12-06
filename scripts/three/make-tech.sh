@@ -17,6 +17,7 @@ for a in "$@"; do case $a in
 cd "$(dirname "$0")/../.."
 V=videos/$SLUG; PUB=public/audio/$SLUG; LOGD=out/$SLUG-make; mkdir -p "$LOGD" out
 [ -f $V/script.json ] || { echo "找不到 $V/script.json"; exit 2; }
+node scripts/hook-gate.mjs "$SLUG" || { echo "hook-gate 不通過（#145 鉤子試問法），不渲染"; exit 1; }
 
 STEP=""; LOG=""
 fail() { echo "✖ 失敗於「$STEP」，log：$LOG"; [ -f "$LOG" ] && tail -n 15 "$LOG"; exit 1; }

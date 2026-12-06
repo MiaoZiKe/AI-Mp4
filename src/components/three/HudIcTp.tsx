@@ -4,6 +4,7 @@ import React from "react";
 import { FONT_ZH } from "../../theme";
 import { H, L, CARD_HEAD, CARD_CONTENT_TOP, cardTitleBox } from "./hudSkin";
 import { EASE, tween } from "../anim";
+import { LogoSvg, logoW } from "./Brand";
 import type { Model3D, Overlay3D, State3D } from "./engine";
 
 const zh = (px: number, color: string = H.text, w = 800): React.CSSProperties => ({ fontFamily: FONT_ZH, fontSize: Math.max(px, 32), fill: color, color, fontWeight: w, whiteSpace: "nowrap" });
@@ -49,7 +50,7 @@ const Slide: React.FC<{ x: number; y: number; c: string; a: number }> = ({ x, y,
 const Factory: React.FC<{ x: number; y: number; a: number; lit?: boolean }> = ({ x, y, a, lit }) => (<g opacity={a}>
   <rect x={x} y={y + 40} width={160} height={100} fill="#C9D2DE" stroke={DARK} strokeWidth={3} /><rect x={x + 112} y={y} width={22} height={50} fill="#8E9BB0" stroke={DARK} strokeWidth={3} />
   {[0, 1, 2].map((i) => <rect key={i} x={x + 16 + i * 46} y={y + 66} width={32} height={30} fill={lit ? "#FFE9A8" : "#BCD9F2"} stroke={DARK} strokeWidth={2} />)}</g>);
-const FileIc: React.FC<{ x: number; y: number; a: number }> = ({ x, y, a }) => (<g opacity={a}><rect x={x} y={y} width={90} height={110} fill={PAPER} stroke={DARK} strokeWidth={3} /><rect x={x + 26} y={y + 38} width={38} height={38} fill="#9FB0CE" stroke={DARK} strokeWidth={2} />
+const FileIc: React.FC<{ x: number; y: number; a: number; s?: number }> = ({ x, y, a, s = 1 }) => (<g opacity={a} transform={`translate(${x},${y}) scale(${s}) translate(${-x},${-y})`}><rect x={x} y={y} width={90} height={110} fill={PAPER} stroke={DARK} strokeWidth={3} /><rect x={x + 26} y={y + 38} width={38} height={38} fill="#9FB0CE" stroke={DARK} strokeWidth={2} />
   {[0, 1, 2].map((i) => <line key={i} x1={x + 14} x2={x + 76} y1={y + 16 + i * 0} y2={y + 16} stroke={STEEL} strokeWidth={3} />)}</g>);
 
 const Hook: React.FC<P> = ({ o, f, k }) => {
@@ -66,7 +67,7 @@ const Hook: React.FC<P> = ({ o, f, k }) => {
 const Submit: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, fl = on(f, T(o, "file")), gv = on(f, T(o, "give")), tp = on(f, T(o, "tape")), md = on(f, T(o, "mold")), mk = on(f, T(o, "mask"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <FileIc x={70} y={CT + 30} a={al(fl)} /><Lbl x={115} y={CT + 246} t="驗收過的檔案" a={fl} anchor="middle" px={32} />
+    <FileIc x={40} y={CT + 30} a={al(fl)} s={1.5} /><Lbl x={107} y={CT + 246} t="驗收過的檔案" a={fl} anchor="middle" px={32} />
     <Arr x1={190} y={CT + 85} x2={330} c={BLUE} w={6} />
     <Factory x={350} y={CT + 10} a={al(gv)} /><Lbl x={430} y={CT + 246} t="晶圓廠" a={gv} anchor="middle" />
     <Pill x={560} y={CT + 14} w={150} t="投片" a={tp} px={38} />
@@ -110,14 +111,14 @@ const Mpw: React.FC<P> = ({ o, f, k }) => {
     <Lbl x={355} y={CT + 246} t="同一套光罩" a={pl} anchor="middle" />
     <g opacity={al(sh)}>{cs.map((c, i) => <g key={i}><Coins x={570 + i * 72} y={CT + 150} n={2} a={1} w={50} /><rect x={570 + i * 72} y={CT + 160} width={50} height={14} fill={c} /></g>)}</g>
     <Lbl x={720} y={CT + 246} t="像共乘分攤車資" a={sh} anchor="middle" />
-    <Pill x={640} y={CT + 14} w={290} t="多案共乘 MPW" a={mp} px={34} />
-    <Lbl x={780} y={CT + 112} t="台積電官網" a={yr} anchor="middle" px={32} />
+    <Pill x={540} y={CT + 14} w={270} t="多案共乘 MPW" a={mp} px={34} />
+    <g><rect x={824} y={CT + 14} width={112} height={84} fill="#FFFFFF" stroke={yr > 0.5 ? H.amber : "#9AA3B2"} strokeWidth={yr > 0.5 ? 5 : 1.5} /><LogoSvg id="tsmc" x={824 + (112 - logoW("tsmc", 64)) / 2} y={CT + 24} h={64} /></g>
   </Sv></Card>);
 };
 const End: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, sn = on(f, T(o, "sent")), wt = on(f, T(o, "wait")), kw = on(f, T(o, "kw")), sd = on(f, T(o, "send"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <FileIc x={40} y={CT + 30} a={al(sn)} /><Arr x1={150} y={CT + 85} x2={250} c={BLUE} w={6} /><Factory x={260} y={CT + 10} a={al(sn)} lit />
+    <FileIc x={40} y={CT + 30} a={al(sn)} s={1.2} /><Arr x1={160} y={CT + 85} x2={250} c={BLUE} w={6} /><Factory x={260} y={CT + 10} a={al(sn)} lit />
     <Lbl x={200} y={CT + 246} t="檔案交出去" a={sn} anchor="middle" />
     <g opacity={al(wt)}>{[0, 1, 2].map((i) => <rect key={i} x={470 + i * 40} y={CT + 100} width={30} height={30} fill="#1D2433" stroke={DARK} strokeWidth={3} />)}<text x={490} y={CT + 86} style={zh(40, BLUE, 900)}>？</text></g>
     <Lbl x={530} y={CT + 246} t="等第一批晶片" a={wt} anchor="middle" px={32} />
