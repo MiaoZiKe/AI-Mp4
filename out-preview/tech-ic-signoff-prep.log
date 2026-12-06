@@ -9,8 +9,8 @@ exit 0
 == node scripts/tts-take.mjs tech-ic-signoff --resplit
 = 沿用整篇原始音檔 public/audio/tech-ic-signoff/.take-901a8544ee.raw.wav（念稿、音色、提示都沒變；--resplit 重切）
 ▶ CTC 強制對齊 1 幕（.venv/bin/python scripts/fa.py）…
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 7755.38it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 6557.18it/s]
   fa take: 197/197 字，信心 0.941
 
 幕   秒    信心(最低)  之後停頓
@@ -28,7 +28,7 @@ exit 0
 > NODE_USE_ENV_PROXY=1 node scripts/align.mjs tech-ic-signoff --force
 
 ▶ CTC 強制對齊 6 幕（.venv/bin/python scripts/fa.py）…
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 5074.12it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 6462.74it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
   fa s1: 26/26 字，信心 0.933
   fa s2: 49/49 字，信心 0.914
@@ -291,10 +291,8 @@ exit 0
 ⚠ 版面［主素材邊緣］section「驗屋：一項項打勾」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 730–740 幀）
 ⚠ 版面［主素材邊緣］section「預留檢修孔＝先留測試電路」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 742–848 幀）
 ⚠ 版面［主素材邊緣］section「預留檢修孔＝先留測試電路」 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 934–983 幀）
-✖ 版面［引線穿過標籤］標籤「間距」的引線穿過 標籤「時序」（第 487–494 幀）
-✖ 版面［引線穿過標籤］標籤「對圖」的引線穿過 標籤「耗電」（第 487–494 幀）
-2 error(s), 222 warning(s)，7 幕，配音版估 51 秒
-exit 1
+0 error(s), 222 warning(s)，7 幕，配音版估 51 秒
+exit 0
 == python3 scripts/three/pace-check.py tech-ic-signoff --profile=v8
   鏡頭（非 hl 的 cue＋幕首）共 7 段
 ✔ 語速 tech-ic-signoff：含停頓 4.64 字/秒；念完到換幕 0.73–0.80 秒（中位 0.73）；atempo 1.0
