@@ -1,0 +1,2285 @@
+{
+ "slug": "tech-ic-verify",
+ "title": "IC 上游第 4 集：反覆檢查，設計最花時間的一關（科技透明圈）",
+ "asOf": "2026/12/06",
+ "stage": "three",
+ "styleVersion": 3,
+ "seriesFirst": true,
+ "_開場豁免": "IC 上游系列主線第 4 集：開場用鉤子大字（#104 精神，不說前一集／上集）→ kicker 寫「IC 上游系列」。validate-three 開場三條（接上集、問號 4 秒內、kicker 接上集）若報錯照 IC-3 記錄、請上級裁定，不改念稿",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "IC 上游：反覆檢查",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "最花時間的是？",
+    "en": "VERIFICATION",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "sim",
+    "label": "模擬",
+    "en": "SIMULATION",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "proof",
+    "label": "校對比喻",
+    "en": "PROOFREADING",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "mask",
+    "label": "光罩重做",
+    "en": "RESPIN",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "ratio",
+    "label": "工時占比",
+    "en": "EFFORT SHARE",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "eda",
+    "label": "設計軟體",
+    "en": "EDA",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "晶片校對",
+    "en": "CHIP CHECK",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "設計晶片",
+   "最花時間的是？"
+  ],
+  "sub": "檢查",
+  "frame": 110
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "設計一顆晶片，最花時間的不是畫，是檢查。",
+   "tts": "設計一顆晶片，最花時間的不是畫，是檢查。",
+   "subtitle": {
+    "zh": "設計一顆晶片\n最花時間的\n不是畫\n是檢查。",
+    "en": "Designing a chip, | what takes the most time | isn't the drawing, | it's the checking."
+   },
+   "keywords": [
+    "驗證",
+    "檢查"
+   ],
+   "cues": [
+    {
+     "id": "chip",
+     "text": "設計一顆晶片",
+     "hl": true
+    },
+    {
+     "id": "most",
+     "text": "最花時間",
+     "hl": true
+    },
+    {
+     "id": "draw",
+     "text": "不是畫",
+     "hl": true
+    },
+    {
+     "id": "check",
+     "text": "是檢查",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "hook": {
+     "kicker": "IC 上游系列",
+     "title": "設計晶片最花時間的是檢查",
+     "size": 56,
+     "top": 196
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 0,
+      "y": 0.6,
+      "d": 92.0,
+      "elev": 55
+     },
+     {
+      "at": "start",
+      "dur": 80,
+      "x": 0,
+      "y": 0.6,
+      "d": 66.0,
+      "elev": 66
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "iv-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "晶片設計最花時間的是？",
+      "tag": "驗證",
+      "t": {
+       "chip": {
+        "at": "chip"
+       },
+       "most": {
+        "at": "most"
+       },
+       "draw": {
+        "at": "draw"
+       },
+       "check": {
+        "at": "check"
+       }
+      },
+      "cut": true
+     }
+    ],
+    "shift": [
+     {
+      "layer": "aFloor",
+      "at": "s2:start",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aFloor",
+      "at": "s6:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aChip",
+      "at": "s2:start",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aChip",
+      "at": "s6:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aPaper",
+      "at": "s2:start",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aPaper",
+      "at": "s6:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aBpL",
+      "at": "s2:start",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aBpL",
+      "at": "s6:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aWire",
+      "at": "s2:start",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aWire",
+      "at": "s6:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLamp",
+      "at": "s2:start",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLamp",
+      "at": "s6:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLG0",
+      "at": "s2:start",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLG0",
+      "at": "s6:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLG1",
+      "at": "s2:start",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLG1",
+      "at": "s6:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLG2",
+      "at": "s2:start",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLG2",
+      "at": "s6:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLG3",
+      "at": "s2:start",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLG3",
+      "at": "s6:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLG4",
+      "at": "s2:start",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLG4",
+      "at": "s6:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLG5",
+      "at": "s2:start",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aLG5",
+      "at": "s6:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aMag",
+      "at": "s2:start",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aMag",
+      "at": "s6:start",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tFloor",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tFloor",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tFloor",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tChip",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tChip",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tChip",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tConv",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tConv",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tConv",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tHop",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tHop",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tHop",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBoard",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBoard",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBoard",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG0",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG0",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG0",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG1",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG1",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG1",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG2",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG2",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG2",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG3",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG3",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG3",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG4",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG4",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG4",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG5",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG5",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tG5",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tR3",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tR3",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tR3",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBad3",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBad3",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBad3",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tFix3",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tFix3",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tFix3",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSoft",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSoft",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSoft",
+      "at": "s7:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pFloor",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pFloor",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pP0",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pP0",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pP1",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pP1",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pP2",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pP2",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pPen",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pPen",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pBase",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pBase",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pB0",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pB0",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pB1",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pB1",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pB2",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pB2",
+      "at": "s4:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mFloor",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mFloor",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mTray",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mTray",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mChip",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mChip",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mDef",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mDef",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mStand",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mStand",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mOld",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mOld",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mNew",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mNew",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mX",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mX",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mLoop",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mLoop",
+      "at": "s5:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aPaper",
+      "at": "s1:start-40",
+      "until": "s1:chip",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "aPaper",
+      "at": "s1:start-40",
+      "until": "s1:chip",
+      "dur": 22,
+      "dy": -0.5
+     },
+     {
+      "layer": "aPaper",
+      "at": "s1:chip+21",
+      "until": "s1:chip+24",
+      "dur": 3,
+      "dy": -0.03
+     },
+     {
+      "layer": "aBpL",
+      "at": "s1:start-40",
+      "until": "s1:draw",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "aBpL",
+      "at": "s1:start-40",
+      "until": "s1:chip",
+      "dur": 22,
+      "dy": -0.5
+     },
+     {
+      "layer": "aBpL",
+      "at": "s1:chip+21",
+      "until": "s1:chip+24",
+      "dur": 3,
+      "dy": -0.03
+     },
+     {
+      "layer": "tG0",
+      "at": "s1:start-40",
+      "until": "s2:input",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tG1",
+      "at": "s1:start-40",
+      "until": "s2:input+8",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tG2",
+      "at": "s1:start-40",
+      "until": "s2:input+16",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tG3",
+      "at": "s1:start-40",
+      "until": "s2:right+8",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tG4",
+      "at": "s1:start-40",
+      "until": "s2:right+16",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tG5",
+      "at": "s1:start-40",
+      "until": "s2:right+24",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tR3",
+      "at": "s1:start-40",
+      "until": "s2:input+24",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "tR3",
+      "at": "s2:right+6",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "tBad3",
+      "at": "s2:right+6",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tFix3",
+      "at": "s1:start-40",
+      "until": "s2:right+6",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tSoft",
+      "at": "s1:start-40",
+      "until": "s6:soft",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "tSoft",
+      "at": "s1:start-40",
+      "until": "s6:soft",
+      "dur": 20,
+      "dy": 2.5
+     },
+     {
+      "layer": "tSoft",
+      "at": "s6:soft+19",
+      "until": "s6:soft+22",
+      "dur": 3,
+      "dy": 0.05
+     },
+     {
+      "layer": "pP0",
+      "at": "s1:start-40",
+      "until": "s3:book",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "pP0",
+      "at": "s1:start-40",
+      "until": "s3:book",
+      "dur": 16,
+      "dy": 2.5
+     },
+     {
+      "layer": "pP0",
+      "at": "s3:book+15",
+      "until": "s3:book+18",
+      "dur": 3,
+      "dy": 0.03
+     },
+     {
+      "layer": "pP1",
+      "at": "s1:start-40",
+      "until": "s3:p2",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "pP1",
+      "at": "s1:start-40",
+      "until": "s3:p2",
+      "dur": 16,
+      "dy": 2.5
+     },
+     {
+      "layer": "pP1",
+      "at": "s3:p2+15",
+      "until": "s3:p2+18",
+      "dur": 3,
+      "dy": 0.03
+     },
+     {
+      "layer": "pP2",
+      "at": "s1:start-40",
+      "until": "s3:p3",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "pP2",
+      "at": "s1:start-40",
+      "until": "s3:p3",
+      "dur": 16,
+      "dy": 2.5
+     },
+     {
+      "layer": "pP2",
+      "at": "s3:p3+15",
+      "until": "s3:p3+18",
+      "dur": 3,
+      "dy": 0.03
+     },
+     {
+      "layer": "pB0",
+      "at": "s1:start-40",
+      "until": "s3:late",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pB0",
+      "at": "s1:start-40",
+      "until": "s3:late",
+      "dur": 20,
+      "dy": -2.2
+     },
+     {
+      "layer": "pB0",
+      "at": "s3:late+19",
+      "until": "s3:late+22",
+      "dur": 3,
+      "dy": -0.04
+     },
+     {
+      "layer": "pB1",
+      "at": "s1:start-40",
+      "until": "s3:late+12",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pB1",
+      "at": "s1:start-40",
+      "until": "s3:late+12",
+      "dur": 20,
+      "dy": -4.2
+     },
+     {
+      "layer": "pB1",
+      "at": "s3:late+31",
+      "until": "s3:late+34",
+      "dur": 3,
+      "dy": -0.04
+     },
+     {
+      "layer": "pB2",
+      "at": "s1:start-40",
+      "until": "s3:cost",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pB2",
+      "at": "s1:start-40",
+      "until": "s3:cost",
+      "dur": 20,
+      "dy": -7.199999999999999
+     },
+     {
+      "layer": "pB2",
+      "at": "s3:cost+19",
+      "until": "s3:cost+22",
+      "dur": 3,
+      "dy": -0.04
+     },
+     {
+      "layer": "mDef",
+      "at": "s1:start-40",
+      "until": "s4:found",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "mX",
+      "at": "s1:start-40",
+      "until": "s4:mask",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "mX",
+      "at": "s4:mask+14",
+      "until": "s8:start+400",
+      "dur": 26,
+      "dx": -26.0
+     },
+     {
+      "layer": "mOld",
+      "at": "s4:mask+14",
+      "until": "s8:start+400",
+      "dur": 26,
+      "dx": -26.0
+     },
+     {
+      "layer": "mX",
+      "at": "s4:mask+40",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "mOld",
+      "at": "s4:mask+40",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "mNew",
+      "at": "s1:start-40",
+      "until": "s4:tmpl-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mNew",
+      "at": "s1:start-40",
+      "until": "s4:tmpl",
+      "dur": 28,
+      "dx": 24.0
+     },
+     {
+      "layer": "mNew",
+      "at": "s4:tmpl+27",
+      "until": "s4:tmpl+30",
+      "dur": 3,
+      "dx": 0.05
+     },
+     {
+      "layer": "mLoop",
+      "at": "s1:start-40",
+      "until": "s4:again",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "aMag",
+      "at": "s1:start-40",
+      "until": "s5:share",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "aMag",
+      "at": "s6:start",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aMag",
+      "at": "s5:team",
+      "until": "s8:start+400",
+      "dur": 66,
+      "dx": 6.5,
+      "dz": 4.5
+     },
+     {
+      "layer": "aLG0",
+      "at": "s1:start-40",
+      "until": "s7:ok+0",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "aLG1",
+      "at": "s1:start-40",
+      "until": "s7:ok+6",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "aLG2",
+      "at": "s1:start-40",
+      "until": "s7:ok+12",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "aLG3",
+      "at": "s1:start-40",
+      "until": "s7:ok+18",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "aLG4",
+      "at": "s1:start-40",
+      "until": "s7:ok+24",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "aLG5",
+      "at": "s1:start-40",
+      "until": "s7:ok+30",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "aPaper",
+      "at": "s7:lay",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 14
+     },
+     {
+      "layer": "aBpL",
+      "at": "s7:lay+4",
+      "until": "s8:start+400",
+      "opacity": 0,
+      "dur": 14
+     },
+     {
+      "layer": "aWire",
+      "at": "s1:start-40",
+      "until": "s7:lay+6",
+      "opacity": 0,
+      "dur": 14
+     }
+    ]
+   },
+   "durationSec": 3.82,
+   "holdSec": 0.55,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s2",
+   "beat": "sim",
+   "para": 2,
+   "narration": "藍圖寫完，工程師要在電腦裡模擬很多狀況，確認不管輸入什麼，結果都是對的。",
+   "tts": "藍圖寫完，工程師要在電腦裡模擬很多狀況，確認不管輸入什麼，結果都是對的。",
+   "subtitle": {
+    "zh": "藍圖寫完\n工程師要在電腦裡\n模擬很多狀況\n確認不管輸入什麼\n結果都是對的。",
+    "en": "Once the blueprint is written, | engineers, on a computer, | simulate many situations | to confirm that whatever goes in, | the result is right."
+   },
+   "keywords": [
+    "模擬",
+    "驗證"
+   ],
+   "cues": [
+    {
+     "id": "bp",
+     "text": "藍圖寫完",
+     "hl": true
+    },
+    {
+     "id": "eng",
+     "text": "工程師",
+     "hl": true
+    },
+    {
+     "id": "sim",
+     "text": "模擬很多狀況",
+     "hl": true
+    },
+    {
+     "id": "input",
+     "text": "不管輸入什麼",
+     "hl": true
+    },
+    {
+     "id": "right",
+     "text": "結果都是對的",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "半導體產業分析電子報、設計軟體業者驗證部落格"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "sim",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 60.5,
+      "y": 1.5,
+      "d": 86.0,
+      "elev": 42
+     },
+     {
+      "at": "input",
+      "dur": 24,
+      "x": 67.0,
+      "y": 4.2,
+      "d": 62.0,
+      "elev": 18
+     }
+    ],
+    "run": [
+     {
+      "id": "tBelt",
+      "at": "sim",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "tInA",
+      "at": "sim",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "tInC",
+      "at": "sim",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "tInD",
+      "at": "sim",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "tOut",
+      "at": "input-10",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "tGreen",
+      "at": "input",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "tRed",
+      "at": "input+24",
+      "ramp": 4,
+      "until": "s2:right+6"
+     }
+    ],
+    "labels": [
+     {
+      "part": "tConv",
+      "text": "測試資料",
+      "en": "Test inputs",
+      "color": "amber",
+      "at": "sim",
+      "until": "s2:input+8",
+      "cut": true
+     },
+     {
+      "part": "tBoard",
+      "text": "輸出對答案",
+      "en": "Check output",
+      "color": "blue",
+      "at": "input",
+      "until": "s2:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "iv-sim",
+      "at": "voice-3",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "電腦裡模擬：輸入 → 藍圖 → 對答案",
+      "tag": "示意",
+      "t": {
+       "bp": {
+        "at": "bp"
+       },
+       "eng": {
+        "at": "eng"
+       },
+       "sim": {
+        "at": "sim"
+       },
+       "input": {
+        "at": "input"
+       },
+       "right": {
+        "at": "right"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.85,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s3",
+   "beat": "proof",
+   "para": 3,
+   "narration": "像出書前校對，寫完只是開始。一校二校三校，錯字抓得越晚，改起來越貴。",
+   "tts": "像出書前校對，寫完只是開始。一校二校三校，錯字抓得越晚，改起來越貴。",
+   "subtitle": {
+    "zh": "像出書前校對\n寫完只是開始\n一校二校三校\n錯字抓得越晚\n改起來越貴。",
+    "en": "Like proofreading before a book is printed, | finishing the draft is only the start. | First, second, third proofs: | the later a typo is caught, | the more it costs to fix."
+   },
+   "keywords": [
+    "校對",
+    "比喻"
+   ],
+   "cues": [
+    {
+     "id": "book",
+     "text": "出書前校對",
+     "hl": true
+    },
+    {
+     "id": "start",
+     "text": "只是開始",
+     "hl": true
+    },
+    {
+     "id": "p1",
+     "text": "一校",
+     "hl": true
+    },
+    {
+     "id": "p2",
+     "text": "二校",
+     "hl": true
+    },
+    {
+     "id": "p3",
+     "text": "三校",
+     "hl": true
+    },
+    {
+     "id": "late",
+     "text": "抓得越晚",
+     "hl": true
+    },
+    {
+     "id": "cost",
+     "text": "越貴",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫，不是量測"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "proof",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 119.0,
+      "y": 1.0,
+      "d": 62.0,
+      "elev": 58
+     },
+     {
+      "at": "late",
+      "dur": 24,
+      "x": 120.5,
+      "y": 2.0,
+      "d": 74.0,
+      "elev": 42
+     }
+    ],
+    "run": [
+     {
+      "id": "pCost",
+      "at": "cost+12",
+      "ramp": 6,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "pBase",
+      "text": "改錯成本（示意）",
+      "en": "Cost to fix",
+      "color": "amber",
+      "at": "late",
+      "until": "s3:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "iv-proof",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "出書前校對：越晚抓越貴",
+      "tag": "比喻",
+      "t": {
+       "book": {
+        "at": "book"
+       },
+       "start": {
+        "at": "start"
+       },
+       "p1": {
+        "at": "p1"
+       },
+       "p2": {
+        "at": "p2"
+       },
+       "p3": {
+        "at": "p3"
+       },
+       "late": {
+        "at": "late"
+       },
+       "cost": {
+        "at": "cost"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.28,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s4",
+   "beat": "mask",
+   "para": 4,
+   "narration": "晶片更狠。做出來才發現錯，就得重做光罩，也就是印電路圖案的模板。再跑一輪，賠上的是時間和大筆費用。",
+   "tts": "晶片更狠。做出來才發現錯，就得重做光照，也就是印電路圖案的模板。再跑一輪，賠上的是時間和大筆費用。",
+   "subtitle": {
+    "zh": "晶片更狠\n做出來才發現錯\n就得重做光罩\n也就是\n印電路圖案的模板\n再跑一輪\n賠上的是\n時間和大筆費用。",
+    "en": "Chips are harsher. | Find a mistake only after it's made, | and the photomask must be redone, | that is, | the template that prints the circuit pattern. | Run it all again, | and what you lose is | time and a lot of money."
+   },
+   "keywords": [
+    "光罩",
+    "重跑"
+   ],
+   "cues": [
+    {
+     "id": "harsh",
+     "text": "晶片更狠",
+     "hl": true
+    },
+    {
+     "id": "found",
+     "text": "才發現錯",
+     "hl": true
+    },
+    {
+     "id": "mask",
+     "text": "重做光罩",
+     "hl": true
+    },
+    {
+     "id": "tmpl",
+     "text": "印電路圖案的模板",
+     "hl": true
+    },
+    {
+     "id": "again",
+     "text": "再跑一輪",
+     "hl": true
+    },
+    {
+     "id": "money",
+     "text": "大筆費用",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "WikiChip（晶片重做條目）、半導體產業分析電子報"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "mask",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 180,
+      "y": 3.6,
+      "d": 72.0,
+      "elev": 26
+     },
+     {
+      "at": "again",
+      "dur": 24,
+      "x": 180,
+      "y": 2.0,
+      "d": 78.0,
+      "elev": 48
+     }
+    ],
+    "run": [
+     {
+      "id": "mDefBlink",
+      "at": "found",
+      "ramp": 4,
+      "until": "s5:start"
+     },
+     {
+      "id": "mLoopF",
+      "at": "again",
+      "ramp": 6,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "mDef",
+      "text": "做好才發現錯",
+      "en": "Defect",
+      "color": "amber",
+      "at": "found",
+      "until": "s4:tmpl-4",
+      "cut": true
+     },
+     {
+      "part": "mNew",
+      "text": "新光罩（電路模板）",
+      "en": "New photomask",
+      "color": "blue",
+      "at": "tmpl+12",
+      "until": "s4:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "iv-mask",
+      "at": "voice-3",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "做出來才發現錯：光罩重做、再跑一輪",
+      "tag": "示意",
+      "t": {
+       "harsh": {
+        "at": "harsh"
+       },
+       "found": {
+        "at": "found"
+       },
+       "mask": {
+        "at": "mask"
+       },
+       "tmpl": {
+        "at": "tmpl"
+       },
+       "again": {
+        "at": "again"
+       },
+       "money": {
+        "at": "money"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 8.97,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s5",
+   "beat": "ratio",
+   "para": 5,
+   "narration": "所以業界調查顯示，檢查占的工時，最高可達七成。也就是設計團隊的時間，大半花在找錯。",
+   "tts": "所以業界調查顯示，檢查占的工時，最高可達七成。也就是設計團隊的時間，大半花在找錯。",
+   "subtitle": {
+    "zh": "所以業界調查顯示\n檢查占的工時\n最高可達七成\n也就是\n設計團隊的時間\n大半花在找錯。",
+    "en": "So industry surveys show | checking's share of work hours | can reach up to seventy percent. | In other words, | of a design team's time, | most goes into finding errors."
+   },
+   "keywords": [
+    "最高約七成",
+    "非平均"
+   ],
+   "cues": [
+    {
+     "id": "survey",
+     "text": "業界調查",
+     "hl": true
+    },
+    {
+     "id": "share",
+     "text": "檢查占的工時",
+     "hl": true
+    },
+    {
+     "id": "seven",
+     "text": "七成",
+     "hl": true
+    },
+    {
+     "id": "team",
+     "text": "設計團隊",
+     "hl": true
+    },
+    {
+     "id": "most",
+     "text": "大半花在找錯",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "產業分析電子報 2026/5、設計軟體業者部落格"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "ratio",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 0,
+      "y": 0.6,
+      "d": 62.0,
+      "elev": 78
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "iv-ratio",
+      "at": "start",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "檢查占工時：最高約七成",
+      "tag": "業界調查",
+      "t": {
+       "survey": {
+        "at": "survey"
+       },
+       "share": {
+        "at": "share"
+       },
+       "seven": {
+        "at": "seven"
+       },
+       "team": {
+        "at": "team"
+       },
+       "most": {
+        "at": "most"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.62,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s6",
+   "beat": "eda",
+   "para": 6,
+   "narration": "找錯用的也是設計軟體，新思、益華、西門子都有在賣。",
+   "tts": "找錯用的也是設計軟體，新思、益華、西門子都有在賣。",
+   "subtitle": {
+    "zh": "找錯用的\n也是設計軟體\n新思 益華\n西門子\n都有在賣。",
+    "en": "What finds the errors | is design software too; | Synopsys, Cadence, | Siemens | all sell it."
+   },
+   "keywords": [
+    "設計軟體"
+   ],
+   "cues": [
+    {
+     "id": "find",
+     "text": "找錯用的",
+     "hl": true
+    },
+    {
+     "id": "soft",
+     "text": "設計軟體",
+     "hl": true
+    },
+    {
+     "id": "syn",
+     "text": "新思",
+     "hl": true
+    },
+    {
+     "id": "cad",
+     "text": "益華",
+     "hl": true
+    },
+    {
+     "id": "sie",
+     "text": "西門子",
+     "hl": true
+    },
+    {
+     "id": "sell",
+     "text": "都有在賣",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "各家設計軟體官網產品頁"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "eda",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 59.0,
+      "y": 5.0,
+      "d": 68.0,
+      "elev": 24
+     }
+    ],
+    "run": [
+     {
+      "id": "tSoftGear",
+      "at": "soft",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "tBelt",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "tInA",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "tInC",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "tInD",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "tOut",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "tGreen",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "tSoft",
+      "text": "設計軟體（示意）",
+      "en": "Design software",
+      "color": "blue",
+      "at": "soft",
+      "until": "s6:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "iv-eda",
+      "at": "voice-3",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "找錯也靠設計軟體",
+      "tag": "設計軟體",
+      "t": {
+       "find": {
+        "at": "find"
+       },
+       "soft": {
+        "at": "soft"
+       },
+       "syn": {
+        "at": "syn"
+       },
+       "cad": {
+        "at": "cad"
+       },
+       "sie": {
+        "at": "sie"
+       },
+       "sell": {
+        "at": "sell"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.74,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s7",
+   "beat": "end",
+   "para": 7,
+   "narration": "確認沒錯，藍圖才能排成真正的電路。留言「晶片校對」，我把完整解說傳給你。",
+   "tts": "確認沒錯，藍圖才能排成真正的電路。留言「晶片校對」，我把完整解說傳給你。",
+   "subtitle": {
+    "zh": "確認沒錯\n藍圖才能排成\n真正的電路\n留言「晶片校對」\n我把完整解說\n傳給你。",
+    "en": "Once it's confirmed correct, | the blueprint can be laid out | as a real circuit. | Comment \"chip proofreading\" | and I'll send you | the full explainer."
+   },
+   "keywords": [
+    "晶片校對"
+   ],
+   "cues": [
+    {
+     "id": "ok",
+     "text": "確認沒錯",
+     "hl": true
+    },
+    {
+     "id": "lay",
+     "text": "排成",
+     "hl": true
+    },
+    {
+     "id": "real",
+     "text": "真正的電路",
+     "hl": true
+    },
+    {
+     "id": "kw",
+     "text": "晶片校對",
+     "hl": true
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "end",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 0,
+      "y": 0.6,
+      "d": 66.0,
+      "elev": 66
+     }
+    ],
+    "run": [
+     {
+      "id": "aLampOk",
+      "at": "ok",
+      "ramp": 6,
+      "until": "s8:start+90"
+     },
+     {
+      "id": "aWireGlow",
+      "at": "real",
+      "ramp": 8,
+      "until": "s8:start+90"
+     },
+     {
+      "id": "aSig0",
+      "at": "real",
+      "ramp": 8,
+      "until": "s8:start+90"
+     },
+     {
+      "id": "aSig1",
+      "at": "real+10",
+      "ramp": 8,
+      "until": "s8:start+90"
+     }
+    ],
+    "labels": [
+     {
+      "part": "aWire",
+      "text": "實際走線（示意）",
+      "en": "Real wiring",
+      "color": "blue",
+      "at": "real",
+      "until": "s7:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "iv-end",
+      "at": "start",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "確認沒錯，藍圖才排成電路",
+      "tag": "留言",
+      "t": {
+       "ok": {
+        "at": "ok"
+       },
+       "lay": {
+        "at": "lay"
+       },
+       "real": {
+        "at": "real"
+       },
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.47,
+   "holdSec": 0.55,
+   "headSec": 0.15
+  },
+  {
+   "id": "s8",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "trail": [
+      "電腦裡模擬很多輸入",
+      "錯越早抓越省"
+     ],
+     "comment": "晶片校對",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}
