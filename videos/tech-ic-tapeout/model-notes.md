@@ -1,0 +1,67 @@
+# tech-ic-tapeout model 速查（gen-model.mjs 產生，勿手改）
+
+零件 541、層 94、動作 39、錨點 36。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
+鏡頭建議（info.<站>.CAM：x, y, z, d, elev）；rotate 角度型動作的移動時間＝run 的 ramp 幀數（預設 THEME_3D.ops.ramp），開車、飛檔案建議 ramp 24–45。
+
+## h｜s1/s4 花錢（x 360）
+- layers：hFloor、hGhost、hCoin0、hCoin1、hCoin2、hCoin3、hCoin4
+- actions：
+- anchors：hGhost、hCoin4
+- info.H：{"X":360,"GHOST":[367,0],"COIN":[347,360],"CAM":{"x":358,"y":3.2,"z":0,"d":62,"elev":34}}
+
+## g｜s3 光罩（x 420）
+- layers：gFloor、gTray、gP0、gP1、gP2、gP3、gP4、gP5
+- actions：
+- anchors：gP5、gTray
+- info.G：{"X":420,"TRAY":[421.5,-3],"CAM":{"x":423,"y":4.6,"z":0,"d":62,"elev":28}}
+
+## i｜s5 拼團（x 480）
+- layers：iFloor、iPlate、iD0、iD1、iD2、iD3、iFull、iSh0、iSh1、iSh2、iSh3
+- actions：
+- anchors：iPlate、iFull、iShare
+- info.I：{"X":480,"PLATE":[483,-3],"FULL":[468,1.2],"CAM":{"x":479,"y":4.6,"z":0,"d":66,"elev":28}}
+
+## a｜s1 鉤子（x 0）
+- layers：aFloor、aChip、aCity、aWire、aStamp、aForm
+- actions：aWireGlow（穩亮）、aSig0（dot 流）、aSig1（dot 流）、aSig2（dot 流）、aStampPulse（閃 0.6Hz）
+- anchors：aChip、aStamp、aForm
+- info.A：{"X":0,"CHIP":[0,0],"DH":8,"TOP":1.07,"STAMP":[-4.6,4.9,-11.2],"STAMP_DROP_DY":6,"FORM":{"x":6.6,"fx":5.2,"ys":[6.95,5.7,4.45,3.2],"z":-11.07},"CAM":{"x":0,"y":3,"z":-2,"d":64,"elev":40}}
+
+## b｜s2 簽核四項（x 60）
+- layers：bFloor、bTime、bTimeOn、bTimeOk、bTimeLate、bTimeCar、bPow、bPowOn、bPowOk、bGap、bGapOn、bGapOk、bGapRuler、bMatch、bMatchOn、bMatchOk、bMatchOver
+- actions：bTimeDrive（平移 hold（SLIDE））、bTimePulse（dot 流）、bTimeOnGlow（穩亮）、bTimeOkGlow（穩亮）、bTimeLateBlink（閃 1.5Hz）、bPowNeedle（轉到 -45° hold）、bPowWobble（擺 ±4°）、bPowOnGlow（穩亮）、bPowOkGlow（穩亮）、bGapOnGlow（穩亮）、bGapOkGlow（穩亮）、bMatchSlide（平移 hold（SLIDE））、bMatchOnGlow（穩亮）、bMatchOkGlow（穩亮）
+- anchors：bTime、bTimeCar、bPow、bGap、bMatch
+- info.B：{"X":60,"CX":[50.1,56.7,63.3,69.9],"LAMP":{"dx":1.9,"y":5.4,"z":-2.3},"TIME":{"cx":50.1,"car":[48.1,0.6,0.6],"carDX":2.4,"gateX":51.2},"POW":{"cx":56.7,"gauge":[56,2.65,-0.8],"restDeg":175,"okDeg":130,"green":[100,160]},"GAP":{"cx":63.3,"lines":[-0.2,1.2],"ruler":[62.4,0.7,0.5]},"MATCH":{"cx":69.9,"left":[68.1,2.4,-0.6],"right":[70.5,2.4,-0.6],"slideDX":2.4},"CAM":{"x":60,"y":2.5,"z":0,"d":64,"elev":34}}
+
+## c｜s3 驗屋（x 120）
+- layers：cFloor、cHouse、cBar、cBoard、cTick0、cTick1、cTick2、cTick3、cTick4、cCross4、cSign
+- actions：cBarLower（轉到 90°，until 後轉回）、cBarBlink（閃 1.5Hz）、cCrossBlink（閃 1Hz）、cTickGlow（穩亮）
+- anchors：cHouse、cBar、cBoard、cCross4、cSign
+- info.C：{"X":120,"HOUSE":{"x":[107,117],"z":[-3.5,2.5],"wallY":4.6,"peakY":7.3,"door":[112,2.5]},"BAR":{"pivot":[113.7,2,4.3],"len":3.6,"lowered":[110.1,113.7]},"BOARD":{"x":127,"fx":125.25,"ys":[9.463,7.9,6.338,4.775,3.213],"z":-0.87,"top":11.4,"sign":[128.6,1.7]},"CAM":{"x":118.3,"y":4.5,"z":0,"d":64,"elev":36}}
+
+## d｜s4 檢修孔（x 180）
+- layers：dFloor、dWall、dHatchIn、dLid、dProbe、dBeam、dChip、dTest、dLead、dTap、dTapNeedle、dTapOk
+- actions：dLidOpen（轉到 -80°，until 後轉回）、dProbeIn（轉到 -4.589°，until 後轉回）、dProbeLight（穩亮）、dTestGlow（閃 0.5Hz）、dTapSig（dot 流）、dTapOkGlow（穩亮）
+- anchors：dWall、dHatch、dProbe、dChip、dTest、dTap
+- info.D：{"X":180,"WALL":[167,178,10],"HATCH":{"c":[172.5,5.2],"half":2,"zFront":-1,"back":-5.5},"LID_PIVOT":[170.5,5.2,-0.92],"PROBE":{"x":173,"y":5.2,"tipOut":0.6,"tipIn":-2.6},"CHIP":{"c":[187,0],"sub":5.5,"die":4.4,"top":0.75},"TEST":[189,2.2],"TAP":[189,0.75,8.2],"CAM":{"x":179.7,"y":3.5,"z":0,"d":64,"elev":42},"CAM_WALL":{"x":172.5,"y":4.5,"z":0,"d":62,"elev":32},"CAM_CHIP":{"x":187,"y":1,"z":2,"d":62,"elev":52}}
+
+## f｜s5 先後（x 240）
+- layers：fFloor、fRoute、fSt0、fSt1、fSt2、fSt3、fTest0、fTest1、fTest2
+- actions：fFlow（arrow 流）、fTest0Glow（穩亮）、fTest1Glow（穩亮）、fTest2Glow（穩亮）
+- anchors：fRoute、fSt0、fSt3、fTest0、fTest1、fTest2
+- info.F：{"X":240,"STATIONS":[229.5,236.5,243.5,250.5],"ORDER":["藍圖","電路圖","驗收","交件"],"TEST_X":[233,240,247],"TEST_Y":4.6,"CAM":{"x":240,"y":2.5,"z":0,"d":64,"elev":34}}
+
+## e｜s6 收尾（x 300）
+- layers：eFloor、eForm、eTick0、eTick1、eTick2、eTick3、eFormOk、eSeal、ePad、eFile、eChute、eFab、eFabLit
+- actions：eTickGlow（穩亮）、eFormOkGlow（穩亮）、eFileFly（平移 hold（SLIDE））、eChuteFlow（arrow 流）、eFabGlow（穩亮）、eSmoke（dot 流（free））
+- anchors：eForm、eSeal、eFile、eFab
+- info.E：{"X":300,"FORM":{"x":290,"fx":288.46,"ys":[7.035,5.66,4.285,2.91],"z":-1.87,"top":8.74},"SEAL":[291.4,1.6],"FILE":{"from":[295,1,1],"to":[305.2,1,1],"arcTop":0.965},"CHUTE":[296.1,304],"FAB":{"x":[306.6,313],"z":[-5,2.5],"h":5,"chimney":[308.4,10.5,-3.4]},"CAM":{"x":300,"y":3.5,"z":0,"d":66,"elev":34}}
+
+## 用法提示
+- 預設全部可見；要逐步出現的層（燈號 On/Ok/Late、勾、叉、章、測試方塊、光束、探針…）在 genscript 先 hid 再 pop。
+- a：aStamp 用 drop(dy=info.A.STAMP_DROP_DY)；aForm pop。aSig0–2＋aWireGlow 讓電路板在動。
+- b：四站 bTime/bPow/bGap/bMatch 可逐個 pop；bTimeLate 與 bTimeOk 疊在同一燈座（hide 切換，遲到＝bTimeLate＋bTimeLateBlink，準時＝bTimeOk＋bTimeOkGlow）；bTimeDrive 把小車開到終點（+info.B.TIME.carDX）；bPowNeedle 指針轉進綠區；bMatchSlide 把 bMatchOver 從藍圖滑到電路圖上；bGapRuler pop 量尺。
+- c：cTick0–3 依序 pop、cCross4 先出現（cCrossBlink）＋cBar 出現＋cBarLower 放下（until＝升起）；之後 hide cCross4、pop cTick4、cSign 蓋章（drop）。
+- d：dLidOpen 開蓋（until 後關回）；dProbeIn 探桿伸入 3.2（until 後退出），伸入後 pop dBeam＋dProbeLight；右半 dTestGlow、dTapSig 沿虛線跑；dTapNeedle 可 drop、dTapOk pop＋dTapOkGlow。
+- f：fTest0/1/2 三個位置完全同款（同大小、同亮度），一次只 pop 一個（或依序換），不要用箭頭或推鏡強調其中一個；fFlow 是整條路線的方向，不屬於任何一個位置。
+- e：eTick0–3＋eFormOk 全綠、eSeal drop 蓋章；eFileFly 拱形飛到碼頭（hold）、eChuteFlow 箭頭；到達後 pop eFabLit＋eFabGlow，eSmoke 煙。

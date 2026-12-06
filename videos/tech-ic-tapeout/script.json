@@ -1,0 +1,2009 @@
+{
+ "slug": "tech-ic-tapeout",
+ "title": "IC 上游第 7 集：交件給晶圓廠（科技透明圈）",
+ "asOf": "2026/12/06",
+ "stage": "three",
+ "styleVersion": 3,
+ "seriesFirst": true,
+ "_開場豁免": "IC 上游系列主線第 7 集：開場用鉤子大字（#104 精神，不說前一集／上集）→ kicker 寫「IC 上游系列」。validate-three 開場三條若報錯照 IC-3／IC-4 記錄、請上級裁定，不改念稿",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "IC 上游：投片",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "先花錢",
+    "en": "TAPE-OUT",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "submit",
+    "label": "投片",
+    "en": "TAPE-OUT",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "mask",
+    "label": "光罩",
+    "en": "MASKS",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "cost",
+    "label": "估計",
+    "en": "ESTIMATE",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "mpw",
+    "label": "多案共乘",
+    "en": "SHUTTLE",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "投片",
+    "en": "TAPE-OUT",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "晶片還沒出生",
+   "錢就先花掉了"
+  ],
+  "sub": "投片",
+  "frame": 110
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "晶片還沒出生，錢就先花掉了，這是怎麼回事？先從交件那一刻說起。",
+   "tts": "晶片還沒出生，錢就先花掉了，這是怎麼回事？先從交件那一刻說起。",
+   "subtitle": {
+    "zh": "晶片還沒出生\n錢就先花掉了\n這是怎麼回事\n先從交件那一刻說起。",
+    "en": "The chip isn't born yet, | but the money is already spent. | What is going on? | Start from the hand-in moment."
+   },
+   "keywords": [
+    "投片",
+    "先花錢"
+   ],
+   "cues": [
+    {
+     "id": "born",
+     "text": "晶片還沒出生",
+     "hl": true
+    },
+    {
+     "id": "money",
+     "text": "錢就先花掉了",
+     "hl": true
+    },
+    {
+     "id": "why",
+     "text": "這是怎麼回事",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "hook": {
+     "kicker": "IC 上游系列",
+     "title": "晶片還沒出生",
+     "size": 56,
+     "top": 196
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 358.0,
+      "y": 2.4,
+      "d": 66.0,
+      "elev": 34
+     },
+     {
+      "at": "money-6",
+      "dur": 24,
+      "x": 353.0,
+      "y": 2.6,
+      "d": 54.0,
+      "elev": 32
+     }
+    ],
+    "run": [],
+    "labels": [
+     {
+      "part": "hGhost",
+      "text": "還沒出生（示意）",
+      "en": "Not born yet",
+      "color": "amber",
+      "at": "born+6",
+      "until": "money-3",
+      "cut": true
+     },
+     {
+      "part": "hCoin4",
+      "text": "先花掉的錢（示意）",
+      "en": "Money spent",
+      "color": "blue",
+      "at": "money+30",
+      "until": "s1:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tp-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "晶片還沒出生，錢先花掉",
+      "tag": "示意",
+      "t": {
+       "born": {
+        "at": "born"
+       },
+       "money": {
+        "at": "money"
+       },
+       "why": {
+        "at": "why"
+       }
+      },
+      "cut": true
+     }
+    ],
+    "shift": [
+     {
+      "layer": "hFloor",
+      "at": "s2:start",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFloor",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hGhost",
+      "at": "s2:start",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hGhost",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin0",
+      "at": "s2:start",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin0",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin1",
+      "at": "s2:start",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin1",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin2",
+      "at": "s2:start",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin2",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin3",
+      "at": "s2:start",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin3",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin4",
+      "at": "s2:start",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin4",
+      "at": "s5:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gFloor",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gFloor",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTray",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTray",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP0",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP0",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP1",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP1",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP2",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP2",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP3",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP3",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP4",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP4",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP5",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP5",
+      "at": "s4:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFloor",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFloor",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iPlate",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iPlate",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD0",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD1",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD2",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD3",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD3",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFull",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFull",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh0",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh1",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh2",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh3",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh3",
+      "at": "s6:start",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFloor",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFloor",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eForm",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eForm",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick0",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick0",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick1",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick1",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick2",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick2",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick3",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick3",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFormOk",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFormOk",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eSeal",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eSeal",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "ePad",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "ePad",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFile",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFile",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eChute",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eChute",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFab",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFab",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFabLit",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFabLit",
+      "at": "s3:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aFloor",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aChip",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aCity",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aWire",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aStamp",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aForm",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bFloor",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTime",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeOn",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeOk",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeLate",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeCar",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPow",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPowOn",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPowOk",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGap",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapOn",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapOk",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapRuler",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatch",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOn",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOk",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOver",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cFloor",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cHouse",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBar",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBoard",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick0",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick1",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick2",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick3",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick4",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cCross4",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cSign",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dFloor",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dWall",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHatchIn",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLid",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dProbe",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBeam",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dChip",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTest",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLead",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTap",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTapNeedle",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTapOk",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fFloor",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fRoute",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt0",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt1",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt2",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt3",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest0",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest1",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest2",
+      "at": "s1:start-40",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin0",
+      "at": "s1:start-40",
+      "until": "s1:money+0",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "hCoin1",
+      "at": "s1:start-40",
+      "until": "s1:money+9",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "hCoin2",
+      "at": "s1:start-40",
+      "until": "s1:money+18",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "hCoin3",
+      "at": "s1:start-40",
+      "until": "s1:money+27",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "hCoin4",
+      "at": "s1:start-40",
+      "until": "s1:money+36",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "hGhost",
+      "at": "s1:start-40",
+      "until": "s1:born",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "eFabLit",
+      "at": "s1:start-40",
+      "until": "s2:give+40",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "gP0",
+      "at": "s1:start-40",
+      "until": "s3:film",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "gP1",
+      "at": "s1:start-40",
+      "until": "s3:one",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "gP2",
+      "at": "s1:start-40",
+      "until": "s3:one+14",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "gP3",
+      "at": "s1:start-40",
+      "until": "s3:many",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "gP4",
+      "at": "s1:start-40",
+      "until": "s3:many+12",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "gP5",
+      "at": "s1:start-40",
+      "until": "s3:many+24",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iPlate",
+      "at": "s1:start-40",
+      "until": "s5:pool",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iD0",
+      "at": "s1:start-40",
+      "until": "s5:pool+0",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iSh0",
+      "at": "s1:start-40",
+      "until": "s5:share+0",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iD1",
+      "at": "s1:start-40",
+      "until": "s5:pool+10",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iSh1",
+      "at": "s1:start-40",
+      "until": "s5:share+8",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iD2",
+      "at": "s1:start-40",
+      "until": "s5:pool+20",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iSh2",
+      "at": "s1:start-40",
+      "until": "s5:share+16",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iD3",
+      "at": "s1:start-40",
+      "until": "s5:pool+30",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iSh3",
+      "at": "s1:start-40",
+      "until": "s5:share+24",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iFull",
+      "at": "s5:share",
+      "until": "s7:start+400",
+      "opacity": 0,
+      "dur": 1
+     }
+    ]
+   },
+   "durationSec": 5.74,
+   "holdSec": 0.55,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s2",
+   "beat": "submit",
+   "para": 2,
+   "narration": "驗收過的檔案交給晶圓廠，這一刻叫投片。像把設計圖交給工廠開模，工廠要先照檔案做光罩。",
+   "tts": "驗收過的檔案交給晶圓廠，這一刻叫投片。像把設計圖交給工廠開模，工廠要先照檔案做光照。",
+   "subtitle": {
+    "zh": "驗收過的檔案\n交給晶圓廠\n這一刻叫投片\n像把設計圖\n交給工廠開模\n工廠要先\n照檔案做光罩。",
+    "en": "The approved file | goes to the foundry. | This moment is tape-out. | Like handing a design | to a factory to make a mold. | The factory first makes | masks from the file."
+   },
+   "keywords": [
+    "投片",
+    "開模"
+   ],
+   "cues": [
+    {
+     "id": "file",
+     "text": "驗收過的檔案",
+     "hl": true
+    },
+    {
+     "id": "give",
+     "text": "交給晶圓廠",
+     "hl": true
+    },
+    {
+     "id": "tape",
+     "text": "投片",
+     "hl": true
+    },
+    {
+     "id": "mold",
+     "text": "開模",
+     "hl": true
+    },
+    {
+     "id": "mask",
+     "text": "做光罩",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "半導體設計流程公開資料（tape-out）",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "submit",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 300.0,
+      "y": 2.0,
+      "d": 86.0,
+      "elev": 34
+     }
+    ],
+    "run": [
+     {
+      "id": "eTickGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "eFormOkGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "eFileFly",
+      "at": "give",
+      "ramp": 40,
+      "until": "s3:start"
+     },
+     {
+      "id": "eChuteFlow",
+      "at": "give",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "eFabGlow",
+      "at": "give+40",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "eSmoke",
+      "at": "give+40",
+      "ramp": 12,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "eFab",
+      "text": "晶圓廠（示意）",
+      "en": "Foundry",
+      "color": "blue",
+      "at": "give+10",
+      "until": "s2:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tp-submit",
+      "at": "start",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "投片：檔案交給工廠開模",
+      "tag": "比喻",
+      "t": {
+       "file": {
+        "at": "file"
+       },
+       "give": {
+        "at": "give"
+       },
+       "tape": {
+        "at": "tape"
+       },
+       "mold": {
+        "at": "mold"
+       },
+       "mask": {
+        "at": "mask"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 8.01,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s3",
+   "beat": "mask",
+   "para": 3,
+   "narration": "光罩像印刷用的底片，一層圖案一片。晶片有很多層，就要一整套，做好才能開工。",
+   "tts": "光照像印刷用的底片，一層圖案一片。晶片有很多層，就要一整套，做好才能開工。",
+   "subtitle": {
+    "zh": "光罩像印刷用的底片\n一層圖案一片\n晶片有很多層\n就要一整套\n做好才能開工。",
+    "en": "A mask is like printing film, | one pattern layer per sheet. | A chip has many layers, | so you need a whole set, | ready before work can start."
+   },
+   "keywords": [
+    "光罩",
+    "一整套"
+   ],
+   "cues": [
+    {
+     "id": "film",
+     "text": "印刷用的底片",
+     "hl": true
+    },
+    {
+     "id": "one",
+     "text": "一層圖案一片",
+     "hl": true
+    },
+    {
+     "id": "many",
+     "text": "很多層",
+     "hl": true
+    },
+    {
+     "id": "set",
+     "text": "一整套",
+     "hl": true
+    },
+    {
+     "id": "ready",
+     "text": "做好才能開工",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "半導體光罩公開資料",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "mask",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 423.0,
+      "y": 4.6,
+      "d": 66.0,
+      "elev": 28
+     },
+     {
+      "at": "set-6",
+      "dur": 24,
+      "x": 424.5,
+      "y": 4.2,
+      "d": 72.0,
+      "elev": 26
+     }
+    ],
+    "run": [],
+    "labels": [
+     {
+      "part": "gP5",
+      "text": "光罩：一層一片（示意）",
+      "en": "One mask per layer",
+      "color": "blue",
+      "at": "one",
+      "until": "set-3",
+      "cut": true
+     },
+     {
+      "part": "gTray",
+      "text": "一整套（示意）",
+      "en": "A full set",
+      "color": "amber",
+      "at": "set",
+      "until": "s4:voice-12",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tp-mask",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "光罩＝印刷底片，一層一片",
+      "tag": "比喻",
+      "t": {
+       "film": {
+        "at": "film"
+       },
+       "one": {
+        "at": "one"
+       },
+       "many": {
+        "at": "many"
+       },
+       "set": {
+        "at": "set"
+       },
+       "ready": {
+        "at": "ready"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.85,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s4",
+   "beat": "cost",
+   "para": 4,
+   "narration": "所以晶片還沒出生，錢就先花掉了。光罩要多少錢，各家估計差很多，只能說是估計。",
+   "tts": "所以晶片還沒出生，錢就先花掉了。光照要多少錢，各家估計差很多，只能說是估計。",
+   "subtitle": {
+    "zh": "所以晶片還沒出生\n錢就先花掉了\n光罩要多少錢\n各家估計差很多\n只能說是估計。",
+    "en": "So before the chip is born, | the money is already spent. | How much do masks cost? | Estimates differ a lot, | so it can only be an estimate."
+   },
+   "keywords": [
+    "先花錢",
+    "估計"
+   ],
+   "cues": [
+    {
+     "id": "spent",
+     "text": "錢就先花掉了",
+     "hl": true
+    },
+    {
+     "id": "cost",
+     "text": "光罩要多少錢",
+     "hl": true
+    },
+    {
+     "id": "diff",
+     "text": "估計差很多",
+     "hl": true
+    },
+    {
+     "id": "est",
+     "text": "只能說是估計",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "各家估計不同，不寫數字",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "cost",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 358.0,
+      "y": 2.4,
+      "d": 66.0,
+      "elev": 34
+     },
+     {
+      "at": "diff-6",
+      "dur": 24,
+      "x": 354.0,
+      "y": 2.6,
+      "d": 56.0,
+      "elev": 32
+     }
+    ],
+    "run": [],
+    "labels": [
+     {
+      "part": "hCoin4",
+      "text": "光罩費（估計）",
+      "en": "Mask cost (estimate)",
+      "color": "amber",
+      "at": "cost",
+      "until": "s4:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tp-cost",
+      "at": "voice-3",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "光罩費：各家估計不同",
+      "tag": "估計",
+      "t": {
+       "spent": {
+        "at": "spent"
+       },
+       "cost": {
+        "at": "cost"
+       },
+       "diff": {
+        "at": "diff"
+       },
+       "est": {
+        "at": "est"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.05,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s5",
+   "beat": "mpw",
+   "para": 5,
+   "narration": "小公司付不起一整套怎麼辦？很多家把設計拼在同一套光罩上，一起做，像共乘分攤車資。這叫多案共乘，台積電從一九九八年就有這項服務。",
+   "tts": "小公司付不起一整套怎麼辦？很多家把設計拼在同一套光照上，一起做，像共乘分攤車資。這叫多案共乘，台積電從一九九八年就有這項服務。",
+   "subtitle": {
+    "zh": "小公司\n付不起一整套\n怎麼辦\n很多家把設計\n拼在同一套光罩上\n一起做\n像共乘分攤車資\n這叫多案共乘\n台積電從一九九八年\n就有這項服務。",
+    "en": "A small company | can't afford a full set. | What now? | Many firms put designs | on the same set of masks, | made together, | like sharing a ride's fare. | This is multi-project wafer. | TSMC has offered it since 1998. | (per TSMC's website)"
+   },
+   "keywords": [
+    "多案共乘",
+    "拼團"
+   ],
+   "cues": [
+    {
+     "id": "small",
+     "text": "小公司",
+     "hl": true
+    },
+    {
+     "id": "pool",
+     "text": "很多家把設計",
+     "hl": true
+    },
+    {
+     "id": "share",
+     "text": "共乘分攤車資",
+     "hl": true
+    },
+    {
+     "id": "mpw",
+     "text": "多案共乘",
+     "hl": true
+    },
+    {
+     "id": "year",
+     "text": "一九九八年",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "台積電官網 CyberShuttle 頁（1998 年起）",
+    "台積電新聞稿 1998 年 0.25 微米 MPW 服務"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "mpw",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 475.0,
+      "y": 4.0,
+      "d": 64.0,
+      "elev": 30
+     },
+     {
+      "at": "pool-6",
+      "dur": 24,
+      "x": 481.5,
+      "y": 4.6,
+      "d": 72.0,
+      "elev": 28
+     }
+    ],
+    "run": [],
+    "labels": [
+     {
+      "part": "iFull",
+      "text": "整套的錢（示意）",
+      "en": "Full set cost",
+      "color": "amber",
+      "at": "small",
+      "until": "pool-3",
+      "cut": true
+     },
+     {
+      "part": "iPlate",
+      "text": "同一套光罩（示意）",
+      "en": "One shared set",
+      "color": "blue",
+      "at": "pool+20",
+      "until": "s5:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tp-mpw",
+      "at": "voice-3",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "多案共乘：拼一套光罩分攤",
+      "tag": "比喻",
+      "t": {
+       "small": {
+        "at": "small"
+       },
+       "pool": {
+        "at": "pool"
+       },
+       "share": {
+        "at": "share"
+       },
+       "mpw": {
+        "at": "mpw"
+       },
+       "year": {
+        "at": "year"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 11.66,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s6",
+   "beat": "end",
+   "para": 6,
+   "narration": "檔案交出去，就是等第一批晶片回來。留言「投片」，我把完整解說傳給你。",
+   "tts": "檔案交出去，就是等第一批晶片回來。留言「投片」，我把完整解說傳給你。",
+   "subtitle": {
+    "zh": "檔案交出去\n就是等第一批晶片回來\n留言「投片」\n我把完整解說\n傳給你。",
+    "en": "Once the file is out, | we wait for the first chips. | Comment \"tape-out\" | and I'll send you | the full explainer."
+   },
+   "keywords": [
+    "投片"
+   ],
+   "cues": [
+    {
+     "id": "sent",
+     "text": "檔案交出去",
+     "hl": true
+    },
+    {
+     "id": "wait",
+     "text": "等第一批晶片回來",
+     "hl": true
+    },
+    {
+     "id": "kw",
+     "text": "投片",
+     "hl": true
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "end",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 303.0,
+      "y": 3.0,
+      "d": 76.0,
+      "elev": 34
+     }
+    ],
+    "run": [
+     {
+      "id": "eFileFly",
+      "at": "start",
+      "ramp": 2,
+      "until": "s7:start"
+     },
+     {
+      "id": "eTickGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "eFormOkGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "eFabGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "eSmoke",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "eFab",
+      "text": "等第一批晶片（示意）",
+      "en": "Waiting for first chips",
+      "color": "blue",
+      "at": "wait",
+      "until": "s6:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tp-end",
+      "at": "start",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "檔案交出去 → 等晶片回來",
+      "tag": "留言",
+      "t": {
+       "sent": {
+        "at": "sent"
+       },
+       "wait": {
+        "at": "wait"
+       },
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.08,
+   "holdSec": 0.55,
+   "headSec": 0.15
+  },
+  {
+   "id": "s7",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "trail": [
+      "投片、光罩、多案共乘",
+      "交件那一刻先花錢"
+     ],
+     "comment": "投片",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}

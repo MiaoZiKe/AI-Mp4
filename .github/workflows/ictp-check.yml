@@ -1,0 +1,157 @@
+# tech-ic-tapeout（IC-5 實體設計）檢查流程（2026-12-06，照 ictp-check.yml）：Andy「能給 Github Action 就放上去做，避免浪費 Token」。
+# push 到 claude/tech-ic-tapeout（改到本片檔案）或手動觸發：產 model／script → 無聲時間軸 → 版面、卡片重疊、運動學、流動檢查 →
+# 每 0.5 秒抽一格（6 台平行，畫布 0.5 倍）→ 合成抽格總表。成品全部放 artifact「ictp-check」（不 commit、不送 TTS、不用金鑰）。
+name: ictp-check
+on:
+  push:
+    branches: [claude/tech-ic-tapeout]
+    paths: ["videos/tech-ic-tapeout/**", "src/components/three/HudIcTp.tsx", ".github/workflows/ictp-check.yml"]
+  workflow_dispatch:
+    inputs:
+      step: { description: "抽格間隔（幀）", required: false, default: "15" }
+      scale: { description: "抽格畫布倍率", required: false, default: "0.5" }
+      extra: { description: "另外抽的幀（逗號分隔，全尺寸）", required: false, default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: ictp-check
+  cancel-in-progress: true
+env:
+  PW_VER: "1.63.0"
+  SLUG: tech-ic-tapeout
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: nm
+        uses: actions/cache@v4
+        with: { path: node_modules, key: "nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}" }
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - name: 產生 model／script／無聲時間軸
+        run: |
+          set -e
+          mkdir -p out/$SLUG
+          python3 videos/$SLUG/genscript.py
+          node scripts/three/silent-timeline.mjs $SLUG
+          python3 videos/$SLUG/genscript.py
+          python3 videos/$SLUG/genscript.py | tee out/$SLUG-genscript.log
+          node scripts/three/silent-timeline.mjs $SLUG
+      - name: 檢查（版面、卡片重疊、運動學、流動、型別）
+        run: |
+          mkdir -p out/$SLUG
+          # card-overlap 要 playwright，在 frames 第 0 台跑
+          for c in layout-check kinematics-check flow-check; do echo "== $c"; node scripts/three/$c.mjs $SLUG 2>&1 | tail -60 | tee out/$SLUG/$c.log || true; done
+          npx tsc --noEmit -p . 2>&1 | tail -30 | tee out/$SLUG/tsc.log || true
+      - id: m
+        run: |
+          python3 - "${{ inputs.step || '15' }}" "${{ inputs.extra }}" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          tl = json.load(open("videos/tech-ic-tapeout/timeline.json"))
+          n = max(s["startFrame"] + s["durationFrames"] for s in tl["scenes"])
+          fr = list(range(0, n, int(sys.argv[1])))
+          J = 6
+          print("matrix=" + json.dumps({"include": [{"k": k, "frames": ",".join(map(str, fr[k::J]))} for k in range(J)]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ictp-prep
+          path: |
+            videos/tech-ic-tapeout/*.json
+            out/tech-ic-tapeout*
+  frames:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: ictp-prep, path: . }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: nm
+        uses: actions/cache@v4
+        with: { path: node_modules, key: "nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}" }
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - id: pw
+        uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "pw-${{ env.PW_VER }}-shell" }
+      - uses: actions/cache@v4
+        with: { path: public/fonts, key: "fonts-${{ hashFiles('scripts/fetch-fonts.mjs', 'package-lock.json') }}" }
+      - id: sysf
+        uses: actions/cache@v4
+        with: { path: ~/.local/share/fonts, key: sysfonts-jbmono-wqy-v1 }
+      - run: |
+          if [ "${{ steps.sysf.outputs.cache-hit }}" != "true" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-jetbrains-mono fonts-wqy-zenhei >/dev/null
+            mkdir -p ~/.local/share/fonts && cp -r /usr/share/fonts/truetype/jetbrains-mono /usr/share/fonts/truetype/wqy ~/.local/share/fonts/
+          fi
+          fc-cache -f >/dev/null
+      - run: |
+          [ "${{ steps.pw.outputs.cache-hit }}" = "true" ] || npx -y playwright@$PW_VER install --only-shell chromium
+          B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
+          if ldd "$B" | grep -q "not found"; then npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
+          echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"
+      - name: 卡片重疊檢查（要 playwright，放在第 0 台）
+        if: matrix.k == 0
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@$PW_VER >/dev/null
+          mkdir -p out/full && node scripts/three/card-overlap.mjs $SLUG 2>&1 | tail -40 | tee out/full/card-overlap.log || true
+      - name: 抽格
+        run: |
+          node scripts/three/frames-dump.mjs $SLUG out/frames "${{ matrix.frames }}" --scale ${{ inputs.scale || '0.5' }}
+          if [ "${{ matrix.k }}" = "0" ] && [ -n "${{ inputs.extra }}" ]; then node scripts/three/frames-dump.mjs $SLUG out/full "${{ inputs.extra }}" --scale 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: "ictp-frames-${{ matrix.k }}"
+          if-no-files-found: ignore
+          path: |
+            out/frames
+            out/full
+  sheet:
+    needs: [prepare, frames]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "ictp-*", path: dl }
+      - run: |
+          pip install -q pillow
+          python3 videos/$SLUG/contact-sheet.py dl sheets
+          ls sheets | head -50
+      - name: 總表、檢查紀錄推回 ci/frames/ictp-<run>（本機抓不到 artifact）
+        run: |
+          set -e
+          B=ci/frames/ictp-${{ github.run_number }}
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q -b $B
+          mkdir -p ci-frames && python3 -c "
+          import glob,os
+          from PIL import Image
+          for p in glob.glob('sheets/*.jpg'):
+              Image.open(p).convert('RGB').save('ci-frames/'+os.path.basename(p)[:-4]+'.jpg', quality=72)
+          "
+          cp dl/ictp-prep/out/tech-ic-tapeout/*.log ci-frames/ 2>/dev/null || true
+          cp dl/ictp-prep/out/tech-ic-tapeout-*.log ci-frames/ 2>/dev/null || true
+          cp dl/ictp-frames-0/full/card-overlap.log ci-frames/ 2>/dev/null || true
+          mkdir -p ci-frames/full && cp dl/ictp-frames-*/full/*.png ci-frames/full/ 2>/dev/null || true
+          git add -f ci-frames
+          git commit -qm "ictp-check 抽格總表 run ${{ github.run_number }} [skip ci]" && git push -q origin $B
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ictp-check
+          path: |
+            sheets
+            dl/ictp-prep
+            dl/ictp-frames-*/full
