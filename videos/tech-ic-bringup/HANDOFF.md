@@ -96,3 +96,8 @@ genscript.py（念稿／時間軸／shot_tune）、gen-model.mjs（站 j）、ru
   9. 「點亮」標籤往內縮 8–12px，別騎在卡片右框線上。
 - 改畫面不用重配（genscript 讀 timeline.json；shot_tune 不用重跑）。改完要由獨立子 agent 審片 ≥8 才算完成，再重推 ci/voiced 分支渲染。
 - 本機無 torch（fa 對齊要在 Actions 做）；`.venv` 只有 numpy、node_modules 已 npm ci。
+
+## Actions run 47791836257 結果：prep 失敗（render／merge 略過，沒有成片）
+- 失敗點：轉文字比稿（asr-gate）擋 s7：30 字錯 5（17%），連續 3 字念不對（對齊信心整體 0.866、最低 0.022）。
+- 另：語速含停頓 4.04 字/秒（run-v8 的 atempo 1.1 沒帶進 CI，CI 用 atempo 1.0）。
+- 下一棒：看 s7 念錯哪 3 字，優先改 s7 念稿（tts 欄）／pronunciation 白名單而不是重配；若非重配不可，是額度決定，先報上級。語速要在 ci 的 run 腳本帶 atempo 1.1。
