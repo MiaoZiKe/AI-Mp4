@@ -48,7 +48,7 @@ PY
 BEST=""; BESTF=""; BESTD=999
 for N in $(seq 1 "$MAX"); do
   echo "▶ 第 $N 次配音（TTS 請求 1 次）：$(TZ=Asia/Taipei date '+%H:%M:%S')"
-  if ! TTS_NO_RETRY=1 NODE_USE_ENV_PROXY=1 flock out/.tts.lock node scripts/tts-take.mjs "$SLUG" --force > out/$SLUG-pitch-take-$N.log 2>&1; then
+  if ! PITCH_GATE=1 TTS_NO_RETRY=1 NODE_USE_ENV_PROXY=1 flock out/.tts.lock node scripts/tts-take.mjs "$SLUG" --force > out/$SLUG-pitch-take-$N.log 2>&1; then
     tail -5 out/$SLUG-pitch-take-$N.log
     # 已生成原始錄音但後段（對齊）失敗時仍可量；沒有音檔就停
     if ! grep -q "^✔ public/" out/$SLUG-pitch-take-$N.log; then
