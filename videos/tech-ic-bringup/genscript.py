@@ -155,11 +155,13 @@ pop("jProbe", "s4:prog", 6); gone("jProbe", "s5:start")
 pop("jBga", "s9:start", 1); pop("jTopChip", "s9:start", 1); pop("jLine", "s9:start", 1)
 swap("jPow", "s2:start", "s2:power-8", 1); [swap(l_, "s2:start", "s2:lit-6", 1) for l_ in ("jLedOnA", "jLedOnB")]
 # 爆炸分解（s2）：片頭就是拆開的樣子——上層走線、接地層、插座壓蓋、晶片沿厚度方向分開，露出彈簧針；念到「放上測試板」晶片與壓蓋落回，再把各層合上
-VIS.append({"layer": "jChip", "at": "s2:start", "until": "s2:power-10", "dur": 14, "dy": 7.0})
-VIS.append({"layer": "jPogo", "at": "s2:start+6", "until": "s2:power-14", "dur": 10, "dy": 0.7})
-VIS.append({"layer": "jSockLid", "at": "s2:start", "until": "s2:power-4", "dur": 14, "dy": 5.0})
-VIS.append({"layer": "jBoardTop", "at": "s2:start", "until": "s2:power+12", "dur": 14, "dy": 3.4})
-VIS.append({"layer": "jBoardBot", "at": "s2:start", "until": "s2:power+12", "dur": 14, "dy": -3.4})
+for l_ in ("jChip", "jPrZ", "jPrO"): VIS.append({"layer": l_, "at": "s2:start", "until": "s2:board", "dur": 14, "dy": 4.6})
+# r6 必改 2（第八棒）：3D 晶片印字跟著旁白換版本——s6 念「A0 變 A1」起換成 A1，到 s7 講「第一版」再換回 A0
+swap("jPrO", T0, "s6:ver2", 1); swap("jPrO", "s7:start", FAR, 1); swap("jPrZ", "s6:ver2", "s7:start", 1)
+VIS.append({"layer": "jPogo", "at": "s2:start+6", "until": "s2:board-4", "dur": 10, "dy": 0.7})
+VIS.append({"layer": "jSockLid", "at": "s2:start", "until": "s2:board+8", "dur": 14, "dy": 3.2})
+VIS.append({"layer": "jBoardTop", "at": "s2:start", "until": "s2:power+12", "dur": 14, "dy": 2.2})
+VIS.append({"layer": "jBoardBot", "at": "s2:start", "until": "s2:power+12", "dur": 14, "dy": -2.2})
 for lay in ["jScreen", "jSim"]: pop(lay, "s4:start", 6)
 pop("jReal", "s4:prog", 6); pop("jDiff", "s4:diff", 5)
 for lay in ["jScreen", "jSim", "jReal", "jDiff"]: gone(lay, "s5:start", 1)
@@ -168,7 +170,7 @@ for i, c in enumerate(["ver", "ver2", "up"]): pop(f"jV{i}", f"s6:{c}", 6)
 for lay in ["jSheet", "jBack"]: gone(lay, "s6:start", 1)
 for lay in ["jV0", "jV1", "jV2"]: gone(lay, "s8:start", 1)
 pop("jGate", "s8:start", 4); pop("jGateOk", "s8:last", 5)
-for lay in ["jBoard", "jBoardTop", "jBoardBot", "jSockLid", "jChip", "jPow", "jLedOff", "jLedOnA", "jLedOnB", "jGate", "jGateOk"]: gone(lay, "s9:start", 1)
+for lay in ["jBoard", "jBoardTop", "jBoardBot", "jSockLid", "jChip", "jPrZ", "jPogo", "jPow", "jLedOff", "jLedOnA", "jLedOnB", "jGate", "jGateOk"]: gone(lay, "s9:start", 1)
 # LED 亮暗交替：A（0、2）與 B（1、3）每 15 幀輪流蓋掉（紅綠燈式閃爍，1 秒一輪）
 for sid_, a0_, n_ in [("s1", "start-30", 130), ("s2", "lit", 100), ("s3", "start", 170), ("s4", "start", 215), ("s5", "start", 165), ("s7", "start", 185)]:
     for k_ in range(0, n_, 15):
@@ -181,13 +183,14 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "labels": [],
  "overlay": [jc("s1", "bu-hook", "第一批晶片回來了", "示意", {"first": "first", "back": "back", "mass": "mass"}, "start")]}
 P["s2"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
- "shot": [shot("start", JX + 2, 1.2, 58.0, 34, 1), shot("board-6", JX - 7, 3.5, 70.0, 32, 30), shot("lit-6", JX - 7, 3.0, 64.0, 32, 30)],
+ "shot": [shot("start", JX + 2, 1.2, 58.0, 46, 1), shot("board+4", JX - 2, 3.5, 70.0, 46, 30), shot("lit-6", JX - 4, 3.0, 64.0, 58, 30)],
  "run": [run("jPowFlow", "power", "s3:start"), run("jRetFlowA", "power", "s3:start"), run("jRetFlowB", "power", "s3:start"), run("jSigFlow", "power", "s3:start"), run("jDecFlowL", "move", "s3:start"), run("jDecFlowR", "move", "s3:start"),
         ],
- "labels": [lab("jBoardTop", "走線層（示意）", "Trace layer", "amber", "start+16", "start+25", xy=[300, 330]), lab("jBoardBot", "接地層（示意）", "Ground layer", "amber", "start+27", "start+36", xy=[300, 330]), lab("jSock", "彈簧針（示意）", "Socket pins", "coral", "start+38", "board-4", xy=[300, 330]),
-            lab("jSup", "電源供應器", "Bench supply", "blue", "power", "move", xy=[540, 250]), lab("jLed", "LED與電阻", "LED + resistor", "amber", "lit", "s2:end-3")],
- "overlay": [jc("s2", "bu-power", "點亮：測試板通電", "示意", {"board": "board", "power": "power", "move": "move", "lit": "lit"}, "start"),
-             sec("bu-stack", "start+20", "board-4", "板子截面", "示意", {"top": "start+22", "gnd": "start+30", "via": "start+40"}, y=300, h=290, x=712, w=304, cut=True)]}
+ "labels": [lab("jBoardTop", "走線層（示意）", "Trace layer", "amber", "start+24", "start+42", xy=[300, 1020]), lab("jBoardBot", "接地層（示意）", "Ground layer", "amber", "start+52", "start+66", xy=[300, 1020]), lab("jSock", "彈簧針（示意）", "Socket pins", "coral", "start+76", "board+10", xy=[300, 1020]),
+            lab("jLed", "LED與電阻", "LED + resistor", "amber", "lit", "s2:end-3")],
+ "overlay": [jc("s2", "bu-power", "點亮：測試板通電", "示意", {"board": "board", "power": "power", "move": "move", "lit": "lit"}, "board+6"),
+             # r6 必改（第八棒）：板子截面改放下方 2D 卡位（整寬），不再蓋到上方 3D 主體；拆開期間（約 2.5 秒）先看截面，念到「放上測試板」再換通電卡
+             card("s2", "bu-stack", "板子截面：走線層、接地層、過孔", "示意", {"top": "start+20", "gnd": "start+34", "via": "start+48"}, at="start", until="board+6")]}
 P["s3"] = {"zoom": [{"to": "car", "at": CC, "dur": 1}],
  "shot": [shot("start", JX - 6, 3.0, 64.0, 32, 1), shot("sound-6", JX - 2, 2.2, 50.0, 30, 30)],
  "run": LIVE("start", "s4:start") + [run("jDecFlowL", "start", "s4:start"), run("jDecFlowR", "start", "s4:start")],
@@ -201,7 +204,7 @@ P["s4"] = {"zoom": [{"to": "debug", "at": CC, "dur": 1}],
 P["s5"] = {"zoom": [{"to": "fix", "at": CC, "dur": 1}],
  "shot": [shot("start", JX - 4, 3.0, 78.0, 40, 1), shot("fix-6", JX - 6, 3.0, 70.0, 42, 30)],
  "run": [run("jBackFlow", "fix+8", "s6:start")],
- "labels": [lab("jBoard", "回頭改再投片（示意）", "Revise and re-tape-out", "amber", "again", "s5:end-3")],
+ "labels": [lab("jBoard", "回頭改再投片（示意）", "Revise and re-tape-out", "amber", "again", "s5:end-3", xy=[360, 1020])],
  "overlay": [jc("s5", "bu-fix", "回頭改設計，再投片", "示意", {"bug": "bug", "fix": "fix", "again": "again"})]}
 P["s6"] = {"zoom": [{"to": "rev", "at": CC, "dur": 1}],
  "shot": [shot("start", JX - 2, 0.52, 43.5, 34, 1), shot("up-6", JX - 1, -2.15, 57.2, 32, 30)],
@@ -212,7 +215,7 @@ P["s7"] = {"zoom": [{"to": "norm", "at": CC, "dur": 1}],
  "run": LIVE("start", "s8:start"), "labels": [lab("jChip", "第一版（示意）", "First version", "blue", "first", "s7:end-3")],
  "overlay": [jc("s7", "bu-norm", "改版是常態", "示意", {"first": "first", "bug": "bug", "rare": "rare", "norm": "norm"})]}
 P["s8"] = {"zoom": [{"to": "gate", "at": CC, "dur": 1}],
- "shot": [shot("start", JX + 4, 3.2, 74.0, 32, 1), shot("last-6", JX + 8, 3.5, 66.0, 30, 30)],
+ "shot": [shot("start", JX + 5.5, 3.2, 74.0, 32, 1), shot("last-6", JX + 6, 3.5, 66.0, 30, 30)],
  "run": [run("jGateGlow", "last", "s10:start")] + LIVE("start", "s9:start"), "labels": [lab("jGate", "最後一關（示意）", "Final gate", "blue", "last", "s8:end-3")],
  "overlay": [jc("s8", "bu-gate", "改到過關才量產", "示意", {"pass": "pass", "last": "last", "mass": "mass"})]}
 P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}],
@@ -222,18 +225,20 @@ P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}],
  "overlay": [jc("s9", "bu-chat", "留言「改版」", "下一集：晶片量產", {"kw": "kw", "send": "send", "next": "next", "mp": "mp"})]}
 
 # r4 必改 2（12-07 第七棒）：板子扁平，仰角 30° 左右只佔一條橫帶、頁首下空 200–320px → 這幾幕改較俯視的仰角，讓板子在畫面上變高
-ELEV = {"s3": 58, "s5": 58, "s6": 58, "s7": 58, "s8": 56, "s9": 52}
+ELEV = {"s3": 58, "s5": 58, "s6": 58, "s7": 58, "s8": 62, "s9": 52}
 for sid_, e_ in ELEV.items():
     for sh_ in P[sid_]["shot"]: sh_["elev"] = e_
 _tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.path.exists(_tp) else {}
 for sid_, v_ in P.items():
     for i_, sh_ in enumerate(v_.get("shot", [])):
         t_ = TUNE.get(f"{sid_}#{i_}")
-        if t_ and f"{sid_}#{i_}" not in ("s1#0", "s1#1", "s2#0"): sh_["y"], sh_["d"] = t_[0], t_[1]
+        if t_ and f"{sid_}#{i_}" not in ("s1#0", "s1#1"): sh_["y"], sh_["d"] = t_[0], t_[1]
 # r4 必改 9（12-07）：靜止段補鏡頭動作（鉤子 3→40、s6 ver 後、s9 尾段），用調好的鏡位慢推 8–12%
 def _drift(sid, at, src, k, dur, dx=0):
     b = P[sid]["shot"][src]; P[sid]["shot"].append(shot(at, b["x"] + dx, b["y"], b["d"] * k, b["elev"], dur))
-_drift("s1", "prev", 0, 0.86, 40, 2); _drift("s6", "ver+12", 0, 0.97, 60, 1.5); _drift("s9", "next-10", 1, 0.88, 60)
+_drift("s1", "prev", 0, 0.86, 40, 2); _drift("s6", "ver2", 0, 0.95, 60, 1.5)
+# r6 必改 5（第八棒）：s9 送出到下一集之間不要靜止——念到「完整解說」起慢推 80 幀
+P["s9"]["shot"][1].update(d=round(P["s9"]["shot"][0]["d"] * 0.97, 3), dur=80)
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
     nid = f"s{int(sc['id'][1:]) + 1}"

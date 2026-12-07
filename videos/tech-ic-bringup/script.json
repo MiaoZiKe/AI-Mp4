@@ -1004,37 +1004,72 @@
      {
       "layer": "jChip",
       "at": "s2:start",
-      "until": "s2:power-10",
+      "until": "s2:board",
       "dur": 14,
-      "dy": 7.0
+      "dy": 4.6
+     },
+     {
+      "layer": "jPrZ",
+      "at": "s2:start",
+      "until": "s2:board",
+      "dur": 14,
+      "dy": 4.6
+     },
+     {
+      "layer": "jPrO",
+      "at": "s2:start",
+      "until": "s2:board",
+      "dur": 14,
+      "dy": 4.6
+     },
+     {
+      "layer": "jPrO",
+      "at": "s1:start-40",
+      "until": "s6:ver2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jPrO",
+      "at": "s7:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jPrZ",
+      "at": "s6:ver2",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
      },
      {
       "layer": "jPogo",
       "at": "s2:start+6",
-      "until": "s2:power-14",
+      "until": "s2:board-4",
       "dur": 10,
       "dy": 0.7
      },
      {
       "layer": "jSockLid",
       "at": "s2:start",
-      "until": "s2:power-4",
+      "until": "s2:board+8",
       "dur": 14,
-      "dy": 5.0
+      "dy": 3.2
      },
      {
       "layer": "jBoardTop",
       "at": "s2:start",
       "until": "s2:power+12",
       "dur": 14,
-      "dy": 3.4
+      "dy": 2.2
      },
      {
       "layer": "jBoardBot",
       "at": "s2:start",
       "until": "s2:power+12",
       "dur": 14,
-      "dy": -3.4
+      "dy": -2.2
      },
      {
       "layer": "jScreen",
@@ -1206,6 +1241,20 @@
      },
      {
       "layer": "jChip",
+      "at": "s9:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jPrZ",
+      "at": "s9:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jPogo",
       "at": "s9:start",
       "until": "s10:start+400",
       "opacity": 0,
@@ -1782,25 +1831,25 @@
       "at": "start",
       "dur": 1,
       "x": 542,
-      "y": 1.2,
-      "d": 58.0,
-      "elev": 34
+      "y": -0.3,
+      "d": 37,
+      "elev": 46
      },
      {
-      "at": "board-6",
+      "at": "board+4",
       "dur": 30,
-      "x": 533,
-      "y": -1.89,
-      "d": 46.34,
-      "elev": 32
+      "x": 538,
+      "y": 0.09,
+      "d": 24.04,
+      "elev": 46
      },
      {
       "at": "lit-6",
       "dur": 30,
-      "x": 533,
-      "y": 0.23,
-      "d": 38.44,
-      "elev": 32
+      "x": 536,
+      "y": -1.63,
+      "d": 37.82,
+      "elev": 58
      }
     ],
     "run": [
@@ -1847,12 +1896,12 @@
       "text": "走線層（示意）",
       "en": "Trace layer",
       "color": "amber",
-      "at": "start+16",
-      "until": "start+25",
+      "at": "start+24",
+      "until": "start+42",
       "cut": true,
       "xy": [
        300,
-       330
+       1020
       ]
      },
      {
@@ -1860,12 +1909,12 @@
       "text": "接地層（示意）",
       "en": "Ground layer",
       "color": "amber",
-      "at": "start+27",
-      "until": "start+36",
+      "at": "start+52",
+      "until": "start+66",
       "cut": true,
       "xy": [
        300,
-       330
+       1020
       ]
      },
      {
@@ -1873,25 +1922,12 @@
       "text": "彈簧針（示意）",
       "en": "Socket pins",
       "color": "coral",
-      "at": "start+38",
-      "until": "board-4",
+      "at": "start+76",
+      "until": "board+10",
       "cut": true,
       "xy": [
        300,
-       330
-      ]
-     },
-     {
-      "part": "jSup",
-      "text": "電源供應器",
-      "en": "Bench supply",
-      "color": "blue",
-      "at": "power",
-      "until": "move",
-      "cut": true,
-      "xy": [
-       540,
-       250
+       1020
       ]
      },
      {
@@ -1908,7 +1944,7 @@
      {
       "type": "section",
       "kind": "bu-power",
-      "at": "start",
+      "at": "board+6",
       "until": "s3:voice-3",
       "x": 64,
       "y": 1096,
@@ -1936,24 +1972,24 @@
      {
       "type": "section",
       "kind": "bu-stack",
-      "at": "start+20",
-      "until": "board-4",
-      "x": 712,
-      "y": 300,
-      "w": 304,
-      "h": 290,
+      "at": "start",
+      "until": "board+6",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
       "avoid": false,
-      "title": "板子截面",
+      "title": "板子截面：走線層、接地層、過孔",
       "tag": "示意",
       "t": {
        "top": {
-        "at": "start+22"
+        "at": "start+20"
        },
        "gnd": {
-        "at": "start+30"
+        "at": "start+34"
        },
        "via": {
-        "at": "start+40"
+        "at": "start+48"
        }
       },
       "cut": true
@@ -2018,16 +2054,16 @@
       "at": "start",
       "dur": 1,
       "x": 534,
-      "y": -0.98,
-      "d": 45.59,
+      "y": -1.63,
+      "d": 37.82,
       "elev": 58
      },
      {
       "at": "sound-6",
       "dur": 30,
       "x": 538,
-      "y": -0.98,
-      "d": 45.56,
+      "y": -1.62,
+      "d": 37.8,
       "elev": 58
      }
     ],
@@ -2178,16 +2214,16 @@
       "at": "start",
       "dur": 1,
       "x": 540,
-      "y": 3.88,
-      "d": 66.55,
+      "y": 4.12,
+      "d": 57.06,
       "elev": 20
      },
      {
       "at": "find-6",
       "dur": 30,
       "x": 540,
-      "y": 3.83,
-      "d": 64.7,
+      "y": 4.06,
+      "d": 57.71,
       "elev": 18
      }
     ],
@@ -2347,16 +2383,16 @@
       "at": "start",
       "dur": 1,
       "x": 536,
-      "y": -1.22,
-      "d": 44.36,
+      "y": -1.61,
+      "d": 37.88,
       "elev": 58
      },
      {
       "at": "fix-6",
       "dur": 30,
       "x": 534,
-      "y": -7.75,
-      "d": 66.16,
+      "y": -1.1,
+      "d": 36.34,
       "elev": 58
      }
     ],
@@ -2376,7 +2412,11 @@
       "color": "amber",
       "at": "again",
       "until": "s5:end-3",
-      "cut": true
+      "cut": true,
+      "xy": [
+       360,
+       1020
+      ]
      }
     ],
     "overlay": [
@@ -2466,23 +2506,23 @@
       "dur": 1,
       "x": 538,
       "y": -1.48,
-      "d": 50.78,
+      "d": 37.69,
       "elev": 58
      },
      {
       "at": "up-6",
       "dur": 30,
       "x": 539,
-      "y": -8,
-      "d": 74.84,
+      "y": -7.55,
+      "d": 60.43,
       "elev": 58
      },
      {
-      "at": "ver+12",
+      "at": "ver2",
       "dur": 60,
       "x": 539.5,
       "y": -1.48,
-      "d": 49.257,
+      "d": 35.805,
       "elev": 58
      }
     ],
@@ -2602,16 +2642,16 @@
       "at": "start",
       "dur": 1,
       "x": 540,
-      "y": -7.36,
-      "d": 67.63,
+      "y": -7.37,
+      "d": 61.23,
       "elev": 58
      },
      {
       "at": "rare-6",
       "dur": 30,
       "x": 541,
-      "y": -7.36,
-      "d": 67.63,
+      "y": -7.37,
+      "d": 61.23,
       "elev": 58
      }
     ],
@@ -2735,18 +2775,18 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 544,
-      "y": -1.86,
-      "d": 42.16,
-      "elev": 56
+      "x": 545.5,
+      "y": -5.7,
+      "d": 58,
+      "elev": 62
      },
      {
       "at": "last-6",
       "dur": 30,
-      "x": 548,
-      "y": -0.89,
-      "d": 47.92,
-      "elev": 56
+      "x": 546,
+      "y": -5.4,
+      "d": 55,
+      "elev": 62
      }
     ],
     "run": [
@@ -2876,24 +2916,16 @@
       "at": "start",
       "dur": 1,
       "x": 550,
-      "y": -1.07,
-      "d": 45.82,
+      "y": -0.98,
+      "d": 39.44,
       "elev": 52
      },
      {
       "at": "send-6",
-      "dur": 30,
+      "dur": 80,
       "x": 550,
       "y": -1.07,
-      "d": 45.82,
-      "elev": 52
-     },
-     {
-      "at": "next-10",
-      "dur": 60,
-      "x": 550,
-      "y": -1.07,
-      "d": 40.322,
+      "d": 38.257,
       "elev": 52
      }
     ],

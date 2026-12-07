@@ -122,7 +122,7 @@ export const check = (script: any) => {
   const ymd = String(script.asOf ?? "").split(/[\/-]/).map(Number), LE = ymd.length === 3 && ymd[0] * 10000 + ymd[1] * 100 + ymd[2] >= 20261121 ? "E" : "W";
   let occl = 0;
   for (let f = 0; f < total; f++) {
-    const s = stateAt(m, f), main = visibleMain(plan.mainAt(f), L, !plan.is3D(f)), mr = plan.is3D(f) ? main : null;
+    const s = stateAt(m, f); let main = visibleMain(plan.mainAt(f), L, !plan.is3D(f)), mr = plan.is3D(f) ? main : null;
     const items: { name: string; r: Rect; kind: string }[] = [];
     for (const o of ovs) { if (!visible(o, f) || ovK(o, f) < 0.15) continue; const r = ovRect(o); if (r) items.push({ name: `${o.type === "stamp" ? (o.style === "tag" ? "小標" : "蓋章") : o.type}「${o.text ?? o.title ?? o.kicker ?? ""}」`, r, kind: o.type === "stamp" ? "stamp" : "card" }); }
     for (const { l, rect } of lab) {
@@ -142,6 +142,11 @@ export const check = (script: any) => {
     // 主素材在卡片出現期間退成背景（_backdrop，planHud 的 dimAt）時不算遮擋，另記一筆 warning
     if (main && plan.dimAt(f) > 0.5) add(`W|主素材退成背景|卡片放不下、主素材在卡片出現期間降到半透明`, f);
     else if (main) {
+      // 2026/12/07 IC-8 r6：主素材被整寬不透明 2D 卡（x 涵蓋 100–980）蓋住的下段本來就看不到，「正中央」改用卡片上緣以上的可見部分來算（否則 3D 往下填滿到卡片時，卡片本身會被判成蓋到正中央）
+      const fullCards = items.filter((it) => it.kind === "card" && it.r.x0 <= 100 && it.r.x1 >= 980 && it.r.y0 > main.y0 + 200);
+      if (fullCards.length) main = { ...main, y1: Math.min(main.y1, ...fullCards.map((it) => it.r.y0)) };
+      // 同理：鏡頭推近時 3D 會超出畫面，畫面外的部分看不到，正中央只用畫面內的部分算
+      if (plan.is3D(f)) main = { x0: Math.max(0, main.x0), x1: Math.min(1080, main.x1), y0: Math.max(0, main.y0), y1: Math.min(1920, main.y1) };
       const A0 = Math.max(1, (main.x1 - main.x0) * (main.y1 - main.y0)), C = centerOf(main), AC = Math.max(1, (C.x1 - C.x0) * (C.y1 - C.y0)), what = plan.is3D(f) ? "3D 模型" : "2D 圖";
       for (const it of [...items, ...hudItems]) {
         if (area(it.r, C) / AC > 0.01) { add(`${HE}|主素材遮擋|${it.name} 蓋到主素材（${what}）正中央`, f); occl++; }
