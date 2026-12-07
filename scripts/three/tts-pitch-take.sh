@@ -15,9 +15,10 @@ SLUG=${1:-}; shift || true
 MAX=3
 for a in "$@"; do case $a in --max=*) MAX=${a#*=};; *) echo "不認得的參數：$a"; exit 2;; esac; done
 cd "$(dirname "$0")/../.."
-LO=115; HI=135; BASE=125; IQRMIN=38   # 2026-11-27 晚 Andy：「音高控制 115~135 先這樣」（封裝材料 117.6 Hz／起伏 38.8 OK）
+LO=110; HI=150; BASE=130; IQRMIN=38   # 2026-12-07 Andy 最後一次說明：男聲 110–150 Hz 都可以   # 2026-11-27 晚 Andy：「音高控制 115~135 先這樣」（封裝材料 117.6 Hz／起伏 38.8 OK）
 V=videos/$SLUG; [ -f $V/script.json ] || { echo "找不到 $V/script.json"; exit 2; }
 PJ=$V/tts-pitch.json
+node scripts/three/tech-preflight.mjs "$SLUG" --stage=tts || { echo "✖ preflight 沒過，不送 TTS（照 docs/channels/tech-gate-card.md 補齊）"; exit 3; }
 python3 scripts/three/tts-budget.py || true   # 11-25：配音前先印額度剩幾次
 RAWREL=$(node scripts/tts-take.mjs "$SLUG" --hash) || exit 1
 RAW=public/$RAWREL

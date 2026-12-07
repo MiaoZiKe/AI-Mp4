@@ -260,4 +260,9 @@ Andy 2026/11/24 原話：「往後只要有修正，會被我點出來的地方�
    - 原因：① 製作室直接跑 `node scripts/tts-take.mjs`，沒走 `tts-pitch-take.sh`（音高關卡、最多 3 次自動重配）；② 沒讀 `tech-andy-fixes.md`／金手指文件就開工，只靠上一集的資料夾「照著做」；③ 比稿沒過時不自己處理，把兩段音檔傳給 Andy 二選一，浪費他的額度與時間；④ 規範只寫在文件裡，程式沒有擋。
    - 以後：科技片配音只准 `tts-pitch-take.sh`；`tts-take.mjs` 對 tech-b 沒帶 `PITCH_GATE=1` 直接拒絕；給 Andy 的只有整支有旁白的影片（見 CLAUDE.md「給 Andy 看的東西」），不傳音檔片段。
    - 擋：`scripts/tts-take.mjs`（tech-b 守門）；`tts-pitch-take.sh`（115–135 Hz、IQR≥38）。交件報告附音高中位數。
+50. **IC-8 缺開頭銜接、吸引言論、互動留言；規範一再漏做，要根本解決**（12-07，Andy：「我最後一次說明，以後發生，CEO 幫我直接砍掉這邊的 Agent」）
+   - Andy 補的規則：① 系列片開頭要銜接上一集（說「上一集…」），3 秒鉤子仍是提問；② 設備一律爆炸分解，元件、設備、物理（水、空氣、電、聲音、風、火焰）與運作動畫要更多細節，內容規劃後先請人查證每個物件要畫的細節（`objects.md`）；③ 片尾要有留言「關鍵字」互動並讓人想看下一集（這蓋掉 12-06「片尾不寫下一集」）；④ 旁白照既定版本，男聲音高 110–150 Hz、語速快、不像念草稿、不傳片段。
+   - 原因：規範散在 49 條文字裡，沒有一頁可核對的清單，也沒有程式在配音、渲染前擋下缺項；Agent 憑印象照上一集做。
+   - 以後：每支開工只讀 `docs/channels/tech-gate-card.md`（一頁）；`scripts/three/tech-preflight.mjs` 在配音前與 voiced-preview 渲染前自動檢查（系列銜接、片尾留言＋下一集、objects.md、獨立審片報告、音高 110–150），缺項直接停。
+   - 擋：tech-preflight（tts-pitch-take.sh 與 voiced-preview prep 都跑）。
 

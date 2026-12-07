@@ -32,6 +32,10 @@ jobs:
         run: |
           S=$(sed -n 1p ci-job.txt)
           if [ -f scripts/hook-gate.mjs ]; then node scripts/hook-gate.mjs "$S" || { echo "::error::hook-gate 不通過：s1 第一句要是提問、封面主句要是提問（≤16 字）且不放小字。不渲染。"; exit 1; }; else echo "::error::找不到 scripts/hook-gate.mjs，不准渲染"; exit 1; fi
+      - name: 科技片門檻 preflight（Andy 12-07：缺系列銜接／片尾互動／物件查證／獨立審片／音高就不渲染）
+        run: |
+          S=$(sed -n 1p ci-job.txt)
+          if [ -f scripts/three/tech-preflight.mjs ]; then node scripts/three/tech-preflight.mjs "$S" --stage=render || { echo "::error::tech-preflight 不通過，不渲染（見 docs/channels/tech-gate-card.md）"; exit 1; }; fi
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/cache@v4
