@@ -38,15 +38,14 @@ const Power: React.FC<P> = ({ o, f, k }) => {
     {[0, 1, 2, 3].map((i) => <Led key={i} x={350 + i * 90} y={CT + 160} lit={lt} />)}
     <Lbl x={500} y={CT + 246} t="晶片放上測試板" a={bd} anchor="middle" />
     <Lbl x={150} y={CT + 150} t="接上電" a={pw} anchor="middle" />
-    {mv > 0.4 && lt < 0.5 ? <text x={820} y={CT + 120} style={zh(76, H.amber, 900)}>？</text> : null}
-    <Pill x={760} y={CT + 14} w={170} t="點亮" a={lt} px={38} />
+        <Pill x={760} y={CT + 14} w={170} t="點亮" a={lt} px={38} />
     <Check x={850} y={CT + 160} a={lt} />
   </Sv></Card>);
 };
 const Car: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, c = on(f, T(o, "car")), fi = on(f, T(o, "first")), so = grow(f, T(o, "sound"), 30), st = on(f, T(o, "start"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <g opacity={al(c)}><path d={`M70,${CT + 140} L110,${CT + 90} L260,${CT + 90} L310,${CT + 140} Z`} fill="#CFE0F5" stroke={DARK} strokeWidth={4} /><rect x={50} y={CT + 140} width={290} height={50} fill={BLUE} stroke={DARK} strokeWidth={4} />
+    <g opacity={al(c)} transform="translate(0,-26)"><path d={`M70,${CT + 140} L110,${CT + 90} L260,${CT + 90} L310,${CT + 140} Z`} fill="#CFE0F5" stroke={DARK} strokeWidth={4} /><rect x={50} y={CT + 140} width={290} height={50} fill={BLUE} stroke={DARK} strokeWidth={4} />
       {[110, 280].map((cx) => <circle key={cx} cx={cx} cy={CT + 195} r={26} fill={DARK} stroke="#FFFFFF" strokeWidth={4} />)}</g>
     <Lbl x={195} y={CT + 246} t="新車原型" a={c} anchor="middle" />
     {[0, 1, 2].map((i) => <path key={i} d={`M${380 + i * 34},${CT + 100 - i * 14} Q${400 + i * 34},${CT + 140} ${380 + i * 34},${CT + 180 + i * 14}`} fill="none" stroke={H.amber} strokeWidth={6} opacity={so > i * 0.3 ? 1 : 0.15} />)}

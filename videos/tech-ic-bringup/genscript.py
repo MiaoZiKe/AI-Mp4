@@ -155,16 +155,16 @@ for lay in ["jV0", "jV1", "jV2"]: gone(lay, "s8:start", 1)
 pop("jGate", "s8:start", 4); pop("jGateOk", "s8:last", 5)
 def jc(sid, kind, title, tag, t, at=None): return card(sid, kind, title, tag, t, **({"at": at} if at else {}))
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", JX + 1, 3.6, 64.0, 34, 1), shot("back-6", JX, 3.4, 56.0, 32, 24)],
+ "shot": [shot("start-30", JX + 1, 0.1, 98.0, 34, 1), shot("back-6", JX, -0.1, 90.0, 32, 24)],
  "run": [], "labels": [lab("jChip", "第一批晶片（示意）", "First chips", "blue", "first", "s1:end-3")],
  "overlay": [jc("s1", "bu-hook", "第一批晶片回來了", "示意", {"first": "first", "back": "back", "mass": "mass"}, "start")]}
 P["s2"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
- "shot": [shot("start", JX - 2, 3.0, 58.0, 36, 1), shot("power-6", JX - 4, 2.6, 52.0, 34, 24)],
+ "shot": [shot("start", JX - 2, -0.5, 92.0, 36, 1), shot("power-6", JX - 4, -0.9, 86.0, 34, 24)],
  "run": [run("jPowFlow", "power", "s3:start"), run("jLedGlow", "lit", "s4:start"), run("jChipGlow", "lit", "s3:start")],
  "labels": [lab("jBoard", "測試板（示意）", "Test board", "blue", "board", "move"), lab("jLedOn", "燈亮了＝點亮（示意）", "Lit up", "amber", "lit", "s2:end-3")],
  "overlay": [jc("s2", "bu-power", "點亮：測試板通電", "示意", {"board": "board", "power": "power", "move": "move", "lit": "lit"}, "start")]}
 P["s3"] = {"zoom": [{"to": "car", "at": CC, "dur": 1}],
- "shot": [shot("start", JX, 3.0, 54.0, 34, 1), shot("sound-6", JX + 2, 3.0, 50.0, 32, 24)],
+ "shot": [shot("start", JX, -0.5, 88.0, 34, 1), shot("sound-6", JX + 2, -0.5, 84.0, 32, 24)],
  "run": [run("jPowFlow", "start", "s4:start"), run("jLedGlow", "start", "s4:start"), run("jChipGlow", "start", "s4:start")],
  "labels": [lab("jLedOn", "有反應（示意）", "A first sign", "amber", "sound", "s3:end-3")],
  "overlay": [jc("s3", "bu-car", "新車第一次發動", "比喻", {"car": "car", "first": "first", "sound": "sound", "start": "start"})]}
@@ -174,20 +174,20 @@ P["s4"] = {"zoom": [{"to": "debug", "at": CC, "dur": 1}],
  "labels": [lab("jSim", "電腦模擬（示意）", "Simulation", "blue", "find", "diff"), lab("jDiff", "不一樣的地方（示意）", "A mismatch", "coral", "diff+6", "s4:end-3")],
  "overlay": [jc("s4", "bu-debug", "除錯：找出差異", "示意", {"prog": "prog", "find": "find", "diff": "diff", "name": "name"})]}
 P["s5"] = {"zoom": [{"to": "fix", "at": CC, "dur": 1}],
- "shot": [shot("start", JX - 4, 2.6, 66.0, 40, 1), shot("fix-6", JX - 6, 2.4, 60.0, 42, 24)],
+ "shot": [shot("start", JX - 4, -0.9, 100.0, 40, 1), shot("fix-6", JX - 6, -1.1, 94.0, 42, 24)],
  "run": [run("jBackFlow", "fix+8", "s6:start"), run("jLedGlow", "start", "s6:start")],
  "labels": [lab("jSheet", "設計圖（示意）", "Design files", "blue", "fix", "again"), lab("jBoard", "回頭改再投片（示意）", "Revise and re-tape-out", "amber", "again", "s5:end-3")],
  "overlay": [jc("s5", "bu-fix", "回頭改設計，再投片", "示意", {"bug": "bug", "fix": "fix", "again": "again"})]}
 P["s6"] = {"zoom": [{"to": "rev", "at": CC, "dur": 1}],
- "shot": [shot("start", JX - 2, 2.6, 62.0, 34, 1), shot("up-6", JX - 1, 2.4, 56.0, 32, 24)],
+ "shot": [shot("start", JX - 2, -0.9, 96.0, 34, 1), shot("up-6", JX - 1, -1.1, 90.0, 32, 24)],
  "run": [], "labels": [lab("jV1", "版本往上加（示意）", "Version goes up", "amber", "ver2", "s6:end-3")],
  "overlay": [jc("s6", "bu-rev", "版本：A0、A1、A2", "示意", {"ver": "ver", "ver2": "ver2", "up": "up", "again": "again"})]}
 P["s7"] = {"zoom": [{"to": "norm", "at": CC, "dur": 1}],
- "shot": [shot("start", JX, 3.0, 64.0, 34, 1), shot("rare-6", JX + 1, 3.0, 56.0, 32, 24)],
+ "shot": [shot("start", JX, -0.5, 98.0, 34, 1), shot("rare-6", JX + 1, -0.5, 90.0, 32, 24)],
  "run": [run("jLedGlow", "start", "s8:start")], "labels": [lab("jChip", "第一版（示意）", "First version", "blue", "first", "s7:end-3")],
  "overlay": [jc("s7", "bu-norm", "改版是常態", "示意", {"first": "first", "rare": "rare", "norm": "norm"})]}
 P["s8"] = {"zoom": [{"to": "gate", "at": CC, "dur": 1}],
- "shot": [shot("start", JX + 8, 3.4, 60.0, 32, 1), shot("last-6", JX + 12, 3.8, 50.0, 30, 24)],
+ "shot": [shot("start", JX + 8, -0.1, 94.0, 32, 1), shot("last-6", JX + 12, 0.3, 84.0, 30, 24)],
  "run": [run("jGateGlow", "last", "s9:start")], "labels": [lab("jGate", "最後一關（示意）", "Final gate", "blue", "last", "s8:end-3")],
  "overlay": [jc("s8", "bu-gate", "改到過關才量產", "示意", {"pass": "pass", "last": "last", "mass": "mass"})]}
 
