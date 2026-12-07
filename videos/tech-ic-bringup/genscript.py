@@ -183,7 +183,7 @@ P["s2"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
  "shot": [shot("start", JX + 2, 1.2, 58.0, 34, 1), shot("board-6", JX - 2, 3.5, 70.0, 32, 30), shot("lit-6", JX - 8, 3.0, 64.0, 32, 30)],
  "run": [run("jPowFlow", "power", "s3:start"), run("jRetFlowA", "power", "s3:start"), run("jRetFlowB", "power", "s3:start"), run("jSigFlow", "power", "s3:start"), run("jDecFlowL", "move", "s3:start"), run("jDecFlowR", "move", "s3:start"),
         ],
- "labels": [lab("jBoardTop", "走線層（示意）", "Trace layer", "amber", "start+10", "start+17", xy=[540, 310]), lab("jBoardBot", "接地層（示意）", "Ground layer", "amber", "start+20", "start+30", xy=[540, 310]), lab("jSock", "彈簧針（示意）", "Socket pins", "coral", "start+34", "board-4", xy=[540, 310]),
+ "labels": [lab("jBoardTop", "走線層（示意）", "Trace layer", "amber", "start+16", "start+25", xy=[540, 310]), lab("jBoardBot", "接地層（示意）", "Ground layer", "amber", "start+27", "start+36", xy=[540, 310]), lab("jSock", "彈簧針（示意）", "Socket pins", "coral", "start+38", "board-4", xy=[540, 310]),
             lab("jSup", "電源供應器", "Bench supply", "blue", "power", "move", xy=[540, 250]), lab("jLed", "LED與電阻", "LED + resistor", "amber", "lit", "s2:end-3")],
  "overlay": [jc("s2", "bu-power", "點亮：測試板通電", "示意", {"board": "board", "power": "power", "move": "move", "lit": "lit"}, "start")]}
 P["s3"] = {"zoom": [{"to": "car", "at": CC, "dur": 1}],
@@ -223,7 +223,7 @@ _tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.pa
 for sid_, v_ in P.items():
     for i_, sh_ in enumerate(v_.get("shot", [])):
         t_ = TUNE.get(f"{sid_}#{i_}")
-        if t_ and f"{sid_}#{i_}" not in ("s2#0",): sh_["y"], sh_["d"] = t_[0], t_[1]
+        if t_ and f"{sid_}#{i_}" not in ("s2#0", "s6#0", "s6#1"): sh_["y"], sh_["d"] = t_[0], t_[1]
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
     nid = f"s{int(sc['id'][1:]) + 1}"

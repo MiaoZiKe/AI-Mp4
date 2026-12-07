@@ -3,15 +3,15 @@
  "styleVersion": 3,
  "fps": 30,
  "timeline": "v2",
- "totalFrames": 1631,
- "totalSec": 54.37,
+ "totalFrames": 1685,
+ "totalSec": 56.17,
  "scenes": [
   {
    "id": "s1",
    "startFrame": 0,
-   "durationFrames": 109,
+   "durationFrames": 120,
    "startSec": 0,
-   "durationSec": 3.63,
+   "durationSec": 4,
    "component": "ThreeScene",
    "beat": "hook",
    "transition": {
@@ -20,657 +20,727 @@
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 9,
+    "endFrame": 100,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "prev",
      "text": "上一集",
-     "frame": 0,
-     "sceneFrame": 0
+     "hl": true,
+     "frame": 12,
+     "sceneFrame": 12
     },
     {
      "id": "first",
      "text": "晶片",
-     "frame": 35,
-     "sceneFrame": 35
+     "hl": true,
+     "frame": 45,
+     "sceneFrame": 45
     },
     {
      "id": "back",
      "text": "回來",
-     "frame": 46,
-     "sceneFrame": 46
+     "hl": true,
+     "frame": 55,
+     "sceneFrame": 55
     },
     {
      "id": "mass",
      "text": "直接量產",
-     "frame": 63,
-     "sceneFrame": 63
+     "hl": true,
+     "frame": 76,
+     "sceneFrame": 76
     }
    ],
-   "stillFrame": 108,
+   "stillFrame": 105,
    "subtitles": [
     {
      "zh": "上一集投片了",
      "en": "Last episode, we taped out.",
      "startFrame": 0,
-     "endFrame": 31
+     "endFrame": 41
     },
     {
      "zh": "晶片回來",
      "en": "The chips are back,",
-     "startFrame": 31,
-     "endFrame": 54
+     "startFrame": 41,
+     "endFrame": 67
     },
     {
      "zh": "會直接量產嗎？",
      "en": "straight to mass production?",
-     "startFrame": 54,
-     "endFrame": 111
+     "startFrame": 67,
+     "endFrame": 117
     }
    ],
    "narration": "上一集投片了，晶片回來，會直接量產嗎？"
   },
   {
    "id": "s2",
-   "startFrame": 109,
-   "durationFrames": 171,
-   "startSec": 3.63,
-   "durationSec": 5.7,
+   "startFrame": 105,
+   "durationFrames": 212,
+   "startSec": 3.5,
+   "durationSec": 7.07,
    "component": "ThreeScene",
    "beat": "power",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 120,
+    "endFrame": 296,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "board",
      "text": "放上測試板",
-     "frame": 154,
-     "sceneFrame": 45
+     "hl": true,
+     "frame": 174,
+     "sceneFrame": 69
     },
     {
      "id": "power",
      "text": "接上電",
-     "frame": 183,
-     "sceneFrame": 74
+     "hl": true,
+     "frame": 205,
+     "sceneFrame": 100
     },
     {
      "id": "move",
      "text": "動不動",
-     "frame": 211,
-     "sceneFrame": 102
+     "hl": true,
+     "frame": 238,
+     "sceneFrame": 133
     },
     {
      "id": "lit",
      "text": "點亮",
-     "frame": 252,
-     "sceneFrame": 143
+     "hl": true,
+     "frame": 282,
+     "sceneFrame": 177
     }
    ],
-   "stillFrame": 279,
+   "stillFrame": 302,
    "subtitles": [
     {
      "zh": "晶片回來",
      "en": "The chip is back,",
-     "startFrame": 111,
-     "endFrame": 133
+     "startFrame": 117,
+     "endFrame": 144
     },
     {
      "zh": "先通電",
      "en": "first, power on:",
-     "startFrame": 133,
-     "endFrame": 150
+     "startFrame": 144,
+     "endFrame": 171
     },
     {
      "zh": "放上測試板",
      "en": "put it on the test board,",
-     "startFrame": 150,
-     "endFrame": 179
+     "startFrame": 171,
+     "endFrame": 201
     },
     {
      "zh": "接上電",
      "en": "connect power,",
-     "startFrame": 179,
-     "endFrame": 196
+     "startFrame": 201,
+     "endFrame": 225
     },
     {
      "zh": "看它動不動",
      "en": "see if it moves.",
-     "startFrame": 196,
-     "endFrame": 225
+     "startFrame": 225,
+     "endFrame": 256
     },
     {
      "zh": "這一步叫點亮",
      "en": "This step is bring-up.",
-     "startFrame": 225,
-     "endFrame": 282
+     "startFrame": 256,
+     "endFrame": 314
     }
    ],
    "narration": "晶片回來，先通電：放上測試板，接上電，看它動不動。這一步叫點亮。"
   },
   {
    "id": "s3",
-   "startFrame": 280,
-   "durationFrames": 177,
-   "startSec": 9.33,
-   "durationSec": 5.9,
+   "startFrame": 302,
+   "durationFrames": 193,
+   "startSec": 10.07,
+   "durationSec": 6.43,
    "component": "ThreeScene",
    "beat": "car",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 317,
+    "endFrame": 474,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "car",
      "text": "新車原型",
-     "frame": 296,
-     "sceneFrame": 16
+     "hl": true,
+     "frame": 326,
+     "sceneFrame": 24
     },
     {
      "id": "first",
      "text": "第一次發動",
-     "frame": 319,
-     "sceneFrame": 39
+     "hl": true,
+     "frame": 348,
+     "sceneFrame": 46
     },
     {
      "id": "sound",
      "text": "燈亮了",
-     "frame": 348,
-     "sceneFrame": 68
+     "hl": true,
+     "frame": 378,
+     "sceneFrame": 76
     },
     {
      "id": "start",
      "text": "只是開始",
-     "frame": 417,
-     "sceneFrame": 137
+     "hl": true,
+     "frame": 454,
+     "sceneFrame": 152
     }
    ],
-   "stillFrame": 456,
+   "stillFrame": 480,
    "subtitles": [
     {
      "zh": "就像新車原型",
      "en": "Like a new car prototype",
-     "startFrame": 282,
-     "endFrame": 315
+     "startFrame": 314,
+     "endFrame": 345
     },
     {
      "zh": "第一次發動",
      "en": "starting for the first time:",
-     "startFrame": 315,
-     "endFrame": 344
+     "startFrame": 345,
+     "endFrame": 374
     },
     {
      "zh": "燈亮了 有電流",
      "en": "lights on, current flowing,",
-     "startFrame": 344,
-     "endFrame": 379
+     "startFrame": 374,
+     "endFrame": 417
     },
     {
      "zh": "不代表沒問題",
      "en": "that does not mean no problems,",
-     "startFrame": 379,
-     "endFrame": 413
+     "startFrame": 417,
+     "endFrame": 450
     },
     {
      "zh": "只是開始",
      "en": "it is only the start.",
-     "startFrame": 413,
-     "endFrame": 459
+     "startFrame": 450,
+     "endFrame": 492
     }
    ],
    "narration": "就像新車原型第一次發動，燈亮了、有電流，不代表沒問題，只是開始。"
   },
   {
    "id": "s4",
-   "startFrame": 457,
-   "durationFrames": 223,
-   "startSec": 15.23,
-   "durationSec": 7.43,
+   "startFrame": 480,
+   "durationFrames": 250,
+   "startSec": 16,
+   "durationSec": 8.33,
    "component": "ThreeScene",
    "beat": "debug",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 495,
+    "endFrame": 710,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "prog",
      "text": "跑各種程式",
-     "frame": 473,
-     "sceneFrame": 16
+     "hl": true,
+     "frame": 503,
+     "sceneFrame": 23
     },
     {
      "id": "find",
      "text": "電腦模擬",
-     "frame": 548,
-     "sceneFrame": 91
+     "hl": true,
+     "frame": 585,
+     "sceneFrame": 105
     },
     {
      "id": "diff",
      "text": "哪裡不一樣",
-     "frame": 588,
-     "sceneFrame": 131
+     "hl": true,
+     "frame": 626,
+     "sceneFrame": 146
     },
     {
      "id": "name",
      "text": "除錯",
-     "frame": 652,
-     "sceneFrame": 195
+     "hl": true,
+     "frame": 693,
+     "sceneFrame": 213
     }
    ],
-   "stillFrame": 679,
+   "stillFrame": 715,
    "subtitles": [
     {
      "zh": "接著跑各種程式",
      "en": "Then run all kinds of programs,",
-     "startFrame": 459,
-     "endFrame": 498
+     "startFrame": 492,
+     "endFrame": 535
     },
     {
      "zh": "像考完試對答案",
      "en": "like checking exam answers,",
-     "startFrame": 498,
-     "endFrame": 538
+     "startFrame": 535,
+     "endFrame": 576
     },
     {
      "zh": "跟電腦模擬對一對",
      "en": "compare with the simulation.",
-     "startFrame": 538,
-     "endFrame": 584
+     "startFrame": 576,
+     "endFrame": 622
     },
     {
      "zh": "哪裡不一樣",
      "en": "Where it differs",
-     "startFrame": 584,
-     "endFrame": 613
+     "startFrame": 622,
+     "endFrame": 649
     },
     {
      "zh": "就是毛病",
      "en": "is the bug.",
-     "startFrame": 613,
-     "endFrame": 636
+     "startFrame": 649,
+     "endFrame": 675
     },
     {
      "zh": "這叫除錯",
      "en": "This is debugging.",
-     "startFrame": 636,
-     "endFrame": 682
+     "startFrame": 675,
+     "endFrame": 727
     }
    ],
    "narration": "接著跑各種程式，像考完試對答案，跟電腦模擬對一對，哪裡不一樣，就是毛病。這叫除錯。"
   },
   {
    "id": "s5",
-   "startFrame": 680,
-   "durationFrames": 171,
-   "startSec": 22.67,
-   "durationSec": 5.7,
+   "startFrame": 715,
+   "durationFrames": 197,
+   "startSec": 23.83,
+   "durationSec": 6.57,
    "component": "ThreeScene",
    "beat": "fix",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 730,
+    "endFrame": 892,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "bug",
      "text": "找到毛病",
-     "frame": 685,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 730,
+     "sceneFrame": 15
     },
     {
      "id": "fix",
      "text": "回頭改設計",
-     "frame": 714,
-     "sceneFrame": 34
+     "hl": true,
+     "frame": 760,
+     "sceneFrame": 45
     },
     {
      "id": "again",
      "text": "再投片一次",
-     "frame": 805,
-     "sceneFrame": 125
+     "hl": true,
+     "frame": 867,
+     "sceneFrame": 152
     }
    ],
-   "stillFrame": 850,
+   "stillFrame": 897,
    "subtitles": [
     {
      "zh": "找到毛病",
      "en": "Find the bug,",
-     "startFrame": 682,
-     "endFrame": 704
+     "startFrame": 727,
+     "endFrame": 751
     },
     {
      "zh": "就回頭改設計",
      "en": "go back and fix the design,",
-     "startFrame": 704,
-     "endFrame": 738
+     "startFrame": 751,
+     "endFrame": 790
     },
     {
      "zh": "像稿子有錯字",
      "en": "like a typo in a manuscript,",
-     "startFrame": 738,
-     "endFrame": 773
+     "startFrame": 790,
+     "endFrame": 827
     },
     {
      "zh": "改完得重印",
      "en": "reprint after fixing,",
-     "startFrame": 773,
-     "endFrame": 801
+     "startFrame": 827,
+     "endFrame": 863
     },
     {
      "zh": "再投片一次",
      "en": "tape out once more.",
-     "startFrame": 801,
-     "endFrame": 853
+     "startFrame": 863,
+     "endFrame": 909
     }
    ],
    "narration": "找到毛病，就回頭改設計，像稿子有錯字，改完得重印，再投片一次。"
   },
   {
    "id": "s6",
-   "startFrame": 851,
-   "durationFrames": 206,
-   "startSec": 28.37,
-   "durationSec": 6.87,
+   "startFrame": 897,
+   "durationFrames": 238,
+   "startSec": 29.9,
+   "durationSec": 7.93,
    "component": "ThreeScene",
    "beat": "rev",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 912,
+    "endFrame": 1115,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "ver",
      "text": "新版的名字",
-     "frame": 856,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 914,
+     "sceneFrame": 17
     },
     {
      "id": "ver2",
      "text": "A0 變 A1",
-     "frame": 925,
-     "sceneFrame": 74
+     "hl": true,
+     "frame": 987,
+     "sceneFrame": 90
     },
     {
      "id": "up",
      "text": "只改上面幾層",
-     "frame": 965,
-     "sceneFrame": 114
+     "hl": true,
+     "frame": 1045,
+     "sceneFrame": 148
     },
     {
      "id": "again",
      "text": "全部重做",
-     "frame": 1017,
-     "sceneFrame": 166
+     "hl": true,
+     "frame": 1092,
+     "sceneFrame": 195
     }
    ],
-   "stillFrame": 1056,
+   "stillFrame": 1120,
    "subtitles": [
     {
      "zh": "新版的名字會往上加一格",
      "en": "The new version's name goes up one step,",
-     "startFrame": 853,
-     "endFrame": 915
+     "startFrame": 909,
+     "endFrame": 973
     },
     {
      "zh": "從 A0 變 A1",
      "en": "from A0 to A1.",
-     "startFrame": 915,
-     "endFrame": 950
+     "startFrame": 973,
+     "endFrame": 1032
     },
     {
      "zh": "有時只改上面幾層",
      "en": "Sometimes only the top few layers change,",
-     "startFrame": 950,
-     "endFrame": 996
+     "startFrame": 1032,
+     "endFrame": 1075
     },
     {
      "zh": "有時得全部重做",
      "en": "sometimes everything is redone.",
-     "startFrame": 996,
-     "endFrame": 1059
+     "startFrame": 1075,
+     "endFrame": 1132
     }
    ],
    "narration": "新版的名字會往上加一格，從 A0 變 A1。有時只改上面幾層，有時得全部重做。"
   },
   {
    "id": "s7",
-   "startFrame": 1057,
-   "durationFrames": 194,
-   "startSec": 35.23,
-   "durationSec": 6.47,
+   "startFrame": 1120,
+   "durationFrames": 196,
+   "startSec": 37.33,
+   "durationSec": 6.53,
    "component": "ThreeScene",
    "beat": "norm",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1135,
+    "endFrame": 1295,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "first",
      "text": "第一版",
-     "frame": 1073,
-     "sceneFrame": 16
+     "hl": true,
+     "frame": 1144,
+     "sceneFrame": 24
     },
     {
      "id": "bug",
      "text": "沒想到的毛病",
-     "frame": 1102,
-     "sceneFrame": 45
+     "hl": true,
+     "frame": 1168,
+     "sceneFrame": 48
     },
     {
      "id": "rare",
      "text": "很少直接量產",
-     "frame": 1148,
-     "sceneFrame": 91
+     "hl": true,
+     "frame": 1207,
+     "sceneFrame": 87
     },
     {
      "id": "norm",
      "text": "改版是常態",
-     "frame": 1182,
+     "hl": true,
+     "frame": 1245,
      "sceneFrame": 125
     }
    ],
-   "stillFrame": 1250,
+   "stillFrame": 1301,
    "subtitles": [
     {
      "zh": "因為第一版",
      "en": "Because the first version",
-     "startFrame": 1059,
-     "endFrame": 1087
+     "startFrame": 1132,
+     "endFrame": 1153
     },
     {
      "zh": "常有沒想到的毛病",
      "en": "often has bugs nobody expected,",
-     "startFrame": 1087,
-     "endFrame": 1133
+     "startFrame": 1153,
+     "endFrame": 1195
     },
     {
      "zh": "所以很少直接量產",
      "en": "so it rarely goes straight to production;",
-     "startFrame": 1133,
-     "endFrame": 1178
+     "startFrame": 1195,
+     "endFrame": 1241
     },
     {
      "zh": "改版是常態",
      "en": "revision is the norm,",
-     "startFrame": 1178,
-     "endFrame": 1207
+     "startFrame": 1241,
+     "endFrame": 1276
     },
     {
      "zh": "不是失敗",
      "en": "not a failure.",
-     "startFrame": 1207,
-     "endFrame": 1253
+     "startFrame": 1276,
+     "endFrame": 1313
     }
    ],
    "narration": "因為第一版常有沒想到的毛病，所以很少直接量產，改版是常態，不是失敗。"
   },
   {
    "id": "s8",
-   "startFrame": 1251,
-   "durationFrames": 142,
-   "startSec": 41.7,
-   "durationSec": 4.73,
+   "startFrame": 1301,
+   "durationFrames": 147,
+   "startSec": 43.37,
+   "durationSec": 4.9,
    "component": "ThreeScene",
    "beat": "gate",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1316,
+    "endFrame": 1428,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "pass",
      "text": "全部過關",
-     "frame": 1279,
-     "sceneFrame": 28
+     "hl": true,
+     "frame": 1334,
+     "sceneFrame": 33
     },
     {
      "id": "last",
      "text": "最後一關",
-     "frame": 1325,
-     "sceneFrame": 74
+     "hl": true,
+     "frame": 1378,
+     "sceneFrame": 77
     },
     {
      "id": "mass",
      "text": "量產",
-     "frame": 1365,
-     "sceneFrame": 114
+     "hl": true,
+     "frame": 1416,
+     "sceneFrame": 115
     }
    ],
-   "stillFrame": 1392,
+   "stillFrame": 1433,
    "subtitles": [
     {
      "zh": "一路改到全部過關",
      "en": "Keep revising until all pass,",
-     "startFrame": 1253,
-     "endFrame": 1298
+     "startFrame": 1313,
+     "endFrame": 1356
     },
     {
      "zh": "才會走到最後一關",
      "en": "then you reach the final gate,",
-     "startFrame": 1298,
-     "endFrame": 1343
+     "startFrame": 1356,
+     "endFrame": 1398
     },
     {
      "zh": "也就是量產",
      "en": "which is mass production.",
-     "startFrame": 1343,
-     "endFrame": 1395
+     "startFrame": 1398,
+     "endFrame": 1445
     }
    ],
    "narration": "一路改到全部過關，才會走到最後一關，也就是量產。"
   },
   {
    "id": "s9",
-   "startFrame": 1393,
-   "durationFrames": 142,
-   "startSec": 46.43,
-   "durationSec": 4.73,
+   "startFrame": 1433,
+   "durationFrames": 171,
+   "startSec": 47.77,
+   "durationSec": 5.7,
    "component": "ThreeScene",
    "beat": "cta",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1448,
+    "endFrame": 1572,
+    "pauseAfterSec": null
+   },
    "cues": [
     {
      "id": "kw",
      "text": "改版",
-     "frame": 1409,
-     "sceneFrame": 16
+     "hl": true,
+     "frame": 1457,
+     "sceneFrame": 24
     },
     {
      "id": "send",
      "text": "完整解說",
-     "frame": 1432,
-     "sceneFrame": 39
+     "hl": true,
+     "frame": 1481,
+     "sceneFrame": 48
     },
     {
      "id": "next",
      "text": "下一集",
-     "frame": 1472,
-     "sceneFrame": 79
+     "hl": true,
+     "frame": 1524,
+     "sceneFrame": 91
     },
     {
      "id": "mp",
      "text": "晶片量產",
-     "frame": 1495,
-     "sceneFrame": 102
+     "hl": true,
+     "frame": 1549,
+     "sceneFrame": 116
     }
    ],
-   "stillFrame": 1534,
+   "stillFrame": 1589,
    "subtitles": [
     {
      "zh": "留言「改版」",
      "en": "Comment \"revision\"",
-     "startFrame": 1395,
-     "endFrame": 1417
+     "startFrame": 1445,
+     "endFrame": 1469
     },
     {
      "zh": "我把完整解說傳給你",
      "en": "and I'll send the full explainer.",
-     "startFrame": 1417,
-     "endFrame": 1468
+     "startFrame": 1469,
+     "endFrame": 1520
     },
     {
      "zh": "下一集",
      "en": "Next episode:",
-     "startFrame": 1468,
-     "endFrame": 1485
+     "startFrame": 1520,
+     "endFrame": 1538
     },
     {
      "zh": "看晶片量產",
      "en": "chip mass production.",
-     "startFrame": 1485,
-     "endFrame": 1536
+     "startFrame": 1538,
+     "endFrame": 1604
     }
    ],
    "narration": "留言「改版」，我把完整解說傳給你。下一集，看晶片量產。"
   },
   {
    "id": "s10",
-   "startFrame": 1535,
+   "startFrame": 1589,
    "durationFrames": 96,
-   "startSec": 51.17,
+   "startSec": 52.97,
    "durationSec": 3.2,
    "component": "ThreeScene",
    "beat": "end",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
    "voice": null,
    "cues": [],
-   "stillFrame": 1619,
+   "stillFrame": 1673,
    "subtitles": []
   }
  ]

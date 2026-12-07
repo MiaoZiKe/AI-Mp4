@@ -58,3 +58,8 @@ git add -A && git commit -m "tech-ic-bringup：r2/r3 審片報告與鏡頭微調
 
 ## 流程提醒
 genscript.py（念稿／時間軸／shot_tune）、gen-model.mjs（站 j）、run-v8.sh。NODE_USE_ENV_PROXY=1。每個耗時步驟前 `TZ=Asia/Taipei date`＋`df -h /`。交件只給 Andy 整支有聲影片＋HTML 報告，不給音檔片段。
+
+## 更新（15:31 台北，使用者要求再試配音）
+- **配音成功**（唯一一次請求）：音高中位數 133.3 Hz、IQR 64.7、原始 56.25 秒，tts-pitch.json 狀態 accepted；原始錄音 `out/tech-ic-bringup-take.orig.wav`（不進 git）。
+- `run-v8.sh post --take=… --atempo=1.1` 已跑完（align、timeline.json 真時間軸、總長 56.17 秒）；validate／layout-check／card-overlap 皆 0 error（頂端空白 0px、底端 46px）。
+- 還沒做：r3 審片剩餘必改（見上）→ 重審 ≥8 → 渲染交 Actions。審片分數目前 7.3，**不可渲染**。
