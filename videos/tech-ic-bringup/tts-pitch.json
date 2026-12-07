@@ -54,6 +54,45 @@
    "chosen": "out/tech-ic-bringup-take.orig.wav",
    "chosenF0": 133.3,
    "status": "accepted"
+  },
+  {
+   "startedAt": "2026-12-07T06:46:09.905942+00:00",
+   "attempts": [
+    {
+     "n": 1,
+     "at": "2026-12-07T06:46:09.905953+00:00",
+     "f0Median": 124.4,
+     "sec": 50.97,
+     "accepted": false,
+     "file": "out/tech-ic-bringup-take-reject-1.wav",
+     "note": "本環境缺 .venv，腳本量音高失敗誤判不合格；之後用 voice-measure.py 補量，三抽皆在 110–150 Hz、IQR≥38，選最短的第 2 抽",
+     "f0Iqr": 73.5
+    },
+    {
+     "n": 2,
+     "at": "2026-12-07T06:46:51.224451+00:00",
+     "f0Median": 123.7,
+     "sec": 47.93,
+     "accepted": true,
+     "file": "out/tech-ic-bringup-take-reject-2.wav",
+     "note": "本環境缺 .venv，腳本量音高失敗誤判不合格；之後用 voice-measure.py 補量，三抽皆在 110–150 Hz、IQR≥38，選最短的第 2 抽",
+     "f0Iqr": 44.9
+    },
+    {
+     "n": 3,
+     "at": "2026-12-07T06:47:18.561782+00:00",
+     "f0Median": 128.3,
+     "sec": 50.65,
+     "accepted": false,
+     "file": "out/tech-ic-bringup-take-reject-3.wav",
+     "note": "本環境缺 .venv，腳本量音高失敗誤判不合格；之後用 voice-measure.py 補量，三抽皆在 110–150 Hz、IQR≥38，選最短的第 2 抽",
+     "f0Iqr": 74.7
+    }
+   ],
+   "closed": true,
+   "chosen": "out/tech-ic-bringup-take-reject-2.wav",
+   "chosenF0": 123.7,
+   "status": "accepted"
   }
  ]
 }
