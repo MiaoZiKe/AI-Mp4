@@ -1228,29 +1228,11 @@
       "cut": true
      },
      {
-      "part": "jSockLid",
-      "text": "測試座壓蓋（示意）",
-      "en": "Socket lid",
-      "color": "blue",
-      "at": "start+10",
-      "until": "board",
-      "cut": true
-     },
-     {
       "part": "jBoardTop",
-      "text": "走線層（示意）",
-      "en": "Trace layer",
+      "text": "走線層＋接地層（示意）",
+      "en": "Trace + ground layers",
       "color": "amber",
       "at": "start+14",
-      "until": "power",
-      "cut": true
-     },
-     {
-      "part": "jBoardBot",
-      "text": "接地層（示意）",
-      "en": "Ground layer",
-      "color": "amber",
-      "at": "start+18",
       "until": "power",
       "cut": true
      },
@@ -1541,15 +1523,6 @@
      }
     ],
     "labels": [
-     {
-      "part": "jTp",
-      "text": "測試點＋探棒（示意）",
-      "en": "Test point + probe",
-      "color": "amber",
-      "at": "prog",
-      "until": "find",
-      "cut": true
-     },
      {
       "part": "jSim",
       "text": "電腦模擬（示意）",
@@ -2209,6 +2182,7 @@
    "sources": [],
    "props": {
     "endCard": {
+     "next": "晶片量產",
      "trail": [
       "點亮、除錯、改版",
       "改版是常態"

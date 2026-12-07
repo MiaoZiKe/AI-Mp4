@@ -89,7 +89,7 @@ scenes[0]["props"]["hook"] = {"kicker": "接上集：投片之後", "title": "�
 TRAIL = ["點亮、除錯、改版", "改版是常態"]
 for b in BAN + ["下一集", "下一步", "接著看"]: assert all(b not in t for t in TRAIL), ("片尾禁用字", b)
 scenes.append({"id": "s10", "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
-               "props": {"endCard": {"trail": TRAIL, "comment": "改版", "logoAnim": "transparent"}}})
+               "props": {"endCard": {"next": "晶片量產", "trail": TRAIL, "comment": "改版", "logoAnim": "transparent"}}})
 
 # ═════ 工具（照 tech-ic-arch）═════
 FAR = "s10:start+400"
@@ -174,7 +174,7 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
 P["s2"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
  "shot": [shot("start", JX - 2, -0.5, 92.0, 36, 1), shot("power-6", JX - 4, -0.9, 86.0, 34, 24)],
  "run": [run("jPowFlow", "power", "s3:start"), run("jSigFlow", "power", "s4:start"), run("jLedGlow", "lit", "s4:start"), run("jChipGlow", "lit", "s3:start")],
- "labels": [lab("jChip", "晶片（示意）", "Chip", "blue", "start+6", "board"), lab("jSockLid", "測試座壓蓋（示意）", "Socket lid", "blue", "start+10", "board"), lab("jBoardTop", "走線層（示意）", "Trace layer", "amber", "start+14", "power"), lab("jBoardBot", "接地層（示意）", "Ground layer", "amber", "start+18", "power"), lab("jBoard", "測試板（示意）", "Test board", "blue", "power", "move"), lab("jLedOn", "燈亮了＝點亮（示意）", "Lit up", "amber", "lit", "s2:end-3")],
+ "labels": [lab("jChip", "晶片（示意）", "Chip", "blue", "start+6", "board"), lab("jBoardTop", "走線層＋接地層（示意）", "Trace + ground layers", "amber", "start+14", "power"), lab("jBoard", "測試板（示意）", "Test board", "blue", "power", "move"), lab("jLedOn", "燈亮了＝點亮（示意）", "Lit up", "amber", "lit", "s2:end-3")],
  "overlay": [jc("s2", "bu-power", "點亮：測試板通電", "示意", {"board": "board", "power": "power", "move": "move", "lit": "lit"}, "start")]}
 P["s3"] = {"zoom": [{"to": "car", "at": CC, "dur": 1}],
  "shot": [shot("start", JX, -0.5, 88.0, 34, 1), shot("sound-6", JX + 2, -0.5, 84.0, 32, 24)],
@@ -184,7 +184,7 @@ P["s3"] = {"zoom": [{"to": "car", "at": CC, "dur": 1}],
 P["s4"] = {"zoom": [{"to": "debug", "at": CC, "dur": 1}],
  "shot": [shot("start", JX, 4.4, 62.0, 22, 1), shot("find-6", JX, 5.4, 52.0, 20, 24)],
  "run": [run("jLedGlow", "start", "s5:start"), run("jWaveSim", "start", "s5:start"), run("jWaveReal", "prog", "s5:start"), run("jScanFlow", "prog", "s5:start"), run("jDiffBlink", "diff", "s5:start")],
- "labels": [lab("jTp", "測試點＋探棒（示意）", "Test point + probe", "amber", "prog", "find"), lab("jSim", "電腦模擬（示意）", "Simulation", "blue", "find", "diff"), lab("jDiff", "不一樣的地方（示意）", "A mismatch", "coral", "diff+6", "s4:end-3")],
+ "labels": [lab("jSim", "電腦模擬（示意）", "Simulation", "blue", "find", "diff"), lab("jDiff", "不一樣的地方（示意）", "A mismatch", "coral", "diff+6", "s4:end-3")],
  "overlay": [jc("s4", "bu-debug", "除錯：找出差異", "示意", {"prog": "prog", "find": "find", "diff": "diff", "name": "name"})]}
 P["s5"] = {"zoom": [{"to": "fix", "at": CC, "dur": 1}],
  "shot": [shot("start", JX - 4, -0.9, 100.0, 40, 1), shot("fix-6", JX - 6, -1.1, 94.0, 42, 24)],
