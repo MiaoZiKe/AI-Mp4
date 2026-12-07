@@ -977,8 +977,8 @@ actions.jDiffBlink = { type: "pulse", parts: ["jDf", "jDf2", "jDf3", "jDf4"], co
 // 晶片外觀：頂面印字（A0：兩斜筆＋橫槓；0：四條框）與一號腳記號；底面錫球另畫一顆翻過來的給 s2、s9 看
 {
   const L = "jChip", ax = JX - 0.9, y = 1.34, z = -1.3;
-  P({ id: "jPrA1", layer: L, shape: "box", size: [0.14, 0.03, 1.1], rot: [0, 16, 0], pos: [R2(ax - 0.17), y, z], mat: "silk" });
-  P({ id: "jPrA2", layer: L, shape: "box", size: [0.14, 0.03, 1.1], rot: [0, -16, 0], pos: [R2(ax + 0.17), y, z], mat: "silk" });
+  P({ id: "jPrA1", layer: L, shape: "box", size: [0.14, 0.03, 1.1], rot: [0, -16, 0], pos: [R2(ax - 0.17), y, z], mat: "silk" });
+  P({ id: "jPrA2", layer: L, shape: "box", size: [0.14, 0.03, 1.1], rot: [0, 16, 0], pos: [R2(ax + 0.17), y, z], mat: "silk" });
   BOX("jPrA3", L, ax - 0.2, ax + 0.2, y - 0.015, y + 0.015, z + 0.1, z + 0.22, "silk");
   const zx = JX + 0.6;
   BOX("jPr01", L, zx - 0.3, zx + 0.3, y - 0.015, y + 0.015, z - 0.6, z - 0.46, "silk"); BOX("jPr02", L, zx - 0.3, zx + 0.3, y - 0.015, y + 0.015, z + 0.46, z + 0.6, "silk");
@@ -1007,12 +1007,12 @@ PA("jBeltChip", "jLine", "box", [2.2, 0.5, 2.2], Array.from({ length: 7 }, (_, i
 actions.jLineFlow = { type: "flow", layer: "jLine", path: [[JX - 17, 0.8, -8.0], [JX + 17, 0.8, -8.0]], n: 5, size: 0.55, shape: "arrow", rate: 0.28, color: "powC", track: false };
 // 探棒：停在測試點上，接地夾線拉到板邊
 LAY("jProbe", [4, 8, JX + 2, -7]);
-P({ id: "jPrb", layer: "jProbe", shape: "box", size: [0.5, 5, 0.5], rot: [0, 0, -28], pos: [R2(JX + 3.2), 3.1, -5.8], mat: "steel2" });
-P({ id: "jPrbTip", layer: "jProbe", shape: "cyl", size: [0.09, 0.7], pos: [R2(JX + 2.1), 0.9, -5.8], mat: "padAu" });
-BOX("jPrbGnd", "jProbe", JX + 2.4, JX + 7.4, 0.8, 1.0, -6.4, -6.2, "cable");
-VC("jPrbSpr", "jProbe", 0.16, 0.55, 1.5, "steel2", { x: R2(JX + 2.9), z: -6.3 });   // 短接地彈簧
-BOX("jPrbCab", "jProbe", JX + 4.3, JX + 4.6, 5.0, 5.3, -8.6, -5.8, "cable");   // 探棒線接到示波器 CH1
-BOX("jPrbCab2", "jProbe", JX + 4.3, JX + 4.6, 1.8, 5.3, -8.6, -8.3, "cable");
+// r5 必改 5（12-07）：探棒往鏡頭方向斜（不再像戳到後面的示波器螢幕），針尖點在測試點 jTp；橘色 L 形長地線拿掉，改成針尖旁 4 段折線的短接地彈簧
+P({ id: "jPrb", layer: "jProbe", shape: "box", size: [0.5, 4, 0.5], rot: [28, 0, 0], pos: [R2(JX + 2.1), 3.02, -4.86], mat: "steel2" });
+for (let k = 0; k < 4; k++) P({ id: `jPrbSpr${k}`, layer: "jProbe", shape: "cyl", size: [0.06, 0.42], rot: [0, 0, k % 2 ? 50 : -50], pos: [R2(JX + 2.75), R2(0.95 + k * 0.24), -5.8], mat: "chrome" });
+BOX("jPrbGnd", "jProbe", JX + 2.2, JX + 2.75, 1.85, 1.95, -5.85, -5.75, "chrome");
+BOX("jPrbCab", "jProbe", JX + 1.95, JX + 2.25, 4.6, 4.9, -8.6, -3.9, "cable");   // 探棒線接到示波器 CH1
+BOX("jPrbCab2", "jProbe", JX + 1.95, JX + 2.25, 1.8, 4.9, -8.6, -8.3, "cable");
 // 改版回頭路：板子 → 左邊設計稿 → 再送出
 LAY("jSheet", [6, 8, JX - 17, 6]);
 BOX("jSh0", "jSheet", JX - 20, JX - 14, 0, 0.3, 3, 9, "paperB");

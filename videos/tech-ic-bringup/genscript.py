@@ -129,7 +129,7 @@ def leave(lay, at, dur, **off):   # 從定位沿直線移開（緩起緩停）�
 C = "voice-3"
 CC = "voice-4"
 def nxt(sid): return f"s{int(sid[1:]) + 1}:voice-3"
-def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind, at, until or nxt(sid), title, tag, t, cut=True, **kw)
+def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind, at, until or nxt(sid), title, tag, t, cut=True, **{"y": 1096, "h": 300, **kw})
 
 I = INFO
 # ── 站別：本集只用 j（測試板）；舊站全部隱藏 ──
@@ -152,7 +152,7 @@ for lay in ["jLedOn", "jScreen", "jSim", "jReal", "jDiff", "jSheet", "jBack", "j
 # 一開始：板子通電在跑（s1 第 0 幀就有東西在動）；s2 起把電源與燈收起來，依幕逐步出現
 for l_ in ["jBoard", "jBoardTop", "jBoardBot", "jSockLid", "jChip", "jPow", "jLedOff", "jLedOn"]: pass
 pop("jProbe", "s4:prog", 6); gone("jProbe", "s5:start")
-pop("jBga", "s2:start", 1); swap("jBga", "s3:start", "s9:start", 1); pop("jTopChip", "s9:start", 1); pop("jLine", "s9:start", 1)
+pop("jBga", "s9:start", 1); pop("jTopChip", "s9:start", 1); pop("jLine", "s9:start", 1)
 swap("jPow", "s2:start", "s2:power-8", 1); [swap(l_, "s2:start", "s2:lit-6", 1) for l_ in ("jLedOnA", "jLedOnB")]
 # 爆炸分解（s2）：片頭就是拆開的樣子——上層走線、接地層、插座壓蓋、晶片沿厚度方向分開，露出彈簧針；念到「放上測試板」晶片與壓蓋落回，再把各層合上
 VIS.append({"layer": "jChip", "at": "s2:start", "until": "s2:power-10", "dur": 14, "dy": 7.0})
@@ -184,9 +184,10 @@ P["s2"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
  "shot": [shot("start", JX + 2, 1.2, 58.0, 34, 1), shot("board-6", JX - 7, 3.5, 70.0, 32, 30), shot("lit-6", JX - 7, 3.0, 64.0, 32, 30)],
  "run": [run("jPowFlow", "power", "s3:start"), run("jRetFlowA", "power", "s3:start"), run("jRetFlowB", "power", "s3:start"), run("jSigFlow", "power", "s3:start"), run("jDecFlowL", "move", "s3:start"), run("jDecFlowR", "move", "s3:start"),
         ],
- "labels": [lab("jBoardTop", "走線層（示意）", "Trace layer", "amber", "start+16", "start+25", xy=[540, 310]), lab("jBoardBot", "接地層（示意）", "Ground layer", "amber", "start+27", "start+36", xy=[540, 310]), lab("jSock", "彈簧針（示意）", "Socket pins", "coral", "start+38", "board-4", xy=[540, 310]),
+ "labels": [lab("jBoardTop", "走線層（示意）", "Trace layer", "amber", "start+16", "start+25", xy=[300, 330]), lab("jBoardBot", "接地層（示意）", "Ground layer", "amber", "start+27", "start+36", xy=[300, 330]), lab("jSock", "彈簧針（示意）", "Socket pins", "coral", "start+38", "board-4", xy=[300, 330]),
             lab("jSup", "電源供應器", "Bench supply", "blue", "power", "move", xy=[540, 250]), lab("jLed", "LED與電阻", "LED + resistor", "amber", "lit", "s2:end-3")],
- "overlay": [jc("s2", "bu-power", "點亮：測試板通電", "示意", {"board": "board", "power": "power", "move": "move", "lit": "lit"}, "start")]}
+ "overlay": [jc("s2", "bu-power", "點亮：測試板通電", "示意", {"board": "board", "power": "power", "move": "move", "lit": "lit"}, "start"),
+             sec("bu-stack", "start+20", "board-4", "板子截面", "示意", {"top": "start+22", "gnd": "start+30", "via": "start+40"}, y=300, h=290, x=712, w=304, cut=True)]}
 P["s3"] = {"zoom": [{"to": "car", "at": CC, "dur": 1}],
  "shot": [shot("start", JX - 6, 3.0, 64.0, 32, 1), shot("sound-6", JX - 2, 2.2, 50.0, 30, 30)],
  "run": LIVE("start", "s4:start") + [run("jDecFlowL", "start", "s4:start"), run("jDecFlowR", "start", "s4:start")],

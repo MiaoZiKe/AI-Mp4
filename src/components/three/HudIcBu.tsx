@@ -2,9 +2,15 @@
 // 不放公司名稱與 LOGO、不放良率／改版次數／費用數字；字級 ≥32px；元素之間留縫、不重疊。
 import React from "react";
 import { H } from "./hudSkin";
-import { Card, Sv, Lbl, Pill, Arr, Check, Factory, on, grow, al, T, CT, zh, BLUE, RED, GREEN, STEEL, DARK, NAVY, SQ } from "./HudIcTp";
+import { Card, Sv as Sv0, Lbl, Pill, Arr, Check, Factory, on, grow, al, T, CT, zh, BLUE, RED, GREEN, STEEL, DARK, NAVY, SQ } from "./HudIcTp";
 import type { Model3D, Overlay3D, State3D } from "./engine";
 
+// 2026/12/07 r5 必改 3：卡片壓矮到 300px，內容區（CT 以下）等比縮到原設計 330px 的高度裡；縮放後最小字約 28px（不低於字級下限）
+const BASE_H = 330;
+const Sv: React.FC<{ W: number; Hh: number; children: React.ReactNode }> = ({ W, Hh, children }) => {
+  const s = Math.min(1, (Hh - CT) / (BASE_H - CT)), cx = W / 2;
+  return <Sv0 W={W} Hh={Hh}><g transform={`translate(${cx} ${CT}) scale(${s}) translate(${-cx} ${-CT})`}>{children}</g></Sv0>;
+};
 type P = { o: Overlay3D; f: number; k: number; m: Model3D; s?: State3D };
 const GOLD = "#E8B73A";
 const Chip: React.FC<{ x: number; y: number; w?: number; a?: number; c?: string }> = ({ x, y, w = 90, a = 1, c = NAVY }) => (<g opacity={a}>
@@ -137,6 +143,18 @@ const Chat: React.FC<P> = ({ o, f, k }) => {
 };
 export const IcBuSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
-  const M: Record<string, React.FC<P>> = { "bu-hook": Hook, "bu-power": Power, "bu-car": Car, "bu-debug": Debug, "bu-fix": Fix, "bu-rev": Rev, "bu-norm": Norm, "bu-gate": Gate, "bu-chat": Chat };
+// r5 必改 4：s2 拆開時的疊層截面＋鍍銅過孔（示意；放在板子右上空白，不蓋主素材中央）
+const Stack: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 400, Hh = o.h ?? 300, a = on(f, T(o, "top")), b = on(f, T(o, "gnd")), v = on(f, T(o, "via"));
+  const L: [number, number, string, number][] = [[CT + 16, 16, GOLD, a], [CT + 32, 34, "#2F7A4A", 1], [CT + 66, 16, GOLD, b], [CT + 82, 52, "#2F7A4A", 1], [CT + 134, 16, GOLD, b], [CT + 150, 34, "#2F7A4A", 1], [CT + 184, 16, GOLD, a]];
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv0 W={W} Hh={Hh}>
+    {L.map(([y, h, c, q], i) => <rect key={i} x={24} y={y} width={150} height={h} fill={c} opacity={c === GOLD ? 0.35 + 0.65 * al(q) : 1} stroke={DARK} strokeWidth={2} />)}
+    {[50, 116].map((x) => <g key={x} opacity={al(v)}><rect x={x} y={CT + 16} width={24} height={184} fill={GOLD} stroke={DARK} strokeWidth={2} /><rect x={x + 7} y={CT + 16} width={10} height={184} fill="#4A3A10" /></g>)}
+    <text x={186} y={CT + 40} style={zh(28, H.text, 900)} opacity={al(a)}>走線層</text>
+    <text x={186} y={CT + 116} style={zh(28, H.text, 900)} opacity={al(b)}>接地層</text>
+    <text x={186} y={CT + 192} style={zh(28, H.amber, 900)} opacity={al(v)}>過孔</text>
+  </Sv0></Card>);
+};
+  const M: Record<string, React.FC<P>> = { "bu-hook": Hook, "bu-stack": Stack, "bu-power": Power, "bu-car": Car, "bu-debug": Debug, "bu-fix": Fix, "bu-rev": Rev, "bu-norm": Norm, "bu-gate": Gate, "bu-chat": Chat };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };

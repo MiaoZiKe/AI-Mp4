@@ -1,6 +1,6 @@
 # tech-ic-bringup model 速查（gen-model.mjs 產生，勿手改）
 
-零件 778、層 120、動作 52、錨點 59。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
+零件 780、層 120、動作 52、錨點 59。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
 鏡頭建議（info.<站>.CAM：x, y, z, d, elev）；rotate 角度型動作的移動時間＝run 的 ramp 幀數（預設 THEME_3D.ops.ramp），開車、飛檔案建議 ramp 24–45。
 
 ## j｜IC-8 測試板（x 540）
