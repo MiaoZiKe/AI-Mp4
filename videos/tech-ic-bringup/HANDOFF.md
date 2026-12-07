@@ -122,3 +122,8 @@ genscript.py（念稿／時間軸／shot_tune）、gen-model.mjs（站 j）、ru
 ### 達 8 之後怎麼交 Actions
 - 從 claude/tech-ic-bringup 開 `ci/voiced/tech-ic-bringup-p3`（或更新 p2，不 force push），根目錄 ci-job.txt：第 1 行 `tech-ic-bringup`、第 2 行 `videos/tech-ic-bringup/take/take-20261207-093329-f0147.7.atempo1.15.wav`、第 3 行 `videos/tech-ic-bringup/run-v8.sh`。上一個 run 47791836257 是舊 take＋舊 asr-gate，prep 失敗，不用看。
 - 抽幀：`node scripts/three/frames-dump.mjs tech-ic-bringup out/chk/rN <幀,...>`（每幀約 3 秒）；鏡頭解：`TY0=.. TY1=.. ONLY=s3#0,.. node scripts/three/shot-tune.mjs tech-ic-bringup` 後重跑 genscript。
+
+## 第八棒（Opus，12-07 18:2x– 台北）
+- r6 必改 A1–A5 已做（commit 1a258cf9、bb791e11、1bdd1642）：鏡頭改用實際畫面量 3D 本體重解（`scripts/three/body-tune.mjs`、試鏡 `body-try.mjs`）；頁首下空白寫成自動關卡 `python3 scripts/three/body-measure.py --gate out/chk/<dir>/f*.png`（3D 頂 200–292 才過）；A0 深色橢圓 0、s6 975 幀起 3D 換 A1（層 jPrZ／jPrO）；探棒縮短斜放、亮色接地彈簧；s2 截面卡移到下方卡位；s6／s9 補慢推；s8 門靠近晶片、s9 輸送帶靠近。
+- layout-check 改：主素材框裁到畫面內、被整寬 2D 卡蓋住的下段不算正中央。
+- 審片 r7 7.9（卡在版面：晶片出鏡、s8 底空、s9 中空）→ 已修，r8 送審中。≥8 後開 ci/voiced/tech-ic-bringup-p3（ci-job.txt：slug／take atempo1.15 wav／run-v8.sh）交 Actions。
