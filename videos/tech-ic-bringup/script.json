@@ -1,0 +1,1965 @@
+{
+ "slug": "tech-ic-bringup",
+ "title": "IC 上游第 8 集：除錯與改版（科技透明圈）",
+ "asOf": "2026/12/07",
+ "stage": "three",
+ "styleVersion": 3,
+ "seriesFirst": true,
+ "_開場豁免": "IC 上游系列主線第 8 集：開場用鉤子大字（#104 精神，不說前一集／上集）→ kicker 寫「IC 上游系列」。validate-three 開場三條若報錯照 IC-3／IC-4 記錄、請上級裁定，不改念稿",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "IC 上游：改版",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "量產？",
+    "en": "BRING-UP",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "power",
+    "label": "點亮",
+    "en": "POWER-ON",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "car",
+    "label": "發動",
+    "en": "FIRST START",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "debug",
+    "label": "除錯",
+    "en": "DEBUG",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "fix",
+    "label": "改版",
+    "en": "REVISION",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "rev",
+    "label": "版本",
+    "en": "A0 A1",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "norm",
+    "label": "常態",
+    "en": "NORM",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "gate",
+    "label": "過關",
+    "en": "FINAL GATE",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "改版",
+    "en": "REVISION",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3
+ },
+ "cover": {
+  "title": [
+   "第一批晶片",
+   "會直接量產嗎？"
+  ],
+  "sub": "",
+  "frame": 110
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "第一批晶片回來，會直接量產嗎？",
+   "tts": "第一批晶片回來，會直接量產嗎？",
+   "subtitle": {
+    "zh": "第一批晶片回來\n會直接量產嗎？",
+    "en": "The first chips are back, | straight to mass production?"
+   },
+   "keywords": [
+    "第一批",
+    "量產"
+   ],
+   "cues": [
+    {
+     "id": "first",
+     "text": "第一批晶片",
+     "hl": true
+    },
+    {
+     "id": "back",
+     "text": "回來",
+     "hl": true
+    },
+    {
+     "id": "mass",
+     "text": "直接量產",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "hook": {
+     "kicker": "IC 上游系列",
+     "title": "第一批晶片",
+     "size": 56,
+     "top": 196
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 541,
+      "y": 3.6,
+      "d": 64.0,
+      "elev": 34
+     },
+     {
+      "at": "back-6",
+      "dur": 24,
+      "x": 540,
+      "y": 3.4,
+      "d": 56.0,
+      "elev": 32
+     }
+    ],
+    "run": [],
+    "labels": [
+     {
+      "part": "jChip",
+      "text": "第一批晶片（示意）",
+      "en": "First chips",
+      "color": "blue",
+      "at": "first",
+      "until": "s1:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "bu-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "第一批晶片回來了",
+      "tag": "示意",
+      "t": {
+       "first": {
+        "at": "first"
+       },
+       "back": {
+        "at": "back"
+       },
+       "mass": {
+        "at": "mass"
+       }
+      },
+      "cut": true
+     }
+    ],
+    "shift": [
+     {
+      "layer": "aFloor",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aChip",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aCity",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aWire",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aStamp",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aForm",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bFloor",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTime",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeOn",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeOk",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeLate",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeCar",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPow",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPowOn",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPowOk",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGap",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapOn",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapOk",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapRuler",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatch",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOn",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOk",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOver",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cFloor",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cHouse",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBar",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBoard",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick0",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick1",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick2",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick3",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick4",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cCross4",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cSign",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dFloor",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dWall",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHatchIn",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLid",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dProbe",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBeam",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dChip",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTest",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLead",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTap",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTapNeedle",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTapOk",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFloor",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eForm",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick0",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick1",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick2",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick3",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFormOk",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eSeal",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "ePad",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFile",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eChute",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFab",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFabLit",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fFloor",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fRoute",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt0",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt1",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt2",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt3",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest0",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest1",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest2",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gFloor",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTray",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP0",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP1",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP2",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP3",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP4",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP5",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFloor",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hGhost",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin0",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin1",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin2",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin3",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin4",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFloor",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iPlate",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD0",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD1",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD2",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD3",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFull",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh0",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh1",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh2",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh3",
+      "at": "s1:start-40",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jPow",
+      "at": "s1:start-40",
+      "until": "s2:power",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jLedOn",
+      "at": "s1:start-40",
+      "until": "s2:lit",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "jScreen",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jSim",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jReal",
+      "at": "s1:start-40",
+      "until": "s4:prog",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jDiff",
+      "at": "s1:start-40",
+      "until": "s4:diff",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "jScreen",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jSim",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jReal",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jDiff",
+      "at": "s5:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jSheet",
+      "at": "s1:start-40",
+      "until": "s5:fix",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jBack",
+      "at": "s1:start-40",
+      "until": "s5:fix+8",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "jV0",
+      "at": "s1:start-40",
+      "until": "s6:ver",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jV1",
+      "at": "s1:start-40",
+      "until": "s6:ver2",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jV2",
+      "at": "s1:start-40",
+      "until": "s6:up",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jSheet",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBack",
+      "at": "s6:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jV0",
+      "at": "s8:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jV1",
+      "at": "s8:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jV2",
+      "at": "s8:start",
+      "until": "s9:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jGate",
+      "at": "s1:start-40",
+      "until": "s8:start",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "jGateOk",
+      "at": "s1:start-40",
+      "until": "s8:last",
+      "opacity": 0,
+      "dur": 5
+     }
+    ]
+   },
+   "durationSec": 3.05,
+   "holdSec": 0.55,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s2",
+   "beat": "power",
+   "para": 2,
+   "narration": "先從通電說起：晶片放上測試板，接上電，看它會不會動，業界叫點亮。",
+   "tts": "先從通電說起：晶片放上測試板，接上電，看它會不會動，業界叫點亮。",
+   "subtitle": {
+    "zh": "先從通電說起\n晶片放上測試板\n接上電\n看它會不會動\n業界叫點亮。",
+    "en": "Start with power-on: | put the chip on a test board, | connect power, | see whether it works. | The industry calls it bring-up."
+   },
+   "keywords": [
+    "點亮",
+    "測試板"
+   ],
+   "cues": [
+    {
+     "id": "board",
+     "text": "晶片放上測試板",
+     "hl": true
+    },
+    {
+     "id": "power",
+     "text": "接上電",
+     "hl": true
+    },
+    {
+     "id": "move",
+     "text": "會不會動",
+     "hl": true
+    },
+    {
+     "id": "lit",
+     "text": "點亮",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "半導體測試公開資料",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "power",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 538,
+      "y": 3.0,
+      "d": 58.0,
+      "elev": 36
+     },
+     {
+      "at": "power-6",
+      "dur": 24,
+      "x": 536,
+      "y": 2.6,
+      "d": 52.0,
+      "elev": 34
+     }
+    ],
+    "run": [
+     {
+      "id": "jPowFlow",
+      "at": "power",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "jLedGlow",
+      "at": "lit",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "jChipGlow",
+      "at": "lit",
+      "ramp": 12,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "jBoard",
+      "text": "測試板（示意）",
+      "en": "Test board",
+      "color": "blue",
+      "at": "board",
+      "until": "move",
+      "cut": true
+     },
+     {
+      "part": "jLedOn",
+      "text": "燈亮了＝點亮（示意）",
+      "en": "Lit up",
+      "color": "amber",
+      "at": "lit",
+      "until": "s2:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "bu-power",
+      "at": "start",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "點亮：測試板通電",
+      "tag": "示意",
+      "t": {
+       "board": {
+        "at": "board"
+       },
+       "power": {
+        "at": "power"
+       },
+       "move": {
+        "at": "move"
+       },
+       "lit": {
+        "at": "lit"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.89,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s3",
+   "beat": "car",
+   "para": 3,
+   "narration": "像新車原型第一次發動，有聲音，只是開始。",
+   "tts": "像新車原型第一次發動，有聲音，只是開始。",
+   "subtitle": {
+    "zh": "像新車原型\n第一次發動\n有聲音\n只是開始。",
+    "en": "Like a new car prototype | starting for the first time: | it makes a sound, | that's only the start."
+   },
+   "keywords": [
+    "發動",
+    "開始"
+   ],
+   "cues": [
+    {
+     "id": "car",
+     "text": "新車原型",
+     "hl": true
+    },
+    {
+     "id": "first",
+     "text": "第一次發動",
+     "hl": true
+    },
+    {
+     "id": "sound",
+     "text": "有聲音",
+     "hl": true
+    },
+    {
+     "id": "start",
+     "text": "只是開始",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "car",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 540,
+      "y": 3.0,
+      "d": 54.0,
+      "elev": 34
+     },
+     {
+      "at": "sound-6",
+      "dur": 24,
+      "x": 542,
+      "y": 3.0,
+      "d": 50.0,
+      "elev": 32
+     }
+    ],
+    "run": [
+     {
+      "id": "jPowFlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "jLedGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "jChipGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "jLedOn",
+      "text": "有反應（示意）",
+      "en": "A first sign",
+      "color": "amber",
+      "at": "sound",
+      "until": "s3:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "bu-car",
+      "at": "voice-3",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "新車第一次發動",
+      "tag": "比喻",
+      "t": {
+       "car": {
+        "at": "car"
+       },
+       "first": {
+        "at": "first"
+       },
+       "sound": {
+        "at": "sound"
+       },
+       "start": {
+        "at": "start"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 3.97,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s4",
+   "beat": "debug",
+   "para": 4,
+   "narration": "接著跑各種程式，找出跟電腦模擬不一樣的地方，這叫除錯。",
+   "tts": "接著跑各種程式，找出跟電腦模擬不一樣的地方，這叫除錯。",
+   "subtitle": {
+    "zh": "接著跑各種程式\n找出跟電腦模擬\n不一樣的地方\n這叫除錯。",
+    "en": "Then run all kinds of programs, | find where it differs from | the computer simulation. | That is debugging."
+   },
+   "keywords": [
+    "除錯",
+    "模擬"
+   ],
+   "cues": [
+    {
+     "id": "prog",
+     "text": "跑各種程式",
+     "hl": true
+    },
+    {
+     "id": "find",
+     "text": "電腦模擬",
+     "hl": true
+    },
+    {
+     "id": "diff",
+     "text": "不一樣的地方",
+     "hl": true
+    },
+    {
+     "id": "name",
+     "text": "除錯",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "debug",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 540,
+      "y": 4.4,
+      "d": 62.0,
+      "elev": 22
+     },
+     {
+      "at": "find-6",
+      "dur": 24,
+      "x": 540,
+      "y": 5.4,
+      "d": 52.0,
+      "elev": 20
+     }
+    ],
+    "run": [
+     {
+      "id": "jLedGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
+      "id": "jDiffBlink",
+      "at": "diff",
+      "ramp": 12,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "jSim",
+      "text": "電腦模擬（示意）",
+      "en": "Simulation",
+      "color": "blue",
+      "at": "find",
+      "until": "diff",
+      "cut": true
+     },
+     {
+      "part": "jDiff",
+      "text": "不一樣的地方（示意）",
+      "en": "A mismatch",
+      "color": "coral",
+      "at": "diff+6",
+      "until": "s4:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "bu-debug",
+      "at": "voice-3",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "除錯：找出差異",
+      "tag": "示意",
+      "t": {
+       "prog": {
+        "at": "prog"
+       },
+       "find": {
+        "at": "find"
+       },
+       "diff": {
+        "at": "diff"
+       },
+       "name": {
+        "at": "name"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.32,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s5",
+   "beat": "fix",
+   "para": 5,
+   "narration": "毛病找到了，就回頭改設計，再投片一次。",
+   "tts": "毛病找到了，就回頭改設計，再投片一次。",
+   "subtitle": {
+    "zh": "毛病找到了\n就回頭改設計\n再投片一次。",
+    "en": "A bug is found, | so go back and fix the design, | then tape out once more."
+   },
+   "keywords": [
+    "改設計",
+    "再投片"
+   ],
+   "cues": [
+    {
+     "id": "bug",
+     "text": "毛病找到了",
+     "hl": true
+    },
+    {
+     "id": "fix",
+     "text": "回頭改設計",
+     "hl": true
+    },
+    {
+     "id": "again",
+     "text": "再投片一次",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "fix",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 536,
+      "y": 2.6,
+      "d": 66.0,
+      "elev": 40
+     },
+     {
+      "at": "fix-6",
+      "dur": 24,
+      "x": 534,
+      "y": 2.4,
+      "d": 60.0,
+      "elev": 42
+     }
+    ],
+    "run": [
+     {
+      "id": "jBackFlow",
+      "at": "fix+8",
+      "ramp": 12,
+      "until": "s6:start"
+     },
+     {
+      "id": "jLedGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "jSheet",
+      "text": "設計圖（示意）",
+      "en": "Design files",
+      "color": "blue",
+      "at": "fix",
+      "until": "again",
+      "cut": true
+     },
+     {
+      "part": "jBoard",
+      "text": "回頭改再投片（示意）",
+      "en": "Revise and re-tape-out",
+      "color": "amber",
+      "at": "again",
+      "until": "s5:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "bu-fix",
+      "at": "voice-3",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "回頭改設計，再投片",
+      "tag": "示意",
+      "t": {
+       "bug": {
+        "at": "bug"
+       },
+       "fix": {
+        "at": "fix"
+       },
+       "again": {
+        "at": "again"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 3.78,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s6",
+   "beat": "rev",
+   "para": 6,
+   "narration": "版本常見叫 A0、A1，數字往上加，就是又改了一次。",
+   "tts": "版本常見叫 A 零、A 一，數字往上加，就是又改了一次。",
+   "subtitle": {
+    "zh": "版本常見叫\nA0 A1\n數字往上加\n就是又改了一次。",
+    "en": "Versions are often called | A0, A1, | the number goes up | each time it is revised."
+   },
+   "keywords": [
+    "版本",
+    "A0"
+   ],
+   "cues": [
+    {
+     "id": "ver",
+     "text": "版本常見叫",
+     "hl": true
+    },
+    {
+     "id": "ver2",
+     "text": "A0、A1",
+     "hl": true
+    },
+    {
+     "id": "up",
+     "text": "數字往上加",
+     "hl": true
+    },
+    {
+     "id": "again",
+     "text": "又改了一次",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "rev",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 538,
+      "y": 2.6,
+      "d": 62.0,
+      "elev": 34
+     },
+     {
+      "at": "up-6",
+      "dur": 24,
+      "x": 539,
+      "y": 2.4,
+      "d": 56.0,
+      "elev": 32
+     }
+    ],
+    "run": [],
+    "labels": [
+     {
+      "part": "jV1",
+      "text": "版本往上加（示意）",
+      "en": "Version goes up",
+      "color": "amber",
+      "at": "ver2",
+      "until": "s6:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "bu-rev",
+      "at": "voice-3",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "版本：A0、A1、A2",
+      "tag": "示意",
+      "t": {
+       "ver": {
+        "at": "ver"
+       },
+       "ver2": {
+        "at": "ver2"
+       },
+       "up": {
+        "at": "up"
+       },
+       "again": {
+        "at": "again"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.74,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s7",
+   "beat": "norm",
+   "para": 7,
+   "narration": "所以第一版很少直接量產，改版是常態。",
+   "tts": "所以第一版很少直接量產，改版是常態。",
+   "subtitle": {
+    "zh": "所以第一版\n很少直接量產\n改版是常態。",
+    "en": "So the first version | rarely goes straight to production, | revision is the norm."
+   },
+   "keywords": [
+    "改版",
+    "常態"
+   ],
+   "cues": [
+    {
+     "id": "first",
+     "text": "第一版",
+     "hl": true
+    },
+    {
+     "id": "rare",
+     "text": "很少直接量產",
+     "hl": true
+    },
+    {
+     "id": "norm",
+     "text": "改版是常態",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "norm",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 540,
+      "y": 3.0,
+      "d": 64.0,
+      "elev": 34
+     },
+     {
+      "at": "rare-6",
+      "dur": 24,
+      "x": 541,
+      "y": 3.0,
+      "d": 56.0,
+      "elev": 32
+     }
+    ],
+    "run": [
+     {
+      "id": "jLedGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s8:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "jChip",
+      "text": "第一版（示意）",
+      "en": "First version",
+      "color": "blue",
+      "at": "first",
+      "until": "s7:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "bu-norm",
+      "at": "voice-3",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "改版是常態",
+      "tag": "示意",
+      "t": {
+       "first": {
+        "at": "first"
+       },
+       "rare": {
+        "at": "rare"
+       },
+       "norm": {
+        "at": "norm"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 3.78,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s8",
+   "beat": "gate",
+   "para": 8,
+   "narration": "改到過關，才進最後一關：量產。",
+   "tts": "改到過關，才進最後一關：量產。",
+   "subtitle": {
+    "zh": "改到過關\n才進最後一關\n量產。",
+    "en": "Revise until it passes, | only then the final gate: | mass production."
+   },
+   "keywords": [
+    "過關",
+    "量產"
+   ],
+   "cues": [
+    {
+     "id": "pass",
+     "text": "改到過關",
+     "hl": true
+    },
+    {
+     "id": "last",
+     "text": "最後一關",
+     "hl": true
+    },
+    {
+     "id": "mass",
+     "text": "量產",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "gate",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 548,
+      "y": 3.4,
+      "d": 60.0,
+      "elev": 32
+     },
+     {
+      "at": "last-6",
+      "dur": 24,
+      "x": 552,
+      "y": 3.8,
+      "d": 50.0,
+      "elev": 30
+     }
+    ],
+    "run": [
+     {
+      "id": "jGateGlow",
+      "at": "last",
+      "ramp": 12,
+      "until": "s9:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "jGate",
+      "text": "最後一關（示意）",
+      "en": "Final gate",
+      "color": "blue",
+      "at": "last",
+      "until": "s8:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "bu-gate",
+      "at": "voice-3",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "改到過關才量產",
+      "tag": "示意",
+      "t": {
+       "pass": {
+        "at": "pass"
+       },
+       "last": {
+        "at": "last"
+       },
+       "mass": {
+        "at": "mass"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 3.01,
+   "holdSec": 0.55,
+   "headSec": 0.15
+  },
+  {
+   "id": "s9",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "trail": [
+      "點亮、除錯、改版",
+      "改版是常態"
+     ],
+     "comment": "改版",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}

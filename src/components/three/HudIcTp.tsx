@@ -131,3 +131,4 @@ export const IcTpSection: React.FC<P> = (p) => {
   const M: Record<string, React.FC<P>> = { "tp-hook": Hook, "tp-submit": Submit, "tp-mask": Mask, "tp-cost": Cost, "tp-mpw": Mpw, "tp-end": End };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };
+export { Card, Sv, Lbl, Pill, Arr, Check, Factory, on, grow, al, T, CT, zh, BLUE, RED, GREEN, STEEL, DARK, NAVY, CORAL, BPP, CU, PAPER, SQ };

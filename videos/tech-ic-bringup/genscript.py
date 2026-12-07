@@ -1,0 +1,255 @@
+"""tech-ic-bringup 腳本產生器：python3 videos/tech-ic-bringup/genscript.py → script.json＋_tts.txt（自動先跑 gen-model.mjs 產 model.json）
+科技透明圈 IC 上游系列第 7 集「交件給晶圓廠：投片、做光罩，小公司怎麼拼團分攤」。寫法照 tech-ic-signoff/genscript.py（IC-6）。
+念稿單一來源：script.md。步調 v8。s5 的 tp-mpw 卡附台積電官方 LOGO（Andy 12-07）、不放數字。"""
+import json, re, os, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__))
+SLUG = "tech-ic-bringup"
+subprocess.run(["node", os.path.join(HERE, "gen-model.mjs")], check=True)
+MODEL = json.load(open(os.path.join(HERE, "model.json")))
+INFO = MODEL["info"]
+HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.55"))
+SPEED = float(os.environ.get("TECH_SPEED", "5.20" if os.environ.get("PACE_PROFILE", "v8") == "v8" else "4.70"))
+FOREIGN = set()   # 本片沒有公司卡
+S = [
+("s1", "hook", "第一批晶片回來，會直接量產嗎？",
+ ["第一批晶片回來", "會直接量產嗎？"],
+ ["The first chips are back,", "straight to mass production?"],
+ [("first", "第一批晶片", "hl"), ("back", "回來", "hl"), ("mass", "直接量產", "hl")],
+ ["第一批", "量產"], [], 0.0),
+("s2", "power", "先從通電說起：晶片放上測試板，接上電，看它會不會動，業界叫點亮。",
+ ["先從通電說起", "晶片放上測試板", "接上電", "看它會不會動", "業界叫點亮。"],
+ ["Start with power-on:", "put the chip on a test board,", "connect power,", "see whether it works.", "The industry calls it bring-up."],
+ [("board", "晶片放上測試板", "hl"), ("power", "接上電", "hl"), ("move", "會不會動", "hl"), ("lit", "點亮", "hl")],
+ ["點亮", "測試板"], ["半導體測試公開資料", "示意動畫"], 0.15),
+("s3", "car", "像新車原型第一次發動，有聲音，只是開始。",
+ ["像新車原型", "第一次發動", "有聲音", "只是開始。"],
+ ["Like a new car prototype", "starting for the first time:", "it makes a sound,", "that's only the start."],
+ [("car", "新車原型", "hl"), ("first", "第一次發動", "hl"), ("sound", "有聲音", "hl"), ("start", "只是開始", "hl")],
+ ["發動", "開始"], ["示意動畫"], 0.15),
+("s4", "debug", "接著跑各種程式，找出跟電腦模擬不一樣的地方，這叫除錯。",
+ ["接著跑各種程式", "找出跟電腦模擬", "不一樣的地方", "這叫除錯。"],
+ ["Then run all kinds of programs,", "find where it differs from", "the computer simulation.", "That is debugging."],
+ [("prog", "跑各種程式", "hl"), ("find", "電腦模擬", "hl"), ("diff", "不一樣的地方", "hl"), ("name", "除錯", "hl")],
+ ["除錯", "模擬"], ["示意動畫"], 0.15),
+("s5", "fix", "毛病找到了，就回頭改設計，再投片一次。",
+ ["毛病找到了", "就回頭改設計", "再投片一次。"],
+ ["A bug is found,", "so go back and fix the design,", "then tape out once more."],
+ [("bug", "毛病找到了", "hl"), ("fix", "回頭改設計", "hl"), ("again", "再投片一次", "hl")],
+ ["改設計", "再投片"], ["示意動畫"], 0.15),
+("s6", "rev", "版本常見叫 A0、A1，數字往上加，就是又改了一次。",
+ ["版本常見叫", "A0、A1", "數字往上加", "就是又改了一次。"],
+ ["Versions are often called", "A0, A1,", "the number goes up", "each time it is revised."],
+ [("ver", "版本常見叫", "hl"), ("ver2", "A0、A1", "hl"), ("up", "數字往上加", "hl"), ("again", "又改了一次", "hl")],
+ ["版本", "A0"], ["示意動畫"], 0.15),
+("s7", "norm", "所以第一版很少直接量產，改版是常態。",
+ ["所以第一版", "很少直接量產", "改版是常態。"],
+ ["So the first version", "rarely goes straight to production,", "revision is the norm."],
+ [("first", "第一版", "hl"), ("rare", "很少直接量產", "hl"), ("norm", "改版是常態", "hl")],
+ ["改版", "常態"], ["示意動畫"], 0.15),
+("s8", "gate", "改到過關，才進最後一關：量產。",
+ ["改到過關", "才進最後一關", "量產。"],
+ ["Revise until it passes,", "only then the final gate:", "mass production."],
+ [("pass", "改到過關", "hl"), ("last", "最後一關", "hl"), ("mass", "量產", "hl")],
+ ["過關", "量產"], ["示意動畫"], 0.15),
+]
+
+SUBST = json.load(open(os.path.join(HERE, "..", "..", "scripts", "three", "tts-subst.json")))["subst"]
+def tts_of(nar):
+    t = nar.replace("A0", "A 零").replace("A1", "A 一")   # 依 tts-subst.json 逐條替換（光罩 → 光照，lessons #122）
+    for r in SUBST: t = t.replace(r["from"], r["to"])
+    return t
+BAN = ["大廠", "龍頭", "最大", "冠軍", "主要是", "專做", "接著看", "前一集", "上集", "下一集", "下一支", "下一步", "第一名", "市占", "排名", "雲端", "合作關係", "矽", "義隆", "聯詠"]   # 「最高」本片不禁（念稿明定「最高可達七成」）
+scenes = []
+for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
+    assert len(zh) == len(en), (sid, len(zh), len(en))
+    for z in zh: assert len(re.sub(r"[ ，。？；：「」、]", "", z)) <= 11, (sid, z)
+    for z in zh[:-1]: assert len(re.sub(r"[ ，。？；]", "", z)) >= 3, ("字幕短語 <3 字", sid, z)
+    assert re.sub(r"[ ，。？；：、「」]", "", "".join(zh)) == re.sub(r"[ ，。？；：、「」]", "", nar), ("字幕≠念稿", sid)
+    for c in cues: assert c[1] in nar and c[1].replace(" ", "") in "".join(zh).replace(" ", ""), (sid, c)
+    for b in BAN: assert b not in nar and b not in "".join(zh), ("禁用字", sid, b)
+    nch = len(re.sub(r"[，。？！、；：「」\s]", "", nar))
+    dur = round(head + nch / SPEED + HOLD_SEC, 2)
+    sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": tts_of(nar),
+          "subtitle": {"zh": "\n".join(z.replace("、", " ") for z in zh), "en": " | ".join(en)},
+          "keywords": kws, "cues": [dict({"id": a, "text": b}, **({"hl": True} if f == "hl" else {"co": True} if f == "co" else {})) for a, b, f in cues],
+          "component": "ThreeScene", "sources": src, "props": {}, "durationSec": dur, "holdSec": HOLD_SEC}
+    if head > 0: sc["headSec"] = head
+    if i < len(S) - 1: sc["pauseAfter"] = HOLD_SEC
+    scenes.append(sc)
+md = open(os.path.join(HERE, "script.md")).read()
+for s in scenes: assert s["narration"] in md, ("念稿和 script.md 不一致", s["id"])
+scenes[0]["props"]["hook"] = {"kicker": "IC 上游系列", "title": "第一批晶片", "size": 56, "top": 196}
+TRAIL = ["點亮、除錯、改版", "改版是常態"]
+for b in BAN + ["下一集", "下一步", "接著看"]: assert all(b not in t for t in TRAIL), ("片尾禁用字", b)
+scenes.append({"id": "s9", "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
+               "props": {"endCard": {"trail": TRAIL, "comment": "改版", "logoAnim": "transparent"}}})
+
+# ═════ 工具（照 tech-ic-arch）═════
+FAR = "s9:start+400"
+T0 = "s1:start-40"
+def run(i, at, until=None, ramp=int(os.environ.get("TECH_RAMP", "12")), **kw):
+    assert i in MODEL["actions"], ("沒有這個動作", i)
+    d = {"id": i, "at": at, "ramp": ramp}
+    if until: d["until"] = until
+    d.update(kw); return d
+def lab(part, text, en, color, at, until, xy=None, **kw):
+    assert part in MODEL["anchors"], ("沒有這個錨點", part)
+    d = {"part": part, "text": text, "en": en, "color": color, "at": at, "until": until, "cut": True}
+    if xy: d["xy"] = xy
+    d.update(kw); return d
+def shot(at, x, y, d, elev, dur=30):
+    return {"at": at, "dur": dur, "x": round(x, 3), "y": round(y, 3), "d": round(d, 3), "elev": elev}
+def hid(lay, a, b, dur=1, o=0):
+    assert lay in ALL_LAYERS, ("沒有這一層", lay)
+    return {"layer": lay, "at": a, "until": b, "opacity": o, "dur": dur}
+def sec(kind, at, until, title, tag, t=None, y=1066, h=330, **kw):
+    d = {"type": "section", "kind": kind, "at": at, "until": until, "x": 64, "y": y, "w": 952, "h": h, "avoid": False, "title": title, "tag": tag}
+    if t is not None: d["t"] = {k: {"at": v} for k, v in t.items()}
+    d.update(kw); return d
+ALL_LAYERS = [l["id"] for l in MODEL["layers"]]
+VIS = []
+def at_off(at, n):
+    m = re.match(r"^(.*?)([+-]\d+)?$", at); return f"{m.group(1)}{int(m.group(2) or 0) + n:+d}"
+def arrive(lay, at, dur, rebound=0.06, **off):   # 從 off 位移處（片頭就在那裡）沿直線移到定位：緩起緩停＋到位時輕微回彈（3 幀）
+    assert lay in ALL_LAYERS, ("沒有這一層", lay)
+    VIS.append(dict({"layer": lay, "at": T0, "until": at, "dur": dur}, **off))
+    if rebound:
+        k = {a: (rebound if v > 0 else -rebound) for a, v in off.items()}
+        VIS.append(dict({"layer": lay, "at": at_off(at, dur - 1), "until": at_off(at, dur + 2), "dur": 3}, **k))
+def leave(lay, at, dur, **off):   # 從定位沿直線移開（緩起緩停），之後停在那裡
+    assert lay in ALL_LAYERS, ("沒有這一層", lay)
+    VIS.append(dict({"layer": lay, "at": at, "until": FAR, "dur": dur}, **off))
+C = "voice-3"
+CC = "voice-4"
+def nxt(sid): return f"s{int(sid[1:]) + 1}:voice-3"
+def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind, at, until or nxt(sid), title, tag, t, cut=True, **kw)
+
+I = INFO
+# ── 站別：本集只用 j（測試板）；舊站全部隱藏 ──
+STA = {"j": [(T0, FAR)]}
+for p_ in "abcdefghi": STA[p_] = []
+def pop(lay, at, dur=6): VIS.append(hid(lay, T0, at, dur))
+def gone(lay, at, dur=1): VIS.append(hid(lay, at, FAR, dur))
+def swap(lay, at, until, dur=1): VIS.append(hid(lay, at, until, dur))
+for pre, wins in STA.items():
+    for l in ALL_LAYERS:
+        if re.match(rf"^{pre}[A-Z0-9]", l):
+            prev = T0
+            for a_, b_ in wins:
+                if a_ != T0: VIS.append(hid(l, prev, a_, 1))
+                prev = b_
+            if prev != FAR: VIS.append(hid(l, prev, FAR, 1))
+P = {}
+JX = 540
+for lay in ["jLedOn", "jScreen", "jSim", "jReal", "jDiff", "jSheet", "jBack", "jV0", "jV1", "jV2", "jGate", "jGateOk", "jPow"]: pass
+# 一開始：只有板子、晶片、四顆暗燈；其餘依幕逐步出現
+pop("jPow", "s2:power", 6)
+pop("jLedOn", "s2:lit", 4)
+for lay in ["jScreen", "jSim"]: pop(lay, "s4:start", 6)
+pop("jReal", "s4:prog", 6); pop("jDiff", "s4:diff", 5)
+for lay in ["jScreen", "jSim", "jReal", "jDiff"]: gone(lay, "s5:start", 1)
+pop("jSheet", "s5:fix", 6); pop("jBack", "s5:fix+8", 5)
+for i, c in enumerate(["ver", "ver2", "up"]): pop(f"jV{i}", f"s6:{c}", 6)
+for lay in ["jSheet", "jBack"]: gone(lay, "s6:start", 1)
+for lay in ["jV0", "jV1", "jV2"]: gone(lay, "s8:start", 1)
+pop("jGate", "s8:start", 4); pop("jGateOk", "s8:last", 5)
+def jc(sid, kind, title, tag, t, at=None): return card(sid, kind, title, tag, t, **({"at": at} if at else {}))
+P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
+ "shot": [shot("start-30", JX + 1, 3.6, 64.0, 34, 1), shot("back-6", JX, 3.4, 56.0, 32, 24)],
+ "run": [], "labels": [lab("jChip", "第一批晶片（示意）", "First chips", "blue", "first", "s1:end-3")],
+ "overlay": [jc("s1", "bu-hook", "第一批晶片回來了", "示意", {"first": "first", "back": "back", "mass": "mass"}, "start")]}
+P["s2"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
+ "shot": [shot("start", JX - 2, 3.0, 58.0, 36, 1), shot("power-6", JX - 4, 2.6, 52.0, 34, 24)],
+ "run": [run("jPowFlow", "power", "s3:start"), run("jLedGlow", "lit", "s4:start"), run("jChipGlow", "lit", "s3:start")],
+ "labels": [lab("jBoard", "測試板（示意）", "Test board", "blue", "board", "move"), lab("jLedOn", "燈亮了＝點亮（示意）", "Lit up", "amber", "lit", "s2:end-3")],
+ "overlay": [jc("s2", "bu-power", "點亮：測試板通電", "示意", {"board": "board", "power": "power", "move": "move", "lit": "lit"}, "start")]}
+P["s3"] = {"zoom": [{"to": "car", "at": CC, "dur": 1}],
+ "shot": [shot("start", JX, 3.0, 54.0, 34, 1), shot("sound-6", JX + 2, 3.0, 50.0, 32, 24)],
+ "run": [run("jPowFlow", "start", "s4:start"), run("jLedGlow", "start", "s4:start"), run("jChipGlow", "start", "s4:start")],
+ "labels": [lab("jLedOn", "有反應（示意）", "A first sign", "amber", "sound", "s3:end-3")],
+ "overlay": [jc("s3", "bu-car", "新車第一次發動", "比喻", {"car": "car", "first": "first", "sound": "sound", "start": "start"})]}
+P["s4"] = {"zoom": [{"to": "debug", "at": CC, "dur": 1}],
+ "shot": [shot("start", JX, 4.4, 62.0, 22, 1), shot("find-6", JX, 5.4, 52.0, 20, 24)],
+ "run": [run("jLedGlow", "start", "s5:start"), run("jDiffBlink", "diff", "s5:start")],
+ "labels": [lab("jSim", "電腦模擬（示意）", "Simulation", "blue", "find", "diff"), lab("jDiff", "不一樣的地方（示意）", "A mismatch", "coral", "diff+6", "s4:end-3")],
+ "overlay": [jc("s4", "bu-debug", "除錯：找出差異", "示意", {"prog": "prog", "find": "find", "diff": "diff", "name": "name"})]}
+P["s5"] = {"zoom": [{"to": "fix", "at": CC, "dur": 1}],
+ "shot": [shot("start", JX - 4, 2.6, 66.0, 40, 1), shot("fix-6", JX - 6, 2.4, 60.0, 42, 24)],
+ "run": [run("jBackFlow", "fix+8", "s6:start"), run("jLedGlow", "start", "s6:start")],
+ "labels": [lab("jSheet", "設計圖（示意）", "Design files", "blue", "fix", "again"), lab("jBoard", "回頭改再投片（示意）", "Revise and re-tape-out", "amber", "again", "s5:end-3")],
+ "overlay": [jc("s5", "bu-fix", "回頭改設計，再投片", "示意", {"bug": "bug", "fix": "fix", "again": "again"})]}
+P["s6"] = {"zoom": [{"to": "rev", "at": CC, "dur": 1}],
+ "shot": [shot("start", JX - 2, 2.6, 62.0, 34, 1), shot("up-6", JX - 1, 2.4, 56.0, 32, 24)],
+ "run": [], "labels": [lab("jV1", "版本往上加（示意）", "Version goes up", "amber", "ver2", "s6:end-3")],
+ "overlay": [jc("s6", "bu-rev", "版本：A0、A1、A2", "示意", {"ver": "ver", "ver2": "ver2", "up": "up", "again": "again"})]}
+P["s7"] = {"zoom": [{"to": "norm", "at": CC, "dur": 1}],
+ "shot": [shot("start", JX, 3.0, 64.0, 34, 1), shot("rare-6", JX + 1, 3.0, 56.0, 32, 24)],
+ "run": [run("jLedGlow", "start", "s8:start")], "labels": [lab("jChip", "第一版（示意）", "First version", "blue", "first", "s7:end-3")],
+ "overlay": [jc("s7", "bu-norm", "改版是常態", "示意", {"first": "first", "rare": "rare", "norm": "norm"})]}
+P["s8"] = {"zoom": [{"to": "gate", "at": CC, "dur": 1}],
+ "shot": [shot("start", JX + 8, 3.4, 60.0, 32, 1), shot("last-6", JX + 12, 3.8, 50.0, 30, 24)],
+ "run": [run("jGateGlow", "last", "s9:start")], "labels": [lab("jGate", "最後一關（示意）", "Final gate", "blue", "last", "s8:end-3")],
+ "overlay": [jc("s8", "bu-gate", "改到過關才量產", "示意", {"pass": "pass", "last": "last", "mass": "mass"})]}
+
+for sc in scenes:
+    if sc["id"] in P: sc["props"].update(P[sc["id"]])
+    nid = f"s{int(sc['id'][1:]) + 1}"
+    for l in sc["props"].get("labels", []):
+        if l["until"] == "end": l["until"] = f"{nid}:voice-12"
+scenes[0]["props"]["shift"] = VIS
+lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": ""}
+levels = [lv("hook", "量產？", "BRING-UP", "5 m", "1 m"), lv("power", "點亮", "POWER-ON", "3 m", "1 m"), lv("car", "發動", "FIRST START", "3 m", "1 m"),
+          lv("debug", "除錯", "DEBUG", "3 m", "1 m"), lv("fix", "改版", "REVISION", "3 m", "1 m"), lv("rev", "版本", "A0 A1", "3 m", "1 m"), lv("norm", "常態", "NORM", "3 m", "1 m"), lv("gate", "過關", "FINAL GATE", "3 m", "1 m"), lv("end", "改版", "REVISION", "5 m", "1 m")]
+levels[0]["handoff3D"] = True
+out = {"slug": SLUG, "title": "IC 上游第 8 集：除錯與改版（科技透明圈）", "asOf": "2026/12/07", "stage": "three", "styleVersion": 3, "seriesFirst": True,
+       "_開場豁免": "IC 上游系列主線第 8 集：開場用鉤子大字（#104 精神，不說前一集／上集）→ kicker 寫「IC 上游系列」。validate-three 開場三條若報錯照 IC-3／IC-4 記錄、請上級裁定，不改念稿",
+       "channel": {"name": "科技透明圈", "tag": "IC 上游：改版", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
+       "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"},
+       "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0.3},
+       "cover": {"title": ["第一批晶片", "會直接量產嗎？"], "sub": "", "frame": 110}, "sample": False, "scenes": scenes}
+json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
+
+bad = []
+for s in scenes:
+    t = s.get("tts") or ""
+    for r in SUBST:
+        if r["from"] in t: bad.append((s["id"], r["from"]))
+    if re.search(r"[0-9a-z]|[A-Z]{2}", t): bad.append((s["id"], "數字或英文（大寫字母要拆開念）"))
+n = sum(len(re.sub(r"[，。？！、；：「」\s]", "", s.get("narration") or "")) for s in scenes)
+nv = [s for s in scenes if s.get("narration")]
+speech = n / SPEED; tails = (len(nv) - 1) * (HOLD_SEC + 0.15)
+tot = sum(s["durationSec"] for s in scenes)
+cps = n / (speech + tails)
+print(f"念稿字數 {n}｜替身字問題 {bad}｜無聲估計片長 {tot:.1f} 秒（含片尾卡 3.2）｜說話估 {speech:.1f} 秒（段內 {SPEED:.2f} 字／秒）＋換幕 {len(nv) - 1}×{HOLD_SEC + 0.15:.2f}＝含停頓字速 {cps:.2f} 字／秒（v8 目標 4.55–4.85）{'' if 4.55 <= cps <= 4.85 else '  ✖ 不在範圍'}")
+_tlp = os.path.join(HERE, "timeline.json")
+if os.path.exists(_tlp):
+    _tl = {x["id"]: x for x in json.load(open(_tlp))["scenes"]}
+    def fr(sid, a):
+        if ":" in a: sid, a = a.split(":")
+        m = re.match(r"([a-z0-9]+?)([+-]\d+)?$", a); c, o = m.group(1), int(m.group(2) or 0); t = _tl[sid]
+        b = {"start": t["startFrame"], "voice": t["voiceStartFrame"], "end": t["startFrame"] + t["durationFrames"]}.get(c)
+        return (b if b is not None else next(x["frame"] for x in t["cues"] if x["id"] == c)) + o
+    short = [(sc["id"], l["text"], fr(sc["id"], l["until"]) - fr(sc["id"], l["at"])) for sc in scenes for l in sc["props"].get("labels", [])]
+    print("標籤 <45 幀：", [x for x in short if x[2] < 45])
+    # 鏡頭停留：相鄰兩個鏡頭關鍵格（含幕首、幕尾）≥1.5 秒；公司卡從念到起到幕尾或換卡 ≥2.0 秒；公司卡期間不得換鏡（本片無公司卡）
+    bad_shot, mins, minco = [], 99.0, 99.0
+    for s in scenes:
+        if not s.get("cues"): continue
+        t = _tl[s["id"]]; end = t["startFrame"] + t["durationFrames"]
+        keys = sorted({max(t["startFrame"], fr(s["id"], o["at"])) for o in s["props"].get("shot", [])} | {t["startFrame"]})
+        segs = [(b - a) / 30 for a, b in zip(keys, keys[1:] + [end])]
+        mins = min(mins, min(segs))
+        for a, b in zip(keys, keys[1:] + [end]):
+            if (b - a) < 45 and not (s["id"] == "s1" and a == t["startFrame"]): bad_shot.append((s["id"], "鏡頭", a, round((b - a) / 30, 2)))
+        co = [c for c in s["cues"] if c.get("co")]
+        ovb = sorted({fr(s["id"], o["at"]) for o in s["props"].get("overlay", [])} | {min(end, fr(s["id"], o["until"])) for o in s["props"].get("overlay", [])} | {end})
+        for c in co:
+            a = fr(s["id"], c["id"]); b2 = next(x for x in ovb if x > a)
+            d = (b2 - a) / 30; minco = min(minco, d); need = 2.5 if c["id"] in FOREIGN else 2.0
+            if d < need: bad_shot.append((s["id"], c["text"], "公司卡", round(d, 2), "<", need))
+            inside = [k for k in keys if a < k < b2]
+            if inside: bad_shot.append((s["id"], c["text"], "公司卡期間換鏡", inside))
+    print(f"鏡頭最短 {mins:.2f} 秒；不足：{bad_shot}")
+    tl_end = max(x["startFrame"] + x["durationFrames"] for x in _tl.values())
+    print(f"時間軸總長 {tl_end / 30:.2f} 秒")
+open(os.path.join(HERE, "_tts.txt"), "w").write("\n\n".join(s["tts"] for s in scenes if s.get("tts")))
