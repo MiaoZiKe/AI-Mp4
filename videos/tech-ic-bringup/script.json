@@ -4,8 +4,17 @@
  "asOf": "2026/12/07",
  "stage": "three",
  "styleVersion": 3,
- "seriesFirst": true,
- "_開場豁免": "IC 上游系列主線第 8 集：開場用鉤子大字（#104 精神，不說前一集／上集）→ kicker 寫「IC 上游系列」。validate-three 開場三條若報錯照 IC-3／IC-4 記錄、請上級裁定，不改念稿",
+ "series": {
+  "episode": 8,
+  "prev": {
+   "title": "投片",
+   "mention": "上一集"
+  },
+  "next": {
+   "title": "晶片量產"
+  }
+ },
+ "_開場": "Andy 12-07：系列片 s1 銜接上一集（IC-7 投片），第一句仍是提問",
  "channel": {
   "name": "科技透明圈",
   "tag": "IC 上游：改版",
@@ -104,6 +113,16 @@
     "note": ""
    },
    {
+    "id": "cta",
+    "label": "量產",
+    "en": "NEXT",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
     "id": "end",
     "label": "改版",
     "en": "REVISION",
@@ -139,11 +158,11 @@
    "id": "s1",
    "beat": "hook",
    "para": 1,
-   "narration": "第一批晶片回來，會直接量產嗎？",
-   "tts": "第一批晶片回來，會直接量產嗎？",
+   "narration": "上一集交件了，晶片回來，會直接量產嗎？",
+   "tts": "上一集交件了，晶片回來，會直接量產嗎？",
    "subtitle": {
-    "zh": "第一批晶片回來\n會直接量產嗎？",
-    "en": "The first chips are back, | straight to mass production?"
+    "zh": "上一集交件了\n晶片回來\n會直接量產嗎？",
+    "en": "Last episode, files submitted. | The chips are back, | straight to mass production?"
    },
    "keywords": [
     "第一批",
@@ -151,8 +170,13 @@
    ],
    "cues": [
     {
+     "id": "prev",
+     "text": "上一集",
+     "hl": true
+    },
+    {
      "id": "first",
-     "text": "第一批晶片",
+     "text": "晶片",
      "hl": true
     },
     {
@@ -170,7 +194,7 @@
    "sources": [],
    "props": {
     "hook": {
-     "kicker": "IC 上游系列",
+     "kicker": "接上集：投片之後",
      "title": "第一批晶片",
      "size": 56,
      "top": 196
@@ -243,658 +267,658 @@
      {
       "layer": "aFloor",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aChip",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aCity",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aWire",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aStamp",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aForm",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bFloor",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bTime",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bTimeOn",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bTimeOk",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bTimeLate",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bTimeCar",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bPow",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bPowOn",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bPowOk",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bGap",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bGapOn",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bGapOk",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bGapRuler",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bMatch",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bMatchOn",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bMatchOk",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "bMatchOver",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "cFloor",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "cHouse",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "cBar",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "cBoard",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "cTick0",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "cTick1",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "cTick2",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "cTick3",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "cTick4",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "cCross4",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "cSign",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "dFloor",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "dWall",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "dHatchIn",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "dLid",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "dProbe",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "dBeam",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "dChip",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "dTest",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "dLead",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "dTap",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "dTapNeedle",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "dTapOk",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "eFloor",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "eForm",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "eTick0",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "eTick1",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "eTick2",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "eTick3",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "eFormOk",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "eSeal",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "ePad",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "eFile",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "eChute",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "eFab",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "eFabLit",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "fFloor",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "fRoute",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "fSt0",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "fSt1",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "fSt2",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "fSt3",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "fTest0",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "fTest1",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "fTest2",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "gFloor",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "gTray",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "gP0",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "gP1",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "gP2",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "gP3",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "gP4",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "gP5",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "hFloor",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "hGhost",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "hCoin0",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "hCoin1",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "hCoin2",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "hCoin3",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "hCoin4",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "iFloor",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "iPlate",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "iD0",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "iD1",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "iD2",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "iD3",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "iFull",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "iSh0",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "iSh1",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "iSh2",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "iSh3",
       "at": "s1:start-40",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -904,6 +928,48 @@
       "until": "s2:power",
       "opacity": 0,
       "dur": 6
+     },
+     {
+      "layer": "jProbe",
+      "at": "s1:start-40",
+      "until": "s4:prog",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "jProbe",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jChip",
+      "at": "s2:start",
+      "until": "s2:board",
+      "dur": 12,
+      "dy": 5.5
+     },
+     {
+      "layer": "jSockLid",
+      "at": "s2:start",
+      "until": "s2:board",
+      "dur": 12,
+      "dy": 3.8
+     },
+     {
+      "layer": "jBoardTop",
+      "at": "s2:start",
+      "until": "s2:power",
+      "dur": 12,
+      "dy": 2.4
+     },
+     {
+      "layer": "jBoardBot",
+      "at": "s2:start",
+      "until": "s2:power",
+      "dur": 12,
+      "dy": -2.6
      },
      {
       "layer": "jLedOn",
@@ -943,28 +1009,28 @@
      {
       "layer": "jScreen",
       "at": "s5:start",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "jSim",
       "at": "s5:start",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "jReal",
       "at": "s5:start",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "jDiff",
       "at": "s5:start",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1006,35 +1072,35 @@
      {
       "layer": "jSheet",
       "at": "s6:start",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "jBack",
       "at": "s6:start",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "jV0",
       "at": "s8:start",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "jV1",
       "at": "s8:start",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "jV2",
       "at": "s8:start",
-      "until": "s9:start+400",
+      "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
@@ -1054,7 +1120,7 @@
      }
     ]
    },
-   "durationSec": 3.05,
+   "durationSec": 3.63,
    "holdSec": 0.55,
    "pauseAfter": 0.55
   },
@@ -1062,11 +1128,11 @@
    "id": "s2",
    "beat": "power",
    "para": 2,
-   "narration": "先從通電說起：晶片放上測試板，接上電，看它會不會動，業界叫點亮。",
-   "tts": "先從通電說起：晶片放上測試板，接上電，看它會不會動，業界叫點亮。",
+   "narration": "晶片回來，先通電：放上測試板，接上電，看它動不動。這一步叫點亮。",
+   "tts": "晶片回來，先通電：放上測試板，接上電，看它動不動。這一步叫點亮。",
    "subtitle": {
-    "zh": "先從通電說起\n晶片放上測試板\n接上電\n看它會不會動\n業界叫點亮。",
-    "en": "Start with power-on: | put the chip on a test board, | connect power, | see whether it works. | The industry calls it bring-up."
+    "zh": "晶片回來\n先通電\n放上測試板\n接上電\n看它動不動。\n這一步叫點亮。",
+    "en": "The chip is back, | first, power on: | put it on the test board, | connect power, | see if it moves. | This step is bring-up."
    },
    "keywords": [
     "點亮",
@@ -1075,7 +1141,7 @@
    "cues": [
     {
      "id": "board",
-     "text": "晶片放上測試板",
+     "text": "放上測試板",
      "hl": true
     },
     {
@@ -1085,7 +1151,7 @@
     },
     {
      "id": "move",
-     "text": "會不會動",
+     "text": "動不動",
      "hl": true
     },
     {
@@ -1133,6 +1199,12 @@
       "until": "s3:start"
      },
      {
+      "id": "jSigFlow",
+      "at": "power",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
       "id": "jLedGlow",
       "at": "lit",
       "ramp": 12,
@@ -1147,11 +1219,47 @@
     ],
     "labels": [
      {
+      "part": "jChip",
+      "text": "晶片（示意）",
+      "en": "Chip",
+      "color": "blue",
+      "at": "start+6",
+      "until": "board",
+      "cut": true
+     },
+     {
+      "part": "jSockLid",
+      "text": "測試座壓蓋（示意）",
+      "en": "Socket lid",
+      "color": "blue",
+      "at": "start+10",
+      "until": "board",
+      "cut": true
+     },
+     {
+      "part": "jBoardTop",
+      "text": "走線層（示意）",
+      "en": "Trace layer",
+      "color": "amber",
+      "at": "start+14",
+      "until": "power",
+      "cut": true
+     },
+     {
+      "part": "jBoardBot",
+      "text": "接地層（示意）",
+      "en": "Ground layer",
+      "color": "amber",
+      "at": "start+18",
+      "until": "power",
+      "cut": true
+     },
+     {
       "part": "jBoard",
       "text": "測試板（示意）",
       "en": "Test board",
       "color": "blue",
-      "at": "board",
+      "at": "power",
       "until": "move",
       "cut": true
      },
@@ -1196,7 +1304,7 @@
      }
     ]
    },
-   "durationSec": 5.89,
+   "durationSec": 5.7,
    "holdSec": 0.55,
    "headSec": 0.15,
    "pauseAfter": 0.55
@@ -1205,11 +1313,11 @@
    "id": "s3",
    "beat": "car",
    "para": 3,
-   "narration": "像新車原型第一次發動，有聲音，只是開始。",
-   "tts": "像新車原型第一次發動，有聲音，只是開始。",
+   "narration": "就像新車原型第一次發動，有聲音，不代表沒問題，只是開始。",
+   "tts": "就像新車原型第一次發動，有聲音，不代表沒問題，只是開始。",
    "subtitle": {
-    "zh": "像新車原型\n第一次發動\n有聲音\n只是開始。",
-    "en": "Like a new car prototype | starting for the first time: | it makes a sound, | that's only the start."
+    "zh": "就像新車原型\n第一次發動\n有聲音\n不代表沒問題\n只是開始。",
+    "en": "Like a new car prototype | starting for the first time: | it makes a sound, | that does not mean no problems, | it is only the start."
    },
    "keywords": [
     "發動",
@@ -1329,7 +1437,7 @@
      }
     ]
    },
-   "durationSec": 3.97,
+   "durationSec": 5.32,
    "holdSec": 0.55,
    "headSec": 0.15,
    "pauseAfter": 0.55
@@ -1338,11 +1446,11 @@
    "id": "s4",
    "beat": "debug",
    "para": 4,
-   "narration": "接著跑各種程式，找出跟電腦模擬不一樣的地方，這叫除錯。",
-   "tts": "接著跑各種程式，找出跟電腦模擬不一樣的地方，這叫除錯。",
+   "narration": "接著跑各種程式，像考完試對答案，跟電腦模擬對一對，哪裡不一樣，就是毛病。這叫除錯。",
+   "tts": "接著跑各種程式，像考完試對答案，跟電腦模擬對一對，哪裡不一樣，就是毛病。這叫除錯。",
    "subtitle": {
-    "zh": "接著跑各種程式\n找出跟電腦模擬\n不一樣的地方\n這叫除錯。",
-    "en": "Then run all kinds of programs, | find where it differs from | the computer simulation. | That is debugging."
+    "zh": "接著跑各種程式\n像考完試對答案\n跟電腦模擬對一對\n哪裡不一樣\n就是毛病。\n這叫除錯。",
+    "en": "Then run all kinds of programs, | like checking exam answers, | compare with the simulation. | Where it differs | is the bug. | This is debugging."
    },
    "keywords": [
     "除錯",
@@ -1361,7 +1469,7 @@
     },
     {
      "id": "diff",
-     "text": "不一樣的地方",
+     "text": "哪裡不一樣",
      "hl": true
     },
     {
@@ -1408,6 +1516,24 @@
       "until": "s5:start"
      },
      {
+      "id": "jWaveSim",
+      "at": "start",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
+      "id": "jWaveReal",
+      "at": "prog",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
+      "id": "jScanFlow",
+      "at": "prog",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
       "id": "jDiffBlink",
       "at": "diff",
       "ramp": 12,
@@ -1415,6 +1541,15 @@
      }
     ],
     "labels": [
+     {
+      "part": "jTp",
+      "text": "測試點＋探棒（示意）",
+      "en": "Test point + probe",
+      "color": "amber",
+      "at": "prog",
+      "until": "find",
+      "cut": true
+     },
      {
       "part": "jSim",
       "text": "電腦模擬（示意）",
@@ -1465,7 +1600,7 @@
      }
     ]
    },
-   "durationSec": 5.32,
+   "durationSec": 7.43,
    "holdSec": 0.55,
    "headSec": 0.15,
    "pauseAfter": 0.55
@@ -1474,11 +1609,11 @@
    "id": "s5",
    "beat": "fix",
    "para": 5,
-   "narration": "毛病找到了，就回頭改設計，再投片一次。",
-   "tts": "毛病找到了，就回頭改設計，再投片一次。",
+   "narration": "找到毛病，就回頭改設計，像稿子有錯字，改完得重印，再投片一次。",
+   "tts": "找到毛病，就回頭改設計，像稿子有錯字，改完得重印，再投片一次。",
    "subtitle": {
-    "zh": "毛病找到了\n就回頭改設計\n再投片一次。",
-    "en": "A bug is found, | so go back and fix the design, | then tape out once more."
+    "zh": "找到毛病\n就回頭改設計\n像稿子有錯字\n改完得重印\n再投片一次。",
+    "en": "Find the bug, | go back and fix the design, | like a typo in a manuscript, | reprint after fixing, | tape out once more."
    },
    "keywords": [
     "改設計",
@@ -1487,7 +1622,7 @@
    "cues": [
     {
      "id": "bug",
-     "text": "毛病找到了",
+     "text": "找到毛病",
      "hl": true
     },
     {
@@ -1593,7 +1728,7 @@
      }
     ]
    },
-   "durationSec": 3.78,
+   "durationSec": 5.7,
    "holdSec": 0.55,
    "headSec": 0.15,
    "pauseAfter": 0.55
@@ -1602,10 +1737,10 @@
    "id": "s6",
    "beat": "rev",
    "para": 6,
-   "narration": "版本常見叫 A0、A1，數字往上加，就是又改了一次。",
-   "tts": "版本常見叫 A 零、A 一，數字往上加，就是又改了一次。",
+   "narration": "版本常叫 A0、A1，數字往上加，就是又改了一次。",
+   "tts": "版本常叫 A 零、A 一，數字往上加，就是又改了一次。",
    "subtitle": {
-    "zh": "版本常見叫\nA0 A1\n數字往上加\n就是又改了一次。",
+    "zh": "版本常叫\nA0 A1\n數字往上加\n就是又改了一次。",
     "en": "Versions are often called | A0, A1, | the number goes up | each time it is revised."
    },
    "keywords": [
@@ -1615,7 +1750,7 @@
    "cues": [
     {
      "id": "ver",
-     "text": "版本常見叫",
+     "text": "版本常叫",
      "hl": true
     },
     {
@@ -1707,7 +1842,7 @@
      }
     ]
    },
-   "durationSec": 4.74,
+   "durationSec": 4.55,
    "holdSec": 0.55,
    "headSec": 0.15,
    "pauseAfter": 0.55
@@ -1716,11 +1851,11 @@
    "id": "s7",
    "beat": "norm",
    "para": 7,
-   "narration": "所以第一版很少直接量產，改版是常態。",
-   "tts": "所以第一版很少直接量產，改版是常態。",
+   "narration": "所以第一版很少直接量產，改版是常態，不是失敗。",
+   "tts": "所以第一版很少直接量產，改版是常態，不是失敗。",
    "subtitle": {
-    "zh": "所以第一版\n很少直接量產\n改版是常態。",
-    "en": "So the first version | rarely goes straight to production, | revision is the norm."
+    "zh": "所以第一版\n很少直接量產\n改版是常態\n不是失敗。",
+    "en": "So the first version | rarely goes straight to production, | revision is the norm, | not a failure."
    },
    "keywords": [
     "改版",
@@ -1820,7 +1955,7 @@
      }
     ]
    },
-   "durationSec": 3.78,
+   "durationSec": 4.55,
    "holdSec": 0.55,
    "headSec": 0.15,
    "pauseAfter": 0.55
@@ -1829,11 +1964,11 @@
    "id": "s8",
    "beat": "gate",
    "para": 8,
-   "narration": "改到過關，才進最後一關：量產。",
-   "tts": "改到過關，才進最後一關：量產。",
+   "narration": "一路改到全部過關，才進最後一關：量產。",
+   "tts": "一路改到全部過關，才進最後一關：量產。",
    "subtitle": {
-    "zh": "改到過關\n才進最後一關\n量產。",
-    "en": "Revise until it passes, | only then the final gate: | mass production."
+    "zh": "一路改到全部過關\n才進最後一關\n量產。",
+    "en": "Keep revising until all pass, | only then the final gate: | mass production."
    },
    "keywords": [
     "過關",
@@ -1842,7 +1977,7 @@
    "cues": [
     {
      "id": "pass",
-     "text": "改到過關",
+     "text": "全部過關",
      "hl": true
     },
     {
@@ -1891,7 +2026,7 @@
       "id": "jGateGlow",
       "at": "last",
       "ramp": 12,
-      "until": "s9:start"
+      "until": "s10:start"
      }
     ],
     "labels": [
@@ -1933,12 +2068,134 @@
      }
     ]
    },
-   "durationSec": 3.01,
+   "durationSec": 3.78,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s9",
+   "beat": "cta",
+   "para": 9,
+   "narration": "留言「改版」，我把完整解說傳給你。下一集，看晶片量產。",
+   "tts": "留言「改版」，我把完整解說傳給你。下一集，看晶片量產。",
+   "subtitle": {
+    "zh": "留言「改版」\n我把完整解說傳給你。\n下一集\n看晶片量產。",
+    "en": "Comment \"revision\" | and I'll send the full explainer. | Next episode: | chip mass production."
+   },
+   "keywords": [
+    "改版",
+    "量產"
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "改版",
+     "hl": true
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    },
+    {
+     "id": "next",
+     "text": "下一集",
+     "hl": true
+    },
+    {
+     "id": "mp",
+     "text": "晶片量產",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "cta",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 540,
+      "y": -0.3,
+      "d": 96.0,
+      "elev": 34
+     },
+     {
+      "at": "send-6",
+      "dur": 24,
+      "x": 542,
+      "y": -0.3,
+      "d": 88.0,
+      "elev": 32
+     }
+    ],
+    "run": [
+     {
+      "id": "jLedGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s10:start"
+     },
+     {
+      "id": "jGateGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s10:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "jGate",
+      "text": "下一集：量產（示意）",
+      "en": "Next: mass production",
+      "color": "blue",
+      "at": "next",
+      "until": "s9:end-3",
+      "cut": true
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "bu-gate",
+      "at": "voice-3",
+      "until": "s10:voice-3",
+      "x": 64,
+      "y": 1066,
+      "w": 952,
+      "h": 330,
+      "avoid": false,
+      "title": "留言「改版」",
+      "tag": "下一集：量產",
+      "t": {
+       "pass": {
+        "at": "kw"
+       },
+       "last": {
+        "at": "next"
+       },
+       "mass": {
+        "at": "mp"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.74,
    "holdSec": 0.55,
    "headSec": 0.15
   },
   {
-   "id": "s9",
+   "id": "s10",
    "beat": "end",
    "silent": true,
    "durationSec": 3.2,

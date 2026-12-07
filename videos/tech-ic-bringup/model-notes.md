@@ -1,12 +1,12 @@
 # tech-ic-bringup model 速查（gen-model.mjs 產生，勿手改）
 
-零件 606、層 111、動作 45、錨點 44。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
+零件 653、層 115、動作 49、錨點 49。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
 鏡頭建議（info.<站>.CAM：x, y, z, d, elev）；rotate 角度型動作的移動時間＝run 的 ramp 幀數（預設 THEME_3D.ops.ramp），開車、飛檔案建議 ramp 24–45。
 
 ## j｜IC-8 測試板（x 540）
-- layers：jFloor、jBoard、jChip、jPow、jLedOff、jLedOn、jScreen、jSim、jReal、jDiff、jSheet、jBack、jV0、jV1、jV2、jGate、jGateOk
-- actions：jPowFlow（dot 流）、jLedGlow（穩亮）、jChipGlow（閃 0.4Hz）、jDiffBlink（閃 1.2Hz）、jBackFlow（dot 流）、jGateGlow（穩亮）
-- anchors：jBoard、jChip、jLedOn、jSim、jDiff、jSheet、jV1、jGate
+- layers：jFloor、jBoard、jBoardBot、jBoardTop、jSockLid、jChip、jPow、jLedOff、jLedOn、jScreen、jSim、jReal、jDiff、jProbe、jSheet、jBack、jV0、jV1、jV2、jGate、jGateOk
+- actions：jPowFlow（dot 流）、jLedGlow（穩亮）、jSigFlow（dot 流）、jChipGlow（閃 0.4Hz）、jWaveSim（trace）、jWaveReal（trace）、jScanFlow（dot 流）、jDiffBlink（閃 1.2Hz）、jBackFlow（dot 流）、jGateGlow（穩亮）
+- anchors：jBoard、jBoardTop、jBoardBot、jSockLid、jTp、jDec、jChip、jLedOn、jSim、jDiff、jSheet、jV1、jGate
 - info.J：{"X":540,"CAM":{"x":540,"y":3.5,"z":0,"d":62,"elev":32}}
 
 ## h｜s1/s4 花錢（x 360）
