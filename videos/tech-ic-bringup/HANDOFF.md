@@ -129,3 +129,4 @@ genscript.py（念稿／時間軸／shot_tune）、gen-model.mjs（站 j）、ru
 - 審片 r7 7.9（卡在版面：晶片出鏡、s8 底空、s9 中空）→ 已修，r8 送審中。≥8 後開 ci/voiced/tech-ic-bringup-p3（ci-job.txt：slug／take atempo1.15 wav／run-v8.sh）交 Actions。
 - **交件（19:5x 台北）**：r8 獨立審片 8.0 → 第一次渲染（run 47807301912）flicker-check 橫紋能量 s1/s4/s5/s7 超標（HUD 掃描細線在 3D 填滿後被算進平坦區）→ Hud.tsx 加 `hud.scanLines` 倍率（預設 1，本片 0.3）→ 重渲 run 47811598862 全過。成片在 git：`ci/voiced/tech-ic-bringup-p4` 的 `out-preview/tech-ic-bringup-voiced-preview.mp4`（commit 1ed38941），已傳 Andy（✅）。
 - 待辦（主控交代，IC-8 後）：asr-gate 補靜音與配音原檔自動備份併進 main；整支稿一次請求配音再切幕、tts-budget 額度不足擋下。
+- **Andy 12-07 核准**（「IC-8 核准 先這樣 剩下的下週做」）；配音修正已完成（28fd7afa），本室停手待封存。
