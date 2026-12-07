@@ -43,6 +43,11 @@ const styled = /gemini-2\.5/.test(MODEL);
 // 旁白設定檔（voice.profile，docs/voice-profiles.md）：有就用它組「導演筆記」說明；沒有的舊片照舊用 voice.style（提示與快取雜湊都不變）
 const profile = opt.style ? null : resolveProfile(voice);
 if (profile) { const bad = profileIssues(profile); if (bad.length) { console.error("✖ voice.profile 有問題：\n  " + bad.join("\n  ")); process.exit(2); } }
+
+// 2026/12/07 Andy：科技片配音只准走 tts-pitch-take.sh（音高 115–135 Hz 關卡）；直接跑會出女聲偏高的錄音
+if (profile && (profile.preset ?? voice.profile) === "tech-b" && !process.env.PITCH_GATE && !opt.audition && !flags.has("--resplit") && !flags.has("--hash") && !flags.has("--check")) {
+  console.error("✖ 科技片（tech-b）配音只能用 bash scripts/three/tts-pitch-take.sh <slug>（音高關卡）。不准直接跑 tts-take.mjs（docs/channels/tech-andy-fixes.md 第 49 條）。"); process.exit(2);
+}
 // 3.x 的「金手指」Style（2026/11/20 Andy）：voice.styleText 逐字全文；voice.styleMode＝"prefix"（預設，接在念稿前一行）｜"system"（systemInstruction）
 const STYLE_TEXT = voice.styleText ? String(voice.styleText).trim() : "";
 const STYLE_MODE = ["system", "parts", "profile"].includes(voice.styleMode) ? voice.styleMode : "prefix";
