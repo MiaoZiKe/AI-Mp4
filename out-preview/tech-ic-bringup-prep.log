@@ -10,7 +10,7 @@ exit 0
 = 沿用整篇原始音檔 public/audio/tech-ic-bringup/.take-82674c1e1f.raw.wav（念稿、音色、提示都沒變；--resplit 重切）
 ▶ CTC 強制對齊 1 幕（.venv/bin/python scripts/fa.py）…
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 16123.88it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 6700.12it/s]
   fa take: 234/234 字，信心 0.902
 
 幕   秒    信心(最低)  之後停頓
@@ -31,7 +31,7 @@ exit 0
 > NODE_USE_ENV_PROXY=1 node scripts/align.mjs tech-ic-bringup --force
 
 ▶ CTC 強制對齊 9 幕（.venv/bin/python scripts/fa.py）…
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 15037.17it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 5164.44it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
   fa s1: 16/16 字，信心 0.891
   fa s2: 26/26 字，信心 0.943
