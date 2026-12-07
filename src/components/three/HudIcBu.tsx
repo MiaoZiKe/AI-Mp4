@@ -33,7 +33,7 @@ const Hook: React.FC<P> = ({ o, f, k }) => {
 const Power: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, bd = on(f, T(o, "board")), pw = on(f, T(o, "power")), mv = on(f, T(o, "move")), lt = on(f, T(o, "lit"));
   const t0 = T(o, "power"), up = grow(f, t0, 60), volt = (1.0 * up).toFixed(1), amp = (0.35 * up).toFixed(2), ph = Math.floor((f - T(o, "lit")) / 15), lp = ((f * 0.012) % 1 + 1) % 1;
-  const loop: [number, number][] = [[310, CT + 70], [800, CT + 70], [800, CT + 185], [310, CT + 185]];
+  const loop: [number, number][] = [[310, CT + 70], [780, CT + 70], [780, CT + 185], [310, CT + 185]];
   const at = (u: number): [number, number] => { const seg = [490, 115, 490, 115], tot = 1210; let d = (u % 1) * tot; for (let i = 0; i < 4; i++) { if (d <= seg[i]) { const a2 = loop[i], b2 = loop[(i + 1) % 4], q = d / seg[i]; return [a2[0] + (b2[0] - a2[0]) * q, a2[1] + (b2[1] - a2[1]) * q]; } d -= seg[i]; } return loop[0]; };
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <rect x={40} y={CT + 10} width={270} height={196} fill={NAVY} stroke={DARK} strokeWidth={3} opacity={al(pw)} />
@@ -41,13 +41,13 @@ const Power: React.FC<P> = ({ o, f, k }) => {
     <rect x={184} y={CT + 26} width={110} height={56} fill="#0F3D28" stroke={GREEN} strokeWidth={2} opacity={al(pw)} /><text x={239} y={CT + 66} textAnchor="middle" style={zh(32, "#7CFFB0", 900)}>{amp}A</text>
     <g opacity={al(pw)}><circle cx={111} cy={CT + 140} r={26} fill={STEEL} stroke={DARK} strokeWidth={3} /><line x1={111} y1={CT + 140} x2={111} y2={CT + 118} stroke={RED} strokeWidth={5} /><circle cx={239} cy={CT + 140} r={26} fill={STEEL} stroke={DARK} strokeWidth={3} /><line x1={239} y1={CT + 140} x2={252} y2={CT + 120} stroke={RED} strokeWidth={5} />
     <circle cx={86} cy={CT + 184} r={11} fill={RED} /><circle cx={136} cy={CT + 184} r={11} fill={DARK} /></g>
-    <g opacity={al(pw)}><polyline points={`310,${CT + 70} 800,${CT + 70}`} fill="none" stroke={RED} strokeWidth={6} /><polyline points={`800,${CT + 70} 800,${CT + 185} 310,${CT + 185}`} fill="none" stroke={DARK} strokeWidth={6} /></g>
+    <g opacity={al(pw)}><polyline points={`310,${CT + 70} 780,${CT + 70}`} fill="none" stroke={RED} strokeWidth={6} /><polyline points={`780,${CT + 70} 800,${CT + 185} 310,${CT + 185}`} fill="none" stroke={DARK} strokeWidth={6} /></g>
     <Board x={400} y={CT + 40} w={360} h={170} a={al(bd)} /><Chip x={540} y={CT + 80} w={80} a={al(bd)} />
     {pw > 0.5 ? [0, 0.25, 0.5, 0.75].map((d, i) => { const [qx, qy] = at(lp + d); return <circle key={i} cx={qx} cy={qy} r={9} fill={H.amber} stroke={DARK} strokeWidth={2} />; }) : null}
     {[0, 1, 2, 3].map((i) => <Led key={i} x={450 + i * 80} y={CT + 150} lit={lt > 0.5 && (ph + i) % 2 === 0 ? 1 : 0} />)}
     <Lbl x={130} y={CT + 244} t="可調電源" a={pw} anchor="middle" />
     <Lbl x={580} y={CT + 244} t="電流走一圈回來" a={mv} anchor="middle" />
-    <Pill x={790} y={CT + 214} w={150} t="點亮" a={lt} px={38} />
+    <Pill x={800} y={CT + 100} w={140} t="點亮" a={lt} px={38} />
   </Sv></Card>);
 };
 const Car: React.FC<P> = ({ o, f, k }) => {
