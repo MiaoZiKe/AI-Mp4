@@ -63,3 +63,8 @@ genscript.py（念稿／時間軸／shot_tune）、gen-model.mjs（站 j）、ru
 - **配音成功**（唯一一次請求）：音高中位數 133.3 Hz、IQR 64.7、原始 56.25 秒，tts-pitch.json 狀態 accepted；原始錄音 `out/tech-ic-bringup-take.orig.wav`（不進 git）。
 - `run-v8.sh post --take=… --atempo=1.1` 已跑完（align、timeline.json 真時間軸、總長 56.17 秒）；validate／layout-check／card-overlap 皆 0 error（頂端空白 0px、底端 46px）。
 - 還沒做：r3 審片剩餘必改（見上）→ 重審 ≥8 → 渲染交 Actions。審片分數目前 7.3，**不可渲染**。
+
+## 最終進度（總主控 07:49 指示停手）
+- 配音已完成（133.3 Hz、IQR 64.7、56.17 秒真時間軸）；r3 剩餘必改已再改一輪（commit 229a138：鏡頭 TY0=150 自動解、電源面板框／指示燈／旋鈕刻度、示波器刻度、BGA 一號腳放大、留言泡泡置中、s6–s9 補流動光點）；validate／layout-check／card-overlap 皆 0 error。
+- **第四輪獨立審片被中斷沒有結果**（待審幀：`out/chk/review1.png`、`review2.png`，環境重建會消失，需重抽）。目前最新有效分數仍是 r3 的 7.3，**未達 8，不可渲染**。
+- 第六棒：重抽幀→獨立審片（寫 docs/reviews/…-r4.md）→≥8 才併 ci/voiced/tech-ic-bringup-p2 交 Actions；take 檔 `out/tech-ic-bringup-take.orig.wav` 不進 git，CI 需重新取得或重配（TTS 本輪額度已用，下次 12/8 16:00 後）。
