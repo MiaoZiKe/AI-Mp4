@@ -183,7 +183,7 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "labels": [],
  "overlay": [jc("s1", "bu-hook", "第一批晶片回來了", "示意", {"first": "first", "back": "back", "mass": "mass"}, "start")]}
 P["s2"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
- "shot": [shot("start", JX + 2, 1.2, 58.0, 46, 1), shot("board-8", JX - 2, 3.5, 70.0, 46, 24), shot("lit-6", JX - 4, 3.0, 64.0, 58, 30)],
+ "shot": [shot("start", JX + 2, 1.2, 58.0, 46, 1), shot("board-8", JX - 2, 3.5, 70.0, 46, 24), shot("lit-6", JX - 1, 3.0, 64.0, 58, 30)],
  "run": [run("jPowFlow", "power", "s3:start"), run("jRetFlowA", "power", "s3:start"), run("jRetFlowB", "power", "s3:start"), run("jSigFlow", "power", "s3:start"), run("jDecFlowL", "move", "s3:start"), run("jDecFlowR", "move", "s3:start"),
         ],
  "labels": [lab("jBoardTop", "走線層（示意）", "Trace layer", "amber", "start+24", "start+42", xy=[300, 1020]), lab("jBoardBot", "接地層（示意）", "Ground layer", "amber", "start+52", "start+66", xy=[300, 1020]), lab("jSock", "彈簧針（示意）", "Socket pins", "coral", "start+76", "board+10", xy=[300, 1020]),
@@ -192,17 +192,17 @@ P["s2"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
              # r6 必改（第八棒）：板子截面改放下方 2D 卡位（整寬），不再蓋到上方 3D 主體；拆開期間（約 2.5 秒）先看截面，念到「放上測試板」再換通電卡
              card("s2", "bu-stack", "板子截面：走線層、接地層、過孔", "示意", {"top": "start+20", "gnd": "start+34", "via": "start+48"}, at="start", until="board+6")]}
 P["s3"] = {"zoom": [{"to": "car", "at": CC, "dur": 1}],
- "shot": [shot("start", JX - 6, 3.0, 64.0, 32, 1), shot("sound-6", JX - 2, 2.2, 50.0, 30, 30)],
+ "shot": [shot("start", JX - 1, 3.0, 64.0, 32, 1), shot("sound-6", JX - 1, 2.2, 50.0, 30, 30)],
  "run": LIVE("start", "s4:start") + [run("jDecFlowL", "start", "s4:start"), run("jDecFlowR", "start", "s4:start")],
  "labels": [lab("jLed", "燈亮了（示意）", "LEDs on", "amber", "sound", "s3:end-3"), lab("jDec", "去耦電容補電", "Decoupling caps", "blue", "start+20", "sound-3")],
  "overlay": [jc("s3", "bu-car", "新車第一次發動", "比喻", {"car": "car", "first": "first", "sound": "sound", "start": "start"})]}
 P["s4"] = {"zoom": [{"to": "debug", "at": CC, "dur": 1}],
  "shot": [shot("start", JX, 5.6, 60.0, 20, 1), shot("find-6", JX, 6.4, 50.0, 18, 30)],
  "run": [run("jWaveSim", "start", "s5:start"), run("jWaveReal", "prog", "s5:start"), run("jScanFlow", "prog", "s5:start"), run("jDiffBlink", "diff", "s5:start")],
- "labels": [lab("jCh1", "CH1 電腦模擬", "CH1 · 1 V/div", "amber", "find", "diff", xy=[300, 290]), lab("jCh2", "CH2 晶片實測", "CH2 · 1 V/div", "blue", "prog", "find-2", xy=[300, 290]), lab("jTrig", "觸發位準", "Trigger · 1 µs/div", "coral", "find+6", "diff"), lab("jDiff", "不一樣的地方（示意）", "A mismatch", "coral", "diff+6", "s4:end-3")],
+ "labels": [lab("jCh1", "CH1 電腦模擬", "CH1 · 1 V/div", "amber", "find", "diff", xy=[300, 290]), lab("jCh2", "CH2 晶片實測", "CH2 · 1 V/div", "blue", "prog", "find-2", xy=[300, 290]), lab("jTrig", "觸發位準", "Trigger · 1 µs/div", "coral", "find+6", "diff"), lab("jDiff", "不一樣的地方（示意）", "A mismatch", "coral", "diff+6", "s4:end-3", xy=[700, 300])],
  "overlay": [jc("s4", "bu-debug", "除錯：找出差異", "示意", {"prog": "prog", "find": "find", "diff": "diff", "name": "name"})]}
 P["s5"] = {"zoom": [{"to": "fix", "at": CC, "dur": 1}],
- "shot": [shot("start", JX - 4, 3.0, 78.0, 40, 1), shot("fix-6", JX - 6, 3.0, 70.0, 42, 30)],
+ "shot": [shot("start", JX - 2, 3.0, 78.0, 40, 1), shot("fix-6", JX - 1, 3.0, 70.0, 42, 30)],
  "run": [run("jBackFlow", "fix+8", "s6:start")],
  "labels": [lab("jBoard", "回頭改再投片（示意）", "Revise and re-tape-out", "amber", "again", "s5:end-3", xy=[360, 1020])],
  "overlay": [jc("s5", "bu-fix", "回頭改設計，再投片", "示意", {"bug": "bug", "fix": "fix", "again": "again"})]}
@@ -215,11 +215,11 @@ P["s7"] = {"zoom": [{"to": "norm", "at": CC, "dur": 1}],
  "run": LIVE("start", "s8:start"), "labels": [lab("jChip", "第一版（示意）", "First version", "blue", "first", "s7:end-3")],
  "overlay": [jc("s7", "bu-norm", "改版是常態", "示意", {"first": "first", "bug": "bug", "rare": "rare", "norm": "norm"})]}
 P["s8"] = {"zoom": [{"to": "gate", "at": CC, "dur": 1}],
- "shot": [shot("start", JX + 5.5, 3.2, 74.0, 32, 1), shot("last-6", JX + 6, 3.5, 66.0, 30, 30)],
+ "shot": [shot("start", JX + 5, 3.2, 74.0, 32, 1), shot("last-6", JX + 5.5, 3.5, 66.0, 30, 30)],
  "run": [run("jGateGlow", "last", "s10:start")] + LIVE("start", "s9:start"), "labels": [lab("jGate", "最後一關（示意）", "Final gate", "blue", "last", "s8:end-3")],
  "overlay": [jc("s8", "bu-gate", "改到過關才量產", "示意", {"pass": "pass", "last": "last", "mass": "mass"})]}
 P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}],
- "shot": [shot("start", JX + 10, 0.4, 44.0, 30, 1), shot("send-6", JX + 10, 0.4, 42.0, 30, 30)],
+ "shot": [shot("start", JX + 9.25, 0.4, 44.0, 30, 1), shot("send-6", JX + 9.25, 0.4, 42.0, 30, 30)],
  "run": [run("jLineFlow", "start", "s10:start")],
  "labels": [lab("jTopChip", "頂面印字 A0", "Top print: A0", "blue", "kw", "send-3"), lab("jBga", "底面錫球", "Solder balls + pin 1", "amber", "send+3", "next"), lab("jLine", "下一集：量產線", "Next: mass production", "coral", "next", "s9:end-3", xy=[330, 1020])],
  "overlay": [jc("s9", "bu-chat", "留言「改版」", "下一集：晶片量產", {"kw": "kw", "send": "send", "next": "next", "mp": "mp"})]}
@@ -238,7 +238,7 @@ def _drift(sid, at, src, k, dur, dx=0):
     b = P[sid]["shot"][src]; P[sid]["shot"].append(shot(at, b["x"] + dx, b["y"], b["d"] * k, b["elev"], dur))
 _drift("s1", "prev", 0, 0.86, 40, 2); _drift("s6", "ver2", 0, 0.95, 60, 1.5)
 # r6 必改 5（第八棒）：s9 送出到下一集之間不要靜止——念到「完整解說」起慢推 80 幀
-P["s9"]["shot"][1].update(d=round(P["s9"]["shot"][0]["d"] * 0.97, 3), dur=80)
+P["s9"]["shot"][1].update(y=P["s9"]["shot"][0]["y"], d=round(P["s9"]["shot"][0]["d"] * 0.97, 3), dur=80)
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
     nid = f"s{int(sc['id'][1:]) + 1}"

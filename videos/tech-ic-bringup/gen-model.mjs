@@ -994,10 +994,10 @@ actions.jDiffBlink = { type: "pulse", parts: ["jDf", "jDf2", "jDf3", "jDf4"], co
   P({ id: "jPin1Dot", layer: L, shape: "cyl", size: [0.22, 0.03], pos: [R2(JX - 1.9), 1.34, 0.4], mat: "ink" });
 }
 // 翻過來的晶片（底面朝上）：基板、10×10 錫球陣列、一號腳缺角記號
-LAY("jBga", [8, 8, JX + 14, 2.5]);
-BOX("jBgaSub", "jBga", JX + 11, JX + 17, 0.2, 0.5, -0.5, 5.5, "sm");
-PA("jBgaBall", "jBga", "sphere", [0.2], Array.from({ length: 100 }, (_, i) => [R2(JX + 11.3 + (i % 10) * 0.6), 0.55, R2(-0.2 + Math.floor(i / 10) * 0.6)]), "solder");
-BOX("jBgaP1", "jBga", JX + 11.05, JX + 11.9, 0.5, 0.62, -0.45, 0.4, "gold");
+LAY("jBga", [8, 8, JX + 12.5, 2.5]);
+BOX("jBgaSub", "jBga", JX + 9.5, JX + 15.5, 0.2, 0.5, -0.5, 5.5, "sm");
+PA("jBgaBall", "jBga", "sphere", [0.2], Array.from({ length: 100 }, (_, i) => [R2(JX + 9.8 + (i % 10) * 0.6), 0.55, R2(-0.2 + Math.floor(i / 10) * 0.6)]), "solder");
+BOX("jBgaP1", "jBga", JX + 9.55, JX + 10.4, 0.5, 0.62, -0.45, 0.4, "gold");
 // 頂面朝上的同款晶片，印字 A0
 LAY("jTopChip", [8, 8, JX + 6, 2.5]);
 BOX("jTcSub", "jTopChip", JX + 3.0, JX + 9.0, 0.2, 0.5, -0.5, 5.5, "sm");
@@ -1010,9 +1010,9 @@ for (let k = 0; k < 18; k++) { const t = (k + 0.5) / 18 * 2 * Math.PI, ea = 0.45
 P({ id: "jTcP1", layer: "jTopChip", shape: "cyl", size: [0.55, 0.04], pos: [R2(JX + 4.0), 0.97, 0.6], mat: "ink" });
 // 量產線預告（s9）：輸送帶上排一列同款晶片，箭頭沿帶子前進
 LAY("jLine", [36, 6, JX, -6]);
-BOX("jBelt", "jLine", JX - 18, JX + 18, 0.3, 0.7, -8.5, -4.5, "belt");
-PA("jBeltChip", "jLine", "box", [2.2, 0.5, 2.2], Array.from({ length: 7 }, (_, i) => [R2(JX - 15 + i * 5), 0.95, -6.5]), "lid");
-actions.jLineFlow = { type: "flow", layer: "jLine", path: [[JX - 17, 0.8, -8.0], [JX + 17, 0.8, -8.0]], n: 5, size: 0.6, shape: "arrow", rate: 0.55, color: "powC", track: false };
+BOX("jBelt", "jLine", JX - 18, JX + 18, 0.3, 0.7, -5.5, -1.5, "belt");
+PA("jBeltChip", "jLine", "box", [2.2, 0.5, 2.2], Array.from({ length: 7 }, (_, i) => [R2(JX - 15 + i * 5), 0.95, -3.5]), "lid");
+actions.jLineFlow = { type: "flow", layer: "jLine", path: [[JX - 17, 0.8, -5.0], [JX + 17, 0.8, -5.0]], n: 5, size: 0.6, shape: "arrow", rate: 0.55, color: "powC", track: false };
 // 探棒：停在測試點上，接地夾線拉到板邊
 LAY("jProbe", [4, 8, JX + 2, -7]);
 // r5 必改 5（12-07）：探棒往鏡頭方向斜（不再像戳到後面的示波器螢幕），針尖點在測試點 jTp；橘色 L 形長地線拿掉，改成針尖旁 4 段折線的短接地彈簧
@@ -1040,19 +1040,19 @@ for (let v = 0; v < 3; v++) {
   for (let k = 0; k <= v; k++) BOX(`jVb${v}_${k}`, L, vx - 1.5, vx + 1.5, 1.3 + k * 0.7, 1.9 + k * 0.7, 7.0, 10.0, TPM[v === 2 ? 3 : v]);
 }
 // 過關門：最後一關（只畫門與亮燈，不寫字）
-LAY("jGate", [8, 8, JX + 12.5, 0]);
-BOX("jGp0", "jGate", JX + 9.5, JX + 10.3, 0, 6.5, -1.5, -0.7, "dark");
-BOX("jGp1", "jGate", JX + 14.7, JX + 15.5, 0, 6.5, -1.5, -0.7, "dark");
-BOX("jGtop", "jGate", JX + 9.5, JX + 15.5, 6.5, 7.2, -1.6, -0.6, "steel2");
-LAY("jGateOk", [3, 3, JX + 12.5, 0]);
-BOX("jGl", "jGateOk", JX + 11.7, JX + 13.3, 7.2, 8.2, -1.4, -0.8, "lampG");
-BOX("jGway", "jGateOk", JX + 10.3, JX + 14.7, 0.02, 0.1, -3, 3, "okLamp");
+LAY("jGate", [8, 8, JX + 9, 0]);
+BOX("jGp0", "jGate", JX + 6, JX + 6.8, 0, 6.5, -1.5, -0.7, "dark");
+BOX("jGp1", "jGate", JX + 11.2, JX + 12, 0, 6.5, -1.5, -0.7, "dark");
+BOX("jGtop", "jGate", JX + 6, JX + 12, 6.5, 7.2, -1.6, -0.6, "steel2");
+LAY("jGateOk", [3, 3, JX + 9, 0]);
+BOX("jGl", "jGateOk", JX + 8.2, JX + 9.8, 7.2, 8.2, -1.4, -0.8, "lampG");
+BOX("jGway", "jGateOk", JX + 6.8, JX + 11.2, 0.02, 0.1, -3, 3, "okLamp");
 actions.jGateGlow = { type: "pulse", parts: ["jGl"], color: "lampG", glow: 1.6, freq: 0.02, halo: 1.6, steady: true };
 info.J = { X: JX, CAM: cam(JX, 3.5, 0, 62, 32) };
 Object.assign(anchors, {
-  jBoard: A("jBoard", [JX + 6, 0.6, 4], 0, 100), jBoardTop: A("jBoardTop", [JX - 5, 0.6, 2.2], 0, 100), jBoardBot: A("jBoardBot", [JX + 7, 0.1, 3], 0, 100), jSockLid: A("jSockLid", [JX + 2.6, 1.0, -1], 0, -100), jTp: A("jBoardTop", [JX + 2, 0.7, -5.8], 0, 100), jDec: A("jBoardTop", [JX + 3.3, 0.9, -3], 0, -100), jChip: A("jChip", [JX, 1.9, -1], 0, -110), jSup: A("jPow", [JX - 20, 6.4, 0], 0, -100), jTerm: A("jPow", [JX - 17, 1.4, 3.6], 0, 100), jLed: A("jLedOnA", [JX - 2, 1.4, 3.3], 0, 100), jBga: A("jBga", [JX + 14, 0.7, 2.5], 0, -100), jTopChip: A("jTopChip", [JX + 6, 1.0, 2.5], 0, -100), jLine: A("jLine", [JX, 1.3, -6], 0, -90), jScope: A("jScreen", [JX, 12.6, -10], 0, -90), jCh1: A("jSim", [JX - 9.4, 10.7, -9.6], -100, 0), jCh2: A("jReal", [JX - 9.4, 5.3, -9.6], -100, 0), jSock: A("jBoard", [JX + 2.4, 0.9, -3], 0, 100), jTrig: A("jScreen", [JX + 9.75, 8.55, -9.6], 100, 0), 
+  jBoard: A("jBoard", [JX + 6, 0.6, 4], 0, 100), jBoardTop: A("jBoardTop", [JX - 5, 0.6, 2.2], 0, 100), jBoardBot: A("jBoardBot", [JX + 7, 0.1, 3], 0, 100), jSockLid: A("jSockLid", [JX + 2.6, 1.0, -1], 0, -100), jTp: A("jBoardTop", [JX + 2, 0.7, -5.8], 0, 100), jDec: A("jBoardTop", [JX + 3.3, 0.9, -3], 0, -100), jChip: A("jChip", [JX, 1.9, -1], 0, -110), jSup: A("jPow", [JX - 20, 6.4, 0], 0, -100), jTerm: A("jPow", [JX - 17, 1.4, 3.6], 0, 100), jLed: A("jLedOnA", [JX - 2, 1.4, 3.3], 0, 100), jBga: A("jBga", [JX + 12.5, 0.7, 2.5], 0, -100), jTopChip: A("jTopChip", [JX + 6, 1.0, 2.5], 0, -100), jLine: A("jLine", [JX, 1.3, -3], 0, -90), jScope: A("jScreen", [JX, 12.6, -10], 0, -90), jCh1: A("jSim", [JX - 9.4, 10.7, -9.6], -100, 0), jCh2: A("jReal", [JX - 9.4, 5.3, -9.6], -100, 0), jSock: A("jBoard", [JX + 2.4, 0.9, -3], 0, 100), jTrig: A("jScreen", [JX + 9.75, 8.55, -9.6], 100, 0), 
   jSim: A("jSim", [JX, 10.7, -9.6], 0, -70), jDiff: A("jDiff", [JX + 4.6, 5.0, -9.5], 0, 100), jSheet: A("jSheet", [JX - 17, 0.4, 6], 0, -90),
-  jV1: A("jV1", [JX - 3.4, 3, 8.5], 0, -90), jGate: A("jGate", [JX + 12.5, 8.3, -1], 0, -90),
+  jV1: A("jV1", [JX - 3.4, 3, 8.5], 0, -90), jGate: A("jGate", [JX + 9, 8.3, -1], 0, -90),
 });
 
 // ═════ 標註點（2D 標籤用）═════
