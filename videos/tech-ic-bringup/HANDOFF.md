@@ -127,3 +127,5 @@ genscript.py（念稿／時間軸／shot_tune）、gen-model.mjs（站 j）、ru
 - r6 必改 A1–A5 已做（commit 1a258cf9、bb791e11、1bdd1642）：鏡頭改用實際畫面量 3D 本體重解（`scripts/three/body-tune.mjs`、試鏡 `body-try.mjs`）；頁首下空白寫成自動關卡 `python3 scripts/three/body-measure.py --gate out/chk/<dir>/f*.png`（3D 頂 200–292 才過）；A0 深色橢圓 0、s6 975 幀起 3D 換 A1（層 jPrZ／jPrO）；探棒縮短斜放、亮色接地彈簧；s2 截面卡移到下方卡位；s6／s9 補慢推；s8 門靠近晶片、s9 輸送帶靠近。
 - layout-check 改：主素材框裁到畫面內、被整寬 2D 卡蓋住的下段不算正中央。
 - 審片 r7 7.9（卡在版面：晶片出鏡、s8 底空、s9 中空）→ 已修，r8 送審中。≥8 後開 ci/voiced/tech-ic-bringup-p3（ci-job.txt：slug／take atempo1.15 wav／run-v8.sh）交 Actions。
+- **交件（19:5x 台北）**：r8 獨立審片 8.0 → 第一次渲染（run 47807301912）flicker-check 橫紋能量 s1/s4/s5/s7 超標（HUD 掃描細線在 3D 填滿後被算進平坦區）→ Hud.tsx 加 `hud.scanLines` 倍率（預設 1，本片 0.3）→ 重渲 run 47811598862 全過。成片在 git：`ci/voiced/tech-ic-bringup-p4` 的 `out-preview/tech-ic-bringup-voiced-preview.mp4`（commit 1ed38941），已傳 Andy（✅）。
+- 待辦（主控交代，IC-8 後）：asr-gate 補靜音與配音原檔自動備份併進 main；整支稿一次請求配音再切幕、tts-budget 額度不足擋下。
