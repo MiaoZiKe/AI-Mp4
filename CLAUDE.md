@@ -173,6 +173,10 @@ Background、Header、Subtitle、EndCard、TermCard、FlowRow、CompareSplit、B
 - 開工前必讀：`docs/channels/tech-andy-fixes.md`（逐條自查）、`docs/prompts/tech-旁白金手指.md`（鎖定值）。交件報告要附音高中位數、IQR、含停頓字/秒。
 - Andy 要的是**男聲**：音高超出 150 Hz 或聽起來不像男聲，一律重配，不得靠後製加速或轉成「差不多」放行。
 
+## 配音額度關卡（2026/12/07 IC-8 根因，Andy「第二點為何會這樣 請處理」）
+- 配音一律整支稿一次請求（`tts-take.mjs`，再依逐字時間戳 `--resplit` 切幕；`tts.mjs` 遇 `voice.mode: "take"` 自動轉過去），不逐幕補錄。每次送出前 `scripts/three/tts-budget.py --need 1` 查這一輪額度（上限依實測 10 次），剩不到 1 次就結束碼 4、不開錄；`tts-pitch-take.sh` 每次重配前也再查一次。
+- 轉文字比稿 `scripts/asr-gate.py` 解碼前後各補 0.3 秒靜音（幕檔尾端只留 40ms，曾把念對的尾字誤判成念錯，害 IC-8 白白重配）。
+
 ## 配音原檔必須當場備份進 git（2026/12/07 IC-8 教訓）
 - 配音額度很貴；環境重建會清掉 `out/`、`public/audio/`。tts-pitch-take.sh 收下的錄音會自動複製到 `videos/<slug>/take/` 並 commit＋push；若顯示「⚠️ 備份未推送」，當下就手動推。其他腳本產生的配音（含使用者上傳的）也一樣：拿到就 `git add -f` 推上去，再做別的事。
 - 沒推上去的音檔不算存在；交接文件要寫音檔在 git 的路徑。

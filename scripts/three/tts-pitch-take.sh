@@ -19,7 +19,7 @@ LO=110; HI=150; BASE=130; IQRMIN=38   # 2026-12-07 Andy 最後一次說明：男
 V=videos/$SLUG; [ -f $V/script.json ] || { echo "找不到 $V/script.json"; exit 2; }
 PJ=$V/tts-pitch.json
 node scripts/three/tech-preflight.mjs "$SLUG" --stage=tts || { echo "✖ preflight 沒過，不送 TTS（照 docs/channels/tech-gate-card.md 補齊）"; exit 3; }
-python3 scripts/three/tts-budget.py || true   # 11-25：配音前先印額度剩幾次
+python3 scripts/three/tts-budget.py --need 1 || { echo "✖ 額度不夠整支稿一次請求，不開錄"; exit 4; }   # 11-25 印額度；12-07 改成不夠就擋
 RAWREL=$(node scripts/tts-take.mjs "$SLUG" --hash) || exit 1
 RAW=public/$RAWREL
 BK=out/old-$SLUG-take; mkdir -p "$BK" out
@@ -59,6 +59,7 @@ backup_take() { # file f0
 BEST=""; BESTF=""; BESTD=999
 for N in $(seq 1 "$MAX"); do
   echo "▶ 第 $N 次配音（TTS 請求 1 次）：$(TZ=Asia/Taipei date '+%H:%M:%S')"
+  [ "$N" -gt 1 ] && { python3 scripts/three/tts-budget.py --need 1 || { echo "✖ 第 $N 次前額度不夠，停止（已收的錄音保留）"; break; }; }
   if ! PITCH_GATE=1 TTS_NO_RETRY=1 NODE_USE_ENV_PROXY=1 flock out/.tts.lock node scripts/tts-take.mjs "$SLUG" --force > out/$SLUG-pitch-take-$N.log 2>&1; then
     tail -5 out/$SLUG-pitch-take-$N.log
     # 已生成原始錄音但後段（對齊）失敗時仍可量；沒有音檔就停

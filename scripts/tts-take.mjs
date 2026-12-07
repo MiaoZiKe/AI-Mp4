@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 // 整篇一鏡到底配音（script.voice.mode === "take"；styleVersion 3 起用）。npm run tts <slug> 會自動轉到這支。
 //   node scripts/tts-take.mjs <slug>             → 1 次 TTS 請求念完整篇，再依 CTC 強制對齊切成每幕
 //                                                   public/audio/<slug>/NN-<id>.wav ＋ videos/<slug>/tts-manifest.json
@@ -71,6 +72,9 @@ const reqLog = path.join(dir, "tts-requests.json");
 const logReq = (row) => { const a = fs.existsSync(reqLog) ? JSON.parse(fs.readFileSync(reqLog, "utf8")) : []; a.push(row); fs.writeFileSync(reqLog, JSON.stringify(a, null, 1) + "\n"); };
 
 async function synth(text, purpose) {
+  // 2026-12-07（IC-8 配音卡關根因）：每次送整支稿前先查這一輪額度，剩不到 1 次就擋下（不錄一半、不逐幕補錄）
+  try { execFileSync("python3", [path.join(path.dirname(new URL(import.meta.url).pathname), "three", "tts-budget.py"), "--need", "1"], { stdio: "inherit" }); }
+  catch (e) { if (e.status === 4) { console.error("✖ 額度不夠整支稿一次請求，不送 TTS"); process.exit(4); } }
   const mk = () => ({ ...(STYLE_TEXT && STYLE_MODE === "system" ? { systemInstruction: { parts: [{ text: STYLE_TEXT }] } } : {}), contents: [{ parts: STYLE_TEXT && STYLE_MODE === "parts" ? [{ text: STYLE_TEXT }, { text }] : [{ text: prompt(text) }] }], generationConfig: { responseModalities: ["AUDIO"], ...(process.env.TTS_TEMPERATURE ? { temperature: Number(process.env.TTS_TEMPERATURE) } : {}), ...(process.env.TTS_SEED ? { seed: Number(process.env.TTS_SEED) } : {}), speechConfig: { ...(LANG ? { languageCode: LANG } : {}), voiceConfig: { prebuiltVoiceConfig: { voiceName: voice.voiceName } } } } });
   let q429 = 0;
   for (let i = 0; i < 2; i++) {
