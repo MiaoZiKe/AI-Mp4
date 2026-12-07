@@ -101,3 +101,24 @@ genscript.py（念稿／時間軸／shot_tune）、gen-model.mjs（站 j）、ru
 - 失敗點：轉文字比稿（asr-gate）擋 s7：30 字錯 5（17%），連續 3 字念不對（對齊信心整體 0.866、最低 0.022）。
 - 另：語速含停頓 4.04 字/秒（run-v8 的 atempo 1.1 沒帶進 CI，CI 用 atempo 1.0）。
 - 下一棒：看 s7 念錯哪 3 字，優先改 s7 念稿（tts 欄）／pronunciation 白名單而不是重配；若非重配不可，是額度決定，先報上級。語速要在 ci 的 run 腳本帶 atempo 1.1。
+
+## 第七棒（Opus，12-07 17:40–19:xx 台北）結論：配音關卡已解、畫面 7.2→7.7，仍未達 8，未渲染、未交 Andy
+### 已完成（都已推到 claude/tech-ic-bringup）
+- **s7 比稿誤判已解**：配音本身念對（補 0.4 秒靜音後解得出「不是失敗」＝bushiibai）；原因是幕檔尾端只留 40ms，greedy CTC 吃掉最後音節。`scripts/asr-gate.py` 改成解碼前後各補 0.3 秒靜音（只加靜音、時間戳扣回）→ 九幕全過。
+- **語速**：整篇 atempo 1.15 → 含停頓 4.58 字/秒（v8 門檻 4.55–4.85 內）。加速版已進 git：`videos/tech-ic-bringup/take/take-20261207-093329-f0147.7.atempo1.15.wav`（CI 直接用這支，CI 不另做 atempo）。
+- **音高**：原始錄音 147.7 Hz、IQR 81.4 Hz（合格）。加速版用 voice-measure 讀 152.9 Hz，但同一錄音只轉單聲道讀 150.0、加速再減速回來讀 146.3 → 量法誤差約 ±3 Hz；交件報告要照實寫兩個數字並說明收的是原始錄音 147.7。
+- 本機 `.venv`（torch CPU＋transformers）已裝，fa 對齊、asr-gate 可在本機跑；timeline.json 已是新 take＋atempo 1.15 的真時間軸（1668 幀）。
+- 畫面（r4、r5 必改）：仰角拉高＋依 3D 本體重解鏡頭（shot_tune.json）、主晶片與 s9 晶片 A 轉正、s9 深色 pin 1、彈簧針細針＋針頭（拆開伸出）、探棒改斜＋短接地彈簧＋拿掉橘色長地線、示波器 CH1/CH2 · 1 V/div、1 µs/div 標籤、s2「板子截面」小卡（bu-stack，HudIcBu.tsx）、2D 卡 300px（內容等比縮）、鉤子/s6/s9 補慢推、點亮標籤內縮、拿掉 s2 多餘錫球陣列。
+- validate／layout-check／card-overlap／tech-preflight／hook-gate 皆 0 error。
+### 審片
+- r4 7.2、r5 7.4、**r6 7.7**（`docs/reviews/2026-12-07-tech-ic-bringup-r4.md`～`r6.md`）。**未達 8，不可渲染、不可交 Andy。**
+### r6 剩餘必改（不改到不了 8，詳見 r6.md 末段）
+1. 版面：s2–s9 3D 本體上緣 ≤292 且不撞頁首；s2 開頭（s2#0 在 genscript 排除自動解，手調）補約 110px；f0200 晶片頂 ≥240 且收進 x≤1016；f0230/0290 補 160–175px；s3–s9 再補 15–95px。layout-check 要把空地板判成空白（目前把地板當內容，報 0px）。地板從 y100 開始伸進頁首也要處理。
+2. A0 印字：「0」改橢圓／圓角（gen-model.mjs jPr*／jTc0*），字色加深（明度差 ≥40%，現在 silk 比金屬蓋只差 7%），光點避開印字；s6 念「A0 變 A1」時 3D 晶片要換成 A1。
+3. 探棒在畫面上仍像直立桿、頭伸進螢幕格線（y637–700）；接地彈簧改亮金屬、寬 ≥10px、背景要是板子綠色。
+4. 換幕字疊字：f0115、f0120 s1 大字題與 s2「走線層」標籤互壓（s2 標籤 at start+16 往後延，或大字先淡出）。
+5. 靜止段：s6 f980–1000、s9 f1480–1500 補動作。
+- 輕微：截面卡補電源層、接地層對齊銅層、加引線、停留 ≥2.5 秒；s2/s5 電源入鏡；彈簧針亮色；s9 錫球陣列收進 x≤1016、引線指 A1 角、左緣黃針；片尾卡右下淡色 logo；s8 過關門置中。
+### 達 8 之後怎麼交 Actions
+- 從 claude/tech-ic-bringup 開 `ci/voiced/tech-ic-bringup-p3`（或更新 p2，不 force push），根目錄 ci-job.txt：第 1 行 `tech-ic-bringup`、第 2 行 `videos/tech-ic-bringup/take/take-20261207-093329-f0147.7.atempo1.15.wav`、第 3 行 `videos/tech-ic-bringup/run-v8.sh`。上一個 run 47791836257 是舊 take＋舊 asr-gate，prep 失敗，不用看。
+- 抽幀：`node scripts/three/frames-dump.mjs tech-ic-bringup out/chk/rN <幀,...>`（每幀約 3 秒）；鏡頭解：`TY0=.. TY1=.. ONLY=s3#0,.. node scripts/three/shot-tune.mjs tech-ic-bringup` 後重跑 genscript。
