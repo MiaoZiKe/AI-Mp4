@@ -20,3 +20,4 @@ for f in glob.glob("videos/*/tts-requests.json"):
 used = ok + bad
 tp = lambda d: d.astimezone(ZoneInfo("Asia/Taipei")).strftime("%m/%d %H:%M")
 print(f"這一輪（台北 {tp(start)} 起）已送 {used} 次（成功 {ok}、被擋 {bad}）；下次重置 台北 {tp(start + timedelta(days=1))}。⚠ 上限不明：11/25 10:26 回「每日額度用完」，10:42 又成功，次數不能當剩餘額度")
+# 2026-12-07 實測：本輪（12/06 16:00 起）約送 10 次後即 429「每日額度用完」，12/07 16:00 重置。
