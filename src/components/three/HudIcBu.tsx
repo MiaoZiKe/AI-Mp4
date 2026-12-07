@@ -32,14 +32,22 @@ const Hook: React.FC<P> = ({ o, f, k }) => {
 };
 const Power: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, bd = on(f, T(o, "board")), pw = on(f, T(o, "power")), mv = on(f, T(o, "move")), lt = on(f, T(o, "lit"));
+  const t0 = T(o, "power"), up = grow(f, t0, 60), volt = (1.0 * up).toFixed(1), amp = (0.35 * up).toFixed(2), ph = Math.floor((f - T(o, "lit")) / 15), lp = ((f * 0.012) % 1 + 1) % 1;
+  const loop: [number, number][] = [[310, CT + 70], [800, CT + 70], [800, CT + 185], [310, CT + 185]];
+  const at = (u: number): [number, number] => { const seg = [490, 115, 490, 115], tot = 1210; let d = (u % 1) * tot; for (let i = 0; i < 4; i++) { if (d <= seg[i]) { const a2 = loop[i], b2 = loop[(i + 1) % 4], q = d / seg[i]; return [a2[0] + (b2[0] - a2[0]) * q, a2[1] + (b2[1] - a2[1]) * q]; } d -= seg[i]; } return loop[0]; };
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <Board x={300} y={CT + 20} w={400} h={170} a={al(bd)} /><Chip x={460} y={CT + 70} w={80} a={al(bd)} />
-    <g opacity={al(pw)}><line x1={60} y1={CT + 105} x2={296} y2={CT + 105} stroke={DARK} strokeWidth={10} /><line x1={60} y1={CT + 105} x2={296} y2={CT + 105} stroke={H.amber} strokeWidth={5} strokeDasharray="14 12" /></g>
-    {[0, 1, 2, 3].map((i) => <Led key={i} x={350 + i * 90} y={CT + 160} lit={lt} />)}
-    <Lbl x={500} y={CT + 246} t="晶片放上測試板" a={bd} anchor="middle" />
-    <Lbl x={150} y={CT + 150} t="接上電" a={pw} anchor="middle" />
-        <Pill x={760} y={CT + 14} w={170} t="點亮" a={lt} px={38} />
-    <Check x={850} y={CT + 160} a={lt} />
+    <rect x={40} y={CT + 10} width={270} height={196} fill={NAVY} stroke={DARK} strokeWidth={3} opacity={al(pw)} />
+    <rect x={56} y={CT + 26} width={110} height={56} fill="#0F3D28" stroke={GREEN} strokeWidth={2} opacity={al(pw)} /><text x={111} y={CT + 66} textAnchor="middle" style={zh(32, "#7CFFB0", 900)}>{volt}V</text>
+    <rect x={184} y={CT + 26} width={110} height={56} fill="#0F3D28" stroke={GREEN} strokeWidth={2} opacity={al(pw)} /><text x={239} y={CT + 66} textAnchor="middle" style={zh(32, "#7CFFB0", 900)}>{amp}A</text>
+    <g opacity={al(pw)}><circle cx={111} cy={CT + 140} r={26} fill={STEEL} stroke={DARK} strokeWidth={3} /><line x1={111} y1={CT + 140} x2={111} y2={CT + 118} stroke={RED} strokeWidth={5} /><circle cx={239} cy={CT + 140} r={26} fill={STEEL} stroke={DARK} strokeWidth={3} /><line x1={239} y1={CT + 140} x2={252} y2={CT + 120} stroke={RED} strokeWidth={5} />
+    <circle cx={86} cy={CT + 184} r={11} fill={RED} /><circle cx={136} cy={CT + 184} r={11} fill={DARK} /></g>
+    <g opacity={al(pw)}><polyline points={`310,${CT + 70} 800,${CT + 70}`} fill="none" stroke={RED} strokeWidth={6} /><polyline points={`800,${CT + 70} 800,${CT + 185} 310,${CT + 185}`} fill="none" stroke={DARK} strokeWidth={6} /></g>
+    <Board x={400} y={CT + 40} w={360} h={170} a={al(bd)} /><Chip x={540} y={CT + 80} w={80} a={al(bd)} />
+    {pw > 0.5 ? [0, 0.25, 0.5, 0.75].map((d, i) => { const [qx, qy] = at(lp + d); return <circle key={i} cx={qx} cy={qy} r={9} fill={H.amber} stroke={DARK} strokeWidth={2} />; }) : null}
+    {[0, 1, 2, 3].map((i) => <Led key={i} x={450 + i * 80} y={CT + 150} lit={lt > 0.5 && (ph + i) % 2 === 0 ? 1 : 0} />)}
+    <Lbl x={130} y={CT + 244} t="可調電源" a={pw} anchor="middle" />
+    <Lbl x={580} y={CT + 244} t="電流走一圈回來" a={mv} anchor="middle" />
+    <Pill x={790} y={CT + 214} w={150} t="點亮" a={lt} px={38} />
   </Sv></Card>);
 };
 const Car: React.FC<P> = ({ o, f, k }) => {
@@ -50,7 +58,7 @@ const Car: React.FC<P> = ({ o, f, k }) => {
     <Lbl x={195} y={CT + 246} t="新車原型" a={c} anchor="middle" />
     {[0, 1, 2].map((i) => <path key={i} d={`M${380 + i * 34},${CT + 100 - i * 14} Q${400 + i * 34},${CT + 140} ${380 + i * 34},${CT + 180 + i * 14}`} fill="none" stroke={H.amber} strokeWidth={6} opacity={so > i * 0.3 ? 1 : 0.15} />)}
     <Lbl x={440} y={CT + 246} t="第一次發動" a={fi} anchor="middle" />
-    <Pill x={640} y={CT + 40} w={290} t="有聲音" a={so} px={38} />
+    <Pill x={640} y={CT + 40} w={290} t="燈亮了、有電流" a={so} px={38} />
     <Pill x={640} y={CT + 140} w={290} t="只是開始" a={st} px={38} />
   </Sv></Card>);
 };
@@ -82,22 +90,22 @@ const Fix: React.FC<P> = ({ o, f, k }) => {
 };
 const BPP_ = "#DCEBFF";
 const Rev: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, v = on(f, T(o, "ver")), v2 = on(f, T(o, "ver2")), up = grow(f, T(o, "up"), 40), ag = on(f, T(o, "again"));
-  const names = ["A0", "A1", "A2"];
+  const W = o.w ?? 952, Hh = o.h ?? 330, v = on(f, T(o, "ver")), v2 = on(f, T(o, "ver2")), up = on(f, T(o, "up")), ag = on(f, T(o, "again"));
+  const stack = (x: number, hot: number, a: number, c: string) => (<g opacity={al(a)}>{Array.from({ length: 6 }, (_, i) => { const hi = i >= 6 - hot; return <rect key={i} x={x} y={CT + 14 + i * 32} width={230} height={26} fill={hi ? c : "#DDE3EC"} stroke={DARK} strokeWidth={2} />; })}</g>);
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    {names.map((n, i) => { const sh = [v, v2, up][i]; const hh = 60 + i * 50; return (<g key={n} opacity={al(sh)}>
-      <rect x={60 + i * 200} y={CT + 200 - hh} width={160} height={hh} fill={SQ[i === 2 ? 3 : i]} stroke={DARK} strokeWidth={3} />
-      <text x={140 + i * 200} y={CT + 200 - hh + 46} textAnchor="middle" style={zh(40, "#FFFFFF", 900)}>{n}</text></g>); })}
-    <Lbl x={340} y={CT + 246} t="數字往上加" a={up} anchor="middle" />
-    <g opacity={al(up)}><path d={`M70,${CT + 230} L610,${CT + 80}`} stroke={H.amber} strokeWidth={0} /></g>
-    <Pill x={680} y={CT + 60} w={250} t="又改了一次" a={ag} px={36} />
+    <Chip x={50} y={CT + 56} w={90} a={al(v)} /><text x={95} y={CT + 190} textAnchor="middle" style={zh(40, DARK, 900)} opacity={al(v)}>A0</text>
+    <Arr x1={160} y={CT + 100} x2={220} c={STEEL} w={6} />
+    <Chip x={240} y={CT + 56} w={90} a={al(v2)} /><text x={285} y={CT + 190} textAnchor="middle" style={zh(40, DARK, 900)} opacity={al(v2)}>A1</text>
+    {stack(380, 2, up, H.amber)}<Lbl x={495} y={CT + 244} t="只改上面幾層" a={up} anchor="middle" />
+    {stack(690, 6, ag, RED)}<Lbl x={805} y={CT + 244} t="全部重做" a={ag} anchor="middle" />
   </Sv></Card>);
 };
 const Norm: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 330, fr = on(f, T(o, "first")), rr = on(f, T(o, "rare")), nm = on(f, T(o, "norm"));
+  const W = o.w ?? 952, Hh = o.h ?? 330, fr = on(f, T(o, "first")), bg = on(f, T(o, "bug")), rr = on(f, T(o, "rare")), nm = on(f, T(o, "norm"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <Chip x={60} y={CT + 50} w={100} a={al(fr)} />
     <Lbl x={110} y={CT + 246} t="第一版" a={fr} anchor="middle" />
+    <g opacity={al(bg)}><circle cx={170} cy={CT + 56} r={26} fill={RED} stroke="#FFFFFF" strokeWidth={3} /><rect x={166} y={CT + 40} width={8} height={20} fill="#FFFFFF" /><rect x={166} y={CT + 64} width={8} height={8} fill="#FFFFFF" /></g>
     <Arr x1={200} y={CT + 100} x2={400} c={STEEL} w={6} />
     <g opacity={al(rr)}><Factory x={420} y={CT + 20} a={1} /><path d={`M440,${CT + 30} L580,${CT + 150} M580,${CT + 30} L440,${CT + 150}`} stroke={RED} strokeWidth={10} /></g>
     <Lbl x={500} y={CT + 246} t="很少直接量產" a={rr} anchor="middle" />
@@ -116,8 +124,19 @@ const Gate: React.FC<P> = ({ o, f, k }) => {
     <Pill x={800} y={CT + 100} w={136} t="量產" a={ms} px={36} />
   </Sv></Card>);
 };
+const Chat: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 330, kw = on(f, T(o, "kw"), 14), sd = on(f, T(o, "send")), nx = on(f, T(o, "next")), mp = on(f, T(o, "mp"));
+  const typed = "改版".slice(0, Math.min(2, Math.ceil(kw * 2.2)));
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    <g opacity={al(kw)}><rect x={560} y={CT + 0} width={360} height={72} rx={28} fill={BLUE} stroke={DARK} strokeWidth={3} /><text x={600} y={CT + 54} style={zh(44, "#FFFFFF", 900)}>{typed}{kw < 1 && Math.floor(f / 8) % 2 === 0 ? "▏" : ""}</text>
+    <path d={`M850,${CT + 40} l36,-14 l-10,32 l-8,-12 z`} fill="#FFFFFF" opacity={sd > 0.3 ? 1 : 0.5} /></g>
+    <g opacity={al(sd)}><rect x={40} y={CT + 86} width={560} height={72} rx={28} fill="#FFFFFF" stroke={DARK} strokeWidth={3} /><text x={72} y={CT + 134} style={zh(36, DARK, 900)}>完整解說已傳給你</text>
+    <path d={`M560,${CT + 126} l26,-10 l-8,24 l-6,-8 z`} fill={GREEN} /></g>
+    <g opacity={al(Math.max(nx, mp))}><rect x={40} y={CT + 176} width={880} height={70} rx={20} fill={NAVY} stroke={DARK} strokeWidth={3} /><text x={480} y={CT + 226} textAnchor="middle" style={zh(42, "#FFFFFF", 900)}>下一集：晶片量產</text></g>
+  </Sv></Card>);
+};
 export const IcBuSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
-  const M: Record<string, React.FC<P>> = { "bu-hook": Hook, "bu-power": Power, "bu-car": Car, "bu-debug": Debug, "bu-fix": Fix, "bu-rev": Rev, "bu-norm": Norm, "bu-gate": Gate };
+  const M: Record<string, React.FC<P>> = { "bu-hook": Hook, "bu-power": Power, "bu-car": Car, "bu-debug": Debug, "bu-fix": Fix, "bu-rev": Rev, "bu-norm": Norm, "bu-gate": Gate, "bu-chat": Chat };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };

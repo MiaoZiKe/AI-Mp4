@@ -2,68 +2,69 @@
  "version": 2,
  "slug": "tech-ic-bringup",
  "fps": 30,
- "totalFrames": 1459,
- "totalSec": 48.63,
- "gapSec": 0.15,
- "transitionFrames": 15,
+ "totalFrames": 1631,
+ "totalSec": 54.37,
+ "gapSec": 0,
+ "transitionFrames": 0,
+ "silent": true,
+ "_說明": "無聲時間軸（scripts/three/silent-timeline.mjs 依 durationSec 估算，字平均排開）；有配音後 tts-take → align 會覆蓋",
  "scenes": [
   {
    "id": "s1",
-   "audio": "audio/tech-ic-bringup/01-s1.wav",
-   "audioFrame": 8,
-   "audioSec": 2.93,
-   "headSilSec": 0.04,
-   "tailSilSec": 0.04,
+   "audio": null,
+   "audioFrame": 0,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
    "startFrame": 0,
-   "durationFrames": 116,
+   "durationFrames": 109,
    "transitionFrames": 0,
    "transition": null,
-   "voiceStartFrame": 9,
-   "voiceEndFrame": 95,
-   "stillFrame": 101,
+   "voiceStartFrame": 0,
+   "voiceEndFrame": 92,
+   "stillFrame": 108,
    "subtitleWindow": [
     0,
-    113
+    111
    ],
    "sourceWindow": [
     0,
     109
    ],
-   "pauseAfter": 0.55,
    "lines": [
     {
-     "text": "上一集交件了",
+     "text": "上一集投片了",
      "start": 0,
      "chars": [
+      0,
+      4,
       10,
       15,
-      18,
-      22,
-      28,
-      34
+      21,
+      27
      ]
     },
     {
      "text": "晶片回來",
-     "start": 42,
+     "start": 31,
      "chars": [
+      33,
+      38,
       44,
-      48,
-      53,
-      58
+      50
      ]
     },
     {
      "text": "會直接量產嗎？",
-     "start": 66,
+     "start": 54,
      "chars": [
-      68,
-      72,
-      75,
+      56,
+      61,
+      67,
+      73,
       79,
       84,
-      89,
-      89
+      84
      ]
     }
    ],
@@ -74,652 +75,244 @@
     },
     {
      "text": "量產",
-     "start": 79
+     "start": 73
     }
    ],
    "cues": [
     {
      "id": "prev",
      "text": "上一集",
-     "hl": true,
-     "frame": 11,
-     "early": 0
+     "frame": 0
     },
     {
      "id": "first",
      "text": "晶片",
-     "hl": true,
-     "frame": 45,
-     "early": 0
+     "frame": 35
     },
     {
      "id": "back",
      "text": "回來",
-     "hl": true,
-     "frame": 55,
-     "early": 0
+     "frame": 46
     },
     {
      "id": "mass",
      "text": "直接量產",
-     "hl": true,
-     "frame": 73,
-     "early": 0
+     "frame": 63
     }
    ],
-   "hash": "1f08002c870d-daa3063107",
-   "sub": "上一集交件了\n晶片回來\n會直接量產嗎？",
-   "provider": "ctc-fa",
-   "cer": null,
-   "fa": {
-    "confidence": 0.852,
-    "minScore": 0.264,
-    "onsetMedianMs": 15,
-    "onsetMaxMs": 30,
-    "onsetCheck": [
-     {
-      "onset": 1.24,
-      "start": 1.24,
-      "ch": "晶",
-      "errMs": 0
-     },
-     {
-      "onset": 2.07,
-      "start": 2.04,
-      "ch": "會",
-      "errMs": -30
-     }
-    ]
-   },
-   "transcript": "",
-   "words": [
-    {
-     "text": "上",
-     "start": 0.1,
-     "end": 0.28,
-     "score": 0.955
-    },
-    {
-     "text": "一",
-     "start": 0.28,
-     "end": 0.32,
-     "score": 0.264
-    },
-    {
-     "text": "集",
-     "start": 0.38,
-     "end": 0.46,
-     "score": 0.961
-    },
-    {
-     "text": "交",
-     "start": 0.52,
-     "end": 0.68,
-     "score": 0.996
-    },
-    {
-     "text": "件",
-     "start": 0.72,
-     "end": 0.86,
-     "score": 0.834
-    },
-    {
-     "text": "了",
-     "start": 0.9,
-     "end": 0.98,
-     "score": 0.997
-    },
-    {
-     "text": "晶",
-     "start": 1.24,
-     "end": 1.38,
-     "score": 0.878
-    },
-    {
-     "text": "片",
-     "start": 1.38,
-     "end": 1.52,
-     "score": 0.815
-    },
-    {
-     "text": "回",
-     "start": 1.56,
-     "end": 1.68,
-     "score": 0.999
-    },
-    {
-     "text": "來",
-     "start": 1.72,
-     "end": 1.86,
-     "score": 0.998
-    },
-    {
-     "text": "會",
-     "start": 2.04,
-     "end": 2.14,
-     "score": 1
-    },
-    {
-     "text": "直",
-     "start": 2.18,
-     "end": 2.26,
-     "score": 0.907
-    },
-    {
-     "text": "接",
-     "start": 2.28,
-     "end": 2.38,
-     "score": 0.854
-    },
-    {
-     "text": "量",
-     "start": 2.4,
-     "end": 2.56,
-     "score": 0.989
-    },
-    {
-     "text": "產",
-     "start": 2.58,
-     "end": 2.72,
-     "score": 0.502
-    },
-    {
-     "text": "嗎",
-     "start": 2.76,
-     "end": 2.82,
-     "score": 0.678
-    }
-   ],
-   "charTimes": [
-    0.1,
-    0.28,
-    0.38,
-    0.52,
-    0.72,
-    0.9,
-    1.24,
-    1.38,
-    1.56,
-    1.72,
-    2.04,
-    2.18,
-    2.28,
-    2.4,
-    2.58,
-    2.76
-   ]
+   "sub": "上一集投片了\n晶片回來\n會直接量產嗎？",
+   "silentEstimate": true
   },
   {
    "id": "s2",
-   "audio": "audio/tech-ic-bringup/02-s2.wav",
-   "audioFrame": 115,
-   "audioSec": 5.93,
-   "headSilSec": 0.04,
-   "tailSilSec": 0.04,
-   "startFrame": 101,
-   "durationFrames": 211,
-   "transitionFrames": 15,
-   "transition": {
-    "type": "fade",
-    "frames": 15,
-    "exit": [
-     0,
-     5
-    ],
-    "enter": [
-     3,
-     8
-    ]
-   },
-   "voiceStartFrame": 116,
-   "voiceEndFrame": 292,
-   "stillFrame": 297,
+   "audio": null,
+   "audioFrame": 114,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 109,
+   "durationFrames": 171,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 114,
+   "voiceEndFrame": 263,
+   "stillFrame": 279,
    "subtitleWindow": [
-    113,
-    309
+    111,
+    282
    ],
    "sourceWindow": [
     109,
-    305
+    280
    ],
-   "pauseAfter": 0.55,
    "lines": [
     {
      "text": "晶片回來",
-     "start": 113,
+     "start": 111,
      "chars": [
-      115,
-      120,
-      124,
-      130
+      112,
+      118,
+      123,
+      129
      ]
     },
     {
      "text": "先通電",
-     "start": 140,
+     "start": 133,
      "chars": [
-      142,
-      147,
-      154
+      135,
+      141,
+      146
      ]
     },
     {
      "text": "放上測試板",
-     "start": 167,
+     "start": 150,
      "chars": [
+      152,
+      158,
+      164,
       169,
-      174,
-      179,
-      186,
-      190
+      175
      ]
     },
     {
      "text": "接上電",
-     "start": 200,
+     "start": 179,
      "chars": [
-      202,
-      207,
-      213
+      181,
+      187,
+      192
      ]
     },
     {
      "text": "看它動不動。",
-     "start": 222,
+     "start": 196,
      "chars": [
-      225,
-      229,
-      234,
-      237,
-      240,
-      240
+      198,
+      204,
+      209,
+      215,
+      221,
+      221
      ]
     },
     {
      "text": "這一步叫點亮。",
-     "start": 252,
+     "start": 225,
      "chars": [
+      227,
+      232,
+      238,
+      244,
+      250,
       255,
-      259,
-      262,
-      272,
-      278,
-      285,
-      285
+      255
      ]
     }
    ],
    "keywords": [
     {
      "text": "點亮",
-     "start": 278
+     "start": 250
     },
     {
      "text": "測試板",
-     "start": 179
+     "start": 164
     }
    ],
    "cues": [
     {
      "id": "board",
      "text": "放上測試板",
-     "hl": true,
-     "frame": 170,
-     "early": 0
+     "frame": 154
     },
     {
      "id": "power",
      "text": "接上電",
-     "hl": true,
-     "frame": 203,
-     "early": 0
+     "frame": 183
     },
     {
      "id": "move",
      "text": "動不動",
-     "hl": true,
-     "frame": 235,
-     "early": 0
+     "frame": 211
     },
     {
      "id": "lit",
      "text": "點亮",
-     "hl": true,
-     "frame": 279,
-     "early": 0
+     "frame": 252
     }
    ],
-   "hash": "e8b9eb7396de-daa3063107",
    "sub": "晶片回來\n先通電\n放上測試板\n接上電\n看它動不動。\n這一步叫點亮。",
-   "provider": "ctc-fa",
-   "cer": null,
-   "fa": {
-    "confidence": 0.933,
-    "minScore": 0.489,
-    "onsetMedianMs": 15,
-    "onsetMaxMs": 40,
-    "onsetCheck": [
-     {
-      "onset": 0.9,
-      "start": 0.94,
-      "ch": "先",
-      "errMs": 40
-     },
-     {
-      "onset": 1.87,
-      "start": 1.84,
-      "ch": "放",
-      "errMs": -30
-     },
-     {
-      "onset": 2.94,
-      "start": 2.94,
-      "ch": "接",
-      "errMs": 0
-     },
-     {
-      "onset": 3.71,
-      "start": 3.7,
-      "ch": "看",
-      "errMs": -10
-     },
-     {
-      "onset": 4.71,
-      "start": 4.7,
-      "ch": "這",
-      "errMs": -10
-     },
-     {
-      "onset": 5.3,
-      "start": 5.28,
-      "ch": "叫",
-      "errMs": -20
-     }
-    ]
-   },
-   "transcript": "",
-   "words": [
-    {
-     "text": "晶",
-     "start": 0.04,
-     "end": 0.18,
-     "score": 0.908
-    },
-    {
-     "text": "片",
-     "start": 0.2,
-     "end": 0.32,
-     "score": 0.832
-    },
-    {
-     "text": "回",
-     "start": 0.36,
-     "end": 0.48,
-     "score": 0.999
-    },
-    {
-     "text": "來",
-     "start": 0.54,
-     "end": 0.68,
-     "score": 0.999
-    },
-    {
-     "text": "先",
-     "start": 0.94,
-     "end": 1.08,
-     "score": 0.989
-    },
-    {
-     "text": "通",
-     "start": 1.12,
-     "end": 1.3,
-     "score": 0.972
-    },
-    {
-     "text": "電",
-     "start": 1.34,
-     "end": 1.5,
-     "score": 0.999
-    },
-    {
-     "text": "放",
-     "start": 1.84,
-     "end": 2,
-     "score": 0.969
-    },
-    {
-     "text": "上",
-     "start": 2.02,
-     "end": 2.16,
-     "score": 0.928
-    },
-    {
-     "text": "測",
-     "start": 2.18,
-     "end": 2.3,
-     "score": 0.941
-    },
-    {
-     "text": "試",
-     "start": 2.4,
-     "end": 2.48,
-     "score": 0.75
-    },
-    {
-     "text": "板",
-     "start": 2.54,
-     "end": 2.68,
-     "score": 0.953
-    },
-    {
-     "text": "接",
-     "start": 2.94,
-     "end": 3.04,
-     "score": 0.995
-    },
-    {
-     "text": "上",
-     "start": 3.12,
-     "end": 3.26,
-     "score": 0.997
-    },
-    {
-     "text": "電",
-     "start": 3.3,
-     "end": 3.46,
-     "score": 0.911
-    },
-    {
-     "text": "看",
-     "start": 3.7,
-     "end": 3.82,
-     "score": 0.999
-    },
-    {
-     "text": "它",
-     "start": 3.84,
-     "end": 3.9,
-     "score": 0.997
-    },
-    {
-     "text": "動",
-     "start": 4,
-     "end": 4.12,
-     "score": 0.993
-    },
-    {
-     "text": "不",
-     "start": 4.12,
-     "end": 4.18,
-     "score": 0.999
-    },
-    {
-     "text": "動",
-     "start": 4.22,
-     "end": 4.38,
-     "score": 0.993
-    },
-    {
-     "text": "這",
-     "start": 4.7,
-     "end": 4.78,
-     "score": 0.756
-    },
-    {
-     "text": "一",
-     "start": 4.84,
-     "end": 4.88,
-     "score": 0.489
-    },
-    {
-     "text": "步",
-     "start": 4.94,
-     "end": 5.02,
-     "score": 0.999
-    },
-    {
-     "text": "叫",
-     "start": 5.28,
-     "end": 5.42,
-     "score": 0.999
-    },
-    {
-     "text": "點",
-     "start": 5.48,
-     "end": 5.66,
-     "score": 0.984
-    },
-    {
-     "text": "亮",
-     "start": 5.72,
-     "end": 5.9,
-     "score": 0.92
-    }
-   ],
-   "charTimes": [
-    0.04,
-    0.2,
-    0.36,
-    0.54,
-    0.94,
-    1.12,
-    1.34,
-    1.84,
-    2.02,
-    2.18,
-    2.4,
-    2.54,
-    2.94,
-    3.12,
-    3.3,
-    3.7,
-    3.84,
-    4,
-    4.12,
-    4.22,
-    4.7,
-    4.84,
-    4.94,
-    5.28,
-    5.48,
-    5.72
-   ]
+   "silentEstimate": true
   },
   {
    "id": "s3",
-   "audio": "audio/tech-ic-bringup/03-s3.wav",
-   "audioFrame": 311,
-   "audioSec": 4.27,
-   "headSilSec": 0.04,
-   "tailSilSec": 0.04,
-   "startFrame": 297,
-   "durationFrames": 162,
-   "transitionFrames": 15,
-   "transition": {
-    "type": "fade",
-    "frames": 15,
-    "exit": [
-     0,
-     5
-    ],
-    "enter": [
-     3,
-     8
-    ]
-   },
-   "voiceStartFrame": 312,
-   "voiceEndFrame": 438,
-   "stillFrame": 444,
+   "audio": null,
+   "audioFrame": 285,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 280,
+   "durationFrames": 177,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 285,
+   "voiceEndFrame": 440,
+   "stillFrame": 456,
    "subtitleWindow": [
-    309,
-    456
+    282,
+    459
    ],
    "sourceWindow": [
-    305,
-    452
+    280,
+    457
    ],
-   "pauseAfter": 0.55,
    "lines": [
     {
      "text": "就像新車原型",
-     "start": 309,
+     "start": 282,
      "chars": [
-      310,
-      314,
-      320,
-      325,
-      331,
-      336
+      283,
+      289,
+      294,
+      300,
+      306,
+      312
      ]
     },
     {
      "text": "第一次發動",
-     "start": 339,
+     "start": 315,
      "chars": [
-      341,
-      343,
-      347,
-      350,
-      356
+      317,
+      323,
+      329,
+      335,
+      340
      ]
     },
     {
-     "text": "有聲音",
-     "start": 365,
+     "text": "燈亮了 有電流",
+     "start": 344,
      "chars": [
-      367,
-      373,
-      377
+      346,
+      352,
+      358,
+      358,
+      363,
+      369,
+      375
      ]
     },
     {
      "text": "不代表沒問題",
-     "start": 385,
+     "start": 379,
      "chars": [
-      388,
-      391,
-      395,
-      399,
-      403,
-      407
+      381,
+      386,
+      392,
+      398,
+      404,
+      409
      ]
     },
     {
      "text": "只是開始。",
-     "start": 417,
+     "start": 413,
      "chars": [
-      419,
-      423,
+      415,
+      421,
       427,
-      433,
-      433
+      432,
+      432
      ]
     }
    ],
    "keywords": [
     {
      "text": "發動",
-     "start": 350
+     "start": 335
     },
     {
      "text": "開始",
@@ -730,282 +323,61 @@
     {
      "id": "car",
      "text": "新車原型",
-     "hl": true,
-     "frame": 321,
-     "early": 0
+     "frame": 296
     },
     {
      "id": "first",
      "text": "第一次發動",
-     "hl": true,
-     "frame": 342,
-     "early": 0
+     "frame": 319
     },
     {
      "id": "sound",
-     "text": "有聲音",
-     "hl": true,
-     "frame": 369,
-     "early": 0
+     "text": "燈亮了",
+     "frame": 348
     },
     {
      "id": "start",
      "text": "只是開始",
-     "hl": true,
-     "frame": 421,
-     "early": 0
+     "frame": 417
     }
    ],
-   "hash": "7197581fa9a8-daa3063107",
-   "sub": "就像新車原型\n第一次發動\n有聲音\n不代表沒問題\n只是開始。",
-   "provider": "ctc-fa",
-   "cer": null,
-   "fa": {
-    "confidence": 0.922,
-    "minScore": 0.001,
-    "onsetMedianMs": 20,
-    "onsetMaxMs": 30,
-    "onsetCheck": [
-     {
-      "onset": 1.94,
-      "start": 1.92,
-      "ch": "有",
-      "errMs": -20
-     },
-     {
-      "onset": 2.63,
-      "start": 2.6,
-      "ch": "不",
-      "errMs": -30
-     },
-     {
-      "onset": 3.67,
-      "start": 3.66,
-      "ch": "只",
-      "errMs": -10
-     }
-    ]
-   },
-   "transcript": "",
-   "words": [
-    {
-     "text": "就",
-     "start": 0.02,
-     "end": 0.12,
-     "score": 0.961
-    },
-    {
-     "text": "像",
-     "start": 0.16,
-     "end": 0.3,
-     "score": 0.989
-    },
-    {
-     "text": "新",
-     "start": 0.34,
-     "end": 0.48,
-     "score": 0.958
-    },
-    {
-     "text": "車",
-     "start": 0.52,
-     "end": 0.62,
-     "score": 0.988
-    },
-    {
-     "text": "原",
-     "start": 0.72,
-     "end": 0.84,
-     "score": 0.973
-    },
-    {
-     "text": "型",
-     "start": 0.88,
-     "end": 1.02,
-     "score": 0.899
-    },
-    {
-     "text": "第",
-     "start": 1.04,
-     "end": 1.12,
-     "score": 0.665
-    },
-    {
-     "text": "一",
-     "start": 1.12,
-     "end": 1.18,
-     "score": 0.001
-    },
-    {
-     "text": "次",
-     "start": 1.24,
-     "end": 1.32,
-     "score": 0.966
-    },
-    {
-     "text": "發",
-     "start": 1.36,
-     "end": 1.44,
-     "score": 0.997
-    },
-    {
-     "text": "動",
-     "start": 1.54,
-     "end": 1.68,
-     "score": 0.998
-    },
-    {
-     "text": "有",
-     "start": 1.92,
-     "end": 2.04,
-     "score": 1
-    },
-    {
-     "text": "聲",
-     "start": 2.1,
-     "end": 2.24,
-     "score": 0.957
-    },
-    {
-     "text": "音",
-     "start": 2.26,
-     "end": 2.38,
-     "score": 0.999
-    },
-    {
-     "text": "不",
-     "start": 2.6,
-     "end": 2.66,
-     "score": 0.999
-    },
-    {
-     "text": "代",
-     "start": 2.72,
-     "end": 2.82,
-     "score": 0.999
-    },
-    {
-     "text": "表",
-     "start": 2.84,
-     "end": 2.98,
-     "score": 0.914
-    },
-    {
-     "text": "沒",
-     "start": 2.98,
-     "end": 3.08,
-     "score": 0.999
-    },
-    {
-     "text": "問",
-     "start": 3.12,
-     "end": 3.22,
-     "score": 1
-    },
-    {
-     "text": "題",
-     "start": 3.26,
-     "end": 3.36,
-     "score": 0.999
-    },
-    {
-     "text": "只",
-     "start": 3.66,
-     "end": 3.74,
-     "score": 0.887
-    },
-    {
-     "text": "是",
-     "start": 3.78,
-     "end": 3.86,
-     "score": 0.988
-    },
-    {
-     "text": "開",
-     "start": 3.9,
-     "end": 4.04,
-     "score": 0.998
-    },
-    {
-     "text": "始",
-     "start": 4.1,
-     "end": 4.2,
-     "score": 0.995
-    }
-   ],
-   "charTimes": [
-    0.02,
-    0.16,
-    0.34,
-    0.52,
-    0.72,
-    0.88,
-    1.04,
-    1.12,
-    1.24,
-    1.36,
-    1.54,
-    1.92,
-    2.1,
-    2.26,
-    2.6,
-    2.72,
-    2.84,
-    2.98,
-    3.12,
-    3.26,
-    3.66,
-    3.78,
-    3.9,
-    4.1
-   ]
+   "sub": "就像新車原型\n第一次發動\n燈亮了 有電流\n不代表沒問題\n只是開始。",
+   "silentEstimate": true
   },
   {
    "id": "s4",
-   "audio": "audio/tech-ic-bringup/04-s4.wav",
-   "audioFrame": 458,
-   "audioSec": 6.58,
-   "headSilSec": 0.04,
-   "tailSilSec": 0.04,
-   "startFrame": 444,
-   "durationFrames": 231,
-   "transitionFrames": 15,
-   "transition": {
-    "type": "fade",
-    "frames": 15,
-    "exit": [
-     0,
-     5
-    ],
-    "enter": [
-     3,
-     8
-    ]
-   },
-   "voiceStartFrame": 459,
-   "voiceEndFrame": 655,
-   "stillFrame": 660,
+   "audio": null,
+   "audioFrame": 462,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 457,
+   "durationFrames": 223,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 462,
+   "voiceEndFrame": 663,
+   "stillFrame": 679,
    "subtitleWindow": [
-    456,
-    672
+    459,
+    682
    ],
    "sourceWindow": [
-    452,
-    668
+    457,
+    680
    ],
-   "pauseAfter": 0.55,
    "lines": [
     {
      "text": "接著跑各種程式",
-     "start": 456,
+     "start": 459,
      "chars": [
-      458,
-      463,
+      460,
       466,
-      472,
-      476,
-      481,
-      488
+      471,
+      477,
+      483,
+      489,
+      494
      ]
     },
     {
@@ -1013,483 +385,173 @@
      "start": 498,
      "chars": [
       500,
-      505,
-      510,
-      515,
-      520,
-      524,
-      529
+      506,
+      512,
+      517,
+      523,
+      529,
+      535
      ]
     },
     {
      "text": "跟電腦模擬對一對",
-     "start": 537,
+     "start": 538,
      "chars": [
-      539,
-      544,
-      548,
-      553,
-      557,
-      562,
-      566,
-      569
+      540,
+      546,
+      552,
+      558,
+      563,
+      569,
+      575,
+      581
      ]
     },
     {
      "text": "哪裡不一樣",
-     "start": 579,
+     "start": 584,
      "chars": [
-      581,
       586,
-      589,
-      593,
-      596
+      592,
+      598,
+      604,
+      609
      ]
     },
     {
      "text": "就是毛病。",
-     "start": 604,
+     "start": 613,
      "chars": [
-      607,
-      611,
       615,
-      620,
-      620
+      621,
+      627,
+      632,
+      632
      ]
     },
     {
      "text": "這叫除錯。",
-     "start": 630,
+     "start": 636,
      "chars": [
-      632,
-      636,
-      641,
-      647,
-      647
+      638,
+      644,
+      650,
+      655,
+      655
      ]
     }
    ],
    "keywords": [
     {
      "text": "除錯",
-     "start": 641
+     "start": 650
     },
     {
      "text": "模擬",
-     "start": 553
+     "start": 558
     }
    ],
    "cues": [
     {
      "id": "prog",
      "text": "跑各種程式",
-     "hl": true,
-     "frame": 468,
-     "early": 0
+     "frame": 473
     },
     {
      "id": "find",
      "text": "電腦模擬",
-     "hl": true,
-     "frame": 545,
-     "early": 0
+     "frame": 548
     },
     {
      "id": "diff",
      "text": "哪裡不一樣",
-     "hl": true,
-     "frame": 582,
-     "early": 0
+     "frame": 588
     },
     {
      "id": "name",
      "text": "除錯",
-     "hl": true,
-     "frame": 642,
-     "early": 0
+     "frame": 652
     }
    ],
-   "hash": "7a19561f64c2-daa3063107",
    "sub": "接著跑各種程式\n像考完試對答案\n跟電腦模擬對一對\n哪裡不一樣\n就是毛病。\n這叫除錯。",
-   "provider": "ctc-fa",
-   "cer": null,
-   "fa": {
-    "confidence": 0.901,
-    "minScore": 0.006,
-    "onsetMedianMs": 10,
-    "onsetMaxMs": 30,
-    "onsetCheck": [
-     {
-      "onset": 1.43,
-      "start": 1.46,
-      "ch": "像",
-      "errMs": 30
-     },
-     {
-      "onset": 2.77,
-      "start": 2.76,
-      "ch": "跟",
-      "errMs": -10
-     },
-     {
-      "onset": 4.14,
-      "start": 4.14,
-      "ch": "哪",
-      "errMs": 0
-     },
-     {
-      "onset": 5.01,
-      "start": 5,
-      "ch": "就",
-      "errMs": -10
-     },
-     {
-      "onset": 5.86,
-      "start": 5.84,
-      "ch": "這",
-      "errMs": -20
-     }
-    ]
-   },
-   "transcript": "",
-   "words": [
-    {
-     "text": "接",
-     "start": 0.04,
-     "end": 0.14,
-     "score": 0.978
-    },
-    {
-     "text": "著",
-     "start": 0.2,
-     "end": 0.26,
-     "score": 0.621
-    },
-    {
-     "text": "跑",
-     "start": 0.32,
-     "end": 0.46,
-     "score": 0.985
-    },
-    {
-     "text": "各",
-     "start": 0.52,
-     "end": 0.58,
-     "score": 0.999
-    },
-    {
-     "text": "種",
-     "start": 0.66,
-     "end": 0.8,
-     "score": 0.976
-    },
-    {
-     "text": "程",
-     "start": 0.82,
-     "end": 0.98,
-     "score": 0.986
-    },
-    {
-     "text": "式",
-     "start": 1.04,
-     "end": 1.14,
-     "score": 0.925
-    },
-    {
-     "text": "像",
-     "start": 1.46,
-     "end": 1.6,
-     "score": 0.909
-    },
-    {
-     "text": "考",
-     "start": 1.62,
-     "end": 1.76,
-     "score": 0.996
-    },
-    {
-     "text": "完",
-     "start": 1.78,
-     "end": 1.9,
-     "score": 0.992
-    },
-    {
-     "text": "試",
-     "start": 1.94,
-     "end": 2.04,
-     "score": 0.998
-    },
-    {
-     "text": "對",
-     "start": 2.1,
-     "end": 2.2,
-     "score": 1
-    },
-    {
-     "text": "答",
-     "start": 2.24,
-     "end": 2.3,
-     "score": 0.999
-    },
-    {
-     "text": "案",
-     "start": 2.42,
-     "end": 2.5,
-     "score": 0.999
-    },
-    {
-     "text": "跟",
-     "start": 2.76,
-     "end": 2.86,
-     "score": 0.999
-    },
-    {
-     "text": "電",
-     "start": 2.9,
-     "end": 3.04,
-     "score": 0.999
-    },
-    {
-     "text": "腦",
-     "start": 3.06,
-     "end": 3.18,
-     "score": 0.727
-    },
-    {
-     "text": "模",
-     "start": 3.2,
-     "end": 3.28,
-     "score": 0.999
-    },
-    {
-     "text": "擬",
-     "start": 3.36,
-     "end": 3.42,
-     "score": 0.503
-    },
-    {
-     "text": "對",
-     "start": 3.52,
-     "end": 3.64,
-     "score": 0.999
-    },
-    {
-     "text": "一",
-     "start": 3.66,
-     "end": 3.7,
-     "score": 0.006
-    },
-    {
-     "text": "對",
-     "start": 3.76,
-     "end": 3.88,
-     "score": 0.999
-    },
-    {
-     "text": "哪",
-     "start": 4.14,
-     "end": 4.22,
-     "score": 0.99
-    },
-    {
-     "text": "裡",
-     "start": 4.3,
-     "end": 4.36,
-     "score": 0.996
-    },
-    {
-     "text": "不",
-     "start": 4.42,
-     "end": 4.48,
-     "score": 0.996
-    },
-    {
-     "text": "一",
-     "start": 4.54,
-     "end": 4.58,
-     "score": 0.426
-    },
-    {
-     "text": "樣",
-     "start": 4.64,
-     "end": 4.8,
-     "score": 0.997
-    },
-    {
-     "text": "就",
-     "start": 5,
-     "end": 5.12,
-     "score": 0.999
-    },
-    {
-     "text": "是",
-     "start": 5.16,
-     "end": 5.24,
-     "score": 0.997
-    },
-    {
-     "text": "毛",
-     "start": 5.28,
-     "end": 5.4,
-     "score": 0.851
-    },
-    {
-     "text": "病",
-     "start": 5.44,
-     "end": 5.58,
-     "score": 0.911
-    },
-    {
-     "text": "這",
-     "start": 5.84,
-     "end": 5.92,
-     "score": 0.997
-    },
-    {
-     "text": "叫",
-     "start": 5.98,
-     "end": 6.1,
-     "score": 0.998
-    },
-    {
-     "text": "除",
-     "start": 6.14,
-     "end": 6.26,
-     "score": 0.795
-    },
-    {
-     "text": "錯",
-     "start": 6.34,
-     "end": 6.46,
-     "score": 0.996
-    }
-   ],
-   "charTimes": [
-    0.04,
-    0.2,
-    0.32,
-    0.52,
-    0.66,
-    0.82,
-    1.04,
-    1.46,
-    1.62,
-    1.78,
-    1.94,
-    2.1,
-    2.24,
-    2.42,
-    2.76,
-    2.9,
-    3.06,
-    3.2,
-    3.36,
-    3.52,
-    3.66,
-    3.76,
-    4.14,
-    4.3,
-    4.42,
-    4.54,
-    4.64,
-    5,
-    5.16,
-    5.28,
-    5.44,
-    5.84,
-    5.98,
-    6.14,
-    6.34
-   ]
+   "silentEstimate": true
   },
   {
    "id": "s5",
-   "audio": "audio/tech-ic-bringup/05-s5.wav",
-   "audioFrame": 674,
-   "audioSec": 5.34,
-   "headSilSec": 0.04,
-   "tailSilSec": 0.04,
-   "startFrame": 660,
-   "durationFrames": 194,
-   "transitionFrames": 15,
-   "transition": {
-    "type": "fade",
-    "frames": 15,
-    "exit": [
-     0,
-     5
-    ],
-    "enter": [
-     3,
-     8
-    ]
-   },
-   "voiceStartFrame": 675,
-   "voiceEndFrame": 833,
-   "stillFrame": 839,
+   "audio": null,
+   "audioFrame": 685,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 680,
+   "durationFrames": 171,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 685,
+   "voiceEndFrame": 834,
+   "stillFrame": 850,
    "subtitleWindow": [
-    672,
-    851
+    682,
+    853
    ],
    "sourceWindow": [
-    668,
-    847
+    680,
+    851
    ],
-   "pauseAfter": 0.55,
    "lines": [
     {
      "text": "找到毛病",
-     "start": 672,
+     "start": 682,
      "chars": [
-      674,
-      679,
       683,
-      688
+      689,
+      694,
+      700
      ]
     },
     {
      "text": "就回頭改設計",
-     "start": 696,
+     "start": 704,
      "chars": [
-      698,
-      703,
-      708,
-      713,
-      718,
-      722
+      706,
+      712,
+      717,
+      723,
+      729,
+      735
      ]
     },
     {
      "text": "像稿子有錯字",
-     "start": 733,
+     "start": 738,
      "chars": [
-      735,
-      741,
+      740,
       746,
-      750,
-      754,
-      760
+      752,
+      758,
+      763,
+      769
      ]
     },
     {
      "text": "改完得重印",
-     "start": 769,
+     "start": 773,
      "chars": [
-      772,
-      776,
-      785,
-      789,
-      797
+      775,
+      780,
+      786,
+      792,
+      798
      ]
     },
     {
      "text": "再投片一次。",
-     "start": 805,
+     "start": 801,
      "chars": [
-      808,
-      813,
-      818,
-      823,
+      803,
+      809,
+      815,
+      821,
       826,
       826
      ]
@@ -1498,1424 +560,502 @@
    "keywords": [
     {
      "text": "改設計",
-     "start": 713
+     "start": 723
     },
     {
      "text": "再投片",
-     "start": 808
+     "start": 803
     }
    ],
    "cues": [
     {
      "id": "bug",
      "text": "找到毛病",
-     "hl": true,
-     "frame": 675,
-     "early": 0
+     "frame": 685
     },
     {
      "id": "fix",
      "text": "回頭改設計",
-     "hl": true,
-     "frame": 704,
-     "early": 0
+     "frame": 714
     },
     {
      "id": "again",
      "text": "再投片一次",
-     "hl": true,
-     "frame": 809,
-     "early": 0
+     "frame": 805
     }
    ],
-   "hash": "acb3eb1f07fd-daa3063107",
    "sub": "找到毛病\n就回頭改設計\n像稿子有錯字\n改完得重印\n再投片一次。",
-   "provider": "ctc-fa",
-   "cer": null,
-   "fa": {
-    "confidence": 0.958,
-    "minScore": 0.262,
-    "onsetMedianMs": 5,
-    "onsetMaxMs": 20,
-    "onsetCheck": [
-     {
-      "onset": 0.85,
-      "start": 0.84,
-      "ch": "就",
-      "errMs": -10
-     },
-     {
-      "onset": 2.06,
-      "start": 2.08,
-      "ch": "像",
-      "errMs": 20
-     },
-     {
-      "onset": 3.3,
-      "start": 3.3,
-      "ch": "改",
-      "errMs": 0
-     },
-     {
-      "onset": 4.5,
-      "start": 4.5,
-      "ch": "再",
-      "errMs": 0
-     }
-    ]
-   },
-   "transcript": "",
-   "words": [
-    {
-     "text": "找",
-     "start": 0.04,
-     "end": 0.18,
-     "score": 0.922
-    },
-    {
-     "text": "到",
-     "start": 0.2,
-     "end": 0.32,
-     "score": 0.997
-    },
-    {
-     "text": "毛",
-     "start": 0.34,
-     "end": 0.48,
-     "score": 0.986
-    },
-    {
-     "text": "病",
-     "start": 0.5,
-     "end": 0.64,
-     "score": 0.993
-    },
-    {
-     "text": "就",
-     "start": 0.84,
-     "end": 0.94,
-     "score": 0.998
-    },
-    {
-     "text": "回",
-     "start": 1,
-     "end": 1.14,
-     "score": 0.998
-    },
-    {
-     "text": "頭",
-     "start": 1.18,
-     "end": 1.3,
-     "score": 0.902
-    },
-    {
-     "text": "改",
-     "start": 1.34,
-     "end": 1.46,
-     "score": 0.995
-    },
-    {
-     "text": "設",
-     "start": 1.5,
-     "end": 1.6,
-     "score": 0.996
-    },
-    {
-     "text": "計",
-     "start": 1.66,
-     "end": 1.74,
-     "score": 0.999
-    },
-    {
-     "text": "像",
-     "start": 2.08,
-     "end": 2.26,
-     "score": 0.991
-    },
-    {
-     "text": "稿",
-     "start": 2.28,
-     "end": 2.42,
-     "score": 0.998
-    },
-    {
-     "text": "子",
-     "start": 2.46,
-     "end": 2.54,
-     "score": 0.998
-    },
-    {
-     "text": "有",
-     "start": 2.58,
-     "end": 2.68,
-     "score": 0.999
-    },
-    {
-     "text": "錯",
-     "start": 2.7,
-     "end": 2.82,
-     "score": 0.988
-    },
-    {
-     "text": "字",
-     "start": 2.92,
-     "end": 3,
-     "score": 0.998
-    },
-    {
-     "text": "改",
-     "start": 3.3,
-     "end": 3.42,
-     "score": 0.999
-    },
-    {
-     "text": "完",
-     "start": 3.46,
-     "end": 3.6,
-     "score": 0.999
-    },
-    {
-     "text": "得",
-     "start": 3.74,
-     "end": 3.8,
-     "score": 0.997
-    },
-    {
-     "text": "重",
-     "start": 3.88,
-     "end": 4.1,
-     "score": 0.935
-    },
-    {
-     "text": "印",
-     "start": 4.14,
-     "end": 4.28,
-     "score": 0.999
-    },
-    {
-     "text": "再",
-     "start": 4.5,
-     "end": 4.64,
-     "score": 0.999
-    },
-    {
-     "text": "投",
-     "start": 4.68,
-     "end": 4.82,
-     "score": 0.988
-    },
-    {
-     "text": "片",
-     "start": 4.86,
-     "end": 4.98,
-     "score": 0.964
-    },
-    {
-     "text": "一",
-     "start": 5,
-     "end": 5.04,
-     "score": 0.262
-    },
-    {
-     "text": "次",
-     "start": 5.12,
-     "end": 5.24,
-     "score": 0.998
-    }
-   ],
-   "charTimes": [
-    0.04,
-    0.2,
-    0.34,
-    0.5,
-    0.84,
-    1,
-    1.18,
-    1.34,
-    1.5,
-    1.66,
-    2.08,
-    2.28,
-    2.46,
-    2.58,
-    2.7,
-    2.92,
-    3.3,
-    3.46,
-    3.74,
-    3.88,
-    4.14,
-    4.5,
-    4.68,
-    4.86,
-    5,
-    5.12
-   ]
+   "silentEstimate": true
   },
   {
    "id": "s6",
-   "audio": "audio/tech-ic-bringup/06-s6.wav",
-   "audioFrame": 853,
-   "audioSec": 3.83,
-   "headSilSec": 0.04,
-   "tailSilSec": 0.04,
-   "startFrame": 839,
-   "durationFrames": 148,
-   "transitionFrames": 15,
-   "transition": {
-    "type": "fade",
-    "frames": 15,
-    "exit": [
-     0,
-     5
-    ],
-    "enter": [
-     3,
-     8
-    ]
-   },
-   "voiceStartFrame": 854,
-   "voiceEndFrame": 967,
-   "stillFrame": 972,
+   "audio": null,
+   "audioFrame": 856,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 851,
+   "durationFrames": 206,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 856,
+   "voiceEndFrame": 1040,
+   "stillFrame": 1056,
    "subtitleWindow": [
-    851,
-    984
+    853,
+    1059
    ],
    "sourceWindow": [
-    847,
-    980
+    851,
+    1057
    ],
-   "pauseAfter": 0.55,
    "lines": [
     {
-     "text": "版本常叫",
-     "start": 851,
+     "text": "新版的名字會往上加一格",
+     "start": 853,
      "chars": [
-      852,
-      858,
-      863,
-      868
+      854,
+      860,
+      866,
+      871,
+      877,
+      883,
+      889,
+      894,
+      900,
+      906,
+      912
      ]
     },
     {
-     "text": "A0 A1數字往上加",
-     "start": 873,
+     "text": "從 A0 變 A1。",
+     "start": 915,
      "chars": [
-      875,
-      885,
-      885,
-      892,
-      902,
-      910,
-      915,
-      918,
-      922,
-      928
+      917,
+      917,
+      923,
+      929,
+      929,
+      935,
+      935,
+      940,
+      946,
+      946
      ]
     },
     {
-     "text": "就是又改了一次。",
-     "start": 936,
+     "text": "有時只改上面幾層",
+     "start": 950,
      "chars": [
-      938,
-      942,
-      945,
-      950,
-      954,
-      957,
-      960,
-      960
+      952,
+      958,
+      963,
+      969,
+      975,
+      981,
+      986,
+      992
+     ]
+    },
+    {
+     "text": "有時得全部重做。",
+     "start": 996,
+     "chars": [
+      998,
+      1004,
+      1009,
+      1015,
+      1021,
+      1027,
+      1032,
+      1032
      ]
     }
    ],
    "keywords": [
     {
      "text": "版本",
-     "start": 852
+     "start": 853
     },
     {
      "text": "A0",
-     "start": 875
+     "start": 923
     }
    ],
    "cues": [
     {
      "id": "ver",
-     "text": "版本常叫",
-     "hl": true,
-     "frame": 854,
-     "early": 0
+     "text": "新版的名字",
+     "frame": 856
     },
     {
      "id": "ver2",
-     "text": "A0、A1",
-     "hl": true,
-     "frame": 876,
-     "early": 0
+     "text": "A0 變 A1",
+     "frame": 925
     },
     {
      "id": "up",
-     "text": "數字往上加",
-     "hl": true,
-     "frame": 911,
-     "early": 0
+     "text": "只改上面幾層",
+     "frame": 965
     },
     {
      "id": "again",
-     "text": "又改了一次",
-     "hl": true,
-     "frame": 947,
-     "early": 0
+     "text": "全部重做",
+     "frame": 1017
     }
    ],
-   "hash": "924c5d93fc40-daa3063107",
-   "sub": "版本常叫\nA0 A1\n數字往上加\n就是又改了一次。",
-   "provider": "ctc-fa",
-   "cer": null,
-   "fa": {
-    "confidence": 0.785,
-    "minScore": 0.025,
-    "onsetMedianMs": 20,
-    "onsetMaxMs": 40,
-    "onsetCheck": [
-     {
-      "onset": 1.32,
-      "start": 1.34,
-      "ch": "A",
-      "errMs": 20
-     },
-     {
-      "onset": 1.9,
-      "start": 1.94,
-      "ch": "數",
-      "errMs": 40
-     },
-     {
-      "onset": 2.89,
-      "start": 2.88,
-      "ch": "就",
-      "errMs": -10
-     }
-    ]
-   },
-   "transcript": "",
-   "words": [
-    {
-     "text": "版",
-     "start": 0.02,
-     "end": 0.16,
-     "score": 0.924
-    },
-    {
-     "text": "本",
-     "start": 0.2,
-     "end": 0.32,
-     "score": 0.665
-    },
-    {
-     "text": "常",
-     "start": 0.38,
-     "end": 0.54,
-     "score": 0.933
-    },
-    {
-     "text": "叫",
-     "start": 0.56,
-     "end": 0.7,
-     "score": 0.997
-    },
-    {
-     "text": "A",
-     "start": 0.78,
-     "end": 0.86,
-     "score": 0.157
-    },
-    {
-     "text": "零",
-     "start": 0.92,
-     "end": 1.1,
-     "score": 0.915
-    },
-    {
-     "text": "A",
-     "start": 1.34,
-     "end": 1.4,
-     "score": 0.076
-    },
-    {
-     "text": "一",
-     "start": 1.48,
-     "end": 1.56,
-     "score": 0.24
-    },
-    {
-     "text": "數",
-     "start": 1.94,
-     "end": 2.02,
-     "score": 0.908
-    },
-    {
-     "text": "字",
-     "start": 2.1,
-     "end": 2.18,
-     "score": 0.998
-    },
-    {
-     "text": "往",
-     "start": 2.22,
-     "end": 2.36,
-     "score": 0.985
-    },
-    {
-     "text": "上",
-     "start": 2.36,
-     "end": 2.52,
-     "score": 0.914
-    },
-    {
-     "text": "加",
-     "start": 2.54,
-     "end": 2.62,
-     "score": 0.99
-    },
-    {
-     "text": "就",
-     "start": 2.88,
-     "end": 2.98,
-     "score": 0.997
-    },
-    {
-     "text": "是",
-     "start": 3,
-     "end": 3.08,
-     "score": 0.996
-    },
-    {
-     "text": "又",
-     "start": 3.12,
-     "end": 3.24,
-     "score": 0.998
-    },
-    {
-     "text": "改",
-     "start": 3.28,
-     "end": 3.4,
-     "score": 0.998
-    },
-    {
-     "text": "了",
-     "start": 3.42,
-     "end": 3.48,
-     "score": 0.99
-    },
-    {
-     "text": "一",
-     "start": 3.5,
-     "end": 3.54,
-     "score": 0.025
-    },
-    {
-     "text": "次",
-     "start": 3.62,
-     "end": 3.74,
-     "score": 0.997
-    }
-   ],
-   "charTimes": [
-    0.02,
-    0.2,
-    0.38,
-    0.56,
-    0.78,
-    1.1,
-    1.34,
-    1.67,
-    1.94,
-    2.1,
-    2.22,
-    2.36,
-    2.54,
-    2.88,
-    3,
-    3.12,
-    3.28,
-    3.42,
-    3.5,
-    3.62
-   ]
+   "sub": "新版的名字會往上加一格\n從 A0 變 A1。\n有時只改上面幾層\n有時得全部重做。",
+   "silentEstimate": true
   },
   {
    "id": "s7",
-   "audio": "audio/tech-ic-bringup/07-s7.wav",
-   "audioFrame": 986,
-   "audioSec": 3.7,
-   "headSilSec": 0.04,
-   "tailSilSec": 0.04,
-   "startFrame": 972,
-   "durationFrames": 145,
-   "transitionFrames": 15,
-   "transition": {
-    "type": "fade",
-    "frames": 15,
-    "exit": [
-     0,
-     5
-    ],
-    "enter": [
-     3,
-     8
-    ]
-   },
-   "voiceStartFrame": 987,
-   "voiceEndFrame": 1096,
-   "stillFrame": 1102,
+   "audio": null,
+   "audioFrame": 1062,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1057,
+   "durationFrames": 194,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1062,
+   "voiceEndFrame": 1234,
+   "stillFrame": 1250,
    "subtitleWindow": [
-    984,
-    1114
+    1059,
+    1253
    ],
    "sourceWindow": [
-    980,
-    1110
+    1057,
+    1251
    ],
-   "pauseAfter": 0.55,
    "lines": [
     {
-     "text": "所以第一版",
-     "start": 984,
+     "text": "因為第一版",
+     "start": 1059,
      "chars": [
-      987,
-      992,
-      996,
-      999,
-      1002
+      1060,
+      1066,
+      1071,
+      1077,
+      1083
      ]
     },
     {
-     "text": "很少直接量產",
-     "start": 1008,
+     "text": "常有沒想到的毛病",
+     "start": 1087,
      "chars": [
-      1010,
-      1016,
-      1021,
-      1024,
-      1028,
-      1033
+      1089,
+      1094,
+      1100,
+      1106,
+      1112,
+      1117,
+      1123,
+      1129
+     ]
+    },
+    {
+     "text": "所以很少直接量產",
+     "start": 1133,
+     "chars": [
+      1135,
+      1140,
+      1146,
+      1152,
+      1157,
+      1163,
+      1169,
+      1175
      ]
     },
     {
      "text": "改版是常態",
-     "start": 1045,
+     "start": 1178,
      "chars": [
-      1047,
-      1052,
-      1057,
-      1061,
-      1067
+      1180,
+      1186,
+      1192,
+      1198,
+      1203
      ]
     },
     {
      "text": "不是失敗。",
-     "start": 1075,
+     "start": 1207,
      "chars": [
-      1078,
-      1082,
-      1086,
-      1090,
-      1090
+      1209,
+      1215,
+      1221,
+      1226,
+      1226
      ]
     }
    ],
    "keywords": [
     {
      "text": "改版",
-     "start": 1047
+     "start": 1180
     },
     {
      "text": "常態",
-     "start": 1061
+     "start": 1198
     }
    ],
    "cues": [
     {
      "id": "first",
      "text": "第一版",
-     "hl": true,
-     "frame": 997,
-     "early": 0
+     "frame": 1073
+    },
+    {
+     "id": "bug",
+     "text": "沒想到的毛病",
+     "frame": 1102
     },
     {
      "id": "rare",
      "text": "很少直接量產",
-     "hl": true,
-     "frame": 1012,
-     "early": 0
+     "frame": 1148
     },
     {
      "id": "norm",
      "text": "改版是常態",
-     "hl": true,
-     "frame": 1048,
-     "early": 0
+     "frame": 1182
     }
    ],
-   "hash": "0cbc7fc44772-daa3063107",
-   "sub": "所以第一版\n很少直接量產\n改版是常態\n不是失敗。",
-   "provider": "ctc-fa",
-   "cer": null,
-   "fa": {
-    "confidence": 0.906,
-    "minScore": 0.005,
-    "onsetMedianMs": 15,
-    "onsetMaxMs": 30,
-    "onsetCheck": [
-     {
-      "onset": 2.08,
-      "start": 2.08,
-      "ch": "改",
-      "errMs": 0
-     },
-     {
-      "onset": 3.13,
-      "start": 3.1,
-      "ch": "不",
-      "errMs": -30
-     }
-    ]
-   },
-   "transcript": "",
-   "words": [
-    {
-     "text": "所",
-     "start": 0.08,
-     "end": 0.18,
-     "score": 0.914
-    },
-    {
-     "text": "以",
-     "start": 0.24,
-     "end": 0.3,
-     "score": 0.997
-    },
-    {
-     "text": "第",
-     "start": 0.38,
-     "end": 0.46,
-     "score": 0.894
-    },
-    {
-     "text": "一",
-     "start": 0.48,
-     "end": 0.54,
-     "score": 0.005
-    },
-    {
-     "text": "版",
-     "start": 0.58,
-     "end": 0.72,
-     "score": 0.995
-    },
-    {
-     "text": "很",
-     "start": 0.86,
-     "end": 1,
-     "score": 0.989
-    },
-    {
-     "text": "少",
-     "start": 1.04,
-     "end": 1.18,
-     "score": 0.929
-    },
-    {
-     "text": "直",
-     "start": 1.22,
-     "end": 1.28,
-     "score": 0.901
-    },
-    {
-     "text": "接",
-     "start": 1.32,
-     "end": 1.4,
-     "score": 0.988
-    },
-    {
-     "text": "量",
-     "start": 1.44,
-     "end": 1.58,
-     "score": 0.939
-    },
-    {
-     "text": "產",
-     "start": 1.6,
-     "end": 1.76,
-     "score": 0.966
-    },
-    {
-     "text": "改",
-     "start": 2.08,
-     "end": 2.2,
-     "score": 0.998
-    },
-    {
-     "text": "版",
-     "start": 2.24,
-     "end": 2.36,
-     "score": 0.998
-    },
-    {
-     "text": "是",
-     "start": 2.42,
-     "end": 2.5,
-     "score": 0.926
-    },
-    {
-     "text": "常",
-     "start": 2.54,
-     "end": 2.72,
-     "score": 0.935
-    },
-    {
-     "text": "態",
-     "start": 2.74,
-     "end": 2.9,
-     "score": 0.998
-    },
-    {
-     "text": "不",
-     "start": 3.1,
-     "end": 3.18,
-     "score": 0.998
-    },
-    {
-     "text": "是",
-     "start": 3.24,
-     "end": 3.32,
-     "score": 0.988
-    },
-    {
-     "text": "失",
-     "start": 3.38,
-     "end": 3.46,
-     "score": 0.834
-    },
-    {
-     "text": "敗",
-     "start": 3.52,
-     "end": 3.64,
-     "score": 0.935
-    }
-   ],
-   "charTimes": [
-    0.08,
-    0.24,
-    0.38,
-    0.48,
-    0.58,
-    0.86,
-    1.04,
-    1.22,
-    1.32,
-    1.44,
-    1.6,
-    2.08,
-    2.24,
-    2.42,
-    2.54,
-    2.74,
-    3.1,
-    3.24,
-    3.38,
-    3.52
-   ]
+   "sub": "因為第一版\n常有沒想到的毛病\n所以很少直接量產\n改版是常態\n不是失敗。",
+   "silentEstimate": true
   },
   {
    "id": "s8",
-   "audio": "audio/tech-ic-bringup/08-s8.wav",
-   "audioFrame": 1116,
-   "audioSec": 2.96,
-   "headSilSec": 0.04,
-   "tailSilSec": 0.04,
-   "startFrame": 1102,
-   "durationFrames": 122,
-   "transitionFrames": 15,
-   "transition": {
-    "type": "fade",
-    "frames": 15,
-    "exit": [
-     0,
-     5
-    ],
-    "enter": [
-     3,
-     8
-    ]
-   },
-   "voiceStartFrame": 1117,
-   "voiceEndFrame": 1204,
-   "stillFrame": 1209,
+   "audio": null,
+   "audioFrame": 1256,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1251,
+   "durationFrames": 142,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1256,
+   "voiceEndFrame": 1376,
+   "stillFrame": 1392,
    "subtitleWindow": [
-    1114,
-    1221
+    1253,
+    1395
    ],
    "sourceWindow": [
-    1110,
-    1217
+    1251,
+    1393
    ],
-   "pauseAfter": 0.55,
    "lines": [
     {
      "text": "一路改到全部過關",
-     "start": 1114,
+     "start": 1253,
      "chars": [
-      1116,
-      1120,
-      1124,
-      1128,
-      1132,
-      1138,
-      1142,
-      1146
+      1254,
+      1260,
+      1265,
+      1271,
+      1277,
+      1283,
+      1288,
+      1294
      ]
     },
     {
-     "text": "才進最後一關",
-     "start": 1153,
+     "text": "才會走到最後一關",
+     "start": 1298,
      "chars": [
-      1155,
-      1161,
-      1166,
-      1171,
-      1175,
-      1178
+      1300,
+      1305,
+      1311,
+      1317,
+      1323,
+      1328,
+      1334,
+      1340
      ]
     },
     {
-     "text": "量產。",
-     "start": 1189,
+     "text": "也就是量產。",
+     "start": 1343,
      "chars": [
-      1191,
-      1197,
-      1197
+      1345,
+      1351,
+      1357,
+      1363,
+      1368,
+      1368
      ]
     }
    ],
    "keywords": [
     {
      "text": "過關",
-     "start": 1142
+     "start": 1288
     },
     {
      "text": "量產",
-     "start": 1191
+     "start": 1363
     }
    ],
    "cues": [
     {
      "id": "pass",
      "text": "全部過關",
-     "hl": true,
-     "frame": 1134,
-     "early": 0
+     "frame": 1279
     },
     {
      "id": "last",
      "text": "最後一關",
-     "hl": true,
-     "frame": 1168,
-     "early": 0
+     "frame": 1325
     },
     {
      "id": "mass",
      "text": "量產",
-     "hl": true,
-     "frame": 1192,
-     "early": 0
+     "frame": 1365
     }
    ],
-   "hash": "68ab35672d33-daa3063107",
-   "sub": "一路改到全部過關\n才進最後一關\n量產。",
-   "provider": "ctc-fa",
-   "cer": null,
-   "fa": {
-    "confidence": 0.881,
-    "minScore": 0.078,
-    "onsetMedianMs": 10,
-    "onsetMaxMs": 10,
-    "onsetCheck": [
-     {
-      "onset": 2.55,
-      "start": 2.54,
-      "ch": "量",
-      "errMs": -10
-     }
-    ]
-   },
-   "transcript": "",
-   "words": [
-    {
-     "text": "一",
-     "start": 0.04,
-     "end": 0.1,
-     "score": 0.876
-    },
-    {
-     "text": "路",
-     "start": 0.18,
-     "end": 0.24,
-     "score": 0.506
-    },
-    {
-     "text": "改",
-     "start": 0.32,
-     "end": 0.44,
-     "score": 0.999
-    },
-    {
-     "text": "到",
-     "start": 0.46,
-     "end": 0.58,
-     "score": 0.998
-    },
-    {
-     "text": "全",
-     "start": 0.6,
-     "end": 0.74,
-     "score": 0.994
-    },
-    {
-     "text": "部",
-     "start": 0.78,
-     "end": 0.84,
-     "score": 0.995
-    },
-    {
-     "text": "過",
-     "start": 0.9,
-     "end": 0.98,
-     "score": 0.97
-    },
-    {
-     "text": "關",
-     "start": 1.04,
-     "end": 1.18,
-     "score": 0.959
-    },
-    {
-     "text": "才",
-     "start": 1.34,
-     "end": 1.5,
-     "score": 0.984
-    },
-    {
-     "text": "進",
-     "start": 1.54,
-     "end": 1.66,
-     "score": 0.999
-    },
-    {
-     "text": "最",
-     "start": 1.72,
-     "end": 1.86,
-     "score": 0.998
-    },
-    {
-     "text": "後",
-     "start": 1.9,
-     "end": 2,
-     "score": 0.999
-    },
-    {
-     "text": "一",
-     "start": 2.02,
-     "end": 2.06,
-     "score": 0.078
-    },
-    {
-     "text": "關",
-     "start": 2.12,
-     "end": 2.28,
-     "score": 0.955
-    },
-    {
-     "text": "量",
-     "start": 2.54,
-     "end": 2.72,
-     "score": 0.927
-    },
-    {
-     "text": "產",
-     "start": 2.76,
-     "end": 2.9,
-     "score": 0.856
-    }
-   ],
-   "charTimes": [
-    0.04,
-    0.18,
-    0.32,
-    0.46,
-    0.6,
-    0.78,
-    0.9,
-    1.04,
-    1.34,
-    1.54,
-    1.72,
-    1.9,
-    2.02,
-    2.12,
-    2.54,
-    2.76
-   ]
+   "sub": "一路改到全部過關\n才會走到最後一關\n也就是量產。",
+   "silentEstimate": true
   },
   {
    "id": "s9",
-   "audio": "audio/tech-ic-bringup/09-s9.wav",
-   "audioFrame": 1223,
-   "audioSec": 4.13,
-   "headSilSec": 0.04,
-   "tailSilSec": 0.04,
-   "startFrame": 1209,
-   "durationFrames": 169,
-   "transitionFrames": 15,
-   "transition": {
-    "type": "fade",
-    "frames": 15,
-    "exit": [
-     0,
-     5
-    ],
-    "enter": [
-     3,
-     8
-    ]
-   },
-   "voiceStartFrame": 1224,
-   "voiceEndFrame": 1346,
-   "stillFrame": 1363,
+   "audio": null,
+   "audioFrame": 1398,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1393,
+   "durationFrames": 142,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1398,
+   "voiceEndFrame": 1518,
+   "stillFrame": 1534,
    "subtitleWindow": [
-    1221,
-    1378
+    1395,
+    1536
    ],
    "sourceWindow": [
-    1217,
-    1371
+    1393,
+    1535
    ],
    "lines": [
     {
      "text": "留言「改版」",
-     "start": 1221,
+     "start": 1395,
      "chars": [
-      1223,
-      1228,
-      1228,
-      1232,
-      1237,
-      1237
+      1396,
+      1402,
+      1402,
+      1407,
+      1413,
+      1413
      ]
     },
     {
      "text": "我把完整解說傳給你。",
-     "start": 1244,
+     "start": 1417,
      "chars": [
-      1246,
-      1250,
-      1255,
-      1259,
-      1263,
-      1268,
-      1273,
-      1278,
-      1282,
-      1282
+      1419,
+      1425,
+      1430,
+      1436,
+      1442,
+      1447,
+      1453,
+      1459,
+      1465,
+      1465
      ]
     },
     {
      "text": "下一集",
-     "start": 1293,
+     "start": 1468,
      "chars": [
-      1295,
-      1301,
-      1304
+      1470,
+      1476,
+      1482
      ]
     },
     {
      "text": "看晶片量產。",
-     "start": 1314,
+     "start": 1485,
      "chars": [
-      1316,
-      1323,
-      1329,
-      1334,
-      1340,
-      1340
+      1487,
+      1493,
+      1499,
+      1505,
+      1510,
+      1510
      ]
     }
    ],
    "keywords": [
     {
      "text": "改版",
-     "start": 1232
+     "start": 1407
     },
     {
      "text": "量產",
-     "start": 1334
+     "start": 1505
     }
    ],
    "cues": [
     {
      "id": "kw",
      "text": "改版",
-     "hl": true,
-     "frame": 1234,
-     "early": 0
+     "frame": 1409
     },
     {
      "id": "send",
      "text": "完整解說",
-     "hl": true,
-     "frame": 1256,
-     "early": 0
+     "frame": 1432
     },
     {
      "id": "next",
      "text": "下一集",
-     "hl": true,
-     "frame": 1297,
-     "early": 0
+     "frame": 1472
     },
     {
      "id": "mp",
      "text": "晶片量產",
-     "hl": true,
-     "frame": 1324,
-     "early": 0
+     "frame": 1495
     }
    ],
-   "hash": "d907cecb11fc-daa3063107",
    "sub": "留言「改版」\n我把完整解說傳給你。\n下一集\n看晶片量產。",
-   "provider": "ctc-fa",
-   "cer": null,
-   "fa": {
-    "confidence": 0.944,
-    "minScore": 0.383,
-    "onsetMedianMs": 30,
-    "onsetMaxMs": 30,
-    "onsetCheck": [
-     {
-      "onset": 0.85,
-      "start": 0.82,
-      "ch": "我",
-      "errMs": -30
-     },
-     {
-      "onset": 2.43,
-      "start": 2.46,
-      "ch": "下",
-      "errMs": 30
-     },
-     {
-      "onset": 3.15,
-      "start": 3.14,
-      "ch": "看",
-      "errMs": -10
-     }
-    ]
-   },
-   "transcript": "",
-   "words": [
-    {
-     "text": "留",
-     "start": 0.04,
-     "end": 0.18,
-     "score": 0.991
-    },
-    {
-     "text": "言",
-     "start": 0.2,
-     "end": 0.32,
-     "score": 0.943
-    },
-    {
-     "text": "改",
-     "start": 0.36,
-     "end": 0.48,
-     "score": 0.994
-    },
-    {
-     "text": "版",
-     "start": 0.52,
-     "end": 0.64,
-     "score": 0.995
-    },
-    {
-     "text": "我",
-     "start": 0.82,
-     "end": 0.9,
-     "score": 0.991
-    },
-    {
-     "text": "把",
-     "start": 0.94,
-     "end": 1.02,
-     "score": 0.963
-    },
-    {
-     "text": "完",
-     "start": 1.1,
-     "end": 1.22,
-     "score": 0.99
-    },
-    {
-     "text": "整",
-     "start": 1.24,
-     "end": 1.38,
-     "score": 0.934
-    },
-    {
-     "text": "解",
-     "start": 1.4,
-     "end": 1.48,
-     "score": 0.981
-    },
-    {
-     "text": "說",
-     "start": 1.56,
-     "end": 1.64,
-     "score": 0.966
-    },
-    {
-     "text": "傳",
-     "start": 1.7,
-     "end": 1.84,
-     "score": 0.988
-    },
-    {
-     "text": "給",
-     "start": 1.88,
-     "end": 1.98,
-     "score": 0.998
-    },
-    {
-     "text": "你",
-     "start": 2,
-     "end": 2.08,
-     "score": 0.949
-    },
-    {
-     "text": "下",
-     "start": 2.46,
-     "end": 2.56,
-     "score": 0.992
-    },
-    {
-     "text": "一",
-     "start": 2.64,
-     "end": 2.68,
-     "score": 0.383
-    },
-    {
-     "text": "集",
-     "start": 2.74,
-     "end": 2.84,
-     "score": 0.985
-    },
-    {
-     "text": "看",
-     "start": 3.14,
-     "end": 3.3,
-     "score": 0.999
-    },
-    {
-     "text": "晶",
-     "start": 3.38,
-     "end": 3.54,
-     "score": 0.868
-    },
-    {
-     "text": "片",
-     "start": 3.58,
-     "end": 3.72,
-     "score": 0.996
-    },
-    {
-     "text": "量",
-     "start": 3.76,
-     "end": 3.92,
-     "score": 0.993
-    },
-    {
-     "text": "產",
-     "start": 3.94,
-     "end": 4.08,
-     "score": 0.932
-    }
-   ],
-   "charTimes": [
-    0.04,
-    0.2,
-    0.36,
-    0.52,
-    0.82,
-    0.94,
-    1.1,
-    1.24,
-    1.4,
-    1.56,
-    1.7,
-    1.88,
-    2,
-    2.46,
-    2.64,
-    2.74,
-    3.14,
-    3.38,
-    3.58,
-    3.76,
-    3.94
-   ]
+   "silentEstimate": true
   },
   {
    "id": "s10",
    "audio": null,
-   "audioFrame": 1363,
+   "audioFrame": 1539,
    "audioSec": 0,
    "headSilSec": 0,
    "tailSilSec": 0,
-   "startFrame": 1363,
+   "startFrame": 1535,
    "durationFrames": 96,
-   "transitionFrames": 15,
-   "transition": {
-    "type": "fade",
-    "frames": 15,
-    "exit": [
-     0,
-     5
-    ],
-    "enter": [
-     3,
-     8
-    ]
-   },
-   "voiceStartFrame": 1378,
-   "voiceEndFrame": 1378,
-   "stillFrame": 1447,
-   "silent": true,
-   "subtitleWindow": null,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1539,
+   "voiceEndFrame": 1621,
+   "stillFrame": 1619,
+   "subtitleWindow": [
+    1536,
+    1631
+   ],
    "sourceWindow": [
-    1371,
-    1459
+    1535,
+    1631
    ],
    "lines": [],
    "keywords": [],
    "cues": [],
-   "sub": ""
+   "sub": "",
+   "silentEstimate": true
   }
- ],
- "voice": {
-  "file": "audio/tech-ic-bringup/voice.wav",
-  "lufsIn": -16.94,
-  "lufs": -16,
-  "sec": 48.633
- }
+ ]
 }

@@ -11,9 +11,9 @@ HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.55"))
 SPEED = float(os.environ.get("TECH_SPEED", "5.20" if os.environ.get("PACE_PROFILE", "v8") == "v8" else "4.70"))
 FOREIGN = set()   # 本片沒有公司卡
 S = [
-("s1", "hook", "上一集交件了，晶片回來，會直接量產嗎？",
- ["上一集交件了", "晶片回來", "會直接量產嗎？"],
- ["Last episode, files submitted.", "The chips are back,", "straight to mass production?"],
+("s1", "hook", "上一集投片了，晶片回來，會直接量產嗎？",
+ ["上一集投片了", "晶片回來", "會直接量產嗎？"],
+ ["Last episode, we taped out.", "The chips are back,", "straight to mass production?"],
  [("prev", "上一集", "hl"), ("first", "晶片", "hl"), ("back", "回來", "hl"), ("mass", "直接量產", "hl")],
  ["第一批", "量產"], [], 0.0),
 ("s2", "power", "晶片回來，先通電：放上測試板，接上電，看它動不動。這一步叫點亮。",
@@ -21,10 +21,10 @@ S = [
  ["The chip is back,", "first, power on:", "put it on the test board,", "connect power,", "see if it moves.", "This step is bring-up."],
  [("board", "放上測試板", "hl"), ("power", "接上電", "hl"), ("move", "動不動", "hl"), ("lit", "點亮", "hl")],
  ["點亮", "測試板"], ["半導體測試公開資料", "示意動畫"], 0.15),
-("s3", "car", "就像新車原型第一次發動，有聲音，不代表沒問題，只是開始。",
- ["就像新車原型", "第一次發動", "有聲音", "不代表沒問題", "只是開始。"],
- ["Like a new car prototype", "starting for the first time:", "it makes a sound,", "that does not mean no problems,", "it is only the start."],
- [("car", "新車原型", "hl"), ("first", "第一次發動", "hl"), ("sound", "有聲音", "hl"), ("start", "只是開始", "hl")],
+("s3", "car", "就像新車原型第一次發動，燈亮了、有電流，不代表沒問題，只是開始。",
+ ["就像新車原型", "第一次發動", "燈亮了、有電流", "不代表沒問題", "只是開始。"],
+ ["Like a new car prototype", "starting for the first time:", "lights on, current flowing,", "that does not mean no problems,", "it is only the start."],
+ [("car", "新車原型", "hl"), ("first", "第一次發動", "hl"), ("sound", "燈亮了", "hl"), ("start", "只是開始", "hl")],
  ["發動", "開始"], ["示意動畫"], 0.15),
 ("s4", "debug", "接著跑各種程式，像考完試對答案，跟電腦模擬對一對，哪裡不一樣，就是毛病。這叫除錯。",
  ["接著跑各種程式", "像考完試對答案", "跟電腦模擬對一對", "哪裡不一樣", "就是毛病。", "這叫除錯。"],
@@ -36,19 +36,19 @@ S = [
  ["Find the bug,", "go back and fix the design,", "like a typo in a manuscript,", "reprint after fixing,", "tape out once more."],
  [("bug", "找到毛病", "hl"), ("fix", "回頭改設計", "hl"), ("again", "再投片一次", "hl")],
  ["改設計", "再投片"], ["示意動畫"], 0.15),
-("s6", "rev", "版本常叫 A0、A1，數字往上加，就是又改了一次。",
- ["版本常叫", "A0、A1", "數字往上加", "就是又改了一次。"],
- ["Versions are often called", "A0, A1,", "the number goes up", "each time it is revised."],
- [("ver", "版本常叫", "hl"), ("ver2", "A0、A1", "hl"), ("up", "數字往上加", "hl"), ("again", "又改了一次", "hl")],
+("s6", "rev", "新版的名字會往上加一格，從 A0 變 A1。有時只改上面幾層，有時得全部重做。",
+ ["新版的名字會往上加一格", "從 A0 變 A1。", "有時只改上面幾層", "有時得全部重做。"],
+ ["The new version's name goes up one step,", "from A0 to A1.", "Sometimes only the top few layers change,", "sometimes everything is redone."],
+ [("ver", "新版的名字", "hl"), ("ver2", "A0 變 A1", "hl"), ("up", "只改上面幾層", "hl"), ("again", "全部重做", "hl")],
  ["版本", "A0"], ["示意動畫"], 0.15),
-("s7", "norm", "所以第一版很少直接量產，改版是常態，不是失敗。",
- ["所以第一版", "很少直接量產", "改版是常態", "不是失敗。"],
- ["So the first version", "rarely goes straight to production,", "revision is the norm,", "not a failure."],
- [("first", "第一版", "hl"), ("rare", "很少直接量產", "hl"), ("norm", "改版是常態", "hl")],
+("s7", "norm", "因為第一版常有沒想到的毛病，所以很少直接量產，改版是常態，不是失敗。",
+ ["因為第一版", "常有沒想到的毛病", "所以很少直接量產", "改版是常態", "不是失敗。"],
+ ["Because the first version", "often has bugs nobody expected,", "so it rarely goes straight to production;", "revision is the norm,", "not a failure."],
+ [("first", "第一版", "hl"), ("bug", "沒想到的毛病", "hl"), ("rare", "很少直接量產", "hl"), ("norm", "改版是常態", "hl")],
  ["改版", "常態"], ["示意動畫"], 0.15),
-("s8", "gate", "一路改到全部過關，才進最後一關：量產。",
- ["一路改到全部過關", "才進最後一關", "量產。"],
- ["Keep revising until all pass,", "only then the final gate:", "mass production."],
+("s8", "gate", "一路改到全部過關，才會走到最後一關，也就是量產。",
+ ["一路改到全部過關", "才會走到最後一關", "也就是量產。"],
+ ["Keep revising until all pass,", "then you reach the final gate,", "which is mass production."],
  [("pass", "全部過關", "hl"), ("last", "最後一關", "hl"), ("mass", "量產", "hl")],
  ["過關", "量產"], ["示意動畫"], 0.15),
 ("s9", "cta", "留言「改版」，我把完整解說傳給你。下一集，看晶片量產。",
@@ -85,11 +85,11 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     scenes.append(sc)
 md = open(os.path.join(HERE, "script.md")).read()
 for s in scenes: assert s["narration"] in md, ("念稿和 script.md 不一致", s["id"])
-scenes[0]["props"]["hook"] = {"kicker": "接上集：投片之後", "title": "第一批晶片", "size": 56, "top": 196}
+scenes[0]["props"]["hook"] = {"kicker": "接上集：投片之後", "title": "第一批晶片", "size": 140, "top": 150}
 TRAIL = ["點亮、除錯、改版", "改版是常態"]
 for b in BAN + ["下一集", "下一步", "接著看"]: assert all(b not in t for t in TRAIL), ("片尾禁用字", b)
 scenes.append({"id": "s10", "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
-               "props": {"endCard": {"next": "晶片量產", "trail": TRAIL, "comment": "改版", "logoAnim": "transparent"}}})
+               "props": {"endCard": {"kicker": "下一集", "next": "晶片量產", "trail": TRAIL, "comment": "改版", "bubble": True, "logoAnim": "transparent"}}})
 
 # ═════ 工具（照 tech-ic-arch）═════
 FAR = "s10:start+400"
@@ -149,15 +149,16 @@ for pre, wins in STA.items():
 P = {}
 JX = 540
 for lay in ["jLedOn", "jScreen", "jSim", "jReal", "jDiff", "jSheet", "jBack", "jV0", "jV1", "jV2", "jGate", "jGateOk", "jPow"]: pass
-# 一開始：只有板子、晶片、四顆暗燈；其餘依幕逐步出現
-pop("jPow", "s2:power", 6)
+# 一開始：板子通電在跑（s1 第 0 幀就有東西在動）；s2 起把電源與燈收起來，依幕逐步出現
+for l_ in ["jBoard", "jBoardTop", "jBoardBot", "jSockLid", "jChip", "jPow", "jLedOff", "jLedOn"]: pass
 pop("jProbe", "s4:prog", 6); gone("jProbe", "s5:start")
-# 爆炸分解（s2）：晶片離開插座、壓蓋抬起、走線層與接地層沿厚度分開；念到「放上測試板」晶片與壓蓋落回，念到「接上電」兩層合上
-VIS.append({"layer": "jChip", "at": "s2:start", "until": "s2:board", "dur": 12, "dy": 5.5})
-VIS.append({"layer": "jSockLid", "at": "s2:start", "until": "s2:board", "dur": 12, "dy": 3.8})
-VIS.append({"layer": "jBoardTop", "at": "s2:start", "until": "s2:power", "dur": 12, "dy": 2.4})
-VIS.append({"layer": "jBoardBot", "at": "s2:start", "until": "s2:power", "dur": 12, "dy": -2.6})
-pop("jLedOn", "s2:lit", 4)
+pop("jBga", "s2:start", 1); swap("jBga", "s3:start", "s9:start", 1); pop("jTopChip", "s9:start", 1); pop("jLine", "s9:start", 1)
+swap("jPow", "s2:start", "s2:power-8", 1); swap("jLedOn", "s2:start", "s2:lit-6", 1)
+# 爆炸分解（s2）：片頭就是拆開的樣子——上層走線、接地層、插座壓蓋、晶片沿厚度方向分開，露出彈簧針；念到「放上測試板」晶片與壓蓋落回，再把各層合上
+VIS.append({"layer": "jChip", "at": "s2:start", "until": "s2:board", "dur": 14, "dy": 9.0})
+VIS.append({"layer": "jSockLid", "at": "s2:start", "until": "s2:board+6", "dur": 14, "dy": 6.5})
+VIS.append({"layer": "jBoardTop", "at": "s2:start", "until": "s2:board+22", "dur": 14, "dy": 3.4})
+VIS.append({"layer": "jBoardBot", "at": "s2:start", "until": "s2:board+22", "dur": 14, "dy": -3.4})
 for lay in ["jScreen", "jSim"]: pop(lay, "s4:start", 6)
 pop("jReal", "s4:prog", 6); pop("jDiff", "s4:diff", 5)
 for lay in ["jScreen", "jSim", "jReal", "jDiff"]: gone(lay, "s5:start", 1)
@@ -166,49 +167,59 @@ for i, c in enumerate(["ver", "ver2", "up"]): pop(f"jV{i}", f"s6:{c}", 6)
 for lay in ["jSheet", "jBack"]: gone(lay, "s6:start", 1)
 for lay in ["jV0", "jV1", "jV2"]: gone(lay, "s8:start", 1)
 pop("jGate", "s8:start", 4); pop("jGateOk", "s8:last", 5)
+for lay in ["jBoard", "jBoardTop", "jBoardBot", "jSockLid", "jChip", "jPow", "jLedOff", "jLedOn", "jGate", "jGateOk"]: gone(lay, "s9:start", 1)
 def jc(sid, kind, title, tag, t, at=None): return card(sid, kind, title, tag, t, **({"at": at} if at else {}))
+LIVE = lambda at, until: [run("jPowFlow", at, until), run("jRetFlowA", at, until), run("jRetFlowB", at, until), run("jSigFlow", at, until)]
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", JX + 1, 0.1, 98.0, 34, 1), shot("back-6", JX, -0.1, 90.0, 32, 24)],
- "run": [], "labels": [lab("jChip", "第一批晶片（示意）", "First chips", "blue", "first", "s1:end-3")],
+ "shot": [shot("start-30", JX + 1, 4.0, 74.0, 36, 1), shot("back-6", JX, 3.6, 66.0, 34, 24)],
+ "run": LIVE("start-30", "s2:start") + [run("jLedA", "start-30", "s2:start"), run("jLedB", "start-15", "s2:start")],
+ "labels": [],
  "overlay": [jc("s1", "bu-hook", "第一批晶片回來了", "示意", {"first": "first", "back": "back", "mass": "mass"}, "start")]}
 P["s2"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
- "shot": [shot("start", JX - 2, -0.5, 92.0, 36, 1), shot("power-6", JX - 4, -0.9, 86.0, 34, 24)],
- "run": [run("jPowFlow", "power", "s3:start"), run("jSigFlow", "power", "s4:start"), run("jLedGlow", "lit", "s4:start"), run("jChipGlow", "lit", "s3:start")],
- "labels": [lab("jChip", "晶片（示意）", "Chip", "blue", "start+6", "board"), lab("jBoardTop", "走線層＋接地層（示意）", "Trace + ground layers", "amber", "start+14", "power"), lab("jBoard", "測試板（示意）", "Test board", "blue", "power", "move"), lab("jLedOn", "燈亮了＝點亮（示意）", "Lit up", "amber", "lit", "s2:end-3")],
+ "shot": [shot("start", JX + 2, 3.5, 76.0, 34, 1), shot("board-6", JX - 2, 3.5, 70.0, 32, 30), shot("lit-6", JX - 8, 3.0, 64.0, 32, 30)],
+ "run": [run("jPowFlow", "power", "s3:start"), run("jRetFlowA", "power", "s3:start"), run("jRetFlowB", "power", "s3:start"), run("jSigFlow", "power", "s3:start"), run("jDecFlowL", "move", "s3:start"), run("jDecFlowR", "move", "s3:start"),
+         run("jLedA", "lit", "s3:start"), run("jLedB", "lit+15", "s3:start")],
+ "labels": [lab("jBoardTop", "走線層（示意）", "Trace layer", "amber", "start+10", "start+17", xy=[540, 310]), lab("jBoardBot", "接地層（示意）", "Ground layer", "amber", "start+20", "start+30", xy=[540, 310]), lab("jSock", "彈簧針（示意）", "Socket pins", "coral", "start+34", "board-4", xy=[540, 310]),
+            lab("jSup", "電源供應器", "Bench supply", "blue", "power", "move", xy=[540, 250]), lab("jLed", "LED與電阻", "LED + resistor", "amber", "lit", "s2:end-3")],
  "overlay": [jc("s2", "bu-power", "點亮：測試板通電", "示意", {"board": "board", "power": "power", "move": "move", "lit": "lit"}, "start")]}
 P["s3"] = {"zoom": [{"to": "car", "at": CC, "dur": 1}],
- "shot": [shot("start", JX, -0.5, 88.0, 34, 1), shot("sound-6", JX + 2, -0.5, 84.0, 32, 24)],
- "run": [run("jPowFlow", "start", "s4:start"), run("jLedGlow", "start", "s4:start"), run("jChipGlow", "start", "s4:start")],
- "labels": [lab("jLedOn", "有反應（示意）", "A first sign", "amber", "sound", "s3:end-3")],
+ "shot": [shot("start", JX - 6, 3.0, 64.0, 32, 1), shot("sound-6", JX - 2, 2.2, 50.0, 30, 30)],
+ "run": LIVE("start", "s4:start") + [run("jDecFlowL", "start", "s4:start"), run("jDecFlowR", "start", "s4:start"), run("jLedA", "start", "s4:start"), run("jLedB", "start+15", "s4:start")],
+ "labels": [lab("jLed", "燈亮了（示意）", "LEDs on", "amber", "sound", "s3:end-3"), lab("jDec", "去耦電容補電", "Decoupling caps", "blue", "start+20", "sound")],
  "overlay": [jc("s3", "bu-car", "新車第一次發動", "比喻", {"car": "car", "first": "first", "sound": "sound", "start": "start"})]}
 P["s4"] = {"zoom": [{"to": "debug", "at": CC, "dur": 1}],
- "shot": [shot("start", JX, 4.4, 62.0, 22, 1), shot("find-6", JX, 5.4, 52.0, 20, 24)],
- "run": [run("jLedGlow", "start", "s5:start"), run("jWaveSim", "start", "s5:start"), run("jWaveReal", "prog", "s5:start"), run("jScanFlow", "prog", "s5:start"), run("jDiffBlink", "diff", "s5:start")],
- "labels": [lab("jSim", "電腦模擬（示意）", "Simulation", "blue", "find", "diff"), lab("jDiff", "不一樣的地方（示意）", "A mismatch", "coral", "diff+6", "s4:end-3")],
+ "shot": [shot("start", JX, 5.6, 60.0, 20, 1), shot("find-6", JX, 6.4, 50.0, 18, 30)],
+ "run": [run("jLedA", "start", "s5:start"), run("jLedB", "start+15", "s5:start"), run("jWaveSim", "start", "s5:start"), run("jWaveReal", "prog", "s5:start"), run("jScanFlow", "prog", "s5:start"), run("jDiffBlink", "diff", "s5:start")],
+ "labels": [lab("jCh1", "CH1 電腦模擬", "CH1 simulation", "amber", "find", "diff", xy=[300, 290]), lab("jCh2", "CH2 晶片實測", "CH2 measured", "blue", "prog", "find-2", xy=[300, 290]), lab("jTrig", "觸發位準", "Trigger", "coral", "find+6", "diff"), lab("jDiff", "不一樣的地方（示意）", "A mismatch", "coral", "diff+6", "s4:end-3")],
  "overlay": [jc("s4", "bu-debug", "除錯：找出差異", "示意", {"prog": "prog", "find": "find", "diff": "diff", "name": "name"})]}
 P["s5"] = {"zoom": [{"to": "fix", "at": CC, "dur": 1}],
- "shot": [shot("start", JX - 4, -0.9, 100.0, 40, 1), shot("fix-6", JX - 6, -1.1, 94.0, 42, 24)],
- "run": [run("jBackFlow", "fix+8", "s6:start"), run("jLedGlow", "start", "s6:start")],
- "labels": [lab("jSheet", "設計圖（示意）", "Design files", "blue", "fix", "again"), lab("jBoard", "回頭改再投片（示意）", "Revise and re-tape-out", "amber", "again", "s5:end-3")],
+ "shot": [shot("start", JX - 4, 3.0, 78.0, 40, 1), shot("fix-6", JX - 6, 3.0, 70.0, 42, 30)],
+ "run": [run("jBackFlow", "fix+8", "s6:start"), run("jLedA", "start", "s6:start"), run("jLedB", "start+15", "s6:start")],
+ "labels": [lab("jSheet", "設計圖（示意）", "Design files", "blue", "fix", "again", xy=[780, 300]), lab("jBoard", "回頭改再投片（示意）", "Revise and re-tape-out", "amber", "again", "s5:end-3")],
  "overlay": [jc("s5", "bu-fix", "回頭改設計，再投片", "示意", {"bug": "bug", "fix": "fix", "again": "again"})]}
 P["s6"] = {"zoom": [{"to": "rev", "at": CC, "dur": 1}],
- "shot": [shot("start", JX - 2, -0.9, 96.0, 34, 1), shot("up-6", JX - 1, -1.1, 90.0, 32, 24)],
- "run": [], "labels": [lab("jV1", "版本往上加（示意）", "Version goes up", "amber", "ver2", "s6:end-3")],
- "overlay": [jc("s6", "bu-rev", "版本：A0、A1、A2", "示意", {"ver": "ver", "ver2": "ver2", "up": "up", "again": "again"})]}
+ "shot": [shot("start", JX - 2, 3.5, 74.0, 34, 1), shot("up-6", JX - 1, 3.5, 66.0, 32, 30)],
+ "run": [], "labels": [],
+ "overlay": [jc("s6", "bu-rev", "版本：A0、A1", "示意", {"ver": "ver", "ver2": "ver2", "up": "up", "again": "again"})]}
 P["s7"] = {"zoom": [{"to": "norm", "at": CC, "dur": 1}],
- "shot": [shot("start", JX, -0.5, 98.0, 34, 1), shot("rare-6", JX + 1, -0.5, 90.0, 32, 24)],
- "run": [run("jLedGlow", "start", "s8:start")], "labels": [lab("jChip", "第一版（示意）", "First version", "blue", "first", "s7:end-3")],
- "overlay": [jc("s7", "bu-norm", "改版是常態", "示意", {"first": "first", "rare": "rare", "norm": "norm"})]}
+ "shot": [shot("start", JX, 3.5, 70.0, 34, 1), shot("rare-6", JX + 1, 3.5, 62.0, 32, 30)],
+ "run": [run("jLedA", "start", "s8:start"), run("jLedB", "start+15", "s8:start")], "labels": [lab("jChip", "第一版（示意）", "First version", "blue", "first", "s7:end-3")],
+ "overlay": [jc("s7", "bu-norm", "改版是常態", "示意", {"first": "first", "bug": "bug", "rare": "rare", "norm": "norm"})]}
 P["s8"] = {"zoom": [{"to": "gate", "at": CC, "dur": 1}],
- "shot": [shot("start", JX + 8, -0.1, 94.0, 32, 1), shot("last-6", JX + 12, 0.3, 84.0, 30, 24)],
+ "shot": [shot("start", JX + 4, 3.2, 74.0, 32, 1), shot("last-6", JX + 8, 3.5, 66.0, 30, 30)],
  "run": [run("jGateGlow", "last", "s10:start")], "labels": [lab("jGate", "最後一關（示意）", "Final gate", "blue", "last", "s8:end-3")],
  "overlay": [jc("s8", "bu-gate", "改到過關才量產", "示意", {"pass": "pass", "last": "last", "mass": "mass"})]}
 P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}],
- "shot": [shot("start", JX, -0.3, 96.0, 34, 1), shot("send-6", JX + 2, -0.3, 88.0, 32, 24)],
- "run": [run("jLedGlow", "start", "s10:start"), run("jGateGlow", "start", "s10:start")],
- "labels": [lab("jGate", "下一集：量產（示意）", "Next: mass production", "blue", "next", "s9:end-3")],
- "overlay": [jc("s9", "bu-gate", "留言「改版」", "下一集：量產", {"pass": "kw", "last": "next", "mass": "mp"})]}
+ "shot": [shot("start", JX + 5, 1.5, 62.0, 30, 1), shot("send-6", JX + 6, 1.5, 58.0, 30, 30)],
+ "run": [run("jLineFlow", "start", "s10:start")],
+ "labels": [lab("jTopChip", "頂面印字 A0", "Top print: A0", "blue", "kw", "send"), lab("jBga", "底面錫球", "Solder balls + pin 1", "amber", "send", "next"), lab("jLine", "下一集：量產線", "Next: mass production", "coral", "next", "s9:end-3")],
+ "overlay": [jc("s9", "bu-chat", "留言「改版」", "下一集：晶片量產", {"kw": "kw", "send": "send", "next": "next", "mp": "mp"})]}
 
+_tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.path.exists(_tp) else {}
+for sid_, v_ in P.items():
+    for i_, sh_ in enumerate(v_.get("shot", [])):
+        t_ = TUNE.get(f"{sid_}#{i_}")
+        if t_ and f"{sid_}#{i_}" not in ("s2#0", "s9#0", "s9#1"): sh_["y"], sh_["d"] = t_[0], t_[1]
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
     nid = f"s{int(sc['id'][1:]) + 1}"

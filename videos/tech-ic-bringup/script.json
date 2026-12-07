@@ -158,11 +158,11 @@
    "id": "s1",
    "beat": "hook",
    "para": 1,
-   "narration": "上一集交件了，晶片回來，會直接量產嗎？",
-   "tts": "上一集交件了，晶片回來，會直接量產嗎？",
+   "narration": "上一集投片了，晶片回來，會直接量產嗎？",
+   "tts": "上一集投片了，晶片回來，會直接量產嗎？",
    "subtitle": {
-    "zh": "上一集交件了\n晶片回來\n會直接量產嗎？",
-    "en": "Last episode, files submitted. | The chips are back, | straight to mass production?"
+    "zh": "上一集投片了\n晶片回來\n會直接量產嗎？",
+    "en": "Last episode, we taped out. | The chips are back, | straight to mass production?"
    },
    "keywords": [
     "第一批",
@@ -196,8 +196,8 @@
     "hook": {
      "kicker": "接上集：投片之後",
      "title": "第一批晶片",
-     "size": 56,
-     "top": 196
+     "size": 140,
+     "top": 150
     },
     "zoom": [
      {
@@ -211,31 +211,58 @@
       "at": "start-30",
       "dur": 1,
       "x": 541,
-      "y": 0.1,
-      "d": 98.0,
-      "elev": 34
+      "y": 0.44,
+      "d": 44.35,
+      "elev": 36
      },
      {
       "at": "back-6",
       "dur": 24,
       "x": 540,
-      "y": -0.1,
-      "d": 90.0,
-      "elev": 32
+      "y": 0.52,
+      "d": 43.49,
+      "elev": 34
      }
     ],
-    "run": [],
-    "labels": [
+    "run": [
      {
-      "part": "jChip",
-      "text": "第一批晶片（示意）",
-      "en": "First chips",
-      "color": "blue",
-      "at": "first",
-      "until": "s1:end-3",
-      "cut": true
+      "id": "jPowFlow",
+      "at": "start-30",
+      "ramp": 12,
+      "until": "s2:start"
+     },
+     {
+      "id": "jRetFlowA",
+      "at": "start-30",
+      "ramp": 12,
+      "until": "s2:start"
+     },
+     {
+      "id": "jRetFlowB",
+      "at": "start-30",
+      "ramp": 12,
+      "until": "s2:start"
+     },
+     {
+      "id": "jSigFlow",
+      "at": "start-30",
+      "ramp": 12,
+      "until": "s2:start"
+     },
+     {
+      "id": "jLedA",
+      "at": "start-30",
+      "ramp": 12,
+      "until": "s2:start"
+     },
+     {
+      "id": "jLedB",
+      "at": "start-15",
+      "ramp": 12,
+      "until": "s2:start"
      }
     ],
+    "labels": [],
     "overlay": [
      {
       "type": "section",
@@ -923,13 +950,6 @@
       "dur": 1
      },
      {
-      "layer": "jPow",
-      "at": "s1:start-40",
-      "until": "s2:power",
-      "opacity": 0,
-      "dur": 6
-     },
-     {
       "layer": "jProbe",
       "at": "s1:start-40",
       "until": "s4:prog",
@@ -944,39 +964,74 @@
       "dur": 1
      },
      {
+      "layer": "jBga",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBga",
+      "at": "s3:start",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jTopChip",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jLine",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jPow",
+      "at": "s2:start",
+      "until": "s2:power-8",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jLedOn",
+      "at": "s2:start",
+      "until": "s2:lit-6",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "jChip",
       "at": "s2:start",
       "until": "s2:board",
-      "dur": 12,
-      "dy": 5.5
+      "dur": 14,
+      "dy": 9.0
      },
      {
       "layer": "jSockLid",
       "at": "s2:start",
-      "until": "s2:board",
-      "dur": 12,
-      "dy": 3.8
+      "until": "s2:board+6",
+      "dur": 14,
+      "dy": 6.5
      },
      {
       "layer": "jBoardTop",
       "at": "s2:start",
-      "until": "s2:power",
-      "dur": 12,
-      "dy": 2.4
+      "until": "s2:board+22",
+      "dur": 14,
+      "dy": 3.4
      },
      {
       "layer": "jBoardBot",
       "at": "s2:start",
-      "until": "s2:power",
-      "dur": 12,
-      "dy": -2.6
-     },
-     {
-      "layer": "jLedOn",
-      "at": "s1:start-40",
-      "until": "s2:lit",
-      "opacity": 0,
-      "dur": 4
+      "until": "s2:board+22",
+      "dur": 14,
+      "dy": -3.4
      },
      {
       "layer": "jScreen",
@@ -1117,6 +1172,76 @@
       "until": "s8:last",
       "opacity": 0,
       "dur": 5
+     },
+     {
+      "layer": "jBoard",
+      "at": "s9:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBoardTop",
+      "at": "s9:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBoardBot",
+      "at": "s9:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jSockLid",
+      "at": "s9:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jChip",
+      "at": "s9:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jPow",
+      "at": "s9:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jLedOff",
+      "at": "s9:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jLedOn",
+      "at": "s9:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jGate",
+      "at": "s9:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jGateOk",
+      "at": "s9:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
      }
     ]
    },
@@ -1177,18 +1302,26 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 538,
-      "y": -0.5,
-      "d": 92.0,
-      "elev": 36
+      "x": 542,
+      "y": 3.5,
+      "d": 76.0,
+      "elev": 34
      },
      {
-      "at": "power-6",
-      "dur": 24,
-      "x": 536,
-      "y": -0.9,
-      "d": 86.0,
-      "elev": 34
+      "at": "board-6",
+      "dur": 30,
+      "x": 538,
+      "y": -1.9,
+      "d": 55.84,
+      "elev": 32
+     },
+     {
+      "at": "lit-6",
+      "dur": 30,
+      "x": 532,
+      "y": 0.58,
+      "d": 42.65,
+      "elev": 32
      }
     ],
     "run": [
@@ -1199,56 +1332,105 @@
       "until": "s3:start"
      },
      {
+      "id": "jRetFlowA",
+      "at": "power",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "jRetFlowB",
+      "at": "power",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
       "id": "jSigFlow",
       "at": "power",
       "ramp": 12,
-      "until": "s4:start"
+      "until": "s3:start"
      },
      {
-      "id": "jLedGlow",
+      "id": "jDecFlowL",
+      "at": "move",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "jDecFlowR",
+      "at": "move",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "jLedA",
       "at": "lit",
       "ramp": 12,
-      "until": "s4:start"
+      "until": "s3:start"
      },
      {
-      "id": "jChipGlow",
-      "at": "lit",
+      "id": "jLedB",
+      "at": "lit+15",
       "ramp": 12,
       "until": "s3:start"
      }
     ],
     "labels": [
      {
-      "part": "jChip",
-      "text": "晶片（示意）",
-      "en": "Chip",
-      "color": "blue",
-      "at": "start+6",
-      "until": "board",
-      "cut": true
-     },
-     {
       "part": "jBoardTop",
-      "text": "走線層＋接地層（示意）",
-      "en": "Trace + ground layers",
+      "text": "走線層（示意）",
+      "en": "Trace layer",
       "color": "amber",
-      "at": "start+14",
-      "until": "power",
-      "cut": true
+      "at": "start+10",
+      "until": "start+17",
+      "cut": true,
+      "xy": [
+       540,
+       310
+      ]
      },
      {
-      "part": "jBoard",
-      "text": "測試板（示意）",
-      "en": "Test board",
+      "part": "jBoardBot",
+      "text": "接地層（示意）",
+      "en": "Ground layer",
+      "color": "amber",
+      "at": "start+20",
+      "until": "start+30",
+      "cut": true,
+      "xy": [
+       540,
+       310
+      ]
+     },
+     {
+      "part": "jSock",
+      "text": "彈簧針（示意）",
+      "en": "Socket pins",
+      "color": "coral",
+      "at": "start+34",
+      "until": "board-4",
+      "cut": true,
+      "xy": [
+       540,
+       310
+      ]
+     },
+     {
+      "part": "jSup",
+      "text": "電源供應器",
+      "en": "Bench supply",
       "color": "blue",
       "at": "power",
       "until": "move",
-      "cut": true
+      "cut": true,
+      "xy": [
+       540,
+       250
+      ]
      },
      {
-      "part": "jLedOn",
-      "text": "燈亮了＝點亮（示意）",
-      "en": "Lit up",
+      "part": "jLed",
+      "text": "LED與電阻",
+      "en": "LED + resistor",
       "color": "amber",
       "at": "lit",
       "until": "s2:end-3",
@@ -1295,11 +1477,11 @@
    "id": "s3",
    "beat": "car",
    "para": 3,
-   "narration": "就像新車原型第一次發動，有聲音，不代表沒問題，只是開始。",
-   "tts": "就像新車原型第一次發動，有聲音，不代表沒問題，只是開始。",
+   "narration": "就像新車原型第一次發動，燈亮了、有電流，不代表沒問題，只是開始。",
+   "tts": "就像新車原型第一次發動，燈亮了、有電流，不代表沒問題，只是開始。",
    "subtitle": {
-    "zh": "就像新車原型\n第一次發動\n有聲音\n不代表沒問題\n只是開始。",
-    "en": "Like a new car prototype | starting for the first time: | it makes a sound, | that does not mean no problems, | it is only the start."
+    "zh": "就像新車原型\n第一次發動\n燈亮了 有電流\n不代表沒問題\n只是開始。",
+    "en": "Like a new car prototype | starting for the first time: | lights on, current flowing, | that does not mean no problems, | it is only the start."
    },
    "keywords": [
     "發動",
@@ -1318,7 +1500,7 @@
     },
     {
      "id": "sound",
-     "text": "有聲音",
+     "text": "燈亮了",
      "hl": true
     },
     {
@@ -1343,18 +1525,18 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 540,
-      "y": -0.5,
-      "d": 88.0,
-      "elev": 34
+      "x": 534,
+      "y": 0.58,
+      "d": 42.65,
+      "elev": 32
      },
      {
       "at": "sound-6",
-      "dur": 24,
-      "x": 542,
-      "y": -0.5,
-      "d": 84.0,
-      "elev": 32
+      "dur": 30,
+      "x": 538,
+      "y": 0.64,
+      "d": 41.67,
+      "elev": 30
      }
     ],
     "run": [
@@ -1365,26 +1547,65 @@
       "until": "s4:start"
      },
      {
-      "id": "jLedGlow",
+      "id": "jRetFlowA",
       "at": "start",
       "ramp": 12,
       "until": "s4:start"
      },
      {
-      "id": "jChipGlow",
+      "id": "jRetFlowB",
       "at": "start",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "jSigFlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "jDecFlowL",
+      "at": "start",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "jDecFlowR",
+      "at": "start",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "jLedA",
+      "at": "start",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "jLedB",
+      "at": "start+15",
       "ramp": 12,
       "until": "s4:start"
      }
     ],
     "labels": [
      {
-      "part": "jLedOn",
-      "text": "有反應（示意）",
-      "en": "A first sign",
+      "part": "jLed",
+      "text": "燈亮了（示意）",
+      "en": "LEDs on",
       "color": "amber",
       "at": "sound",
       "until": "s3:end-3",
+      "cut": true
+     },
+     {
+      "part": "jDec",
+      "text": "去耦電容補電",
+      "en": "Decoupling caps",
+      "color": "blue",
+      "at": "start+20",
+      "until": "sound",
       "cut": true
      }
     ],
@@ -1419,7 +1640,7 @@
      }
     ]
    },
-   "durationSec": 5.32,
+   "durationSec": 5.89,
    "holdSec": 0.55,
    "headSec": 0.15,
    "pauseAfter": 0.55
@@ -1477,23 +1698,29 @@
       "at": "start",
       "dur": 1,
       "x": 540,
-      "y": 4.4,
-      "d": 62.0,
-      "elev": 22
+      "y": 3.38,
+      "d": 63.73,
+      "elev": 20
      },
      {
       "at": "find-6",
-      "dur": 24,
+      "dur": 30,
       "x": 540,
-      "y": 5.4,
-      "d": 52.0,
-      "elev": 20
+      "y": 3.34,
+      "d": 61.9,
+      "elev": 18
      }
     ],
     "run": [
      {
-      "id": "jLedGlow",
+      "id": "jLedA",
       "at": "start",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
+      "id": "jLedB",
+      "at": "start+15",
       "ramp": 12,
       "until": "s5:start"
      },
@@ -1524,11 +1751,37 @@
     ],
     "labels": [
      {
-      "part": "jSim",
-      "text": "電腦模擬（示意）",
-      "en": "Simulation",
-      "color": "blue",
+      "part": "jCh1",
+      "text": "CH1 電腦模擬",
+      "en": "CH1 simulation",
+      "color": "amber",
       "at": "find",
+      "until": "diff",
+      "cut": true,
+      "xy": [
+       300,
+       290
+      ]
+     },
+     {
+      "part": "jCh2",
+      "text": "CH2 晶片實測",
+      "en": "CH2 measured",
+      "color": "blue",
+      "at": "prog",
+      "until": "find-2",
+      "cut": true,
+      "xy": [
+       300,
+       290
+      ]
+     },
+     {
+      "part": "jTrig",
+      "text": "觸發位準",
+      "en": "Trigger",
+      "color": "coral",
+      "at": "find+6",
       "until": "diff",
       "cut": true
      },
@@ -1626,16 +1879,16 @@
       "at": "start",
       "dur": 1,
       "x": 536,
-      "y": -0.9,
-      "d": 100.0,
+      "y": 0.29,
+      "d": 45.82,
       "elev": 40
      },
      {
       "at": "fix-6",
-      "dur": 24,
+      "dur": 30,
       "x": 534,
-      "y": -1.1,
-      "d": 94.0,
+      "y": -3.46,
+      "d": 64.45,
       "elev": 42
      }
     ],
@@ -1647,8 +1900,14 @@
       "until": "s6:start"
      },
      {
-      "id": "jLedGlow",
+      "id": "jLedA",
       "at": "start",
+      "ramp": 12,
+      "until": "s6:start"
+     },
+     {
+      "id": "jLedB",
+      "at": "start+15",
       "ramp": 12,
       "until": "s6:start"
      }
@@ -1661,7 +1920,11 @@
       "color": "blue",
       "at": "fix",
       "until": "again",
-      "cut": true
+      "cut": true,
+      "xy": [
+       780,
+       300
+      ]
      },
      {
       "part": "jBoard",
@@ -1710,11 +1973,11 @@
    "id": "s6",
    "beat": "rev",
    "para": 6,
-   "narration": "版本常叫 A0、A1，數字往上加，就是又改了一次。",
-   "tts": "版本常叫 A 零、A 一，數字往上加，就是又改了一次。",
+   "narration": "新版的名字會往上加一格，從 A0 變 A1。有時只改上面幾層，有時得全部重做。",
+   "tts": "新版的名字會往上加一格，從 A 零 變 A 一。有時只改上面幾層，有時得全部重做。",
    "subtitle": {
-    "zh": "版本常叫\nA0 A1\n數字往上加\n就是又改了一次。",
-    "en": "Versions are often called | A0, A1, | the number goes up | each time it is revised."
+    "zh": "新版的名字會往上加一格\n從 A0 變 A1。\n有時只改上面幾層\n有時得全部重做。",
+    "en": "The new version's name goes up one step, | from A0 to A1. | Sometimes only the top few layers change, | sometimes everything is redone."
    },
    "keywords": [
     "版本",
@@ -1723,22 +1986,22 @@
    "cues": [
     {
      "id": "ver",
-     "text": "版本常叫",
+     "text": "新版的名字",
      "hl": true
     },
     {
      "id": "ver2",
-     "text": "A0、A1",
+     "text": "A0 變 A1",
      "hl": true
     },
     {
      "id": "up",
-     "text": "數字往上加",
+     "text": "只改上面幾層",
      "hl": true
     },
     {
      "id": "again",
-     "text": "又改了一次",
+     "text": "全部重做",
      "hl": true
     }
    ],
@@ -1759,31 +2022,21 @@
       "at": "start",
       "dur": 1,
       "x": 538,
-      "y": -0.9,
-      "d": 96.0,
+      "y": 0.52,
+      "d": 43.53,
       "elev": 34
      },
      {
       "at": "up-6",
-      "dur": 24,
+      "dur": 30,
       "x": 539,
-      "y": -1.1,
-      "d": 90.0,
+      "y": -2.15,
+      "d": 57.2,
       "elev": 32
      }
     ],
     "run": [],
-    "labels": [
-     {
-      "part": "jV1",
-      "text": "版本往上加（示意）",
-      "en": "Version goes up",
-      "color": "amber",
-      "at": "ver2",
-      "until": "s6:end-3",
-      "cut": true
-     }
-    ],
+    "labels": [],
     "overlay": [
      {
       "type": "section",
@@ -1795,7 +2048,7 @@
       "w": 952,
       "h": 330,
       "avoid": false,
-      "title": "版本：A0、A1、A2",
+      "title": "版本：A0、A1",
       "tag": "示意",
       "t": {
        "ver": {
@@ -1815,7 +2068,7 @@
      }
     ]
    },
-   "durationSec": 4.55,
+   "durationSec": 6.85,
    "holdSec": 0.55,
    "headSec": 0.15,
    "pauseAfter": 0.55
@@ -1824,11 +2077,11 @@
    "id": "s7",
    "beat": "norm",
    "para": 7,
-   "narration": "所以第一版很少直接量產，改版是常態，不是失敗。",
-   "tts": "所以第一版很少直接量產，改版是常態，不是失敗。",
+   "narration": "因為第一版常有沒想到的毛病，所以很少直接量產，改版是常態，不是失敗。",
+   "tts": "因為第一版常有沒想到的毛病，所以很少直接量產，改版是常態，不是失敗。",
    "subtitle": {
-    "zh": "所以第一版\n很少直接量產\n改版是常態\n不是失敗。",
-    "en": "So the first version | rarely goes straight to production, | revision is the norm, | not a failure."
+    "zh": "因為第一版\n常有沒想到的毛病\n所以很少直接量產\n改版是常態\n不是失敗。",
+    "en": "Because the first version | often has bugs nobody expected, | so it rarely goes straight to production; | revision is the norm, | not a failure."
    },
    "keywords": [
     "改版",
@@ -1838,6 +2091,11 @@
     {
      "id": "first",
      "text": "第一版",
+     "hl": true
+    },
+    {
+     "id": "bug",
+     "text": "沒想到的毛病",
      "hl": true
     },
     {
@@ -1868,23 +2126,29 @@
       "at": "start",
       "dur": 1,
       "x": 540,
-      "y": -0.5,
-      "d": 98.0,
+      "y": -2.38,
+      "d": 58.78,
       "elev": 34
      },
      {
       "at": "rare-6",
-      "dur": 24,
+      "dur": 30,
       "x": 541,
-      "y": -0.5,
-      "d": 90.0,
+      "y": -2.14,
+      "d": 57.13,
       "elev": 32
      }
     ],
     "run": [
      {
-      "id": "jLedGlow",
+      "id": "jLedA",
       "at": "start",
+      "ramp": 12,
+      "until": "s8:start"
+     },
+     {
+      "id": "jLedB",
+      "at": "start+15",
       "ramp": 12,
       "until": "s8:start"
      }
@@ -1917,6 +2181,9 @@
        "first": {
         "at": "first"
        },
+       "bug": {
+        "at": "bug"
+       },
        "rare": {
         "at": "rare"
        },
@@ -1928,7 +2195,7 @@
      }
     ]
    },
-   "durationSec": 4.55,
+   "durationSec": 6.47,
    "holdSec": 0.55,
    "headSec": 0.15,
    "pauseAfter": 0.55
@@ -1937,11 +2204,11 @@
    "id": "s8",
    "beat": "gate",
    "para": 8,
-   "narration": "一路改到全部過關，才進最後一關：量產。",
-   "tts": "一路改到全部過關，才進最後一關：量產。",
+   "narration": "一路改到全部過關，才會走到最後一關，也就是量產。",
+   "tts": "一路改到全部過關，才會走到最後一關，也就是量產。",
    "subtitle": {
-    "zh": "一路改到全部過關\n才進最後一關\n量產。",
-    "en": "Keep revising until all pass, | only then the final gate: | mass production."
+    "zh": "一路改到全部過關\n才會走到最後一關\n也就是量產。",
+    "en": "Keep revising until all pass, | then you reach the final gate, | which is mass production."
    },
    "keywords": [
     "過關",
@@ -1980,17 +2247,17 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 548,
-      "y": -0.1,
-      "d": 94.0,
+      "x": 544,
+      "y": 0.33,
+      "d": 40.08,
       "elev": 32
      },
      {
       "at": "last-6",
-      "dur": 24,
-      "x": 552,
-      "y": 0.3,
-      "d": 84.0,
+      "dur": 30,
+      "x": 548,
+      "y": 0.97,
+      "d": 44.91,
       "elev": 30
      }
     ],
@@ -2041,7 +2308,7 @@
      }
     ]
    },
-   "durationSec": 3.78,
+   "durationSec": 4.74,
    "holdSec": 0.55,
    "headSec": 0.15,
    "pauseAfter": 0.55
@@ -2096,29 +2363,23 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 540,
-      "y": -0.3,
-      "d": 96.0,
-      "elev": 34
+      "x": 545,
+      "y": 1.5,
+      "d": 62.0,
+      "elev": 30
      },
      {
       "at": "send-6",
-      "dur": 24,
-      "x": 542,
-      "y": -0.3,
-      "d": 88.0,
-      "elev": 32
+      "dur": 30,
+      "x": 546,
+      "y": 1.5,
+      "d": 58.0,
+      "elev": 30
      }
     ],
     "run": [
      {
-      "id": "jLedGlow",
-      "at": "start",
-      "ramp": 12,
-      "until": "s10:start"
-     },
-     {
-      "id": "jGateGlow",
+      "id": "jLineFlow",
       "at": "start",
       "ramp": 12,
       "until": "s10:start"
@@ -2126,10 +2387,28 @@
     ],
     "labels": [
      {
-      "part": "jGate",
-      "text": "下一集：量產（示意）",
-      "en": "Next: mass production",
+      "part": "jTopChip",
+      "text": "頂面印字 A0",
+      "en": "Top print: A0",
       "color": "blue",
+      "at": "kw",
+      "until": "send",
+      "cut": true
+     },
+     {
+      "part": "jBga",
+      "text": "底面錫球",
+      "en": "Solder balls + pin 1",
+      "color": "amber",
+      "at": "send",
+      "until": "next",
+      "cut": true
+     },
+     {
+      "part": "jLine",
+      "text": "下一集：量產線",
+      "en": "Next: mass production",
+      "color": "coral",
       "at": "next",
       "until": "s9:end-3",
       "cut": true
@@ -2138,7 +2417,7 @@
     "overlay": [
      {
       "type": "section",
-      "kind": "bu-gate",
+      "kind": "bu-chat",
       "at": "voice-3",
       "until": "s10:voice-3",
       "x": 64,
@@ -2147,15 +2426,18 @@
       "h": 330,
       "avoid": false,
       "title": "留言「改版」",
-      "tag": "下一集：量產",
+      "tag": "下一集：晶片量產",
       "t": {
-       "pass": {
+       "kw": {
         "at": "kw"
        },
-       "last": {
+       "send": {
+        "at": "send"
+       },
+       "next": {
         "at": "next"
        },
-       "mass": {
+       "mp": {
         "at": "mp"
        }
       },
@@ -2182,12 +2464,14 @@
    "sources": [],
    "props": {
     "endCard": {
+     "kicker": "下一集",
      "next": "晶片量產",
      "trail": [
       "點亮、除錯、改版",
       "改版是常態"
      ],
      "comment": "改版",
+     "bubble": true,
      "logoAnim": "transparent"
     }
    }
