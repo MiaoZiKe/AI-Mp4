@@ -211,16 +211,16 @@
       "at": "start-30",
       "dur": 1,
       "x": 541,
-      "y": 0.03,
-      "d": 40.42,
+      "y": 0.44,
+      "d": 44.35,
       "elev": 36
      },
      {
       "at": "back-6",
       "dur": 24,
       "x": 540,
-      "y": 0.11,
-      "d": 39.42,
+      "y": 0.52,
+      "d": 43.49,
       "elev": 34
      }
     ],
@@ -1782,8 +1782,8 @@
       "at": "board-6",
       "dur": 30,
       "x": 538,
-      "y": -1.78,
-      "d": 49.84,
+      "y": -1.89,
+      "d": 49.81,
       "elev": 32
      },
      {
@@ -1985,16 +1985,16 @@
       "at": "start",
       "dur": 1,
       "x": 534,
-      "y": 0.23,
-      "d": 38.44,
+      "y": 0.05,
+      "d": 37.49,
       "elev": 32
      },
      {
       "at": "sound-6",
       "dur": 30,
       "x": 538,
-      "y": 0.27,
-      "d": 37.83,
+      "y": 0.14,
+      "d": 36.58,
       "elev": 30
      }
     ],
@@ -2052,7 +2052,7 @@
       "en": "Decoupling caps",
       "color": "blue",
       "at": "start+20",
-      "until": "sound",
+      "until": "sound-3",
       "cut": true
      }
     ],
@@ -2145,16 +2145,16 @@
       "at": "start",
       "dur": 1,
       "x": 540,
-      "y": 2.81,
-      "d": 57.06,
+      "y": 2.62,
+      "d": 55.08,
       "elev": 20
      },
      {
       "at": "find-6",
       "dur": 30,
       "x": 540,
-      "y": 2.82,
-      "d": 55.7,
+      "y": 2.61,
+      "d": 53.47,
       "elev": 18
      }
     ],
@@ -2314,16 +2314,16 @@
       "at": "start",
       "dur": 1,
       "x": 536,
-      "y": -0.14,
-      "d": 42.03,
+      "y": -0.32,
+      "d": 40.6,
       "elev": 40
      },
      {
       "at": "fix-6",
       "dur": 30,
       "x": 534,
-      "y": -4.06,
-      "d": 59,
+      "y": -4.29,
+      "d": 57.38,
       "elev": 42
      }
     ],
@@ -2336,19 +2336,6 @@
      }
     ],
     "labels": [
-     {
-      "part": "jSheet",
-      "text": "設計圖（示意）",
-      "en": "Design files",
-      "color": "blue",
-      "at": "fix",
-      "until": "again",
-      "cut": true,
-      "xy": [
-       780,
-       300
-      ]
-     },
      {
       "part": "jBoard",
       "text": "回頭改再投片（示意）",
@@ -2458,7 +2445,32 @@
       "elev": 32
      }
     ],
-    "run": [],
+    "run": [
+     {
+      "id": "jPowFlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "jRetFlowA",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "jRetFlowB",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "jSigFlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     }
+    ],
     "labels": [],
     "overlay": [
      {
@@ -2549,20 +2561,45 @@
       "at": "start",
       "dur": 1,
       "x": 540,
-      "y": -2.89,
-      "d": 53.64,
+      "y": -3.11,
+      "d": 51.98,
       "elev": 34
      },
      {
       "at": "rare-6",
       "dur": 30,
       "x": 541,
-      "y": -2.65,
-      "d": 51.93,
+      "y": -2.83,
+      "d": 50.47,
       "elev": 32
      }
     ],
-    "run": [],
+    "run": [
+     {
+      "id": "jPowFlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s8:start"
+     },
+     {
+      "id": "jRetFlowA",
+      "at": "start",
+      "ramp": 12,
+      "until": "s8:start"
+     },
+     {
+      "id": "jRetFlowB",
+      "at": "start",
+      "ramp": 12,
+      "until": "s8:start"
+     },
+     {
+      "id": "jSigFlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s8:start"
+     }
+    ],
     "labels": [
      {
       "part": "jChip",
@@ -2658,16 +2695,16 @@
       "at": "start",
       "dur": 1,
       "x": 544,
-      "y": 0,
-      "d": 36.71,
+      "y": -0.13,
+      "d": 35.67,
       "elev": 32
      },
      {
       "at": "last-6",
       "dur": 30,
       "x": 548,
-      "y": 0.6,
-      "d": 41.07,
+      "y": 0.46,
+      "d": 39.78,
       "elev": 30
      }
     ],
@@ -2677,6 +2714,30 @@
       "at": "last",
       "ramp": 12,
       "until": "s10:start"
+     },
+     {
+      "id": "jPowFlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s9:start"
+     },
+     {
+      "id": "jRetFlowA",
+      "at": "start",
+      "ramp": 12,
+      "until": "s9:start"
+     },
+     {
+      "id": "jRetFlowB",
+      "at": "start",
+      "ramp": 12,
+      "until": "s9:start"
+     },
+     {
+      "id": "jSigFlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s9:start"
      }
     ],
     "labels": [
@@ -2774,16 +2835,16 @@
       "at": "start",
       "dur": 1,
       "x": 545,
-      "y": -1.12,
-      "d": 25.21,
+      "y": 0.4,
+      "d": 44.0,
       "elev": 30
      },
      {
       "at": "send-6",
       "dur": 30,
       "x": 546,
-      "y": -1.2,
-      "d": 25.4,
+      "y": 0.4,
+      "d": 42.0,
       "elev": 30
      }
     ],
@@ -2802,7 +2863,7 @@
       "en": "Top print: A0",
       "color": "blue",
       "at": "kw",
-      "until": "send",
+      "until": "send-3",
       "cut": true
      },
      {
@@ -2810,7 +2871,7 @@
       "text": "底面錫球",
       "en": "Solder balls + pin 1",
       "color": "amber",
-      "at": "send",
+      "at": "send+3",
       "until": "next",
       "cut": true
      },

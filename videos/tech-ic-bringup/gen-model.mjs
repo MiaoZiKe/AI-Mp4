@@ -900,6 +900,9 @@ Object.assign(materials, {
 // 電源供應器（桌上型可調）：機身、前面板、電壓／電流顯示窗、電壓旋鈕、限流旋鈕、紅黑兩個接線柱；紅黑兩條線接到測試板
 LAY("jPow", [22, 8, JX - 18, 1]);
 BOX("jSup", "jPow", JX - 25, JX - 15.5, 0.2, 6.4, -5.4, 0.6, "supBody");
+BOX("jSupFrame", "jPow", JX - 25.1, JX - 15.4, 0.1, 6.5, 0.55, 0.62, "steel2");
+ZC("jSupLedR", "jPow", 0.2, 0.75, 1.0, JX - 16.6, 0.9, "lampR"); ZC("jSupLedG", "jPow", 0.2, 0.75, 1.0, JX - 24.0, 0.9, "lampG");
+for (let i = 0; i < 8; i++) { P({ id: `jKnTickV${i}`, layer: "jPow", shape: "box", size: [0.08, 0.5, 0.05], rot: [0, 0, i * 45], pos: [R2(JX - 22.5 + Math.sin(i * 0.785) * 0.95), R2(2.6 + Math.cos(i * 0.785) * 0.95), 0.78], mat: "steel2" }); }
 BOX("jSupFace", "jPow", JX - 24.8, JX - 15.7, 0.4, 6.2, 0.6, 0.75, "dark");
 BOX("jSupDispV", "jPow", JX - 24.0, JX - 20.6, 4.0, 5.6, 0.75, 0.85, "dispG");
 BOX("jSupDispI", "jPow", JX - 20.0, JX - 16.6, 4.0, 5.6, 0.75, 0.85, "dispG");
@@ -953,6 +956,8 @@ BOX("jCh1Tag", "jScreen", JX - 9.95, JX - 9.5, 10.4, 11.0, -9.75, -9.6, "ch1Y");
 BOX("jCh2Tag", "jScreen", JX - 9.95, JX - 9.5, 5.0, 5.6, -9.75, -9.6, "ch2G");
 P({ id: "jTrigArr", layer: "jScreen", shape: "box", size: [0.5, 0.5, 0.12], rot: [0, 0, 45], pos: [R2(JX + 9.75), 8.55, -9.65], mat: "trigO" });
 PA("jTrigLvl", "jScreen", "box", [0.5, 0.05, 0.04], Array.from({ length: 18 }, (_, i) => [R2(JX - 9.2 + i * 1.05), 8.55, -9.65]), "trigO");
+for (let i = 0; i <= 8; i++) BOX(`jTkL${i}`, "jScreen", JX - 9.95, JX - 9.55, R2(3.7 + i * 1.025) - 0.03, R2(3.7 + i * 1.025) + 0.03, -9.75, -9.6, "steel2");
+for (let i = 0; i <= 10; i++) BOX(`jTkB${i}`, "jScreen", R2(JX - 9.5 + i * 1.9) - 0.03, R2(JX - 9.5 + i * 1.9) + 0.03, 3.3, 3.7, -9.75, -9.6, "steel2");
 LAY("jSim", [18, 2, JX, -9.5]);
 LAY("jReal", [18, 2, JX, -9.5]);
 LAY("jDiff", [3, 2.4, JX + 3.75, -9.5]);
@@ -980,7 +985,7 @@ actions.jDiffBlink = { type: "pulse", parts: ["jDf", "jDf2", "jDf3", "jDf4"], co
 LAY("jBga", [8, 8, JX + 14, 2.5]);
 BOX("jBgaSub", "jBga", JX + 11, JX + 17, 0.2, 0.5, -0.5, 5.5, "sm");
 PA("jBgaBall", "jBga", "sphere", [0.2], Array.from({ length: 100 }, (_, i) => [R2(JX + 11.3 + (i % 10) * 0.6), 0.55, R2(-0.2 + Math.floor(i / 10) * 0.6)]), "solder");
-BOX("jBgaP1", "jBga", JX + 11.05, JX + 11.45, 0.5, 0.56, -0.45, -0.05, "gold");
+BOX("jBgaP1", "jBga", JX + 11.05, JX + 11.9, 0.5, 0.62, -0.45, 0.4, "gold");
 // 頂面朝上的同款晶片，印字 A0
 LAY("jTopChip", [8, 8, JX + 6, 2.5]);
 BOX("jTcSub", "jTopChip", JX + 3.0, JX + 9.0, 0.2, 0.5, -0.5, 5.5, "sm");

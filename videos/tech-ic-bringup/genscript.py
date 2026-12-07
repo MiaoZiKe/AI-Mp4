@@ -175,7 +175,7 @@ for sid_, a0_, n_ in [("s1", "start-30", 130), ("s2", "lit", 100), ("s3", "start
 def jc(sid, kind, title, tag, t, at=None): return card(sid, kind, title, tag, t, **({"at": at} if at else {}))
 LIVE = lambda at, until: [run("jPowFlow", at, until), run("jRetFlowA", at, until), run("jRetFlowB", at, until), run("jSigFlow", at, until)]
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", JX + 1, 4.0, 74.0, 36, 1), shot("back-6", JX, 3.6, 66.0, 34, 24)],
+ "shot": [shot("start-30", JX + 1, 0.44, 44.35, 36, 1), shot("back-6", JX, 0.52, 43.49, 34, 24)],
  "run": LIVE("start-30", "s2:start") + [],
  "labels": [],
  "overlay": [jc("s1", "bu-hook", "第一批晶片回來了", "示意", {"first": "first", "back": "back", "mass": "mass"}, "start")]}
@@ -189,7 +189,7 @@ P["s2"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
 P["s3"] = {"zoom": [{"to": "car", "at": CC, "dur": 1}],
  "shot": [shot("start", JX - 6, 3.0, 64.0, 32, 1), shot("sound-6", JX - 2, 2.2, 50.0, 30, 30)],
  "run": LIVE("start", "s4:start") + [run("jDecFlowL", "start", "s4:start"), run("jDecFlowR", "start", "s4:start")],
- "labels": [lab("jLed", "燈亮了（示意）", "LEDs on", "amber", "sound", "s3:end-3"), lab("jDec", "去耦電容補電", "Decoupling caps", "blue", "start+20", "sound")],
+ "labels": [lab("jLed", "燈亮了（示意）", "LEDs on", "amber", "sound", "s3:end-3"), lab("jDec", "去耦電容補電", "Decoupling caps", "blue", "start+20", "sound-3")],
  "overlay": [jc("s3", "bu-car", "新車第一次發動", "比喻", {"car": "car", "first": "first", "sound": "sound", "start": "start"})]}
 P["s4"] = {"zoom": [{"to": "debug", "at": CC, "dur": 1}],
  "shot": [shot("start", JX, 5.6, 60.0, 20, 1), shot("find-6", JX, 6.4, 50.0, 18, 30)],
@@ -199,31 +199,31 @@ P["s4"] = {"zoom": [{"to": "debug", "at": CC, "dur": 1}],
 P["s5"] = {"zoom": [{"to": "fix", "at": CC, "dur": 1}],
  "shot": [shot("start", JX - 4, 3.0, 78.0, 40, 1), shot("fix-6", JX - 6, 3.0, 70.0, 42, 30)],
  "run": [run("jBackFlow", "fix+8", "s6:start")],
- "labels": [lab("jSheet", "設計圖（示意）", "Design files", "blue", "fix", "again", xy=[780, 300]), lab("jBoard", "回頭改再投片（示意）", "Revise and re-tape-out", "amber", "again", "s5:end-3")],
+ "labels": [lab("jBoard", "回頭改再投片（示意）", "Revise and re-tape-out", "amber", "again", "s5:end-3")],
  "overlay": [jc("s5", "bu-fix", "回頭改設計，再投片", "示意", {"bug": "bug", "fix": "fix", "again": "again"})]}
 P["s6"] = {"zoom": [{"to": "rev", "at": CC, "dur": 1}],
  "shot": [shot("start", JX - 2, 0.52, 43.5, 34, 1), shot("up-6", JX - 1, -2.15, 57.2, 32, 30)],
- "run": [], "labels": [],
+ "run": LIVE("start", "s7:start"),"labels": [],
  "overlay": [jc("s6", "bu-rev", "版本：A0、A1", "示意", {"ver": "ver", "ver2": "ver2", "up": "up", "again": "again"})]}
 P["s7"] = {"zoom": [{"to": "norm", "at": CC, "dur": 1}],
  "shot": [shot("start", JX, 3.5, 70.0, 34, 1), shot("rare-6", JX + 1, 3.5, 62.0, 32, 30)],
- "run": [], "labels": [lab("jChip", "第一版（示意）", "First version", "blue", "first", "s7:end-3")],
+ "run": LIVE("start", "s8:start"), "labels": [lab("jChip", "第一版（示意）", "First version", "blue", "first", "s7:end-3")],
  "overlay": [jc("s7", "bu-norm", "改版是常態", "示意", {"first": "first", "bug": "bug", "rare": "rare", "norm": "norm"})]}
 P["s8"] = {"zoom": [{"to": "gate", "at": CC, "dur": 1}],
  "shot": [shot("start", JX + 4, 3.2, 74.0, 32, 1), shot("last-6", JX + 8, 3.5, 66.0, 30, 30)],
- "run": [run("jGateGlow", "last", "s10:start")], "labels": [lab("jGate", "最後一關（示意）", "Final gate", "blue", "last", "s8:end-3")],
+ "run": [run("jGateGlow", "last", "s10:start")] + LIVE("start", "s9:start"), "labels": [lab("jGate", "最後一關（示意）", "Final gate", "blue", "last", "s8:end-3")],
  "overlay": [jc("s8", "bu-gate", "改到過關才量產", "示意", {"pass": "pass", "last": "last", "mass": "mass"})]}
 P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}],
- "shot": [shot("start", JX + 5, -0.9, 30.0, 30, 1), shot("send-6", JX + 6, -0.9, 29.0, 30, 30)],
+ "shot": [shot("start", JX + 5, 0.4, 44.0, 30, 1), shot("send-6", JX + 6, 0.4, 42.0, 30, 30)],
  "run": [run("jLineFlow", "start", "s10:start")],
- "labels": [lab("jTopChip", "頂面印字 A0", "Top print: A0", "blue", "kw", "send"), lab("jBga", "底面錫球", "Solder balls + pin 1", "amber", "send", "next"), lab("jLine", "下一集：量產線", "Next: mass production", "coral", "next", "s9:end-3")],
+ "labels": [lab("jTopChip", "頂面印字 A0", "Top print: A0", "blue", "kw", "send-3"), lab("jBga", "底面錫球", "Solder balls + pin 1", "amber", "send+3", "next"), lab("jLine", "下一集：量產線", "Next: mass production", "coral", "next", "s9:end-3")],
  "overlay": [jc("s9", "bu-chat", "留言「改版」", "下一集：晶片量產", {"kw": "kw", "send": "send", "next": "next", "mp": "mp"})]}
 
 _tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.path.exists(_tp) else {}
 for sid_, v_ in P.items():
     for i_, sh_ in enumerate(v_.get("shot", [])):
         t_ = TUNE.get(f"{sid_}#{i_}")
-        if t_ and f"{sid_}#{i_}" not in ("s2#0", "s6#0", "s6#1"): sh_["y"], sh_["d"] = t_[0], t_[1]
+        if t_ and f"{sid_}#{i_}" not in ("s1#0", "s1#1", "s2#0", "s6#0", "s6#1", "s9#0", "s9#1"): sh_["y"], sh_["d"] = t_[0], t_[1]
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
     nid = f"s{int(sc['id'][1:]) + 1}"
