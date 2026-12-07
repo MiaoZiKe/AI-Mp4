@@ -55,6 +55,11 @@ sc_by_id = {s["id"]: s for s in script["scenes"]}
 def decode_scene(model, vocab_inv, blank, wav):
     """greedy CTC：回傳 [(字母, 秒)]（連續重複與 blank 折掉；字母沒有 blank 隔開時合併）"""
     import torch
+    # 前後補 0.3 秒靜音再解碼（12-07 IC-8：幕檔尾端只留 40ms，greedy CTC 會吃掉最後一兩個音節，例 s7「不是失敗」被解成 bushi；
+    # 補靜音後解出 bushiibai。只加靜音、不加任何語音；時間戳扣回補的長度）
+    import numpy as np
+    PAD = float(opt.get("pad", 0.3)); npad = int(PAD * SR)
+    wav = np.concatenate([np.zeros(npad, dtype=wav.dtype), wav, np.zeros(npad, dtype=wav.dtype)])
     x = (wav - wav.mean()) / (wav.std() + 1e-7)
     with torch.inference_mode():
         logits = model(torch.from_numpy(x)[None]).logits[0]
@@ -65,7 +70,7 @@ def decode_scene(model, vocab_inv, blank, wav):
         if i != prev and i != blank:
             tok = vocab_inv.get(i, "")
             if len(tok) == 1 and tok.isalpha():
-                out.append((tok, t * STRIDE / SR))
+                out.append((tok, max(0.0, t * STRIDE / SR - PAD)))
         prev = i
     return out
 
