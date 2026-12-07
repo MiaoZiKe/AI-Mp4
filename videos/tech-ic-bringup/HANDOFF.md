@@ -79,3 +79,20 @@ genscript.py（念稿／時間軸／shot_tune）、gen-model.mjs（站 j）、ru
 - 實測：12/7 16:00（太平洋午夜）已重置，小請求回 200；「12/8 16:00」是誤判。
 - 新配音：f0 147.7 Hz、56.41 秒，已備份進 git `videos/tech-ic-bringup/take/take-20261207-093329-f0147.7.orig.wav`（commit e3ecc42a）。
 - 本機沒有 torch，fa.py 對齊失敗；原始音檔已留存。對齊（`--resplit`）、run-v8 post、渲染交 GitHub Actions；r3 畫面必改與審片 ≥8 仍未做。
+
+## 第七棒交接（Opus 接手；第六棒收尾）
+- **Actions run**：https://github.com/MiaoZiKe/AI-Mp4/actions/runs/47791836257（分支 `ci/voiced/tech-ic-bringup-p2`，ci-job.txt 已指新 take；跑完看 out-preview/tech-ic-bringup-voiced-preview.mp4 與 prep.log）。
+- **配音檔（在 git）**：`videos/tech-ic-bringup/take/take-20261207-093329-f0147.7.orig.wav`（147.7 Hz、56.41 秒，額度 12/7 16:00 已重置，不要再重配）。
+- **審片現況**：最新有效分 7.3（r3），未達 8，**不算完成、不可當交件傳 Andy**。preflight 只查有審片報告不查分數，所以 Actions 會照跑，成品僅作內部檢視。
+- **r3 剩餘必改 9 項**：
+  1. 版面（壓分主因 5.5）：幀 125/150/1000/1100/1330/1470/1530 頁首下空白 180–270px，需實測上移放大。
+  2. 2D 示意卡壓低高度，實測字幕卡下緣 ≤1700。
+  3. s2 爆炸分解延長到 ≥3 秒並推近，彈簧針看得出單支針形；補過孔／疊層截面。
+  4. 3D 電源再補幾何細節（面板框線、旋鈕刻度、指示燈）。
+  5. 示波器補 CH1 標示與 V/div、time/div 刻度（3D 只能用幾何）；探棒短接地彈簧（`jPrbSpr`）要入鏡。
+  6. BGA 一號腳記號放大到縮圖可辨，否則拿掉「pin 1」標籤。
+  7. 片尾卡右下重複 logo 圈被留言泡泡壓邊，移位或拿掉。
+  8. 幀 1470↔1530、1000↔1100 近乎靜止 2–3 秒要補事件；鉤子 3→40 補明顯動態。
+  9. 「點亮」標籤往內縮 8–12px，別騎在卡片右框線上。
+- 改畫面不用重配（genscript 讀 timeline.json；shot_tune 不用重跑）。改完要由獨立子 agent 審片 ≥8 才算完成，再重推 ci/voiced 分支渲染。
+- 本機無 torch（fa 對齊要在 Actions 做）；`.venv` 只有 numpy、node_modules 已 npm ci。
