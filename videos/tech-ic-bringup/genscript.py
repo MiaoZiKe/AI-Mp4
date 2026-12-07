@@ -183,7 +183,7 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "labels": [],
  "overlay": [jc("s1", "bu-hook", "第一批晶片回來了", "示意", {"first": "first", "back": "back", "mass": "mass"}, "start")]}
 P["s2"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
- "shot": [shot("start", JX + 2, 1.2, 58.0, 46, 1), shot("board+4", JX - 2, 3.5, 70.0, 46, 30), shot("lit-6", JX - 4, 3.0, 64.0, 58, 30)],
+ "shot": [shot("start", JX + 2, 1.2, 58.0, 46, 1), shot("board-8", JX - 2, 3.5, 70.0, 46, 24), shot("lit-6", JX - 4, 3.0, 64.0, 58, 30)],
  "run": [run("jPowFlow", "power", "s3:start"), run("jRetFlowA", "power", "s3:start"), run("jRetFlowB", "power", "s3:start"), run("jSigFlow", "power", "s3:start"), run("jDecFlowL", "move", "s3:start"), run("jDecFlowR", "move", "s3:start"),
         ],
  "labels": [lab("jBoardTop", "走線層（示意）", "Trace layer", "amber", "start+24", "start+42", xy=[300, 1020]), lab("jBoardBot", "接地層（示意）", "Ground layer", "amber", "start+52", "start+66", xy=[300, 1020]), lab("jSock", "彈簧針（示意）", "Socket pins", "coral", "start+76", "board+10", xy=[300, 1020]),
@@ -221,7 +221,7 @@ P["s8"] = {"zoom": [{"to": "gate", "at": CC, "dur": 1}],
 P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}],
  "shot": [shot("start", JX + 10, 0.4, 44.0, 30, 1), shot("send-6", JX + 10, 0.4, 42.0, 30, 30)],
  "run": [run("jLineFlow", "start", "s10:start")],
- "labels": [lab("jTopChip", "頂面印字 A0", "Top print: A0", "blue", "kw", "send-3"), lab("jBga", "底面錫球", "Solder balls + pin 1", "amber", "send+3", "next"), lab("jLine", "下一集：量產線", "Next: mass production", "coral", "next", "s9:end-3")],
+ "labels": [lab("jTopChip", "頂面印字 A0", "Top print: A0", "blue", "kw", "send-3"), lab("jBga", "底面錫球", "Solder balls + pin 1", "amber", "send+3", "next"), lab("jLine", "下一集：量產線", "Next: mass production", "coral", "next", "s9:end-3", xy=[330, 1020])],
  "overlay": [jc("s9", "bu-chat", "留言「改版」", "下一集：晶片量產", {"kw": "kw", "send": "send", "next": "next", "mp": "mp"})]}
 
 # r4 必改 2（12-07 第七棒）：板子扁平，仰角 30° 左右只佔一條橫帶、頁首下空 200–320px → 這幾幕改較俯視的仰角，讓板子在畫面上變高
