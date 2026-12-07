@@ -68,3 +68,9 @@ genscript.py（念稿／時間軸／shot_tune）、gen-model.mjs（站 j）、ru
 - 配音已完成（133.3 Hz、IQR 64.7、56.17 秒真時間軸）；r3 剩餘必改已再改一輪（commit 229a138：鏡頭 TY0=150 自動解、電源面板框／指示燈／旋鈕刻度、示波器刻度、BGA 一號腳放大、留言泡泡置中、s6–s9 補流動光點）；validate／layout-check／card-overlap 皆 0 error。
 - **第四輪獨立審片被中斷沒有結果**（待審幀：`out/chk/review1.png`、`review2.png`，環境重建會消失，需重抽）。目前最新有效分數仍是 r3 的 7.3，**未達 8，不可渲染**。
 - 第六棒：重抽幀→獨立審片（寫 docs/reviews/…-r4.md）→≥8 才併 ci/voiced/tech-ic-bringup-p2 交 Actions；take 檔 `out/tech-ic-bringup-take.orig.wav` 不進 git，CI 需重新取得或重配（TTS 本輪額度已用，下次 12/8 16:00 後）。
+
+## 第六棒（12-07 16:0x 台北）結論：被音檔擋住，未改畫面、未審片、未渲染
+- 新配音原始檔 `out/tech-ic-bringup-take.orig.wav`（133.3 Hz、56.25 秒）**隨環境重建消失**：沒進 git、`public/audio/` 也沒有、GitHub Actions 沒有這支的產物。repo 內 `take/*.wav` 都是舊稿（31–38 秒），不能用。
+- timeline.json 的真時間軸仍在，但沒有對應音軌就不能做有聲成片；TTS 額度要到 12/8 16:00 才重置，本棒不重配。
+- 結果：不渲染、不傳 Andy 影片。畫面端 r3 剩餘必改仍照上面清單，等音檔取得後一併做。
+- 下一步（12/8 16:00 後）：`bash scripts/three/tts-pitch-take.sh tech-ic-bringup --max=1` → **當場把 take 備份進 git（例如 videos/tech-ic-bringup/take/take3.orig.wav）** → run-v8.sh post → 審片 ≥8 → 交 Actions。
