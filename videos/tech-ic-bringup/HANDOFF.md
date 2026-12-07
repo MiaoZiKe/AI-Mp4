@@ -74,3 +74,8 @@ genscript.py（念稿／時間軸／shot_tune）、gen-model.mjs（站 j）、ru
 - timeline.json 的真時間軸仍在，但沒有對應音軌就不能做有聲成片；TTS 額度要到 12/8 16:00 才重置，本棒不重配。
 - 結果：不渲染、不傳 Andy 影片。畫面端 r3 剩餘必改仍照上面清單，等音檔取得後一併做。
 - 下一步（12/8 16:00 後）：`bash scripts/three/tts-pitch-take.sh tech-ic-bringup --max=1` → **當場把 take 備份進 git（例如 videos/tech-ic-bringup/take/take3.orig.wav）** → run-v8.sh post → 審片 ≥8 → 交 Actions。
+
+## 第六棒更新（17:3x 台北）：額度其實已重置，配音完成
+- 實測：12/7 16:00（太平洋午夜）已重置，小請求回 200；「12/8 16:00」是誤判。
+- 新配音：f0 147.7 Hz、56.41 秒，已備份進 git `videos/tech-ic-bringup/take/take-20261207-093329-f0147.7.orig.wav`（commit e3ecc42a）。
+- 本機沒有 torch，fa.py 對齊失敗；原始音檔已留存。對齊（`--resplit`）、run-v8 post、渲染交 GitHub Actions；r3 畫面必改與審片 ≥8 仍未做。
