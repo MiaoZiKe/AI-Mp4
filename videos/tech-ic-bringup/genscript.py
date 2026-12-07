@@ -180,7 +180,7 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "labels": [],
  "overlay": [jc("s1", "bu-hook", "第一批晶片回來了", "示意", {"first": "first", "back": "back", "mass": "mass"}, "start")]}
 P["s2"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
- "shot": [shot("start", JX + 2, 3.5, 76.0, 34, 1), shot("board-6", JX - 2, 3.5, 70.0, 32, 30), shot("lit-6", JX - 8, 3.0, 64.0, 32, 30)],
+ "shot": [shot("start", JX + 2, 1.2, 58.0, 34, 1), shot("board-6", JX - 2, 3.5, 70.0, 32, 30), shot("lit-6", JX - 8, 3.0, 64.0, 32, 30)],
  "run": [run("jPowFlow", "power", "s3:start"), run("jRetFlowA", "power", "s3:start"), run("jRetFlowB", "power", "s3:start"), run("jSigFlow", "power", "s3:start"), run("jDecFlowL", "move", "s3:start"), run("jDecFlowR", "move", "s3:start"),
         ],
  "labels": [lab("jBoardTop", "走線層（示意）", "Trace layer", "amber", "start+10", "start+17", xy=[540, 310]), lab("jBoardBot", "接地層（示意）", "Ground layer", "amber", "start+20", "start+30", xy=[540, 310]), lab("jSock", "彈簧針（示意）", "Socket pins", "coral", "start+34", "board-4", xy=[540, 310]),
@@ -214,7 +214,7 @@ P["s8"] = {"zoom": [{"to": "gate", "at": CC, "dur": 1}],
  "run": [run("jGateGlow", "last", "s10:start")], "labels": [lab("jGate", "最後一關（示意）", "Final gate", "blue", "last", "s8:end-3")],
  "overlay": [jc("s8", "bu-gate", "改到過關才量產", "示意", {"pass": "pass", "last": "last", "mass": "mass"})]}
 P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}],
- "shot": [shot("start", JX + 5, 1.5, 62.0, 30, 1), shot("send-6", JX + 6, 1.5, 58.0, 30, 30)],
+ "shot": [shot("start", JX + 5, -0.9, 30.0, 30, 1), shot("send-6", JX + 6, -0.9, 29.0, 30, 30)],
  "run": [run("jLineFlow", "start", "s10:start")],
  "labels": [lab("jTopChip", "頂面印字 A0", "Top print: A0", "blue", "kw", "send"), lab("jBga", "底面錫球", "Solder balls + pin 1", "amber", "send", "next"), lab("jLine", "下一集：量產線", "Next: mass production", "coral", "next", "s9:end-3")],
  "overlay": [jc("s9", "bu-chat", "留言「改版」", "下一集：晶片量產", {"kw": "kw", "send": "send", "next": "next", "mp": "mp"})]}
@@ -223,7 +223,7 @@ _tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.pa
 for sid_, v_ in P.items():
     for i_, sh_ in enumerate(v_.get("shot", [])):
         t_ = TUNE.get(f"{sid_}#{i_}")
-        if t_ and f"{sid_}#{i_}" not in ("s2#0", "s9#0", "s9#1", "s6#0", "s6#1"): sh_["y"], sh_["d"] = t_[0], t_[1]
+        if t_ and f"{sid_}#{i_}" not in ("s2#0",): sh_["y"], sh_["d"] = t_[0], t_[1]
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
     nid = f"s{int(sc['id'][1:]) + 1}"

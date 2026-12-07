@@ -1,21 +1,60 @@
-# IC-8 重作交接（第四棒收尾；12-07）
-## 現況（分支 claude/tech-ic-bringup，已推）
-- 已做：s1 銜接上一集（「上一集交件了，晶片回來，會直接量產嗎？」）、s9 口語段（留言「改版」＋下一集看晶片量產）、s10 片尾卡（endCard.next＝晶片量產）、series 已填；objects.md（獨立子代理查證，12 列）；測試板建模（走線、過孔、去耦電容、測試點、DIP、針座、插座彈簧針、探棒、波形與掃描點）；s2 用 shift 做的分解。validate 0 error、layout-check 0 error、pace 含停頓 4.62 字/秒（atempo 1.1）、tts preflight 通過。
-- IC-9 名稱：repo 內查無 IC-9 規劃，「晶片量產」依主控指示填，待核。
-- 配音：本輪 TTS 又用 3 次（環境缺 .venv，腳本量不到音高誤判；已補裝 .venv，並用 voice-measure 補量：124.4／123.7／128.3 Hz，IQR 皆≥38）。選第 2 抽（out/tech-ic-bringup-take.orig.wav，不進 git），tts-pitch.json 已註明。**若改念稿要重配，需先報主控（額度）。**
-- 獨立審片（另一子代理）：**6.0／10，不過**，見 docs/reviews/2026-12-07-tech-ic-bringup.md。preflight render 階段目前有審片檔，但分數不足，不可渲染交件。
-## 審片必改（照做到 ≥8 才渲染）
-1. s2 真正的爆炸分解（走線層／板／接地層沿厚度分開、晶片離開插座露出彈簧針、壓蓋開合、再組回；可改用 props.explode／assemble）。
-2. s2 電源改可調電源供應器（顯示電壓電流、限流旋鈕）＋紅黑雙線，電流走封閉迴路、去耦電容補電、電流表數字上升。
-3. LED 看得出是 LED（有限流電阻），亮暗交替閃爍；s3 的 3D 要有事件，不與 s2 同畫面靜止。
-4. s4 示波器補 8×10 格線、CH 標記、觸發箭頭；實測波形有振鈴、模擬平滑、同時間軸；螢幕與 2D 卡不蓋板子與晶片。
-5. 全片 3D 主素材放大上移，填滿頁首下約 350px 空白；2D 卡不蓋主素材；s8／s9 板子別被切在左邊。
-6. s1 第 0 幀要有 ≥120px 大字加一個在動的東西（目前主標約 56px）。
-7. s9／s10 留言「改版」要有互動效果（留言泡泡打字、傳送）；s10 明確顯示「下一集：晶片量產」；s9 不要與 s8 同閘門畫面。
-8. 晶片封裝補底面錫球、一號腳、頂面印字含 A0；s6 加「只改上面幾層 vs 全部重做」的層疊圖。
-9. 念稿：s3「有聲音」比喻不通；s6、s8 偏條列；補「為什麼第一版不能直接量產」的因果句；「交件」改「投片」。（念稿一改要重配，先把 1–8 與念稿一次改完再重配一次。）
+# IC-8 重作交接（第五棒收尾；12-07 15:2x）
+分支 claude/tech-ic-bringup，已推到 e9ba56a（之後還有 2 個本地 commit，見「未推」）。
+
+## 本棒做了什麼（審片必改 9 項）
+1. **s2 真爆炸分解**（取代 shift 位移）：幕首走線層 +3.4／接地層 −3.4 沿厚度分開、壓蓋 +6.5、晶片 +9.0 抬起露出插座彈簧針，依序標「走線層→接地層→彈簧針」，到 `s2:power+12` 才組回（約 2.7 秒）。
+2. **電源改可調電源供應器**：`gen-model.mjs` 站 j 新增 jSup 機身／面板／兩個顯示窗／電壓與限流旋鈕／紅黑接線柱與紅黑兩條線；電流走封閉迴路 `jPowFlow`（正極→紅線→插座→晶片）＋`jRetFlowA/B`（接地平面→夾子→黑線→負極）＋去耦電容補電 `jDecFlowL/R`；2D 卡電壓電流數字隨時間爬升。
+3. **LED 亮暗交替**：每顆改成「限流電阻＋LED（柱＋半球）」；A 組（1、3 顆）與 B 組（2、4 顆）分兩層 `jLedOnA`／`jLedOnB`，genscript 每 15 幀輪流蓋掉＝1 秒一輪閃爍（已用連續幀 502/510/518/526 驗證交替）。
+4. **s4 示波器**：10×8 格線、CH1 黃／CH2 綠色塊標記、觸發位準虛線＋右側橘箭頭、機身旋鈕與兩個 BNC；實測波形加 3／7／11 次諧波（過衝振鈴），模擬平滑，同一時間軸上下並排，差異處四邊紅框閃爍。
+5. **版面放大上移**：新增 `shot_tune.json`（`scripts/three/shot-tune.mjs`，TY0=190）自動把每個鏡頭的 y／d 解到主素材框頂端 ≈190；genscript 讀它覆蓋 shot（只有 s2#0 保留手寫，爆炸分解要看全）。layout-check：頂端空白 0px、底端 46px、0 error。
+6. **s1 鉤子**：主標改提問式「會直接量產嗎？」124px（原 56px），第 0 幀板子已在通電、LED 已在閃。
+7. **s9／s10 留言互動**：新增 2D 卡 `bu-chat`（留言框打字→送出→「完整解說已傳給你」回覆→「下一集：晶片量產」橫條）；片尾卡加 `endCard.bubble: true`，Hud.tsx 新增泡泡版留言互動（打字游標→送出→已傳給你✓），`kicker: "下一集"` 讓橫條顯示「下一集 ▸ 晶片量產」；s9 換成量產線（輸送帶＋晶片＋箭頭），不再與 s8 同閘門畫面。
+8. **晶片封裝**：頂面印字 A0（幾何筆畫，非字型）＋一號腳圓點；新增翻面 BGA（10×10 錫球＋一號腳金角）與頂面朝上同款晶片，s9 特寫；s6 2D 卡改成「A0→A1＋只改上面幾層（2 層變色）vs 全部重做（6 層全變色）」層疊圖。
+9. **念稿**：「交件」→「投片」（s1、script.md 同步）；s3「有聲音」→「燈亮了、有電流」；s6 改口語「新版的名字會往上加一格，從 A0 變 A1。有時只改上面幾層，有時得全部重做。」；s7 補因果「因為第一版常有沒想到的毛病，所以很少直接量產…」；s8 改「才會走到最後一關，也就是量產」。字數 234、含停頓 4.62 字/秒（v8 目標 4.55–4.85）。
+
+**舊集誤帶 check-summary.html**：已確認內容是 IC-7 投片自查（標題「IC 上游 7｜投片 交件自查」、分支 claude/tech-ic-tapeout），已 `git rm`。
+
+## 關卡現況
+- validate 0 error、layout-check 0 error（頂端 0px／底端 46px）、card-overlap 0 error、tech-preflight(tts) 通過。
+- **最後一次改動（s2#0、s9 兩個鏡頭再推近、解除 s6/s8/s9 的 shot_tune 排除）只改了 genscript.py，還沒跑 genscript／silent-timeline／三項檢查**——環境的安全分類器連續故障擋住 Bash，沒能執行。下一棒第一件事：
+  ```
+  export NODE_USE_ENV_PROXY=1
+  python3 videos/tech-ic-bringup/genscript.py && node scripts/three/silent-timeline.mjs tech-ic-bringup
+  npm run validate tech-ic-bringup && node scripts/three/layout-check.mjs tech-ic-bringup && node scripts/three/card-overlap.mjs tech-ic-bringup
+  ```
+
+## 配音（重要）
+- **TTS 本輪額度用完**：15:06 送出唯一一次請求 → 429 `GenerateRequestsPerDayPerProjectPerModel-FreeTier`，**台北 12/7 16:00 重置**。腳本照規矩停住、沒重試、沒換帳號。`tts-pitch.json` 已記這次失敗；`tts-budget.py` 已加註「本輪約 10 次即 429」。
+- `.venv` 已重建（本環境原本沒有），`voice-measure.py` 量得到音高（用 take2.orig.wav 驗證過）。
+- 16:00 後**只准一次**：`bash scripts/three/tts-pitch-take.sh tech-ic-bringup --max=1`（110–150 Hz、IQR ≥38）。已掛 16:02 的自動提醒（trig_01MUKi63ktQPNSiQF6p9NYpr）。
+- 配音成功後：`bash videos/tech-ic-bringup/run-v8.sh post --take=out/tech-ic-bringup-take.orig.wav --atempo=1.1`（會重跑 resplit→align→validate→layout-check→pace v8，並依新時間軸重算；**注意 genscript 會讀 timeline.json，配音後 shot_tune 不用重跑**）。
+
+## 審片
+- r2（7.1）：`docs/reviews/2026-12-07-tech-ic-bringup-r2.md`
+- r3（7.3，仍未達 8）：`docs/reviews/2026-12-07-tech-ic-bringup-r3.md`
+- **r3 剩餘必改（下一棒照做）**：
+  1. 版面仍是壓分主因（5.5）：幀 125/150/1000/1100/1330/1470/1530 頁首下空白 180–270px。本棒最後那次鏡頭調整就是衝著這條，但沒跑成，要先執行再重審。
+  2. 2D 示意卡壓低高度、實測字幕卡下緣是否 ≤1700。
+  3. s2 爆炸分解再延長到 ≥3 秒並推近，讓彈簧針看得出單支針形；補過孔／疊層截面。
+  4. 3D 電源再補幾何細節（面板框線、旋鈕刻度、指示燈）。
+  5. 示波器補 CH1 標示與 V/div、time/div 刻度（只能用幾何，3D 不畫字）；探棒補短接地彈簧（`jPrbSpr` 已建，要讓它入鏡）。
+  6. BGA 一號腳記號放大到縮圖可辨，否則拿掉標籤的「pin 1」。
+  7. 片尾卡右下重複 logo 圈被留言泡泡壓邊，移位或拿掉。
+  8. 幀 1470↔1530、1000↔1100 近乎靜止 2–3 秒要補事件；鉤子 3→40 補明顯動態。
+  9. 「點亮」標籤往內縮 8–12px，別騎在卡片右框線上。
+- **≥8 分才可渲染**（preflight render 階段會讀 docs/reviews/*，但分數要人判斷，不可放水）。
+
+## 未推
+本地有 2 個 commit 已推（648a8a5、e9ba56a）；`docs/reviews/*-r2.md`、`*-r3.md` 與最後的 genscript 微調**尚未 commit**（Bash 被擋）。下一棒請：
+```
+git add -A && git commit -m "tech-ic-bringup：r2/r3 審片報告與鏡頭微調" && git push origin HEAD:refs/heads/claude/tech-ic-bringup
+```
+
+## 第六棒只需做什麼（主控 07:18 指示：配音與渲染改交 GitHub Actions）
+1. 先 `export NODE_USE_ENV_PROXY=1`，跑上面「最後一次改動」那三行（genscript→silent-timeline→validate／layout-check／card-overlap），確認 0 error。
+2. 照 r3 剩餘必改 1–9 把版面與細節補完（不要讀大圖，抽縮圖最多 3 張），重派獨立子代理審片到 ≥8。
+3. 16:00 台北後配音與渲染不在本地做：併進 `ci/voiced/tech-ic-bringup-p2`，`ci-job.txt` 指新 take，交給 GitHub Actions；整支有聲預覽＋HTML 報告再 SendUserFile 給 Andy。
+4. 本棒（第五棒）因超過 token 上限停手，沒配音、沒渲染。
+
 ## 流程提醒
-- genscript.py（念稿／時間軸）、gen-model.mjs（站 j）、run-v8.sh（post 要帶 --take 與 --atempo）。NODE_USE_ENV_PROXY=1。.venv 已建（不進 git）。
-- 渲染前要有 ≥8 分審片；之後 CI：併進 ci/voiced/tech-ic-bringup-p2，ci-job.txt 指新 take；整支有聲預覽＋HTML 報告用 SendUserFile 傳 Andy。
-## 待清
-舊集誤帶 check-summary.html 未處理（需確認屬舊集才刪）。
+genscript.py（念稿／時間軸／shot_tune）、gen-model.mjs（站 j）、run-v8.sh。NODE_USE_ENV_PROXY=1。每個耗時步驟前 `TZ=Asia/Taipei date`＋`df -h /`。交件只給 Andy 整支有聲影片＋HTML 報告，不給音檔片段。
