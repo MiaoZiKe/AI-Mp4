@@ -46,6 +46,16 @@ json.dump(d,open(p,"w"),ensure_ascii=False,indent=1); open(p,"a").write("\n")
 PY
 }
 
+# 2026-12-07 IC-8：新配音原檔隨環境重建消失、額度又用完而無法渲染 → 收下（或選中）的原始錄音一律立刻備份進 git 並推上去。
+backup_take() { # file f0
+  local D=$V/take; mkdir -p "$D"
+  local B="$D/take-$(date +%Y%m%d-%H%M%S)-f0$2.orig.wav"
+  cp "$1" "$B" && git add -f "$B" "$PJ" 2>/dev/null
+  git commit -q -m "$SLUG：配音原始錄音備份（f0 $2 Hz，額度珍貴，勿遺失）" -- "$B" "$PJ" 2>/dev/null \
+    && for i in 1 2 3 4; do git push -q origin HEAD:"$(git rev-parse --abbrev-ref HEAD | grep -v '^HEAD$' || echo claude/$SLUG)" 2>/dev/null && { echo "✔ 原始錄音已備份並推送：$B"; return 0; }; sleep $((i*3)); done
+  echo "⚠️ 原始錄音備份未推送成功，請手動 git push：$B"
+}
+
 BEST=""; BESTF=""; BESTD=999
 for N in $(seq 1 "$MAX"); do
   echo "▶ 第 $N 次配音（TTS 請求 1 次）：$(TZ=Asia/Taipei date '+%H:%M:%S')"
@@ -63,6 +73,7 @@ for N in $(seq 1 "$MAX"); do
     cp "$RAW" out/$SLUG-take.orig.wav
     record "$N" "$F" "$SEC" 1 "out/$SLUG-take.orig.wav" "合格"
     close_run "out/$SLUG-take.orig.wav" "$F" "accepted"
+    backup_take "out/$SLUG-take.orig.wav" "$F"
     echo "✔ 第 $N 次 f0Median $F Hz（${SEC}s）合格 → out/$SLUG-take.orig.wav"; exit 0
   fi
   REJ=out/$SLUG-take-reject-$N.wav; cp "$RAW" "$REJ"
@@ -73,5 +84,6 @@ done
 [ -z "$BEST" ] && { echo "✖ 沒有任何可用的錄音"; exit 1; }
 cp "$BEST" out/$SLUG-take.orig.wav
 close_run "$BEST" "$BESTF" "fallback-closest"
+backup_take "out/$SLUG-take.orig.wav" "$BESTF"
 echo "⚠️ $MAX 次都不在 $LO–$HI Hz，選最接近 $BASE Hz 的 $BEST（$BESTF Hz）→ out/$SLUG-take.orig.wav；make-tech.sh 需加 --allow-pitch"
 exit 3

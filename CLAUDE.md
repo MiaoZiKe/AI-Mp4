@@ -173,6 +173,10 @@ Background、Header、Subtitle、EndCard、TermCard、FlowRow、CompareSplit、B
 - 開工前必讀：`docs/channels/tech-andy-fixes.md`（逐條自查）、`docs/prompts/tech-旁白金手指.md`（鎖定值）。交件報告要附音高中位數、IQR、含停頓字/秒。
 - Andy 要的是**男聲**：音高超出 150 Hz 或聽起來不像男聲，一律重配，不得靠後製加速或轉成「差不多」放行。
 
+## 配音原檔必須當場備份進 git（2026/12/07 IC-8 教訓）
+- 配音額度很貴；環境重建會清掉 `out/`、`public/audio/`。tts-pitch-take.sh 收下的錄音會自動複製到 `videos/<slug>/take/` 並 commit＋push；若顯示「⚠️ 備份未推送」，當下就手動推。其他腳本產生的配音（含使用者上傳的）也一樣：拿到就 `git add -f` 推上去，再做別的事。
+- 沒推上去的音檔不算存在；交接文件要寫音檔在 git 的路徑。
+
 ## 科技片製作門檻（Andy 2026/12/07「最後一次說明」；再犯＝直接處理該 Agent）
 一頁版在 `docs/channels/tech-gate-card.md`（每支開工必讀，只讀這一頁），完整歷史在 `docs/channels/tech-andy-fixes.md`，程式擋在 `scripts/three/tech-preflight.mjs`（配音前、渲染前自動跑，缺項不准往下）。
 1. **開頭鉤子試問法**：3 秒內抓住觀眾；若是系列片，開頭要銜接上一集（例：「上一集檔案交出去了，……？」），第一句仍是提問；封面主句是提問、無小字。
