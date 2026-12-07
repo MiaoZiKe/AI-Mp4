@@ -858,6 +858,10 @@ LAY("jBoard", [20, 12, JX, -1]);
 BOX("jBoardB", "jBoard", JX - 10, JX + 10, 0.12, 0.5, -7, 5, "pcb");
 BOX("jSock", "jBoard", JX - 2.4, JX + 2.4, 0.5, 0.8, -3.4, 1.4, "dark");
 PA("jSockPin", "jBoard", "cyl", [0.12, 0.06], Array.from({ length: 25 }, (_, i) => [R2(JX - 1.8 + (i % 5) * 0.9), 0.81, R2(-2.8 + Math.floor(i / 5) * 0.9)]), "padAu");   // 插座彈簧針（晶片拿開才看得到）
+// r4 必改 4（12-07）：彈簧針做成看得出單支的細針＋圓針頭；平常縮在插座裡（頂端 0.8 以下），s2 晶片抬起時整層上移 0.7（沒被壓的彈簧針會伸長）
+LAY("jPogo", [5, 5, JX, -1]);
+PA("jPogoBody", "jPogo", "cyl", [0.1, 0.6], Array.from({ length: 25 }, (_, i) => [R2(JX - 1.8 + (i % 5) * 0.9), 0.45, R2(-2.8 + Math.floor(i / 5) * 0.9)]), "chrome");
+PA("jPogoTip", "jPogo", "sphere", [0.17], Array.from({ length: 25 }, (_, i) => [R2(JX - 1.8 + (i % 5) * 0.9), 0.72, R2(-2.8 + Math.floor(i / 5) * 0.9)]), "padAu");
 PA("jBoardPad", "jBoard", "box", [0.6, 0.1, 0.6], Array.from({ length: 8 }, (_, i) => [R2(JX - 8.4 + i * 2.4), 0.55, 3.6]), "padAu");
 PA("jHole", "jBoard", "cyl", [0.35, 0.6], [[-9.2, -6.2], [9.2, -6.2], [-9.2, 4.2], [9.2, 4.2]].map(([x, z]) => [R2(JX + x), 0.3, z]), "rubber");   // 固定孔
 // 電源：粗銅走線，從電源接頭到插座
@@ -990,12 +994,12 @@ BOX("jBgaP1", "jBga", JX + 11.05, JX + 11.9, 0.5, 0.62, -0.45, 0.4, "gold");
 LAY("jTopChip", [8, 8, JX + 6, 2.5]);
 BOX("jTcSub", "jTopChip", JX + 3.0, JX + 9.0, 0.2, 0.5, -0.5, 5.5, "sm");
 BOX("jTcLid", "jTopChip", JX + 3.6, JX + 8.4, 0.5, 0.95, 0.1, 4.9, "lid");
-P({ id: "jTcA1", layer: "jTopChip", shape: "box", size: [0.2, 0.03, 1.7], rot: [0, 16, 0], pos: [R2(JX + 5.4), 0.96, 2.6], mat: "silk" });
-P({ id: "jTcA2", layer: "jTopChip", shape: "box", size: [0.2, 0.03, 1.7], rot: [0, -16, 0], pos: [R2(JX + 5.95), 0.96, 2.6], mat: "silk" });
+P({ id: "jTcA1", layer: "jTopChip", shape: "box", size: [0.2, 0.03, 1.7], rot: [0, -16, 0], pos: [R2(JX + 5.4), 0.96, 2.6], mat: "silk" });
+P({ id: "jTcA2", layer: "jTopChip", shape: "box", size: [0.2, 0.03, 1.7], rot: [0, 16, 0], pos: [R2(JX + 5.95), 0.96, 2.6], mat: "silk" });
 BOX("jTcA3", "jTopChip", JX + 5.45, JX + 5.9, 0.95, 0.98, 2.75, 2.95, "silk");
 BOX("jTc01", "jTopChip", JX + 6.6, JX + 7.6, 0.95, 0.98, 1.7, 1.9, "silk"); BOX("jTc02", "jTopChip", JX + 6.6, JX + 7.6, 0.95, 0.98, 3.3, 3.5, "silk");
 BOX("jTc03", "jTopChip", JX + 6.6, JX + 6.8, 0.95, 0.98, 1.7, 3.5, "silk"); BOX("jTc04", "jTopChip", JX + 7.4, JX + 7.6, 0.95, 0.98, 1.7, 3.5, "silk");
-P({ id: "jTcP1", layer: "jTopChip", shape: "cyl", size: [0.32, 0.03], pos: [R2(JX + 3.9), 0.96, 0.5], mat: "silk" });
+P({ id: "jTcP1", layer: "jTopChip", shape: "cyl", size: [0.55, 0.04], pos: [R2(JX + 4.0), 0.97, 0.6], mat: "ink" });
 // 量產線預告（s9）：輸送帶上排一列同款晶片，箭頭沿帶子前進
 LAY("jLine", [36, 6, JX, -6]);
 BOX("jBelt", "jLine", JX - 18, JX + 18, 0.3, 0.7, -8.5, -4.5, "belt");

@@ -47,7 +47,7 @@ const Power: React.FC<P> = ({ o, f, k }) => {
     {[0, 1, 2, 3].map((i) => <Led key={i} x={450 + i * 80} y={CT + 150} lit={lt > 0.5 && (ph + i) % 2 === 0 ? 1 : 0} />)}
     <Lbl x={130} y={CT + 244} t="可調電源" a={pw} anchor="middle" />
     <Lbl x={580} y={CT + 244} t="電流走一圈回來" a={mv} anchor="middle" />
-    <Pill x={800} y={CT + 100} w={140} t="點亮" a={lt} px={38} />
+    <Pill x={792} y={CT + 100} w={140} t="點亮" a={lt} px={38} />
   </Sv></Card>);
 };
 const Car: React.FC<P> = ({ o, f, k }) => {
