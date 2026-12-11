@@ -101,6 +101,7 @@ P["s5"] = {"zoom": [{"to": "sense", "at": "start+2", "dur": 1}],
  "overlay": [card("s5", "mc-cd-sns", "讀水位：電路圖", "示意", {"lv": "s5:start+2", "air": "s5:start+8", "sens": SN, "adc": at_off(SN, 16), "core": at_off(SN, 32)},
                   at="start+2", until="s6:start", y=1216, h=180)]}
 
+# 註：flow 光點不受層隱藏影響，馬達路（fDrv）的光點從鏡二 SH2 才開跑（滿速進場），到 STOP 起 24 幀慢下來停住；卡片與滾筒照 motor cue。
 # ═════ s6 控制（兩鏡錯開）：鏡一 閥路推近（光耦合→TRIAC→交流線圈 L／N、活塞吸起、水往下落、水位逐階上升、水位到了閥關）
 #      → 鏡二 馬達路（PWM→閘極驅動→逆變橋→三相→馬達轉＋電流回授）→ 計時器到點全停 → 緩推收束 ═════
 VA, MO = "s6:valve", "s6:motor"
@@ -120,11 +121,11 @@ P["s6"] = {"zoom": [{"to": "drive", "at": "start+2", "dur": 1}],
          run("fInPipe", at_off(VA, 6), VCLOSE, ramp=4), run("fFallPipe", at_off(VA, 10), VCLOSE, ramp=4),
          run("fTimer", VA, STOP, ramp=1, speed=TSPEED),
          run("fSpin", MO, STOP, ramp=36),
-         run("fPwm", at_off(MO, -6), STOP, ramp=4), run("fGdHi", at_off(MO, -4), STOP, ramp=3),
-         run("fGH", at_off(MO, -4), STOP, ramp=4), run("fGL", at_off(MO, -4), STOP, ramp=4),
+         run("fPwm", SH2, STOP, ramp=24), run("fGdHi", at_off(MO, -4), STOP, ramp=3),
+         run("fGH", SH2, STOP, ramp=24), run("fGL", SH2, STOP, ramp=24),
          run("fSwA", at_off(MO, -2), STOP, ramp=4), run("fSwB", at_off(MO, -2), STOP, ramp=4),
-         run("fPhF0", MO, STOP, ramp=6), run("fPhF1", MO, STOP, ramp=6), run("fPhF2", MO, STOP, ramp=6),
-         run("fFb", at_off(MO, 8), STOP, ramp=6), run("fFbHi", at_off(MO, 8), STOP, ramp=6),
+         run("fPhF0", SH2, STOP, ramp=24), run("fPhF1", SH2, STOP, ramp=24), run("fPhF2", SH2, STOP, ramp=24),
+         run("fFb", SH2, STOP, ramp=24), run("fFbHi", at_off(MO, 8), STOP, ramp=6),
          run("fStopHi", STOP, "s7:start", ramp=3)],
  "labels": [lab("fTriac", "TRIAC 開閥", "TRIAC opens the valve", "amber", "start+4", at_off(SH2, -2), xy=[540, 330]),
             lab("fMotor", "逆變橋轉馬達", "Inverter bridge drives the motor", "amber", at_off(SH2, 2), "s7:start", xy=[620, 330])],
