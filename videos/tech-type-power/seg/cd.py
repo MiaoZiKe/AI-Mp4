@@ -77,7 +77,7 @@ DX, EX = D_["X"], E_["X"]
 # r6 s4 第 2 鏡（pace 放寬 3 鏡／每鏡 ≥60 幀）：start+150 起鏡頭先停在拆開全景（每 2 幀一個同位置關鍵格＝同一鏡、不動），
 #   到 PRE（組回開始）才慢推到主機板晶片位置（組回中心），合體後停到 PSW；這樣手機零件表卡還在時物件不壓卡。
 D_B = (DX + ev("D_X1", 0.3), ev("D_Y1", 5.85), ev("D_D1", 70.0), ev("D_E1", 12))
-PUSH4 = [shot(f"s4:start+{150 + 2 * i}", *D_B, 2) for i in range(18)] + [shot("s4:start+186", DX + ev("D_PX", -0.6), ev("D_PY", 8.4), ev("D_PD", 42.0), ev("D_PE", 12), int(ev("D_PDUR", 22)))]
+PUSH4 = [shot(f"s4:start+{150 + 2 * i}", *D_B, 2) for i in range(int(ev("D_PH", 14)))] + [shot(f"s4:start+{150 + 2 * int(ev("D_PH", 14))}", DX + ev("D_PX", -0.6), ev("D_PY", 8.1), ev("D_PD", 45.0), ev("D_PE", 12), int(ev("D_PDUR", 22)))]
 P = {}
 P["s4"] = {"zoom": [{"to": "pmic", "at": C, "dur": 1}],
  "pace": {"maxShots": 3, "shotMin": 60},
