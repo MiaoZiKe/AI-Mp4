@@ -44,3 +44,6 @@
   ```
 - 抽幀走 Actions（方法同 T-3 SEGMENTS.md 第七節）：`gh api -X POST repos/MiaoZiKe/ai-mp4/actions/workflows/tech-checks.yml/dispatches -f ref=main -f 'inputs[ref]=claude/tech-type-mcu' -f 'inputs[slug]=tech-type-mcu' -f 'inputs[stage]=silent' -f 'inputs[frames]=…'`，取圖 `git fetch --depth 1 origin ci/frames/tech-type-mcu-<run_id> && git archive FETCH_HEAD | tar -x -C <dir>`。
 - 注意：工作目錄的 `public/logos/nuvoton.png` 被別人改過（582×76 RGBA，未 commit），段 E／F 做公司卡時請確認哪一版是官方原檔。
+  - 12-11 CHK r1（chk/AB.md：A ⑥7、B ③7 ⑤7）一次修完（09bf6d6）：s1 改念「上一集電分好了，誰叫洗衣機動？」（script.md 念稿＋幕表、封面「誰叫洗衣機動？」），s1 縮成 0–115 幀；電源線移到右側中下段、棕 L／藍 N 拉開 0.6、線粗 0.11、電流點 0.15＋拖尾；MCU 拆開 cBot 0.25／cLead 1.55／cWire 2.75／cDie 3.95／cTop 7.1，金線單獨金色高亮（cHiWire）；晶粒三組改綁 cue（核心＝MC+2，MC＝s3:calc+6；記憶體＝mem；周邊＝io），亮了留到組回 R＝s3:io+62，深藍／深青／深橘；「三合一」標籤 R+8→s4:start（362–432）；洗衣機組距改 E0+2 起、組回 8 幀，組回停 30 幀到 MC。時間軸總長 56.13 秒。
+    - 關卡全 0（hook-gate、validate、layout-check、card-overlap、label-object-check 全片、--gap、--pipes）；Actions run 48748509241（sha 09bf6d6 相符，gates 0 個 ✖）→ out-preview/tech-type-mcu/A、B 重抽。
+    - 仍為取捨：周邊與接腳高亮「亮了留著」（三組會同時亮，但各自顏色），MCU 切入比「運算」晚 6 幀（洗衣機組回要先停滿 1 秒）。
