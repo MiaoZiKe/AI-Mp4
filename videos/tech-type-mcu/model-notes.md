@@ -1,6 +1,6 @@
 # tech-type-mcu model 速查（gen-model.mjs 產生，勿手改）
 
-零件 687、層 56、動作 106、錨點 20。
+零件 687、層 59、動作 109、錨點 19。
 
 ## a｜洗衣機（s1 主視覺＋s2 爆炸）（段 ab）
 - layers：aFloor、aBase、aSideL、aSideR、aBack、aTop、aFront、aTub、aMotor、aBoard、aCord
@@ -22,21 +22,21 @@
 
 ## d｜s4 管家＋快洗鍵→MCU 接腳（段 cd）
 - layers：dFloor、dBut、dTick、dMain、dBtn
-- actions：dBreath、dSig、dPadHi、dPinHi、dMcuGlow、dRow0Hi、dLcdBlink
+- actions：dBreath、dSig、dPadHi、dPinHi、dMcuGlow、dRow0Hi、dLcdBlink、dLink、dRow1Hi、dRow2Hi、dRow3Hi
 - anchors：dButler、dMcu
 - info.D：{"X":500,"CY":3.1}
 
 ## e｜s5 壓力式水位感測器→ADC→核心（段 cd）
-- layers：eFloor、eMain、eW0、eW1、eW2、eW3、eW4、eW5
-- actions：eWaterPipe、eAirPipe、eSig、eDig、eDiaHi、eAdcHi、eCoreHi
+- layers：eFloor、eMain
+- actions：eAirPipe、eSig、eDig、eDiaHi、eAdcHi、eCoreHi
 - anchors：eSens、eAdc
-- info.E：{"X":600,"CY":5.6,"LV":6}
+- info.E：{"X":600,"CY":5.6}
 
 ## f｜s6 光耦合→TRIAC→進水閥、PWM→逆變橋→馬達（段 cd）
-- layers：fFloor、fMain、fPlg
-- actions：fLFlow、fCFlow、fNFlow、fGate、fLight、fGate2、fSpin、fPwm、fGH、fGL、fPhF0、fPhF1、fPhF2、fFb、fSwA、fSwB、fLedHi、fTriHi、fCoilHi、fTimer、fStopHi、fMcuGlow、fGdHi、fInPipe、fFallPipe
-- anchors：fTriac、fBridge、fMcu
-- info.F：{"X":700,"CY":6}
+- layers：fFloor、fCore、fValve、fDrv、fMot、fPlg、fW0、fW1、fW2、fW3、fW4、fWtr
+- actions：fLFlow、fCFlow、fNFlow、fGate、fLight、fGate2、fSpin、fPwm、fGH、fGL、fPhF0、fPhF1、fPhF2、fFb、fSwA、fSwB、fFbHi、fLedHi、fOptoHi、fCoilHi、fTimer、fStopHi、fGdHi、fInPipe、fFallPipe
+- anchors：fTriac、fMotor
+- info.F：{"X":700,"CY":6,"LV":5}
 
 ## g｜s7 不求快：手機晶片 vs MCU（段 ef）
 - layers：gFloor、gPhone、gMcu、gMChip、gMXt、gMHdr

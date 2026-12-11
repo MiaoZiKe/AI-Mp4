@@ -166,11 +166,16 @@ function stationD() {
   BLINK("dMcuGlow", ["dMcuB"], { glow: 0.3, freq: 1.2 });
   HI("dRow0Hi", ["dRow0"], { glow: 0.8 });
   BLINK("dLcdBlink", ["dLcd"], { color: "cdLcdC", glow: 0.5, freq: 1.0 });
+  // MCU 左排第 2 腳→板邊→往前→步驟表右下（訊號線：MCU 照這張表做事）
+  const lk = [[R2(MX - 0.73), R2(MY + us[1]), -0.48], [X + 0.4, R2(MY + us[1]), -0.48], [X + 0.4, 2.35, 0.66], [R2(cx1 - 0.02), 2.35, 0.66]];
+  WIRE("dLinkW", "dMain", lk, 0.035, "cuB");
+  FLOW("dLink", "dMain", lk, "cdSigC", { v: 1.4, size: 0.09, n: 4 });
+  [1, 2, 3].forEach((i) => HI(`dRow${i}Hi`, [`dRow${i}`], { glow: 0.55 }));
   Object.assign(anchors, { dButler: A("dBut", [bx, 5.1, 0], 0, -90), dMcu: A("dMain", [MX, MY + 0.8, -0.4], 0, -90) });
   info.D = { X, CY: 3.1 };
 }
 
-// ═════ 站 e：壓力式水位感測（電路圖）：桶（正面）＋水位逐步上升＋氣室＋導氣管＋壓力感測器＋MCU（ADC→核心）═════
+// ═════ 站 e：壓力式水位感測（電路圖）：桶（正面）＋靜止低水位＋氣室＋導氣管＋壓力感測器＋MCU（ADC→核心）═════
 function stationE() {
   const X = 600;
   FLOOR("e", X);
@@ -180,9 +185,6 @@ function stationE() {
   P({ id: "eTub", layer: "eMain", shape: "tube", size: [RO, RI, TD], pos: [TX, TY, 0], mat: "steelCut" });
   P({ id: "eTubB", layer: "eMain", shape: "cyl", size: [RO, 0.08], pos: [TX, TY, -TD / 2], mat: "steelCut" });
   P({ id: "eTubLip", layer: "eMain", shape: "tube", size: [RO + 0.06, RI - 0.12, 0.1], pos: [TX, TY, TD / 2], mat: "steel2" });
-  // 進水管（從上方進桶，水往下落）
-  VC("eInlet", "eMain", 0.17, TY + RO - 0.05, 9.6, "pipeCl", { x: TX, z: 0 });
-  VC("eInletC", "eMain", 0.22, TY + RO - 0.1, TY + RO + 0.15, "steel2", { x: TX, z: 0 });
   // 桶底下方小氣室（半透明）＋頸管；導氣管（柔軟透明）沿右側往上到壓力感測器
   const CHX = X - 1.0, CH0 = 2.25, CH1 = 3.0, neckTop = R2(TY - Math.sqrt(RI * RI - (CHX - TX) ** 2) + 0.05);
   BOX("eCham", "eMain", CHX - 0.38, CHX + 0.38, CH0, CH1, -0.32, 0.32, "pipeCl");
@@ -219,181 +221,178 @@ function stationE() {
   P({ id: "ePinA", layer: "eMain", shape: "box", size: [0.12, 0.26, 0.08], pos: [pin, R2(MY + MH + 0.11), -0.05], mat: "steel2" });
   const sl = [[SX, SY - 0.85, -0.2], [SX, 6.3, -0.2], [pin, 6.3, -0.2], [pin, R2(MY + MH + 0.22), -0.05]];
   WIRE("eSigW", "eMain", sl, 0.04, "cuB");
-  // ── 水（每一階一層，由低到高接力出現；桶裡的水＋氣室裡被擠上來的一小段）
-  const LV = [-1.95, -1.7, -1.45, -1.2, -0.95, -0.7];
-  LV.forEach((ys, i) => {
-    LAY(`eW${i}`, [4.2, 2.4, TX, 0]);
-    P({ id: `eWat${i}`, layer: `eW${i}`, shape: "poly", pts: SEGPTS(RI - 0.04, ys), size: [RI, RI, TD - 0.2], pos: [TX, TY, 0], mat: "water" });
-    BOX(`eWch${i}`, `eW${i}`, CHX - 0.33, CHX + 0.33, CH0 + 0.05, CH0 + 0.12 + 0.07 * i, -0.27, 0.27, "water");
-    VC(`eWnk${i}`, `eW${i}`, 0.09, CH1, neckTop, "water", { x: CHX, z: 0 });
-  });
+  // ── 水：閥還沒開，桶底只有靜止的低水位（上次留下的少量水）；氣室裡的水也只到底部一點點＝管內空氣幾乎沒被壓縮＝感測器讀到「水位低」
+  P({ id: "eWat", layer: "eMain", shape: "poly", pts: SEGPTS(RI - 0.04, -1.8), size: [RI, RI, TD - 0.2], pos: [TX, TY, 0], mat: "water" });
+  BOX("eWch", "eMain", CHX - 0.33, CHX + 0.33, CH0 + 0.05, CH0 + 0.14, -0.27, 0.27, "water");
   // ── 動作
-  FLOW("eWaterPipe", "eMain", [[TX, 9.6, 0], [TX, TY - 1.2, 0]], "upwC", { shape: "liquid", size: 0.16, v: 3.0, n: 7, trail: 0, rim: "#2F6FB5", x: { accel: true, band: 0.07, bandO: 0.35 } });
-  FLOW("eAirPipe", "eMain", tube, "#FFFFFF", { shape: "arrow", size: 0.12, v: 0.9, n: 7, rim: "#2F6FB5" });
+  FLOW("eAirPipe", "eMain", tube, "#FFFFFF", { shape: "arrow", size: 0.11, v: 0.45, n: 3, rim: "#2F6FB5" });   // 壓力小：箭頭少、慢
   FLOW("eSig", "eMain", [...sl.slice(0, -1), [pin, R2(MY + MH + 0.1), 0.06], [MX - 0.35, MY + 0.42, 0.12]], "cdSigC", { v: 1.4, size: 0.1, n: 6 });
   FLOW("eDig", "eMain", [[MX - 0.35, MY + 0.3, 0.13], [MX - 0.02, MY + 0.09, 0.13], [MX + 0.34, MY - 0.3, 0.13]], "cdDigC", { v: 0.9, size: 0.08, n: 4, shape: "arrow" });
   HI("eDiaHi", ["eDia"], { glow: 1.0 });
   HI("eAdcHi", ["eAdc"], { glow: 0.9 });
   BLINK("eCoreHi", ["eCore"], { glow: 0.9, freq: 1.4 });
   Object.assign(anchors, { eSens: A("eMain", [SX, SY + 0.42, 0], 0, -90), eAdc: A("eMain", [MX - 0.35, MY + 0.62, 0.1], 0, -90) });
-  info.E = { X, CY: 5.6, LV: LV.length };
+  info.E = { X, CY: 5.6 };
 }
 
 // ═════ 站 f：控制輸出（電路圖）：MCU（正面計時器錶盤）→光耦合→TRIAC→進水閥線圈（L／N 迴路）；PWM→閘極驅動→逆變橋→三相→直驅馬達（拆開）＋電流回授 ═════
+// ═════ 站 f：控制輸出（電路圖，兩鏡錯開）═════
+// 層：fCore＝MCU（正面計時器）＋桶／滾筒（兩鏡都在）｜fValve＝閥路（光耦合、TRIAC、交流端子 L／N＋交流記號、L／N 迴路、進水閥線圈剖面、進水管、出水管；鏡一）
+//     fPlg＝活塞＋橡膠墊（吸起）｜fWtr＝水流（開閥那段才出現）｜fW0–fW4＝桶裡水位（開閥後逐階上升）
+//     fDrv＝馬達路（PWM 線、閘極驅動、逆變橋、母線、電容、分流電阻、三相線、電流回授；鏡二）｜fMot＝直驅馬達拆開（軸、外轉子、定子、接點；鏡二）
+// 字母 L／N 與交流「～」用小方塊拼成的立體記號（不是文字貼圖）。
 function stationF() {
   const X = 700;
   FLOOR("f", X);
-  LAY("fMain", [12, 6, X + 1, -1]);
-  const L = "fMain";
+  LAY("fCore", [10, 4, X - 0.6, -0.6]); LAY("fValve", [7, 2, X + 0.6, 0]); LAY("fDrv", [8, 2, X + 0.6, 0.2]); LAY("fMot", [3, 3, X + 4.5, -2.2]);
   // ── MCU（左中）：本體＋四邊接腳＋正面計時器錶盤（12 刻度、紅色到點記號、指針）
-  const MX = X - 3.6, MY = 5.4, MH = 1.0;
-  const us = QFP("fMcu", L, MX, MY, MH, -0.2, 0.2, "cdMold", 6);
-  P({ id: "fFace", layer: L, shape: "cyl", size: [0.66, 0.03], pos: [MX, MY, 0.22], mat: "cdFace" });
-  PA("fTick", L, "box", [0.04, 0.12, 0.02], Array.from({ length: 12 }, (_, i) => { const t = i * 30 * D2R; return [MX + 0.55 * Math.sin(t), MY + 0.55 * Math.cos(t), 0.245]; }), "cdInk");
-  BOX("fMark", L, MX - 0.07, MX + 0.07, MY + 0.44, MY + 0.64, 0.24, 0.26, "cdMark");
-  P({ id: "fHand", layer: L, shape: "box", size: [0.07, 0.5, 0.025], pos: [MX, MY + 0.23, 0.265], mat: "dark" });
-  P({ id: "fHub", layer: L, shape: "cyl", size: [0.07, 0.04], pos: [MX, MY, 0.27], mat: "dark" });
+  const MX = X - 3.6, MY = 5.3, MH = 1.0;
+  const us = QFP("fMcu", "fCore", MX, MY, MH, -0.2, 0.2, "cdMold", 6);
+  P({ id: "fFace", layer: "fCore", shape: "cyl", size: [0.66, 0.03], pos: [MX, MY, 0.22], mat: "cdFace" });
+  PA("fTick", "fCore", "box", [0.04, 0.12, 0.02], Array.from({ length: 12 }, (_, i) => { const t = i * 30 * D2R; return [MX + 0.55 * Math.sin(t), MY + 0.55 * Math.cos(t), 0.245]; }), "cdInk");
+  BOX("fMark", "fCore", MX - 0.07, MX + 0.07, MY + 0.44, MY + 0.64, 0.24, 0.26, "cdMark");
+  P({ id: "fHand", layer: "fCore", shape: "box", size: [0.07, 0.5, 0.025], pos: [MX, MY + 0.23, 0.265], mat: "dark" });
+  P({ id: "fHub", layer: "fCore", shape: "cyl", size: [0.07, 0.04], pos: [MX, MY, 0.27], mat: "dark" });
   const pinT = R2(MX + us[4]), pinB = R2(MX + us[3]), pinF = R2(MX + us[0]);
-  // ── 進水閥控制：MCU 上排腳→光耦合（LED＋光敏元件，光隔離）→TRIAC 閘極
-  const OY = 8.6, OX = X - 1.8, TRX = X + 0.0;
-  WIRE("fGateW", L, [[pinT, MY + MH + 0.22, 0], [pinT, OY, 0], [OX - 0.4, OY, 0]], 0.035, "cuB");
-  BOX("fOpto", L, OX - 0.4, OX + 0.4, OY - 0.35, OY + 0.35, -0.18, 0.18, "cdOpto");
-  SPH("fLed", L, 0.1, OX - 0.18, OY, 0, "cdLed");
-  BOX("fPhoto", L, OX + 0.1, OX + 0.26, OY - 0.1, OY + 0.1, -0.06, 0.06, "dark");
-  PA("fOptoPin", L, "box", [0.06, 0.16, 0.06], [[OX - 0.2, OY + 0.43, 0], [OX + 0.2, OY + 0.43, 0], [OX - 0.2, OY - 0.43, 0], [OX + 0.2, OY - 0.43, 0]], "steel2");
-  WIRE("fGateW2", L, [[OX + 0.4, OY, 0], [TRX - 0.32, OY, 0]], 0.035, "cuB");
-  // TRIAC（TO-220：黑色本體＋金屬散熱片；上 MT2、下 MT1、左閘極）
-  BOX("fTriac", L, TRX - 0.32, TRX + 0.32, OY - 0.4, OY + 0.4, -0.12, 0.12, "cdTri");
-  BOX("fTriacTab", L, TRX - 0.32, TRX + 0.32, OY + 0.4, OY + 0.85, -0.14, -0.08, "steel2");
-  P({ id: "fTriacH", layer: L, shape: "cyl", size: [0.09, 0.08], pos: [TRX, OY + 0.62, -0.08], mat: "dark" });
-  // ── 進水閥（線圈剖面）：外框（軛鐵）、線圈銅線截面（左右各 3 排）、線圈骨架、固定鐵芯、彈簧；活塞＋橡膠墊（可動層 fPlg）；閥體（半透明）、閥口、進水口、出水管
-  const VX = X + 2.3, VY0 = 8.85, VY1 = 9.95;
-  BOX("fYokeL", L, VX - 0.72, VX - 0.62, VY0 - 0.1, VY1 + 0.15, -0.36, 0.36, "steel"); BOX("fYokeR", L, VX + 0.62, VX + 0.72, VY0 - 0.1, VY1 + 0.15, -0.36, 0.36, "steel");
-  BOX("fYokeT", L, VX - 0.72, VX + 0.72, VY1 + 0.05, VY1 + 0.15, -0.36, 0.36, "steel");
-  const wy = Array.from({ length: 9 }, (_, i) => R2(VY0 + 0.07 + i * 0.12));
-  PA("fCoilL", L, "cyl", [0.05, 0.66], wy.flatMap((y) => [[VX - 0.53, y, 0], [VX - 0.42, y, 0], [VX - 0.31, y, 0]]), "cu");
-  PA("fCoilR", L, "cyl", [0.05, 0.66], wy.flatMap((y) => [[VX + 0.31, y, 0], [VX + 0.42, y, 0], [VX + 0.53, y, 0]]), "cu");
-  BOX("fBobL", L, VX - 0.25, VX - 0.21, VY0, VY1, -0.34, 0.34, "panel"); BOX("fBobR", L, VX + 0.21, VX + 0.25, VY0, VY1, -0.34, 0.34, "panel");
-  BOX("fBobBk", L, VX - 0.6, VX + 0.6, VY0, VY1, -0.36, -0.34, "panel2");
-  BOX("fCore", L, VX - 0.19, VX + 0.19, VY1 - 0.3, VY1 + 0.05, -0.19, 0.19, "steel");
-  PA("fSpring", L, "tube", [0.13, 0.1, 0.04], [0, 1, 2].map((i) => [VX, R2(VY1 - 0.36 - i * 0.07), 0]), "steel2", { rot: V });
+  // ── 閥路：MCU 上排腳→光耦合（放大：LED＋光敏元件，光隔離）→TRIAC（放大）閘極
+  const V_ = "fValve", OY = 8.1, OX = X - 1.55, TRX = X + 0.25;
+  WIRE("fGateW", V_, [[pinT, MY + MH + 0.22, 0], [pinT, OY, 0], [OX - 0.5, OY, 0]], 0.04, "cuB");
+  BOX("fOpto", V_, OX - 0.5, OX + 0.5, OY - 0.4, OY + 0.4, -0.2, 0.2, "cdOpto");
+  SPH("fLed", V_, 0.13, OX - 0.22, OY, 0, "cdLed");
+  BOX("fPhoto", V_, OX + 0.12, OX + 0.32, OY - 0.13, OY + 0.13, -0.08, 0.08, "dark");
+  PA("fOptoPin", V_, "box", [0.07, 0.18, 0.07], [[OX - 0.25, OY + 0.49, 0], [OX + 0.25, OY + 0.49, 0], [OX - 0.25, OY - 0.49, 0], [OX + 0.25, OY - 0.49, 0]], "steel2");
+  WIRE("fGateW2", V_, [[OX + 0.5, OY, 0], [TRX - 0.45, OY, 0]], 0.04, "cuB");
+  BOX("fTriac", V_, TRX - 0.45, TRX + 0.45, OY - 0.5, OY + 0.5, -0.14, 0.14, "cdTri");
+  BOX("fTriacTab", V_, TRX - 0.45, TRX + 0.45, OY + 0.5, OY + 1.0, -0.16, -0.1, "steel2");
+  P({ id: "fTriacH", layer: V_, shape: "cyl", size: [0.11, 0.08], pos: [TRX, OY + 0.75, -0.1], mat: "dark" });
+  // ── 進水閥（線圈剖面）：軛鐵、線圈銅線截面（左右各 3 排）、骨架、固定鐵芯、彈簧；活塞＋橡膠墊（fPlg）；閥體（半透明）、閥座、進水口、進水管（管裡有水）、出水管
+  const VX = X + 2.3, VY0 = 8.6, VY1 = 9.6;
+  BOX("fYokeL", V_, VX - 0.72, VX - 0.62, VY0 - 0.1, VY1 + 0.15, -0.36, 0.36, "steel"); BOX("fYokeR", V_, VX + 0.62, VX + 0.72, VY0 - 0.1, VY1 + 0.15, -0.36, 0.36, "steel");
+  BOX("fYokeT", V_, VX - 0.72, VX + 0.72, VY1 + 0.05, VY1 + 0.15, -0.36, 0.36, "steel");
+  const wy = Array.from({ length: 8 }, (_, i) => R2(VY0 + 0.07 + i * 0.12));
+  PA("fCoilL", V_, "cyl", [0.05, 0.66], wy.flatMap((y) => [[VX - 0.53, y, 0], [VX - 0.42, y, 0], [VX - 0.31, y, 0]]), "cu");
+  PA("fCoilR", V_, "cyl", [0.05, 0.66], wy.flatMap((y) => [[VX + 0.31, y, 0], [VX + 0.42, y, 0], [VX + 0.53, y, 0]]), "cu");
+  BOX("fBobL", V_, VX - 0.25, VX - 0.21, VY0, VY1, -0.34, 0.34, "panel"); BOX("fBobR", V_, VX + 0.21, VX + 0.25, VY0, VY1, -0.34, 0.34, "panel");
+  BOX("fBobBk", V_, VX - 0.6, VX + 0.6, VY0, VY1, -0.36, -0.34, "panel2");
+  BOX("fCore0", V_, VX - 0.19, VX + 0.19, VY1 - 0.3, VY1 + 0.05, -0.19, 0.19, "steel");
+  PA("fSpring", V_, "tube", [0.13, 0.1, 0.04], [0, 1, 2].map((i) => [VX, R2(VY1 - 0.36 - i * 0.07), 0]), "steel2", { rot: V });
   LAY("fPlg", [0.5, 0.5, VX, 0]);
-  BOX("fPlunger", "fPlg", VX - 0.17, VX + 0.17, 8.62, VY1 - 0.55, -0.17, 0.17, "steel2");
-  BOX("fSeal", "fPlg", VX - 0.2, VX + 0.2, 8.54, 8.62, -0.2, 0.2, "rubber");
-  const BYb = 7.65, BYt = 8.75, IY = 8.2;
-  BOX("fBody", L, VX - 0.8, VX + 0.8, BYb, BYt, -0.4, 0.4, "cdBody");
-  P({ id: "fSeat", layer: L, shape: "tube", size: [0.2, 0.12, 0.7], rot: V, pos: [VX, R2((BYb + 8.53) / 2), 0], mat: "steel" });
-  HXC("fInPort", L, 0.2, VX + 0.8, VX + 1.15, IY, 0, "steel2");
-  HXC("fHose", L, 0.17, VX + 1.15, VX + 2.6, IY, 0, "pipeCl");
-  HXC("fHoseW", L, 0.12, VX + 1.15, VX + 2.6, IY, 0, "water");     // 管裡有水（有水壓、閥關著時不流）
-  // ── 交流迴路：端子台（L 棕、N 藍）→ L→TRIAC MT2→MT1→線圈下引線…線圈上引線→N 回端子台（通路閉合）
-  const KX = X - 1.6, KY = 10.75;
-  BOX("fTerm", L, KX - 0.55, KX + 0.55, KY - 0.35, KY + 0.35, -0.25, 0.25, "pipeGreen");
-  PA("fScrew", L, "cyl", [0.12, 0.06], [[KX - 0.25, KY, 0.27], [KX + 0.25, KY, 0.27]], "steel2");
-  const pL = [[KX + 0.25, KY + 0.35, 0], [KX + 0.25, 11.35, 0], [TRX, 11.35, 0], [TRX, OY + 0.85, 0]];
-  const pT = [[TRX, OY + 0.85, 0.16], [TRX, OY - 0.4, 0.16]];
-  const pM = [[TRX, OY - 0.4, 0], [TRX, 7.75, 0], [X + 1.25, 7.75, 0], [X + 1.25, 9.0, 0], [VX - 0.72, 9.0, 0]];
-  const pC = [[VX - 0.62, 9.0, 0.4], [VX - 0.42, 9.0, 0.4], [VX - 0.42, VY1 - 0.05, 0.4], [VX, VY1 + 0.15, 0.4]];
-  const pN = [[VX, VY1 + 0.15, 0], [VX, 11.85, 0], [KX - 0.25, 11.85, 0], [KX - 0.25, KY + 0.35, 0]];
-  WIRE("fWL", L, pL, 0.06, "cdL"); WIRE("fWM", L, pM, 0.06, "cdL"); WIRE("fWN", L, pN, 0.06, "cdN");
-  FLOW("fLFlow", L, [...pL, ...pT.slice(1), ...pM.slice(1)], "cdLDotC", { v: 1.8, size: 0.11, rim: "#5A3A1A" });
-  FLOW("fCFlow", L, pC, "cdLDotC", { v: 1.0, size: 0.09, n: 3, rim: "#5A3A1A" });
-  FLOW("fNFlow", L, pN, "cdNDotC", { v: 1.8, size: 0.11, rim: "#1D3A7A" });
-  FLOW("fGate", L, [[pinT, MY + MH + 0.22, 0.06], [pinT, OY, 0.06], [OX - 0.18, OY, 0.06]], "cdSigC", { v: 1.6, size: 0.09, n: 4 });
-  FLOW("fLight", L, [[OX - 0.08, OY, 0.0], [OX + 0.08, OY, 0.0]], "cdLedC", { v: 0.5, size: 0.06, n: 2, trail: 0, rim: "#FFFFFF" });
-  FLOW("fGate2", L, [[OX + 0.4, OY, 0.06], [TRX - 0.32, OY, 0.06]], "cdSigC", { v: 1.2, size: 0.08, n: 2 });
-  // ── 桶＋滾筒＋直驅馬達（整組 3/4 視角；馬達沿軸往後拆開：外轉子磁鐵環、定子 12 齒繞線）
-  const TX = VX, TY = 4.75, RO = 2.0, RI = 1.88, TD = 2.4;
-  VC("fOut", L, 0.14, TY + RO - 0.05, BYb, "pipeCl", { x: VX, z: 0 });
+  BOX("fPlunger", "fPlg", VX - 0.17, VX + 0.17, 8.37, VY1 - 0.55, -0.17, 0.17, "steel2");
+  BOX("fSeal", "fPlg", VX - 0.2, VX + 0.2, 8.29, 8.37, -0.2, 0.2, "rubber");
+  const BYb = 7.4, BYt = 8.5, IY = 7.95, HOSE1 = VX + 1.9;
+  BOX("fBody", V_, VX - 0.8, VX + 0.8, BYb, BYt, -0.4, 0.4, "cdBody");
+  P({ id: "fSeat", layer: V_, shape: "tube", size: [0.2, 0.12, 0.86], rot: V, pos: [VX, R2((BYb + 8.28) / 2), 0], mat: "steel" });
+  HXC("fInPort", V_, 0.2, VX + 0.8, VX + 1.1, IY, 0, "steel2");
+  HXC("fHose", V_, 0.17, VX + 1.1, HOSE1, IY, 0, "pipeCl");
+  HXC("fHoseW", V_, 0.12, VX + 1.1, HOSE1, IY, 0, "water");     // 管裡有水（有水壓、閥關著時不流）
+  // ── 交流端子台（L 棕、N 藍，立體字母）＋交流記號「～」；迴路：L→TRIAC MT2→MT1→線圈下引線…線圈上引線→N 回端子台（閉合）
+  const KX = X - 1.3, KY = 9.75;
+  BOX("fTerm", V_, KX - 0.6, KX + 0.6, KY - 0.32, KY + 0.32, -0.25, 0.25, "pipeGreen");
+  PA("fScrew", V_, "cyl", [0.12, 0.06], [[KX - 0.28, KY + 0.08, 0.27], [KX + 0.28, KY + 0.08, 0.27]], "steel2");
+  const zf = 0.29, s = 0.16, lx = KX + 0.12, nx = KX - 0.44, ly = KY - 0.22;
+  BOX("fLtrL1", V_, lx, lx + 0.04, ly, ly + s, zf, zf + 0.03, "cdL"); BOX("fLtrL2", V_, lx, lx + 0.11, ly, ly + 0.04, zf, zf + 0.03, "cdL");
+  BOX("fLtrN1", V_, nx, nx + 0.04, ly, ly + s, zf, zf + 0.03, "cdN"); BOX("fLtrN3", V_, nx + 0.1, nx + 0.14, ly, ly + s, zf, zf + 0.03, "cdN");
+  P({ id: "fLtrN2", layer: V_, shape: "box", size: [0.04, 0.2, 0.03], rot: [0, 0, 32], pos: [R2(nx + 0.07), R2(ly + s / 2), zf + 0.015], mat: "cdN" });
+  // 交流記號：端子台左邊一個小圓牌，上面一條正弦（小方塊排成）
+  const AX0 = KX - 1.05;
+  P({ id: "fAcDisk", layer: V_, shape: "cyl", size: [0.3, 0.06], pos: [AX0, KY, 0.0], mat: "cdFace" });
+  PA("fAcWave", V_, "box", [0.05, 0.05, 0.03], Array.from({ length: 9 }, (_, i) => { const u = -0.2 + i * 0.05; return [R2(AX0 + u), R2(KY + 0.09 * Math.sin((u / 0.2) * Math.PI)), 0.05]; }), "dark");
+  WIRE("fAcW", V_, [[AX0 + 0.3, KY, 0], [KX - 0.6, KY, 0]], 0.03, "steel2");
+  const pL = [[KX + 0.28, KY + 0.32, 0], [KX + 0.28, 10.2, 0], [TRX, 10.2, 0], [TRX, OY + 1.0, 0]];
+  const pT = [[TRX, OY + 1.0, 0.18], [TRX, OY - 0.5, 0.18]];
+  const pM = [[TRX, OY - 0.5, 0], [TRX, 7.25, 0], [X + 1.25, 7.25, 0], [X + 1.25, 8.75, 0], [VX - 0.72, 8.75, 0]];
+  const pC = [[VX - 0.62, 8.75, 0.4], [VX - 0.42, 8.75, 0.4], [VX - 0.42, VY1 - 0.05, 0.4], [VX, VY1 + 0.15, 0.4]];
+  const pN = [[VX, VY1 + 0.15, 0], [VX, 10.55, 0], [KX - 0.28, 10.55, 0], [KX - 0.28, KY + 0.32, 0]];
+  WIRE("fWL", V_, pL, 0.06, "cdL"); WIRE("fWM", V_, pM, 0.06, "cdL"); WIRE("fWN", V_, pN, 0.06, "cdN");
+  FLOW("fLFlow", V_, [...pL, ...pT.slice(1), ...pM.slice(1)], "cdLDotC", { v: 1.8, size: 0.11, rim: "#5A3A1A" });
+  FLOW("fCFlow", V_, pC, "cdLDotC", { v: 1.0, size: 0.09, n: 3, rim: "#5A3A1A" });
+  FLOW("fNFlow", V_, pN, "cdNDotC", { v: 1.8, size: 0.11, rim: "#1D3A7A" });
+  FLOW("fGate", V_, [[pinT, MY + MH + 0.22, 0.07], [pinT, OY, 0.07], [OX - 0.22, OY, 0.07]], "cdSigC", { v: 1.6, size: 0.1, n: 4 });
+  FLOW("fLight", V_, [[OX - 0.08, OY, 0.0], [OX + 0.12, OY, 0.0]], "cdLedC", { v: 0.5, size: 0.07, n: 2, trail: 0, rim: "#FFFFFF" });
+  FLOW("fGate2", V_, [[OX + 0.5, OY, 0.07], [TRX - 0.45, OY, 0.07]], "cdSigC", { v: 1.2, size: 0.09, n: 2 });
+  // ── 桶＋滾筒（fCore）＋直驅馬達（fMot，沿軸往後拆開）；整組 yaw −50° 成 3/4
+  const TX = VX, TY = 5.4, RO = 1.8, RI = 1.69, TD = 2.2;
+  VC("fOut", V_, 0.14, TY + RO - 0.05, BYb, "pipeCl", { x: VX, z: 0 });
   const n0 = parts.length;
-  P({ id: "fTub", layer: L, shape: "tube", size: [RO, RI, TD], pos: [TX, TY, 0], mat: "steelCut" });
-  P({ id: "fTubB", layer: L, shape: "cyl", size: [RO, 0.06], pos: [TX, TY, -TD / 2], mat: "steelCut" });
-  P({ id: "fTubLip", layer: L, shape: "tube", size: [RO + 0.05, RI - 0.1, 0.1], pos: [TX, TY, TD / 2], mat: "steel2" });
-  P({ id: "fWat", layer: L, shape: "poly", pts: SEGPTS(RI - 0.04, -1.05), size: [RI, RI, TD - 0.2], pos: [TX, TY, 0], mat: "water" });
-  // 滾筒（轉）：筒身（細環）、3 片舉升片、後面三叉架、軸套
+  P({ id: "fTub", layer: "fCore", shape: "tube", size: [RO, RI, TD], pos: [TX, TY, 0], mat: "steelCut" });
+  P({ id: "fTubB", layer: "fCore", shape: "cyl", size: [RO, 0.06], pos: [TX, TY, -TD / 2], mat: "steelCut" });
+  P({ id: "fTubLip", layer: "fCore", shape: "tube", size: [RO + 0.05, RI - 0.1, 0.1], pos: [TX, TY, TD / 2], mat: "steel2" });
+  const LVF = [-1.45, -1.25, -1.05, -0.85, -0.65];
+  LVF.forEach((ys, i) => { LAY(`fW${i}`, [3.6, 2.2, TX, 0]); P({ id: `fWat${i}`, layer: `fW${i}`, shape: "poly", pts: SEGPTS(RI - 0.04, ys), size: [RI, RI, TD - 0.2], pos: [TX, TY, 0], mat: "water" }); });
   const drum = [];
   const DP = (o) => { drum.push(o.id); return P(o); };
-  DP({ id: "fDrum", layer: L, shape: "tube", size: [1.72, 1.64, 2.1], pos: [TX, TY, 0.05], mat: "steel2" });
-  [90, 210, 330].forEach((a, i) => { const t = a * D2R; DP({ id: `fLift${i}`, layer: L, shape: "box", size: [0.28, 0.32, 1.9], rot: [0, 0, a], pos: [R2(TX + 1.5 * Math.cos(t)), R2(TY + 1.5 * Math.sin(t)), 0.05], mat: "steel" }); });
-  [30, 150, 270].forEach((a, i) => { const t = a * D2R; DP({ id: `fSpd${i}`, layer: L, shape: "box", size: [1.6, 0.16, 0.08], rot: [0, 0, a], pos: [R2(TX + 0.8 * Math.cos(t)), R2(TY + 0.8 * Math.sin(t)), -1.0], mat: "steel" }); });
-  DP({ id: "fHubD", layer: L, shape: "cyl", size: [0.22, 0.12], pos: [TX, TY, -1.02], mat: "steel" });
-  // 馬達（直驅、桶後方；拆開）：軸、外轉子（磁鐵 N 紅／S 藍交錯）、定子（12 齒＋銅繞線）、三相接點
-  const rotor = [];
-  ZC("fShaft", L, 0.1, -4.3, -1.2, TX, TY, "steel2"); rotor.push("fShaft");
-  const RZ = -2.6, SZ = -3.9;
-  P({ id: "fRotor", layer: L, shape: "tube", size: [1.15, 1.0, 0.4], pos: [TX, TY, RZ], mat: "steel" }); rotor.push("fRotor");
-  P({ id: "fRotorB", layer: L, shape: "cyl", size: [1.15, 0.05], pos: [TX, TY, RZ - 0.22], mat: "steel" }); rotor.push("fRotorB");
-  for (const [k, mat] of [[0, "cdMagN"], [1, "cdMagS"]]) {
-    for (let i = 0; i < 6; i++) { const a = i * 60 + k * 30, t = a * D2R;
-      P({ id: `fMag${k}${i}`, layer: L, shape: "box", size: [0.14, 0.3, 0.36], rot: [0, 0, a], pos: [R2(TX + 0.92 * Math.cos(t)), R2(TY + 0.92 * Math.sin(t)), RZ], mat }); rotor.push(`fMag${k}${i}`); }
-  }
-  P({ id: "fStat", layer: L, shape: "tube", size: [0.5, 0.25, 0.36], pos: [TX, TY, SZ], mat: "steel" });
-  for (let i = 0; i < 12; i++) {
-    const a = i * 30, t = a * D2R;
-    P({ id: `fTooth${i}`, layer: L, shape: "box", size: [0.44, 0.13, 0.36], rot: [0, 0, a], pos: [R2(TX + 0.7 * Math.cos(t)), R2(TY + 0.7 * Math.sin(t)), SZ], mat: "steel" });
-    P({ id: `fWind${i}`, layer: L, shape: "box", size: [0.22, 0.22, 0.3], rot: [0, 0, a], pos: [R2(TX + 0.66 * Math.cos(t)), R2(TY + 0.66 * Math.sin(t)), SZ], mat: "cu" });
-  }
-  const TERM = [-0.3, 0, 0.3].map((dx) => [TX + dx, TY - 1.05, SZ]);
-  PA("fStTerm", L, "box", [0.14, 0.22, 0.14], TERM, "steel2");
+  DP({ id: "fDrum", layer: "fCore", shape: "tube", size: [1.55, 1.48, 1.9], pos: [TX, TY, 0.05], mat: "steel2" });
+  [90, 210, 330].forEach((a, i) => { const t = a * D2R; DP({ id: `fLift${i}`, layer: "fCore", shape: "box", size: [0.26, 0.3, 1.7], rot: [0, 0, a], pos: [R2(TX + 1.35 * Math.cos(t)), R2(TY + 1.35 * Math.sin(t)), 0.05], mat: "steel" }); });
+  [30, 150, 270].forEach((a, i) => { const t = a * D2R; DP({ id: `fSpd${i}`, layer: "fCore", shape: "box", size: [1.45, 0.15, 0.08], rot: [0, 0, a], pos: [R2(TX + 0.72 * Math.cos(t)), R2(TY + 0.72 * Math.sin(t)), -0.9], mat: "steel" }); });
+  DP({ id: "fHubD", layer: "fCore", shape: "cyl", size: [0.2, 0.12], pos: [TX, TY, -0.92], mat: "steel" });
+  const rotor = [], Mo = "fMot";
+  ZC("fShaft", Mo, 0.09, -3.9, -1.1, TX, TY, "steel2"); rotor.push("fShaft");
+  const RZ = -2.35, SZ = -3.5;
+  P({ id: "fRotor", layer: Mo, shape: "tube", size: [1.0, 0.87, 0.36], pos: [TX, TY, RZ], mat: "steel" }); rotor.push("fRotor");
+  P({ id: "fRotorB", layer: Mo, shape: "cyl", size: [1.0, 0.05], pos: [TX, TY, RZ - 0.2], mat: "steel" }); rotor.push("fRotorB");
+  for (const [k, mat] of [[0, "cdMagN"], [1, "cdMagS"]]) for (let i = 0; i < 6; i++) { const a = i * 60 + k * 30, t = a * D2R;
+    P({ id: `fMag${k}${i}`, layer: Mo, shape: "box", size: [0.12, 0.26, 0.32], rot: [0, 0, a], pos: [R2(TX + 0.8 * Math.cos(t)), R2(TY + 0.8 * Math.sin(t)), RZ], mat }); rotor.push(`fMag${k}${i}`); }
+  P({ id: "fStat", layer: Mo, shape: "tube", size: [0.44, 0.22, 0.32], pos: [TX, TY, SZ], mat: "steel" });
+  for (let i = 0; i < 12; i++) { const a = i * 30, t = a * D2R;
+    P({ id: `fTooth${i}`, layer: Mo, shape: "box", size: [0.38, 0.12, 0.32], rot: [0, 0, a], pos: [R2(TX + 0.61 * Math.cos(t)), R2(TY + 0.61 * Math.sin(t)), SZ], mat: "steel" });
+    P({ id: `fWind${i}`, layer: Mo, shape: "box", size: [0.2, 0.2, 0.27], rot: [0, 0, a], pos: [R2(TX + 0.58 * Math.cos(t)), R2(TY + 0.58 * Math.sin(t)), SZ], mat: "cu" }); }
+  const TERM = [-0.26, 0, 0.26].map((dx) => [TX + dx, TY - 0.92, SZ]);
+  PA("fStTerm", Mo, "box", [0.13, 0.2, 0.13], TERM, "steel2");
   const YAW = -50, grp = parts.slice(n0).map((q) => q.id);
   const rp = GYAW(grp, [TX, 0, 0], YAW);
   const ax = [R2(Math.sin(YAW * D2R)), 0, R2(Math.cos(YAW * D2R))];
-  // 轉動：滾筒＋外轉子一起轉（直驅）；繞轉過的軸、過桶心
   actions.fSpin = { type: "rotate", parts: [...drum, ...rotor], axis: ax, rps: -0.55, pivot: [TX, TY, 0], rampSpin: true };
-  // ── 馬達驅動：MCU 下排腳（PWM）→閘極驅動 IC→逆變橋（3 臂 6 開關）→三相線→定子；直流母線＋電容；分流電阻→電流回授→MCU
-  const GX = X - 1.9, GY = 1.65, P1 = 2.55, N1 = 0.75, LX = [X - 0.4, X + 0.45, X + 1.3], HY = 2.05, LY = 1.25, MIDY = 1.65;
-  WIRE("fPwmW", L, [[pinB, MY - MH - 0.22, 0], [pinB, GY, 0], [GX - 0.56, GY, 0]], 0.035, "cuB");
-  QFP("fGd", L, GX, GY, 0.45, -0.15, 0.15, "cdMold", 3);
-  WIRE("fGateH", L, [[GX + 0.56, HY, -0.12], [LX[2] - 0.05, HY, -0.12]], 0.025, "cuB");
-  WIRE("fGateL", L, [[GX + 0.56, LY, -0.12], [LX[2] - 0.05, LY, -0.12]], 0.025, "cuB");
-  WIRE("fBusP", L, [[X - 0.9, P1, 0], [X + 2.05, P1, 0]], 0.05, "cdMagN");
-  WIRE("fBusN", L, [[X - 0.9, N1, 0], [X + 2.05, N1, 0]], 0.05, "dark");
-  VC("fDcCap", L, 0.26, N1 + 0.25, P1 - 0.25, "cdCap", { x: X + 1.95, z: 0 });
-  PA("fDcCapL", L, "box", [0.05, 0.25, 0.05], [[X + 1.95, P1 - 0.12, 0], [X + 1.95, N1 + 0.12, 0]], "steel2");
+  // ── 馬達路（fDrv）：MCU 下排腳（PWM）→閘極驅動 IC→逆變橋（3 臂 6 開關）→三相線→定子；直流母線＋電容；分流電阻→電流回授（綠）→MCU
+  const D_ = "fDrv", GX = X - 1.9, GY = 1.65, P1 = 2.55, N1 = 0.75, LX = [X - 0.4, X + 0.45, X + 1.3], HY = 2.05, LY = 1.25, MIDY = 1.65;
+  WIRE("fPwmW", D_, [[pinB, MY - MH - 0.22, 0], [pinB, GY, 0], [GX - 0.56, GY, 0]], 0.04, "cuB");
+  QFP("fGd", D_, GX, GY, 0.45, -0.15, 0.15, "cdMold", 3);
+  WIRE("fGateH", D_, [[GX + 0.56, HY, -0.12], [LX[2] - 0.05, HY, -0.12]], 0.025, "cuB");
+  WIRE("fGateL", D_, [[GX + 0.56, LY, -0.12], [LX[2] - 0.05, LY, -0.12]], 0.025, "cuB");
+  WIRE("fBusP", D_, [[X - 0.9, P1, 0], [X + 2.05, P1, 0]], 0.05, "cdMagN");
+  WIRE("fBusN", D_, [[X - 0.9, N1, 0], [X + 2.05, N1, 0]], 0.05, "dark");
+  VC("fDcCap", D_, 0.26, N1 + 0.25, P1 - 0.25, "cdCap", { x: X + 1.95, z: 0 });
+  PA("fDcCapL", D_, "box", [0.05, 0.25, 0.05], [[X + 1.95, P1 - 0.12, 0], [X + 1.95, N1 + 0.12, 0]], "steel2");
   LX.forEach((lx, k) => {
-    WIRE(`fLeg${k}`, L, [[lx, P1, 0], [lx, N1, 0]], 0.035, "cuB");
+    WIRE(`fLeg${k}`, D_, [[lx, P1, 0], [lx, N1, 0]], 0.035, "cuB");
     for (const [y, hl] of [[HY, "H"], [LY, "L"]]) {
-      BOX(`fSw${hl}${k}`, L, lx - 0.22, lx + 0.22, y - 0.26, y + 0.26, -0.1, 0.14, "cdTri");
-      BOX(`fSwT${hl}${k}`, L, lx - 0.22, lx + 0.22, y + 0.26, y + 0.36, -0.12, -0.06, "steel2");
+      BOX(`fSw${hl}${k}`, D_, lx - 0.22, lx + 0.22, y - 0.26, y + 0.26, -0.1, 0.14, "cdTri");
+      BOX(`fSwT${hl}${k}`, D_, lx - 0.22, lx + 0.22, y + 0.26, y + 0.36, -0.12, -0.06, "steel2");
     }
   });
-  BOX("fShunt", L, X - 0.85, X - 0.6, N1 - 0.1, N1 + 0.1, -0.08, 0.08, "ceram");
-  // 三相線：各臂中點→往前→往上越過＋母線（在前面跨過、不相接）→往右（桶下方）→往後→上到定子接點
-  const rterm = TERM.map((p) => rp(p));
-  const PH = [], PHM = ["cdPhU", "cdPhV", "cdPhW"];
+  BOX("fShunt", D_, X - 0.85, X - 0.6, N1 - 0.1, N1 + 0.1, -0.08, 0.08, "ceram");
+  const rterm = TERM.map((p) => rp(p)), PH = [], PHM = ["cdPhU", "cdPhV", "cdPhW"];
   LX.forEach((lx, k) => {
     const t = rterm[k], ry = R2(2.85 - k * 0.12);
     const pts = [[lx, MIDY, 0.15], [lx + 0.3, MIDY, 0.15], [lx + 0.3, MIDY, 0.42], [lx + 0.3, ry, 0.42], [t[0], ry, 0.42], [t[0], ry, t[2]], [t[0], R2(t[1] - 0.12), t[2]]];
-    WIRE(`fPh${k}`, L, pts, 0.045, PHM[k]); PH.push(pts);
+    WIRE(`fPh${k}`, D_, pts, 0.045, PHM[k]); PH.push(pts);
   });
-  // 電流回授（綠）：分流電阻→往下→往左→上到 MCU 下排第 1 腳
   const fb = [[X - 0.72, N1 - 0.1, 0.1], [X - 0.72, 0.3, 0.1], [pinF, 0.3, 0.1], [pinF, MY - MH - 0.22, 0.1]];
-  WIRE("fFbW", L, fb, 0.035, "pipeGreen");
-  // 動作
-  FLOW("fPwm", L, [[pinB, MY - MH - 0.22, 0.06], [pinB, GY, 0.06], [GX - 0.56, GY, 0.06]], "cdPwmC", { v: 1.6, size: 0.09, n: 5 });
-  FLOW("fGH", L, [[GX + 0.56, HY, -0.02], [LX[2], HY, -0.02]], "cdPwmC", { v: 1.4, size: 0.06, n: 4, trail: 0 });
-  FLOW("fGL", L, [[GX + 0.56, LY, -0.02], [LX[2], LY, -0.02]], "cdPwmC", { v: 1.4, size: 0.06, n: 4, trail: 0, x: { phase: 0.5 } });
-  PH.forEach((pts, k) => FLOW(`fPhF${k}`, L, pts, "cdLDotC", { v: 1.8, size: 0.09, n: 7, rim: "#5A3A1A", x: { phase: R2(k / 3) } }));
-  FLOW("fFb", L, fb, "cdFbC", { v: 1.4, size: 0.09, n: 6, rim: "#145A30" });
+  WIRE("fFbW", D_, fb, 0.045, "pipeGreen");
+  FLOW("fPwm", D_, [[pinB, MY - MH - 0.22, 0.07], [pinB, GY, 0.07], [GX - 0.56, GY, 0.07]], "cdPwmC", { v: 1.6, size: 0.1, n: 5 });
+  FLOW("fGH", D_, [[GX + 0.56, HY, -0.02], [LX[2], HY, -0.02]], "cdPwmC", { v: 1.4, size: 0.07, n: 4, trail: 0 });
+  FLOW("fGL", D_, [[GX + 0.56, LY, -0.02], [LX[2], LY, -0.02]], "cdPwmC", { v: 1.4, size: 0.07, n: 4, trail: 0, x: { phase: 0.5 } });
+  PH.forEach((pts, k) => FLOW(`fPhF${k}`, D_, pts, "cdLDotC", { v: 1.8, size: 0.1, n: 7, rim: "#5A3A1A", x: { phase: R2(k / 3) } }));
+  FLOW("fFb", D_, fb, "cdFbC", { v: 1.4, size: 0.11, n: 6, rim: "#145A30" });
   actions.fSwA = { type: "pulse", parts: ["fSwH0", "fSwL1", "fSwH2"], color: "cdPwmC", glow: 0.6, freq: 2.2, halo: 0 };
   actions.fSwB = { type: "pulse", parts: ["fSwL0", "fSwH1", "fSwL2"], color: "cdPwmC", glow: 0.6, freq: 2.2, halo: 0 };
-  // 閥：光耦合 LED 亮、TRIAC 導通、線圈通電（銅亮）；計時器指針（一圈）＋到點紅閃
+  HI("fFbHi", ["fFbW0", "fFbW1", "fFbW2"], { color: "cdFbC", glow: 0.8 });
+  // 閥：光耦合 LED 亮、線圈通電（銅亮）；計時器指針（一圈）＋到點紅閃；閘極驅動亮
   HI("fLedHi", ["fLed"], { color: "cdLedC", glow: 1.4 });
-  HI("fTriHi", ["fTriac"], { glow: 0.35 });
+  HI("fOptoHi", ["fOpto"], { glow: 0.5 });
   HI("fCoilHi", ["fCoilL", "fCoilR"], { glow: 0.8 });
   actions.fTimer = { type: "rotate", parts: ["fHand"], axis: [0, 0, 1], rps: -1, pivot: [MX, MY] };
   BLINK("fStopHi", ["fFace", "fMark"], { color: "cdMarkC", glow: 1.0, freq: 2.0 });
-  BLINK("fMcuGlow", ["fMcuB"], { glow: 0.25, freq: 1.0 });
   HI("fGdHi", ["fGdB"], { color: "cdPwmC", glow: 0.35 });
-  // 水：進水口→閥口→出水管（有壓力的水平流）＋出水管口→桶裡（重力往下落，越落越快）
-  FLOW("fInPipe", L, [[VX + 2.6, IY, 0], [VX, IY, 0], [VX, TY + RO, 0]], "upwC", { shape: "liquid", size: 0.15, v: 1.8, n: 8, trail: 0, rim: "#2F6FB5", x: { band: 0.07, bandO: 0.35 } });
-  FLOW("fFallPipe", L, [[VX, TY + RO, 0], [VX, TY - 0.95, 0]], "upwC", { shape: "liquid", size: 0.17, v: 3.0, n: 6, trail: 0, rim: "#2F6FB5", x: { accel: true, band: 0.06, bandO: 0.3 } });
+  // 水（fWtr，開閥那段才出現）：進水管→閥口→出水管（有壓力的水平流）＋出水管口→桶裡（重力往下落，越落越快）
+  LAY("fWtr", [0.4, 0.4, VX, 0]);
+  BOX("fWtrMk", "fWtr", VX - 0.01, VX + 0.01, IY - 0.01, IY + 0.01, -0.01, 0.01, "water");
+  FLOW("fInPipe", "fWtr", [[HOSE1, IY, 0], [VX, IY, 0], [VX, TY + RO, 0]], "upwC", { shape: "liquid", size: 0.15, v: 1.8, n: 7, trail: 0, rim: "#2F6FB5", x: { band: 0.07, bandO: 0.35 } });
+  FLOW("fFallPipe", "fCore", [[VX, TY + RO, 0], [VX, TY - 0.7, 0]], "upwC", { shape: "liquid", size: 0.17, v: 3.0, n: 6, trail: 0, rim: "#2F6FB5", x: { accel: true, band: 0.06, bandO: 0.3 } });
   Object.assign(anchors, {
-    fTriac: A(L, [TRX, OY + 0.85, 0], 0, -90),
-    fBridge: A(L, [LX[1], P1 + 0.05, 0], 0, -90),
-    fMcu: A(L, [MX, MY + MH + 0.3, 0], 0, -90),
+    fTriac: A(V_, [TRX, OY + 1.0, 0], 0, -90),
+    fMotor: A(Mo, rp([TX, TY + 1.0, RZ]), 0, -90),
   });
-  info.F = { X, CY: 6.0 };
+  info.F = { X, CY: 6.0, LV: LVF.length };
 }
 
 export function build() {
