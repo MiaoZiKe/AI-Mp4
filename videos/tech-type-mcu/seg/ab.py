@@ -36,7 +36,7 @@ ROWS = [
 
 # 時間錨點（綁幕首；配音後跟著走）
 E0 = "s1:start+45"
-MC = "s3:calc+6"    # CHK r1：MCU 切入＝「運算」後 6 幀（洗衣機組回要先停滿 30 幀）；拆開 10 幀
+MC = "s3:calc-2"    # r2：MCU 切入＝「運算」前 2 幀（比 r1 提早 8 幀；洗衣機上蓋 G2+60 最後蓋好後停 30 幀，上蓋再早蓋會頁首空白）；拆開 10 幀
 CEND = "s4:start+40"
 R = "s3:io+62"       # MCU 組回（＝第三組「輸入輸出」亮滿 62 幀）
 A_, B_, C_ = INFO["A"], INFO["B"], INFO["C"]
@@ -60,10 +60,10 @@ def hold(at, n, c): return [shot(at_off(at, k), *c, 1) for k in range(0, n + 1, 
 
 P = {}
 # ═════ s1 鉤子：第 0 幀洗衣機＋封面大字；1.5 秒後拆開（組一 外殼＋前門）═════
-# 洗衣機拆開：全部層 E0 起分開（每層晚 1 幀、10 幀到位），E0+180 起組回（8 幀）
+# 洗衣機拆開：全部層 E0 起分開（每層晚 1 幀、8 幀到位）；r2：組三（控制板）亮到第 42 幀就組回（8 幀；上蓋晚 10 幀最後蓋上，頁首不空到推近），控制板高亮與零件表照樣亮滿 60 幀，組回後停 ≥30 幀到 MC
 G = [at_off(E0, 2 + 60 * k) for k in range(4)]
 for i, (lay, v) in enumerate(A_["EXP"].items()):
-    VIS.append({"layer": lay, "at": at_off(E0, i), "until": G[3], "dur": 8, "dx": v[0], "dy": v[1], "dz": v[2]})
+    VIS.append({"layer": lay, "at": at_off(E0, i), "until": at_off(G[2], 52 if lay == "aTop" else 42), "dur": 8, "dx": v[0], "dy": v[1], "dz": v[2]})
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "shot": hold("start-30", 74, HOOK) + [shot(at_off(E0, 0), *WIDE, 8)],
  "run": [run("aFlowL", "start-30", MC, ramp=1), run("aFlowN", "start-30", MC, ramp=1), run("aLcdBlink", "start-30", MC, ramp=1),
@@ -78,9 +78,9 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
 HOLDCAM = hold(G[2], 60, WIDE)
 P["s2"] = {"zoom": [{"to": "mcu", "at": "start+2", "dur": 1}],
  "pace": {"maxShots": 3, "shotMin": 60},
- "shot": HOLDCAM + [shot(at_off(G[3], 1), *PUSH, 14)] + hold(MC, 70, MCU1) + [shot(at_off(R, -k), *MCU1, 1) for k in range(70, 0, -2)] + [shot(at_off(R, 1), *MCU2, 10)],
+ "shot": HOLDCAM + [shot(at_off(G[3], 1), *PUSH, 6)] + hold(MC, 70, MCU1) + [shot(at_off(R, -k), *MCU1, 1) for k in range(70, 0, -2)] + [shot(at_off(R, 1), *MCU2, 10)],
  "run": [],
- "labels": [lab("aWasher", "指令來自控制板", "Orders come from the control board", "amber", at_off(G[2], 30), at_off(MC, -2), xy=[540, 330])],
+ "labels": [lab("aWasher", "指令來自控制板", "Orders come from the control board", "amber", at_off(G[2], 16), at_off(MC, -2), xy=[540, 330])],
  "overlay": []}
 
 # ═════ s3 三合一：MCU（LQFP）爆炸 → 晶粒三組 → 組回停 ≥1.5 秒 ═════

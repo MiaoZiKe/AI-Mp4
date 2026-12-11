@@ -190,7 +190,7 @@ function stationC() {
   BOX("cBotB", "cBot", X - HB, X + HB, Y0 + 0.2, yLf, -HB, HB, "abMold");
   // 導線架＋外接腳：晶粒座、每邊 12 支內腳（往晶粒座收）、外接腳（海鷗翼：水平→往下→腳底）
   LAY("cLead", [5.4, 5.4, X, 0]);
-  BOX("cPad", "cLead", X - DP, X + DP, yLf, yLf + 0.04, -DP, DP, "steel2");
+  BOX("cPad", "cLead", X - DP, X + DP, yLf, yLf + 0.04, -DP, DP, "needle");
   const IN = [], OUTH = [], OUTV = [], FOOT = [], TIP = [];
   for (let i = 0; i < 12; i++) {
     const u = -1.65 + i * 0.3, uc = u * 0.62;
@@ -205,12 +205,12 @@ function stationC() {
       FOOT.push({ c: [(o1[0] + o2[0]) / 2, yLb, (o1[1] + o2[1]) / 2], ax });
     }
   }
-  IN.forEach(({ p0, p1 }, i) => SEG3(`cIn${i}`, "cLead", [p0[0], yLf + 0.02, p0[1]], [p1[0], yLf + 0.02, p1[1]], 0.045, "steel2"));
-  PA("cOutHz", "cLead", "box", [0.12, 0.05, 0.35], OUTH.filter((q) => q.ax === "z").map((q) => q.c), "steel2");
-  PA("cOutHx", "cLead", "box", [0.35, 0.05, 0.12], OUTH.filter((q) => q.ax === "x").map((q) => q.c), "steel2");
-  PA("cOutV", "cLead", "box", [0.12, R2(yLf - yLb), 0.12], OUTV.map((q) => q.c), "steel2");
-  PA("cFootZ", "cLead", "box", [0.12, 0.05, 0.3], FOOT.filter((q) => q.ax === "z").map((q) => q.c), "steel2");
-  PA("cFootX", "cLead", "box", [0.3, 0.05, 0.12], FOOT.filter((q) => q.ax === "x").map((q) => q.c), "steel2");
+  IN.forEach(({ p0, p1 }, i) => SEG3(`cIn${i}`, "cLead", [p0[0], yLf + 0.02, p0[1]], [p1[0], yLf + 0.02, p1[1]], 0.045, "needle"));
+  PA("cOutHz", "cLead", "box", [0.12, 0.05, 0.35], OUTH.filter((q) => q.ax === "z").map((q) => q.c), "needle");
+  PA("cOutHx", "cLead", "box", [0.35, 0.05, 0.12], OUTH.filter((q) => q.ax === "x").map((q) => q.c), "needle");
+  PA("cOutV", "cLead", "box", [0.12, R2(yLf - yLb), 0.12], OUTV.map((q) => q.c), "needle");
+  PA("cFootZ", "cLead", "box", [0.12, 0.05, 0.3], FOOT.filter((q) => q.ax === "z").map((q) => q.c), "needle");
+  PA("cFootX", "cLead", "box", [0.3, 0.05, 0.12], FOOT.filter((q) => q.ax === "x").map((q) => q.c), "needle");
   // 晶粒（坐在晶粒座上）：矽本體、三組區塊、匯流排、邊緣焊墊
   LAY("cDie", [2.4, 2.4, X, 0]);
   const yD = yLf + 0.04, yT = yD + DT;
