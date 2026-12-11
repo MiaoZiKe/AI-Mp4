@@ -1124,7 +1124,7 @@ ROWS.forEach((rw, r) => {
     } else {   // 背面（朝鏡頭）：每層兩顆排風扇＋狀態燈
       PA(`${L}Fan${c}`, L, "cyl", [0.13, 0.03], Array.from({ length: 8 }, (_, t) => [-0.2, 0.2].map((dx) => [R2(xm + dx), R2(0.3 + t * 0.39), R2(vz + 0.02)])).flat(), "vent");
     }
-    PA(Lc, L, "box", [0.16, 0.08, 0.03], Array.from({ length: 8 }, (_, t) => [R2(x0 + RWY - 0.2), R2(0.3 + t * 0.39), R2(vz + (r === 1 ? 1 : rw.face) * 0.05)]), "yLed");
+    PA(Lc, L, "box", [RWY - 0.26, 0.07, 0.03], Array.from({ length: 8 }, (_, t) => [xm, R2(0.3 + t * 0.39 + (r === 1 ? 0.17 : 0.13)), R2(vz + (r === 1 ? 1 : rw.face) * 0.06)]), "yLed");   // F r1：亮條加寬（整層卡匣寬），縮圖上看得出一排排亮
     actions[`yOn${r + 1}${c}`] = { type: "pulse", parts: [Lc], color: "#6FE3FF", glow: 1.5, freq: 0.02, halo: 0, steady: true };
   }
   actions[`yGrab${r + 1}`] = { type: "pulse", parts: Array.from({ length: NR }, (_, c) => `yLit${r + 1}${c}`), color: "#FFFFFF", glow: 1.8, freq: 6, halo: 0 };
@@ -1134,7 +1134,7 @@ LAY("yRet", [NR * RWY + 0.8, 6.5, YX, -1.5]);
 for (const z of [1.5, -4.5]) BOX(`yRet${z > 0 ? "A" : "B"}`, "yRet", YX - 2.4, YX + 2.4, RHY + 0.62, RHY + 0.72, z - 0.42, z + 0.42, "yRet");
 PA("yRetG", "yRet", "box", [0.05, 0.02, 0.74], [1.5, -4.5].flatMap((z) => Array.from({ length: 11 }, (_, i) => [R2(YX - 2.2 + i * 0.44), R2(RHY + 0.61), z])), "vent");
 // 氣流：冷（藍）地板→上→吸進正面；熱（橘）背面排出→上→回風口
-const AIR = (id, pts, col, o = {}) => { actions[id] = { type: "flow", layer: "yFloor", path: pts.map((p) => [R2(YX + p[0]), R2(p[1]), R2(p[2])]), n: 4, size: 0.15, shape: "dot", rate: 0.75, color: col, track: false, lanes: 5, laneGap: 1.0, laneDir: [1, 0, 0], ...o }; };
+const AIR = (id, pts, col, o = {}) => { actions[id] = { type: "flow", layer: "yFloor", path: pts.map((p) => [R2(YX + p[0]), R2(p[1]), R2(p[2])]), n: 3, size: 0.14, shape: "dot", rate: 0.75, color: col, track: false, lanes: 5, laneGap: 1.0, laneDir: [1, 0, 0], ...o }; };
 const TOPY = RHY + 0.55;
 AIR("yC1a", [[0, 0.1, 4.4], [0, 1.1, 4.4], [0, 1.1, 3.8]], "airCC"); AIR("yC1b", [[0, 0.1, 4.8], [0, 2.4, 4.8], [0, 2.4, 3.8]], "airCC");
 AIR("yH1a", [[0, 1.1, 2.2], [0, 1.1, 1.65], [0, TOPY, 1.65]], "airHC"); AIR("yH1b", [[0, 2.4, 0.8], [0, 2.4, 1.35], [0, TOPY, 1.35]], "airHC");

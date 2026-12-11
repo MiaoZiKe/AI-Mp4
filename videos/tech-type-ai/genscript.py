@@ -97,8 +97,9 @@ scenes[0]["props"]["hook"] = {"kicker": "接上集：手機的大腦", "title": 
 TRAIL = ["乘加、平行、顯示卡", "小核心同時開工"]
 for b in BAN + ["下一集", "接著看"]: assert all(b not in t for t in TRAIL), ("片尾禁用字", b)
 END = f"s{len(S) + 1}"
-scenes.append({"id": END, "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
-               "props": {"endCard": {"kicker": "下一集", "next": "電源晶片", "trail": TRAIL, "comment": "AI晶片", "bubble": True, "logoAnim": "transparent"}}})
+# F 段：片尾卡 3.2→3.8 秒＋打字每字 3 幀、第 52 幀開始（＝「下一集」橫條出現那幀）→ 第 94 幀「已傳給你 ✓」完整出現、停 0.67 秒；noMark＝拿掉右下重複的開口圈浮水印（IC-8 r3 退件：被泡泡壓邊）
+scenes.append({"id": END, "beat": "end", "silent": True, "durationSec": 3.8, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
+               "props": {"endCard": {"kicker": "下一集", "next": "電源晶片", "trail": TRAIL, "comment": "AI晶片", "bubble": True, "bubbleAt": 52, "typeStep": 3, "noMark": True, "logoAnim": "transparent"}}})
 
 # ═════ 工具（照 tech-ic-bringup）═════
 FAR = f"{END}:start+400"
@@ -414,7 +415,7 @@ nv = [s for s in scenes if s.get("narration")]
 speech = n / SPEED; tails = (len(nv) - 1) * (HOLD_SEC + 0.15)
 tot = sum(s["durationSec"] for s in scenes)
 cps = n / (speech + tails)
-print(f"念稿字數 {n}｜替身字問題 {bad}｜無聲估計片長 {tot:.1f} 秒（含片尾卡 3.2）｜含停頓字速 {cps:.2f} 字／秒（v8 目標 4.55–4.85）{'' if 4.55 <= cps <= 4.85 else '  ✖ 不在範圍'}")
+print(f"念稿字數 {n}｜替身字問題 {bad}｜無聲估計片長 {tot:.1f} 秒（含片尾卡 3.8）｜含停頓字速 {cps:.2f} 字／秒（v8 目標 4.55–4.85）{'' if 4.55 <= cps <= 4.85 else '  ✖ 不在範圍'}")
 _tlp = os.path.join(HERE, "timeline.json")
 if os.path.exists(_tlp):
     _tl = {x["id"]: x for x in json.load(open(_tlp))["scenes"]}
