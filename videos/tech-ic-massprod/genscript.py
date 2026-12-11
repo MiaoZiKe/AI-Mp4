@@ -277,7 +277,7 @@ for l_, dy_ in PI["EXPLODE"].items(): VIS.append({"layer": l_, "at": S4(94), "un
 VIS.append({"layer": "pFrame", "at": S4(94), "until": S4(186), "dur": 6, "opacity": 0.12})
 VIS.append({"layer": "pTHead", "at": S4(-2), "dur": 1, "opacity": 0.3})              # 通電那段測試頭半透明：看得到探針壓焊墊
 VIS.append({"layer": "pTHead", "at": S4(92), "until": S4(188), "dur": 8, "dy": 4.0, "opacity": 0.0})   # 測完抬走淡出；探針卡組回後測試頭再壓回來（半透明）準備再測   # 測完抬走淡出，接著拆探針卡
-VIS.append({"layer": "pTHead", "at": S4(188), "dur": 8, "opacity": 0.45})   # 壓回時較實（全景看得出測試頭接回探針卡）
+VIS.append({"layer": "pTHead", "at": S4(188), "dur": 8, "opacity": 0.6})   # 壓回時較實（全景看得出測試頭接回探針卡）
 mv(["pChuck"], S4(62), 8, dy=PI["GAP"])                  # 吸盤上升，焊墊碰到針尖
 mv(["pChuck"], S4(94), 6, dy=-PI["GAP"])                 # 測完退下
 mv(["pChuck"], S4(192), 5, dy=PI["GAP"])                 # 組回後再頂上去壓一次（念「才能出貨」）
