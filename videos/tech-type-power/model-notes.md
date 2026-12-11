@@ -1,6 +1,6 @@
 # tech-type-power model 速查（gen-model.mjs 產生，勿手改）
 
-零件 107、層 38、動作 15、錨點 11。
+零件 243、層 54、動作 46、錨點 20。
 
 ## a｜s1 開場（佔位）（段 ab）
 - layers：aFloor、aBox
@@ -20,45 +20,51 @@
 - anchors：cBox
 - info.C：{"X":200,"CY":4}
 
-## d｜s4 手機爆炸圖（3 組）（段 cd）
-- layers：dFloor、dScr、dBoard、dShield、dBatt、dBack、dOlBack、dOlScr、dOlBatt、dOlBoard、dOlShield
-- actions：dHiCase、dHiBatt、dHiBoard、dPmicOn
-- anchors：dPmic
-- info.D：{"X":500,"DXP":{"dScr":-2,"dBoard":-1,"dShield":0,"dBatt":1,"dBack":2},"DG":2.6,"YAW":40,"OL":{"dOlBack":"dBack","dOlScr":"dScr","dOlBatt":"dBatt","dOlBoard":"dBoard","dOlShield":"dShield"}}
+## d｜s4 手機爆炸（佔位）（段 cd）
+- layers：dFloor、dBox
+- actions：dGlow
+- anchors：dBox
+- info.D：{"X":500,"CY":4}
 
-## e｜s5 電源管理晶片封裝爆炸圖（2 組）（段 cd）
-- layers：eFloor、eBall、eSub、eBump、eDie、eMold、eOlMold、eOlDie、eOlBump、eOlSub、eOlBall
-- actions：eHiTop、eHiBase、eWarm
-- anchors：eMold、eSub
-- info.E：{"X":600,"EXP":{"eBall":-2,"eSub":-1,"eBump":0,"eDie":0.9,"eMold":2.9},"DG":2,"YAW":35,"OL":{"eOlMold":"eMold","eOlDie":"eDie","eOlBump":"eBump","eOlSub":"eSub","eOlBall":"eBall"}}
+## e｜s4 封裝爆炸（佔位，尚未用）（段 cd）
+- layers：eFloor、eBox
+- actions：eGlow
+- anchors：eBox
+- info.E：{"X":600,"CY":4}
 
-## g｜s6 晶粒分區（佔位）（段 ef）
-- layers：gFloor、gBox
-- actions：gGlow
-- anchors：gBox
-- info.G：{"X":1000,"CY":4}
+## f｜s5 降壓電路（佔位）（段 cd）
+- layers：fFloor、fBox
+- actions：fGlow
+- anchors：fBox
+- info.F：{"X":700,"CY":4}
 
-## h｜s7 類比（佔位）（段 ef）
-- layers：hFloor、hBox
-- actions：hGlow
-- anchors：hBox
-- info.H：{"X":1100,"CY":4}
+## g｜s6 處理器晶粒分區＋晶片內電源開關（段 ef）
+- layers：gFloor、gBoard、gPmic、gDie、gSwBig、gSwGpu、gSwLit、gSwIsp、gSwMod、gOlIsp、gDimIsp、gOlMod、gDimMod
+- actions：gBigOpen、gBigRed、gBigCur、gBigHot、gGpuOpen、gGpuRed、gGpuCur、gGpuHot、gLitOpen、gLitRed、gLitCur、gLitHot、gIspOpen、gIspRed、gIspCur、gIspHot、gModOpen、gModRed、gModCur、gModHot、gBigRet、gGpuRet、gIspCmd、gModCmd、gPmOn、gSig
+- anchors：gSwBig、gSwGpu、gSwLit、gSwIsp、gSwMod、gBig
+- info.G：{"X":998.8,"CY":0.4}
 
-## i｜s8 公司（佔位）（段 ef）
-- layers：iFloor、iBox
-- actions：iGlow
-- anchors：iBox
-- info.I：{"X":1200,"CY":4}
+## h｜s7 類比晶片＋設計稿疊層（段 ef）
+- layers：hFloor、hChip、hWave、hLay0、hLay1、hLay2、hLay3、hPost
+- actions：hCurve、hPwrOn
+- anchors：hWave、hLay3
+- info.H：{"X":1100,"CY":1.5}
 
-## j｜s9 洗衣機（佔位）（段 ef）
-- layers：jFloor、jBox
-- actions：jGlow
-- anchors：jBox
-- info.J：{"X":1300,"CY":4}
+## i｜s8 主機板上的電源管理晶片（立錡公司卡）（段 ef）
+- layers：iFloor、iBoard、iPmic、iPmOl
+- actions：iPmOn、iToSoc、iRet、iToMem、iToCam
+- anchors：iPmic
+- info.I：{"X":1200,"CY":0.2}
 
-## k｜s10 留言＋片尾卡（佔位）（段 ef）
-- layers：kFloor、kBox
-- actions：kGlow
-- anchors：kBox
-- info.K：{"X":1400,"CY":4}
+## j｜s9 洗衣機剖面（電已到、全部待命）（段 ef）
+- layers：jFloor、jBody、jFrontL、jDrum、jPul、jMotor、jValve、jOlValve、jOlMotor、jCtrl、jLed、jCord
+- actions：jLedOn、jWire
+- anchors：jLed、jValve、jMotor
+- info.J：{"X":1300,"CY":4.2}
+
+## k｜s10 控制板：電源晶片＋微控制器（下一集）（段 ef）
+- layers：kFloor、kBoard、kPmic、kMcu、kMcuOl
+- actions：kPmOn、kMcuQ、kToMcu、kToRly、kRet
+- anchors：kPmic、kMcu
+- info.K：{"X":1400,"CY":0.2}
 
