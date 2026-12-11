@@ -330,7 +330,7 @@ P["s10"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}],
  "labels": [],
  "overlay": [sec("tm-cta", "start-4", "next+5", "留言關鍵字，拿完整解說", "互動", y=1100, h=290, t=CTA_T, half="comment"),   # 前半：留言卡（念到「下一集」往上翻走）
              sec("tm-cta", "next+5", "s11:start+6", "下一集", "預告", y=1100, h=290, t=CTA_T, half="next")]}   # 後半：下一集卡翻進來（同一位置）
-scenes[-1]["props"]["endCard"].update({"at": "s10:end+8", "commentTail": "完整解說", "replyAlign": "center"})   # 回覆置中（H 審查建議）   # 片尾卡提早到念完後 8 幀開始：留言打字（4 字）→送出→回覆都在片尾卡裡跑完
+scenes[-1]["props"]["endCard"].update({"at": "s10:ai+27", "commentTail": "完整解說", "replyAlign": "center"})   # 回覆置中（H 審查建議）；at 用 cue（ai+27＝s10 念完 1648 後 8 幀）：make-tech／render-chunks 混片尾音只認 <幕>:<cue>±N，不認 end   # 片尾卡提早到念完後 8 幀開始：留言打字（4 字）→送出→回覆都在片尾卡裡跑完
 
 _tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.path.exists(_tp) else {}
 for sid_, v_ in P.items():
