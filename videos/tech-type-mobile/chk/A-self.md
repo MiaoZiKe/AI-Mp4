@@ -41,4 +41,4 @@ s1：第 0–114 幀（0.00–3.83 秒）。cue：prev「上一集」0、done「
 | 建議 | HUD 示意字改「示意圖，非實物比例」（相機方位各機型不同）；關掉 HUD 掃描帶（scanBand 0，f17／f81 的淺色半透明橫帶來源）；亮環改白金色（flashC）與銅走線區隔；SoC 頂面分隔線拿掉 | — |
 | 機構 5 念稿長度 | 配音後實測，第一句念完 >3.0 秒就照建議刪字 | 配音後 |
 
-關卡（第 2 輪，本機）：validate 0 error／13 warning；layout-check 0 error／4 warning（頂端空白 0、底端 46px）；card-overlap 0／0；hook-gate 通過；static-check 通過。GitHub Actions：tech-checks（ci/check/tech-type-mobile-r2）結果見回報。
+關卡（第 2 輪，本機）：validate 0 error／13 warning；layout-check 0 error／4 warning（頂端空白 0、底端 46px）；card-overlap 0／0；hook-gate 通過；static-check 通過。GitHub Actions：tech-checks run 48701559517（分支 ci/check/tech-type-mobile-r2）成功——validate、layout-check、card-overlap、kinematics、flow-check、precheck 全部 0 error；pace 無配音略過。抽幀與總覽照主控指示本機做。
