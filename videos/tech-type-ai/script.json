@@ -342,25 +342,95 @@
      {
       "layer": "kFloor",
       "at": "s2:start",
-      "until": "s10:start",
+      "until": "s12:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "kCard",
       "at": "s2:start",
-      "until": "s10:start",
+      "until": "s12:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "kPhone",
       "at": "s2:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "yFloor",
+      "at": "s1:start-40",
       "until": "s10:start",
       "opacity": 0,
       "dur": 1
      },
      {
+      "layer": "yFloor",
+      "at": "s11:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "yRow1",
+      "at": "s1:start-40",
+      "until": "s10:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "yRow1",
+      "at": "s11:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "yRow2",
+      "at": "s1:start-40",
+      "until": "s10:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "yRow2",
+      "at": "s11:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "yRow3",
+      "at": "s1:start-40",
+      "until": "s10:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "yRow3",
+      "at": "s11:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "yRet",
+      "at": "s1:start-40",
+      "until": "s10:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "yRet",
+      "at": "s11:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "xFloor",
       "at": "s1:start-40",
       "until": "s8:start",
@@ -1693,7 +1763,7 @@
      {
       "layer": "rFloor",
       "at": "s7:water-13",
-      "until": "s12:start+400",
+      "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
@@ -1714,7 +1784,7 @@
      {
       "layer": "rBack",
       "at": "s7:water-13",
-      "until": "s12:start+400",
+      "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
@@ -1735,7 +1805,7 @@
      {
       "layer": "rPcb",
       "at": "s7:water-13",
-      "until": "s12:start+400",
+      "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
@@ -1756,7 +1826,7 @@
      {
       "layer": "rPkg",
       "at": "s7:water-13",
-      "until": "s12:start+400",
+      "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
@@ -1777,7 +1847,7 @@
      {
       "layer": "rLid",
       "at": "s7:water-13",
-      "until": "s12:start+400",
+      "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
@@ -1798,7 +1868,7 @@
      {
       "layer": "rTim",
       "at": "s7:water-13",
-      "until": "s12:start+400",
+      "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
@@ -1819,7 +1889,7 @@
      {
       "layer": "rCold",
       "at": "s7:water-13",
-      "until": "s12:start+400",
+      "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
@@ -1840,7 +1910,7 @@
      {
       "layer": "rOlCold",
       "at": "s7:water-13",
-      "until": "s12:start+400",
+      "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
@@ -1861,7 +1931,7 @@
      {
       "layer": "rOlTim",
       "at": "s7:water-13",
-      "until": "s12:start+400",
+      "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
@@ -1882,7 +1952,7 @@
      {
       "layer": "rOlLid",
       "at": "s7:water-13",
-      "until": "s12:start+400",
+      "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
@@ -1903,7 +1973,7 @@
      {
       "layer": "rOlPkg",
       "at": "s7:water-13",
-      "until": "s12:start+400",
+      "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
@@ -1924,7 +1994,7 @@
      {
       "layer": "rOlPcb",
       "at": "s7:water-13",
-      "until": "s12:start+400",
+      "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
@@ -1945,7 +2015,7 @@
      {
       "layer": "rOlBack",
       "at": "s7:water-13",
-      "until": "s12:start+400",
+      "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
@@ -6256,8 +6326,8 @@
      },
      {
       "part": "uInt",
-      "text": "底座：中介層＋載板＋錫球",
-      "en": "Base: interposer, substrate, balls",
+      "text": "底座：中介層＋載板",
+      "en": "Base: interposer and substrate",
       "color": "amber",
       "at": "base-1",
       "until": "s7:start",
@@ -6743,11 +6813,19 @@
      },
      {
       "at": "custom+24",
-      "dur": 30,
+      "dur": 16,
       "x": 900,
       "y": 0.25,
       "d": 30.0,
       "elev": 60
+     },
+     {
+      "at": "custom+40",
+      "dur": 26,
+      "x": 900.3,
+      "y": 0.15,
+      "d": 28.6,
+      "elev": 62
      },
      {
       "at": "own-8",
@@ -6788,6 +6866,12 @@
       "at": "custom+4",
       "ramp": 3,
       "until": "custom+22"
+     },
+     {
+      "id": "wTurn",
+      "at": "custom+44",
+      "ramp": 12,
+      "until": "own-14"
      },
      {
       "id": "wAiOn",
@@ -6937,6 +7021,18 @@
         "at": "own"
        }
       },
+      "cut": true
+     },
+     {
+      "type": "stamp",
+      "style": "tag",
+      "text": "示意：位置非實際",
+      "at": "custom+4",
+      "until": "own-8",
+      "color": "blue",
+      "size": 28,
+      "x": 874,
+      "y": 1043,
       "cut": true
      }
     ]
@@ -7108,60 +7204,241 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 2.0,
-      "y": 5.5,
-      "d": 55.0,
-      "elev": 10
+      "x": 1000.0,
+      "y": 1.1,
+      "d": 43.5,
+      "elev": 38
      },
      {
-      "at": "start+50",
-      "dur": 60,
-      "x": 2.5,
-      "y": 5.5,
-      "d": 51.0,
-      "elev": 12
+      "at": "start+2",
+      "dur": 50,
+      "x": 1000.0,
+      "y": 1.1,
+      "d": 42.0,
+      "elev": 38
+     },
+     {
+      "at": "volt-6",
+      "dur": 40,
+      "x": 1000.3,
+      "y": 1.35,
+      "d": 40.8,
+      "elev": 39
      }
     ],
     "run": [
      {
-      "id": "kFanSpinL",
-      "at": "start",
+      "id": "yOn10",
+      "at": "k-14",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn11",
+      "at": "k-12",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn12",
+      "at": "k-10",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn13",
+      "at": "k-8",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn14",
+      "at": "k-6",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn20",
+      "at": "k-4",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn21",
+      "at": "k-2",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn22",
+      "at": "k+0",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn23",
+      "at": "k+2",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn24",
+      "at": "k+4",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn30",
+      "at": "k+6",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn31",
+      "at": "k+8",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn32",
+      "at": "k+10",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn33",
+      "at": "k+12",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yOn34",
+      "at": "k+14",
+      "ramp": 3,
+      "until": "s11:start"
+     },
+     {
+      "id": "yGrab1",
+      "at": "grab+0",
+      "ramp": 2,
+      "until": "grab+20"
+     },
+     {
+      "id": "yGrab2",
+      "at": "grab+2",
+      "ramp": 2,
+      "until": "grab+20"
+     },
+     {
+      "id": "yGrab3",
+      "at": "grab+4",
+      "ramp": 2,
+      "until": "grab+20"
+     },
+     {
+      "id": "yC1a",
+      "at": "start-2",
       "ramp": 1,
       "until": "s11:start"
      },
      {
-      "id": "kFanSpinR",
-      "at": "start",
+      "id": "yC1b",
+      "at": "start-2",
       "ramp": 1,
       "until": "s11:start"
      },
      {
-      "id": "kAirInL",
-      "at": "start",
+      "id": "yH1a",
+      "at": "start-2",
       "ramp": 1,
       "until": "s11:start"
      },
      {
-      "id": "kAirInR",
-      "at": "start",
+      "id": "yH1b",
+      "at": "start-2",
       "ramp": 1,
       "until": "s11:start"
      },
      {
-      "id": "kAirOutL",
-      "at": "start",
+      "id": "yC2a",
+      "at": "start-2",
       "ramp": 1,
       "until": "s11:start"
      },
      {
-      "id": "kAirOutR",
-      "at": "start",
+      "id": "yC2b",
+      "at": "start-2",
+      "ramp": 1,
+      "until": "s11:start"
+     },
+     {
+      "id": "yH2",
+      "at": "start-2",
       "ramp": 1,
       "until": "s11:start"
      }
     ],
-    "labels": [],
-    "overlay": []
+    "labels": [
+     {
+      "part": "yRow3",
+      "text": "加速卡一排排亮",
+      "en": "Accelerator rows light up",
+      "color": "amber",
+      "at": "start+2",
+      "until": "start+50",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "yRet",
+      "text": "冷通道進、熱通道出",
+      "en": "Cold aisle in, hot aisle out",
+      "color": "amber",
+      "at": "start+52",
+      "until": "s11:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ta-volt",
+      "at": "start",
+      "until": "s11:start",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "電壓穩得住嗎？",
+      "tag": "示意",
+      "t": {
+       "r0": {
+        "at": "k-14"
+       },
+       "r1": {
+        "at": "k-4"
+       },
+       "r2": {
+        "at": "k+6"
+       },
+       "grab": {
+        "at": "grab"
+       },
+       "volt": {
+        "at": "volt"
+       }
+      },
+      "cut": true
+     }
+    ]
    },
    "durationSec": 3.97,
    "holdSec": 0.55,
@@ -7218,60 +7495,214 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 1.0,
-      "y": 5.5,
-      "d": 56.0,
-      "elev": 10
+      "x": 500,
+      "y": -3.0,
+      "d": 38.5,
+      "elev": 72
      },
      {
-      "at": "start+50",
+      "at": "start+2",
       "dur": 60,
-      "x": 1.5,
-      "y": 5.5,
-      "d": 52.0,
-      "elev": 12
+      "x": 500,
+      "y": -3.0,
+      "d": 38.0,
+      "elev": 72
+     },
+     {
+      "at": "next-6",
+      "dur": 40,
+      "x": 500.4,
+      "y": -3.0,
+      "d": 37.2,
+      "elev": 72
      }
     ],
     "run": [
      {
-      "id": "kFanSpinL",
+      "id": "rIndAll",
       "at": "start",
-      "ramp": 1,
+      "ramp": 2,
       "until": "s12:start"
      },
      {
-      "id": "kFanSpinR",
-      "at": "start",
-      "ramp": 1,
-      "until": "s12:start"
+      "id": "rPh0",
+      "at": "start+0",
+      "ramp": 2,
+      "until": "start+8"
      },
      {
-      "id": "kAirInL",
-      "at": "start",
-      "ramp": 1,
-      "until": "s12:start"
+      "id": "rPh1",
+      "at": "start+8",
+      "ramp": 2,
+      "until": "start+16"
      },
      {
-      "id": "kAirInR",
-      "at": "start",
-      "ramp": 1,
-      "until": "s12:start"
+      "id": "rPh2",
+      "at": "start+16",
+      "ramp": 2,
+      "until": "start+24"
      },
      {
-      "id": "kAirOutL",
-      "at": "start",
-      "ramp": 1,
-      "until": "s12:start"
+      "id": "rPh3",
+      "at": "start+24",
+      "ramp": 2,
+      "until": "start+32"
      },
      {
-      "id": "kAirOutR",
-      "at": "start",
-      "ramp": 1,
-      "until": "s12:start"
+      "id": "rPh0",
+      "at": "start+32",
+      "ramp": 2,
+      "until": "start+40"
+     },
+     {
+      "id": "rPh1",
+      "at": "start+40",
+      "ramp": 2,
+      "until": "start+48"
+     },
+     {
+      "id": "rPh2",
+      "at": "start+48",
+      "ramp": 2,
+      "until": "start+56"
+     },
+     {
+      "id": "rPh3",
+      "at": "start+56",
+      "ramp": 2,
+      "until": "start+64"
+     },
+     {
+      "id": "rPh0",
+      "at": "start+64",
+      "ramp": 2,
+      "until": "start+72"
+     },
+     {
+      "id": "rPh1",
+      "at": "start+72",
+      "ramp": 2,
+      "until": "start+80"
+     },
+     {
+      "id": "rPh2",
+      "at": "start+80",
+      "ramp": 2,
+      "until": "start+88"
+     },
+     {
+      "id": "rPh3",
+      "at": "start+88",
+      "ramp": 2,
+      "until": "start+96"
+     },
+     {
+      "id": "rPh0",
+      "at": "start+96",
+      "ramp": 2,
+      "until": "start+104"
+     },
+     {
+      "id": "rPh1",
+      "at": "start+104",
+      "ramp": 2,
+      "until": "start+112"
+     },
+     {
+      "id": "rPh2",
+      "at": "start+112",
+      "ramp": 2,
+      "until": "start+120"
+     },
+     {
+      "id": "rPh3",
+      "at": "start+120",
+      "ramp": 2,
+      "until": "start+128"
+     },
+     {
+      "id": "rPh0",
+      "at": "start+128",
+      "ramp": 2,
+      "until": "start+136"
+     },
+     {
+      "id": "rPh1",
+      "at": "start+136",
+      "ramp": 2,
+      "until": "start+144"
+     },
+     {
+      "id": "rPh2",
+      "at": "start+144",
+      "ramp": 2,
+      "until": "start+152"
+     },
+     {
+      "id": "rPh3",
+      "at": "start+152",
+      "ramp": 2,
+      "until": "start+160"
      }
     ],
-    "labels": [],
-    "overlay": []
+    "labels": [
+     {
+      "part": "rInd",
+      "text": "加速卡的供電區",
+      "en": "The card's power area",
+      "color": "amber",
+      "at": "start+2",
+      "until": "next-2",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "rInd",
+      "text": "下一集：電源晶片",
+      "en": "Next: power chips",
+      "color": "amber",
+      "at": "next",
+      "until": "s12:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ta-chat",
+      "at": "start",
+      "until": "s12:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "留言「AI晶片」",
+      "tag": "下一集",
+      "t": {
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       },
+       "next": {
+        "at": "next"
+       },
+       "mp": {
+        "at": "pmic"
+       }
+      },
+      "cut": true
+     }
+    ]
    },
    "durationSec": 5.12,
    "holdSec": 0.55,

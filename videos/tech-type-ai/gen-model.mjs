@@ -984,6 +984,9 @@ LAY("xFib", [10, 3, XR, FZ]);
 for (const [k, x, m] of [["Tx", TXX, "txL"], ["Rx", RXX, "rxL"]]) {
   BOX(`x${k}B`, "xFib", x - 0.17, x + 0.17, SWY - 0.11, SWY + 0.11, RD - 0.1, RD + 0.3, "steel2");
   BOX(`x${k}E`, "xFib", x - 0.12, x + 0.12, SWY - 0.07, SWY + 0.07, RD + 0.3, RD + 0.36, m);
+  // F 段順手（E 審查建議 2）：光纖接頭＝插在模組埠口的插頭（半透明金屬殼，看得到裡面發光端）＋比光纖粗一圈的護套
+  BOX(`x${k}Cn`, "xFib", x - 0.1, x + 0.1, SWY - 0.075, SWY + 0.075, RD + 0.36, RD + 0.46, "steelCut");
+  ZC(`x${k}Bt`, "xFib", 0.1, RD + 0.46, RD + 0.52, x, SWY, "fibJ");
 }
 // 光纖本體：軸向直段用圓柱，弧段用一串小球（間距 0.03）連成彎管
 FIB.slice(1).forEach((q, i) => { const p0 = FIB[i], d = [q[0] - p0[0], q[1] - p0[1], q[2] - p0[2]], L = Math.hypot(...d), ax = d.filter((v) => Math.abs(v) > 1e-6).length;
@@ -1089,6 +1092,56 @@ OUTLINE("wBpL2", "wBp3", CW - 2.9, CW + 2.9, -1.22, -0.76, BPY + 0.015, 0.07, "b
 PA("wBpW", "wBp3", "box", [0.03, 0.02, 0.5], Array.from({ length: 9 }, (_, i) => [R2(CW - 2.32 + i * 0.58), BPY + 0.015, -0.99]), "bpHi");
 info.W = { X: CW, KX0, KZ0, KZ1, GX, GZ0, WPK, BPY };
 Object.assign(anchors, { wCut: A("wCutLn", [CW + 1.95, DT + 0.05, KZ0 - 0.2], 0, -90), wCore: A("wCore", [CW + 1.2, DT + 0.1, -2.2], 0, -90), wBp: A("wBp0", [CW + 2.0, BPY, KZ0], 0, -90) });
+// F 段順手（E 審查建議）：剪完到抬起之間（約 f1176–1204）晶粒原本靜止 → 繞自己中心微轉 8° 再轉回來（HBM 進來前已轉正）
+actions.wTurn = { type: "rotate", parts: [...idsOf("wCore"), ...idsOf("wPhy")], axis: [0, 1, 0], pivot: [CW, 0.3, R2((KZ0 + KZ1) / 2)], angle: 8 };
+}
+
+// ═════ F 段 s10（12-11）：站 y（x 1000）機房一排排機櫃＋冷熱通道 ═════
+// 三排機櫃（每排 5 櫃，每櫃 8 層加速卡匣）：第 1 排正面朝 +z（冷通道 C1 在前）、第 2 排背對第 1 排（兩排背面夾成熱通道 H1）、第 3 排正面朝第 2 排正面（冷通道 C2）、背面朝 H2。
+// 空氣：冷通道地板（藍色開孔地磚）冷風往上→水平吸進機櫃正面→（櫃內吸熱）→背面排出熱風（橘）→熱通道往上→天花板回風口。藍進紅出、方向一致，不顛倒。
+// 第 2 排背面朝鏡頭：看到的是背面排風扇＋狀態燈；第 1、3 排看到正面加速卡匣。亮燈：每櫃一組（yLit<排><櫃>），genscript 一排接一排、每櫃晚 2 幀點亮。
+// 整站在區域座標建好後繞站中心 yaw −35°（YAWST，3/4 視角：看得到排的正面也看得到排尾的通道剖面），pos／at／流動路徑／錨點一起轉。
+{   // 站 y
+Object.assign(palette, { yTileC: "#A9CBEB", yLedC: "#2B3446", yRetC: "#59606C" });
+Object.assign(materials, { yTile: M("std", "yTileC", { rough: 0.6, metal: 0.2 }), yLed: M("std", "yLedC", { rough: 0.5, metal: 0.2 }), yRet: M("std", "yRetC", { rough: 0.6, metal: 0.4 }) });
+const YX = 1000, NR = 5, RWY = 1.0, RHY = 3.4, RDY = 1.5;
+const ROWS = [{ z: 3.0, face: 1 }, { z: 0, face: -1 }, { z: -3.0, face: 1 }];   // face＝正面朝向（+1＝+z）
+FLOOR("y", YX);
+// 冷通道開孔地磚（C1：z 3.9–5.1；C2：z −2.1～−0.9）
+const tiles = []; for (const zc of [4.5, -1.5]) for (let i = 0; i < 9; i++) for (const dz of [-0.3, 0.3]) tiles.push([R2(YX - 2.4 + i * 0.6), 0.0, R2(zc + dz)]);
+PA("yTile", "yFloor", "box", [0.54, 0.03, 0.54], tiles, "yTile");
+PA("yTileH", "yFloor", "box", [0.04, 0.035, 0.04], tiles.flatMap(([x, y, z]) => [[-0.12, 0.12], [0.12, 0.12], [-0.12, -0.12], [0.12, -0.12]].map(([a, b]) => [R2(x + a), 0.01, R2(z + b)])), "vent");
+ROWS.forEach((rw, r) => {
+  const L = `yRow${r + 1}`, z0 = rw.z - RDY / 2, z1 = rw.z + RDY / 2, fz = rw.face > 0 ? z1 : z0, vz = r === 1 ? z1 : fz;   // vz＝朝鏡頭那一面（第 2 排是背面）
+  LAY(L, [NR * RWY + 0.4, RDY + 0.4, YX, rw.z]);
+  for (let c = 0; c < NR; c++) {
+    const x0 = YX - (NR * RWY) / 2 + c * RWY, xm = R2(x0 + RWY / 2), Lc = `yLit${r + 1}${c}`;
+    BOX(`${L}B${c}`, L, x0 + 0.03, x0 + RWY - 0.03, 0.05, RHY, z0, z1, "xrack");
+    BOX(`${L}T${c}`, L, x0 + 0.03, x0 + RWY - 0.03, RHY, RHY + 0.06, z0 - 0.02, z1 + 0.02, "dark");
+    if (r !== 1) {   // 正面：8 層加速卡匣面板＋進風格柵＋卡匣亮條
+      PA(`${L}Tr${c}`, L, "box", [RWY - 0.18, 0.34, 0.04], Array.from({ length: 8 }, (_, t) => [xm, R2(0.3 + t * 0.39), R2(fz + rw.face * 0.02)]), "xrackF");
+      PA(`${L}Gr${c}`, L, "box", [0.05, 0.22, 0.02], Array.from({ length: 8 }, (_, t) => [0, 1, 2, 3, 4].map((g) => [R2(x0 + 0.16 + g * 0.1), R2(0.3 + t * 0.39), R2(fz + rw.face * 0.045)])).flat(), "vent");
+    } else {   // 背面（朝鏡頭）：每層兩顆排風扇＋狀態燈
+      PA(`${L}Fan${c}`, L, "cyl", [0.13, 0.03], Array.from({ length: 8 }, (_, t) => [-0.2, 0.2].map((dx) => [R2(xm + dx), R2(0.3 + t * 0.39), R2(vz + 0.02)])).flat(), "vent");
+    }
+    PA(Lc, L, "box", [0.16, 0.08, 0.03], Array.from({ length: 8 }, (_, t) => [R2(x0 + RWY - 0.2), R2(0.3 + t * 0.39), R2(vz + (r === 1 ? 1 : rw.face) * 0.05)]), "yLed");
+    actions[`yOn${r + 1}${c}`] = { type: "pulse", parts: [Lc], color: "#6FE3FF", glow: 1.5, freq: 0.02, halo: 0, steady: true };
+  }
+  actions[`yGrab${r + 1}`] = { type: "pulse", parts: Array.from({ length: NR }, (_, c) => `yLit${r + 1}${c}`), color: "#FFFFFF", glow: 1.8, freq: 6, halo: 0 };
+});
+// 天花板回風口（熱通道正上方，熱風往上進回風口）
+LAY("yRet", [NR * RWY + 0.8, 6.5, YX, -1.5]);
+for (const z of [1.5, -4.5]) BOX(`yRet${z > 0 ? "A" : "B"}`, "yRet", YX - 2.4, YX + 2.4, RHY + 0.62, RHY + 0.72, z - 0.42, z + 0.42, "yRet");
+PA("yRetG", "yRet", "box", [0.05, 0.02, 0.74], [1.5, -4.5].flatMap((z) => Array.from({ length: 11 }, (_, i) => [R2(YX - 2.2 + i * 0.44), R2(RHY + 0.61), z])), "vent");
+// 氣流：冷（藍）地板→上→吸進正面；熱（橘）背面排出→上→回風口
+const AIR = (id, pts, col, o = {}) => { actions[id] = { type: "flow", layer: "yFloor", path: pts.map((p) => [R2(YX + p[0]), R2(p[1]), R2(p[2])]), n: 4, size: 0.15, shape: "dot", rate: 0.75, color: col, track: false, lanes: 5, laneGap: 1.0, laneDir: [1, 0, 0], ...o }; };
+const TOPY = RHY + 0.55;
+AIR("yC1a", [[0, 0.1, 4.4], [0, 1.1, 4.4], [0, 1.1, 3.8]], "airCC"); AIR("yC1b", [[0, 0.1, 4.8], [0, 2.4, 4.8], [0, 2.4, 3.8]], "airCC");
+AIR("yH1a", [[0, 1.1, 2.2], [0, 1.1, 1.65], [0, TOPY, 1.65]], "airHC"); AIR("yH1b", [[0, 2.4, 0.8], [0, 2.4, 1.35], [0, TOPY, 1.35]], "airHC");
+AIR("yC2a", [[0, 0.1, -1.3], [0, 1.6, -1.3], [0, 1.6, -0.8]], "airCC"); AIR("yC2b", [[0, 0.1, -1.7], [0, 2.4, -1.7], [0, 2.4, -2.2]], "airCC");
+AIR("yH2", [[0, 1.6, -3.8], [0, 1.6, -4.5], [0, TOPY, -4.5]], "airHC");
+info.Y = { X: YX, RHY, YAW: -35 };
+Object.assign(anchors, { yRow3: A("yRow3", [YX - 1.5, RHY - 0.3, -2.2], 0, -90), yRet: A("yRet", [YX - 1.5, RHY + 0.72, -4.5], 0, -90) });
 }
 
 // C r1：零件表亮哪件，3D 該件同幀描邊（12 條亮邊的外框）。描邊各自一層（rOl…／uOl…），genscript 讓它跟著原本那層位移、只在亮件時出現
@@ -1124,8 +1177,23 @@ const SHIFTZ = (pre, dz) => {
   for (const a of Object.values(actions)) if (a.layer && re.test(a.layer) && a.path) a.path = a.path.map((p) => [p[0], p[1], R2(p[2] + dz)]);
   for (const a of Object.values(anchors)) if (re.test(a.layer)) a.p = [a.p[0], a.p[1], R2(a.p[2] + dz)];
 };
+// F 段：整站繞站中心 yaw（度）轉成 3/4 視角（站 y 機房）；零件幾何用 yaw 欄位（model.ts buildGeo），位置／複製點／流動路徑／lanes 方向／錨點／層外框中心由這裡轉好
+const YAWST = (pre, c, deg) => {
+  const re = new RegExp(`^${pre}[A-Z0-9]`), t = deg * D2R, cs = Math.cos(t), sn = Math.sin(t);
+  const rp = (p) => [R2(c[0] + (p[0] - c[0]) * cs + (p[2] - c[2]) * sn), p[1], R2(c[2] - (p[0] - c[0]) * sn + (p[2] - c[2]) * cs)];
+  const rv = (v) => [R2(v[0] * cs + v[2] * sn), v[1], R2(-v[0] * sn + v[2] * cs)];
+  for (const q of parts) if (re.test(q.layer)) {
+    if (q.at) { q.at = q.at.map((a) => rp([q.pos[0] + a[0], q.pos[1] + a[1], q.pos[2] + (a[2] ?? 0)])).map((w) => [w[0], R2(w[1] - q.pos[1]), w[2]]); q.pos = [0, q.pos[1], 0]; }
+    else q.pos = rp(q.pos);
+    q.yaw = (q.yaw ?? 0) + deg;
+  }
+  for (const l of layers) if (re.test(l.id) && l.outline) { const w = rp([l.outline[2], 0, l.outline[3]]); l.outline = [l.outline[0], l.outline[1], w[0], w[2]]; }
+  for (const a of Object.values(actions)) if (a.layer && re.test(a.layer) && a.path) { a.path = a.path.map(rp); if (a.laneDir) a.laneDir = rv(a.laneDir); }
+  for (const a of Object.values(anchors)) if (re.test(a.layer)) a.p = rp(a.p);
+};
 SHIFTZ("n", -4.5);
 SHIFTZ("v", 3.0);   // D 段：冷板在前（z≈3）、CDU 在後（z≈−3.5），鏡頭看向 z≈0
+YAWST("y", [1000, 0, 0], -35);   // F 段：機房 3/4 視角
 const model = {
   name: "示意 科技透明圈 IC 種類第 2 集 AI 為什麼用顯示卡晶片：手機晶片與顯示卡（風扇、鰭片、熱管）、矩陣相乘與上萬格、CPU 大核心與題目排隊、GPU 小核心陣列與操場小學生、排隊與一次清空對照",
   unit: "示意", size: { w: 40, h: 24, r: 0.6, t: 30 }, palette, materials, partNames: {},
@@ -1137,7 +1205,7 @@ const model = {
 fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model) + "\n");
 const byPre = (p) => layers.map((l) => l.id).filter((id) => new RegExp(`^${p}[A-Z0-9]`).test(id));
 const notes = ["# tech-type-ai model 速查（gen-model.mjs 產生，勿手改）", "", `零件 ${parts.length}、層 ${layers.length}、動作 ${Object.keys(actions).length}、錨點 ${Object.keys(anchors).length}。`, ""];
-for (const [p, name] of [["k", "s1 開場"], ["m", "s2 乘加"], ["n", "s3 CPU"], ["p", "s4 GPU＋操場"], ["q", "s5 對照"], ["r", "s6 加速卡爆炸＋s7 多相供電"], ["u", "s6 2.5D 封裝爆炸"], ["v", "s7 液冷冷板剖面"], ["x", "s8 機櫃間光纖"], ["w", "s8–s9 訂製晶片＋設計稿"]]) {
+for (const [p, name] of [["k", "s1 開場"], ["m", "s2 乘加"], ["n", "s3 CPU"], ["p", "s4 GPU＋操場"], ["q", "s5 對照"], ["r", "s6 加速卡爆炸＋s7 多相供電"], ["u", "s6 2.5D 封裝爆炸"], ["v", "s7 液冷冷板剖面"], ["x", "s8 機櫃間光纖"], ["y", "s10 機房冷熱通道"], ["w", "s8–s9 訂製晶片＋設計稿"]]) {
   notes.push(`## ${p}｜${name}`, `- layers：${byPre(p).join("、")}`, `- actions：${Object.keys(actions).filter((a) => a.startsWith(p)).join("、")}`, `- anchors：${Object.keys(anchors).filter((a) => a.startsWith(p)).join("、")}`, `- info.${p.toUpperCase()}：${JSON.stringify(model.info[p.toUpperCase()])}`, "");
 }
 fs.writeFileSync(path.join(HERE, "model-notes.md"), notes.join("\n") + "\n");

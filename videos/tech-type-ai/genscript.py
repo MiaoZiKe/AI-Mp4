@@ -1,6 +1,6 @@
 """tech-type-ai 腳本產生器：python3 videos/tech-type-ai/genscript.py → script.json＋_tts.txt（自動先跑 gen-model.mjs 產 model.json）
 科技透明圈 IC 種類系列第 2 集「AI 為什麼用顯示卡晶片」。寫法照 tech-ic-bringup/genscript.py（IC-8）。
-念稿單一來源：script.md（一字不改）。步調 v8。A–E 段（s1–s9）已做；s10–s11 先放可跑的佔位鏡頭（站 k 顯示卡），F 段做。"""
+念稿單一來源：script.md（一字不改）。步調 v8。A–F 段（s1–s11＋片尾卡）已做。"""
 import json, re, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = "tech-type-ai"
@@ -140,10 +140,10 @@ C = "voice-3"
 def nxt(sid): return f"s{int(sid[1:]) + 1}:voice-3"
 def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind, at, until or nxt(sid), title, tag, t, cut=True, **{"y": 1096, "h": 300, **kw})
 
-# ── 站別時間窗：k＝s1（與 s10–s11 佔位）、x＝s8 前段（機櫃間光纖）、w＝s8 後段＋s9（訂製晶粒→設計稿）、r／u＝s6、r＋v＝s7、m＝s2、n＝s3、p＝s4、q＝s5 ──
+# ── 站別時間窗：k＝s1、y＝s10（機房冷熱通道）、r 另含 s11（加速卡供電區＝下一集電源晶片）、x＝s8 前段（機櫃間光纖）、w＝s8 後段＋s9（訂製晶粒→設計稿）、r／u＝s6、r＋v＝s7、m＝s2、n＝s3、p＝s4、q＝s5 ──
 # E r1：x 光纖鏡頭到 custom+3（61 幀 ≥2.0 秒）；3D 在 custom+4 換站（hid 漸變 1 幀），2D 卡同幀換
-STA = {"k": [(T0, "s2:start"), ("s10:start", FAR)], "x": [("s8:start", "s8:custom+3")], "w": [("s8:custom+3", "s10:start")], "m": [("s2:start", "s3:start")], "n": [("s3:start", "s4:start")], "p": [("s4:start", "s5:start")], "q": [("s5:start", "s6:start")],
-       "r": [("s6:start", "s6:hbm-2"), ("s7:start", "s7:water-13")], "u": [("s6:hbm-2", "s7:start")], "v": [("s7:water-13", "s8:start")]}
+STA = {"k": [(T0, "s2:start")], "y": [("s10:start", "s11:start")], "x": [("s8:start", "s8:custom+3")], "w": [("s8:custom+3", "s10:start")], "m": [("s2:start", "s3:start")], "n": [("s3:start", "s4:start")], "p": [("s4:start", "s5:start")], "q": [("s5:start", "s6:start")],
+       "r": [("s6:start", "s6:hbm-2"), ("s7:start", "s7:water-13"), ("s11:start", FAR)], "u": [("s6:hbm-2", "s7:start")], "v": [("s7:water-13", "s8:start")]}
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
         if re.match(rf"^{pre}[A-Z0-9]", l):
@@ -286,7 +286,7 @@ P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}],
  "run": runs6,
  "labels": [lab("rInd", "供電電感＋電容", "Power inductors and capacitors", "amber", "feed+9", "hbm-4", xy=[540, 330]),
             lab("uHbm", "晶粒＋HBM 並排", "Die with HBM beside it", "amber", "hbm-2", "base-3", xy=[540, 330]),
-            lab("uInt", "底座：中介層＋載板＋錫球", "Base: interposer, substrate, balls", "amber", "base-1", "s7:start", xy=[540, 330])],
+            lab("uInt", "底座：中介層＋載板", "Base: interposer and substrate", "amber", "base-1", "s7:start", xy=[540, 330])],
  "overlay": [card("s6", "ta-xpl", "爆炸圖零件表", "示意", XT, at="start", until="s7:start+1")]}
 
 # ═════ D 段 s7：供電與液冷（start＝908；hot@953「吃電又燙」、power@982「粗壯的供電」、water@1022「用液體把熱帶走」）═════
@@ -319,6 +319,9 @@ P["s7"] = {"zoom": [{"to": "pwr", "at": C, "dur": 1}],
 #   s9（同一鏡位、全幕不換鏡，第 40 條）：2D 卡 ta-co：念到「創意電子」「世芯」各自 LOGO 卡滑進來亮（官方原檔、100% 不透明，亮到幕尾）；
 #     設計稿交棒：客戶需求（start+8）→設計服務（alchip+18）→設計稿交出（svc）；3D 晶粒上方設計稿分 3 批畫出，svc 往下貼到晶粒上＝交出、晶粒閃。
 X_, W_ = INFO["X"], INFO["W"]
+# F 段順手（E 審查建議 1）：剪裁畫面角落小字「示意」（區塊位置不是實際晶片排法）
+TAG_XY = (int(os.environ.get("TAG_X", "874")), int(os.environ.get("TAG_Y", "1043")))
+def TAGNOTE(text, at, until): return {"type": "stamp", "style": "tag", "text": text, "at": at, "until": until, "color": "blue", "size": 28, "x": TAG_XY[0], "y": TAG_XY[1], "cut": True}
 for lay in ["wCutB", "wCutL", "wCutR", "wCutOB", "wCutOL", "wCutOR"]: VIS.append(hid(lay, "s8:custom+22", FAR, 12))
 for lay in ["wCutOB", "wCutOL", "wCutOR"]: pop(lay, "s8:custom+4", 3)   # E r1：只描邊要剪的區塊（珊瑚色框），不再整片上色
 for a_, d_ in [("B", {"dx": 3.0}), ("L", {"dx": -2.0}), ("R", {"dx": 2.0})]: move(f"wCut{a_}", "s8:custom+20", 14, **d_); move(f"wCutO{a_}", "s8:custom+20", 14, **d_)
@@ -335,27 +338,46 @@ WS = (W_["X"], -2.3, 37.6, 60)   # s8 後段（own 起）＋s9 鏡位（s9 全�
 WC = (W_["X"], 0.25, 30.0, 60)    # s8 剪裁段鏡位（晶粒還沒抬、HBM 還沒進來，整組放高一點）
 P["s8"] = {"zoom": [{"to": "asic", "at": C, "dur": 1}],
  "shot": [shot("start", X_["X"], 3.2, 41.0, 16, 1), shot("start+2", X_["X"], 3.3, 40.0, 17, 50),
-          shot("custom+3", WC[0], WC[1], WC[2] + 1.0, WC[3], 1), shot("custom+24", *WC, 30), shot("own-8", *WS, 20)],
+          shot("custom+3", WC[0], WC[1], WC[2] + 1.0, WC[3], 1), shot("custom+24", *WC, 16), shot("custom+40", WC[0] + 0.3, WC[1] - 0.1, WC[2] - 1.4, WC[3] + 2, 26), shot("own-8", *WS, 20)],
  "run": [run("xLight", "start-12", "custom+4", ramp=1), run("xTxOn", "start-12", "custom+4", ramp=1), run("xRxOn", "start-12", "custom+4", ramp=1), run("xLedBlink", "cloud-2", "custom+4", ramp=3),
-         run("wCutWarn", "custom+4", "custom+22", ramp=3), run("wAiOn", "only", "s10:start", ramp=4), run("wPhyOn", "only+4", "s10:start", ramp=4)]
+         run("wCutWarn", "custom+4", "custom+22", ramp=3), run("wTurn", "custom+44", "own-14", ramp=12), run("wAiOn", "only", "s10:start", ramp=4), run("wPhyOn", "only+4", "s10:start", ramp=4)]
         + [run(a, at_off("own+12", 3 * (n % 2)), "s10:start", ramp=3) for n, a in enumerate(WFL)],
  "labels": [lab("xFib", "光纖：光在纖芯前進", "Light travels inside the fiber core", "amber", "start+2", "custom+2", xy=[540, 330]),
             lab("wCut", "剪掉：繪圖、影音區塊", "Cut: display and video blocks", "amber", "custom+4", "custom+50", xy=[540, 330]),
             lab("wCore", "只留 AI 與記憶體", "Keep only AI compute and memory I/O", "amber", "custom+52", "s9:start", xy=[540, 330])],
  "overlay": [card("s8", "ta-fib", "光纖剖面：全反射", "示意", {"on": "start"}, at="start+1", until="custom+4"),
-             card("s8", "ta-fit", "比喻：量身訂做", "比喻", {"on": "custom+4", "cut": "custom+20", "fit": "custom+36", "own": "own"}, at="custom+4", until="s9:start+1")]}
+             card("s8", "ta-fit", "比喻：量身訂做", "比喻", {"on": "custom+4", "cut": "custom+20", "fit": "custom+36", "own": "own"}, at="custom+4", until="s9:start+1"),
+             TAGNOTE("示意：位置非實際", "custom+4", "own-8")]}
 P["s9"] = {"zoom": [{"to": "tw", "at": C, "dur": 1}],
  "shot": [shot("start", WS[0], WS[1], WS[2], WS[3], 1)],
  "run": [run("wFlash", "svc+10", "svc+26", ramp=3)],
  "labels": [lab("wBp", "設計稿：電路布局", "Design drawing: the chip layout", "amber", "guc+14", "s10:start", xy=[540, 330])],
  "overlay": [card("s9", "ta-co", "設計稿交棒", "公司官網", {"req": "start+8", "guc": "guc-2", "alchip": "alchip-2", "h1": "alchip+18", "h2": "svc"}, at="start+1", until="s10:start+1", y=1016, h=380)]}
 
-# ═════ s10–s11：佔位（F 段做）——站 k 顯示卡，風扇照轉，鏡頭慢推；不放標籤 ═════
-for n, sid in enumerate(["s10", "s11"], start=1):
-    nx_ = f"s{int(sid[1:]) + 1}:start"
-    P[sid] = {"zoom": [{"to": S[int(sid[1:]) - 1][1], "at": C, "dur": 1}],
-     "shot": [shot("start", K["CX"] + (n % 2) * 1.0 - 0.5, K["CY"] + 0.3, 54.0 + n, 10, 1), shot("start+50", K["CX"] + (n % 2) * 1.0, K["CY"] + 0.3, 50.0 + n, 12, 60)],
-     "run": FAN("start", nx_), "labels": [], "overlay": []}
+# ═════ F 段 s10–s11＋片尾卡（12-11）：s10 start 1409（k@1425「幾千顆晶片」、grab@1454「同時搶電」、volt@1477「電壓怎麼穩住」）；s11 start 1528（kw@1544、send@1579、next@1619、pmic@1642）
+#   s10（站 y 機房，三排機櫃 3/4 視角）：冷熱通道氣流一進場就在流（冷藍：地板→上→吸進正面；熱橘：背面排出→熱通道往上→回風口）；
+#     加速卡燈一排接一排點亮（第 1 排 k-14、第 2 排 k-4、第 3 排 k+6，每櫃晚 2 幀）→ grab 全部急閃（同時搶電）→ volt 鏡頭推近。
+#     2D 卡 ta-volt：類比電壓表（幾何畫、不寫數字）：每排點亮＝一次負載跳升 → 指針往「低」掉再阻尼回擺（負載暫態），負載越大抖越兇；grab 大掉；volt 打上大問號。
+#   s11（站 r 加速卡，供電區電感＋功率級輪流亮＝下一集主角電源晶片）：2D 卡 ta-chat 留言框打「AI晶片」→送出→「完整解說已傳給你」→「下一集：電源晶片」橫條（pmic 彈跳）。
+#   片尾卡：endCard.bubble（打字游標→送出→已傳給你✓）＋「下一集 ▸ 電源晶片」。
+Y_ = INFO["Y"]; YROW = ["k-14", "k-4", "k+6"]
+runs10 = [run(f"yOn{r + 1}{c}", at_off(YROW[r], 2 * c), "s11:start", ramp=3) for r in range(3) for c in range(5)]
+runs10 += [run(f"yGrab{r + 1}", at_off("grab", 2 * r), "grab+20", ramp=2) for r in range(3)]
+runs10 += [run(a, "start-2", "s11:start", ramp=1) for a in ["yC1a", "yC1b", "yH1a", "yH1b", "yC2a", "yC2b", "yH2"]]
+YC = (Y_["X"] + float(os.environ.get("YCX", "0")), float(os.environ.get("YCY", "1.1")), float(os.environ.get("YCD", "42")), int(os.environ.get("YCE", "38")))
+P["s10"] = {"zoom": [{"to": "tease", "at": C, "dur": 1}],
+ "shot": [shot("start", YC[0], YC[1], YC[2] + 1.5, YC[3], 1), shot("start+2", YC[0], YC[1], YC[2], YC[3], 50), shot("volt-6", YC[0] + 0.3, YC[1] + float(os.environ.get("YPY", "0.25")), YC[2] - float(os.environ.get("YPD", "1.2")), YC[3] + 1, 40)],
+ "run": runs10,
+ "labels": [lab("yRow3", "加速卡一排排亮", "Accelerator rows light up", "amber", "start+2", "start+50", xy=[540, 330]),
+            lab("yRet", "冷通道進、熱通道出", "Cold aisle in, hot aisle out", "amber", "start+52", "s11:start", xy=[540, 330])],
+ "overlay": [card("s10", "ta-volt", "電壓穩得住嗎？", "示意", {"r0": YROW[0], "r1": YROW[1], "r2": YROW[2], "grab": "grab", "volt": "volt"}, at="start", until="s11:start")]}
+NPH11 = 20
+P["s11"] = {"zoom": [{"to": "cta", "at": C, "dur": 1}],
+ "shot": [shot("start", R_["X"], -3.0, 38.5, 72, 1), shot("start+2", R_["X"], -3.0, 38.0, 72, 60), shot("next-6", R_["X"] + 0.4, -3.0 + float(os.environ.get("RPY", "0")), float(os.environ.get("RPD", "37.2")), 72, 40)],
+ "run": [run("rIndAll", "start", "s12:start", ramp=2)] + [run(f"rPh{n % 4}", f"start+{PSLOT * n}", f"start+{PSLOT * (n + 1)}", ramp=2) for n in range(NPH11)],
+ "labels": [lab("rInd", "加速卡的供電區", "The card's power area", "amber", "start+2", "next-2", xy=[540, 330]),
+            lab("rInd", "下一集：電源晶片", "Next: power chips", "amber", "next", "s12:start", xy=[540, 330])],
+ "overlay": [card("s11", "ta-chat", "留言「AI晶片」", "下一集", {"kw": "kw", "send": "send", "next": "next", "mp": "pmic"}, at="start")]}
 
 # shot_tune.json（scripts/three/shot-tune.mjs 解出的 {"s3#0": [y, d]}）：有寫的鏡頭才覆蓋；目前空（鏡位手調，已過 layout-check）
 _tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.path.exists(_tp) else {}
@@ -403,11 +425,13 @@ if os.path.exists(_tlp):
         return (b if b is not None else next(x["frame"] for x in t["cues"] if x["id"] == c)) + o
     short = [(sc["id"], l["text"], fr(sc["id"], l["until"]) - fr(sc["id"], l["at"])) for sc in scenes for l in sc["props"].get("labels", [])]
     print("標籤 <45 幀：", [x for x in short if x[2] < 45])
+    longl = [(sc["id"], l["text"]) for sc in scenes for l in sc["props"].get("labels", []) if len(re.sub(r"[ ，。？；：、「」＋＝（）()]", "", l["text"])) > 8]
+    print("標籤 >8 字：", longl, "  ✖" if longl else "")
     for sc in scenes:   # 同一幕標籤不得同時出現（一次一張）
         ls = sorted((fr(sc["id"], l["at"]), fr(sc["id"], l["until"]), l["text"]) for l in sc["props"].get("labels", []))
         for (a1, b1, t1), (a2, b2, t2) in zip(ls, ls[1:]):
             if a2 < b1: print("✖ 標籤重疊：", sc["id"], t1, t2)
-    for sid in ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"]:
+    for sid in ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12"]:
         t = _tl[sid]; print(f"{sid}：{t['startFrame']}–{t['startFrame'] + t['durationFrames']} 幀（{t['startFrame'] / 30:.2f}–{(t['startFrame'] + t['durationFrames']) / 30:.2f} 秒）cues " + " ".join(f"{c['id']}@{c['frame']}" for c in t["cues"]))
     # 公司卡（第 40 條）：念到公司名到卡片收起 ≥2.0 秒；卡片完整顯示 ≥1.2×家數＋1.5 秒（最少 3.5）；念完最後一家到換幕 ≥1.0 秒；卡片期間不換鏡
     for sc in scenes:

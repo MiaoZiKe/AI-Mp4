@@ -288,8 +288,69 @@ const Co: React.FC<P> = ({ o, f, k }) => {
   </Sv></Card>);
 };
 
+// ta-volt（F 段 s10）：類比電壓表（幾何畫、不寫數字）＋負載三格＋問號。
+//   每排機櫃點亮（t.r0／r1／r2）＝一次負載跳升：指針先往「低」掉（壓降）再阻尼回擺（負載暫態），負載越大持續抖動越兇；t.grab 同時搶電＝大掉一次＋三格急閃；t.volt 打上大問號（彈跳）。
+const Volt: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 300, tt = (n: string) => ((o as any).t?.[n]?.at as number | undefined) ?? 1e9;
+  const ev: [number, number][] = [[tt("r0"), 1], [tt("r1"), 1.2], [tt("r2"), 1.4], [tt("grab"), 2.6]];
+  const load = ev.slice(0, 3).reduce((a, [t]) => a + on(f, t, 8), 0) + 0.8 * on(f, tt("grab"), 6);
+  let dev = 0;
+  for (const [t, m] of ev) if (f >= t) { const u = f - t; dev -= m * 13 * Math.exp(-u / 14) * Math.cos(u * 0.42); }
+  dev += load * (2.4 * Math.sin(f * 1.9) + 1.6 * Math.sin(f * 3.3 + 1.1) + 0.9 * Math.sin(f * 5.7 + 2.0));
+  dev = Math.max(-62, Math.min(62, dev));
+  const cx = 220, cy = Hh - 62, R = 148, th = ((90 - dev) * Math.PI) / 180;
+  const P2 = (a: number, r: number): [number, number] => [cx + r * Math.cos((a * Math.PI) / 180), cy - r * Math.sin((a * Math.PI) / 180)];
+  const arc = (a0: number, a1: number, r: number) => { const [x0, y0] = P2(a0, r), [x1, y1] = P2(a1, r); return `M${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}`; };
+  const [nx, ny] = P2(90 - dev, R - 26), q = on(f, tt("volt"), 6), qPop = 1 + 0.25 * Math.sin(Math.PI * Math.min(1, Math.max(0, (f - tt("volt")) / 10)));
+  const seg = (i: number) => { const t = tt(`r${i}`), lit = f >= t, fl = f >= tt("grab") && f < tt("grab") + 20 && Math.floor(f / 2) % 2 === 0;
+    return (<g key={i}><rect x={436} y={CT + 16 + i * 56} width={244} height={44} fill={lit ? (fl ? "#FFFFFF" : "#6FE3FF") : "#E8ECF2"} stroke={lit ? ABLUE : STEEL} strokeWidth={lit ? 4 : 2} />
+      <text x={558} y={CT + 49 + i * 56} textAnchor="middle" style={zh(32, "#1F2A3D", 900)}>{["第一排", "第二排", "第三排"][i]}</text></g>); };
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    <path d={arc(180, 0, R)} fill="none" stroke="#C9D2DE" strokeWidth={26} />
+    <path d={arc(180, 128, R)} fill="none" stroke="#F08A6B" strokeWidth={26} /><path d={arc(52, 0, R)} fill="none" stroke="#F08A6B" strokeWidth={26} />
+    <path d={arc(106, 74, R)} fill="none" stroke="#2FBF71" strokeWidth={26} />
+    {Array.from({ length: 19 }, (_, i) => { const a = 180 - i * 10, [x0, y0] = P2(a, R - 16), [x1, y1] = P2(a, R + (i % 3 === 0 ? 22 : 14)); return <line key={i} x1={x0} y1={y0} x2={x1} y2={y1} stroke={DARK} strokeWidth={i % 3 === 0 ? 4 : 2} />; })}
+    <text x={cx - R - 46} y={cy + 12} textAnchor="middle" style={zh(32, "#1F2A3D", 900)}>低</text>
+    <text x={cx + R + 46} y={cy + 12} textAnchor="middle" style={zh(32, "#1F2A3D", 900)}>高</text>
+    <text x={cx} y={cy + 50} textAnchor="middle" style={zh(32, "#1F2A3D", 900)}>電壓</text>
+    <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="#D9484D" strokeWidth={7} strokeLinecap="round" />
+    <circle cx={cx} cy={cy} r={14} fill={DARK} />
+    <text x={692} y={CT + 101} style={zh(32, "#1F2A3D", 900)}>負載</text>
+    {[0, 1, 2].map(seg)}
+    <rect x={436} y={CT + 186} width={34} height={22} fill="#2FBF71" /><text x={480} y={CT + 210} style={zh(32, "#1F2A3D", 900)}>綠區＝穩定</text>
+    {q > 0 ? <g><circle cx={850} cy={CT + 116} r={Math.round(70 * q * qPop)} fill={AMBER} stroke={DARK} strokeWidth={5} />
+      <text x={850} y={CT + 116 + Math.round(40 * q * qPop)} textAnchor="middle" style={zh(Math.round(108 * q * qPop), "#1F2A3D", 900)}>?</text></g> : null}
+  </Sv></Card>);
+};
+
+// ta-chat（F 段 s11，照 IC-8 bu-chat）：留言框打字「AI晶片」（游標閃）→ 打完關鍵字彈跳 → t.send 送出（紙飛機亮、留言框滑一下）→「完整解說已傳給你」回覆（打勾）→ t.next「下一集：電源晶片」橫條 → t.mp 橫條彈跳。
+const Chat: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 300, tt = (n: string) => ((o as any).t?.[n]?.at as number | undefined) ?? 1e9;
+  const KW = "AI晶片", t0 = tt("kw"), nT = Math.max(0, Math.min(KW.length, Math.ceil((f - t0 + 1) / 4))), typed = f >= t0 ? KW.slice(0, nT) : "", tDone = t0 + 4 * KW.length;
+  const bounce = (t: number, d = 10, a = 0.28) => 1 + a * Math.sin(Math.PI * Math.min(1, Math.max(0, (f - t) / d)));
+  const kb = Math.max(bounce(tDone), bounce(tt("send"), 10, 0.18)), sd = on(f, tt("send"), 8), rp = on(f, tt("send") + 8, 8), nx = on(f, tt("next"), 8), mp = bounce(tt("mp"), 12, 0.1);
+  const sx = Math.round(-24 * Math.sin(Math.PI * Math.min(1, Math.max(0, (f - tt("send")) / 8))));
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    <g transform={`translate(${sx} 0)`}>
+      <rect x={300} y={CT + 6} width={600} height={70} rx={30} fill={ABLUE} stroke={DARK} strokeWidth={3} />
+      <text x={340} y={CT + 55} style={zh(40, "#FFFFFF", 900)}>留言</text>
+      <g transform={`translate(440 ${CT + 41}) scale(${kb.toFixed(3)}) translate(-440 ${-(CT + 41)})`}>
+        <rect x={436} y={CT + 14} width={250} height={54} rx={10} fill="#FFFFFF" opacity={typed ? 1 : 0.5} />
+        <text x={450} y={CT + 56} style={zh(40, "#1F2A3D", 900)}>{typed}{f < tDone && Math.floor(f / 8) % 2 === 0 ? "▏" : ""}</text></g>
+      <path d={`M820,${CT + 41} l40,-16 l-11,36 l-9,-13 z`} fill={sd > 0.3 ? AMBER : "#FFFFFF"} stroke={DARK} strokeWidth={2} />
+    </g>
+    <g opacity={rp} transform={`translate(0 ${Math.round(12 * (1 - rp))})`}>
+      <rect x={40} y={CT + 86} width={560} height={64} rx={28} fill="#FFFFFF" stroke={DARK} strokeWidth={3} />
+      <text x={74} y={CT + 131} style={zh(36, "#1F2A3D", 900)}>完整解說已傳給你</text>
+      <circle cx={560} cy={CT + 118} r={18} fill="#2FBF71" /><path d={`M551,${CT + 118} l6,7 l12,-14`} fill="none" stroke="#FFFFFF" strokeWidth={4} /></g>
+    <g opacity={nx} transform={`translate(476 ${CT + 194}) scale(${(mp * (0.85 + 0.15 * nx)).toFixed(3)}) translate(-476 ${-(CT + 194)})`}>
+      <rect x={40} y={CT + 164} width={872} height={62} rx={18} fill={NAVY} stroke={DARK} strokeWidth={3} />
+      <text x={476} y={CT + 208} textAnchor="middle" style={zh(40, "#FFFFFF", 900)}>下一集：電源晶片</text></g>
+  </Sv></Card>);
+};
+
 export const TypeAiSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
-  const M: Record<string, React.FC<P>> = { "ta-mac": Mac, "ta-xpl": Xpl, "ta-pwr": Pwr, "ta-fib": Fib, "ta-fit": Fit, "ta-co": Co };
+  const M: Record<string, React.FC<P>> = { "ta-mac": Mac, "ta-xpl": Xpl, "ta-pwr": Pwr, "ta-fib": Fib, "ta-fit": Fit, "ta-co": Co, "ta-volt": Volt, "ta-chat": Chat };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };

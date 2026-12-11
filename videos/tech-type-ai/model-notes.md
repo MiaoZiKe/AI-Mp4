@@ -1,6 +1,6 @@
 # tech-type-ai model 速查（gen-model.mjs 產生，勿手改）
 
-零件 802、層 148、動作 189、錨點 31。
+零件 882、層 153、動作 215、錨點 33。
 
 ## k｜s1 開場
 - layers：kFloor、kCard、kPhone
@@ -56,9 +56,15 @@
 - anchors：xFib、xTx
 - info.X：{"X":800,"XA":796.6,"XB":803.4,"TRY":8.2,"FZ":1.85}
 
+## y｜s10 機房冷熱通道
+- layers：yFloor、yRow1、yRow2、yRow3、yRet
+- actions：yOn10、yOn11、yOn12、yOn13、yOn14、yGrab1、yOn20、yOn21、yOn22、yOn23、yOn24、yGrab2、yOn30、yOn31、yOn32、yOn33、yOn34、yGrab3、yC1a、yC1b、yH1a、yH1b、yC2a、yC2b、yH2
+- anchors：yRow3、yRet
+- info.Y：{"X":1000,"RHY":3.4,"YAW":-35}
+
 ## w｜s8–s9 訂製晶片＋設計稿
 - layers：wFloor、wCore、wPhy、wCutB、wCutL、wCutR、wCutOB、wCutOL、wCutOR、wCutLn、wGhost、wPkg、wHbmL、wHbmR、wBp0、wBp1、wBp2、wBp3
-- actions：wCutWarn、wAiOn、wPhyOn、wFlash、wFlowRd0、wFlowRd1、wFlowRd2、wFlowRd3、wFlowWr0、wFlowWr1、wFlowWr2、wFlowWr3
+- actions：wCutWarn、wAiOn、wPhyOn、wFlash、wFlowRd0、wFlowRd1、wFlowRd2、wFlowRd3、wFlowWr0、wFlowWr1、wFlowWr2、wFlowWr3、wTurn
 - anchors：wCut、wCore、wBp
 - info.W：{"X":900,"KX0":3.8,"KZ0":-2.6,"KZ1":0.8,"GX":4.6,"GZ0":-4.6,"WPK":0.34,"BPY":1.9}
 
