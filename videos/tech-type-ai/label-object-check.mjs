@@ -1,38 +1,61 @@
 // node videos/tech-type-ai/label-object-check.mjs [slug=tech-type-ai] [--step 3] [--max 0.03]
 // 標籤壓 3D 物件檢查（CHK r1：card-overlap／layout-check 只看主素材框的「正中央」，抓不到標籤蓋到單一 3D 物件）。
-// 做法：先跑 layout-check（--json）拿每張標籤的畫面框與出現幀；再用 rect-probe-entry 的 perLayer 量每一層 3D 物件投影框（8 個角投影取外接框，
-// 已隱藏 opacity<0.3 的層不算）；標籤框與任一「物件層」交疊面積 > 標籤面積 × max（預設 3%）＝ error。
+// 做法：先跑 layout-check（--json）拿每張標籤的畫面框、出現幀、2D 卡與字幕卡位置；再用 label-object-entry.ts 量每一層 3D 物件投影框
+// （8 個角投影取外接框，乘上 ART_FIT 換成畫面座標——r1 版漏乘，框比實際小約 1.3 倍，所以抓不到；已隱藏 opacity<0.3 的層不算）。三種判定：
+//   A. 標籤壓件：標籤框與任一物件層交疊 > 標籤面積 × max（預設 3%）
+//   B. 引線穿件：標籤框最近點→標註點的線段，穿過「不含標註點」的物件層投影框（框內縮 6px）
+//   C. 物件被遮：物件層投影框下緣伸進字幕卡（y ≥ CAP_TOP）或當時出現的 2D 卡超過 8px
+// --until <幀>（預設 709＝A、B 段）只查這之前。
 // 物件層＝所有層，排除：地板（*Floor）、背景格（mGrid）、掃光（qSweep）、整片核心層（pCores、qCores，已含在晶粒內）。
 // 限制：投影外接框比實際輪廓大（斜放的卡、梯形的晶粒四角是空的），所以這個檢查偏嚴；引線穿件另見 layout-check。
 import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url"; import { spawnSync } from "node:child_process"; import { build } from "esbuild";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const { expandModel, expandScript } = await import(pathToFileURL(path.join(ROOT, "scripts/three/parts/index.mjs")).href);
-const args = process.argv.slice(2), slug = args.find((a) => !a.startsWith("--") && !/^[\d.]+$/.test(a)) ?? "tech-type-ai";
+const args = process.argv.slice(2), slug = args.find((a) => !a.startsWith("--") && !/^[\d.,]+$/.test(a)) ?? "tech-type-ai";
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? Number(args[i + 1]) : d; };
-const STEP = opt("--step", 3), MAX = opt("--max", 0.03);
+const STEP = opt("--step", 3), MAX = opt("--max", 0.03), UNTIL = opt("--until", 709);
 const SKIP = /Floor$|^mGrid$|^qSweep$|^pCores$|^qCores$/;
 const lc = spawnSync("node", [path.join(ROOT, "scripts/three/layout-check.mjs"), slug, "--json"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
-const L = JSON.parse(lc.stdout.trim().split("\n").filter((l) => l.startsWith("{")).pop()).labels;
+const LC = JSON.parse(lc.stdout.trim().split("\n").filter((l) => l.startsWith("{")).pop()), L = LC.labels.filter((l) => l.at < UNTIL), OV = LC.overlays.filter((o) => o.type === "section");
 const d = path.join(ROOT, "videos", slug);
 const s = JSON.parse(fs.readFileSync(path.join(d, "script.json"), "utf8")); s.timeline = JSON.parse(fs.readFileSync(path.join(d, "timeline.json"), "utf8"));
 s.model = expandModel(JSON.parse(fs.readFileSync(path.join(d, "model.json"), "utf8"))); s.scenes = expandScript(s, s.model).scenes;
 const out = path.join(ROOT, "out", ".bundle", `loc-${process.pid}`); fs.mkdirSync(out, { recursive: true }); process.on("exit", () => fs.rmSync(out, { recursive: true, force: true }));
-await build({ entryPoints: [path.join(ROOT, "scripts/three/rect-probe-entry.ts")], bundle: true, platform: "node", format: "esm", outfile: path.join(out, "p.mjs"), logLevel: "error", jsx: "automatic", loader: { ".json": "json" },
+await build({ entryPoints: [path.join(d, "label-object-entry.ts")], bundle: true, platform: "node", format: "esm", outfile: path.join(out, "p.mjs"), logLevel: "error", jsx: "automatic", loader: { ".json": "json" },
   plugins: [{ name: "stub", setup(b) { b.onResolve({ filter: /^@remotion\/google-fonts\// }, () => ({ path: "f", namespace: "stub" })); b.onLoad({ filter: /.*/, namespace: "stub" }, () => ({ contents: "export const loadFont=()=>({fontFamily:'x',waitUntilDone:()=>Promise.resolve()});export const getInfo=()=>({fontFamily:'x'});", loader: "js" })); } }],
   banner: { js: "import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);" } });
-const { perLayer } = await import(pathToFileURL(path.join(out, "p.mjs")).href);
-let bad = 0;
+const { setup } = await import(pathToFileURL(path.join(out, "p.mjs")).href);
+const P = setup(s), CAP = P.L.CAP_TOP;
+const PART = Object.fromEntries(s.scenes.flatMap((sc) => (sc.props?.labels ?? []).map((x) => [x.text, x.part])));
+const objs = (f) => P.layers(f).filter((o) => !SKIP.test(o.id) && o.x1 > 0 && o.x0 < 1080 && o.y1 > 0 && o.y0 < 1920);
+if (args.includes("--boxes")) { for (const f of args[args.indexOf("--boxes") + 1].split(",").map(Number)) console.log(f, objs(f).filter((o) => !/Arm|^nQ[1-8]|^qQ[1-6]|^qP[LR]|^pKid[0-3]$/.test(o.id)).map((o) => `${o.id} ${[o.x0, o.y0, o.x1, o.y1].map(Math.round).join(",")}`).join(" | ")); console.log("CAP_TOP", CAP); process.exit(0); }
+const segHit = (ax, ay, bx, by, r) => { // 線段與矩形相交（Liang–Barsky）
+  let t0 = 0, t1 = 1; const dx = bx - ax, dy = by - ay;
+  for (const [p, q] of [[-dx, ax - r.x0], [dx, r.x1 - ax], [-dy, ay - r.y0], [dy, r.y1 - ay]]) { if (p === 0) { if (q < 0) return false; continue; } const t = q / p; if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t); if (t0 > t1) return false; }
+  return true; };
+const fmt = (m) => [...m].map(([id, h]) => `${id}（${h.v}，第 ${h.f0}–${h.f1} 幀）`).join("、");
+const note = (m, id, f, v) => { const h = m.get(id) ?? { f0: f, f1: f, v }; h.f1 = f; if (typeof v === "number" && v > (h.v ?? 0)) h.v = v; m.set(id, h); };
+let nA = 0, nB = 0, nC = 0;
 for (const l of L) {
-  const r = l.rect, A = (r.x1 - r.x0) * (r.y1 - r.y0), hits = new Map();
+  const r = l.rect, A = (r.x1 - r.x0) * (r.y1 - r.y0), hitA = new Map(), hitB = new Map();
   for (let f = l.at + 4; f <= l.until - 2; f += STEP) {
-    for (const [id, x0, y0, x1, y1] of perLayer(s, f)) {
-      if (SKIP.test(id) || x1 < 0 || x0 > 1080 || y1 < 0 || y0 > 1920) continue;
-      const ov = Math.max(0, Math.min(r.x1, x1) - Math.max(r.x0, x0)) * Math.max(0, Math.min(r.y1, y1) - Math.max(r.y0, y0));
-      if (ov / A > MAX) { const h = hits.get(id) ?? { n: 0, f0: f, f1: f, k: 0 }; h.n++; h.f1 = f; h.k = Math.max(h.k, ov / A); hits.set(id, h); }
+    const os = objs(f), an = P.anchor(f, PART[l.text] ?? "");
+    for (const o of os) { const ov = Math.max(0, Math.min(r.x1, o.x1) - Math.max(r.x0, o.x0)) * Math.max(0, Math.min(r.y1, o.y1) - Math.max(r.y0, o.y0)); if (ov / A > MAX) note(hitA, o.id, f, Math.round((ov / A) * 100)); }
+    if (an) {
+      const sx = Math.max(r.x0, Math.min(r.x1, an.x)), sy = Math.max(r.y0, Math.min(r.y1, an.y));
+      for (const o of os) { if (o.id === an.layer) continue; const q = { x0: o.x0 + 6, x1: o.x1 - 6, y0: o.y0 + 6, y1: o.y1 - 6 }; if (q.x0 >= q.x1 || q.y0 >= q.y1) continue;
+        const inside = an.x > q.x0 && an.x < q.x1 && an.y > q.y0 && an.y < q.y1; if (!inside && segHit(sx, sy, an.x, an.y, q)) note(hitB, o.id, f, "穿過"); }
     }
   }
-  if (hits.size) { bad++; console.log(`✖ 標籤「${l.text}」（${l.at}–${l.until} 幀，框 x${Math.round(r.x0)}–${Math.round(r.x1)} y${Math.round(r.y0)}–${Math.round(r.y1)}）壓到：` + [...hits].map(([id, h]) => `${id}（最多 ${Math.round(h.k * 100)}%，第 ${h.f0}–${h.f1} 幀）`).join("、")); }
-  else console.log(`✔ 標籤「${l.text}」沒壓到 3D 物件`);
+  if (hitA.size) { nA++; console.log(`✖ [標籤壓件] 「${l.text}」（${l.at}–${l.until} 幀，框 y${Math.round(r.y0)}–${Math.round(r.y1)}）壓到：${fmt(hitA)}（交疊佔標籤 %）`); }
+  if (hitB.size) { nB++; console.log(`✖ [引線穿件] 「${l.text}」的引線穿過：${fmt(hitB)}`); }
+  if (!hitA.size && !hitB.size) console.log(`✔ 「${l.text}」沒壓件、引線沒穿件`);
 }
-console.log(bad ? `✖ 標籤壓物件 ${bad} 張／${L.length}` : `✔ 標籤壓物件 0 張／${L.length}`);
-process.exitCode = bad ? 1 : 0;
+const hitC = new Map();
+for (let f = 0; f < UNTIL; f += STEP * 2) for (const o of objs(f)) {
+  const cuts = [["字幕卡", CAP], ...OV.filter((v) => v.at <= f && f < v.until).map((v) => [`2D 卡「${v.text}」`, v.rect.y0])];
+  for (const [nm, y] of cuts) if (o.y1 - y > 8 && o.y0 < y) note(hitC, `${o.id}→${nm}`, f, Math.round(o.y1 - y));
+}
+if (hitC.size) { nC = hitC.size; console.log(`✖ [物件被遮] 物件下緣伸進字幕卡／2D 卡（最多 px）：${fmt(hitC)}`); }
+console.log(`${nA + nB + nC ? "✖" : "✔"} 標籤壓件 ${nA} 張、引線穿件 ${nB} 張、物件被遮 ${nC} 處（標籤 ${L.length} 張，第 0–${UNTIL} 幀）`);
+process.exitCode = nA + nB + nC ? 1 : 0;

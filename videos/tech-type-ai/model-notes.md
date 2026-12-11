@@ -1,12 +1,12 @@
 # tech-type-ai model 速查（gen-model.mjs 產生，勿手改）
 
-零件 360、層 74、動作 126、錨點 15。
+零件 358、層 73、動作 126、錨點 16。
 
 ## k｜s1 開場
 - layers：kFloor、kCard、kPhone
 - actions：kFanSpinL、kFanSpinR、kAirInL、kAirFanL、kAirOutL、kAirInR、kAirFanR、kAirOutR、kSocGlow、kSocBeat
 - anchors：kCard、kFan、kPhone
-- info.K：{"X":0,"CX":1.5,"CY":5.2,"PH":[-3.6,10.6,3.5],"YAW":48,"CAM":{"x":1.5,"y":5.2,"z":0,"d":30,"elev":6}}
+- info.K：{"X":0,"CX":1.5,"CY":5.2,"PH":[-3.6,10.6,4.6],"YAW":48,"CAM":{"x":1.5,"y":5.2,"z":0,"d":30,"elev":6}}
 
 ## m｜s2 乘加
 - layers：mFloor、mBoard、mMat、mGrid
@@ -15,20 +15,20 @@
 - info.M：{"X":100,"Y":7,"CAM":{"x":100,"y":7,"z":0,"d":24,"elev":4}}
 
 ## n｜s3 CPU
-- layers：nFloor、nDie、nProf、nProfArmDn、nProfArmUp、nQ0、nQ1、nQ2、nQ3、nQ4、nQ5、nQ6、nQ7、nQ8、nQ9
+- layers：nFloor、nDie、nProf、nProfArmDn、nProfArmUp、nQ0、nQ1、nQ2、nQ3、nQ4、nQ5、nQ6、nQ7、nQ8
 - actions：nCore0Glow、nCore1Glow、nCore2Glow、nCore3Glow、nCore4Glow、nCore5Glow、nCore6Glow、nCore7Glow
 - anchors：nCore、nL3、nQueue、nProf
-- info.N：{"X":200,"NQ":10,"NQZ0":8.2,"NQS":1,"CORES":["nCore0","nCore1","nCore2","nCore3","nCore4","nCore5","nCore6","nCore7"],"CAM":{"x":200,"y":0,"z":2,"d":30,"elev":50}}
+- info.N：{"X":200,"NQ":9,"NQZ0":8.2,"NQS":1,"CORES":["nCore0","nCore1","nCore2","nCore3","nCore4","nCore5","nCore6","nCore7"],"CAM":{"x":200,"y":0,"z":2,"d":30,"elev":50}}
 
 ## p｜s4 GPU＋操場
 - layers：pFloor、pDie、pCores、pYard、pKid0、pKid0ArmDn、pKid0ArmUp、pKid1、pKid1ArmDn、pKid1ArmUp、pKid2、pKid2ArmDn、pKid2ArmUp、pKid3、pKid3ArmDn、pKid3ArmUp、pKid4、pKid4ArmDn、pKid4ArmUp
 - actions：pCoreGlow0、pCoreGlow1、pCoreGlow2、pCoreGlow3、pCoreGlow4
-- anchors：pDie、pL2、pKid
-- info.P：{"X":300,"Z":-7.5,"GZ":7.6,"nCores":1536,"nKids":48,"CAM":{"x":300,"y":0,"z":2,"d":40,"elev":60}}
+- anchors：pDie、pL2、pKid、pKidB
+- info.P：{"X":300,"Z":-7.5,"GZ":9.4,"nCores":1536,"nKids":48,"CAM":{"x":300,"y":0,"z":2,"d":40,"elev":60}}
 
 ## q｜s5 對照
 - layers：qFloor、qDie、qCores、qQ0、qQ1、qQ2、qQ3、qQ4、qQ5、qQ6、qQ7、qPile、qPL0、qPL1、qPL2、qPL3、qPL4、qPL5、qPL6、qPL7、qPL8、qPL9、qPR0、qPR1、qPR2、qPR3、qPR4、qPR5、qPR6、qPR7、qPR8、qPR9、qSweep
 - actions：qCore0Glow、qCore1Glow、qCore2Glow、qCore3Glow、qCoreGlow
 - anchors：qL、qR
-- info.Q：{"X":400,"QL":395.8,"QR":404.2,"QQ":8,"QQZ0":2.3,"QQS":0.82,"CAM":{"x":400,"y":0,"z":1,"d":34,"elev":55}}
+- info.Q：{"X":400,"QL":396.2,"QR":403.8,"QQ":8,"QQZ0":2.1,"QQS":0.68,"CAM":{"x":400,"y":0,"z":1,"d":34,"elev":55}}
 

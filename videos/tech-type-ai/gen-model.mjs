@@ -538,7 +538,7 @@ for (const [k, fx] of [["L", CX0 - 3.4], ["R", CX0 + 3.4]]) {
   actions[`kAirOut${k}`] = { type: "flow", layer: "kCard", path: [[fx, CY0 + 0.6, 0.1], [fx, CY0 + 2.4, 0.1], [fx, CY0 + 4.0, 0.3]], n: 5, size: 0.13, shape: "dot", rate: 0.9, color: "airHC", track: false, lanes: 4, laneGap: 0.6, laneDir: [1, 0, 0] };
 }
 // 手機晶片（T-1 那顆）：手機機身輪廓＋SoC 封裝（基板、黑色封膠、一號腳、旁邊小電容），直立面向鏡頭
-const PH = [KX - 3.6, 10.6, 3.5];   // CHK r1：手機晶片放大（往鏡頭靠）
+const PH = [KX - 3.6, 10.6, 4.6];   // CHK r1：手機晶片放大（往鏡頭靠）
 LAY("kPhone", [4, 2, PH[0], PH[2]]);
 P({ id: "kPhBody", layer: "kPhone", shape: "slab", size: [3.0, 5.6, 0.3], r: 0.45, pos: PH, mat: "phone" });
 P({ id: "kPhScr", layer: "kPhone", shape: "slab", size: [2.7, 5.1, 0.04], r: 0.35, pos: [PH[0], PH[1], R2(PH[2] + 0.17)], mat: "glassDark" });
@@ -627,7 +627,7 @@ for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) { const id = `nCore${r *
 LAY("nProf", [12, 10, NX, 0]);
 PEOPLE("nProf", NCORE.map(([, x, z]) => [R2(x - 0.6), NY + 0.1, R2(z + (z > 0 ? 1.1 : -1.1))]), 0.62, ["coat"], { cap: true });
 // 題目卡排隊（10 張，各一層）：沿 +z 往晶粒前緣走
-const NQ = 10, NQZ0 = 8.2, NQS = 1.0;
+const NQ = 9, NQZ0 = 8.2, NQS = 1.0;
 for (let q = 0; q < NQ; q++) { const L = `nQ${q}`, z = R2(NQZ0 + q * NQS); LAY(L, [2, 1, NX, z]);
   BOX(`nQc${q}`, L, NX - 0.9, NX + 0.9, 0.05, 0.13, z - 0.45, z + 0.45, "cardP");
   PA(`nQl${q}`, L, "box", [1.3, 0.02, 0.08], [0, 1, 2].map((k) => [NX, 0.14, R2(z - 0.25 + k * 0.25)]), "ink"); }
@@ -638,12 +638,12 @@ Object.assign(anchors, { nCore: A("nDie", [NX - 3.75, NY + 0.4, -4.9], 0, -100),
 const PX = 300, PY = 0.62, PZ = -7.5;
 FLOOR("p", PX);
 LAY("pDie", [16, 16, PX, PZ]);
-BOX("pSub", "pDie", PX - 7.8, PX + 7.8, 0, 0.35, PZ - 6.2, PZ + 6.2, "sm");
-BOX("pSi", "pDie", PX - 6.6, PX + 6.6, 0.35, PY, PZ - 5.4, PZ + 5.4, "si");
-BOX("pPhyL", "pDie", PX - 6.5, PX - 5.9, PY, PY + 0.08, PZ - 5.0, PZ + 5.0, "phy"); BOX("pPhyR", "pDie", PX + 5.9, PX + 6.5, PY, PY + 0.08, PZ - 5.0, PZ + 5.0, "phy");
+BOX("pSub", "pDie", PX - 6.8, PX + 6.8, 0, 0.35, PZ - 6.2, PZ + 6.2, "sm");
+BOX("pSi", "pDie", PX - 6.25, PX + 6.25, 0.35, PY, PZ - 5.4, PZ + 5.4, "si");
+BOX("pPhyL", "pDie", PX - 6.15, PX - 5.75, PY, PY + 0.08, PZ - 5.0, PZ + 5.0, "phy"); BOX("pPhyR", "pDie", PX + 5.75, PX + 6.15, PY, PY + 0.08, PZ - 5.0, PZ + 5.0, "phy");
 BOX("pL2", "pDie", PX - 5.6, PX + 5.6, PY, PY + 0.06, PZ - 0.45, PZ + 0.45, "l2");
 PA("pL2c", "pDie", "box", [0.3, 0.05, 0.3], Array.from({ length: 30 * 2 }, (_, i) => [R2(PX - 5.4 + (i % 30) * 0.37), PY + 0.08, R2(PZ - 0.2 + Math.floor(i / 30) * 0.4)]), "sram");
-PA("pIo", "pDie", "box", [0.22, 0.04, 0.22], ringPts(PX, PZ, 6.0, 26, PY + 0.01).filter(([x, , z]) => Math.abs(z - PZ) <= 5.3), "padAu");
+PA("pIo", "pDie", "box", [0.22, 0.04, 0.22], ringPts(PX, PZ, 5.6, 26, PY + 0.01).filter(([x, , z]) => Math.abs(z - PZ) <= 5.25 && Math.abs(x - PX) <= 6.2), "padAu");
 const SMS = [], CORES = [];
 for (let r = 0; r < 8; r++) for (let c = 0; c < 12; c++) {
   const x = R2(PX - 5.2 + c * 0.945), z = R2(PZ - 4.65 + r * 1.2 + (r >= 4 ? 0.9 : 0) - 0.45 + 0.0);
@@ -657,25 +657,25 @@ for (let g = 0; g < 5; g++) PA(`pCore${g}`, "pCores", "box", [0.15, 0.08, 0.15],
 PA("pSmL1", "pDie", "box", [0.8, 0.06, 0.16], SMS.map(([x, y, z]) => [x, R2(y + 0.06), R2(z + 0.43)]), "sram");
 for (let g = 0; g < 5; g++) actions[`pCoreGlow${g}`] = { type: "pulse", parts: [`pCore${g}`], color: "glowAC", glow: 1.4, freq: 1.0, halo: 0 };
 // 操場：草地、跑道（四邊）、白線、司令台
-const GZ = 7.6;
+const GZ = 9.4;   // CHK r2：晶粒與操場之間留標籤空位
 LAY("pYard", [22, 13, PX, GZ]);
-BOX("pGrass", "pYard", PX - 7.6, PX + 7.6, 0, 0.06, GZ - 5.2, GZ + 5.2, "grass");
-for (const [x0, x1, z0, z1] of [[-8.8, 8.8, -6.4, -5.2], [-8.8, 8.8, 5.2, 6.4], [-8.8, -7.6, -5.2, 5.2], [7.6, 8.8, -5.2, 5.2]]) BOX(`pTrk${x0}${z0}`, "pYard", PX + x0, PX + x1, 0, 0.05, GZ + z0, GZ + z1, "track");
-OUTLINE("pLine", "pYard", PX - 7.4, PX + 7.4, GZ - 5.0, GZ + 5.0, 0.07, 0.06, "lineW");
-BOX("pMid", "pYard", PX - 0.03, PX + 0.03, 0.06, 0.08, GZ - 5.0, GZ + 5.0, "lineW");
+BOX("pGrass", "pYard", PX - 7.6, PX + 7.6, 0, 0.06, GZ - 4.6, GZ + 4.8, "grass");
+for (const [x0, x1, z0, z1] of [[-8.8, 8.8, -5.6, -4.6], [-8.8, 8.8, 4.8, 5.8], [-8.8, -7.6, -4.6, 4.8], [7.6, 8.8, -4.6, 4.8]]) BOX(`pTrk${x0}${z0}`, "pYard", PX + x0, PX + x1, 0, 0.05, GZ + z0, GZ + z1, "track");
+OUTLINE("pLine", "pYard", PX - 7.4, PX + 7.4, GZ - 4.4, GZ + 4.6, 0.07, 0.06, "lineW");
+BOX("pMid", "pYard", PX - 0.03, PX + 0.03, 0.06, 0.08, GZ - 4.4, GZ + 4.6, "lineW");
 // CHK r1：5 排（後→前），前排放大；手改橘色；每排各自一組手臂層（波浪式錯時舉手）
-const KIDS = [], KROW = [0.85, 0.97, 1.1, 1.24, 1.38], KZ = [-4.0, -2.1, -0.1, 2.0, 4.3];
+const KIDS = [], KROW = [0.85, 0.97, 1.1, 1.24, 1.38], KZ = [-3.5, -1.8, 0.0, 1.8, 3.7];
 for (let r = 0; r < 5; r++) { const row = []; const n = r < 3 ? 10 : 9, pitch = r < 3 ? 1.5 : 1.68;
   for (let c = 0; c < n; c++) row.push([R2(PX - (n - 1) * pitch / 2 + c * pitch + (r % 2) * 0.2), 0.06, R2(GZ + KZ[r])]);
   PEOPLE(`pKid${r}`, row, KROW[r], ["shirtR", "shirtB", "shirtY"], { hand: "handO" }); KIDS.push(...row); }
 info.P = { X: PX, Z: PZ, GZ, nCores: CORES.length, nKids: KIDS.length, CAM: cam(PX, 0, 2, 40, 60) };
-Object.assign(anchors, { pDie: A("pDie", [PX + 4.5, PY + 0.2, PZ - 4.6], 0, -100), pL2: A("pDie", [PX - 4, PY + 0.1, PZ], 0, -90), pKid: A("pKid4", [PX + 5, 1.3, GZ + 4.3], 0, 100) });
+Object.assign(anchors, { pDie: A("pDie", [PX + 4.5, PY + 0.2, PZ - 4.6], 0, -100), pL2: A("pDie", [PX - 4, PY + 0.1, PZ], 0, -90), pKid: A("pKid4", [PX + 5, 1.3, GZ + 4.3], 0, 100), pKidB: A("pKid0", [PX + 7.0, 1.6, GZ - 3.5], 0, -60) });
 
 // ═════ 站 q：對照（x 400）：左排隊（慢）vs 右一次清空 ═════
-const QX = 400, QY = 0.62, QZ = -2, QL = QX - 4.2, QR = QX + 4.2;
+const QX = 400, QY = 0.62, QZ = -2, QL = QX - 3.8, QR = QX + 3.8;
 FLOOR("q", QX);
 LAY("qDie", [24, 10, QX, QZ]);
-BOX("qDiv", "qDie", QX - 0.08, QX + 0.08, 0, 0.3, -8, 9, "lineW");
+BOX("qDiv", "qDie", QX - 0.08, QX + 0.08, 0, 0.3, QZ - 5.4, QZ + 3.6, "lineW");
 for (const [sd, cx] of [["L", QL], ["R", QR]]) { BOX(`qSub${sd}`, "qDie", cx - 3.5, cx + 3.5, 0, 0.35, QZ - 3.5, QZ + 3.5, "sm"); BOX(`qSi${sd}`, "qDie", cx - 3.0, cx + 3.0, 0.35, QY, QZ - 3.0, QZ + 3.0, "si"); }
 const QCORE = [];
 for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) { const id = `qCore${r * 2 + c}`, x = R2(QL - 1.4 + c * 2.8), z = R2(QZ - 1.4 + r * 2.8); CORE(id, "qDie", x, z, 2.5, 2.5); QCORE.push(id);
@@ -687,9 +687,9 @@ PA("qSm", "qDie", "box", [0.4, 0.06, 0.4], QC, "smBlk");
 PA("qCore", "qCores", "box", [0.24, 0.08, 0.24], QC.map(([x, y, z]) => [x, R2(y + 0.06), z]), "tensor");
 actions.qCoreGlow = { type: "pulse", parts: ["qCore"], color: "glowAC", glow: 1.4, freq: 0.02, halo: 1.6, steady: true };
 // 題目：左 10 張排隊（各一層）；右 20 張一整片（一層，一次清空）
-const QQ = 8, QQZ0 = QZ + 4.3, QQS = 0.82;   // CHK r1：排隊縮短，不壓進字幕卡
+const QQ = 8, QQZ0 = QZ + 4.1, QQS = 0.68;   // CHK r1：排隊縮短，不壓進字幕卡
 for (let q = 0; q < QQ; q++) { const L = `qQ${q}`, z = R2(QQZ0 + q * QQS); LAY(L, [2, 1, QL, z]);
-  BOX(`qQc${q}`, L, QL - 0.6, QL + 0.6, 0.05, 0.12, z - 0.35, z + 0.35, "cardP"); PA(`qQl${q}`, L, "box", [0.85, 0.02, 0.06], [0, 1].map((k) => [QL, 0.13, R2(z - 0.13 + k * 0.26)]), "ink"); }
+  BOX(`qQc${q}`, L, QL - 0.6, QL + 0.6, 0.05, 0.12, z - 0.29, z + 0.29, "cardP"); PA(`qQl${q}`, L, "box", [0.85, 0.02, 0.06], [0, 1].map((k) => [QL, 0.13, R2(z - 0.1 + k * 0.2)]), "ink"); }
 LAY("qPile", [8, 4, QR, QZ + 7]);
 const PILE = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) PILE.push([R2(QR - 2.6 + c * 1.3), 0.09, R2(QZ + 4.4 + r * 0.9)]);
 PA("qPc", "qPile", "box", [1.2, 0.08, 0.7], PILE, "cardP"); PA("qPl", "qPile", "box", [0.85, 0.02, 0.06], PILE.map(([x, y, z]) => [x, 0.14, z]), "ink");
