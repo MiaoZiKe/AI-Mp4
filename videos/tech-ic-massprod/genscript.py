@@ -277,7 +277,7 @@ VIS.append({"layer": "pTHead", "at": S4(-2), "until": S4(156), "dur": 8, "dy": 4
 for t_, (dx_, dz_) in zip(range(20, 160, 24), [(0.66, 0), (0, 0.66), (-0.66, 0), (-0.66, 0), (0, -0.66), (0.66, 0)]): mv(["pChuck"], S4(t_), 8, dx=dx_, dz=dz_)
 mv(["pChuck"], S4(166), 8, dy=PI["GAP"])                 # 吸盤上升，焊墊碰到針尖
 swap("pOk", T0, S4(186), 2); gone("pOkOff", S4(186), 2)
-PXY = {"pStiff": [216, 330], "pPCB": [230, 520], "pNeedle": [216, 700], "pChuck": [260, 180]}
+PXY = {"pStiff": [216, 330], "pPCB": [230, 520], "pNeedle": [216, 700], "pChuck": [350, 190]}
 P["s4"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
  "shot": [shot("start-1", S4X, S4Y, S4D, S4E, 1), shot("start+160", S4X2, S4Y2, S4D2, 12, 10)],
  "run": [run(a_, "start+176", "s5:start") for a_ in ("pCurA", "pCurB", "pCurC")] + [run("pMeterSwing", "start+176", "s10:start+300", ramp=14), run("pOkGlow", "start+186", "s5:start"), run("pScrBlink", "start", "s5:start"), run("pPogoGlow", "start+64", "start+109")],
