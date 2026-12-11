@@ -3,15 +3,15 @@
  "styleVersion": 3,
  "fps": 30,
  "timeline": "v2",
- "totalFrames": 1796,
- "totalSec": 59.87,
+ "totalFrames": 1787,
+ "totalSec": 59.57,
  "scenes": [
   {
    "id": "s1",
    "startFrame": 0,
-   "durationFrames": 109,
+   "durationFrames": 124,
    "startSec": 0,
-   "durationSec": 3.63,
+   "durationSec": 4.13,
    "component": "ThreeScene",
    "beat": "hook",
    "transition": {
@@ -20,40 +20,47 @@
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 9,
+    "endFrame": 104,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "prev",
      "text": "上一集",
-     "frame": 0,
-     "sceneFrame": 0
+     "hl": true,
+     "frame": 11,
+     "sceneFrame": 11
     },
     {
      "id": "phone",
      "text": "手機大腦",
-     "frame": 23,
-     "sceneFrame": 23
+     "hl": true,
+     "frame": 28,
+     "sceneFrame": 28
     },
     {
      "id": "gpu",
      "text": "顯示卡",
-     "frame": 75,
-     "sceneFrame": 75
+     "hl": true,
+     "frame": 86,
+     "sceneFrame": 86
     }
    ],
-   "stillFrame": 108,
+   "stillFrame": 109,
    "subtitles": [
     {
      "zh": "上一集是手機大腦",
      "en": "Last episode: the phone's brain.",
      "startFrame": 0,
-     "endFrame": 42
+     "endFrame": 45
     },
     {
      "zh": "AI 為何用顯示卡？",
      "en": "Why does AI use graphics cards?",
-     "startFrame": 42,
-     "endFrame": 111
+     "startFrame": 45,
+     "endFrame": 121
     }
    ],
    "narration": "上一集是手機大腦，AI 為何用顯示卡？"
@@ -61,696 +68,773 @@
   {
    "id": "s2",
    "startFrame": 109,
-   "durationFrames": 142,
+   "durationFrames": 161,
    "startSec": 3.63,
-   "durationSec": 4.73,
+   "durationSec": 5.37,
    "component": "ThreeScene",
    "beat": "mac",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 124,
+    "endFrame": 249,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "easy",
      "text": "不難",
-     "frame": 137,
-     "sceneFrame": 28
+     "hl": true,
+     "frame": 142,
+     "sceneFrame": 33
     },
     {
      "id": "many",
      "text": "是多",
-     "frame": 148,
-     "sceneFrame": 39
+     "hl": true,
+     "frame": 157,
+     "sceneFrame": 48
     },
     {
      "id": "tenk",
      "text": "成千上萬",
-     "frame": 183,
-     "sceneFrame": 74
+     "hl": true,
+     "frame": 200,
+     "sceneFrame": 91
     },
     {
      "id": "mul",
      "text": "乘法",
-     "frame": 211,
-     "sceneFrame": 102
+     "hl": true,
+     "frame": 227,
+     "sceneFrame": 118
     },
     {
      "id": "add",
      "text": "加法",
-     "frame": 223,
-     "sceneFrame": 114
+     "hl": true,
+     "frame": 238,
+     "sceneFrame": 129
     }
    ],
-   "stillFrame": 250,
+   "stillFrame": 255,
    "subtitles": [
     {
      "zh": "AI 算的不難",
      "en": "AI math isn't hard,",
-     "startFrame": 111,
-     "endFrame": 144
+     "startFrame": 121,
+     "endFrame": 153
     },
     {
      "zh": "是多",
      "en": "AI math isn't hard,",
-     "startFrame": 144,
-     "endFrame": 156
+     "startFrame": 153,
+     "endFrame": 179
     },
     {
      "zh": "一次要做",
      "en": "there's just a lot: at once,",
-     "startFrame": 156,
-     "endFrame": 179
+     "startFrame": 179,
+     "endFrame": 197
     },
     {
      "zh": "成千上萬個乘法加法",
      "en": "tens of thousands of multiply-adds.",
-     "startFrame": 179,
-     "endFrame": 253
+     "startFrame": 197,
+     "endFrame": 267
     }
    ],
    "narration": "AI 算的不難，是多：一次要做成千上萬個乘法加法。"
   },
   {
    "id": "s3",
-   "startFrame": 251,
-   "durationFrames": 160,
-   "startSec": 8.37,
-   "durationSec": 5.33,
+   "startFrame": 255,
+   "durationFrames": 165,
+   "startSec": 8.5,
+   "durationSec": 5.5,
    "component": "ThreeScene",
    "beat": "cpu",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 270,
+    "endFrame": 400,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "cpu",
      "text": "一般處理器",
-     "frame": 256,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 270,
+     "sceneFrame": 15
     },
     {
      "id": "prof",
      "text": "幾位教授",
-     "frame": 291,
-     "sceneFrame": 40
+     "hl": true,
+     "frame": 299,
+     "sceneFrame": 44
     },
     {
      "id": "hard",
      "text": "難題都會",
-     "frame": 325,
-     "sceneFrame": 74
+     "hl": true,
+     "frame": 336,
+     "sceneFrame": 81
     },
     {
      "id": "few",
      "text": "只能解幾題",
-     "frame": 365,
-     "sceneFrame": 114
+     "hl": true,
+     "frame": 376,
+     "sceneFrame": 121
     }
    ],
-   "stillFrame": 410,
+   "stillFrame": 405,
    "subtitles": [
     {
      "zh": "一般處理器",
      "en": "A regular processor is like a few professors:",
-     "startFrame": 253,
-     "endFrame": 281
+     "startFrame": 267,
+     "endFrame": 291
     },
     {
      "zh": "像幾位教授",
      "en": "they can solve anything,",
-     "startFrame": 281,
-     "endFrame": 310
+     "startFrame": 291,
+     "endFrame": 325
     },
     {
      "zh": "什麼難題都會",
      "en": "any hard problem,",
-     "startFrame": 310,
-     "endFrame": 344
+     "startFrame": 325,
+     "endFrame": 358
     },
     {
      "zh": "但一次只能解幾題",
      "en": "but only a few at a time;",
-     "startFrame": 344,
-     "endFrame": 413
+     "startFrame": 358,
+     "endFrame": 417
     }
    ],
    "narration": "一般處理器像幾位教授，什麼難題都會，但一次只能解幾題；"
   },
   {
    "id": "s4",
-   "startFrame": 411,
-   "durationFrames": 160,
-   "startSec": 13.7,
-   "durationSec": 5.33,
+   "startFrame": 405,
+   "durationFrames": 179,
+   "startSec": 13.5,
+   "durationSec": 5.97,
    "component": "ThreeScene",
    "beat": "gpu",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 420,
+    "endFrame": 564,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "gpu",
      "text": "顯示卡晶片",
-     "frame": 416,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 423,
+     "sceneFrame": 18
     },
     {
      "id": "kids",
      "text": "小學生",
-     "frame": 474,
-     "sceneFrame": 63
+     "hl": true,
+     "frame": 470,
+     "sceneFrame": 65
     },
     {
      "id": "simple",
      "text": "簡單算術",
-     "frame": 502,
-     "sceneFrame": 91
+     "hl": true,
+     "frame": 507,
+     "sceneFrame": 102
     },
     {
      "id": "all",
      "text": "同時開工",
-     "frame": 531,
-     "sceneFrame": 120
+     "hl": true,
+     "frame": 540,
+     "sceneFrame": 135
     }
    ],
-   "stillFrame": 570,
+   "stillFrame": 569,
    "subtitles": [
     {
      "zh": "顯示卡晶片",
      "en": "A graphics chip",
-     "startFrame": 413,
-     "endFrame": 441
+     "startFrame": 417,
+     "endFrame": 445
     },
     {
      "zh": "像一操場的小學生",
      "en": "is like a playground of kids:",
-     "startFrame": 441,
-     "endFrame": 487
+     "startFrame": 445,
+     "endFrame": 492
     },
     {
      "zh": "只會簡單算術",
      "en": "they only know simple math,",
-     "startFrame": 487,
-     "endFrame": 521
+     "startFrame": 492,
+     "endFrame": 531
     },
     {
      "zh": "但同時開工",
      "en": "but they all start at once.",
-     "startFrame": 521,
-     "endFrame": 573
+     "startFrame": 531,
+     "endFrame": 581
     }
    ],
    "narration": "顯示卡晶片像一操場的小學生，只會簡單算術，但同時開工。"
   },
   {
    "id": "s5",
-   "startFrame": 571,
-   "durationFrames": 137,
-   "startSec": 19.03,
-   "durationSec": 4.57,
+   "startFrame": 569,
+   "durationFrames": 142,
+   "startSec": 18.97,
+   "durationSec": 4.73,
    "component": "ThreeScene",
    "beat": "par",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 584,
+    "endFrame": 690,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "ai",
      "text": "剛好就是",
-     "frame": 588,
-     "sceneFrame": 17
+     "hl": true,
+     "frame": 596,
+     "sceneFrame": 27
     },
     {
      "id": "lots",
      "text": "大量簡單算術",
-     "frame": 611,
-     "sceneFrame": 40
+     "hl": true,
+     "frame": 614,
+     "sceneFrame": 45
     },
     {
      "id": "kids",
      "text": "交給小學生",
-     "frame": 645,
-     "sceneFrame": 74
+     "hl": true,
+     "frame": 652,
+     "sceneFrame": 83
     },
     {
      "id": "fast",
      "text": "快得多",
-     "frame": 674,
-     "sceneFrame": 103
+     "hl": true,
+     "frame": 676,
+     "sceneFrame": 107
     }
    ],
-   "stillFrame": 707,
+   "stillFrame": 696,
    "subtitles": [
     {
      "zh": "AI 剛好就是",
      "en": "AI happens to be",
-     "startFrame": 573,
-     "endFrame": 607
+     "startFrame": 581,
+     "endFrame": 611
     },
     {
      "zh": "大量簡單算術",
      "en": "lots of simple math,",
-     "startFrame": 607,
-     "endFrame": 641
+     "startFrame": 611,
+     "endFrame": 648
     },
     {
      "zh": "交給小學生",
      "en": "so hand it to the kids:",
-     "startFrame": 641,
-     "endFrame": 670
+     "startFrame": 648,
+     "endFrame": 672
     },
     {
      "zh": "快得多",
      "en": "much faster.",
-     "startFrame": 670,
-     "endFrame": 710
+     "startFrame": 672,
+     "endFrame": 708
     }
    ],
    "narration": "AI 剛好就是大量簡單算術，交給小學生快得多。"
   },
   {
    "id": "s6",
-   "startFrame": 708,
-   "durationFrames": 200,
-   "startSec": 23.6,
-   "durationSec": 6.67,
+   "startFrame": 696,
+   "durationFrames": 199,
+   "startSec": 23.2,
+   "durationSec": 6.63,
    "component": "ThreeScene",
    "beat": "pkg",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 711,
+    "endFrame": 875,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "feed",
      "text": "餵得進來",
-     "frame": 753,
-     "sceneFrame": 45
+     "hl": true,
+     "frame": 750,
+     "sceneFrame": 54
     },
     {
      "id": "hbm",
      "text": "高頻寬記憶體",
-     "frame": 811,
-     "sceneFrame": 103
+     "hl": true,
+     "frame": 803,
+     "sceneFrame": 107
     },
     {
      "id": "base",
      "text": "同一塊底座",
-     "frame": 857,
-     "sceneFrame": 149
+     "hl": true,
+     "frame": 847,
+     "sceneFrame": 151
     }
    ],
-   "stillFrame": 907,
+   "stillFrame": 880,
    "subtitles": [
     {
      "zh": "算得快",
      "en": "Fast math",
-     "startFrame": 710,
-     "endFrame": 726
+     "startFrame": 708,
+     "endFrame": 730
     },
     {
      "zh": "資料也要餵得進來",
      "en": "needs data fed in,",
-     "startFrame": 726,
+     "startFrame": 730,
      "endFrame": 772
     },
     {
      "zh": "所以旁邊疊著",
      "en": "so beside it are stacks of",
      "startFrame": 772,
-     "endFrame": 807
+     "endFrame": 799
     },
     {
      "zh": "高頻寬記憶體",
      "en": "high-bandwidth memory,",
-     "startFrame": 807,
-     "endFrame": 841
+     "startFrame": 799,
+     "endFrame": 834
     },
     {
      "zh": "封在同一塊底座上",
      "en": "sealed on the same base.",
-     "startFrame": 841,
-     "endFrame": 910
+     "startFrame": 834,
+     "endFrame": 892
     }
    ],
    "narration": "算得快，資料也要餵得進來，所以旁邊疊著高頻寬記憶體，封在同一塊底座上。"
   },
   {
    "id": "s7",
-   "startFrame": 908,
-   "durationFrames": 171,
-   "startSec": 30.27,
-   "durationSec": 5.7,
+   "startFrame": 880,
+   "durationFrames": 191,
+   "startSec": 29.33,
+   "durationSec": 6.37,
    "component": "ThreeScene",
    "beat": "pwr",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 895,
+    "endFrame": 1047,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "hot",
      "text": "吃電又燙",
-     "frame": 953,
-     "sceneFrame": 45
+     "hl": true,
+     "frame": 935,
+     "sceneFrame": 55
     },
     {
      "id": "power",
      "text": "粗壯的供電",
-     "frame": 982,
-     "sceneFrame": 74
+     "hl": true,
+     "frame": 974,
+     "sceneFrame": 94
     },
     {
      "id": "water",
      "text": "用液體把熱帶走",
-     "frame": 1022,
-     "sceneFrame": 114
+     "hl": true,
+     "frame": 1012,
+     "sceneFrame": 132
     }
    ],
-   "stillFrame": 1078,
+   "stillFrame": 1056,
    "subtitles": [
     {
      "zh": "這麼多人同時算",
      "en": "So many working at once",
-     "startFrame": 910,
-     "endFrame": 949
+     "startFrame": 892,
+     "endFrame": 931
     },
     {
      "zh": "吃電又燙",
      "en": "eat power and run hot:",
-     "startFrame": 949,
-     "endFrame": 972
+     "startFrame": 931,
+     "endFrame": 964
     },
     {
      "zh": "要粗壯的供電",
      "en": "they need heavy power delivery",
-     "startFrame": 972,
-     "endFrame": 1006
+     "startFrame": 964,
+     "endFrame": 1001
     },
     {
      "zh": "還要用液體把熱帶走",
      "en": "and liquid to carry heat away.",
-     "startFrame": 1006,
-     "endFrame": 1081
+     "startFrame": 1001,
+     "endFrame": 1068
     }
    ],
    "narration": "這麼多人同時算，吃電又燙，要粗壯的供電，還要用液體把熱帶走。"
   },
   {
    "id": "s8",
-   "startFrame": 1079,
-   "durationFrames": 188,
-   "startSec": 35.97,
-   "durationSec": 6.27,
+   "startFrame": 1056,
+   "durationFrames": 196,
+   "startSec": 35.2,
+   "durationSec": 6.53,
    "component": "ThreeScene",
    "beat": "asic",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1071,
+    "endFrame": 1232,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "cloud",
      "text": "雲端服務商",
-     "frame": 1095,
-     "sceneFrame": 16
+     "hl": true,
+     "frame": 1081,
+     "sceneFrame": 25
     },
     {
      "id": "custom",
      "text": "量身訂做",
-     "frame": 1136,
-     "sceneFrame": 57
+     "hl": true,
+     "frame": 1119,
+     "sceneFrame": 63
     },
     {
      "id": "only",
      "text": "只做 AI 的晶片",
-     "frame": 1158,
-     "sceneFrame": 79
+     "hl": true,
+     "frame": 1149,
+     "sceneFrame": 93
     },
     {
      "id": "own",
      "text": "自己的用途",
-     "frame": 1210,
-     "sceneFrame": 131
+     "hl": true,
+     "frame": 1203,
+     "sceneFrame": 147
     }
    ],
-   "stillFrame": 1266,
+   "stillFrame": 1237,
    "subtitles": [
     {
      "zh": "有些雲端服務商",
      "en": "Some cloud providers",
-     "startFrame": 1081,
-     "endFrame": 1120
+     "startFrame": 1068,
+     "endFrame": 1105
     },
     {
      "zh": "乾脆量身訂做",
      "en": "simply go custom:",
-     "startFrame": 1120,
-     "endFrame": 1154
+     "startFrame": 1105,
+     "endFrame": 1145
     },
     {
      "zh": "只做 AI 的晶片",
      "en": "chips only for AI,",
-     "startFrame": 1154,
-     "endFrame": 1194
+     "startFrame": 1145,
+     "endFrame": 1189
     },
     {
      "zh": "針對自己的用途設計",
      "en": "designed for their own use.",
-     "startFrame": 1194,
-     "endFrame": 1269
+     "startFrame": 1189,
+     "endFrame": 1249
     }
    ],
    "narration": "有些雲端服務商乾脆量身訂做，只做 AI 的晶片，針對自己的用途設計。"
   },
   {
    "id": "s9",
-   "startFrame": 1267,
-   "durationFrames": 142,
-   "startSec": 42.23,
-   "durationSec": 4.73,
+   "startFrame": 1237,
+   "durationFrames": 151,
+   "startSec": 41.23,
+   "durationSec": 5.03,
    "component": "ThreeScene",
    "beat": "tw",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1252,
+    "endFrame": 1368,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "guc",
      "text": "創意電子",
-     "frame": 1289,
-     "sceneFrame": 22
+     "co": true,
+     "frame": 1265,
+     "sceneFrame": 28
     },
     {
      "id": "alchip",
      "text": "世芯",
-     "frame": 1312,
-     "sceneFrame": 45
+     "co": true,
+     "frame": 1293,
+     "sceneFrame": 56
     },
     {
      "id": "svc",
      "text": "設計服務",
-     "frame": 1369,
-     "sceneFrame": 102
+     "hl": true,
+     "frame": 1349,
+     "sceneFrame": 112
     }
    ],
-   "stillFrame": 1408,
+   "stillFrame": 1373,
    "subtitles": [
     {
      "zh": "台灣的創意電子 世芯",
      "en": "Taiwan's GUC and Alchip",
-     "startFrame": 1269,
-     "endFrame": 1319
+     "startFrame": 1249,
+     "endFrame": 1307
     },
     {
      "zh": "就提供這類晶片的",
      "en": "offer design services",
-     "startFrame": 1319,
-     "endFrame": 1365
+     "startFrame": 1307,
+     "endFrame": 1345
     },
     {
      "zh": "設計服務",
      "en": "for chips like these.",
-     "startFrame": 1365,
-     "endFrame": 1411
+     "startFrame": 1345,
+     "endFrame": 1385
     }
    ],
    "narration": "台灣的創意電子、世芯，就提供這類晶片的設計服務。"
   },
   {
    "id": "s10",
-   "startFrame": 1409,
-   "durationFrames": 119,
-   "startSec": 46.97,
-   "durationSec": 3.97,
+   "startFrame": 1373,
+   "durationFrames": 131,
+   "startSec": 45.77,
+   "durationSec": 4.37,
    "component": "ThreeScene",
    "beat": "tease",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1388,
+    "endFrame": 1483,
+    "pauseAfterSec": 0.55
+   },
    "cues": [
     {
      "id": "k",
      "text": "幾千顆晶片",
-     "frame": 1425,
-     "sceneFrame": 16
+     "hl": true,
+     "frame": 1398,
+     "sceneFrame": 25
     },
     {
      "id": "grab",
      "text": "同時搶電",
-     "frame": 1454,
-     "sceneFrame": 45
+     "hl": true,
+     "frame": 1425,
+     "sceneFrame": 52
     },
     {
      "id": "volt",
      "text": "電壓怎麼穩住",
-     "frame": 1477,
-     "sceneFrame": 68
+     "hl": true,
+     "frame": 1456,
+     "sceneFrame": 83
     }
    ],
-   "stillFrame": 1527,
+   "stillFrame": 1489,
    "subtitles": [
     {
      "zh": "可是幾千顆晶片",
      "en": "But with thousands of chips",
-     "startFrame": 1411,
-     "endFrame": 1450
+     "startFrame": 1385,
+     "endFrame": 1421
     },
     {
      "zh": "同時搶電",
      "en": "grabbing power at once,",
-     "startFrame": 1450,
-     "endFrame": 1473
+     "startFrame": 1421,
+     "endFrame": 1452
     },
     {
      "zh": "電壓怎麼穩住？",
      "en": "how does the voltage stay steady?",
-     "startFrame": 1473,
-     "endFrame": 1530
+     "startFrame": 1452,
+     "endFrame": 1501
     }
    ],
    "narration": "可是幾千顆晶片同時搶電，電壓怎麼穩住？"
   },
   {
    "id": "s11",
-   "startFrame": 1528,
-   "durationFrames": 154,
-   "startSec": 50.93,
-   "durationSec": 5.13,
+   "startFrame": 1489,
+   "durationFrames": 199,
+   "startSec": 49.63,
+   "durationSec": 6.63,
    "component": "ThreeScene",
    "beat": "cta",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1504,
+    "endFrame": 1656,
+    "pauseAfterSec": null
+   },
    "cues": [
     {
      "id": "kw",
      "text": "AI晶片",
-     "frame": 1544,
-     "sceneFrame": 16
+     "hl": true,
+     "frame": 1520,
+     "sceneFrame": 31
     },
     {
      "id": "send",
      "text": "完整解說",
-     "frame": 1579,
-     "sceneFrame": 51
+     "hl": true,
+     "frame": 1556,
+     "sceneFrame": 67
     },
     {
      "id": "next",
      "text": "下一集",
-     "frame": 1619,
-     "sceneFrame": 91
+     "hl": true,
+     "frame": 1605,
+     "sceneFrame": 116
     },
     {
      "id": "pmic",
      "text": "電源晶片",
-     "frame": 1642,
-     "sceneFrame": 114
+     "hl": true,
+     "frame": 1634,
+     "sceneFrame": 145
     }
    ],
-   "stillFrame": 1681,
+   "stillFrame": 1673,
    "subtitles": [
     {
      "zh": "留言「AI晶片」",
      "en": "Comment \"AI chip\"",
-     "startFrame": 1530,
-     "endFrame": 1563
+     "startFrame": 1501,
+     "endFrame": 1544
     },
     {
      "zh": "我把完整解說傳給你",
      "en": "and I'll send the full explainer.",
-     "startFrame": 1563,
-     "endFrame": 1615
+     "startFrame": 1544,
+     "endFrame": 1601
     },
     {
      "zh": "下一集",
      "en": "Next episode:",
-     "startFrame": 1615,
-     "endFrame": 1632
+     "startFrame": 1601,
+     "endFrame": 1623
     },
     {
      "zh": "看電源晶片",
      "en": "power chips.",
-     "startFrame": 1632,
-     "endFrame": 1683
+     "startFrame": 1623,
+     "endFrame": 1688
     }
    ],
    "narration": "留言「AI晶片」，我把完整解說傳給你。下一集，看電源晶片。"
   },
   {
    "id": "s12",
-   "startFrame": 1682,
+   "startFrame": 1673,
    "durationFrames": 114,
-   "startSec": 56.07,
+   "startSec": 55.77,
    "durationSec": 3.8,
    "component": "ThreeScene",
    "beat": "end",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
    "voice": null,
    "cues": [],
-   "stillFrame": 1784,
+   "stillFrame": 1775,
    "subtitles": []
   }
  ]

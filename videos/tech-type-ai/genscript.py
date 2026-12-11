@@ -54,7 +54,7 @@ S = [
 ("s9", "tw", "台灣的創意電子、世芯，就提供這類晶片的設計服務。",
  ["台灣的創意電子、世芯", "就提供這類晶片的", "設計服務。"],
  ["Taiwan's GUC and Alchip", "offer design services", "for chips like these."],
- [("guc", "創意電子", "co"), ("alchip", "世芯", "co"), ("svc", "設計服務", "hl")],
+ [("guc", "創意電子", "co+hl"), ("alchip", "世芯", "co+hl"), ("svc", "設計服務", "hl")],
  ["設計服務"], ["公司官網", "媒體報導"], 0.15),
 ("s10", "tease", "可是幾千顆晶片同時搶電，電壓怎麼穩住？",
  ["可是幾千顆晶片", "同時搶電", "電壓怎麼穩住？"],
@@ -86,7 +86,7 @@ for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
     dur = round(head + nch / SPEED + HOLD_SEC, 2)
     sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": tts_of(nar),
           "subtitle": {"zh": "\n".join(z.replace("、", " ") for z in zh), "en": " | ".join(en)},
-          "keywords": kws, "cues": [dict({"id": a, "text": b}, **({"hl": True} if f == "hl" else {"co": True} if f == "co" else {})) for a, b, f in cues],
+          "keywords": kws, "cues": [dict({"id": a, "text": b}, **({"hl": True} if "hl" in f.split("+") else {}), **({"co": True} if "co" in f.split("+") else {})) for a, b, f in cues],
           "component": "ThreeScene", "sources": src, "props": {}, "durationSec": dur, "holdSec": HOLD_SEC}
     if head > 0: sc["headSec"] = head
     if i < len(S) - 1: sc["pauseAfter"] = HOLD_SEC
@@ -187,7 +187,7 @@ MX_, MY_ = MM["X"], MM["Y"]
 P["s2"] = {"zoom": [{"to": "mac", "at": C, "dur": 1}],
  "shot": [shot("start", MX_, MY_ - 0.5, 44.5, 4, 1), shot("start+22", MX_ + 0.2, MY_ - 0.5, 43.5, 6, 46), shot("tenk-10", MX_, MY_ - 3.95, 69.6, 8, 22), shot("s2:end-30", MX_ + 1.5, MY_ - 3.95, 66.1, 10, 30)],
  "run": runs2 + [run("mGridGlowA", "tenk", "s3:start"), run("mGridGlowB", "tenk+6", "s3:start")],
- "labels": [lab("mC", "一格＝一串乘加", "One cell = a chain of multiply-adds", "amber", "start+8", "tenk-6", xy=[540, 330])],
+ "labels": [lab("mC", "一格＝一串乘加", "One cell = a chain of multiply-adds", "amber", "start+16", "tenk-6", xy=[540, 330])],
  "overlay": [card("s2", "ta-mac", "乘加單元電路圖", "示意", dict({"t0": "start"}, **{f"b{k}": v for k, v in enumerate(BEATS)}, **{f"w{k}": v for k, v in enumerate(WRITES)}, mul="mul", add="add", tenk="tenk"), at="start", until="s3:start+1")]}
 
 # ═════ s3：CPU 晶粒，少數大核心；題目卡排隊一張張進，進一張亮一個核心 ═════
@@ -219,7 +219,7 @@ for g in range(5):
 P["s4"] = {"zoom": [{"to": "gpu", "at": C, "dur": 1}],
  "shot": [shot("start", PX_, 1.2, 64.0, 44, 1), shot("start+48", PX_, 1.4, 63.0, 44, 50), shot("all-14", PX_, 1.4, 62.5, 45, 50), shot("s4:end-20", PX_ + 0.3, 1.3, 63.5, 45, 30)],
  "run": [run(f"pCoreGlow{g}", at_off("all-10", g * WAVE), "s5:start", ramp=1) for g in range(5)],
- "labels": [lab("pDie", "上千個小核心", "Thousands of small cores", "amber", "gpu+6", at_off("s4:gpu", 52), xy=[540, 330]), lab("pKidB", "一操場小學生", "A playground of kids", "amber", "kids", "all-12", xy=[800, 330]),
+ "labels": [lab("pDie", "上千個小核心", "Thousands of small cores", "amber", "gpu+6", at_off("s4:gpu", 52), xy=[540, 330]), lab("pKidB", "一操場小學生", "A playground of kids", "amber", "kids+12", "all-12", xy=[800, 330]),
             lab("pKidB", "舉手＝同時開工", "Hands up = all start", "amber", "all-10", "s5:start", xy=[700, 330])],
  "overlay": []}
 
