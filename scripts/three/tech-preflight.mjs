@@ -18,7 +18,7 @@ const series = js.series;
 if (series && series.prev) need(first.includes(series.prev.mention || "上一集"), `s1 銜接上一集（念出「${series.prev.mention || "上一集"}」）`, `s1 沒有銜接上一集：系列片 s1 旁白要念出「${series.prev.mention || "上一集"}」（Andy 12-07）`);
 // 2 片尾互動＋下一集
 need(!!ec.comment, `片尾留言關鍵字＝${ec.comment}`, "endCard.comment 沒填");
-need(ec.comment && /留言/.test(last) && last.includes(ec.comment), "最後一段旁白講出「留言＋關鍵字」", "最後一段旁白要念「留言「關鍵字」…」（互動，Andy 12-07）");
+need(ec.comment && /留言/.test(last) && last.replace(/\s/g, "").includes(String(ec.comment).replace(/\s/g, "")), "最後一段旁白講出「留言＋關鍵字」", "最後一段旁白要念「留言「關鍵字」…」（互動，Andy 12-07）");
 if (series) need(/下一集/.test(last) && !!(series.next && series.next.title), "片尾講到下一集且 series.next 已填", "片尾旁白要讓人想看下一集（念出「下一集…」）且 series.next.title 要填（向上級確認真實主題）");
 // 3 物件細節查證表
 const ob = read(path.join(dir, "objects.md")), rows = ob ? ob.split("\n").filter((l) => /^\|/.test(l) && !/^\|[\s:-|]+$/.test(l)).slice(1) : [];
