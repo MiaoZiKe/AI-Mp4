@@ -300,10 +300,10 @@ P["s8"] = {"zoom": [{"to": "mtk", "at": CC, "dur": 1}],
              sec("tm-mtk", "mtk-2", "s9:start-2", "台灣的聯發科", "公司官網", y=1166, h=230, biz="IC 設計：設計手機主晶片（公司官網）")]}
 
 # ═════ 段落 H：s9 懸念（手機主晶片過熱爆表→時脈降→顯示卡剪影亮起＋問號）、s10 留言（泡泡打字→送出→愛心→翻成下一集卡）、s11 片尾卡 ═════
-# s9：顯示卡一開始就是暗的剪影（18%），念到「顯示卡」才亮起（全不透明＋燈條＋風扇起轉）；念到「訓練大型」溫度計 6 格每 3 幀衝一格、頂端爆表閃紅、熱圈由內往外 6 幀一圈、熱紋往外擴；
+# s9：顯示卡一開始就是暗的剪影（18%，拉開鏡頭時 35%），念到「顯示卡」才亮起（全不透明＋燈條＋風扇起轉）；念到「訓練大型」溫度計 6 格每 3 幀衝一格、頂端爆表閃紅、熱圈由內往外 6 幀一圈、熱紋往外擴；
 #     念到「扛不住」時脈錶指針轉到慢的那側（14 幀）、晶片抖 18 幀。不寫數字、不出現品牌。
 HHX = INFO["HH"]["X"]
-VIS.append(hid("tmHGpu", T0, "s9:gpu-2", 6, o=0.18))
+VIS.append(hid("tmHGpu", T0, "s9:why+4", 6, o=0.18)); VIS.append(hid("tmHGpu", "s9:why+4", "s9:gpu-2", 6, o=0.35))   # 拉開鏡頭時剪影變清楚，念到「顯示卡」全亮
 for k_ in range(6): VIS.append(hid(f"tmHS{k_}", T0, f"s9:train+{3 * k_}", 3))
 VIS.append(hid("tmHBoom", T0, "s9:train+18", 3))
 for k_ in range(3): VIS.append(hid(f"tmHHeat{k_}", T0, f"s9:train+{4 + 6 * k_}", 6))
@@ -312,22 +312,22 @@ ZX9, ZY9, ZD9 = float(os.environ.get("ZX9", "-2.7")), float(os.environ.get("ZY9"
 HX9, HY9, HD9, HE9 = float(os.environ.get("HX9", "-0.3")), float(os.environ.get("HY9", "5.6")), float(os.environ.get("HD9", "48")), int(os.environ.get("HE9", "4"))
 P["s9"] = {"zoom": [{"to": "gpu", "at": CC, "dur": 1}],
  "shot": [shot("start-2", HHX + ZX9, ZY9, ZD9, HE9, 1), shot("start", HHX + ZX9, ZY9, ZD9 * 0.96, HE9, 90),   # 前段只拍手機主晶片這一欄（填滿舞台）
-          shot("why+3", HHX + HX9, HY9, HD9, HE9, 26)],                                                            # 念到「為什麼」鏡頭拉開，右側顯示卡剪影入鏡、念到「顯示卡」剛好拉完
+          shot("why+3", HHX + HX9, HY9 - 3.3, HD9 * 1.02, HE9, 26)],   # 拉開後主體放在舞台上半，下方留給問號、標名，s10 的留言卡接著用同一塊                                                            # 念到「為什麼」鏡頭拉開，右側顯示卡剪影入鏡、念到「顯示卡」剛好拉完
  "run": [run("tmHChipHot", "train+2", "s10:start+20", 6), run("tmHRipple", "train+6", "s10:start+10", 8), run("tmHFlash", "train+18", "s10:start", 4),
          run("tmHNeedle", "cant", None, 14), run("tmHShake", "cant", "cant+18", 4), run("tmHFan", "gpu", None, 10), run("tmHGLit", "gpu", None, 6)],
- "labels": [lab("tmHChip", "主晶片（示意）", "Phone main chip", "amber", "start+2", "start+47", xy=[800, 1000]),
-            lab("tmHGauge", "時脈（示意）", "Clock speed", "amber", "cant-14", "cant+31", xy=[810, 520]),
-            lab("tmHGpu", "顯示卡（示意）", "Graphics card", "amber", "gpu+2", "s10:start-2", xy=[330, 395])],
- "overlay": [sec("tm-q", "gpu+4", "s10:start-2", "", "", x=458, y=1168, w=164, h=164)]}
-# s10：鏡頭慢慢上移推近顯示卡（風扇繼續轉），下方留言卡：念到「手機晶片」泡泡彈出、逐字打字＋游標、打完關鍵字彈跳；念到「完整解說」按送出（紙飛機飛出）＋愛心彈出＋「已傳送」回覆；
+ "labels": [lab("tmHChip", "主晶片（示意）", "Phone main chip", "amber", "start", "start+45", xy=[800, 1000]),
+            lab("tmHGauge", "時脈（示意）", "Clock speed", "amber", "cant-16", "cant+29", xy=[810, 520]),
+            lab("tmHGpu", "顯示卡（示意）", "Graphics card", "amber", "gpu+2", "s10:start-2", xy=[310, 1200])],
+ "overlay": [sec("tm-q", "gpu+4", "s10:start-2", "", "", x=700, y=1118, w=190, h=190)]}
+# s10：鏡頭慢慢推近顯示卡（風扇繼續轉），下方留言卡：念到「手機晶片」泡泡彈出、逐字打字＋游標、打完關鍵字彈跳；念到「完整解說」按送出（紙飛機飛出）＋愛心彈出＋「已傳送」回覆；
 #      念到「下一集」整張卡往上翻、翻出「下一集：AI 晶片」卡，念到「AI 晶片」那幾個字彈一下。
 CTA_T = {"kw": "kw", "send": "send", "next": "next", "ai": "ai"}
 P["s10"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}],
- "shot": [shot("start", HHX + HX9, HY9 - 3.3, HD9 * 1.02, HE9, 30), shot("start+30", HHX + HX9 + 0.4, HY9 - 3.1, HD9 * 0.97, HE9, 120)],
+ "shot": [shot("start", HHX + HX9 + 0.4, HY9 - 3.1, HD9 * 0.97, HE9, 150)],   # 鏡頭位置接 s9 拉開後那一格，整幕慢慢推近顯示卡
  "run": [],
  "labels": [],
- "overlay": [sec("tm-cta", "kw-6", "next+7", "留言關鍵字，拿完整解說", "互動", y=1100, h=290, t=CTA_T, half="comment"),   # 前半：留言卡（念到「下一集」往上翻走）
-             sec("tm-cta", "next+7", "s11:start+6", "下一集", "預告", y=1100, h=290, t=CTA_T, half="next")]}   # 後半：下一集卡翻進來（同一位置）
+ "overlay": [sec("tm-cta", "start+6", "next+5", "留言關鍵字，拿完整解說", "互動", y=1100, h=290, t=CTA_T, half="comment"),   # 前半：留言卡（念到「下一集」往上翻走）
+             sec("tm-cta", "next+5", "s11:start+6", "下一集", "預告", y=1100, h=290, t=CTA_T, half="next")]}   # 後半：下一集卡翻進來（同一位置）
 scenes[-1]["props"]["endCard"].update({"at": "s10:end+8", "commentTail": "完整解說"})   # 片尾卡提早到念完後 8 幀開始：留言打字（4 字）→送出→回覆都在片尾卡裡跑完
 
 _tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.path.exists(_tp) else {}

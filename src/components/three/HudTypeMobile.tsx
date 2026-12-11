@@ -169,7 +169,7 @@ const Plane: React.FC<{ x: number; y: number; r: number; a?: number }> = ({ x, y
 const CHAT = "#CFE0F6";   // 聊天視窗底色（淡藍）
 // 翻卡用的卡片（外觀同 HudIcTp 的 Card；sy＝上下壓扁的比例，用 cos 模擬往上翻）
 const FCard: React.FC<{ o: Overlay3D; k: number; W: number; Hh: number; sy: number; children: React.ReactNode }> = ({ o, k, W, Hh, sy, children }) => (
-  <div style={{ position: "absolute", left: o.x ?? 64, top: o.y ?? 900, width: W, height: Hh, opacity: k, transform: sy < 0.999 ? `scaleY(${Math.max(0.02, sy).toFixed(3)})` : undefined, transformOrigin: "50% 50%" }}>
+  <div style={{ position: "absolute", left: o.x ?? 64, top: o.y ?? 900, width: W, height: Hh, opacity: k, transform: sy < 0.999 ? `scaleY(${(0.3 + 0.7 * Math.max(0, sy)).toFixed(3)})` : undefined, transformOrigin: "50% 50%" }}>
     <Card o={{ ...o, x: 0, y: 0 } as Overlay3D} k={1} W={W} Hh={Hh}>{children}</Card>
   </div>);
 // s10 留言卡 → 念到「下一集」往上翻成下一集卡（同一個位置）。t：kw（泡泡彈出、逐字打字＋游標）、send（按送出→紙飛機飛出、愛心彈出、回覆滑入）、next（翻卡）、ai（「AI 晶片」彈一下）

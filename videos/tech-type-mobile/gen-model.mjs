@@ -640,14 +640,14 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
   });
   // 動作
   actions.tmHChipHot = { type: "pulse", parts: ["tmHChipTop", "tmHChipSub"], color: "tmHhotC", glow: 1.0, steady: true, halo: 0.9 };
-  actions.tmHRipple = { type: "wave", from: { layer: "tmHBoard", p: [CX, CY, 0.5] }, dir: [0, 0, 1], reach: 0.1, count: 3, r0: 1.4, spread: 24, rate: 0.9, color: "tmHwarmC", width: 0.1 };
+  actions.tmHRipple = { type: "wave", from: { layer: "tmHBoard", p: [CX, CY, 0.5] }, dir: [0, 0, 1], reach: 0.1, count: 3, r0: 1.4, spread: 14, rate: 0.9, color: "tmHwarmC", width: 0.12 };
   actions.tmHFlash = { type: "pulse", parts: ["tmHSeg4", "tmHSeg5", "tmHBulb", "tmHTube", ...[0, 1, 2, 3, 4].map((k) => `tmHRay${k}`)], color: "tmHhotC", glow: 1.0, freq: 4, halo: 0.8 };   // 爆表閃紅
   actions.tmHNeedle = { type: "rotate", parts: ["tmHNeedle"], axis: [0, 0, 1], pivot: [CX, GCY, 0.1], angle: 110, hold: true };   // 轉到慢的那側
   actions.tmHShake = { type: "vibrate", parts: ["tmHChipTop", "tmHChipSub", "tmHChipPin1"], axis: [1, 0, 0], amp: 0.08, freq: 9 };   // 扛不住：晶片抖一下
   actions.tmHFan = { type: "rotate", parts: blades, axis: [0, 0, 1], pivots, rps: 1.4, rampSpin: true };
   actions.tmHGLit = { type: "pulse", parts: ["tmHGLed", "tmHGFanRing0", "tmHGFanRing1"], color: "tmHledC", glow: 0.8, freq: 1.0, halo: 0.5 };   // 燈條與風扇框亮起（外罩保持深色，剪影輪廓清楚）
   info.HH = { X: HX0, CX, CY, GC };
-  Object.assign(anchors, { tmHChip: A("tmHBoard", [CX - 1.1, CY + 1.1, 0.42], -60, -60), tmHGauge: A("tmHGauge", [CX + 1.2, GCY + 1.2, 0.1], 60, -60), tmHGpu: A("tmHGpu", [G0 + 0.4, 10.4, 0.55], -60, -60) });
+  Object.assign(anchors, { tmHChip: A("tmHBoard", [CX - 1.1, CY + 1.1, 0.42], -60, -60), tmHGauge: A("tmHGauge", [CX + 1.2, GCY + 1.2, 0.1], 60, -60), tmHGpu: A("tmHGpu", [G0 + 0.5, 0.9, 0.55], -60, 60) });
 }
 
 // ═════ 站 w：手機裡的方塊電路圖（由下往上：數據機 → 射頻收發器 → 功率放大器 → 天線，方塊間有走線與箭頭）；手機天線發出同心圓（上傳）；右側基地台扇區朝手機回傳扇形波（下傳）═════
