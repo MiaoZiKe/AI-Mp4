@@ -1,10 +1,11 @@
 // 2026/12/11 tech-type-ai：科技透明圈 IC 種類第 2 集「AI 為什麼用顯示卡晶片」的 2D 示意卡（overlay section 的 kind 以 "ta-" 開頭，Hud.tsx 轉過來）。
-// ta-xpl：s6 爆炸圖零件表（見下方 Xpl）。ta-pwr：s7 多相降壓供電電路圖（見下方 Pwr）。
+// ta-xpl：s6 爆炸圖零件表（見下方 Xpl）。ta-pwr：s7 多相降壓供電電路圖（見下方 Pwr）。ta-fib／ta-fit：s8 光纖剖面、量身訂做比喻。ta-co：s9 公司 LOGO 卡＋設計稿交棒。
 // ta-mac：乘加單元電路圖（A、B 輸入→乘法器 ×→加法器 Σ→累加暫存器（D 正反器方框＋時脈三角）→回授到加法器；輸出到 C 格）。
 // 符號全部用幾何畫（× 兩條線、Σ 折線、時脈三角），資料小點每拍前進一格（拍點由 genscript 給 t.b0…b15，與 3D 矩陣 C 格亮起同一幀）。字級 ≥32px。
 import React from "react";
 import { H } from "./hudSkin";
-import { Card, Sv, on, CT, zh, BLUE, STEEL, DARK, NAVY } from "./HudIcTp";
+import { Card, Sv, on, CT, zh, BLUE, STEEL, DARK, NAVY, BPP, PAPER, Arr } from "./HudIcTp";
+import { LogoSvg, logoW } from "./Brand";
 import type { Model3D, Overlay3D, State3D } from "./engine";
 
 type P = { o: Overlay3D; f: number; k: number; m: Model3D; s?: State3D };
@@ -175,8 +176,120 @@ const Pwr: React.FC<P> = ({ o, f, k }) => {
 };
 const R1 = (x: number) => Math.round(x * 10) / 10;
 
+// ta-fib（E 段 s8 前段）：光纖縱剖面（外被＝橘、包層＝淡藍、纖芯＝最淺）＋右側橫剖面圓（三層同色）。
+// 雷射（左，電→光）射出的光子（紅點＋拖尾）只在纖芯裡前進，碰到纖芯／包層界面全反射＝鋸齒，方向固定往右，不碰外被、不離開纖芯、不往回；
+// 到接收端（右，光→電）接收端閃綠。下排名稱用細引線指到各層（字級 ≥32）。與 3D 站 x 同方向（A 櫃發→B 櫃收）。
+const FJ = "#F2A33A", FCL = "#BFD8F2", FCO = "#EEFBFF", FRED = "#FF3B30", FGRN = "#2FBF71";
+const Fib: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 300, t0 = ((o as any).t?.on?.at as number | undefined) ?? o.at;
+  const X0 = 150, X1 = 700, Y = CT + 90, RC = 20;
+  const zz: [number, number][] = [[X0, Y], [X0 + 55, Y + RC], [X0 + 165, Y - RC], [X0 + 275, Y + RC], [X0 + 385, Y - RC], [X0 + 495, Y + RC], [X1, Y]];
+  const seg = zz.slice(1).map((p, i) => Math.hypot(p[0] - zz[i][0], p[1] - zz[i][1])), tot = seg.reduce((a, b) => a + b, 0);
+  const at = (d: number): [number, number] => { let r = Math.max(0, Math.min(tot, d)), i = 0; while (i < seg.length - 1 && r > seg[i]) { r -= seg[i]; i++; } return lerp(zz[i], zz[i + 1], seg[i] ? r / seg[i] : 0); };
+  const SP = 12, GAP = 190, run = (f - t0 + 40) * SP, ph: React.ReactNode[] = []; let hit = false;
+  for (let d = run % GAP; d < tot; d += GAP) {
+    const [x, y] = at(d), tr = [0, 10, 20, 30, 40].map((b) => at(d - b)).filter((_, i) => d - i * 10 >= 0);
+    if (tot - d < 26) hit = true;
+    ph.push(<g key={d}>{tr.length > 1 ? <polyline points={tr.map((p) => p.join(",")).join(" ")} fill="none" stroke={FRED} strokeWidth={6} strokeLinecap="round" opacity={0.55} /> : null}<circle cx={x} cy={y} r={9} fill={FRED} stroke="#FFFFFF" strokeWidth={2} /></g>);
+  }
+  const ld = (x: number, ty: number) => <g><line x1={x} y1={CT + 184} x2={x} y2={ty} stroke={DARK} strokeWidth={3} /><circle cx={x} cy={ty} r={5} fill={DARK} /></g>;
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    <rect x={X0} y={Y - 70} width={X1 - X0} height={140} fill={FJ} stroke={DARK} strokeWidth={2} />
+    <rect x={X0} y={Y - 50} width={X1 - X0} height={100} fill={FCL} />
+    <rect x={X0} y={Y - RC} width={X1 - X0} height={2 * RC} fill={FCO} />
+    <line x1={X0} y1={Y - RC} x2={X1} y2={Y - RC} stroke="#7FA8D0" strokeWidth={2} /><line x1={X0} y1={Y + RC} x2={X1} y2={Y + RC} stroke="#7FA8D0" strokeWidth={2} />
+    <polyline points={zz.map((p) => p.join(",")).join(" ")} fill="none" stroke={FRED} strokeWidth={2} strokeDasharray="6 6" opacity={0.35} />
+    {zz.slice(1, -1).map(([x, y], i) => <circle key={i} cx={x} cy={y} r={7} fill="none" stroke={AMBER} strokeWidth={3} />)}
+    {/* 雷射（電→光） */}
+    <rect x={18} y={Y - 45} width={118} height={90} fill="#3A2228" stroke={FRED} strokeWidth={4} /><text x={77} y={Y + 12} textAnchor="middle" style={zh(32, "#FFFFFF", 900)}>雷射</text>
+    <rect x={136} y={Y - 12} width={14} height={24} fill={FRED} />
+    {/* 接收（光→電） */}
+    <rect x={X1} y={Y - 12} width={14} height={24} fill={hit ? FGRN : STEEL} />
+    <rect x={714} y={Y - 45} width={112} height={90} fill={hit ? FGRN : NAVY} stroke={hit ? FGRN : H.text} strokeWidth={4} /><text x={770} y={Y + 12} textAnchor="middle" style={zh(32, "#FFFFFF", 900)}>接收</text>
+    {/* 橫剖面：外被／包層／纖芯 */}
+    <circle cx={892} cy={Y} r={52} fill={FJ} stroke={DARK} strokeWidth={2} /><circle cx={892} cy={Y} r={36} fill={FCL} /><circle cx={892} cy={Y} r={14} fill={FCO} stroke="#7FA8D0" strokeWidth={2} />
+    {ph}
+    {ld(205, Y + 60)}{ld(315, Y + 38)}{ld(425, Y + 6)}{ld(645, Y + RC)}
+    <text x={77} y={CT + 222} textAnchor="middle" style={zh(32, H.text, 900)}>電→光</text>
+    <text x={205} y={CT + 222} textAnchor="middle" style={zh(32, H.text, 900)}>外被</text>
+    <text x={315} y={CT + 222} textAnchor="middle" style={zh(32, H.text, 900)}>包層</text>
+    <text x={425} y={CT + 222} textAnchor="middle" style={zh(32, H.text, 900)}>纖芯</text>
+    <text x={645} y={CT + 222} textAnchor="middle" style={zh(32, H.text, 900)}>全反射</text>
+    <text x={770} y={CT + 222} textAnchor="middle" style={zh(32, H.text, 900)}>光→電</text>
+  </Sv></Card>);
+};
+
+// ta-fit（E 段 s8 後段）：「量身訂做」比喻。左：一大塊布＋琥珀虛線（身形）；t.cut 起剪刀沿虛線走一圈（16 幀，與 3D 剪掉同一拍），
+// 剪完多餘的布往下滑開淡出，留下合身衣服（t.fit 亮框）；t.own 打勾。右：三行步驟依序亮（一大塊通用布料 → 剪掉用不到的 → 合身＝量身訂做）。
+const Fit: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 300, tt = (n: string) => (o as any).t?.[n]?.at as number | undefined;
+  const t0 = tt("on") ?? o.at, tc = tt("cut") ?? 1e9, tf = tt("fit") ?? 1e9, to = tt("own") ?? 1e9;
+  const cx = 220, y0 = CT + 34;
+  const sh: [number, number][] = [[-22, 0], [-50, 0], [-110, 32], [-88, 78], [-60, 60], [-60, 182], [60, 182], [60, 60], [88, 78], [110, 32], [50, 0], [22, 0], [0, 16], [-22, 0]].map(([x, y]) => [cx + x, y0 + y]);
+  const pd = "M" + sh.map((p) => p.join(",")).join(" L") + " Z";
+  const seg = sh.slice(1).map((p, i) => Math.hypot(p[0] - sh[i][0], p[1] - sh[i][1])), tot = seg.reduce((a, b) => a + b, 0);
+  const uc = Math.max(0, Math.min(1, (f - tc) / 16)), ux = Math.max(0, Math.min(1, (f - tc - 14) / 12)), fit = f >= tf;
+  let r = uc * tot, i = 0; while (i < seg.length - 1 && r > seg[i]) { r -= seg[i]; i++; }
+  const [sx, sy] = lerp(sh[i], sh[i + 1], seg[i] ? r / seg[i] : 0), ang = (Math.atan2(sh[i + 1][1] - sh[i][1], sh[i + 1][0] - sh[i][0]) * 180) / Math.PI;
+  const done: string[] = []; { let rr = uc * tot; for (let j = 0; j < seg.length && rr > 0; j++) { const u = Math.min(1, rr / seg[j]), q = lerp(sh[j], sh[j + 1], u); done.push(`M${sh[j][0]},${sh[j][1]} L${q[0]},${q[1]}`); rr -= seg[j]; } }
+  const FAB = "#C9D6EA", FABD = "#9FB3D3";
+  const row = (n: number, t: string, a: number | undefined, e: number | undefined) => { if (a === undefined || f < a - 1) return null; const cur = f >= a && (e === undefined || f < e), y = CT + 62 + n * 76;
+    return (<g key={n}>{cur ? <path d={`M452,${y - 26} L472,${y - 14} L452,${y - 2} Z`} fill={AMBER} /> : <circle cx={460} cy={y - 14} r={7} fill={STEEL} />}
+      <text x={488} y={y} style={zh(34, cur ? DAMBER : H.text, 900)}>{t}</text>{cur ? <line x1={488} y1={y + 7} x2={488 + t.length * 34} y2={y + 7} stroke={AMBER} strokeWidth={4} /> : null}</g>); };
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    {/* 多餘的布：布塊挖掉衣服形狀（evenodd），剪完往下滑開淡出 */}
+    <g opacity={1 - ux} transform={`translate(0 ${Math.round(28 * ux)})`}>
+      <path d={`M70,${CT + 14} L370,${CT + 14} L370,${CT + 228} L70,${CT + 228} Z ${pd}`} fillRule="evenodd" fill={FAB} stroke={FABD} strokeWidth={3} />
+      {[110, 150, 190, 230, 270, 310, 350].map((x) => <line key={x} x1={x} y1={CT + 14} x2={x} y2={CT + 228} stroke={FABD} strokeWidth={2} opacity={0.45} />)}
+    </g>
+    {/* 合身的部分（衣服） */}
+    <path d={pd} fill={fit ? "#9FC1EC" : FAB} stroke={fit ? AMBER : "none"} strokeWidth={fit ? 6 : 0} strokeLinejoin="round" />
+    {!fit ? <path d={pd} fill="none" stroke={AMBER} strokeWidth={4} strokeDasharray="12 8" opacity={on(f, t0 + 4, 6)} /> : null}
+    {!fit && done.length ? <path d={done.join(" ")} fill="none" stroke={DAMBER} strokeWidth={5} /> : null}
+    {f >= tc && f < tc + 18 ? <g transform={`translate(${sx},${sy}) rotate(${ang})`}>
+      <path d="M0,0 L30,-7 M0,0 L30,7" stroke={DARK} strokeWidth={4} strokeLinecap="round" /><circle cx={-12} cy={-9} r={8} fill="#FFFFFF" stroke={DARK} strokeWidth={4} /><circle cx={-12} cy={9} r={8} fill="#FFFFFF" stroke={DARK} strokeWidth={4} /><circle cx={0} cy={0} r={3} fill={DARK} /></g> : null}
+    {f >= to ? <g transform={`translate(${cx + 70},${y0 + 150}) scale(${0.7 + 0.3 * on(f, to, 6)})`}><circle r={22} fill="#2FBF71" /><path d="M-10,0 L-3,8 L11,-9" fill="none" stroke="#FFFFFF" strokeWidth={5} /></g> : null}
+    <line x1={420} y1={CT + 8} x2={420} y2={Hh - 14} stroke={STEEL} strokeWidth={2} opacity={0.6} />
+    {row(0, "一大塊通用布料", t0, tc)}{row(1, "剪掉用不到的", tc, tf)}{row(2, "合身＝量身訂做", tf, undefined)}
+  </Sv></Card>);
+};
+
+// ta-co（E 段 s9）：上排兩張公司 LOGO 卡（官方原檔、100% 不透明、不改色）：念到名字前 2 幀從右滑進來（6 幀，只位移不淡入），進來就亮（琥珀粗框＋微放大），亮到卡片收起；
+// 未念到之前只有細灰虛線空位。下排「設計稿交棒」：客戶需求（t.req）→設計服務（t.h1，需求單滑過去、設計格一格格畫出）→設計稿交出（t.h2，藍圖滑過去、打勾）。不點名客戶。
+const Co: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 380, tt = (n: string) => ((o as any).t?.[n]?.at as number | undefined) ?? 1e9;
+  const tq = tt("req"), t1 = tt("h1"), t2 = tt("h2");
+  const plate = (id: string, name: string, x: number, tc: number, lh: number) => {
+    const w = 442, h = 110, y = CT + 8;
+    if (f < tc) return <rect key={id} x={x} y={y} width={w} height={h} fill="none" stroke={STEEL} strokeWidth={2} strokeDasharray="10 8" />;
+    const u = ease((f - tc) / 6), dx = Math.round(40 * (1 - u)), sc = 1 + 0.03 * u, lw = logoW(id, lh), cx = x + w / 2, cy = y + h / 2;
+    return (<g key={id} transform={`translate(${dx} 0) translate(${cx} ${cy}) scale(${sc}) translate(${-cx} ${-cy})`}>
+      <rect x={x} y={y} width={w} height={h} fill="#FFFFFF" stroke={AMBER} strokeWidth={6} />
+      <LogoSvg id={id} x={x + 26} y={y + (h - lh) / 2} h={lh} />
+      <text x={x + 26 + lw + 24} y={y + h / 2 + 12} style={zh(34, "#1F2A3D", 900)}>{name}</text></g>);
+  };
+  const NX = [24, 351, 678], NW = 250, NY = CT + 140, NH = 150;
+  const act = (i: number) => (i === 0 ? f >= tq && f < t1 : i === 1 ? f >= t1 && f < t2 : f >= t2);
+  const node = (i: number, t: string) => (<g key={i}><rect x={NX[i]} y={NY} width={NW} height={NH} fill={act(i) ? "#FFF4DC" : "#FFFFFF"} stroke={act(i) ? AMBER : STEEL} strokeWidth={act(i) ? 5 : 2} />
+    <text x={NX[i] + NW / 2} y={NY + 136} textAnchor="middle" style={zh(34, "#1F2A3D", 900)}>{t}</text></g>);
+  const sheet = (x: number, y: number) => (<g><rect x={x} y={y} width={64} height={78} fill={PAPER} stroke={DARK} strokeWidth={3} />{[0, 1, 2, 3].map((j) => <line key={j} x1={x + 10} x2={x + 54 - (j % 2) * 14} y1={y + 16 + j * 15} y2={y + 16 + j * 15} stroke={STEEL} strokeWidth={4} />)}</g>);
+  const nCell = Math.max(0, Math.min(12, Math.floor((f - t1) / 3)));
+  const grid = (x: number, y: number, n: number) => (<g><rect x={x} y={y} width={112} height={82} fill={BPP} stroke={BLUE} strokeWidth={3} />
+    {Array.from({ length: n }, (_, j) => <rect key={j} x={x + 8 + (j % 4) * 25} y={y + 8 + Math.floor(j / 4) * 23} width={21} height={19} fill="none" stroke={BLUE} strokeWidth={3} />)}</g>);
+  const m1 = ease((f - t1) / 10), m2 = ease((f - t2) / 10);
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    {plate("guc", "創意電子", 24, tt("guc"), 54)}{plate("alchip", "世芯", 486, tt("alchip"), 80)}
+    {node(0, "客戶需求")}{node(1, "設計服務")}{node(2, "設計稿交出")}
+    <Arr x1={NW + 30} y={NY + 62} x2={NX[1] - 6} c={BLUE} w={6} /><Arr x1={NX[1] + NW + 6} y={NY + 62} x2={NX[2] - 6} c={BLUE} w={6} />
+    {f < t1 ? sheet(NX[0] + 93, NY + 14) : f < t1 + 10 ? sheet(NX[0] + 93 + (NX[1] - NX[0]) * m1, NY + 14) : null}
+    {f >= t1 && f < t2 ? grid(NX[1] + 69, NY + 12, nCell) : null}
+    {f >= t2 ? grid(NX[1] + 69 + (NX[2] - NX[1]) * m2, NY + 12, 12) : null}
+    {f >= t2 + 12 ? <g transform={`translate(${NX[2] + 214},${NY + 26})`}><circle r={18} fill="#2FBF71" /><path d="M-8,0 L-2,7 L9,-7" fill="none" stroke="#FFFFFF" strokeWidth={4} /></g> : null}
+  </Sv></Card>);
+};
+
 export const TypeAiSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
-  const M: Record<string, React.FC<P>> = { "ta-mac": Mac, "ta-xpl": Xpl, "ta-pwr": Pwr };
+  const M: Record<string, React.FC<P>> = { "ta-mac": Mac, "ta-xpl": Xpl, "ta-pwr": Pwr, "ta-fib": Fib, "ta-fit": Fit, "ta-co": Co };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };

@@ -937,6 +937,142 @@ actions.vCduCool = { type: "pulse", parts: ["vCduHx"], color: "#8FD0FF", glow: 0
 info.V = { X: VX, CDUX, PY: VPY };
 Object.assign(anchors, { vRet: A("vPipe", [VX + 4.4, RPY + 0.26, 0], 0, -90), vCh: A("vCold", [VX + 1.4, VCV, -1.2], 0, -90), vCdu: A("vCdu", [CDUX + 1.4, CDUT, -1.0], 0, -90) });
 
+// ═════ E 段 s8–s9（12-11）═════
+// 站 x（x 800）：雲端機房兩座機櫃（前面看得到一層層加速卡匣、狀態燈），機櫃頂交換器的光收發模組之間一條光纖：
+//   A 櫃模組（雷射，電→光）→往前→往上→頂部鐵網線槽→往右→往下→B 櫃模組（接收，光→電）。光子（紅點）只在光纖裡、只往 A→B 一個方向跑，
+//   接收端燈跟著閃（轉成電訊號）。纖芯／包層／外被三層＋全反射鋸齒在 3D 太細看不出，畫在 2D 卡 ta-fib（同一時間出現，方向一致：左發右收）。
+{   // 站 x（區塊內常數不外洩）
+Object.assign(palette, { xRackC: "#2A303B", xRackFC: "#3A4254", fibJC: "#F2A33A", txC: "#FF3B30", rxC: "#2FBF71", ventC: "#151922" });
+Object.assign(materials, {
+  xrack: M("std", "xRackC", { rough: 0.5, metal: 0.45, env: 0.35 }), xrackF: M("std", "xRackFC", { rough: 0.45, metal: 0.4, env: 0.35 }), vent: M("std", "ventC", { rough: 0.9, metal: 0 }),
+  fibJ: M("phys", "fibJC", { rough: 0.2, metal: 0, clearcoat: 1, opacity: 0.55, env: 0.5 }), txL: glowM("txC", 0.95, 1.2), rxL: M("std", "rxC", { emissive: "rxC", ei: 0.5, rough: 0.4, metal: 0 }),
+});
+const XR = 800, XA = XR - 3.4, XB = XR + 3.4, RW = 1.35, RH = 7.0, RD = 1.1, SWY = RH - 0.42, TRY = 8.2, FZ = RD + 0.75;
+FLOOR("x", XR);
+const LED = [];
+for (const [k, cx] of [["A", XA], ["B", XB]]) {
+  const L = `xRack${k}`; LAY(L, [3.0, 2.6, cx, 0]);
+  BOX(`${L}Bk`, L, cx - RW, cx + RW, 0.12, RH, -RD, -RD + 0.1, "xrack");
+  PA(`${L}Pst`, L, "box", [0.14, RH, 2 * RD], [[cx - RW + 0.07, RH / 2, 0], [cx + RW - 0.07, RH / 2, 0]], "xrack");
+  BOX(`${L}Top`, L, cx - RW, cx + RW, RH, RH + 0.14, -RD, RD, "xrack"); BOX(`${L}Pl`, L, cx - RW, cx + RW, 0, 0.12, -RD, RD, "dark");
+  // 加速卡匣 8 層：前面板（深色）＋進風格柵＋右側兩顆狀態燈
+  for (let t = 0; t < 8; t++) { const y0 = R2(0.32 + t * 0.74);
+    BOX(`${L}Tr${t}`, L, cx - RW + 0.16, cx + RW - 0.16, y0, y0 + 0.62, -RD + 0.15, RD - 0.06, "xrackF");
+    PA(`${L}Gr${t}`, L, "box", [0.1, 0.42, 0.02], Array.from({ length: 12 }, (_, i) => [R2(cx - RW + 0.4 + i * 0.15), R2(y0 + 0.31), R2(RD - 0.05)]), "vent");
+    LED.push([R2(cx + RW - 0.42), R2(y0 + 0.42), R2(RD - 0.04)], [R2(cx + RW - 0.42), R2(y0 + 0.2), R2(RD - 0.04)]); }
+  // 機櫃頂交換器（1U）：埠一排＋光收發模組（插拔式，凸出前面）
+  BOX(`${L}Sw`, L, cx - RW + 0.16, cx + RW - 0.16, SWY - 0.2, SWY + 0.2, -RD + 0.15, RD - 0.06, "band");
+  PA(`${L}Port`, L, "box", [0.12, 0.1, 0.03], Array.from({ length: 10 }, (_, i) => [R2(cx - RW + 0.4 + i * 0.16), SWY, R2(RD - 0.04)]), "padAu");
+}
+LAY("xLed", [10, 1, XR, RD]);
+PA("xLedS", "xLed", "box", [0.1, 0.07, 0.03], LED, "okGlow");
+actions.xLedBlink = { type: "pulse", parts: ["xLedS"], color: "rxC", glow: 1.2, freq: 1.4, halo: 0 };
+// 光纖：A 櫃模組前端 → 往前 → 往上 → 線槽 → 往右 → 往下 → 往後進 B 櫃模組
+const TXX = XA + 0.55, RXX = XB - 0.55;
+const FIB = [[TXX, SWY, RD + 0.36], [TXX, SWY, FZ], [TXX, TRY, FZ], [RXX, TRY, FZ], [RXX, SWY, FZ], [RXX, SWY, RD + 0.36]];
+LAY("xFib", [10, 3, XR, FZ]);
+// 光收發模組：A＝發射（雷射，紅）、B＝接收（綠）；模組本體（金屬）＋拉環
+for (const [k, x, m] of [["Tx", TXX, "txL"], ["Rx", RXX, "rxL"]]) {
+  BOX(`x${k}B`, "xFib", x - 0.17, x + 0.17, SWY - 0.11, SWY + 0.11, RD - 0.1, RD + 0.3, "steel2");
+  BOX(`x${k}E`, "xFib", x - 0.12, x + 0.12, SWY - 0.07, SWY + 0.07, RD + 0.3, RD + 0.36, m);
+}
+PIPE("xFibJ", "xFib", FIB, 0.075, "fibJ", { jmat: "fibJ" });
+// 頂部線槽（鐵網）：兩條側軌＋橫檔，光纖放在橫檔上面；兩根吊桿
+LAY("xTray", [10, 1.4, XR, FZ]);
+const TX0 = XA - 1.6, TX1 = XB + 1.6;
+for (const z of [FZ - 0.55, FZ + 0.55]) HXC(`xTrR${z > FZ ? 1 : 0}`, "xTray", 0.04, TX0, TX1, TRY - 0.02, z, "steel2");
+PA("xTrRung", "xTray", "box", [0.05, 0.04, 1.1], Array.from({ length: Math.floor((TX1 - TX0) / 0.45) + 1 }, (_, i) => [R2(TX0 + i * 0.45), R2(TRY - 0.1), FZ]), "steel2");
+PA("xTrHang", "xTray", "cyl", [0.035, 0.5], [[TX0 + 0.3, TRY + 0.22, FZ - 0.55], [TX1 - 0.3, TRY + 0.22, FZ - 0.55]], "steel", { rot: V });
+// 光子：紅點沿光纖單向（A→B）、有拖尾；接收端燈跟著閃
+actions.xLight = { type: "flow", layer: "xFib", path: FIB, n: 9, size: 0.15, shape: "dot", rate: 0.62, color: "laserC", trail: 3, trailGap: 0.05, trailColor: "laserC", track: false };
+actions.xTxOn = { type: "pulse", parts: ["xTxE"], color: "txC", glow: 1.6, freq: 0.02, halo: 1.2, steady: true };
+actions.xRxOn = { type: "pulse", parts: ["xRxE"], color: "rxC", glow: 1.6, freq: 2.6, halo: 1.2 };
+info.X = { X: XR, XA, XB, TRY, FZ };
+Object.assign(anchors, { xFib: A("xFib", [XR, TRY + 0.08, FZ], 0, -90), xTx: A("xFib", [TXX, SWY + 0.12, RD + 0.3], 0, -90) });
+
+}
+{   // 站 w
+// 站 w（x 900）：訂製晶片。通用晶粒（照 B／C 段 GPU 晶粒外觀：矽、小核心 SM 陣列＋張量核心、中間 L2 帶、兩側記憶體介面 PHY）
+//   外加「AI 用不到」的區塊：後緣一整條（繪圖輸出＝紫、影像編解碼＝青、顯示輸出接點；放後緣＝畫面上方，標籤引線短、不穿晶粒）＋左右兩條（繪圖專用單元＝橘）。
+//   s8：用不到的區塊先閃→沿剪裁線（琥珀虛線）往外滑開、淡出＝剪掉；留下 AI 運算＋記憶體介面，原本外框留淡線對照（整顆變小）。
+//   own：晶粒抬起、底下封裝（載板＋中介層）出現、左右各 2 疊 HBM 滑進來貼緊；資料光點 HBM⇄晶粒。
+//   s9：晶粒上方浮出設計稿（藍色電路布局，分 3 批畫出來）→ 念到「設計服務」設計稿往下貼到晶粒上＝交出、晶粒閃一下。
+const CW = 900, DT = 0.3, KX0 = 3.8, KZ0 = -2.6, KZ1 = 0.8, GX = 4.6, GZ0 = KZ0 - 2.0;
+FLOOR("w", CW);
+const WSI = (id, L, x0, x1, z0, z1) => BOX(id, L, CW + x0, CW + x1, 0, DT, z0, z1, "si");
+// 留下來的：AI 運算區（核心）
+LAY("wCore", [7, 4, CW, -0.9]);
+WSI("wCoreSi", "wCore", -3.0, 3.0, KZ0, KZ1);
+const WSM = [];
+for (const z of [-2.2, -1.62, -0.36, 0.22]) for (let c = 0; c < 10; c++) WSM.push([R2(CW - 2.61 + c * 0.58), DT + 0.03, z]);
+PA("wSm", "wCore", "box", [0.5, 0.06, 0.5], WSM, "smBlk");
+PA("wTc", "wCore", "box", [0.16, 0.05, 0.16], WSM.flatMap(([x, y, z]) => [[-0.11, -0.11], [0.11, -0.11], [-0.11, 0.11], [0.11, 0.11]].map(([a, b]) => [R2(x + a), R2(y + 0.04), R2(z + b)])), "tensor");
+BOX("wL2", "wCore", CW - 2.9, CW + 2.9, DT, DT + 0.05, -1.22, -0.76, "l2");
+PA("wL2c", "wCore", "box", [0.36, 0.04, 0.3], Array.from({ length: 14 }, (_, i) => [R2(CW - 2.6 + i * 0.4), DT + 0.06, -0.99]), "sram");
+// 留下來的：兩側記憶體介面
+LAY("wPhy", [8, 4, CW, -0.9]);
+for (const [sd, x0, x1] of [["L", -KX0, -3.0], ["R", 3.0, KX0]]) { WSI(`wPhy${sd}Si`, "wPhy", x0, x1, KZ0, KZ1);
+  BOX(`wPhy${sd}`, "wPhy", CW + (x0 + x1) / 2 - 0.22, CW + (x0 + x1) / 2 + 0.22, DT, DT + 0.06, KZ0 + 0.2, KZ1 - 0.2, "phy"); }
+PA("wPhyPad", "wPhy", "box", [0.1, 0.03, 0.1], [-1, 1].flatMap((s) => Array.from({ length: 14 }, (_, i) => [R2(CW + s * 3.68), DT + 0.02, R2(KZ0 + 0.2 + i * 0.23)])), "padAu");
+// 剪掉的：後緣一條（繪圖輸出、影像編解碼、顯示輸出接點）
+LAY("wCutB", [10, 2.4, CW, KZ0 - 1.0]);
+WSI("wCutBSi", "wCutB", -GX, GX, GZ0, KZ0);
+PA("wDisp", "wCutB", "box", [1.1, 0.07, 0.8], [[-3.4, -3.2], [-2.1, -3.2], [-3.4, -4.05], [-2.1, -4.05]].map(([x, z]) => [CW + x, DT + 0.035, z]), "ctrl");
+PA("wGfx", "wCutB", "box", [0.5, 0.06, 0.5], Array.from({ length: 6 }, (_, i) => [R2(CW - 1.1 + (i % 3) * 0.62), DT + 0.03, R2(-3.2 - Math.floor(i / 3) * 0.85)]), "aluB");
+PA("wVid", "wCutB", "box", [0.95, 0.07, 0.75], [[1.4, -3.2], [2.5, -3.2], [1.4, -4.05], [2.5, -4.05]].map(([x, z]) => [CW + x, DT + 0.035, z]), "cellB");
+PA("wDpPad", "wCutB", "box", [0.16, 0.03, 0.16], Array.from({ length: 22 }, (_, i) => [R2(CW - 4.2 + i * 0.4), DT + 0.02, -4.45]), "padAu");
+// 剪掉的：左右兩條（繪圖專用單元）
+for (const [sd, s] of [["L", -1], ["R", 1]]) { const L = `wCut${sd}`; LAY(L, [1.2, 4, CW + s * 4.2, -0.9]);
+  WSI(`${L}Si`, L, s < 0 ? -GX : KX0, s < 0 ? -KX0 : GX, KZ0, KZ1);
+  PA(`${L}U`, L, "box", [0.52, 0.06, 0.6], Array.from({ length: 4 }, (_, i) => [R2(CW + s * 4.2), DT + 0.03, R2(KZ0 + 0.55 + i * 0.78)]), "aluB"); }
+actions.wCutWarn = { type: "pulse", parts: ["wCutBSi", "wCutLSi", "wCutRSi", "wDisp", "wVid", "wGfx", "wCutLU", "wCutRU"], color: "#E8613C", glow: 1.1, freq: 2.0, halo: 0.4 };
+// 剪裁線（琥珀虛線，沿留下區域的外緣）
+LAY("wCutLn", [8, 4, CW, -0.9]);
+const DASH = [];
+for (let x = -KX0 + 0.15; x < KX0; x += 0.38) DASH.push([R2(CW + x), DT + 0.05, KZ0, "x"]);
+for (let z = KZ0 + 0.15; z < KZ1; z += 0.38) DASH.push([R2(CW - KX0), DT + 0.05, R2(z), "z"], [R2(CW + KX0), DT + 0.05, R2(z), "z"]);
+PA("wDashX", "wCutLn", "box", [0.24, 0.05, 0.06], DASH.filter((d) => d[3] === "x").map((d) => d.slice(0, 3)), "ol");
+PA("wDashZ", "wCutLn", "box", [0.06, 0.05, 0.24], DASH.filter((d) => d[3] === "z").map((d) => d.slice(0, 3)), "ol");
+// 原本大小（淡線外框，剪完後留著對照）
+LAY("wGhost", [10, 6, CW, -1.9]);
+OUTLINE("wGhostO", "wGhost", CW - GX, CW + GX, GZ0, KZ1, 0.02, 0.06, "bpSoft");
+// AI 區塊亮（念到「只做 AI 的晶片」）
+actions.wAiOn = { type: "pulse", parts: ["wTc"], color: "glowAC", glow: 1.4, freq: 1.5, halo: 0 };
+actions.wPhyOn = { type: "pulse", parts: ["wPhyL", "wPhyR"], color: "glowAC", glow: 0.9, freq: 0.02, halo: 0, steady: true };
+actions.wFlash = { type: "pulse", parts: ["wCoreSi", "wTc", "wSm"], color: "#FFFFFF", glow: 1.3, freq: 0.02, halo: 1.2, steady: true };
+// 封裝（own 時出現）：載板＋中介層；左右各 2 疊 HBM（底層邏輯晶粒＋8 層）
+const WPK = 0.34;   // 晶粒抬高量＝載板＋中介層厚
+LAY("wPkg", [14, 6, CW, -0.9]);
+BOX("wPkSub", "wPkg", CW - 6.1, CW + 6.1, 0, 0.22, KZ0 - 0.7, KZ1 + 0.7, "sm");
+BOX("wPkInt", "wPkg", CW - 5.8, CW + 5.8, 0.22, WPK, KZ0 - 0.25, KZ1 + 0.25, "inter");
+PA("wPkCap", "wPkg", "box", [0.3, 0.1, 0.16], Array.from({ length: 13 }, (_, i) => [R2(CW - 5.5 + i * 0.92), 0.27, R2(KZ1 + 0.52)]), "ceram");
+const WHS = [[-4.85, -1.75], [-4.85, -0.05], [4.85, -1.75], [4.85, -0.05]];
+for (const [sd, s] of [["L", -1], ["R", 1]]) { const L = `wHbm${sd}`; LAY(L, [2, 4, CW + s * 4.85, -0.9]);
+  const hs = WHS.filter(([x]) => Math.sign(x) === s);
+  PA(`${L}B`, L, "box", [1.7, 0.1, 1.55], hs.map(([x, z]) => [CW + x, WPK + 0.05, z]), "baseL");
+  for (let k = 0; k < 8; k++) PA(`${L}D${k}`, L, "box", [1.6, 0.075, 1.45], hs.map(([x, z]) => [CW + x, R2(WPK + 0.14 + k * 0.09), z]), "dram2"); }
+for (const [nm, dz, col, rev] of [["Rd", -0.25, "readC", false], ["Wr", 0.25, "writeC", true]]) WHS.forEach(([hx, hz], i) => {
+  // 起點＝HBM 底層邏輯晶粒內側 → 沿中介層上表面 → 晶粒側邊往上 → 晶粒頂面記憶體介面（晶粒已抬到中介層上：底面 y＝WPK）
+  const s = Math.sign(hx), z = R2(hz + dz), pts = [[CW + s * 4.4, WPK + 0.06, z], [CW + s * 3.86, WPK + 0.06, z], [CW + s * 3.86, WPK + DT + 0.07, z], [CW + s * 3.25, WPK + DT + 0.07, z]].map((p) => p.map(R2));
+  actions[`wFlow${nm}${i}`] = { type: "flow", layer: "wPkg", path: rev ? pts.reverse() : pts, n: 4, size: 0.1, shape: "dot", rate: 1.0, color: col, rim: "#1D2433", rimScale: 1.5, rimO: 0.5, track: false, lanes: 2, laneGap: 0.18, laneDir: [0, 0, 1] };
+});
+// 設計稿（s9）：晶粒上方浮著一張藍圖，3 批畫出（外框＋記憶體介面 → 核心上兩排 → 核心下兩排＋L2）
+const BPY = 1.9;
+LAY("wBp0", [8, 4, CW, -0.9]);
+BOX("wBpS", "wBp0", CW - KX0 - 0.1, CW + KX0 + 0.1, BPY - 0.02, BPY, KZ0 - 0.1, KZ1 + 0.1, "bpSoft");
+OUTLINE("wBpO", "wBp0", CW - KX0, CW + KX0, KZ0, KZ1, BPY + 0.01, 0.05, "bp");
+for (const s of [-1, 1]) OUTLINE(`wBpP${s > 0 ? "R" : "L"}`, "wBp0", CW + s * 3.0 - (s > 0 ? 0 : 0.8), CW + s * 3.0 + (s > 0 ? 0.8 : 0), KZ0 + 0.1, KZ1 - 0.1, BPY + 0.01, 0.04, "bp");
+const BPG = [[-2.2, -1.62], [-0.36, 0.22]];
+BPG.forEach((zs, g) => { const L = `wBp${g + 1}`; LAY(L, [7, 2, CW, -0.9]);
+  PA(`${L}Sm`, L, "box", [0.46, 0.02, 0.46], zs.flatMap((z) => Array.from({ length: 10 }, (_, c) => [R2(CW - 2.61 + c * 0.58), BPY + 0.015, z])), "bp");
+  PA(`${L}Hole`, L, "box", [0.36, 0.025, 0.36], zs.flatMap((z) => Array.from({ length: 10 }, (_, c) => [R2(CW - 2.61 + c * 0.58), BPY + 0.02, z])), "bpSoft"); });
+LAY("wBp3", [7, 1, CW, -0.9]);
+OUTLINE("wBpL2", "wBp3", CW - 2.9, CW + 2.9, -1.22, -0.76, BPY + 0.015, 0.04, "bp");
+PA("wBpW", "wBp3", "box", [0.03, 0.02, 0.5], Array.from({ length: 9 }, (_, i) => [R2(CW - 2.32 + i * 0.58), BPY + 0.015, -0.99]), "bp");
+info.W = { X: CW, KX0, KZ0, KZ1, GX, GZ0, WPK, BPY };
+Object.assign(anchors, { wCut: A("wCutLn", [CW + 1.95, DT + 0.05, KZ0], 0, -90), wCore: A("wCore", [CW + 1.2, DT + 0.1, -2.2], 0, -90), wBp: A("wBp0", [CW + 2.0, BPY, KZ0], 0, -90) });
+}
+
 // C r1：零件表亮哪件，3D 該件同幀描邊（12 條亮邊的外框）。描邊各自一層（rOl…／uOl…），genscript 讓它跟著原本那層位移、只在亮件時出現
 Object.assign(palette, { olC: "#FFB020" }); Object.assign(materials, { ol: glowM("olC", 1, 1.4) });
 const OL = {};
@@ -983,7 +1119,7 @@ const model = {
 fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model) + "\n");
 const byPre = (p) => layers.map((l) => l.id).filter((id) => new RegExp(`^${p}[A-Z0-9]`).test(id));
 const notes = ["# tech-type-ai model 速查（gen-model.mjs 產生，勿手改）", "", `零件 ${parts.length}、層 ${layers.length}、動作 ${Object.keys(actions).length}、錨點 ${Object.keys(anchors).length}。`, ""];
-for (const [p, name] of [["k", "s1 開場"], ["m", "s2 乘加"], ["n", "s3 CPU"], ["p", "s4 GPU＋操場"], ["q", "s5 對照"], ["r", "s6 加速卡爆炸＋s7 多相供電"], ["u", "s6 2.5D 封裝爆炸"], ["v", "s7 液冷冷板剖面"]]) {
+for (const [p, name] of [["k", "s1 開場"], ["m", "s2 乘加"], ["n", "s3 CPU"], ["p", "s4 GPU＋操場"], ["q", "s5 對照"], ["r", "s6 加速卡爆炸＋s7 多相供電"], ["u", "s6 2.5D 封裝爆炸"], ["v", "s7 液冷冷板剖面"], ["x", "s8 機櫃間光纖"], ["w", "s8–s9 訂製晶片＋設計稿"]]) {
   notes.push(`## ${p}｜${name}`, `- layers：${byPre(p).join("、")}`, `- actions：${Object.keys(actions).filter((a) => a.startsWith(p)).join("、")}`, `- anchors：${Object.keys(anchors).filter((a) => a.startsWith(p)).join("、")}`, `- info.${p.toUpperCase()}：${JSON.stringify(model.info[p.toUpperCase()])}`, "");
 }
 fs.writeFileSync(path.join(HERE, "model-notes.md"), notes.join("\n") + "\n");

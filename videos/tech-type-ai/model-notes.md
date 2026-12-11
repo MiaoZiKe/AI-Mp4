@@ -1,6 +1,6 @@
 # tech-type-ai model 速查（gen-model.mjs 產生，勿手改）
 
-零件 638、層 124、動作 173、錨點 26。
+零件 760、層 145、動作 189、錨點 31。
 
 ## k｜s1 開場
 - layers：kFloor、kCard、kPhone
@@ -49,4 +49,16 @@
 - actions：vFlowSup、vFlowDn、vFlowCh0、vFlowCh1、vFlowCh2、vFlowUp、vFlowRet、vHeat、vDieHot、vHeatOut、vCduCool
 - anchors：vRet、vCh、vCdu
 - info.V：{"X":700,"CDUX":705.6,"PY":2.9}
+
+## x｜s8 機櫃間光纖
+- layers：xFloor、xRackA、xRackB、xLed、xFib、xTray
+- actions：xLedBlink、xLight、xTxOn、xRxOn
+- anchors：xFib、xTx
+- info.X：{"X":800,"XA":796.6,"XB":803.4,"TRY":8.2,"FZ":1.85}
+
+## w｜s8–s9 訂製晶片＋設計稿
+- layers：wFloor、wCore、wPhy、wCutB、wCutL、wCutR、wCutLn、wGhost、wPkg、wHbmL、wHbmR、wBp0、wBp1、wBp2、wBp3
+- actions：wCutWarn、wAiOn、wPhyOn、wFlash、wFlowRd0、wFlowRd1、wFlowRd2、wFlowRd3、wFlowWr0、wFlowWr1、wFlowWr2、wFlowWr3
+- anchors：wCut、wCore、wBp
+- info.W：{"X":900,"KX0":3.8,"KZ0":-2.6,"KZ1":0.8,"GX":4.6,"GZ0":-4.6,"WPK":0.34,"BPY":1.9}
 
