@@ -1549,6 +1549,7 @@ BOX("rSvcB", "rSvc", RSVX - RSW, RSVX + RSW, 0, RSH, RSVZ - RSD, RSVZ + RSD, "ma
 for (const sd of [-1, 1]) P({ id: `rSvcR${sd}`, layer: "rSvc", shape: "box", size: [R2(RSW * 1.22), 0.16, R2(RSD * 2 + 0.3)], rot: [0, 0, sd * -32], pos: [R2(RSVX + sd * RSW * 0.5), R2(RSH + RSW * 0.32), RSVZ], mat: "cabR" });   // 斜屋頂
 BOX("rSvcD", "rSvc", RDX - 0.6, RDX + 0.6, 0.3, 1.7, RSVZ + RSD, RSVZ + RSD + 0.06, "machD");   // 大門（正面）
 BOX("rSvcS", "rSvc", RSVX - 1.2, RSVX + 1.2, 1.95, 2.55, RSVZ + RSD, RSVZ + RSD + 0.08, "svcA");   // 正面招牌（設計服務，字用 2D 標籤）
+BOX("rSvcX", "rSvc", RDX + 0.8, RDX + 1.6, 0.3, 0.95, RSVZ + RSD, RSVZ + RSD + 0.05, "dark");   // 出貨帶出口（牆上開口）
 PA("rSvcW", "rSvc", "box", [0.5, 0.5, 0.04], [[0.85, 1.0]].map(([dx, y]) => [R2(RSVX + dx), y, R2(RSVZ + RSD + 0.03)]), "screen");
 PA("rSvcW2", "rSvc", "box", [0.04, 0.5, 0.6], [[-0.8, 1.0], [0.8, 1.0], [-0.8, 2.0], [0.8, 2.0]].map(([dz, y]) => [R2(RSVX + RSW + 0.03), y, R2(RSVZ + dz)]), "screen");   // 側面窗
 BOX("rSvcE", "rSvc", RDX - 0.8, RDX + 0.8, 1.72, 1.82, RSVZ + RSD, RSVZ + RSD + 0.45, "cabR");   // 門上雨遮
@@ -1568,29 +1569,37 @@ info.R = { X: RX, PADS: RPADS, STEP: RSTEP, SVX: RSVX, SVZ: RSVZ, SVW: RSW, DOOR
 Object.assign(anchors, { rSvc: A("rSvc", [RSVX, 2.55, RSVZ + RSD], 0, -90), rFoup: A("rFoup", [RPADS[0][0], 1.8, RPADS[0][1]], 0, -90) });
 
 // ═════ IC-9 段落 6（s8–s9）：t 手機（x 800，平躺）：外殼、主機板（含手機主晶片）、電池、螢幕；沿 y 軸爆炸分解，主晶片發光
-const TX = 800, TW = 1.75, TL = 3.6;
-Object.assign(palette, { battC: "#3A4150", phoneC: "#C9D2DE", dispC: "#151B26", scrOff: "#2B3A55" });
-Object.assign(materials, { battC: M("std", "battC", { rough: 0.6, metal: 0.2 }), phoneC: M("std", "phoneC", { rough: 0.35, metal: 0.7, env: 0.5 }), dispC: M("std", "dispC", { rough: 0.15, metal: 0.3, env: 0.8 }), scrOff: M("std", "scrOff", { rough: 0.2, metal: 0.3, env: 0.7 }) });
+const TX = 800, TW = 1.75, TL = 3.6;   // 組好總厚約 0.45（厚寬比近 1:8）
+Object.assign(palette, { battC: "#5A6B82", phoneC: "#C9D2DE", dispC: "#151B26", scrOff: "#2B3A55", scrOnC: "#9CC8FF", battL: "#E9EDF2" });
+Object.assign(materials, { battC: M("std", "battC", { rough: 0.55, metal: 0.25 }), phoneC: M("std", "phoneC", { rough: 0.35, metal: 0.7, env: 0.5 }), dispC: M("std", "dispC", { rough: 0.15, metal: 0.3, env: 0.8 }),
+  scrOff: M("std", "scrOff", { rough: 0.2, metal: 0.3, env: 0.7 }), scrOn: M("std", "scrOnC", { emissive: "scrOnC", ei: 0.9, rough: 0.3, metal: 0 }), battL: M("std", "battL", { rough: 0.7, metal: 0 }) });
 LAY("tCase", [4, 8, TX, 0]);
-BOX("tCaseB", "tCase", TX - TW, TX + TW, 0, 0.22, -TL, TL, "phoneC"); EDGE("tCaseB", "tCase", TX - TW, TX + TW, 0, 0.22, -TL, TL);
-for (const [x0, x1, z0, z1] of [[-TW, TW, -TL, -TL + 0.12], [-TW, TW, TL - 0.12, TL], [-TW, -TW + 0.12, -TL, TL], [TW - 0.12, TW, -TL, TL]]) BOX(`tRim${x0}${z0}`, "tCase", TX + x0, TX + x1, 0.22, 0.75, z0, z1, "phoneC");
+BOX("tCaseB", "tCase", TX - TW, TX + TW, 0, 0.08, -TL, TL, "phoneC"); EDGE("tCaseB", "tCase", TX - TW, TX + TW, 0, 0.08, -TL, TL);
+for (const [x0, x1, z0, z1] of [[-TW, TW, -TL, -TL + 0.1], [-TW, TW, TL - 0.1, TL], [-TW, -TW + 0.1, -TL, TL], [TW - 0.1, TW, -TL, TL]]) BOX(`tRim${x0}${z0}`, "tCase", TX + x0, TX + x1, 0.08, 0.34, z0, z1, "phoneC");
 LAY("tBoard", [3.2, 3, TX, -2.0]);
-BOX("tBoardB", "tBoard", TX - 1.5, TX + 1.5, 0.3, 0.4, -3.3, -0.6, "pcbG"); EDGE("tBoardB", "tBoard", TX - 1.5, TX + 1.5, 0.3, 0.4, -3.3, -0.6);
-PA("tIc", "tBoard", "box", [0.45, 0.1, 0.35], [[TX - 0.95, 0.45, -1.1], [TX + 0.95, 0.45, -1.1], [TX + 0.95, 0.45, -2.9], [TX - 0.95, 0.45, -2.9]], "dark");
-VC("tCam", "tBoard", 0.32, 0.4, 0.62, "dark", { x: TX - 1.0, z: -3.0 });
+BOX("tBoardB", "tBoard", TX - 1.5, TX + 1.5, 0.1, 0.15, -3.3, -0.6, "pcbG"); EDGE("tBoardB", "tBoard", TX - 1.5, TX + 1.5, 0.1, 0.15, -3.3, -0.6);
+PA("tIc", "tBoard", "box", [0.45, 0.06, 0.35], [[TX - 0.95, 0.18, -1.1], [TX + 0.95, 0.18, -1.1], [TX + 0.95, 0.18, -2.9], [TX - 0.95, 0.18, -2.9]], "dark");
+VC("tCam", "tBoard", 0.32, 0.15, 0.3, "dark", { x: TX - 1.0, z: -3.0 });
 LAY("tSoC", [1, 1, TX, -2.0]);   // 手機主晶片（發光）
-BOX("tSoCB", "tSoC", TX - 0.55, TX + 0.55, 0.4, 0.58, -2.55, -1.45, "dark"); EDGE("tSoCB", "tSoC", TX - 0.55, TX + 0.55, 0.4, 0.58, -2.55, -1.45);
-BOX("tSoCT", "tSoC", TX - 0.38, TX + 0.38, 0.58, 0.6, -2.38, -1.62, "gold");
-LAY("tBatt", [3, 3.5, TX, 1.6]);
-BOX("tBattB", "tBatt", TX - 1.45, TX + 1.45, 0.3, 0.62, -0.3, 3.3, "battC"); EDGE("tBattB", "tBatt", TX - 1.45, TX + 1.45, 0.3, 0.62, -0.3, 3.3);
-BOX("tBattL", "tBatt", TX - 0.9, TX + 0.9, 0.62, 0.64, 0.6, 2.4, "svcA");
+BOX("tSoCB", "tSoC", TX - 0.55, TX + 0.55, 0.15, 0.24, -2.55, -1.45, "dark"); EDGE("tSoCB", "tSoC", TX - 0.55, TX + 0.55, 0.15, 0.24, -2.55, -1.45);
+BOX("tSoCT", "tSoC", TX - 0.38, TX + 0.38, 0.24, 0.25, -2.38, -1.62, "gold");
+LAY("tBatt", [3, 3.5, TX, 1.5]);   // 電池：扁長方軟包、淺灰標籤＋正負極（不像晶片：沒有焊盤、不是金色）
+BOX("tBattB", "tBatt", TX - 1.2, TX + 1.2, 0.1, 0.3, -0.3, 3.3, "battC"); EDGE("tBattB", "tBatt", TX - 1.2, TX + 1.2, 0.1, 0.3, -0.3, 3.3);
+BOX("tBattL", "tBatt", TX - 0.95, TX + 0.95, 0.3, 0.31, 0.3, 2.7, "battL");
+BOX("tBattP1", "tBatt", TX - 0.75, TX - 0.35, 0.31, 0.33, 0.62, 0.70, "dark"); BOX("tBattP2", "tBatt", TX - 0.59, TX - 0.51, 0.31, 0.33, 0.46, 0.86, "dark");   // ＋
+BOX("tBattM", "tBatt", TX + 0.35, TX + 0.75, 0.31, 0.33, 0.62, 0.70, "dark");   // －
+BOX("tBattT", "tBatt", TX - 0.3, TX + 0.3, 0.12, 0.2, -0.6, -0.3, "steel2");   // 排線接頭（接主機板）
 LAY("tScreen", [4, 8, TX, 0]);
-BOX("tScrG", "tScreen", TX - TW, TX + TW, 0.75, 0.88, -TL, TL, "dispC"); EDGE("tScrG", "tScreen", TX - TW, TX + TW, 0.75, 0.88, -TL, TL);
-BOX("tScrD", "tScreen", TX - TW + 0.12, TX + TW - 0.12, 0.88, 0.9, -TL + 0.25, TL - 0.25, "scrOff");   // 螢幕（未亮：深藍玻璃；s9 tScrOn 才亮）
+BOX("tScrG", "tScreen", TX - TW, TX + TW, 0.34, 0.42, -TL, TL, "dispC"); EDGE("tScrG", "tScreen", TX - TW, TX + TW, 0.34, 0.42, -TL, TL);
+BOX("tScrD", "tScreen", TX - TW + 0.12, TX + TW - 0.12, 0.42, 0.43, -TL + 0.25, TL - 0.25, "scrOff");   // 螢幕（未亮：深藍玻璃）
+LAY("tScrOn", [4, 8, TX, 0]);   // 螢幕亮起（均勻漸亮）＋主晶片位置小亮點
+BOX("tScrOnD", "tScrOn", TX - TW + 0.12, TX + TW - 0.12, 0.43, 0.44, -TL + 0.25, TL - 0.25, "scrOn");
+PA("tScrIcon", "tScrOn", "box", [0.5, 0.01, 0.5], [[-0.8, 1.0], [0, 1.0], [0.8, 1.0], [-0.8, 1.9], [0, 1.9], [0.8, 1.9]].map(([dx, z]) => [R2(TX + dx), 0.445, z]), "screen");
+BOX("tScrDot", "tScrOn", TX - 0.16, TX + 0.16, 0.44, 0.45, -2.16, -1.84, "lampY");
 actions.tSoCGlow = { type: "pulse", parts: ["tSoCB", "tSoCT"], color: "lampY", glow: 2.0, freq: 1.6, halo: 2.2 };   // 主晶片發光
-actions.tScrOn = { type: "pulse", parts: ["tScrD"], color: "screen", glow: 1.4, freq: 0.8, halo: 1.2 };
-info.T = { X: TX, EXPLODE: { tScreen: { dy: 2.4, dz: -3.4 }, tBatt: { dy: 1.0, dx: 4.0 }, tBoard: { dy: 0.9 }, tSoC: { dy: 0.9 } } };   // 斜向爆炸：螢幕往上往後、電池往右，主機板與主晶片露在前面
-Object.assign(anchors, { tScreen: A("tScreen", [TX - TW, 0.9, 0], -60, 0), tSoC: A("tSoC", [TX - 0.55, 0.6, -2.0], -60, 0), tBatt: A("tBatt", [TX - 1.45, 0.6, 1.5], -60, 0), tBoard: A("tBoard", [TX - 1.5, 0.4, -0.9], -60, 0) });
+actions.tDotGlow = { type: "pulse", parts: ["tScrDot"], color: "lampY", glow: 1.8, freq: 1.4, halo: 1.2 };
+info.T = { X: TX, EXPLODE: { tScreen: { dy: 2.4, dz: -3.4 }, tScrOn: { dy: 2.4, dz: -3.4 }, tBatt: { dy: 0.9, dx: 3.8 }, tBoard: { dy: 0.8 }, tSoC: { dy: 0.8 } } };   // 斜向爆炸：螢幕往上往後、電池往右，主機板與主晶片露在前面
+Object.assign(anchors, { tScreen: A("tScreen", [TX - TW, 0.42, 0], -60, 0), tSoC: A("tSoC", [TX - 0.55, 0.25, -2.0], -60, 0), tBatt: A("tBatt", [TX - 1.2, 0.3, 1.5], -60, 0), tBoard: A("tBoard", [TX - 1.5, 0.15, -0.9], -60, 0) });
 
 // ═════ 標註點（2D 標籤用）═════
 const BI = info.B;

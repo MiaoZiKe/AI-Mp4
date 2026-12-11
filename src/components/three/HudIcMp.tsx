@@ -104,7 +104,7 @@ const Flow: React.FC<P> = ({ o, f, k }) => {
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <line x1={SGX(0) + 20} x2={SGX(7) + SGW - 20} y1={SGY + SGH / 2} y2={SGY + SGH / 2} stroke="#9AA3B2" strokeWidth={4} />
     {STG.map((_, i) => <Stage key={i} i={i} lit={i === 0 ? s0 : i === 1 ? s1 : 0} c={BLUE} />)}
-    {STG.map((_, i) => <text key={`e${i}`} x={SGX(i) + SGW / 2} y={SGY + SGH + 30} textAnchor="middle" style={zh(22, H.text, 700)} opacity={al(nt)}>{`IC-${STG_EP[i]}`}</text>)}
+    {STG.map((_, i) => <text key={`e${i}`} x={SGX(i) + SGW / 2} y={SGY + SGH + 30} textAnchor="middle" style={zh(22, H.text, 700)} opacity={al(nt)}>{`${i + 1}.IC${STG_EP[i]}`}</text>)}
     {ra > 0.02 ? <g opacity={ra}><line x1={SGX(0) + SGW / 2} x2={rx} y1={SGY + 128} y2={SGY + 128} stroke={H.amber} strokeWidth={6} /><circle cx={rx} cy={SGY + 128} r={12} fill={H.amber} stroke={DARK} strokeWidth={2} /></g> : null}
     <g opacity={s0}><path d={`M${SGX(0)},${SGY + 150} L${SGX(0)},${SGY + 160} L${SGX(1) + SGW},${SGY + 160} L${SGX(1) + SGW},${SGY + 150}`} fill="none" stroke={BLUE} strokeWidth={4} /></g>
     <Lbl x={SGX(0)} y={CT + 252} t="前段：客戶自己做" a={s0} c={BLUE} />
@@ -123,7 +123,7 @@ const Turn: React.FC<P> = ({ o, f, k }) => {
       const g = grow(f, when[i], 14); if (g >= 0.999) return null;
       const tx = SGX(i) + (bx + BW / 2 - SGW / 2 - SGX(i)) * g, ty = SGY + (BY + 4 - SGY) * g;
       return <Stage key={i} i={i} lit={lit} c={H.amber} x={tx} y={ty} sc={1 - 0.55 * g} />; })}
-    <text x={14} y={CT + 30} textAnchor="start" style={zh(22, H.text, 700)} opacity={al(lit)}>驗證：接手起點依客戶而定（示意）</text>
+    <text x={14} y={CT + 30} textAnchor="start" style={zh(22, H.text, 700)} opacity={al(lit)}>接手起點依客戶而定（示意）</text>
     <g opacity={al(1)}><rect x={20} y={CT + 176} width={170} height={70} rx={10} fill="#E9F1FF" stroke={BLUE} strokeWidth={3} />
       <text x={105} y={CT + 220} textAnchor="middle" style={zh(26, BLUE, 900)}>客戶</text></g>
     <g opacity={bo}>

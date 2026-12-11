@@ -137,6 +137,18 @@ export const check = (script: any) => {
     // 2026/12/11 IC-9 段落 4：3D 標籤壓到舞台左上的段名角標（「測試 TEST」）時 layout-check 沒抓到、靠看圖才發現 → 段名角標（含底板，照 Hud.tsx 同一套寬度算）列為障礙物；asOf 12/11 以後的片 error、舊片 warning
     const chipLv = zoomAt(hud, keys, f).level ?? hud.levels[0], chipW = Math.max([...(chipLv.label ?? "")].length * H.font.px.label, (chipLv.en ?? "").length * sm(H.font.px.readout) * 0.62) + 44;
     const chip = L.BAND_TOP ? { x0: L.X + 14, y0: L.STAGE_TOP + 12, x1: L.X + 14 + chipW, y1: L.STAGE_TOP + 104 } : { x0: L.X + 10, y0: L.STAGE_TOP + 24, x1: L.X + 350, y1: L.STAGE_TOP + 124 };
+    const REC: any[] | undefined = (globalThis as any).__OVR;   // overlap-report.mjs：逐幀記錄 標籤×標籤、標籤×頁首段名、2D 卡×2D 卡、字幕×卡片／標籤 的重疊像素
+    if (REC) {
+      const cap = { x0: L.X, x1: L.W - L.X, y0: L.CAP_TOP, y1: L.CAP_TOP + L.CAP_H }, ar = (a: Rect, b: Rect) => Math.round(area(a, b));
+      for (let i = 0; i < items.length; i++) {
+        const a = items[i];
+        if (a.kind === "label") { const v = ar(a.r, chip); if (v > 0) REC.push([f, "標籤×頁首段名", a.name, chipLv.label ?? "", v, 1]); }
+        if (a.kind === "label" || a.kind === "card" || a.kind === "stamp") { const v = ar(a.r, cap); if (v > 0) REC.push([f, a.kind === "label" ? "標籤×字幕" : "字幕×卡片", a.name, "字幕框", v, 1]); }
+        for (let j = i + 1; j < items.length; j++) { const b = items[j], v = ar(a.r, b.r); if (v <= 0) continue;
+          const cat = a.kind === "label" && b.kind === "label" ? "標籤×標籤" : a.kind === "card" && b.kind === "card" ? "2D 卡×2D 卡" : (a.kind === "label" || b.kind === "label") ? "標籤×2D 卡" : "2D 卡×2D 卡";
+          REC.push([f, cat, a.name, b.name, v, 1]); }
+      }
+    }
     for (const it of items) {
       if (it.r.x0 < SAFE.x0 - 1 || it.r.x1 > SAFE.x1 + 1 || it.r.y0 < SAFE.y0 || it.r.y1 > SAFE.y1) add(`E|安全區|${it.name} 超出安全區`, f);
       if (it.kind !== "card" && it.r.y1 > L.CAP_TOP + 2) add(`E|字幕|${it.name} 壓到字幕框`, f);

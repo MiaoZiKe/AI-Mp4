@@ -26,7 +26,8 @@ case "${1:-}" in
     npm run validate $SLUG
     node scripts/three/layout-check.mjs $SLUG
     node scripts/hook-gate.mjs $SLUG
-    node scripts/three/motion-check.mjs $SLUG --scenes "${MC_SCENES:-s1,s2,s3,s4,s5,s6,s7}"
+    node scripts/three/motion-check.mjs $SLUG --scenes "${MC_SCENES:-s1,s2,s3,s4,s5,s6,s7,s8,s9,s10}"
+    node scripts/three/overlap-report.mjs $SLUG   # 逐幀重疊報表 chk/overlap-report.md（標籤×零件／標籤×標籤／標籤×頁首段名／2D 卡×2D 卡／字幕×卡片）
     python3 scripts/three/vis-check.py $SLUG --render ;;   # 空氣／光／電漿可見度（540 寬抽幀量像素與對比；規格 videos/$SLUG/vis-check.json；lessons #153）   # 機台靜止只換標籤／標籤壓零件（lessons #153）；段落做到哪就把幕加進 MC_SCENES（全片做完改 s1,…,s9）
   post)
     shift
@@ -34,7 +35,8 @@ case "${1:-}" in
     bash scripts/three/make-tech.sh $SLUG --dry --ver=v7 "$@"   # 內含 pace-check --profile=v8（PACE_PROFILE）；不過就停，這一抽不用
     python3 videos/$SLUG/genscript.py                            # 公司卡延長（第 40 條）依新 timeline 重算（不動 cue 時間，語速結果不變）
     npm run validate $SLUG
-    node scripts/three/layout-check.mjs $SLUG ;;
+    node scripts/three/layout-check.mjs $SLUG
+    node scripts/three/overlap-report.mjs $SLUG ;;
   pace)
     python3 scripts/three/pace-check.py $SLUG --profile=v8 ;;
   *) echo "用法：bash videos/$SLUG/run-v8.sh gen|silent|post|pace"; exit 2 ;;

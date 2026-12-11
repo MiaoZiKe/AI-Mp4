@@ -1496,6 +1496,13 @@
       "dur": 1
      },
      {
+      "layer": "tScrOn",
+      "at": "s1:start-40",
+      "until": "s8:diff-10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "aFloor",
       "at": "s1:start-40",
       "until": "s10:start+400",
@@ -4627,7 +4634,22 @@
       "dur": 4
      },
      {
+      "layer": "tScrOn",
+      "at": "s1:start-40",
+      "until": "s9:start+108",
+      "opacity": 0,
+      "dur": 24
+     },
+     {
       "layer": "tScreen",
+      "at": "s8:diff-6",
+      "until": "s9:start+100",
+      "dur": 12,
+      "dy": 2.4,
+      "dz": -3.4
+     },
+     {
+      "layer": "tScrOn",
       "at": "s8:diff-6",
       "until": "s9:start+100",
       "dur": 12,
@@ -4639,22 +4661,22 @@
       "at": "s8:diff-6",
       "until": "s9:start+100",
       "dur": 12,
-      "dy": 1,
-      "dx": 4
+      "dy": 0.9,
+      "dx": 3.8
      },
      {
       "layer": "tBoard",
       "at": "s8:diff-6",
       "until": "s9:start+100",
       "dur": 12,
-      "dy": 0.9
+      "dy": 0.8
      },
      {
       "layer": "tSoC",
       "at": "s8:diff-6",
       "until": "s9:start+100",
       "dur": 12,
-      "dy": 0.9
+      "dy": 0.8
      }
     ]
    },
@@ -5907,7 +5929,7 @@
       "x": 767.4,
       "y": -3.0,
       "d": 30.0,
-      "elev": 40
+      "elev": 44
      }
     ],
     "run": [
@@ -6019,6 +6041,14 @@
       "y": -1.0,
       "d": 34.0,
       "elev": 30
+     },
+     {
+      "at": "diff+37",
+      "dur": 120,
+      "x": 800.6,
+      "y": -1.0,
+      "d": 33.0,
+      "elev": 34
      }
     ],
     "run": [
@@ -6038,21 +6068,21 @@
       "id": "tSoCGlow",
       "at": "phone",
       "ramp": 12,
-      "until": "s10:start+300"
+      "until": "s9:start+100"
      }
     ],
     "labels": [
      {
-      "part": "tScreen",
-      "text": "螢幕",
-      "en": "Screen",
+      "part": "tBoard",
+      "text": "主機板",
+      "en": "Mainboard",
       "color": "blue",
       "at": "diff+10",
       "until": "diff+55",
       "cut": true,
       "xy": [
-       840,
-       330
+       820,
+       880
       ]
      },
      {
@@ -6151,48 +6181,48 @@
     "shot": [
      {
       "at": "start",
-      "dur": 40,
-      "x": 801.4,
-      "y": -1.0,
-      "d": 34.0,
+      "dur": 60,
+      "x": 801.6,
+      "y": -0.9,
+      "d": 32.0,
       "elev": 28
      },
      {
       "at": "start+100",
       "dur": 14,
       "x": 800.2,
-      "y": -3.4,
-      "d": 28.0,
-      "elev": 32
+      "y": -2.8,
+      "d": 26.0,
+      "elev": 50
      }
     ],
     "run": [
      {
-      "id": "tScrOn",
-      "at": "start+110",
+      "id": "tDotGlow",
+      "at": "start+112",
       "ramp": 12,
       "until": "s10:start+300"
      }
     ],
     "labels": [
      {
-      "part": "tBatt",
-      "text": "電池",
-      "en": "Battery",
-      "color": "coral",
+      "part": "tScreen",
+      "text": "螢幕",
+      "en": "Screen",
+      "color": "blue",
       "at": "start+2",
       "until": "start+47",
       "cut": true,
       "xy": [
-       820,
-       880
+       840,
+       330
       ]
      },
      {
-      "part": "tBoard",
-      "text": "主機板",
-      "en": "Mainboard",
-      "color": "blue",
+      "part": "tBatt",
+      "text": "電池",
+      "en": "Battery",
+      "color": "coral",
       "at": "start+50",
       "until": "start+95",
       "cut": true,
@@ -6260,6 +6290,7 @@
      ],
      "comment": "統包",
      "bubble": true,
+     "replyAlign": "center",
      "logoAnim": "transparent"
     }
    }

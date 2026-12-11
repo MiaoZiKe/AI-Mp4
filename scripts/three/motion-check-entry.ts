@@ -53,7 +53,8 @@ export const check = (script: any, opt: { still?: number; overlap?: number; scen
   for (const { l, rect } of plan.labels as any[]) {
     if (!inScope(l.at + 3)) continue;
     const A = (rect.x1 - rect.x0) * (rect.y1 - rect.y0);
-    for (let f = Math.max(0, l.at + 3); f < Math.min(tl.totalFrames, l.until); f += 2) {
+    const REC: any[] | undefined = (globalThis as any).__OVR;   // overlap-report.mjs 逐幀收集（每幀都量）
+    for (let f = Math.max(0, l.at + 3); f < Math.min(tl.totalFrames, l.until); f += REC ? 1 : 2) {
       const k = tween(f, l.at + 3, 6, EASE.enter) * (1 - tween(f, l.until, 6, EASE.exit));
       if (k < 0.15) continue;
       const s = stateAt(m, f, true), cam = cameraFor(s);
@@ -64,6 +65,7 @@ export const check = (script: any, opt: { still?: number; overlap?: number; scen
         for (let i = 0; i < 8; i++) { const p = projectPoint(s, cam, id, [i & 1 ? b.max[0] : b.min[0], i & 2 ? b.max[1] : b.min[1], i & 4 ? b.max[2] : b.min[2]]); q = q ? { x0: Math.min(q.x0, p.x), y0: Math.min(q.y0, p.y), x1: Math.max(q.x1, p.x), y1: Math.max(q.y1, p.y) } : { x0: p.x, y0: p.y, x1: p.x, y1: p.y }; }
         q = applyY(q, plan.base3D); q = { x0: q.x0 - 4, y0: q.y0 - 4, x1: q.x1 + 4, y1: q.y1 + 4 };   // 3D 畫布的縮放（同 layout-check）＋細件外擴 4px
         const ix = Math.max(0, Math.min(q.x1, rect.x1) - Math.max(q.x0, rect.x0)), iy = Math.max(0, Math.min(q.y1, rect.y1) - Math.max(q.y0, rect.y0));
+        if (REC && ix * iy > 0) REC.push([f, "標籤×零件", l.text, key.replace("§", "／"), Math.round(ix * iy), ix * iy > OVR * A ? 1 : 0]);
         if (ix * iy > OVR * A) { const hk = `${l.text}｜${key.replace("§", "／")}`; const h = hits[hk]; hits[hk] = h ? [Math.min(h[0], f), Math.max(h[1], f)] : [f, f]; if ((globalThis as any).process?.env?.MC_DEBUG && !h) console.log("壓件", hk, f, JSON.stringify(rect), JSON.stringify(q)); }
       }
     }

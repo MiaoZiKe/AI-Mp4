@@ -1,6 +1,6 @@
 # tech-ic-massprod model 速查（gen-model.mjs 產生，勿手改）
 
-零件 1713、層 214、動作 118、錨點 87。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
+零件 1721、層 215、動作 118、錨點 87。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
 鏡頭建議（info.<站>.CAM：x, y, z, d, elev）；rotate 角度型動作的移動時間＝run 的 ramp 幀數（預設 THEME_3D.ops.ramp），開車、飛檔案建議 ramp 24–45。
 
 ## k｜IC-9 鉤子晶圓（x 600）
@@ -46,10 +46,10 @@
 - info.R：{"X":760,"PADS":[[757.4,-2.6],[760,-2.6],[762.6,-2.6],[762.6,0],[760,0],[757.4,0],[757.4,2.6],[760,2.6]],"STEP":2.6,"SVX":765.8,"SVZ":0.9,"SVW":1.55,"DOORX":765.3,"CAM":{"x":762,"y":2,"z":0,"d":34,"elev":40}}
 
 ## t｜IC-9 手機爆炸（x 800）
-- layers：tCase、tBoard、tSoC、tBatt、tScreen
-- actions：tSoCGlow（閃 1.6Hz）、tScrOn（閃 0.8Hz）
+- layers：tCase、tBoard、tSoC、tBatt、tScreen、tScrOn
+- actions：tSoCGlow（閃 1.6Hz）、tDotGlow（閃 1.4Hz）
 - anchors：tScreen、tSoC、tBatt、tBoard
-- info.T：{"X":800,"EXPLODE":{"tScreen":{"dy":2.4,"dz":-3.4},"tBatt":{"dy":1,"dx":4},"tBoard":{"dy":0.9},"tSoC":{"dy":0.9}}}
+- info.T：{"X":800,"EXPLODE":{"tScreen":{"dy":2.4,"dz":-3.4},"tScrOn":{"dy":2.4,"dz":-3.4},"tBatt":{"dy":0.9,"dx":3.8},"tBoard":{"dy":0.8},"tSoC":{"dy":0.8}}}
 
 ## j｜IC-8 測試板（x 540）
 - layers：jFloor、jBoard、jPogo、jBoardBot、jBoardTop、jSockLid、jChip、jPow、jLedOff、jLedOnA、jLedOnB、jScreen、jSim、jReal、jDiff、jPrZ、jPrO、jBga、jTopChip、jLine、jProbe、jSheet、jBack、jV0、jV1、jV2、jGate、jGateOk

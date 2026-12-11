@@ -30,7 +30,9 @@ await build({
   banner: { js: "import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);" },
 });
 const { check } = await import(pathToFileURL(outfile).href);
+if (process.env.OVR_OUT) globalThis.__OVR = [];   // overlap-report.mjs 逐幀重疊收集
 const res = check(script);
+if (process.env.OVR_OUT) fs.writeFileSync(process.env.OVR_OUT, JSON.stringify(globalThis.__OVR));
 fs.mkdirSync(path.join(ROOT, "out", slug), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "out", slug, "layout-check.json"), JSON.stringify(res, null, 1));
 if (asJson) console.log(JSON.stringify(res));

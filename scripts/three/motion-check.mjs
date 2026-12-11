@@ -33,7 +33,9 @@ await build({
 });
 const { check } = await import(pathToFileURL(outfile).href);
 const si = process.argv.indexOf("--scenes"), scArg = si > 0 ? process.argv[si + 1] : process.env.MC_SCENES, scenes = scArg ? scArg.split(",").filter(Boolean) : undefined;   // 沒寫 --scenes 時讀環境變數 MC_SCENES   // --scenes s1,s2：只查已做完的段落
+if (process.env.OVR_OUT) globalThis.__OVR = [];   // overlap-report.mjs 逐幀重疊收集
 const res = check(script, { scenes });
+if (process.env.OVR_OUT) fs.writeFileSync(process.env.OVR_OUT, JSON.stringify(globalThis.__OVR));
 if (asJson) console.log(JSON.stringify(res));
 else {
   const fr = (r) => (r ? `（第 ${r[0]}–${r[1]} 幀，${(r[0] / 30).toFixed(2)}–${(r[1] / 30).toFixed(2)} 秒）` : "");

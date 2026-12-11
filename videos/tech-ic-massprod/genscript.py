@@ -90,7 +90,7 @@ scenes[0]["props"]["hook"] = {"kicker": "接上集：改版過關", "title": "�
 TRAIL = ["放行量產", "設計服務統包"]
 for b in BAN + ["下一集", "下一步", "接著看"]: assert all(b not in t for t in TRAIL), ("片尾禁用字", b)
 scenes.append({"id": "s10", "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
-               "props": {"endCard": {"kicker": "下一集", "next": "手機的大腦", "trail": TRAIL, "comment": "統包", "bubble": True, "logoAnim": "transparent"}}})
+               "props": {"endCard": {"kicker": "下一集", "next": "手機的大腦", "trail": TRAIL, "comment": "統包", "bubble": True, "replyAlign": "center", "logoAnim": "transparent"}}})
 
 # ═════ 工具（照 tech-ic-arch）═════
 FAR = "s10:start+400"
@@ -303,7 +303,7 @@ P["s4"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
 #     「設計服務公司」整箱沿前排滑到房子正面大門、進門；箭頭一路送進大門；招牌、窗亮、2D 標籤「設計服務公司」
 # s7：「替客戶投片」起晶片從大門右側出貨帶水平前進（和 2D 進度條同步）
 RI = I["R"]; RX = RI["X"]; RST = RI["STEP"]; RSV = RI["SVX"]; RP = RI["PADS"]; RDX = RI["DOORX"]
-SH5 = [(RX + 0.8, -3.0, 33.0, 46), (RX + 1.0, -3.4, 35.0, 44)]; SH6 = [(RX + 2.0, -3.5, 37.0, 42), (RX + 3.0, -3.4, 37.0, 38)]; SH7 = (RSV + 1.6, -3.0, 30.0, 40)   # 鏡頭（body-measure 調）
+SH5 = [(RX + 0.8, -3.0, 33.0, 46), (RX + 1.0, -3.4, 35.0, 44)]; SH6 = [(RX + 2.0, -3.5, 37.0, 42), (RX + 3.0, -3.4, 37.0, 38)]; SH7 = (RSV + 1.6, -3.0, 30.0, 44)   # 鏡頭（body-measure 調）
 pop("rLit", "s5:spec", 6); pop("rLitS", "s6:layout", 6)
 VIS.append({"layer": "rFoup", "at": "s5:not", "until": "s5:not+8", "dur": 5, "dy": 0.6})   # 「不是每家」：晶圓盒輕跳
 VIS.append(hid("rCrate", T0, "s6:pack", 2)); arrive("rCrate", "s6:pack", 10, dy=4.0)
@@ -335,17 +335,18 @@ P["s7"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
 # s9：標籤 電池 2–47、主機板 50–95；+100 沿軸組回；組回後螢幕亮（下一集：手機的大腦）
 TI = I["T"]; TX = TI["X"]
 S8 = lambda n: f"s8:start{n:+d}"; S9 = lambda n: f"s9:start{n:+d}"
+pop("tScrOn", "s9:start+108", 24)   # 組回後螢幕均勻漸亮
 for l_, off_ in TI["EXPLODE"].items(): VIS.append({"layer": l_, "at": "s8:diff-6", "until": S9(100), "dur": 12, **off_})   # 切到手機就沿軸拆開
-SH8 = [(RX + 1.5, -4.4, 36.0, 44), (TX + 1.2, -1.0, 34.0, 30)]; SH9 = [(TX + 1.4, -1.0, 34.0, 28), (TX + 0.2, -3.4, 28.0, 32)]
+SH8 = [(RX + 1.5, -4.4, 36.0, 44), (TX + 1.2, -1.0, 34.0, 30), (TX + 0.6, -1.0, 33.0, 34)]; SH9 = [(TX + 1.6, -0.9, 32.0, 28), (TX + 0.2, -2.8, 26.0, 50)]
 TXY = {"tScreen": [840, 330], "tSoC": [800, 880], "tBatt": [820, 880], "tBoard": [820, 880]}
 P["s8"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
- "shot": [shot("start-1", *SH8[0], 1), shot("diff-8", *SH8[1], 1)],
- "run": [run("rLitGlow", "start", "diff-8"), run("rLitSGlow", "start", "diff-8"), run("tSoCGlow", "phone", "s10:start+300")],
- "labels": [lab("tScreen", "螢幕", "Screen", "blue", "diff+10", "diff+55", xy=TXY["tScreen"]), lab("tSoC", "手機主晶片", "Phone main chip", "amber", "diff+58", "diff+103", xy=TXY["tSoC"])],
+ "shot": [shot("start-1", *SH8[0], 1), shot("diff-8", *SH8[1], 1), shot("diff+37", *SH8[2], 120)],   # 拆開後鏡頭慢慢繞（微動）
+ "run": [run("rLitGlow", "start", "diff-8"), run("rLitSGlow", "start", "diff-8"), run("tSoCGlow", "phone", "s9:start+100")],
+ "labels": [lab("tBoard", "主機板", "Mainboard", "blue", "diff+10", "diff+55", xy=TXY["tBoard"]), lab("tSoC", "手機主晶片", "Phone main chip", "amber", "diff+58", "diff+103", xy=TXY["tSoC"])],   # 機構建議：先主機板、後主晶片
  "overlay": [card("s8", "mp-q", "每種晶片做的事不一樣", "示意", {"diff": "diff", "phone": "phone", "why": "why"}, at="start")]}
-P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}], "shot": [shot("start", *SH9[0], 40), shot("start+100", *SH9[1], 14)],
- "run": [run("tScrOn", "start+110", "s10:start+300")],
- "labels": [lab("tBatt", "電池", "Battery", "coral", "start+2", "start+47", xy=TXY["tBatt"]), lab("tBoard", "主機板", "Mainboard", "blue", "start+50", "start+95", xy=TXY["tBoard"])],
+P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}], "shot": [shot("start", *SH9[0], 60), shot("start+100", *SH9[1], 14)],
+ "run": [run("tDotGlow", "start+112", "s10:start+300")],
+ "labels": [lab("tScreen", "螢幕", "Screen", "blue", "start+2", "start+47", xy=TXY["tScreen"]), lab("tBatt", "電池", "Battery", "coral", "start+50", "start+95", xy=TXY["tBatt"])],
  "overlay": [card("s9", "mp-chat", "留言「統包」", "下一集：手機的大腦", {"kw": "kw", "send": "send", "next": "next", "brain": "brain"}, at="start")]}
 
 _tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.path.exists(_tp) else {}
