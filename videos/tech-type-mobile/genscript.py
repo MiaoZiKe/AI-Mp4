@@ -249,7 +249,7 @@ HXS = INFO["H"]["X"]
 for k_ in range(6): VIS.append(hid(f"hT{k_}", T0, f"s6:hot+{k_ * 6}", 4))
 for k_, a_ in [(5, "s6:slow+14"), (4, "s6:slow+22")]: VIS.append(hid(f"hT{k_}", a_, FAR, 6))   # 降速後熱圖略退
 LE6 = int(os.environ.get("LE6", "450"))
-EY, ED, EE = float(os.environ.get("EY6", "3.6")), float(os.environ.get("ED6", "52")), float(os.environ.get("EE6", "10"))
+EY, ED, EE = float(os.environ.get("EY6", "4.2")), float(os.environ.get("ED6", "50")), float(os.environ.get("EE6", "30"))
 P["s6"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
  "shot": [shot("start-2", HXS + 70, 2.0, 30, 10, 1), shot("hot-8", HXS, EY, ED, EE, 1), shot("slow-4", HXS, EY, ED * 0.95, EE, 40)],
  "run": [run("hHotSoc", "hot-6", "slow", 6), run("hWarmSoc", "slow", "s7:start", 10), run("hHotTim", "hot+4", "slow+20", 6), run("hHotSh", "hot+8", "slow+20", 6),
