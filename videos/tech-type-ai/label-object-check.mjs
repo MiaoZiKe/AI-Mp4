@@ -35,9 +35,11 @@ if (args.includes("--boxes")) { for (const f of args[args.indexOf("--boxes") + 1
 //    用法：node videos/tech-type-ai/label-object-check.mjs --gap [--from 0] [--to 總幀數]（只跑這一項）
 if (args.includes("--gap")) {
   const GT = opt("--gap-top", 190), GM = opt("--gap-max", 0.12), GN = opt("--gap-min", 15), F0 = opt("--from", 0), F1 = opt("--to", s.timeline.totalFrames ?? 1800), H = 1920, lim = H * GM;
+  // 背景格（mGrid，s2 拉遠的上萬格）在這裡算內容（標籤壓件那邊不算）；地板、掃光、核心整片層照舊不算
+  const objsG = (f) => P.layers(f).filter((o) => !/Floor$|^qSweep$|^pCores$|^qCores$/.test(o.id) && o.x1 > 0 && o.x0 < 1080 && o.y1 > 0 && o.y0 < 1920);
   const AL = LC.labels, runs = [], OBJ_MAX = opt("--obj-max", 0.15); let cur = null, nBad = 0;
   for (let f = F0; f < F1; f += STEP) {
-    const lab = AL.filter((l) => l.at <= f && f < l.until).map((l) => l.rect.y0), ov = OV.filter((v) => v.at <= f && f < v.until).map((v) => v.rect.y0), ob = objs(f).map((o) => o.y0).filter((y) => y >= GT - 40);
+    const lab = AL.filter((l) => l.at <= f && f < l.until).map((l) => l.rect.y0), ov = OV.filter((v) => v.at <= f && f < v.until).map((v) => v.rect.y0), ob = objsG(f).map((o) => o.y0).filter((y) => y >= GT - 40);
     // 兩條（任一條成立就算空）：①全部內容（3D 物件、標籤、2D 卡）最高處離 y190 > 12%；②只看 3D 物件 > OBJ_MAX（預設 15%）——標籤一閃一閃，
     //   有標籤時頁首被標籤佔住，但標籤收走的空檔（r2 f808）物件整組放太低一樣看得出空，所以物件本身也要夠高
     const mn = (a) => (a.length ? Math.min(...a) : 9999), gA = Math.max(0, Math.round(mn([...ob, ...lab, ...ov]) - GT)), gO = Math.max(0, Math.round(mn(ob) - GT));

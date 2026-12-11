@@ -183,7 +183,7 @@ for c in range(16):
 pop("mGrid", "s2:tenk-6", 14)
 MX_, MY_ = MM["X"], MM["Y"]
 P["s2"] = {"zoom": [{"to": "mac", "at": C, "dur": 1}],
- "shot": [shot("start", MX_, MY_ - 0.5, 44.5, 4, 1), shot("start+22", MX_ + 0.2, MY_ - 0.5, 43.5, 6, 46), shot("tenk-6", MX_, MY_ - 2.5, 80.0, 8, 50), shot("s2:end-30", MX_ + 1.5, MY_ - 2.5, 76.0, 10, 30)],
+ "shot": [shot("start", MX_, MY_ - 0.5, 44.5, 4, 1), shot("start+22", MX_ + 0.2, MY_ - 0.5, 43.5, 6, 46), shot("tenk-10", MX_, MY_ - 5.4, 80.0, 8, 22), shot("s2:end-30", MX_ + 1.5, MY_ - 5.4, 76.0, 10, 30)],
  "run": runs2 + [run("mGridGlowA", "tenk", "s3:start"), run("mGridGlowB", "tenk+6", "s3:start")],
  "labels": [lab("mC", "一格＝一串乘加", "One cell = a chain of multiply-adds", "amber", "start+8", "tenk-6", xy=[540, 330])],
  "overlay": [card("s2", "ta-mac", "乘加單元電路圖", "示意", dict({"t0": "start"}, **{f"b{k}": v for k, v in enumerate(BEATS)}, **{f"w{k}": v for k, v in enumerate(WRITES)}, mul="mul", add="add", tenk="tenk"), at="start", until="s3:start+1")]}
@@ -197,10 +197,10 @@ for q in range(N["NQ"]):
     runs3.append(run(f"{N['CORES'][q % 8]}Glow", at_off(NB[q], 10), at_off(NB[q], 40), ramp=4))
 gone("nProfArmUp", T0)   # 教授不舉手（只有放下的手）
 P["s3"] = {"zoom": [{"to": "cpu", "at": C, "dur": 1}],
- "shot": [shot("start", NX_, 2.1, 54.0, 44, 1), shot("start+50", NX_ + 0.4, 2.1, 53.0, 44, 50), shot("start+100", NX_ + 0.7, 2.1, 53.5, 43, 60)],
+ "shot": [shot("start", NX_, 2.1, 54.0, 44, 1), shot("start+50", NX_ + 0.4, 1.8, 53.0, 44, 50), shot("start+100", NX_ + 0.7, 1.4, 53.5, 43, 30)],
  "run": runs3,
  "labels": [lab("nCore", "大核心：什麼都會", "Big cores: can do anything", "amber", "cpu", at_off("s3:cpu", 50), xy=[540, 330]), lab("nProf", "幾位教授", "A few professors", "blue", at_off("s3:cpu", 54), "few-8", xy=[540, 330]),
-            lab("nQueue", "題目一張張排隊進", "Problems queue one by one", "coral", "few-3", "s3:end-1", xy=[540, 1280])],
+            lab("nQueue", "題目一張張排隊進", "Problems queue one by one", "coral", "few-3", "s4:start", xy=[540, 1280])],
  "overlay": []}
 
 # ═════ s4：GPU 晶粒，上千小核心；操場小學生舉手與核心同步亮 ═════
@@ -215,10 +215,10 @@ for g in range(5):
         VIS.append(hid(f"pKid{g}ArmUp", prev, a, 2)); VIS.append(hid(f"pKid{g}ArmDn", a, b, 2)); prev = b
     VIS.append(hid(f"pKid{g}ArmUp", prev, FAR, 2))
 P["s4"] = {"zoom": [{"to": "gpu", "at": C, "dur": 1}],
- "shot": [shot("start", PX_, 1.4, 64.0, 44, 1), shot("start+48", PX_, 1.4, 63.0, 44, 50), shot("all-14", PX_, 1.4, 62.5, 45, 50), shot("s4:end-20", PX_ + 0.3, 1.3, 63.5, 45, 30)],
+ "shot": [shot("start", PX_, 1.2, 64.0, 44, 1), shot("start+48", PX_, 1.4, 63.0, 44, 50), shot("all-14", PX_, 1.4, 62.5, 45, 50), shot("s4:end-20", PX_ + 0.3, 1.3, 63.5, 45, 30)],
  "run": [run(f"pCoreGlow{g}", at_off("all-10", g * WAVE), "s5:start", ramp=1) for g in range(5)],
  "labels": [lab("pDie", "上千個小核心", "Thousands of small cores", "amber", "gpu+6", at_off("s4:gpu", 52), xy=[540, 330]), lab("pKidB", "一操場小學生", "A playground of kids", "blue", "kids", "all-12", xy=[800, 330]),
-            lab("pKidB", "舉手＝同時開工", "Hands up = all start", "coral", "all-10", "s4:end-1", xy=[700, 330])],
+            lab("pKidB", "舉手＝同時開工", "Hands up = all start", "coral", "all-10", "s5:start", xy=[700, 330])],
  "overlay": []}
 
 # ═════ s5：同一批題目，左排隊慢慢做、右一次清空（無數字）═════
@@ -236,7 +236,7 @@ for s in range(10): pop(f"qPR{s}", at_off("s5:kids", 2 + s), 3)
 P["s5"] = {"zoom": [{"to": "par", "at": C, "dur": 1}],
  "shot": [shot("start", Q["X"], 3.6, 39.5, 62, 1), shot("start+60", Q["X"], 3.6, 39.0, 62, 60), shot("kids+10", Q["X"] + 0.05, 3.6, 39.6, 63, 45)],
  "run": runs5 + [run("qCoreGlow", "kids", "s6:start", ramp=3)],
- "labels": [lab("qL", "排隊，一題一題做", "Queued, one at a time", "amber", "start+8", "kids-4", xy=[540, 330]), lab("qR", "一次全部做完", "All done at once", "coral", "kids", "s5:end-2", xy=[540, 330])],
+ "labels": [lab("qL", "排隊，一題一題做", "Queued, one at a time", "amber", "start+8", "kids-4", xy=[540, 330]), lab("qR", "一次全部做完", "All done at once", "coral", "kids", "s6:start", xy=[540, 330])],
  "overlay": []}
 
 # ═════ C 段 s6：加速卡爆炸（r）→ 2.5D 封裝爆炸（u）→ 組回 → 資料 HBM 底層邏輯晶粒⇄中介層走線⇄運算晶粒 ═════
