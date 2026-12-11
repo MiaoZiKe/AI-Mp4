@@ -38,7 +38,7 @@
 
 ### 3. buck 架構與兩相電流
 - 結論：成立。上開關導通：電流由輸入（電池）經上開關、電感、輸出電容與負載，回接地，電感儲能、電流上升。上開關關閉：電感電壓反向，電流方向不變，改由下開關（同步整流，取代二極體）導通續流，電流線性下降；兩開關交替之間留死區時間以防直通。電感與輸出電容把方波平均成平穩的直流輸出。
-- 來源 A：Texas Instruments，「SLUP432」降壓轉換器入門指南：同步降壓的下管是可控 MOSFET，不同於用二極體的非同步降壓。https://www.ti.com/lit/pdf/slup432 ，日期未取得。
+- 來源 A：Texas Instruments，《Buck Converter Design Basics》（文件編號 SLUP432；2026 年 TI 電源設計研討會 SEM2600 第 5 講，作者 Pradeep Shenoy、Timothy Hegarty；2026-12-11 網路搜尋兩次核實標題與年份），降壓轉換器入門：同步降壓的下管是可控 MOSFET，不同於用二極體的非同步降壓。https://www.ti.com/lit/pdf/slup432 ，日期未取得。
 - 來源 B：Microchip，「Synchronous Buck Converter Overview」（MCP16311 設計說明）：兩階段電流路徑、續流、死區時間。https://developerhelp.microchip.com/xwiki/bin/view/applications/power/switching-regulators-/design-analyzer/synchronous-buck-converter-overview/ ，日期未取得。
 - 來源 C：Texas Instruments，SLUAAA5（2021 年 6 月）降壓效率說明：同步降壓之損耗構成。https://ti.com/lit/pdf/sluaaa5 。
 - 註：電感電流在「連續導通模式」下方向不變；輕載可能進入不連續模式（電流降到零）。念稿畫面以連續模式表示即可，不需改。

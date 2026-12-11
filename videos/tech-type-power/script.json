@@ -211,106 +211,21 @@
       "at": "start-30",
       "dur": 1,
       "x": 0,
-      "y": 0.88,
-      "d": 36.5,
-      "elev": 22
-     },
-     {
-      "at": "start-28",
-      "dur": 140,
-      "x": 0.3,
-      "y": 1.13,
-      "d": 33.8,
-      "elev": 23
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
      }
     ],
     "run": [
      {
-      "id": "aOn1",
-      "at": "start-30",
-      "ramp": 1,
-      "until": "s2:start"
-     },
-     {
-      "id": "aOn2",
-      "at": "start-30",
-      "ramp": 1,
-      "until": "s2:start"
-     },
-     {
-      "id": "aOn3",
-      "at": "start-30",
-      "ramp": 1,
-      "until": "s2:start"
-     },
-     {
-      "id": "aGrab1",
-      "at": "grab+0",
-      "ramp": 2,
-      "until": "grab+22"
-     },
-     {
-      "id": "aGrab2",
-      "at": "grab+2",
-      "ramp": 2,
-      "until": "grab+22"
-     },
-     {
-      "id": "aGrab3",
-      "at": "grab+4",
-      "ramp": 2,
-      "until": "grab+22"
-     },
-     {
-      "id": "aC1a",
-      "at": "start-30",
-      "ramp": 1,
-      "until": "s2:start"
-     },
-     {
-      "id": "aC1b",
-      "at": "start-30",
-      "ramp": 1,
-      "until": "s2:start"
-     },
-     {
-      "id": "aH1a",
-      "at": "start-30",
-      "ramp": 1,
-      "until": "s2:start"
-     },
-     {
-      "id": "aH2",
-      "at": "start-30",
-      "ramp": 1,
+      "id": "aGlow",
+      "at": "start",
+      "ramp": 6,
       "until": "s2:start"
      }
     ],
     "labels": [],
-    "overlay": [
-     {
-      "type": "section",
-      "kind": "tpw-ab-volt",
-      "at": "start-30",
-      "until": "s2:start+1",
-      "x": 64,
-      "y": 1096,
-      "w": 952,
-      "h": 300,
-      "avoid": false,
-      "title": "同時搶電：電壓表",
-      "tag": "接上集",
-      "t": {
-       "grab": {
-        "at": "grab"
-       },
-       "volt": {
-        "at": "volt"
-       }
-      },
-      "cut": true
-     }
-    ],
+    "overlay": [],
     "hook": {
      "kicker": "接上集：AI 晶片",
      "title": "電壓怎麼穩住？",
@@ -319,39 +234,377 @@
     },
     "shift": [
      {
-      "layer": "bRailBat",
-      "at": "s1:start-40",
-      "until": "s2:batt-4",
-      "opacity": 0,
-      "dur": 6
+      "layer": "dBack",
+      "at": "s4:start+0",
+      "until": "s4:start+187",
+      "dur": 10,
+      "dx": 3.342,
+      "dz": 3.983
      },
      {
-      "layer": "bRailCpu",
-      "at": "s1:start-40",
-      "until": "s2:cpu-2",
-      "opacity": 0,
-      "dur": 6
+      "layer": "dBatt",
+      "at": "s4:start+1",
+      "until": "s4:start+186",
+      "dur": 10,
+      "dx": 1.671,
+      "dz": 1.992
      },
      {
-      "layer": "bRailScr",
-      "at": "s1:start-40",
-      "until": "s2:cpu+20",
-      "opacity": 0,
-      "dur": 6
+      "layer": "dBoard",
+      "at": "s4:start+2",
+      "until": "s4:start+185",
+      "dur": 10,
+      "dx": -1.671,
+      "dz": -1.992
      },
      {
-      "layer": "bRailCam",
-      "at": "s1:start-40",
-      "until": "s2:cpu+40",
-      "opacity": 0,
-      "dur": 6
+      "layer": "dScr",
+      "at": "s4:start+3",
+      "until": "s4:start+184",
+      "dur": 10,
+      "dx": -3.342,
+      "dz": -3.983
      },
      {
-      "layer": "bUiBg",
+      "layer": "dOlBack",
+      "at": "s4:start+0",
+      "until": "s4:start+187",
+      "dur": 10,
+      "dx": 3.342,
+      "dz": 3.983
+     },
+     {
+      "layer": "dOlScr",
+      "at": "s4:start+3",
+      "until": "s4:start+184",
+      "dur": 10,
+      "dx": -3.342,
+      "dz": -3.983
+     },
+     {
+      "layer": "dOlBatt",
+      "at": "s4:start+1",
+      "until": "s4:start+186",
+      "dur": 10,
+      "dx": 1.671,
+      "dz": 1.992
+     },
+     {
+      "layer": "dOlBoard",
+      "at": "s4:start+2",
+      "until": "s4:start+185",
+      "dur": 10,
+      "dx": -1.671,
+      "dz": -1.992
+     },
+     {
+      "layer": "dOlBack",
       "at": "s1:start-40",
-      "until": "s2:cpu+26",
+      "until": "s4:start+4",
       "opacity": 0,
-      "dur": 8
+      "dur": 1
+     },
+     {
+      "layer": "dOlBack",
+      "at": "s4:start+64",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlScr",
+      "at": "s1:start-40",
+      "until": "s4:start+4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlScr",
+      "at": "s4:start+64",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBatt",
+      "at": "s4:start+4",
+      "until": "s4:start+64",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dBoard",
+      "at": "s4:start+4",
+      "until": "s4:start+64",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dShield",
+      "at": "s4:start+4",
+      "until": "s4:start+64",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dOlBatt",
+      "at": "s1:start-40",
+      "until": "s4:start+64",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlBatt",
+      "at": "s4:start+124",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBack",
+      "at": "s4:start+64",
+      "until": "s4:start+124",
+      "opacity": 0.32,
+      "dur": 4
+     },
+     {
+      "layer": "dScr",
+      "at": "s4:start+64",
+      "until": "s4:start+124",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dBoard",
+      "at": "s4:start+64",
+      "until": "s4:start+124",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dShield",
+      "at": "s4:start+64",
+      "until": "s4:start+124",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dOlBoard",
+      "at": "s1:start-40",
+      "until": "s4:start+124",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlBoard",
+      "at": "s4:start+184",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlShield",
+      "at": "s1:start-40",
+      "until": "s4:start+124",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlShield",
+      "at": "s4:start+184",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBack",
+      "at": "s4:start+124",
+      "until": "s4:start+184",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dScr",
+      "at": "s4:start+124",
+      "until": "s4:start+184",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dBatt",
+      "at": "s4:start+124",
+      "until": "s4:start+184",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "eMold",
+      "at": "s4:start+227",
+      "until": "s4:start+352",
+      "dur": 8,
+      "dx": 3.327,
+      "dz": 4.751
+     },
+     {
+      "layer": "eDie",
+      "at": "s4:start+228",
+      "until": "s4:start+351",
+      "dur": 8,
+      "dx": 1.032,
+      "dz": 1.474
+     },
+     {
+      "layer": "eSub",
+      "at": "s4:start+229",
+      "until": "s4:start+350",
+      "dur": 8,
+      "dx": -1.147,
+      "dz": -1.638
+     },
+     {
+      "layer": "eBall",
+      "at": "s4:start+230",
+      "until": "s4:start+349",
+      "dur": 8,
+      "dx": -2.294,
+      "dz": -3.277
+     },
+     {
+      "layer": "eOlMold",
+      "at": "s4:start+227",
+      "until": "s4:start+352",
+      "dur": 8,
+      "dx": 3.327,
+      "dz": 4.751
+     },
+     {
+      "layer": "eOlDie",
+      "at": "s4:start+228",
+      "until": "s4:start+351",
+      "dur": 8,
+      "dx": 1.032,
+      "dz": 1.474
+     },
+     {
+      "layer": "eOlSub",
+      "at": "s4:start+229",
+      "until": "s4:start+350",
+      "dur": 8,
+      "dx": -1.147,
+      "dz": -1.638
+     },
+     {
+      "layer": "eOlBall",
+      "at": "s4:start+230",
+      "until": "s4:start+349",
+      "dur": 8,
+      "dx": -2.294,
+      "dz": -3.277
+     },
+     {
+      "layer": "eOlMold",
+      "at": "s1:start-40",
+      "until": "s4:start+229",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlMold",
+      "at": "s4:start+289",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlDie",
+      "at": "s1:start-40",
+      "until": "s4:start+229",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlDie",
+      "at": "s4:start+289",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eBump",
+      "at": "s4:start+229",
+      "until": "s4:start+289",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "eSub",
+      "at": "s4:start+229",
+      "until": "s4:start+289",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "eBall",
+      "at": "s4:start+229",
+      "until": "s4:start+289",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "eOlBump",
+      "at": "s1:start-40",
+      "until": "s4:start+289",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlBump",
+      "at": "s4:start+349",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlSub",
+      "at": "s1:start-40",
+      "until": "s4:start+289",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlSub",
+      "at": "s4:start+349",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlBall",
+      "at": "s1:start-40",
+      "until": "s4:start+289",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlBall",
+      "at": "s4:start+349",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eMold",
+      "at": "s4:start+289",
+      "until": "s4:start+349",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "eDie",
+      "at": "s4:start+289",
+      "until": "s4:start+349",
+      "opacity": 0.55,
+      "dur": 4
      },
      {
       "layer": "aFloor",
@@ -361,154 +614,35 @@
       "dur": 1
      },
      {
-      "layer": "aRow1",
+      "layer": "aBox",
       "at": "s2:start",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "aRow2",
-      "at": "s2:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "aRow3",
-      "at": "s2:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "aRet",
-      "at": "s2:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bPhone",
+      "layer": "bFloor",
       "at": "s1:start-40",
       "until": "s2:start",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "bPhone",
+      "layer": "bFloor",
       "at": "s3:start",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "bMain",
+      "layer": "bBox",
       "at": "s1:start-40",
       "until": "s2:start",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "bMain",
-      "at": "s3:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bScrBg",
-      "at": "s1:start-40",
-      "until": "s2:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bScrBg",
-      "at": "s3:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bUiBg",
-      "at": "s1:start-40",
-      "until": "s2:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bUiBg",
-      "at": "s3:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bRailBat",
-      "at": "s1:start-40",
-      "until": "s2:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bRailBat",
-      "at": "s3:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bRailScr",
-      "at": "s1:start-40",
-      "until": "s2:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bRailScr",
-      "at": "s3:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bRailCam",
-      "at": "s1:start-40",
-      "until": "s2:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bRailCam",
-      "at": "s3:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bRailCpu",
-      "at": "s1:start-40",
-      "until": "s2:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bRailCpu",
-      "at": "s3:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bGnd",
-      "at": "s1:start-40",
-      "until": "s2:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "bGnd",
+      "layer": "bBox",
       "at": "s3:start",
       "until": "s11:start+400",
       "opacity": 0,
@@ -529,84 +663,14 @@
       "dur": 1
      },
      {
-      "layer": "cBg",
+      "layer": "cBox",
       "at": "s1:start-40",
       "until": "s3:start",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "cBg",
-      "at": "s4:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "cFl0",
-      "at": "s1:start-40",
-      "until": "s3:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "cFl0",
-      "at": "s4:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "cFl1",
-      "at": "s1:start-40",
-      "until": "s3:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "cFl1",
-      "at": "s4:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "cRoof",
-      "at": "s1:start-40",
-      "until": "s3:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "cRoof",
-      "at": "s4:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "cTank",
-      "at": "s1:start-40",
-      "until": "s3:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "cTank",
-      "at": "s4:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "cRiser",
-      "at": "s1:start-40",
-      "until": "s3:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "cRiser",
+      "layer": "cBox",
       "at": "s4:start",
       "until": "s11:start+400",
       "opacity": 0,
@@ -621,21 +685,147 @@
      },
      {
       "layer": "dFloor",
-      "at": "s5:start",
+      "at": "s4:start+227",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "dBox",
+      "layer": "dScr",
       "at": "s1:start-40",
       "until": "s4:start",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "dBox",
-      "at": "s5:start",
+      "layer": "dScr",
+      "at": "s4:start+227",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBoard",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBoard",
+      "at": "s4:start+227",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dShield",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dShield",
+      "at": "s4:start+227",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBatt",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBatt",
+      "at": "s4:start+227",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBack",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBack",
+      "at": "s4:start+227",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlBack",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlBack",
+      "at": "s4:start+227",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlScr",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlScr",
+      "at": "s4:start+227",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlBatt",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlBatt",
+      "at": "s4:start+227",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlBoard",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlBoard",
+      "at": "s4:start+227",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlShield",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dOlShield",
+      "at": "s4:start+227",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
@@ -643,40 +833,152 @@
      {
       "layer": "eFloor",
       "at": "s1:start-40",
-      "until": "s11:start+400",
+      "until": "s4:start+227",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "eBox",
-      "at": "s1:start-40",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "fFloor",
-      "at": "s1:start-40",
-      "until": "s5:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "fFloor",
+      "layer": "eFloor",
       "at": "s6:start",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "fBox",
+      "layer": "eBall",
       "at": "s1:start-40",
-      "until": "s5:start",
+      "until": "s4:start+227",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "fBox",
+      "layer": "eBall",
+      "at": "s6:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eSub",
+      "at": "s1:start-40",
+      "until": "s4:start+227",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eSub",
+      "at": "s6:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eBump",
+      "at": "s1:start-40",
+      "until": "s4:start+227",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eBump",
+      "at": "s6:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eDie",
+      "at": "s1:start-40",
+      "until": "s4:start+227",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eDie",
+      "at": "s6:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eMold",
+      "at": "s1:start-40",
+      "until": "s4:start+227",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eMold",
+      "at": "s6:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlMold",
+      "at": "s1:start-40",
+      "until": "s4:start+227",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlMold",
+      "at": "s6:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlDie",
+      "at": "s1:start-40",
+      "until": "s4:start+227",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlDie",
+      "at": "s6:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlBump",
+      "at": "s1:start-40",
+      "until": "s4:start+227",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlBump",
+      "at": "s6:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlSub",
+      "at": "s1:start-40",
+      "until": "s4:start+227",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlSub",
+      "at": "s6:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlBall",
+      "at": "s1:start-40",
+      "until": "s4:start+227",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlBall",
       "at": "s6:start",
       "until": "s11:start+400",
       "opacity": 0,
@@ -852,14 +1154,13 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "Analog Devices《MAX8588 智慧型手機 PMIC》",
     "示意動畫"
    ],
    "props": {
     "zoom": [
      {
       "to": "rails",
-      "at": "start-20",
+      "at": "start+2",
       "dur": 1
      }
     ],
@@ -867,153 +1168,57 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 103.8,
-      "y": 2.6,
-      "d": 27.0,
-      "elev": 41
-     },
-     {
-      "at": "start+2",
-      "dur": 180,
-      "x": 103.8,
+      "x": 100,
       "y": 2.7,
-      "d": 26.2,
-      "elev": 43
+      "d": 41.5,
+      "elev": 8
      }
     ],
     "run": [
      {
-      "id": "bBattOn",
-      "at": "batt-2",
-      "ramp": 4,
-      "until": "s3:start"
-     },
-     {
-      "id": "bBatFlow",
-      "at": "batt-2",
-      "ramp": 2,
-      "until": "s3:start"
-     },
-     {
-      "id": "bPmicOn",
-      "at": "batt+8",
-      "ramp": 4,
-      "until": "s3:start"
-     },
-     {
-      "id": "bGndPmic",
-      "at": "batt+6",
-      "ramp": 4,
-      "until": "s3:start"
-     },
-     {
-      "id": "bCpuFlow",
-      "at": "cpu",
-      "ramp": 4,
-      "until": "s3:start"
-     },
-     {
-      "id": "bGndCpu",
-      "at": "cpu+10",
-      "ramp": 4,
-      "until": "s3:start"
-     },
-     {
-      "id": "bCpuOn",
-      "at": "cpu+6",
-      "ramp": 4,
-      "until": "s3:start"
-     },
-     {
-      "id": "bScrFlow",
-      "at": "cpu+22",
-      "ramp": 4,
-      "until": "s3:start"
-     },
-     {
-      "id": "bGndScr",
-      "at": "cpu+32",
-      "ramp": 4,
-      "until": "s3:start"
-     },
-     {
-      "id": "bScrOn",
-      "at": "cpu+28",
+      "id": "bGlow",
+      "at": "start",
       "ramp": 6,
-      "until": "s3:start"
-     },
-     {
-      "id": "bCamFlow",
-      "at": "cpu+42",
-      "ramp": 4,
-      "until": "s3:start"
-     },
-     {
-      "id": "bGndCam",
-      "at": "cpu+52",
-      "ramp": 4,
-      "until": "s3:start"
-     },
-     {
-      "id": "bCamOn",
-      "at": "cpu+48",
-      "ramp": 4,
       "until": "s3:start"
      }
     ],
     "labels": [
      {
-      "part": "bBat",
-      "text": "電池只有一種電壓",
-      "en": "The battery gives just one voltage",
+      "part": "bBox",
+      "text": "多種電壓",
+      "en": "Many voltages",
       "color": "amber",
       "at": "start+10",
-      "until": "cpu+2",
+      "until": "s3:start",
       "cut": true,
       "xy": [
-       460,
-       312
-      ]
-     },
-     {
-      "part": "bCamR",
-      "text": "高度＝電壓各不同",
-      "en": "Height = voltage, each differs",
-      "color": "amber",
-      "at": "cpu+4",
-      "until": "s3:start-6",
-      "cut": true,
-      "xy": [
-       700,
-       312
+       540,
+       330
       ]
      }
     ],
     "overlay": [
      {
       "type": "section",
-      "kind": "tpw-ab-rails",
-      "at": "start+1",
+      "kind": "tpw-ab-ph",
+      "at": "start",
       "until": "s3:start+1",
       "x": 64,
       "y": 1096,
       "w": 952,
       "h": 300,
       "avoid": false,
-      "title": "各路電壓高低不同",
+      "title": "段 A／B 佔位卡",
       "tag": "示意",
       "t": {
+       "on": {
+        "at": "start"
+       },
        "batt": {
         "at": "batt"
        },
-       "cpu": {
-        "at": "cpu"
-       },
-       "scr": {
-        "at": "cpu+22"
-       },
-       "cam": {
-        "at": "cpu+42"
+       "diff": {
+        "at": "diff"
        }
       },
       "cut": true
@@ -1063,7 +1268,6 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "美國 PNNL《Service Water Pressure》",
     "示意動畫"
    ],
    "props": {
@@ -1078,114 +1282,27 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 200.3,
-      "y": 4.7,
-      "d": 52.0,
+      "x": 200,
+      "y": 2.7,
+      "d": 41.5,
       "elev": 8
-     },
-     {
-      "at": "start+2",
-      "dur": 160,
-      "x": 200.3,
-      "y": 4.6,
-      "d": 50.5,
-      "elev": 9
      }
     ],
     "run": [
      {
-      "id": "cTankOn",
-      "at": "tank-4",
+      "id": "cGlow",
+      "at": "start",
       "ramp": 6,
-      "until": "s4:start"
-     },
-     {
-      "id": "cRiserPipe",
-      "at": "start+6",
-      "ramp": 4,
-      "until": "s4:start"
-     },
-     {
-      "id": "cNdHi0",
-      "at": "bld+7",
-      "ramp": 8,
-      "until": "s11:start+400"
-     },
-     {
-      "id": "cBr0Pipe",
-      "at": "bld+7",
-      "ramp": 4,
-      "until": "s4:start"
-     },
-     {
-      "id": "cTapW0",
-      "at": "bld+13",
-      "ramp": 4,
-      "until": "s4:start"
-     },
-     {
-      "id": "cNdLo0",
-      "at": "bld+13",
-      "ramp": 8,
-      "until": "s11:start+400"
-     },
-     {
-      "id": "cPrvOn0",
-      "at": "down-2",
-      "ramp": 4,
-      "until": "s4:start"
-     },
-     {
-      "id": "cNdHi1",
-      "at": "bld+4",
-      "ramp": 8,
-      "until": "s11:start+400"
-     },
-     {
-      "id": "cBr1Pipe",
-      "at": "bld+4",
-      "ramp": 4,
-      "until": "s4:start"
-     },
-     {
-      "id": "cTapW1",
-      "at": "bld+10",
-      "ramp": 4,
-      "until": "s4:start"
-     },
-     {
-      "id": "cNdLo1",
-      "at": "bld+10",
-      "ramp": 8,
-      "until": "s11:start+400"
-     },
-     {
-      "id": "cPrvOn1",
-      "at": "down-4",
-      "ramp": 4,
       "until": "s4:start"
      }
     ],
     "labels": [
      {
-      "part": "cTank",
-      "text": "水塔水壓很大",
-      "en": "The rooftop tank: high pressure",
+      "part": "cBox",
+      "text": "水塔減壓",
+      "en": "Water tank, pressure down",
       "color": "amber",
-      "at": "start+3",
-      "until": "home-4",
-      "cut": true,
-      "xy": [
-       540,
-       330
-      ]
-     },
-     {
-      "part": "cRis",
-      "text": "水靠重力往下流",
-      "en": "Water flows down by gravity",
-      "color": "amber",
-      "at": "home-2",
+      "at": "start+2",
       "until": "s4:start",
       "cut": true,
       "xy": [
@@ -1194,33 +1311,7 @@
       ]
      }
     ],
-    "overlay": [
-     {
-      "type": "section",
-      "kind": "tpw-ab-prv",
-      "at": "start+1",
-      "until": "s4:start+1",
-      "x": 64,
-      "y": 1096,
-      "w": 952,
-      "h": 300,
-      "avoid": false,
-      "title": "減壓閥：前高、後低",
-      "tag": "比喻",
-      "t": {
-       "hi": {
-        "at": "bld+4"
-       },
-       "lo": {
-        "at": "bld+10"
-       },
-       "down": {
-        "at": "down"
-       }
-      },
-      "cut": true
-     }
-    ]
+    "overlay": []
    },
    "durationSec": 5.72,
    "holdSec": 1.0,
@@ -1260,7 +1351,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "示意動畫"
+    "Analog Devices《MAX8588 High-Efficiency PMIC》"
    ],
    "props": {
     "zoom": [
@@ -1270,40 +1361,201 @@
       "dur": 1
      }
     ],
+    "pace": {
+     "maxShots": 3,
+     "shotMin": 60
+    },
     "shot": [
      {
       "at": "start",
       "dur": 1,
-      "x": 500,
-      "y": 2.7,
-      "d": 41.5,
-      "elev": 8
+      "x": 500.0,
+      "y": -1.8,
+      "d": 76.0,
+      "elev": 10.0
+     },
+     {
+      "at": "start+2",
+      "dur": 148,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+150",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+152",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+154",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+156",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+158",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+160",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+162",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+164",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+166",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+168",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+170",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+172",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+174",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+176",
+      "dur": 2,
+      "x": 500.0,
+      "y": -1.8,
+      "d": 74.0,
+      "elev": 12.0
+     },
+     {
+      "at": "s4:start+178",
+      "dur": 22,
+      "x": 500.0,
+      "y": 0.2,
+      "d": 55.0,
+      "elev": 12.0
      }
     ],
     "run": [
      {
-      "id": "dGlow",
-      "at": "start",
+      "id": "dPmicOn",
+      "at": "s4:pmic",
       "ramp": 6,
-      "until": "s5:start"
+      "until": "s4:start+184"
      }
     ],
     "labels": [
      {
-      "part": "dBox",
-      "text": "減壓閥＝晶片",
-      "en": "Valve = the chip",
+      "part": "dPmic",
+      "text": "電源管理晶片",
+      "en": "Power management chip",
       "color": "amber",
-      "at": "start+2",
-      "until": "s5:start",
+      "at": "s4:start+124",
+      "until": "s4:start+184",
       "cut": true,
       "xy": [
-       540,
-       330
+       330,
+       930
       ]
      }
     ],
-    "overlay": []
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tpw-cd-xpl",
+      "at": "s4:start",
+      "until": "s4:start+191",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "手機爆炸圖：3 組",
+      "tag": "示意",
+      "t": {
+       "ga": {
+        "at": "s4:start+4"
+       },
+       "gb": {
+        "at": "s4:start+64"
+       },
+       "gc": {
+        "at": "s4:start+124"
+       },
+       "ge": {
+        "at": "s4:start+191"
+       }
+      },
+      "cut": true
+     }
+    ]
    },
    "durationSec": 5.72,
    "holdSec": 1.0,
@@ -1349,7 +1601,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "示意動畫"
+    "TI《Buck Converter Design Basics》（2026）"
    ],
    "props": {
     "zoom": [
@@ -1361,33 +1613,54 @@
     ],
     "shot": [
      {
-      "at": "start",
+      "at": "s4:start+227",
       "dur": 1,
-      "x": 700,
-      "y": 2.7,
-      "d": 41.5,
-      "elev": 8
+      "x": 602.8,
+      "y": 2.1,
+      "d": 48.0,
+      "elev": 10.0
+     },
+     {
+      "at": "s4:start+229",
+      "dur": 205,
+      "x": 600.9,
+      "y": 2.2,
+      "d": 35.5,
+      "elev": 12.0
      }
     ],
     "run": [
      {
-      "id": "fGlow",
-      "at": "start",
-      "ramp": 6,
-      "until": "s6:start"
+      "id": "eWarm",
+      "at": "s5:mhz+20",
+      "ramp": 10,
+      "until": "s4:start+349"
      }
     ],
     "labels": [
      {
-      "part": "fBox",
-      "text": "降壓電路",
-      "en": "Buck converter",
+      "part": "eMold",
+      "text": "上層：封膠＋晶粒",
+      "en": "Top: mold and die",
       "color": "amber",
-      "at": "start+2",
-      "until": "s6:start",
+      "at": "s4:start+227",
+      "until": "s4:start+287",
       "cut": true,
       "xy": [
-       540,
+       760,
+       330
+      ]
+     },
+     {
+      "part": "eSub",
+      "text": "凸塊＋載板＋錫球",
+      "en": "Bumps, substrate, balls",
+      "color": "amber",
+      "at": "s4:start+289",
+      "until": "s4:start+349",
+      "cut": true,
+      "xy": [
+       420,
        330
       ]
      }
@@ -1395,28 +1668,58 @@
     "overlay": [
      {
       "type": "section",
-      "kind": "tpw-cd-ph",
-      "at": "start",
+      "kind": "tpw-cd-buck",
+      "at": "s4:start+191",
       "until": "s6:start+1",
       "x": 64,
-      "y": 1096,
+      "y": 1032,
       "w": 952,
-      "h": 300,
+      "h": 364,
       "avoid": false,
-      "title": "段 C／D 佔位卡",
+      "title": "降壓電路圖",
       "tag": "示意",
       "t": {
        "on": {
-        "at": "start"
+        "at": "s4:start+191"
        },
        "sw": {
-        "at": "sw"
+        "at": "s5:sw"
+       },
+       "mhz": {
+        "at": "s5:mhz"
+       },
+       "heat": {
+        "at": "s5:mhz+20"
        },
        "lc": {
-        "at": "lc"
+        "at": "s5:lc"
+       },
+       "ok": {
+        "at": "s5:ok"
        }
       },
-      "cut": true
+      "cut": false
+     },
+     {
+      "type": "legend",
+      "at": "s4:start+229",
+      "until": "s4:start+287",
+      "x": 64,
+      "y": 276,
+      "cols": 1,
+      "colW": 240,
+      "size": 40,
+      "cut": true,
+      "items": [
+       {
+        "text": "功率開關",
+        "swatch": "cdPswC"
+       },
+       {
+        "text": "控制",
+        "swatch": "cdCtlC"
+       }
+      ]
      }
     ]
    },
