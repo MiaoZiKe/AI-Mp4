@@ -166,7 +166,7 @@ P["s1"]["shot"].insert(1, shot("start", KX, 1.7, 27.0, 24, 60))
 # ═════ s2 放行量產（r2：CHK 第 1 輪必改 1–5）═════
 # 時間表（相對 s2:start 幀數，無聲估算 s2 約 235 幀）：
 #   2–12 曝光機沿光軸拆開（機架淡出、電纜跟著拉長）；12 起細線光路＋光點沿光路往下跑（拆開時就看得到光從光源→光罩→鏡組收斂→晶圓一格）
-#   標籤一次一張、各 45 幀、零件停穩後才亮；點到的零件同時在動：光源 18–63（狀態燈與出光口閃）、光罩台＋光罩 69–114（光罩台左右掃描）、投影鏡組 114–159（透鏡逐片亮）；165 鏡頭換全景、晶圓盒淡入
+#   標籤一次一張、各 45 幀、零件停穩後才亮；點到的零件同時在動：光源 18–63（狀態燈與出光口閃）、光罩台＋光罩 66–111（光罩台左右掃描）、投影鏡組 111–156（透鏡逐片亮）；158 鏡頭換全景、165 晶圓盒淡入
 #   154–164 組回；166–184 光錐逐格曝光 A 片三格（每格亮 4 幀、換格 2 幀）；晶圓台 168–213（標籤）
 #   188 起換片：頂升針抬起 A 片→送片叉 A 從右邊盒子伸進來→針降、A 片落到叉上→204–234 叉子托 A 片送進右邊盒（1.0 秒）；
 #   同時 204–234 左邊叉子 B 托 B 片送到吸盤上方（1.0 秒，兩片始終相距一個盒距，不會撞）
@@ -215,12 +215,12 @@ for a_, b_ in BEAM_ON:
 for l_ in ("lBeam", "lSpot"): swap(l_, prev, FAR, 1)
 LXY = {"lSrc": [250, 300], "lMask": [289, 296], "lLens": [250, 660], "lStage": [200, 290]}   # 標籤放左欄、不壓零件（motion-check 驗）
 P["s2"] = {"zoom": [{"to": "print", "at": CC, "dur": 1}],
- "shot": [shot("start", LX - 3.0, 7.4, 78.0, 14, 1), shot("start+165", LX, 2.6, 80, 16, 12)],
+ "shot": [shot("start", LX - 3.0, 7.4, 78.0, 14, 1), shot("start+158", LX, 2.6, 80, 16, 10)],
  "run": [run("lRayFlow", S2(16), S2(155)), run("lRayFlowL", S2(16), S2(155)), run("lRayFlowR", S2(16), S2(155)),
-         run("lSrcBlink", S2(18), S2(63)), run("lMaskScan", S2(66), S2(112), ramp=6), run("lLensGlow", S2(114), S2(156)),
+         run("lSrcBlink", S2(18), S2(63)), run("lMaskScan", S2(66), S2(109), ramp=6), run("lLensGlow", S2(111), S2(156)),
          run("lSpotGlow", S2(E0), "s4:start")] + [run("lPhoton", S2(a_), S2(b_), ramp=1) for a_, b_ in BEAM_ON],   # 光點只在光錐亮時往下跑
- "labels": [lab("lSrc", "光源", "Light source", "amber", "start+18", "start+63", xy=LXY["lSrc"]), lab("lMask", "光罩台＋光罩", "Reticle stage + mask", "blue", "start+69", "start+114", xy=LXY["lMask"]),
-            lab("lLens", "投影鏡組", "Projection lens", "amber", "start+114", "start+159", xy=LXY["lLens"]), lab("lStage", "晶圓台", "Wafer stage", "coral", "start+168", "start+213", xy=LXY["lStage"])],
+ "labels": [lab("lSrc", "光源", "Light source", "amber", "start+18", "start+63", xy=LXY["lSrc"]), lab("lMask", "光罩台＋光罩", "Reticle stage + mask", "blue", "start+66", "start+111", xy=LXY["lMask"]),
+            lab("lLens", "投影鏡組", "Projection lens", "amber", "start+111", "start+156", xy=LXY["lLens"]), lab("lStage", "晶圓台", "Wafer stage", "coral", "start+168", "start+213", xy=LXY["lStage"])],
  "overlay": [card("s2", "mp-print", "下單後一直印", "示意", {"order": "order", "mask": "mask", "batch": "batch", "paper": "paper", "film": "film"}, at="start")]}
 # ═════ s3–s9：段落 3 起重做；先放鏡頭（曝光機全景、慢推）與必要卡 ═════
 for sid_ in ["s3", "s4", "s5", "s6", "s8"]:   # 全景：曝光機＋左右晶圓盒
