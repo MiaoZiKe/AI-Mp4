@@ -45,3 +45,9 @@
 ## 12-11 主控轉 Andy 新規（lessons #164、video_rules 聲音段 0b，取代 #134 加速）
 > Andy：「太快了 要停整整體速度 觀眾根本沒時間停留觀看」
 - 配音一律原速 atempo 1.00（不加速）；每幕念完停 1.0 秒再換幕；畫面時間軸照此排（無聲估算也用原速字速＋1.0 秒換幕停留）。
+
+## ★★ 12-11 總整理 15 條（tw-rotation video_rules.md，main 298175733；與舊條衝突以此為準）
+交件對照表照這 15 條逐條 ✅／⚠️。本片要點：①原速＋念完停 1.0 秒；②金手指第三版；③每抽整支有聲片、不自判；④易念錯字改稿（替身字表），「上」不念「喪」；⑦出處正式名稱；⑧交件＝成片＋精選文章網址（2027-02-05-tech-ictype-pmic）＋對照表；⑩重運算 Actions；⑭每段 CHK、同項兩輪退寫自動檢查。
+
+## 12-11 配音規範 voice_rules.md（tw-rotation main）
+- 之後每次配音前先讀 tw-rotation docs/marketing/channels/tc/voice_rules.md，寫 videos/tech-type-power/voice-ack.md 逐條自查才送；第 1 抽早於此規範。
