@@ -85,3 +85,9 @@
     - 下一段 F（s10–s11＋片尾卡），s10 照分鏡：機房一排排加速卡、冷熱通道、電壓表指針抖動。
     - 抽幀：Actions tech-checks run #57（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48714322294，README sha d0df69d 核對相符）→ out-preview/tech-type-ai/E/frames（f1082、1100、1125、1134、1146、1162、1176、1200、1222、1292、1318、1340、1374、1400＋sheet.png）。
     - 看 sheet 自查：無壓件、無空頁首；待審疑點：f1134 換站那一幀 3D 還是機櫃、2D 已換成比喻卡（1 幀）；custom 起用不到區塊珊瑚色閃很大面積；s9 設計稿藍圖對比偏淡；s9 晶粒兩側資料光點成團。
+  - 12-11 E r1（主控指示，修自查疑點，c4eb541）：①站 x 到 custom+3、3D 在 custom+4 出現，ta-fib→ta-fit 同幀換（原本 3D 晚 1 幀）；②用不到的區塊改珊瑚色描邊閃（wCutOB／OL／OR 層，跟著滑開淡出），不再整片上色；
+    ③設計稿改深藍半透明底（bpNavy 0.82）＋亮藍粗線（bpHi）；④資料光點延伸到晶粒頂面往中間（n6、3 道成束、間距 0.12、慢一點），不在接縫擠成團；⑤光纖 4 個轉角改圓弧（彎曲半徑 0.32／0.7，弧段用小球串），光子沿弧走；
+    ⑥光纖鏡頭 1079–1139（61 幀＝2.03 秒）；E 段標籤 ≤8 字：光纖：光在纖芯前進 1081–1138、剪掉：繪圖、影音區塊 1140–1186（指剪除區內側）、只留 AI 與記憶體 1188–1267；卡片標題：光纖剖面：全反射、設計稿交棒。
+    - 注意：genscript 的 STA 字典在同一行，行尾加註解會把後面的站別吃掉（這輪踩到一次，m／n／p／q 時間窗不見→layout-check 報錯），註解一律寫在上一行。
+    - 關卡全 0（validate、layout、card-overlap、hook-gate、label-object-check --until 1410、--gap、--pipes 含 xLight）；Actions run #60（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48715191357，sha c4eb541 相符）→ out-preview/tech-type-ai/E/r1/frames（同 14 幀）。
+    - s6「底座：中介層＋載板＋錫球」11 字是 C 段已過審的標籤，這輪沒動。
