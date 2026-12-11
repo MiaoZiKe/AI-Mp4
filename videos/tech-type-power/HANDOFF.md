@@ -119,3 +119,21 @@
   - 注意：本機 origin/renders/series2 追蹤 ref 曾被 `--depth 1` 抓過，push-render-assets.sh 的 fetch 會 non-fast-forward 靜默失敗（-q）；先 `git update-ref -d refs/remotes/origin/renders/series2` 再跑。誤觸的舊素材渲染 run 48754251742 已取消。
 - 有聲檢查：tech-checks voiced run 48755929804（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48755929804）全綠：gates 全 ✅、flicker 過、torn 撕裂 0 幀、meta md5 ad6e4c40671831b31d00b14c02e6f6ad／65.50 秒／1965 幀、pace v9p 過 → out-preview/tech-type-power/merge/voiced。
 - 本機成品：out-preview/tech-type-power/tech-type-power.v1.mp4（28 MB，h264＋aac 48k 雙聲道，平均音量 −19.4 dB）；代表幀同資料夾 tech-type-power.v1-{s1-f66,s3-f411,s4-explode-f630,s5-circuit-f800,s8-logo-f1400,endcard-f1930}.png。
+
+## v2（加速）（12-11 Andy 看 v1：「T-3 速度可以快點」）
+- 做法：不重配、不送 TTS 請求，用同一抽原始錄音 `take/take-20261211-080351-f0136.4.orig.wav`（md5 9fbca76ea57dc6f411280ad40598e2f2）整篇 atempo 1.05（只變速不移調），念完停 1.0→0.7 秒（換幕後 0.15 秒開口）。只跑 `run-v8.sh post`（gen＋make-tech --dry：resplit→align→validate→layout-check→pace），未跑 silent。
+- 設定可切換：`run-v8.sh` 加 `RUN_PROFILE`（預設 v2：TECH_HOLD 0.7、ALIGN_SILENCE_MAX／ALIGN_GAP_MAX 0.83、PACE_PROFILE v9q、atempo 1.05；`RUN_PROFILE=v1`＝原速、停 1.0、1.15、v9p）；post 沒給 `--take` 自動帶上面那抽（atempo 只在有 --take 時才重做 raw.wav）。上限設 0.83 不是 0.85：0.85 時幀取整量到 0.87 超出範圍。
+- pace-check 新增 `--profile=v9q`：念完到下一幕開口 0.65–0.85 秒、atempo 固定 1.05（±0.01），其餘同 v9（字速只記錄、鏡頭停留、layout-check「步調」）；v9p 保留。
+- 新時間軸 59.93 秒＝1798 幀（v1 65.50）：s1 0–119（3.97 秒）、s2 104–297（6.43）、s3 282–460（5.93）、s4 445–600（5.17）、s5 585–816（7.70）、s6 801–1003（6.73）、s7 988–1221（7.77）、s8 1206–1323（3.90）、s9 1308–1508（6.67）、s10 1493–1699（6.87）、片尾卡 1684–1798（3.80）。念完到換幕 0.80–0.83 秒。
+- 時間軸縮短後的最小調整（只動 cue 偏移，念稿與畫面內容不變）：
+  - s3（ab.py）：「水塔水壓很大」收 home−4→−6、「水靠重力往下流」home−2→−4（59→62 幀）。
+  - s4／s5（cd.py）：s4 起到 s6 起只剩 356 幀（v1 391），手機 3 組＋組回停 1.0＋封裝 2 組＋組回停 1.0 最少要 390 幀，排不下 → 有標籤的組（主機板、封裝上層、底座）維持 60 幀，**⚠ 沒標籤的外殼組、電池組各 60→44 幀（1.47 秒，低於「爆炸分組 ≥2 秒」）**；PG1 +4→+2、PG2 +64→+46、PG3 +124→+90、PRE +184→+150、PSW +227→+193、第 2 鏡起點 150→116（P4＝PRE−34）。手機組回後停 30 幀（1.0 秒）、封裝組回（約 f771）停到換幕 f801＝30 幀（1.0 秒）。電路卡打勾 ok→ok−15（8 幀淡入，畫齊 f755→換幕 f801＝1.53 秒）。
+  - s7（ef.py）：設計稿 4 層 exp−38→−49、示波器底板 exp−40→−51、曲線與「連續變化＝類比」收 exp−20→−31、「設計經驗層層疊」exp−18→−29（50→60 幀）。
+  - s8：公司卡收 s9:start+1→+5（3.40→3.53 秒，第 40 條 ≥3.5），s9 卡 start→start+4 接手。
+  - s9：拆開 wash−9→−23（f1343–1359）、拆開停 1.03 秒、組回 spin−12→−26（f1390–1406）、組好停 1.03 秒、問號 who−8→−19（彈完 f1447→換幕 f1493＝1.53 秒）；標籤「進水閥皮帶馬達」wash−23→spin−10（63 幀）。
+  - label-object-check `--gap`：最後一段長度不再算到片尾之後（每 3 幀取樣時片尾 13 幀被算成 15 幀而誤判；逐幀查是 13 幀 <15，與 v1 同一個片尾收畫面）。
+  - 註：這些偏移在 v1 時間軸（RUN_PROFILE=v1）也成立，但 s4／s9 會比 v1 定稿早；要完全回 v1 畫面請用 commit d172a5c 的 seg/*.py。
+- 全片關卡（249fe0b，本機＋Actions）：hook-gate 過、validate 0 error（380 warning）、layout-check 0 error（含步調：最短鏡 s4 2.57 秒、最短標籤 2.00 秒、同幕 ≤2 鏡 ≤2 標）、card-overlap 0／0、label-object-check 全片 0／0／0、--gap 0 段、--pipes 0 條不過、subject-check 0、width-check 0、pace v9q 過（0.80–0.83 秒、atempo 1.05）。
+- 渲染：`git update-ref -d refs/remotes/origin/renders/series2` 後 `push-render-assets.sh tech-type-power v2`（meta src 249fe0b、1798 幀，核對過）→ render-chunks run 48764090131（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48764090131，audio=cloud）→ renders/series2 `renders/tech-type-power.v2.mp4`。
+- 有聲檢查：tech-checks voiced run 48765942177（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48765942177，pace_args `--profile=v9q --atempo=1.05`）全綠：gates 0 個 ✖、閃爍／奇偶過、撕裂 0 幀、meta md5 c37c366e97dc277879b478dfea107450／59.93 秒／1798 幀、pace v9q 過 → out-preview/tech-type-power/merge/voiced-v2。
+- 本機成品：out-preview/tech-type-power/tech-type-power.v2.mp4（27.6 MB，h264＋aac 48k 雙聲道，平均音量 −19.2 dB）；代表幀同資料夾 tech-type-power.v2-{s2-f200,s4-f520,s5-f770,s9-f1460}.png。
