@@ -95,6 +95,7 @@ for f, r in res.get("crects", res["rects"]):   # ⑥ 用「有內容的零件」
 shells = dict((f, lst) for f, lst in res.get("shells", []))
 for f, p in fs:
     for lid, x0, y0, x1, y1 in shells.get(f, []):
+        if x0 < 0 or x1 > 1080 or y1 < 330 or y0 > 1440: continue   # 外殼不在畫面裡（鏡頭在別站）就不判
         im = Image.open(p).convert("RGB"); k = im.size[1] / 1920; dx, dy = (x1 - x0) * 0.08, (y1 - y0) * 0.08
         box = tuple(int(v * k) for v in (x0 + dx, y0 + dy, x1 - dx, y1 - dy))
         if box[2] - box[0] < 8 or box[3] - box[1] < 8: continue
