@@ -224,7 +224,7 @@ const buildJ = () => {
   actions.jWire = { type: "pulse", parts: WIRE, color: "powC", glow: 0.22, freq: 1.6, halo: 0 };
   anchors.jLed = A("jLed", [JX + 0.6, JH - 0.6, JD + 0.05], 0, -60);
   anchors.jValve = A("jValve", [JX - 2.0, JH - 0.8, -2.35], 0, -60);
-  anchors.jMotor = A("jMotor", [JX, DY + BR + 0.05, BZ], 0, -60);   // 皮帶上緣（大輪頂）
+  anchors.jMotor = A("jMotor", [R2(JX + (BR + br) / 2 + 0.05), R2((DY + MY) / 2), BZ], 0, -60);   // 皮帶右側直邊中點（看得到的那段）
   // 整站繞中心轉 −35°：右側板（半透明）朝鏡頭，看得到後下方的馬達與皮帶、右上後方的進水閥
   YAWST("j", [JX, 0, 0], -35, /^jDesk$/);
   info.J = { X: JX, CY: 4.2 };
