@@ -183,3 +183,10 @@ voiced 會跑：gates（hook-gate、validate、layout-check、card-overlap、自
 - s12 奇偶 O 最大 12 的那幾幀（1680–1721，片尾卡進場）：大位移幀的隔幀差大多 ≥ 相鄰差，屬於合法運動；1681、1693 隔幀差略小於相鄰差（18.8 對 20.1、15.1 對 17.7），研判是進場回彈；1729–1730 灰階差 <1，是雜訊。不是閃爍。
 - s2：第一次修正（標籤 start+16）在轉場中留下 12 幀頁首空白（label-object-check --gap 第 111–123 幀 12.9%）。改成 s2 換層級 zoom 提早到 start+2（鉤子大字在轉場中先退），標籤改 start+10 接上，--gap 與 layout-check 都 0。
 - 更正：前兩次回報的「label-object-check（--gap --pipes）0 錯」，實際只跑了 --gap／--pipes 段，A／B 段（壓件、引線）沒跑到。v1 在 tech-checks gates 有跑 A／B 段且通過；之後三段（預設、--gap、--pipes）都要分開跑。
+
+## 十二、v3-preview（12-11 下午，預覽用，正式版需重配）
+- 用途：只給 Andy 判斷「金手指第三版說明句方向對不對」。錄音＝videos/tech-type-ai/take/take-20261211-063605-f0152.9-reject1.orig.wav（tts-pitch.json 紀錄保持 reject1），atempo 1.12。
+- **請 Andy 聽 s7 35.2–35.9 秒「還要用液體把熱帶走」**：asr-gate 判「液體把」連續 3 字念不對（自由解碼 yongtr），本次 `--no-block` 只記錄。其他 10 幕過（s1 12%、s2 5%、s3 8%、s4 4%、s5 10%、s6 13%、s8 7%、s9 10%、s10 12%、s11 9%）。
+- preflight render 預覽跳過（tts-pitch.json 沒有這抽的收件紀錄）。
+- 渲染 run 48731911277（16 台，06:53–07:06 UTC）：1824 幀、60.80 秒、35 MB、md5 80d2fcafd2d3e07a8199024a84392881；有聲檢查 tech-checks run 48733661487。
+- 檔案：`renders/series2:renders/tech-type-ai.v3-preview.mp4`、`claude/tech-type-ai:out-preview/tech-type-ai/tech-type-ai.v3-preview.mp4`。
