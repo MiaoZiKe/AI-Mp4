@@ -101,3 +101,10 @@
 - 原速、每幕念完停 1.0 秒：全片 68.6 秒、2058 幀，s1 念完 3.63 秒。
 - render-chunks run 48746610914 → renders/series2:renders/tech-type-mobile.v3-preview.mp4，md5 f64c862754cfe6a19f4ff5ca9ac64dc4。
 - 撕裂幀 0；無聲 3 段各約 1.01–1.02 秒（24.6、48.4、58.1 秒，就是換幕停 1.0 秒那段）。
+
+## 正式版＝v3（Andy 12-11 核准「T-1 可以準備發布」）
+- 成品：renders/series2 的 renders/tech-type-mobile.v3.mp4（v3-preview 原檔複製，內容不變；素材分支 commit 44372f0）；本機 out/tech-type-mobile.v3.mp4。
+- md5 f64c862754cfe6a19f4ff5ca9ac64dc4；68.6 秒；render-chunks run 48746610914。
+- 配音：take/take-20261211-083621-f0122.4-reject1.orig.wav（金手指第三版、原速；檔名的 reject1 是腳本自動判的，Andy 已核可）。
+- 封面：videos/tech-type-mobile/cover.jpg（第 0 幀「一顆晶片憑什麼管整支手機？」，1080×1920，取自正式版 mp4；和 Actions run 48749674486 渲染的第 0 幀比對過相同）。
+- 本片工作結束，不再改片。
