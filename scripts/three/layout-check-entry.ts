@@ -154,7 +154,7 @@ export const check = (script: any) => {
       if (plan.is3D(f)) main = { x0: Math.max(0, main.x0), x1: Math.min(1080, main.x1), y0: Math.max(0, main.y0), y1: Math.min(1920, main.y1) };
       const A0 = Math.max(1, (main.x1 - main.x0) * (main.y1 - main.y0)), C = centerOf(main), AC = Math.max(1, (C.x1 - C.x0) * (C.y1 - C.y0)), what = plan.is3D(f) ? "3D 模型" : "2D 圖";
       for (const it of [...items, ...hudItems]) {
-        if (area(it.r, C) / AC > 0.01) { add(`${HE}|主素材遮擋|${it.name} 蓋到主素材（${what}）正中央`, f); occl++; }
+        if (area(it.r, C) / AC > 0.01) { add(`${HE}|主素材遮擋|${it.name} 蓋到主素材（${what}）正中央`, f); occl++; if (process.env.LC_DEBUG && f % 50 === 0) console.error("遮擋", f, it.name, JSON.stringify(it.r), JSON.stringify(main)); }
         else if (area(it.r, main) / A0 > 0.05) add(`W|主素材邊緣|${it.name} 蓋到主素材（${what}）邊緣（超過 5%，沒蓋到中央）`, f);
       }
     }

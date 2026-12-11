@@ -43,13 +43,13 @@
 - layers：rFloor、rBase、rLit、rLitS、rFoupL、rFoup、rCrate、rSvc、rBelt
 - actions：rWinGlow（閃 1.2Hz）、rSignGlow（閃 1Hz）、rLitGlow（閃 1.2Hz）、rLitSGlow（閃 1.2Hz）、rConv（arrow 流）、rRun（dot 流）、rIn（arrow 流）、rOut（dot 流）
 - anchors：rSvc、rFoup
-- info.R：{"X":760,"PADS":[[757.4,-2.6],[760,-2.6],[762.6,-2.6],[762.6,0],[760,0],[757.4,0],[757.4,2.6],[760,2.6]],"STEP":2.6,"SVX":765.8,"SVZ":0.2,"SVW":1.55,"DOORX":765.3,"CAM":{"x":762,"y":2,"z":0,"d":34,"elev":40}}
+- info.R：{"X":760,"PADS":[[757.4,-2.6],[760,-2.6],[762.6,-2.6],[762.6,0],[760,0],[757.4,0],[757.4,2.6],[760,2.6]],"STEP":2.6,"SVX":765.8,"SVZ":0.9,"SVW":1.55,"DOORX":765.3,"CAM":{"x":762,"y":2,"z":0,"d":34,"elev":40}}
 
 ## t｜IC-9 手機爆炸（x 800）
 - layers：tCase、tBoard、tSoC、tBatt、tScreen
 - actions：tSoCGlow（閃 1.6Hz）、tScrOn（閃 0.8Hz）
 - anchors：tScreen、tSoC、tBatt、tBoard
-- info.T：{"X":800,"EXPLODE":{"tScreen":3.4,"tBatt":2,"tBoard":1,"tSoC":1}}
+- info.T：{"X":800,"EXPLODE":{"tScreen":{"dy":2.4,"dz":-3.4},"tBatt":{"dy":1,"dx":4},"tBoard":{"dy":0.9},"tSoC":{"dy":0.9}}}
 
 ## j｜IC-8 測試板（x 540）
 - layers：jFloor、jBoard、jPogo、jBoardBot、jBoardTop、jSockLid、jChip、jPow、jLedOff、jLedOnA、jLedOnB、jScreen、jSim、jReal、jDiff、jPrZ、jPrO、jBga、jTopChip、jLine、jProbe、jSheet、jBack、jV0、jV1、jV2、jGate、jGateOk
