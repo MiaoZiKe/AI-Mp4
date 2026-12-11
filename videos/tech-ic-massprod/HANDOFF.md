@@ -27,3 +27,5 @@
   - 新自動檢查 `scripts/three/vis-check.py`（規格 `vis-check.json`）：540 寬抽幀量光錐最大塊 ≥40×60px、氣流每走道 ≥5 條＋對比 ≥3:1、電漿像素 ≥1500；掛進 run-v8.sh silent（--render）。用 9214e7c 版（Actions #31 抽幀）驗證：三項全擋（光錐 1×5px、氣流 0 條、電漿 232px）。
   - 清洗旋向已實測：暫建俯視版本渲染 s3 第 166、169 幀，晶粒格在畫面上逆時針轉約 32°（0.9 轉／秒 × 3 幀＝32.4°），即由 +x 轉向 −z，與薄膜螺旋（pol 角度遞減）、甩出切線（a−90）一致。
   - 段落 3 r3 抽幀：Actions tech-checks run 48708421403（#34，ci/frames/tech-ic-massprod-34）四關卡全過；頁首下空白 14 幀 0 不合格；vis-check 對 Actions 抽幀 0 不合格；成品 chk/frames-seg3-r3/（14 張＋overview.png）。
+  - 12-11 段落 3 第 3 輪（fd14512，Actions run 48708421403）：animation-director 8.0 過、reviewer 過、mechanical-engineer r2 過（電漿 9、水 8、空氣 8、蝕刻 8、射頻圖 8）→ 段落 3 通過。新自動檢查 vis-check.py（連兩輪「看不清」依 #153 寫成）。順手改（不擋）：小曝光機擋清洗站左半、石英窗／腔體標籤壓氣流線、氣流線減寬 30%、RF generator 與電漿框留空、右側氣流別穿機殼。
+  - 下一步：段落 4（s4 出貨前：切割封裝一句＋探針卡爆炸＋測試電路圖＋燈泡比喻）。
