@@ -10,4 +10,7 @@
 - 出處：s2「Analog Devices 產品文件、示意動畫」，s3「美國 PNNL 給水壓力指南、示意動畫」，s1 無。
 - 鏡位可用環境變數試（AY0/AD0…、BX0/BY0/BD0/BE0…、CX0/CY0/CD0/CE0…、標籤位置 BL1X…），預設值即定案；改了要重跑 label-object-check 與 --gap。
 - 關卡（本機＋Actions 都 0）：hook-gate 過、validate 0 error、layout-check 0 error（步調：s1 1 鏡、s2 1 鏡＋2 標籤、s3 1 鏡＋2 標籤，皆 ≥2.0 秒）、card-overlap 0／0、label-object-check 全片 0／0／0、--gap 0 段、--pipes 0 條不過。
-- 抽幀：Actions run 48742742307（r1，sha 19f7251）→ out-preview/tech-type-power/ab/r1；r2 見下。
+- 抽幀：r1 run 48742742307（sha 19f7251）→ out-preview/tech-type-power/ab/r1；r3 定稿 run 48744569271（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48744569271，sha 3d2e8fa 核對相符，Actions 關卡 0 個 ✖）→ out-preview/tech-type-power/ab/r3/frames（f0、45、125、150、190、215、235、260、290、320、345、370、400、430、460、500＋sheet.png）。
+- r1→r3 自查修：s2 原本俯角 50° 看不出電壓帶高度、下半空 → 仰角 30–33°、電壓帶加高 1.45 倍、加 2D 對照柱卡；電池貼紙發亮像白方塊 → 只亮正極片；s3 卡片減壓後指針改到綠區更深處。
+- 待審疑點：s2 螢幕翻到前方平放面積大、亮起後偏淺藍；s3 3D 壓力表在縮圖上小（主要靠下方 2D 卡讀前高後低），3D 半透明管偏淡、主要看藍色水點；s2 開頭 10 幀鉤子大字還在淡出（與 T-2 s2 同做法）。
+- 注意：Actions 同 slug 只留最新一個排隊，r2 兩次被別段擠掉（cancelled），觸發前要等佇列空。
