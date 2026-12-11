@@ -1223,7 +1223,7 @@
       "cut": true,
       "xy": [
        540,
-       1060
+       1040
       ]
      },
      {
@@ -1236,7 +1236,7 @@
       "cut": true,
       "xy": [
        540,
-       1060
+       1040
       ]
      }
     ],
@@ -1984,7 +1984,7 @@
      {
       "type": "legend",
       "at": "hot+14",
-      "until": "s7:start-2",
+      "until": "s7:start-5",
       "avoid": false,
       "x": 70,
       "y": 1260,
@@ -2071,17 +2071,17 @@
      {
       "at": "start-2",
       "dur": 1,
-      "x": 317.8,
-      "y": 5.0,
-      "d": 52.0,
+      "x": 318.5,
+      "y": 5.6,
+      "d": 38.0,
       "elev": 6
      },
      {
       "at": "wave",
       "dur": 60,
-      "x": 317.8,
-      "y": 5.3,
-      "d": 52.0,
+      "x": 318.5,
+      "y": 5.9,
+      "d": 38.0,
       "elev": 8
      }
     ],
@@ -2163,21 +2163,21 @@
       "until": "modem+46",
       "cut": true,
       "xy": [
-       300,
-       1250
+       280,
+       1335
       ]
      },
      {
       "part": "wRf",
-      "text": "射頻收發＋功率放大",
-      "en": "RF transceiver + PA",
+      "text": "射頻＋功率放大",
+      "en": "RF + power amp",
       "color": "amber",
       "at": "modem+52",
       "until": "modem+97",
       "cut": true,
       "xy": [
-       420,
-       1250
+       300,
+       1335
       ]
      },
      {
@@ -2189,8 +2189,8 @@
       "until": "modem+148",
       "cut": true,
       "xy": [
-       420,
-       1250
+       260,
+       440
       ]
      }
     ],
@@ -2201,18 +2201,18 @@
       "until": "s8:start-2",
       "avoid": false,
       "x": 640,
-      "y": 1320,
-      "cols": 2,
-      "colW": 150,
+      "y": 1245,
+      "cols": 1,
+      "colW": 300,
       "size": 30,
       "items": [
        {
-        "text": "下傳",
-        "swatch": "downC"
+        "text": "上傳（手機→塔）",
+        "swatch": "upC2"
        },
        {
-        "text": "上傳",
-        "swatch": "upC"
+        "text": "下傳（塔→手機）",
+        "swatch": "downC2"
        }
       ]
      }

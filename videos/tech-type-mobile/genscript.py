@@ -194,8 +194,8 @@ P["s3"] = {"zoom": [{"to": "office", "at": CC, "dur": 1}],
  "run": [run("dLitCpu", "acct", "s4:start"), run("dLitArt", "art", "s4:start"), run("dLitMdm", "op", "s4:start")]
         + [run(f"dHop{k}", f"near+{3 * (k - 1)}", "s4:start", 6) for k in range(1, 6)],
  "labels": [lab("aScreen", "螢幕模組", "Display module", "amber", "start+10", "start+55", xy=[LBX + 30, LB4]),
-            lab("dDie", "晶粒分區（示意）", "Die floor plan", "amber", "acct-2", "acct+43", xy=[540, LDY]),
-            lab("dSlc", "共用快取（示意）", "Shared cache", "amber", "near-4", "near+41", xy=[540, LDY])],
+            lab("dDie", "晶粒分區（示意）", "Die floor plan", "amber", "acct-2", "acct+43", xy=[540, LDY - 20]),
+            lab("dSlc", "共用快取（示意）", "Shared cache", "amber", "near-4", "near+41", xy=[540, LDY - 20])],
  "overlay": [sec("tm-office", "acct-10", "s4:start", "辦公室＝晶粒分區", "示意", y=1141, h=255, t={"acct": "acct", "art": "art", "op": "op", "near": "near", "fast": "fast"})]}
 
 # ═════ 段落 C：s4 書架（SoC 封裝剖面 → PoP 爆炸、逐件標名 → 念到「疊在」時正好疊合 → 讀寫資料一拍一拍）═════
@@ -265,24 +265,24 @@ P["s6"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
             lab("hVc", "均溫板（示意）", "Vapor chamber", "amber", "work+89", "work+134", xy=[540, LE6])],
  "overlay": [sec("tm-circuit", "start-2", CUT6, "電從電池進來，分成好幾路", "示意電路圖", y=330, h=800,
                  t={"in": "in", "split": "split", "low": "split+22", "work": "work", "nf": "work+20"}),
-             {"type": "legend", "at": "hot+14", "until": "s7:start-2", "avoid": False, "x": 70, "y": LG6, "cols": 3, "colW": 150, "size": 30,
+             {"type": "legend", "at": "hot+14", "until": "s7:start-5", "avoid": False, "x": 70, "y": LG6, "cols": 3, "colW": 150, "size": 30,
               "items": [{"text": "熱源", "swatch": "h0"}, {"text": "蒸氣", "swatch": "vapC"}, {"text": "液體", "swatch": "liqC2"}]}]}
 
 # ═════ 段落 F：s7 數據機（方塊電路圖：數據機→射頻收發器→功率放大器→天線，念到才亮；電波同心圓直線往外、越遠越淡；基地台接收燈亮、回傳一道波；通話、上網圖示念到才亮）═════
 WXS = INFO["W"]["X"]
 for lay_, a_ in [("wIcCall", "s7:call-2"), ("wIcNet", "s7:net-2")]: VIS.append(hid(lay_, T0, a_, 6))
-FX7, FY7, FD7 = float(os.environ.get("FX7", "-2.2")), float(os.environ.get("FY7", "5.0")), float(os.environ.get("FD7", "52"))
-LF7 = int(os.environ.get("LF7", "1250"))
+FX7, FY7, FD7 = float(os.environ.get("FX7", "-1.5")), float(os.environ.get("FY7", "5.6")), float(os.environ.get("FD7", "38"))
+LF7 = int(os.environ.get("LF7", "1335"))
 P["s7"] = {"zoom": [{"to": "modem", "at": CC, "dur": 1}],
  "shot": [shot("start-2", WXS + FX7, FY7, FD7, 6, 1), shot("wave", WXS + FX7, FY7 + 0.3, FD7, 8, 60)],
  "run": [run("wLampOn", "bs", "bs+20", 4), run("wLitMdm", "modem", "s8:start", 6), run("wData", "modem+6", "s8:start", 6), run("wLitRf", "modem+27", "s8:start", 6), run("wLitPa", "modem+57", "s8:start", 6),
          run("wLitAnt", "wave", "s8:start", 6), run("wWave", "wave", "s8:start", 6), run("wLampOn", "wave+26", "s8:start", 4), run("wBack", "wave+30", "s8:start", 6),
          run("wIcons", "call", "s8:start", 6), run("wIconNet", "net", "s8:start", 6)],
- "labels": [lab("wMdm", "數據機（示意）", "Modem (baseband)", "amber", "modem+1", "modem+46", xy=[300, LF7]),
-            lab("wRf", "射頻收發＋功率放大", "RF transceiver + PA", "amber", "modem+52", "modem+97", xy=[420, LF7]),
-            lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+103", "modem+148", xy=[420, LF7])],
- "overlay": [{"type": "legend", "at": "wave+30", "until": "s8:start-2", "avoid": False, "x": 640, "y": LF7 + 70, "cols": 2, "colW": 150, "size": 30,
-              "items": [{"text": "下傳", "swatch": "downC"}, {"text": "上傳", "swatch": "upC"}]}]}
+ "labels": [lab("wMdm", "數據機（示意）", "Modem (baseband)", "amber", "modem+1", "modem+46", xy=[280, LF7]),
+            lab("wRf", "射頻＋功率放大", "RF + power amp", "amber", "modem+52", "modem+97", xy=[300, LF7]),
+            lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+103", "modem+148", xy=[260, 440])],
+ "overlay": [{"type": "legend", "at": "wave+30", "until": "s8:start-2", "avoid": False, "x": 640, "y": LF7 - 90, "cols": 1, "colW": 300, "size": 30,
+              "items": [{"text": "上傳（手機→塔）", "swatch": "upC2"}, {"text": "下傳（塔→手機）", "swatch": "downC2"}]}]}
 
 # ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
 for sid_ in ["s8", "s9", "s10"]:

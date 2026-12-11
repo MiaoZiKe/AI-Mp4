@@ -569,58 +569,58 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
   Object.assign(anchors, { hVc: A("hVc", [HX + 3.5, 2.6, 0], 60, 110), hSoc: A("hSoc", [HX + 0.9, -0.26, 0], -60, 110) });
 }
 
-// ═════ 站 w：數據機 → 射頻收發器 → 功率放大器 → 天線（方塊電路圖，立在電路板上、面向鏡頭）；電波同心圓往外擴散變淡；右上基地台（鐵塔、三扇區天線、塔頂射頻單元、接收燈）═════
+// ═════ 站 w：手機裡的方塊電路圖（由下往上：數據機 → 射頻收發器 → 功率放大器 → 天線，方塊間有走線與箭頭）；手機天線發出同心圓（上傳）；右側基地台扇區朝手機回傳扇形波（下傳）═════
+// F 第 2 輪：改成直排、放大約 1.6 倍，手機外框只包住電路；拿掉大樓（不擋波前路徑）；基地台縮 10%、左移
 {
-  const WX = 320, FZ = 0.62;
-  Object.assign(palette, { mdmC: "#2FBF71", rfC: "#5B8DEF", paC: "#E8862B", antC: "#C8CED8", downC: "#3FC6E0", upC: "#2FBF71", towerS: "#8C96A6" });
+  const WX = 320, PX0 = WX - 4.2, TX = WX + 3.2, K = 0.9;
+  Object.assign(palette, { mdmC: "#1FA85E", rfC: "#3D74E0", paC: "#E8761B", antC: "#C8CED8", upC2: "#3FC6E0", downC2: "#2FBF71", towerS: "#8C96A6" });
   Object.assign(materials, { mdmB: M("std", "mdmC", { rough: 0.5, metal: 0.1 }), rfB: M("std", "rfC", { rough: 0.5, metal: 0.1 }), paB: M("std", "paC", { rough: 0.5, metal: 0.1 }),
     towerM: M("std", "towerS", { rough: 0.5, metal: 0.6, env: 0.4 }), antM: M("std", "antC", { rough: 0.3, metal: 0.8, env: 0.6 }), lampOff: M("std", "seam", { rough: 0.4, metal: 0.1 }) });
-  // 手機外殼（背板＋外框，立著面向鏡頭；裡面放電路板、天線在上緣）
-  LAY("wPhone", [10.4, 1, WX - 5.2, -0.8]);
-  P({ id: "wPhBack", layer: "wPhone", shape: "slab", size: [10.4, 10.6, 0.2], r: 0.9, pos: [WX - 5.2, 3.9, -0.9], mat: "back" });
-  P({ id: "wPhRim", layer: "wPhone", shape: "ring", size: [10.4, 10.6, 0.5], r: 0.9, wall: 0.22, pos: [WX - 5.2, 3.9, -0.6], mat: "alu" });
-  LAY("wBoard", [9, 2, WX - 5, 0]);
-  BOX("wPcb", "wBoard", WX - 9.8, WX - 0.6, -0.6, 0, -0.7, 0.6, "pcb");
-  const BLK = [["wMdm", -8.4, "mdmB"], ["wRf", -6.0, "rfB"], ["wPa", -3.6, "paB"]];
-  for (const [id, x, mat] of BLK) { BOX(`${id}B`, "wBoard", WX + x - 1.05, WX + x + 1.05, 0, 2.4, -0.6, 0.5, mat); BOX(`${id}Lid`, "wBoard", WX + x - 0.85, WX + x + 0.85, 0.2, 2.2, 0.5, 0.56, "shield");
-    PA(`${id}Pin`, "wBoard", "box", [0.12, 0.2, 0.12], [-0.6, -0.2, 0.2, 0.6].map((d) => [WX + x + d, -0.05, 0.55]), "padAu"); }
-  // 走線（銅）：數據機 → 射頻 → 功放 → 天線饋點
-  for (const [i, [x0, x1]] of [[-7.5, -6.9], [-5.1, -4.5], [-2.7, -1.5]].entries()) BOX(`wTr${i}`, "wBoard", WX + x0, WX + x1, 0.82, 0.98, 0.3, 0.6, "cu");
-  // 天線：饋點彈片＋直立輻射體＋頂端橫臂（示意）
-  BOX("wAntFeed", "wBoard", WX - 1.6, WX - 1.2, 0, 0.98, 0, 0.5, "gold"); BOX("wAntRod", "wBoard", WX - 1.48, WX - 1.32, 0.98, 7.6, 0.1, 0.4, "antM"); BOX("wAntArm", "wBoard", WX - 2.4, WX - 0.6, 7.5, 7.7, 0.1, 0.4, "antM");
-  // 基地台：兩支斜腳、橫撐、塔頂三面扇區天線、塔頂射頻單元、接收燈、往下的光纖／電源線
-  const TX = WX + 5.4; LAY("wTower", [6, 2, TX, 0]);
-  for (const sx of [-1, 1]) BOX(`wLeg${sx}`, "wTower", TX + sx * 0.8 - 0.13, TX + sx * 0.8 + 0.13, 0, 10.0, -0.13, 0.13, "towerM");
-  for (let k = 0; k < 6; k++) { const y = 1 + k * 1.6, w = 2.0 - k * 0.24; BOX(`wBr${k}`, "wTower", TX - w / 2, TX + w / 2, y, y + 0.14, -0.1, 0.1, "towerM");
-    P({ id: `wX${k}`, layer: "wTower", shape: "box", size: [0.08, 1.8, 0.08], rot: [0, 0, k % 2 ? 32 : -32], pos: [TX, y + 0.8, 0], mat: "towerM" }); }
-  for (const [i, dx] of [-0.9, 0, 0.9].entries()) BOX(`wSect${i}`, "wTower", TX + dx - 0.25, TX + dx + 0.25, 10.0, 11.8, -0.15 + (i === 1 ? 0.25 : 0), 0.15 + (i === 1 ? 0.25 : 0), "paperW");   // 三扇區天線（扁長板）
-  BOX("wRrh", "wTower", TX - 0.45, TX + 0.45, 9.0, 9.8, 0.2, 0.6, "icInk");     // 塔頂射頻單元
-  BOX("wFiber", "wTower", TX + 0.55, TX + 0.65, 0, 9.0, 0.3, 0.4, "cof");      // 光纖／電源線往下
-  SPH("wLamp", "wTower", 0.35, TX, 12.3, 0.2, "lampOff");
-  // 中間一棟大樓（示意：電波直線傳播，遇到建築會被擋、反射；這裡只當場景，不畫穿透）
-  LAY("wBldg", [3, 2, WX + 2.2, -1.5]);
-  BOX("wBldgB", "wBldg", WX + 0.6, WX + 3.8, -0.6, 7.2, -2.2, -0.8, "panelW");
-  PA("wBldgWin", "wBldg", "box", [0.55, 0.7, 0.05], Array.from({ length: 24 }, (_, i) => [WX + 1.05 + (i % 4) * 0.8, 0.2 + Math.floor(i / 4) * 1.1, -0.77]), "glassW");
-  Object.assign(palette, { panelWC: "#D6DEEA", glassWC: "#8FB3DA" }); Object.assign(materials, { panelW: M("std", "panelWC", { rough: 0.6, metal: 0.1 }), glassW: M("std", "glassWC", { rough: 0.2, metal: 0.3, env: 0.6 }) });
-  // 通話、上網兩個小圖示（念到才亮）：電話聽筒（兩端圓＋中段）、地球（球＋經緯環）
-  const IY = 5.2; LAY("wIcCall", [2, 1, WX - 7.6, 0]); LAY("wIcNet", [2, 1, WX - 4.6, 0]);
-  P({ id: "wCallMid", layer: "wIcCall", shape: "box", size: [0.4, 1.6, 0.3], rot: [0, 0, -35], pos: [WX - 7.6, IY, 0.5], mat: "mdmB" });
-  for (const d of [-1, 1]) P({ id: `wCallEnd${d}`, layer: "wIcCall", shape: "box", size: [0.8, 0.45, 0.35], rot: [0, 0, -35], pos: [R2(WX - 7.6 + d * 0.46), R2(IY + d * 0.66), 0.5], mat: "mdmB" });
-  SPH("wNetG", "wIcNet", 0.85, WX - 4.6, IY, 0.5, "rfB");
-  P({ id: "wNetEq", layer: "wIcNet", shape: "tube", size: [0.88, 0.8, 0.1], rot: [90, 0, 0], pos: [WX - 4.6, IY, 0.5], mat: "paperW" });
-  P({ id: "wNetMer", layer: "wIcNet", shape: "tube", size: [0.88, 0.8, 0.1], rot: [0, 90, 0], pos: [WX - 4.6, IY, 0.5], mat: "paperW" });
-  // 動作：方塊亮起（念到才亮）、資料點沿走線、電波（同心圓、直線往外、越遠越淡）、塔接收燈、回傳波
-  const lit = (parts, color) => ({ type: "pulse", parts, color, glow: 0.9, freq: 1.2, halo: 0.6 });
-  actions.wLitMdm = lit(["wMdmB"], "mdmC"); actions.wLitRf = lit(["wRfB"], "rfC"); actions.wLitPa = lit(["wPaB"], "paC"); actions.wLitAnt = lit(["wAntRod", "wAntArm"], "downC");
-  actions.wData = { type: "flow", layer: "wBoard", path: [[WX - 8.4, 0.9, FZ], [WX - 6.0, 0.9, FZ], [WX - 3.6, 0.9, FZ], [WX - 1.4, 0.9, FZ], [WX - 1.4, 7.4, FZ]], n: 5, size: 0.4, shape: "dot", rate: 0.8, color: "downC", track: false, rim: "#FFFFFF", rimScale: 1.35 };
-  actions.wWave = { type: "wave", from: { layer: "wBoard", p: [WX - 1.4, 7.6, 0.5] }, dir: [0, 0, 1], reach: 0.1, count: 5, r0: 0.4, spread: 115, rate: 0.55, color: "downC", width: 0.05 };
+  // 手機外殼（只包住電路）：背板＋金屬外框（標記 shell：frame-check 量主體時不算外殼）
+  LAY("wPhone", [6.4, 1, PX0, -0.8]); layers[layers.length - 1].shell = true;
+  P({ id: "wPhBack", layer: "wPhone", shape: "slab", size: [6.4, 11.4, 0.2], r: 0.8, pos: [PX0, 4.9, -0.9], mat: "back" });
+  P({ id: "wPhRim", layer: "wPhone", shape: "ring", size: [6.4, 11.4, 0.5], r: 0.8, wall: 0.22, pos: [PX0, 4.9, -0.6], mat: "alu" });
+  LAY("wBoard", [5, 2, PX0, 0]);
+  BOX("wPcb", "wBoard", PX0 - 2.5, PX0 + 2.5, -0.2, 9.0, -0.6, -0.4, "pcb");
+  const BLK = [["wMdm", 1.55, "mdmB"], ["wRf", 4.25, "rfB"], ["wPa", 6.95, "paB"]];
+  for (const [id, y, mat] of BLK) { BOX(`${id}B`, "wBoard", PX0 - 1.6, PX0 + 1.6, y - 0.95, y + 0.95, -0.4, 0.45, mat); BOX(`${id}Chip`, "wBoard", PX0 - 0.55, PX0 + 0.55, y - 0.4, y + 0.4, 0.45, 0.55, "pkg");   // 方塊上的晶片（不再用大片屏蔽蓋擋住顏色）
+    PA(`${id}Pin`, "wBoard", "box", [0.14, 0.14, 0.2], [-1.2, -0.4, 0.4, 1.2].flatMap((d) => [[PX0 + d, y - 1.02, 0.2], [PX0 + d, y + 1.02, 0.2]]), "padAu"); }
+  // 走線（銅，方塊之間）＋往上的箭頭
+  for (const [i, [y0, y1]] of [[2.5, 3.3], [5.2, 6.0], [7.9, 8.5]].entries()) {
+    BOX(`wTr${i}`, "wBoard", PX0 - 0.75, PX0 - 0.45, y0, y1, -0.4, 0.3, "cu");
+    P({ id: `wArr${i}`, layer: "wBoard", shape: "poly", pts: [[0, 0.32], [0.3, -0.05], [0.12, -0.05], [0.12, -0.32], [-0.12, -0.32], [-0.12, -0.05], [-0.3, -0.05]], size: [0.6, 0.64, 0.08], pos: [PX0 + 0.7, (y0 + y1) / 2, 0.3], mat: "icInk" });
+  }
+  // 天線：饋點＋直立輻射體＋頂端橫臂（示意）
+  BOX("wAntFeed", "wBoard", PX0 - 0.3, PX0 + 0.3, 8.5, 8.8, -0.2, 0.3, "gold"); BOX("wAntRod", "wBoard", PX0 - 0.09, PX0 + 0.09, 8.8, 10.3, -0.1, 0.2, "antM"); BOX("wAntArm", "wBoard", PX0 - 1.2, PX0 + 1.2, 10.2, 10.4, -0.1, 0.2, "antM");
+  // 基地台（縮 10%）：兩支塔腳、橫撐、斜撐、塔頂三面扇區天線、塔頂射頻單元、光纖／電源線、接收燈
+  LAY("wTower", [4, 2, TX, 0]);
+  for (const sx of [-1, 1]) BOX(`wLeg${sx}`, "wTower", TX + sx * 0.72 - 0.12, TX + sx * 0.72 + 0.12, 0, 9.0, -0.12, 0.12, "towerM");
+  for (let k = 0; k < 6; k++) { const y = 0.9 + k * 1.44, w = 1.8 - k * 0.2; BOX(`wBr${k}`, "wTower", TX - w / 2, TX + w / 2, y, y + 0.13, -0.1, 0.1, "towerM");
+    P({ id: `wX${k}`, layer: "wTower", shape: "box", size: [0.07, 1.6, 0.07], rot: [0, 0, k % 2 ? 32 : -32], pos: [TX, y + 0.72, 0], mat: "towerM" }); }
+  for (const [i, dx] of [-0.8, 0, 0.8].entries()) BOX(`wSect${i}`, "wTower", TX + dx - 0.22, TX + dx + 0.22, 9.0, 10.6, -0.15 + (i === 1 ? 0.22 : 0), 0.15 + (i === 1 ? 0.22 : 0), "paperW");
+  BOX("wRrh", "wTower", TX - 0.4, TX + 0.4, 8.1, 8.8, 0.2, 0.55, "icInk");
+  BOX("wFiber", "wTower", TX + 0.5, TX + 0.59, 0, 8.1, 0.3, 0.39, "cof");
+  SPH("wLamp", "wTower", 0.32, TX, 11.05, 0.2, "lampOff");
+  // 通話、上網小圖示（念到才亮）：放在手機與塔之間下方
+  const IY = 1.4; LAY("wIcCall", [2, 1, WX + 0.6, 0]); LAY("wIcNet", [2, 1, WX + 0.6, 0]);
+  P({ id: "wCallMid", layer: "wIcCall", shape: "box", size: [0.4, 1.6, 0.3], rot: [0, 0, -35], pos: [WX + 0.6, IY + 2.6, 0.5], mat: "mdmB" });
+  for (const d of [-1, 1]) P({ id: `wCallEnd${d}`, layer: "wIcCall", shape: "box", size: [0.8, 0.45, 0.35], rot: [0, 0, -35], pos: [R2(WX + 0.6 + d * 0.46), R2(IY + 2.6 + d * 0.66), 0.5], mat: "mdmB" });
+  SPH("wNetG", "wIcNet", 0.8, WX + 0.6, IY, 0.5, "rfB");
+  P({ id: "wNetEq", layer: "wIcNet", shape: "tube", size: [0.83, 0.75, 0.1], rot: [90, 0, 0], pos: [WX + 0.6, IY, 0.5], mat: "paperW" });
+  P({ id: "wNetMer", layer: "wIcNet", shape: "tube", size: [0.83, 0.75, 0.1], rot: [0, 90, 0], pos: [WX + 0.6, IY, 0.5], mat: "paperW" });
+  // 動作
+  const lit = (parts, color) => ({ type: "pulse", parts, color, glow: 0.45, freq: 1.2, halo: 0.5, steady: true });   // 亮起保留原色（不洗白）
+  actions.wLitMdm = lit(["wMdmB"], "mdmC"); actions.wLitRf = lit(["wRfB"], "rfC"); actions.wLitPa = lit(["wPaB"], "paC"); actions.wLitAnt = lit(["wAntRod", "wAntArm"], "upC2");
+  actions.wData = { type: "flow", layer: "wBoard", path: [[PX0 - 0.6, 1.2, 0.6], [PX0 - 0.6, 4.2, 0.6], [PX0 - 0.6, 7.0, 0.6], [PX0, 8.6, 0.6], [PX0, 10.0, 0.6]], n: 4, size: 0.42, shape: "dot", rate: 0.8, color: "upC2", track: false, rim: "#FFFFFF", rimScale: 1.35 };
+  actions.wWave = { type: "wave", from: { layer: "wBoard", p: [PX0, 10.3, 0.6] }, dir: [0, 0, 1], reach: 0.1, count: 4, r0: 0.4, spread: 50, rate: 0.6, color: "upC2", width: 0.07 };   // 上傳：手機天線發出，最大半徑約 5.4（不進標題列）
   actions.wLampOn = { type: "pulse", parts: ["wLamp"], color: "lampG", glow: 1.2, freq: 2.0, halo: 1.2 };
-  actions.wBack = { type: "wave", from: { layer: "wTower", p: [TX, 10.9, 0.6] }, dir: [0, 0, 1], reach: 0.1, count: 3, r0: 0.4, spread: 70, rate: 0.5, color: "upC", width: 0.06 };
-  actions.wIcons = { type: "pulse", parts: ["wCallMid", "wCallEnd-1", "wCallEnd1"], color: "mdmC", glow: 0.8, freq: 1.0, halo: 0.6 };
-  actions.wIconNet = { type: "pulse", parts: ["wNetG"], color: "rfC", glow: 0.8, freq: 1.0, halo: 0.6 };
-  info.W = { X: WX };
-  Object.assign(anchors, { wMdm: A("wBoard", [WX - 8.4, 1.8, 0.5], 0, 110), wRf: A("wBoard", [WX - 4.8, 1.8, 0.5], 0, 110), wAnt: A("wBoard", [WX - 1.4, 5.0, 0.4], 0, 110), wTower: A("wTower", [TX, 10.9, 0.6], 0, 110) });
+  actions.wBack = { type: "wave", from: { layer: "wTower", p: [TX - 0.8, 9.8, 0.6] }, dir: [0, 0, 1], reach: 0.1, count: 3, r0: 0.4, spread: 60, rate: 0.5, color: "downC2", width: 0.07, arcStart: 150, arc: 80 };   // 下傳：只朝手機方向的扇形弧
+  actions.wIcons = { type: "pulse", parts: ["wCallMid", "wCallEnd-1", "wCallEnd1"], color: "mdmC", glow: 0.7, freq: 1.0, halo: 0.6 };
+  actions.wIconNet = { type: "pulse", parts: ["wNetG"], color: "rfC", glow: 0.7, freq: 1.0, halo: 0.6 };
+  info.W = { X: WX, PX0, TX };
+  Object.assign(anchors, { wMdm: A("wBoard", [PX0 - 1.6, 1.55, 0.45], -60, 0), wRf: A("wBoard", [PX0 - 1.6, 5.9, 0.45], -60, 0), wAnt: A("wBoard", [PX0 - 0.6, 10.3, 0.2], -60, 0), wTower: A("wTower", [TX, 9.8, 0.6], 0, 110) });
 }
+
 // ═════ 輸出 ═════
 const model = {
   name: "示意 T-1 手機晶片：手機整機（螢幕模組、中框、電池與主機板並排、相機模組、石墨片與無線充電線圈、背蓋）；主機板上 SoC＋上疊 LPDDR、PMIC、射頻收發器與前端、UFS、屏蔽罩、天線饋點",
