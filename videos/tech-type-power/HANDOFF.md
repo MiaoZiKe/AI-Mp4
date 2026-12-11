@@ -22,3 +22,10 @@
   - 出處：s2「Analog Devices《MAX8588 智慧型手機 PMIC》、示意動畫」（research 來源 A 產品頁原標題縮短，無年份）；s3「美國 PNNL《Service Water Pressure》、示意動畫」（原標題，年份未取得）。
   - f500 歸屬：配音時間軸 s3 314–508、s4 493–664，493–507 是換幕重疊區，s4（C＋D 段）的鏡頭、站別 d、標籤「減壓閥＝晶片」都從 s4:start＝493 起；本段大樓顯示到 s4:start。黃方塊與 s4 標籤屬 C＋D 段，要延後或做過場請 C＋D 改（本段範圍內大樓沒有提早消失）。
   - 關卡（d8180ae 起本機＋Actions）：hook-gate 過、validate 0、layout-check 0、card-overlap 0、label-object-check 全片 0／0／0、--gap 0、--pipes 0。抽幀 r5 run 48749190918（sha d8180ae）→ out-preview/tech-type-power/ab/r5。
+- AB r2（視覺 s2 剩 A、B；結構 r2 全過）修（90e619c、56653b1、本 commit）：
+  - 新檢查 `videos/tech-type-power/subject-check.mjs`（#153，s2「螢幕搶過主板」r1、r2 連兩輪退）：A 主體佔比＝主體層（bMain／bRail*／bGnd）投影框聯集 ÷ 全部 3D 物件層框聯集（裁到 y190～2D 卡或字幕卡上緣），<50% 連續 ≥15 幀＝error；B 陪襯搶眼（`--frames <抽幀資料夾>` 才跑）：陪襯層（螢幕背板）框扣掉主體框後的平均亮度＞主體框＝error，略過近白中性底色。Actions 會自動跑 A。
+    校準：f29709b（r2 被退版）A 最低 10% 判不過、B 用 r6 抽幀 f235／f260／f300 螢幕比主體亮判不過；本版 A 最低 71%、B 用 r8 抽幀 6 張全過。
+  - s2：主板與板上零件獨立成 bMain 層；鏡頭拉近主板（主板＋電壓帶約七成），電池、機殼左右裁出畫面；螢幕背板改成背景層（bScrBg／bUiBg，id 結尾 Bg＝各檢查當背景），亮起只亮一圈細邊框、UI 色塊調暗；標籤移到上方背板前；跨線橋兩側加金色貫孔小圓點（結構 r2 建議）。
+  - 2D 對照卡：開頭先有電池柱虛線空位＋「電池」柱名，圖例跟電池柱同時出現（不再只露圖例與橫線）。
+  - 已知：拉近後螢幕背板上緣伸到頁首後方（被頁首蓋住），背景層、不算主素材。
+  - 關卡全 0（含 subject-check）；抽幀 r8 run 48753026985（sha 56653b1）→ out-preview/tech-type-power/ab/r8（f112、120、125、150、190、235、260、270、300）。

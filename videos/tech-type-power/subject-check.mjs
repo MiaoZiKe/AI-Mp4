@@ -4,7 +4,7 @@
 //   A. 主體佔比：每 STEP 幀取「主體層」投影外接框聯集 ÷「全部 3D 物件層」投影外接框聯集（兩者都裁到 3D 區＝x 0–1080、y 190 到當時 2D 卡上緣或字幕卡上緣），
 //      < MIN（預設 50%）連續 ≥ RUN 幀（預設 15）＝error。投影框來自 label-object-entry.ts（與 label-object-check 同一套，含 ART_FIT）。
 //   B. 陪襯搶眼（--frames 給抽幀資料夾才跑，檔名 fNNNN.png，任何縮放）：每張在 RULES 範圍內的幀，算陪襯層框（扣掉主體框）與主體框的平均亮度（Rec.709），
-//      陪襯 > 主體＝error（抽幀稀疏，每張各自判）。要裝 Python3＋Pillow。
+//      陪襯 > 主體＝error（抽幀稀疏，每張各自判）。框是外接矩形，會框到頁面淺色底：近白中性色像素（亮度 >215、色差 <28）當背景略過。要裝 Python3＋Pillow。
 // 物件層（佔比 A 的分母）排除：*Floor、*Bg（背景）；陪襯（B）可以是背景層，照樣量亮度。層 id 規則照 seg 檔命名。
 // 校準：f29709b（r2 被退版）s2 主體佔比最低約 25%、陪襯（亮起的螢幕）比主體亮 → 判不過；修後見 HANDOFF A＋B 段。
 import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url"; import { spawnSync } from "node:child_process"; import { build } from "esbuild";
@@ -15,7 +15,7 @@ const slug = args.find((a, i) => !a.startsWith("--") && !["--frames", "--step", 
 const STEP = Number(opt("--step", 3)), MIN = Number(opt("--min", 0.5)), RUN = Number(opt("--run", 15)), FR = opt("--frames", "");
 // 幕、時間（基準＝start／voice／end 或 cue，±幀）、主體層、陪襯層
 const RULES = [
-  { scene: "s2", from: "start+15", to: "end+20", subject: /^b(Main|Rail|Gnd)/, accent: /^b(ScrBg|UiBg)$/, name: "s2 主板與電壓帶" },
+  { scene: "s2", from: "start+15", to: "end+20", subject: /^b(Main|Rail|Gnd)/, accent: /^b(Screen|Ui|ScrBg|UiBg)$/, name: "s2 主板與電壓帶" },
 ];
 const d = path.join(ROOT, "videos", slug);
 const s = JSON.parse(fs.readFileSync(path.join(d, "script.json"), "utf8")); s.timeline = JSON.parse(fs.readFileSync(path.join(d, "timeline.json"), "utf8"));
@@ -63,7 +63,9 @@ for j in J:
     for y in range(int(b['y0']*k),int(b['y1']*k),2):
       for x in range(int(b['x0']*k),int(b['x1']*k),2):
         if ex and ex['x0']*k<=x<ex['x1']*k and ex['y0']*k<=y<ex['y1']*k: continue
-        r,g,bb=px[x,y];s+=0.2126*r+0.7152*g+0.0722*bb;n+=1
+        r,g,bb=px[x,y];l=0.2126*r+0.7152*g+0.0722*bb
+        if l>215 and max(r,g,bb)-min(r,g,bb)<28: continue
+        s+=l;n+=1
     return s/n if n else 0
   o.append([j['f'],lum(j['sub']),lum(j['acc'],j['sub'])])
 print(json.dumps(o))`;
