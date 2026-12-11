@@ -115,10 +115,10 @@ const stationB = () => {
     }
     actions[`b${key}`] = { type: "flow", layer: L, path: pts.map(([x, z]) => p(x, Y0 + h + 0.14, z)), n: 6, size: 0.17, shape: "dot", rate: 0.55, color: "powC", track: false, trail: 2, trailGap: 0.04, trailColor: "powC" };
   };
-  RAIL("bRailBat", "BatFlow", [[-0.45, -5.8], [1.1, -5.8], [1.1, -3.0]], 1.7, 0.32);
-  RAIL("bRailScr", "ScrFlow", [[0.8, -2.0], [0.8, 1.7]], 1.15, 0.2);
-  RAIL("bRailCam", "CamFlow", [[1.4, -2.0], [1.4, -1.3], [5.45, -1.3], [5.45, -5.5]], 0.78, 0.12);
-  RAIL("bRailCpu", "CpuFlow", [[1.6, -2.6], [3.6, -2.6], [3.6, -3.6]], 0.36, 0.55);
+  RAIL("bRailBat", "BatFlow", [[-0.45, -5.8], [1.1, -5.8], [1.1, -3.0]], 2.5, 0.32);
+  RAIL("bRailScr", "ScrFlow", [[0.8, -2.0], [0.8, 1.7]], 1.7, 0.2);
+  RAIL("bRailCam", "CamFlow", [[1.4, -2.0], [1.4, -1.3], [5.45, -1.3], [5.45, -5.5]], 1.15, 0.14);
+  RAIL("bRailCpu", "CpuFlow", [[1.6, -2.6], [3.6, -2.6], [3.6, -3.6]], 0.5, 0.55);
   // 接地回路（板上藍線、貼板；小點流回電池負極）
   LAY("bGnd", [14, 10, X, -2]);
   const GND = (k, pts) => {
@@ -131,15 +131,15 @@ const stationB = () => {
   GND("Scr", [[0.0, 1.7], [0.0, -6.8], [-0.45, -6.8]]);
   GND("Pmic", [[0.55, -2.5], [0.0, -2.5], [0.0, -6.8], [-0.45, -6.8]]);   // 電源管理晶片自己的接地（電池一接上就有迴路）
   // 零件通電發亮
-  actions.bBattOn = { type: "pulse", parts: ["bTabP", "bBattLbl"], color: "glowAC", glow: 0.7, freq: 0.02, halo: 0, steady: true };
+  actions.bBattOn = { type: "pulse", parts: ["bTabP"], color: "glowAC", glow: 0.7, freq: 0.02, halo: 0, steady: true };
   actions.bPmicOn = { type: "pulse", parts: ["bPmic"], color: "glowAC", glow: 0.9, freq: 1.0, halo: 1.4 };
   actions.bCpuOn = { type: "pulse", parts: ["bCpuDie", "bCpu"], color: "#FFFFFF", glow: 1.0, freq: 1.6, halo: 1.6 };
   actions.bCamOn = { type: "pulse", parts: ["bCamR"], color: "#6FE3FF", glow: 1.2, freq: 0.02, halo: 1.0, steady: true };
   actions.bScrOn = { type: "pulse", parts: ["bScr"], color: "screen", glow: 0.32, freq: 0.02, halo: 0, steady: true };
   info.B = { X, CY: 0.6 };
   Object.assign(anchors, {
-    bBat: A("bRailBat", p(0.3, Y0 + 1.75, -5.8), 0, -90),
-    bCamR: A("bRailCam", p(5.45, Y0 + 0.84, -3.2), 0, -90),
+    bBat: A("bRailBat", p(0.3, Y0 + 2.55, -5.8), 0, -90),
+    bCamR: A("bRailCam", p(5.45, Y0 + 1.21, -3.2), 0, -90),
   });
 };
 

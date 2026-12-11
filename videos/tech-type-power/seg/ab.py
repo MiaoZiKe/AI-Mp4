@@ -53,7 +53,7 @@ pop("bRailScr", "s2:cpu+20", 6)
 pop("bRailCam", "s2:cpu+40", 6)
 pop("bUi", "s2:cpu+26", 8)
 P["s2"] = {"zoom": [{"to": "rails", "at": "start+2", "dur": 1}],   # 鉤子大字在轉場中先退（hookOut＝本 zoom）
- "shot": cut_drift("start", (B_["X"] + E("BX0", 0.6), E("BY0", -2.4), E("BD0", 54), int(E("BE0", 30))), (B_["X"] + E("BX1", 0.6), E("BY1", -2.1), E("BD1", 53.5), int(E("BE1", 33))), 180),
+ "shot": cut_drift("start", (B_["X"] + E("BX0", 0.6), E("BY0", -2.1), E("BD0", 54), int(E("BE0", 30))), (B_["X"] + E("BX1", 0.6), E("BY1", -1.8), E("BD1", 53.5), int(E("BE1", 33))), 180),
  "run": [run("bBattOn", "batt-2", "s3:start", ramp=4), run("bBatFlow", "batt", "s3:start", ramp=4), run("bPmicOn", "batt+12", "s3:start", ramp=4), run("bGndPmic", "batt+10", "s3:start", ramp=4),
          run("bCpuFlow", "cpu", "s3:start", ramp=4), run("bGndCpu", "cpu+10", "s3:start", ramp=4), run("bCpuOn", "cpu+6", "s3:start", ramp=4),
          run("bScrFlow", "cpu+22", "s3:start", ramp=4), run("bGndScr", "cpu+32", "s3:start", ramp=4), run("bScrOn", "cpu+28", "s3:start", ramp=6),
