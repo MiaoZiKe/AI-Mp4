@@ -104,5 +104,6 @@
     - genscript 新檢查：標籤 >8 字（不含標點）＝✖。鏡位參數可用環境變數試（YCX／YCY／YCD／YCE、YPY／YPD、RPY／RPD、TAG_X／TAG_Y），預設值即定案。
     - 關卡（b2fb93a）：hook-gate 過、validate 0 error、layout-check 0 error／8 warning、card-overlap 0／0、label-object-check（--until 1800）0／0／0、--gap 0 段、--pipes 0 條不過、tech-preflight --stage=tts 通過。genscript 印的「含停頓字速 4.54 ✖」是念稿無聲估計（念稿沒動，A 段就有），配音後以 pace-check 為準。
     - 抽幀：Actions run #64（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48717032883，sha aa30ea4）→ 自查出片尾卡問題；修後 run 48717474560（sha b2fb93a）→ out-preview/tech-type-ai/F/frames；全片每幕中間一幀 run 48717525824 → out-preview/tech-type-ai/ALL/frames。
-    - 修後幀自查：片尾卡「已傳給你 ✓」靠左壓到左下角框線 → endCard 新增 replyCenter（置中）。
+    - 修後幀自查：片尾卡「已傳給你 ✓」靠左壓到左下角框線 → endCard 新增 replyCenter（置中）。驗證 run 48717869178（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48717869178，sha 760d1bc 相符）→ out-preview/tech-type-ai/F/endcard（f1776、f1794：回覆置中、不壓框、無右下重複圈）。
+    - 全片總覽 run 48717525824 實際 sha＝c7a900f（＝b2fb93a＋上級推的配音原始錄音備份，畫面同 b2fb93a）。
     - 待審疑點：s10 俯角下熱風上升點會疊在機櫃頂上方，冷熱方向在縮圖上要細看；地板大方塊斜擺後畫面左側露出地板邊；s11 冷板蓋住晶粒，供電區只在四周。
