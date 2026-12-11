@@ -1027,6 +1027,104 @@
       "dur": 1
      },
      {
+      "layer": "rFloor",
+      "at": "s1:start-40",
+      "until": "s5:start-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rFloor",
+      "at": "s8:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBase",
+      "at": "s1:start-40",
+      "until": "s5:start-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBase",
+      "at": "s8:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rLit",
+      "at": "s1:start-40",
+      "until": "s5:start-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rLit",
+      "at": "s8:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rLitS",
+      "at": "s1:start-40",
+      "until": "s5:start-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rLitS",
+      "at": "s8:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rFoup",
+      "at": "s1:start-40",
+      "until": "s5:start-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rFoup",
+      "at": "s8:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCrate",
+      "at": "s1:start-40",
+      "until": "s5:start-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCrate",
+      "at": "s8:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSvc",
+      "at": "s1:start-40",
+      "until": "s5:start-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSvc",
+      "at": "s8:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "aFloor",
       "at": "s1:start-40",
       "until": "s10:start+400",
@@ -3853,29 +3951,29 @@
      {
       "layer": "pStiff",
       "at": "s4:start+94",
-      "until": "s4:start+184",
-      "dur": 8,
+      "until": "s4:start+186",
+      "dur": 6,
       "dy": 3.3
      },
      {
       "layer": "pPCB",
       "at": "s4:start+94",
-      "until": "s4:start+184",
-      "dur": 8,
+      "until": "s4:start+186",
+      "dur": 6,
       "dy": 2.5
      },
      {
       "layer": "pNeedle",
       "at": "s4:start+94",
-      "until": "s4:start+184",
-      "dur": 8,
+      "until": "s4:start+186",
+      "dur": 6,
       "dy": 1
      },
      {
       "layer": "pFrame",
       "at": "s4:start+94",
-      "until": "s4:start+184",
-      "dur": 8,
+      "until": "s4:start+186",
+      "dur": 6,
       "opacity": 0.12
      },
      {
@@ -3887,16 +3985,16 @@
      {
       "layer": "pTHead",
       "at": "s4:start+92",
-      "until": "s4:start+186",
+      "until": "s4:start+188",
       "dur": 8,
       "dy": 4.0,
       "opacity": 0.0
      },
      {
       "layer": "pTHead",
-      "at": "s4:start+186",
+      "at": "s4:start+188",
       "dur": 8,
-      "opacity": 0.75
+      "opacity": 0.45
      },
      {
       "layer": "pChuck",
@@ -3914,9 +4012,9 @@
      },
      {
       "layer": "pChuck",
-      "at": "s4:start+194",
+      "at": "s4:start+192",
       "until": "s10:start+400",
-      "dur": 6,
+      "dur": 5,
       "dy": 0.45
      },
      {
@@ -3960,6 +4058,125 @@
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
+     },
+     {
+      "layer": "rLit",
+      "at": "s1:start-40",
+      "until": "s5:spec",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "rLitS",
+      "at": "s1:start-40",
+      "until": "s6:layout",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "rCrate",
+      "at": "s1:start-40",
+      "until": "s6:pack",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "rCrate",
+      "at": "s1:start-40",
+      "until": "s6:pack",
+      "dur": 10,
+      "dy": 4.0
+     },
+     {
+      "layer": "rCrate",
+      "at": "s6:pack+9",
+      "until": "s6:pack+12",
+      "dur": 3,
+      "dy": 0.06
+     },
+     {
+      "layer": "rFoup",
+      "at": "s5:blue",
+      "until": "s10:start+400",
+      "dur": 14,
+      "dx": 2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:layout+0",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": 2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:layout+8",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dz": 2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:layout+16",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": -2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:tape+0",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dx": -2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:tape+6",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dz": 2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:tape+12",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dx": 2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:tape+18",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dx": 2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:svc",
+      "until": "s10:start+400",
+      "dur": 16,
+      "dx": 2.3
+     },
+     {
+      "layer": "rCrate",
+      "at": "s6:svc",
+      "until": "s10:start+400",
+      "dur": 16,
+      "dx": 2.3
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:svc+16",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "rCrate",
+      "at": "s6:svc+16",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 4
      }
     ]
    },
@@ -4722,20 +4939,20 @@
      },
      {
       "id": "pCurA",
-      "at": "start+200",
-      "ramp": 12,
+      "at": "start+196",
+      "ramp": 2,
       "until": "s5:start"
      },
      {
       "id": "pCurB",
-      "at": "start+200",
-      "ramp": 12,
+      "at": "start+196",
+      "ramp": 2,
       "until": "s5:start"
      },
      {
       "id": "pCurC",
-      "at": "start+200",
-      "ramp": 12,
+      "at": "start+196",
+      "ramp": 2,
       "until": "s5:start"
      },
      {
@@ -4764,9 +4981,9 @@
      },
      {
       "id": "pNdlGlow",
-      "at": "start+108",
+      "at": "start+106",
       "ramp": 12,
-      "until": "start+153"
+      "until": "start+151"
      },
      {
       "id": "pStiffGlow",
@@ -4776,7 +4993,7 @@
      },
      {
       "id": "pPogoGlow",
-      "at": "start+200",
+      "at": "start+196",
       "ramp": 12,
       "until": "s5:start"
      }
@@ -4813,8 +5030,8 @@
       "text": "探針",
       "en": "Probe needles",
       "color": "coral",
-      "at": "start+108",
-      "until": "start+153",
+      "at": "start+106",
+      "until": "start+151",
       "cut": true,
       "xy": [
        216,
@@ -4826,8 +5043,8 @@
       "text": "晶粒焊墊",
       "en": "Die pads",
       "color": "blue",
-      "at": "start+156",
-      "until": "start+201",
+      "at": "start+154",
+      "until": "start+199",
       "cut": true,
       "xy": [
        216,
@@ -4946,25 +5163,67 @@
     ],
     "shot": [
      {
-      "at": "start",
+      "at": "start-1",
       "dur": 1,
-      "x": 660,
-      "y": 7.5,
-      "d": 62.0,
-      "elev": 18
+      "x": 760.8,
+      "y": -3.0,
+      "d": 33.0,
+      "elev": 46
      },
      {
-      "at": "start+45",
-      "dur": 90,
-      "x": 660,
-      "y": 7.0,
-      "d": 56.0,
-      "elev": 18
+      "at": "start+50",
+      "dur": 60,
+      "x": 761.0,
+      "y": -3.0,
+      "d": 35.0,
+      "elev": 44
      }
     ],
-    "run": [],
+    "run": [
+     {
+      "id": "rConv",
+      "at": "s5:start",
+      "ramp": 12,
+      "until": "s8:start"
+     },
+     {
+      "id": "rLitGlow",
+      "at": "spec",
+      "ramp": 12,
+      "until": "s6:start"
+     }
+    ],
     "labels": [],
-    "overlay": []
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mp-flow",
+      "at": "start",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "晶片九關：誰來做？",
+      "tag": "示意",
+      "t": {
+       "not": {
+        "at": "not"
+       },
+       "all": {
+        "at": "all"
+       },
+       "spec": {
+        "at": "spec"
+       },
+       "blue": {
+        "at": "blue"
+       }
+      },
+      "cut": true
+     }
+    ]
    },
    "durationSec": 5.89,
    "holdSec": 0.55,
@@ -5027,24 +5286,75 @@
     "shot": [
      {
       "at": "start",
-      "dur": 1,
-      "x": 660,
-      "y": 7.5,
-      "d": 62.0,
-      "elev": 18
+      "dur": 50,
+      "x": 762.2,
+      "y": -3.0,
+      "d": 37.0,
+      "elev": 42
      },
      {
-      "at": "start+45",
-      "dur": 90,
-      "x": 660,
-      "y": 7.0,
-      "d": 56.0,
-      "elev": 18
+      "at": "svc-10",
+      "dur": 30,
+      "x": 763.4,
+      "y": -2.8,
+      "d": 37.0,
+      "elev": 38
      }
     ],
-    "run": [],
+    "run": [
+     {
+      "id": "rLitSGlow",
+      "at": "layout",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "rWinGlow",
+      "at": "svc+16",
+      "ramp": 12,
+      "until": "s8:start"
+     },
+     {
+      "id": "rSignGlow",
+      "at": "svc+16",
+      "ramp": 12,
+      "until": "s8:start"
+     }
+    ],
     "labels": [],
-    "overlay": []
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mp-turn",
+      "at": "start",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "後段整包：統包",
+      "tag": "示意",
+      "t": {
+       "layout": {
+        "at": "layout"
+       },
+       "tape": {
+        "at": "tape"
+       },
+       "pack": {
+        "at": "pack"
+       },
+       "svc": {
+        "at": "svc"
+       },
+       "turn": {
+        "at": "turn"
+       }
+      },
+      "cut": true
+     }
+    ]
    },
    "durationSec": 6.28,
    "holdSec": 0.55,
@@ -5102,15 +5412,22 @@
     ],
     "shot": [
      {
-      "at": "start",
+      "at": "start-1",
       "dur": 1,
-      "x": 660,
-      "y": 7.5,
-      "d": 62.0,
-      "elev": 18
+      "x": 767.9,
+      "y": -1.8,
+      "d": 30.0,
+      "elev": 30
      }
     ],
-    "run": [],
+    "run": [
+     {
+      "id": "rOut",
+      "at": "tape",
+      "ramp": 12,
+      "until": "s8:start"
+     }
+    ],
     "labels": [],
     "overlay": [
      {
