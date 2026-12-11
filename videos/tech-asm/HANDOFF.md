@@ -68,6 +68,8 @@ node scripts/three/frames-dump.mjs tech-asm <dir> 0,52,140 --scale 0.5          
   - 時間（無聲 A 版）：s1 0–102（一鏡不動）、s2 102–215（一鏡慢推）、s3 215–415（深溝一鏡＋XC＝s3:end+6＝400 切回反應腔）、拆開 X0＝402、組 404／464／524／584、組回 R＝644、推近 645–659、A 氣體 s5:gasA（650）起、停到 ABEND＝s5:stick−2（692）。詳見 storyboard_acceptance.md「段 A／B 時間」。
   - 鏡位環境變數：AB_HOOK／AB_CAB1／AB_CAB2／AB_TR1／AB_TR2／AB_WIDE／AB_CLOSE（"x,y,d,仰角"），預設即定案；y 調小＝物件往上。
   - 2D 卡：as-ab-five（s1，五大 LOGO＋問號）、as-ab-name（s2，ASM LOGO＋荷蘭國旗＋先藝科技）、as-ab-trench（s3，厚度條）、as-ab-xpl（s3 尾～s5 頭，爆炸零件表 2×2）。
+  - 關卡（段 A／B 提交 310d851，全片含段 E／F）：hook-gate 過、validate 0 error、layout-check 0 error（s1 1 鏡 3.40 秒、s2 1 鏡 3.77 秒、s3 2 鏡最短 6.17 秒、標籤最短 2.20 秒）、card-overlap 0、label-object-check 0／0／0、--gap 0 段、--pipes 0 條。
+  - 抽幀：Actions tech-checks run #154（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48878250795，sha da591d4＝310d851＋段 E／F，段 A／B 檔相同；gates 全過）→ out-preview/tech-asm/A（f0–f380 共 11 張＋sheet.png）、B（f402–f692 共 13 張＋sheet.png）。
   - 共用工作樹注意：三段在同一個工作樹平行改，跑 genscript 時別段半成品會讓整支報錯。段 A／B 是在暫存 worktree（HEAD＋只換本段檔）跑關卡與抽幀、提交本段檔＋當時重產的 model／script／timeline，別段的未提交改動沒動到；各段提交前請自己重跑 run-v2.sh silent 重產再提交。
 
 ## CEO（ASM 製作室）進度備忘（12-11 晚）
