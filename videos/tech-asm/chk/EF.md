@@ -53,3 +53,4 @@ hook-gate 過；validate 0 error；layout-check 0 error；card-overlap 0 error�
 - 步調實測（A）：s11 1 鏡 5.00 秒、標籤「螢幕小點」2.50 秒、問號 who−8 到換幕 2.0 秒；s12 1 鏡 9.40 秒、標籤「驅動晶片」5.33 秒。（B）：s11 1 鏡 3.97 秒、標籤 3.70 秒；s12 1 鏡 10.87 秒。全片 A 71.03 秒、B 71.47 秒。
 - 關卡（工作樹＝origin HEAD＋本段檔；s1 已照 script.md 改「主打」只為讓 genscript 能跑，那段沒提交）：A、B 都是 hook-gate 過、validate 0 error、layout-check 0 error、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0；最後回到 A 版。
 - 待審：A 版 s11 整組偏小（要容納晶圓、面板、問號三件，d 38）；s12 前段（start→next）面板已亮、驅動晶片未亮。
+- r2 抽幀：Actions tech-checks run 48882922081（分支 ci/tech-asm-ef-r2＝a688a88＋重產共用產出，gates 6 項全過）→ out-preview/tech-asm/EF/r2/frames（19 幀＋sheet.png）。自己看過：A 版 s11 像素一列列亮、問號在面板右下；s12 驅動晶片和標籤看得清楚；s9 結尾膜是琥珀色；s10 出處已改。
