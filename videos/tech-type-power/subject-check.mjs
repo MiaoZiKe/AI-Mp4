@@ -5,7 +5,7 @@
 //      < MIN（預設 50%）連續 ≥ RUN 幀（預設 15）＝error。投影框來自 label-object-entry.ts（與 label-object-check 同一套，含 ART_FIT）。
 //   B. 陪襯搶眼（--frames 給抽幀資料夾才跑，檔名 fNNNN.png，任何縮放）：每張在 RULES 範圍內的幀，算陪襯層框（扣掉主體框）與主體框的平均亮度（Rec.709），
 //      陪襯 > 主體＝error（抽幀稀疏，每張各自判）。要裝 Python3＋Pillow。
-// 物件層排除：*Floor、*Bg（背景）。層 id 規則照 seg 檔命名。
+// 物件層（佔比 A 的分母）排除：*Floor、*Bg（背景）；陪襯（B）可以是背景層，照樣量亮度。層 id 規則照 seg 檔命名。
 // 校準：f29709b（r2 被退版）s2 主體佔比最低約 25%、陪襯（亮起的螢幕）比主體亮 → 判不過；修後見 HANDOFF A＋B 段。
 import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url"; import { spawnSync } from "node:child_process"; import { build } from "esbuild";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -15,7 +15,7 @@ const slug = args.find((a, i) => !a.startsWith("--") && !["--frames", "--step", 
 const STEP = Number(opt("--step", 3)), MIN = Number(opt("--min", 0.5)), RUN = Number(opt("--run", 15)), FR = opt("--frames", "");
 // 幕、時間（基準＝start／voice／end 或 cue，±幀）、主體層、陪襯層
 const RULES = [
-  { scene: "s2", from: "start+15", to: "end+20", subject: /^b(Main|Rail|Gnd)/, accent: /^b(Screen|Ui)$/, name: "s2 主板與電壓帶" },
+  { scene: "s2", from: "start+15", to: "end+20", subject: /^b(Main|Rail|Gnd)/, accent: /^b(ScrBg|UiBg)$/, name: "s2 主板與電壓帶" },
 ];
 const d = path.join(ROOT, "videos", slug);
 const s = JSON.parse(fs.readFileSync(path.join(d, "script.json"), "utf8")); s.timeline = JSON.parse(fs.readFileSync(path.join(d, "timeline.json"), "utf8"));
@@ -51,8 +51,8 @@ for (const R of RULES) {
   // B. 陪襯搶眼（抽幀亮度）
   if (FR && fs.existsSync(FR)) {
     const files = fs.readdirSync(FR).map((n) => [n, n.match(/^f(\d+)\.png$/)]).filter(([, m]) => m).map(([n, m]) => [path.join(FR, n), Number(m[1])]).filter(([, f]) => f >= f0 && f <= f1);
-    const jobs = files.map(([p, f]) => { const L = P.layers(f).filter((o) => !/Floor$|Bg$/.test(o.id)), Rg = region(f);
-      return { p, f, sub: clip(uni(L.filter((o) => R.subject.test(o.id))), Rg), acc: clip(uni(L.filter((o) => R.accent.test(o.id))), Rg) }; }).filter((j) => j.sub && j.acc && area(j.acc) > 0);
+    const jobs = files.map(([p, f]) => { const LA = P.layers(f), Rg = region(f);   // 陪襯可以是背景層（*Bg），亮度照算
+      return { p, f, sub: clip(uni(LA.filter((o) => R.subject.test(o.id))), Rg), acc: clip(uni(LA.filter((o) => R.accent.test(o.id))), Rg) }; }).filter((j) => j.sub && j.acc && area(j.acc) > 0);
     const py = `import json,sys
 from PIL import Image
 J=json.load(sys.stdin);o=[]

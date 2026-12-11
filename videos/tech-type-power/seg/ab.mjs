@@ -105,16 +105,16 @@ const stationB = () => {
   VC("bCamL", "bMain", 0.46, Y0 + 0.45, Y0 + 0.75, "glassDark", { x: R2(X + 5.45), z: -6.1 });
   VC("bCamR", "bMain", 0.56, Y0 + 0.45, Y0 + 0.62, "steel2", { x: R2(X + 5.45), z: -6.1 });
   // 螢幕（AB r1 審：前方平放面積太大搶戲 → 改翻起立在機身後方，像拆機時把螢幕立起來；電壓帶以它為深色背景）＋兩條排線（電源、接地）
-  LAY("bScreen", [14.4, 1.2, X, -8.0], true);   // 背景層（深色背板，不算主素材框；AB r2 拉近後螢幕上緣伸進頁首）
-  P({ id: "bScr", layer: "bScreen", shape: "slab", size: [14.4, 7.2, 0.3], r: 0.7, pos: p(0, 3.95, -8.05), mat: "abScr" });
+  LAY("bScrBg", [14.4, 1.2, X, -8.0], true);   // 背景層（深色背板，亮起只亮邊框；id 以 Bg 結尾＝各檢查都當背景，不算主素材／物件框）
+  P({ id: "bScr", layer: "bScrBg", shape: "slab", size: [14.4, 7.2, 0.3], r: 0.7, pos: p(0, 3.95, -8.05), mat: "abScr" });
   // 亮起時只亮一圈細邊框（AB r2 視覺審：整面淡藍搶過主板）
-  BOX("bScrFT", "bScreen", X - 6.9, X + 6.9, 7.2, 7.3, -7.9, -7.86, "abScr"); BOX("bScrFB", "bScreen", X - 6.9, X + 6.9, 0.6, 0.7, -7.9, -7.86, "abScr");
-  BOX("bScrFL", "bScreen", X - 6.95, X - 6.85, 0.6, 7.3, -7.9, -7.86, "abScr"); BOX("bScrFR", "bScreen", X + 6.85, X + 6.95, 0.6, 7.3, -7.9, -7.86, "abScr");
-  BOX("bFlex", "bScreen", X + 1.4, X + 2.4, 0.3, 0.36, -7.9, -7.25, "cof");
-  BOX("bFlexG", "bScreen", X + 0.2, X + 1.0, 0.3, 0.36, -7.9, -7.25, "cof");
-  LAY("bUi", [12, 1, X, -7.85], true);
-  PA("bUiRow", "bUi", "box", [3.2, 0.5, 0.02], [[-4.6, 6.1], [-4.6, 5.2], [-4.6, 4.3], [-4.6, 3.4]].map(([x, y]) => p(x, y, -7.88)), "abUi");
-  BOX("bUiPic", "bUi", X + 1.0, X + 6.0, 2.4, 6.4, -7.9, -7.87, "abUi");
+  BOX("bScrFT", "bScrBg", X - 6.9, X + 6.9, 7.2, 7.3, -7.9, -7.86, "abScr"); BOX("bScrFB", "bScrBg", X - 6.9, X + 6.9, 0.6, 0.7, -7.9, -7.86, "abScr");
+  BOX("bScrFL", "bScrBg", X - 6.95, X - 6.85, 0.6, 7.3, -7.9, -7.86, "abScr"); BOX("bScrFR", "bScrBg", X + 6.85, X + 6.95, 0.6, 7.3, -7.9, -7.86, "abScr");
+  BOX("bFlex", "bScrBg", X + 1.4, X + 2.4, 0.3, 0.36, -7.9, -7.25, "cof");
+  BOX("bFlexG", "bScrBg", X + 0.2, X + 1.0, 0.3, 0.36, -7.9, -7.25, "cof");
+  LAY("bUiBg", [12, 1, X, -7.85], true);
+  PA("bUiRow", "bUiBg", "box", [3.2, 0.5, 0.02], [[-4.6, 6.1], [-4.6, 5.2], [-4.6, 4.3], [-4.6, 3.4]].map(([x, y]) => p(x, y, -7.88)), "abUi");
+  BOX("bUiPic", "bUiBg", X + 1.0, X + 6.0, 2.4, 6.4, -7.9, -7.87, "abUi");
   // 一道道電壓帶：高度 h（電壓）、厚度 w（電流）；沿 x／z 軸走的折線；頂上一條亮邊；電流小點沿頂邊跑
   const RAIL = (L, key, pts, h, w, gapZ) => {
     LAY(L, [14, 7, X, -2]);

@@ -9,7 +9,7 @@
 - info.A：{"X":0,"CY":2,"RH":3.4}
 
 ## b｜s2 手機透視：電池一路電→電源管理晶片→多路不同電壓（段 ab）
-- layers：bPhone、bMain、bScreen、bUi、bRailBat、bRailScr、bRailCam、bRailCpu、bGnd
+- layers：bPhone、bMain、bScrBg、bUiBg、bRailBat、bRailScr、bRailCam、bRailCpu、bGnd
 - actions：bBatFlow、bScrFlow、bCamFlow、bCpuFlow、bGndPmic、bGndCpu、bGndCam、bGndScr、bBattOn、bPmicOn、bCpuOn、bCamOn、bScrOn
 - anchors：bBat、bCamR
 - info.B：{"X":100,"CY":0.6}
