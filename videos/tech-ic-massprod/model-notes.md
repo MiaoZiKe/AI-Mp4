@@ -1,6 +1,6 @@
 # tech-ic-massprod model 速查（gen-model.mjs 產生，勿手改）
 
-零件 984、層 155、動作 56、錨點 68。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
+零件 1100、層 160、動作 63、錨點 68。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
 鏡頭建議（info.<站>.CAM：x, y, z, d, elev）；rotate 角度型動作的移動時間＝run 的 ramp 幀數（預設 THEME_3D.ops.ramp），開車、飛檔案建議 ramp 24–45。
 
 ## k｜IC-9 鉤子晶圓（x 600）
@@ -10,10 +10,10 @@
 - info.K：{"X":600,"WAFER":[600,9.8,-5,8.2],"CHIP":[600,2.25,3],"CAM":{"x":600,"y":3,"z":0,"d":14,"elev":12}}
 
 ## l｜IC-9 曝光機（x 660）
-- layers：lFloor、lBase、lStage、lWafA、lExpA0、lExpA1、lExpA2、lExpA3、lExpA4、lExpA5、lWafB、lExpB0、lExpB1、lExpB2、lExpB3、lExpB4、lExpB5、lForkA、lForkB、lPodIn、lPodOut、lFrame、lLens、lMask、lSrc、lBeam、lSpot、lOrder
-- actions：lSpotGlow（閃 3Hz）
+- layers：lFloor、lBase、lStage、lPins、lWafA、lExpA0、lExpA1、lExpA2、lExpA3、lExpA4、lExpA5、lWafB、lExpB0、lExpB1、lExpB2、lExpB3、lExpB4、lExpB5、lForkA、lForkB、lXfer、lPodIn、lPodOut、lFrame、lLens、lMask、lSrc、lCab、lCabX、lBeam、lSpot、lRayX、lRaySpot
+- actions：lPhoton（dot 流）、lSpotGlow（閃 3Hz）、lRayFlow（dot 流）、lRayFlowL（dot 流）、lRayFlowR（dot 流）、lSrcBlink（閃 2Hz）、lMaskScan（vibrate）、lLensGlow（閃 1.5Hz）
 - anchors：lSrc、lMask、lLens、lStage、lPodIn、lPodOut、lBeam
-- info.L：{"X":660,"WY":2.62,"WR":3,"DS":0.6,"CELLS":[[-0.6,-0.3],[0,-0.3],[0.6,-0.3],[0.6,0.3],[0,0.3],[-0.6,0.3]],"PODX":10.2,"EXPLODE":{"lSrc":5.5,"lMask":3.6,"lLens":2.2},"CAM":{"x":660,"y":8,"z":0,"d":50,"elev":18}}
+- info.L：{"X":660,"WY":2.62,"WY2":2.92,"WR":3,"DS":0.6,"CELLS":[[-0.6,-0.3],[0,-0.3],[0.6,-0.3],[0.6,0.3],[0,0.3],[-0.6,0.3]],"PODX":10.2,"EXPLODE":{"lSrc":7.6,"lMask":3.6,"lLens":2.2},"CAM":{"x":660,"y":8,"z":0,"d":50,"elev":18}}
 
 ## j｜IC-8 測試板（x 540）
 - layers：jFloor、jBoard、jPogo、jBoardBot、jBoardTop、jSockLid、jChip、jPow、jLedOff、jLedOnA、jLedOnB、jScreen、jSim、jReal、jDiff、jPrZ、jPrO、jBga、jTopChip、jLine、jProbe、jSheet、jBack、jV0、jV1、jV2、jGate、jGateOk

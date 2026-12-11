@@ -1103,35 +1103,53 @@ CHIP("kCh", "kChip", KX, 1.72, 3, 3.2, 3.2);
 }
 LAY("kPass", [6, 6, KX + 1, 3]);
 OUTLINE("kPassRing", "kPass", KX - 2.15, KX + 2.15, 0.85, 5.15, 1.73, 0.12, "okLamp");
-VC("kLampPost", "kPass", 0.14, 0, 3.6, "steel2", { x: KX + 3.0, z: 3.8 });
-VC("kLampBase", "kPass", 0.45, 0, 0.18, "dark", { x: KX + 3.0, z: 3.8 });
-SPH("kLamp", "kPass", 0.42, KX + 3.0, 3.95, 3.8, "lampG");
-VT("kLampCage", "kPass", 0.5, 0.44, 3.6, 3.75, "steel2", { x: KX + 3.0, z: 3.8 });
+// IC-8 片尾的過關門（兩柱＋橫樑＋門頂綠燈＋門下綠色通道），站在展示台後面
+for (const sx of [-1, 1]) { BOX(`kGateP${sx}`, "kPass", KX + sx * 3.2 - 0.3, KX + sx * 3.2 + 0.3, 0, 4.0, 0.3, 0.9, "dark"); BOX(`kGatePF${sx}`, "kPass", KX + sx * 3.2 - 0.5, KX + sx * 3.2 + 0.5, 0, 0.2, 0.1, 1.1, "steel2"); }
+BOX("kGateTop", "kPass", KX - 3.6, KX + 3.6, 4.0, 4.6, 0.2, 1.0, "steel2");
+SPH("kLamp", "kPass", 0.42, KX, 5.05, 0.6, "lampG");
+VT("kLampCage", "kPass", 0.5, 0.44, 4.6, 4.75, "steel2", { x: KX, z: 0.6 });
+BOX("kGateWay", "kPass", KX - 2.9, KX + 2.9, 0.02, 0.08, 0.3, 0.9, "okLamp");
 actions.kPassGlow = { type: "pulse", parts: ["kLamp", ...idsOf("kPass").filter((q) => q.startsWith("kPassRing"))], color: "lampG", glow: 1.6, freq: 0.6, halo: 1.6 };
 actions.kScan = { type: "flow", layer: "kWafer", path: [[KX - 7.2, KWY + 2.4, KWZ + 0.3], [KX + 7.2, KWY + 2.4, KWZ + 0.3]], n: 3, size: 0.38, shape: "dot", rate: 0.35, color: "lampG", track: false };
 actions.kScan2 = { type: "flow", layer: "kWafer", path: [[KX + 6.6, KWY - 3.2, KWZ + 0.3], [KX - 6.6, KWY - 3.2, KWZ + 0.3]], n: 3, size: 0.38, shape: "dot", rate: 0.3, color: "lampG", track: false, phase: 0.4 };
 info.K = { X: KX, WAFER: [KX, KWY, KWZ, KWR], CHIP: [KX, 2.25, 3], CAM: cam(KX, 3, 0, 14, 12) };
 
-// ═════ IC-9 站 l：曝光機（x 660）：由上到下 光源 → 光罩台＋光罩 → 投影鏡組 → 晶圓台；左右晶圓盒送入送出 ═════
-// 結構示意（透射式掃描曝光機，research.md #5）：光沿直線往下，經光罩後由投影鏡組收斂成光錐，落在晶圓上一小格；晶圓台逐格移動。
+// ═════ IC-9 站 l：曝光機（x 660）：由上到下 光源 → 光罩台＋光罩 → 投影鏡組 → 晶圓台；左右晶圓盒＋送片叉送入送出 ═════
+// 結構示意（透射式掃描曝光機，research.md #5）：光沿直線往下，經光罩後在投影鏡組內收斂成光錐，落在晶圓上一小格；晶圓台逐格移動。
+// r2（CHK 第 1 輪）：機架改兩支後柱＋懸臂托板（前方留給送片叉手臂）；光罩圖案與護膜改到朝鏡組的底面（M1）；光源電纜拆成固定層＋爆炸時才出現的延長段（M2）；
+//   晶圓盒外殼 cx±3.4、朝機台那面開口、最下層槽口與送片叉手臂高度開口（M5）；送片叉兩支叉齒沿 x、伸出晶圓兩邊、腕座＋手臂＋前方導軌滑座（M6）；頂升針三支。
 const LX = 660;
 FLOOR("l", LX);
-const WY = 2.62;   // 晶圓上表面高度（台上、盒內同一高度，送入送出走水平）
+const WY = 2.62;   // 晶圓在吸盤上時的上表面高度
+const EXPL = { lSrc: 7.6, lMask: 3.6, lLens: 2.2 };   // 爆炸距離（光源多拆開一點：光源與光罩台之間要放得下「光罩台＋光罩」標籤）
+const WY2 = WY + 0.3;   // 搬運高度：送片叉托著、晶圓盒槽位（頂升針把晶圓抬到這裡，叉子才伸得進去）
+Object.assign(palette, { edgeC: "#2B3446", rayC: "#5B2EE6" });
+Object.assign(materials, { edge: M("std", "edgeC", { rough: 0.6, metal: 0.2 }), ray: glowM("rayC", 0.85, 1.4), rayDot: glowM("spotC", 0.98, 1.6), beamHalo: glowM("beamHC", 0.1, 0.6) });
+// 暗描邊：方塊 12 條邊各一支細條（淺藍灰機殼和淺色背景分得開）
+const EDGE = (id, layer, x0, x1, y0, y1, z0, z1, t = 0.06) => {
+  for (const y of [y0, y1]) for (const z of [z0, z1]) BOX(`${id}Ex${y}${z}`, layer, x0, x1, y - t / 2, y + t / 2, z - t / 2, z + t / 2, "edge");
+  for (const x of [x0, x1]) for (const z of [z0, z1]) BOX(`${id}Ey${x}${z}`, layer, x - t / 2, x + t / 2, y0, y1, z - t / 2, z + t / 2, "edge");
+  for (const x of [x0, x1]) for (const y of [y0, y1]) BOX(`${id}Ez${x}${y}`, layer, x - t / 2, x + t / 2, y - t / 2, y + t / 2, z0, z1, "edge");
+};
 // 底座（花崗岩基座＋防震腳＋兩條導軌＋線性馬達定子）：不動
 LAY("lBase", [13, 9, LX, 0]);
 BOX("lGran", "lBase", LX - 6.2, LX + 6.2, 0.35, 1.2, -4.2, 4.2, "dark");
 PA("lFoot", "lBase", "cyl", [0.45, 0.35], [[-5.6, -3.6], [5.6, -3.6], [-5.6, 3.6], [5.6, 3.6]].map(([x, z]) => [R2(LX + x), 0.175, z]), "rubber", { rot: V });
 for (const z of [-2.2, 2.2]) { BOX(`lRail${z}`, "lBase", LX - 5, LX + 5, 1.2, 1.45, z - 0.25, z + 0.25, "steel2"); BOX(`lStator${z}`, "lBase", LX - 5, LX + 5, 1.2, 1.32, z * 1.32 - 0.3, z * 1.32 + 0.3, "band"); }
 BOX("lGranBand", "lBase", LX - 6.2, LX + 6.2, 0.9, 1.0, 4.2, 4.22, "mark");
-// 晶圓台（逐格移動那一層）：移動台、四個滑塊、位置感測頭、吸盤（真空孔一圈）
+// 晶圓台（逐格移動那一層）：移動台、四個滑塊、位置感測頭、吸盤（一圈真空孔、外緣）
 LAY("lStage", [7, 7, LX, 0]);
-BOX("lStgB", "lStage", LX - 3.4, LX + 3.4, 1.45, 2.1, -3.0, 3.0, "mach");
+BOX("lStgB", "lStage", LX - 3.4, LX + 3.4, 1.45, 2.1, -3.0, 3.0, "mach"); EDGE("lStgB", "lStage", LX - 3.4, LX + 3.4, 1.45, 2.1, -3.0, 3.0);
 PA("lStgBlk", "lStage", "box", [1.0, 0.3, 0.6], [[-2.4, -2.2], [2.4, -2.2], [-2.4, 2.2], [2.4, 2.2]].map(([x, z]) => [R2(LX + x), 1.6, z]), "steel");
 PA("lStgEnc", "lStage", "box", [0.5, 0.35, 0.5], [[-3.1, 3.1], [3.1, 3.1]].map(([x, z]) => [R2(LX + x), 2.28, z]), "screen");
 VC("lChuck", "lStage", 3.15, 2.1, 2.5, "steel2", { x: LX, z: 0 });
-VT("lChuckRim", "lStage", 3.25, 3.05, 2.1, 2.54, "dark", { x: LX, z: 0 });
+VT("lChuckRim", "lStage", 3.25, 3.05, 2.1, 2.54, "edge", { x: LX, z: 0 });
 PA("lChuckHole", "lStage", "cyl", [0.08, 0.02], RING(12, 2.2, 0, LX, 0).map(([x, , z]) => [x, 2.51, z]), "dark", { rot: V });
-// 晶圓（A＝台上這片、B＝左邊盒子裡下一片）：晶圓片＋晶粒格（0.6 一格）＋缺口
+const PINS = RING(3, 1.4, 0, LX, 0);   // 頂升針（0°、120°、240°：x 1.4／z 0、z ±1.21，落在兩支叉齒 z ±0.6 的外面與中間）
+PA("lPinHole", "lStage", "cyl", [0.14, 0.02], PINS.map(([x, , z]) => [x, 2.51, z]), "edge", { rot: V });
+LAY("lPins", [3, 3, LX, 0]);
+PA("lPin", "lPins", "cyl", [0.08, 0.34], PINS.map(([x, , z]) => [x, 2.33, z]), "chrome", { rot: V });   // 平常縮在吸盤裡（頂 2.50），抬起 +0.40
+// 晶圓（A＝台上這片、B＝左邊盒子最下層那片）：晶圓片＋晶粒格（0.6 一格）＋缺口；幾何都放在吸盤上，靠位移搬
 const WR = 3.0, DS = 0.6;
 const WAFER = (L, cx) => {
   VC(`${L}D`, L, WR, WY - 0.08, WY, "waf", { x: cx, z: 0 });
@@ -1140,93 +1158,125 @@ const WAFER = (L, cx) => {
   PA(`${L}Die`, L, "box", [0.52, 0.03, 0.52], pts, "dieA");
   BOX(`${L}N`, L, cx - 0.15, cx + 0.15, WY - 0.075, WY + 0.005, WR - 0.2, WR + 0.01, "dark");
 };
-// 逐格曝光的六格（2 列 × 3 行），每格一層「已曝光」淡紫色塊
+// 逐格曝光的格子（2 列 × 3 行），每格一層「已曝光」紫色塊
 const CELLS = [[-DS, -DS / 2], [0, -DS / 2], [DS, -DS / 2], [DS, DS / 2], [0, DS / 2], [-DS, DS / 2]];
 for (const w of ["A", "B"]) {
   LAY(`lWaf${w}`, [6.2, 6.2, LX, 0]); WAFER(`lWaf${w}`, LX);
   CELLS.forEach(([x, z], i) => { LAY(`lExp${w}${i}`, [0.6, 0.6, LX + x, z]); BOX(`lExp${w}${i}P`, `lExp${w}${i}`, LX + x - 0.27, LX + x + 0.27, WY + 0.03, WY + 0.05, z - 0.27, z + 0.27, "exp"); });
 }
-// 送片叉（兩支叉齒＋手臂），跟著晶圓走
-for (const w of ["A", "B"]) {
-  LAY(`lFork${w}`, [6, 3, LX, 0]);
-  PA(`lFork${w}T`, `lFork${w}`, "box", [4.2, 0.06, 0.35], [[LX, WY - 0.13, -0.9], [LX, WY - 0.13, 0.9]], "chrome");
-  BOX(`lFork${w}H`, `lFork${w}`, LX - 2.6, LX - 2.0, WY - 0.2, WY - 0.08, -1.1, 1.1, "dark");
+// 送片叉（幾何放在吸盤正上方的搬運高度；A 從右邊盒子伸進來、B 從左邊）：兩支叉齒沿 x（長 6.8，兩端都伸出晶圓邊 0.4）、腕座、手臂沿 z 接到前方導軌的滑座
+const FT = WY2 - 0.08;   // 叉齒上緣＝晶圓底面
+for (const [w, sgn] of [["A", 1], ["B", -1]]) {
+  const L = `lFork${w}`, wx = LX + sgn * 3.55;
+  LAY(L, [8, 6, LX + sgn * 1.5, 2]);
+  PA(`${L}T`, L, "box", [6.8, 0.08, 0.3], [[LX, FT - 0.04, -0.6], [LX, FT - 0.04, 0.6]], "chrome");
+  PA(`${L}Tip`, L, "box", [0.3, 0.08, 0.3], [[R2(LX - sgn * 3.25), FT - 0.04, -0.6], [R2(LX - sgn * 3.25), FT - 0.04, 0.6]], "warnY");   // 叉尖黃色，看得出叉子走在前面
+  BOX(`${L}W`, L, wx - 0.3, wx + 0.3, FT - 0.3, FT, -1.0, 1.0, "edge");
+  BOX(`${L}Arm`, L, wx - 0.22, wx + 0.22, FT - 0.26, FT - 0.06, 1.0, 4.8, "steel");
+  BOX(`${L}Car`, L, wx - 0.6, wx + 0.6, FT - 0.7, FT - 0.06, 4.5, 5.2, "edge");
 }
-// 晶圓盒：左＝送入（排隊中的晶圓）、右＝送出（印好的晶圓），桌腳、半透明外殼、兩側齒槽、提把
-const POD = (L, cx, n) => {
-  LAY(L, [5.6, 7, cx, 0]);
-  BOX(`${L}Tb`, L, cx - 2.8, cx + 2.8, WY - 0.55, WY - 0.4, -3.4, 3.4, "panel");
-  PA(`${L}Lg`, L, "box", [0.3, WY - 0.55, 0.3], [[-2.5, -3.1], [2.5, -3.1], [-2.5, 3.1], [2.5, 3.1]].map(([x, z]) => [R2(cx + x), R2((WY - 0.55) / 2), z]), "steel2");
-  BOX(`${L}Sh`, L, cx - 2.6, cx + 2.6, WY - 0.4, WY + 3.0, -3.3, 3.3, "hous");
-  for (let k = 0; k < 6; k++) PA(`${L}Rb${k}`, L, "box", [5.0, 0.05, 0.25], [[cx, R2(WY - 0.12 + k * 0.55), -3.15], [cx, R2(WY - 0.12 + k * 0.55), 3.15]], "steel");
-  for (let k = 1; k <= n; k++) VC(`${L}W${k}`, L, WR - 0.05, R2(WY - 0.08 + k * 0.55), R2(WY + k * 0.55), "waf", { x: cx, z: 0 });
-  BOX(`${L}Hd`, L, cx - 1.0, cx + 1.0, WY + 3.0, WY + 3.3, -0.3, 0.3, "dark");
+// 前方導軌（兩支叉子的滑座共用；在機台正前方 z 4.85，高過花崗岩前緣，下有支腳）
+const PODX = 10.2, RAILY = FT - 0.7;
+LAY("lXfer", [28, 1, LX, 4.85]);
+BOX("lXRail", "lXfer", LX - PODX - 3.6, LX + PODX + 3.6, RAILY - 0.25, RAILY, 4.6, 5.1, "steel2");
+PA("lXLeg", "lXfer", "box", [0.3, RAILY - 0.25, 0.3], [-PODX - 3.2, -PODX + 3.2, -7.5, 7.5, PODX - 3.2, PODX + 3.2].map((x) => [R2(LX + x), R2((RAILY - 0.25) / 2), 4.85]), "steel");
+// 晶圓盒：桌子、半透明外殼（背、前、遠側三面＋頂；朝機台那面開口；三面牆從最下層槽口上方才開始，送片叉手臂從槽口進出）、兩側齒槽、提把
+const POD = (L, cx, n, side) => {   // side：機台在哪一邊（+1＝右）
+  LAY(L, [6.8, 7, cx, 0]);
+  BOX(`${L}Tb`, L, cx - 3.4, cx + 3.4, WY2 - 0.75, WY2 - 0.6, -3.6, 3.6, "panel");
+  PA(`${L}Lg`, L, "box", [0.3, WY2 - 0.75, 0.3], [[-3.1, -3.3], [3.1, -3.3], [-3.1, 3.3], [3.1, 3.3]].map(([x, z]) => [R2(cx + x), R2((WY2 - 0.75) / 2), z]), "steel2");
+  const yb = WY2 + 0.3, yt = WY2 + 3.0, far = cx - side * 3.4;
+  BOX(`${L}Bk`, L, cx - 3.4, cx + 3.4, yb, yt, -3.45, -3.35, "hous"); BOX(`${L}Fr`, L, cx - 3.4, cx + 3.4, yb, yt, 3.35, 3.45, "hous");
+  BOX(`${L}Far`, L, far - 0.05, far + 0.05, yb, yt, -3.4, 3.4, "hous"); BOX(`${L}Top`, L, cx - 3.4, cx + 3.4, yt, yt + 0.1, -3.45, 3.45, "hous");
+  EDGE(`${L}E`, L, cx - 3.4, cx + 3.4, yb, yt + 0.1, -3.45, 3.45, 0.05);
+  for (let k = 0; k < 6; k++) PA(`${L}Rb${k}`, L, "box", [6.4, 0.05, 0.22], [[cx, R2(WY2 - 0.12 + k * 0.5), -3.22], [cx, R2(WY2 - 0.12 + k * 0.5), 3.22]], "steel");
+  for (let k = 1; k <= n; k++) VC(`${L}W${k}`, L, WR - 0.02, R2(WY2 - 0.08 + k * 0.5), R2(WY2 + k * 0.5), "waf", { x: cx, z: 0 });
+  BOX(`${L}Hd`, L, cx - 1.0, cx + 1.0, yt + 0.1, yt + 0.4, -0.3, 0.3, "dark");
 };
-const PODX = 10.2;
-POD("lPodIn", LX - PODX, 4); POD("lPodOut", LX + PODX, 1);
-// 機架（爆炸分解時淡出）：四支立柱、鏡組托板、光罩台托板、頂橋（中間都留開口讓光通過）
-LAY("lFrame", [12, 8, LX, 0]);
-PA("lCol", "lFrame", "box", [0.6, 11.8, 0.6], [[-5.4, -3.4], [5.4, -3.4], [-5.4, 3.4], [5.4, 3.4]].map(([x, z]) => [R2(LX + x), 7.1, z]), "steel2");
+POD("lPodIn", LX - PODX, 4, 1); POD("lPodOut", LX + PODX, 1, -1);
+// 機架（爆炸分解時淡出）：兩支後柱（前方留空給送片叉手臂）＋三層懸臂托板（中間開口讓光通過）＋托板下斜撐
+LAY("lFrame", [12, 8, LX, -2]);
+PA("lCol", "lFrame", "box", [0.9, 11.8, 0.9], [[-5.4, -3.5], [5.4, -3.5]].map(([x, z]) => [R2(LX + x), 7.1, z]), "steel2");
 const PLATE = (id, y0, y1, hw) => {   // 中間開口 hw×hw 的方框板
-  BOX(`${id}F`, "lFrame", LX - 5.7, LX + 5.7, y0, y1, hw, 3.7, "plateT"); BOX(`${id}B`, "lFrame", LX - 5.7, LX + 5.7, y0, y1, -3.7, -hw, "plateT");
-  BOX(`${id}L`, "lFrame", LX - 5.7, LX - hw, y0, y1, -hw, hw, "plateT"); BOX(`${id}R`, "lFrame", LX + hw, LX + 5.7, y0, y1, -hw, hw, "plateT");
-  OUTLINE(`${id}E`, "lFrame", LX - 5.7, LX + 5.7, -3.7, 3.7, y1, 0.08, "steel2");   // 板緣框線（半透明板看得出邊）
+  BOX(`${id}F`, "lFrame", LX - 5.85, LX + 5.85, y0, y1, hw, 3.2, "plateT"); BOX(`${id}B`, "lFrame", LX - 5.85, LX + 5.85, y0, y1, -3.95, -hw, "plateT");
+  BOX(`${id}L`, "lFrame", LX - 5.85, LX - hw, y0, y1, -hw, hw, "plateT"); BOX(`${id}R`, "lFrame", LX + hw, LX + 5.85, y0, y1, -hw, hw, "plateT");
+  OUTLINE(`${id}E`, "lFrame", LX - 5.85, LX + 5.85, -3.95, 3.2, y1, 0.08, "steel2");
+  for (const x of [-5.4, 5.4]) P({ id: `${id}G${x}`, layer: "lFrame", shape: "box", size: [0.25, 0.25, 3.6], rot: [-30, 0, 0], pos: [R2(LX + x), R2(y0 - 0.9), -1.6], mat: "steel2" });   // 斜撐
 };
 PLATE("lPlLens", 7.0, 7.4, 2.05); PLATE("lPlMask", 10.8, 11.2, 1.5); PLATE("lPlTop", 12.6, 13.0, 1.2);
-PA("lColBolt", "lFrame", "cyl", [0.12, 0.08], [[-5.4, -3.4], [5.4, -3.4], [-5.4, 3.4], [5.4, 3.4]].flatMap(([x, z]) => [7.44, 11.24, 13.04].map((y) => [R2(LX + x), y, z])), "dark", { rot: V });
-// 投影鏡組：半透明鏡筒（看得到裡面）、上中下法蘭、六片透鏡（扁球）、上法蘭一圈螺栓
+PA("lColBolt", "lFrame", "cyl", [0.12, 0.08], [[-5.4, -3.5], [5.4, -3.5]].flatMap(([x, z]) => [7.44, 11.24, 13.04].map((y) => [R2(LX + x), y, z])), "dark", { rot: V });
+// 投影鏡組：半透明鏡筒（看得到裡面）、上中下法蘭（暗描邊）、六片透鏡（扁球）、上法蘭一圈螺栓
 LAY("lLens", [4.6, 4.6, LX, 0]);
 VT("lLensBar", "lLens", 1.95, 1.8, 4.8, 10.3, "steelCut", { x: LX, z: 0 });
-VT("lLensFt", "lLens", 2.3, 1.8, 10.0, 10.3, "steel2", { x: LX, z: 0 });
-VT("lLensFm", "lLens", 2.4, 1.8, 7.4, 7.7, "steel2", { x: LX, z: 0 });
+VT("lLensFt", "lLens", 2.3, 1.8, 10.0, 10.3, "steel2", { x: LX, z: 0 }); VT("lLensFtE", "lLens", 2.34, 2.26, 9.98, 10.32, "edge", { x: LX, z: 0 });
+VT("lLensFm", "lLens", 2.4, 1.8, 7.4, 7.7, "steel2", { x: LX, z: 0 }); VT("lLensFmE", "lLens", 2.44, 2.36, 7.38, 7.72, "edge", { x: LX, z: 0 });
 VT("lLensFb", "lLens", 2.1, 1.0, 4.8, 5.05, "dark", { x: LX, z: 0 });
 [[5.5, 1.25], [6.2, 1.55], [6.9, 1.7], [8.0, 1.7], [8.9, 1.55], [9.7, 1.4]].forEach(([y, r], i) => SPH(`lLensE${i}`, "lLens", r, LX, y, 0, "quartz", { scale: [1, 0.16, 1] }));
 PA("lLensBolt", "lLens", "cyl", [0.09, 0.1], RING(12, 2.12, 15, LX, 0).map(([x, , z]) => [x, 10.35, z]), "dark", { rot: V });
-// 光罩台：移動台（中間開口）、兩條導軌、線性馬達、四個真空吸墊、光罩（石英＋鉻圖案）、護膜框
+// 光罩台：移動台（中間開口）、兩條導軌、線性馬達、四個真空吸墊（加高）、光罩（石英）；鉻圖案與護膜框在光罩「底面」朝鏡組（M1）
 LAY("lMask", [5, 4, LX, 0]);
 BOX("lMsF", "lMask", LX - 2.6, LX + 2.6, 11.2, 11.5, 1.2, 2.2, "machD"); BOX("lMsB", "lMask", LX - 2.6, LX + 2.6, 11.2, 11.5, -2.2, -1.2, "machD");
 BOX("lMsL", "lMask", LX - 2.6, LX - 1.2, 11.2, 11.5, -1.2, 1.2, "machD"); BOX("lMsR", "lMask", LX + 1.2, LX + 2.6, 11.2, 11.5, -1.2, 1.2, "machD");
+EDGE("lMsE", "lMask", LX - 2.6, LX + 2.6, 11.2, 11.5, -2.2, 2.2);
 for (const z of [-1.9, 1.9]) BOX(`lMsRail${z}`, "lMask", LX - 4.2, LX + 4.2, 11.5, 11.62, z - 0.15, z + 0.15, "steel2");
 BOX("lMsMot", "lMask", LX + 2.6, LX + 3.4, 11.2, 11.8, -1.6, 1.6, "band");
-PA("lMsPad", "lMask", "box", [0.3, 0.06, 0.3], [[-1.45, -1.45], [1.45, -1.45], [-1.45, 1.45], [1.45, 1.45]].map(([x, z]) => [R2(LX + x), 11.53, z]), "rubber");
-BOX("lReticle", "lMask", LX - 1.6, LX + 1.6, 11.56, 11.66, -1.6, 1.6, "quartz");
-SEGS("lRetPat", "lMask", [[-1.2, -1.2, 1.2, -1.2], [-1.2, 1.2, 1.2, 1.2], [-1.2, -1.2, -1.2, 1.2], [1.2, -1.2, 1.2, 1.2], [-0.8, -0.6, 0.6, -0.6], [-0.6, 0.0, 0.8, 0.0], [-0.8, 0.6, 0.4, 0.6], [-0.2, -0.9, -0.2, 0.9]], LX, 0, 11.675, 0.12, 0.02, "chrome");
-P({ id: "lPellicle", layer: "lMask", shape: "ring", size: [2.9, 2.9, 0.22], wall: 0.1, r: 0.05, rot: V, pos: [LX, 11.78, 0], mat: "steel2" });
-// 光源：外殼（面板縫、通風格柵、狀態燈、警示色條）、右側雷射盒＋導光管、往下的出光筒；電纜下地
+PA("lMsPad", "lMask", "box", [0.3, 0.3, 0.3], [[-1.45, -1.45], [1.45, -1.45], [-1.45, 1.45], [1.45, 1.45]].map(([x, z]) => [R2(LX + x), 11.65, z]), "rubber");
+BOX("lReticle", "lMask", LX - 1.6, LX + 1.6, 11.8, 11.9, -1.6, 1.6, "quartz");
+SEGS("lRetPat", "lMask", [[-1.2, -1.2, 1.2, -1.2], [-1.2, 1.2, 1.2, 1.2], [-1.2, -1.2, -1.2, 1.2], [1.2, -1.2, 1.2, 1.2], [-0.8, -0.6, 0.6, -0.6], [-0.6, 0.0, 0.8, 0.0], [-0.8, 0.6, 0.4, 0.6], [-0.2, -0.9, -0.2, 0.9]], LX, 0, 11.785, 0.12, 0.015, "chrome");
+P({ id: "lPellicle", layer: "lMask", shape: "ring", size: [2.2, 2.2, 0.22], wall: 0.08, r: 0.05, rot: V, pos: [LX, 11.67, 0], mat: "steel2" });   // 護膜框掛在光罩底面、伸進台面開口
+// 光源：外殼（暗描邊、面板縫、通風格柵、狀態燈、警示色條）、右側雷射盒＋導光管、往下的出光筒；電纜另成一層（M2）
 LAY("lSrc", [10, 5, LX + 1.4, 0]);
-BOX("lSrcH", "lSrc", LX - 3.2, LX + 3.2, 13.0, 16.0, -2.4, 2.4, "mach");
+BOX("lSrcH", "lSrc", LX - 3.2, LX + 3.2, 13.0, 16.0, -2.4, 2.4, "mach"); EDGE("lSrcH", "lSrc", LX - 3.2, LX + 3.2, 13.0, 16.0, -2.4, 2.4);
 BOX("lSrcSeam", "lSrc", LX - 3.2, LX + 3.2, 14.45, 14.55, 2.4, 2.43, "seam");
 PA("lSrcVent", "lSrc", "box", [2.2, 0.1, 0.05], Array.from({ length: 5 }, (_, i) => [R2(LX - 1.6), R2(15.0 + i * 0.2), 2.43]), "dark");
 SPH("lSrcLed", "lSrc", 0.16, LX + 2.5, 15.5, 2.45, "lampG");
 BOX("lSrcWarn", "lSrc", LX + 0.6, LX + 2.9, 13.3, 13.55, 2.4, 2.43, "warnY");
 VC("lSrcExit", "lSrc", 0.7, 12.9, 13.0, "dark", { x: LX, z: 0 });
-BOX("lLaser", "lSrc", LX + 3.6, LX + 6.4, 13.0, 15.2, -1.6, 1.6, "machD");
+BOX("lLaser", "lSrc", LX + 3.6, LX + 6.4, 13.0, 15.2, -1.6, 1.6, "machD"); EDGE("lLaser", "lSrc", LX + 3.6, LX + 6.4, 13.0, 15.2, -1.6, 1.6);
 PA("lLaserFin", "lSrc", "box", [0.08, 1.6, 2.8], Array.from({ length: 6 }, (_, i) => [R2(LX + 3.9 + i * 0.45), 14.1, 0]), "steel");
 HXC("lLaserPipe", "lSrc", 0.35, LX + 3.2, LX + 3.6, 14.2, 0, "steel2");
 BOX("lLaserWarn", "lSrc", LX + 3.6, LX + 6.4, 15.2, 15.35, -1.6, 1.6, "warnY");
-BOX("lSrcCab", "lSrc", LX + 6.0, LX + 6.3, 0.0, 13.0, 1.0, 1.3, "cable");
-BOX("lSrcCabF", "lSrc", LX + 6.0, LX + 8.0, 0.0, 0.25, 1.0, 1.3, "cable");
-// 光路（一般看不見的紫外光，紫色是示意）：①光源→光罩：直的光柱 ②光罩→鏡組：稍微散開 ③鏡組內（淡）④鏡組→晶圓：收斂成光錐、落在一小格；每段內亮外淡兩層
-// cone 用 rot V 直立時 size＝[下端半徑, 上端半徑, 長]
+BOX("lSrcPlug", "lSrc", LX + 6.0, LX + 6.3, 12.6, 13.0, -1.4, -1.1, "cable");   // 電纜插頭（跟著光源）
+LAY("lCab", [3, 1, LX + 7, -1.25]);   // 電纜：從插頭沿機台後方下地（固定）
+BOX("lSrcCab", "lCab", LX + 6.0, LX + 6.3, 0.0, 12.6, -1.4, -1.1, "cable");
+BOX("lSrcCabF", "lCab", LX + 6.0, LX + 8.0, 0.0, 0.25, -1.4, -1.1, "cable");
+LAY("lCabX", [1, 1, LX + 6.15, -1.25]);   // 爆炸時光源上移，電纜跟著拉長（平常藏著）
+BOX("lSrcCabX", "lCabX", LX + 6.0, LX + 6.3, 12.6, 20.2, -1.4, -1.1, "cable");   // 12.6＋爆炸 7.6
+// ── 光路 ①組好時：光錐（cone 用 rot V 直立時 size＝[下端半徑, 上端半徑, 長]）。光源→光罩直柱；光罩→鏡組稍散開；鏡組內收斂（提亮）；鏡組→晶圓收斂成一小格；每段三層（核心亮、中層淡、外圈更淡＝邊界衰減）
 LAY("lBeam", [3, 3, LX, 0]);
-const BEAM = (id, y0, y1, rBot, rTop, k = 1) => {
-  P({ id: `${id}In`, layer: "lBeam", shape: "cone", size: [R2(rBot * 0.6), R2(rTop * 0.6), R2(y1 - y0)], rot: V, pos: [LX, R2((y0 + y1) / 2), 0], mat: k > 0.7 ? "beamIn" : "beamFar" });
-  P({ id: `${id}Out`, layer: "lBeam", shape: "cone", size: [rBot, rTop, R2(y1 - y0)], rot: V, pos: [LX, R2((y0 + y1) / 2), 0], mat: "beamOut" });
+const BEAM = (id, y0, y1, rBot, rTop, core = "beamIn") => {
+  const cy = R2((y0 + y1) / 2), h = R2(y1 - y0);
+  P({ id: `${id}In`, layer: "lBeam", shape: "cone", size: [R2(rBot * 0.55), R2(rTop * 0.55), h], rot: V, pos: [LX, cy, 0], mat: core });
+  P({ id: `${id}Out`, layer: "lBeam", shape: "cone", size: [rBot, rTop, h], rot: V, pos: [LX, cy, 0], mat: "beamOut" });
+  P({ id: `${id}Halo`, layer: "lBeam", shape: "cone", size: [R2(rBot * 1.45), R2(rTop * 1.45), h], rot: V, pos: [LX, cy, 0], mat: "beamHalo" });
 };
-BEAM("lB1", 11.68, 12.9, 0.55, 0.55); BEAM("lB2", 10.32, 11.54, 1.2, 0.6, 0.6); BEAM("lB3", 5.05, 10.0, 1.05, 1.2, 0.5); BEAM("lB4", WY + 0.06, 4.8, 0.3, 1.05);
+BEAM("lB1", 11.92, 12.9, 0.5, 0.5); BEAM("lB2", 10.32, 11.78, 1.2, 0.55, "beamFar"); BEAM("lB3", 5.05, 10.0, 0.75, 1.2); BEAM("lB4", WY + 0.06, 4.8, 0.3, 0.75);
+actions.lPhoton = { type: "flow", layer: "lBeam", path: [[LX, 12.9, 0], [LX, WY + 0.08, 0]], n: 5, size: 0.16, shape: "dot", rate: 1.2, color: "spotC", track: false };
 LAY("lSpot", [0.8, 0.8, LX, 0]);
 BOX("lSpotP", "lSpot", LX - 0.29, LX + 0.29, WY + 0.05, WY + 0.08, -0.29, 0.29, "spot");
 actions.lSpotGlow = { type: "pulse", parts: ["lSpotP", "lB4In"], color: "spotC", glow: 1.8, freq: 3, halo: 1.4 };
-// 訂單單據（s2 開頭飛進來、落在送入盒上）：紙、表格線、紅章
-LAY("lOrder", [3, 3.6, LX - PODX, 0]);
-BOX("lOrdP", "lOrder", LX - PODX - 1.3, LX - PODX + 1.3, WY + 3.32, WY + 3.36, -1.7, 1.7, "order");
-PA("lOrdL", "lOrder", "box", [1.9, 0.02, 0.08], Array.from({ length: 6 }, (_, i) => [R2(LX - PODX - 0.1), WY + 3.37, R2(-1.3 + i * 0.4)]), "ink");
-P({ id: "lOrdSt", layer: "lOrder", shape: "tube", size: [0.42, 0.3, 0.03], rot: V, pos: [R2(LX - PODX + 0.75), WY + 3.38, 1.1], mat: "stampR" });
-info.L = { X: LX, WY, WR, DS, CELLS, PODX, EXPLODE: { lSrc: 5.5, lMask: 3.6, lLens: 2.2 }, CAM: cam(LX, 8, 0, 50, 18) };
+// ── 光路 ②拆開時：細線光路（照爆炸後的位置畫）：三條光線 光源→光罩平行、光罩→鏡組散開、鏡組內收斂、鏡組→晶圓收斂到一格；光點沿中線往下跑
+LAY("lRayX", [6, 6, LX, 0]);
+{ const ySrc = 12.9 + EXPL.lSrc, yMt = 11.9 + EXPL.lMask, yMb = 11.785 + EXPL.lMask, yLt = 10.3 + EXPL.lLens, yLb = 4.8 + EXPL.lLens, yW = WY + 0.06;
+  const SEG = (id, x0, y0, x1, y1, r = 0.045) => { const L_ = Math.hypot(x1 - x0, y1 - y0), a = Math.atan2(x1 - x0, y1 - y0) * 180 / Math.PI;
+    P({ id, layer: "lRayX", shape: "box", size: [r * 2, R2(L_), r * 2], rot: [0, 0, R2(-a)], pos: [R2(LX + (x0 + x1) / 2), R2((y0 + y1) / 2), 0], mat: "ray" }); };
+  [-0.4, 0, 0.4].forEach((u, i) => {
+    SEG(`lRay${i}a`, u, ySrc, u, yMt); SEG(`lRay${i}b`, u, yMb, u * 2.6, yLt); SEG(`lRay${i}c`, u * 2.6, yLt, u * 1.6, yLb); SEG(`lRay${i}d`, u * 1.6, yLb, u * 0.6, yW);
+  });
+  actions.lRayFlow = { type: "flow", layer: "lRayX", path: [[LX, ySrc, 0], [LX, yW, 0]], n: 6, size: 0.18, shape: "dot", rate: 0.7, color: "spotC", track: false };
+  actions.lRayFlowL = { type: "flow", layer: "lRayX", path: [[LX - 0.4, ySrc, 0], [LX - 0.4, yMt, 0], [LX - 1.04, yLt, 0], [LX - 0.64, yLb, 0], [LX - 0.24, yW, 0]], n: 4, size: 0.14, shape: "dot", rate: 0.7, color: "spotC", track: false, phase: 0.3 };
+  actions.lRayFlowR = { type: "flow", layer: "lRayX", path: [[LX + 0.4, ySrc, 0], [LX + 0.4, yMt, 0], [LX + 1.04, yLt, 0], [LX + 0.64, yLb, 0], [LX + 0.24, yW, 0]], n: 4, size: 0.14, shape: "dot", rate: 0.7, color: "spotC", track: false, phase: 0.6 };
+  LAY("lRaySpot", [0.8, 0.8, LX, 0]); BOX("lRaySpotP", "lRaySpot", LX - 0.29, LX + 0.29, WY + 0.05, WY + 0.08, -0.29, 0.29, "spot");
+}
+// 被點名零件的運作：光源狀態燈閃、光罩台掃描（左右移動）、鏡組透鏡亮一下
+actions.lSrcBlink = { type: "pulse", parts: ["lSrcLed", "lSrcExit"], color: "lampG", glow: 1.6, freq: 2, halo: 1.4 };
+actions.lMaskScan = { type: "vibrate", parts: idsOf("lMask"), axis: [1, 0, 0], amp: 0.5, freq: 0.7 };
+actions.lLensGlow = { type: "pulse", parts: idsOf("lLens").filter((q) => q.startsWith("lLensE")), color: "beamHC", glow: 1.4, freq: 1.5, halo: 1.2 };
+info.L = { X: LX, WY, WY2, WR, DS, CELLS, PODX, EXPLODE: EXPL, CAM: cam(LX, 8, 0, 50, 18) };
 Object.assign(anchors, {
   kChip: A("kChip", [KX + 1.6, 2.3, 3], 0, -120), kWafer: A("kWafer", [KX + 5.5, KWY + 5.5, KWZ], 0, -90),
-  lSrc: A("lSrc", [LX - 3.2, 14.5, 0], -60, 0), lMask: A("lMask", [LX - 2.6, 11.5, 0], -60, 0), lLens: A("lLens", [LX - 2.0, 7.2, 0], -60, 0), lStage: A("lStage", [LX - 3.4, 1.9, 0], -60, 0),
-  lPodIn: A("lPodIn", [LX - PODX, WY + 3.3, 0], 0, -90), lPodOut: A("lPodOut", [LX + PODX, WY + 3.3, 0], 0, -90), lBeam: A("lBeam", [LX + 0.6, 3.3, 0], 60, 0),
+  lSrc: A("lSrc", [LX - 3.2, 14.5, 0], -60, 0), lMask: A("lMask", [LX - 2.6, 11.4, 1.2], -60, 0), lLens: A("lLens", [LX - 1.95, 7.2, 0], -60, 0), lStage: A("lStage", [LX - 3.4, 1.9, 2.0], -60, 0),
+  lPodIn: A("lPodIn", [LX - PODX, WY2 + 3.3, 0], 0, -90), lPodOut: A("lPodOut", [LX + PODX, WY2 + 3.3, 0], 0, -90), lBeam: A("lBeam", [LX + 0.6, 3.3, 0], 60, 0),
 });
 
 // ═════ 標註點（2D 標籤用）═════

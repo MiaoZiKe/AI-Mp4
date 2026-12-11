@@ -223,8 +223,8 @@
       "at": "mass-6",
       "dur": 20,
       "x": 600,
-      "y": 8.0,
-      "d": 80,
+      "y": 9.4,
+      "d": 84.0,
       "elev": 10
      }
     ],
@@ -248,21 +248,7 @@
       "until": "s2:start"
      }
     ],
-    "labels": [
-     {
-      "part": "kChip",
-      "text": "A1 晶片：過關",
-      "en": "A1 chip: passed",
-      "color": "blue",
-      "at": "start+8",
-      "until": "mass-8",
-      "cut": true,
-      "xy": [
-       760,
-       470
-      ]
-     }
-    ],
+    "labels": [],
     "overlay": [
      {
       "type": "section",
@@ -342,6 +328,13 @@
      },
      {
       "layer": "lStage",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lPins",
       "at": "s1:start-40",
       "until": "s2:start",
       "opacity": 0,
@@ -460,6 +453,13 @@
       "dur": 1
      },
      {
+      "layer": "lXfer",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "lPodIn",
       "at": "s1:start-40",
       "until": "s2:start",
@@ -502,6 +502,20 @@
       "dur": 1
      },
      {
+      "layer": "lCab",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCabX",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "lBeam",
       "at": "s1:start-40",
       "until": "s2:start",
@@ -516,7 +530,14 @@
       "dur": 1
      },
      {
-      "layer": "lOrder",
+      "layer": "lRayX",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lRaySpot",
       "at": "s1:start-40",
       "until": "s2:start",
       "opacity": 0,
@@ -1391,1342 +1412,1486 @@
       "opacity": 0.1
      },
      {
-      "layer": "lOrder",
+      "layer": "lSrc",
+      "at": "s2:start+2",
+      "until": "s2:start+154",
+      "dur": 10,
+      "dy": 7.6
+     },
+     {
+      "layer": "lMask",
+      "at": "s2:start+2",
+      "until": "s2:start+154",
+      "dur": 10,
+      "dy": 3.6
+     },
+     {
+      "layer": "lLens",
+      "at": "s2:start+2",
+      "until": "s2:start+154",
+      "dur": 10,
+      "dy": 2.2
+     },
+     {
+      "layer": "lFrame",
+      "at": "s2:start+2",
+      "until": "s2:start+154",
+      "dur": 10,
+      "opacity": 0.12
+     },
+     {
+      "layer": "lCabX",
       "at": "s1:start-40",
+      "until": "s2:start+3",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCabX",
+      "at": "s2:start+155",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
+      "layer": "lRayX",
+      "at": "s1:start-40",
+      "until": "s2:start+12",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "lRayX",
+      "at": "s2:start+152",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "lRaySpot",
+      "at": "s1:start-40",
+      "until": "s2:start+12",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "lRaySpot",
+      "at": "s2:start+152",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
       "layer": "lPodIn",
       "at": "s2:start",
-      "until": "s2:start+198",
-      "dur": 1,
+      "until": "s2:start+165",
+      "dur": 8,
       "opacity": 0.0
      },
      {
       "layer": "lPodOut",
       "at": "s2:start",
-      "until": "s2:start+198",
-      "dur": 1,
+      "until": "s2:start+165",
+      "dur": 8,
       "opacity": 0.0
      },
      {
-      "layer": "lWafB",
+      "layer": "lXfer",
       "at": "s2:start",
-      "until": "s2:start+198",
-      "dur": 1,
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lForkA",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
       "opacity": 0.0
      },
      {
       "layer": "lForkB",
       "at": "s2:start",
-      "until": "s2:start+198",
-      "dur": 1,
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
       "opacity": 0.0
      },
      {
       "layer": "lExpB0",
       "at": "s2:start",
-      "until": "s2:start+198",
-      "dur": 1,
+      "until": "s2:start+165",
+      "dur": 8,
       "opacity": 0.0
      },
      {
       "layer": "lExpB1",
       "at": "s2:start",
-      "until": "s2:start+198",
-      "dur": 1,
+      "until": "s2:start+165",
+      "dur": 8,
       "opacity": 0.0
      },
      {
       "layer": "lExpB2",
       "at": "s2:start",
-      "until": "s2:start+198",
-      "dur": 1,
+      "until": "s2:start+165",
+      "dur": 8,
       "opacity": 0.0
      },
      {
       "layer": "lExpB3",
       "at": "s2:start",
-      "until": "s2:start+198",
-      "dur": 1,
+      "until": "s2:start+165",
+      "dur": 8,
       "opacity": 0.0
      },
      {
       "layer": "lExpB4",
       "at": "s2:start",
-      "until": "s2:start+198",
-      "dur": 1,
+      "until": "s2:start+165",
+      "dur": 8,
       "opacity": 0.0
      },
      {
       "layer": "lExpB5",
       "at": "s2:start",
-      "until": "s2:start+198",
-      "dur": 1,
+      "until": "s2:start+165",
+      "dur": 8,
       "opacity": 0.0
      },
      {
-      "layer": "lSrc",
-      "at": "s2:start+4",
-      "until": "s2:start+196",
-      "dur": 12,
-      "dy": 5.5
-     },
-     {
-      "layer": "lMask",
-      "at": "s2:start+4",
-      "until": "s2:start+196",
-      "dur": 12,
-      "dy": 3.6
-     },
-     {
-      "layer": "lLens",
-      "at": "s2:start+4",
-      "until": "s2:start+196",
-      "dur": 12,
-      "dy": 2.2
-     },
-     {
-      "layer": "lFrame",
-      "at": "s2:start+4",
-      "until": "s2:start+196",
-      "dur": 12,
-      "opacity": 0.12
-     },
-     {
-      "layer": "lBeam",
-      "at": "s1:start-40",
-      "until": "s2:start+212",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "lSpot",
-      "at": "s1:start-40",
-      "until": "s2:start+212",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "lStage",
-      "at": "s2:start+206",
+      "at": "s2:start+162",
       "until": "s10:start+400",
-      "dur": 5,
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+162",
+      "until": "s10:start+400",
+      "dur": 3,
       "dx": 0.6,
       "dz": 0.3
      },
      {
       "layer": "lWafA",
-      "at": "s2:start+206",
+      "at": "s2:start+162",
       "until": "s10:start+400",
-      "dur": 5,
+      "dur": 3,
       "dx": 0.6,
       "dz": 0.3
      },
      {
       "layer": "lExpA0",
-      "at": "s2:start+206",
+      "at": "s2:start+162",
       "until": "s10:start+400",
-      "dur": 5,
+      "dur": 3,
       "dx": 0.6,
       "dz": 0.3
      },
      {
       "layer": "lExpA1",
-      "at": "s2:start+206",
+      "at": "s2:start+162",
       "until": "s10:start+400",
-      "dur": 5,
+      "dur": 3,
       "dx": 0.6,
       "dz": 0.3
      },
      {
       "layer": "lExpA2",
-      "at": "s2:start+206",
+      "at": "s2:start+162",
       "until": "s10:start+400",
-      "dur": 5,
+      "dur": 3,
       "dx": 0.6,
       "dz": 0.3
      },
      {
       "layer": "lExpA3",
-      "at": "s2:start+206",
+      "at": "s2:start+162",
       "until": "s10:start+400",
-      "dur": 5,
+      "dur": 3,
       "dx": 0.6,
       "dz": 0.3
      },
      {
       "layer": "lExpA4",
-      "at": "s2:start+206",
+      "at": "s2:start+162",
       "until": "s10:start+400",
-      "dur": 5,
+      "dur": 3,
       "dx": 0.6,
       "dz": 0.3
      },
      {
       "layer": "lExpA5",
-      "at": "s2:start+206",
+      "at": "s2:start+162",
       "until": "s10:start+400",
-      "dur": 5,
+      "dur": 3,
       "dx": 0.6,
       "dz": 0.3
      },
      {
-      "layer": "lBeam",
-      "at": "s2:start+218",
-      "until": "s2:start+222",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "lSpot",
-      "at": "s2:start+218",
-      "until": "s2:start+222",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
       "layer": "lExpA0",
       "at": "s1:start-40",
-      "until": "s2:start+215",
+      "until": "s2:start+168",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "lStage",
-      "at": "s2:start+218",
+      "at": "s2:start+170",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+170",
+      "until": "s10:start+400",
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lWafA",
-      "at": "s2:start+218",
+      "at": "s2:start+170",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lExpA0",
-      "at": "s2:start+218",
+      "at": "s2:start+170",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lExpA1",
-      "at": "s2:start+218",
+      "at": "s2:start+170",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lExpA2",
-      "at": "s2:start+218",
+      "at": "s2:start+170",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lExpA3",
-      "at": "s2:start+218",
+      "at": "s2:start+170",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lExpA4",
-      "at": "s2:start+218",
+      "at": "s2:start+170",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lExpA5",
-      "at": "s2:start+218",
+      "at": "s2:start+170",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
-     },
-     {
-      "layer": "lBeam",
-      "at": "s2:start+228",
-      "until": "s2:start+232",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "lSpot",
-      "at": "s2:start+228",
-      "until": "s2:start+232",
-      "opacity": 0,
-      "dur": 1
      },
      {
       "layer": "lExpA1",
       "at": "s1:start-40",
-      "until": "s2:start+225",
+      "until": "s2:start+174",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "lStage",
-      "at": "s2:start+228",
+      "at": "s2:start+176",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+176",
+      "until": "s10:start+400",
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lWafA",
-      "at": "s2:start+228",
+      "at": "s2:start+176",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lExpA0",
-      "at": "s2:start+228",
+      "at": "s2:start+176",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lExpA1",
-      "at": "s2:start+228",
+      "at": "s2:start+176",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lExpA2",
-      "at": "s2:start+228",
+      "at": "s2:start+176",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lExpA3",
-      "at": "s2:start+228",
+      "at": "s2:start+176",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lExpA4",
-      "at": "s2:start+228",
+      "at": "s2:start+176",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
      },
      {
       "layer": "lExpA5",
-      "at": "s2:start+228",
+      "at": "s2:start+176",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": -0.6
-     },
-     {
-      "layer": "lBeam",
-      "at": "s2:start+238",
-      "until": "s2:start+242",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "lSpot",
-      "at": "s2:start+238",
-      "until": "s2:start+242",
-      "opacity": 0,
-      "dur": 1
      },
      {
       "layer": "lExpA2",
       "at": "s1:start-40",
-      "until": "s2:start+235",
+      "until": "s2:start+180",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "lStage",
-      "at": "s2:start+238",
+      "at": "s2:start+184",
       "until": "s10:start+400",
       "dur": 4,
-      "dz": -0.6
+      "dx": 0.6,
+      "dz": -0.3
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+184",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": 0.6,
+      "dz": -0.3
      },
      {
       "layer": "lWafA",
-      "at": "s2:start+238",
+      "at": "s2:start+184",
       "until": "s10:start+400",
       "dur": 4,
-      "dz": -0.6
+      "dx": 0.6,
+      "dz": -0.3
      },
      {
       "layer": "lExpA0",
-      "at": "s2:start+238",
+      "at": "s2:start+184",
       "until": "s10:start+400",
       "dur": 4,
-      "dz": -0.6
+      "dx": 0.6,
+      "dz": -0.3
      },
      {
       "layer": "lExpA1",
-      "at": "s2:start+238",
+      "at": "s2:start+184",
       "until": "s10:start+400",
       "dur": 4,
-      "dz": -0.6
+      "dx": 0.6,
+      "dz": -0.3
      },
      {
       "layer": "lExpA2",
-      "at": "s2:start+238",
+      "at": "s2:start+184",
       "until": "s10:start+400",
       "dur": 4,
-      "dz": -0.6
+      "dx": 0.6,
+      "dz": -0.3
      },
      {
       "layer": "lExpA3",
-      "at": "s2:start+238",
+      "at": "s2:start+184",
       "until": "s10:start+400",
       "dur": 4,
-      "dz": -0.6
+      "dx": 0.6,
+      "dz": -0.3
      },
      {
       "layer": "lExpA4",
-      "at": "s2:start+238",
+      "at": "s2:start+184",
       "until": "s10:start+400",
       "dur": 4,
-      "dz": -0.6
+      "dx": 0.6,
+      "dz": -0.3
      },
      {
       "layer": "lExpA5",
-      "at": "s2:start+238",
+      "at": "s2:start+184",
       "until": "s10:start+400",
       "dur": 4,
-      "dz": -0.6
+      "dx": 0.6,
+      "dz": -0.3
      },
      {
-      "layer": "lBeam",
-      "at": "s2:start+248",
-      "until": "s2:start+252",
-      "opacity": 0,
-      "dur": 1
+      "layer": "lPins",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.4
      },
      {
-      "layer": "lSpot",
-      "at": "s2:start+248",
-      "until": "s2:start+252",
-      "opacity": 0,
-      "dur": 1
+      "layer": "lWafA",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
      },
      {
       "layer": "lExpA3",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
+     },
+     {
+      "layer": "lExpA4",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
+     },
+     {
+      "layer": "lExpA5",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
+     },
+     {
+      "layer": "lForkA",
       "at": "s1:start-40",
-      "until": "s2:start+245",
+      "until": "s2:start+189",
+      "dur": 10,
+      "dx": 10.2
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.4
+     },
+     {
+      "layer": "lWafA",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lExpA3",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lExpA4",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lExpA5",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lForkA",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lWafA",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lExpA3",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lExpA4",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lExpA5",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lWafB",
+      "at": "s1:start-40",
+      "until": "s2:start+204",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s1:start-40",
+      "until": "s2:start+204",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s1:start-40",
+      "until": "s2:start+204",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s1:start-40",
+      "until": "s2:start+204",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s1:start-40",
+      "until": "s2:start+204",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s1:start-40",
+      "until": "s2:start+204",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s1:start-40",
+      "until": "s2:start+204",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lForkB",
+      "at": "s1:start-40",
+      "until": "s2:start+204",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lWafB",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+234",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.4
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start+234",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s2:start+234",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s2:start+234",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s2:start+234",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s2:start+234",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s2:start+234",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start+234",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lForkB",
+      "at": "s2:start+238",
+      "until": "s10:start+400",
+      "dur": 10,
+      "dx": -10.2
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+248",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.4
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start+248",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s2:start+248",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s2:start+248",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s2:start+248",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s2:start+248",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s2:start+248",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start+248",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lStage",
+      "at": "s2:start+254",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+254",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start+254",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s2:start+254",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s2:start+254",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s2:start+254",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s2:start+254",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s2:start+254",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start+254",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s1:start-40",
+      "until": "s2:start+260",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "lStage",
-      "at": "s2:start+248",
+      "at": "s2:start+262",
       "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
+      "dur": 2,
+      "dx": -0.6
      },
      {
-      "layer": "lWafA",
-      "at": "s2:start+248",
+      "layer": "lPins",
+      "at": "s2:start+262",
       "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
+      "dur": 2,
+      "dx": -0.6
      },
      {
-      "layer": "lExpA0",
-      "at": "s2:start+248",
+      "layer": "lWafB",
+      "at": "s2:start+262",
       "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
+      "dur": 2,
+      "dx": -0.6
      },
      {
-      "layer": "lExpA1",
-      "at": "s2:start+248",
+      "layer": "lExpB0",
+      "at": "s2:start+262",
       "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
+      "dur": 2,
+      "dx": -0.6
      },
      {
-      "layer": "lExpA2",
-      "at": "s2:start+248",
+      "layer": "lExpB1",
+      "at": "s2:start+262",
       "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
+      "dur": 2,
+      "dx": -0.6
      },
      {
-      "layer": "lExpA3",
-      "at": "s2:start+248",
+      "layer": "lExpB2",
+      "at": "s2:start+262",
       "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
+      "dur": 2,
+      "dx": -0.6
      },
      {
-      "layer": "lExpA4",
-      "at": "s2:start+248",
+      "layer": "lExpB3",
+      "at": "s2:start+262",
       "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
+      "dur": 2,
+      "dx": -0.6
      },
      {
-      "layer": "lExpA5",
-      "at": "s2:start+248",
+      "layer": "lExpB4",
+      "at": "s2:start+262",
       "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
+      "dur": 2,
+      "dx": -0.6
      },
      {
-      "layer": "lBeam",
-      "at": "s2:start+258",
-      "until": "s2:start+262",
-      "opacity": 0,
-      "dur": 1
+      "layer": "lExpB5",
+      "at": "s2:start+262",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
      },
      {
-      "layer": "lSpot",
-      "at": "s2:start+258",
-      "until": "s2:start+262",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "lExpA4",
+      "layer": "lExpB1",
       "at": "s1:start-40",
-      "until": "s2:start+255",
+      "until": "s2:start+266",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "lStage",
-      "at": "s2:start+258",
+      "at": "s2:start+268",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+268",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start+268",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s2:start+268",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s2:start+268",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s2:start+268",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s2:start+268",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s2:start+268",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start+268",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s1:start-40",
+      "until": "s2:start+272",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "lStage",
+      "at": "s2:start+274",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+274",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start+274",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s2:start+274",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s2:start+274",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s2:start+274",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s2:start+274",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s2:start+274",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start+274",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s1:start-40",
+      "until": "s2:start+278",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "lStage",
+      "at": "s2:start+280",
+      "until": "s10:start+400",
+      "dur": 2,
       "dx": 0.6
      },
      {
-      "layer": "lWafA",
-      "at": "s2:start+258",
+      "layer": "lPins",
+      "at": "s2:start+280",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": 0.6
      },
      {
-      "layer": "lExpA0",
-      "at": "s2:start+258",
+      "layer": "lWafB",
+      "at": "s2:start+280",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": 0.6
      },
      {
-      "layer": "lExpA1",
-      "at": "s2:start+258",
+      "layer": "lExpB0",
+      "at": "s2:start+280",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": 0.6
      },
      {
-      "layer": "lExpA2",
-      "at": "s2:start+258",
+      "layer": "lExpB1",
+      "at": "s2:start+280",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": 0.6
      },
      {
-      "layer": "lExpA3",
-      "at": "s2:start+258",
+      "layer": "lExpB2",
+      "at": "s2:start+280",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": 0.6
      },
      {
-      "layer": "lExpA4",
-      "at": "s2:start+258",
+      "layer": "lExpB3",
+      "at": "s2:start+280",
       "until": "s10:start+400",
-      "dur": 4,
+      "dur": 2,
       "dx": 0.6
      },
      {
-      "layer": "lExpA5",
-      "at": "s2:start+258",
+      "layer": "lExpB4",
+      "at": "s2:start+280",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start+280",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s1:start-40",
+      "until": "s2:start+284",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "lStage",
+      "at": "s2:start+286",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+286",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start+286",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s2:start+286",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s2:start+286",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s2:start+286",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s2:start+286",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s2:start+286",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start+286",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s1:start-40",
+      "until": "s2:start+290",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "lStage",
+      "at": "s2:start+294",
       "until": "s10:start+400",
       "dur": 4,
-      "dx": 0.6
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+294",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start+294",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s2:start+294",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s2:start+294",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s2:start+294",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s2:start+294",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s2:start+294",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start+294",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lBeam",
+      "at": "s1:start-40",
+      "until": "s2:start+166",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s1:start-40",
+      "until": "s2:start+166",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s2:start+170",
+      "until": "s2:start+172",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s2:start+170",
+      "until": "s2:start+172",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s2:start+176",
+      "until": "s2:start+178",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s2:start+176",
+      "until": "s2:start+178",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s2:start+182",
+      "until": "s2:start+258",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s2:start+182",
+      "until": "s2:start+258",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s2:start+262",
+      "until": "s2:start+264",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s2:start+262",
+      "until": "s2:start+264",
+      "opacity": 0,
+      "dur": 1
      },
      {
       "layer": "lBeam",
       "at": "s2:start+268",
-      "until": "s2:start+272",
+      "until": "s2:start+270",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "lSpot",
       "at": "s2:start+268",
-      "until": "s2:start+272",
+      "until": "s2:start+270",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "lExpA5",
-      "at": "s1:start-40",
-      "until": "s2:start+265",
-      "opacity": 0,
-      "dur": 2
-     },
-     {
-      "layer": "lStage",
-      "at": "s2:start+272",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lWafA",
-      "at": "s2:start+272",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpA0",
-      "at": "s2:start+272",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpA1",
-      "at": "s2:start+272",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpA2",
-      "at": "s2:start+272",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpA3",
-      "at": "s2:start+272",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpA4",
-      "at": "s2:start+272",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpA5",
-      "at": "s2:start+272",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lForkA",
-      "at": "s1:start-40",
-      "until": "s2:start+280",
-      "opacity": 0,
-      "dur": 3
-     },
-     {
-      "layer": "lWafA",
-      "at": "s2:start+283",
-      "until": "s10:start+400",
-      "dur": 18,
-      "dx": 10.2
-     },
-     {
-      "layer": "lForkA",
-      "at": "s2:start+283",
-      "until": "s10:start+400",
-      "dur": 18,
-      "dx": 10.2
-     },
-     {
-      "layer": "lExpA0",
-      "at": "s2:start+283",
-      "until": "s10:start+400",
-      "dur": 18,
-      "dx": 10.2
-     },
-     {
-      "layer": "lExpA1",
-      "at": "s2:start+283",
-      "until": "s10:start+400",
-      "dur": 18,
-      "dx": 10.2
-     },
-     {
-      "layer": "lExpA2",
-      "at": "s2:start+283",
-      "until": "s10:start+400",
-      "dur": 18,
-      "dx": 10.2
-     },
-     {
-      "layer": "lExpA3",
-      "at": "s2:start+283",
-      "until": "s10:start+400",
-      "dur": 18,
-      "dx": 10.2
-     },
-     {
-      "layer": "lExpA4",
-      "at": "s2:start+283",
-      "until": "s10:start+400",
-      "dur": 18,
-      "dx": 10.2
-     },
-     {
-      "layer": "lExpA5",
-      "at": "s2:start+283",
-      "until": "s10:start+400",
-      "dur": 18,
-      "dx": 10.2
-     },
-     {
-      "layer": "lForkA",
-      "at": "s2:start+302",
-      "until": "s10:start+400",
-      "opacity": 0,
-      "dur": 3
-     },
-     {
-      "layer": "lWafB",
-      "at": "s1:start-40",
-      "until": "s2:start+283",
-      "dur": 18,
-      "dx": -10.2
-     },
-     {
-      "layer": "lForkB",
-      "at": "s1:start-40",
-      "until": "s2:start+283",
-      "dur": 18,
-      "dx": -10.2
-     },
-     {
-      "layer": "lExpB0",
-      "at": "s1:start-40",
-      "until": "s2:start+283",
-      "dur": 18,
-      "dx": -10.2
-     },
-     {
-      "layer": "lExpB1",
-      "at": "s1:start-40",
-      "until": "s2:start+283",
-      "dur": 18,
-      "dx": -10.2
-     },
-     {
-      "layer": "lExpB2",
-      "at": "s1:start-40",
-      "until": "s2:start+283",
-      "dur": 18,
-      "dx": -10.2
-     },
-     {
-      "layer": "lExpB3",
-      "at": "s1:start-40",
-      "until": "s2:start+283",
-      "dur": 18,
-      "dx": -10.2
-     },
-     {
-      "layer": "lExpB4",
-      "at": "s1:start-40",
-      "until": "s2:start+283",
-      "dur": 18,
-      "dx": -10.2
-     },
-     {
-      "layer": "lExpB5",
-      "at": "s1:start-40",
-      "until": "s2:start+283",
-      "dur": 18,
-      "dx": -10.2
-     },
-     {
-      "layer": "lForkB",
-      "at": "s2:start+302",
-      "until": "s10:start+400",
-      "dur": 12,
-      "dx": -10.2
-     },
-     {
-      "layer": "lForkB",
-      "at": "s2:start+314",
-      "until": "s10:start+400",
-      "opacity": 0,
-      "dur": 3
-     },
-     {
-      "layer": "lStage",
-      "at": "s2:start+304",
-      "until": "s10:start+400",
-      "dur": 5,
-      "dx": 0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lWafB",
-      "at": "s2:start+304",
-      "until": "s10:start+400",
-      "dur": 5,
-      "dx": 0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpB0",
-      "at": "s2:start+304",
-      "until": "s10:start+400",
-      "dur": 5,
-      "dx": 0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpB1",
-      "at": "s2:start+304",
-      "until": "s10:start+400",
-      "dur": 5,
-      "dx": 0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpB2",
-      "at": "s2:start+304",
-      "until": "s10:start+400",
-      "dur": 5,
-      "dx": 0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpB3",
-      "at": "s2:start+304",
-      "until": "s10:start+400",
-      "dur": 5,
-      "dx": 0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpB4",
-      "at": "s2:start+304",
-      "until": "s10:start+400",
-      "dur": 5,
-      "dx": 0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpB5",
-      "at": "s2:start+304",
-      "until": "s10:start+400",
-      "dur": 5,
-      "dx": 0.6,
-      "dz": 0.3
-     },
-     {
       "layer": "lBeam",
-      "at": "s2:start+316",
-      "until": "s2:start+320",
+      "at": "s2:start+274",
+      "until": "s2:start+276",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "lSpot",
-      "at": "s2:start+316",
-      "until": "s2:start+320",
+      "at": "s2:start+274",
+      "until": "s2:start+276",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "lExpB0",
-      "at": "s1:start-40",
-      "until": "s2:start+313",
-      "opacity": 0,
-      "dur": 2
-     },
-     {
-      "layer": "lStage",
-      "at": "s2:start+316",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lWafB",
-      "at": "s2:start+316",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lExpB0",
-      "at": "s2:start+316",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lExpB1",
-      "at": "s2:start+316",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lExpB2",
-      "at": "s2:start+316",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lExpB3",
-      "at": "s2:start+316",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lExpB4",
-      "at": "s2:start+316",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lExpB5",
-      "at": "s2:start+316",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
       "layer": "lBeam",
-      "at": "s2:start+326",
-      "until": "s2:start+330",
+      "at": "s2:start+280",
+      "until": "s2:start+282",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "lSpot",
-      "at": "s2:start+326",
-      "until": "s2:start+330",
+      "at": "s2:start+280",
+      "until": "s2:start+282",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "lExpB1",
-      "at": "s1:start-40",
-      "until": "s2:start+323",
-      "opacity": 0,
-      "dur": 2
-     },
-     {
-      "layer": "lStage",
-      "at": "s2:start+326",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lWafB",
-      "at": "s2:start+326",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lExpB0",
-      "at": "s2:start+326",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lExpB1",
-      "at": "s2:start+326",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lExpB2",
-      "at": "s2:start+326",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lExpB3",
-      "at": "s2:start+326",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lExpB4",
-      "at": "s2:start+326",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
-      "layer": "lExpB5",
-      "at": "s2:start+326",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": -0.6
-     },
-     {
       "layer": "lBeam",
-      "at": "s2:start+336",
-      "until": "s2:start+340",
+      "at": "s2:start+286",
+      "until": "s2:start+288",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "lSpot",
-      "at": "s2:start+336",
-      "until": "s2:start+340",
+      "at": "s2:start+286",
+      "until": "s2:start+288",
       "opacity": 0,
       "dur": 1
-     },
-     {
-      "layer": "lExpB2",
-      "at": "s1:start-40",
-      "until": "s2:start+333",
-      "opacity": 0,
-      "dur": 2
-     },
-     {
-      "layer": "lStage",
-      "at": "s2:start+336",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dz": -0.6
-     },
-     {
-      "layer": "lWafB",
-      "at": "s2:start+336",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dz": -0.6
-     },
-     {
-      "layer": "lExpB0",
-      "at": "s2:start+336",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dz": -0.6
-     },
-     {
-      "layer": "lExpB1",
-      "at": "s2:start+336",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dz": -0.6
-     },
-     {
-      "layer": "lExpB2",
-      "at": "s2:start+336",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dz": -0.6
-     },
-     {
-      "layer": "lExpB3",
-      "at": "s2:start+336",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dz": -0.6
-     },
-     {
-      "layer": "lExpB4",
-      "at": "s2:start+336",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dz": -0.6
-     },
-     {
-      "layer": "lExpB5",
-      "at": "s2:start+336",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dz": -0.6
      },
      {
       "layer": "lBeam",
-      "at": "s2:start+346",
-      "until": "s2:start+350",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "lSpot",
-      "at": "s2:start+346",
-      "until": "s2:start+350",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "lExpB3",
-      "at": "s1:start-40",
-      "until": "s2:start+343",
-      "opacity": 0,
-      "dur": 2
-     },
-     {
-      "layer": "lStage",
-      "at": "s2:start+346",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lWafB",
-      "at": "s2:start+346",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lExpB0",
-      "at": "s2:start+346",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lExpB1",
-      "at": "s2:start+346",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lExpB2",
-      "at": "s2:start+346",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lExpB3",
-      "at": "s2:start+346",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lExpB4",
-      "at": "s2:start+346",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lExpB5",
-      "at": "s2:start+346",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lBeam",
-      "at": "s2:start+356",
-      "until": "s2:start+360",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "lSpot",
-      "at": "s2:start+356",
-      "until": "s2:start+360",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "lExpB4",
-      "at": "s1:start-40",
-      "until": "s2:start+353",
-      "opacity": 0,
-      "dur": 2
-     },
-     {
-      "layer": "lStage",
-      "at": "s2:start+356",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lWafB",
-      "at": "s2:start+356",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lExpB0",
-      "at": "s2:start+356",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lExpB1",
-      "at": "s2:start+356",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lExpB2",
-      "at": "s2:start+356",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lExpB3",
-      "at": "s2:start+356",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lExpB4",
-      "at": "s2:start+356",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lExpB5",
-      "at": "s2:start+356",
-      "until": "s10:start+400",
-      "dur": 4,
-      "dx": 0.6
-     },
-     {
-      "layer": "lBeam",
-      "at": "s2:start+366",
-      "until": "s2:start+370",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "lSpot",
-      "at": "s2:start+366",
-      "until": "s2:start+370",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "lExpB5",
-      "at": "s1:start-40",
-      "until": "s2:start+363",
-      "opacity": 0,
-      "dur": 2
-     },
-     {
-      "layer": "lStage",
-      "at": "s2:start+370",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lWafB",
-      "at": "s2:start+370",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpB0",
-      "at": "s2:start+370",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpB1",
-      "at": "s2:start+370",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpB2",
-      "at": "s2:start+370",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpB3",
-      "at": "s2:start+370",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpB4",
-      "at": "s2:start+370",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lExpB5",
-      "at": "s2:start+370",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.6,
-      "dz": 0.3
-     },
-     {
-      "layer": "lBeam",
-      "at": "s2:start+370",
+      "at": "s2:start+292",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "lSpot",
-      "at": "s2:start+370",
+      "at": "s2:start+292",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
@@ -2795,26 +2960,116 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 660,
-      "y": 7.4,
-      "d": 78,
+      "x": 657.0,
+      "y": 7.6,
+      "d": 86,
       "elev": 14
      },
      {
-      "at": "start+190",
-      "dur": 20,
+      "at": "start+165",
+      "dur": 12,
       "x": 660,
-      "y": 5.6,
-      "d": 62.0,
-      "elev": 22
+      "y": 2.6,
+      "d": 80,
+      "elev": 16
      }
     ],
     "run": [
      {
+      "id": "lRayFlow",
+      "at": "s2:start+16",
+      "ramp": 12,
+      "until": "s2:start+155"
+     },
+     {
+      "id": "lRayFlowL",
+      "at": "s2:start+16",
+      "ramp": 12,
+      "until": "s2:start+155"
+     },
+     {
+      "id": "lRayFlowR",
+      "at": "s2:start+16",
+      "ramp": 12,
+      "until": "s2:start+155"
+     },
+     {
+      "id": "lSrcBlink",
+      "at": "s2:start+18",
+      "ramp": 12,
+      "until": "s2:start+63"
+     },
+     {
+      "id": "lMaskScan",
+      "at": "s2:start+66",
+      "ramp": 6,
+      "until": "s2:start+112"
+     },
+     {
+      "id": "lLensGlow",
+      "at": "s2:start+114",
+      "ramp": 12,
+      "until": "s2:start+156"
+     },
+     {
       "id": "lSpotGlow",
-      "at": "s2:start+212",
+      "at": "s2:start+166",
       "ramp": 12,
       "until": "s4:start"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+166",
+      "ramp": 1,
+      "until": "s2:start+170"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+172",
+      "ramp": 1,
+      "until": "s2:start+176"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+178",
+      "ramp": 1,
+      "until": "s2:start+182"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+258",
+      "ramp": 1,
+      "until": "s2:start+262"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+264",
+      "ramp": 1,
+      "until": "s2:start+268"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+270",
+      "ramp": 1,
+      "until": "s2:start+274"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+276",
+      "ramp": 1,
+      "until": "s2:start+280"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+282",
+      "ramp": 1,
+      "until": "s2:start+286"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+288",
+      "ramp": 1,
+      "until": "s2:start+292"
      }
     ],
     "labels": [
@@ -2823,25 +3078,25 @@
       "text": "光源",
       "en": "Light source",
       "color": "amber",
-      "at": "start+10",
-      "until": "start+55",
+      "at": "start+18",
+      "until": "start+63",
       "cut": true,
       "xy": [
-       270,
-       330
+       250,
+       300
       ]
      },
      {
       "part": "lMask",
       "text": "光罩台＋光罩",
-      "en": "Mask + stage",
+      "en": "Reticle stage + mask",
       "color": "blue",
-      "at": "start+56",
-      "until": "start+101",
+      "at": "start+69",
+      "until": "start+114",
       "cut": true,
       "xy": [
-       252,
-       520
+       289,
+       296
       ]
      },
      {
@@ -2849,12 +3104,12 @@
       "text": "投影鏡組",
       "en": "Projection lens",
       "color": "amber",
-      "at": "start+102",
-      "until": "start+147",
+      "at": "start+114",
+      "until": "start+159",
       "cut": true,
       "xy": [
-       270,
-       700
+       250,
+       660
       ]
      },
      {
@@ -2862,12 +3117,12 @@
       "text": "晶圓台",
       "en": "Wafer stage",
       "color": "coral",
-      "at": "start+148",
-      "until": "start+193",
+      "at": "start+168",
+      "until": "start+213",
       "cut": true,
       "xy": [
-       270,
-       880
+       200,
+       290
       ]
      }
     ],
@@ -2969,27 +3224,20 @@
       "at": "start",
       "dur": 1,
       "x": 660,
-      "y": 5.6,
-      "d": 62.0,
-      "elev": 18
+      "y": 2.6,
+      "d": 80,
+      "elev": 16
      },
      {
       "at": "start+45",
       "dur": 90,
       "x": 660,
-      "y": 5.3999999999999995,
-      "d": 58.9,
-      "elev": 18
+      "y": 2.5,
+      "d": 77.0,
+      "elev": 16
      }
     ],
-    "run": [
-     {
-      "id": "lSpotGlow",
-      "at": "start",
-      "ramp": 12,
-      "until": "s4:start"
-     }
-    ],
+    "run": [],
     "labels": [],
     "overlay": []
    },
