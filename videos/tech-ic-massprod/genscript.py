@@ -300,7 +300,7 @@ P["s4"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
 #     「設計服務公司」整箱沿前排滑到房子正面大門、進門；箭頭一路送進大門；招牌、窗亮、2D 標籤「設計服務公司」
 # s7：「替客戶投片」起晶片從大門右側出貨帶水平前進（和 2D 進度條同步）
 RI = I["R"]; RX = RI["X"]; RST = RI["STEP"]; RSV = RI["SVX"]; RP = RI["PADS"]; RDX = RI["DOORX"]
-SH5 = [(RX + 0.8, -3.0, 33.0, 46), (RX + 1.0, -3.4, 35.0, 44)]; SH6 = [(RX + 2.0, -3.5, 37.0, 42), (RX + 3.0, -4.6, 37.0, 38)]; SH7 = (RSV + 1.6, -3.0, 30.0, 44)   # 鏡頭（body-measure 調）
+SH5 = [(RX + 0.8, -3.0, 33.0, 46), (RX + 1.0, -3.4, 35.0, 44)]; SH6 = [(RX + 2.0, -3.6, 37.0, 42), (RX + 3.0, -4.6, 37.0, 38)]; SH7 = (RSV + 1.6, -3.0, 30.0, 44)   # 鏡頭（body-measure 調）
 pop("rLit", "s5:spec", 6); pop("rLitS", "s6:layout", 6)
 VIS.append({"layer": "rFoup", "at": "s5:not", "until": "s5:not+8", "dur": 5, "dy": 0.6})   # 「不是每家」：晶圓盒輕跳
 VIS.append(hid("rCrate", T0, "s6:pack", 2)); arrive("rCrate", "s6:pack", 10, dy=4.0)
