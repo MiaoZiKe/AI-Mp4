@@ -304,12 +304,12 @@ function stationF() {
   const pC = [[VX - 0.62, 8.75, 0.4], [VX - 0.42, 8.75, 0.4], [VX - 0.42, VY1 - 0.05, 0.4], [VX, VY1 + 0.15, 0.4]];
   const pN = [[VX, VY1 + 0.15, 0], [VX, 10.55, 0], [KX - 0.28, 10.55, 0], [KX - 0.28, KY + 0.32, 0]];
   WIRE("fWL", V_, pL, 0.06, "cdL"); WIRE("fWM", V_, pM, 0.06, "cdL"); WIRE("fWN", V_, pN, 0.06, "cdN");
-  FLOW("fLFlow", V_, [...pL, ...pT.slice(1), ...pM.slice(1)], "cdLDotC", { v: 1.8, size: 0.11, rim: "#5A3A1A" });
-  FLOW("fCFlow", V_, pC, "cdLDotC", { v: 1.0, size: 0.09, n: 3, rim: "#5A3A1A" });
-  FLOW("fNFlow", V_, pN, "cdNDotC", { v: 1.8, size: 0.11, rim: "#1D3A7A" });
-  FLOW("fGate", V_, [[pinT, MY + MH + 0.22, 0.07], [pinT, OY, 0.07], [OX - 0.22, OY, 0.07]], "cdSigC", { v: 1.6, size: 0.1, n: 4 });
-  FLOW("fLight", V_, [[OX - 0.08, OY, 0.0], [OX + 0.12, OY, 0.0]], "cdLedC", { v: 0.5, size: 0.07, n: 2, trail: 0, rim: "#FFFFFF" });
-  FLOW("fGate2", V_, [[OX + 0.5, OY, 0.07], [TRX - 0.45, OY, 0.07]], "cdSigC", { v: 1.2, size: 0.09, n: 2 });
+  FLOW("fLFlow", V_, [...pL, ...pT.slice(1), ...pM.slice(1)], "cdLDotC", { rest: 0, v: 1.8, size: 0.11, rim: "#5A3A1A" });
+  FLOW("fCFlow", V_, pC, "cdLDotC", { rest: 0, v: 1.0, size: 0.09, n: 3, rim: "#5A3A1A" });
+  FLOW("fNFlow", V_, pN, "cdNDotC", { rest: 0, v: 1.8, size: 0.11, rim: "#1D3A7A" });
+  FLOW("fGate", V_, [[pinT, MY + MH + 0.22, 0.07], [pinT, OY, 0.07], [OX - 0.22, OY, 0.07]], "cdSigC", { rest: 0, v: 1.6, size: 0.1, n: 4 });
+  FLOW("fLight", V_, [[OX - 0.08, OY, 0.0], [OX + 0.12, OY, 0.0]], "cdLedC", { rest: 0, v: 0.5, size: 0.07, n: 2, trail: 0, rim: "#FFFFFF" });
+  FLOW("fGate2", V_, [[OX + 0.5, OY, 0.07], [TRX - 0.45, OY, 0.07]], "cdSigC", { rest: 0, v: 1.2, size: 0.09, n: 2 });
   // ── 桶＋滾筒（fCore）＋直驅馬達（fMot，沿軸往後拆開）；整組 yaw −50° 成 3/4
   const TX = VX, TY = 5.4, RO = 1.8, RI = 1.69, TD = 2.2;
   VC("fOut", V_, 0.14, TY + RO - 0.05, BYb, "pipeCl", { x: VX, z: 0 });
@@ -386,8 +386,8 @@ function stationF() {
   // 水（fWtr，開閥那段才出現）：進水管→閥口→出水管（有壓力的水平流）＋出水管口→桶裡（重力往下落，越落越快）
   LAY("fWtr", [0.4, 0.4, VX, 0]);
   BOX("fWtrMk", "fWtr", VX - 0.01, VX + 0.01, IY - 0.01, IY + 0.01, -0.01, 0.01, "water");
-  FLOW("fInPipe", "fWtr", [[HOSE1, IY, 0], [VX, IY, 0], [VX, TY + RO, 0]], "upwC", { shape: "liquid", size: 0.15, v: 1.8, n: 7, trail: 0, rim: "#2F6FB5", x: { band: 0.07, bandO: 0.35 } });
-  FLOW("fFallPipe", "fCore", [[VX, TY + RO, 0], [VX, TY - 0.7, 0]], "upwC", { shape: "liquid", size: 0.17, v: 3.0, n: 6, trail: 0, rim: "#2F6FB5", x: { accel: true, band: 0.06, bandO: 0.3 } });
+  FLOW("fInPipe", "fWtr", [[HOSE1, IY, 0], [VX, IY, 0], [VX, TY + RO, 0]], "upwC", { rest: 0, shape: "liquid", size: 0.15, v: 1.8, n: 7, trail: 0, rim: "#2F6FB5", x: { band: 0.07, bandO: 0.35 } });
+  FLOW("fFallPipe", "fCore", [[VX, TY + RO, 0], [VX, TY - 0.7, 0]], "upwC", { rest: 0, shape: "liquid", size: 0.17, v: 3.0, n: 6, trail: 0, rim: "#2F6FB5", x: { accel: true, band: 0.06, bandO: 0.3 } });
   Object.assign(anchors, {
     fTriac: A(V_, [TRX, OY + 1.0, 0], 0, -90),
     fMotor: A(Mo, rp([TX, TY + 1.0, RZ]), 0, -90),
