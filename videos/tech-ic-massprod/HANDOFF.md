@@ -9,3 +9,5 @@
   - 時間軸＝無聲估算（`bash videos/tech-ic-massprod/run-v8.sh silent`：SPEED 5.2、HOLD 0.55，片長 57.4 秒）。關卡：validate 0 error、layout-check 0 error、hook-gate 通過、body-measure --gate 25 幀 0 不合格、tech-preflight(tts) 通過。
   - 抽幀：`chk/frames-seg12/`（540 寬，f0000–f0105 每 0.5 秒＝s1；f0109–f0343 每 1 秒＝s2；f0141／0187／0233／0279＝四張拆解標籤；f0334＝光錐亮＋已曝光格；f0395／0410／0425＝s3 開頭換片（A 片送出、B 片送入）；overview.png 總覽）。
   - 已知：s2 念稿只有約 7.8 秒，拆解四張標籤各 1.5 秒佔掉 6 秒，組回後 s2 只剩約 1 秒在曝光，換片（送入送出）落在 s3 開頭（s3 第一句正是「要曝光」）；s3–s9 只有鏡頭＋s7／s9 卡，段落 3 起重做。
+  - 12-11 段落 1＋2（34e7c9e）CHK 第 1 輪：animation-director 6.8 不過、reviewer 不過、mechanical-engineer 不過（④ 6 分）；紀錄 chk/seg12_*.md。必改：s2 拆解段靜止約 5 秒→零件被點名時要動、每 1.5 秒一事件；光路拆開時就要有、鏡組內收斂、錐外衰減；換片提前到 s2 內；英文 Reticle stage + mask；標籤不壓件；晶圓不頂標題框；機台暗描邊；片頭補過關門；送片叉看得見（M6）、晶圓盒加寬 ≥cx±3.4 且開口（M5）、光罩圖案在底面（M1）、光源電纜不懸空（M2）。修完重審。
+  - 製作子 agent（同室背景）負責改；審查三方：animation-director、reviewer、mechanical-engineer。
