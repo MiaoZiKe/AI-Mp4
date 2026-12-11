@@ -83,7 +83,7 @@ const Xpl: React.FC<P> = ({ o, f, k }) => {
   const tt = (n: string) => (o as any).t?.[n]?.at as number | undefined;
   // 左欄標題＝卡片標題（AI 加速卡）；右欄標題放在標題列同一高度（切到封裝放大才出現）；項目從 CT＋36 起每列 36px
   const col = (x: number, items: string[], key: string) => items.map((t, i) => { const at = tt(`${key}${i}`); if (at === undefined || f < at) return null;
-    const a = on(f, at, 6), cur = f - at < 14, y = CT + 32 + 36 * i;
+    const nx = tt(`${key}${i + 1}`), a = on(f, at, 6), cur = f - at < 14 && (nx === undefined || f < nx), y = CT + 32 + 36 * i;   // 一次只亮一個：下一個出現就熄
     return (<g key={`${key}${i}`} opacity={a}>
       {cur ? <path d={`M${x},${y - 24} L${x + 18},${y - 13} L${x},${y - 2} Z`} fill={AMBER} /> : <circle cx={x + 8} cy={y - 12} r={6} fill={STEEL} />}
       <text x={x + 30} y={y} style={zh(32, cur ? AMBER : H.text, 900)}>{t}</text>
