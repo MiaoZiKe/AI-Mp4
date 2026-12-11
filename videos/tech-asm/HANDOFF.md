@@ -59,3 +59,13 @@ node scripts/three/frames-dump.mjs tech-asm <dir> 0,52,140 --scale 0.5          
 - 12-11 骨架：工具鏈照 MCU 複製（slug tech-asm、kind `as-`、END s13、ASM_END A／B）；念稿 12 幕照 script.md；series episode 6（prev 科磊 KLA、next 驅動晶片〔A 版〕）、留言關鍵字 ASM；LOGO：Brand.tsx 登記 asm（Commons ASM_Logo.svg 原檔）、補登記 tel（五大列要用）；荷蘭國旗 FLAGS 已有 NL（2:3、#AE1C28／白／#21468B）。
   - s1 改字：validate「開場銜接」擋第一句沒有「上一集」＋kicker 要「接上集」開頭 → s1 改「上一集五大，還有誰專做原子層？」（13 字，估 2.8 秒念到問號；主控備案 15 字版估 3.2 秒超過 3 秒，不用），script.md 已同步；kicker「接上集：設備五大」。hook-gate 本身不擋「上一集」。
   - 關卡（骨架）：hook-gate 過、validate 0 error、layout-check 0 error、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0。
+- 12-11 段 A／B 完成（s1–s4，只改 seg/ab.*、asm/AB.tsx）：
+  - 站 a 反應腔機台（YAW −28 成 3/4）：機櫃（ASM 銘板＝LOGO 原檔貼圖 tex/brand/sign-asm.png、荷蘭國旗 flag-NL.png、型號小牌、緊急停止、燈號塔）；下殼剖開前方 100°（260° 立板＋切口亮邊、加熱帶、觀察孔、壓力計、泵送環、半透明陶瓷襯環）；
+    組① 上蓋（螺栓、O 形環、法蘭、加熱帶、把手）＋噴淋頭（底面 300+ 孔、氣室、阻流板、進氣管、陶瓷絕緣環、饋入端子）＋射頻組（產生器、半透明匹配箱：可變電容×2＋線圈、黑同軸）；
+    組② 晶座（半透明看得到內嵌加熱器、凹袋、三孔、軸、波紋管、熱電偶、供電線）＋晶圓（缺口）＋升降銷三支＋閘閥；組③ 源瓶（保溫套、雙閥、液位窗）＋水氣瓶＋閥組（4 閥、氣缸頭、綠燈）＋保溫管路＋氮氣瓶＋MFC；組④ 抽氣口（ISO 法蘭、蝶閥、致動器）＋深藍幫浦（格柵、接線盒、排氣管）。
+    A 氣體：aGasA<k>x<j>（16 方向×3 條停滯點流線、每條 7 顆，橙）；抽氣流 aPumpFlow0–2；高亮 aHi1–4；aHeatGlow、aVlvBlink、aRfBlink；噴淋頭翻面 aShwTilt（rotate angle −65、3D 支點）。
+  - 站 b 深溝剖面：兩試片（基板＋深溝），膜 4 層（bPv1–4 一般鍍膜：頂厚、溝口外凸、側壁越下越薄、底薄｜bAl1–4 原子層：各處同厚），沉積粒子 bDep*。
+  - 時間（無聲 A 版）：s1 0–102（一鏡不動）、s2 102–215（一鏡慢推）、s3 215–415（深溝一鏡＋XC＝s3:end+6＝400 切回反應腔）、拆開 X0＝402、組 404／464／524／584、組回 R＝644、推近 645–659、A 氣體 s5:gasA（650）起、停到 ABEND＝s5:stick−2（692）。詳見 storyboard_acceptance.md「段 A／B 時間」。
+  - 鏡位環境變數：AB_HOOK／AB_CAB1／AB_CAB2／AB_TR1／AB_TR2／AB_WIDE／AB_CLOSE（"x,y,d,仰角"），預設即定案；y 調小＝物件往上。
+  - 2D 卡：as-ab-five（s1，五大 LOGO＋問號）、as-ab-name（s2，ASM LOGO＋荷蘭國旗＋先藝科技）、as-ab-trench（s3，厚度條）、as-ab-xpl（s3 尾～s5 頭，爆炸零件表 2×2）。
+  - 共用工作樹注意：三段在同一個工作樹平行改，跑 genscript 時別段半成品會讓整支報錯。段 A／B 是在暫存 worktree（HEAD＋只換本段檔）跑關卡與抽幀、提交本段檔＋當時重產的 model／script／timeline，別段的未提交改動沒動到；各段提交前請自己重跑 run-v2.sh silent 重產再提交。
