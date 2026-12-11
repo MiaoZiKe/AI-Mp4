@@ -1,7 +1,7 @@
 // node scripts/three/motion-check.mjs <slug> [--dir <資料夾>] [--json]：不開瀏覽器、不渲染（約十幾秒），用和畫面同一份的 engine.ts／hudLayout.ts 逐幀算兩件事：
 //  ① 機台靜止只換標籤（內容幕 3D 主素材連續 >1.5 秒沒有畫面事件）② 標籤壓零件（標籤框和可見零件投影外框重疊 >6% 標籤面積）。有 error 時結束碼 1。
 // 2026/12/11 IC-9 段落 CHK 第 1 輪退件（f0141–f0289 機台靜止 5 秒只換標籤；「光源」「光罩台＋光罩」標籤壓件）寫成自動檢查，lessons #153。
-// --scenes s1,s2：只查這幾幕（段落 CHK 時只驗做完的段落）。
+// --scenes s1,s2：只查這幾幕（段落 CHK 時只驗做完的段落）；沒寫就讀環境變數 MC_SCENES，兩者都沒有＝全片。
 // --dir：從別的資料夾讀 script.json／model.json／timeline.json（驗證舊版本會不會被擋，例如 git show 某 commit 的三個檔）。
 import fs from "node:fs";
 import { expandModel, expandScript } from "./parts/index.mjs";
@@ -32,7 +32,7 @@ await build({
   banner: { js: "import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);" },
 });
 const { check } = await import(pathToFileURL(outfile).href);
-const si = process.argv.indexOf("--scenes"), scenes = si > 0 ? process.argv[si + 1].split(",") : undefined;   // --scenes s1,s2：只查已做完的段落
+const si = process.argv.indexOf("--scenes"), scArg = si > 0 ? process.argv[si + 1] : process.env.MC_SCENES, scenes = scArg ? scArg.split(",").filter(Boolean) : undefined;   // 沒寫 --scenes 時讀環境變數 MC_SCENES   // --scenes s1,s2：只查已做完的段落
 const res = check(script, { scenes });
 if (asJson) console.log(JSON.stringify(res));
 else {

@@ -106,28 +106,34 @@ const Chat: React.FC<P> = ({ o, f, k }) => {
 //     中＝產線迴圈（曝光→蝕刻→清洗，點沿迴圈跑，計數燈一趟亮一顆）；右＝光／電漿／水，念到才亮
 const Fab: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, et = on(f, T(o, "etch")), tr = on(f, T(o, "trip")), li = on(f, T(o, "light")), pl = on(f, T(o, "plasma")), wa = on(f, T(o, "water"));
-  // 電路迴路（順時針）：電源上端 → 匹配器 → 線圈 → 腔體上方 … 下電極 → 接地 → 電源下端
-  const loop: [number, number][] = [[60, CT + 70], [60, CT + 30], [330, CT + 30], [330, CT + 200], [60, CT + 200]];
-  const segL = loop.slice(1).map((p, i) => Math.hypot(p[0] - loop[i][0], p[1] - loop[i][1])), tot = segL.reduce((a, b) => a + b, 0);
-  const at = (u: number): [number, number] => { let d = (((u % 1) + 1) % 1) * tot; for (let i = 0; i < segL.length; i++) { if (d <= segL[i]) { const a = loop[i], b = loop[i + 1], q = d / segL[i]; return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]; } d -= segL[i]; } return loop[loop.length - 1]; };
-  const ph = (f * 0.014) % 1, rf = on(f, T(o, "etch") - 40);
+  // r2（機構 R3、R4，品管①②）：閉合迴路＝電源上端 → 匹配器 → 線圈 → 上電極 ⋯（穿過電漿：只畫虛線＋離子點，兩板間沒有導線）⋯ 下電極 → 接地 → 電源下端
+  const A_: [number, number][] = [[70, CT + 92], [70, CT + 30], [320, CT + 30], [320, CT + 66]];
+  const C_: [number, number][] = [[320, CT + 168], [320, CT + 196], [70, CT + 196], [70, CT + 148]];
+  const len = (pp: [number, number][]) => pp.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pp[i][0], p[1] - pp[i][1]), 0);
+  const along = (pp: [number, number][], u: number): [number, number] => { let d = u * len(pp); for (let i = 1; i < pp.length; i++) { const L = Math.hypot(pp[i][0] - pp[i - 1][0], pp[i][1] - pp[i - 1][1]); if (d <= L) { const q = d / L; return [pp[i - 1][0] + (pp[i][0] - pp[i - 1][0]) * q, pp[i - 1][1] + (pp[i][1] - pp[i - 1][1]) * q]; } d -= L; } return pp[pp.length - 1]; };
+  const LA = len(A_), LB = 94, LC = len(C_), TOT = LA + LB + LC;
+  const ph = (f * 0.012) % 1, rf = on(f, T(o, "etch") - 40);
+  const dot = (u: number) => { const d = (((u % 1) + 1) % 1) * TOT; if (d < LA) return { p: along(A_, d / LA), ion: false }; if (d < LA + LB) return { p: [320, CT + 72 + (d - LA)] as [number, number], ion: true }; return { p: along(C_, (d - LA - LB) / LC), ion: false }; };
   const cnt = Math.max(0, Math.min(6, Math.floor((f - T(o, "expo") + 30) / 22)));
   const ang = (f * 0.06) % (Math.PI * 2), PV = "#9B6BFF";
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     {/* 射頻電路 */}
     <g opacity={al(et)}>
-      <polyline points={loop.map((p) => p.join(",")).join(" ")} fill="none" stroke={DARK} strokeWidth={4} />
-      <circle cx={60} cy={CT + 115} r={30} fill="#FFFFFF" stroke={DARK} strokeWidth={4} /><path d={`M42,${CT + 115} q9,-16 18,0 t18,0`} fill="none" stroke={DARK} strokeWidth={4} />
-      <rect x={130} y={CT + 14} width={70} height={34} fill="#FFFFFF" stroke={DARK} strokeWidth={3} />
-      <path d={`M232,${CT + 30} ${[0, 1, 2, 3].map((i) => `a10,10 0 0 1 20,0`).join(" ")}`} fill="#FFFFFF" stroke={GOLD} strokeWidth={5} />
-      <rect x={250} y={CT + 60} width={160} height={110} fill={PV} opacity={0.18 + 0.25 * pl} stroke={STEEL} strokeWidth={3} />
-      <line x1={262} x2={398} y1={CT + 66} y2={CT + 66} stroke={GOLD} strokeWidth={5} /><line x1={262} x2={398} y1={CT + 164} y2={CT + 164} stroke={DARK} strokeWidth={6} />
-      <line x1={330} x2={330} y1={CT + 30} y2={CT + 66} stroke={DARK} strokeWidth={4} /><line x1={330} x2={330} y1={CT + 164} y2={CT + 200} stroke={DARK} strokeWidth={4} />
-      <g stroke={DARK} strokeWidth={4}><line x1={44} x2={76} y1={CT + 214} y2={CT + 214} /><line x1={50} x2={70} y1={CT + 222} y2={CT + 222} /><line x1={56} x2={64} y1={CT + 230} y2={CT + 230} /></g>
-      {[0, 0.25, 0.5, 0.75].map((d, i) => { const [qx, qy] = at(ph + d); return rf > 0.5 ? <circle key={i} cx={qx} cy={qy} r={8} fill={H.amber} stroke={DARK} strokeWidth={2} /> : null; })}
+      <polyline points={A_.map((p) => p.join(",")).join(" ")} fill="none" stroke={DARK} strokeWidth={4} />
+      <polyline points={C_.map((p) => p.join(",")).join(" ")} fill="none" stroke={DARK} strokeWidth={4} />
+      <circle cx={70} cy={CT + 120} r={28} fill="#FFFFFF" stroke={DARK} strokeWidth={4} /><path d={`M53,${CT + 120} q8,-15 17,0 t17,0`} fill="none" stroke={DARK} strokeWidth={4} />
+      <rect x={126} y={CT + 18} width={64} height={24} fill="#FFFFFF" stroke={DARK} strokeWidth={3} /><path d={`M134,${CT + 36} l10,-12 l10,12 l10,-12 l10,12 l10,-12`} fill="none" stroke={DARK} strokeWidth={2} />
+      <text x={158} y={CT + 80} textAnchor="middle" style={zh(32, H.text, 900)}>匹配器</text>
+      <path d={`M222,${CT + 30} ${[0, 1, 2, 3].map(() => `a10,10 0 0 1 20,0`).join(" ")}`} fill="#FFFFFF" stroke={GOLD} strokeWidth={5} />
+      <rect x={244} y={CT + 70} width={150} height={98} fill={PV} opacity={0.15 + 0.3 * pl} />
+      <line x1={252} x2={388} y1={CT + 68} y2={CT + 68} stroke={GOLD} strokeWidth={6} /><line x1={252} x2={388} y1={CT + 168} y2={CT + 168} stroke={DARK} strokeWidth={6} />
+      <line x1={320} x2={320} y1={CT + 74} y2={CT + 162} stroke={PV} strokeWidth={3} strokeDasharray="6 6" />
+      <g stroke={DARK} strokeWidth={4}><line x1={70} x2={70} y1={CT + 196} y2={CT + 206} /><line x1={52} x2={88} y1={CT + 206} y2={CT + 206} /><line x1={58} x2={82} y1={CT + 214} y2={CT + 214} /><line x1={64} x2={76} y1={CT + 222} y2={CT + 222} /></g>
+      {rf > 0.5 ? [0, 0.2, 0.4, 0.6, 0.8].map((d, i) => { const q = dot(ph + d); return <circle key={i} cx={q.p[0]} cy={q.p[1]} r={q.ion ? 6 : 8} fill={q.ion ? PV : H.amber} stroke={DARK} strokeWidth={2} />; }) : null}
     </g>
-    <text x={100} y={CT + 126} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(et)}>射頻</text>
-    <text x={291} y={CT + 126} textAnchor="middle" style={zh(32, PV, 900)} opacity={al(et)}>電漿</text>
+    <text x={108} y={CT + 128} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(et)}>射頻</text>
+    <text x={282} y={CT + 126} textAnchor="middle" style={zh(32, PV, 900)} opacity={al(et)}>電漿</text>
+    <text x={20} y={CT + 252} textAnchor="start" style={zh(32, STEEL, 800)} opacity={al(et)}>示意：實際為高頻交流</text>
     {/* 產線迴圈＋計數燈 */}
     <g opacity={al(tr)}>
       <ellipse cx={570} cy={CT + 100} rx={70} ry={38} fill="none" stroke={STEEL} strokeWidth={5} strokeDasharray="12 8" />
