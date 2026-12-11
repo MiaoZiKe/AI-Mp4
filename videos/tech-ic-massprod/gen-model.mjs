@@ -1282,9 +1282,10 @@ Object.assign(anchors, {
 // ═════ IC-9 段落 3（s3）：曝光機右邊加 m 蝕刻腔（x 682）、n 清洗站（x 694）；上方 o 天花板風機濾網（FFU）＋回風；空中搬運軌道（OHT）迴圈＋計數小燈 ═════
 // research.md #6 電漿（真空腔氣體被電磁場激發，離子垂直往下轟擊）、#7 超純水、#8 FFU 由上往下單向流；物理表見 storyboard_acceptance.md。
 const MX = 682, NX = 691.2;   // r2：清洗站靠近蝕刻腔（同一構圖看得到兩台＋回風道）
-Object.assign(palette, { plasmaC: "#9B6BFF", plasmaHC: "#C9B2FF", ionC3: "#4F8BFF", waterC2: "#3FA3F0", waterDC: "#8FD3FF", airC: "#8EC9E8", ceramC2: "#E9E4D8" });
+Object.assign(palette, { plasmaC: "#8A55FF", plasmaHC: "#A982FF", ionC3: "#4F8BFF", waterC2: "#3FA3F0", waterDC: "#8FD3FF", airC: "#0E8FA3", airLC: "#0A7486", airDC: "#076A7A", ionHC: "#F3EAFF", ceramC2: "#E9E4D8" });
 Object.assign(materials, {
-  plasmaGlow: glowM("plasmaHC", 0.45, 1.6), plasmaDot: glowM("plasmaC", 1.0, 2.4), ionDot3: glowM("ionC3", 0.95, 1.4), ceram2: M("std", "ceramC2", { rough: 0.5, metal: 0 }),
+  plasmaGlow: glowM("plasmaHC", 0.58, 1.9), plasmaDot: glowM("plasmaC", 1.0, 2.4), ionDot3: glowM("ionC3", 0.95, 1.4), ceram2: M("std", "ceramC2", { rough: 0.5, metal: 0 }),
+  airLine: M("std", "airLC", { rough: 0.6, metal: 0, opacity: 1 }), miniCone: glowM("beamC", 0.88, 0.55), miniHalo: glowM("beamC", 0.22, 0.4), ionHead: glowM("ionHC", 1.0, 2.2),
   water2: M("phys", "waterC2", { rough: 0.05, metal: 0, clearcoat: 1, opacity: 0.55, env: 0.6 }),
 });
 // ── m 蝕刻腔（感應耦合電漿式，示意）：底座＋抽氣泵、靜電吸盤＋晶圓、腔體（半透明，看得到裡面的電漿）、上蓋（石英窗＋射頻線圈＋外罩＋進氣管）、射頻電源 ──
@@ -1312,7 +1313,7 @@ VT("mWall", "mBody", 3.0, 2.75, 1.2, 4.6, "steelCut", { x: MX, z: 0 });
 VT("mFlB", "mBody", 3.2, 2.75, 1.2, 1.45, "steel2", { x: MX, z: 0 }); VT("mFlBE", "mBody", 3.24, 3.16, 1.18, 1.47, "edge", { x: MX, z: 0 });
 VT("mFlT", "mBody", 3.2, 2.75, 4.35, 4.6, "steel2", { x: MX, z: 0 }); VT("mFlTE", "mBody", 3.24, 3.16, 4.33, 4.62, "edge", { x: MX, z: 0 });
 // 觀察窗（r2：貼在腔壁正面：玻璃圓片＋外環法蘭＋四顆螺栓）
-ZC("mViewG", "mBody", 0.45, 2.96, 3.06, MX + 0.9, 3.4, "window"); P({ id: "mViewR", layer: "mBody", shape: "tube", size: [0.62, 0.45, 0.12], pos: [MX + 0.9, 3.4, 3.04], mat: "edge" });
+ZC("mViewG", "mBody", 0.45, 2.96, 3.06, MX + 0.9, 3.4, "quartz"); P({ id: "mViewR", layer: "mBody", shape: "tube", size: [0.62, 0.45, 0.12], pos: [MX + 0.9, 3.4, 3.04], mat: "edge" });
 PA("mViewBolt", "mBody", "cyl", [0.05, 0.06], [[0.53, 0], [-0.53, 0], [0, 0.53], [0, -0.53]].map(([dx, dy]) => [R2(MX + 0.9 + dx), R2(3.4 + dy), 3.11]), "steel");
 BOX("mSlit", "mBody", MX - 3.45, MX - 3.0, 1.9, 2.7, -1.1, 1.1, "machD");
 LAY("mLid", [6.4, 6.4, MX, 0]);   // 上蓋：石英窗、三圈射頻線圈（銅）、線圈兩端引線、半透明外罩、頂板、進氣管
@@ -1339,14 +1340,14 @@ VC("mGlow", "mPlasma", 2.55, 2.3, 4.5, "plasmaGlow", { x: MX, z: 0 });
 const PLG = [];
 for (let g = 0; g < 6; g++) {
   const pts = Array.from({ length: 60 }, () => { const r = 2.4 * Math.sqrt(rnd()), a = rnd() * 360, [x, z] = pol(a, r); return [R2(MX + x), R2(2.45 + rnd() * 1.9), R2(z)]; });
-  PA(`mPDot${g}`, "mPlasma", "sphere", [0.1], pts, "plasmaDot"); PLG.push(`mPDot${g}`);
+  PA(`mPDot${g}`, "mPlasma", "sphere", [0.13], pts, "plasmaDot"); PLG.push(`mPDot${g}`);
   const ax = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [0, 1, 1], [1, 0, 1]][g];
   actions[`mPJit${g}`] = { type: "vibrate", parts: [`mPDot${g}`], axis: ax, amp: 0.12, freq: 3.1 + g * 0.7 };
 }
 actions.mPFlick = { type: "pulse", parts: ["mGlow", ...PLG], color: "plasmaC", glow: 1.6, freq: 4, halo: 1.3 };
 LAY("mIon", [5, 5, MX, 0]);
 // 離子：8 道、每道 5 顆、帶短拖尾（看得出筆直、同向、等速往下）
-[-1.6, -1.15, -0.7, -0.25, 0.25, 0.7, 1.15, 1.6].forEach((x, i) => { actions[`mIon${i}`] = { type: "flow", layer: "mIon", path: [[MX + x, 4.3, (i % 2 ? 0.6 : -0.6)], [MX + x, 2.1, (i % 2 ? 0.6 : -0.6)]], n: 5, size: 0.13, shape: "dot", rate: 1.1, color: "ionC3", track: false, trail: 3, trailGap: 0.05, phase: (i * 0.29) % 1 }; });
+[-1.6, -1.15, -0.7, -0.25, 0.25, 0.7, 1.15, 1.6].forEach((x, i) => { actions[`mIon${i}`] = { type: "flow", layer: "mIon", path: [[MX + x, 4.3, (i % 2 ? 0.6 : -0.6)], [MX + x, 2.1, (i % 2 ? 0.6 : -0.6)]], n: 4, size: 0.07, shape: "dot", rate: 1.3, color: "ionHC", rim: "plasmaC", rimScale: 1.8, rimO: 0.7, track: false, trail: 6, trailGap: 0.035, trailColor: "plasmaC", phase: (i * 0.29) % 1 }; });   // r3：紫白細線＋小亮頭（不像水滴）
 // ── n 清洗站（單片旋轉式）：機櫃、半透明集液杯、旋轉吸盤＋晶圓、噴嘴手臂；超純水受重力落下→旋轉晶圓上被甩成薄膜→邊緣甩出水滴打到杯壁 ──
 LAY("nBase", [7, 7, NX, 0]);
 BOX("nCab", "nBase", NX - 3.2, NX + 3.2, 0, 1.0, -3.0, 3.0, "mach"); EDGE("nCab", "nBase", NX - 3.2, NX + 3.2, 0, 1.0, -3.0, 3.0);
@@ -1388,11 +1389,12 @@ PA("oDuctG", "oDuct", "box", [1.2, 0.05, 0.05], Array.from({ length: 6 }, (_, k)
 // 下吹氣流只畫在機台之間的走道（x 677.3、687.9、699.0，各沿 z 排 6 道）：平行、等速、往下，碰到穿孔地板就往下穿出（不畫穿過機台）
 // 下吹氣流（r2：沿畫面橫向排開）：三條走道各 5 道平行細線（等速、往下），到穿孔地板後化成往下的短箭頭（回風穿出地板）
 const LANES = [[676.8, 0.5, 5], [685.6, 0.55, 5], [695.2, 0.9, 6]], LZ = [3.4, -0.6, 3.4];   // 中間走道前方站了小曝光機、後方是射頻電源：氣流走 z −0.6
-LANES.forEach(([x0, g, n], i) => {
-  actions[`oAir${i}`] = { type: "flow", layer: "oFFU", path: [[x0, 11.85, LZ[i]], [x0, 0.6, LZ[i]]], n: 4, size: 0.08, shape: "dot", rate: 0.55, color: "airC", track: true, lanes: n, laneGap: g, laneDir: [1, 0, 0], phase: (i * 0.37) % 1 };
-  actions[`oAirF${i}`] = { type: "flow", layer: "oFloor", path: [[x0, 0.55, LZ[i]], [x0, -0.15, LZ[i]]], n: 1, size: 0.2, shape: "arrow", rate: 0.9, color: "airC", track: false, lanes: n, laneGap: g, laneDir: [1, 0, 0], phase: (i * 0.21) % 1 };
+LANES.forEach(([x0, g, n], i) => {   // r3：每道一條實線（深青色、0.07 粗）＋往下跑的點（放大 1.3 倍）＋地板處大回風箭頭
+  for (let k = 0; k < n; k++) BOX(`oAirL${i}_${k}`, "oFFU", R2(x0 + k * g - 0.055), R2(x0 + k * g + 0.055), 0.6, 11.85, R2(LZ[i] - 0.055), R2(LZ[i] + 0.055), "airLine");
+  actions[`oAir${i}`] = { type: "flow", layer: "oFFU", path: [[x0, 11.85, LZ[i]], [x0, 0.6, LZ[i]]], n: 4, size: 0.12, shape: "dot", rate: 0.55, color: "airDC", track: false, lanes: n, laneGap: g, laneDir: [1, 0, 0], phase: (i * 0.37) % 1 };
+  actions[`oAirF${i}`] = { type: "flow", layer: "oFloor", path: [[x0, 0.7, LZ[i]], [x0, -0.15, LZ[i]]], n: 1, size: 0.42, shape: "arrow", rate: 0.9, color: "airDC", track: false, lanes: n, laneGap: g, laneDir: [1, 0, 0], phase: (i * 0.21) % 1 };
 });
-actions.oRet = { type: "flow", layer: "oDuct", path: [[675.6, 0.3, -5.4], [675.6, 12.3, -5.4], [OX0 + 3, 12.3, -3.6]], n: 7, size: 0.16, shape: "arrow", rate: 0.35, color: "airC", track: false };   // 地板下回到風管、往上、回天花板
+actions.oRet = { type: "flow", layer: "oDuct", path: [[675.6, 0.3, -5.4], [675.6, 12.3, -5.4], [OX0 + 3, 12.3, -3.6]], n: 7, size: 0.34, shape: "arrow", rate: 0.35, color: "airDC", track: false };   // 地板下回到風管、往上、回天花板（r3 放大）
 // ── 空中搬運軌道（OHT）迴圈：前後兩條軌道＋兩端彎道、吊桿；四台搬運車吊著晶圓盒；計數小燈（跑一趟亮一顆）──
 const TY = 11.2, TZ0 = -7.8, TZ1 = -6.2, TX0 = 648, TX1 = 702;   // 軌道在機台後方上空（不擋近景）
 LAY("oOHT", [56, 3, 675, 7], true);
@@ -1410,18 +1412,19 @@ BOX("oCntP", "oCnt", MX - 1.7, MX + 1.7, TY - 1.3, TY - 0.6, TZ1 + 0.5, TZ1 + 0.
 BOX("oCntH", "oCnt", MX - 0.05, MX + 0.05, TY - 0.6, TY - 0.15, TZ1 + 0.2, TZ1 + 0.6, "steel");
 for (let i = 0; i < 6; i++) { SPH(`oCntOff${i}`, "oCnt", 0.17, R2(MX - 1.25 + i * 0.5), R2(TY - 0.95), TZ1 + 0.7, "lampOff"); LAY(`oCntOn${i}`, [0.4, 0.4, MX - 1.25 + i * 0.5, TZ1 + 0.7], true); SPH(`oCntL${i}`, `oCntOn${i}`, 0.19, R2(MX - 1.25 + i * 0.5), R2(TY - 0.95), TZ1 + 0.72, "lampG"); }
 // 角落小曝光機（蝕刻腔與清洗站之間的後方；示意同一條產線上的曝光站）：底座、立柱、光源盒、鏡筒、光錐（亮滅）、小晶圓
-const QX = 686.5, QZ = 3.7, QB = 0.3;   // 蝕刻腔與清洗站之間的前方（念「靠光」時看得到光錐）
-LAY("mMini", [2, 2, QX, QZ]);
-BOX("mMiniB", "mMini", QX - 0.9, QX + 0.9, 0, QB, QZ - 0.8, QZ + 0.8, "edge"); BOX("mMiniC", "mMini", QX - 0.85, QX - 0.55, QB, QB + 4.8, QZ - 0.2, QZ + 0.2, "steel2");
-BOX("mMiniS", "mMini", QX - 0.8, QX + 0.8, QB + 3.8, QB + 4.8, QZ - 0.6, QZ + 0.6, "mach"); EDGE("mMiniS", "mMini", QX - 0.8, QX + 0.8, QB + 3.8, QB + 4.8, QZ - 0.6, QZ + 0.6, 0.04);
-VC("mMiniL", "mMini", 0.32, QB + 1.6, QB + 3.3, "steelCut", { x: QX, z: QZ }); VT("mMiniLE", "mMini", 0.36, 0.28, QB + 1.6, QB + 1.7, "edge", { x: QX, z: QZ });
-VC("mMiniW", "mMini", 0.6, QB, QB + 0.06, "waf", { x: QX, z: QZ });
-LAY("mMiniBeam", [1, 1, QX, QZ]);
-P({ id: "mMiniCone", layer: "mMiniBeam", shape: "cone", size: [0.08, 0.3, 1.54], rot: V, pos: [QX, R2(QB + 0.83), QZ], mat: "beamIn" });
-P({ id: "mMiniHalo", layer: "mMiniBeam", shape: "cone", size: [0.14, 0.45, 1.54], rot: V, pos: [QX, R2(QB + 0.83), QZ], mat: "beamOut" });
-P({ id: "mMiniCol", layer: "mMiniBeam", shape: "cone", size: [0.25, 0.25, 0.5], rot: V, pos: [QX, R2(QB + 3.55), QZ], mat: "beamIn" });
-BOX("mMiniSpot", "mMiniBeam", QX - 0.1, QX + 0.1, QB + 0.06, QB + 0.09, QZ - 0.1, QZ + 0.1, "spot");
-actions.mMiniGlow = { type: "pulse", parts: ["mMiniCone", "mMiniSpot", "mMiniCol"], color: "spotC", glow: 2.0, freq: 3, halo: 1.6 };
+const QX = 689.3, QZ = 4.7, QB = 0.3, QK = 1.5;   // r3：放大 1.5 倍（蝕刻腔與清洗站之間的前方）；光錐上寬 0.8、亮核＋外暈
+LAY("mMini", [3, 3, QX, QZ]);
+BOX("mMiniB", "mMini", QX - 0.9 * QK, QX + 0.9 * QK, 0, QB, QZ - 0.8 * QK, QZ + 0.8 * QK, "edge"); BOX("mMiniC", "mMini", QX - 0.85 * QK, QX - 0.55 * QK, QB, QB + 4.8 * QK, QZ - 0.2 * QK, QZ + 0.2 * QK, "steel2");
+BOX("mMiniS", "mMini", QX - 0.8 * QK, QX + 0.8 * QK, QB + 3.8 * QK, QB + 4.8 * QK, QZ - 0.6 * QK, QZ + 0.6 * QK, "mach"); EDGE("mMiniS", "mMini", QX - 0.8 * QK, QX + 0.8 * QK, QB + 3.8 * QK, QB + 4.8 * QK, QZ - 0.6 * QK, QZ + 0.6 * QK, 0.05);
+VC("mMiniL", "mMini", 0.32 * QK, QB + 2.4 * QK, QB + 3.6 * QK, "steelCut", { x: QX, z: QZ }); VT("mMiniLE", "mMini", 0.36 * QK, 0.28 * QK, QB + 2.4 * QK, QB + 2.5 * QK, "edge", { x: QX, z: QZ });
+VC("mMiniW", "mMini", 0.6 * QK, QB, QB + 0.06, "waf", { x: QX, z: QZ });
+LAY("mMiniBeam", [2, 2, QX, QZ]);
+{ const yb = QB + 0.08, yt = QB + 2.4 * QK, h = R2(yt - yb), cy = R2((yb + yt) / 2);
+  P({ id: "mMiniCone", layer: "mMiniBeam", shape: "cone", size: [0.15, 0.95, h], rot: V, pos: [QX, cy, QZ], mat: "miniCone" });   // 飽和紫（不被發光洗成白）
+  P({ id: "mMiniHalo", layer: "mMiniBeam", shape: "cone", size: [0.25, 1.3, h], rot: V, pos: [QX, cy, QZ], mat: "miniHalo" });
+  P({ id: "mMiniCol", layer: "mMiniBeam", shape: "cone", size: [0.4, 0.4, 0.9], rot: V, pos: [QX, R2(QB + 3.6 * QK + 0.45), QZ], mat: "miniCone" });
+  BOX("mMiniSpot", "mMiniBeam", QX - 0.2, QX + 0.2, QB + 0.06, QB + 0.1, QZ - 0.2, QZ + 0.2, "spot"); }
+actions.mMiniGlow = { type: "pulse", parts: ["mMiniSpot"], color: "spotC", glow: 2.0, freq: 3, halo: 1.6 };   // 只讓落點閃，光錐保持飽和紫
 info.M = { MX, NX, EXPLODE: { lidA: 2.0, lidB: 2.6, qtzB: 1.0, body: 1.6 }, OHT: { TY, TZ0, TZ1, TX0, TX1, CARS } };
 Object.assign(anchors, {
   mLid: A("mLid", [MX - 3.2, 5.4, 0], -60, 0), mQtz: A("mQtz", [MX - 3.1, 4.72, 0], -60, 0), mBody: A("mBody", [MX - 3.0, 3.6, 0], -60, 0), mPump: A("mPump", [MX + 4.3, 1.1, 1.5], 60, 0), mRF: A("mRF", [MX + 5.7, 1.8, -1.4], 60, 0), mChuck: A("mChuck", [MX - 2.4, 2.0, 0], -60, 0), mPlasma: A("mPlasma", [MX - 2.5, 3.4, 0], -60, 0),

@@ -1,0 +1,8 @@
+{
+ "_說明": "scripts/three/vis-check.py 讀（lessons #153）：540 寬抽幀上量空氣、光、電漿的可見度；region／lanes 為 540×960 畫面座標（s3 單一構圖）。",
+ "checks": [
+  {"name": "光錐（念「靠光」時的小曝光機）", "at": "s3:start+110", "hue": [250, 300], "minSat": 0.35, "region": [20, 80, 540, 540], "minBox": [40, 60], "minContrast": 3.0},
+  {"name": "下吹氣流（每條走道平行細線）", "at": "s3:start+20", "hue": [175, 205], "minSat": 0.35, "region": [20, 150, 540, 450], "lanes": [[110, 200, 5], [340, 425, 5]], "minContrast": 3.0},
+  {"name": "電漿（組回點亮後）", "at": "s3:start+160", "hue": [250, 300], "minSat": 0.2, "region": [150, 250, 380, 480], "minArea": 1500}
+ ]
+}

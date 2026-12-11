@@ -236,7 +236,7 @@ def stamp(text, at, until, color="amber", size=44, rot=-4, **kw):
 #   −14～−6（換幕前、畫面外）上蓋連石英窗先抬起 2.0；31–39 上蓋再上 2.6、石英窗再上 1.0（兩件分開）；76–84 腔體上移 1.6，露出靜電吸盤＋聚焦環；128–136 組回
 #   標籤一次一張、各 45 幀：上蓋＋射頻線圈 3–48、石英窗 48–93（停穩 +9）、靜電吸盤＋聚焦環 93–138（停穩 +9）、腔體 138–183（組回後、電漿在裡面；s4 前 10 幀沿用 s3 構圖讓標籤淡出）
 #   136 起射頻開、電漿點亮（念「電漿」約 138）；角落小曝光機 108–136 光錐逐格亮（念「靠光」約 121）；念「和水」時清洗站加強；氣流、回風、甩水、搬運車、計數燈全程在動
-#   抽氣泵、射頻電源用固定小名牌（不佔標籤時間）
+#   抽氣泵、射頻電源的名字寫在 2D 卡（射頻簡圖與角落小圖示），3D 一次只有一張標籤（r3 品管必改）
 EXM = MI["EXPLODE"]
 VIS.append({"layer": "mLid", "at": S3(-14), "until": S3(128), "dur": 8, "dy": EXM["lidA"]}); VIS.append({"layer": "mQtz", "at": S3(-14), "until": S3(128), "dur": 8, "dy": EXM["lidA"]})
 VIS.append({"layer": "mLid", "at": S3(31), "until": S3(128), "dur": 8, "dy": EXM["lidB"]}); VIS.append({"layer": "mQtz", "at": S3(31), "until": S3(128), "dur": 8, "dy": EXM["qtzB"]})
@@ -260,9 +260,7 @@ P["s3"] = {"zoom": [{"to": "loop", "at": CC, "dur": 1}],
         + [run(f"oAir{i}", "start", "s4:start") for i in range(3)] + [run(f"oAirF{i}", "start", "s4:start") for i in range(3)] + [run("oRet", "start", "s4:start"), run("nWaterGlow", "water", "s4:start")],
  "labels": [lab("mLid", "上蓋＋射頻線圈", "Lid + RF coil", "amber", "start+3", "start+48", xy=MXY["mLid"]), lab("mQtz", "石英窗", "Quartz window", "blue", "start+48", "start+93", xy=MXY["mQtz"]),
             lab("mChuck", "靜電吸盤＋聚焦環", "E-chuck + focus ring", "coral", "start+93", "start+138", xy=MXY["mChuck"]), lab("mBody", "腔體", "Chamber", "blue", "start+138", "start+183", xy=MXY["mBody"])],
- "overlay": [card("s3", "mp-fab", "射頻電漿：光、電漿、水", "示意", {"expo": "expo", "etch": "etch", "clean": "clean", "trip": "trip", "light": "light", "plasma": "plasma", "water": "water"}, at="start"),
-             stamp("抽氣泵", "start", "s4:start", "blue", 32, style="tag", rot=0, x=TAGXY["pump"][0], y=TAGXY["pump"][1]),
-             stamp("射頻電源", "start", "s4:start", "blue", 32, style="tag", rot=0, x=TAGXY["rf"][0], y=TAGXY["rf"][1])]}
+ "overlay": [card("s3", "mp-fab", "射頻電漿：光、電漿、水", "示意", {"expo": "expo", "etch": "etch", "clean": "clean", "trip": "trip", "light": "light", "plasma": "plasma", "water": "water"}, at="start")]}
 for sid_ in ["s4", "s5", "s6", "s8"]:   # 全景：曝光機＋左右晶圓盒
     P[sid_] = {"zoom": [{"to": next(s["beat"] for s in scenes if s["id"] == sid_), "at": CC, "dur": 1}],
                "shot": [shot("start", LX, 7.5, 62.0, 18, 1), shot("start+45", LX, 7.0, 56.0, 18, 90)], "run": [], "labels": [], "overlay": []}

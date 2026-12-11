@@ -26,7 +26,8 @@ case "${1:-}" in
     npm run validate $SLUG
     node scripts/three/layout-check.mjs $SLUG
     node scripts/hook-gate.mjs $SLUG
-    node scripts/three/motion-check.mjs $SLUG --scenes "${MC_SCENES:-s1,s2,s3}" ;;   # 機台靜止只換標籤／標籤壓零件（lessons #153）；段落做到哪就把幕加進 MC_SCENES（全片做完改 s1,…,s9）
+    node scripts/three/motion-check.mjs $SLUG --scenes "${MC_SCENES:-s1,s2,s3}"
+    python3 scripts/three/vis-check.py $SLUG --render ;;   # 空氣／光／電漿可見度（540 寬抽幀量像素與對比；規格 videos/$SLUG/vis-check.json；lessons #153）   # 機台靜止只換標籤／標籤壓零件（lessons #153）；段落做到哪就把幕加進 MC_SCENES（全片做完改 s1,…,s9）
   post)
     shift
     python3 videos/$SLUG/genscript.py

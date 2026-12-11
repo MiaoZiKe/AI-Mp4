@@ -1,6 +1,6 @@
 # tech-ic-massprod model 速查（gen-model.mjs 產生，勿手改）
 
-零件 1379、層 189、動作 97、錨點 77。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
+零件 1395、層 189、動作 97、錨點 77。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
 鏡頭建議（info.<站>.CAM：x, y, z, d, elev）；rotate 角度型動作的移動時間＝run 的 ramp 幀數（預設 THEME_3D.ops.ramp），開車、飛檔案建議 ramp 24–45。
 
 ## k｜IC-9 鉤子晶圓（x 600）
