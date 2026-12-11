@@ -1,0 +1,109 @@
+// 2026/12/11 tech-ic-massprod：IC 上游第 9 集「放行量產、設計服務統包」的 2D 示意卡（overlay section 的 kind 以 "mp-" 開頭，Hud.tsx 轉過來）。
+// 只有 s7 公司卡放官方 LOGO（Brand.tsx：guc、alchip；念到才亮外框，LOGO 全程不透明、不淡化）；不放台積電、不放良率／奈米／持股數字；字級 ≥32px。
+import React from "react";
+import { H } from "./hudSkin";
+import { Card, Sv as Sv0, Lbl, Pill, Arr, Check, Factory, on, grow, al, T, CT, zh, BLUE, GREEN, STEEL, DARK, NAVY, PAPER } from "./HudIcTp";
+import { LogoSvg, logoW } from "./Brand";
+import type { Model3D, Overlay3D, State3D } from "./engine";
+
+// 卡片 300px：內容區（CT 以下）等比縮到原設計 330px 的高度裡（同 HudIcBu）
+const BASE_H = 330;
+const Sv: React.FC<{ W: number; Hh: number; children: React.ReactNode }> = ({ W, Hh, children }) => {
+  const s = Math.min(1, (Hh - CT) / (BASE_H - CT)), cx = W / 2;
+  return <Sv0 W={W} Hh={Hh}><g transform={`translate(${cx} ${CT}) scale(${s}) translate(${-cx} ${-CT})`}>{children}</g></Sv0>;
+};
+type P = { o: Overlay3D; f: number; k: number; m: Model3D; s?: State3D };
+const GOLD = "#E8B73A", VIO = "#8E6BFF", SI = "#56627A";
+const Chip: React.FC<{ x: number; y: number; w?: number; a?: number; txt?: boolean }> = ({ x, y, w = 90, a = 1, txt = true }) => (<g opacity={a}>
+  <rect x={x} y={y} width={w} height={w} fill={NAVY} stroke={DARK} strokeWidth={3} />
+  {[0, 1, 2, 3].map((i) => <g key={i}><rect x={x + 14 + i * ((w - 36) / 3)} y={y - 12} width={8} height={12} fill={GOLD} /><rect x={x + 14 + i * ((w - 36) / 3)} y={y + w} width={8} height={12} fill={GOLD} /></g>)}
+  {txt ? <text x={x + w / 2} y={y + w / 2 + 14} textAnchor="middle" style={zh(40, "#FFFFFF", 900)}>A1</text> : <circle cx={x + 10} cy={y + 10} r={4} fill="#FFFFFF" />}</g>);
+// 晶圓：圓＋晶粒格（n 一列），lit＝已印格數（由左上往右下）
+const Wafer: React.FC<{ cx: number; cy: number; r: number; a?: number; lit?: number; grid?: number }> = ({ cx, cy, r, a = 1, lit = 0, grid = 1 }) => {
+  const st = r / 4, cells: [number, number][] = [];
+  for (let j = -4; j < 4; j++) for (let i = -4; i < 4; i++) { const x = (i + 0.5) * st, y = (j + 0.5) * st; if (Math.hypot(Math.abs(x) + st / 2, Math.abs(y) + st / 2) <= r * 0.98) cells.push([x, y]); }
+  return (<g opacity={a}><circle cx={cx} cy={cy} r={r} fill={SI} stroke={DARK} strokeWidth={3} />
+    {cells.map(([x, y], i) => <rect key={i} x={cx + x - st * 0.42} y={cy + y - st * 0.42} width={st * 0.84} height={st * 0.84} fill={i < lit ? VIO : "#8796B4"} opacity={i < cells.length * grid ? 1 : 0} />)}
+    <rect x={cx - 5} y={cy + r - 8} width={10} height={10} fill={DARK} /></g>);
+};
+const Doc: React.FC<{ x: number; y: number; a?: number; s?: number }> = ({ x, y, a = 1, s = 1 }) => (<g opacity={a} transform={`translate(${x},${y}) scale(${s})`}>
+  <rect width={70} height={88} fill={PAPER} stroke={DARK} strokeWidth={3} />{[0, 1, 2, 3].map((i) => <line key={i} x1={12} x2={58} y1={18 + i * 15} y2={18 + i * 15} stroke={STEEL} strokeWidth={3} />)}
+  <circle cx={50} cy={72} r={10} fill="none" stroke="#D9482B" strokeWidth={4} /></g>);
+const Mask: React.FC<{ x: number; y: number; a?: number }> = ({ x, y, a = 1 }) => (<g opacity={a}>
+  <rect x={x} y={y} width={110} height={110} fill="#DDEFF3" stroke={DARK} strokeWidth={3} /><rect x={x + 14} y={y + 14} width={82} height={82} fill="none" stroke="#3B4250" strokeWidth={5} />
+  <path d={`M${x + 28},${y + 40} H${x + 82} M${x + 28},${y + 58} H${x + 70} M${x + 28},${y + 76} H${x + 86} M${x + 55},${y + 26} V${y + 90}`} stroke="#3B4250" strokeWidth={6} /></g>);
+
+const Hook: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 330, pv = on(f, T(o, "prev")), ps = on(f, T(o, "pass")), ms = grow(f, T(o, "mass"), 30);
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    <Chip x={90} y={CT + 40} w={120} a={al(pv)} /><Check x={226} y={CT + 40} a={ps} />
+    <Lbl x={150} y={CT + 246} t="上一集：過關" a={pv} anchor="middle" />
+    <Arr x1={300} y={CT + 100} x2={420} c={STEEL} w={6} />
+    <Wafer cx={540} cy={CT + 105} r={100} a={al(ps)} grid={0.25 + 0.75 * ms} />
+    <Lbl x={540} y={CT + 246} t="一片上面滿滿晶片" a={ms} anchor="middle" />
+    <Pill x={690} y={CT + 70} w={230} t="大量生產？" a={ms} px={38} />
+  </Sv></Card>);
+};
+const Print: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 330, od = on(f, T(o, "order")), fly = grow(f, T(o, "order"), 26), mk = on(f, T(o, "mask")), bt = on(f, T(o, "batch")), pp = on(f, T(o, "paper")), fm = on(f, T(o, "film"));
+  const nb = Math.min(3, Math.floor(Math.max(0, f - T(o, "batch")) / 12) + (bt > 0.01 ? 1 : 0));
+  const roll = (f * 9) % 360, sheet = ((f - T(o, "paper")) / 18) % 1;
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    {/* ① 下單：晶片公司 → 訂單飛到 → 晶圓廠 */}
+    <g opacity={0.55 + 0.45 * od}><rect x={30} y={CT + 70} width={90} height={110} fill="#E9F1FF" stroke={DARK} strokeWidth={3} /><Chip x={50} y={CT + 104} w={50} txt={false} /></g>
+    <Lbl x={75} y={CT + 246} t="晶片公司" a={od} anchor="middle" />
+    <Doc x={130 + 120 * fly} y={CT + 30 - 20 * Math.sin(Math.PI * fly)} a={od > 0.01 ? 1 : 0.35} s={0.8} />
+    <Factory x={210} y={CT + 50} a={0.55 + 0.45 * od} lit={fly > 0.98} />
+    <Lbl x={290} y={CT + 246} t="晶圓廠" a={od} anchor="middle" />
+    {/* ② 同一套光罩 → ③ 一批接一批印在晶圓上 */}
+    <Mask x={410} y={CT + 40} a={al(mk)} />
+    <Lbl x={465} y={CT + 246} t="同一套光罩" a={mk} anchor="middle" />
+    <Arr x1={530} y={CT + 95} x2={580} c={VIO} w={6} />
+    {[0, 1, 2].map((i) => <Wafer key={i} cx={640 + i * 14} cy={CT + 120 - i * 26} r={52} a={i < nb ? 1 : 0.18} lit={i < nb ? 40 : 0} />)}
+    <Lbl x={668} y={CT + 246} t="一批接一批" a={bt} anchor="middle" />
+    {/* ④ 像印報紙：兩支滾筒、同一張底片一直印出紙 */}
+    <g opacity={al(pp)}>
+      {[0, 1].map((i) => <g key={i} transform={`translate(${800},${CT + 52 + i * 70}) rotate(${i ? -roll : roll})`}><circle r={30} fill={STEEL} stroke={DARK} strokeWidth={3} /><line x1={-26} x2={26} y1={0} y2={0} stroke={DARK} strokeWidth={4} /></g>)}
+      {pp > 0.5 ? [0, 1].map((i) => { const u = (sheet + i * 0.5) % 1; return <g key={i} opacity={u < 0.85 ? 1 : (1 - u) / 0.15}><rect x={840 + u * 60} y={CT + 70} width={52} height={36} fill={PAPER} stroke={DARK} strokeWidth={2} /><line x1={846 + u * 60} x2={884 + u * 60} y1={CT + 82} y2={CT + 82} stroke={DARK} strokeWidth={3} /><line x1={846 + u * 60} x2={878 + u * 60} y1={CT + 94} y2={CT + 94} stroke={DARK} strokeWidth={3} /></g>; }) : null}
+    </g>
+    <Lbl x={850} y={CT + 246} t="像印報紙" a={pp} anchor="middle" />
+    <Pill x={746} y={CT + 150} w={200} t="同一張底片" a={fm} px={32} />
+  </Sv></Card>);
+};
+// s7 公司卡：兩家官方 LOGO（全程不透明），念到才亮外框；下方「投片 → 量產」進度條一路走完
+const Co: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 330, g = on(f, T(o, "guc")), a2 = on(f, T(o, "alc")), tp = on(f, T(o, "tape")), mp = grow(f, T(o, "tape"), Math.max(30, T(o, "mp") - T(o, "tape") + 24));
+  const box = (x: number, id: string, lit: number, nm: string) => (<g key={id}>
+    <rect x={x} y={CT + 14} width={300} height={120} fill="#FFFFFF" stroke={lit > 0.5 ? H.amber : "#9AA3B2"} strokeWidth={lit > 0.5 ? 6 : 1.5} />
+    <LogoSvg id={id} x={x + (300 - logoW(id, 64)) / 2} y={CT + 42} h={64} />
+    <text x={x + 150} y={CT + 178} textAnchor="middle" style={zh(34, H.text, 900)} opacity={al(lit)}>{nm}</text></g>);
+  const steps = ["投片", "試產", "量產"], bx = 716, bw = 196;
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    {box(30, "guc", g, "創意電子")}{box(350, "alchip", a2, "世芯")}
+    <g opacity={al(tp)}>
+      {steps.map((t, i) => <text key={t} x={bx + i * (bw / 2)} y={CT + 44} textAnchor="middle" style={zh(32, H.text, 900)}>{t}</text>)}
+      <rect x={bx} y={CT + 112} width={bw} height={16} fill="#E2E8F0" stroke={DARK} strokeWidth={2} /><rect x={bx} y={CT + 112} width={bw * mp} height={16} fill={BLUE} />
+      {steps.map((t, i) => <circle key={t} cx={bx + i * (bw / 2)} cy={CT + 120} r={18} fill={mp >= i / 2 - 0.001 && tp > 0.5 ? GREEN : "#C9D2DE"} stroke={DARK} strokeWidth={3} />)}
+    </g>
+    <Lbl x={bx + bw / 2} y={CT + 246} t="替客戶一路管到量產" a={tp} anchor="middle" />
+  </Sv></Card>);
+};
+const Chat: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 330, kw = on(f, T(o, "kw")), sd = on(f, T(o, "send")), nx = on(f, T(o, "next")), br = on(f, T(o, "brain"));
+  const bounce = kw > 0.01 ? 1 + 0.08 * Math.max(0, Math.sin(((f - T(o, "kw")) / 30) * Math.PI * 2)) * Math.exp(-(f - T(o, "kw")) / 60) : 1;
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    <g opacity={al(kw)} transform={`translate(190,${CT + 90}) scale(${bounce}) translate(-190,${-(CT + 90)})`}>
+      <rect x={40} y={CT + 20} width={300} height={140} rx={24} fill="#FFF4DC" stroke={H.amber} strokeWidth={5} /><path d={`M90,${CT + 160} L80,${CT + 200} L130,${CT + 160} Z`} fill="#FFF4DC" stroke={H.amber} strokeWidth={5} />
+      <text x={190} y={CT + 112} textAnchor="middle" style={zh(52, H.text, 900)}>「統包」</text></g>
+    <Lbl x={190} y={CT + 246} t="留言關鍵字" a={kw} anchor="middle" />
+    <Doc x={400} y={CT + 40} a={al(sd)} s={1.4} /><Lbl x={450} y={CT + 246} t="完整解說" a={sd} anchor="middle" />
+    <g opacity={al(nx)}><rect x={640} y={CT + 6} width={110} height={196} rx={18} fill={NAVY} stroke={DARK} strokeWidth={4} /><rect x={652} y={CT + 26} width={86} height={150} fill="#1D2433" />
+      <rect x={673} y={CT + 78} width={44} height={44} fill={br > 0.5 ? GOLD : STEEL} stroke="#FFFFFF" strokeWidth={2} /><text x={790} y={CT + 120} style={zh(76, H.amber, 900)} opacity={al(br)}>？</text></g>
+    <Lbl x={760} y={CT + 246} t="下一集：手機的大腦" a={nx} anchor="middle" />
+  </Sv></Card>);
+};
+export const IcMpSection: React.FC<P> = (p) => {
+  const kd = String((p.o as any).kind ?? "");
+  const M: Record<string, React.FC<P>> = { "mp-hook": Hook, "mp-print": Print, "mp-co": Co, "mp-chat": Chat };
+  const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
+};
