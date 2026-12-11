@@ -1066,7 +1066,7 @@ const HudHeader: React.FC<{ name: string; tag: string; total: number; f: number;
         <HudMark size={L.LOGO_PX} />
         <div style={{ ...zh(L.LOGO_NAME_PX, H.text), letterSpacing: "0.04em" }}>{(H as any).light ? <>{name.slice(0, -1)}<span style={{ color: H.line }}>{name.slice(-1)}</span></> : name}</div>
       </div>
-      <div style={{ ...zh(L.TAG_PX, H.line, 700), ...((H as any).light ? { background: H.bg2, borderRadius: 14, padding: "8px 24px" } : { border: `2px solid ${H.line}`, padding: "6px 22px" }), letterSpacing: "0.08em" }}>{tag}</div>
+      {tag ? <div style={{ ...zh(L.TAG_PX, H.line, 700), ...((H as any).light ? { background: H.bg2, borderRadius: 14, padding: "8px 24px" } : { border: `2px solid ${H.line}`, padding: "6px 22px" }), letterSpacing: "0.08em" }}>{tag}</div> : null}
     </div>
     {(H as any).light ? <div style={{ position: "absolute", left: 0, top: 0, width: L.W, height: 14, background: `linear-gradient(90deg, ${H.line} 0 84%, ${H.amber} 84% 100%)` }} /> : null}
     {progress ? <div style={{ position: "absolute", left: L.X, top: L.PROGRESS_TOP - 8, width: L.INNER_W, height: 3, background: H.lineSoft }}>
@@ -1205,6 +1205,8 @@ export const VideoHud: React.FC<Script & { timeline: TimelineV2 }> = (props) => 
   const { scenes, timeline, channel } = props;
   const hud = (props as any).hud as HudSpec;
   const skin = (props as any).hudSkin as string | undefined;
+  // coverClean（2026/12/11 tech-type-mobile 封面，#119／#145 封面無小字）：只留頁首 LOGO、鉤子主句、3D 主圖；不畫外框、標籤、字幕、出處、頁尾、時間碼、聲音。沒寫的片照舊
+  const clean = !!(props as any).coverClean;
   setHudSkin(skin, (hud as any).smallPx);
   setHudLayout(hud.layout);
   // 皮膚的 parts 蓋掉 model.json palette 裡同名的色（"deep" 的 parts 和 short-tech 的 palette 相同）
@@ -1250,8 +1252,9 @@ export const VideoHud: React.FC<Script & { timeline: TimelineV2 }> = (props) => 
         <ZoomArt hud={hudR} z={z} f={f} />
         <Stage3D s={s} model={m.product} o={z.handoff} y={yy} />
       </div>
-      <HudFrame f={f} hud={hud} z={z} camK={camK} quiet={quiet} />
+      {clean ? null : <HudFrame f={f} hud={hud} z={z} camK={camK} quiet={quiet} />}
       <HudHook m={m} f={f} out={hookOut} />
+      {clean ? null : <>
       <HudLabels s={s} f={f} max={hud.maxLabels ?? 2} placed={placed} enPx={enPx} y={yy} />
       <HudMeasures m={m} s={s} f={f} list={meas} y={yy} />
       <HudMeters m={m} s={s} f={f} />
@@ -1259,10 +1262,11 @@ export const VideoHud: React.FC<Script & { timeline: TimelineV2 }> = (props) => 
       <HudCaption cues={subCues as Cue[]} f={f} hideAt={ecAt !== null ? ecAt - 3 : 1e9} />
       <HudSource cues={srcCues} f={f} px={Math.max((m.product.fx as any)?.srcPx ?? 30, L.SRC_PX)} />
       {ecAt !== null ? <HudEndCard f={f} at={ecAt} nextAt={ecNext} spec={{ ...ec, _tail: endCommentTail(ec, scenes as any) }} channel={channel} /> : null}
+      </>}
       {/* 頁首（頻道 LOGO）畫在最上層：每一幕、包括片尾卡都在左上同一個位置 */}
-      <HudHeader name={channel?.name ?? "科技"} tag={channel?.tag ?? "放大來看"} total={timeline.totalFrames} f={f} corner={(hud as any).logoCorner} />
-      <HudFooter name={channel?.name ?? "科技"} slogan={channel?.slogan} total={timeline.totalFrames} f={f} />
-      {timeline.voice ? <Audio src={staticFile(timeline.voice.file)} /> : timeline.scenes.filter((t) => t.audio).map((t) => (
+      <HudHeader name={channel?.name ?? "科技"} tag={clean ? "" : channel?.tag ?? "放大來看"} total={timeline.totalFrames} f={f} corner={(hud as any).logoCorner} progress={!clean} />
+      {clean ? null : <HudFooter name={channel?.name ?? "科技"} slogan={channel?.slogan} total={timeline.totalFrames} f={f} />}
+      {clean ? null : timeline.voice ? <Audio src={staticFile(timeline.voice.file)} /> : timeline.scenes.filter((t) => t.audio).map((t) => (
         <Sequence key={`${t.id}-audio`} from={t.audioFrame} durationInFrames={Math.ceil(t.audioSec * FPS) + 1} name={`${t.id}-audio`} layout="none"><Audio src={staticFile(t.audio as string)} /></Sequence>
       ))}
     </AbsoluteFill>
