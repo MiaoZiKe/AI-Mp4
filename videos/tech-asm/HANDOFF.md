@@ -29,7 +29,7 @@
 
 ## 介面時間（各段要接的點）
 - **A／B → C／D（s5 開頭）**：段 A／B 的反應腔爆炸「組回」後停在原畫面，並在 `s5:gasA` 起從噴淋頭噴 A 氣體（橙色細粒子層流＝念「先噴第一種氣體」），停到 **`s5:stick-2`**（＝念到「黏上表面」前 2 幀）。
-  段 C／D 的 s5 站別窗與第一鏡從 **`ABEND = "s5:stick-2"`** 起（cd.py 已寫好 `ABEND`、`STA["d"]`、s5 第一鏡、標籤起點）。s5 左上小標（zoom「A 脈衝」）照常在 voice-3 換（畫面正在噴 A 氣體，標題相符）。
+  段 C／D 的 s5 站別窗與第一鏡從 **`ABEND = "s5:stick+34"`** 起（12-12 r2 改：原 s5:stick-2；A／B 在 ABEND−12 起 12 幀青色剖切面從前往後掃過反應腔並淡出，接段 C／D 剖面）（cd.py 已寫好 `ABEND`、`STA["d"]`、s5 第一鏡、標籤起點）。s5 左上小標（zoom「A 脈衝」）照常在 voice-3 換（畫面正在噴 A 氣體，標題相符）。
   原因：爆炸四組各 2 秒＋拆開／組回停留共約 9.4 秒，s4 念稿約 7 秒放不下（同 MCU 的做法：段 A／B 跨進下一幕開頭）。
 - **C／D → E／F**：s9:start 換站（無跨幕）。若段 C／D 要跨進 s9，請兩段自己在 HANDOFF 寫明並改 STA。
 - **片尾**：s12 念稿依 `ASM_END`（A＝預告驅動晶片｜B＝邀留言）；片尾卡 s13（ef.py END_SCENE，B 版拿掉 kicker／next）。`ASM_END=B bash videos/tech-asm/run-v2.sh silent` 產 B 版（記得再跑一次不帶變數回 A 版）。
@@ -97,3 +97,7 @@ node scripts/three/frames-dump.mjs tech-asm <dir> 0,52,140 --scale 0.5          
 - 抽幀：Actions tech-checks run 48879317894（#156，gates 全過）→ out-preview/tech-asm/CD/frames（52 幀＋sheet.png）。同 E／F 做法另推 `ci/tech-asm-cd`（ca61b16＋重產共用產出，sha 4d6e3d2）給抽幀用，不合回本分支（第一次 run 48878819574 讀到骨架舊 model.json，作廢）。
 - 待審疑點見 chk/CD.md（整站縮在 2D 卡之上、s8 加熱電路元件偏小、s7 快轉每步 2–3 幀、s6 新層停 1.53 秒貼下限）。
 - r2（84103d0）：審片 r1 七點修完（第一道氣體、粒子細而多、氣體分段到達、放大鏡 12 格、s8 電源溫控器放大；4.4 秒間隔在 s13 不在本段；s5 仍綁 ABEND）。抽幀 run 48881951786（#158，ci/tech-asm-cd2＝主工作樹現況＋script.md「第一道」、ab.py「主打」副本）→ out-preview/tech-asm/CD/frames（54 幀＋sheet）。注意：script.md 還是「第一種」、ab.py s1 還是「專做」，主分支 genscript 會擋到兩邊同步。
+- 12-12 段 A／B r2（審片 r1 必改 7 點＋可改 4 點）：s1 念「主打」＋封面同步（genscript.py cover 一行）；s2 出處「ASM International 2026 年中期報告、科技新報」；
+  s4 拆開 X0＝s3:end+6 到位 +8 → 停 30 幀 → 組①＝s4:top−25（無聲 438），之後每組 60 幀（② 498／heat 488、③ 558／src 531、④ 618／vac 593）；組回 R＝678（8 幀到 686）＋推近 14 幀 → 停到 SW＝ABEND−12（716）→ 剖切面掃 12 幀 → ABEND＝s5:stick+34（728）。
+  組② 晶座往前下拆（−Y 2.6、+Z 3.8：晶座半透明露出加熱絲、升降銷伸出、晶圓在上）；組④ 改腔底抽氣（腔底 ISO 法蘭→抽氣管→節流蝶閥→轉向→深藍幫浦，往左後拆，不在閘閥下）；
+  氣體粒子 depth（被實體擋住不穿畫）、內圈流線先貼晶圓再徑向往外、拿掉陶瓷襯環（粒子不穿實體）；噴淋頭翻 65° 後用反向轉動平滑翻回；外圈改白色陶瓷；爆炸鏡頭推近約 9%；2D 卡上移到 y1150（不碰角框）。

@@ -18,7 +18,7 @@ function abMaterials() {
     abSuscC: "#9AA3AE", abWaferC: "#5E6F8C", abHoleC: "#1C2027", abPumpC: "#1F3E7A", abJackC: "#D4572A", abTapeC: "#E08A3E",
     abLiqC: "#7FC8E8", abLinerC: "#DCE6EE", abN2C: "#D5DAE0", abCoaxC: "#15171B", abGasAC: "#FF8A1F", abGasAR: "#8A3A00",
     abPumpDotC: "#9FB4C8", abSubC: "#7C8696", abAld1C: "#1FA39A", abAld2C: "#43C2B5", abPvd1C: "#D98A2B", abPvd2C: "#F0AE55",
-    abDepAC: "#F2A23A", abDepBC: "#22C3B4", abHotC: "#FF6A2A", abGrnC: "#3FE07A",
+    abDepAC: "#F2A23A", abDepBC: "#22C3B4", abHotC: "#FF6A2A", abGrnC: "#3FE07A", abCerC: "#F7F6F1", abSweepC: "#5FE3FF",
   });
   Object.assign(materials, {
     abAlu: M("std", "abAluC", { rough: 0.32, metal: 0.75, env: 0.8 }), abAluD: M("std", "abAluDC", { rough: 0.4, metal: 0.7, env: 0.6 }),
@@ -37,6 +37,8 @@ function abMaterials() {
     abSub: M("std", "abSubC", { rough: 0.55, metal: 0.25, env: 0.35 }),
     abAld1: M("std", "abAld1C", { rough: 0.4, metal: 0.1, env: 0.3 }), abAld2: M("std", "abAld2C", { rough: 0.4, metal: 0.1, env: 0.3 }),
     abPvd1: M("std", "abPvd1C", { rough: 0.45, metal: 0.1, env: 0.3 }), abPvd2: M("std", "abPvd2C", { rough: 0.45, metal: 0.1, env: 0.3 }),
+    abSweep: M("std", "abSweepC", { emissive: "abSweepC", ei: 0.9, opacity: 0.45, rough: 1, metal: 0 }),
+    abCer: M("std", "abCerC", { rough: 0.35, metal: 0, env: 0.4 }),
     abSign: { kind: "unlit", color: "#FFFFFF", img: "tex/brand/sign-asm.png" },
     abFlag: { kind: "unlit", color: "#FFFFFF", img: "tex/brand/flag-NL.png" },
   });
@@ -48,7 +50,7 @@ const RINGY = (n, r, y, a0 = 0) => Array.from({ length: n }, (_, i) => { const [
 const FLOW = (id, layer, pts, color, o = {}) => {
   const L = plen(pts);
   actions[id] = { type: "flow", layer, path: pts.map((p) => p.map(R2)), n: o.n ?? 6, size: o.size ?? 0.06, shape: "dot", rate: R2((o.v ?? 2.0) / L), color,
-    rim: o.rim ?? "abGasAR", rimScale: 1.35, rimO: 0.35, trail: o.trail ?? 1, trailGap: 0.05, trailColor: color, track: false, phase: o.phase ?? 0 };
+    rim: o.rim ?? "abGasAR", rimScale: 1.35, rimO: 0.35, trail: o.trail ?? 1, trailGap: 0.05, trailColor: color, track: false, phase: o.phase ?? 0, depth: true };   // r2：depth＝被實體擋住就看不到（不再畫在閘閥方箱上）
 };
 const HI = (id, ps, o = {}) => (actions[id] = { type: "pulse", parts: ps, color: o.color ?? "glowAC", glow: o.glow ?? 0.6, freq: 0.02, halo: 0, steady: true });
 
@@ -89,7 +91,6 @@ function stationA() {
   { const [x, z] = pol(300, 2.86); P({ id: "aGauge", layer: "aShell", shape: "cyl", size: [0.12, 0.35], pos: [x, 5.1, z], yaw: R2(90 - 300), mat: "abSs" });
     const [x2, z2] = pol(300, 3.1); SPH("aGaugeDial", "aShell", 0.22, x2, 5.1, z2, "dial"); }
   VT("aPumpRing", "aShell", 2.45, 2.0, Y0 + 0.25, Y0 + 0.45, "abAluD");
-  VT("aLiner", "aShell", 2.02, 1.94, 4.5, 5.45, "abLiner");
 
   // ── 組②：反應空間與晶座（−Y）：晶座（半透明，看得到內嵌加熱器）、淺凹袋、三孔、支撐軸、波紋管、熱電偶、兩條供電線；晶圓（缺口）；升降銷三支＋升降環；閘閥＋傳送口（+X 微開）
   LAY("aSusc", [4, 4, AX, 0]);
@@ -130,7 +131,7 @@ function stationA() {
   const holes = [];
   for (let r = 0.2; r < 1.72; r += 0.15) { const n = Math.round((2 * Math.PI * r) / 0.17); for (const p of RINGY(n, r, SH.y0 - 0.006, r * 40)) holes.push(p); }
   PA("aHoles", "aShw", "cyl", [0.035, 0.012], holes, "abHole", { rot: V });
-  VT("aElecRing", "aShw", 2.02, 1.81, SH.y0 - 0.04, SH.y1 + 0.08, "porc");
+  VT("aElecRing", "aShw", 2.06, 1.81, SH.y0 - 0.06, SH.y1 + 0.1, "abCer");   // r2：上電極外圈白色陶瓷絕緣環
   VC("aFeed", "aShw", 0.08, SH.y1 + 0.08, SH.y1 + 0.55, "gold", { x: 1.25 });
   // 射頻組（併入 ①，往 +X）：射頻產生器（機櫃式方箱、前面板旋鈕、紅綠燈、輸出接頭）＋匹配箱（半透明：兩顆可變電容＋線圈）＋黑色同軸電纜
   LAY("aRf", [4, 3, AX + 4, 0]);
@@ -176,19 +177,20 @@ function stationA() {
   CLAMPS("aTapeO", "aSrc", [[-2.9, 7.78, 0], [-0.2, 7.78, 0]], 0.11, 0.35, "abTape");
 
   // ── 組④：抽氣與真空（後下）：抽氣口大口徑管（ISO 法蘭）→節流蝶閥（閥體＋斜開圓板＋致動器）→真空幫浦（深藍、散熱格柵、接線盒、排氣管）
-  LAY("aPort", [3, 4, AX, -4]);
-  ZC("aPortP", "aPort", 0.4, -2.7, -4.2, 0, 3.6, "abSs");
-  ZC("aIso", "aPort", 0.58, -2.85, -2.75, 0, 3.6, "abSs");
-  ZC("aThrot", "aPort", 0.55, -3.25, -3.65, 0, 3.6, "abAluD");
-  P({ id: "aThDisc", layer: "aPort", shape: "cyl", size: [0.38, 0.04], pos: [0, 3.6, -3.45], rot: [0, 35, 0], mat: "dark" });
-  BOX("aThAct", "aPort", -0.25, 0.25, 4.15, 4.55, -3.65, -3.25, "dark");
-  PIPEA("aPortD", "aPort", [[0, 3.6, -4.2], [0, 1.55, -4.2]], 0.4, "abSs");
-  LAY("aPump", [4, 3, AX, -5]);
-  BOX("aPumpP", "aPump", -1.25, 1.25, 0.0, 1.5, -5.6, -4.0, "abPump");
-  PA("aGrille", "aPump", "box", [0.04, 0.9, 0.12], [-5.4, -5.2, -5.0, -4.8, -4.6].map((z) => [1.27, 0.75, z]), "abCabD");
-  BOX("aJbox", "aPump", -1.1, -0.5, 1.5, 1.85, -4.9, -4.4, "abCabD");
-  ZC("aExh", "aPump", 0.15, -6.3, -5.6, 0.8, 0.6, "abSs");
-  VC("aPumpIn", "aPump", 0.42, 1.5, 1.62, "abSs", { z: -4.2 });
+  // r2：抽氣改在腔底（背面左後，避開晶座軸與閘閥）：腔底大口徑抽氣口（ISO 法蘭）→ 往下 → 節流蝶閥（閥體環＋斜開圓板＋致動器）→ 轉向後方 → 深藍乾式幫浦（機櫃後方，和 s5–s8 剖面一致：腔底抽氣）
+  const PX = -1.7, PZ = -1.55, PY1 = 1.8, PZ2 = -4.35;
+  LAY("aPort", [3, 4, AX - 2, -3]);
+  VC("aIso", "aPort", 0.58, Y0 - 0.1, Y0, "abSs", { x: PX, z: PZ });
+  VC("aPortP", "aPort", 0.4, 2.55, Y0 - 0.1, "abSs", { x: PX, z: PZ });
+  VT("aThrot", "aPort", 0.6, 0.42, 2.1, 2.55, "abAluD", { x: PX, z: PZ });
+  P({ id: "aThDisc", layer: "aPort", shape: "cyl", size: [0.4, 0.04], pos: [PX, 2.33, PZ], rot: [55, 0, 0], mat: "dark" });
+  BOX("aThAct", "aPort", PX + 0.6, PX + 1.0, 2.15, 2.5, PZ - 0.2, PZ + 0.2, "dark");
+  PIPEA("aPortD", "aPort", [[PX, 2.1, PZ], [PX, PY1, PZ], [PX, PY1, PZ2], [PX, 1.5, PZ2]], 0.4, "abSs");
+  LAY("aPump", [4, 3, AX - 2, -5]);
+  BOX("aPumpP", "aPump", PX - 1.25, PX + 1.25, 0.0, 1.5, PZ2 - 0.8, PZ2 + 0.8, "abPump");
+  PA("aGrille", "aPump", "box", [0.04, 0.9, 0.12], [-0.6, -0.3, 0, 0.3, 0.6].map((dz) => [PX + 1.27, 0.75, PZ2 + dz]), "abCabD");
+  BOX("aJbox", "aPump", PX - 1.1, PX - 0.5, 1.5, 1.85, PZ2 - 0.6, PZ2 - 0.1, "abCabD");
+  ZC("aExh", "aPump", 0.15, PZ2 - 1.5, PZ2 - 0.8, PX + 0.8, 0.6, "abSs");
 
   // ── 反應空間（不拆，原位）：A 氣體（橙）細粒子層流：噴淋頭小孔向下 → 越靠中心越貼近晶圓（停滯點流）→ 沿晶圓徑向往外 → 過邊緣往下進泵送環
   LAY("aGap", [4, 1, AX, 0]);
@@ -196,15 +198,15 @@ function stationA() {
   const gas = [];
   for (let k = 0; k < 16; k++) {
     const th = k * 22.5 + 5;
-    [[0.3, 5.0], [0.85, 5.12], [1.35, 5.25]].forEach(([r0, yk], j) => {
+    [[0.3, 4.93], [0.85, 5.04], [1.35, 5.17]].forEach(([r0, yk], j) => {
       const P0 = pol(th, r0), P1 = pol(th, 1.72), P2 = pol(th, 2.22);
       const pts = [[P0[0], SH.y0 - 0.03, P0[1]], [P0[0], yk, P0[1]], [P1[0], yk - 0.03, P1[1]], [P2[0], yk - 0.35, P2[1]], [P2[0], Y0 + 0.5, P2[1]]];
       const id = `aGasA${k}x${j}`; FLOW(id, "aGap", pts, "abGasAC", { n: 7, v: 1.6, size: 0.032, trail: 2, phase: ((k * 7 + j * 3) % 10) / 10 }); gas.push(id);
     });
   }
   // 抽氣流（組④ 標名時）：泵送環 → 抽氣口 → 蝶閥 → 幫浦（灰藍細粒子）
-  const pumpPts = [[0, Y0 + 0.4, -2.2], [0, 3.6, -2.7], [0, 3.6, -4.2], [0, 1.6, -4.2]];
-  for (let j = 0; j < 3; j++) FLOW(`aPumpFlow${j}`, "aPort", pumpPts.map(([x, y, z]) => [x + (j - 1) * 0.18, y, z]), "abPumpDotC", { n: 6, v: 1.4, size: 0.05, phase: j / 3, rim: "dark" });
+  const pumpPts = [[PX * 1.2, Y0 + 0.4, PZ * 1.2], [PX, Y0 - 0.05, PZ], [PX, PY1, PZ], [PX, PY1, PZ2], [PX, 1.55, PZ2]];
+  for (let j = 0; j < 3; j++) FLOW(`aPumpFlow${j}`, "aPort", pumpPts.map(([x, y, z]) => [x + (j - 1) * 0.15, y, z]), "abPumpDotC", { n: 6, v: 1.4, size: 0.05, phase: j / 3, rim: "dark" });
 
   // 高亮（每組一個 steady pulse）＋組內動態
   HI("aHi1", ["aLidP", "aShwP", "aPlenum", "aElecRing", "aFeed", "aMatch", "aRfGen", "aCoax0", "aCoax1", "aCoax2"], { glow: 0.5 });
@@ -213,6 +215,7 @@ function stationA() {
   HI("aHi4", ["aPortP", "aThrot", "aPumpP", "aPortD0", "aIso", "aJbox"], { glow: 0.85 });
   // 組① 標名時噴淋頭朝鏡頭翻 65°，讓底面密布小孔看得到（識別特徵 1），組② 前翻回；支點＝噴淋頭中心（3D 支點，跟著爆炸位移）
   actions.aShwTilt = { type: "rotate", parts: ["aShwP", "aPlenum", "aBaffle", "aInlet", "aHoles", "aElecRing", "aFeed"], axis: [1, 0, 0], angle: -65, pivot: [0, 5.62, 0] };
+  actions.aShwBack = { ...actions.aShwTilt, angle: 65 };   // r2：翻回用反向轉動疊上去（進場 ramp 平滑翻回，不跳格）
   actions.aHeatGlow = { type: "pulse", parts: ["aHeatO", "aHeatI", "aHeatS"], color: "abHotC", glow: 1.0, freq: 0.6, halo: 0 };
   actions.aVlvBlink = { type: "pulse", parts: ["aVlvLed0", "aVlvLed1", "aVlvLed2", "aVlvLed3"], color: "abGrnC", glow: 1.2, freq: 1.2, halo: 0 };
   actions.aRfBlink = { type: "pulse", parts: ["aRfLedG", "aVc1", "aVc2"], color: "glowAC", glow: 0.9, freq: 1.0, halo: 0 };
@@ -225,11 +228,14 @@ function stationA() {
   // 爆炸向量（本地；YAWST 後轉成世界座標存 info.A.EXP）
   const EXP = {
     aLid: [0, 6.0, 0], aShw: [0, 3.6, 0], aRf: [3.2, 3.6, 0],
-    aSusc: [0, -2.7, 0], aPins: [0, -2.05, 0], aWafer: [0, -1.65, 0], aGv: [1.1, 0, 0],
+    aSusc: [0, -2.6, 3.8], aPins: [0, -1.85, 3.8], aWafer: [0, -1.3, 3.8], aGv: [1.1, 0, 0],
     aSrc: [-4.2, 0, 0],
-    aPort: [0, -0.6, -2.6], aPump: [0, 0, -4.0],
+    aPort: [-2.4, -0.3, 0.6], aPump: [-4.3, 0, 1.5],
   };
   YAWST("a", [AX, 0, 0], YAW, /^aDesk$/);
+  // r2：轉場剖切面（世界座標，YAWST 之後建）：一片青色半透明平面從腔體前方掃到後方，接 s5 剖面圖
+  LAY("aSweep", [8, 1, AX, 0]);
+  BOX("aSweepP", "aSweep", -3.6, 3.6, 2.6, 8.2, 3.3, 3.36, "abSweep");
   const t = YAW * D2R, rv = (v) => [R2(v[0] * Math.cos(t) + v[2] * Math.sin(t)), v[1], R2(-v[0] * Math.sin(t) + v[2] * Math.cos(t))];
   info.A = { X: AX, CY: 4.2, YAW, GAS: gas, EXP: Object.fromEntries(Object.entries(EXP).map(([k, v]) => [k, rv(v)])) };
 }

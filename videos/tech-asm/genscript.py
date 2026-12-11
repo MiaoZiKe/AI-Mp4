@@ -105,7 +105,7 @@ out = {"slug": SLUG, "title": "設備大廠-6：ASM 先藝科技，原子層沉�
        "channel": {"name": "科技透明圈", "tag": "設備大廠：ASM", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求；atempo 1.05、念完停 0.7 秒（pace v9q）"},
        "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意圖，非實物比例"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0.3, "scanLines": 0.3},
-       "cover": {"title": ["還有誰", "專做原子層？"], "sub": "", "frame": 20}, "sample": False, "scenes": scenes}
+       "cover": {"title": ["還有誰", "主打原子層？"], "sub": "", "frame": 20}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
 
 bad = []

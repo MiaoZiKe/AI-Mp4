@@ -12,12 +12,13 @@ ROWS：念稿列（念稿一字不改照 script.md）。STA：本段站別時間
      → R＝X0+242 組回（8 幀）→ 完整停住；s5:gasA 起 A 氣體從噴淋頭噴下（念「先噴第一種氣體」），停到 ABEND＝s5:stick-2（段 C／D 從這裡接）。
   s4 念稿（約 7 秒）放不下 4 組×2 秒＋拆開／組回停留（約 9.4 秒），所以拆開從 s3 念完就開始、組回停留跨進 s5 開頭（同 MCU 做法）；鏡頭從 XC 起一鏡：拆開到組回完全不動（hold），組回那拍起 14 幀推近反應腔，停到 ABEND。"""
 from kit import *
+import re
 
 SEG = "ab"
 PREFIX = ["a", "b", "c", "n", "o"]
 ROWS = [
-("s1", "hook", "上一集五大，還有誰專做原子層？",
- ["上一集五大", "還有誰專做原子層？"],
+("s1", "hook", "上一集五大，還有誰主打原子層？",
+ ["上一集五大", "還有誰主打原子層？"],
  ["Last time: the Big Five.", "Who else specializes in atomic layers?"],
  [("prev", "上一集", "hl"), ("five", "五大", "hl"), ("who", "還有誰", "hl"), ("ald", "原子層", "hl")],
  ["五大", "原子層"], [], 0.0, "還有誰？"),
@@ -25,7 +26,7 @@ ROWS = [
  ["荷蘭的 ASM", "在台灣叫先藝科技。"],
  ["The Netherlands' ASM,", "known in Taiwan as ASM Taiwan."],
  [("nl", "荷蘭", "hl"), ("asm", "A S M", "hl"), ("tw", "先藝科技", "hl")],
- ["ASM", "先藝科技"], ["ASM International 年報", "示意動畫"], 0.15, "ASM 先藝"),
+ ["ASM", "先藝科技"], ["ASM International 2026 年中期報告、科技新報", "示意動畫"], 0.15, "ASM 先藝"),
 ("s3", "why", "晶片越做越小，有些膜只能薄到幾個原子，連深溝的角落都要一樣厚。",
  ["晶片越做越小", "有些膜只能薄到幾個原子", "連深溝的角落", "都要一樣厚。"],
  ["Chips keep shrinking;", "some films are only a few atoms thick,", "and even the corners of deep trenches", "must be equally thick."],
@@ -39,11 +40,14 @@ ROWS = [
 ]
 
 # ── 時間錨點（綁幕首／cue；配音後跟著走）──
-XC = "s3:end+6"        # 切回反應腔
-X0 = at_off(XC, 2)     # 拆開
-G = [at_off(X0, 2 + 60 * k) for k in range(5)]   # 四組起點＋G[4]＝組回 R
+XC = "s3:end+4"        # 切回反應腔
+X0 = at_off(XC, 2)     # 拆開（8 幀到位，不錯開）
+# r2：拆開到位後停 ≥30 幀才亮第 1 組；第 1 組綁念稿 top（「上面噴氣」前 25 幀＝無聲 438，拆開 408 到位後停 30 幀），
+#   之後每組 60 幀接續（無聲：② 498／heat 488、③ 558／src 531、④ 618／vac 593）；若各組都對齊 cue，相鄰 cue 間距 25–62 幀放不下 60 幀。
+G = [at_off("s4:top", -25 + 60 * k) for k in range(5)]   # 四組起點＋G[4]＝組回 R
 R = G[4]
-ABEND = "s5:stick-2"   # 段 A／B 反應腔停到這裡（介面，見 HANDOFF）
+ABEND = "s5:stick+34"  # r2 介面：組回（R+8 到位）→ 停 ≥30 幀 → 12 幀剖切面掃過 → 段 C／D 剖面從這幀接（無聲 728）
+SW = at_off(ABEND, -12)
 A_, B_ = INFO["A"], INFO["B"]
 STA = {"a": [(T0, "s3:start"), (XC, ABEND)], "b": [("s3:start", XC)]}
 
@@ -55,7 +59,7 @@ CAB1 = cam("AB_CAB1", (-0.8, 2.2, 34.0, 9))
 CAB2 = cam("AB_CAB2", (-1.4, 2.4, 30.0, 7))
 TR1 = cam("AB_TR1", (B_["X"], 0.9, 40.0, 8))
 TR2 = cam("AB_TR2", (B_["X"], 0.8, 37.0, 7))
-WIDE = cam("AB_WIDE", (-0.6, 6.6, 53.0, 12))
+WIDE = cam("AB_WIDE", (-0.9, 4.6, 48.5, 12))
 CLOSE = cam("AB_CLOSE", (-1.8, 4.6, 29.0, 15))
 GAS = A_["GAS"]
 # 「停住的鏡頭」：從 at 起每 2 幀一個不動的切鏡關鍵格（layout-check：切鏡後 3 幀內的關鍵格算同一鏡），最後接一段推鏡＝同一鏡
@@ -68,38 +72,41 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "shot": [shot("start-30", *HOOK, 1)],
  "run": gas("start-30", "s3:start", ramp=1) + [run("aVlvBlink", "start-30", "s3:start", ramp=1)],
  "labels": [],
- "hook": {"kicker": "接上集：設備五大", "title": "還有誰專做原子層？", "size": 96, "top": 150},
- "overlay": [card("s1", "as-ab-five", "設備五大之後", "第 6 間", {"q": "who"}, at="start-30", until="s2:start+2", y=1180, h=216)]}
+ "hook": {"kicker": "接上集：設備五大", "title": "還有誰主打原子層？", "size": 96, "top": 150},
+ "overlay": [card("s1", "as-ab-five", "設備五大之後", "第 6 間", {"q": "who"}, at="start-30", until="s2:start+2", y=1150, h=216)]}
 
 # ═════ s2 公司：切到機台正面，慢推向 ASM 銘板；2D 名牌卡（LOGO＋荷蘭國旗＋先藝科技）═════
 P["s2"] = {"zoom": [{"to": "company", "at": C, "dur": 1}],
  "shot": cut_drift("start", CAB1, CAB2, 96),
  "run": [],
  "labels": [],   # 銘板由 2D 名牌卡＋鏡頭推近交代；3D 標籤放哪都會蓋到推近後的主素材中央（layout-check），不放
- "overlay": [card("s2", "as-ab-name", "ASM 先藝科技", "公司", {"nl": "nl", "asm": "asm", "tw": "tw"}, at="start+2", until="s3:start", y=1180, h=216)]}
+ "overlay": [card("s2", "as-ab-name", "ASM 先藝科技", "公司", {"nl": "nl", "asm": "asm", "tw": "tw"}, at="start+2", until="s3:start", y=1150, h=216)]}
 
 # ═════ s3 為什麼：深溝剖面，兩種鍍膜一步一步長 ═════
 GR = [at_off("s3:small", d) for d in (-4, 10, 24, 38)]
 for k in range(4):
     for pre in ("bPv", "bAl"): pop(f"{pre}{k + 1}", GR[k], 6)
 P["s3"] = {"zoom": [{"to": "why", "at": C, "dur": 1}, {"to": "explode", "at": XC, "dur": 1}],
- "shot": cut_drift("start", TR1, TR2, 150) + hold(XC, 244, WIDE) + [shot(at_off(R, 1), *CLOSE, 14)],
+ "shot": cut_drift("start", TR1, TR2, 150) + hold(XC, 200, WIDE) + [shot(at_off(R, -k), *WIDE, 1) for k in range(150, -1, -2)] + [shot(at_off(R, 1), *CLOSE, 14)],
  "run": [run(f, at_off("s3:small", -6), XC, ramp=6) for f in [a for a in MODEL["actions"] if a.startswith("bDep")]],
  "labels": [lab("bL", "口厚底薄", "Thick top, thin bottom", "amber", "small+30", "trench", xy=[380, 400]),
-            lab("bR", "處處一樣厚", "Equally thick everywhere", "amber", "trench+2", "end+6", xy=[750, 400])],
- "overlay": [card("s3", "as-ab-trench", "深溝鍍膜比一比", "示意", {"g": "small-4", "l": "small+30", "r": "trench+2"}, at="start+2", until=XC, y=1180, h=216)]}
+            lab("bR", "處處一樣厚", "Equally thick everywhere", "amber", "trench+2", "end+4", xy=[750, 400])],
+ "overlay": [card("s3", "as-ab-trench", "深溝鍍膜比一比", "示意", {"g": "small-4", "l": "small+30", "r": "trench+2"}, at="start+2", until=XC, y=1150, h=216)]}
 
 # ═════ s4 爆炸四組 → 組回 → A 氣體噴下（跨進 s5 開頭，停到 ABEND）═════
 for i, (lay, v) in enumerate(A_["EXP"].items()):
-    VIS.append({"layer": lay, "at": at_off(X0, i % 4), "until": R, "dur": 10, "dx": v[0], "dy": v[1], "dz": v[2]})
+    VIS.append({"layer": lay, "at": X0, "until": R, "dur": 8, "dx": v[0], "dy": v[1], "dz": v[2]})
 VIS.append(hid("aCab", X0, at_off(R, 6), 6, 0))
+# r2 轉場：SW 起青色剖切面從腔體前方掃到後方（12 幀），同時整台淡出；段 C／D 剖面在 ABEND 接上
+pop("aSweep", SW, 2); move("aSweep", SW, 12, dz=-7.0)
+for lay in [l for l in ALL_LAYERS if re.match(r"^a[A-Z]", l) and l not in ("aSweep", "aFloor")]: VIS.append(hid(lay, at_off(SW, 4), FAR, 8, 0))
 P["s4"] = {"zoom": [],
  "pace": {"maxShots": 3, "shotMin": 60},
  "shot": [],
- "run": [run("aHi1", G[0], G[1], ramp=4), run("aRfBlink", G[0], G[1], ramp=4), run("aShwTilt", at_off(G[0], 8), at_off(G[1], -14), ramp=12),
+ "run": [run("aHi1", G[0], G[1], ramp=4), run("aRfBlink", G[0], G[1], ramp=4), run("aShwTilt", at_off(G[0], 8), ABEND, ramp=14), run("aShwBack", at_off(G[1], -24), ABEND, ramp=16),
          run("aHi2", G[1], G[2], ramp=4), run("aHeatGlow", G[1], G[2], ramp=4),
          run("aHi3", G[2], G[3], ramp=4), run("aVlvBlink", G[2], G[3], ramp=4),
          run("aHi4", G[3], R, ramp=4)] + [run(f"aPumpFlow{j}", G[3], R, ramp=4) for j in range(3)]
-        + gas("s5:gasA", ABEND, ramp=8) + [run("aVlvBlink", "s5:gasA", ABEND, ramp=4)],
+        + gas("s5:gasA", at_off(SW, 6), ramp=6) + [run("aVlvBlink", "s5:gasA", at_off(SW, 6), ramp=4)],
  "labels": [],
- "overlay": [card("s4", "as-ab-xpl", "反應腔爆炸圖", "型式示意", {"g1": G[0], "g2": G[1], "g3": G[2], "g4": G[3], "join": R}, at=at_off(X0, 2), until=at_off(R, 1), y=1176, h=220)]}
+ "overlay": [card("s4", "as-ab-xpl", "反應腔爆炸圖", "型式示意", {"g1": G[0], "g2": G[1], "g3": G[2], "g4": G[3], "join": R}, at=at_off(X0, 10), until=at_off(R, 1), y=1150, h=220)]}
