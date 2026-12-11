@@ -14,20 +14,20 @@ SPEED = float(os.environ.get("TECH_SPEED", "5.20" if os.environ.get("PACE_PROFIL
 FOREIGN = set()   # 本片公司卡只有聯發科（本土）
 # (id, beat, 念稿, 字幕短語, 英文, cues, 關鍵字, 出處, headSec)；cue 旗標 hl＝字幕高亮、co＝公司卡（念到才亮 LOGO）
 S = [
-("s1", "hook", "上一集流程走完，手機那顆憑什麼管全部？",
- ["上一集流程走完", "手機那顆", "憑什麼管全部？"],
+("s1", "hook", "上一集流程跑完，手機那顆憑什麼管全部？",
+ ["上一集流程跑完", "手機那顆", "憑什麼管全部？"],
  ["Last episode, the whole process was done.", "That chip in your phone,", "how does it run everything?"],
- [("prev", "上一集", "hl"), ("done", "流程走完", "hl"), ("phone", "手機那顆", "hl"), ("all", "管全部", "hl")],
+ [("prev", "上一集", "hl"), ("done", "流程跑完", "hl"), ("phone", "手機那顆", "hl"), ("all", "管全部", "hl")],
  ["上一集", "手機"], [], 0.0),
 ("s2", "soc", "手機裡的運算、畫面、上網、拍照，多半擠在同一顆主晶片上。",
  ["手機裡的運算、畫面", "上網、拍照", "多半擠在", "同一顆主晶片上。"],
  ["Computing and display in your phone,", "internet and camera,", "are mostly squeezed", "onto one main chip."],
  [("calc", "運算", "hl"), ("screen", "畫面", "hl"), ("net", "上網", "hl"), ("cam", "拍照", "hl"), ("one", "同一顆主晶片", "hl")],
  ["主晶片", "拍照"], ["聯發科官網：天璣產品頁", "Arm 官網：智慧型手機方案", "示意動畫"], 0.15),
-("s3", "office", "像把整間辦公室塞進一張桌子，會計、美編、總機各坐一角，文件不用跑遠，快又省電。",
- ["像把整間辦公室", "塞進一張桌子", "會計、美編、總機", "各坐一角", "文件不用跑遠", "快又省電。"],
+("s3", "office", "像把整間辦公室塞進一張書桌，會計、美編、總機各坐一角，文件不用跑遠，快又省電。",
+ ["像把整間辦公室", "塞進一張書桌", "會計、美編、總機", "各坐一角", "文件不用跑遠", "快又省電。"],
  ["Like squeezing a whole office", "onto one desk:", "accounting, design, reception", "each take a corner,", "files don't travel far,", "fast and power-saving."],
- [("office", "整間辦公室", "hl"), ("desk", "一張桌子", "hl"), ("acct", "會計", "hl"), ("art", "美編", "hl"), ("op", "總機", "hl"), ("near", "不用跑遠", "hl"), ("fast", "快又省電", "hl")],
+ [("office", "整間辦公室", "hl"), ("desk", "一張書桌", "hl"), ("acct", "會計", "hl"), ("art", "美編", "hl"), ("op", "總機", "hl"), ("near", "不用跑遠", "hl"), ("fast", "快又省電", "hl")],
  ["辦公室", "省電"], ["示意圖，非實際佈局"], 0.15),
 ("s4", "shelf", "記憶體另做一顆，常常直接疊在主晶片上，像桌上加一層書架。",
  ["記憶體另做一顆", "常常直接疊在", "主晶片上", "像桌上加一層書架。"],
@@ -138,7 +138,7 @@ AX = INFO["A"]["X"]
 
 # ═════ 段落 A：s1 鉤子（接上集＋3 秒抓目光）═════
 # 第 0 幀：剖開的手機（背蓋連同內側石墨片、線圈已拿掉）、屏蔽罩上蓋已在往上往後飛離（f0 就在動，f22 前淡出完）；主晶片外框發光脈動（上層記憶體保持深色，看得出疊層）。
-# 念到「流程走完」標主晶片（1.5 秒）、「手機那顆」亮環往外擴＋圖例；資料點（青）分四條走線錯開 9 幀出發，到螢幕接頭／相機接頭／射頻收發器／UFS 時終點亮起；
+# 念到「流程跑完」標主晶片（1.5 秒）、「手機那顆」亮環往外擴＋圖例；資料點（青）分四條走線錯開 9 幀出發，到螢幕接頭／相機接頭／射頻收發器／UFS 時終點亮起；
 # +14 幀起電（金）從電池排線→電池接頭→PMIC→主晶片；主晶片標籤收掉後才標「PMIC（示意）」（一次一張）。第 2、3 輪（12-11 審查 A-art／A-mech）。
 for lay_ in ("aBack", "aCoil"): VIS.append(hid(lay_, T0, "s2:start-2", 8))   # s2 爆炸時才在拉開的高度淡入
 move("aShLid", T0, "s2:start", 1, dy=2.2, dz=-2.4)              # 起始：已抬離框、退到後方（不擋主晶片）
@@ -151,7 +151,7 @@ SX, SY, SD = float(os.environ.get("SX", "0")), float(os.environ.get("SY", "1.6")
 SIG = [("aSigDisp", "aHitDisp"), ("aSigCam", "aHitCam"), ("aSigRf", "aHitRf"), ("aSigUfs", "aHitUfs")]
 TRAVEL = 21   # 走線一趟約 21 幀（rate 1.4）
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", AX + SX, SY, SD, 58, 1), shot("prev", AX + SX + 0.6, SY, SD, 60, 100)],
+ "shot": [shot("start-30", AX + SX, SY, SD, 58, 1), shot("start", AX + SX + 0.6, SY, SD, 60, 100)],   # 12-11 v3：慢推從第 0 幀起（念稿起點因新配音後移，避免 s1 開頭短鏡頭）
  "run": [run("aSocGlow", "start-30", "s2:start"), run("aSocWave", "phone", "s2:start", 10)]
         + [run(a_, f"all-{TRAVEL - 9 * k}" if TRAVEL - 9 * k > 0 else f"all+{9 * k - TRAVEL}", "s2:start", 6) for k, (a_, _) in enumerate(SIG)]
         + [run(h_, f"all+{9 * k}", "s2:start", 4) for k, (_, h_) in enumerate(SIG)]

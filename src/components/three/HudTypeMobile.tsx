@@ -59,7 +59,7 @@ const Shelf: React.FC<P> = ({ o, f, k }) => {
     <rect x={78} y={CT + 136} width={14} height={44} fill={DARK} /><rect x={388} y={CT + 136} width={14} height={44} fill={DARK} />
     {sh > 0.5 ? <circle cx={170 + 140 * u} cy={CT + 126} r={9} fill={CYAN} stroke="#FFFFFF" strokeWidth={3} /> : null}
     <text x={470} y={CT + 44} style={zh(34, H.text, 900)} opacity={al(m)}>書架＝記憶體</text>
-    <text x={470} y={CT + 94} style={zh(34, H.text, 900)}>桌子＝主晶片</text>
+    <text x={470} y={CT + 94} style={zh(34, H.text, 900)}>書桌＝主晶片</text>
     <Pill x={470} y={CT + 116} w={300} t="疊上去，拿書不用跑" a={sh} px={32} />
   </Sv></Card>);
 };
