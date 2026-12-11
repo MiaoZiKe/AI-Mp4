@@ -248,7 +248,7 @@ const buildK = () => {
   PA("kMcuPin", "kMcu", "box", [0.16, 0.08, 0.34], Array.from({ length: 8 }, (_, i) => [KX - 0.45 + i * 0.42, 0.04, 2.05]).concat(Array.from({ length: 8 }, (_, i) => [KX - 0.45 + i * 0.42, 0.04, -1.65])), "padAu");
   SPH("kMcuDot", "kMcu", 0.13, KX - 0.4, 0.52, 1.6, "seam");
   OLBOX("kMcuOl", "kMcu", [[KX - 0.7, KX + 2.7, 0, 0.5, -1.5, 1.9]], 0.1);
-  actions.kMcuQ = { type: "pulse", parts: ["kMcuB"], color: "sig2C", glow: 0.1, freq: 1.2, halo: 0.9 };   // 只微亮＋光暈，保留黑封裝
+  actions.kMcuQ = { type: "pulse", parts: ["kMcuDot"], color: "sig2C", glow: 1.0, freq: 1.2, halo: 1.6 };   // 只有一號腳標記點閃＋光暈，封裝保持黑色
   TRACE("kToMcuT", "kBoard", [[KX - 2.9, 0.12, -2.2], [KX - 1.8, 0.12, -2.2], [KX - 1.8, 0.12, 0.2], [KX - 0.7, 0.12, 0.2]]); CUR("kToMcu", "kBoard", [[KX - 2.9, 0.12, -2.2], [KX - 1.8, 0.12, -2.2], [KX - 1.8, 0.12, 0.2], [KX - 0.7, 0.12, 0.2]], { n: 5, sp: 2.2 });
   // 繼電器那路經微控制器（微控制器→繼電器；next 起才有點＝下一集：誰下指令）
   TRACE("kToRlyT", "kBoard", [[KX + 2.7, 0.12, -1.1], [KX + 5.0, 0.12, -1.1]]); CUR("kToRly", "kBoard", [[KX + 2.7, 0.12, -1.1], [KX + 5.0, 0.12, -1.1]], { n: 3, sp: 1.4, color: "sig2C" });
