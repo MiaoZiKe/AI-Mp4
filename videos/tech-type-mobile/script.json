@@ -469,17 +469,17 @@
      },
      {
       "layer": "aBack",
-      "at": "s2:start+57",
+      "at": "s2:start+52",
       "until": "s3:start+55",
       "opacity": 0.12,
-      "dur": 10
+      "dur": 8
      },
      {
       "layer": "aCoil",
-      "at": "s2:start+57",
+      "at": "s2:start+52",
       "until": "s3:start+55",
       "opacity": 0.06,
-      "dur": 10
+      "dur": 8
      },
      {
       "layer": "iCalc",
@@ -572,6 +572,20 @@
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 5
+     },
+     {
+      "layer": "pDram",
+      "at": "s1:start-40",
+      "until": "s4:stack-22",
+      "dur": 22,
+      "dy": 4.2
+     },
+     {
+      "layer": "pBall",
+      "at": "s1:start-40",
+      "until": "s4:stack-22",
+      "dur": 22,
+      "dy": 2
      }
     ]
    },
@@ -821,7 +835,7 @@
       "at": "desk+12",
       "dur": 14,
       "x": 60.0,
-      "y": -4.4,
+      "y": -4.9,
       "d": 68.0,
       "elev": 68
      },
@@ -829,7 +843,7 @@
       "at": "near",
       "dur": 60,
       "x": 60.0,
-      "y": -4.4,
+      "y": -4.9,
       "d": 63.92,
       "elev": 70
      }
@@ -1011,24 +1025,157 @@
     "shot": [
      {
       "at": "start",
-      "dur": 1,
-      "x": 0.0,
-      "y": 1.6,
-      "d": 42.7,
-      "elev": 58
+      "dur": 18,
+      "x": 120,
+      "y": 4.0,
+      "d": 44.0,
+      "elev": 16.0
+     },
+     {
+      "at": "stack+4",
+      "dur": 40,
+      "x": 120,
+      "y": 3.2,
+      "d": 40.48,
+      "elev": 16.0
      }
     ],
     "run": [
      {
-      "id": "aSocGlow",
-      "at": "start",
-      "ramp": 12,
+      "id": "pDramGlow",
+      "at": "mem",
+      "ramp": 6,
+      "until": "stack"
+     },
+     {
+      "id": "pMcGlow",
+      "at": "stack+8",
+      "ramp": 4,
       "until": "s5:start"
+     },
+     {
+      "id": "pRead",
+      "at": "stack+8",
+      "ramp": 2,
+      "until": "stack+20"
+     },
+     {
+      "id": "pWrite",
+      "at": "stack+20",
+      "ramp": 2,
+      "until": "stack+32"
+     },
+     {
+      "id": "pRead",
+      "at": "stack+32",
+      "ramp": 2,
+      "until": "stack+44"
+     },
+     {
+      "id": "pWrite",
+      "at": "stack+44",
+      "ramp": 2,
+      "until": "stack+56"
+     },
+     {
+      "id": "pRead",
+      "at": "stack+56",
+      "ramp": 2,
+      "until": "stack+68"
+     },
+     {
+      "id": "pWrite",
+      "at": "stack+68",
+      "ramp": 2,
+      "until": "stack+80"
+     },
+     {
+      "id": "pRead",
+      "at": "stack+80",
+      "ramp": 2,
+      "until": "stack+92"
+     },
+     {
+      "id": "pWrite",
+      "at": "stack+92",
+      "ramp": 2,
+      "until": "stack+104"
+     },
+     {
+      "id": "pRead",
+      "at": "stack+104",
+      "ramp": 2,
+      "until": "stack+116"
      }
     ],
-    "labels": [],
-    "overlay": [],
-    "_佔位": "段落 B–H 尚未製作"
+    "labels": [
+     {
+      "part": "pSoc",
+      "text": "主晶片封裝（剖面）",
+      "en": "SoC package, cut view",
+      "color": "amber",
+      "at": "start+18",
+      "until": "start+63",
+      "cut": true,
+      "xy": [
+       540,
+       1060
+      ]
+     },
+     {
+      "part": "pBall",
+      "text": "邊緣一圈錫球",
+      "en": "Solder balls around the edge",
+      "color": "amber",
+      "at": "stack+13",
+      "until": "stack+58",
+      "cut": true,
+      "xy": [
+       700,
+       1060
+      ]
+     },
+     {
+      "part": "pDram",
+      "text": "記憶體封裝（上層）",
+      "en": "Memory package on top",
+      "color": "amber",
+      "at": "stack+64",
+      "until": "stack+109",
+      "cut": true,
+      "xy": [
+       540,
+       420
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tm-shelf",
+      "at": "mem",
+      "until": "s5:start",
+      "x": 64,
+      "y": 1141,
+      "w": 952,
+      "h": 255,
+      "avoid": false,
+      "title": "書架＝記憶體疊在主晶片上",
+      "tag": "比喻",
+      "cut": true,
+      "t": {
+       "mem": {
+        "at": "mem"
+       },
+       "stack": {
+        "at": "stack"
+       },
+       "shelf": {
+        "at": "shelf"
+       }
+      }
+     }
+    ]
    },
    "durationSec": 5.51,
    "holdSec": 0.55,

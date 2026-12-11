@@ -43,8 +43,26 @@ const Office: React.FC<P> = ({ o, f, k }) => {
     <Pill x={770} y={CT + 2} w={160} t="快又省電" a={q} px={32} />
   </Sv></Card>);
 };
+// s4 書架：桌子（主晶片）＋書架（記憶體）從上方落下疊在桌上；念到「書架」時書架亮起、書本與桌面之間有往返的小點（拿書、放書）
+const Shelf: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 255, m = on(f, T(o, "mem")), st = tween01(f, T(o, "stack") - 22, 22), sh = on(f, T(o, "shelf"));
+  const dy = (1 - st) * -40, t0 = T(o, "shelf"), u = (((f - t0) / 24) % 1 + 1) % 1;
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    <g opacity={al(m)} transform={`translate(0 ${dy.toFixed(1)})`}>
+      <rect x={90} y={CT + 46} width={300} height={66} fill={sh > 0.5 ? "#FFF4DC" : "#FFFFFF"} stroke={sh > 0.5 ? H.amber : DARK} strokeWidth={4} />
+      {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={108 + i * 46} y={CT + 54} width={30} height={50} fill={[BLUE, RED, GREEN, GOLD, STEEL, NAVY][i]} stroke={DARK} strokeWidth={2} />)}
+    </g>
+    <rect x={60} y={CT + 116} width={360} height={20} fill="#C9A77C" stroke={DARK} strokeWidth={3} />
+    <rect x={78} y={CT + 136} width={14} height={44} fill={DARK} /><rect x={388} y={CT + 136} width={14} height={44} fill={DARK} />
+    {sh > 0.5 ? <circle cx={170 + 140 * u} cy={CT + 126} r={9} fill={CYAN} stroke="#FFFFFF" strokeWidth={3} /> : null}
+    <text x={470} y={CT + 44} style={zh(34, H.text, 900)} opacity={al(m)}>書架＝記憶體</text>
+    <text x={470} y={CT + 94} style={zh(34, H.text, 900)}>桌子＝主晶片</text>
+    <Pill x={470} y={CT + 116} w={300} t="疊上去，拿書不用跑" a={sh} px={32} />
+  </Sv></Card>);
+};
+const tween01 = (f: number, a: number, d: number) => Math.max(0, Math.min(1, (f - a) / d));
 export const TypeMobileSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
-  const M: Record<string, React.FC<P>> = { "tm-office": Office };
+  const M: Record<string, React.FC<P>> = { "tm-office": Office, "tm-shelf": Shelf };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };

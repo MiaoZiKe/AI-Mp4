@@ -169,7 +169,7 @@ for lay_, (dy_, dz_) in EXP.items():
     else: move(lay_, "s2:start", ASM, 14, dy=dy_, dz=dz_)   # 鉤子大字在 s1 尾就退場，s2 一開始就拉開（14 幀緩起緩停）
 move("aCam", "s2:start", ASM, 14, dx=2.2)   # 相機模組往右拉開，不跟電池疊在一起
 # 背蓋標完名後轉半透明（透視），露出下面同層並排的電池與主機板；組回時恢復
-for lay_ in ("aBack", "aCoil"): VIS.append(hid(lay_, "s2:start+57", ASM, 10, o=0.12 if lay_ == "aBack" else 0.06))   # 背蓋標完名淡到 12%
+for lay_ in ("aBack", "aCoil"): VIS.append(hid(lay_, "s2:start+52", ASM, 8, o=0.12 if lay_ == "aBack" else 0.06))   # 背蓋標完名淡到 12%
 # 四個功能圖示：s2 開頭在主機板兩側淡入，念到各自的詞就沿直線飛進主晶片（14 幀緩起緩停），到了淡出
 ICUE = {"iCalc": "calc", "iScreen": "screen", "iNet": "net", "iCam": "cam"}
 for lay_ in ICUE: VIS.append(hid(lay_, T0, "s2:start+6", 8))
@@ -187,7 +187,7 @@ P["s2"] = {"zoom": [{"to": "soc", "at": "start-10", "dur": 1}],   # 鉤子大字
             lab("aBoard", "主機板＋電池", "Board + battery", "amber", "start+62", "start+107", xy=[LBX + 52, LB2]),
             lab("aFrame", "中框", "Mid-frame", "amber", "start+113", "s3:start+4", xy=[LBX, LB3])],
  "overlay": []}
-DXS, DYS, DDS = float(os.environ.get("DX3", "0")), float(os.environ.get("DY3", "-4.4")), float(os.environ.get("DD3", "68"))
+DXS, DYS, DDS = float(os.environ.get("DX3", "0")), float(os.environ.get("DY3", "-4.9")), float(os.environ.get("DD3", "68"))
 DIE = INFO["D"]["X"]
 P["s3"] = {"zoom": [{"to": "office", "at": CC, "dur": 1}],
  "shot": [shot("start", AX + BX_, BY_, BD_, 34, 1), shot("desk+12", DIE + DXS, DYS, DDS, 68, 14), shot("near", DIE + DXS, DYS, DDS * 0.94, 70, 60)],
@@ -198,8 +198,25 @@ P["s3"] = {"zoom": [{"to": "office", "at": CC, "dur": 1}],
             lab("dSlc", "共用快取（示意）", "Shared cache", "amber", "near-4", "near+41", xy=[540, LDY])],
  "overlay": [sec("tm-office", "acct-10", "s4:start", "辦公室＝晶粒分區", "示意", y=1141, h=255, t={"acct": "acct", "art": "art", "op": "op", "near": "near", "fast": "fast"})]}
 
+# ═════ 段落 C：s4 書架（SoC 封裝剖面 → PoP 爆炸、逐件標名 → 念到「疊在」時正好疊合 → 讀寫資料一拍一拍）═════
+PXS = INFO["P"]["X"]; PEXP = INFO["P"]["EXP"]
+for lay_, dy_ in PEXP.items(): move(lay_, T0, "s4:stack-22", 22, dy=dy_)   # 片頭就拆開；念到「疊在」前 22 幀開始落下、念到時剛好疊合
+CY, CD, CE = float(os.environ.get("CY4", "4.0")), float(os.environ.get("CD4", "44")), float(os.environ.get("CE4", "16"))
+RW = [run("pDramGlow", "mem", "stack", 6), run("pMcGlow", "stack+8", "s5:start", 4)]
+for k_ in range(9):   # 讀寫交替，每拍 12 幀（跟時脈同步，一拍一拍）
+    a_ = 545 - 537 + k_ * 12
+    RW.append(run("pRead" if k_ % 2 == 0 else "pWrite", f"stack+{a_}", f"stack+{a_ + 12}", 2))
+LC1, LC2, LC3 = [int(v) for v in os.environ.get("LCS", "1060 1060 420").split()]
+P["s4"] = {"zoom": [{"to": "shelf", "at": CC, "dur": 1}],
+ "shot": [shot("start", PXS, CY, CD, CE, 18), shot("stack+4", PXS, CY - 0.8, CD * 0.92, CE, 40)],
+ "run": RW,
+ "labels": [lab("pSoc", "主晶片封裝（剖面）", "SoC package, cut view", "amber", "start+18", "start+63", xy=[540, LC1]),
+            lab("pBall", "邊緣一圈錫球", "Solder balls around the edge", "amber", "stack+13", "stack+58", xy=[700, LC2]),
+            lab("pDram", "記憶體封裝（上層）", "Memory package on top", "amber", "stack+64", "stack+109", xy=[540, LC3])],
+ "overlay": [sec("tm-shelf", "mem", "s5:start", "書架＝記憶體疊在主晶片上", "比喻", y=1141, h=255, t={"mem": "mem", "stack": "stack", "shelf": "shelf"})]}
+
 # ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
-for sid_ in ["s4", "s5", "s6", "s7", "s8", "s9", "s10"]:
+for sid_ in ["s5", "s6", "s7", "s8", "s9", "s10"]:
     P[sid_] = {"zoom": [{"to": next(s["beat"] for s in scenes if s["id"] == sid_), "at": CC, "dur": 1}],
                "shot": [shot("start", AX + SX, SY, SD, 58, 1)], "run": [run("aSocGlow", "start", f"s{int(sid_[1:]) + 1}:start")], "labels": [], "overlay": [], "_佔位": "段落 B–H 尚未製作"}
 
