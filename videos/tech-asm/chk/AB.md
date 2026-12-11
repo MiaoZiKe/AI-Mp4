@@ -50,3 +50,4 @@
 | 可改 | 升降銷、英文字幕 | 升降銷與升降環改白陶瓷；s1 英文 focuses on | — |
 - 關卡（暫存 worktree，HEAD 662330d＋本段 r3）：hook-gate 過、validate 0 error、layout-check 0 error（s1 3.83／s2 4.20／s3 最短 6.27 秒；標籤最短 2.13 秒）、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0、explode-sync-check 5／5。
 - 注意：r2 的 chk 幀號是舊時間軸（審片已指出）；r3 起一律以 timeline.json 為準，幀號只當參考。
+- 抽幀：Actions tech-checks run 48885675315（驗證分支 ci/tech-asm-ab＝662330d＋本段 r3＋重產；gates 全過，含 explode-sync-check ✅）→ out-preview/tech-asm/AB-r3（f650–f800 每 15 幀 11 張＋sheet.png）。自看：f665–f695 組④ 晶座已退回、深藍幫浦與腔底抽氣管可見；f710 組回中；f713 起組好噴 A；f785 剖切面；f800 段 C／D 剖面。
