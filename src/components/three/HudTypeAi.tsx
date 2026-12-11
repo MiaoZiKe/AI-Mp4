@@ -162,9 +162,9 @@ const Pwr: React.FC<P> = ({ o, f, k }) => {
     {Array.from({ length: 12 }, (_, i) => <rect key={i} x={758 + (i % 6) * 25} y={BY0 + 54 + Math.floor(i / 6) * 18} width={18} height={12} fill={heat > 0.5 ? "#FFD34D" : "#59606C"} opacity={0.85} />)}
     <text x={830} y={BY0 + 40} textAnchor="middle" style={zh(32, "#FFFFFF", 900)}>晶片核心</text>
     <path d={`M${LX},${BY1} L${LX},${YB}`} {...ln} />
-    <text x={236} y={CT + 226} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>上開關</text>
-    <text x={352} y={CT + 226} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>下開關</text>
-    <text x={446} y={CT + 226} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>電感</text>
+    <text x={222} y={CT + 226} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>上開關</text>
+    <text x={348} y={CT + 226} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>下開關</text>
+    <text x={474} y={CT + 226} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>電感</text>
     <g opacity={lp}>{tim}{live ? <path d={`M${TX0 + TW * cur},${CT + 2} L${TX0 + TW * cur},${CT + 96}`} stroke={H.text} strokeWidth={2} /> : null}
       <path d={wv} stroke="#8FD0FF" strokeWidth={5} fill="none" /><text x={716} y={CT + 92} style={zh(32, AMBER, 900)}>低電壓、大電流</text></g>
     {dots}

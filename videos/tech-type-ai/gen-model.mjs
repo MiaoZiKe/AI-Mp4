@@ -901,20 +901,20 @@ VC("vPortIn", "vCold", 0.3, VCV, VCV + 0.4, "sup", { x: VX - 2.85, z: 0 }); VC("
 const WX = [VX - 3.28, VX - 2.3, VX - 0.77, VX + 0.77, VX + 2.3, VX + 3.28, VX + 3.28];
 const WB = [[WX[0], VX - 1.53], [VX - 1.53, VX - 0.51], [VX - 0.51, VX + 0.51], [VX + 0.51, VX + 1.53], [VX + 1.53, VX + 2.3], [VX + 2.3, WX[5]]];
 WB.forEach(([a, b], i) => { LAY(`vW${i}`, [2, 4, R2((a + b) / 2), 0]); BOX(`vWat${i}`, `vW${i}`, a, b, VC1 + 0.02, VF1 - 0.02, -1.95, 1.95, `wS${i}`); });
-// 管路（半透明，看得到裡面的水）：入水管（藍）CDU→入水口；回水管（紅）出水口→CDU
-const CDUZ = -6.5, VPY = 3.6, CDUT = 2.6;
-const SUPP = [[VX - 2.85, CDUT, CDUZ], [VX - 2.85, VPY, CDUZ], [VX - 2.85, VPY, 0], [VX - 2.85, VCV + 0.4, 0]];
-const RETP = [[VX + 2.85, VCV + 0.4, 0], [VX + 2.85, VPY, 0], [VX + 2.85, VPY, CDUZ], [VX + 2.85, CDUT, CDUZ]];
-LAY("vPipe", [8, 4, VX, -3]);
+// 管路（半透明，看得到裡面的水）：CDU 放冷板右側（同高度），兩條管水平接入：入水管（藍）CDU→冷板後方→左上入水口；回水管（紅）右上出水口→水平→CDU
+const CDUX = VX + 5.6, VPY = 2.9, RPY = 2.55, SBZ = -2.8, CDUT = 3.4;
+const SUPP = [[CDUX, VPY, SBZ], [VX - 2.85, VPY, SBZ], [VX - 2.85, VPY, 0], [VX - 2.85, VCV + 0.4, 0]];
+const RETP = [[VX + 2.85, VCV + 0.4, 0], [VX + 2.85, RPY, 0], [CDUX, RPY, 0]];
+LAY("vPipe", [12, 4, VX + 1.5, -1]);
 PIPE("vSup", "vPipe", SUPP, 0.26, "vSupP", { jmat: "sup" }); PIPE("vRet", "vPipe", RETP, 0.26, "vRetP", { jmat: "ret" });
-PA("vSupR", "vPipe", "tube", [0.33, 0.26, 0.12], [[VX - 2.85, VCV + 0.46, 0], [VX - 2.85, CDUT + 0.06, CDUZ]], "sup", { rot: V });
-PA("vRetR", "vPipe", "tube", [0.33, 0.26, 0.12], [[VX + 2.85, VCV + 0.46, 0], [VX + 2.85, CDUT + 0.06, CDUZ]], "ret", { rot: V });
-// CDU：機箱、熱交換器（板片）、泵、狀態燈
-LAY("vCdu", [9, 4, VX, CDUZ]);
-BOX("vCduB", "vCdu", VX - 3.8, VX + 3.8, 0, CDUT, CDUZ - 1.1, CDUZ + 1.1, "ups");
-PA("vCduHx", "vCdu", "box", [0.1, 1.6, 0.08], Array.from({ length: 16 }, (_, i) => [R2(VX - 3.2 + i * 0.22), 1.3, CDUZ + 1.14]), "fin");
-VC("vCduPump", "vCdu", 0.55, 0.1, 1.5, "motorB", { x: VX + 2.2, z: CDUZ + 1.3 });
-PA("vCduLed", "vCdu", "box", [0.2, 0.12, 0.05], [[VX + 0.6, 2.2, CDUZ + 1.14], [VX + 1.0, 2.2, CDUZ + 1.14]], "okLamp");
+PA("vSupR", "vPipe", "tube", [0.33, 0.26, 0.12], [[VX - 2.85, VCV + 0.46, 0]], "sup", { rot: V }); PA("vSupRx", "vPipe", "tube", [0.33, 0.26, 0.12], [[CDUX - 0.08, VPY, SBZ]], "sup", { rot: HX });
+PA("vRetR", "vPipe", "tube", [0.33, 0.26, 0.12], [[VX + 2.85, VCV + 0.46, 0]], "ret", { rot: V }); PA("vRetRx", "vPipe", "tube", [0.33, 0.26, 0.12], [[CDUX - 0.08, RPY, 0]], "ret", { rot: HX });
+// CDU（冷板右側的獨立機箱）：機箱、正面熱交換器板片、泵、狀態燈
+LAY("vCdu", [4, 5, VX + 7, -1]);
+BOX("vCduB", "vCdu", CDUX, CDUX + 2.8, 0, CDUT, SBZ - 0.6, 0.9, "ups");
+PA("vCduHx", "vCdu", "box", [0.08, 1.8, 0.08], Array.from({ length: 10 }, (_, i) => [R2(CDUX + 0.35 + i * 0.22), 1.2, 0.94]), "fin");
+VC("vCduPump", "vCdu", 0.45, 0.1, 1.3, "motorB", { x: CDUX + 1.4, z: 1.45 });
+PA("vCduLed", "vCdu", "box", [0.2, 0.12, 0.05], [[CDUX + 0.6, 2.9, 0.94], [CDUX + 1.0, 2.9, 0.94]], "okLamp");
 // 流動：入水管（藍）、往下進分流槽、12 條流道（3 段變色）、集流槽往上、回水管（紅）；速度約 3 單位／秒（rate＝3／路徑長）
 const plen = (pts) => pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1], p[2] - pts[i][2]), 0);
 const WF = (id, L, pts, color, o = {}) => { actions[id] = { type: "flow", layer: L, path: pts.map((p) => p.map(R2)), n: 4, size: 0.17, shape: "liquid", band: 0.3, bandO: 0.32, rate: R2(3 / plen(pts)), phase: -1, color, track: false, ...o }; };
@@ -924,12 +924,12 @@ WF("vFlowDn", "vPipe", [[VX - 2.85, VCV + 0.4, 0], [VX - 2.85, CHY, 0]], "wInC",
 const CHX = [VX - 2.85, VX - 1.0, VX + 0.9, VX + 2.85];
 ["wInC", "wMidC", "wWarmC"].forEach((c, i) => WF(`vFlowCh${i}`, "vPipe", [[CHX[i], CHY, 0], [CHX[i + 1], CHY, 0]], c, { n: 2, size: 0.13, shape: "dot", lanes: 12, laneGap: 0.3, laneDir: [0, 0, 1] }));
 WF("vFlowUp", "vPipe", [[VX + 2.85, CHY, 0], [VX + 2.85, VCV + 0.4, 0]], "wOutC", { n: 2, band: 0 });
-WF("vFlowRet", "vPipe", RETP, "wOutC", { n: 7 });
+WF("vFlowRet", "vPipe", RETP, "wOutC", { n: 4 });
 actions.vHeat = { type: "flow", layer: "vPkg", path: [[VX, VS1 + 0.1, 2.32], [VX, VF1 - 0.1, 2.32]], n: 2, size: 0.26, shape: "arrow", rate: 1.1, phase: -1, color: "heatC", track: false, lanes: 4, laneGap: 0.8, laneDir: [1, 0, 0] };
 actions.vDieHot = { type: "pulse", parts: ["vDie"], color: "heatC", glow: 1.4, freq: 0.6, halo: 1.0 };
 actions.vCduCool = { type: "pulse", parts: ["vCduHx"], color: "#8FD0FF", glow: 0.9, freq: 0.8, halo: 0 };
-info.V = { X: VX, CDUZ, PY: VPY };
-Object.assign(anchors, { vRet: A("vPipe", [VX + 2.85, VPY + 0.26, -3.25], 0, -90), vCh: A("vCold", [VX + 1.4, VCV, -1.2], 0, -90), vCdu: A("vCdu", [VX - 2.0, CDUT, CDUZ], 0, -90) });
+info.V = { X: VX, CDUX, PY: VPY };
+Object.assign(anchors, { vRet: A("vPipe", [VX + 4.3, RPY + 0.26, 0], 0, -90), vCh: A("vCold", [VX + 1.4, VCV, -1.2], 0, -90), vCdu: A("vCdu", [CDUX + 1.4, CDUT, -1.0], 0, -90) });
 
 // C r1：零件表亮哪件，3D 該件同幀描邊（12 條亮邊的外框）。描邊各自一層（rOl…／uOl…），genscript 讓它跟著原本那層位移、只在亮件時出現
 Object.assign(palette, { olC: "#FFB020" }); Object.assign(materials, { ol: glowM("olC", 1, 1.4) });

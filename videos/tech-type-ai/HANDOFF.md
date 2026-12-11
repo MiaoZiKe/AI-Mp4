@@ -51,5 +51,5 @@
     - 順手：B 段 s3–s5 標籤全改琥珀；s2 拉遠鏡頭 d 80/76→69.6/66.1、y MY−5.4→−3.95（f205 矩陣高 361→413px≈1.14 倍、中心下移 33px）。
     - 關卡：hook-gate 過、validate 0 error、layout-check 0 error、card-overlap 0 error、label-object-check（--until 1080）0／0／0、--gap 0 段。
     - 抽幀：Actions tech-checks run #41（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48710208079）→ out-preview/tech-type-ai/D/frames（f205、240、912、930、950、958、966、974、990、1006、1016、1024、1045、1075＋sheet.png）。
-    - 已知可改：站 v 仰角 34°，CDU 在冷板後上方，縮圖上像疊在冷板上（管路有接、回路閉合）；若 CHK 嫌混淆可降仰角或把 CDU 移到側邊。2D 卡下排「上開關 下開關 電感」字距較擠。
+    - 送審前修（主控指示）：CDU 改放冷板右側獨立機箱（同高度），入水管 CDU→冷板後方水平→左上入水口、回水管右上出水口→水平→CDU；鏡頭 V_X+2.3、y −2.3、d 45、仰角 38°；電路圖下排字距放寬（上開關 222、下開關 348、電感 474）。
     - 下一段 E（s8–s9 訂製與公司）。

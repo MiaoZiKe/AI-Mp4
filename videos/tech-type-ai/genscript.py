@@ -302,7 +302,7 @@ runs7 += [run(a, "water-6", "s8:start", ramp=4) for a in VFL + ["vHeat", "vDieHo
 for i in range(6): pop(f"vW{i}", at_off("s7:water-4", 2 * i), 6)   # 冷卻液由入口往出口依序出現（藍→紅）
 P["s7"] = {"zoom": [{"to": "pwr", "at": C, "dur": 1}],
  "shot": [shot("start", R_["X"], -1.2, 37.5, 72, 1), shot("start+6", R_["X"], -1.2, 37.0, 72, 40), shot("power-6", R_["X"], -1.1, 35.8, 70, 36),
-          shot("water-4", V_["X"], 0.1, 41, 34, 1), shot("water+6", V_["X"], 0.1, 41.0, 35, 50)],
+          shot("water-4", V_["X"] + 2.3, -2.3, 45, 38, 1), shot("water+6", V_["X"] + 2.3, -2.3, 44.5, 39, 50)],
  "run": runs7,
  "labels": [lab("rDie", "上千核心同時算", "Thousands of cores at once", "amber", "start+2", "hot+3", xy=[540, 330]),
             lab("rInd", "粗壯供電：多相輪流", "Heavy power: phases take turns", "amber", "hot+5", "water-4", xy=[540, 330]),

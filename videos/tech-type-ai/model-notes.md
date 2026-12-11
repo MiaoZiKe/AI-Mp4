@@ -48,5 +48,5 @@
 - layers：vFloor、vPkg、vCold、vW0、vW1、vW2、vW3、vW4、vW5、vPipe、vCdu
 - actions：vFlowSup、vFlowDn、vFlowCh0、vFlowCh1、vFlowCh2、vFlowUp、vFlowRet、vHeat、vDieHot、vCduCool
 - anchors：vRet、vCh、vCdu
-- info.V：{"X":700,"CDUZ":-6.5,"PY":3.6}
+- info.V：{"X":700,"CDUX":705.6,"PY":2.9}
 
