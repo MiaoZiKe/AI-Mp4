@@ -909,17 +909,22 @@
    "id": "s6",
    "beat": "gate",
    "para": 6,
-   "narration": "它還會看誰在忙、誰在休息，把用不到的區塊關掉省電。",
-   "tts": "它還會看誰在忙、誰在休息，把用不到的區塊關掉省電。",
+   "narration": "它還會配合處理器，誰在忙、誰在休息，把用不到的區塊斷電省電。",
+   "tts": "它還會配合處理器，誰在忙、誰在休息，把用不到的區塊斷電省電。",
    "subtitle": {
-    "zh": "它還會看誰在忙\n誰在休息\n把用不到的區塊\n關掉省電。",
-    "en": "It also watches who's busy | and who's resting, | and switches off unused blocks | to save power."
+    "zh": "它還會配合處理器\n誰在忙 誰在休息\n把用不到的區塊\n斷電省電。",
+    "en": "It also works with the processor: | who's busy, who's resting, | and the unused blocks | get cut off to save power."
    },
    "keywords": [
     "關掉",
     "省電"
    ],
    "cues": [
+    {
+     "id": "cpu",
+     "text": "配合處理器",
+     "hl": true
+    },
     {
      "id": "busy",
      "text": "誰在忙",
@@ -937,7 +942,7 @@
     },
     {
      "id": "off",
-     "text": "關掉省電",
+     "text": "斷電省電",
      "hl": true
     }
    ],
@@ -988,7 +993,7 @@
     ],
     "overlay": []
    },
-   "durationSec": 5.93,
+   "durationSec": 6.8,
    "holdSec": 1.0,
    "headSec": 0.15,
    "pauseAfter": 1.0
@@ -997,11 +1002,11 @@
    "id": "s7",
    "beat": "analog",
    "para": 7,
-   "narration": "它處理連續變化的電壓，所以算類比晶片，不太需要最先進製程，反而靠設計經驗。",
-   "tts": "它處理連續變化的電壓，所以算類比晶片，不太需要最先進製程，反而靠設計經驗。",
+   "narration": "它處理連續變化的電壓，所以算類比晶片，不一定要最先進製程，更看設計經驗。",
+   "tts": "它處理連續變化的電壓，所以算類比晶片，不一定要最先進製程，更看設計經驗。",
    "subtitle": {
-    "zh": "它處理連續變化的電壓\n所以算類比晶片\n不太需要最先進製程\n反而靠設計經驗。",
-    "en": "It handles smoothly changing voltages, | so it counts as an analog chip; | it doesn't need the newest process, | it relies on design experience."
+    "zh": "它處理連續變化的電壓\n所以算類比晶片\n不一定要最先進製程\n更看設計經驗。",
+    "en": "It handles smoothly changing voltages, | so it counts as an analog chip; | it doesn't always need the newest process, | design experience matters more."
    },
    "keywords": [
     "類比",
@@ -1076,7 +1081,7 @@
     ],
     "overlay": []
    },
-   "durationSec": 8.32,
+   "durationSec": 8.11,
    "holdSec": 1.0,
    "headSec": 0.15,
    "pauseAfter": 1.0

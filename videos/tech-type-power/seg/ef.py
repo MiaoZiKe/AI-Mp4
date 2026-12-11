@@ -6,14 +6,14 @@ from kit import *
 SEG = "ef"
 PREFIX = ["g", "h", "i", "j", "k", "r", "s", "t"]
 ROWS = [
-("s6", "gate", "它還會看誰在忙、誰在休息，把用不到的區塊關掉省電。",
- ["它還會看誰在忙", "誰在休息", "把用不到的區塊", "關掉省電。"],
- ["It also watches who's busy", "and who's resting,", "and switches off unused blocks", "to save power."],
- [("busy", "誰在忙", "hl"), ("rest", "誰在休息", "hl"), ("unused", "用不到的區塊", "hl"), ("off", "關掉省電", "hl")],
+("s6", "gate", "它還會配合處理器，誰在忙、誰在休息，把用不到的區塊斷電省電。",
+ ["它還會配合處理器", "誰在忙、誰在休息", "把用不到的區塊", "斷電省電。"],
+ ["It also works with the processor:", "who's busy, who's resting,", "and the unused blocks", "get cut off to save power."],
+ [("cpu", "配合處理器", "hl"), ("busy", "誰在忙", "hl"), ("rest", "誰在休息", "hl"), ("unused", "用不到的區塊", "hl"), ("off", "斷電省電", "hl")],
  ["關掉", "省電"], ["示意動畫"], 0.15, "關掉區塊"),   # TODO 出處：段 E/F 製作依查證結果改正式名稱
-("s7", "analog", "它處理連續變化的電壓，所以算類比晶片，不太需要最先進製程，反而靠設計經驗。",
- ["它處理連續變化的電壓", "所以算類比晶片", "不太需要最先進製程", "反而靠設計經驗。"],
- ["It handles smoothly changing voltages,", "so it counts as an analog chip;", "it doesn't need the newest process,", "it relies on design experience."],
+("s7", "analog", "它處理連續變化的電壓，所以算類比晶片，不一定要最先進製程，更看設計經驗。",
+ ["它處理連續變化的電壓", "所以算類比晶片", "不一定要最先進製程", "更看設計經驗。"],
+ ["It handles smoothly changing voltages,", "so it counts as an analog chip;", "it doesn't always need the newest process,", "design experience matters more."],
  [("cont", "連續變化的電壓", "hl"), ("ana", "類比晶片", "hl"), ("node", "最先進製程", "hl"), ("exp", "設計經驗", "hl")],
  ["類比", "設計經驗"], ["示意動畫"], 0.15, "類比晶片"),
 ("s8", "tw", "台灣的立錡，就在做電源管理晶片。",
