@@ -58,6 +58,14 @@
   - 關卡（bc5ee39，合併 E／F 後全片）：hook-gate 過、validate 0 error、layout-check 0 error（步調：s4 1 鏡 2.87 秒／標籤 1 張 2.80 秒；s5 1 鏡 4.40 秒／2 張最短 2.07 秒；s6 1 鏡 5.73 秒／2 張最短 2.60 秒）、card-overlap 0、label-object-check 全片 0／0／0、--gap 0 段、--pipes 0 條不過（eWaterPipe、eAirPipe、fInPipe、fFallPipe 都 ≥60%）。
   - 抽幀：Actions tech-checks run 48751094499（README sha fa7ec33＝bc5ee39＋E／F 抽幀檔，內容相符；gates 0 個 ✖）→ out-preview/tech-type-mcu/CD（f474–f860 共 17 張＋sheet.png）。
   - 待審疑點：①s4 3D 只到 y≈1150，管家腳下到字幕卡約 300px 是桌面；②s6 整張電路一個畫面，TRIAC、光耦合在 1080 寬約 40–60px，偏小（為了水管全程可見沒推近）；③s5 水位上升先於 s6「打開進水閥」（storyboard 指定 s5 水位上升，進水管上方沒畫閥）；④STOP 後到換幕約 2.8 秒畫面只剩滾筒減速、錶盤紅閃、鏡頭慢推。
+  - 12-11 CHK r1（chk/CD.md：s4 ④7 ⑤7 版面6、s5 ⑥6、s6 ④7 步調7）一次修完（dd6c0e0＋ee87443）：
+    - s5：拿掉進水管與水柱、水位不再上升（閥還沒開）；桶底靜止低水位、導氣管箭頭少而慢＝讀到「水位低」；卡改「水位低→氣壓小→壓力感測器→ADC→核心」＋「閥還沒開：先讀到水位低，下一步才開閥」（eWaterPipe 懸空一併消失）。
+    - s6 拆層、兩鏡錯開：鏡一（start，72 幀推近閥路）光耦合 1.0、TRIAC 0.9 寬（≈110–125px）、端子台立體 L（棕）／N（藍）字母＋交流「～」圓牌；開閥後水往下落、水位 5 階上升（valve+12 起每 8 幀）、VCLOSE＝valve+46 水位到閥關（流動點即停不殘留）；
+      鏡二（SH2＝start+76）閥路層收起、馬達路層（fDrv、fMot）出現：PWM→閘極驅動→逆變橋→三相→馬達＋綠色電流回授（亮）；STOP＝strict+4 全停、滾筒 36 幀減速、鏡頭緩推到換幕（停後 ≥2 秒）。標籤二「逆變橋轉馬達」改指馬達（xy 620,330），不穿件。卡：上排「交流線圈」、下排加「回授」、右上「步驟 3／4→4／4」。
+    - s4：管家整組放大下移；切入就有列游標一格一格往下掃；MCU→步驟表訊號線（按鍵後訊號點從 MCU 流到表、第 1 格打勾、游標停第 2 格）；新卡 mc-cd-btn「快洗鍵→輸入腳→MCU」＋步驟表 4 格。
+    - 層：fCore（MCU＋桶／滾筒）、fValve、fPlg、fWtr（進水流，開閥那段才出現）、fW0–4（水位）、fDrv、fMot；fFallPipe 放 fCore（--pipes 不被滾筒外框擋）。
+    - 關卡（ee87443，全片 56.73 秒）：hook-gate 過、validate 0 error、layout-check 0 error（s6 2 鏡最短 2.53 秒、標籤最短 2.33 秒）、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0；Actions run 48753887080（sha ee87443 相符，gates 0 個 ✖）→ out-preview/tech-type-mcu/CD（17 張＋sheet，已換新）。
+    - 仍為取捨：鏡一推近時 MCU 左半出畫（錶盤與上排腳在畫內）；鏡二「全停」比念「時間到就停」晚約 1.1 秒（要讓馬達路先轉過）。
 - 段 E／F（s7–s11＋片尾卡 s12，第三位建模；12-11，27cf1e1）：只改 seg/ef.*、mcu/EF.tsx。
   - 時間（無聲時間軸 56.13 秒）：s7 862–1008（fast@887 cheap@926 stby@952）、s8 1008–1121（car@1026 many@1065）、s9 1121–1234（nvt@1146 mcu@1178）、s10 1234–1392（scr@1252 dots@1291 lit@1343）、s11 1392–1570（kw@1410 send@1443 next@1488 drv@1514）、片尾卡 s12 1570–1684。動畫全部綁幕首／cue。
   - 站 g（s7，一鏡慢推）：左＝直立手機＋拆開主機板（BGA 應用處理器、銅散熱片；資料點一圈飛快、fast 起發熱脈衝＋熱空氣 3 道往上越高越淡），右＝小綠板 MCU（LQFP）＋鈕扣電池（cheap 起慢資料點、stby 起電池→MCU 一兩顆慢電流點＋呼吸亮）。無數字。標籤「手機晶片：快、熱」start+2→cheap、「MCU：慢、省電」cheap+2→s8。2D 卡 mc-ef-cmp：快／熱／散熱 vs 慢／省電／待機久＋耗電曲線（高、跳 vs 低、平偶爾醒一下，只寫高／低）。
