@@ -53,14 +53,14 @@ pop("bRailScr", "s2:cpu+20", 6)
 pop("bRailCam", "s2:cpu+40", 6)
 pop("bUi", "s2:cpu+26", 8)
 P["s2"] = {"zoom": [{"to": "rails", "at": "start+2", "dur": 1}],   # 鉤子大字在轉場中先退（hookOut＝本 zoom）
- "shot": cut_drift("start", (B_["X"] + E("BX0", 0.6), E("BY0", -0.6), E("BD0", 54), int(E("BE0", 50))), (B_["X"] + E("BX1", 0.6), E("BY1", -0.3), E("BD1", 52), int(E("BE1", 52))), 180),
+ "shot": cut_drift("start", (B_["X"] + E("BX0", 0.6), E("BY0", -2.4), E("BD0", 54), int(E("BE0", 30))), (B_["X"] + E("BX1", 0.6), E("BY1", -2.1), E("BD1", 53.5), int(E("BE1", 33))), 180),
  "run": [run("bBattOn", "batt-2", "s3:start", ramp=4), run("bBatFlow", "batt", "s3:start", ramp=4), run("bPmicOn", "batt+12", "s3:start", ramp=4), run("bGndPmic", "batt+10", "s3:start", ramp=4),
          run("bCpuFlow", "cpu", "s3:start", ramp=4), run("bGndCpu", "cpu+10", "s3:start", ramp=4), run("bCpuOn", "cpu+6", "s3:start", ramp=4),
          run("bScrFlow", "cpu+22", "s3:start", ramp=4), run("bGndScr", "cpu+32", "s3:start", ramp=4), run("bScrOn", "cpu+28", "s3:start", ramp=6),
          run("bCamFlow", "cpu+42", "s3:start", ramp=4), run("bGndCam", "cpu+52", "s3:start", ramp=4), run("bCamOn", "cpu+48", "s3:start", ramp=4)],
  "labels": [lab("bBat", "電池只有一種電壓", "The battery gives just one voltage", "amber", "start+10", "cpu+2", xy=[int(E("BL1X", 540)), int(E("BL1Y", 330))]),
             lab("bCamR", "高度＝電壓各不同", "Height = voltage, each differs", "amber", "cpu+4", "s3:start", xy=[int(E("BL2X", 700)), int(E("BL2Y", 330))])],
- "overlay": []}
+ "overlay": [card("s2", "tpw-ab-rails", "各路電壓高低不同", "示意", {"batt": "batt", "cpu": "cpu", "scr": "cpu+22", "cam": "cpu+42"}, at="start+1", until="s3:start+1")]}
 
 # ═════ s3 水塔（站 c 大樓剖面）：tank 水塔水亮→水沿出水管、立管往下（重力）→各層橫管→減壓閥→水龍頭往下流；
 #   減壓前壓力表（低樓層更高）往右偏、減壓後三層都偏左（低）；down 減壓閥亮。2D 卡 tpw-ab-prv 放大一組減壓閥：前高、後低、水流平穩。

@@ -10,14 +10,14 @@ export const NAMES = { a: "s1 開場：機房一排排加速卡（接 T-2 片尾
 const abMats = () => {
   Object.assign(palette, {
     abRackC: "#2A303B", abRackFC: "#3A4254", abVentC: "#151922", abTileC: "#A9CBEB", abLedC: "#2B3446", abRetC: "#59606C",
-    abRailC: "#FFB020", abGndC: "#3D7BD9", abGndDotC: "#7FC8FF", abBattC: "#3A4150", abPlusC: "#E5484D", abScrC: "#0E1526", abScrOnC: "#8FD0FF", abUiC: "#CFE2FF",
+    abRailC: "#FFB020", abGndC: "#3D7BD9", abGndDotC: "#7FC8FF", abBattC: "#3A4150", abBattLC: "#5B6A86", abPlusC: "#E5484D", abScrC: "#0E1526", abScrOnC: "#8FD0FF", abUiC: "#CFE2FF",
     abWallC: "#E9EEF4", abSlabC: "#C9D2DE", abTankC: "#D5DEE8", abWaterC: "#3D8BFF", abBrassC: "#C9A24A", abDialC: "#FFFFFF", abNeedleC: "#D9484D", abSinkC: "#F4F6F8", abHiC: "#E5484D", abLoC: "#2FBF71",
   });
   Object.assign(materials, {
     abRack: M("std", "abRackC", { rough: 0.5, metal: 0.45, env: 0.35 }), abRackF: M("std", "abRackFC", { rough: 0.45, metal: 0.4, env: 0.35 }), abVent: M("std", "abVentC", { rough: 0.9, metal: 0 }),
     abTile: M("std", "abTileC", { rough: 0.6, metal: 0.2 }), abLed: M("std", "abLedC", { rough: 0.5, metal: 0.2 }), abRet: M("std", "abRetC", { rough: 0.6, metal: 0.4 }),
     abRail: glowM("abRailC", 0.42, 0.55), abRailCap: glowM("abRailC", 1, 1.1), abGnd: M("std", "abGndC", { rough: 0.5, metal: 0.2, emissive: "abGndC", ei: 0.25 }),
-    abBatt: M("std", "abBattC", { rough: 0.55, metal: 0.25, env: 0.4 }), abPlus: M("std", "abPlusC", { rough: 0.4, metal: 0.2, emissive: "abPlusC", ei: 0.3 }),
+    abBatt: M("std", "abBattC", { rough: 0.55, metal: 0.25, env: 0.4 }), abBattL: M("std", "abBattLC", { rough: 0.6, metal: 0.1 }), abPlus: M("std", "abPlusC", { rough: 0.4, metal: 0.2, emissive: "abPlusC", ei: 0.3 }),
     abScr: M("std", "abScrC", { rough: 0.15, metal: 0.3, env: 0.8 }), abUi: M("std", "abUiC", { emissive: "abUiC", ei: 0.7, rough: 0.5, metal: 0 }),
     abWall: M("std", "abWallC", { rough: 0.8, metal: 0 }), abSlab: M("std", "abSlabC", { rough: 0.7, metal: 0.05 }),
     abTank: M("phys", "abTankC", { rough: 0.1, metal: 0, clearcoat: 1, opacity: 0.38, env: 0.6 }), abWater: M("phys", "abWaterC", { rough: 0.05, metal: 0, clearcoat: 1, opacity: 0.6, env: 0.6 }),
@@ -81,7 +81,7 @@ const stationB = () => {
   P({ id: "bShell", layer: "bPhone", shape: "slab", size: [14.4, 7.4, 0.3], r: 0.7, rot: [-90, 0, 0], pos: p(0, 0.15, -4.1), mat: "phone" });
   BOX("bBoard", "bPhone", X - 0.2, X + 6.5, 0.3, Y0, -7.3, -0.9, "pcbT");
   BOX("bBatt", "bPhone", X - 6.6, X - 0.7, 0.3, 0.98, -7.3, -0.9, "abBatt");
-  BOX("bBattLbl", "bPhone", X - 5.6, X - 1.7, 0.98, 1.0, -6.2, -2.0, "panel2");
+  BOX("bBattLbl", "bPhone", X - 5.6, X - 1.7, 0.98, 1.0, -6.2, -2.0, "abBattL");
   BOX("bTabP", "bPhone", X - 0.75, X - 0.15, 0.3, 0.5, -6.05, -5.55, "abPlus");   // 正極片
   BOX("bTabN", "bPhone", X - 0.75, X - 0.15, 0.3, 0.5, -7.05, -6.55, "dark");    // 負極片
   // 電源管理晶片
@@ -135,7 +135,7 @@ const stationB = () => {
   actions.bPmicOn = { type: "pulse", parts: ["bPmic"], color: "glowAC", glow: 0.9, freq: 1.0, halo: 1.4 };
   actions.bCpuOn = { type: "pulse", parts: ["bCpuDie", "bCpu"], color: "#FFFFFF", glow: 1.0, freq: 1.6, halo: 1.6 };
   actions.bCamOn = { type: "pulse", parts: ["bCamR"], color: "#6FE3FF", glow: 1.2, freq: 0.02, halo: 1.0, steady: true };
-  actions.bScrOn = { type: "pulse", parts: ["bScr"], color: "abScrOnC", glow: 0.55, freq: 0.02, halo: 0, steady: true };
+  actions.bScrOn = { type: "pulse", parts: ["bScr"], color: "screen", glow: 0.32, freq: 0.02, halo: 0, steady: true };
   info.B = { X, CY: 0.6 };
   Object.assign(anchors, {
     bBat: A("bRailBat", p(0.3, Y0 + 1.75, -5.8), 0, -90),

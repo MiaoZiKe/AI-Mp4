@@ -2,6 +2,7 @@
 // 共用小工具從 ./common 取（Card、Sv、on、CT、zh、tAt、色票）；不准改 common.tsx、HudTypePower.tsx。
 // tpw-ab-volt（s1）：接 T-2 片尾 ta-volt 同一個類比電壓表（幾何畫、不寫數字：低／高、綠區＝穩定）。第 0 幀指針就在抖（三排加速卡已在跑），
 //   t.grab 同時搶電＝指針往「低」大掉再阻尼回擺、負載格急閃；t.volt 打上問號（彈跳）。
+// tpw-ab-rails（s2）：各路電壓高低對照柱（見下方 Rails）。
 // tpw-ab-prv（s3）：減壓閥放大圖。水管由左往右（水往下游走，不回流）：減壓前壓力表（t.hi 指針升到紅區＝高）→ 減壓閥 → 減壓後壓力表（t.lo 升到綠區＝低、穩）→ 水龍頭穩定出水；
 //   t.down 閥亮＋「減壓」箭頭。字級一律 ≥32px，元素不重疊。
 import React from "react";
@@ -49,11 +50,34 @@ const Volt: React.FC<P> = ({ o, f, k }) => {
   </Sv></Card>);
 };
 
+// tpw-ab-rails（s2）：各路電壓高低對照（無數字）。柱高＝電壓、柱寬＝電流（與 3D 電壓帶同一套比例）：電池最高（一種電壓）→ 經電源管理晶片分成
+//   處理器（最低、最粗）、螢幕（高）、相機（中），依 t.batt／cpu／scr／cam 長出（與 3D 同一拍）。
+const Rails: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 300, BY = Hh - 52;
+  const cols: [string, string, number, number, number][] = [["電池", "batt", 120, 172, 70], ["處理器", "cpu", 470, 42, 112], ["螢幕", "scr", 660, 122, 44], ["相機", "cam", 830, 82, 26]];
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    <line x1={40} y1={BY} x2={W - 40} y2={BY} stroke={DARK} strokeWidth={3} />
+    <text x={W - 40} y={CT + 40} textAnchor="end" style={zh(32, "#1F2A3D", 900)}>高＝電壓高　粗＝電流大</text>
+    {cols.map(([name, key, cx, h, w]) => { const g = on(f, tt(o, key), 12), hh = Math.round(h * g);
+      return (<g key={key} opacity={0.35 + 0.65 * Math.min(1, g * 2)}>
+        <rect x={cx - w / 2} y={BY - hh} width={w} height={hh} fill={AMBER} opacity={0.75} />
+        <rect x={cx - w / 2} y={BY - hh - 6} width={w} height={6} fill="#FFB020" />
+        <text x={cx} y={Hh - 16} textAnchor="middle" style={zh(32, "#1F2A3D", 900)}>{name}</text></g>); })}
+    {/* 電池 → 電源管理晶片 → 三路 */}
+    <g opacity={on(f, tt(o, "batt") + 10, 10)}>
+      <rect x={232} y={BY - 70} width={110} height={56} rx={8} fill="#30343C" stroke={DARK} strokeWidth={3} />
+      <text x={287} y={BY - 31} textAnchor="middle" style={zh(32, "#FFFFFF", 900)}>晶片</text>
+      <path d={`M170,${BY - 42} L224,${BY - 42}`} stroke={STEEL} strokeWidth={5} /><path d={`M232,${BY - 42} l-12,-8 l0,16 z`} fill={STEEL} />
+      <path d={`M342,${BY - 42} L398,${BY - 42}`} stroke={STEEL} strokeWidth={5} /><path d={`M406,${BY - 42} l-12,-8 l0,16 z`} fill={STEEL} />
+    </g>
+  </Sv></Card>);
+};
+
 const Prv: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 300, th = tt(o, "hi"), tl = tt(o, "lo"), td = tt(o, "down");
   // 指針：0＝沒水（指最左）；減壓前升到紅區（高）、減壓後升到綠區（低）；阻尼一次收斂，之後靜止＝穩
   const damp = (t0: number) => { if (f < t0) return 0; const u = f - t0; return 1 - Math.exp(-u / 6) * Math.cos(u * 0.35); };
-  const aHi = 180 - 150 * damp(th), aLo = 180 - 50 * damp(tl);
+  const aHi = 180 - 158 * damp(th), aLo = 180 - 32 * damp(tl);
   const PY = CT + 150, wOn = f >= th, flowA = on(f, tl, 8), dn = on(f, td, 6), dPop = 1 + 0.05 * Math.sin(Math.PI * Math.min(1, Math.max(0, (f - td) / 10)));
   const dots = (x0: number, x1: number, a: number, sp = 46) => wOn ? Array.from({ length: Math.ceil((x1 - x0) / sp) }, (_, i) => { const x = x0 + ((i * sp + f * 5) % (x1 - x0)); return <circle key={i} cx={x} cy={PY} r={8} fill="#FFFFFF" opacity={a} />; }) : null;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
@@ -86,4 +110,4 @@ const Prv: React.FC<P> = ({ o, f, k }) => {
 };
 const DAMBER_TXT = "#B86E00";
 
-export const AB: Record<string, React.FC<P>> = { "tpw-ab-volt": Volt, "tpw-ab-prv": Prv };
+export const AB: Record<string, React.FC<P>> = { "tpw-ab-volt": Volt, "tpw-ab-rails": Rails, "tpw-ab-prv": Prv };

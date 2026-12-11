@@ -886,17 +886,17 @@
       "at": "start",
       "dur": 1,
       "x": 100.6,
-      "y": -0.6,
+      "y": -2.4,
       "d": 54.0,
-      "elev": 50
+      "elev": 30
      },
      {
       "at": "start+2",
       "dur": 180,
       "x": 100.6,
-      "y": -0.3,
-      "d": 52.0,
-      "elev": 52
+      "y": -2.1,
+      "d": 53.5,
+      "elev": 33
      }
     ],
     "run": [
@@ -1007,7 +1007,36 @@
       ]
      }
     ],
-    "overlay": []
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tpw-ab-rails",
+      "at": "start+1",
+      "until": "s3:start+1",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "各路電壓高低不同",
+      "tag": "示意",
+      "t": {
+       "batt": {
+        "at": "batt"
+       },
+       "cpu": {
+        "at": "cpu"
+       },
+       "scr": {
+        "at": "cpu+22"
+       },
+       "cam": {
+        "at": "cpu+42"
+       }
+      },
+      "cut": true
+     }
+    ]
    },
    "durationSec": 6.37,
    "holdSec": 1.0,
