@@ -1,0 +1,1436 @@
+{
+ "slug": "tech-type-mcu",
+ "title": "IC 種類第 4 集：微控制器 MCU（科技透明圈）",
+ "asOf": "2026/12/11",
+ "stage": "three",
+ "styleVersion": 3,
+ "series": {
+  "episode": 4,
+  "prev": {
+   "title": "電源晶片",
+   "mention": "上一集"
+  },
+  "next": {
+   "title": "驅動晶片"
+  }
+ },
+ "_開場": "Andy 12-11：系列片 s1 銜接上一集（T-3 電源晶片片尾懸念：電分好了，洗衣機誰在下指令？），第一句是提問",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "IC 種類：微控制器",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求；12-11 新規（#164）：原速 atempo 1.00、念完停 1.0 秒換幕"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "誰下指令？",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "mcu",
+    "label": "洗衣機拆開",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "soc",
+    "label": "MCU 拆開",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "butler",
+    "label": "照表操課",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "sense",
+    "label": "讀感測器",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "drive",
+    "label": "控制輸出",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "slow",
+    "label": "不求快",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "car",
+    "label": "一輛車",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "tw",
+    "label": "新唐",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "tease",
+    "label": "誰叫它亮？",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "cta",
+    "label": "MCU",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "MCU",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3,
+  "scanLines": 0.3
+ },
+ "cover": {
+  "title": [
+   "洗衣機是誰",
+   "在下指令？"
+  ],
+  "sub": "",
+  "frame": 20
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "上一集電源把電分好了，那洗衣機是誰在下指令？",
+   "tts": "上一集電源把電分好了，那洗衣機是誰在下指令？",
+   "subtitle": {
+    "zh": "上一集電源把電分好了\n那洗衣機是誰在下指令？",
+    "en": "Last time, the power got sorted out. | So who gives the washing machine its orders?"
+   },
+   "keywords": [
+    "洗衣機",
+    "指令"
+   ],
+   "cues": [
+    {
+     "id": "prev",
+     "text": "上一集",
+     "hl": true
+    },
+    {
+     "id": "wash",
+     "text": "洗衣機",
+     "hl": true
+    },
+    {
+     "id": "who",
+     "text": "誰在下指令",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 0,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "aGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [],
+    "hook": {
+     "kicker": "接上集：電源晶片",
+     "title": "洗衣機是誰在下指令？",
+     "size": 84,
+     "top": 150
+    },
+    "shift": [
+     {
+      "layer": "aFloor",
+      "at": "s2:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aBox",
+      "at": "s2:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bFloor",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bFloor",
+      "at": "s3:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBox",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBox",
+      "at": "s3:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cFloor",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cFloor",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBox",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBox",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dFloor",
+      "at": "s1:start-40",
+      "until": "s4:start+30",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dFloor",
+      "at": "s5:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBox",
+      "at": "s1:start-40",
+      "until": "s4:start+30",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBox",
+      "at": "s5:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFloor",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFloor",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eBox",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eBox",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fFloor",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fFloor",
+      "at": "s7:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fBox",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fBox",
+      "at": "s7:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gFloor",
+      "at": "s1:start-40",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gFloor",
+      "at": "s8:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gBox",
+      "at": "s1:start-40",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gBox",
+      "at": "s8:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFloor",
+      "at": "s1:start-40",
+      "until": "s8:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFloor",
+      "at": "s9:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hBox",
+      "at": "s1:start-40",
+      "until": "s8:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hBox",
+      "at": "s9:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFloor",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFloor",
+      "at": "s10:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iBox",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iBox",
+      "at": "s10:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jFloor",
+      "at": "s1:start-40",
+      "until": "s10:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jFloor",
+      "at": "s11:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBox",
+      "at": "s1:start-40",
+      "until": "s10:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBox",
+      "at": "s11:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kFloor",
+      "at": "s1:start-40",
+      "until": "s11:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kBox",
+      "at": "s1:start-40",
+      "until": "s11:start",
+      "opacity": 0,
+      "dur": 1
+     }
+    ]
+   },
+   "durationSec": 5.35,
+   "holdSec": 1.0,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s2",
+   "beat": "mcu",
+   "para": 2,
+   "narration": "是一顆微控制器，家電裡的小電腦。",
+   "tts": "是一顆微控制器，家電裡的小電腦。",
+   "subtitle": {
+    "zh": "是一顆微控制器\n家電裡的小電腦。",
+    "en": "It's a microcontroller, | the little computer inside appliances."
+   },
+   "keywords": [
+    "微控制器",
+    "小電腦"
+   ],
+   "cues": [
+    {
+     "id": "mcu",
+     "text": "微控制器",
+     "hl": true
+    },
+    {
+     "id": "pc",
+     "text": "小電腦",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "TI、Toshiba 技術文件",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "mcu",
+      "at": "start+2",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 100,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "bGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "bBox",
+      "text": "洗衣機",
+      "en": "Washer",
+      "color": "amber",
+      "at": "start+10",
+      "until": "s3:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 4.19,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s3",
+   "beat": "soc",
+   "para": 3,
+   "narration": "它把運算、記憶和輸入輸出，做在同一顆晶片上，便宜又省電。",
+   "tts": "它把運算、記憶和輸入輸出，做在同一顆晶片上，便宜又省電。",
+   "subtitle": {
+    "zh": "它把運算 記憶\n和輸入輸出\n做在同一顆晶片上\n便宜又省電。",
+    "en": "It puts computing, memory | and input/output | on one single chip, | cheap and low-power."
+   },
+   "keywords": [
+    "運算",
+    "記憶",
+    "輸入輸出"
+   ],
+   "cues": [
+    {
+     "id": "calc",
+     "text": "運算",
+     "hl": true
+    },
+    {
+     "id": "mem",
+     "text": "記憶",
+     "hl": true
+    },
+    {
+     "id": "io",
+     "text": "輸入輸出",
+     "hl": true
+    },
+    {
+     "id": "one",
+     "text": "同一顆晶片",
+     "hl": true
+    },
+    {
+     "id": "save",
+     "text": "便宜又省電",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Microchip、ST 技術文件",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "soc",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 200,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "cGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "cBox",
+      "text": "MCU",
+      "en": "MCU",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s4:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 6.37,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s4",
+   "beat": "butler",
+   "para": 4,
+   "narration": "它像照表操課的管家：你按下快洗，",
+   "tts": "它像照表操課的管家：你按下快洗，",
+   "subtitle": {
+    "zh": "它像照表操課的管家\n你按下快洗，",
+    "en": "It's like a butler who follows the schedule: | you press Quick Wash,"
+   },
+   "keywords": [
+    "管家",
+    "按鍵"
+   ],
+   "cues": [
+    {
+     "id": "butler",
+     "text": "管家",
+     "hl": true
+    },
+    {
+     "id": "press",
+     "text": "按下快洗",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "butler",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start+30",
+      "dur": 1,
+      "x": 500,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "dGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "dBox",
+      "text": "照表操課的管家",
+      "en": "A butler with a schedule",
+      "color": "amber",
+      "at": "start+32",
+      "until": "s5:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 4.19,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s5",
+   "beat": "sense",
+   "para": 5,
+   "narration": "它就照寫好的步驟，先讀水位感測器，",
+   "tts": "它就照寫好的步驟，先讀水位感測器，",
+   "subtitle": {
+    "zh": "它就照寫好的步驟\n先讀水位感測器，",
+    "en": "and it follows the written steps, | first reading the water level sensor,"
+   },
+   "keywords": [
+    "感測器",
+    "步驟"
+   ],
+   "cues": [
+    {
+     "id": "step",
+     "text": "寫好的步驟",
+     "hl": true
+    },
+    {
+     "id": "sense",
+     "text": "水位感測器",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "sense",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 600,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "eGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "eBox",
+      "text": "水位感測器",
+      "en": "Water level sensor",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s6:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mc-cd-ph",
+      "at": "start",
+      "until": "s6:start+1",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "段 C／D 佔位卡",
+      "tag": "示意",
+      "t": {
+       "on": {
+        "at": "start"
+       },
+       "step": {
+        "at": "step"
+       },
+       "sense": {
+        "at": "sense"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.41,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s6",
+   "beat": "drive",
+   "para": 6,
+   "narration": "再打開進水閥、轉動馬達，時間到就停，一步也不亂改。",
+   "tts": "再打開進水閥、轉動馬達，時間到就停，一步也不亂改。",
+   "subtitle": {
+    "zh": "再打開進水閥\n轉動馬達\n時間到就停\n一步也不亂改。",
+    "en": "then opens the inlet valve, | turns the motor, | and stops when time is up, | never changing a single step."
+   },
+   "keywords": [
+    "進水閥",
+    "馬達"
+   ],
+   "cues": [
+    {
+     "id": "valve",
+     "text": "進水閥",
+     "hl": true
+    },
+    {
+     "id": "motor",
+     "text": "轉動馬達",
+     "hl": true
+    },
+    {
+     "id": "stop",
+     "text": "時間到就停",
+     "hl": true
+    },
+    {
+     "id": "strict",
+     "text": "一步也不亂改",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "drive",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 700,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "fGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "fBox",
+      "text": "進水閥＋馬達",
+      "en": "Valve and motor",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s7:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 5.72,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s7",
+   "beat": "slow",
+   "para": 7,
+   "narration": "它不求跑得快，要的是便宜、穩定、待機很久，",
+   "tts": "它不求跑得快，要的是便宜、穩定、待機很久，",
+   "subtitle": {
+    "zh": "它不求跑得快\n要的是便宜\n穩定 待機很久，",
+    "en": "It doesn't need to be fast; | what it needs is to be cheap, | stable, and on standby for a long time,"
+   },
+   "keywords": [
+    "便宜",
+    "省電"
+   ],
+   "cues": [
+    {
+     "id": "fast",
+     "text": "跑得快",
+     "hl": true
+    },
+    {
+     "id": "cheap",
+     "text": "便宜",
+     "hl": true
+    },
+    {
+     "id": "stby",
+     "text": "待機很久",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "slow",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1000,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "gGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s8:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "gBox",
+      "text": "不求快，求省電",
+      "en": "Not fast, but frugal",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s8:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 4.85,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s8",
+   "beat": "car",
+   "para": 8,
+   "narration": "所以一輛車裡，常常不只一顆。",
+   "tts": "所以一輛車裡，常常不只一顆。",
+   "subtitle": {
+    "zh": "所以一輛車裡\n常常不只一顆。",
+    "en": "So inside a car, | there's often more than one."
+   },
+   "keywords": [
+    "汽車"
+   ],
+   "cues": [
+    {
+     "id": "car",
+     "text": "一輛車",
+     "hl": true
+    },
+    {
+     "id": "many",
+     "text": "不只一顆",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "car",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1100,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "hGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s9:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "hBox",
+      "text": "一輛車不只一顆",
+      "en": "More than one per car",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s9:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 3.76,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s9",
+   "beat": "tw",
+   "para": 9,
+   "narration": "台灣的新唐，就在做微控制器。",
+   "tts": "台灣的新唐，就在做微控制器。",
+   "subtitle": {
+    "zh": "台灣的新唐\n就在做微控制器。",
+    "en": "Taiwan's Nuvoton | makes microcontrollers."
+   },
+   "keywords": [
+    "新唐"
+   ],
+   "cues": [
+    {
+     "id": "nvt",
+     "text": "新唐",
+     "hl": true,
+     "co": true
+    },
+    {
+     "id": "mcu",
+     "text": "微控制器",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "新唐官網"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "tw",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1200,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "iGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s10:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "iBox",
+      "text": "台灣的新唐",
+      "en": "Taiwan's Nuvoton",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s10:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mc-ef-co",
+      "at": "start+1",
+      "until": "s10:start+1",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "新唐：微控制器",
+      "tag": "公司官網",
+      "t": {
+       "nvt": {
+        "at": "nvt-2"
+       }
+      },
+      "cut": true,
+      "logo": "logos/nuvoton.png"
+     }
+    ]
+   },
+   "durationSec": 3.76,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s10",
+   "beat": "tease",
+   "para": 10,
+   "narration": "可是螢幕上那麼多小點，又是誰叫它們一起亮？",
+   "tts": "可是螢幕上那麼多小點，又是誰叫它們一起亮？",
+   "subtitle": {
+    "zh": "可是螢幕上那麼多小點\n又是誰叫它們一起亮？",
+    "en": "But all those tiny dots on a screen, | who tells them to light up together?"
+   },
+   "keywords": [
+    "螢幕",
+    "像素"
+   ],
+   "cues": [
+    {
+     "id": "scr",
+     "text": "螢幕",
+     "hl": true
+    },
+    {
+     "id": "dots",
+     "text": "小點",
+     "hl": true
+    },
+    {
+     "id": "lit",
+     "text": "一起亮",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "tease",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1300,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "jGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s11:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "jBox",
+      "text": "誰叫它們一起亮？",
+      "en": "Who lights them up?",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s11:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 5.28,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s11",
+   "beat": "cta",
+   "para": 11,
+   "narration": "留言「MCU」，我把完整解說傳給你。下一集，看驅動晶片。",
+   "tts": "留言「M C U」，我把完整解說傳給你。下一集，看驅動晶片。",
+   "subtitle": {
+    "zh": "留言「MCU」\n我把完整解說傳給你。\n下一集\n看驅動晶片。",
+    "en": "Comment \"MCU\" | and I'll send the full explainer. | Next episode: | driver chips."
+   },
+   "keywords": [
+    "MCU",
+    "驅動晶片"
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "MCU",
+     "hl": true
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    },
+    {
+     "id": "next",
+     "text": "下一集",
+     "hl": true
+    },
+    {
+     "id": "drv",
+     "text": "驅動晶片",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "cta",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1400,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "kGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s12:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "kBox",
+      "text": "下一集：驅動晶片",
+      "en": "Next: driver chips",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s12:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 5.93,
+   "holdSec": 1.0,
+   "headSec": 0.15
+  },
+  {
+   "id": "s12",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.8,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "kicker": "下一集",
+     "next": "驅動晶片",
+     "trail": [
+      "運算、記憶、輸入輸出",
+      "照步驟控制家電"
+     ],
+     "comment": "MCU",
+     "bubble": true,
+     "bubbleAt": 52,
+     "typeStep": 3,
+     "noMark": true,
+     "replyCenter": true,
+     "headLogoFade": true,
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}

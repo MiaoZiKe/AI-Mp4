@@ -1,0 +1,1006 @@
+{
+ "version": 2,
+ "slug": "tech-type-mcu",
+ "fps": 30,
+ "totalFrames": 1730,
+ "totalSec": 57.67,
+ "gapSec": 0,
+ "transitionFrames": 0,
+ "silent": true,
+ "_說明": "無聲時間軸（scripts/three/silent-timeline.mjs 依 durationSec 估算，字平均排開）；有配音後 tts-take → align 會覆蓋",
+ "scenes": [
+  {
+   "id": "s1",
+   "audio": null,
+   "audioFrame": 0,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 0,
+   "durationFrames": 161,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 0,
+   "voiceEndFrame": 131,
+   "stillFrame": 160,
+   "subtitleWindow": [
+    0,
+    163
+   ],
+   "sourceWindow": [
+    0,
+    161
+   ],
+   "lines": [
+    {
+     "text": "上一集電源把電分好了",
+     "start": 0,
+     "chars": [
+      0,
+      5,
+      11,
+      18,
+      24,
+      31,
+      37,
+      44,
+      50,
+      57
+     ]
+    },
+    {
+     "text": "那洗衣機是誰在下指令？",
+     "start": 62,
+     "chars": [
+      64,
+      70,
+      77,
+      83,
+      90,
+      96,
+      103,
+      109,
+      116,
+      122,
+      122
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "洗衣機",
+     "start": 70
+    },
+    {
+     "text": "指令",
+     "start": 116
+    }
+   ],
+   "cues": [
+    {
+     "id": "prev",
+     "text": "上一集",
+     "frame": 0
+    },
+    {
+     "id": "wash",
+     "text": "洗衣機",
+     "frame": 72
+    },
+    {
+     "id": "who",
+     "text": "誰在下指令",
+     "frame": 98
+    }
+   ],
+   "sub": "上一集電源把電分好了\n那洗衣機是誰在下指令？",
+   "silentEstimate": true
+  },
+  {
+   "id": "s2",
+   "audio": null,
+   "audioFrame": 166,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 161,
+   "durationFrames": 126,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 166,
+   "voiceEndFrame": 257,
+   "stillFrame": 286,
+   "subtitleWindow": [
+    163,
+    289
+   ],
+   "sourceWindow": [
+    161,
+    287
+   ],
+   "lines": [
+    {
+     "text": "是一顆微控制器",
+     "start": 163,
+     "chars": [
+      164,
+      171,
+      177,
+      184,
+      190,
+      197,
+      203
+     ]
+    },
+    {
+     "text": "家電裡的小電腦。",
+     "start": 208,
+     "chars": [
+      210,
+      216,
+      223,
+      229,
+      236,
+      242,
+      249,
+      249
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "微控制器",
+     "start": 184
+    },
+    {
+     "text": "小電腦",
+     "start": 236
+    }
+   ],
+   "cues": [
+    {
+     "id": "mcu",
+     "text": "微控制器",
+     "frame": 186
+    },
+    {
+     "id": "pc",
+     "text": "小電腦",
+     "frame": 238
+    }
+   ],
+   "sub": "是一顆微控制器\n家電裡的小電腦。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s3",
+   "audio": null,
+   "audioFrame": 292,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 287,
+   "durationFrames": 191,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 292,
+   "voiceEndFrame": 448,
+   "stillFrame": 477,
+   "subtitleWindow": [
+    289,
+    480
+   ],
+   "sourceWindow": [
+    287,
+    478
+   ],
+   "lines": [
+    {
+     "text": "它把運算 記憶",
+     "start": 289,
+     "chars": [
+      290,
+      297,
+      303,
+      310,
+      310,
+      316,
+      323
+     ]
+    },
+    {
+     "text": "和輸入輸出",
+     "start": 327,
+     "chars": [
+      329,
+      336,
+      342,
+      349,
+      355
+     ]
+    },
+    {
+     "text": "做在同一顆晶片上",
+     "start": 360,
+     "chars": [
+      362,
+      368,
+      375,
+      381,
+      388,
+      394,
+      401,
+      407
+     ]
+    },
+    {
+     "text": "便宜又省電。",
+     "start": 412,
+     "chars": [
+      414,
+      420,
+      427,
+      433,
+      440,
+      440
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "運算",
+     "start": 303
+    },
+    {
+     "text": "記憶",
+     "start": 316
+    },
+    {
+     "text": "輸入輸出",
+     "start": 336
+    }
+   ],
+   "cues": [
+    {
+     "id": "calc",
+     "text": "運算",
+     "frame": 305
+    },
+    {
+     "id": "mem",
+     "text": "記憶",
+     "frame": 318
+    },
+    {
+     "id": "io",
+     "text": "輸入輸出",
+     "frame": 338
+    },
+    {
+     "id": "one",
+     "text": "同一顆晶片",
+     "frame": 377
+    },
+    {
+     "id": "save",
+     "text": "便宜又省電",
+     "frame": 416
+    }
+   ],
+   "sub": "它把運算 記憶\n和輸入輸出\n做在同一顆晶片上\n便宜又省電。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s4",
+   "audio": null,
+   "audioFrame": 483,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 478,
+   "durationFrames": 126,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 483,
+   "voiceEndFrame": 574,
+   "stillFrame": 603,
+   "subtitleWindow": [
+    480,
+    606
+   ],
+   "sourceWindow": [
+    478,
+    604
+   ],
+   "lines": [
+    {
+     "text": "它像照表操課的管家",
+     "start": 480,
+     "chars": [
+      481,
+      488,
+      494,
+      501,
+      507,
+      514,
+      520,
+      527,
+      533
+     ]
+    },
+    {
+     "text": "你按下快洗，",
+     "start": 538,
+     "chars": [
+      540,
+      546,
+      553,
+      559,
+      566,
+      566
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "管家",
+     "start": 527
+    },
+    {
+     "text": "按鍵",
+     "start": 480
+    }
+   ],
+   "cues": [
+    {
+     "id": "butler",
+     "text": "管家",
+     "frame": 529
+    },
+    {
+     "id": "press",
+     "text": "按下快洗",
+     "frame": 548
+    }
+   ],
+   "sub": "它像照表操課的管家\n你按下快洗，",
+   "silentEstimate": true
+  },
+  {
+   "id": "s5",
+   "audio": null,
+   "audioFrame": 609,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 604,
+   "durationFrames": 132,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 609,
+   "voiceEndFrame": 706,
+   "stillFrame": 735,
+   "subtitleWindow": [
+    606,
+    738
+   ],
+   "sourceWindow": [
+    604,
+    736
+   ],
+   "lines": [
+    {
+     "text": "它就照寫好的步驟",
+     "start": 606,
+     "chars": [
+      607,
+      613,
+      620,
+      626,
+      633,
+      639,
+      646,
+      652
+     ]
+    },
+    {
+     "text": "先讀水位感測器，",
+     "start": 657,
+     "chars": [
+      659,
+      665,
+      672,
+      678,
+      685,
+      691,
+      698,
+      698
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "感測器",
+     "start": 685
+    },
+    {
+     "text": "步驟",
+     "start": 646
+    }
+   ],
+   "cues": [
+    {
+     "id": "step",
+     "text": "寫好的步驟",
+     "frame": 628
+    },
+    {
+     "id": "sense",
+     "text": "水位感測器",
+     "frame": 674
+    }
+   ],
+   "sub": "它就照寫好的步驟\n先讀水位感測器，",
+   "silentEstimate": true
+  },
+  {
+   "id": "s6",
+   "audio": null,
+   "audioFrame": 741,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 736,
+   "durationFrames": 172,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 741,
+   "voiceEndFrame": 878,
+   "stillFrame": 907,
+   "subtitleWindow": [
+    738,
+    910
+   ],
+   "sourceWindow": [
+    736,
+    908
+   ],
+   "lines": [
+    {
+     "text": "再打開進水閥",
+     "start": 738,
+     "chars": [
+      739,
+      746,
+      752,
+      759,
+      765,
+      772
+     ]
+    },
+    {
+     "text": "轉動馬達",
+     "start": 776,
+     "chars": [
+      778,
+      785,
+      791,
+      798
+     ]
+    },
+    {
+     "text": "時間到就停",
+     "start": 802,
+     "chars": [
+      804,
+      811,
+      817,
+      824,
+      830
+     ]
+    },
+    {
+     "text": "一步也不亂改。",
+     "start": 835,
+     "chars": [
+      837,
+      843,
+      850,
+      856,
+      863,
+      869,
+      869
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "進水閥",
+     "start": 759
+    },
+    {
+     "text": "馬達",
+     "start": 791
+    }
+   ],
+   "cues": [
+    {
+     "id": "valve",
+     "text": "進水閥",
+     "frame": 761
+    },
+    {
+     "id": "motor",
+     "text": "轉動馬達",
+     "frame": 780
+    },
+    {
+     "id": "stop",
+     "text": "時間到就停",
+     "frame": 806
+    },
+    {
+     "id": "strict",
+     "text": "一步也不亂改",
+     "frame": 839
+    }
+   ],
+   "sub": "再打開進水閥\n轉動馬達\n時間到就停\n一步也不亂改。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s7",
+   "audio": null,
+   "audioFrame": 913,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 908,
+   "durationFrames": 146,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 913,
+   "voiceEndFrame": 1024,
+   "stillFrame": 1053,
+   "subtitleWindow": [
+    910,
+    1056
+   ],
+   "sourceWindow": [
+    908,
+    1054
+   ],
+   "lines": [
+    {
+     "text": "它不求跑得快",
+     "start": 910,
+     "chars": [
+      911,
+      918,
+      924,
+      931,
+      937,
+      944
+     ]
+    },
+    {
+     "text": "要的是便宜",
+     "start": 948,
+     "chars": [
+      950,
+      957,
+      963,
+      970,
+      976
+     ]
+    },
+    {
+     "text": "穩定 待機很久，",
+     "start": 981,
+     "chars": [
+      983,
+      989,
+      989,
+      996,
+      1002,
+      1009,
+      1015,
+      1015
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "便宜",
+     "start": 970
+    },
+    {
+     "text": "省電",
+     "start": 910
+    }
+   ],
+   "cues": [
+    {
+     "id": "fast",
+     "text": "跑得快",
+     "frame": 933
+    },
+    {
+     "id": "cheap",
+     "text": "便宜",
+     "frame": 972
+    },
+    {
+     "id": "stby",
+     "text": "待機很久",
+     "frame": 998
+    }
+   ],
+   "sub": "它不求跑得快\n要的是便宜\n穩定 待機很久，",
+   "silentEstimate": true
+  },
+  {
+   "id": "s8",
+   "audio": null,
+   "audioFrame": 1059,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1054,
+   "durationFrames": 113,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1059,
+   "voiceEndFrame": 1137,
+   "stillFrame": 1166,
+   "subtitleWindow": [
+    1056,
+    1169
+   ],
+   "sourceWindow": [
+    1054,
+    1167
+   ],
+   "lines": [
+    {
+     "text": "所以一輛車裡",
+     "start": 1056,
+     "chars": [
+      1057,
+      1064,
+      1070,
+      1077,
+      1083,
+      1090
+     ]
+    },
+    {
+     "text": "常常不只一顆。",
+     "start": 1094,
+     "chars": [
+      1096,
+      1103,
+      1109,
+      1116,
+      1122,
+      1129,
+      1129
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "汽車",
+     "start": 1056
+    }
+   ],
+   "cues": [
+    {
+     "id": "car",
+     "text": "一輛車",
+     "frame": 1072
+    },
+    {
+     "id": "many",
+     "text": "不只一顆",
+     "frame": 1111
+    }
+   ],
+   "sub": "所以一輛車裡\n常常不只一顆。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s9",
+   "audio": null,
+   "audioFrame": 1172,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1167,
+   "durationFrames": 113,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1172,
+   "voiceEndFrame": 1250,
+   "stillFrame": 1279,
+   "subtitleWindow": [
+    1169,
+    1282
+   ],
+   "sourceWindow": [
+    1167,
+    1280
+   ],
+   "lines": [
+    {
+     "text": "台灣的新唐",
+     "start": 1169,
+     "chars": [
+      1170,
+      1177,
+      1183,
+      1190,
+      1196
+     ]
+    },
+    {
+     "text": "就在做微控制器。",
+     "start": 1201,
+     "chars": [
+      1203,
+      1209,
+      1216,
+      1222,
+      1229,
+      1235,
+      1242,
+      1242
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "新唐",
+     "start": 1190
+    }
+   ],
+   "cues": [
+    {
+     "id": "nvt",
+     "text": "新唐",
+     "frame": 1192
+    },
+    {
+     "id": "mcu",
+     "text": "微控制器",
+     "frame": 1224
+    }
+   ],
+   "sub": "台灣的新唐\n就在做微控制器。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s10",
+   "audio": null,
+   "audioFrame": 1285,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1280,
+   "durationFrames": 158,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1285,
+   "voiceEndFrame": 1408,
+   "stillFrame": 1437,
+   "subtitleWindow": [
+    1282,
+    1440
+   ],
+   "sourceWindow": [
+    1280,
+    1438
+   ],
+   "lines": [
+    {
+     "text": "可是螢幕上那麼多小點",
+     "start": 1282,
+     "chars": [
+      1283,
+      1289,
+      1296,
+      1302,
+      1309,
+      1315,
+      1322,
+      1328,
+      1335,
+      1341
+     ]
+    },
+    {
+     "text": "又是誰叫它們一起亮？",
+     "start": 1346,
+     "chars": [
+      1348,
+      1354,
+      1361,
+      1367,
+      1374,
+      1380,
+      1387,
+      1393,
+      1400,
+      1400
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "螢幕",
+     "start": 1296
+    },
+    {
+     "text": "像素",
+     "start": 1282
+    }
+   ],
+   "cues": [
+    {
+     "id": "scr",
+     "text": "螢幕",
+     "frame": 1298
+    },
+    {
+     "id": "dots",
+     "text": "小點",
+     "frame": 1337
+    },
+    {
+     "id": "lit",
+     "text": "一起亮",
+     "frame": 1389
+    }
+   ],
+   "sub": "可是螢幕上那麼多小點\n又是誰叫它們一起亮？",
+   "silentEstimate": true
+  },
+  {
+   "id": "s11",
+   "audio": null,
+   "audioFrame": 1443,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1438,
+   "durationFrames": 178,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1443,
+   "voiceEndFrame": 1586,
+   "stillFrame": 1615,
+   "subtitleWindow": [
+    1440,
+    1617
+   ],
+   "sourceWindow": [
+    1438,
+    1616
+   ],
+   "lines": [
+    {
+     "text": "留言「MCU」",
+     "start": 1440,
+     "chars": [
+      1441,
+      1448,
+      1448,
+      1454,
+      1461,
+      1467,
+      1467
+     ]
+    },
+    {
+     "text": "我把完整解說傳給你。",
+     "start": 1472,
+     "chars": [
+      1474,
+      1480,
+      1487,
+      1493,
+      1500,
+      1506,
+      1513,
+      1519,
+      1526,
+      1526
+     ]
+    },
+    {
+     "text": "下一集",
+     "start": 1530,
+     "chars": [
+      1532,
+      1539,
+      1545
+     ]
+    },
+    {
+     "text": "看驅動晶片。",
+     "start": 1550,
+     "chars": [
+      1552,
+      1558,
+      1565,
+      1571,
+      1578,
+      1578
+     ]
+    }
+   ],
+   "keywords": [
+    {
+     "text": "MCU",
+     "start": 1454
+    },
+    {
+     "text": "驅動晶片",
+     "start": 1558
+    }
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "MCU",
+     "frame": 1456
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "frame": 1489
+    },
+    {
+     "id": "next",
+     "text": "下一集",
+     "frame": 1534
+    },
+    {
+     "id": "drv",
+     "text": "驅動晶片",
+     "frame": 1560
+    }
+   ],
+   "sub": "留言「MCU」\n我把完整解說傳給你。\n下一集\n看驅動晶片。",
+   "silentEstimate": true
+  },
+  {
+   "id": "s12",
+   "audio": null,
+   "audioFrame": 1620,
+   "audioSec": 0,
+   "headSilSec": 0,
+   "tailSilSec": 0,
+   "startFrame": 1616,
+   "durationFrames": 114,
+   "transitionFrames": 0,
+   "transition": null,
+   "voiceStartFrame": 1620,
+   "voiceEndFrame": 1720,
+   "stillFrame": 1718,
+   "subtitleWindow": [
+    1617,
+    1730
+   ],
+   "sourceWindow": [
+    1616,
+    1730
+   ],
+   "lines": [],
+   "keywords": [],
+   "cues": [],
+   "sub": "",
+   "silentEstimate": true
+  }
+ ]
+}
