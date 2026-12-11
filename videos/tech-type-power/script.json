@@ -362,9 +362,25 @@
      {
       "layer": "jOlMotor",
       "at": "s1:start-40",
-      "until": "s9:spin",
+      "until": "s9:spin-28",
       "opacity": 0,
       "dur": 4
+     },
+     {
+      "layer": "jDrum",
+      "at": "s9:spin-32",
+      "until": "s11:start+400",
+      "dur": 20,
+      "dx": -1.492,
+      "dz": 2.129
+     },
+     {
+      "layer": "jFrontL",
+      "at": "s9:spin-32",
+      "until": "s11:start+400",
+      "dur": 20,
+      "dx": -1.952,
+      "dz": 2.785
      },
      {
       "layer": "kMcuOl",
@@ -892,6 +908,20 @@
       "dur": 1
      },
      {
+      "layer": "jFrontL",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jFrontL",
+      "at": "s10:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "jDrum",
       "at": "s1:start-40",
       "until": "s9:start",
@@ -900,6 +930,20 @@
      },
      {
       "layer": "jDrum",
+      "at": "s10:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jPul",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jPul",
       "at": "s10:start",
       "until": "s11:start+400",
       "opacity": 0,
@@ -1487,7 +1531,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "Analog Devices 產品文件",
+    "來源：Analog Devices 產品文件",
     "示意動畫"
    ],
    "props": {
@@ -1527,6 +1571,18 @@
       "id": "gSig",
       "at": "cpu-2",
       "ramp": 4,
+      "until": "s7:start"
+     },
+     {
+      "id": "gBigRet",
+      "at": "start-2",
+      "ramp": 3,
+      "until": "s7:start"
+     },
+     {
+      "id": "gGpuRet",
+      "at": "start-2",
+      "ramp": 3,
       "until": "s7:start"
      },
      {
@@ -1719,7 +1775,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "科技新報",
+    "來源：科技新報",
     "示意動畫"
    ],
    "props": {
@@ -1757,7 +1813,7 @@
      },
      {
       "id": "hCurve",
-      "at": "cont-6",
+      "at": "start-2",
       "ramp": 6,
       "until": "exp-20"
      }
@@ -1869,7 +1925,7 @@
       "at": "start",
       "dur": 1,
       "x": 1200,
-      "y": -2.7,
+      "y": -3.4,
       "d": 52.0,
       "elev": 56
      },
@@ -1877,7 +1933,7 @@
       "at": "start+2",
       "dur": 124,
       "x": 1200.2,
-      "y": -2.6,
+      "y": -3.3,
       "d": 51.0,
       "elev": 57
      }
@@ -1906,23 +1962,15 @@
       "at": "start-2",
       "ramp": 3,
       "until": "s9:start"
-     }
-    ],
-    "labels": [
+     },
      {
-      "part": "iPmic",
-      "text": "電源管理晶片",
-      "en": "Power management chip",
-      "color": "amber",
-      "at": "start+4",
-      "until": "s9:start",
-      "cut": true,
-      "xy": [
-       540,
-       330
-      ]
+      "id": "iRet",
+      "at": "start-2",
+      "ramp": 3,
+      "until": "s9:start"
      }
     ],
+    "labels": [],
     "overlay": [
      {
       "type": "section",
@@ -2022,7 +2070,7 @@
     ],
     "run": [
      {
-      "id": "jPow",
+      "id": "jWire",
       "at": "split-8",
       "ramp": 4,
       "until": "s10:start"
@@ -2049,15 +2097,15 @@
       ]
      },
      {
-      "part": "jValve",
-      "text": "進水閥、馬達待命",
-      "en": "Valve and motor on standby",
+      "part": "jMotor",
+      "text": "進水閥皮帶馬達",
+      "en": "Valve, belt, motor: standby",
       "color": "amber",
       "at": "spin-28",
       "until": "s10:start",
       "cut": true,
       "xy": [
-       540,
+       345,
        330
       ]
      }
@@ -2086,7 +2134,7 @@
         "at": "spin"
        },
        "who": {
-        "at": "who"
+        "at": "who-12"
        }
       },
       "cut": true
@@ -2177,6 +2225,12 @@
      },
      {
       "id": "kToRly",
+      "at": "next",
+      "ramp": 3,
+      "until": "s11:start+400"
+     },
+     {
+      "id": "kRet",
       "at": "start-2",
       "ramp": 3,
       "until": "s11:start+400"
@@ -2274,7 +2328,7 @@
      ],
      "comment": "電源晶片",
      "bubble": true,
-     "bubbleAt": 52,
+     "bubbleAt": 10,
      "typeStep": 3,
      "noMark": true,
      "replyCenter": true,
