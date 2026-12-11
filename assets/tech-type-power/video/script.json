@@ -1,0 +1,1395 @@
+{
+ "slug": "tech-type-power",
+ "title": "IC 種類第 3 集：電源管理晶片（科技透明圈）",
+ "asOf": "2026/12/11",
+ "stage": "three",
+ "styleVersion": 3,
+ "series": {
+  "episode": 3,
+  "prev": {
+   "title": "AI 晶片",
+   "mention": "上一集"
+  },
+  "next": {
+   "title": "微控制器"
+  }
+ },
+ "_開場": "Andy 12-11：系列片 s1 銜接上一集（T-2 AI 晶片片尾懸念：幾千顆晶片同時搶電，電壓怎麼穩住？），第一句是提問",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "IC 種類：電源晶片",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求；12-11 新規：原速 atempo 1.00、念完停 1.0 秒換幕"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "電壓？",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "rails",
+    "label": "多種電壓",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "water",
+    "label": "水塔減壓",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "pmic",
+    "label": "減壓閥",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "buck",
+    "label": "降壓電路",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "gate",
+    "label": "關掉區塊",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "analog",
+    "label": "類比晶片",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "tw",
+    "label": "立錡",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "tease",
+    "label": "誰下指令？",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "cta",
+    "label": "電源晶片",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "電源晶片",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3,
+  "scanLines": 0.3
+ },
+ "cover": {
+  "title": [
+   "電壓",
+   "怎麼穩住？"
+  ],
+  "sub": "",
+  "frame": 20
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "上一集晶片搶電，電壓怎麼穩住？",
+   "tts": "上一集晶片搶電，電壓怎麼穩住？",
+   "subtitle": {
+    "zh": "上一集晶片搶電\n電壓怎麼穩住？",
+    "en": "Last time, chips fought for power. | How does the voltage stay steady?"
+   },
+   "keywords": [
+    "電壓",
+    "穩住"
+   ],
+   "cues": [
+    {
+     "id": "prev",
+     "text": "上一集",
+     "hl": true
+    },
+    {
+     "id": "grab",
+     "text": "晶片搶電",
+     "hl": true
+    },
+    {
+     "id": "volt",
+     "text": "電壓怎麼穩住",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 0,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "aGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [],
+    "hook": {
+     "kicker": "接上集：AI 晶片",
+     "title": "電壓怎麼穩住？",
+     "size": 96,
+     "top": 150
+    },
+    "shift": [
+     {
+      "layer": "aFloor",
+      "at": "s2:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aBox",
+      "at": "s2:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bFloor",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bFloor",
+      "at": "s3:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBox",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBox",
+      "at": "s3:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cFloor",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cFloor",
+      "at": "s4:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBox",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBox",
+      "at": "s4:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dFloor",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dFloor",
+      "at": "s5:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBox",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBox",
+      "at": "s5:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFloor",
+      "at": "s1:start-40",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eBox",
+      "at": "s1:start-40",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fFloor",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fFloor",
+      "at": "s6:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fBox",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fBox",
+      "at": "s6:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gFloor",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gFloor",
+      "at": "s7:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gBox",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gBox",
+      "at": "s7:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFloor",
+      "at": "s1:start-40",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFloor",
+      "at": "s8:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hBox",
+      "at": "s1:start-40",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hBox",
+      "at": "s8:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFloor",
+      "at": "s1:start-40",
+      "until": "s8:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFloor",
+      "at": "s9:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iBox",
+      "at": "s1:start-40",
+      "until": "s8:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iBox",
+      "at": "s9:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jFloor",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jFloor",
+      "at": "s10:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBox",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBox",
+      "at": "s10:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kFloor",
+      "at": "s1:start-40",
+      "until": "s10:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kBox",
+      "at": "s1:start-40",
+      "until": "s10:start",
+      "opacity": 0,
+      "dur": 1
+     }
+    ]
+   },
+   "durationSec": 3.83,
+   "holdSec": 1.0,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s2",
+   "beat": "rails",
+   "para": 2,
+   "narration": "手機電池只給一種電壓，處理器、螢幕、相機要的卻都不一樣。",
+   "tts": "手機電池只給一種電壓，處理器、螢幕、相機要的卻都不一樣。",
+   "subtitle": {
+    "zh": "手機電池只給一種電壓\n處理器 螢幕 相機\n要的卻都不一樣。",
+    "en": "A phone battery gives one voltage, | but the processor, screen and camera | each need a different one."
+   },
+   "keywords": [
+    "電壓",
+    "電池"
+   ],
+   "cues": [
+    {
+     "id": "batt",
+     "text": "手機電池",
+     "hl": true
+    },
+    {
+     "id": "one",
+     "text": "一種電壓",
+     "hl": true
+    },
+    {
+     "id": "cpu",
+     "text": "處理器",
+     "hl": true
+    },
+    {
+     "id": "diff",
+     "text": "都不一樣",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "rails",
+      "at": "start+2",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 100,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "bGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "bBox",
+      "text": "多種電壓",
+      "en": "Many voltages",
+      "color": "amber",
+      "at": "start+10",
+      "until": "s3:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tpw-ab-ph",
+      "at": "start",
+      "until": "s3:start+1",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "段 A／B 佔位卡",
+      "tag": "示意",
+      "t": {
+       "on": {
+        "at": "start"
+       },
+       "batt": {
+        "at": "batt"
+       },
+       "diff": {
+        "at": "diff"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.37,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s3",
+   "beat": "water",
+   "para": 3,
+   "narration": "像大樓的水：水塔水壓很大，送進每一戶前要先減壓。",
+   "tts": "像大樓的水：水塔水壓很大，送進每一戶前要先減壓。",
+   "subtitle": {
+    "zh": "像大樓的水：\n水塔水壓很大\n送進每一戶前\n要先減壓。",
+    "en": "Like water in a building: | the tank's pressure is high, | so before it reaches each home, | it has to be reduced."
+   },
+   "keywords": [
+    "水塔",
+    "減壓"
+   ],
+   "cues": [
+    {
+     "id": "bld",
+     "text": "大樓的水",
+     "hl": true
+    },
+    {
+     "id": "tank",
+     "text": "水塔水壓很大",
+     "hl": true
+    },
+    {
+     "id": "home",
+     "text": "每一戶",
+     "hl": true
+    },
+    {
+     "id": "down",
+     "text": "要先減壓",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "water",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 200,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "cGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "cBox",
+      "text": "水塔減壓",
+      "en": "Water tank, pressure down",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s4:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 5.72,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s4",
+   "beat": "pmic",
+   "para": 4,
+   "narration": "電源管理晶片就是那個減壓閥，就在手機主機板上。",
+   "tts": "電源管理晶片就是那個減壓閥，就在手機主機板上。",
+   "subtitle": {
+    "zh": "電源管理晶片\n就是那個減壓閥\n就在手機主機板上。",
+    "en": "The power management chip | is that pressure-reducing valve, | right on the phone's main board."
+   },
+   "keywords": [
+    "電源管理晶片",
+    "主機板"
+   ],
+   "cues": [
+    {
+     "id": "pmic",
+     "text": "電源管理晶片",
+     "hl": true
+    },
+    {
+     "id": "valve",
+     "text": "減壓閥",
+     "hl": true
+    },
+    {
+     "id": "board",
+     "text": "主機板",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "pmic",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 500,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "dGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "dBox",
+      "text": "減壓閥＝晶片",
+      "en": "Valve = the chip",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s5:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 5.72,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s5",
+   "beat": "buck",
+   "para": 5,
+   "narration": "裡面的開關一秒切換上百萬次，再靠電感和電容，把電壓降到剛好又穩住。",
+   "tts": "裡面的開關一秒切換上百萬次，再靠電感和電容，把電壓降到剛好又穩住。",
+   "subtitle": {
+    "zh": "裡面的開關\n一秒切換上百萬次\n再靠電感和電容\n把電壓降到剛好\n又穩住。",
+    "en": "Its switches inside | flip over a million times a second; | then an inductor and capacitor | bring the voltage down just right | and hold it steady."
+   },
+   "keywords": [
+    "開關",
+    "電感",
+    "電容"
+   ],
+   "cues": [
+    {
+     "id": "sw",
+     "text": "開關",
+     "hl": true
+    },
+    {
+     "id": "mhz",
+     "text": "上百萬次",
+     "hl": true
+    },
+    {
+     "id": "lc",
+     "text": "電感和電容",
+     "hl": true
+    },
+    {
+     "id": "ok",
+     "text": "剛好又穩住",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "buck",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 700,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "fGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "fBox",
+      "text": "降壓電路",
+      "en": "Buck converter",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s6:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tpw-cd-ph",
+      "at": "start",
+      "until": "s6:start+1",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "段 C／D 佔位卡",
+      "tag": "示意",
+      "t": {
+       "on": {
+        "at": "start"
+       },
+       "sw": {
+        "at": "sw"
+       },
+       "lc": {
+        "at": "lc"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.67,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s6",
+   "beat": "gate",
+   "para": 6,
+   "narration": "它還會配合處理器，誰在忙、誰在休息，把用不到的區塊斷電省電。",
+   "tts": "它還會配合處理器，誰在忙、誰在休息，把用不到的區塊斷電省電。",
+   "subtitle": {
+    "zh": "它還會配合處理器\n誰在忙 誰在休息\n把用不到的區塊\n斷電省電。",
+    "en": "It also works with the processor: | who's busy, who's resting, | and the unused blocks | get cut off to save power."
+   },
+   "keywords": [
+    "關掉",
+    "省電"
+   ],
+   "cues": [
+    {
+     "id": "cpu",
+     "text": "配合處理器",
+     "hl": true
+    },
+    {
+     "id": "busy",
+     "text": "誰在忙",
+     "hl": true
+    },
+    {
+     "id": "rest",
+     "text": "誰在休息",
+     "hl": true
+    },
+    {
+     "id": "unused",
+     "text": "用不到的區塊",
+     "hl": true
+    },
+    {
+     "id": "off",
+     "text": "斷電省電",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "gate",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1000,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "gGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "gBox",
+      "text": "關掉用不到的",
+      "en": "Switch off idle blocks",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s7:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 6.8,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s7",
+   "beat": "analog",
+   "para": 7,
+   "narration": "它處理連續變化的電壓，所以算類比晶片，不一定要最先進製程，更看設計經驗。",
+   "tts": "它處理連續變化的電壓，所以算類比晶片，不一定要最先進製程，更看設計經驗。",
+   "subtitle": {
+    "zh": "它處理連續變化的電壓\n所以算類比晶片\n不一定要最先進製程\n更看設計經驗。",
+    "en": "It handles smoothly changing voltages, | so it counts as an analog chip; | it doesn't always need the newest process, | design experience matters more."
+   },
+   "keywords": [
+    "類比",
+    "設計經驗"
+   ],
+   "cues": [
+    {
+     "id": "cont",
+     "text": "連續變化的電壓",
+     "hl": true
+    },
+    {
+     "id": "ana",
+     "text": "類比晶片",
+     "hl": true
+    },
+    {
+     "id": "node",
+     "text": "最先進製程",
+     "hl": true
+    },
+    {
+     "id": "exp",
+     "text": "設計經驗",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "analog",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1100,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "hGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s8:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "hBox",
+      "text": "類比晶片",
+      "en": "Analog chip",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s8:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 8.11,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s8",
+   "beat": "tw",
+   "para": 8,
+   "narration": "台灣的立錡，就在做電源管理晶片。",
+   "tts": "台灣的立錡，就在做電源管理晶片。",
+   "subtitle": {
+    "zh": "台灣的立錡\n就在做電源管理晶片。",
+    "en": "Taiwan's Richtek | makes power management chips."
+   },
+   "keywords": [
+    "立錡"
+   ],
+   "cues": [
+    {
+     "id": "rt",
+     "text": "立錡",
+     "hl": true,
+     "co": true
+    },
+    {
+     "id": "pm",
+     "text": "電源管理晶片",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "立錡官網",
+    "媒體報導"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "tw",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1200,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "iGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s9:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "iBox",
+      "text": "台灣的立錡",
+      "en": "Taiwan's Richtek",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s9:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tpw-ef-co",
+      "at": "start+1",
+      "until": "s9:start+1",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "立錡：電源管理",
+      "tag": "公司官網",
+      "t": {
+       "rt": {
+        "at": "rt-2"
+       }
+      },
+      "cut": true,
+      "logo": "logos/richtek.svg"
+     }
+    ]
+   },
+   "durationSec": 4.19,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s9",
+   "beat": "tease",
+   "para": 9,
+   "narration": "可是電分好了，洗衣機什麼時候進水、什麼時候轉，又是誰在下指令？",
+   "tts": "可是電分好了，洗衣機什麼時候進水、什麼時候轉，又是誰在下指令？",
+   "subtitle": {
+    "zh": "可是電分好了\n洗衣機什麼時候進水\n什麼時候轉\n又是誰在下指令？",
+    "en": "But once the power is split, | when does the washer fill with water, | when does it spin, | and who gives the orders?"
+   },
+   "keywords": [
+    "洗衣機",
+    "指令"
+   ],
+   "cues": [
+    {
+     "id": "split",
+     "text": "電分好了",
+     "hl": true
+    },
+    {
+     "id": "wash",
+     "text": "洗衣機",
+     "hl": true
+    },
+    {
+     "id": "spin",
+     "text": "什麼時候轉",
+     "hl": true
+    },
+    {
+     "id": "who",
+     "text": "誰在下指令",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "tease",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1300,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "jGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s10:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "jBox",
+      "text": "誰在下指令？",
+      "en": "Who gives the orders?",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s10:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 7.02,
+   "holdSec": 1.0,
+   "headSec": 0.15,
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s10",
+   "beat": "cta",
+   "para": 10,
+   "narration": "留言「電源晶片」，我把完整解說傳給你。下一集，看微控制器。",
+   "tts": "留言「電源晶片」，我把完整解說傳給你。下一集，看微控制器。",
+   "subtitle": {
+    "zh": "留言「電源晶片」\n我把完整解說傳給你。\n下一集\n看微控制器。",
+    "en": "Comment \"power chip\" | and I'll send the full explainer. | Next episode: | microcontrollers."
+   },
+   "keywords": [
+    "電源晶片",
+    "微控制器"
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "電源晶片",
+     "hl": true
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    },
+    {
+     "id": "next",
+     "text": "下一集",
+     "hl": true
+    },
+    {
+     "id": "mcu",
+     "text": "微控制器",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "cta",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1400,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "kGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s11:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "kBox",
+      "text": "下一集：微控制器",
+      "en": "Next: microcontrollers",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s11:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 6.15,
+   "holdSec": 1.0,
+   "headSec": 0.15
+  },
+  {
+   "id": "s11",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.8,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "kicker": "下一集",
+     "next": "微控制器",
+     "trail": [
+      "減壓、開關、電感電容",
+      "類比晶片靠設計經驗"
+     ],
+     "comment": "電源晶片",
+     "bubble": true,
+     "bubbleAt": 52,
+     "typeStep": 3,
+     "noMark": true,
+     "replyCenter": true,
+     "headLogoFade": true,
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}

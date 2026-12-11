@@ -1,0 +1,26 @@
+{
+ "rule": "12-11：一次只錄 1 抽；收件關卡（f0 PITCH_LO–PITCH_HI 120–155、IQR ≥6.5、asr、voice-gate、「上」）只記錄數值當參考，不准自行重抽",
+ "runs": [
+  {
+   "startedAt": "2026-12-11T08:03:50.979Z",
+   "attempts": [
+    {
+     "n": 1,
+     "at": "2026-12-11T08:03:50.979Z",
+     "f0Median": 136.4,
+     "sec": 58.01,
+     "accepted": true,
+     "file": "out/tech-type-power-take.orig.wav",
+     "backup": "videos/tech-type-power/take/take-20261211-080351-f0136.4.orig.wav",
+     "md5": "9fbca76ea57dc6f411280ad40598e2f2",
+     "note": "只記錄、不擋（12-11 Andy：配好先交，不自判重抽）：f0 136.4 Hz（窗 120–155）、IQR 9.82 半音、10–90% 15.54 半音、捲舌 1/21（4.8%）ㄔ5799Hz、念偏 s2池@5.0、「上」念偏 0、音色 95%截止 1547 Hz／重心 555 Hz／4–8k 2.81%、asr s1 15%、s2 21%✖、s3 10%、s4 5%、s5 10%、s6 0%、s7 0%、s8 0%、s9 7%、s10 4%、atempo 1.00",
+     "how": "tts-take.mjs 整支一次請求（tech-b 第三版說明句、Iapetus、cmn-TW）；因誤用 --check 旗標直接送出，未經 tts-pitch-take.sh 包裝，關卡改為事後手動照跑"
+    }
+   ],
+   "closed": true,
+   "chosen": "out/tech-type-power-take.orig.wav",
+   "chosenF0": 136.4,
+   "status": "recorded-reference-only"
+  }
+ ]
+}
