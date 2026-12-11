@@ -367,7 +367,7 @@ jobs:
           B=ci/frames/$S-${{ github.run_number }}
           rm -rf _dl/frames-part-*   # 分台的單幀已收進 frames，不重複放
           ls -R _dl | head -60
-          git checkout -q --orphan "$B"; git rm -rq --cached . ; find . -mindepth 1 -maxdepth 1 ! -name .git ! -name _dl -exec rm -rf {} +
+          git checkout -q --orphan "$B"; git rm -rq --cached --sparse . ; git config core.sparseCheckout false; git config --unset-all extensions.worktreeConfig || true; rm -f .git/info/sparse-checkout; find . -mindepth 1 -maxdepth 1 ! -name .git ! -name _dl -exec rm -rf {} +
           mv _dl/* . 2>/dev/null || true; rmdir _dl
           { echo "# tech-checks $S run ${{ github.run_number }}"; echo; echo "- 製作分支：${{ inputs.ref }}"; echo "- stage：${{ inputs.stage }}"
             echo "- 抽幀：${{ needs.plan.outputs.frames }}"; echo "- 結果：gates=${{ needs.gates.result }} frames=${{ needs.frames.result }} sheet=${{ needs.sheet.result }} video=${{ needs.video.result }}"
