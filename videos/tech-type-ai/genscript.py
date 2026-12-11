@@ -74,8 +74,12 @@ def tts_of(nar):
     for r in SUBST: t = t.replace(r["from"], r["to"])
     return t
 BAN = ["大廠", "龍頭", "最大", "冠軍", "第一名", "市占", "排名", "倍", "最省電", "更省電", "輝達", "NVIDIA"]
+# 12-11 美編退件：出處列原本寫內部檔名「research.md」→ 改真實來源短名（依 research.md 查證來源；validate 擋 .md／.json／research／下一集）
+SRCFIX = {"s2": ["NVIDIA 技術文件", "示意動畫"], "s3": ["NVIDIA 技術文件", "示意動畫"], "s4": ["NVIDIA 技術文件", "示意動畫"], "s5": ["NVIDIA 技術文件", "示意動畫"],
+          "s6": ["台積電官網", "示意動畫"], "s7": ["Vertiv、TI 技術文件", "示意動畫"], "s8": ["IEEE", "示意動畫"]}
 scenes = []
 for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
+    src = SRCFIX.get(sid, src)
     assert len(zh) == len(en), (sid, len(zh), len(en))
     for z in zh: assert len(re.sub(r"[ ，。？；：「」、]", "", z)) <= 11, (sid, z)
     for z in zh[:-1]: assert len(re.sub(r"[ ，。？；：「」、]", "", z)) >= 3, ("字幕短語 <3 字", sid, z)

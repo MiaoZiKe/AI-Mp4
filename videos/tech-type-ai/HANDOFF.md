@@ -122,3 +122,6 @@
     關卡（以 HEAD v2 時間軸在暫存 slug 跑，因工作目錄 timeline 是重配中的試抽）：layout-check 0 error、label-object-check 三段 0、card-overlap 0、validate 0、hook-gate 過、pace v9（1.12）過。重配 post 後要用新時間軸重跑 layout-check／label-object-check（s8 光纖鏡頭綁 custom+12，custom 離幕首 <63 幀就會 <75）。
   - 12-11 r3（主控更正）：音高不是主因 → make-tech／tts-pitch-take／tech-preflight 音高改參數 PITCH_LO／PITCH_HI（預設 120–155 Hz，IC-8 核准片 147.7 Hz）；--allow-pitch 維持移除；pace v9 改 atempo ≤1.12（原固定 1.12±0.01）。預覽開關沒做（主控說可免）。
 
+  - 12-11 v4（美編退件：出處列寫內部檔名 research.md）：validate 新增「出處不得含 .md／.json／research／下一集／TODO／待查」（asOf ≥2026/12/11 error），v3 跑判 6 幕不過（s2、s3、s4、s6、s7、s8）；
+    genscript SRCFIX 改真實來源短名：s2–s5「NVIDIA 技術文件」、s6「台積電官網」、s7「Vertiv、TI 技術文件」、s8「IEEE」（＋「示意動畫」）；配音、時間軸、念稿不動（v3 那一抽、atempo 1.12）。
+    注意：genscript 要用 `bash videos/tech-type-ai/run-v8.sh gen` 跑（PACE_PROFILE=v9 時 SPEED 4.70，直接跑會用 5.20、durationSec 不同）。

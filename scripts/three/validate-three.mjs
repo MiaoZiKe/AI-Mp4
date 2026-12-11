@@ -161,6 +161,10 @@ export function validateThree(script, h) {
     if ((s.props?.labels ?? []).length > 2) W(`${tag}: 一幕新增的標籤建議 ≤2 個`);
     // 第 32 條：出處列只放真實來源或「示意動畫，不是量測」，不准出現預告或內部用語（連續三支被審片退件）
     { const bad = /上一集|前一集|預告|series_plan/.exec([...(s.sources ?? []), s.source ?? ""].join("、")); if (bad) E(`${tag}: 出處列出現「${bad[0]}」（只能放真實來源或「示意動畫，不是量測」，Andy 修正清單第 32 條）`); }
+    // 12-11 美編退件（T-2 v3 畫面下方出處列寫「research.md」「research.md（乘加為主）」）：出處不得含內部檔名或用語（.md／.json／research／下一集／TODO／待查），asOf ≥ 2026/12/11 判 error、舊片 warning
+    { const d = String(script.asOf ?? "").split("/").map(Number), SE = d.length === 3 && d[0] * 10000 + d[1] * 100 + d[2] >= 20261211 ? E : W;
+      const bad = /\.md\b|\.json\b|research|下一集|TODO|待查/i.exec([...(s.sources ?? []), s.source ?? ""].join("、"));
+      if (bad) SE(`${tag}: 出處列出現內部用語「${bad[0]}」（${[...(s.sources ?? []), s.source ?? ""].filter(Boolean).join("、")}）：改成真實來源短名（例：台積電官網、IEEE）或「示意動畫」`); }
     if ((s.sources ?? []).length) { const px = h.emWidth(`來源：${s.sources.join("、")}`) * 24; if (px > 900) E(`${tag}: 出處太長（約 ${Math.round(px)}px > 900）`); }
   });
   if (!scenes[0].props?.hook?.title) E("第一幕要有 props.hook.title（第 0 幀就看得到的主張）");
