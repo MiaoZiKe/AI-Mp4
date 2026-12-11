@@ -2,6 +2,7 @@
 // 不放數字；字級 ≥32px（tm-note 小字註記 26px）；元素之間留縫、不重疊。公司名稱與 LOGO 只出現在 s8 的 tm-mtk 公司卡（官方原檔，不重畫、不改色、100% 不透明）。
 import React from "react";
 import { H } from "./hudSkin";
+import { EASE, tween } from "../anim";
 import { Logo, Flag } from "./Brand";
 import { FONT_ZH } from "../../theme";
 import { Card, Sv, Lbl, Pill, on, al, T, CT, zh, BLUE, RED, GREEN, STEEL, DARK, NAVY } from "./HudIcTp";
@@ -150,9 +151,77 @@ const Mtk: React.FC<P> = ({ o, k }) => {
     <div style={{ position: "absolute", left: 28, top: CT + 128, ...zh(34, H.text, 900) }}>{(o as any).biz ?? "IC 設計：設計手機主晶片（公司官網）"}</div>
   </Card>);
 };
+// ═════ 段落 H（s9–s10）═════
+// s9 問號（沒有卡片底）：念到「顯示卡」後彈出的大問號圓章（阻尼回彈＋微微左右擺），直徑 o.w
+const Quest: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 170, n = f - o.at, t = Math.max(0, n) / 30, sc = n < 0 ? 0 : Math.min(1, (n + 1) / 3) * (1 + 0.35 * Math.exp(-t / 0.18) * Math.cos(2 * Math.PI * 2.6 * t)), rot = 8 * Math.sin(2 * Math.PI * 0.6 * t);
+  return (<div style={{ position: "absolute", left: o.x, top: o.y, width: W, height: W, opacity: k, transform: `scale(${sc.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`, transformOrigin: "50% 50%",
+    borderRadius: "50%", background: GOLD, boxShadow: "0 0 0 8px #FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
+    <span style={{ ...zh(Math.round(W * 0.6), DARK, 900), lineHeight: 1 }}>？</span>
+  </div>);
+};
+// 愛心（路徑，中心 0,0，寬約 2r）
+const Heart: React.FC<{ x: number; y: number; r: number; s: number }> = ({ x, y, r, s }) => (s > 0.01 ? <path transform={`translate(${x} ${y}) scale(${(s * r / 10).toFixed(3)})`}
+  d="M0,8 C-2,6 -10,1 -10,-4 C-10,-8 -7,-10 -4.5,-10 C-2.5,-10 -0.8,-8.8 0,-7 C0.8,-8.8 2.5,-10 4.5,-10 C7,-10 10,-8 10,-4 C10,1 2,6 0,8 Z" fill={RED} stroke="#FFFFFF" strokeWidth={1.2} /> : null);
+// 紙飛機（中心 0,0，寬約 2r）
+const Plane: React.FC<{ x: number; y: number; r: number; a?: number }> = ({ x, y, r, a = 1 }) => (<g transform={`translate(${x} ${y}) scale(${(r / 10).toFixed(3)})`} opacity={a}>
+  <path d="M-10,0 L10,-8 L4,9 L0,2 Z" fill="#FFFFFF" stroke={DARK} strokeWidth={1.4} strokeLinejoin="round" /><path d="M10,-8 L0,2" stroke={DARK} strokeWidth={1.4} /></g>);
+const CHAT = "#CFE0F6";   // 聊天視窗底色（淡藍）
+// 翻卡用的卡片（外觀同 HudIcTp 的 Card；sy＝上下壓扁的比例，用 cos 模擬往上翻）
+const FCard: React.FC<{ o: Overlay3D; k: number; W: number; Hh: number; sy: number; children: React.ReactNode }> = ({ o, k, W, Hh, sy, children }) => (
+  <div style={{ position: "absolute", left: o.x ?? 64, top: o.y ?? 900, width: W, height: Hh, opacity: k, transform: sy < 0.999 ? `scaleY(${(0.3 + 0.7 * Math.max(0, sy)).toFixed(3)})` : undefined, transformOrigin: "50% 50%" }}>
+    <Card o={{ ...o, x: 0, y: 0 } as Overlay3D} k={1} W={W} Hh={Hh}>{children}</Card>
+  </div>);
+// s10 留言卡 → 念到「下一集」往上翻成下一集卡（同一個位置）。t：kw（泡泡彈出、逐字打字＋游標）、send（按送出→紙飛機飛出、愛心彈出、回覆滑入）、next（翻卡）、ai（「AI 晶片」彈一下）
+const Cta: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 290, kw = "手機晶片", tK = T(o, "kw"), tS = T(o, "send"), tN = T(o, "next"), tA = T(o, "ai");
+  const FL = 5, a1 = Math.min(90, Math.max(0, (f - tN) / FL) * 90), a2 = f < tN + FL ? -90 : Math.min(0, -90 + ((f - tN - FL) / FL) * 90);
+  const pop = tween(f, o.at, 6, EASE.enter), nCh = Math.max(0, Math.min(kw.length, Math.floor((f - tK) / 4) + 1)), typed = f >= tK ? kw.slice(0, nCh) : "", done = f >= tK + 4 * kw.length;
+  const cur = !done && Math.floor(f / 6) % 2 === 0;   // H 審查建議：卡一出現就是輸入框＋閃爍游標（不留空藍框），念到「手機晶片」才開始打字
+  const bx = 120, by = CT + 8, bw = 520, bh = 92, sx = 668, sw = 250;
+  const press = f >= tS && f < tS + 6 ? 0.9 : 1, fly = tween(f, tS + 2, 14, EASE.move), heart = f < tS + 6 ? 0 : (() => { const t = (f - tS - 6) / 30; return Math.min(1, (f - tS - 6) / 4) * (1 + 0.3 * Math.exp(-t / 0.2) * Math.cos(2 * Math.PI * 2.4 * t)); })();
+  const rep = tween(f, tS + 4, 6, EASE.enter), ai = 1 + 0.18 * Math.sin(Math.PI * tween(f, tA, 12, EASE.move));
+  // 關鍵字打完後每 30 幀逐字彈跳一次
+  const chY = (i: number) => (done && f < tN ? -14 * Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, ((f - tK - 4 * kw.length) % 30 - i * 3) / 9)))) : 0);
+  const comment = (<FCard o={o} k={k} W={W} Hh={Hh} sy={Math.cos((a1 * Math.PI) / 180)}><Sv W={W} Hh={Hh}>
+    <rect x={0} y={CT - 4} width={W} height={Hh - CT + 4} fill={CHAT} />
+    <g opacity={pop}><circle cx={64} cy={by + bh / 2} r={38} fill="#DCE6F5" stroke={NAVY} strokeWidth={3} /><circle cx={64} cy={by + bh / 2 - 10} r={13} fill={NAVY} /><path d={`M40,${by + bh / 2 + 28} a24 20 0 0 1 48 0 Z`} fill={NAVY} /></g>
+    <g transform={`translate(${bx} ${by + bh / 2}) scale(${(0.6 + 0.4 * pop).toFixed(3)}) translate(${-bx} ${-(by + bh / 2)})`} opacity={pop}>
+      <path d={`M${bx + 14},${by + bh - 34} L${bx - 16},${by + bh - 6} L${bx + 34},${by + bh - 12} Z`} fill="#FFFFFF" stroke={BLUE} strokeWidth={4} strokeLinejoin="round" />
+      <rect x={bx} y={by} width={bw} height={bh} rx={44} fill="#FFFFFF" stroke={BLUE} strokeWidth={4} />
+      <text x={bx + 34} y={by + 62} style={zh(44, H.text, 900)}>留言「</text>
+      {[...typed].map((ch, i) => <text key={i} x={bx + 166 + i * 48} y={by + 62 + chY(i)} style={zh(44, BLUE, 900)}>{ch}</text>)}
+      {cur ? <rect x={bx + 170 + typed.length * 48} y={by + 22} width={5} height={50} fill={BLUE} /> : null}
+      <text x={bx + 166 + Math.max(typed.length, done ? 4 : typed.length) * 48 + (cur ? 14 : 4)} y={by + 62} style={zh(44, H.text, 900)}>」</text>
+    </g>
+    <g opacity={pop} transform={`translate(${sx + sw / 2} ${by + bh / 2}) scale(${press}) translate(${-(sx + sw / 2)} ${-(by + bh / 2)})`}>
+      <rect x={sx} y={by + 6} width={sw} height={bh - 12} rx={40} fill={f >= tS ? GOLD : "#FFF4DC"} stroke={H.amber} strokeWidth={4} />
+      <text x={sx + 34} y={by + 60} style={zh(38, H.text, 900)}>送出</text>{fly <= 0 ? <Plane x={sx + 190} y={by + bh / 2} r={26} /> : null}
+    </g>
+    {fly > 0 && fly < 1 ? <Plane x={sx + 190 + 200 * fly} y={by + bh / 2 - 60 * fly} r={26} a={1 - fly * 0.8} /> : null}
+    <Heart x={bx + bw - 30} y={by + 4} r={30} s={heart} />
+    <g opacity={rep} transform={`translate(${Math.round(40 * (1 - rep))} 0)`}>
+      <rect x={W - 30 - 560} y={by + bh + 18} width={560} height={84} rx={42} fill="#E7F7EE" stroke={GREEN} strokeWidth={4} />
+      <text x={W - 30 - 530} y={by + bh + 76} style={zh(44, H.text, 900)}>已傳給你：完整解說 ✓</text>
+    </g>
+  </Sv></FCard>);
+  const nx = { ...o, title: "下一集", tag: "預告" } as Overlay3D;
+  const next = (<FCard o={nx} k={k} W={W} Hh={Hh} sy={Math.cos((a2 * Math.PI) / 180)}><Sv W={W} Hh={Hh}>
+    <rect x={0} y={CT - 4} width={W} height={Hh - CT + 4} fill={CHAT} />
+    <g transform={`translate(150 ${CT + 104})`}>
+      {[-1, 1].flatMap((sd) => [-48, -16, 16, 48].map((d) => [<rect key={`h${sd}${d}`} x={d - 7} y={sd * 92 - (sd > 0 ? 18 : 0)} width={14} height={18} fill="#C9A24A" />, <rect key={`v${sd}${d}`} x={sd * 92 - (sd > 0 ? 18 : 0)} y={d - 7} width={18} height={14} fill="#C9A24A" />]))}
+      <rect x={-74} y={-74} width={148} height={148} rx={10} fill={NAVY} stroke={DARK} strokeWidth={4} />
+      <rect x={-50} y={-50} width={100} height={100} fill="none" stroke={CYAN} strokeWidth={4} />
+      <text x={0} y={18} textAnchor="middle" style={zh(52, "#FFFFFF", 900)}>AI</text>
+    </g>
+    <text x={300} y={CT + 70} style={zh(44, H.text, 800)}>下一集：</text>
+    <g transform={`translate(300 ${CT + 168}) scale(${ai.toFixed(3)}) translate(-300 ${-(CT + 168)})`}><text x={300} y={CT + 168} style={zh(92, BLUE, 900)}>AI 晶片</text></g>
+  </Sv></FCard>);
+  return (<>{f < tN + FL && (o as any).half !== "next" ? comment : null}{f >= tN + FL && (o as any).half !== "comment" ? next : null}</>);
+};
 const tween01 = (f: number, a: number, d: number) => Math.max(0, Math.min(1, (f - a) / d));
 export const TypeMobileSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
-  const M: Record<string, React.FC<P>> = { "tm-office": Office, "tm-shelf": Shelf, "tm-boss": Boss, "tm-circuit": Circuit, "tm-note": Note, "tm-mtk": Mtk };
+  const M: Record<string, React.FC<P>> = { "tm-office": Office, "tm-shelf": Shelf, "tm-boss": Boss, "tm-circuit": Circuit, "tm-note": Note, "tm-mtk": Mtk, "tm-q": Quest, "tm-cta": Cta };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };

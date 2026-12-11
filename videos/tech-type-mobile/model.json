@@ -100,6 +100,20 @@
   "h3": "#F59A23",
   "h4": "#F7C232",
   "h5": "#F7DC6F",
+  "tmHt0": "#3B8FE0",
+  "tmHt1": "#2FBF71",
+  "tmHt2": "#F2B632",
+  "tmHt3": "#F08A2B",
+  "tmHt4": "#E5602B",
+  "tmHt5": "#D9363E",
+  "tmHhotC": "#E5484D",
+  "tmHwarmC": "#F59A23",
+  "tmHledC": "#3FC6E0",
+  "tmHfinC": "#C8CED8",
+  "tmHshrC": "#2A303C",
+  "tmHbladeC": "#4A5366",
+  "tmHtubeC": "#FFFFFF",
+  "tmHsilC": "#1E2533",
   "mdmC": "#1FA85E",
   "rfC": "#3D74E0",
   "paC": "#E8761B",
@@ -777,6 +791,135 @@
    "rough": 0.6,
    "metal": 0,
    "opacity": 0.8
+  },
+  "tmHtb0": {
+   "kind": "std",
+   "color": "tmHt0",
+   "emissive": "tmHt0",
+   "ei": 0.6,
+   "rough": 0.5,
+   "metal": 0
+  },
+  "tmHtb1": {
+   "kind": "std",
+   "color": "tmHt1",
+   "emissive": "tmHt1",
+   "ei": 0.6,
+   "rough": 0.5,
+   "metal": 0
+  },
+  "tmHtb2": {
+   "kind": "std",
+   "color": "tmHt2",
+   "emissive": "tmHt2",
+   "ei": 0.6,
+   "rough": 0.5,
+   "metal": 0
+  },
+  "tmHtb3": {
+   "kind": "std",
+   "color": "tmHt3",
+   "emissive": "tmHt3",
+   "ei": 0.6,
+   "rough": 0.5,
+   "metal": 0
+  },
+  "tmHtb4": {
+   "kind": "std",
+   "color": "tmHt4",
+   "emissive": "tmHt4",
+   "ei": 0.6,
+   "rough": 0.5,
+   "metal": 0
+  },
+  "tmHtb5": {
+   "kind": "std",
+   "color": "tmHt5",
+   "emissive": "tmHt5",
+   "ei": 0.6,
+   "rough": 0.5,
+   "metal": 0
+  },
+  "tmHh0": {
+   "kind": "std",
+   "color": "tmHt5",
+   "emissive": "tmHt5",
+   "ei": 0.6,
+   "rough": 0.6,
+   "metal": 0,
+   "opacity": 0.85
+  },
+  "tmHh1": {
+   "kind": "std",
+   "color": "tmHt3",
+   "emissive": "tmHt3",
+   "ei": 0.55,
+   "rough": 0.6,
+   "metal": 0,
+   "opacity": 0.8
+  },
+  "tmHh2": {
+   "kind": "std",
+   "color": "tmHt2",
+   "emissive": "tmHt2",
+   "ei": 0.5,
+   "rough": 0.6,
+   "metal": 0,
+   "opacity": 0.75
+  },
+  "tmHtube": {
+   "kind": "phys",
+   "color": "tmHtubeC",
+   "rough": 0.1,
+   "metal": 0,
+   "clearcoat": 1,
+   "opacity": 0.9,
+   "env": 0.6
+  },
+  "tmHboomM": {
+   "kind": "std",
+   "color": "tmHhotC",
+   "emissive": "tmHhotC",
+   "ei": 1,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "tmHfin": {
+   "kind": "std",
+   "color": "tmHfinC",
+   "rough": 0.3,
+   "metal": 0.85,
+   "env": 0.6
+  },
+  "tmHshr": {
+   "kind": "std",
+   "color": "tmHshrC",
+   "rough": 0.45,
+   "metal": 0.3,
+   "env": 0.3
+  },
+  "tmHblade": {
+   "kind": "std",
+   "color": "tmHbladeC",
+   "rough": 0.4,
+   "metal": 0.2,
+   "env": 0.3
+  },
+  "tmHled": {
+   "kind": "std",
+   "color": "tmHledC",
+   "emissive": "tmHledC",
+   "ei": 0.4,
+   "rough": 0.4,
+   "metal": 0
+  },
+  "tmHsil": {
+   "kind": "std",
+   "color": "tmHsilC",
+   "rough": 0.9,
+   "metal": 0,
+   "opacity": 0.94
   },
   "mdmB": {
    "kind": "std",
@@ -1459,6 +1602,171 @@
     1,
     174.6,
     -1
+   ]
+  },
+  {
+   "id": "tmHBoard",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    5,
+    5,
+    496.6,
+    3
+   ]
+  },
+  {
+   "id": "tmHHeat0",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    3,
+    3,
+    496.6,
+    3
+   ]
+  },
+  {
+   "id": "tmHHeat1",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    3.8,
+    3.8,
+    496.6,
+    3
+   ]
+  },
+  {
+   "id": "tmHHeat2",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    4.6,
+    4.6,
+    496.6,
+    3
+   ]
+  },
+  {
+   "id": "tmHTherm",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1.6,
+    8,
+    493.43,
+    4.6
+   ]
+  },
+  {
+   "id": "tmHS0",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.6,
+    0.8,
+    493.43,
+    2.3
+   ]
+  },
+  {
+   "id": "tmHS1",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.6,
+    0.8,
+    493.43,
+    3.25
+   ]
+  },
+  {
+   "id": "tmHS2",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.6,
+    0.8,
+    493.43,
+    4.199999999999999
+   ]
+  },
+  {
+   "id": "tmHS3",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.6,
+    0.8,
+    493.43,
+    5.1499999999999995
+   ]
+  },
+  {
+   "id": "tmHS4",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.6,
+    0.8,
+    493.43,
+    6.1
+   ]
+  },
+  {
+   "id": "tmHS5",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    0.6,
+    0.8,
+    493.43,
+    7.05
+   ]
+  },
+  {
+   "id": "tmHBoom",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2,
+    1.4,
+    493.43,
+    8.9
+   ]
+  },
+  {
+   "id": "tmHGauge",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    4,
+    4,
+    496.6,
+    8.4
+   ]
+  },
+  {
+   "id": "tmHGpu",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6.4,
+    12,
+    503.6,
+    5.6
+   ]
+  },
+  {
+   "id": "tmHGSil",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6.6,
+    12,
+    503.6,
+    5.6
    ]
   },
   {
@@ -11086,6 +11394,2233 @@
    "mat": "taskG"
   },
   {
+   "id": "tmHPcb",
+   "layer": "tmHBoard",
+   "shape": "box",
+   "size": [
+    4.8,
+    4.8,
+    0.3
+   ],
+   "pos": [
+    496.6,
+    3,
+    -0.15
+   ],
+   "mat": "pcb"
+  },
+  {
+   "id": "tmHChipSub",
+   "layer": "tmHBoard",
+   "shape": "box",
+   "size": [
+    2.6,
+    2.6,
+    0.12
+   ],
+   "pos": [
+    496.6,
+    3,
+    0.06
+   ],
+   "mat": "sub"
+  },
+  {
+   "id": "tmHChipTop",
+   "layer": "tmHBoard",
+   "shape": "box",
+   "size": [
+    2.2,
+    2.2,
+    0.3
+   ],
+   "pos": [
+    496.6,
+    3,
+    0.27
+   ],
+   "mat": "pkg"
+  },
+  {
+   "id": "tmHChipPin1",
+   "layer": "tmHBoard",
+   "shape": "cyl",
+   "size": [
+    0.13,
+    0.02
+   ],
+   "pos": [
+    495.78,
+    3.82,
+    0.43
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "tmHCap",
+   "layer": "tmHBoard",
+   "shape": "box",
+   "size": [
+    0.3,
+    0.18,
+    0.16
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     494.7,
+     4.6,
+     0.08
+    ],
+    [
+     494.7,
+     4.1,
+     0.08
+    ],
+    [
+     494.7,
+     1.9,
+     0.08
+    ],
+    [
+     498.5,
+     1.4,
+     0.08
+    ],
+    [
+     498.5,
+     1.9,
+     0.08
+    ],
+    [
+     498.5,
+     4.2,
+     0.08
+    ]
+   ],
+   "mat": "capB"
+  },
+  {
+   "id": "tmHPmicS",
+   "layer": "tmHBoard",
+   "shape": "box",
+   "size": [
+    0.7,
+    0.7,
+    0.05
+   ],
+   "pos": [
+    498.5,
+    4.9,
+    0.025
+   ],
+   "mat": "sub"
+  },
+  {
+   "id": "tmHPmicT",
+   "layer": "tmHBoard",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.6,
+    0.2
+   ],
+   "pos": [
+    498.5,
+    4.9,
+    0.15
+   ],
+   "mat": "pkg"
+  },
+  {
+   "id": "tmHTr0",
+   "layer": "tmHBoard",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.1,
+    0.02
+   ],
+   "pos": [
+    494.775,
+    3,
+    0.01
+   ],
+   "mat": "cu"
+  },
+  {
+   "id": "tmHTr1",
+   "layer": "tmHBoard",
+   "shape": "box",
+   "size": [
+    0.95,
+    0.1,
+    0.02
+   ],
+   "pos": [
+    498.425,
+    3.4,
+    0.01
+   ],
+   "mat": "cu"
+  },
+  {
+   "id": "tmHTr2",
+   "layer": "tmHBoard",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.95,
+    0.02
+   ],
+   "pos": [
+    496.6,
+    1.175,
+    0.01
+   ],
+   "mat": "cu"
+  },
+  {
+   "id": "tmHTr3",
+   "layer": "tmHBoard",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.95,
+    0.02
+   ],
+   "pos": [
+    497.1,
+    4.825,
+    0.01
+   ],
+   "mat": "cu"
+  },
+  {
+   "id": "tmHHeat0R",
+   "layer": "tmHHeat0",
+   "shape": "ring",
+   "size": [
+    3,
+    3,
+    0.04
+   ],
+   "r": 0.2,
+   "wall": 0.28,
+   "pos": [
+    496.6,
+    3,
+    0.04
+   ],
+   "mat": "tmHh0"
+  },
+  {
+   "id": "tmHHeat1R",
+   "layer": "tmHHeat1",
+   "shape": "ring",
+   "size": [
+    3.8,
+    3.8,
+    0.04
+   ],
+   "r": 0.2,
+   "wall": 0.36,
+   "pos": [
+    496.6,
+    3,
+    0.04
+   ],
+   "mat": "tmHh1"
+  },
+  {
+   "id": "tmHHeat2R",
+   "layer": "tmHHeat2",
+   "shape": "ring",
+   "size": [
+    4.6,
+    4.6,
+    0.04
+   ],
+   "r": 0.2,
+   "wall": 0.36,
+   "pos": [
+    496.6,
+    3,
+    0.04
+   ],
+   "mat": "tmHh2"
+  },
+  {
+   "id": "tmHTube",
+   "layer": "tmHTherm",
+   "shape": "ring",
+   "size": [
+    1.1,
+    6.6,
+    0.3
+   ],
+   "r": 0.5,
+   "wall": 0.16,
+   "pos": [
+    493.43,
+    4.95,
+    0
+   ],
+   "mat": "icInk"
+  },
+  {
+   "id": "tmHTubeIn",
+   "layer": "tmHTherm",
+   "shape": "slab",
+   "size": [
+    0.8,
+    6.3,
+    0.1
+   ],
+   "r": 0.38,
+   "pos": [
+    493.43,
+    4.95,
+    -0.1
+   ],
+   "mat": "tmHtube"
+  },
+  {
+   "id": "tmHBulb",
+   "layer": "tmHTherm",
+   "shape": "sphere",
+   "size": [
+    0.72
+   ],
+   "pos": [
+    493.43,
+    1.15,
+    0
+   ],
+   "mat": "tmHtb5"
+  },
+  {
+   "id": "tmHSeg0",
+   "layer": "tmHS0",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.8,
+    0.17
+   ],
+   "pos": [
+    493.43,
+    2.4,
+    0.035
+   ],
+   "mat": "tmHtb0"
+  },
+  {
+   "id": "tmHSeg1",
+   "layer": "tmHS1",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.8,
+    0.17
+   ],
+   "pos": [
+    493.43,
+    3.35,
+    0.035
+   ],
+   "mat": "tmHtb1"
+  },
+  {
+   "id": "tmHSeg2",
+   "layer": "tmHS2",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.8,
+    0.17
+   ],
+   "pos": [
+    493.43,
+    4.3,
+    0.035
+   ],
+   "mat": "tmHtb2"
+  },
+  {
+   "id": "tmHSeg3",
+   "layer": "tmHS3",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.8,
+    0.17
+   ],
+   "pos": [
+    493.43,
+    5.25,
+    0.035
+   ],
+   "mat": "tmHtb3"
+  },
+  {
+   "id": "tmHSeg4",
+   "layer": "tmHS4",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.8,
+    0.17
+   ],
+   "pos": [
+    493.43,
+    6.2,
+    0.035
+   ],
+   "mat": "tmHtb4"
+  },
+  {
+   "id": "tmHSeg5",
+   "layer": "tmHS5",
+   "shape": "box",
+   "size": [
+    0.6,
+    0.8,
+    0.17
+   ],
+   "pos": [
+    493.43,
+    7.15,
+    0.035
+   ],
+   "mat": "tmHtb5"
+  },
+  {
+   "id": "tmHRay0",
+   "layer": "tmHBoom",
+   "shape": "box",
+   "size": [
+    0.26,
+    0.6,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "pos": [
+    494.253,
+    8.825,
+    0.1
+   ],
+   "mat": "tmHboomM"
+  },
+  {
+   "id": "tmHRay1",
+   "layer": "tmHBoom",
+   "shape": "box",
+   "size": [
+    0.26,
+    0.6,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "pos": [
+    493.905,
+    9.173,
+    0.1
+   ],
+   "mat": "tmHboomM"
+  },
+  {
+   "id": "tmHRay2",
+   "layer": "tmHBoom",
+   "shape": "box",
+   "size": [
+    0.26,
+    0.6,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    493.43,
+    9.3,
+    0.1
+   ],
+   "mat": "tmHboomM"
+  },
+  {
+   "id": "tmHRay3",
+   "layer": "tmHBoom",
+   "shape": "box",
+   "size": [
+    0.26,
+    0.6,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "pos": [
+    492.955,
+    9.173,
+    0.1
+   ],
+   "mat": "tmHboomM"
+  },
+  {
+   "id": "tmHRay4",
+   "layer": "tmHBoom",
+   "shape": "box",
+   "size": [
+    0.26,
+    0.6,
+    0.1
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "pos": [
+    492.607,
+    8.825,
+    0.1
+   ],
+   "mat": "tmHboomM"
+  },
+  {
+   "id": "tmHClkRing",
+   "layer": "tmHGauge",
+   "shape": "tube",
+   "size": [
+    1.9,
+    1.66,
+    0.3
+   ],
+   "pos": [
+    496.6,
+    8.4,
+    0
+   ],
+   "mat": "icInk"
+  },
+  {
+   "id": "tmHClkFace",
+   "layer": "tmHGauge",
+   "shape": "cyl",
+   "size": [
+    1.66,
+    0.1
+   ],
+   "pos": [
+    496.6,
+    8.4,
+    -0.05
+   ],
+   "mat": "paperW"
+  },
+  {
+   "id": "tmHTick0",
+   "layer": "tmHGauge",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.42,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -110
+   ],
+   "pos": [
+    495.331,
+    7.938,
+    0.05
+   ],
+   "mat": "icInk"
+  },
+  {
+   "id": "tmHTick1",
+   "layer": "tmHGauge",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.42,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -73.3
+   ],
+   "pos": [
+    495.307,
+    8.788,
+    0.05
+   ],
+   "mat": "icInk"
+  },
+  {
+   "id": "tmHTick2",
+   "layer": "tmHGauge",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.42,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -36.6
+   ],
+   "pos": [
+    495.795,
+    9.484,
+    0.05
+   ],
+   "mat": "icInk"
+  },
+  {
+   "id": "tmHTick3",
+   "layer": "tmHGauge",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.42,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    0.1
+   ],
+   "pos": [
+    496.602,
+    9.75,
+    0.05
+   ],
+   "mat": "icInk"
+  },
+  {
+   "id": "tmHTick4",
+   "layer": "tmHGauge",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.42,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    36.8
+   ],
+   "pos": [
+    497.409,
+    9.481,
+    0.05
+   ],
+   "mat": "icInk"
+  },
+  {
+   "id": "tmHTick5",
+   "layer": "tmHGauge",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.42,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    73.5
+   ],
+   "pos": [
+    497.894,
+    8.783,
+    0.05
+   ],
+   "mat": "taskG"
+  },
+  {
+   "id": "tmHTick6",
+   "layer": "tmHGauge",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.42,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    110.2
+   ],
+   "pos": [
+    497.867,
+    7.934,
+    0.05
+   ],
+   "mat": "taskG"
+  },
+  {
+   "id": "tmHNeedle",
+   "layer": "tmHGauge",
+   "shape": "box",
+   "size": [
+    0.22,
+    1.3,
+    0.06
+   ],
+   "rot": [
+    0,
+    0,
+    -50
+   ],
+   "pos": [
+    497.1,
+    8.82,
+    0.1
+   ],
+   "mat": "taskG"
+  },
+  {
+   "id": "tmHHub",
+   "layer": "tmHGauge",
+   "shape": "sphere",
+   "size": [
+    0.2
+   ],
+   "pos": [
+    496.6,
+    8.4,
+    0.12
+   ],
+   "mat": "icInk"
+  },
+  {
+   "id": "tmHGPcb",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    5.5,
+    10.6,
+    0.12
+   ],
+   "pos": [
+    503.6,
+    5.5,
+    -0.56
+   ],
+   "mat": "pcb"
+  },
+  {
+   "id": "tmHGTab",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.6,
+    3.6,
+    0.12
+   ],
+   "pos": [
+    500.6,
+    8.65,
+    -0.56
+   ],
+   "mat": "pcb"
+  },
+  {
+   "id": "tmHGFin0",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.43,
+    0.22,
+    0.04
+   ],
+   "pos": [
+    500.565,
+    7.11,
+    -0.48
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tmHGFin1",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.43,
+    0.22,
+    0.04
+   ],
+   "pos": [
+    500.565,
+    7.44,
+    -0.48
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tmHGFin2",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.43,
+    0.22,
+    0.04
+   ],
+   "pos": [
+    500.565,
+    7.77,
+    -0.48
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tmHGFin3",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.43,
+    0.22,
+    0.04
+   ],
+   "pos": [
+    500.565,
+    8.1,
+    -0.48
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tmHGFin4",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.43,
+    0.22,
+    0.04
+   ],
+   "pos": [
+    500.565,
+    8.43,
+    -0.48
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tmHGFin5",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.43,
+    0.22,
+    0.04
+   ],
+   "pos": [
+    500.565,
+    8.76,
+    -0.48
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tmHGFin6",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.43,
+    0.22,
+    0.04
+   ],
+   "pos": [
+    500.565,
+    9.09,
+    -0.48
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tmHGFin8",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.43,
+    0.22,
+    0.04
+   ],
+   "pos": [
+    500.565,
+    9.75,
+    -0.48
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tmHGFin9",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.43,
+    0.22,
+    0.04
+   ],
+   "pos": [
+    500.565,
+    10.08,
+    -0.48
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tmHGSink0",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    0.79,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink1",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    1.03,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink2",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    1.27,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink3",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    1.51,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink4",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    1.75,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink5",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    1.99,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink6",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    2.23,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink7",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    2.47,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink8",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    2.71,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink9",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    2.95,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink10",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    3.19,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink11",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    3.43,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink12",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    3.67,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink13",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    3.91,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink14",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    4.15,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink15",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    4.39,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink16",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    4.63,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink17",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    4.87,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink18",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    5.11,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink19",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    5.35,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink20",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    5.59,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink21",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    5.83,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink22",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    6.07,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink23",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    6.31,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink24",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    6.55,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink25",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    6.79,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink26",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    7.03,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink27",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    7.27,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink28",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    7.51,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink29",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    7.75,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink30",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    7.99,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink31",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    8.23,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink32",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    8.47,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink33",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    8.71,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink34",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    8.95,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink35",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    9.19,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink36",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    9.43,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink37",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    9.67,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink38",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    9.91,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGSink39",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    4.8,
+    0.08,
+    0.55
+   ],
+   "pos": [
+    503.6,
+    10.15,
+    -0.225
+   ],
+   "mat": "tmHfin"
+  },
+  {
+   "id": "tmHGShroud",
+   "layer": "tmHGpu",
+   "shape": "ring",
+   "size": [
+    5.4,
+    10.6,
+    0.5
+   ],
+   "r": 0.4,
+   "wall": 0.36,
+   "pos": [
+    503.6,
+    5.5,
+    0.3
+   ],
+   "mat": "tmHshr"
+  },
+  {
+   "id": "tmHGMid",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    5,
+    0.4,
+    0.5
+   ],
+   "pos": [
+    503.6,
+    5.5,
+    0.3
+   ],
+   "mat": "tmHshr"
+  },
+  {
+   "id": "tmHGLed",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.2,
+    8.6,
+    0.2
+   ],
+   "pos": [
+    506.1,
+    5.5,
+    0.5
+   ],
+   "mat": "tmHled"
+  },
+  {
+   "id": "tmHGPwr",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.55,
+    1.8,
+    0.72
+   ],
+   "pos": [
+    506.625,
+    9.1,
+    -0.26
+   ],
+   "mat": "rubber"
+  },
+  {
+   "id": "tmHGPin",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.16,
+    0.16,
+    0.1
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     506.5,
+     8.45,
+     0.13
+    ],
+    [
+     506.75,
+     8.45,
+     0.13
+    ],
+    [
+     506.5,
+     8.87,
+     0.13
+    ],
+    [
+     506.75,
+     8.87,
+     0.13
+    ],
+    [
+     506.5,
+     9.29,
+     0.13
+    ],
+    [
+     506.75,
+     9.29,
+     0.13
+    ],
+    [
+     506.5,
+     9.71,
+     0.13
+    ],
+    [
+     506.75,
+     9.71,
+     0.13
+    ]
+   ],
+   "mat": "padAu"
+  },
+  {
+   "id": "tmHGBrk",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    5.9,
+    0.45,
+    1.2
+   ],
+   "pos": [
+    503.45,
+    11.025,
+    -0.15
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "tmHGVent0",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.21,
+    0.03
+   ],
+   "pos": [
+    501.425,
+    11.025,
+    0.465
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tmHGVent1",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.21,
+    0.03
+   ],
+   "pos": [
+    502.225,
+    11.025,
+    0.465
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tmHGVent2",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.21,
+    0.03
+   ],
+   "pos": [
+    503.025,
+    11.025,
+    0.465
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tmHGVent3",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.21,
+    0.03
+   ],
+   "pos": [
+    503.825,
+    11.025,
+    0.465
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tmHGVent4",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.21,
+    0.03
+   ],
+   "pos": [
+    504.625,
+    11.025,
+    0.465
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tmHGVent5",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.21,
+    0.03
+   ],
+   "pos": [
+    505.425,
+    11.025,
+    0.465
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tmHSilBody",
+   "layer": "tmHGSil",
+   "shape": "slab",
+   "size": [
+    5.5,
+    10.7,
+    0.06
+   ],
+   "r": 0.45,
+   "pos": [
+    503.6,
+    5.5,
+    0.82
+   ],
+   "mat": "tmHsil"
+  },
+  {
+   "id": "tmHSilBrk",
+   "layer": "tmHGSil",
+   "shape": "box",
+   "size": [
+    5.9,
+    0.45,
+    0.06
+   ],
+   "pos": [
+    503.45,
+    11.025,
+    0.82
+   ],
+   "mat": "tmHsil"
+  },
+  {
+   "id": "tmHSilTab",
+   "layer": "tmHGSil",
+   "shape": "box",
+   "size": [
+    0.6,
+    3.6,
+    0.06
+   ],
+   "pos": [
+    500.6,
+    8.65,
+    0.82
+   ],
+   "mat": "tmHsil"
+  },
+  {
+   "id": "tmHSilPwr",
+   "layer": "tmHGSil",
+   "shape": "box",
+   "size": [
+    0.6,
+    1.8,
+    0.06
+   ],
+   "pos": [
+    506.6,
+    9.1,
+    0.82
+   ],
+   "mat": "tmHsil"
+  },
+  {
+   "id": "tmHGFanRing0",
+   "layer": "tmHGpu",
+   "shape": "tube",
+   "size": [
+    2.3,
+    2.08,
+    0.35
+   ],
+   "pos": [
+    503.6,
+    2.85,
+    0.35
+   ],
+   "mat": "tmHshr"
+  },
+  {
+   "id": "tmHGHub0",
+   "layer": "tmHGpu",
+   "shape": "cyl",
+   "size": [
+    0.62,
+    0.3
+   ],
+   "pos": [
+    503.6,
+    2.85,
+    0.45
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tmHGCap0",
+   "layer": "tmHGpu",
+   "shape": "cyl",
+   "size": [
+    0.32,
+    0.05
+   ],
+   "pos": [
+    503.6,
+    2.85,
+    0.62
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "tmHGBlade0_0",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    12
+   ],
+   "pos": [
+    504.88,
+    2.85,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
+   "id": "tmHGBlade0_1",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    63.429
+   ],
+   "pos": [
+    504.398,
+    3.851,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
+   "id": "tmHGBlade0_2",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    114.857
+   ],
+   "pos": [
+    503.315,
+    4.098,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
+   "id": "tmHGBlade0_3",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    166.286
+   ],
+   "pos": [
+    502.447,
+    3.405,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
+   "id": "tmHGBlade0_4",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    217.714
+   ],
+   "pos": [
+    502.447,
+    2.295,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
+   "id": "tmHGBlade0_5",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    269.143
+   ],
+   "pos": [
+    503.315,
+    1.602,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
+   "id": "tmHGBlade0_6",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    320.571
+   ],
+   "pos": [
+    504.398,
+    1.849,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
+   "id": "tmHGFanRing1",
+   "layer": "tmHGpu",
+   "shape": "tube",
+   "size": [
+    2.3,
+    2.08,
+    0.35
+   ],
+   "pos": [
+    503.6,
+    8.15,
+    0.35
+   ],
+   "mat": "tmHshr"
+  },
+  {
+   "id": "tmHGHub1",
+   "layer": "tmHGpu",
+   "shape": "cyl",
+   "size": [
+    0.62,
+    0.3
+   ],
+   "pos": [
+    503.6,
+    8.15,
+    0.45
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tmHGCap1",
+   "layer": "tmHGpu",
+   "shape": "cyl",
+   "size": [
+    0.32,
+    0.05
+   ],
+   "pos": [
+    503.6,
+    8.15,
+    0.62
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "tmHGBlade1_0",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    32
+   ],
+   "pos": [
+    504.803,
+    8.588,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
+   "id": "tmHGBlade1_1",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    83.429
+   ],
+   "pos": [
+    504.008,
+    9.363,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
+   "id": "tmHGBlade1_2",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    134.857
+   ],
+   "pos": [
+    502.906,
+    9.225,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
+   "id": "tmHGBlade1_3",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    186.286
+   ],
+   "pos": [
+    502.326,
+    8.277,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
+   "id": "tmHGBlade1_4",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    237.714
+   ],
+   "pos": [
+    502.706,
+    7.234,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
+   "id": "tmHGBlade1_5",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    289.143
+   ],
+   "pos": [
+    503.759,
+    6.88,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
+   "id": "tmHGBlade1_6",
+   "layer": "tmHGpu",
+   "shape": "box",
+   "size": [
+    1.3,
+    0.5,
+    0.05
+   ],
+   "rot": [
+    14,
+    0,
+    340.571
+   ],
+   "pos": [
+    504.692,
+    7.483,
+    0.4
+   ],
+   "mat": "tmHblade"
+  },
+  {
    "id": "wPhBack",
    "layer": "wPhone",
    "shape": "slab",
@@ -14453,6 +16988,36 @@
    "dx": -60,
    "dy": 110
   },
+  "tmHChip": {
+   "layer": "tmHBoard",
+   "p": [
+    495.5,
+    4.1,
+    0.42
+   ],
+   "dx": -60,
+   "dy": -60
+  },
+  "tmHGauge": {
+   "layer": "tmHGauge",
+   "p": [
+    497.8,
+    9.6,
+    0.1
+   ],
+   "dx": 60,
+   "dy": -60
+  },
+  "tmHGpu": {
+   "layer": "tmHGpu",
+   "p": [
+    501.29999999999995,
+    10.4,
+    0.95
+   ],
+   "dx": -60,
+   "dy": -60
+  },
   "wMdm": {
    "layer": "wBoard",
    "p": [
@@ -15509,6 +18074,201 @@
    "angle": 110,
    "hold": true
   },
+  "tmHChipHot": {
+   "type": "pulse",
+   "parts": [
+    "tmHChipTop",
+    "tmHChipSub"
+   ],
+   "color": "tmHhotC",
+   "glow": 1,
+   "steady": true,
+   "halo": 0.9
+  },
+  "tmHRipple": {
+   "type": "wave",
+   "from": {
+    "layer": "tmHBoard",
+    "p": [
+     496.6,
+     3,
+     0.5
+    ]
+   },
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "reach": 0.1,
+   "count": 3,
+   "r0": 1.4,
+   "spread": 14,
+   "rate": 0.9,
+   "color": "tmHwarmC",
+   "width": 0.12
+  },
+  "tmHFlash": {
+   "type": "pulse",
+   "parts": [
+    "tmHSeg4",
+    "tmHSeg5",
+    "tmHBulb",
+    "tmHTube",
+    "tmHRay0",
+    "tmHRay1",
+    "tmHRay2",
+    "tmHRay3",
+    "tmHRay4"
+   ],
+   "color": "tmHhotC",
+   "glow": 1,
+   "freq": 4,
+   "halo": 0.8
+  },
+  "tmHNeedle": {
+   "type": "rotate",
+   "parts": [
+    "tmHNeedle"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "pivot": [
+    496.6,
+    8.4,
+    0.1
+   ],
+   "angle": 110,
+   "hold": true
+  },
+  "tmHShake": {
+   "type": "vibrate",
+   "parts": [
+    "tmHChipTop",
+    "tmHChipSub",
+    "tmHChipPin1"
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "amp": 0.08,
+   "freq": 9
+  },
+  "tmHFan": {
+   "type": "rotate",
+   "parts": [
+    "tmHGBlade0_0",
+    "tmHGBlade0_1",
+    "tmHGBlade0_2",
+    "tmHGBlade0_3",
+    "tmHGBlade0_4",
+    "tmHGBlade0_5",
+    "tmHGBlade0_6",
+    "tmHGBlade1_0",
+    "tmHGBlade1_1",
+    "tmHGBlade1_2",
+    "tmHGBlade1_3",
+    "tmHGBlade1_4",
+    "tmHGBlade1_5",
+    "tmHGBlade1_6"
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "pivots": {
+    "tmHGBlade0_0": [
+     503.6,
+     2.85,
+     0.4
+    ],
+    "tmHGBlade0_1": [
+     503.6,
+     2.85,
+     0.4
+    ],
+    "tmHGBlade0_2": [
+     503.6,
+     2.85,
+     0.4
+    ],
+    "tmHGBlade0_3": [
+     503.6,
+     2.85,
+     0.4
+    ],
+    "tmHGBlade0_4": [
+     503.6,
+     2.85,
+     0.4
+    ],
+    "tmHGBlade0_5": [
+     503.6,
+     2.85,
+     0.4
+    ],
+    "tmHGBlade0_6": [
+     503.6,
+     2.85,
+     0.4
+    ],
+    "tmHGBlade1_0": [
+     503.6,
+     8.15,
+     0.4
+    ],
+    "tmHGBlade1_1": [
+     503.6,
+     8.15,
+     0.4
+    ],
+    "tmHGBlade1_2": [
+     503.6,
+     8.15,
+     0.4
+    ],
+    "tmHGBlade1_3": [
+     503.6,
+     8.15,
+     0.4
+    ],
+    "tmHGBlade1_4": [
+     503.6,
+     8.15,
+     0.4
+    ],
+    "tmHGBlade1_5": [
+     503.6,
+     8.15,
+     0.4
+    ],
+    "tmHGBlade1_6": [
+     503.6,
+     8.15,
+     0.4
+    ]
+   },
+   "rps": 1.4,
+   "rampSpin": true
+  },
+  "tmHGLit": {
+   "type": "pulse",
+   "parts": [
+    "tmHGLed",
+    "tmHGFanRing0",
+    "tmHGFanRing1"
+   ],
+   "color": "tmHledC",
+   "glow": 0.8,
+   "freq": 1,
+   "halo": 0.5
+  },
   "wLitMdm": {
    "type": "pulse",
    "parts": [
@@ -16028,6 +18788,12 @@
   },
   "H": {
    "X": 180
+  },
+  "HH": {
+   "X": 500,
+   "CX": 496.6,
+   "CY": 3,
+   "GC": 503.6
   },
   "W": {
    "X": 320,

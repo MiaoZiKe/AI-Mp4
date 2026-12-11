@@ -909,6 +909,118 @@
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 6
+     },
+     {
+      "layer": "tmHGpu",
+      "at": "s1:start-40",
+      "until": "s9:why",
+      "opacity": 0.18,
+      "dur": 1
+     },
+     {
+      "layer": "tmHGSil",
+      "at": "s1:start-40",
+      "until": "s9:why",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tmHGSil",
+      "at": "s9:gpu-4",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "tmHS0",
+      "at": "s1:start-40",
+      "until": "s9:train+0",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHS1",
+      "at": "s1:start-40",
+      "until": "s9:train+3",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHS2",
+      "at": "s1:start-40",
+      "until": "s9:train+6",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHS3",
+      "at": "s1:start-40",
+      "until": "s9:train+9",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHS4",
+      "at": "s1:start-40",
+      "until": "s9:train+12",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHS5",
+      "at": "s1:start-40",
+      "until": "s9:train+15",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHBoom",
+      "at": "s1:start-40",
+      "until": "s9:train+18",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHHeat0",
+      "at": "s1:start-40",
+      "until": "s9:train+4",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "tmHHeat1",
+      "at": "s1:start-40",
+      "until": "s9:train+10",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "tmHHeat2",
+      "at": "s1:start-40",
+      "until": "s9:train+16",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "tmHBoom",
+      "at": "s10:start+6",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 16
+     },
+     {
+      "layer": "tmHHeat2",
+      "at": "s10:start+6",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 16
+     },
+     {
+      "layer": "tmHHeat1",
+      "at": "s10:start+6",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 16
      }
     ]
    },
@@ -2423,25 +2535,136 @@
     ],
     "shot": [
      {
-      "at": "start",
+      "at": "start-2",
       "dur": 1,
-      "x": 0.0,
-      "y": 1.6,
-      "d": 42.7,
-      "elev": 58
+      "x": 497.3,
+      "y": 5.3,
+      "d": 32.0,
+      "elev": 4
+     },
+     {
+      "at": "start",
+      "dur": 90,
+      "x": 497.3,
+      "y": 5.3,
+      "d": 30.72,
+      "elev": 4
+     },
+     {
+      "at": "why",
+      "dur": 1,
+      "x": 499.7,
+      "y": 5.6,
+      "d": 48.0,
+      "elev": 4
+     },
+     {
+      "at": "why+1",
+      "dur": 60,
+      "x": 499.7,
+      "y": 5.6,
+      "d": 45.6,
+      "elev": 4
      }
     ],
     "run": [
      {
-      "id": "aSocGlow",
-      "at": "start",
-      "ramp": 12,
+      "id": "tmHChipHot",
+      "at": "train+2",
+      "ramp": 6,
+      "until": "s10:start+20"
+     },
+     {
+      "id": "tmHRipple",
+      "at": "train+6",
+      "ramp": 8,
+      "until": "s10:start+10"
+     },
+     {
+      "id": "tmHFlash",
+      "at": "train+18",
+      "ramp": 4,
       "until": "s10:start"
+     },
+     {
+      "id": "tmHNeedle",
+      "at": "cant",
+      "ramp": 14
+     },
+     {
+      "id": "tmHShake",
+      "at": "cant",
+      "ramp": 4,
+      "until": "cant+18"
+     },
+     {
+      "id": "tmHFan",
+      "at": "gpu",
+      "ramp": 10
+     },
+     {
+      "id": "tmHGLit",
+      "at": "gpu",
+      "ramp": 6
      }
     ],
-    "labels": [],
-    "overlay": [],
-    "_佔位": "段落 B–H 尚未製作"
+    "labels": [
+     {
+      "part": "tmHChip",
+      "text": "主晶片（示意）",
+      "en": "Phone main chip",
+      "color": "amber",
+      "at": "start",
+      "until": "start+45",
+      "cut": true,
+      "xy": [
+       800,
+       1000
+      ]
+     },
+     {
+      "part": "tmHGauge",
+      "text": "時脈（示意）",
+      "en": "Clock speed",
+      "color": "amber",
+      "at": "cant-18",
+      "until": "cant+27",
+      "cut": true,
+      "xy": [
+       810,
+       520
+      ]
+     },
+     {
+      "part": "tmHGpu",
+      "text": "顯示卡（示意）",
+      "en": "Graphics card",
+      "color": "amber",
+      "at": "why+1",
+      "until": "s10:start+6",
+      "cut": true,
+      "xy": [
+       330,
+       395
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tm-q",
+      "at": "why+1",
+      "until": "s10:start-5",
+      "x": 430,
+      "y": 1150,
+      "w": 220,
+      "h": 220,
+      "avoid": false,
+      "title": "",
+      "tag": "",
+      "cut": true
+     }
+    ]
    },
    "durationSec": 5.32,
    "holdSec": 0.55,
@@ -2496,25 +2719,76 @@
     ],
     "shot": [
      {
-      "at": "start",
-      "dur": 1,
-      "x": 0.0,
-      "y": 1.6,
-      "d": 42.7,
-      "elev": 58
+      "at": "start+12",
+      "dur": 130,
+      "x": 500.1,
+      "y": 2.5,
+      "d": 46.56,
+      "elev": 4
      }
     ],
-    "run": [
-     {
-      "id": "aSocGlow",
-      "at": "start",
-      "ramp": 12,
-      "until": "s11:start"
-     }
-    ],
+    "run": [],
     "labels": [],
-    "overlay": [],
-    "_佔位": "段落 B–H 尚未製作"
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tm-cta",
+      "at": "start-4",
+      "until": "next+5",
+      "x": 64,
+      "y": 1100,
+      "w": 952,
+      "h": 290,
+      "avoid": false,
+      "title": "留言關鍵字，拿完整解說",
+      "tag": "互動",
+      "cut": true,
+      "t": {
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       },
+       "next": {
+        "at": "next"
+       },
+       "ai": {
+        "at": "ai"
+       }
+      },
+      "half": "comment"
+     },
+     {
+      "type": "section",
+      "kind": "tm-cta",
+      "at": "next+5",
+      "until": "s11:start+6",
+      "x": 64,
+      "y": 1100,
+      "w": 952,
+      "h": 290,
+      "avoid": false,
+      "title": "下一集",
+      "tag": "預告",
+      "cut": true,
+      "t": {
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       },
+       "next": {
+        "at": "next"
+       },
+       "ai": {
+        "at": "ai"
+       }
+      },
+      "half": "next"
+     }
+    ]
    },
    "durationSec": 5.12,
    "holdSec": 0.55,
@@ -2524,7 +2798,7 @@
    "id": "s11",
    "beat": "end",
    "silent": true,
-   "durationSec": 3.2,
+   "durationSec": 3.6,
    "subtitle": {
     "zh": "",
     "en": ""
@@ -2543,7 +2817,10 @@
      ],
      "comment": "手機晶片",
      "bubble": true,
-     "logoAnim": "transparent"
+     "logoAnim": "transparent",
+     "at": "s10:end+8",
+     "commentTail": "完整解說",
+     "replyAlign": "center"
     }
    }
   }
