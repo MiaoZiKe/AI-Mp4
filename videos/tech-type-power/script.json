@@ -236,7 +236,7 @@
      {
       "layer": "dBack",
       "at": "s4:start+0",
-      "until": "s4:start+187",
+      "until": "s11:start+400",
       "dur": 10,
       "dx": 3.983,
       "dz": 3.342
@@ -244,7 +244,7 @@
      {
       "layer": "dBatt",
       "at": "s4:start+1",
-      "until": "s4:start+186",
+      "until": "s11:start+400",
       "dur": 10,
       "dx": 1.992,
       "dz": 1.671
@@ -252,7 +252,7 @@
      {
       "layer": "dBoard",
       "at": "s4:start+2",
-      "until": "s4:start+185",
+      "until": "s11:start+400",
       "dur": 10,
       "dx": -1.992,
       "dz": -1.671
@@ -260,7 +260,7 @@
      {
       "layer": "dScr",
       "at": "s4:start+3",
-      "until": "s4:start+184",
+      "until": "s11:start+400",
       "dur": 10,
       "dx": -3.983,
       "dz": -3.342
@@ -268,7 +268,7 @@
      {
       "layer": "dOlBack",
       "at": "s4:start+0",
-      "until": "s4:start+187",
+      "until": "s11:start+400",
       "dur": 10,
       "dx": 3.983,
       "dz": 3.342
@@ -276,7 +276,7 @@
      {
       "layer": "dOlScr",
       "at": "s4:start+3",
-      "until": "s4:start+184",
+      "until": "s11:start+400",
       "dur": 10,
       "dx": -3.983,
       "dz": -3.342
@@ -284,7 +284,7 @@
      {
       "layer": "dOlBatt",
       "at": "s4:start+1",
-      "until": "s4:start+186",
+      "until": "s11:start+400",
       "dur": 10,
       "dx": 1.992,
       "dz": 1.671
@@ -292,7 +292,7 @@
      {
       "layer": "dOlBoard",
       "at": "s4:start+2",
-      "until": "s4:start+185",
+      "until": "s11:start+400",
       "dur": 10,
       "dx": -1.992,
       "dz": -1.671
@@ -324,6 +324,27 @@
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
+     },
+     {
+      "layer": "dBatt",
+      "at": "s4:start+4",
+      "until": "s4:start+64",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dBoard",
+      "at": "s4:start+4",
+      "until": "s4:start+64",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dShield",
+      "at": "s4:start+4",
+      "until": "s4:start+64",
+      "opacity": 0.55,
+      "dur": 4
      },
      {
       "layer": "dOlBatt",
@@ -340,6 +361,34 @@
       "dur": 1
      },
      {
+      "layer": "dBack",
+      "at": "s4:start+64",
+      "until": "s4:start+124",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dScr",
+      "at": "s4:start+64",
+      "until": "s4:start+124",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dBoard",
+      "at": "s4:start+64",
+      "until": "s4:start+124",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dShield",
+      "at": "s4:start+64",
+      "until": "s4:start+124",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
       "layer": "dOlBoard",
       "at": "s1:start-40",
       "until": "s4:start+124",
@@ -363,143 +412,199 @@
      {
       "layer": "dOlShield",
       "at": "s4:start+184",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBack",
+      "at": "s4:start+124",
+      "until": "s4:start+184",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dScr",
+      "at": "s4:start+124",
+      "until": "s4:start+184",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "dBatt",
+      "at": "s4:start+124",
+      "until": "s4:start+184",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "eMold",
+      "at": "s4:start+184",
+      "until": "s4:start+311",
+      "dur": 10,
+      "dx": 3.332,
+      "dz": 2.796
+     },
+     {
+      "layer": "eDie",
+      "at": "s4:start+185",
+      "until": "s4:start+310",
+      "dur": 10,
+      "dx": 1.034,
+      "dz": 0.868
+     },
+     {
+      "layer": "eSub",
+      "at": "s4:start+186",
+      "until": "s4:start+309",
+      "dur": 10,
+      "dx": -1.149,
+      "dz": -0.964
+     },
+     {
+      "layer": "eBall",
+      "at": "s4:start+187",
+      "until": "s4:start+308",
+      "dur": 10,
+      "dx": -2.298,
+      "dz": -1.928
+     },
+     {
+      "layer": "eOlMold",
+      "at": "s4:start+184",
+      "until": "s4:start+311",
+      "dur": 10,
+      "dx": 3.332,
+      "dz": 2.796
+     },
+     {
+      "layer": "eOlDie",
+      "at": "s4:start+185",
+      "until": "s4:start+310",
+      "dur": 10,
+      "dx": 1.034,
+      "dz": 0.868
+     },
+     {
+      "layer": "eOlSub",
+      "at": "s4:start+186",
+      "until": "s4:start+309",
+      "dur": 10,
+      "dx": -1.149,
+      "dz": -0.964
+     },
+     {
+      "layer": "eOlBall",
+      "at": "s4:start+187",
+      "until": "s4:start+308",
+      "dur": 10,
+      "dx": -2.298,
+      "dz": -1.928
+     },
+     {
+      "layer": "eOlMold",
+      "at": "s1:start-40",
+      "until": "s4:start+186",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlMold",
+      "at": "s4:start+248",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlDie",
+      "at": "s1:start-40",
+      "until": "s4:start+186",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlDie",
+      "at": "s4:start+248",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eBump",
+      "at": "s4:start+186",
+      "until": "s4:start+248",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "eSub",
+      "at": "s4:start+186",
+      "until": "s4:start+248",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "eBall",
+      "at": "s4:start+186",
+      "until": "s4:start+248",
+      "opacity": 0.55,
+      "dur": 4
+     },
+     {
+      "layer": "eOlBump",
+      "at": "s1:start-40",
+      "until": "s4:start+248",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlBump",
+      "at": "s4:start+308",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlSub",
+      "at": "s1:start-40",
+      "until": "s4:start+248",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlSub",
+      "at": "s4:start+308",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlBall",
+      "at": "s1:start-40",
+      "until": "s4:start+248",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eOlBall",
+      "at": "s4:start+308",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "eMold",
-      "at": "s6:start-164",
-      "until": "s6:start-37",
-      "dur": 10,
-      "dx": 3.999,
-      "dz": 3.355
+      "at": "s4:start+248",
+      "until": "s4:start+308",
+      "opacity": 0.55,
+      "dur": 4
      },
      {
       "layer": "eDie",
-      "at": "s6:start-163",
-      "until": "s6:start-38",
-      "dur": 10,
-      "dx": 1.241,
-      "dz": 1.041
-     },
-     {
-      "layer": "eSub",
-      "at": "s6:start-162",
-      "until": "s6:start-39",
-      "dur": 10,
-      "dx": -1.379,
-      "dz": -1.157
-     },
-     {
-      "layer": "eBall",
-      "at": "s6:start-161",
-      "until": "s6:start-40",
-      "dur": 10,
-      "dx": -2.758,
-      "dz": -2.314
-     },
-     {
-      "layer": "eOlMold",
-      "at": "s6:start-164",
-      "until": "s6:start-37",
-      "dur": 10,
-      "dx": 3.999,
-      "dz": 3.355
-     },
-     {
-      "layer": "eOlDie",
-      "at": "s6:start-163",
-      "until": "s6:start-38",
-      "dur": 10,
-      "dx": 1.241,
-      "dz": 1.041
-     },
-     {
-      "layer": "eOlSub",
-      "at": "s6:start-162",
-      "until": "s6:start-39",
-      "dur": 10,
-      "dx": -1.379,
-      "dz": -1.157
-     },
-     {
-      "layer": "eOlBall",
-      "at": "s6:start-161",
-      "until": "s6:start-40",
-      "dur": 10,
-      "dx": -2.758,
-      "dz": -2.314
-     },
-     {
-      "layer": "eOlMold",
-      "at": "s1:start-40",
-      "until": "s6:start-160",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "eOlMold",
-      "at": "s6:start-100",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "eOlDie",
-      "at": "s1:start-40",
-      "until": "s6:start-160",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "eOlDie",
-      "at": "s6:start-100",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "eOlBump",
-      "at": "s1:start-40",
-      "until": "s6:start-100",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "eOlBump",
-      "at": "s6:start-40",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "eOlSub",
-      "at": "s1:start-40",
-      "until": "s6:start-100",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "eOlSub",
-      "at": "s6:start-40",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "eOlBall",
-      "at": "s1:start-40",
-      "until": "s6:start-100",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "eOlBall",
-      "at": "s6:start-40",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
+      "at": "s4:start+248",
+      "until": "s4:start+308",
+      "opacity": 0.55,
+      "dur": 4
      },
      {
       "layer": "aFloor",
@@ -580,7 +685,7 @@
      },
      {
       "layer": "dFloor",
-      "at": "s6:start-164",
+      "at": "s4:start+184",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
@@ -594,7 +699,7 @@
      },
      {
       "layer": "dScr",
-      "at": "s6:start-164",
+      "at": "s4:start+184",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
@@ -608,7 +713,7 @@
      },
      {
       "layer": "dBoard",
-      "at": "s6:start-164",
+      "at": "s4:start+184",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
@@ -622,7 +727,7 @@
      },
      {
       "layer": "dShield",
-      "at": "s6:start-164",
+      "at": "s4:start+184",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
@@ -636,7 +741,7 @@
      },
      {
       "layer": "dBatt",
-      "at": "s6:start-164",
+      "at": "s4:start+184",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
@@ -650,7 +755,7 @@
      },
      {
       "layer": "dBack",
-      "at": "s6:start-164",
+      "at": "s4:start+184",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
@@ -664,7 +769,7 @@
      },
      {
       "layer": "dOlBack",
-      "at": "s6:start-164",
+      "at": "s4:start+184",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
@@ -678,7 +783,7 @@
      },
      {
       "layer": "dOlScr",
-      "at": "s6:start-164",
+      "at": "s4:start+184",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
@@ -692,7 +797,7 @@
      },
      {
       "layer": "dOlBatt",
-      "at": "s6:start-164",
+      "at": "s4:start+184",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
@@ -706,7 +811,7 @@
      },
      {
       "layer": "dOlBoard",
-      "at": "s6:start-164",
+      "at": "s4:start+184",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
@@ -720,7 +825,7 @@
      },
      {
       "layer": "dOlShield",
-      "at": "s6:start-164",
+      "at": "s4:start+184",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
@@ -728,7 +833,7 @@
      {
       "layer": "eFloor",
       "at": "s1:start-40",
-      "until": "s6:start-164",
+      "until": "s4:start+184",
       "opacity": 0,
       "dur": 1
      },
@@ -742,7 +847,7 @@
      {
       "layer": "eBall",
       "at": "s1:start-40",
-      "until": "s6:start-164",
+      "until": "s4:start+184",
       "opacity": 0,
       "dur": 1
      },
@@ -756,7 +861,7 @@
      {
       "layer": "eSub",
       "at": "s1:start-40",
-      "until": "s6:start-164",
+      "until": "s4:start+184",
       "opacity": 0,
       "dur": 1
      },
@@ -770,7 +875,7 @@
      {
       "layer": "eBump",
       "at": "s1:start-40",
-      "until": "s6:start-164",
+      "until": "s4:start+184",
       "opacity": 0,
       "dur": 1
      },
@@ -784,7 +889,7 @@
      {
       "layer": "eDie",
       "at": "s1:start-40",
-      "until": "s6:start-164",
+      "until": "s4:start+184",
       "opacity": 0,
       "dur": 1
      },
@@ -798,7 +903,7 @@
      {
       "layer": "eMold",
       "at": "s1:start-40",
-      "until": "s6:start-164",
+      "until": "s4:start+184",
       "opacity": 0,
       "dur": 1
      },
@@ -812,7 +917,7 @@
      {
       "layer": "eOlMold",
       "at": "s1:start-40",
-      "until": "s6:start-164",
+      "until": "s4:start+184",
       "opacity": 0,
       "dur": 1
      },
@@ -826,7 +931,7 @@
      {
       "layer": "eOlDie",
       "at": "s1:start-40",
-      "until": "s6:start-164",
+      "until": "s4:start+184",
       "opacity": 0,
       "dur": 1
      },
@@ -840,7 +945,7 @@
      {
       "layer": "eOlBump",
       "at": "s1:start-40",
-      "until": "s6:start-164",
+      "until": "s4:start+184",
       "opacity": 0,
       "dur": 1
      },
@@ -854,7 +959,7 @@
      {
       "layer": "eOlSub",
       "at": "s1:start-40",
-      "until": "s6:start-164",
+      "until": "s4:start+184",
       "opacity": 0,
       "dur": 1
      },
@@ -868,7 +973,7 @@
      {
       "layer": "eOlBall",
       "at": "s1:start-40",
-      "until": "s6:start-164",
+      "until": "s4:start+184",
       "opacity": 0,
       "dur": 1
      },
@@ -1246,7 +1351,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "Analog Devices 產品文件",
+    "Analog Devices《MAX8588》產品頁",
     "示意動畫"
    ],
    "props": {
@@ -1262,16 +1367,16 @@
       "at": "start",
       "dur": 1,
       "x": 500.3,
-      "y": 5.1,
-      "d": 78.0,
+      "y": 5.85,
+      "d": 72.0,
       "elev": 10.0
      },
      {
       "at": "start+2",
       "dur": 220,
       "x": 500.3,
-      "y": 5.1,
-      "d": 77.0,
+      "y": 5.85,
+      "d": 70.0,
       "elev": 12.0
      }
     ],
@@ -1296,7 +1401,7 @@
      },
      {
       "id": "dPmicOn",
-      "at": "s4:start+124",
+      "at": "s4:pmic",
       "ramp": 6,
       "until": "s4:start+184"
      }
@@ -1307,7 +1412,7 @@
       "text": "電源管理晶片",
       "en": "Power management chip",
       "color": "amber",
-      "at": "s4:start+124",
+      "at": "s4:pmic",
       "until": "s4:start+184",
       "cut": true,
       "xy": [
@@ -1321,7 +1426,7 @@
       "type": "section",
       "kind": "tpw-cd-xpl",
       "at": "s4:start",
-      "until": "s4:start+186",
+      "until": "s4:start+184",
       "x": 64,
       "y": 1096,
       "w": 952,
@@ -1391,7 +1496,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "TI 技術文件",
+    "TI《SLUP432》《SLVAED3》",
     "示意動畫"
    ],
    "props": {
@@ -1404,50 +1509,50 @@
     ],
     "shot": [
      {
-      "at": "s6:start-164",
+      "at": "s4:start+184",
       "dur": 1,
-      "x": 602.2,
-      "y": 2.6,
-      "d": 44.0,
+      "x": 602.8,
+      "y": 2.45,
+      "d": 44.5,
       "elev": 10.0
      },
      {
-      "at": "s6:start-162",
-      "dur": 160,
-      "x": 601.2,
-      "y": 2.55,
-      "d": 42.0,
+      "at": "s4:start+186",
+      "dur": 205,
+      "x": 600.9,
+      "y": 2.4,
+      "d": 37.5,
       "elev": 12.0
      }
     ],
     "run": [
      {
       "id": "eHiTop",
-      "at": "s6:start-160",
+      "at": "s4:start+186",
       "ramp": 4,
-      "until": "s6:start-100"
+      "until": "s4:start+248"
      },
      {
       "id": "eHiBase",
-      "at": "s6:start-100",
+      "at": "s4:start+248",
       "ramp": 4,
-      "until": "s6:start-40"
+      "until": "s4:start+308"
      },
      {
       "id": "eWarm",
       "at": "s5:mhz+20",
       "ramp": 10,
-      "until": "s6:start"
+      "until": "s4:start+308"
      }
     ],
     "labels": [
      {
       "part": "eMold",
       "text": "上層：封膠＋晶粒",
-      "en": "Top: mold and die",
+      "en": "橘＝功率開關、藍＝控制",
       "color": "amber",
-      "at": "s6:start-160",
-      "until": "s6:start-100",
+      "at": "s4:start+186",
+      "until": "s4:start+246",
       "cut": true,
       "xy": [
        760,
@@ -1456,11 +1561,11 @@
      },
      {
       "part": "eSub",
-      "text": "底座：凸塊＋載板＋錫球",
-      "en": "Base: bumps, substrate, balls",
+      "text": "凸塊＋載板＋錫球",
+      "en": "Bumps, substrate, balls",
       "color": "amber",
-      "at": "s6:start-98",
-      "until": "s6:start",
+      "at": "s4:start+248",
+      "until": "s4:start+308",
       "cut": true,
       "xy": [
        420,
@@ -1472,18 +1577,18 @@
      {
       "type": "section",
       "kind": "tpw-cd-buck",
-      "at": "s5:start+30",
+      "at": "s5:sw+4",
       "until": "s6:start+1",
       "x": 64,
-      "y": 1016,
+      "y": 1032,
       "w": 952,
-      "h": 380,
+      "h": 364,
       "avoid": false,
-      "title": "降壓電路：開關輪流、電感電容穩壓",
+      "title": "降壓電路圖",
       "tag": "示意",
       "t": {
        "on": {
-        "at": "s5:start+30"
+        "at": "s5:sw+4"
        },
        "sw": {
         "at": "s5:sw"
@@ -1501,7 +1606,7 @@
         "at": "s5:ok"
        }
       },
-      "cut": true
+      "cut": false
      }
     ]
    },

@@ -30,7 +30,7 @@
 - layers：eFloor、eBall、eSub、eBump、eDie、eMold、eOlMold、eOlDie、eOlBump、eOlSub、eOlBall
 - actions：eHiTop、eHiBase、eWarm
 - anchors：eMold、eSub
-- info.E：{"X":600,"EXP":{"eBall":-2,"eSub":-1,"eBump":0,"eDie":0.9,"eMold":2.9},"DG":1.8,"YAW":50,"OL":{"eOlMold":"eMold","eOlDie":"eDie","eOlBump":"eBump","eOlSub":"eSub","eOlBall":"eBall"}}
+- info.E：{"X":600,"EXP":{"eBall":-2,"eSub":-1,"eBump":0,"eDie":0.9,"eMold":2.9},"DG":1.5,"YAW":50,"OL":{"eOlMold":"eMold","eOlDie":"eDie","eOlBump":"eBump","eOlSub":"eSub","eOlBall":"eBall"}}
 
 ## g｜s6 晶粒分區（佔位）（段 ef）
 - layers：gFloor、gBox

@@ -94,9 +94,9 @@ export function build() {
   const mb = STAND("d", X, 7.6);
   // 拆開：沿厚度軸（直立後＝朝鏡頭 +z，斜擺後＝右前方）每層 DG 單位 × 層序（genscript 換算成 dx／dz）
   const DXP = { dScr: -2, dBoard: -1, dShield: 0, dBatt: 1, dBack: 2 };   // 以屏蔽罩為中心往兩側拆開（組回與拆開時整體置中不漂移）
-  actions.dHiCase = { type: "pulse", parts: ["dBk", "dBkBump", "dScrG", "dFrmX", "dFrmZ", "dMidP"], color: "glowAC", glow: 0.22, freq: 0.02, halo: 0, steady: true };
-  actions.dHiBatt = { type: "pulse", parts: ["dBat", "dBatL"], color: "glowAC", glow: 0.25, freq: 0.02, halo: 0, steady: true };
-  actions.dHiBoard = { type: "pulse", parts: ["dPcb", "dSoc", "dInd", "dCapM", "dShT", "dShSx", "dShSz"], color: "glowAC", glow: 0.22, freq: 0.02, halo: 0, steady: true };
+  actions.dHiCase = { type: "pulse", parts: ["dBk", "dBkBump", "dScrG", "dFrmX", "dFrmZ", "dMidP"], color: "olC", glow: 0.18, freq: 0.02, halo: 0, steady: true };
+  actions.dHiBatt = { type: "pulse", parts: ["dBat", "dBatL"], color: "olC", glow: 0.18, freq: 0.02, halo: 0, steady: true };
+  actions.dHiBoard = { type: "pulse", parts: ["dPcb", "dSoc", "dInd", "dCapM", "dShT", "dShSx", "dShSz"], color: "olC", glow: 0.18, freq: 0.02, halo: 0, steady: true };
   actions.dPmicOn = { type: "pulse", parts: ["dPmic"], color: "glowAC", glow: 1.4, freq: 1.0, halo: 0.6 };
   OLBOX("dOlBack", "dBack", [mb([X - 7.0, X + 7.0, 0.74, 0.96, -3.4, 3.4])], 0.06);
   OLBOX("dOlScr", "dScr", [mb([X - 7.0, X + 7.0, 0, 0.66, -3.4, 3.4])], 0.06);
@@ -142,14 +142,14 @@ export function build() {
   anchors.eSub = A("eSub", [EX - 3.1, SB1, 3.1], 0, -90);
   const mbe = STAND("e", EX, 3.8);
   const EXP = { eBall: -2, eSub: -1, eBump: 0, eDie: 0.9, eMold: 2.9 };   // 封膠多拉開一格，露出晶粒兩區
-  actions.eHiTop = { type: "pulse", parts: ["eMoldB", "eDieB", "eDieSw", "eDieCtl"], color: "glowAC", glow: 0.22, freq: 0.02, halo: 0, steady: true };
-  actions.eHiBase = { type: "pulse", parts: ["eBumpC", "eSubL1", "eSubL3", "eSubL5", "eSubL6", "eBallS"], color: "glowAC", glow: 0.25, freq: 0.02, halo: 0, steady: true };
-  actions.eWarm = { type: "pulse", parts: ["eDieSw"], color: "cdWarmC", glow: 0.9, freq: 0.5, halo: 0.5 };   // 開關切換有少量損耗→功率開關區微熱（淡橘）
+  actions.eHiTop = { type: "pulse", parts: ["eMoldB", "eDieB"], color: "olC", glow: 0.18, freq: 0.02, halo: 0, steady: true };
+  actions.eHiBase = { type: "pulse", parts: ["eBumpC", "eSubL1", "eSubL3", "eSubL5", "eSubL6", "eBallS"], color: "olC", glow: 0.18, freq: 0.02, halo: 0, steady: true };
+  actions.eWarm = { type: "pulse", parts: ["eDieSw"], color: "cdWarmC", glow: 0.7, freq: 0.5, halo: 0 };   // 開關切換有少量損耗→功率開關區微熱（淡橘）
   OLBOX("eOlMold", "eMold", [mbe([EX - 2.6, EX + 2.6, MO0, MO1, -2.6, 2.6])], 0.045);
   OLBOX("eOlDie", "eDie", [mbe([EX - 1.9, EX + 1.9, DI0, DI1, -1.9, 1.9])], 0.04);
   OLBOX("eOlBump", "eBump", [mbe([EX - 1.65, EX + 1.65, BP0, BP1, -1.65, 1.65])], 0.035);
   OLBOX("eOlSub", "eSub", [mbe([EX - 3.3, EX + 3.3, SB0, SB1, -3.3, 3.3])], 0.045);
   OLBOX("eOlBall", "eBall", [mbe([EX - 2.8, EX + 2.8, 0, 0.52, -2.8, 2.8])], 0.045);
   YAWST("e", [EX, 0, 0], EYAW, /Desk$/);
-  info.E = { X: EX, EXP, DG: Number(process.env.E_DG ?? 1.8), YAW: EYAW, OL: { eOlMold: "eMold", eOlDie: "eDie", eOlBump: "eBump", eOlSub: "eSub", eOlBall: "eBall" } };
+  info.E = { X: EX, EXP, DG: Number(process.env.E_DG ?? 1.5), YAW: EYAW, OL: { eOlMold: "eMold", eOlDie: "eDie", eOlBump: "eBump", eOlSub: "eSub", eOlBall: "eBall" } };
 }
