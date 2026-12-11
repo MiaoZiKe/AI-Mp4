@@ -1,0 +1,346 @@
+# 科普片關卡上雲（2026-12-11，Andy：「善用 GitHub Actions」）：抽幀預覽、版面／重疊／鉤子關卡、成片逐幀抖動與撕裂檢查、語速、md5，
+# 全部丟 Actions 多台平行跑，容器只負責觸發與驗收。workflow 檔放 main（才能 workflow_dispatch），執行時用輸入的 ref checkout 製作分支（claude/tech-*，和 main 沒有共同祖先）。
+# 用法：gh api -X POST repos/MiaoZiKe/ai-mp4/actions/workflows/tech-checks.yml/dispatches -f ref=main \
+#         -f 'inputs[ref]=claude/tech-xxx' -f 'inputs[slug]=tech-xxx' -f 'inputs[stage]=silent' -f 'inputs[frames]=0 75 205'
+#       配音成片：stage=voiced、mp4_path=renders/<slug>.<ver>.mp4（在素材分支上）。
+# 產出 artifact：gates（gates.txt＋各檢查 json）、frames（寬 540 的單幀 PNG＋sheet.png 總覽拼圖）、video-<檢查>（voiced 才有）。
+# 不送 TTS 請求、不用任何金鑰（只用內建 GITHUB_TOKEN 讀 repo）。
+name: tech-checks
+run-name: "關卡 ${{ inputs.slug }}｜${{ inputs.stage }}｜${{ inputs.ref }}"
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: "製作分支或 commit（例如 claude/tech-type-ai）", required: true }
+      slug: { description: "片名 slug（例如 tech-type-ai）", required: true }
+      stage: { description: "silent＝無聲（關卡＋抽幀）；voiced＝配音成片（另跑成片逐幀檢查）", required: true, default: "silent", type: choice, options: [silent, voiced] }
+      frames: { description: "要抽的幀號（空白或逗號分隔，也可寫 a-b/step；空白＝每幕中間一幀）", required: false, default: "" }
+      mp4_path: { description: "voiced：成品在素材分支的路徑（例如 renders/tech-xxx.v1.mp4）", required: false, default: "" }
+      asset_branch: { description: "素材分支（貼圖與成品 mp4 從這裡取）", required: false, default: "renders/series2" }
+      pace_args: { description: "語速關卡參數（照 make-tech.sh：--profile=v8 --atempo=1.0）", required: false, default: "--profile=v8" }
+      per_job: { description: "抽幀每台幾幀（切成多台平行）", required: false, default: "4" }
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tech-checks-${{ inputs.slug }}-${{ inputs.stage }}
+  cancel-in-progress: false
+
+env:
+  PW_VER: "1.63.0"
+  S: ${{ inputs.slug }}
+
+jobs:
+  # 規劃：決定要抽哪些幀、切成幾台
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      frames: ${{ steps.m.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          sparse-checkout: videos/${{ inputs.slug }}
+      - id: m
+        run: |
+          set -e
+          [ -f videos/$S/script.json ] || { echo "::error::${{ inputs.ref }} 沒有 videos/$S/script.json"; exit 1; }
+          python3 - "${{ inputs.frames }}" "${{ inputs.per_job }}" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os, re, sys
+          S = os.environ["S"]; spec = sys.argv[1].replace(",", " ").split(); per = max(1, int(sys.argv[2] or 4))
+          tl = f"videos/{S}/timeline.json"; sb = f"videos/{S}/storyboard.json"
+          src = tl if os.path.exists(tl) else sb if os.path.exists(sb) else None
+          n = json.load(open(src))["totalFrames"] if src else None
+          fr = []
+          for sp in spec:
+              m = re.fullmatch(r"(\d+)-(\d+)/(\d+)", sp)
+              fr += list(range(int(m[1]), int(m[2]) + 1, int(m[3]))) if m else [int(sp)]
+          if not fr:   # 空白＝每幕中間一幀
+              assert src, "frames 空白但沒有 timeline.json／storyboard.json 可算每幕中間"
+              fr = [s["startFrame"] + s["durationFrames"] // 2 for s in json.load(open(src))["scenes"]]
+          if n: fr = [min(max(0, f), n - 1) for f in fr]
+          fr = sorted(set(fr))
+          parts = [fr[i:i + per] for i in range(0, len(fr), per)]
+          if len(parts) > 12:   # 帳號同時上限 20 個 job，最多 12 台抽幀
+              k = 12; parts = [fr[i::k] for i in range(k)]
+          print("matrix=" + json.dumps({"include": [{"k": i, "list": ",".join(map(str, p))} for i, p in enumerate(parts)]}))
+          print("frames=" + " ".join(map(str, fr)))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  # 關卡：hook-gate、validate、layout-check、card-overlap，以及 videos/<slug>/ 的自訂 *-check.*（不需要成片的那些）
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 快取 node_modules
+        id: nm
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+      - name: 安裝套件（快取沒中才跑）
+        if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - name: 快取 Chromium
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ env.PW_VER }}-shell
+      - name: 快取字型
+        uses: actions/cache@v4
+        with:
+          path: public/fonts
+          key: fonts-${{ hashFiles('scripts/fetch-fonts.mjs', 'package-lock.json') }}
+      - name: 快取系統字型
+        id: sysf
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/fonts
+          key: sysfonts-jbmono-wqy-v1
+      - name: 系統字型（快取沒中才 apt 裝）
+        run: |
+          if [ "${{ steps.sysf.outputs.cache-hit }}" != "true" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-jetbrains-mono fonts-wqy-zenhei >/dev/null
+            mkdir -p ~/.local/share/fonts && cp -r /usr/share/fonts/truetype/jetbrains-mono /usr/share/fonts/truetype/wqy ~/.local/share/fonts/
+          fi
+          fc-cache -f >/dev/null
+      - name: Playwright（card-overlap 用 require("playwright") 開 Chromium 量字框）
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@$PW_VER
+          [ "${{ steps.pw.outputs.cache-hit }}" = "true" ] || npx -y playwright@$PW_VER install --only-shell chromium
+          B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
+          if ldd "$B" | grep -q "not found"; then npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
+          echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"
+          node scripts/fetch-fonts.mjs >/dev/null
+      - name: 跑關卡
+        run: |
+          set +e   # 單一關卡失敗不中斷，全部跑完再判
+          mkdir -p out/$S gates; : > gates/gates.txt; FAIL=0
+          echo "## 關卡 $S（${{ inputs.ref }} @ $(git rev-parse --short HEAD)）" >> "$GITHUB_STEP_SUMMARY"
+          echo "| 檢查 | 結果 | 秒 |" >> "$GITHUB_STEP_SUMMARY"; echo "|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          gate() {   # gate <名稱> <指令…>：跑一個檢查，結束碼非 0 記失敗但繼續跑下一個
+            local name="$1"; shift; local t0=$(date +%s)
+            echo "===== $name：$*" | tee -a gates/gates.txt
+            "$@" > gates/_log.txt 2>&1; local rc=$?
+            cat gates/_log.txt | tee -a gates/gates.txt
+            local dt=$(( $(date +%s)-t0 ))
+            if [ $rc = 0 ]; then r="✅ 通過"; else r="❌ 結束碼 $rc"; FAIL=1; echo "::error::$name 不通過（結束碼 $rc）"; fi
+            echo "----- $name：$r（${dt} 秒）" | tee -a gates/gates.txt; echo | tee -a gates/gates.txt
+            echo "| $name | $r | $dt |" >> "$GITHUB_STEP_SUMMARY"
+          }
+          gate "hook-gate 鉤子試問法" node scripts/hook-gate.mjs $S
+          gate "validate 結構" npm run -s validate $S
+          gate "layout-check 版面" node scripts/three/layout-check.mjs $S
+          gate "card-overlap 示意卡重疊" node scripts/three/card-overlap.mjs $S
+          # 自訂檢查：videos/<slug>/*-check.*；檔頭提到 mp4 的（要成片）留給 voiced 的 video 關卡
+          for f in videos/$S/*-check.mjs videos/$S/*-check.js videos/$S/*-check.py videos/$S/*-check.sh; do
+            [ -f "$f" ] || continue
+            if head -15 "$f" | grep -qi "mp4"; then echo "略過 $f（要成片，voiced 時在 video 關卡跑）" | tee -a gates/gates.txt; continue; fi
+            case "$f" in *.py) gate "自訂 $(basename $f)" python3 "$f" $S ;; *.sh) gate "自訂 $(basename $f)" bash "$f" $S ;; *) gate "自訂 $(basename $f)" node "$f" $S ;; esac
+          done
+          cp out/$S/*.json gates/ 2>/dev/null || true; rm -f gates/_log.txt
+          echo "FAIL=$FAIL" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gates
+          path: gates/
+          retention-days: 7
+      - name: 關卡結論
+        run: '[ "$FAIL" = 0 ] || { echo "::error::有關卡不通過，詳見 gates.txt"; exit 1; }'
+
+  # 抽幀：依 plan 切好的清單，每台渲幾幀（frames-dump.mjs，--scale 0.5＝寬 540）
+  frames:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.asset_branch }}
+          sparse-checkout: assets/${{ inputs.slug }}/tex
+          path: _assets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 快取 node_modules
+        id: nm
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: nm-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+      - name: 安裝套件（快取沒中才跑）
+        if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - name: 快取 Chromium
+        id: pw
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ env.PW_VER }}-shell
+      - name: 快取字型
+        uses: actions/cache@v4
+        with:
+          path: public/fonts
+          key: fonts-${{ hashFiles('scripts/fetch-fonts.mjs', 'package-lock.json') }}
+      - name: 快取系統字型
+        id: sysf
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/fonts
+          key: sysfonts-jbmono-wqy-v1
+      - name: 系統字型（快取沒中才 apt 裝）
+        run: |
+          if [ "${{ steps.sysf.outputs.cache-hit }}" != "true" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-jetbrains-mono fonts-wqy-zenhei >/dev/null
+            mkdir -p ~/.local/share/fonts && cp -r /usr/share/fonts/truetype/jetbrains-mono /usr/share/fonts/truetype/wqy ~/.local/share/fonts/
+          fi
+          fc-cache -f >/dev/null; fc-match "JetBrains Mono"
+      - name: Chromium headless shell（和本機同一版 1243）
+        run: |
+          [ "${{ steps.pw.outputs.cache-hit }}" = "true" ] || npx -y playwright@$PW_VER install --only-shell chromium
+          B=$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1)
+          if ldd "$B" | grep -q "not found"; then ldd "$B" | grep "not found"; npx -y playwright@$PW_VER install-deps chromium-headless-shell; fi
+          echo "REMOTION_BROWSER=$B" >> "$GITHUB_ENV"; echo "瀏覽器：$B"
+      - name: 貼圖（素材分支有就用，否則跑 genmodel.py 重產）
+        run: |
+          mkdir -p public/tex
+          D=_assets/assets/$S/tex
+          if [ -d $D ] && [ -n "$(ls -A $D)" ]; then cp -r $D/. public/tex/; echo "貼圖：用素材分支的"
+          elif [ -f videos/$S/genmodel.py ]; then
+            npm i --no-save --no-audit --no-fund playwright@$PW_VER
+            PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright python3 videos/$S/genmodel.py
+          else echo "貼圖：這支片不需要（或沒有產生器）"; fi
+      - name: 渲染第 ${{ matrix.list }} 幀
+        run: |
+          export DISABLE_FROM_SURFACE=1
+          T0=$(date +%s)
+          THREE_CONCURRENCY=1 node scripts/three/frames-dump.mjs $S out/frames ${{ matrix.list }} --scale 0.5
+          echo "渲 ${{ matrix.list }} 共 $(( $(date +%s)-T0 )) 秒"
+          python3 - <<'PY'
+          import glob, struct
+          for f in sorted(glob.glob("out/frames/*.png")):
+              w, h = struct.unpack(">II", open(f, "rb").read()[16:24]); print(f, w, "x", h)
+              assert w == 540, f"{f} 寬 {w} ≠ 540"
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-part-${{ matrix.k }}
+          path: out/frames/*.png
+          retention-days: 1
+          compression-level: 0
+
+  # 總覽拼圖：收齊各台的單幀，拼成一張 sheet.png（每格標幀號），和單幀一起上傳 artifact frames
+  sheet:
+    needs: [plan, frames]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-part-*
+          path: frames
+          merge-multiple: true
+      - name: 拼圖
+        run: |
+          pip3 install -q --user pillow
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image, ImageDraw, ImageFont
+          fs = sorted(glob.glob("frames/f*.png")); assert fs, "沒有任何單幀"
+          want = os.environ["WANT"].split(); got = [str(int(os.path.basename(f)[1:-4])) for f in fs]
+          miss = [w for w in want if w not in got]; assert not miss, f"缺幀：{miss}"
+          ims = [Image.open(f).convert("RGB") for f in fs]; w, h = ims[0].size
+          cols = min(5, len(ims)); rows = -(-len(ims) // cols); pad = 8; lab = 36
+          sheet = Image.new("RGB", (cols * (w + pad) + pad, rows * (h + lab + pad) + pad), (24, 24, 24))
+          try: font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
+          except OSError: font = ImageFont.load_default()
+          d = ImageDraw.Draw(sheet)
+          for i, (im, g) in enumerate(zip(ims, got)):
+              x = pad + (i % cols) * (w + pad); y = pad + (i // cols) * (h + lab + pad)
+              d.text((x + 4, y + 4), f"f{g}  {int(g) / 30:.2f}s", fill=(255, 220, 120), font=font); sheet.paste(im, (x, y + lab))
+              print(f"f{g}：平均亮度 {sum(im.convert('L').getdata()) / (w * h):.1f}")
+          sheet.save("frames/sheet.png"); print("sheet", sheet.size)
+          PY
+          echo "## 抽幀 $S：$(ls frames/f*.png | wc -l) 幀（寬 540）＋ sheet.png" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          WANT: ${{ needs.plan.outputs.frames }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames
+          path: frames/
+          retention-days: 7
+          compression-level: 0
+
+  # 成片檢查（voiced）：三台平行——閃爍／奇偶交替 O、撕裂幀、語速＋md5＋ffprobe＋自訂成片檢查
+  video:
+    if: inputs.stage == 'voiced'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [flicker, torn, meta]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          sparse-checkout: |
+            scripts
+            videos/${{ inputs.slug }}
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.asset_branch }}
+          sparse-checkout: ${{ inputs.mp4_path }}
+          sparse-checkout-cone-mode: false
+          path: _assets
+      - name: 裝 ffmpeg、numpy
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy >/dev/null
+      - name: 檢查 ${{ matrix.check }}
+        run: |
+          set +e   # 檢查失敗也要寫摘要與上傳結果
+          M=_assets/${{ inputs.mp4_path }}
+          [ -n "${{ inputs.mp4_path }}" ] && [ -f "$M" ] || { echo "::error::素材分支 ${{ inputs.asset_branch }} 沒有 ${{ inputs.mp4_path }}"; exit 1; }
+          mkdir -p res; T0=$(date +%s); RC=0
+          case "${{ matrix.check }}" in
+            flicker) python3 scripts/three/flicker-check.py "$M" --slug=$S --json=res/flicker.json 2>&1 | tee res/flicker.txt; RC=${PIPESTATUS[0]} ;;
+            torn) python3 scripts/three/torn-check.py "$M" --json res/torn.json 2>&1 | tee res/torn.txt; RC=${PIPESTATUS[0]} ;;
+            meta)
+              { echo "md5 $(md5sum "$M" | cut -d' ' -f1)"
+                echo "秒數 $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$M")"
+                echo "幀數 $(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$M")"
+                echo "大小 $(( $(stat -c %s "$M")/1048576 )) MB"; } | tee res/meta.txt
+              python3 scripts/three/pace-check.py $S ${{ inputs.pace_args }} 2>&1 | tee res/pace.txt; RC=${PIPESTATUS[0]}
+              for f in videos/$S/*-check.py videos/$S/*-check.mjs videos/$S/*-check.sh; do
+                [ -f "$f" ] && head -15 "$f" | grep -qi "mp4" || continue
+                echo "===== 自訂 $f" | tee -a res/custom.txt
+                case "$f" in *.py) python3 "$f" "$M" videos/$S/storyboard.json res/custom ;; *.sh) bash "$f" "$M" videos/$S/storyboard.json res/custom ;; *) node "$f" "$M" videos/$S/storyboard.json res/custom ;; esac >> res/custom.txt 2>&1 || { echo "::error::自訂 $f 不通過"; RC=1; }
+              done ;;
+          esac
+          DT=$(( $(date +%s)-T0 ))
+          echo "## 成片 ${{ matrix.check }}：$([ $RC = 0 ] && echo ✅ 通過 || echo "❌ 結束碼 $RC")（${DT} 秒）" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"; tail -25 res/*.txt >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo "RC=$RC" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-${{ matrix.check }}
+          path: res/
+          retention-days: 7
+      - name: 結論
+        run: '[ "$RC" = 0 ] || exit 1'
