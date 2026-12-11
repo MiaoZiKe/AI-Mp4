@@ -157,7 +157,7 @@ def mv(layers, at, dur, dx=0.0, dz=0.0, dy=0.0):   # 位移後停在那裡（累
 # 第 0 幀主視覺＝晶片＋綠燈（晶圓與晶圓架先半透明 0.2，鏡頭拉遠時才實心），鉤子大字只蓋上方空白
 for l_ in ("kWafer", "kStand"): VIS.append({"layer": l_, "at": T0, "until": "s1:mass+6", "dur": 1, "opacity": 0.1})
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", KX, 1.7, 27.0, 24, 1), shot("mass-6", KX, 9.4, 84.0, 10, 20)],   # T-2 步調：場內只留一次拉遠（拉遠再晚會被鉤子大字蓋到正中央）
+ "shot": [shot("start-30", KX, 1.7, 27.0, 24, 1), shot("start-28", KX, 9.4, 84.0, 10, 170)],   # T-2 步調（②主控裁定）：整幕一鏡——切到特寫後立刻接 170 幀慢拉遠（同一鏡的運鏡），鉤子大字淡出後才拉到最遠
  "run": [run("kPassGlow", "start-30", "s2:start"), run("kScan", "mass+6", "s2:start"), run("kScan2", "mass+6", "s2:start")],
  "labels": [],   # r2：過關門入鏡後標籤沒有不壓件的位置；晶片頂面印 A1、2D 卡寫「上一集：過關」
  "overlay": [card("s1", "mp-hook", "過關之後", "示意", {"prev": "prev", "pass": "pass", "mass": "mass"}, at="start")]}
@@ -324,7 +324,7 @@ P["s6"] = {"zoom": [{"to": "turnkey", "at": CC, "dur": 1}],
  "labels": [],   # 3D 標籤「設計服務公司」試過：直式構圖下任何位置都會蓋到主素材正中央或超出安全區（layout-check），改由 2D 卡標示
  "overlay": [card("s6", "mp-turn", "後段整包：統包", "示意", {"layout": "layout", "tape": "tape", "pack": "pack", "svc": "svc", "turn": "turn"}, at="start")]}
 P["s7"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
- "shot": [shot("start-1", *SH7, 1)],   # 公司卡期間不換鏡
+ "shot": [shot("start", *SH7, 1)],   # 公司卡期間不換鏡
  "run": [run("rOut", "tape", "s8:diff-6")], "labels": [],
  "overlay": [card("s7", "mp-co", "設計服務公司", "公司官網", {"guc": "guc", "alc": "alc", "tape": "tape", "mp": "mp"}, at="start")]}
 # ═════ 段落 6（s8–s9）：s8 先看八關全亮、晶圓盒跑完一圈 → +78 切到手機（t）；+96 沿 y 軸爆炸（螢幕 +3.4、電池 +2.0、主機板＋主晶片 +1.0）；

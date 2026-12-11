@@ -93,6 +93,38 @@ export const check = (script: any) => {
   const keys = zoomKeys(script.scenes, tl, hud, H.motion.zoom, H.motion.drift);
   const hookOut = keys.find((k) => !k.drift && k.at > 0)?.at ?? 1e9;
   const enPx0 = Math.max(28, small), plan = planHud(m, L, hud, keys, enPx0, hookOut), lab = plan.labels, ovs = plan.overlays;
+  // 移植自 claude/tech-type-ai 43ef134（T-2 共用版「步調」規則，原樣照抄；②主控 12-11 指示）
+  // 12-11 Andy 步調（「步調過快 沒時間停留讓觀眾好好看」；tw-rotation lessons #134：靠畫面停留，不放慢旁白）：asOf ≥ 2026/12/11 判 error
+  //   鏡頭＝props.shot 關鍵格（切鏡 dur≤2 後 3 幀內接的慢推算同一鏡），長度＝到下一個鏡頭開始；每鏡 ≥75 幀（2.5 秒）、每幕 ≤2 鏡；
+  //   scene.props.pace 可放寬成 { maxShots ≤3, shotMin ≥60 }（只給 s6 爆炸圖、s7 供電＋冷板這類三段畫面）。
+  //   標籤＝實際播放（planHud 排好後）每張 ≥60 幀（2.0 秒）、每幕 ≤2 張、同一時間只有一張。
+  const pace: Record<string, { shots: number; shotMin: number; labels: number; labelMin: number }> = {};
+  {
+    const d = String(script.asOf ?? "").split(/[\/-]/).map(Number), PE = d.length === 3 && d[0] * 10000 + d[1] * 100 + d[2] >= 20261211 ? E : W;
+    const win = tl.scenes.map((x: any, i: number) => ({ id: x.id, a: x.startFrame, b: tl.scenes[i + 1]?.startFrame ?? total }));
+    const sceneOf = (f: number) => win.find((w: any) => f >= w.a && f < w.b) ?? (f < 0 ? win[0] : win[win.length - 1]);
+    const groups: { at: number; last: number; cut: boolean }[] = [];
+    for (const k of [...m.shots].sort((a: any, b: any) => a.at - b.at)) {
+      const g = groups[groups.length - 1];
+      if (g && (k.at === g.last || (g.cut && k.at - g.last <= 3))) { g.last = k.at; g.cut = (k.dur ?? 30) <= 2; continue; }
+      groups.push({ at: Math.max(0, k.at), last: k.at, cut: (k.dur ?? 30) <= 2 });
+    }
+    const per: Record<string, number[][]> = {};
+    groups.forEach((g, i) => { const e = i + 1 < groups.length ? groups[i + 1].at : total; (per[sceneOf(g.at).id] ??= []).push([g.at, e]); });
+    const labs: Record<string, number[][]> = {};
+    for (const { l } of lab) (labs[sceneOf(l.at).id] ??= []).push([l.at, l.until]);
+    for (const w of win) {
+      const sc = script.scenes.find((x: any) => x.id === w.id), pv = sc?.props?.pace ?? {};
+      const maxShots = Math.min(3, pv.maxShots ?? 2), shotMin = Math.max(60, pv.shotMin ?? 75);
+      const sh = per[w.id] ?? [], lb = (labs[w.id] ?? []).sort((a, b) => a[0] - b[0]);
+      pace[w.id] = { shots: sh.length, shotMin: sh.length ? Math.min(...sh.map(([a, b]) => b - a)) : 0, labels: lb.length, labelMin: lb.length ? Math.min(...lb.map(([a, b]) => b - a)) : 0 };
+      if (sh.length > maxShots) PE("步調", `${w.id} 有 ${sh.length} 個鏡頭（>${maxShots}）：同一幕鏡頭要少，合併成慢推`, [w.a, w.b]);
+      for (const [a, b] of sh) if (b - a < shotMin) PE("步調", `${w.id} 鏡頭停留 ${b - a} 幀 <${shotMin}（${(shotMin / 30).toFixed(1)} 秒）`, [a, b]);
+      if (lb.length > 2) PE("步調", `${w.id} 有 ${lb.length} 張標籤（>2）：每幕最多 2 張`, [w.a, w.b]);
+      for (let i = 1; i < lb.length; i++) if (lb[i][0] < lb[i - 1][1]) PE("步調", `${w.id} 兩張標籤同時在畫面上（一次只能一張）`, [lb[i][0], lb[i - 1][1]]);
+    }
+    for (const { l } of lab) { const n = l.until - l.at; if (n < 60) PE("步調", `標籤「${l.text}」實際播放 ${n} 幀 <60（2.0 秒）`, [l.at, l.until]); }
+  }
   for (const o of ovs) if (o._delayed) W("換幕", `${o.type}「${o.text ?? o.title ?? o.kicker ?? ""}」和前一張重疊，自動延後 ${o._delayed} 幀進場（舊的退場完才進）`);
   for (const o of ovs) if (o._moved) W("避開模型", `${o.type === "stamp" ? "蓋章" : o.type}「${o.text ?? o.title ?? o.kicker ?? ""}」原本會壓到主素材或其他東西，自動挪到 (${Math.round(o.x ?? 540)}, ${Math.round(o.y)})`);
   for (const o of ovs) if (o._backdrop) W("主素材退成背景", `${o.type}「${o.text ?? o.title ?? o.kicker ?? ""}」放不下、會蓋到主素材正中央：出現期間主素材降到半透明當背景`);
@@ -191,7 +223,7 @@ export const check = (script: any) => {
     }
   }
   for (const [key, rs] of Object.entries(runs)) for (const fr of rs) { const [lv, kind, msg] = key.split("|"); (lv === "E" ? E : W)(kind, msg, fr); }
-  return { issues: out, stats: { ...edgeStats, frames: total, labels: lab.length, overlays: ovs.length, occlusionFrames: occl }, mainSamples: Array.from({ length: Math.ceil(total / 15) }, (_, i) => { const r = plan.mainAt(i * 15); return [i * 15, r ? [r.x0, r.y0, r.x1, r.y1].map(Math.round) : null]; }), labels: lab.map((p) => ({ text: p.l.text, at: p.l.at, until: p.l.until, rect: p.rect })), overlays: ovs.map((o) => ({ type: o.type, text: o.text ?? o.title ?? o.kicker, at: o.at, until: o.until, x: o.x, y: o.y, rect: o.type === "stamp" ? stampRect(o, o.x ?? 540, o.y ?? 856) : cardRect(o, L) })) };
+  return { issues: out, stats: { ...edgeStats, pace, frames: total, labels: lab.length, overlays: ovs.length, occlusionFrames: occl }, mainSamples: Array.from({ length: Math.ceil(total / 15) }, (_, i) => { const r = plan.mainAt(i * 15); return [i * 15, r ? [r.x0, r.y0, r.x1, r.y1].map(Math.round) : null]; }), labels: lab.map((p) => ({ text: p.l.text, at: p.l.at, until: p.l.until, rect: p.rect })), overlays: ovs.map((o) => ({ type: o.type, text: o.text ?? o.title ?? o.kicker, at: o.at, until: o.until, x: o.x, y: o.y, rect: o.type === "stamp" ? stampRect(o, o.x ?? 540, o.y ?? 856) : cardRect(o, L) })) };
 };
 
 /** 線段 (ax,ay)–(bx,by) 有沒有穿過矩形 r（取樣 2px） */
