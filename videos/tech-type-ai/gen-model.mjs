@@ -841,8 +841,8 @@ actions.uHiDie = { type: "pulse", parts: ["uDieB"], color: "glowAC", glow: 0.7, 
 actions.uHiInt = { type: "pulse", parts: ["uRdl", "uTsv"], color: "glowAC", glow: 1.0, freq: 0.02, halo: 0, steady: true };
 actions.uHiSub = { type: "pulse", parts: ["uSubL1", "uSubL4", "uSubL6"], color: "glowAC", glow: 1.0, freq: 0.02, halo: 0, steady: true };
 actions.uHiBall = { type: "pulse", parts: ["uBallS"], color: "glowAC", glow: 0.8, freq: 0.02, halo: 0, steady: true };
-actions.uHiDram = { type: "pulse", parts: Array.from({ length: 8 }, (_, k) => `uH${k + 1}D`), color: "glowAC", glow: 0.6, freq: 0.02, halo: 0, steady: true };
-actions.uHiBase = { type: "pulse", parts: ["uH0B"], color: "glowAC", glow: 0.9, freq: 0.02, halo: 0, steady: true };
+actions.uHiDram = { type: "pulse", parts: Array.from({ length: 8 }, (_, k) => `uH${k + 1}D`), color: "#7FA8E0", glow: 0.22, freq: 0.02, halo: 0, steady: true };
+actions.uHiBase = { type: "pulse", parts: ["uH0B"], color: "glowAC", glow: 0.45, freq: 0.02, halo: 0, steady: true };
 for (let g = 0; g < 4; g++) actions[`uCoreGlow${g}`] = { type: "pulse", parts: [`uCore${g}`], color: "glowAC", glow: 1.4, freq: 1.5, halo: 0 };
 actions.uRdlGlow = { type: "pulse", parts: ["uRdl"], color: "readC", glow: 0.9, freq: 2.0, halo: 0 };
 // 資料光點：讀（HBM→晶粒，青）沿 HBM 內側面往下→中介層上表面走線→晶粒側面往上→晶粒頂面往中間；寫（晶粒→HBM，橘黃）同路反向、錯開一條線；成束（lanes）

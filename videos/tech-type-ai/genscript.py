@@ -265,7 +265,7 @@ FLOWS = [f"uFlow{d}{i}" for i in range(4) for d in ("Rd", "Wr")]
 runs6 += [run(fl, at_off("base-4", 6 * (n % 2)), "s7:start", ramp=4) for n, fl in enumerate(FLOWS)]
 runs6 += [run(f"uCoreGlow{g}", at_off("base", 4 + 5 * g), "s7:start", ramp=3) for g in range(4)] + [run("uRdlGlow", "base", "s7:start", ramp=4)]
 P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}],
- "shot": [shot("start", R_["X"], 2.4, 40.0, 28, 1), shot("start+6", R_["X"], 2.5, 39.0, 28, 40), shot("feed+11", R_["X"], 1.2, 30.0, 38, 16),
+ "shot": [shot("start", R_["X"], 1.2, 33.5, 44, 1), shot("start+4", R_["X"], 2.5, 39.0, 28, 18), shot("feed+11", R_["X"], 1.2, 30.0, 38, 16),
           shot(RSW, U_["X"], 2.4, 36.0, 26, 1), shot(at_off(RSW, 2), U_["X"], 2.4, 35.0, 26, 30), shot("hbm+26", U_["X"], 0.7, 28.5, 46, 24), shot("base+8", U_["X"] + 0.2, 0.7, 28.0, 48, 40)],
  "run": runs6,
  "labels": [lab("rInd", "供電電感＋電容", "Power inductors and capacitors", "amber", "start+14", "start+60", xy=[540, 330]),

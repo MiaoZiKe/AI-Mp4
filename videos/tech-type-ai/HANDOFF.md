@@ -28,4 +28,5 @@
     - 時間改跟觸發詞（feed／hbm／base），配音後會跟著走。s5 f690 鏡頭微拉遠（CPU 板左緣 −22→+3px）。
     - 關卡：hook-gate 過、validate 0 error、layout-check 0 error、card-overlap 0 error、label-object-check（--until 908）0／0／0。
     - 抽幀：Actions tech-checks run #25（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48705439105）→ out-preview/tech-type-ai/C/frames（f712、736、746、770、786、794、808、816、826、845、866、895＋sheet.png）。抽幀後改了零件表「只亮一個」（f736／746 原本同時亮 2–3 項），只改 2D 卡、關卡已重跑。
-    - 待改：s6 卡片前段（712–736）上方空白多；HBM 分層時被亮黃蓋過、DRAM 層紋不明顯（可降 glow）；下一段 D（s7 供電與液冷）。
+    - 12-11 送審前修：開場鏡頭推近（f712 物件上緣 704→557px、整張卡寬 27–1053），18 幀內拉回拆開全景；HBM 分層亮光改淡藍 glow 0.22、底層邏輯晶粒 0.45，層紋與矽穿孔可見；零件表一次只亮一項。重抽 C 段（含 f750、f830）。
+    - 下一段 D（s7 供電與液冷）。
