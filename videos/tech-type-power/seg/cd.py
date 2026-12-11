@@ -30,7 +30,7 @@ ROWS = [
 D_, E_ = INFO["D"], INFO["E"]
 ev = lambda k, d: float(os.environ.get(k, d))
 PRE = "s4:start+184"     # 手機 3 組標完 → 組回（12 幀＋錯開 3 幀，約 15 幀）
-PSW = "s4:start+222"     # 手機合體（約 f690）停約 0.75 秒後切封裝（CD-mech r3）（r6 主控裁示：每個硬體都要組回）
+PSW = "s4:start+227"     # 手機合體（約 f690）停 30 幀＝1.0 秒後切封裝（r11 主控：組回後停 ≥1.0 秒）（r6 主控裁示：每個硬體都要組回）
 # 註解寫在上一行（T-2 教訓：STA 同一行行尾註解會吃掉後面的站別）
 STA = {"d": [("s4:start", PSW)], "e": [(PSW, "s6:start")], "f": []}
 
