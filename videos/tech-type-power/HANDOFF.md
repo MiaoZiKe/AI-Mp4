@@ -55,7 +55,7 @@
   - 封裝：PSW+2～+64 上層、+64～+124 底座、組回後合體停約 1.1 秒（約 f852→884）；上層「橘＝功率開關、藍＝控制」改用 legend 疊層（中文字型 28px，色塊取 3D 同一份色票 cdPswC／cdCtlC），跟上層標籤同時段；上層標籤第二行回到英文。
   - 抽幀 r6 run 48747072187（sha decacbd）→ cd/r6；r7 run 48747750701（sha 6bcb880，card-overlap 0）→ cd/r7（f496–884）。
 - r8（CD-art r2、CD-mech r2 複審一次修完）：
-  - 新檢查（#153，主體寬度連兩輪被退）：`node videos/tech-type-power/seg/cd-width-check.mjs`（入口 seg/cd-width-entry.ts，逐零件投影，不用整層外接框；3D 主體寬 <45% 且連續 ≥15 幀＝error；預設只查 s4～s6 開頭，--from／--to 可全片）。校準：r7（6bcb880）判出 688–718（31.7%，＝美編目測 32%）、850–883（39.6%）；修後 0 段。放在 seg/ 不自動跑（避免影響別段），要升成共用請主控搬到 videos/tech-type-power/*-check.*。
+  - 新檢查（#153，主體寬度連兩輪被退）：`node videos/tech-type-power/seg/cd-width-check.mjs`（12-11 合併時已搬成 `videos/tech-type-power/width-check.mjs`＋`width-entry.ts`、預設全片、Actions 自動跑；入口原 seg/cd-width-entry.ts，逐零件投影，不用整層外接框；3D 主體寬 <45% 且連續 ≥15 幀＝error；預設只查 s4～s6 開頭，--from／--to 可全片）。校準：r7（6bcb880）判出 688–718（31.7%，＝美編目測 32%）、850–883（39.6%）；修後 0 段。放在 seg/ 不自動跑（避免影響別段），要升成共用請主控搬到 videos/tech-type-power/*-check.*。
   - 手機改「長邊橫放直立」（STAND land 模式）＋斜擺 40°：拆開寬約 70%、組回推近後約 59%；電源管理晶片往下移（不在屏蔽罩正下方），標籤放手機下方（y930）引線往下指，念到「電源管理晶片」（pmic）才出現、到組回開始收。
   - 時間：組回 10 幀（約 f690 合體）→ PSW＝s4:start+214（停約 0.55 秒）；封裝上層標籤 PSW～+60、底座 +62～+122、組回 8 幀（約 f840 合體）→ 停 1.47 秒到換幕。
   - 卡區不留白：零件表卡到 PRE+13（f690），降壓電路卡同幀 8 幀淡入上滑（opacity 0→1）接手。

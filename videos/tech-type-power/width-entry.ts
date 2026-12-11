@@ -1,8 +1,8 @@
-// 段 C＋D（#153，主體寬度連兩輪被退→寫成檢查）：cd-width-check.mjs 的打包入口。
+// 段 C＋D（#153，主體寬度連兩輪被退→寫成檢查）：width-check.mjs 的打包入口（12-11 由 seg/cd-width-* 搬來）。
 // 逐「零件」投影（box／cyl／tube／sphere 依 size、rot、yaw 算 8 個角），比 label-object-entry 的整層外接框準（斜擺的薄板整層框會大很多）。
-import { buildModel, stateAt, cameraFor, projectPoint } from "../../../src/components/three/engine";
-import { setHudLayout, setHudSkin, L } from "../../../src/components/three/hudSkin";
-import { artRegion } from "../../../src/components/three/hudLayout";
+import { buildModel, stateAt, cameraFor, projectPoint } from "../../src/components/three/engine";
+import { setHudLayout, setHudSkin, L } from "../../src/components/three/hudSkin";
+import { artRegion } from "../../src/components/three/hudLayout";
 export const setup = (script: any) => {
   setHudSkin(script.hudSkin, script.hud.smallPx); setHudLayout(script.hud.layout);
   const b: any = L, fit = b.ART_FIT ?? 1, R = artRegion(b), cx = b.W / 2, cy = b.BAND_TOP ? (R.y0 + R.y1) / 2 : b.STAGE_TOP + b.STAGE_H / 2;
