@@ -142,7 +142,7 @@ def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind
 
 # ── 站別時間窗：k＝s1（與 s8–s11 佔位）、r／u＝s6、r＋v＝s7、m＝s2、n＝s3、p＝s4、q＝s5 ──
 STA = {"k": [(T0, "s2:start"), ("s8:start", FAR)], "m": [("s2:start", "s3:start")], "n": [("s3:start", "s4:start")], "p": [("s4:start", "s5:start")], "q": [("s5:start", "s6:start")],
-       "r": [("s6:start", "s6:hbm-2"), ("s7:start", "s7:water-4")], "u": [("s6:hbm-2", "s7:start")], "v": [("s7:water-4", "s8:start")]}
+       "r": [("s6:start", "s6:hbm-2"), ("s7:start", "s7:water-13")], "u": [("s6:hbm-2", "s7:start")], "v": [("s7:water-13", "s8:start")]}
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
         if re.match(rf"^{pre}[A-Z0-9]", l):
@@ -290,23 +290,24 @@ P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}],
 
 # ═════ D 段 s7：供電與液冷（start＝908；hot@953「吃電又燙」、power@982「粗壯的供電」、water@1022「用液體把熱帶走」）═════
 #   站 r（加速卡，散熱組拿掉、看得到晶粒與四周電感）：start 起核心閃（上千核心同時算）→ hot 晶粒轉熱色＋輸出電容亮＋4 相電感依序輪流亮（每相 8 幀，與 2D 卡同一公式）
-#   → power 推近電感、2D 卡出相位時序圖與「低電壓、大電流」→ water-4 切到站 v 冷板剖面：冷卻液 CDU→入水口→流道（藍→紫→橘）→出水口→CDU，熱流箭頭由下往上
+#   → power 推近電感、2D 卡出相位時序圖與「低電壓、大電流」→ water-13 切到站 v 冷板剖面：冷卻液 CDU→入水口→流道（藍→紫→橘）→出水口→CDU，熱流箭頭由下往上
+#   D r2：切到站 v 與冷卻液標籤提早 9 幀（water-13／water-11），跟上旁白「液體」
 #   2D 卡 ta-pwr（多相降壓電路圖）start 出現、留到 s8:start+1；HUD 標籤 3 張（琥珀、一次一張、各 ≥45 幀、間隔 2 幀）。
 V_, PSLOT = INFO["V"], 8
-NPH = 9   # hot→water-4 共 65 幀 → 9 格
-runs7 = [run("rBusy", "start", "hot+2", ramp=3), run("rDieHot", "hot", "water-4", ramp=6), run("rCapOn", "hot+2", "water-4", ramp=4), run("rIndAll", "hot+2", "water-4", ramp=4)]
+NPH = 9   # hot→water-13 共 65 幀 → 9 格
+runs7 = [run("rBusy", "start", "hot+2", ramp=3), run("rDieHot", "hot", "water-13", ramp=6), run("rCapOn", "hot+2", "water-13", ramp=4), run("rIndAll", "hot+2", "water-13", ramp=4)]
 runs7 += [run(f"rPh{n % 4}", f"hot+{PSLOT * n}", f"hot+{PSLOT * (n + 1)}", ramp=2) for n in range(NPH)]
-for lay in ["rCold", "rTim", "rLid"]: VIS.append(hid(lay, "s7:start", "s7:water-4", 6))   # 散熱組拿掉，晶粒露出來
+for lay in ["rCold", "rTim", "rLid"]: VIS.append(hid(lay, "s7:start", "s7:water-13", 6))   # 散熱組拿掉，晶粒露出來
 VFL = ["vFlowSup", "vFlowDn", "vFlowCh0", "vFlowCh1", "vFlowCh2", "vFlowUp", "vFlowRet"]
-runs7 += [run(a, "water-6", "s8:start", ramp=4) for a in VFL + ["vHeat", "vHeatOut", "vDieHot", "vCduCool"]]
-for i in range(6): pop(f"vW{i}", at_off("s7:water-4", 2 * i), 6)   # 冷卻液由入口往出口依序出現（藍→紅）
+runs7 += [run(a, "water-15", "s8:start", ramp=4) for a in VFL + ["vHeat", "vHeatOut", "vDieHot", "vCduCool"]]
+for i in range(6): pop(f"vW{i}", at_off("s7:water-13", 2 * i), 6)   # 冷卻液由入口往出口依序出現（藍→紅）
 P["s7"] = {"zoom": [{"to": "pwr", "at": C, "dur": 1}],
  "shot": [shot("start", R_["X"], -3.0, 38.5, 72, 1), shot("start+6", R_["X"], -3.0, 38.2, 72, 40), shot("power-6", R_["X"], -2.9, 37.8, 70, 36),
-          shot("water-4", V_["X"] + 2.0, -2.3, 49.5, 38, 1), shot("water+6", V_["X"] + 2.0, -2.3, 49.0, 39, 50)],
+          shot("water-13", V_["X"] + 2.0, -2.3, 49.5, 38, 1), shot("water-3", V_["X"] + 2.0, -2.3, 49.0, 39, 50)],
  "run": runs7,
  "labels": [lab("rDie", "上千核心同時算", "Thousands of cores at once", "amber", "start+2", "hot+3", xy=[540, 330]),
-            lab("rInd", "粗壯供電：多相輪流", "Heavy power: phases take turns", "amber", "hot+5", "water-4", xy=[540, 330]),
-            lab("vRet", "冷卻液把熱帶走", "Coolant carries the heat away", "amber", "water-2", "s8:start", xy=[380, 330])],
+            lab("rInd", "粗壯供電：多相輪流", "Heavy power: phases take turns", "amber", "hot+5", "water-13", xy=[540, 330]),
+            lab("vRet", "冷卻液把熱帶走", "Coolant carries the heat away", "amber", "water-11", "s8:start", xy=[380, 330])],
  "overlay": [card("s7", "ta-pwr", "多相供電電路圖", "示意", {"on": "start", "hot": "hot", "power": "power", "water": "water"}, at="start", until="s8:start+1", y=1016, h=380)]}
 
 # ═════ s8–s11：佔位（下一輪做）——站 k 顯示卡，風扇照轉，鏡頭慢推；不放標籤 ═════

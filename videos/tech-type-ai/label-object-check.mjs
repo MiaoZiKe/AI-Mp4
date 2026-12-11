@@ -30,6 +30,21 @@ const P = setup(s), CAP = P.L.CAP_TOP;
 const PART = Object.fromEntries(s.scenes.flatMap((sc) => (sc.props?.labels ?? []).map((x) => [x.text, x.part])));
 const objs = (f) => P.layers(f).filter((o) => !SKIP.test(o.id) && o.x1 > 0 && o.x0 < 1080 && o.y1 > 0 && o.y0 < 1920);
 if (args.includes("--boxes")) { for (const f of args[args.indexOf("--boxes") + 1].split(",").map(Number)) console.log(f, objs(f).filter((o) => !/Arm|^nQ[1-8]|^qQ[1-6]|^qP[LR]|^pKid[0-3]$/.test(o.id)).map((o) => `${o.id} ${[o.x0, o.y0, o.x1, o.y1].map(Math.round).join(",")}`).join(" | ")); console.log("CAP_TOP", CAP); process.exit(0); }
+// E. 管路閉合可見（D r2，#153：物理表「管路開口沒接」連兩輪靠人眼抓）：--pipes [regex，預設 ^vFlow(Sup|Ret)$]
+//    每條管線（flow 動作 path）每段（長 ≥0.5）在畫面上的可見比例 ≥ PIPE_MIN（預設 60%）；被不透明零件擋住、出畫面、進字幕卡都算看不到。只在該層可見的幀檢查（每 6 幀）。
+if (args.includes("--pipes")) {
+  const i0 = args.indexOf("--pipes"), rx = new RegExp(args[i0 + 1] && !args[i0 + 1].startsWith("--") ? args[i0 + 1] : "^vFlow(Sup|Ret)$"), PM = opt("--pipe-min", 0.6), F1 = s.timeline.totalFrames ?? 1800;
+  let bad = 0;
+  for (const [id, act] of Object.entries(s.model.actions).filter(([k, a]) => rx.test(k) && a.type === "flow")) {
+    const worst = new Map(); let nf = 0;
+    for (let f = 0; f < F1; f += 6) { const r = P.pipeVis(f, act, CAP); if (!r) continue; nf++;
+      for (const q of r) if (q.len >= 0.5 && q.vis < PM) { const w = worst.get(q.i) ?? { f0: f, f1: f, v: 1 }; w.f1 = f; w.v = Math.min(w.v, q.vis); worst.set(q.i, w); } }
+    if (!nf) continue;
+    if (worst.size) { bad++; console.log(`✖ [管路看不到] ${id}：` + [...worst].map(([i, w]) => `第 ${i + 1} 段（可見最低 ${Math.round(w.v * 100)}%，第 ${w.f0}–${w.f1} 幀）`).join("、")); }
+    else console.log(`✔ ${id}：每段可見 ≥${PM * 100}%（${nf} 個取樣幀）`);
+  }
+  console.log(`${bad ? "✖" : "✔"} 管路閉合可見：${bad} 條不過`); process.exit(bad ? 1 : 0);
+}
 // D. 頁首空白（C r2，#153：同一項連兩輪被退寫成檢查）：每 STEP 幀取「最高內容」＝當時看得到的 3D 物件層投影框上緣、標籤框上緣、2D 卡上緣中最小者；
 //    ①內容區頂端 GAP_TOP（預設 190，頁首安全框下）到最高內容之間的空白 > 畫面高 × GAP_MAX（預設 12%）且連續 ≥ GAP_MIN 幀（預設 15＝0.5 秒）→ error。
 //    用法：node videos/tech-type-ai/label-object-check.mjs --gap [--from 0] [--to 總幀數]（只跑這一項）

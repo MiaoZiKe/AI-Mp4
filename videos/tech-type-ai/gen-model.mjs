@@ -903,17 +903,17 @@ const WX = [VX - 3.28, VX - 2.3, VX - 0.77, VX + 0.77, VX + 2.3, VX + 3.28, VX +
 const WB = [[WX[0], VX - 1.53], [VX - 1.53, VX - 0.51], [VX - 0.51, VX + 0.51], [VX + 0.51, VX + 1.53], [VX + 1.53, VX + 2.3], [VX + 2.3, WX[5]]];
 WB.forEach(([a, b], i) => { LAY(`vW${i}`, [2, 4, R2((a + b) / 2), 0]); BOX(`vWat${i}`, `vW${i}`, a, b, VC1 + 0.02, VF1 - 0.02, -1.95, 1.95, `wS${i}`); });
 // 管路（半透明，看得到裡面的水）：CDU 放冷板右側（同高度），兩條管水平接入：
-//   入水管（藍）CDU 底部→（串接泵）→冷板後方低處水平往左（被冷板擋住）→左側往前→往上→水平接左上入水口；回水管（紅）右上出水口→水平→CDU
-//   D r1：入水管改走低處，回水管上方沒有別的管，標籤引線可垂直落到回水管
-const CDUX = VX + 5.6, VPY = 2.9, RPY = 2.55, SBZ = -2.8, CDUT = 3.4, SLY = 0.45, SLX = VX - 4.5;
-const SUPP = [[CDUX, SLY, SBZ], [SLX, SLY, SBZ], [SLX, SLY, 0], [SLX, VPY, 0], [VX - 2.85, VPY, 0], [VX - 2.85, VCV + 0.4, 0]];
+//   入水管（藍）CDU 正面底部→往前到冷板前方（z 3.6）→（串接泵）沿板前緣往左→往後→往上→水平接左上入水口；回水管（紅）右上出水口→水平→CDU
+//   D r1：入水管走低處，回水管上方沒有別的管，標籤引線可垂直落到回水管；D r2：入水管從冷板後方改到前方，整條與泵都入鏡（後方會被冷板擋住＝看似沒接）
+const CDUX = VX + 5.6, VPY = 2.9, RPY = 2.55, SBZ = -2.8, CDUT = 3.4, SLY = 0.45, SLX = VX - 4.5, SFZ = 3.6, SOX = CDUX + 0.7;
+const SUPP = [[SOX, SLY, 0.9], [SOX, SLY, SFZ], [SLX, SLY, SFZ], [SLX, SLY, 0], [SLX, VPY, 0], [VX - 2.85, VPY, 0], [VX - 2.85, VCV + 0.4, 0]];
 const RETP = [[VX + 2.85, VCV + 0.4, 0], [VX + 2.85, RPY, 0], [CDUX, RPY, 0]];
 LAY("vPipe", [12, 4, VX + 1.5, -1]);
 PIPE("vSup", "vPipe", SUPP, 0.26, "vSupP", { jmat: "sup" }); PIPE("vRet", "vPipe", RETP, 0.26, "vRetP", { jmat: "ret" });
-PA("vSupR", "vPipe", "tube", [0.33, 0.26, 0.12], [[VX - 2.85, VCV + 0.46, 0]], "sup", { rot: V }); PA("vSupRx", "vPipe", "tube", [0.33, 0.26, 0.12], [[CDUX - 0.08, SLY, SBZ]], "sup", { rot: HX });
+PA("vSupR", "vPipe", "tube", [0.33, 0.26, 0.12], [[VX - 2.85, VCV + 0.46, 0]], "sup", { rot: V }); PA("vSupRx", "vPipe", "tube", [0.33, 0.26, 0.12], [[SOX, SLY, 0.98]], "sup");
 PA("vRetR", "vPipe", "tube", [0.33, 0.26, 0.12], [[VX + 2.85, VCV + 0.46, 0]], "ret", { rot: V }); PA("vRetRx", "vPipe", "tube", [0.33, 0.26, 0.12], [[CDUX - 0.08, RPY, 0]], "ret", { rot: HX });
 // 泵：串在入水管上（CDU 出口旁），泵體＋馬達
-HXC("vPumpB", "vPipe", 0.42, CDUX - 1.4, CDUX - 0.5, SLY, SBZ, "motorB"); HXC("vPumpM", "vPipe", 0.3, CDUX - 1.75, CDUX - 1.4, SLY, SBZ, "steel");
+HXC("vPumpB", "vPipe", 0.42, CDUX - 0.9, CDUX, SLY, SFZ, "motorB"); HXC("vPumpM", "vPipe", 0.3, CDUX, CDUX + 0.35, SLY, SFZ, "steel");
 // CDU（冷板右側的獨立機箱）：機箱、正面熱交換器板片、狀態燈；頂上一對設施水管（往室外排熱）
 LAY("vCdu", [4, 5, VX + 7, -1]);
 BOX("vCduB", "vCdu", CDUX, CDUX + 2.8, 0, CDUT, SBZ - 0.6, 0.9, "ups");
@@ -924,7 +924,7 @@ PA("vFac", "vCdu", "cyl", [0.2, 0.9], [[CDUX + 0.9, CDUT + 0.45, -0.9], [CDUX + 
 const plen = (pts) => pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1], p[2] - pts[i][2]), 0);
 const WF = (id, L, pts, color, o = {}) => { actions[id] = { type: "flow", layer: L, path: pts.map((p) => p.map(R2)), n: 4, size: 0.17, shape: "liquid", band: 0.3, bandO: 0.32, rate: R2(3 / plen(pts)), phase: -1, color, track: false, ...o }; };
 const CHY = R2((VC1 + VF1) / 2);
-WF("vFlowSup", "vPipe", SUPP, "wInC", { n: 12 });
+WF("vFlowSup", "vPipe", SUPP, "wInC", { n: 14 });
 WF("vFlowDn", "vPipe", [[VX - 2.85, VCV + 0.4, 0], [VX - 2.85, CHY, 0]], "wInC", { n: 2, band: 0 });
 const CHX = [VX - 2.85, VX - 1.0, VX + 0.9, VX + 2.85];
 ["wInC", "wMidC", "wWarmC"].forEach((c, i) => WF(`vFlowCh${i}`, "vPipe", [[CHX[i], CHY, 0], [CHX[i + 1], CHY, 0]], c, { n: 2, size: 0.13, shape: "dot", lanes: 12, laneGap: 0.3, laneDir: [0, 0, 1] }));
