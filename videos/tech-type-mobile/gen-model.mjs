@@ -569,6 +569,87 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
   Object.assign(anchors, { hVc: A("hVc", [HX + 3.5, 2.6, 0], 60, 110), hSoc: A("hSoc", [HX + 0.9, -0.26, 0], -60, 110) });
 }
 
+// ═════ 站 tmH：段落 H（s9 懸念、s10 留言）（x 500，正面看）：左＝手機主晶片（主機板上）＋溫度計（熱度條）＋時脈錶；右＝顯示卡剪影（示意，不畫任何品牌）═════
+// s9：念到「訓練大型」溫度計一格格快速衝頂→頂端爆表閃紅、晶片冒熱紋（由晶片往外擴散、越外越淡，熱圈由內往外依序出現）；念到「扛不住」時脈錶指針轉到慢的那側、晶片抖一下；
+//     念到「顯示卡」右側顯示卡剪影（散熱鰭片、兩組風扇葉片、金手指、供電接頭、擋板、燈條）由暗亮起、風扇起轉。s10 顯示卡繼續轉。
+{
+  const HX0 = 500, CX = HX0 - 3.4, CY = 3.0, TXT = HX0 - 6.9, GCY = 8.4;
+  Object.assign(palette, { tmHt0: "#3B8FE0", tmHt1: "#2FBF71", tmHt2: "#F2B632", tmHt3: "#F08A2B", tmHt4: "#E5602B", tmHt5: "#D9363E", tmHhotC: "#E5484D", tmHwarmC: "#F59A23",
+    tmHledC: "#3FC6E0", tmHfinC: "#C8CED8", tmHshrC: "#2A303C", tmHbladeC: "#4A5366", tmHtubeC: "#FFFFFF" });
+  Object.assign(materials, {
+    ...Object.fromEntries([0, 1, 2, 3, 4, 5].map((k) => [`tmHtb${k}`, M("std", `tmHt${k}`, { emissive: `tmHt${k}`, ei: 0.6, rough: 0.5, metal: 0 })])),
+    tmHh0: M("std", "tmHt5", { emissive: "tmHt5", ei: 0.6, rough: 0.6, metal: 0, opacity: 0.85 }), tmHh1: M("std", "tmHt3", { emissive: "tmHt3", ei: 0.55, rough: 0.6, metal: 0, opacity: 0.8 }),
+    tmHh2: M("std", "tmHt2", { emissive: "tmHt2", ei: 0.5, rough: 0.6, metal: 0, opacity: 0.75 }),
+    tmHtube: M("phys", "tmHtubeC", { rough: 0.1, metal: 0, clearcoat: 1, opacity: 0.9, env: 0.6 }), tmHboomM: glowM("tmHhotC", 0.95, 1.0),
+    tmHfin: M("std", "tmHfinC", { rough: 0.3, metal: 0.85, env: 0.6 }), tmHshr: M("std", "tmHshrC", { rough: 0.45, metal: 0.3, env: 0.3 }), tmHblade: M("std", "tmHbladeC", { rough: 0.4, metal: 0.2, env: 0.3 }),
+    tmHled: M("std", "tmHledC", { emissive: "tmHledC", ei: 0.4, rough: 0.4, metal: 0 }),
+  });
+  // 手機主機板（示意）＋主晶片（基板、模封、一號腳點）＋周邊電容、電源管理小晶片、銅走線
+  LAY("tmHBoard", [5, 5, CX, CY]);
+  BOX("tmHPcb", "tmHBoard", CX - 2.4, CX + 2.4, CY - 2.4, CY + 2.4, -0.3, 0, "pcb");
+  BOX("tmHChipSub", "tmHBoard", CX - 1.3, CX + 1.3, CY - 1.3, CY + 1.3, 0, 0.12, "sub");
+  BOX("tmHChipTop", "tmHBoard", CX - 1.1, CX + 1.1, CY - 1.1, CY + 1.1, 0.12, 0.42, "pkg");
+  P({ id: "tmHChipPin1", layer: "tmHBoard", shape: "cyl", size: [0.13, 0.02], pos: [R2(CX - 0.82), R2(CY + 0.82), 0.43], mat: "seam" });
+  PA("tmHCap", "tmHBoard", "box", [0.3, 0.18, 0.16], [[CX - 1.9, CY + 1.6, 0.08], [CX - 1.9, CY + 1.1, 0.08], [CX - 1.9, CY - 1.1, 0.08], [CX + 1.9, CY - 1.6, 0.08], [CX + 1.9, CY - 1.1, 0.08], [CX + 1.9, CY + 1.2, 0.08]], "capB");
+  BOX("tmHPmicS", "tmHBoard", CX + 1.55, CX + 2.25, CY + 1.55, CY + 2.25, 0, 0.05, "sub"); BOX("tmHPmicT", "tmHBoard", CX + 1.6, CX + 2.2, CY + 1.6, CY + 2.2, 0.05, 0.25, "pkg");
+  for (const [i, [x0, x1, y0, y1]] of [[CX - 2.3, CX - 1.35, CY - 0.05, CY + 0.05], [CX + 1.35, CX + 2.3, CY + 0.35, CY + 0.45], [CX - 0.05, CX + 0.05, CY - 2.3, CY - 1.35], [CX + 0.45, CX + 0.55, CY + 1.35, CY + 2.3]].entries())
+    BOX(`tmHTr${i}`, "tmHBoard", x0, x1, y0, y1, 0, 0.02, "cu");
+  // 熱圈（由內往外依序出現：深紅→橘→黃；越外越淡）
+  [["tmHHeat0", 3.0, 0.28, "tmHh0"], ["tmHHeat1", 3.8, 0.36, "tmHh1"], ["tmHHeat2", 4.6, 0.36, "tmHh2"]].forEach(([L, w, wall, mat]) => {
+    LAY(L, [w, w, CX, CY]); P({ id: `${L}R`, layer: L, shape: "ring", size: [w, w, 0.04], r: 0.2, wall, pos: [CX, CY, 0.04], mat });
+  });
+  // 溫度計（熱度條）：玻璃管＋底部球泡＋六格由下往上（藍→紅）＋頂端爆表（紅色放射線）
+  LAY("tmHTherm", [1.6, 8, TXT, 4.6]);
+  P({ id: "tmHTube", layer: "tmHTherm", shape: "ring", size: [1.1, 6.6, 0.3], r: 0.5, wall: 0.16, pos: [TXT, 4.95, 0], mat: "icInk" });
+  P({ id: "tmHTubeIn", layer: "tmHTherm", shape: "slab", size: [0.8, 6.3, 0.1], r: 0.38, pos: [TXT, 4.95, -0.1], mat: "tmHtube" });
+  SPH("tmHBulb", "tmHTherm", 0.72, TXT, 1.15, 0, "tmHtb5");
+  for (let k = 0; k < 6; k++) { LAY(`tmHS${k}`, [0.6, 0.8, TXT, 2.3 + k * 0.95]); BOX(`tmHSeg${k}`, `tmHS${k}`, TXT - 0.3, TXT + 0.3, 2.0 + k * 0.95, 2.8 + k * 0.95, -0.05, 0.12, `tmHtb${k}`); }
+  LAY("tmHBoom", [2, 1.4, TXT, 8.9]);
+  for (let k = 0; k < 5; k++) { const a = 30 + k * 30, [dx, dy] = pol(a, 0.95);
+    P({ id: `tmHRay${k}`, layer: "tmHBoom", shape: "box", size: [0.26, 0.6, 0.1], rot: [0, 0, R2(a - 90)], pos: [R2(TXT + dx), R2(8.35 + dy), 0.1], mat: "tmHboomM" }); }
+  // 時脈錶：外圈＋錶面＋七格刻度（快的那側綠）＋指針（一開始在快的那側）
+  LAY("tmHGauge", [4, 4, CX, GCY]);
+  P({ id: "tmHClkRing", layer: "tmHGauge", shape: "tube", size: [1.9, 1.66, 0.3], pos: [CX, GCY, 0], mat: "icInk" });
+  P({ id: "tmHClkFace", layer: "tmHGauge", shape: "cyl", size: [1.66, 0.1], pos: [CX, GCY, -0.05], mat: "paperW" });
+  for (let k = 0; k < 7; k++) { const a = (200 - k * 36.7) * D2R;
+    P({ id: `tmHTick${k}`, layer: "tmHGauge", shape: "box", size: [0.16, 0.42, 0.06], rot: [0, 0, R2(90 - (200 - k * 36.7))], pos: [R2(CX + Math.cos(a) * 1.35), R2(GCY + Math.sin(a) * 1.35), 0.05], mat: k > 4 ? "taskG" : "icInk" }); }
+  P({ id: "tmHNeedle", layer: "tmHGauge", shape: "box", size: [0.22, 1.3, 0.06], rot: [0, 0, -50], pos: [R2(CX + 0.5), R2(GCY + 0.42), 0.1], mat: "taskG" });
+  SPH("tmHHub", "tmHGauge", 0.2, CX, GCY, 0.12, "icInk");
+  // 顯示卡（示意，直立擺）：電路板＋金手指（左緣，含防呆缺口）＋散熱鰭片（整片橫向薄片）＋外罩框與中隔＋兩組風扇（框、軸心、七片葉片）＋燈條＋供電接頭（右緣）＋擋板（上端，散熱孔）
+  const G0 = HX0 + 0.9, G1 = HX0 + 6.3, GC = (G0 + G1) / 2;
+  LAY("tmHGpu", [6.4, 12, GC, 5.6]);
+  BOX("tmHGPcb", "tmHGpu", G0 - 0.05, G1 + 0.05, 0.2, 10.8, -0.62, -0.5, "pcb");
+  BOX("tmHGTab", "tmHGpu", G0 - 0.6, G0, 2.6, 8.4, -0.62, -0.5, "pcb");
+  for (let i = 0; i < 16; i++) { if (i === 11) continue; const y = 2.75 + i * 0.35; BOX(`tmHGFin${i}`, "tmHGpu", G0 - 0.55, G0 - 0.12, y, y + 0.22, -0.5, -0.46, "padAu"); }   // 金手指（i＝11 留缺口＝防呆）
+  for (let i = 0; i < 40; i++) { const y = 0.75 + i * 0.24; BOX(`tmHGSink${i}`, "tmHGpu", G0 + 0.3, G1 - 0.3, y, y + 0.08, -0.5, 0.05, "tmHfin"); }   // 散熱鰭片
+  P({ id: "tmHGShroud", layer: "tmHGpu", shape: "ring", size: [5.4, 10.6, 0.5], r: 0.4, wall: 0.36, pos: [GC, 5.5, 0.3], mat: "tmHshr" });
+  BOX("tmHGMid", "tmHGpu", G0 + 0.2, G1 - 0.2, 5.3, 5.7, 0.05, 0.55, "tmHshr");
+  BOX("tmHGLed", "tmHGpu", G1 - 0.3, G1 - 0.1, 1.2, 9.8, 0.4, 0.6, "tmHled");
+  BOX("tmHGPwr", "tmHGpu", G1 + 0.05, G1 + 0.6, 8.2, 10.0, -0.62, 0.1, "rubber");
+  PA("tmHGPin", "tmHGpu", "box", [0.16, 0.16, 0.1], [0, 1, 2, 3].flatMap((r) => [[G1 + 0.2, 8.45 + r * 0.42, 0.13], [G1 + 0.45, 8.45 + r * 0.42, 0.13]]), "padAu");
+  BOX("tmHGBrk", "tmHGpu", G0 - 0.4, G1 + 0.1, 10.8, 11.25, -0.75, 0.45, "steel2");
+  for (let i = 0; i < 6; i++) BOX(`tmHGVent${i}`, "tmHGpu", G0 + 0.3 + i * 0.8, G0 + 0.75 + i * 0.8, 10.92, 11.13, 0.45, 0.48, "dark");
+  const FANS = [[GC, 2.85], [GC, 8.15]], blades = [], pivots = {};
+  FANS.forEach(([fx, fy], j) => {
+    P({ id: `tmHGFanRing${j}`, layer: "tmHGpu", shape: "tube", size: [2.3, 2.08, 0.35], pos: [fx, fy, 0.35], mat: "tmHshr" });
+    P({ id: `tmHGHub${j}`, layer: "tmHGpu", shape: "cyl", size: [0.62, 0.3], pos: [fx, fy, 0.45], mat: "dark" });
+    P({ id: `tmHGCap${j}`, layer: "tmHGpu", shape: "cyl", size: [0.32, 0.05], pos: [fx, fy, 0.62], mat: "steel2" });
+    for (let b = 0; b < 7; b++) { const a = b * (360 / 7) + j * 20, [dx, dy] = pol(a, 1.28), id = `tmHGBlade${j}_${b}`;
+      P({ id, layer: "tmHGpu", shape: "box", size: [1.3, 0.5, 0.05], rot: [14, 0, R2(a + 12)], pos: [R2(fx + dx), R2(fy + dy), 0.4], mat: "tmHblade" });
+      blades.push(id); pivots[id] = [fx, fy, 0.4]; }
+  });
+  // 動作
+  actions.tmHChipHot = { type: "pulse", parts: ["tmHChipTop", "tmHChipSub"], color: "tmHhotC", glow: 1.0, steady: true, halo: 0.9 };
+  actions.tmHRipple = { type: "wave", from: { layer: "tmHBoard", p: [CX, CY, 0.5] }, dir: [0, 0, 1], reach: 0.1, count: 3, r0: 1.4, spread: 24, rate: 0.9, color: "tmHwarmC", width: 0.1 };
+  actions.tmHFlash = { type: "pulse", parts: ["tmHSeg4", "tmHSeg5", "tmHBulb", "tmHTube", ...[0, 1, 2, 3, 4].map((k) => `tmHRay${k}`)], color: "tmHhotC", glow: 1.0, freq: 4, halo: 0.8 };   // 爆表閃紅
+  actions.tmHNeedle = { type: "rotate", parts: ["tmHNeedle"], axis: [0, 0, 1], pivot: [CX, GCY, 0.1], angle: 110, hold: true };   // 轉到慢的那側
+  actions.tmHShake = { type: "vibrate", parts: ["tmHChipTop", "tmHChipSub", "tmHChipPin1"], axis: [1, 0, 0], amp: 0.08, freq: 9 };   // 扛不住：晶片抖一下
+  actions.tmHFan = { type: "rotate", parts: blades, axis: [0, 0, 1], pivots, rps: 1.4, rampSpin: true };
+  actions.tmHGLit = { type: "pulse", parts: ["tmHGLed", "tmHGFanRing0", "tmHGFanRing1"], color: "tmHledC", glow: 0.8, freq: 1.0, halo: 0.5 };   // 燈條與風扇框亮起（外罩保持深色，剪影輪廓清楚）
+  info.HH = { X: HX0, CX, CY, GC };
+  Object.assign(anchors, { tmHChip: A("tmHBoard", [CX - 1.1, CY + 1.1, 0.42], -60, -60), tmHGauge: A("tmHGauge", [CX + 1.2, GCY + 1.2, 0.1], 60, -60), tmHGpu: A("tmHGpu", [G0 + 0.4, 10.4, 0.55], -60, -60) });
+}
+
 // ═════ 站 w：手機裡的方塊電路圖（由下往上：數據機 → 射頻收發器 → 功率放大器 → 天線，方塊間有走線與箭頭）；手機天線發出同心圓（上傳）；右側基地台扇區朝手機回傳扇形波（下傳）═════
 // F 第 2 輪：改成直排、放大約 1.6 倍，手機外框只包住電路；拿掉大樓（不擋波前路徑）；基地台縮 10%、左移
 {

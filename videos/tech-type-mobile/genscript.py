@@ -65,7 +65,7 @@ S = [
  [("kw", "手機晶片", "hl"), ("send", "完整解說", "hl"), ("next", "下一集", "hl"), ("ai", "AI 晶片", "hl")],
  ["手機晶片", "AI 晶片"], [], 0.15),
 ]
-HOLD = {"s8": 1.10}   # s8 LOGO 念完 ≥1 秒才換幕（#146）
+HOLD = {"s8": 1.10, "s9": 1.10}   # s8 LOGO 念完 ≥1 秒才換幕（#146）；s9 念完留 1.1 秒（問號＋顯示卡停一下，「顯示卡（示意）」標名才放得滿 1.5 秒）
 
 SUBST = json.load(open(os.path.join(HERE, "..", "..", "scripts", "three", "tts-subst.json")))["subst"]
 def tts_of(nar):
@@ -97,7 +97,7 @@ for s in scenes: assert s["narration"] in md, ("念稿和 script.md 不一致", 
 scenes[0]["props"]["hook"] = {"kicker": "接上集：晶片量產", "title": "一顆晶片憑什麼\n管整支手機？", "size": 120, "top": 150}
 TRAIL = ["主晶片、記憶體、大小核", "供電、發燙降速、電波"]
 for b in BAN + ["下一集", "下一步", "接著看"]: assert all(b not in t for t in TRAIL), ("片尾禁用字", b)
-scenes.append({"id": "s11", "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
+scenes.append({"id": "s11", "beat": "end", "silent": True, "durationSec": 3.6, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
                "props": {"endCard": {"kicker": "下一集", "next": "AI 晶片", "trail": TRAIL, "comment": "手機晶片", "bubble": True, "logoAnim": "transparent"}}})
 
 # ═════ 工具（照 tech-ic-bringup）═════
@@ -299,10 +299,34 @@ P["s8"] = {"zoom": [{"to": "mtk", "at": CC, "dur": 1}],
  "overlay": [{"type": "stamp", "style": "tag", "text": "電路佈局線條（示意）", "at": "design", "until": "s9:start-2", "x": 600, "y": 362, "size": 32, "color": "amber", "cut": True, "avoid": False},   # 晶片會降回主機板（零件在動），不用 3D 標籤
              sec("tm-mtk", "mtk-2", "s9:start-2", "台灣的聯發科", "公司官網", y=1166, h=230, biz="IC 設計：設計手機主晶片（公司官網）")]}
 
-# ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
-for sid_ in ["s9", "s10"]:
-    P[sid_] = {"zoom": [{"to": next(s["beat"] for s in scenes if s["id"] == sid_), "at": CC, "dur": 1}],
-               "shot": [shot("start", AX + SX, SY, SD, 58, 1)], "run": [run("aSocGlow", "start", f"s{int(sid_[1:]) + 1}:start")], "labels": [], "overlay": [], "_佔位": "段落 B–H 尚未製作"}
+# ═════ 段落 H：s9 懸念（手機主晶片過熱爆表→時脈降→顯示卡剪影亮起＋問號）、s10 留言（泡泡打字→送出→愛心→翻成下一集卡）、s11 片尾卡 ═════
+# s9：顯示卡一開始就是暗的剪影（18%），念到「顯示卡」才亮起（全不透明＋燈條＋風扇起轉）；念到「訓練大型」溫度計 6 格每 3 幀衝一格、頂端爆表閃紅、熱圈由內往外 6 幀一圈、熱紋往外擴；
+#     念到「扛不住」時脈錶指針轉到慢的那側（14 幀）、晶片抖 18 幀。不寫數字、不出現品牌。
+HHX = INFO["HH"]["X"]
+VIS.append(hid("tmHGpu", T0, "s9:gpu-2", 6, o=0.18))
+for k_ in range(6): VIS.append(hid(f"tmHS{k_}", T0, f"s9:train+{3 * k_}", 3))
+VIS.append(hid("tmHBoom", T0, "s9:train+18", 3))
+for k_ in range(3): VIS.append(hid(f"tmHHeat{k_}", T0, f"s9:train+{4 + 6 * k_}", 6))
+for lay_ in ("tmHBoom", "tmHHeat2", "tmHHeat1"): VIS.append(hid(lay_, "s10:start+6", FAR, 16))   # s10 起慢慢退燒（外圈先退）
+HX9, HY9, HD9, HE9 = float(os.environ.get("HX9", "-0.3")), float(os.environ.get("HY9", "5.6")), float(os.environ.get("HD9", "48")), int(os.environ.get("HE9", "4"))
+P["s9"] = {"zoom": [{"to": "gpu", "at": CC, "dur": 1}],
+ "shot": [shot("start-2", HHX + HX9, HY9, HD9, HE9, 1), shot("start", HHX + HX9, HY9, HD9 * 0.96, HE9, 150)],
+ "run": [run("tmHChipHot", "train+2", "s10:start+20", 6), run("tmHRipple", "train+6", "s10:start+10", 8), run("tmHFlash", "train+18", "s10:start", 4),
+         run("tmHNeedle", "cant", None, 14), run("tmHShake", "cant", "cant+18", 4), run("tmHFan", "gpu", None, 10), run("tmHGLit", "gpu", None, 6)],
+ "labels": [lab("tmHChip", "手機主晶片（示意）", "Phone main chip", "amber", "start+2", "start+47", xy=[350, 1285]),
+            lab("tmHGauge", "時脈（示意）", "Clock speed", "amber", "cant-14", "cant+31", xy=[300, 400]),
+            lab("tmHGpu", "顯示卡（示意）", "Graphics card", "amber", "gpu+2", "s10:start-2", xy=[330, 395])],
+ "overlay": [sec("tm-q", "gpu+4", "s10:start-2", "", "", x=458, y=1168, w=164, h=164)]}
+# s10：鏡頭慢慢上移推近顯示卡（風扇繼續轉），下方留言卡：念到「手機晶片」泡泡彈出、逐字打字＋游標、打完關鍵字彈跳；念到「完整解說」按送出（紙飛機飛出）＋愛心彈出＋「已傳送」回覆；
+#      念到「下一集」整張卡往上翻、翻出「下一集：AI 晶片」卡，念到「AI 晶片」那幾個字彈一下。
+CTA_T = {"kw": "kw", "send": "send", "next": "next", "ai": "ai"}
+P["s10"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}],
+ "shot": [shot("start", HHX + HX9, HY9 - 3.3, HD9 * 1.02, HE9, 30), shot("start+30", HHX + HX9 + 0.4, HY9 - 3.1, HD9 * 0.97, HE9, 120)],
+ "run": [],
+ "labels": [],
+ "overlay": [sec("tm-cta", "kw-6", "next+7", "留言關鍵字，拿完整解說", "互動", y=1100, h=290, t=CTA_T, half="comment"),   # 前半：留言卡（念到「下一集」往上翻走）
+             sec("tm-cta", "next+7", "s11:start+6", "下一集", "預告", y=1100, h=290, t=CTA_T, half="next")]}   # 後半：下一集卡翻進來（同一位置）
+scenes[-1]["props"]["endCard"].update({"at": "s10:end+8", "commentTail": "完整解說"})   # 片尾卡提早到念完後 8 幀開始：留言打字（4 字）→送出→回覆都在片尾卡裡跑完
 
 _tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.path.exists(_tp) else {}
 for sid_, v_ in P.items():
@@ -340,7 +364,7 @@ nv = [s for s in scenes if s.get("narration")]
 speech = n / SPEED; tails = (len(nv) - 1) * (HOLD_SEC + 0.15)
 tot = sum(s["durationSec"] for s in scenes)
 cps = n / (speech + tails)
-print(f"念稿字數 {n}｜替身字問題 {bad}｜無聲估計片長 {tot:.1f} 秒（含片尾卡 3.2）｜說話估 {speech:.1f} 秒（段內 {SPEED:.2f} 字／秒）＋換幕 {len(nv) - 1}×{HOLD_SEC + 0.15:.2f}＝含停頓字速 {cps:.2f} 字／秒（v8 目標 4.55–4.85）{'' if 4.55 <= cps <= 4.85 else '  ✖ 不在範圍'}")
+print(f"念稿字數 {n}｜替身字問題 {bad}｜無聲估計片長 {tot:.1f} 秒（含片尾卡 3.6）｜說話估 {speech:.1f} 秒（段內 {SPEED:.2f} 字／秒）＋換幕 {len(nv) - 1}×{HOLD_SEC + 0.15:.2f}＝含停頓字速 {cps:.2f} 字／秒（v8 目標 4.55–4.85）{'' if 4.55 <= cps <= 4.85 else '  ✖ 不在範圍'}")
 _tlp = os.path.join(HERE, "timeline.json")
 if os.path.exists(_tlp):
     _tl = {x["id"]: x for x in json.load(open(_tlp))["scenes"]}

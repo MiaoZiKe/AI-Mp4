@@ -1,6 +1,6 @@
 # tech-type-mobile model 速查（gen-model.mjs 產生，勿手改）
 
-零件 510、層 63、動作 62、錨點 32。
+零件 638、層 77、動作 69、錨點 35。
 
 ## a｜手機整機（x 0）
 - layers：aDesk、aScreen、aFrame、aBatt、aBoard、aSocHalo、aShLid、aCam、aCoil、aBack
