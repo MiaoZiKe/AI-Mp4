@@ -2,7 +2,9 @@
 ROWS：念稿列（念稿一字不改照 script.md；字幕短語、英文、cue、關鍵詞、出處、headSec、左上小標）。
 STA：本段站別的時間窗（前綴→[(出現, 消失)…]），主檔依此自動顯隱該前綴所有層。
 P：每幕 props（zoom／shot／run／labels／overlay，外加 s1 的 hook）。
-本段前綴：a（s1）、b（s2）、c（s3）；備用 n、o。2D 卡 kind 一律 tpw-ab-*（src/components/three/power/AB.tsx）。"""
+本段前綴：a（s1）、b（s2）、c（s3）；備用 n、o。2D 卡 kind 一律 tpw-ab-*（src/components/three/power/AB.tsx）。
+步調（12-11 Andy）：每幕 1 鏡（切鏡＋長慢推＝同一鏡）、標籤一次一張 ≥60 幀、每幕 ≤2 張；動畫一律綁 cue。"""
+import os
 from kit import *
 
 SEG = "ab"
@@ -17,26 +19,62 @@ ROWS = [
  ["手機電池只給一種電壓", "處理器、螢幕、相機", "要的卻都不一樣。"],
  ["A phone battery gives one voltage,", "but the processor, screen and camera", "each need a different one."],
  [("batt", "手機電池", "hl"), ("one", "一種電壓", "hl"), ("cpu", "處理器", "hl"), ("diff", "都不一樣", "hl")],
- ["電壓", "電池"], ["示意動畫"], 0.15, "多種電壓"),   # TODO 出處：段 A/B 製作依查證結果改正式名稱（validate 擋 .md／research／TODO）
+ ["電壓", "電池"], ["Analog Devices 產品文件", "示意動畫"], 0.15, "多種電壓"),
 ("s3", "water", "像大樓的水：水塔水壓很大，送進每一戶前要先減壓。",
  ["像大樓的水：", "水塔水壓很大", "送進每一戶前", "要先減壓。"],
  ["Like water in a building:", "the tank's pressure is high,", "so before it reaches each home,", "it has to be reduced."],
  [("bld", "大樓的水", "hl"), ("tank", "水塔水壓很大", "hl"), ("home", "每一戶", "hl"), ("down", "要先減壓", "hl")],
- ["水塔", "減壓"], ["示意動畫"], 0.15, "水塔減壓"),
+ ["水塔", "減壓"], ["美國 PNNL 給水壓力指南", "示意動畫"], 0.15, "水塔減壓"),
 ]
 
 STA = {"a": [(T0, "s2:start")], "b": [("s2:start", "s3:start")], "c": [("s3:start", "s4:start")]}
+E = lambda k, d: float(os.environ.get(k, d))   # 鏡位可用環境變數試（預設值即定案）
 
 P = {}
-# ═════ s1 開場（佔位）：第 0 幀主視覺＋大字（hook）；左上小標在片頭前就換好 ═════
-P["s1"] = placeholder("s1", "hook", "a", "", "", "s2", label=False)   # s1 有 hook 大字，不另放標籤
-P["s1"]["zoom"] = [{"to": "hook", "at": "start-30", "dur": 1}]
-P["s1"]["shot"] = [shot("start-30", INFO["A"]["X"], INFO["A"]["CY"] - 1.3, 41.5, 8, 1)]
-P["s1"]["hook"] = {"kicker": "接上集：AI 晶片", "title": "電壓怎麼穩住？", "size": 96, "top": 150}
-# ═════ s2 多種電壓（佔位）＋2D 卡佔位 tpw-ab-ph ═════
-P["s2"] = placeholder("s2", "rails", "b", "多種電壓", "Many voltages", "s3",
-                      overlay=[card("s2", "tpw-ab-ph", "段 A／B 佔位卡", "示意", {"on": "start", "batt": "batt", "diff": "diff"}, at="start", until="s3:start+1")])
-P["s2"]["zoom"] = [{"to": "rails", "at": "start+2", "dur": 1}]   # 鉤子大字在轉場中先退（hookOut＝本 zoom）
-P["s2"]["labels"][0]["at"] = "start+10"   # 鉤子大字淡出要到 start+9，標籤晚一點出（layout-check 擋重疊）
-# ═════ s3 水塔（佔位）═════
-P["s3"] = placeholder("s3", "water", "c", "水塔減壓", "Water tank, pressure down", "s4")
+# ═════ s1 開場（站 a 機房，接 T-2 片尾）：第 0 幀加速卡已全亮＋冷熱通道氣流在流＋大字鉤子；grab 三排急閃（同時搶電）；
+#   2D 卡 tpw-ab-volt 類比電壓表（無數字：低／高、綠區＝穩定）指針第 0 幀就在抖，grab 大掉再阻尼回擺，volt 打上問號。整幕 1 鏡慢推。
+A_ = INFO["A"]
+AIRS = ["aC1a", "aC1b", "aH1a", "aH1b", "aC2a", "aC2b", "aH2"]
+P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
+ "shot": cut_drift("start-30", (A_["X"], E("AY0", 0.88), E("AD0", 36.5), 22), (A_["X"] + 0.3, E("AY1", 1.13), E("AD1", 33.8), 23), 140),
+ "run": [run(f"aOn{r}", "start-30", "s2:start", ramp=1) for r in (1, 2, 3)]
+        + [run(f"aGrab{r + 1}", at_off("grab", 2 * r), "grab+22", ramp=2) for r in range(3)]
+        + [run(a, "start-30", "s2:start", ramp=1) for a in AIRS],
+ "labels": [],
+ "overlay": [card("s1", "tpw-ab-volt", "同時搶電：電壓表", "接上集", {"grab": "grab", "volt": "volt"}, at="start-30", until="s2:start+1")],
+ "hook": {"kicker": "接上集：AI 晶片", "title": "電壓怎麼穩住？", "size": 96, "top": 150}}
+
+# ═════ s2 多種電壓（站 b 手機透視）：batt 電池亮、一道最高的電壓帶接到電源管理晶片（電流小點從電池往外）；
+#   cpu 起依念到的順序（處理器 cpu、螢幕 cpu+22、相機 cpu+42，照念稿字距）各長出一道（處理器最低最粗、螢幕高、相機中），零件通電發亮；藍色接地線小點流回電池負極＝迴路閉合。
+B_ = INFO["B"]
+pop("bRailBat", "s2:batt-2", 6)
+pop("bRailCpu", "s2:cpu-2", 6)
+pop("bRailScr", "s2:cpu+20", 6)
+pop("bRailCam", "s2:cpu+40", 6)
+pop("bUi", "s2:cpu+26", 8)
+P["s2"] = {"zoom": [{"to": "rails", "at": "start+2", "dur": 1}],   # 鉤子大字在轉場中先退（hookOut＝本 zoom）
+ "shot": cut_drift("start", (B_["X"] + E("BX0", 0.6), E("BY0", -0.6), E("BD0", 54), int(E("BE0", 50))), (B_["X"] + E("BX1", 0.6), E("BY1", -0.3), E("BD1", 52), int(E("BE1", 52))), 180),
+ "run": [run("bBattOn", "batt-2", "s3:start", ramp=4), run("bBatFlow", "batt", "s3:start", ramp=4), run("bPmicOn", "batt+12", "s3:start", ramp=4), run("bGndPmic", "batt+10", "s3:start", ramp=4),
+         run("bCpuFlow", "cpu", "s3:start", ramp=4), run("bGndCpu", "cpu+10", "s3:start", ramp=4), run("bCpuOn", "cpu+6", "s3:start", ramp=4),
+         run("bScrFlow", "cpu+22", "s3:start", ramp=4), run("bGndScr", "cpu+32", "s3:start", ramp=4), run("bScrOn", "cpu+28", "s3:start", ramp=6),
+         run("bCamFlow", "cpu+42", "s3:start", ramp=4), run("bGndCam", "cpu+52", "s3:start", ramp=4), run("bCamOn", "cpu+48", "s3:start", ramp=4)],
+ "labels": [lab("bBat", "電池只有一種電壓", "The battery gives just one voltage", "amber", "start+10", "cpu+2", xy=[int(E("BL1X", 540)), int(E("BL1Y", 330))]),
+            lab("bCamR", "高度＝電壓各不同", "Height = voltage, each differs", "amber", "cpu+4", "s3:start", xy=[int(E("BL2X", 700)), int(E("BL2Y", 330))])],
+ "overlay": []}
+
+# ═════ s3 水塔（站 c 大樓剖面）：tank 水塔水亮→水沿出水管、立管往下（重力）→各層橫管→減壓閥→水龍頭往下流；
+#   減壓前壓力表（低樓層更高）往右偏、減壓後三層都偏左（低）；down 減壓閥亮。2D 卡 tpw-ab-prv 放大一組減壓閥：前高、後低、水流平穩。
+#   關鍵畫面（全迴路水在流＋兩顆表都到位）在 tank+29 完成，到換幕超過 1.5 秒；down 再亮減壓閥。
+C_ = INFO["C"]
+runs3 = [run("cTankOn", "tank-4", "s4:start", ramp=6), run("cRiserPipe", "tank+2", "s4:start", ramp=4)]
+for k in range(3):
+    j = 2 - k   # 由上往下：頂樓（k=2）先到水
+    runs3 += [run(f"cNdHi{k}", f"tank+{12 + 3 * j}", FAR, ramp=8), run(f"cBr{k}Pipe", f"tank+{12 + 3 * j}", "s4:start", ramp=4),
+              run(f"cTapW{k}", f"tank+{18 + 3 * j}", "s4:start", ramp=4), run(f"cNdLo{k}", f"tank+{18 + 3 * j}", FAR, ramp=8),
+              run(f"cPrvOn{k}", f"down-{2 + 2 * k}", "s4:start", ramp=4)]
+P["s3"] = {"zoom": [{"to": "water", "at": C, "dur": 1}],
+ "shot": cut_drift("start", (C_["X"] + E("CX0", 0.4), E("CY0", 6.4), E("CD0", 70), int(E("CE0", 8))), (C_["X"] + E("CX1", 0.4), E("CY1", 6.2), E("CD1", 67), int(E("CE1", 9))), 160),
+ "run": runs3,
+ "labels": [lab("cTank", "水塔水壓很大", "The rooftop tank: high pressure", "amber", "start+3", "home-4", xy=[int(E("CL1X", 540)), int(E("CL1Y", 330))]),
+            lab("cRis", "水靠重力往下流", "Water flows down by gravity", "amber", "home-2", "s4:start", xy=[int(E("CL2X", 540)), int(E("CL2Y", 330))])],
+ "overlay": [card("s3", "tpw-ab-prv", "減壓閥：前高、後低", "比喻", {"hi": "tank+12", "lo": "tank+18", "down": "down"}, at="start+1", until="s4:start+1")]}

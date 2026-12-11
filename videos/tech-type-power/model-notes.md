@@ -1,24 +1,24 @@
 # tech-type-power model 速查（gen-model.mjs 產生，勿手改）
 
-零件 33、層 22、動作 11、錨點 11。
+零件 236、層 37、動作 51、錨點 13。
 
-## a｜s1 開場（佔位）（段 ab）
-- layers：aFloor、aBox
-- actions：aGlow
-- anchors：aBox
-- info.A：{"X":0,"CY":4}
+## a｜s1 開場：機房一排排加速卡（接 T-2 片尾）（段 ab）
+- layers：aFloor、aRow1、aRow2、aRow3、aRet
+- actions：aOn1、aGrab1、aOn2、aGrab2、aOn3、aGrab3、aC1a、aC1b、aH1a、aH1b、aC2a、aC2b、aH2
+- anchors：aRow3
+- info.A：{"X":0,"CY":2,"RH":3.4}
 
-## b｜s2 多種電壓（佔位）（段 ab）
-- layers：bFloor、bBox
-- actions：bGlow
-- anchors：bBox
-- info.B：{"X":100,"CY":4}
+## b｜s2 手機透視：電池一路電→電源管理晶片→多路不同電壓（段 ab）
+- layers：bPhone、bScreen、bUi、bRailBat、bRailScr、bRailCam、bRailCpu、bGnd
+- actions：bBatFlow、bScrFlow、bCamFlow、bCpuFlow、bGndCpu、bGndCam、bGndScr、bGndPmic、bBattOn、bPmicOn、bCpuOn、bCamOn、bScrOn
+- anchors：bBat、bCamR
+- info.B：{"X":100,"CY":0.6}
 
-## c｜s3 水塔（佔位）（段 ab）
-- layers：cFloor、cBox
-- actions：cGlow
-- anchors：cBox
-- info.C：{"X":200,"CY":4}
+## c｜s3 大樓剖面：頂樓水塔→重力往下→減壓閥→各樓層水龍頭（段 ab）
+- layers：cFloor、cBg、cFl0、cFl1、cFl2、cRoof、cTank、cRiser
+- actions：cNdHi0、cNdLo0、cTapW0、cPrvOn0、cNdHi1、cNdLo1、cTapW1、cPrvOn1、cNdHi2、cNdLo2、cTapW2、cPrvOn2、cRiserPipe、cBr0Pipe、cBr1Pipe、cBr2Pipe、cTankOn
+- anchors：cTank、cRis
+- info.C：{"X":200,"CY":7,"RY":10.2}
 
 ## d｜s4 手機爆炸（佔位）（段 cd）
 - layers：dFloor、dBox
