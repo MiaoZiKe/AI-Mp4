@@ -254,7 +254,7 @@ const HudHook: React.FC<{ m: Model3D; f: number; out: number }> = ({ m, f, out }
   return (
     <div style={{ position: "absolute", left: L.X, width: L.INNER_W, top: h.top ?? 560, opacity: 1 - k, transform: `translateY(${Math.round(-40 * k)}px)`, display: "flex", flexDirection: "column", alignItems: "center" }}>
       {h.kicker ? <div style={{ ...zh(40, onC(H.line), 900), background: H.line, padding: "6px 26px 8px", letterSpacing: "0.1em" }}>{h.kicker}</div> : null}
-      <div style={{ ...zh(h.size ?? 128, H.text), lineHeight: 1.18, marginTop: 14, padding: "6px 22px 14px", background: H.hookPlate, borderTop: `3px solid ${H.line}`, borderBottom: `3px solid ${H.line}` }}>{h.title}</div>
+      <div style={{ ...zh(h.size ?? 128, H.text), lineHeight: 1.18, marginTop: 14, padding: "6px 22px 14px", background: H.hookPlate, borderTop: `3px solid ${H.line}`, borderBottom: `3px solid ${H.line}`, ...(String(h.title).includes("\n") ? { whiteSpace: "pre-line" as const, textAlign: "center" as const } : {}) }}>{h.title}</div>
     </div>
   );
 };

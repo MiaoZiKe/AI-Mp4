@@ -25,6 +25,8 @@ export const LOGOS: Record<string, LogoSpec> = {
   supermicro: { file: "logos/supermicro.png", w: 960, h: 510, name: "美超微 Supermicro", source: "https://commons.wikimedia.org/wiki/File:Super_Micro_Computer_Logo.svg（Commons 960px PNG 轉檔）" },
   gigabyte: { file: "logos/gigabyte.png", w: 960, h: 123, name: "技嘉 GIGABYTE", source: "https://commons.wikimedia.org/wiki/File:Gigabyte_Technology_logo_20080107.svg（Commons 960px PNG 轉檔）" },
   // 2026/11/30 tech-upstream（上游總覽）：Commons 原檔由 Wikimedia 自己轉出的 960px PNG（thumb.php），未重畫、未改色
+  // 2026/12/11 tech-type-mobile（T-1 手機晶片）：Commons 原檔 SVG（Special:FilePath 下載，未重畫、未改色）；舊片仍用上面的 PNG 轉檔
+  mediatekSvg: { file: "logos/mediatek.svg", w: 1024, h: 268, name: "聯發科 MediaTek", source: "https://commons.wikimedia.org/wiki/File:MediaTek_logo.svg（Commons 原檔 SVG）" },
   mediatek: { file: "logos/mediatek.png", w: 960, h: 252, name: "聯發科 MediaTek", source: "https://commons.wikimedia.org/wiki/File:MediaTek_logo.svg（Commons 960px PNG 轉檔）" },
   realtek: { file: "logos/realtek.png", w: 960, h: 191, name: "瑞昱 Realtek", source: "https://commons.wikimedia.org/wiki/File:Realtek_logotype.svg（Commons 960px PNG 轉檔）" },
   novatek: { file: "logos/novatek.png", w: 960, h: 275, name: "聯詠 Novatek", source: "https://commons.wikimedia.org/wiki/File:Novatek_logo.svg（Commons 960px PNG 轉檔）" },

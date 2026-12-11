@@ -1,0 +1,312 @@
+// node videos/tech-type-mobile/gen-model.mjs → 寫 videos/tech-type-mobile/model.json＋model-notes.md
+// 科技透明圈 IC 種類系列第 1 集（T-1）「手機晶片」。2026/12/11 起建模。1 單位≈1 cm（示意）。鏡頭一律從 +z 看 −z。
+// 物件細節照 objects.md（每件 ≥4 個可辨識細節）；物理照 physics.md。畫面不放真實品牌 die shot、機型外觀、溫度與奈米數字。
+// 站別（x 位置）：
+//   a（x 0）手機整機（s1 剖開＋主晶片發光；s2 沿 Y 軸爆炸）：螢幕模組／中框／電池＋主機板（同層並排）／相機模組／石墨片與無線充電線圈／背蓋
+//   之後各段（B–H）的站另外加在 x 60、120…（段落送審過了才做）
+// 隨機一律用 seeded rnd。
+import fs from "node:fs";
+import path from "node:path";
+const HERE = path.dirname(new URL(import.meta.url).pathname);
+
+const R2 = (x) => Math.round(x * 1000) / 1000;
+const D2R = Math.PI / 180;
+const pol = (aDeg, r) => [R2(r * Math.cos(aDeg * D2R)), R2(r * Math.sin(aDeg * D2R))];
+let seed = 20270203;
+const rnd = () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+// ═════ 色票與材質 ═════
+const palette = {
+  floorC: "#C9D2DE", seam: "#8E9BB0", dark: "#3E4A60", steel: "#7D8CA6", steel2: "#A9B5C7", rubber: "#2B2F36", gold: "#C9A24A",
+  glassC: "#BFD3F2", lampY: "#F2B632", lampG: "#2FBF71", lampR: "#E5484D", powC: "#FFD34D", sigC: "#4FD8F0", heatC: "#E5602B",
+  pcbC: "#2F7A4A", padAu: "#D8B04A", solderC: "#C9CDD4", cuC: "#C8743A", aluC: "#C8CED8", aluD: "#8C96A6",
+  oledC: "#161B26", oledEdge: "#2A3346", cofC: "#D99A2B", battC: "#2E3440", battLbl: "#5B6B85", battTab: "#E5484D",
+  backC: "#8FA7C8", backEdge: "#6F86A8", graphC: "#3A3F48", coilC: "#C8743A", lensC: "#0E1420", lensRing: "#B9C2CF",
+  pkgC: "#1F242E", moldC: "#2B303B", dramC: "#22262E", subC: "#2E6B47", indC: "#59606C", capC: "#A9B5C7", capB: "#B88A5A",
+  shieldC: "#C3CAD6", timC: "#E8A0B4", btbC: "#1E222A", plastC: "#3B4250", socGlowC: "#FFB347", flashC: "#FFF4CC",
+  deskC: "#E9EEF4", sockC: "#2F3542",
+};
+const M = (kind, color, o = {}) => ({ kind, color, ...o });
+const glowM = (c, op, ei = 1) => M("std", c, { emissive: c, ei, opacity: op, rough: 1, metal: 0 });
+const materials = {
+  desk: M("std", "deskC", { rough: 0.7, metal: 0.1 }),
+  seam: M("std", "seam", { rough: 0.6, metal: 0.3 }), dark: M("std", "dark", { rough: 0.5, metal: 0.4, env: 0.3 }),
+  steel: M("std", "steel", { rough: 0.35, metal: 0.85, env: 0.5 }), steel2: M("std", "steel2", { rough: 0.3, metal: 0.8, env: 0.6, tex: "brushed", texScale: 2 }),
+  rubber: M("std", "rubber", { rough: 0.9, metal: 0 }), gold: M("std", "gold", { rough: 0.3, metal: 0.9, env: 0.8 }), padAu: M("std", "padAu", { rough: 0.3, metal: 0.9, env: 0.8 }),
+  solder: M("std", "solderC", { rough: 0.25, metal: 0.95, env: 0.9 }), cu: M("std", "cuC", { rough: 0.3, metal: 0.9, env: 0.8 }),
+  pcb: M("std", "pcbC", { rough: 0.5, metal: 0.1, tex: "traces", texScale: 2 }), sub: M("std", "subC", { rough: 0.45, metal: 0.05, env: 0.3 }),
+  alu: M("std", "aluC", { rough: 0.3, metal: 0.8, env: 0.6, tex: "brushed", texScale: 2 }), aluD: M("std", "aluD", { rough: 0.35, metal: 0.8, env: 0.5 }),
+  glass: M("phys", "glassC", { rough: 0.05, metal: 0, clearcoat: 1, opacity: 0.35, env: 0.8 }),
+  oled: M("std", "oledC", { rough: 0.25, metal: 0.2, env: 0.6 }), oledEdge: M("std", "oledEdge", { rough: 0.4, metal: 0.2 }),
+  cof: M("phys", "cofC", { rough: 0.3, metal: 0, clearcoat: 0.6, opacity: 0.9, env: 0.5 }),
+  batt: M("std", "battC", { rough: 0.55, metal: 0.15, env: 0.3 }), battLbl: M("std", "battLbl", { rough: 0.6, metal: 0 }), battTab: M("std", "battTab", { rough: 0.6, metal: 0 }),
+  back: M("phys", "backC", { rough: 0.15, metal: 0.1, clearcoat: 1, env: 0.7 }), backEdge: M("std", "backEdge", { rough: 0.3, metal: 0.3, env: 0.5 }),
+  graph: M("std", "graphC", { rough: 0.5, metal: 0.4, env: 0.3 }), coil: M("std", "coilC", { rough: 0.3, metal: 0.9, env: 0.7 }),
+  lens: M("phys", "lensC", { rough: 0.05, metal: 0.2, clearcoat: 1, env: 1 }), lensRing: M("std", "lensRing", { rough: 0.25, metal: 0.9, env: 0.8 }),
+  pkg: M("std", "pkgC", { rough: 0.45, metal: 0.1, env: 0.3 }), mold: M("std", "moldC", { rough: 0.6, metal: 0.05 }), dram: M("std", "dramC", { rough: 0.45, metal: 0.1, env: 0.3 }),
+  ind: M("std", "indC", { rough: 0.4, metal: 0.5, env: 0.5 }), cap: M("std", "capC", { rough: 0.3, metal: 0.8, env: 0.6 }), capB: M("std", "capB", { rough: 0.5, metal: 0.1 }),
+  shield: M("std", "shieldC", { rough: 0.25, metal: 0.9, env: 0.8, tex: "brushed", texScale: 1 }), tim: M("phys", "timC", { rough: 0.6, metal: 0, opacity: 0.85 }),
+  btb: M("std", "btbC", { rough: 0.5, metal: 0.2 }), plast: M("std", "plastC", { rough: 0.6, metal: 0 }), flash: M("std", "flashC", { rough: 0.3, metal: 0, emissive: "flashC", ei: 0.2 }),
+  powDot: glowM("powC", 0.95, 1.0), sigDot: glowM("sigC", 0.95, 1.0), socGlow: glowM("socGlowC", 0.55, 1.2), sock: M("std", "sockC", { rough: 0.6, metal: 0.1 }),
+};
+
+// ═════ 積木（沿用 tech-ic-bringup 的寫法）═════
+const parts = [], layers = [], anchors = {}, actions = {}, info = {};
+const P = (o) => { parts.push(o); return o; };
+const LAY = (id, outline, bg) => layers.push({ id, z: 0, k: 0, outline, ...(bg ? { bg: true } : {}) });
+const V = [90, 0, 0], FLAT = [-90, 0, 0];
+const BOX = (id, layer, x0, x1, y0, y1, z0, z1, mat, o = {}) => P({ id, layer, shape: "box", size: [R2(x1 - x0), R2(y1 - y0), R2(z1 - z0)], pos: [R2((x0 + x1) / 2), R2((y0 + y1) / 2), R2((z0 + z1) / 2)], mat, ...o });
+const VC = (id, layer, R, y0, y1, mat, o = {}) => { const { x = 0, z = 0, ...r } = o; return P({ id, layer, shape: "cyl", size: [R, R2(y1 - y0)], rot: V, pos: [x, R2((y0 + y1) / 2), z], mat, ...r }); };
+const VT = (id, layer, Ro, Ri, y0, y1, mat, o = {}) => { const { x = 0, z = 0, ...r } = o; return P({ id, layer, shape: "tube", size: [Ro, Ri, R2(y1 - y0)], rot: V, pos: [x, R2((y0 + y1) / 2), z], mat, ...r }); };
+const SPH = (id, layer, r, x, y, z, mat, o = {}) => P({ id, layer, shape: "sphere", size: [r], pos: [x, y, z], mat, ...o });
+const PA = (id, layer, shape, size, pts, mat, o = {}) => P({ id, layer, shape, size: size.map(R2), pos: [0, 0, 0], at: pts.map((p) => p.map(R2)), mat, ...o });
+// 平躺的圓角板（slab）：x 寬 w、z 深 d、y 厚度 y0–y1，圓角 r
+const SLAB = (id, layer, cx, cz, w, d, y0, y1, r, mat, o = {}) => P({ id, layer, shape: "slab", size: [R2(w), R2(d), R2(y1 - y0)], r, rot: FLAT, pos: [R2(cx), R2((y0 + y1) / 2), R2(cz)], mat, ...o });
+const RINGF = (id, layer, cx, cz, w, d, y0, y1, r, wall, mat, o = {}) => P({ id, layer, shape: "ring", size: [R2(w), R2(d), R2(y1 - y0)], r, wall, rot: FLAT, pos: [R2(cx), R2((y0 + y1) / 2), R2(cz)], mat, ...o });
+// 平面多邊形（點給 [x, z]，絕對座標）沿 y 擠出
+const POLYF = (id, layer, xz, y0, y1, mat) => {
+  const xs = xz.map((p) => p[0]), zs = xz.map((p) => p[1]);
+  return P({ id, layer, shape: "poly", pts: xz.map(([x, z]) => [R2(x), R2(-z)]), size: [R2(Math.max(...xs) - Math.min(...xs)), R2(Math.max(...zs) - Math.min(...zs)), R2(y1 - y0)], rot: FLAT, pos: [0, R2((y0 + y1) / 2), 0], mat });
+};
+const A = (layer, p, dx, dy) => ({ layer, p, dx, dy });
+const cam = (x, y, z, d, elev) => ({ x, y, z, d, elev });
+// 晶片封裝（平躺）：基板＋模封＋一號腳圓點
+const PKG = (id, layer, cx, cz, w, d, y0, t, mat = "pkg", o = {}) => {
+  BOX(`${id}Sub`, layer, cx - w / 2, cx + w / 2, y0, y0 + 0.05, cz - d / 2, cz + d / 2, o.smat ?? "sub");
+  BOX(`${id}Top`, layer, cx - w / 2 + 0.04, cx + w / 2 - 0.04, y0 + 0.05, y0 + t, cz - d / 2 + 0.04, cz + d / 2 - 0.04, mat);
+  P({ id: `${id}Pin1`, layer, shape: "cyl", size: [Math.min(w, d) * 0.05, 0.01], rot: V, pos: [R2(cx - w / 2 + 0.16), R2(y0 + t + 0.006), R2(cz + d / 2 - 0.16)], mat: "seam" });
+};
+// 板對板連接器：塑膠座＋兩排金腳
+const BTB = (id, layer, cx, cz, w, d, y0) => {
+  BOX(`${id}B`, layer, cx - w / 2, cx + w / 2, y0, y0 + 0.1, cz - d / 2, cz + d / 2, "btb");
+  const n = Math.max(4, Math.round(Math.max(w, d) / 0.12)), along = d >= w;
+  PA(`${id}P`, layer, "box", along ? [0.05, 0.03, 0.05] : [0.05, 0.03, 0.05], Array.from({ length: n * 2 }, (_, i) => {
+    const k = i % n, s = i < n ? -1 : 1, u = -0.5 + (k + 0.5) / n;
+    return along ? [cx + s * (w / 2 + 0.03), y0 + 0.02, cz + u * d * 0.9] : [cx + u * w * 0.9, y0 + 0.02, cz + s * (d / 2 + 0.03)];
+  }), "padAu");
+};
+
+// ═════ 站 a：手機整機（x 0）═════
+// 手機背面朝上平放（螢幕朝下），長邊沿 x（+x＝手機頂端，相機在這一側），短邊沿 z（+z＝靠鏡頭那一側，有音量鍵）。
+// 組裝高度（y）：螢幕 0–0.22｜中框 0.22–1.02（中板 0.22–0.30）｜電池與主機板並排 0.30–｜石墨片＋線圈 1.02–1.06｜背蓋 1.06–1.18
+const AX = 0, PL = 16, PW = 7.6, PR = 0.95;
+// 桌面（背景層）
+LAY("aDesk", [40, 24, AX, 0], true);
+BOX("aDeskTop", "aDesk", AX - 22, AX + 22, -2.6, -2.5, -12, 10, "desk");
+
+// ── 螢幕模組（最下層）：前玻璃、OLED 面板、折到背面的軟排線＋接頭、前鏡頭挖孔、聽筒開孔 ──
+LAY("aScreen", [16, 7.6, AX, 0]);
+SLAB("aScrGlass", "aScreen", AX, 0, PL - 0.1, PW - 0.1, 0.0, 0.1, PR, "glass");
+SLAB("aScrPanel", "aScreen", AX - 0.05, 0, PL - 0.5, PW - 0.5, 0.1, 0.2, PR - 0.25, "oled");
+RINGF("aScrPanelEdge", "aScreen", AX - 0.05, 0, PL - 0.5, PW - 0.5, 0.195, 0.215, PR - 0.25, 0.12, "oledEdge");
+BOX("aScrFlexUp", "aScreen", AX + 7.45, AX + 7.6, 0.1, 0.5, 1.2, 2.4, "cof");              // 軟排線從面板頂端往上折
+BOX("aScrFlexTop", "aScreen", AX + 6.9, AX + 7.6, 0.5, 0.53, 1.2, 2.4, "cof");             // 折到背面，接主機板
+BOX("aScrFlexBtb", "aScreen", AX + 6.95, AX + 7.35, 0.53, 0.6, 1.35, 2.25, "btb");          // 螢幕排線端的連接器
+VC("aScrPunch", "aScreen", 0.16, 0.2, 0.22, "lens", { x: AX + 7.1, z: 0 });               // 前鏡頭挖孔
+BOX("aScrEar", "aScreen", AX + 7.55, AX + 7.75, 0.08, 0.14, -0.9, 0.9, "rubber");          // 聽筒開孔
+
+// ── 中框：金屬外框（圓角）、中板、天線斷縫（4 條塑膠段）、側鍵、USB 座、喇叭孔 ──
+LAY("aFrame", [16.2, 7.8, AX, 0]);
+RINGF("aFrRing", "aFrame", AX, 0, PL, PW, 0.22, 1.02, PR, 0.3, "alu");
+SLAB("aFrPlate", "aFrame", AX, 0, PL - 0.4, PW - 0.4, 0.22, 0.3, PR - 0.2, "aluD");
+for (const [i, [x, z]] of [[-6.4, PW / 2 - 0.15], [-6.4, -PW / 2 + 0.15], [6.3, PW / 2 - 0.15], [6.3, -PW / 2 + 0.15]].entries())
+  BOX(`aFrSlit${i}`, "aFrame", AX + x - 0.08, AX + x + 0.08, 0.22, 1.02, z - 0.17, z + 0.17, "plast");   // 天線斷縫（塑膠段）
+SLAB("aFrVolU", "aFrame", AX + 3.4, PW / 2 + 0.04, 1.3, 0.1, 0.45, 0.8, 0.04, "aluD");     // 音量鍵
+SLAB("aFrVolD", "aFrame", AX + 1.8, PW / 2 + 0.04, 1.3, 0.1, 0.45, 0.8, 0.04, "aluD");
+SLAB("aFrPwr", "aFrame", AX - 0.4, PW / 2 + 0.04, 1.6, 0.1, 0.45, 0.8, 0.04, "aluD");      // 電源鍵
+BOX("aFrUsb", "aFrame", AX - 8.05, AX - 7.75, 0.5, 0.78, -0.55, 0.55, "rubber");          // USB 連接座
+PA("aFrSpk", "aFrame", "cyl", [0.06, 0.32], [-2.2, -1.8, -1.4, 1.4, 1.8, 2.2].map((z) => [AX - 7.9, 0.64, z]), "rubber");   // 底部喇叭孔（軸向在轉向後改成沿長邊）
+
+// ── 電池（與主機板並排在中框同一層）：軟包本體、標籤、保護板、排線到主機板、拉膠 ──
+LAY("aBatt", [7.2, 6.6, AX - 3.9, 0]);
+SLAB("aBtPack", "aBatt", AX - 3.9, 0, 7.0, 6.4, 0.3, 0.86, 0.3, "batt");
+SLAB("aBtLbl", "aBatt", AX - 4.2, 0, 4.6, 3.6, 0.86, 0.875, 0.15, "battLbl");
+BOX("aBtPcm", "aBatt", AX - 0.6, AX - 0.25, 0.3, 0.8, -2.6, 2.6, "sub");                 // 保護板
+BOX("aBtFlex", "aBatt", AX - 0.3, AX + 0.45, 0.6, 0.63, -0.45, 0.05, "cof");             // 電池排線
+BOX("aBtFlexBtb", "aBatt", AX + 0.12, AX + 0.45, 0.63, 0.72, -0.45, 0.05, "btb");
+BOX("aBtTab0", "aBatt", AX - 7.75, AX - 7.3, 0.86, 0.88, -2.0, -1.3, "battTab");          // 拉膠
+BOX("aBtTab1", "aBatt", AX - 7.75, AX - 7.3, 0.86, 0.88, 1.3, 2.0, "battTab");
+
+// ── 主機板：不規則外形 PCB、SoC＋上疊 LPDDR（PoP）、PMIC＋電感電容、射頻收發器、射頻前端一排、UFS、屏蔽罩框、天線饋點彈片、板對板連接器、0402 被動元件 ──
+LAY("aBoard", [7.6, 6.6, AX + 3.8, 0]);
+const BY = 0.42;   // 主機板頂面
+POLYF("aBdPcb", "aBoard", [[0.0, -2.9], [0.35, -3.3], [7.3, -3.3], [7.6, -3.0], [7.6, 3.0], [7.3, 3.3], [4.6, 3.3], [4.25, 2.95], [0.35, 2.95], [0.0, 2.6]].map(([x, z]) => [AX + x, z]), 0.3, BY, "pcb");
+const SOC = [AX + 3.0, 0.35], SOCW = 1.7;
+// PoP 下層：SoC 封裝（基板＋中央模封）；上層：LPDDR 封裝（基板＋模封）；兩層之間沿邊緣一圈錫球
+BOX("aSocSub", "aBoard", SOC[0] - SOCW / 2, SOC[0] + SOCW / 2, BY, BY + 0.06, SOC[1] - SOCW / 2, SOC[1] + SOCW / 2, "sub");
+BOX("aSocMold", "aBoard", SOC[0] - 0.55, SOC[0] + 0.55, BY + 0.06, BY + 0.17, SOC[1] - 0.55, SOC[1] + 0.55, "mold");
+{
+  const pts = [], n = 9, h = SOCW / 2 - 0.1;
+  for (let i = 0; i < n; i++) { const u = -h + (2 * h * i) / (n - 1); pts.push([SOC[0] + u, BY + 0.115, SOC[1] - h], [SOC[0] + u, BY + 0.115, SOC[1] + h]); if (i > 0 && i < n - 1) pts.push([SOC[0] - h, BY + 0.115, SOC[1] + u], [SOC[0] + h, BY + 0.115, SOC[1] + u]); }
+  PA("aPopBall", "aBoard", "sphere", [0.055], pts, "solder");
+}
+BOX("aDramSub", "aBoard", SOC[0] - SOCW / 2, SOC[0] + SOCW / 2, BY + 0.17, BY + 0.22, SOC[1] - SOCW / 2, SOC[1] + SOCW / 2, "sub");
+BOX("aDramTop", "aBoard", SOC[0] - SOCW / 2 + 0.05, SOC[0] + SOCW / 2 - 0.05, BY + 0.22, BY + 0.36, SOC[1] - SOCW / 2 + 0.05, SOC[1] + SOCW / 2 - 0.05, "dram");
+VC("aDramPin1", "aBoard", 0.07, BY + 0.36, BY + 0.37, "seam", { x: SOC[0] - 0.62, z: SOC[1] + 0.62 });
+// PMIC＋四顆電感＋輸出電容
+PKG("aPmic", "aBoard", AX + 1.35, -2.25, 0.95, 0.95, BY, 0.11);
+for (let i = 0; i < 4; i++) {
+  const x = AX + 2.25 + i * 0.5;
+  BOX(`aInd${i}`, "aBoard", x - 0.2, x + 0.2, BY, BY + 0.22, -2.75, -2.4, "ind");
+  BOX(`aIndT${i}`, "aBoard", x - 0.12, x + 0.12, BY + 0.22, BY + 0.23, -2.68, -2.47, "dark");
+}
+PA("aPmicCap", "aBoard", "box", [0.16, 0.09, 0.09], Array.from({ length: 8 }, (_, i) => [AX + 2.2 + i * 0.25, BY + 0.045, -2.05]), "capB");
+// 射頻收發器、射頻前端模組（功放、濾波、天線開關，成排靠板緣）
+PKG("aRfx", "aBoard", AX + 5.1, 2.25, 0.9, 0.8, BY, 0.1);
+for (let i = 0; i < 4; i++) PKG(`aFem${i}`, "aBoard", AX + 0.95 + i * 0.85, 2.55, 0.65, 0.55, BY, 0.13, "shield", { smat: "sub" });
+// UFS 快閃儲存（獨立一顆，與 SoC 並排）
+PKG("aUfs", "aBoard", AX + 5.2, 0.55, 1.05, 1.3, BY, 0.14);
+// 屏蔽罩框（罩住 SoC 與 PMIC 區）
+RINGF("aShFrame", "aBoard", AX + 2.55, -0.75, 3.7, 4.4, BY, BY + 0.45, 0.12, 0.06, "shield");
+// 天線饋點：板緣金屬彈片（四角）
+for (const [i, [x, z]] of [[0.25, -2.55], [0.6, 2.75], [7.35, 2.75], [7.35, -2.9]].entries()) {
+  BOX(`aFeedB${i}`, "aBoard", AX + x - 0.14, AX + x + 0.14, BY, BY + 0.04, z - 0.12, z + 0.12, "padAu");
+  P({ id: `aFeedL${i}`, layer: "aBoard", shape: "box", size: [0.26, 0.04, 0.2], rot: [0, 0, 35], pos: [R2(AX + x), R2(BY + 0.12), z], mat: "gold" });
+}
+// 板對板連接器：螢幕、相機、副板（電池接頭在電池排線那一端）
+BTB("aBtbDisp", "aBoard", AX + 6.95, 1.8, 0.38, 0.9, BY);
+BTB("aBtbCam", "aBoard", AX + 4.6, -1.95, 0.32, 0.8, BY);
+BTB("aBtbSub", "aBoard", AX + 0.35, 1.6, 0.32, 0.8, BY);
+BOX("aBtbBatt", "aBoard", AX + 0.12, AX + 0.45, BY, BY + 0.08, -0.45, 0.05, "btb");
+// 0402 級貼片電容電阻（成排）
+{
+  const pts = [];
+  for (let i = 0; i < 12; i++) pts.push([SOC[0] - 0.95 + i * 0.17, BY + 0.03, SOC[1] - 1.05], [SOC[0] - 0.95 + i * 0.17, BY + 0.03, SOC[1] + 1.05]);
+  for (let i = 0; i < 6; i++) pts.push([AX + 4.4 + i * 0.17, BY + 0.03, 1.45], [AX + 4.5, BY + 0.03, -0.3 + i * 0.17]);
+  for (let i = 0; i < 18; i++) pts.push([AX + 5.7 + (i % 6) * 0.2, BY + 0.03, -0.95 + Math.floor(i / 6) * 0.2 + (rnd() - 0.5) * 0.04]);
+  PA("aCap0402", "aBoard", "box", [0.1, 0.06, 0.05], pts, "capB");
+  PA("aRes0402", "aBoard", "box", [0.1, 0.05, 0.05], pts.slice(0, 24).map(([x, y, z]) => [x + 0.08, y - 0.005, z + (z > SOC[1] ? 0.12 : -0.12)]), "dark");
+}
+// 走線：SoC 到 UFS、射頻收發器、螢幕接頭、相機接頭、PMIC（銅色細線，訊號點沿著跑）
+const TY = BY + 0.006;
+const TR = {
+  ufs: [[SOC[0] + 0.85, 0.55], [AX + 4.68, 0.55]],
+  rf: [[SOC[0] + 0.5, SOC[1] + 0.85], [SOC[0] + 0.5, 1.75], [AX + 5.1, 1.75], [AX + 5.1, 1.85]],
+  disp: [[SOC[0] + 0.85, 0.05], [AX + 4.35, 0.05], [AX + 4.35, 1.3], [AX + 6.95, 1.3], [AX + 6.95, 1.35]],
+  cam: [[SOC[0] + 0.3, SOC[1] - 0.85], [SOC[0] + 0.3, -1.3], [AX + 4.6, -1.3], [AX + 4.6, -1.55]],
+  pmic: [[AX + 1.35, -1.77], [AX + 1.35, -0.6], [SOC[0] - 0.85, -0.6]],
+};
+for (const [k, pts] of Object.entries(TR)) pts.slice(1).forEach(([x1, z1], i) => {
+  const [x0, z0] = pts[i];
+  BOX(`aTr_${k}${i}`, "aBoard", Math.min(x0, x1) - 0.035, Math.max(x0, x1) + 0.035, BY, TY + 0.012, Math.min(z0, z1) - 0.035, Math.max(z0, z1) + 0.035, "cu");
+});
+// 主晶片發光（脈動）的光暈片：疊在 LPDDR 頂面上方一點
+LAY("aSocHalo", [2, 2, SOC[0], SOC[1]]);
+SLAB("aSocHaloS", "aSocHalo", SOC[0], SOC[1], SOCW + 0.5, SOCW + 0.5, BY + 0.37, BY + 0.38, 0.35, "socGlow");
+
+// ── 屏蔽罩上蓋＋導熱墊（先拆蓋才見晶片）──
+LAY("aShLid", [3.8, 4.5, AX + 2.55, -0.75]);
+SLAB("aShLidTop", "aShLid", AX + 2.55, -0.75, 3.74, 4.44, BY + 0.45, BY + 0.49, 0.12, "shield");
+SLAB("aShLidTim", "aShLid", SOC[0], SOC[1], SOCW - 0.1, SOCW - 0.1, BY + 0.38, BY + 0.45, 0.06, "tim");   // 導熱墊（貼在蓋子內側）
+PA("aShLidVent", "aShLid", "cyl", [0.05, 0.01], Array.from({ length: 12 }, (_, i) => [AX + 1.1 + (i % 6) * 0.25, BY + 0.495, -2.6 + Math.floor(i / 6) * 0.25]), "dark", { rot: V });
+
+// ── 相機模組：外殼、三顆鏡筒（鏡片＋金屬環）、感光元件座、軟排線到主機板接頭 ──
+LAY("aCam", [2.2, 2.8, AX + 6.3, -1.8]);
+SLAB("aCamBody", "aCam", AX + 6.3, -1.8, 2.0, 2.6, BY, BY + 0.5, 0.15, "dark");
+SLAB("aCamSensor", "aCam", AX + 6.3, -1.8, 1.7, 2.3, BY + 0.5, BY + 0.56, 0.1, "sub");
+for (const [i, [x, z]] of [[5.82, -2.45], [5.82, -1.15], [6.82, -1.8]].entries()) {
+  VC(`aCamBar${i}`, "aCam", 0.42, BY + 0.56, BY + 0.9, "aluD", { x: AX + x, z });
+  VT(`aCamRing${i}`, "aCam", 0.44, 0.33, BY + 0.9, BY + 0.95, "lensRing", { x: AX + x, z });
+  VC(`aCamLens${i}`, "aCam", 0.33, BY + 0.88, BY + 0.94, "lens", { x: AX + x, z });
+}
+BOX("aCamFlex", "aCam", AX + 4.6, AX + 5.3, BY + 0.2, BY + 0.23, -2.2, -1.7, "cof");
+BOX("aCamFlexBtb", "aCam", AX + 4.45, AX + 4.75, BY + 0.11, BY + 0.2, -2.3, -1.6, "btb");
+
+// ── 石墨片＋無線充電線圈（貼在背蓋內側）──
+LAY("aCoil", [12, 6.4, AX - 1.5, 0]);
+SLAB("aCoGraph", "aCoil", AX - 1.6, 0, 11.6, 6.2, 1.02, 1.035, 0.4, "graph");
+for (let k = 0; k < 7; k++) VT(`aCoRing${k}`, "aCoil", R2(1.0 + k * 0.22 + 0.08), R2(1.0 + k * 0.22), 1.035, 1.06, "coil", { x: AX - 3.2, z: 0 });
+BOX("aCoLead", "aCoil", AX - 1.8, AX + 0.2, 1.035, 1.05, -0.15, 0.15, "coil");
+BOX("aCoNfc", "aCoil", AX + 1.2, AX + 4.2, 1.035, 1.05, -2.6, 2.6, "graph");
+
+// ── 背蓋：玻璃背板（圓角）、相機凸台、三個鏡頭窗、閃光燈、麥克風孔 ──
+LAY("aBack", [16, 7.6, AX, 0]);
+SLAB("aBkPlate", "aBack", AX, 0, PL, PW, 1.06, 1.18, PR, "back");
+RINGF("aBkEdge", "aBack", AX, 0, PL, PW, 1.06, 1.1, PR, 0.08, "backEdge");
+SLAB("aBkBump", "aBack", AX + 6.3, -1.8, 2.5, 3.0, 1.18, 1.32, 0.45, "back");
+for (const [i, [x, z]] of [[5.82, -2.45], [5.82, -1.15], [6.82, -1.8]].entries()) {
+  VT(`aBkWinR${i}`, "aBack", 0.46, 0.35, 1.32, 1.37, "lensRing", { x: AX + x, z });
+  VC(`aBkWin${i}`, "aBack", 0.35, 1.3, 1.35, "lens", { x: AX + x, z });
+}
+VC("aBkFlash", "aBack", 0.13, 1.32, 1.36, "flash", { x: AX + 6.95, z: -2.75 });
+VC("aBkMic", "aBack", 0.05, 1.18, 1.19, "rubber", { x: AX + 6.95, z: -0.75 });
+
+// ── 動作 ──
+const SY = BY + 0.42;
+actions.aSocGlow = { type: "pulse", parts: ["aSocHaloS", "aDramTop"], color: "socGlowC", glow: 1.0, freq: 1.1, halo: 2.2, at: { layer: "aBoard", p: [SOC[0], SY, SOC[1]] } };
+const flowOf = (k, color = "sigC", rate = 0.7, n = 4) => ({ type: "flow", layer: "aBoard", path: TR[k].map(([x, z]) => [R2(x), R2(BY + 0.07), R2(z)]), n, size: 0.17, shape: "dot", rate, color, track: false, rim: "#0B1026", rimScale: 1.35 });
+actions.aSocWave = { type: "wave", from: { layer: "aBoard", p: [SOC[0], BY + 0.4, SOC[1]] }, dir: [0, 1, 0], reach: 0.1, count: 3, r0: 1.1, spread: 28, rate: 0.7, color: "socGlowC", width: 0.12 };   // 主晶片向外一圈圈亮環（示意「管全部」）
+actions.aSigUfs = flowOf("ufs"); actions.aSigRf = flowOf("rf"); actions.aSigDisp = flowOf("disp"); actions.aSigCam = flowOf("cam");
+actions.aPowPmic = { ...flowOf("pmic", "powC", 0.6, 3) };
+actions.aPowBatt = { type: "flow", layer: "aBoard", path: [[AX - 0.3, 0.68, -0.2], [AX + 0.3, 0.68, -0.2], [AX + 0.3, BY + 0.07, -0.2], [AX + 0.3, BY + 0.07, -2.25], [AX + 0.85, BY + 0.07, -2.25]], n: 3, size: 0.13, shape: "dot", rate: 0.6, color: "powC", track: false, rim: "#0B1026", rimScale: 1.35 };   // 電池排線 → 電池接頭 → PMIC（s1 電池與主機板同層不動，放在 aBoard 層）
+
+info.A = { X: AX, SOC, BY, PHONE: { L: PL, W: PW }, CAM: cam(AX + 1, 0.6, 0, 30, 48),
+  EXPLODE_ORDER: ["aBack", "aCoil", "aCam", "aShLid", "aBoard", "aBatt", "aFrame", "aScreen"], _說明: "沿 Y（厚度方向）由上到下：背蓋→石墨片與線圈→相機→（屏蔽罩上蓋）→主機板與電池（同層並排）→中框→螢幕" };
+Object.assign(anchors, {
+  aSoc: A("aBoard", [SOC[0], BY + 0.4, SOC[1]], 0, -120), aPmic: A("aBoard", [AX + 1.35, BY + 0.12, -2.25], -60, 110), aRf: A("aBoard", [AX + 5.1, BY + 0.11, 2.25], 60, 110),
+  aFem: A("aBoard", [AX + 2.2, BY + 0.14, 2.55], 0, 110), aUfs: A("aBoard", [AX + 5.2, BY + 0.15, 0.55], 80, -90), aShFrame: A("aBoard", [AX + 0.7, BY + 0.45, -0.75], -80, -90),
+  aFeed: A("aBoard", [AX + 7.35, BY + 0.14, 2.75], 80, 90), aBoard: A("aBoard", [AX + 6.0, BY, 2.9], 80, 100),
+  aBatt: A("aBatt", [AX - 3.9, 0.87, 0], 0, -110), aFrame: A("aFrame", [AX - 7.0, 1.02, PW / 2], -60, 100), aScreen: A("aScreen", [AX - 5.0, 0.2, PW / 2 - 0.2], -60, 110),
+  aCam: A("aCam", [AX + 6.82, BY + 0.95, -1.8], 70, -110), aCoil: A("aCoil", [AX - 3.2, 1.06, 2.2], -60, -100), aBack: A("aBack", [AX - 5.0, 1.18, -1.0], -60, -110), aShLid: A("aShLid", [AX + 2.55, BY + 0.49, -0.75], 0, -110),
+});
+
+// ═════ 站 a 整體轉向：上面用「手機座標」寫（長邊沿 x），這裡繞 y 轉 −90°，讓長邊朝鏡頭（直式畫面放得下整支手機）═════
+// 轉完：手機頂端（相機那頭）靠鏡頭（+z）、底端（USB）在後；音量鍵在左（−x）。零件、複製點、流動路徑、錨點、層外框一起轉。
+{
+  const ANG = -90 * D2R, ca = Math.cos(ANG), sa = Math.sin(ANG);
+  const rp = (p) => { const [x, y, z] = p, dx = x - AX; return [R2(AX + dx * ca + z * sa), y, R2(-dx * sa + z * ca)]; };
+  const rv = (p) => { const [x, y, z] = p; return [R2(x * ca + z * sa), y, R2(-x * sa + z * ca)]; };
+  const mul = (A, B) => A.map((r) => [0, 1, 2].map((j) => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j]));
+  const Rx = (a) => [[1, 0, 0], [0, Math.cos(a), -Math.sin(a)], [0, Math.sin(a), Math.cos(a)]];
+  const Ry = (a) => [[Math.cos(a), 0, Math.sin(a)], [0, 1, 0], [-Math.sin(a), 0, Math.cos(a)]];
+  const Rz = (a) => [[Math.cos(a), -Math.sin(a), 0], [Math.sin(a), Math.cos(a), 0], [0, 0, 1]];
+  const isA = (layer) => /^a[A-Z]/.test(layer);
+  for (const q of parts) {
+    if (!isA(q.layer)) continue;
+    const r = q.rot ?? [0, 0, 0], plain = r.every((v) => Math.abs(v) < 1e-6), xOnly = Math.abs(Math.abs(r[0]) - 90) < 1e-6 && Math.abs(r[1]) < 1e-6 && Math.abs(r[2]) < 1e-6;
+    q.pos = rp(q.pos ?? [0, 0, 0]);
+    if (q.at) q.at = q.at.map((p) => rv([p[0], p[1] ?? 0, p[2] ?? 0]));
+    // 常見三種直接換算（版面檢查估外框才準，不會變成外接球）：沒轉的方塊 x、z 尺寸對調；躺平的圓角板／框 寬深對調；平面多邊形點換算；直立圓柱不變
+    if (plain && q.shape === "box") { q.size = [q.size[2], q.size[1], q.size[0]]; continue; }
+    if (plain && q.shape === "sphere") continue;
+    if (xOnly && (q.shape === "slab" || q.shape === "ring")) { q.size = [q.size[1], q.size[0], q.size[2]]; continue; }
+    if (xOnly && q.shape === "poly" && r[0] < 0) { q.pts = q.pts.map(([u, v]) => [v, -u]); q.size = [q.size[1], q.size[0], q.size[2]]; continue; }
+    if (xOnly && (q.shape === "cyl" || q.shape === "tube")) continue;
+    // 其他：引擎套用順序先 X、再 Y、再 Z（矩陣 Rz·Ry·Rx）；新的＝Ry(ANG)·舊的，再拆回三個角
+    const Mx = mul(Ry(ANG), mul(Rz(r[2] * D2R), mul(Ry(r[1] * D2R), Rx(r[0] * D2R))));
+    const b = Math.asin(Math.max(-1, Math.min(1, -Mx[2][0]))), a = Math.atan2(Mx[2][1], Mx[2][2]), c = Math.atan2(Mx[1][0], Mx[0][0]);
+    q.rot = [R2(a / D2R), R2(b / D2R), R2(c / D2R)];
+  }
+  parts.find((q) => q.id === "aFrSpk").rot = [0, 0, 0];   // 底部喇叭孔：圓柱軸沿手機長邊（轉完是 z）
+  for (const l of layers) if (isA(l.id) && l.outline) { const [w, d, cx, cz] = l.outline, [nx, , nz] = rp([cx, 0, cz]); l.outline = [d, w, nx, nz]; }
+  const rpt = (p) => (Array.isArray(p) ? rp(p) : { ...p, p: rp(p.p) });
+  for (const d of Object.values(actions)) {
+    if (d.path && isA(d.layer ?? "a")) d.path = d.path.map(rpt);
+    if (d.from) d.from = rpt(d.from);
+    if (d.at && !Array.isArray(d.at) && d.at.p) d.at = rpt(d.at);
+  }
+  for (const [k, v] of Object.entries(anchors)) if (isA(v.layer)) anchors[k] = { ...v, p: rp(v.p) };
+  info.A.SOC_XZ = rp([SOC[0], 0, SOC[1]]).filter((_, i) => i !== 1);
+}
+
+// ═════ 輸出 ═════
+const model = {
+  name: "示意 T-1 手機晶片：手機整機（螢幕模組、中框、電池與主機板並排、相機模組、石墨片與無線充電線圈、背蓋）；主機板上 SoC＋上疊 LPDDR、PMIC、射頻收發器與前端、UFS、屏蔽罩、天線饋點",
+  unit: "示意", size: { w: 40, h: 24, r: 0.6, t: 30 }, palette, materials, partNames: {},
+  layers, parts, anchors, actions,
+  pose: { yaw0: 0, yawIso: 0, drift: 0 }, camera: { stand: { d: 30, elev: 48, y: 0.6 } },
+  fx: { dpr: 1, srcPx: 30, shadows: 0, fog: false, dust: false, vaporSprites: false, shimmer: false },
+  info: JSON.parse(JSON.stringify(info), (k, v) => (typeof v === "number" ? R2(v) : v)),
+};
+fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model, null, 1) + "\n");
+const notes = [
+  "# tech-type-mobile model 速查（gen-model.mjs 產生，勿手改）", "",
+  `零件 ${parts.length}、層 ${layers.length}、動作 ${Object.keys(actions).length}、錨點 ${Object.keys(anchors).length}。`, "",
+  "## a｜手機整機（x 0）",
+  `- layers：${layers.map((l) => l.id).filter((id) => /^a[A-Z]/.test(id)).join("、")}`,
+  `- actions：${Object.keys(actions).filter((id) => id.startsWith("a")).join("、")}`,
+  `- anchors：${Object.keys(anchors).filter((id) => id.startsWith("a")).join("、")}`,
+  `- 爆炸順序（Y 軸由上到下）：${info.A.EXPLODE_ORDER.join(" → ")}；電池與主機板同層並排（各自往 Y 拉開，不疊）`, "",
+];
+fs.writeFileSync(path.join(HERE, "model-notes.md"), notes.join("\n") + "\n");
+console.log(`model.json：${parts.length} 個零件、${layers.length} 層、${Object.keys(actions).length} 個動作、${Object.keys(anchors).length} 個錨點`);

@@ -419,7 +419,8 @@ export const obstaclesOf = (m: Model3D, labels: PlacedLabel[]) => (f0: number, f
 
 /** 鉤子大字（第一幕 props.hook）的外接矩形（Hud.tsx 的 HudHook：小標＋大字底板） */
 export const hookRect = (h: { title: string; kicker?: string; size?: number; top?: number }, b: Box): Rect => {
-  const size = h.size ?? 128, w = textW(h.title, size, 0) + 44, top = h.top ?? 560, H = (h.kicker ? 40 + 14 + 14 : 0) + size * 1.18 + 26;
+  // 2026/12/11 tech-type-mobile：title 可用 "\n" 分行（沒有換行的舊片算法不變）
+  const ls = String(h.title).split("\n"), size = h.size ?? 128, w = Math.max(...ls.map((t) => textW(t, size, 0))) + 44, top = h.top ?? 560, H = (h.kicker ? 40 + 14 + 14 : 0) + size * 1.18 * ls.length + 26;
   return { x0: b.W / 2 - w / 2, x1: b.W / 2 + w / 2, y0: top, y1: top + H };
 };
 /**

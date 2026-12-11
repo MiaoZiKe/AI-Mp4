@@ -1,0 +1,1100 @@
+{
+ "slug": "tech-type-mobile",
+ "title": "IC 種類第 1 集：手機晶片（科技透明圈）",
+ "asOf": "2026/12/11",
+ "stage": "three",
+ "styleVersion": 3,
+ "series": {
+  "episode": 1,
+  "prev": {
+   "title": "晶片量產",
+   "mention": "上一集"
+  },
+  "next": {
+   "title": "AI 晶片"
+  }
+ },
+ "_開場": "Andy 12-11 六點：s1 接上一集（IC-9 晶片量產），第一句是提問；第 0 幀剖開的手機＋主晶片發光＋封面大字",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "IC 種類：手機晶片",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "手機晶片",
+    "en": "PHONE SoC",
+    "field": "16 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "soc",
+    "label": "整合",
+    "en": "ALL-IN-ONE",
+    "field": "16 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "office",
+    "label": "分區",
+    "en": "FLOOR PLAN",
+    "field": "1 cm",
+    "ruler": "1 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "shelf",
+    "label": "疊記憶體",
+    "en": "PoP",
+    "field": "2 cm",
+    "ruler": "1 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "cores",
+    "label": "大小核",
+    "en": "BIG.LITTLE",
+    "field": "1 cm",
+    "ruler": "1 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "power",
+    "label": "供電",
+    "en": "POWER",
+    "field": "8 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "modem",
+    "label": "數據機",
+    "en": "MODEM",
+    "field": "16 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "mtk",
+    "label": "聯發科",
+    "en": "MEDIATEK",
+    "field": "16 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "gpu",
+    "label": "顯示卡",
+    "en": "GPU",
+    "field": "30 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "cta",
+    "label": "手機晶片",
+    "en": "NEXT",
+    "field": "16 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "手機晶片",
+    "en": "PHONE SoC",
+    "field": "16 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3,
+  "scanLines": 0.3
+ },
+ "cover": {
+  "title": [
+   "一顆晶片憑什麼",
+   "管整支手機？"
+  ],
+  "sub": "",
+  "frame": 0
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "上一集流程走完，手機那顆憑什麼管全部？",
+   "tts": "上一集流程走完，手機那顆憑什麼管全部？",
+   "subtitle": {
+    "zh": "上一集流程走完\n手機那顆\n憑什麼管全部？",
+    "en": "Last episode, the whole process was done. | That chip in your phone, | how does it run everything?"
+   },
+   "keywords": [
+    "上一集",
+    "手機"
+   ],
+   "cues": [
+    {
+     "id": "prev",
+     "text": "上一集",
+     "hl": true
+    },
+    {
+     "id": "done",
+     "text": "流程走完",
+     "hl": true
+    },
+    {
+     "id": "phone",
+     "text": "手機那顆",
+     "hl": true
+    },
+    {
+     "id": "all",
+     "text": "管全部",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "hook": {
+     "kicker": "接上集：晶片量產",
+     "title": "一顆晶片憑什麼\n管整支手機？",
+     "size": 120,
+     "top": 150
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 0.0,
+      "y": 1.0,
+      "d": 47.0,
+      "elev": 58
+     },
+     {
+      "at": "prev",
+      "dur": 100,
+      "x": 0.6,
+      "y": 1.0,
+      "d": 43.71,
+      "elev": 60
+     }
+    ],
+    "run": [
+     {
+      "id": "aSocGlow",
+      "at": "start-30",
+      "ramp": 12,
+      "until": "s2:start"
+     },
+     {
+      "id": "aSocWave",
+      "at": "phone",
+      "ramp": 10,
+      "until": "s2:start"
+     },
+     {
+      "id": "aSigDisp",
+      "at": "all",
+      "ramp": 8,
+      "until": "s2:start"
+     },
+     {
+      "id": "aSigCam",
+      "at": "all",
+      "ramp": 8,
+      "until": "s2:start"
+     },
+     {
+      "id": "aSigRf",
+      "at": "all",
+      "ramp": 8,
+      "until": "s2:start"
+     },
+     {
+      "id": "aSigUfs",
+      "at": "all",
+      "ramp": 8,
+      "until": "s2:start"
+     },
+     {
+      "id": "aPowBatt",
+      "at": "all",
+      "ramp": 8,
+      "until": "s2:start"
+     },
+     {
+      "id": "aPowPmic",
+      "at": "all",
+      "ramp": 8,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "aSoc",
+      "text": "主晶片（示意）",
+      "en": "Main chip (SoC)",
+      "color": "amber",
+      "at": "phone",
+      "until": "s1:end-3",
+      "cut": true,
+      "xy": [
+       300,
+       1345
+      ]
+     }
+    ],
+    "overlay": [],
+    "shift": [
+     {
+      "layer": "aBack",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aCoil",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aShLid",
+      "at": "s1:start-40",
+      "until": "s1:done",
+      "dur": 1,
+      "dy": 1.6,
+      "dz": -2.4
+     },
+     {
+      "layer": "aShLid",
+      "at": "s1:done",
+      "until": "s2:start",
+      "dur": 1,
+      "dy": 1.6,
+      "dz": -2.4
+     },
+     {
+      "layer": "aShLid",
+      "at": "s1:done",
+      "until": "s2:start",
+      "dur": 20,
+      "dy": 2.4
+     },
+     {
+      "layer": "aShLid",
+      "at": "s1:done+6",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 8
+     }
+    ]
+   },
+   "durationSec": 3.82,
+   "holdSec": 0.55,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s2",
+   "beat": "soc",
+   "para": 2,
+   "narration": "手機裡的運算、畫面、上網、拍照，多半擠在同一顆主晶片上。",
+   "tts": "手機裡的運算、畫面、上網、拍照，多半擠在同一顆主晶片上。",
+   "subtitle": {
+    "zh": "手機裡的運算 畫面\n上網 拍照\n多半擠在\n同一顆主晶片上。",
+    "en": "Computing and display in your phone, | internet and camera, | are mostly squeezed | onto one main chip."
+   },
+   "keywords": [
+    "主晶片",
+    "拍照"
+   ],
+   "cues": [
+    {
+     "id": "calc",
+     "text": "運算",
+     "hl": true
+    },
+    {
+     "id": "screen",
+     "text": "畫面",
+     "hl": true
+    },
+    {
+     "id": "net",
+     "text": "上網",
+     "hl": true
+    },
+    {
+     "id": "cam",
+     "text": "拍照",
+     "hl": true
+    },
+    {
+     "id": "one",
+     "text": "同一顆主晶片",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "聯發科、Arm 官網",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "soc",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1.2,
+      "y": 0.2,
+      "d": 30.0,
+      "elev": 50
+     }
+    ],
+    "run": [
+     {
+      "id": "aSocGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [],
+    "_佔位": "段落 B–H 尚未製作"
+   },
+   "durationSec": 5.12,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s3",
+   "beat": "office",
+   "para": 3,
+   "narration": "像把整間辦公室塞進一張桌子，會計、美編、總機各坐一角，文件不用跑遠，快又省電。",
+   "tts": "像把整間辦公室塞進一張桌子，會計、美編、總機各坐一角，文件不用跑遠，快又省電。",
+   "subtitle": {
+    "zh": "像把整間辦公室\n塞進一張桌子\n會計 美編 總機\n各坐一角\n文件不用跑遠\n快又省電。",
+    "en": "Like squeezing a whole office | onto one desk: | accounting, design, reception | each take a corner, | files don't travel far, | fast and power-saving."
+   },
+   "keywords": [
+    "辦公室",
+    "省電"
+   ],
+   "cues": [
+    {
+     "id": "office",
+     "text": "整間辦公室",
+     "hl": true
+    },
+    {
+     "id": "desk",
+     "text": "一張桌子",
+     "hl": true
+    },
+    {
+     "id": "acct",
+     "text": "會計",
+     "hl": true
+    },
+    {
+     "id": "art",
+     "text": "美編",
+     "hl": true
+    },
+    {
+     "id": "op",
+     "text": "總機",
+     "hl": true
+    },
+    {
+     "id": "near",
+     "text": "不用跑遠",
+     "hl": true
+    },
+    {
+     "id": "fast",
+     "text": "快又省電",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意圖，非實際佈局"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "office",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1.2,
+      "y": 0.2,
+      "d": 30.0,
+      "elev": 50
+     }
+    ],
+    "run": [
+     {
+      "id": "aSocGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [],
+    "_佔位": "段落 B–H 尚未製作"
+   },
+   "durationSec": 7.05,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s4",
+   "beat": "shelf",
+   "para": 4,
+   "narration": "記憶體另做一顆，常常直接疊在主晶片上，像桌上加一層書架。",
+   "tts": "記憶體另做一顆，常常直接疊在主晶片上，像桌上加一層書架。",
+   "subtitle": {
+    "zh": "記憶體另做一顆\n常常直接疊在\n主晶片上\n像桌上加一層書架。",
+    "en": "Memory is made as a separate chip, | often stacked right on | top of the main chip, | like a shelf on the desk."
+   },
+   "keywords": [
+    "記憶體",
+    "書架"
+   ],
+   "cues": [
+    {
+     "id": "mem",
+     "text": "記憶體",
+     "hl": true
+    },
+    {
+     "id": "stack",
+     "text": "直接疊在",
+     "hl": true
+    },
+    {
+     "id": "shelf",
+     "text": "加一層書架",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "台積電 InFO 官網、專利",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "shelf",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1.2,
+      "y": 0.2,
+      "d": 30.0,
+      "elev": 50
+     }
+    ],
+    "run": [
+     {
+      "id": "aSocGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [],
+    "_佔位": "段落 B–H 尚未製作"
+   },
+   "durationSec": 5.51,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s5",
+   "beat": "cores",
+   "para": 5,
+   "narration": "電池小，核心就分大小。打遊戲給大核心，滑社群給小核心，像大事找主管、雜事給助理。",
+   "tts": "電池小，核心就分大小。打遊戲給大核心，滑社群給小核心，像大事找主管、雜事給助理。",
+   "subtitle": {
+    "zh": "電池小\n核心就分大小。\n打遊戲給大核心\n滑社群給小核心\n像大事找主管\n雜事給助理。",
+    "en": "The battery is small, | so cores come big and small. | Gaming goes to big cores, | scrolling goes to small cores, | big jobs to the boss, | chores to the assistant."
+   },
+   "keywords": [
+    "大核心",
+    "小核心"
+   ],
+   "cues": [
+    {
+     "id": "batt",
+     "text": "電池小",
+     "hl": true
+    },
+    {
+     "id": "size",
+     "text": "分大小",
+     "hl": true
+    },
+    {
+     "id": "game",
+     "text": "打遊戲",
+     "hl": true
+    },
+    {
+     "id": "big",
+     "text": "大核心",
+     "hl": true
+    },
+    {
+     "id": "social",
+     "text": "滑社群",
+     "hl": true
+    },
+    {
+     "id": "small",
+     "text": "小核心",
+     "hl": true
+    },
+    {
+     "id": "boss",
+     "text": "大事找主管",
+     "hl": true
+    },
+    {
+     "id": "aide",
+     "text": "雜事給助理",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Arm 官網",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "cores",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1.2,
+      "y": 0.2,
+      "d": 30.0,
+      "elev": 50
+     }
+    ],
+    "run": [
+     {
+      "id": "aSocGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [],
+    "_佔位": "段落 B–H 尚未製作"
+   },
+   "durationSec": 7.24,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s6",
+   "beat": "power",
+   "para": 6,
+   "narration": "電從電池進來，分成好幾路，盡量只給工作中的那一塊；重活太久會發燙，手機就把晶片降速。",
+   "tts": "電從電池進來，分成好幾路，盡量只給工作中的那一塊；重活太久會發燙，手機就把晶片降速。",
+   "subtitle": {
+    "zh": "電從電池進來\n分成好幾路\n盡量只給\n工作中的那一塊；\n重活太久會發燙\n手機就把晶片降速。",
+    "en": "Power comes in from the battery, | splits into several rails, | and goes, as much as possible, | only to the block that's working; | heavy work for too long gets hot, | so the phone slows the chip down."
+   },
+   "keywords": [
+    "電池",
+    "降速"
+   ],
+   "cues": [
+    {
+     "id": "in",
+     "text": "電池進來",
+     "hl": true
+    },
+    {
+     "id": "split",
+     "text": "分成好幾路",
+     "hl": true
+    },
+    {
+     "id": "work",
+     "text": "工作中的那一塊",
+     "hl": true
+    },
+    {
+     "id": "hot",
+     "text": "發燙",
+     "hl": true
+    },
+    {
+     "id": "slow",
+     "text": "降速",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "降壓電路通識",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "power",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1.2,
+      "y": 0.2,
+      "d": 30.0,
+      "elev": 50
+     }
+    ],
+    "run": [
+     {
+      "id": "aSocGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [],
+    "_佔位": "段落 B–H 尚未製作"
+   },
+   "durationSec": 7.82,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s7",
+   "beat": "modem",
+   "para": 7,
+   "narration": "還有一塊專門跟基地台講話，把資料變成電波，才能打電話、上網。",
+   "tts": "還有一塊專門跟基地台講話，把資料變成電波，才能打電話、上網。",
+   "subtitle": {
+    "zh": "還有一塊\n專門跟基地台講話\n把資料變成電波\n才能打電話 上網。",
+    "en": "There's one more block | that talks to the cell tower, | turning data into radio waves, | so you can call and go online."
+   },
+   "keywords": [
+    "基地台",
+    "電波"
+   ],
+   "cues": [
+    {
+     "id": "modem",
+     "text": "還有一塊",
+     "hl": true
+    },
+    {
+     "id": "bs",
+     "text": "基地台",
+     "hl": true
+    },
+    {
+     "id": "wave",
+     "text": "變成電波",
+     "hl": true
+    },
+    {
+     "id": "call",
+     "text": "打電話",
+     "hl": true
+    },
+    {
+     "id": "net",
+     "text": "上網",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "傳播通識、專利",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "modem",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1.2,
+      "y": 0.2,
+      "d": 30.0,
+      "elev": 50
+     }
+    ],
+    "run": [
+     {
+      "id": "aSocGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s8:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [],
+    "_佔位": "段落 B–H 尚未製作"
+   },
+   "durationSec": 5.7,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s8",
+   "beat": "mtk",
+   "para": 8,
+   "narration": "台灣的聯發科，就在設計這種手機主晶片。",
+   "tts": "台灣的聯發科，就在設計這種手機主晶片。",
+   "subtitle": {
+    "zh": "台灣的聯發科\n就在設計\n這種手機主晶片。",
+    "en": "Taiwan's MediaTek | designs exactly | this kind of phone chip."
+   },
+   "keywords": [
+    "聯發科",
+    "主晶片"
+   ],
+   "cues": [
+    {
+     "id": "mtk",
+     "text": "聯發科",
+     "co": true
+    },
+    {
+     "id": "design",
+     "text": "設計",
+     "hl": true
+    },
+    {
+     "id": "chip",
+     "text": "手機主晶片",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "聯發科官網"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "mtk",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1.2,
+      "y": 0.2,
+      "d": 30.0,
+      "elev": 50
+     }
+    ],
+    "run": [
+     {
+      "id": "aSocGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s9:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [],
+    "_佔位": "段落 B–H 尚未製作"
+   },
+   "durationSec": 4.52,
+   "holdSec": 1.1,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s9",
+   "beat": "gpu",
+   "para": 9,
+   "narration": "可是要訓練大型 AI，這顆扛不住。AI 為什麼要用顯示卡？",
+   "tts": "可是要訓練大型 A I，這顆扛不住。A I 為什麼要用顯示卡？",
+   "subtitle": {
+    "zh": "可是要訓練大型 AI\n這顆扛不住。\nAI 為什麼\n要用顯示卡？",
+    "en": "But to train large AI, | this chip can't handle it. | Why does AI | use graphics cards?"
+   },
+   "keywords": [
+    "AI",
+    "顯示卡"
+   ],
+   "cues": [
+    {
+     "id": "train",
+     "text": "訓練大型",
+     "hl": true
+    },
+    {
+     "id": "cant",
+     "text": "扛不住",
+     "hl": true
+    },
+    {
+     "id": "why",
+     "text": "為什麼",
+     "hl": true
+    },
+    {
+     "id": "gpu",
+     "text": "顯示卡",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "gpu",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1.2,
+      "y": 0.2,
+      "d": 30.0,
+      "elev": 50
+     }
+    ],
+    "run": [
+     {
+      "id": "aSocGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s10:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [],
+    "_佔位": "段落 B–H 尚未製作"
+   },
+   "durationSec": 5.32,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s10",
+   "beat": "cta",
+   "para": 10,
+   "narration": "留言「手機晶片」，我把完整解說傳給你。下一集，看 AI 晶片。",
+   "tts": "留言「手機晶片」，我把完整解說傳給你。下一集，看 A I 晶片。",
+   "subtitle": {
+    "zh": "留言「手機晶片」\n我把完整解說傳給你。\n下一集\n看 AI 晶片。",
+    "en": "Comment \"phone chip\" | and I'll send the full explainer. | Next episode: | AI chips."
+   },
+   "keywords": [
+    "手機晶片",
+    "AI 晶片"
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "手機晶片",
+     "hl": true
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    },
+    {
+     "id": "next",
+     "text": "下一集",
+     "hl": true
+    },
+    {
+     "id": "ai",
+     "text": "AI 晶片",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "cta",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1.2,
+      "y": 0.2,
+      "d": 30.0,
+      "elev": 50
+     }
+    ],
+    "run": [
+     {
+      "id": "aSocGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s11:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [],
+    "_佔位": "段落 B–H 尚未製作"
+   },
+   "durationSec": 5.12,
+   "holdSec": 0.55,
+   "headSec": 0.15
+  },
+  {
+   "id": "s11",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "kicker": "下一集",
+     "next": "AI 晶片",
+     "trail": [
+      "主晶片、記憶體、大小核",
+      "供電、發燙降速、電波"
+     ],
+     "comment": "手機晶片",
+     "bubble": true,
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}
