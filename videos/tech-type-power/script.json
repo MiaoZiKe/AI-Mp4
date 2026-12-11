@@ -280,24 +280,6 @@
       "until": "s2:start"
      },
      {
-      "id": "aH1b",
-      "at": "start-30",
-      "ramp": 1,
-      "until": "s2:start"
-     },
-     {
-      "id": "aC2a",
-      "at": "start-30",
-      "ramp": 1,
-      "until": "s2:start"
-     },
-     {
-      "id": "aC2b",
-      "at": "start-30",
-      "ramp": 1,
-      "until": "s2:start"
-     },
-     {
       "id": "aH2",
       "at": "start-30",
       "ramp": 1,
@@ -339,7 +321,7 @@
      {
       "layer": "bRailBat",
       "at": "s1:start-40",
-      "until": "s2:batt-2",
+      "until": "s2:batt-4",
       "opacity": 0,
       "dur": 6
      },
@@ -569,20 +551,6 @@
      },
      {
       "layer": "cFl1",
-      "at": "s4:start",
-      "until": "s11:start+400",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "cFl2",
-      "at": "s1:start-40",
-      "until": "s3:start",
-      "opacity": 0,
-      "dur": 1
-     },
-     {
-      "layer": "cFl2",
       "at": "s4:start",
       "until": "s11:start+400",
       "opacity": 0,
@@ -870,14 +838,14 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "Analog Devices 產品文件",
+    "Analog Devices《MAX8588 智慧型手機 PMIC》",
     "示意動畫"
    ],
    "props": {
     "zoom": [
      {
       "to": "rails",
-      "at": "start+2",
+      "at": "start-20",
       "dur": 1
      }
     ],
@@ -885,18 +853,18 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 100.6,
+      "x": 102.4,
       "y": -2.1,
-      "d": 54.0,
-      "elev": 30
+      "d": 43.0,
+      "elev": 26
      },
      {
       "at": "start+2",
       "dur": 180,
-      "x": 100.6,
-      "y": -1.8,
-      "d": 53.5,
-      "elev": 33
+      "x": 102.4,
+      "y": -1.9,
+      "d": 42.0,
+      "elev": 28
      }
     ],
     "run": [
@@ -908,19 +876,19 @@
      },
      {
       "id": "bBatFlow",
-      "at": "batt",
-      "ramp": 4,
+      "at": "batt-2",
+      "ramp": 2,
       "until": "s3:start"
      },
      {
       "id": "bPmicOn",
-      "at": "batt+12",
+      "at": "batt+8",
       "ramp": 4,
       "until": "s3:start"
      },
      {
       "id": "bGndPmic",
-      "at": "batt+10",
+      "at": "batt+6",
       "ramp": 4,
       "until": "s3:start"
      },
@@ -990,7 +958,7 @@
       "cut": true,
       "xy": [
        540,
-       330
+       312
       ]
      },
      {
@@ -1003,7 +971,7 @@
       "cut": true,
       "xy": [
        700,
-       330
+       312
       ]
      }
     ],
@@ -1081,7 +1049,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "美國 PNNL 給水壓力指南",
+    "美國 PNNL《Service Water Pressure》",
     "示意動畫"
    ],
    "props": {
@@ -1096,17 +1064,17 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 200.4,
-      "y": 6.4,
-      "d": 70.0,
+      "x": 200.3,
+      "y": 4.7,
+      "d": 52.0,
       "elev": 8
      },
      {
       "at": "start+2",
       "dur": 160,
-      "x": 200.4,
-      "y": 6.2,
-      "d": 67.0,
+      "x": 200.3,
+      "y": 4.6,
+      "d": 50.5,
       "elev": 9
      }
     ],
@@ -1119,31 +1087,31 @@
      },
      {
       "id": "cRiserPipe",
-      "at": "tank+2",
+      "at": "start+6",
       "ramp": 4,
       "until": "s4:start"
      },
      {
       "id": "cNdHi0",
-      "at": "tank+18",
+      "at": "bld+7",
       "ramp": 8,
       "until": "s11:start+400"
      },
      {
       "id": "cBr0Pipe",
-      "at": "tank+18",
+      "at": "bld+7",
       "ramp": 4,
       "until": "s4:start"
      },
      {
       "id": "cTapW0",
-      "at": "tank+24",
+      "at": "bld+13",
       "ramp": 4,
       "until": "s4:start"
      },
      {
       "id": "cNdLo0",
-      "at": "tank+24",
+      "at": "bld+13",
       "ramp": 8,
       "until": "s11:start+400"
      },
@@ -1155,61 +1123,31 @@
      },
      {
       "id": "cNdHi1",
-      "at": "tank+15",
+      "at": "bld+4",
       "ramp": 8,
       "until": "s11:start+400"
      },
      {
       "id": "cBr1Pipe",
-      "at": "tank+15",
+      "at": "bld+4",
       "ramp": 4,
       "until": "s4:start"
      },
      {
       "id": "cTapW1",
-      "at": "tank+21",
+      "at": "bld+10",
       "ramp": 4,
       "until": "s4:start"
      },
      {
       "id": "cNdLo1",
-      "at": "tank+21",
+      "at": "bld+10",
       "ramp": 8,
       "until": "s11:start+400"
      },
      {
       "id": "cPrvOn1",
       "at": "down-4",
-      "ramp": 4,
-      "until": "s4:start"
-     },
-     {
-      "id": "cNdHi2",
-      "at": "tank+12",
-      "ramp": 8,
-      "until": "s11:start+400"
-     },
-     {
-      "id": "cBr2Pipe",
-      "at": "tank+12",
-      "ramp": 4,
-      "until": "s4:start"
-     },
-     {
-      "id": "cTapW2",
-      "at": "tank+18",
-      "ramp": 4,
-      "until": "s4:start"
-     },
-     {
-      "id": "cNdLo2",
-      "at": "tank+18",
-      "ramp": 8,
-      "until": "s11:start+400"
-     },
-     {
-      "id": "cPrvOn2",
-      "at": "down-6",
       "ramp": 4,
       "until": "s4:start"
      }
@@ -1257,10 +1195,10 @@
       "tag": "比喻",
       "t": {
        "hi": {
-        "at": "tank+12"
+        "at": "bld+4"
        },
        "lo": {
-        "at": "tank+18"
+        "at": "bld+10"
        },
        "down": {
         "at": "down"

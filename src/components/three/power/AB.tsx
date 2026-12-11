@@ -50,16 +50,17 @@ const Volt: React.FC<P> = ({ o, f, k }) => {
   </Sv></Card>);
 };
 
-// tpw-ab-rails（s2）：各路電壓高低對照（無數字）。柱高＝電壓、柱寬＝電流（與 3D 電壓帶同一套比例）：電池最高（一種電壓）→ 經電源管理晶片分成
-//   處理器（最低、最粗）、螢幕（高）、相機（中），依 t.batt／cpu／scr／cam 長出（與 3D 同一拍）。
+// tpw-ab-rails（s2）：各路電壓高低對照（無數字）。柱高＝電壓、柱寬＝電流（與 3D 電壓帶同一套比例）：電池（一種電壓）→ 經電源管理晶片分成
+//   處理器（最低、最粗）、螢幕（略高於電池：常由電池升壓）、相機（中），依 t.batt／cpu／scr／cam 長出（與 3D 同一拍）。
 const Rails: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 300, BY = Hh - 52;
-  const cols: [string, string, number, number, number][] = [["電池", "batt", 120, 172, 70], ["處理器", "cpu", 470, 42, 112], ["螢幕", "scr", 660, 122, 44], ["相機", "cam", 830, 82, 26]];
+  const cols: [string, string, number, number, number][] = [["電池", "batt", 120, 150, 70], ["處理器", "cpu", 470, 36, 112], ["螢幕", "scr", 660, 166, 44], ["相機", "cam", 830, 78, 30]];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <line x1={40} y1={BY} x2={W - 40} y2={BY} stroke={DARK} strokeWidth={3} />
-    <text x={W - 40} y={CT + 40} textAnchor="end" style={zh(32, "#1F2A3D", 900)}>高＝電壓高　粗＝電流大</text>
+    <text x={186} y={CT + 40} style={zh(32, "#1F2A3D", 900)}>高＝電壓高　粗＝電流大</text>
     {cols.map(([name, key, cx, h, w]) => { const g = on(f, tt(o, key), 12), hh = Math.round(h * g);
-      return (<g key={key} opacity={0.35 + 0.65 * Math.min(1, g * 2)}>
+      if (f < tt(o, key)) return null;   // AB r1 視覺審：還沒念到的柱，柱名也不先畫
+      return (<g key={key}>
         <rect x={cx - w / 2} y={BY - hh} width={w} height={hh} fill={AMBER} opacity={0.75} />
         <rect x={cx - w / 2} y={BY - hh - 6} width={w} height={6} fill="#FFB020" />
         <text x={cx} y={Hh - 16} textAnchor="middle" style={zh(32, "#1F2A3D", 900)}>{name}</text></g>); })}
