@@ -926,16 +926,23 @@
      {
       "layer": "tmHGpu",
       "at": "s1:start-40",
-      "until": "s9:why+4",
+      "until": "s9:why",
       "opacity": 0.18,
-      "dur": 6
+      "dur": 1
      },
      {
-      "layer": "tmHGpu",
-      "at": "s9:why+4",
-      "until": "s9:gpu-2",
-      "opacity": 0.35,
-      "dur": 6
+      "layer": "tmHGSil",
+      "at": "s1:start-40",
+      "until": "s9:why",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tmHGSil",
+      "at": "s9:gpu-4",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 8
      },
      {
       "layer": "tmHS0",
@@ -2569,11 +2576,27 @@
       "elev": 4
      },
      {
-      "at": "why+3",
-      "dur": 26,
+      "at": "why",
+      "dur": 1,
+      "x": 499.7,
+      "y": 5.6,
+      "d": 48.0,
+      "elev": 4
+     },
+     {
+      "at": "why+1",
+      "dur": 60,
+      "x": 499.7,
+      "y": 5.6,
+      "d": 45.6,
+      "elev": 4
+     },
+     {
+      "at": "s10:start-5",
+      "dur": 6,
       "x": 499.7,
       "y": 2.3,
-      "d": 48.96,
+      "d": 48.0,
       "elev": 4
      }
     ],
@@ -2650,12 +2673,12 @@
       "text": "顯示卡（示意）",
       "en": "Graphics card",
       "color": "amber",
-      "at": "gpu+2",
-      "until": "s10:start-2",
+      "at": "gpu-6",
+      "until": "gpu+39",
       "cut": true,
       "xy": [
-       310,
-       1200
+       330,
+       395
       ]
      }
     ],
@@ -2663,12 +2686,12 @@
      {
       "type": "section",
       "kind": "tm-q",
-      "at": "gpu+4",
-      "until": "s10:start-2",
-      "x": 700,
-      "y": 1118,
-      "w": 190,
-      "h": 190,
+      "at": "why+1",
+      "until": "s10:start-5",
+      "x": 430,
+      "y": 1150,
+      "w": 220,
+      "h": 220,
       "avoid": false,
       "title": "",
       "tag": "",
@@ -2729,8 +2752,8 @@
     ],
     "shot": [
      {
-      "at": "start",
-      "dur": 150,
+      "at": "start+2",
+      "dur": 140,
       "x": 500.1,
       "y": 2.5,
       "d": 46.56,
@@ -2743,7 +2766,7 @@
      {
       "type": "section",
       "kind": "tm-cta",
-      "at": "start+6",
+      "at": "start-4",
       "until": "next+5",
       "x": 64,
       "y": 1100,

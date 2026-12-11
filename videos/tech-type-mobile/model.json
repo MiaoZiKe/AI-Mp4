@@ -113,6 +113,7 @@
   "tmHshrC": "#2A303C",
   "tmHbladeC": "#4A5366",
   "tmHtubeC": "#FFFFFF",
+  "tmHsilC": "#1E2533",
   "mdmC": "#1FA85E",
   "rfC": "#3D74E0",
   "paC": "#E8761B",
@@ -912,6 +913,13 @@
    "ei": 0.4,
    "rough": 0.4,
    "metal": 0
+  },
+  "tmHsil": {
+   "kind": "std",
+   "color": "tmHsilC",
+   "rough": 0.9,
+   "metal": 0,
+   "opacity": 0.94
   },
   "mdmB": {
    "kind": "std",
@@ -1745,6 +1753,17 @@
    "k": 0,
    "outline": [
     6.4,
+    12,
+    503.6,
+    5.6
+   ]
+  },
+  {
+   "id": "tmHGSil",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6.6,
     12,
     503.6,
     5.6
@@ -13247,6 +13266,71 @@
    "mat": "dark"
   },
   {
+   "id": "tmHSilBody",
+   "layer": "tmHGSil",
+   "shape": "slab",
+   "size": [
+    5.5,
+    10.7,
+    0.06
+   ],
+   "r": 0.45,
+   "pos": [
+    503.6,
+    5.5,
+    0.82
+   ],
+   "mat": "tmHsil"
+  },
+  {
+   "id": "tmHSilBrk",
+   "layer": "tmHGSil",
+   "shape": "box",
+   "size": [
+    5.9,
+    0.45,
+    0.06
+   ],
+   "pos": [
+    503.45,
+    11.025,
+    0.82
+   ],
+   "mat": "tmHsil"
+  },
+  {
+   "id": "tmHSilTab",
+   "layer": "tmHGSil",
+   "shape": "box",
+   "size": [
+    0.6,
+    5.8,
+    0.06
+   ],
+   "pos": [
+    500.6,
+    5.5,
+    0.82
+   ],
+   "mat": "tmHsil"
+  },
+  {
+   "id": "tmHSilPwr",
+   "layer": "tmHGSil",
+   "shape": "box",
+   "size": [
+    0.6,
+    1.8,
+    0.06
+   ],
+   "pos": [
+    506.6,
+    9.1,
+    0.82
+   ],
+   "mat": "tmHsil"
+  },
+  {
    "id": "tmHGFanRing0",
    "layer": "tmHGpu",
    "shape": "tube",
@@ -17023,12 +17107,12 @@
   "tmHGpu": {
    "layer": "tmHGpu",
    "p": [
-    501.4,
-    0.9,
-    0.55
+    501.29999999999995,
+    10.4,
+    0.95
    ],
    "dx": -60,
-   "dy": 60
+   "dy": -60
   },
   "wMdm": {
    "layer": "wBoard",

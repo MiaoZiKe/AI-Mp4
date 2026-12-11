@@ -154,7 +154,7 @@ const Mtk: React.FC<P> = ({ o, k }) => {
 // ═════ 段落 H（s9–s10）═════
 // s9 問號（沒有卡片底）：念到「顯示卡」後彈出的大問號圓章（阻尼回彈＋微微左右擺），直徑 o.w
 const Quest: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 170, n = f - o.at, t = Math.max(0, n) / 30, sc = n < 0 ? 0 : Math.min(1, n / 5) * (1 + 0.35 * Math.exp(-t / 0.18) * Math.cos(2 * Math.PI * 2.6 * t)), rot = 8 * Math.sin(2 * Math.PI * 0.6 * t);
+  const W = o.w ?? 170, n = f - o.at, t = Math.max(0, n) / 30, sc = n < 0 ? 0 : Math.min(1, (n + 1) / 3) * (1 + 0.35 * Math.exp(-t / 0.18) * Math.cos(2 * Math.PI * 2.6 * t)), rot = 8 * Math.sin(2 * Math.PI * 0.6 * t);
   return (<div style={{ position: "absolute", left: o.x, top: o.y, width: W, height: W, opacity: k, transform: `scale(${sc.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`, transformOrigin: "50% 50%",
     borderRadius: "50%", background: GOLD, boxShadow: "0 0 0 8px #FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
     <span style={{ ...zh(Math.round(W * 0.6), DARK, 900), lineHeight: 1 }}>？</span>

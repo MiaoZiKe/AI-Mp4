@@ -629,6 +629,13 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
   PA("tmHGPin", "tmHGpu", "box", [0.16, 0.16, 0.1], [0, 1, 2, 3].flatMap((r) => [[G1 + 0.2, 8.45 + r * 0.42, 0.13], [G1 + 0.45, 8.45 + r * 0.42, 0.13]]), "padAu");
   BOX("tmHGBrk", "tmHGpu", G0 - 0.4, G1 + 0.1, 10.8, 11.25, -0.75, 0.45, "steel2");
   for (let i = 0; i < 6; i++) BOX(`tmHGVent${i}`, "tmHGpu", G0 + 0.3 + i * 0.8, G0 + 0.75 + i * 0.8, 10.92, 11.13, 0.45, 0.48, "dark");
+  // 剪影（深色，蓋在顯示卡正面）：外形＝卡身圓角板＋擋板＋金手指那一截＋供電接頭；念到「顯示卡」前淡出＝顯示卡亮起
+  Object.assign(palette, { tmHsilC: "#1E2533" }); materials.tmHsil = M("std", "tmHsilC", { rough: 0.9, metal: 0, opacity: 0.94 });
+  LAY("tmHGSil", [6.6, 12, GC, 5.6]);
+  P({ id: "tmHSilBody", layer: "tmHGSil", shape: "slab", size: [5.5, 10.7, 0.06], r: 0.45, pos: [GC, 5.5, 0.82], mat: "tmHsil" });
+  BOX("tmHSilBrk", "tmHGSil", G0 - 0.4, G1 + 0.1, 10.8, 11.25, 0.79, 0.85, "tmHsil");
+  BOX("tmHSilTab", "tmHGSil", G0 - 0.6, G0, 2.6, 8.4, 0.79, 0.85, "tmHsil");
+  BOX("tmHSilPwr", "tmHGSil", G1, G1 + 0.6, 8.2, 10.0, 0.79, 0.85, "tmHsil");
   const FANS = [[GC, 2.85], [GC, 8.15]], blades = [], pivots = {};
   FANS.forEach(([fx, fy], j) => {
     P({ id: `tmHGFanRing${j}`, layer: "tmHGpu", shape: "tube", size: [2.3, 2.08, 0.35], pos: [fx, fy, 0.35], mat: "tmHshr" });
@@ -647,7 +654,7 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
   actions.tmHFan = { type: "rotate", parts: blades, axis: [0, 0, 1], pivots, rps: 1.4, rampSpin: true };
   actions.tmHGLit = { type: "pulse", parts: ["tmHGLed", "tmHGFanRing0", "tmHGFanRing1"], color: "tmHledC", glow: 0.8, freq: 1.0, halo: 0.5 };   // 燈條與風扇框亮起（外罩保持深色，剪影輪廓清楚）
   info.HH = { X: HX0, CX, CY, GC };
-  Object.assign(anchors, { tmHChip: A("tmHBoard", [CX - 1.1, CY + 1.1, 0.42], -60, -60), tmHGauge: A("tmHGauge", [CX + 1.2, GCY + 1.2, 0.1], 60, -60), tmHGpu: A("tmHGpu", [G0 + 0.5, 0.9, 0.55], -60, 60) });
+  Object.assign(anchors, { tmHChip: A("tmHBoard", [CX - 1.1, CY + 1.1, 0.42], -60, -60), tmHGauge: A("tmHGauge", [CX + 1.2, GCY + 1.2, 0.1], 60, -60), tmHGpu: A("tmHGpu", [G0 + 0.4, 10.4, 0.95], -60, -60) });
 }
 
 // ═════ 站 w：手機裡的方塊電路圖（由下往上：數據機 → 射頻收發器 → 功率放大器 → 天線，方塊間有走線與箭頭）；手機天線發出同心圓（上傳）；右側基地台扇區朝手機回傳扇形波（下傳）═════
