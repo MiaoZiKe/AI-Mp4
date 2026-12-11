@@ -18,6 +18,69 @@
    "chosen": "out/tech-type-ai-take.orig.wav",
    "chosenF0": 137.1,
    "status": "accepted"
+  },
+  {
+   "startedAt": "2026-12-11T06:26:04.228280+00:00",
+   "attempts": [
+    {
+     "n": 1,
+     "at": "2026-12-11T06:26:04.228291+00:00",
+     "f0Median": 193.5,
+     "sec": 56.81,
+     "accepted": false,
+     "file": "out/tech-type-ai-take-reject-1.wav",
+     "note": "不合格： f0 193.5 不在 126–136； voice-gate 不過（音色：95% 截止 3621 Hz <4500、音色：4–8 kHz 2.98% <3.5%、捲舌念偏 6/24 >10%）；｜f0 193.5 Hz、IQR 8.57 半音、10–90% 14.02 半音、捲舌 6/24（25.0%）ㄔ5943Hz、asr s1 12%、s2 10%、s3 12%、s4 8%、s5 5%、s6 16%、s7 4%、s8 7%、s9 5%、s10 12%、s11 9%"
+    },
+    {
+     "n": 2,
+     "at": "2026-12-11T06:27:08.025237+00:00",
+     "f0Median": 152.9,
+     "sec": 63.29,
+     "accepted": false,
+     "file": "out/tech-type-ai-take-reject-2.wav",
+     "note": "不合格： f0 152.9 不在 126–136； voice-gate 不過（捲舌念偏 10/24 >10%、ㄔ 重心中位數 7911 Hz >6500）；｜f0 152.9 Hz、IQR 7.11 半音、10–90% 11.7 半音、捲舌 10/24（41.7%）ㄔ7911Hz、asr s1 12%、s2 5%、s3 8%、s4 8%、s5 10%、s6 13%、s7 8%、s8 10%、s9 5%、s10 12%、s11 9%"
+    },
+    {
+     "n": 3,
+     "at": "2026-12-11T06:28:04.668578+00:00",
+     "f0Median": 138.7,
+     "sec": 59.73,
+     "accepted": false,
+     "file": "out/tech-type-ai-take-reject-3.wav",
+     "note": "不合格： f0 138.7 不在 126–136； asr-gate 擋（s1 s3 s6 ）； voice-gate 不過（捲舌念偏 13/24 >10%、ㄔ 重心中位數 7050 Hz >6500）；｜f0 138.7 Hz、IQR 8.48 半音、10–90% 13.91 半音、捲舌 13/24（54.2%）ㄔ7050Hz、asr s1 25%✖、s2 10%、s3 25%✖、s4 12%、s5 5%、s6 23%✖、s7 8%、s8 10%、s9 10%、s10 12%、s11 9%"
+    }
+   ],
+   "closed": true,
+   "chosen": null,
+   "chosenF0": null,
+   "status": "rejected-all"
+  },
+  {
+   "startedAt": "2026-12-11T06:36:05.009382+00:00",
+   "attempts": [
+    {
+     "n": 1,
+     "at": "2026-12-11T06:36:05.009393+00:00",
+     "f0Median": 152.9,
+     "sec": 63.29,
+     "accepted": false,
+     "file": "out/tech-type-ai-take-reject-1.wav",
+     "note": "不合格： f0 152.9 不在 126–136； voice-gate 不過（音色：95% 截止 3387 Hz <4500、音色：重心 620 Hz <700、音色：4–8 kHz 2.67% <3.5%）；｜f0 152.9 Hz、IQR 8.39 半音、10–90% 13.79 半音、捲舌 0/24（0.0%）ㄔ4427Hz、念偏  ｜音色 3387 620 2.67、asr s1 12%、s2 5%、s3 4%、s4 4%、s5 10%、s6 13%、s7 8%、s8 7%、s9 10%、s10 12%、s11 9%"
+    },
+    {
+     "n": 2,
+     "at": "2026-12-11T06:46:08.106774+00:00",
+     "f0Median": null,
+     "sec": null,
+     "accepted": false,
+     "file": "",
+     "note": "請求失敗：✖ 429 每日額度用完（GenerateRequestsPerDayPerProjectPerModel-FreeTier）；台北 12/11 16:00 重置"
+    }
+   ],
+   "closed": true,
+   "chosen": null,
+   "chosenF0": null,
+   "status": "rejected-all"
   }
  ]
 }
