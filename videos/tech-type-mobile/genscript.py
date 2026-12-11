@@ -308,13 +308,15 @@ for k_ in range(6): VIS.append(hid(f"tmHS{k_}", T0, f"s9:train+{3 * k_}", 3))
 VIS.append(hid("tmHBoom", T0, "s9:train+18", 3))
 for k_ in range(3): VIS.append(hid(f"tmHHeat{k_}", T0, f"s9:train+{4 + 6 * k_}", 6))
 for lay_ in ("tmHBoom", "tmHHeat2", "tmHHeat1"): VIS.append(hid(lay_, "s10:start+6", FAR, 16))   # s10 起慢慢退燒（外圈先退）
+ZX9, ZY9, ZD9 = float(os.environ.get("ZX9", "-2.7")), float(os.environ.get("ZY9", "5.3")), float(os.environ.get("ZD9", "32"))
 HX9, HY9, HD9, HE9 = float(os.environ.get("HX9", "-0.3")), float(os.environ.get("HY9", "5.6")), float(os.environ.get("HD9", "48")), int(os.environ.get("HE9", "4"))
 P["s9"] = {"zoom": [{"to": "gpu", "at": CC, "dur": 1}],
- "shot": [shot("start-2", HHX + HX9, HY9, HD9, HE9, 1), shot("start", HHX + HX9, HY9, HD9 * 0.96, HE9, 150)],
+ "shot": [shot("start-2", HHX + ZX9, ZY9, ZD9, HE9, 1), shot("start", HHX + ZX9, ZY9, ZD9 * 0.96, HE9, 90),   # 前段只拍手機主晶片這一欄（填滿舞台）
+          shot("why+3", HHX + HX9, HY9, HD9, HE9, 26)],                                                            # 念到「為什麼」鏡頭拉開，右側顯示卡剪影入鏡、念到「顯示卡」剛好拉完
  "run": [run("tmHChipHot", "train+2", "s10:start+20", 6), run("tmHRipple", "train+6", "s10:start+10", 8), run("tmHFlash", "train+18", "s10:start", 4),
          run("tmHNeedle", "cant", None, 14), run("tmHShake", "cant", "cant+18", 4), run("tmHFan", "gpu", None, 10), run("tmHGLit", "gpu", None, 6)],
- "labels": [lab("tmHChip", "手機主晶片（示意）", "Phone main chip", "amber", "start+2", "start+47", xy=[350, 1285]),
-            lab("tmHGauge", "時脈（示意）", "Clock speed", "amber", "cant-14", "cant+31", xy=[300, 400]),
+ "labels": [lab("tmHChip", "主晶片（示意）", "Phone main chip", "amber", "start+2", "start+47", xy=[800, 1000]),
+            lab("tmHGauge", "時脈（示意）", "Clock speed", "amber", "cant-14", "cant+31", xy=[810, 520]),
             lab("tmHGpu", "顯示卡（示意）", "Graphics card", "amber", "gpu+2", "s10:start-2", xy=[330, 395])],
  "overlay": [sec("tm-q", "gpu+4", "s10:start-2", "", "", x=458, y=1168, w=164, h=164)]}
 # s10：鏡頭慢慢上移推近顯示卡（風扇繼續轉），下方留言卡：念到「手機晶片」泡泡彈出、逐字打字＋游標、打完關鍵字彈跳；念到「完整解說」按送出（紙飛機飛出）＋愛心彈出＋「已傳送」回覆；

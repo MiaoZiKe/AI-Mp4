@@ -166,6 +166,7 @@ const Heart: React.FC<{ x: number; y: number; r: number; s: number }> = ({ x, y,
 // 紙飛機（中心 0,0，寬約 2r）
 const Plane: React.FC<{ x: number; y: number; r: number; a?: number }> = ({ x, y, r, a = 1 }) => (<g transform={`translate(${x} ${y}) scale(${(r / 10).toFixed(3)})`} opacity={a}>
   <path d="M-10,0 L10,-8 L4,9 L0,2 Z" fill="#FFFFFF" stroke={DARK} strokeWidth={1.4} strokeLinejoin="round" /><path d="M10,-8 L0,2" stroke={DARK} strokeWidth={1.4} /></g>);
+const CHAT = "#CFE0F6";   // 聊天視窗底色（淡藍）
 // 翻卡用的卡片（外觀同 HudIcTp 的 Card；sy＝上下壓扁的比例，用 cos 模擬往上翻）
 const FCard: React.FC<{ o: Overlay3D; k: number; W: number; Hh: number; sy: number; children: React.ReactNode }> = ({ o, k, W, Hh, sy, children }) => (
   <div style={{ position: "absolute", left: o.x ?? 64, top: o.y ?? 900, width: W, height: Hh, opacity: k, transform: sy < 0.999 ? `scaleY(${Math.max(0.02, sy).toFixed(3)})` : undefined, transformOrigin: "50% 50%" }}>
@@ -174,7 +175,7 @@ const FCard: React.FC<{ o: Overlay3D; k: number; W: number; Hh: number; sy: numb
 // s10 留言卡 → 念到「下一集」往上翻成下一集卡（同一個位置）。t：kw（泡泡彈出、逐字打字＋游標）、send（按送出→紙飛機飛出、愛心彈出、回覆滑入）、next（翻卡）、ai（「AI 晶片」彈一下）
 const Cta: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 290, kw = "手機晶片", tK = T(o, "kw"), tS = T(o, "send"), tN = T(o, "next"), tA = T(o, "ai");
-  const FL = 7, a1 = Math.min(90, Math.max(0, (f - tN) / FL) * 90), a2 = f < tN + FL ? -90 : Math.min(0, -90 + ((f - tN - FL) / FL) * 90);
+  const FL = 5, a1 = Math.min(90, Math.max(0, (f - tN) / FL) * 90), a2 = f < tN + FL ? -90 : Math.min(0, -90 + ((f - tN - FL) / FL) * 90);
   const pop = tween(f, tK - 6, 8, EASE.enter), nCh = Math.max(0, Math.min(kw.length, Math.floor((f - tK) / 4) + 1)), typed = f >= tK ? kw.slice(0, nCh) : "", done = f >= tK + 4 * kw.length;
   const cur = !done && Math.floor(f / 6) % 2 === 0;
   const bx = 120, by = CT + 8, bw = 520, bh = 92, sx = 668, sw = 250;
@@ -183,6 +184,7 @@ const Cta: React.FC<P> = ({ o, f, k }) => {
   // 關鍵字打完後每 30 幀逐字彈跳一次
   const chY = (i: number) => (done && f < tN ? -14 * Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, ((f - tK - 4 * kw.length) % 30 - i * 3) / 9)))) : 0);
   const comment = (<FCard o={o} k={k} W={W} Hh={Hh} sy={Math.cos((a1 * Math.PI) / 180)}><Sv W={W} Hh={Hh}>
+    <rect x={0} y={CT - 4} width={W} height={Hh - CT + 4} fill={CHAT} />
     <g opacity={pop}><circle cx={64} cy={by + bh / 2} r={38} fill="#DCE6F5" stroke={NAVY} strokeWidth={3} /><circle cx={64} cy={by + bh / 2 - 10} r={13} fill={NAVY} /><path d={`M40,${by + bh / 2 + 28} a24 20 0 0 1 48 0 Z`} fill={NAVY} /></g>
     <g transform={`translate(${bx} ${by + bh / 2}) scale(${(0.6 + 0.4 * pop).toFixed(3)}) translate(${-bx} ${-(by + bh / 2)})`} opacity={pop}>
       <path d={`M${bx + 14},${by + bh - 34} L${bx - 16},${by + bh - 6} L${bx + 34},${by + bh - 12} Z`} fill="#FFFFFF" stroke={BLUE} strokeWidth={4} strokeLinejoin="round" />
@@ -205,6 +207,7 @@ const Cta: React.FC<P> = ({ o, f, k }) => {
   </Sv></FCard>);
   const nx = { ...o, title: "下一集", tag: "預告" } as Overlay3D;
   const next = (<FCard o={nx} k={k} W={W} Hh={Hh} sy={Math.cos((a2 * Math.PI) / 180)}><Sv W={W} Hh={Hh}>
+    <rect x={0} y={CT - 4} width={W} height={Hh - CT + 4} fill={CHAT} />
     <g transform={`translate(150 ${CT + 104})`}>
       {[-1, 1].flatMap((sd) => [-48, -16, 16, 48].map((d) => [<rect key={`h${sd}${d}`} x={d - 7} y={sd * 92 - (sd > 0 ? 18 : 0)} width={14} height={18} fill="#C9A24A" />, <rect key={`v${sd}${d}`} x={sd * 92 - (sd > 0 ? 18 : 0)} y={d - 7} width={18} height={14} fill="#C9A24A" />]))}
       <rect x={-74} y={-74} width={148} height={148} rx={10} fill={NAVY} stroke={DARK} strokeWidth={4} />
