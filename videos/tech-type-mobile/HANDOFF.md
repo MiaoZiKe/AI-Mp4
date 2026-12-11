@@ -86,3 +86,9 @@
 - 每幕念完停 1.0 秒（TECH_HOLD 0.85＋headSec 0.15、ALIGN_SILENCE_MAX／ALIGN_GAP_MAX 1.0），下一幕開口那幀硬切（transition cut）。全片 66.9 秒。
 - 步調規則照舊（pace2-check）；鏡頭改用「start+75」，各幕標籤時間配合重排。
 - 共用 pace-check 的 v8 門檻（含停頓字速 4.55–4.85、念完到換幕 0.6–0.8 秒）已被 Andy 這次的指示取代：實測 4.20 字/秒、念完到換幕 0.97–1.00 秒。
+- 12-11 成片 v2：render-chunks run 48740418690，素材分支 renders/series2 的 renders/tech-type-mobile.v2.mp4。
+  - 66.90 秒、2007 幀、1080×1920、30fps；md5 6a2883ffac8c99769ce8b05f592edafc。
+  - 撕裂幀 0；無聲 >1 秒 0 段；奇偶閃爍 O 平均 ≤8 通過（s11 片尾卡最大 12）。
+  - s1 念完 3.67 秒，原速沒有收緊。
+  - asr：s4 錯字率 24%（MMS 擋，待人耳確認，見 asr-s4-note.md），其他 9 幕過。
+  - 總覽 chk/final-sheet.jpg。
