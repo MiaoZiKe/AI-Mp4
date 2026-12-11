@@ -76,7 +76,7 @@ P["s4"] = {"zoom": [{"to": "pmic", "at": C, "dur": 1}],
  "labels": [lab("dPmic", "電源管理晶片", "Power management chip", "amber", PG3, PRE, xy=[int(ev("D_LX", 470)), 330])],
  "overlay": [card("s4", "tpw-cd-xpl", "手機爆炸圖：3 組", "示意", XT, at="s4:start", until=at_off(PRE, 2))]}
 P["s5"] = {"zoom": [{"to": "buck", "at": C, "dur": 1}],
- "shot": cut_drift(PSW, (EX + ev("E_X0", 1.5), ev("E_Y0", 2.6), ev("E_D0", 44.0), ev("E_E0", 10)), (EX + ev("E_X1", 0.8), ev("E_Y1", 2.7), ev("E_D1", 42.0), ev("E_E1", 12)), int(ev("E_DUR", 160))),
+ "shot": cut_drift(PSW, (EX + ev("E_X0", 2.2), ev("E_Y0", 2.6), ev("E_D0", 44.0), ev("E_E0", 10)), (EX + ev("E_X1", 1.2), ev("E_Y1", 2.55), ev("E_D1", 42.0), ev("E_E1", 12)), int(ev("E_DUR", 160))),
  "run": runs5,
  "labels": [lab("eMold", "上層：封膠＋晶粒", "Top: mold and die", "amber", EG1, EG2, xy=[int(ev("E_LX", 760)), 330]),
             lab("eSub", "底座：凸塊＋載板＋錫球", "Base: bumps, substrate, balls", "amber", at_off(EG2, 2), "s6:start", xy=[int(ev("E_LX2", 420)), 330])],

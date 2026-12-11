@@ -141,7 +141,7 @@ export function build() {
   anchors.eMold = A("eMold", [EX - 2.4, MO1, -2.4], 0, -90);
   anchors.eSub = A("eSub", [EX - 3.1, SB1, 3.1], 0, -90);
   const mbe = STAND("e", EX, 3.8);
-  const EXP = { eBall: -2, eSub: -1, eBump: 0, eDie: 1, eMold: 2 };
+  const EXP = { eBall: -2, eSub: -1, eBump: 0, eDie: 0.9, eMold: 2.9 };   // 封膠多拉開一格，露出晶粒兩區
   actions.eHiTop = { type: "pulse", parts: ["eMoldB", "eDieB", "eDieSw", "eDieCtl"], color: "glowAC", glow: 0.22, freq: 0.02, halo: 0, steady: true };
   actions.eHiBase = { type: "pulse", parts: ["eBumpC", "eSubL1", "eSubL3", "eSubL5", "eSubL6", "eBallS"], color: "glowAC", glow: 0.25, freq: 0.02, halo: 0, steady: true };
   actions.eWarm = { type: "pulse", parts: ["eDieSw"], color: "cdWarmC", glow: 0.9, freq: 0.5, halo: 0.5 };   // 開關切換有少量損耗→功率開關區微熱（淡橘）
