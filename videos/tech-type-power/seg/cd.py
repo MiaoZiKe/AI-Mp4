@@ -43,7 +43,7 @@ def groups(G, ALL):   # G＝[(動作, 描邊層, 本組層, 起, 迄)]：描邊�
     for act, ols, lays, a, b in G:   # r5：r4 抽幀發光仍把零件染黃 → 不跑發光動作，只留原色＋描邊＋其他組降透明
         for ol in ols: VIS.append(hid(ol, T0, a, 1)); VIS.append(hid(ol, b, FAR, 1))
         for l in ALL:
-            if l not in lays: VIS.append(hid(l, a, b, 4, DIM))
+            if l not in lays: VIS.append(hid(l, a, b, 4, 0.32 if (act == "dHiBatt" and l == "dBack") else DIM))   # r8：電池在背蓋正後方，電池組時背蓋再淡到 32%
     return rr
 
 # ── s4 手機：拆開（10 幀）→3 組輪流亮（各 60 幀）→切封裝 ──

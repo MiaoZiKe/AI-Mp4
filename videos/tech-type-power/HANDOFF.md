@@ -31,3 +31,4 @@
   - 卡區不留白：零件表卡到 PRE+13（f690），降壓電路卡同幀 8 幀淡入上滑（opacity 0→1）接手。
   - 電路卡：開關再放大 1.3 倍（上 ≈104×52、下 ≈56×88）、電容板 64px；熱改兩行字「晶片微熱／→主機板→外殼」；圖例字 34px。
   - 出處：s4「Analog Devices《MAX8588 High-Efficiency PMIC》」、s5「TI《Buck Converter Design Basics》（2026）、示意動畫」（TI SLUP432 標題經兩次網路查詢一致；validate 一行寬度上限，寫不下「Texas Instruments」全名與 AD 標題並列；出處是每幕一組，s5 開頭 f649–707 手機畫面掛的是 TI）。
+  - 電池組時背蓋淡到 32%（電池在背蓋正後方）。抽幀 r8 run 48749568698（sha f0a4bfd）→ cd/r8；r9 見最後一輪。
