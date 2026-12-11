@@ -72,7 +72,7 @@ for N in $(seq 1 "$MAX"); do
     fi
   fi
   read F IQ R19 <<<"$(measure "$RAW")"; SEC=$(python3 -c "import wave;w=wave.open('$RAW');print(round(w.getnframes()/w.getframerate(),2))")
-  WHY=""
+  WHY=""; VG="{}"
   python3 -c "import sys;sys.exit(0 if $LO<=$F<=$HI else 1)" || WHY="$WHY f0 $F 不在 $LO–$HI；"
   python3 -c "import sys;sys.exit(0 if $IQ>=$IQRSEMI else 1)" || WHY="$WHY IQR $IQ <$IQRSEMI 半音；"
   # ③④ 逐字關卡：先 align（fa、不聽寫），再 asr-gate、voice-gate
@@ -87,7 +87,10 @@ for N in $(seq 1 "$MAX"); do
   else
     ASR="—"; CURL="—"; WHY="$WHY align 失敗（out/$SLUG-pitch-align-$N.log）；"
   fi
-  NOTE="f0 $F Hz、IQR $IQ 半音、10–90% $R19 半音、捲舌 $CURL、asr $ASR"
+    BADCH=$(python3 -c "import json,sys;r=json.loads(sys.argv[1]).get('retroflex',{});t=json.loads(sys.argv[1]).get('timbre',{});print(' '.join(f\"{x['scene']}{x['ch']}@{x['t']}\" for x in r.get('badList',[])),'｜音色',t.get('rolloff95'),t.get('centroid'),t.get('band4_8k_pct'))" "$VG" 2>/dev/null)
+    NSHANG=$(python3 -c "import json,sys;print(sum(1 for x in json.loads(sys.argv[1]).get('retroflex',{}).get('badList',[]) if x['ch']=='上'))" "$VG" 2>/dev/null || echo 0)
+    [ "${NSHANG:-0}" = 0 ] || WHY="$WHY「上」念偏 $NSHANG 次（12-11 Andy：上唸成喪）；"   # 12-11：「上」念成ㄙ就不收
+  NOTE="f0 $F Hz、IQR $IQ 半音、10–90% $R19 半音、捲舌 $CURL、念偏 ${BADCH:-—}、asr $ASR"
   echo "  第 $N 抽：$NOTE"
   if [ -z "$WHY" ]; then
     cp "$RAW" out/$SLUG-take.orig.wav
