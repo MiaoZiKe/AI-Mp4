@@ -26,7 +26,7 @@ S = [
 ("s3", "loop", "晶圓在廠裡要曝光、蝕刻、清洗，來回跑很多趟，每一趟都靠光、電漿和水。",
  ["晶圓在廠裡要曝光", "蝕刻、清洗", "來回跑很多趟", "每一趟都靠光", "電漿和水。"],
  ["In the fab, wafers are exposed,", "etched and cleaned,", "making many round trips;", "every trip relies on light,", "plasma and water."],
- [("expo", "曝光", "hl"), ("etch", "蝕刻", "hl"), ("clean", "清洗", "hl"), ("trip", "來回跑很多趟", "hl"), ("phys", "電漿和水", "hl")],
+ [("expo", "曝光", "hl"), ("etch", "蝕刻", "hl"), ("clean", "清洗", "hl"), ("trip", "來回跑很多趟", "hl"), ("light", "靠光", "hl"), ("plasma", "電漿", "hl"), ("water", "和水", "hl")],
  ["蝕刻", "清洗"], ["半導體製程公開資料", "示意動畫"], 0.15),
 ("s4", "test", "做好的晶圓，還要切割、封裝，每顆通電測過，像燈泡出廠前都要點一下，才能出貨。",
  ["做好的晶圓", "還要切割、封裝", "每顆通電測過", "像燈泡出廠前", "都要點一下", "才能出貨。"],
@@ -133,10 +133,10 @@ def nxt(sid): return f"s{int(sid[1:]) + 1}:voice-3"
 def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind, at, until or nxt(sid), title, tag, t, cut=True, **{"y": 1096, "h": 300, **kw})
 
 I = INFO
-KI, LI = I["K"], I["L"]
-KX, LX = KI["X"], LI["X"]
+KI, LI, MI = I["K"], I["L"], I["M"]
+KX, LX, MX, NX = KI["X"], LI["X"], MI["MX"], MI["NX"]
 # ── 站別：s1 用 k（鉤子晶圓）、s2 起用 l（曝光機）；舊站 a–j 全部隱藏 ──
-STA = {"k": [(T0, "s2:start")], "l": [("s2:start", FAR)]}
+STA = {"k": [(T0, "s2:start")], "l": [("s2:start", FAR)], "m": [("s3:start", FAR)], "n": [("s3:start", FAR)], "o": [("s3:start", FAR)]}
 for p_ in "abcdefghij": STA[p_] = []
 def pop(lay, at, dur=6): VIS.append(hid(lay, T0, at, dur))
 def gone(lay, at, dur=1): VIS.append(hid(lay, at, FAR, dur))
@@ -182,15 +182,16 @@ for l_ in ("lPodIn", "lPodOut", "lXfer", "lForkA", "lForkB", "lWafB") + tuple(f"
 CELLS = LI["CELLS"]; PODX = LI["PODX"]
 ON, STEP = 4, 6
 BEAM_ON = []
-def expose(w, t0, n):
+def expose(w, t0, n, i0=0, B=S2):   # B＝時間基準（S2 或 S3）；i0＝從第幾格開始
     grp = ["lStage", "lPins", f"lWaf{w}"] + [f"lExp{w}{i}" for i in range(6)]
-    mv(grp, S2(t0 - 4), 3, dx=-CELLS[0][0], dz=-CELLS[0][1])      # 先把第一格對到光錐下
-    for i, (cx, cz) in enumerate(CELLS[:n]):
+    C_ = CELLS[i0:i0 + n]
+    mv(grp, B(t0 - 4), 3, dx=-C_[0][0], dz=-C_[0][1])      # 先把第一格對到光錐下
+    for i, (cx, cz) in enumerate(C_):
         t = t0 + i * STEP
-        BEAM_ON.append((t, t + ON)); pop(f"lExp{w}{i}", S2(t + 2), 2)
-        if i < n - 1: nx, nz = CELLS[i + 1]; mv(grp, S2(t + ON), STEP - ON, dx=-(nx - cx), dz=-(nz - cz))
+        BEAM_ON.append((B(t), B(t + ON))); pop(f"lExp{w}{i0 + i}", B(t + 2), 2)
+        if i < n - 1: nx, nz = C_[i + 1]; mv(grp, B(t + ON), STEP - ON, dx=-(nx - cx), dz=-(nz - cz))
     t_end = t0 + n * STEP
-    mv(grp, S2(t_end), 4, dx=CELLS[n - 1][0], dz=CELLS[n - 1][1])   # 晶圓台回到原點（換片位置）
+    mv(grp, B(t_end), 4, dx=C_[-1][0], dz=C_[-1][1])   # 晶圓台回到原點（換片位置）
     return t_end + 4
 E0 = 166
 t0 = expose("A", E0, 3)                                   # 188
@@ -200,34 +201,56 @@ VIS.append({"layer": "lForkA", "at": T0, "until": S2(t0 + 1), "dur": 10, "dx": P
 mv(["lPins"], S2(t0 + 12), 4, dy=-0.40); mv(A_, S2(t0 + 12), 4, dy=-0.06)  # 針降、A 片落在叉子上
 mv(["lForkA"] + A_, S2(t0 + 16), 30, dx=PODX)            # 托著 A 片送進右邊盒（1.0 秒）
 B_ = ["lWafB"] + [f"lExpB{i}" for i in range(6)]
-for l_ in B_ + ["lForkB"]: VIS.append({"layer": l_, "at": T0, "until": S2(t0 + 16), "dur": 30, "dx": -PODX})   # B 片在左邊盒子最下層、叉子托著；送到吸盤上方（1.0 秒）
+for l_ in B_ + ["lForkB"]: VIS.append({"layer": l_, "at": T0, "until": S2(t0 + 25), "dur": 30, "dx": -PODX})   # r2 建議：先取後放，B 片比 A 片晚 0.3 秒出發   # B 片在左邊盒子最下層、叉子托著；送到吸盤上方（1.0 秒）
 mv(B_, T0, 1, dy=0.3)                                     # B 片在搬運高度
-tB = t0 + 46
+tB = t0 + 55
 mv(["lPins"], S2(tB), 4, dy=0.40); mv(B_, S2(tB), 4, dy=0.06)      # 針抬起 B 片離開叉子
 mv(["lForkB"], S2(tB + 4), 10, dx=-PODX)                  # 叉子退回左邊盒子
 mv(["lPins"], S2(tB + 14), 6, dy=-0.40); mv(B_, S2(tB + 14), 6, dy=-0.36)   # 針降、B 片落到吸盤
-tE = expose("B", tB + 24, 6)
+tE = expose("B", tB + 24, 2)                              # B 片先印兩格（s3 開頭）
+S3 = lambda n: f"s3:start+{n}"
+expose("B", 142, 4, i0=2, B=S3)                           # s3 拉成全景後 B 片再印四格（念「光、電漿和水」時三種現象同框）
 # 光錐只在每格曝光時亮（換格、換片時關）
 prev = T0
 for a_, b_ in BEAM_ON:
-    for l_ in ("lBeam", "lSpot"): swap(l_, prev, S2(a_), 1)
-    prev = S2(b_)
+    for l_ in ("lBeam", "lSpot"): swap(l_, prev, a_, 1)
+    prev = b_
 for l_ in ("lBeam", "lSpot"): swap(l_, prev, FAR, 1)
 LXY = {"lSrc": [250, 300], "lMask": [289, 296], "lLens": [250, 660], "lStage": [200, 290]}   # 標籤放左欄、不壓零件（motion-check 驗）
 P["s2"] = {"zoom": [{"to": "print", "at": CC, "dur": 1}],
  "shot": [shot("start", LX - 3.0, 7.4, 78.0, 14, 1), shot("start+158", LX, 2.6, 80, 16, 10)],
  "run": [run("lRayFlow", S2(16), S2(155)), run("lRayFlowL", S2(16), S2(155)), run("lRayFlowR", S2(16), S2(155)),
          run("lSrcBlink", S2(18), S2(63)), run("lMaskScan", S2(66), S2(109), ramp=6), run("lLensGlow", S2(111), S2(156)),
-         run("lSpotGlow", S2(E0), "s4:start")] + [run("lPhoton", S2(a_), S2(b_), ramp=1) for a_, b_ in BEAM_ON],   # 光點只在光錐亮時往下跑
+         run("lSpotGlow", S2(E0), "s4:start")] + [run("lPhoton", a_, b_, ramp=1) for a_, b_ in BEAM_ON],   # 光點只在光錐亮時往下跑
  "labels": [lab("lSrc", "光源", "Light source", "amber", "start+18", "start+63", xy=LXY["lSrc"]), lab("lMask", "光罩台＋光罩", "Reticle stage + mask", "blue", "start+66", "start+111", xy=LXY["lMask"]),
             lab("lLens", "投影鏡組", "Projection lens", "amber", "start+111", "start+156", xy=LXY["lLens"]), lab("lStage", "晶圓台", "Wafer stage", "coral", "start+168", "start+213", xy=LXY["lStage"])],
  "overlay": [card("s2", "mp-print", "下單後一直印", "示意", {"order": "order", "mask": "mask", "batch": "batch", "paper": "paper", "film": "film"}, at="start")]}
 # ═════ s3–s9：段落 3 起重做；先放鏡頭（曝光機全景、慢推）與必要卡 ═════
-for sid_ in ["s3", "s4", "s5", "s6", "s8"]:   # 全景：曝光機＋左右晶圓盒
+# ═════ s3 產線（段落 3）═════
+# 時間表（相對 s3:start，無聲估算 s3 約 182 幀；提示詞約 曝光 39、蝕刻 51、清洗 62、來回跑很多趟 74、靠光 121、電漿 138、和水 150）：
+#   0–26 鏡頭從曝光機平移到蝕刻腔近景（電漿亮著）；全程：清洗站甩水、FFU 往下吹、空中軌道搬運車跑、計數燈一顆顆亮（2D 卡上同步：迴圈＋計數燈）
+#   28–38 關掉射頻（電漿熄）後沿軸拆開：上蓋（石英窗＋射頻線圈）往上、腔體往上、靜電吸盤＋晶圓留在底座
+#   標籤一次一張、停穩 +6 幀才亮、各 45 幀：上蓋＋射頻線圈 44–89、腔體＋靜電吸盤 92–137；130–140 組回；140 起射頻開、電漿點亮（念「電漿」）、離子往下打
+#   135–149 鏡頭拉成整條產線全景（曝光機 B 片 142 起逐格曝光＝光、蝕刻腔電漿、清洗站念「和水」時加強＝水；2D 卡依「靠光、電漿、和水」逐一亮）
+EXM = MI["EXPLODE"]
+for l_, dy_ in EXM.items(): VIS.append({"layer": l_, "at": S3(28), "until": S3(130), "dur": 10, "dy": dy_})
+swap("mRFx", T0, S3(29), 1); swap("mRFx", S3(131), FAR, 1)
+for l_ in ("mPlasma", "mIon"): swap(l_, S3(26), S3(140), 3)   # 拆開前先關射頻、電漿熄；組回後才再點亮
+for i_, t_ in enumerate([18, 42, 66, 90, 114, 162]): pop(f"oCntOn{i_}", S3(t_), 3)   # 跑一趟亮一顆
+for i_, (x_, z_) in enumerate(MI["OHT"]["CARS"]): mv([f"oCar{i_}"], S3(2), 176, dx=14.0 if z_ > -7 else -14.0)   # 前軌往右、後軌往左（迴圈）
+MXY = {"mLid": [280, 540], "mBody": [280, 780]}
+# 推近蝕刻腔期間把曝光機那一站淡出（不擋左欄標籤；鏡頭也已離開），s4 起回來（s4 以後的鏡頭段落 4 再做）
+for l_ in [l for l in ALL_LAYERS if re.match(r"^l[A-Z0-9]", l)]: VIS.append({"layer": l_, "at": S3(22), "until": "s4:start", "dur": 6, "opacity": 0.0})
+P["s3"] = {"zoom": [{"to": "loop", "at": CC, "dur": 1}],
+ "shot": [shot("start", MX - 4.5, 4.4, 50.0, 22, 26), shot("start+135", 688.5, 3.0, 58.0, 16, 14)],   # 先從曝光機平移到蝕刻腔近景，最後拉成整條產線全景
+ "run": [run(a_, w0, w1, ramp=3) for w0, w1 in (("start", "start+27"), ("start+140", "s4:start")) for a_ in [f"mPJit{g}" for g in range(6)] + ["mPFlick"] + [f"mIon{i}" for i in range(5)]]   # 拆開期間射頻關、電漿與離子都停
+        + [run("nRot", "start", "s4:start"), run("nStream", "start", "s4:start")] + [run(f"nFilm{k}", "start", "s4:start") for k in range(4)] + [run(f"nDrop{k}", "start", "s4:start") for k in range(4)]
+        + [run(f"oAir{i}", "start", "s4:start") for i in range(3)] + [run("oRet", "start", "s4:start"), run("nWaterGlow", "water", "s4:start")],
+ "labels": [lab("mLid", "上蓋＋射頻線圈", "Lid + RF coil", "amber", "start+44", "start+89", xy=MXY["mLid"]), lab("mBody", "腔體＋靜電吸盤", "Chamber + chuck", "blue", "start+89", "start+134", xy=MXY["mBody"])],
+ "overlay": [card("s3", "mp-fab", "射頻電漿：光、電漿、水", "示意", {"expo": "expo", "etch": "etch", "clean": "clean", "trip": "trip", "light": "light", "plasma": "plasma", "water": "water"}, at="start")]}
+for sid_ in ["s4", "s5", "s6", "s8"]:   # 全景：曝光機＋左右晶圓盒
     P[sid_] = {"zoom": [{"to": next(s["beat"] for s in scenes if s["id"] == sid_), "at": CC, "dur": 1}],
                "shot": [shot("start", LX, 7.5, 62.0, 18, 1), shot("start+45", LX, 7.0, 56.0, 18, 90)], "run": [], "labels": [], "overlay": []}
-P["s3"]["run"] = []
-P["s3"]["shot"] = [shot("start", LX, 2.6, 80, 16, 1), shot("start+45", LX, 2.5, 77.0, 16, 90)]   # 接 s2 全景，B 片逐格曝光
 P["s7"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}], "shot": [shot("start", LX, 7.5, 62.0, 18, 1)], "run": [], "labels": [],
  "overlay": [card("s7", "mp-co", "設計服務公司", "公司官網", {"guc": "guc", "alc": "alc", "tape": "tape", "mp": "mp"}, at="start")]}
 P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}], "shot": [shot("start", LX, 7.5, 62.0, 18, 1), shot("start+45", LX, 7.0, 58.0, 18, 80)], "run": [], "labels": [],

@@ -102,8 +102,48 @@ const Chat: React.FC<P> = ({ o, f, k }) => {
     <Lbl x={760} y={CT + 246} t="下一集：手機的大腦" a={nx} anchor="middle" />
   </Sv></Card>);
 };
+// s3：左＝射頻電路簡圖（射頻電源 → 匹配器 → 線圈（電感符號）→ 電漿 → 下電極 → 接地 → 回電源，閉合迴路，電流點沿同一方向跑）；
+//     中＝產線迴圈（曝光→蝕刻→清洗，點沿迴圈跑，計數燈一趟亮一顆）；右＝光／電漿／水，念到才亮
+const Fab: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 330, et = on(f, T(o, "etch")), tr = on(f, T(o, "trip")), li = on(f, T(o, "light")), pl = on(f, T(o, "plasma")), wa = on(f, T(o, "water"));
+  // 電路迴路（順時針）：電源上端 → 匹配器 → 線圈 → 腔體上方 … 下電極 → 接地 → 電源下端
+  const loop: [number, number][] = [[60, CT + 70], [60, CT + 30], [330, CT + 30], [330, CT + 200], [60, CT + 200]];
+  const segL = loop.slice(1).map((p, i) => Math.hypot(p[0] - loop[i][0], p[1] - loop[i][1])), tot = segL.reduce((a, b) => a + b, 0);
+  const at = (u: number): [number, number] => { let d = (((u % 1) + 1) % 1) * tot; for (let i = 0; i < segL.length; i++) { if (d <= segL[i]) { const a = loop[i], b = loop[i + 1], q = d / segL[i]; return [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q]; } d -= segL[i]; } return loop[loop.length - 1]; };
+  const ph = (f * 0.014) % 1, rf = on(f, T(o, "etch") - 40);
+  const cnt = Math.max(0, Math.min(6, Math.floor((f - T(o, "expo") + 30) / 22)));
+  const ang = (f * 0.06) % (Math.PI * 2), PV = "#9B6BFF";
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    {/* 射頻電路 */}
+    <g opacity={al(et)}>
+      <polyline points={loop.map((p) => p.join(",")).join(" ")} fill="none" stroke={DARK} strokeWidth={4} />
+      <circle cx={60} cy={CT + 115} r={30} fill="#FFFFFF" stroke={DARK} strokeWidth={4} /><path d={`M42,${CT + 115} q9,-16 18,0 t18,0`} fill="none" stroke={DARK} strokeWidth={4} />
+      <rect x={130} y={CT + 14} width={70} height={34} fill="#FFFFFF" stroke={DARK} strokeWidth={3} />
+      <path d={`M232,${CT + 30} ${[0, 1, 2, 3].map((i) => `a10,10 0 0 1 20,0`).join(" ")}`} fill="#FFFFFF" stroke={GOLD} strokeWidth={5} />
+      <rect x={250} y={CT + 60} width={160} height={110} fill={PV} opacity={0.18 + 0.25 * pl} stroke={STEEL} strokeWidth={3} />
+      <line x1={262} x2={398} y1={CT + 66} y2={CT + 66} stroke={GOLD} strokeWidth={5} /><line x1={262} x2={398} y1={CT + 164} y2={CT + 164} stroke={DARK} strokeWidth={6} />
+      <line x1={330} x2={330} y1={CT + 30} y2={CT + 66} stroke={DARK} strokeWidth={4} /><line x1={330} x2={330} y1={CT + 164} y2={CT + 200} stroke={DARK} strokeWidth={4} />
+      <g stroke={DARK} strokeWidth={4}><line x1={44} x2={76} y1={CT + 214} y2={CT + 214} /><line x1={50} x2={70} y1={CT + 222} y2={CT + 222} /><line x1={56} x2={64} y1={CT + 230} y2={CT + 230} /></g>
+      {[0, 0.25, 0.5, 0.75].map((d, i) => { const [qx, qy] = at(ph + d); return rf > 0.5 ? <circle key={i} cx={qx} cy={qy} r={8} fill={H.amber} stroke={DARK} strokeWidth={2} /> : null; })}
+    </g>
+    <text x={100} y={CT + 126} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(et)}>射頻</text>
+    <text x={291} y={CT + 126} textAnchor="middle" style={zh(32, PV, 900)} opacity={al(et)}>電漿</text>
+    {/* 產線迴圈＋計數燈 */}
+    <g opacity={al(tr)}>
+      <ellipse cx={570} cy={CT + 100} rx={70} ry={38} fill="none" stroke={STEEL} strokeWidth={5} strokeDasharray="12 8" />
+      {[["曝光", 570, CT + 30], ["蝕刻", 690, CT + 130], ["清洗", 450, CT + 130]].map(([t, x, y]) => <g key={t as string}><rect x={(x as number) - 46} y={(y as number) - 22} width={92} height={44} fill="#FFFFFF" stroke={DARK} strokeWidth={3} /><text x={x as number} y={(y as number) + 12} textAnchor="middle" style={zh(32, H.text, 900)}>{t}</text></g>)}
+      <circle cx={570 + 70 * Math.cos(ang)} cy={CT + 100 + 38 * Math.sin(ang)} r={11} fill={BLUE} stroke={DARK} strokeWidth={2} />
+      {[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={510 + i * 24} cy={CT + 196} r={9} fill={i < cnt ? GREEN : "#C9D2DE"} stroke={DARK} strokeWidth={2} />)}
+    </g>
+    <Lbl x={570} y={CT + 246} t="來回跑很多趟" a={tr} anchor="middle" />
+    {/* 光／電漿／水 */}
+    <Pill x={750} y={CT + 6} w={180} t="光" a={li} px={36} />
+    <Pill x={750} y={CT + 82} w={180} t="電漿" a={pl} px={36} />
+    <Pill x={750} y={CT + 158} w={180} t="水" a={wa} px={36} />
+  </Sv></Card>);
+};
 export const IcMpSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind ?? "");
-  const M: Record<string, React.FC<P>> = { "mp-hook": Hook, "mp-print": Print, "mp-co": Co, "mp-chat": Chat };
+  const M: Record<string, React.FC<P>> = { "mp-hook": Hook, "mp-print": Print, "mp-fab": Fab, "mp-co": Co, "mp-chat": Chat };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };

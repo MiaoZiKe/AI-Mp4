@@ -1,6 +1,6 @@
 # tech-ic-massprod model 速查（gen-model.mjs 產生，勿手改）
 
-零件 1100、層 160、動作 63、錨點 68。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
+零件 1348、層 185、動作 90、錨點 74。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
 鏡頭建議（info.<站>.CAM：x, y, z, d, elev）；rotate 角度型動作的移動時間＝run 的 ramp 幀數（預設 THEME_3D.ops.ramp），開車、飛檔案建議 ramp 24–45。
 
 ## k｜IC-9 鉤子晶圓（x 600）
@@ -14,6 +14,24 @@
 - actions：lPhoton（dot 流）、lSpotGlow（閃 3Hz）、lRayFlow（dot 流）、lRayFlowL（dot 流）、lRayFlowR（dot 流）、lSrcBlink（閃 2Hz）、lMaskScan（vibrate）、lLensGlow（閃 1.5Hz）
 - anchors：lSrc、lMask、lLens、lStage、lPodIn、lPodOut、lBeam
 - info.L：{"X":660,"WY":2.62,"WY2":2.92,"WR":3,"DS":0.6,"CELLS":[[-0.6,-0.3],[0,-0.3],[0.6,-0.3],[0.6,0.3],[0,0.3],[-0.6,0.3]],"PODX":10.2,"EXPLODE":{"lSrc":7.6,"lMask":3.6,"lLens":2.2},"CAM":{"x":660,"y":8,"z":0,"d":50,"elev":18}}
+
+## m｜IC-9 蝕刻腔（x 682）
+- layers：mPed、mChuck、mBody、mLid、mRF、mRFx、mPlasma、mIon
+- actions：mPJit0（vibrate）、mPJit1（vibrate）、mPJit2（vibrate）、mPJit3（vibrate）、mPJit4（vibrate）、mPJit5（vibrate）、mPFlick（閃 4Hz）、mIon0（dot 流）、mIon1（dot 流）、mIon2（dot 流）、mIon3（dot 流）、mIon4（dot 流）
+- anchors：mLid、mBody、mChuck、mPlasma
+- info.M：{"MX":682,"NX":694,"EXPLODE":{"mLid":2.8,"mBody":1.3},"OHT":{"TY":11.2,"TZ0":-7.8,"TZ1":-6.2,"TX0":648,"TX1":702,"CARS":[[652,-6.2],[664,-6.2],[690,-7.8],[676,-7.8]]}}
+
+## n｜IC-9 清洗站（x 694）
+- layers：nBase、nSpin
+- actions：nRot（轉 0.9 rps）、nWaterGlow（閃 1.5Hz）、nStream（liquid 流）、nFilm0（liquid 流）、nDrop0（dot 流）、nFilm1（liquid 流）、nDrop1（dot 流）、nFilm2（liquid 流）、nDrop2（dot 流）、nFilm3（liquid 流）、nDrop3（dot 流）
+- anchors：nSpin
+- info.N：undefined
+
+## o｜IC-9 FFU／OHT（x 688）
+- layers：oFFU、oFloor、oDuct、oOHT、oCar0、oCar1、oCar2、oCar3、oCnt、oCntOn0、oCntOn1、oCntOn2、oCntOn3、oCntOn4、oCntOn5
+- actions：oAir0（dot 流）、oAir1（dot 流）、oAir2（dot 流）、oRet（arrow 流）
+- anchors：oFFU
+- info.O：undefined
 
 ## j｜IC-8 測試板（x 540）
 - layers：jFloor、jBoard、jPogo、jBoardBot、jBoardTop、jSockLid、jChip、jPow、jLedOff、jLedOnA、jLedOnB、jScreen、jSim、jReal、jDiff、jPrZ、jPrO、jBga、jTopChip、jLine、jProbe、jSheet、jBack、jV0、jV1、jV2、jGate、jGateOk
