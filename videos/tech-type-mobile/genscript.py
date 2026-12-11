@@ -203,7 +203,7 @@ PXS = INFO["P"]["X"]; PEXP = INFO["P"]["EXP"]
 for lay_, dy_ in PEXP.items(): move(lay_, T0, "s4:stack-7", 7, dy=dy_)   # 片頭就拆開；念到「疊在」前 7 幀落下（緩起緩停）、念到時剛好疊合   # 片頭就拆開；念到「疊在」前 22 幀開始落下、念到時剛好疊合
 CY, CD, CE = float(os.environ.get("CY4", "4.0")), float(os.environ.get("CD4", "49")), float(os.environ.get("CE4", "16"))
 RW = [run("pDramGlow", "mem", "stack", 6), run("pMcGlow", "stack+8", "s5:start", 4), run("pDramGlow", "shelf", "s5:start", 6)]   # 念到「書架」記憶體晶粒再亮（拿書）
-for k_ in range(9):   # 讀寫交替，每拍 12 幀（跟時脈同步，一拍一拍）
+for k_ in range(8):   # 讀寫交替，每拍 12 幀（跟時脈同步，一拍一拍）
     a_ = 545 - 537 + k_ * 12
     RW.append(run("pRead" if k_ % 2 == 0 else "pWrite", f"stack+{a_}", f"stack+{a_ + 12}", 2))
 LC1, LC2, LC3 = [int(v) for v in os.environ.get("LCS", "1060 1060 420").split()]
