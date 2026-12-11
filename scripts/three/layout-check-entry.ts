@@ -93,6 +93,11 @@ export const check = (script: any) => {
   const keys = zoomKeys(script.scenes, tl, hud, H.motion.zoom, H.motion.drift);
   const hookOut = keys.find((k) => !k.drift && k.at > 0)?.at ?? 1e9;
   const enPx0 = Math.max(28, small), plan = planHud(m, L, hud, keys, enPx0, hookOut), lab = plan.labels, ovs = plan.overlays;
+  // 標籤實際播放 ≥45 幀（1.5 秒；12-11 tech-type-ai 配音後 7 張 <45 只印提示、沒擋）：asOf ≥ 2026/12/11 的片判 error，舊片 warning
+  {
+    const d = String(script.asOf ?? "").split(/[\/-]/).map(Number), LBL = d.length === 3 && d[0] * 10000 + d[1] * 100 + d[2] >= 20261211 ? E : W;
+    for (const { l } of lab) { const n = l.until - l.at; if (n < 45) LBL("標籤時長", `標籤「${l.text}」實際播放 ${n} 幀 <45（1.5 秒）：延長到該幕念完或幕尾，與下一張重疊就讓下一張晚進`, [l.at, l.until]); }
+  }
   for (const o of ovs) if (o._delayed) W("換幕", `${o.type}「${o.text ?? o.title ?? o.kicker ?? ""}」和前一張重疊，自動延後 ${o._delayed} 幀進場（舊的退場完才進）`);
   for (const o of ovs) if (o._moved) W("避開模型", `${o.type === "stamp" ? "蓋章" : o.type}「${o.text ?? o.title ?? o.kicker ?? ""}」原本會壓到主素材或其他東西，自動挪到 (${Math.round(o.x ?? 540)}, ${Math.round(o.y)})`);
   for (const o of ovs) if (o._backdrop) W("主素材退成背景", `${o.type}「${o.text ?? o.title ?? o.kicker ?? ""}」放不下、會蓋到主素材正中央：出現期間主素材降到半透明當背景`);

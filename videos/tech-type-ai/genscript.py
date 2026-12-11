@@ -1,7 +1,7 @@
 """tech-type-ai 腳本產生器：python3 videos/tech-type-ai/genscript.py → script.json＋_tts.txt（自動先跑 gen-model.mjs 產 model.json）
 科技透明圈 IC 種類系列第 2 集「AI 為什麼用顯示卡晶片」。寫法照 tech-ic-bringup/genscript.py（IC-8）。
 念稿單一來源：script.md（一字不改）。步調 v8。A–F 段（s1–s11＋片尾卡）已做。"""
-import json, re, os, subprocess
+import json, re, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = "tech-type-ai"
 subprocess.run(["node", os.path.join(HERE, "gen-model.mjs")], check=True)
@@ -201,8 +201,8 @@ gone("nProfArmUp", T0)   # 教授不舉手（只有放下的手）
 P["s3"] = {"zoom": [{"to": "cpu", "at": C, "dur": 1}],
  "shot": [shot("start", NX_, 2.1, 54.0, 44, 1), shot("start+50", NX_ + 0.4, 1.8, 53.0, 44, 50), shot("start+100", NX_ + 0.7, 1.4, 53.5, 43, 30)],
  "run": runs3,
- "labels": [lab("nCore", "大核心：什麼都會", "Big cores: can do anything", "amber", "cpu", at_off("s3:cpu", 50), xy=[540, 330]), lab("nProf", "幾位教授", "A few professors", "amber", at_off("s3:cpu", 54), "few-8", xy=[540, 330]),
-            lab("nQueue", "題目一張張排隊進", "Problems queue one by one", "amber", "few-3", "s4:start", xy=[540, 1280])],
+ "labels": [lab("nCore", "大核心：什麼都會", "Big cores: can do anything", "amber", "cpu", at_off("s3:cpu", 46), xy=[540, 330]), lab("nProf", "幾位教授", "A few professors", "amber", at_off("s3:cpu", 48), "few-10", xy=[540, 330]),
+            lab("nQueue", "題目一張張排隊進", "Problems queue one by one", "amber", "few-8", "s4:start+13", xy=[540, 1280])],
  "overlay": []}
 
 # ═════ s4：GPU 晶粒，上千小核心；操場小學生舉手與核心同步亮 ═════
@@ -220,7 +220,7 @@ P["s4"] = {"zoom": [{"to": "gpu", "at": C, "dur": 1}],
  "shot": [shot("start", PX_, 1.2, 64.0, 44, 1), shot("start+48", PX_, 1.4, 63.0, 44, 50), shot("all-14", PX_, 1.4, 62.5, 45, 50), shot("s4:end-20", PX_ + 0.3, 1.3, 63.5, 45, 30)],
  "run": [run(f"pCoreGlow{g}", at_off("all-10", g * WAVE), "s5:start", ramp=1) for g in range(5)],
  "labels": [lab("pDie", "上千個小核心", "Thousands of small cores", "amber", "gpu+6", at_off("s4:gpu", 52), xy=[540, 330]), lab("pKidB", "一操場小學生", "A playground of kids", "amber", "kids+12", "all-12", xy=[800, 330]),
-            lab("pKidB", "舉手＝同時開工", "Hands up = all start", "amber", "all-10", "s5:start", xy=[700, 330])],
+            lab("pKidB", "舉手＝同時開工", "Hands up = all start", "amber", "all-10", "s5:start+7", xy=[700, 330])],
  "overlay": []}
 
 # ═════ s5：同一批題目，左排隊慢慢做、右一次清空（無數字）═════
@@ -238,7 +238,7 @@ for s in range(10): pop(f"qPR{s}", at_off("s5:kids", 2 + s), 3)
 P["s5"] = {"zoom": [{"to": "par", "at": C, "dur": 1}],
  "shot": [shot("start", Q["X"], 3.6, 39.5, 62, 1), shot("start+60", Q["X"], 3.6, 39.0, 62, 60), shot("kids+10", Q["X"] + 0.05, 3.6, 39.6, 63, 45)],
  "run": runs5 + [run("qCoreGlow", "kids", "s6:start", ramp=3)],
- "labels": [lab("qL", "排隊，一題一題做", "Queued, one at a time", "amber", "start+8", "kids-4", xy=[540, 330]), lab("qR", "一次全部做完", "All done at once", "amber", "kids", "s6:start", xy=[540, 330])],
+ "labels": [lab("qL", "排隊，一題一題做", "Queued, one at a time", "amber", "start+10", "kids-4", xy=[540, 330]), lab("qR", "一次全部做完", "All done at once", "amber", "kids", "s6:start+10", xy=[540, 330])],
  "overlay": []}
 
 # ═════ C 段 s6：加速卡爆炸（r）→ 2.5D 封裝爆炸（u）→ 組回 → 資料 HBM 底層邏輯晶粒⇄中介層走線⇄運算晶粒 ═════
@@ -285,9 +285,9 @@ P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}],
  "shot": [shot("start", R_["X"], -1.2, 37.5, 72, 1), shot("start+2", R_["X"], 2.2, 41.5, 28, 14), shot("feed+28", R_["X"], -1.2, 37.5, 72, 10),
           shot(RSW, U_["X"], -0.5, 31.5, 66, 1), shot(at_off(RSW, 2), U_["X"], 1.95, 35.0, 28, 14), shot("base+1", U_["X"], -0.8, 31.6, 68, 10), shot("base+16", U_["X"], -0.7, 31.5, 68, 30)],
  "run": runs6,
- "labels": [lab("rInd", "供電電感＋電容", "Power inductors and capacitors", "amber", "feed+9", "hbm-4", xy=[540, 330]),
-            lab("uHbm", "晶粒＋HBM 並排", "Die with HBM beside it", "amber", "hbm-2", "base-3", xy=[540, 330]),
-            lab("uInt", "底座：中介層＋載板", "Base: interposer and substrate", "amber", "base-1", "s7:start", xy=[540, 330])],
+ "labels": [lab("rInd", "供電電感＋電容", "Power inductors and capacitors", "amber", "feed", "hbm-6", xy=[540, 330]),
+            lab("uHbm", "晶粒＋HBM 並排", "Die with HBM beside it", "amber", "hbm-4", "base-3", xy=[540, 330]),
+            lab("uInt", "底座：中介層＋載板", "Base: interposer and substrate", "amber", "base-1", "s7:start+14", xy=[540, 330])],
  "overlay": [card("s6", "ta-xpl", "爆炸圖零件表", "示意", XT, at="start", until="s7:start+1")]}
 
 # ═════ D 段 s7：供電與液冷（start＝908；hot@953「吃電又燙」、power@982「粗壯的供電」、water@1022「用液體把熱帶走」）═════
@@ -307,8 +307,8 @@ P["s7"] = {"zoom": [{"to": "pwr", "at": C, "dur": 1}],
  "shot": [shot("start", R_["X"], -3.0, 38.5, 72, 1), shot("start+6", R_["X"], -3.0, 38.2, 72, 40), shot("power-6", R_["X"], -2.9, 37.8, 70, 36),
           shot("water-13", V_["X"] + 2.0, -2.3, 49.5, 38, 1), shot("water-3", V_["X"] + 2.0, -2.3, 49.0, 39, 50)],
  "run": runs7,
- "labels": [lab("rDie", "上千核心同時算", "Thousands of cores at once", "amber", "start+2", "hot+3", xy=[540, 330]),
-            lab("rInd", "粗壯供電：多相輪流", "Heavy power: phases take turns", "amber", "hot+5", "water-13", xy=[540, 330]),
+ "labels": [lab("rDie", "上千核心同時算", "Thousands of cores at once", "amber", "start+16", "hot+8", xy=[540, 330]),
+            lab("rInd", "粗壯供電：多相輪流", "Heavy power: phases take turns", "amber", "hot+10", "water-13", xy=[540, 330]),
             lab("vRet", "冷卻液把熱帶走", "Coolant carries the heat away", "amber", "water-11", "s8:start", xy=[380, 330])],
  "overlay": [card("s7", "ta-pwr", "多相供電電路圖", "示意", {"on": "start", "hot": "hot", "power": "power", "water": "water"}, at="start", until="s8:start+1", y=1016, h=380)]}
 
@@ -425,7 +425,8 @@ if os.path.exists(_tlp):
         b = {"start": t["startFrame"], "voice": t["voiceStartFrame"], "end": t["voiceEndFrame"]}.get(c)   # C r2：engine 的 end＝念完那一幀（voiceEndFrame），不是幕尾
         return (b if b is not None else next(x["frame"] for x in t["cues"] if x["id"] == c)) + o
     short = [(sc["id"], l["text"], fr(sc["id"], l["until"]) - fr(sc["id"], l["at"])) for sc in scenes for l in sc["props"].get("labels", [])]
-    print("標籤 <45 幀：", [x for x in short if x[2] < 45])
+    SHORT45 = [x for x in short if x[2] < 45]   # 12-11：標籤實際播放 <45 幀（1.5 秒）由提示升為 error（結束碼 1）
+    print("標籤 <45 幀：", SHORT45, "  ✖" if SHORT45 else "")
     longl = [(sc["id"], l["text"]) for sc in scenes for l in sc["props"].get("labels", []) if len(re.sub(r"[ ，。？；：、「」＋＝（）()]", "", l["text"])) > 8]
     print("標籤 >8 字：", longl, "  ✖" if longl else "")
     for sc in scenes:   # 同一幕標籤不得同時出現（一次一張）
@@ -449,3 +450,4 @@ if os.path.exists(_tlp):
     tl_end = max(x["startFrame"] + x["durationFrames"] for x in _tl.values())
     print(f"時間軸總長 {tl_end / 30:.2f} 秒")
 open(os.path.join(HERE, "_tts.txt"), "w").write("\n\n".join(s["tts"] for s in scenes if s.get("tts")))
+if os.path.exists(_tlp) and SHORT45: sys.exit(f"✖ 標籤實際播放 <45 幀：{SHORT45}")
