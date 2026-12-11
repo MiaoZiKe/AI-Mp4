@@ -1,6 +1,6 @@
 # tech-asm model 速查（gen-model.mjs 產生，勿手改）
 
-零件 859、層 97、動作 283、錨點 19。
+零件 859、層 97、動作 279、錨點 19。
 
 ## a｜單片 ALD 反應腔機台（s1、s2、s4）（段 ab）
 - layers：aFloor、aCab、aShell、aSusc、aWafer、aPins、aGv、aLid、aShw、aRf、aSrc、aPort、aPump、aGap、aSweep
@@ -16,15 +16,15 @@
 
 ## d｜A 脈衝自我限制（s5）（段 cd）
 - layers：dFloor、dCh、dGas、dMg、dMgL、dS0、dS1、dS2、dS3、dS4、dS5、dS6、dS7、dS8、dS9、dS10、dS11
-- actions：dGaF、dGaI、dGaS0、dGaS1、dGaS2、dGaS3、dGaS4、dGaS5、dGaS6、dGaS7、dGaS8、dGaS9、dGaS10、dGaX、dGaLamp、dIn0、dBo0、dIn1、dBo1、dIn2、dBo2、dIn3、dBo3、dIn4、dBo4、dIn5、dBo5、dFullHi
+- actions：dGaF、dGaI、dGaS0、dGaS1、dGaS2、dGaS3、dGaS4、dGaS5、dGaS6、dGaS7、dGaS8、dGaS9、dGaX、dGaLamp、dIn0、dBo0、dIn1、dBo1、dIn2、dBo2、dIn3、dBo3、dIn4、dBo4、dIn5、dBo5、dFullHi
 - anchors：dMag
-- info.D：{"X":500,"CY":4.6,"gas":[["dGaF",0],["dGaI",21],["dGaS0",29],["dGaS1",29],["dGaS2",29],["dGaS3",29],["dGaS4",29],["dGaS5",29],["dGaS6",29],["dGaS7",29],["dGaS8",29],["dGaS9",29],["dGaS10",29],["dGaX",73],["dGaLamp",0]]}
+- info.D：{"X":500,"CY":4.6,"gas":[["dGaF",0],["dGaI",21],["dGaS0",29],["dGaS1",29],["dGaS2",29],["dGaS3",29],["dGaS4",29],["dGaS5",29],["dGaS6",29],["dGaS7",29],["dGaS8",29],["dGaS9",29],["dGaX",73],["dGaLamp",0]]}
 
 ## e｜吹淨＋B（s6）（段 cd）
 - layers：eFloor、eCh、eGas、eMg、eMgL、eAll、eNew
-- actions：eRa0、eRb0、eRa1、eRb1、eRa2、eRb2、eRa3、eRb3、eRx、ePgF、ePgI、ePgS0、ePgS1、ePgS2、ePgS3、ePgS4、ePgS5、ePgS6、ePgS7、ePgS8、ePgS9、ePgS10、ePgX、ePgLamp、eGbF、eGbI、eGbS0、eGbS1、eGbS2、eGbS3、eGbS4、eGbS5、eGbS6、eGbS7、eGbS8、eGbS9、eGbS10、eGbX、eGbLamp、eBin0、eBy0、eBin1、eBy1、eBin2、eBy2、eBin3、eBy3、eBin4、eBy4、eBin5、eBy5、eNewHi、eAllHi
+- actions：eRa0、eRb0、eRa1、eRb1、eRa2、eRb2、eRa3、eRb3、eRx、ePgF、ePgI、ePgS0、ePgS1、ePgS2、ePgS3、ePgS4、ePgS5、ePgS6、ePgS7、ePgS8、ePgS9、ePgX、ePgLamp、eGbF、eGbI、eGbS0、eGbS1、eGbS2、eGbS3、eGbS4、eGbS5、eGbS6、eGbS7、eGbS8、eGbS9、eGbX、eGbLamp、eBin0、eBy0、eBin1、eBy1、eBin2、eBy2、eBin3、eBy3、eBin4、eBy4、eBin5、eBy5、eNewHi、eAllHi
 - anchors：eMag
-- info.E：{"X":600,"CY":4.6,"res":["eRa0","eRb0","eRa1","eRb1","eRa2","eRb2","eRa3","eRb3","eRx"],"purge":[["ePgF",0],["ePgI",16],["ePgS0",24],["ePgS1",24],["ePgS2",24],["ePgS3",24],["ePgS4",24],["ePgS5",24],["ePgS6",24],["ePgS7",24],["ePgS8",24],["ePgS9",24],["ePgS10",24],["ePgX",61],["ePgLamp",0]],"gasB":[["eGbF",0],["eGbI",11],["eGbS0",19],["eGbS1",19],["eGbS2",19],["eGbS3",19],["eGbS4",19],["eGbS5",19],["eGbS6",19],["eGbS7",19],["eGbS8",19],["eGbS9",19],["eGbS10",19],["eGbX",63],["eGbLamp",0]]}
+- info.E：{"X":600,"CY":4.6,"res":["eRa0","eRb0","eRa1","eRb1","eRa2","eRb2","eRa3","eRb3","eRx"],"purge":[["ePgF",0],["ePgI",16],["ePgS0",24],["ePgS1",24],["ePgS2",24],["ePgS3",24],["ePgS4",24],["ePgS5",24],["ePgS6",24],["ePgS7",24],["ePgS8",24],["ePgS9",24],["ePgX",61],["ePgLamp",0]],"gasB":[["eGbF",0],["eGbI",11],["eGbS0",19],["eGbS1",19],["eGbS2",19],["eGbS3",19],["eGbS4",19],["eGbS5",19],["eGbS6",19],["eGbS7",19],["eGbS8",19],["eGbS9",19],["eGbX",63],["eGbLamp",0]]}
 
 ## f｜閥門時序循環（s7）（段 cd）
 - layers：fFloor、fVlv、fRx、fL0、fL1、fL2、fL3、fL4
@@ -34,9 +34,9 @@
 
 ## p｜加熱與射頻電路（s8）（段 cd）
 - layers：pFloor、pCh、pGas、pHt、pRf、pPl
-- actions：pHc、pHc2、pTcF、pZigHi、pWarm、pHot、pCtlHi、pAc1、pAc2、pWave、pGenOn、pMatchHi、pGlowHi、pPf0、pPf1、pPf2、pPf3、pPf4、pPf5、pPf6、pPf7、pPf8、pGbF、pGbI、pGbS0、pGbS1、pGbS2、pGbS3、pGbS4、pGbS5、pGbS6、pGbS7、pGbS8、pGbS9、pGbS10、pGbLamp
+- actions：pHc、pHc2、pTcF、pZigHi、pWarm、pHot、pCtlHi、pAc1、pAc2、pWave、pGenOn、pMatchHi、pGlowHi、pPf0、pPf1、pPf2、pPf3、pPf4、pPf5、pPf6、pPf7、pPf8、pGbF、pGbI、pGbS0、pGbS1、pGbS2、pGbS3、pGbS4、pGbS5、pGbS6、pGbS7、pGbS8、pGbS9、pGbLamp
 - anchors：pSus、pPlas
-- info.P：{"X":800,"CY":4.4,"gasB":[["pGbF",0],["pGbI",11],["pGbS0",19],["pGbS1",19],["pGbS2",19],["pGbS3",19],["pGbS4",19],["pGbS5",19],["pGbS6",19],["pGbS7",19],["pGbS8",19],["pGbS9",19],["pGbS10",19],["pGbLamp",0]],"NP":9}
+- info.P：{"X":800,"CY":4.4,"gasB":[["pGbF",0],["pGbI",11],["pGbS0",19],["pGbS1",19],["pGbS2",19],["pGbS3",19],["pGbS4",19],["pGbS5",19],["pGbS6",19],["pGbS7",19],["pGbS8",19],["pGbS9",19],["pGbLamp",0]],"NP":9}
 
 ## g｜環繞式閘極＋記憶體深孔（s9）（段 ef）
 - layers：gFloor、gGaa、gF0、gF1、gF2、gF3、gF4、gHole、gL0、gL1、gL2、gL3、gL4

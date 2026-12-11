@@ -108,7 +108,9 @@ function CHAMBER(pre, X, o = {}) {
     SPH(`${pre}V${k}Lamp`, G, 0.08, x(vx), y(4.92), -0.02, "cdLampOff");
     WIRE(`${pre}F${k}`, G, [[x(vx), y(4.48), -0.3], [x(vx), y(FY[k]), -0.3], [x(-4.3), y(FY[k]), -0.3]], 0.06, k === "A" ? "cdTape" : "steel2");
   }
-  const pick = [0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18].map((k) => holes[k]);
+  // r3：不取正中央的孔（hx＝0 時 sign＝0，那道流線會直直穿過晶圓、晶座、支撐軸到腔底）；左右各 5 道
+  const pick = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18].map((k) => holes[k]);
+  if (pick.some((h) => Math.abs(h) < 0.05)) throw new Error("噴淋頭流線不可取正中央的孔");
   return { pre, L, G, yb, X, wf: y(1.8), plen: y(3.2), mani: y(4.6), holes: pick, VX: Object.fromEntries(Object.entries(VX).map(([k, v]) => [k, x(v)])), exY: y(o.pump ? -0.75 : -0.45), pump: !!o.pump, Z0, Z1, y, x };
 }
 
@@ -126,7 +128,9 @@ function GASFLOW(id, C, k, color, o = {}) {
     const s = Math.sign(hx), a = Math.abs(hx), ys = R2(wf + 0.08 + 0.26 * (a / 1.7)), ex = R2(X + s * 2.05);
     const pts = [[X, pl, 0], [X + hx, R2(pl - 0.25), 0], [X + hx, ys, 0], [R2(X + s * 1.78), ys, 0], [ex, y(1.15), 0], [ex, R2(exY + 0.1), 0]];
     maxL = Math.max(maxL, plen(pts));
-    FLOW(`${id}S${i}`, L, pts, color, { v, size: sz, n: o.n ?? 16, lanes: 4, gap: 0.26, rim, trail: 0, x: { rimO: 0.3, rimScale: 1.25, jitter: 0.06 } }); st.push([`${id}S${i}`, dS]);
+    // r3 打散串珠：每道流線速度 ±15%、顆數 14／16／18 輪替、相位錯開（< 一個間距，不影響分段到達）、側向抖動加大
+    const hh = ((i * 0.618034) % 1), nn = (o.n ?? 16) + ((i % 3) - 1) * 2;
+    FLOW(`${id}S${i}`, L, pts, color, { v: R2(v * (0.85 + 0.3 * hh)), size: sz, n: nn, lanes: 4, gap: 0.26, rim, trail: 0, x: { rimO: 0.3, rimScale: 1.25, jitter: 0.1, phase: R2(hh / nn) } }); st.push([`${id}S${i}`, dS]);
   });
   if (C.pump) { FLOW(`${id}X`, L, [[X - 2.05, exY, 0.05], [X + 3.35, exY, 0.05], [X + 3.7, R2(exY - 0.1), 0.42]], color, { v: 4, size: 0.05, n: 16, rim, trail: 0, x: { rimO: 0.3, jitter: 0.08 } }); st.push([`${id}X`, dS + fr(maxL * 0.8, v)]); }
   actions[`${id}Lamp`] = { type: "pulse", parts: [`${C.pre}V${k}Lamp`], color: "cdLampC", glow: 1.3, freq: 0.02, halo: 0.35, steady: true }; st.push([`${id}Lamp`, 0]);
