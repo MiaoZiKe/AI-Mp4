@@ -260,7 +260,7 @@ P["s6"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
  "labels": [lab("hVc", "主晶片熱→均溫板（示意）", "Chip heat into vapor chamber", "amber", "work+36", "s7:start-3", xy=[540, LE6])],   # 配音後 s6 示意卡收掉到換幕只剩 86 幀，兩張各 ≥1.5 秒放不下 → 併成一張
  "overlay": [sec("tm-circuit", "start-2", CUT6, "電從電池進來，分成好幾路", "示意電路圖", y=330, h=800,
                  t={"in": "in", "split": "split", "low": "split+22", "work": "work", "nf": "work+20"}),
-             {"type": "legend", "at": "hot+14", "until": "s7:start-5", "avoid": False, "x": 70, "y": LG6, "cols": 3, "colW": 150, "size": 30,
+             {"type": "legend", "at": "hot+14", "until": "s7:start-8", "avoid": False, "cut": True, "x": 70, "y": LG6, "cols": 3, "colW": 150, "size": 30,
               "items": [{"text": "熱源", "swatch": "h0"}, {"text": "蒸氣", "swatch": "vapC"}, {"text": "液體", "swatch": "liqC2"}]}]}
 
 # ═════ 段落 F：s7 數據機（方塊電路圖：數據機→射頻收發器→功率放大器→天線，念到才亮；電波同心圓直線往外、越遠越淡；基地台接收燈亮、回傳一道波；通話、上網圖示念到才亮）═════
@@ -271,7 +271,7 @@ LF7 = int(os.environ.get("LF7", "1335"))
 P["s7"] = {"zoom": [{"to": "modem", "at": CC, "dur": 1}],
  "shot": [shot("start-2", WXS + FX7, FY7, FD7, 6, 1), shot("wave-5", WXS + FX7, FY7 + 0.3, FD7, 8, 60)],
  "run": [run("wLampOn", "bs", "bs+20", 4), run("wLitMdm", "modem", "s8:start", 6), run("wData", "modem-10", "s8:start", 6), run("wLitRf", "modem+27", "s8:start", 6), run("wLitPa", "modem+57", "s8:start", 6),
-         run("wLitAnt", "wave", "s8:start", 6), run("wWave", "wave", "s8:start", 6), run("wLampOn", "wave+26", "s8:start", 4), run("wBack", "wave+30", "s8:start", 6),
+         run("wLitAnt", "wave-24", "s8:start", 6), run("wWave", "wave-24", "s8:start", 6), run("wLampOn", "wave+2", "s8:start", 4), run("wBack", "wave+6", "s8:start", 6),   # 12-11 視覺補驗：電波提早 24 幀，擴散完整後停 ≥1.5 秒再換幕
          run("wIcons", "call", "s8:start", 6), run("wIconNet", "net", "s8:start", 6)],
  "labels": [lab("wMdm", "數據機→射頻→功放", "Modem → RF → PA", "amber", "modem-4", "modem+56", xy=[420, LF7]),
             lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+62", "s8:start-3", xy=[700, 470])],   # 12-11 步調：每幕 ≤2 張、各 ≥2 秒

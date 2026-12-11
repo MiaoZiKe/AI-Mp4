@@ -40,5 +40,10 @@ for s in sc["scenes"]:
     for l in labs:
         d = fr(sid, l["until"]) - fr(sid, l["at"])
         if d < LAB_F: err.append(f"{sid}「{l['text']}」{d} 幀 < {LAB_F}")
+# 換幕不得早於該幕旁白最後一字（12-11 視覺補驗：s7 還在念「上網」就切 s8）
+ids_all = [x["id"] for x in sc["scenes"] if x["id"] in tl]
+for a_, b_ in zip(ids_all, ids_all[1:]):
+    ve = tl[a_].get("voiceEndFrame"); last = max((c for l in tl[a_].get("lines", []) for c in l.get("chars", [])), default=None)
+    if ve is not None and tl[b_]["startFrame"] < (last if last is not None else ve): err.append(f"{b_} 畫面在 {tl[b_]['startFrame']} 換幕，早於 {a_} 旁白最後一字（{last}）")
 for e in err: print("  ✖", e)
 print("pace2-check：" + ("通過 ✓" if not err else f"{len(err)} 項不合格")); sys.exit(1 if err else 0)
