@@ -216,12 +216,12 @@ const buildJ = () => {
   actions.jLedOn = { type: "pulse", parts: ["jLedL"], color: "okC", glow: 1.4, freq: 0.02, halo: 1.0, steady: true };
   // 市電兩條線（火線紅、中性線藍；交流不標方向，用閃爍表示有電），從地上插頭沿右側板外往上，再穿進去接控制板
   LAY("jCord", [2, 7, JX + JW + 0.3, 0]);
-  BOX("jPlug", "jCord", JX + JW + 0.9, JX + JW + 1.5, 0, 0.5, -1.95, -1.15, "dark");
+  BOX("jPlug", "jCord", JX + JW + 0.9, JX + JW + 1.5, 0, 0.5, 0.75, 1.55, "dark");
   const WIRE = [];
-  for (const k of [0, 1]) { const z = -1.75 + 0.4 * k, y = JH - 0.8 - 0.3 * k, id = `jW${k}`;
+  for (const k of [0, 1]) { const z = 0.95 + 0.4 * k, y = JH - 0.8 - 0.3 * k, id = `jW${k}`;
     PIPE(id, "jCord", [[JX + JW + 0.9, 0.25, z], [JX + JW + 0.2, 0.25, z], [JX + JW + 0.2, y, z], [JX + JW + 0.2, y, JD - 0.75], [JX + 1.4, y, JD - 0.75]], 0.15, k ? "efNeu" : "efLive", { jmat: k ? "efNeu" : "efLive" });
     for (let i = 0; i < 4; i++) WIRE.push(`${id}${i}`); }
-  actions.jWire = { type: "pulse", parts: WIRE, color: "powC", glow: 0.55, freq: 1.6, halo: 0 };
+  actions.jWire = { type: "pulse", parts: WIRE, color: "powC", glow: 0.22, freq: 1.6, halo: 0 };
   anchors.jLed = A("jLed", [JX + 0.6, JH - 0.6, JD + 0.05], 0, -60);
   anchors.jValve = A("jValve", [JX - 2.0, JH - 0.8, -2.35], 0, -60);
   anchors.jMotor = A("jMotor", [JX, DY + BR + 0.05, BZ], 0, -60);   // 皮帶上緣（大輪頂）
