@@ -97,6 +97,7 @@ for s in scenes: assert s["narration"] in md, ("念稿和 script.md 不一致", 
 scenes[0]["props"]["hook"] = {"kicker": "接上集：晶片量產", "title": "一顆晶片憑什麼\n管整支手機？", "size": 120, "top": 150}
 TRAIL = ["主晶片、記憶體、大小核", "供電、發燙降速、電波"]
 for b in BAN + ["下一集", "下一步", "接著看"]: assert all(b not in t for t in TRAIL), ("片尾禁用字", b)
+next(x for x in scenes if x["id"] == "s9")["transition"] = "cut"   # 12-11 全片審片：s8→s9 在 s9 開口那幀硬切，公司卡留到切點前一幀（align.mjs 的 transition: "cut"）
 scenes.append({"id": "s11", "beat": "end", "silent": True, "durationSec": 3.6, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
                "props": {"endCard": {"kicker": "下一集", "next": "AI 晶片", "trail": TRAIL, "comment": "手機晶片", "bubble": True, "logoAnim": "transparent"}}})
 
@@ -154,7 +155,7 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
         + [run(a_, f"all-{TRAVEL - 9 * k}" if TRAVEL - 9 * k > 0 else f"all+{9 * k - TRAVEL}", "s2:start", 6) for k, (a_, _) in enumerate(SIG)]
         + [run(h_, f"all+{9 * k}", "s2:start", 4) for k, (_, h_) in enumerate(SIG)]
         + [run("aPowBatt", "phone+14", "s2:start", 6), run("aPowPmic", "phone+24", "s2:start", 6), run("aHitPmic", "phone+32", "s2:start", 4)],
- "labels": [lab("aSoc", "主晶片＋PMIC（示意）", "SoC + power IC (PMIC)", "amber", "done-3", "s2:start-3", xy=[LX + 80, LY])],   # 配音後 s1 只剩 98 幀，兩張各 ≥1.5 秒放不下 → 照 A 審查建議併成一張
+ "labels": [lab("aSoc", "主晶片（示意）", "SoC + memory on top", "amber", "done-3", "s2:start-3", xy=[LX, LY])],   # 12-11 全片審片：s1 只標主晶片（PMIC 留給 s6 電路圖）
  "overlay": [{"type": "legend", "at": "phone", "until": "s2:start-6", "avoid": False, "x": GX, "y": GY, "cols": 1, "colW": 110, "size": 30,
               "items": [{"text": "資料", "swatch": "sigC"}, {"text": "電", "swatch": "powC"}]}]}
 
@@ -256,10 +257,10 @@ LE6, LG6 = [int(v) for v in os.environ.get("LE6S", "1180 1260").split()]
 EY, ED, EE = float(os.environ.get("EY6", "4.4")), float(os.environ.get("ED6", "46")), float(os.environ.get("EE6", "8"))
 P["s6"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
  "shot": [shot("start-2", HXS + 70, 2.0, 30, 10, 1), shot("work+35", HXS, EY, ED, EE, 1), shot("slow-4", HXS, EY - 0.3, ED, EE + 3, 40)],
- "run": [run("hHotSoc", "hot-6", "slow", 6), run("hWarmSoc", "slow", "s7:start", 10), run("hHotTim", "hot+4", "slow+20", 6), run("hHotSh", "hot+8", "slow+20", 6),
-         run("hHotVc", "hot+12", "slow+24", 6), run("hHotFr", "hot+18", "slow+12", 8), run("hHotCase", "hot+24", "slow+12", 8),
+ "run": [run("hHotSoc", "hot-6", "slow-8", 6), run("hWarmSoc", "slow-8", "s7:start", 10), run("hHotTim", "hot+4", "slow+2", 6), run("hHotSh", "hot+8", "slow+2", 6),
+         run("hHotVc", "hot+12", "slow+2", 6), run("hHotFr", "hot+18", "slow", 8), run("hHotCase", "hot+24", "slow", 8),
          run("hVapL", "hot+12", "s7:start", 6), run("hVapR", "hot+12", "s7:start", 6), run("hLiqL", "hot+18", "s7:start", 6), run("hLiqR", "hot+18", "s7:start", 6),
-         run("hNeedleDown", "slow", None, 20)] + [run(f"hAir{k_}", f"hot+{28 + 3 * k_}", "s7:start", 8) for k_ in range(5)],
+         run("hNeedleDown", "slow-8", None, 14)] + [run(f"hAir{k_}", f"hot+{28 + 3 * k_}", "s7:start", 8) for k_ in range(5)],   # 12-11 全片審片：指針到位與降溫在 s7 淡入前停 ≥0.3 秒
  "labels": [lab("hVc", "主晶片熱→均溫板（示意）", "Chip heat into vapor chamber", "amber", "work+36", "s7:start-3", xy=[540, LE6])],   # 配音後 s6 示意卡收掉到換幕只剩 86 幀，兩張各 ≥1.5 秒放不下 → 併成一張
  "overlay": [sec("tm-circuit", "start-2", CUT6, "電從電池進來，分成好幾路", "示意電路圖", y=330, h=800,
                  t={"in": "in", "split": "split", "low": "split+22", "work": "work", "nf": "work+20"}),
@@ -281,6 +282,7 @@ P["s7"] = {"zoom": [{"to": "modem", "at": CC, "dur": 1}],
             lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+98", "s8:start-3", xy=[700, 470])],
  "overlay": [{"type": "legend", "at": "wave+30", "until": "s8:start-2", "avoid": False, "x": 418, "y": LF7 - 10, "cols": 2, "colW": 280, "size": 30, "cut": True,
               "items": [{"text": "上傳（手機→塔）", "swatch": "upC2"}, {"text": "下傳（塔→手機）", "swatch": "downC2"}]},
+             sec("tm-note", "modem", "s8:start-2", "", "", x=262, y=316, w=430, h=82, lines=["虛線框：多數整合在主晶片內，", "此處獨立畫出（示意）"], px=28),   # 12-11 全片審片：與 s3 一致
              # G 前加註（F 第 3 輪結構審查）：電波其實四面擴散，畫面只畫朝塔的一段
              sec("tm-note", "wave+30", "s8:start-2", "", "", x=72, y=LF7 - 31, w=270, h=112, lines=["手機電波四面擴散，", "此處只畫朝塔的", "一段（示意）"], px=28)]}
 
@@ -295,7 +297,7 @@ P["s8"] = {"zoom": [{"to": "mtk", "at": CC, "dur": 1}],
  "run": [run("mSpin", "start", "chip-8", ramp=12), run("mFlash", "chip+10", "chip+24", ramp=4)],
  "labels": [],
  "overlay": [{"type": "stamp", "style": "tag", "text": "電路佈局線條（示意，非實際分區）", "at": "design", "until": "s9:start-2", "x": 600, "y": 362, "size": 32, "color": "amber", "cut": True, "avoid": False},   # 晶片會降回主機板（零件在動），不用 3D 標籤
-             sec("tm-mtk", "mtk-2", "s9:start+15", "台灣的聯發科", "公司官網", y=1146, h=250, biz="IC 設計：設計手機主晶片（公司官網）")]}
+             sec("tm-mtk", "mtk-2", "s9:start", "台灣的聯發科", "公司官網", y=1146, h=250, biz="IC 設計：設計手機主晶片（公司官網）")]}
 
 # ═════ 段落 H：s9 懸念（手機主晶片過熱爆表→時脈降→顯示卡剪影亮起＋問號）、s10 留言（泡泡打字→送出→愛心→翻成下一集卡）、s11 片尾卡 ═════
 # s9：前段顯示卡淡淡的（18%）；念到「為什麼」切到全景、右側是深色剪影，念到「顯示卡」才亮起（全不透明＋燈條＋風扇起轉）；念到「訓練大型」溫度計 6 格每 3 幀衝一格、頂端爆表閃紅、熱圈由內往外 6 幀一圈、熱紋往外擴；
@@ -316,14 +318,14 @@ P["s9"] = {"zoom": [{"to": "gpu", "at": CC, "dur": 1}],
  "run": [run("tmHChipHot", "train+2", "s10:start+20", 6), run("tmHRipple", "train+6", "s10:start+10", 8), run("tmHFlash", "train+18", "s10:start", 4),
          run("tmHNeedle", "cant", None, 14), run("tmHShake", "cant", "cant+18", 4), run("tmHFan", "gpu", None, 10), run("tmHGLit", "gpu", None, 6)],
  "labels": [lab("tmHChip", "主晶片（示意）", "Phone main chip", "amber", "start", "start+45", xy=[800, 1000]),
-            lab("tmHGauge", "時脈（示意）", "Clock speed", "amber", "cant-18", "cant+27", xy=[810, 520]),
-            lab("tmHGpu", "顯示卡（示意）", "Graphics card", "amber", "why+1", "s10:start+6", xy=[330, 395])],   # 主控 12-11：s9 念完停留壓回 0.8 秒，標名提早到「為什麼」出現（全景切入、剪影入鏡）以保 ≥1.5 秒
+            lab("tmHGauge", "時脈（示意）", "Clock speed", "amber", "cant-6", "cant+39", xy=[810, 520]),
+            lab("tmHGpu", "顯示卡（示意）", "Graphics card", "amber", "why+12", "s10:start+17", xy=[330, 395])],   # 主控 12-11：s9 念完停留壓回 0.8 秒，標名提早到「為什麼」出現（全景切入、剪影入鏡）以保 ≥1.5 秒
  "overlay": [sec("tm-q", "why+1", "s10:start-5", "", "", x=430, y=1150, w=220, h=220)]}
 # s10：鏡頭慢慢推近顯示卡（風扇繼續轉），下方留言卡：念到「手機晶片」泡泡彈出、逐字打字＋游標、打完關鍵字彈跳；念到「完整解說」按送出（紙飛機飛出）＋愛心彈出＋「已傳送」回覆；
 #      念到「下一集」整張卡往上翻、翻出「下一集：AI 晶片」卡，念到「AI 晶片」那幾個字彈一下。
 CTA_T = {"kw": "kw", "send": "send", "next": "next", "ai": "ai"}
 P["s10"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}],
- "shot": [shot("start+12", HHX + HX9 + 0.4, HY9 - 3.1, HD9 * 0.97, HE9, 130)],   # 12-11：等 s9「顯示卡（示意）」標名收掉（s10:start+6）才開始上移推近；s9 模型下緣約 y 1050，留言卡 y 1100 起，不重疊   # 接 s9 換幕前那一格，整幕慢慢推近顯示卡
+ "shot": [shot("start+22", HHX + HX9 + 0.4, HY9 - 3.1, HD9 * 0.97, HE9, 120)],   # 12-11：等 s9「顯示卡（示意）」標名收掉（s10:start+6）才開始上移推近；s9 模型下緣約 y 1050，留言卡 y 1100 起，不重疊   # 接 s9 換幕前那一格，整幕慢慢推近顯示卡
  "run": [],
  "labels": [],
  "overlay": [sec("tm-cta", "start-4", "next+5", "留言關鍵字，拿完整解說", "互動", y=1100, h=290, t=CTA_T, half="comment"),   # 前半：留言卡（念到「下一集」往上翻走）

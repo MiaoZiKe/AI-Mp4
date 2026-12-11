@@ -318,14 +318,14 @@
     "labels": [
      {
       "part": "aSoc",
-      "text": "主晶片＋PMIC（示意）",
-      "en": "SoC + power IC (PMIC)",
+      "text": "主晶片（示意）",
+      "en": "SoC + memory on top",
       "color": "amber",
       "at": "done-3",
       "until": "s2:start-3",
       "cut": true,
       "xy": [
-       380,
+       300,
        1345
       ]
      }
@@ -1957,11 +1957,11 @@
       "id": "hHotSoc",
       "at": "hot-6",
       "ramp": 6,
-      "until": "slow"
+      "until": "slow-8"
      },
      {
       "id": "hWarmSoc",
-      "at": "slow",
+      "at": "slow-8",
       "ramp": 10,
       "until": "s7:start"
      },
@@ -1969,31 +1969,31 @@
       "id": "hHotTim",
       "at": "hot+4",
       "ramp": 6,
-      "until": "slow+20"
+      "until": "slow+2"
      },
      {
       "id": "hHotSh",
       "at": "hot+8",
       "ramp": 6,
-      "until": "slow+20"
+      "until": "slow+2"
      },
      {
       "id": "hHotVc",
       "at": "hot+12",
       "ramp": 6,
-      "until": "slow+24"
+      "until": "slow+2"
      },
      {
       "id": "hHotFr",
       "at": "hot+18",
       "ramp": 8,
-      "until": "slow+12"
+      "until": "slow"
      },
      {
       "id": "hHotCase",
       "at": "hot+24",
       "ramp": 8,
-      "until": "slow+12"
+      "until": "slow"
      },
      {
       "id": "hVapL",
@@ -2021,8 +2021,8 @@
      },
      {
       "id": "hNeedleDown",
-      "at": "slow",
-      "ramp": 20
+      "at": "slow-8",
+      "ramp": 14
      },
      {
       "id": "hAir0",
@@ -2341,6 +2341,25 @@
      {
       "type": "section",
       "kind": "tm-note",
+      "at": "modem",
+      "until": "s8:start-2",
+      "x": 262,
+      "y": 316,
+      "w": 430,
+      "h": 82,
+      "avoid": false,
+      "title": "",
+      "tag": "",
+      "cut": true,
+      "lines": [
+       "虛線框：多數整合在主晶片內，",
+       "此處獨立畫出（示意）"
+      ],
+      "px": 28
+     },
+     {
+      "type": "section",
+      "kind": "tm-note",
       "at": "wave+30",
       "until": "s8:start-2",
       "x": 72,
@@ -2467,7 +2486,7 @@
       "type": "section",
       "kind": "tm-mtk",
       "at": "mtk-2",
-      "until": "s9:start+15",
+      "until": "s9:start",
       "x": 64,
       "y": 1146,
       "w": 952,
@@ -2627,8 +2646,8 @@
       "text": "時脈（示意）",
       "en": "Clock speed",
       "color": "amber",
-      "at": "cant-18",
-      "until": "cant+27",
+      "at": "cant-6",
+      "until": "cant+39",
       "cut": true,
       "xy": [
        810,
@@ -2640,8 +2659,8 @@
       "text": "顯示卡（示意）",
       "en": "Graphics card",
       "color": "amber",
-      "at": "why+1",
-      "until": "s10:start+6",
+      "at": "why+12",
+      "until": "s10:start+17",
       "cut": true,
       "xy": [
        330,
@@ -2669,7 +2688,8 @@
    "durationSec": 5.32,
    "holdSec": 0.55,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.55,
+   "transition": "cut"
   },
   {
    "id": "s10",
@@ -2719,8 +2739,8 @@
     ],
     "shot": [
      {
-      "at": "start+12",
-      "dur": 130,
+      "at": "start+22",
+      "dur": 120,
       "x": 500.1,
       "y": 2.5,
       "d": 46.56,

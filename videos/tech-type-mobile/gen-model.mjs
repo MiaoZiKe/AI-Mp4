@@ -409,7 +409,7 @@ Object.assign(palette, { siC: "#9AA8C2", moldP: "#4A5670", moldU: "#5A6A8A", dra
 Object.assign(materials, { si: M("std", "siC", { rough: 0.35, metal: 0.55, env: 0.7 }), moldP: M("std", "moldP", { rough: 0.7, metal: 0 }), moldU: M("phys", "moldU", { rough: 0.6, metal: 0, opacity: 0.55 }), dramDie: M("std", "dramDie", { rough: 0.35, metal: 0.5, env: 0.6 }), uf: M("std", "ufC", { rough: 0.6, metal: 0 }),
   spacer: M("std", "spacerC", { rough: 0.5, metal: 0.1 }), wire: M("std", "wireC", { rough: 0.3, metal: 0.9, env: 0.8 }), mcGlow: glowM("readC", 0.9, 0.8) });
 LAY("pFloor", [40, 20, PX, -3], true);
-BOX("pFloorTop", "pFloor", PX - 30, PX + 30, -0.62, -0.56, -16, 6, "desk");
+BOX("pFloorTop", "pFloor", PX - 60, PX + 60, -0.62, -0.56, -90, 6, "desk");   // 12-11 審片建議：地面往後延伸，灰地面帶不出現硬邊
 const subLayers = (id, L, x0, x1, y0, y1, z0, n) => {   // 多層有機基板：本體＋每層銅走線（剖面看得到）＋上下貫穿的導通孔
   BOX(`${id}Core`, L, x0, x1, y0, y1, z0, 0, "sub");
   for (let k = 1; k < n; k++) { const y = y0 + ((y1 - y0) * k) / n; for (let j = 0; j < 6; j++) { const xa = x0 + 0.4 + j * ((x1 - x0 - 0.8) / 6); BOX(`${id}Tr${k}_${j}`, L, xa, xa + (x1 - x0) / 9, y - 0.03, y + 0.03, -0.3, 0.01, "cu"); } }
@@ -673,6 +673,10 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
   const BLK = [["wMdm", 1.55, "mdmB"], ["wRf", 4.25, "rfB"], ["wPa", 6.95, "paB"]];
   for (const [id, y, mat] of BLK) { BOX(`${id}B`, "wBoard", PX0 - 1.6, PX0 + 1.6, y - 0.95, y + 0.95, -0.4, 0.45, mat); BOX(`${id}Chip`, "wBoard", PX0 - 0.55, PX0 + 0.55, y - 0.4, y + 0.4, 0.45, 0.55, "pkg");   // 方塊上的晶片（不再用大片屏蔽蓋擋住顏色）
     PA(`${id}Pin`, "wBoard", "box", [0.14, 0.14, 0.2], [-1.2, -0.4, 0.4, 1.2].flatMap((d) => [[PX0 + d, y - 1.02, 0.2], [PX0 + d, y + 1.02, 0.2]]), "padAu"); }
+  // 數據機虛線框（12-11 審片：與 s3 一致——多數整合在主晶片內，此處獨立畫出，示意）
+  { const x0 = PX0 - 1.85, x1 = PX0 + 1.85, y0 = 1.55 - 1.2, y1 = 1.55 + 1.2; let k = 0;
+    for (let u = x0; u <= x1 + 1e-6; u += 0.46) { BOX(`wMdmDash${k++}`, "wBoard", u - 0.12, u + 0.12, y0 - 0.04, y0 + 0.04, 0.45, 0.5, "lampOffW"); BOX(`wMdmDash${k++}`, "wBoard", u - 0.12, u + 0.12, y1 - 0.04, y1 + 0.04, 0.45, 0.5, "lampOffW"); }
+    for (let v = y0 + 0.46; v <= y1 - 0.2; v += 0.46) { BOX(`wMdmDash${k++}`, "wBoard", x0 - 0.04, x0 + 0.04, v - 0.12, v + 0.12, 0.45, 0.5, "lampOffW"); BOX(`wMdmDash${k++}`, "wBoard", x1 - 0.04, x1 + 0.04, v - 0.12, v + 0.12, 0.45, 0.5, "lampOffW"); } }
   // 走線（銅，方塊之間）＋往上的箭頭
   for (const [i, [y0, y1]] of [[2.5, 3.3], [5.2, 6.0], [7.9, 8.5]].entries()) {
     BOX(`wTr${i}`, "wBoard", PX0 - 0.75, PX0 - 0.45, y0, y1, -0.4, 0.3, "cu");

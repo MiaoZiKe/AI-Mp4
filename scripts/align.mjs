@@ -178,10 +178,12 @@ function buildV2(cs) {
     if (V3) prevGap = Math.min(prevGap, SILENCE_MAX);
     const voiceStartFrame = Math.floor(vs * FPS), voiceEndFrame = Math.ceil(ve * FPS);
     const ttype = TRANSITIONS[sc?.transition] ? sc.transition : "fade";
-    const transition = i === 0 ? null : { type: ttype, frames: TRANS, ...TRANSITIONS[ttype], ...(ttype === "carry" && sc?.carry ? { carry: sc.carry } : {}) };
+    // cut（2026/12/11 tech-type-mobile s8→s9）：script.json 該幕 transition: "cut" → 不做轉場、開口那一幀硬切（transitionFrames 0）；沒寫的片照舊
+    const CUT = sc?.transition === "cut", TR = CUT ? 0 : TRANS;
+    const transition = i === 0 || CUT ? null : { type: ttype, frames: TRANS, ...TRANSITIONS[ttype], ...(ttype === "carry" && sc?.carry ? { carry: sc.carry } : {}) };
     const prevStart = out[i - 1]?.startFrame ?? -Infinity;
     // 幕尾編舞：轉場起點＝max(開口 − TRANS, 上一幕收聲 − 2)：上一幕最後一個字念完前，主體不走
-    const headF = V3 && typeof sc?.headSec === "number" && sc.headSec > 0 ? Math.max(TRANS, Math.round(sc.headSec * FPS)) : TRANS;   // 開口前只有畫面（headSec）
+    const headF = CUT ? 0 : V3 && typeof sc?.headSec === "number" && sc.headSec > 0 ? Math.max(TRANS, Math.round(sc.headSec * FPS)) : TRANS;   // 開口前只有畫面（headSec）
     const startFrame = i === 0 ? 0 : Math.max(prevStart + MIN_SCENE_F, voiceStartFrame - headF, (out[i - 1]?.voiceEndFrame ?? 0) - EXIT_AFTER_VOICE);
     // 字幕：每行、每個字（絕對幀；比聲音早 0.05 秒點亮，下一行早 0.12 秒出現）
     const subIn = i === 0 ? 0 : voiceStartFrame - SUB_LEAD;
@@ -208,8 +210,8 @@ function buildV2(cs) {
     for (const q of cues) if (q.frame === null) console.warn(`⚠ ${c.id}: cue「${q.text}」不在字幕裡`);
     const keywords = (sc?.keywords ?? []).map((k) => { const p = cl.indexOf(clean(k)); return { text: k, start: p < 0 ? subIn : Math.max(subIn, af(c.charTimes[p], 0.05)) }; });
     out.push({ id: c.id, audio: c.audio, audioFrame, audioSec: c.audioSec, headSilSec: b.head, tailSilSec: Number((c.audioSec - b.tail).toFixed(3)),
-      startFrame, durationFrames: 0, transitionFrames: i === 0 ? 0 : TRANS, transition, voiceStartFrame, voiceEndFrame, stillFrame: 0,
-      subtitleWindow: c.isEnd ? null : [subIn, 0], sourceWindow: [i === 0 ? 0 : startFrame + Math.ceil(TRANS / 2), 0], pauseAfter: pause || undefined,
+      startFrame, durationFrames: 0, transitionFrames: i === 0 ? 0 : TR, transition, voiceStartFrame, voiceEndFrame, stillFrame: 0,
+      subtitleWindow: c.isEnd ? null : [subIn, 0], sourceWindow: [i === 0 ? 0 : startFrame + Math.ceil(TR / 2), 0], pauseAfter: pause || undefined,
       lines, keywords, isEnd: c.isEnd,
       cues, hash: c.hash, sub: c.sub, provider: c.provider, cer: c.cer, fa: c.fa, transcript: c.transcript, words: c.words, charTimes: c.charTimes });
   }
