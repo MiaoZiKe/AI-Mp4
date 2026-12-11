@@ -36,3 +36,5 @@
   - 電源管理晶片（s6、s8、s10）整顆不再發光（實測低強度也會整片染黃），保持黑色封裝（與 C／D 段 s4 同為 soc 黑色材質），只閃一號腳標記點＋光暈。
   - assets.md 補 Commons 檔頁網址、公有領域文字標誌與商標屬立錡說明。
   - 立錡 LOGO 改用官網向量原檔 `public/logos/richtek.svg`（158×19，合併 claude/tech-type-power 93777c9），依新比例排版：LOGO 寬 449px（卡寬 47%）、白底琥珀框置中；png 不再引用；assets.md 出處改立錡官網。
+  - r3 關卡（09556a7，配音時間軸）：hook-gate 過、validate 0 error、layout-check 0 error、card-overlap 0／0、label-object-check 全片 0／0／0、--gap 0 段、--pipes 0 條不過。
+  - r3 抽幀：Actions run 48750534598（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48750534598，sha 09556a7 相符）→ out-preview/tech-type-power/ef/r11（含審查指定 f914、1064、1094、1124、1304、1334、1394、1454、1544、1574、1784、1814）。
