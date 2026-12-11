@@ -1,7 +1,7 @@
 ===== hook-gate 鉤子試問法：node scripts/hook-gate.mjs tech-asm
 hook-gate tech-asm
-  s1 念稿：上一集五大，還有誰專做原子層？
-  s1 第一句：上一集五大，還有誰專做原子層？
+  s1 念稿：上一集五大，還有誰主打原子層？
+  s1 第一句：上一集五大，還有誰主打原子層？
   封面主句：還有誰專做原子層？（8 字）
   封面小字：（無）
 hook-gate：通過 ✓
@@ -9,7 +9,7 @@ hook-gate：通過 ✓
 
 ===== validate 結構：npm run -s validate tech-asm
 ℹ 時間軸 v2 實際總長 72.1 秒（以實際時間軸為準，字數估算只當參考）
-⚠ model: 零件 842 個（軟體渲染下愈多愈慢，先 node scripts/three/bench-fx.mjs 量時間）
+⚠ model: 零件 826 個（軟體渲染下愈多愈慢，先 node scripts/three/bench-fx.mjs 量時間）
 ⚠ s1: props.shift[0].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[1].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[2].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
@@ -42,23 +42,23 @@ hook-gate：通過 ✓
 ⚠ s1: props.shift[27].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[28].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[29].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[29].until「s5:stick+32」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[30].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[30].until「s5:stick+35」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[31].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[32].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[32].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[33].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[33].until「s5:stick+33」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[33].until「s7:start+54」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[34].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[34].until「s5:stick+35」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[34].until「s7:start+65」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[35].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[36].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[35].until「s7:start+74」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[36].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[36].until「s7:start+81」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[37].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[37].until「s7:start+54」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[38].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[38].until「s7:start+65」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[39].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[39].until「s7:start+74」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[40].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[40].until「s7:start+81」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[41].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[42].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[43].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
@@ -68,11 +68,9 @@ hook-gate：通過 ✓
 ⚠ s1: props.shift[47].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[48].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[49].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[50].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[51].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[52].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[53].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[55].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[51].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[53].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[55].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[57].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[59].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
@@ -86,7 +84,9 @@ hook-gate：通過 ✓
 ⚠ s1: props.shift[75].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[77].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[79].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[80].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[81].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[82].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[83].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[84].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[85].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
@@ -229,22 +229,10 @@ hook-gate：通過 ✓
 ⚠ s1: props.shift[222].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[223].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[224].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[225].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[225].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[226].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[227].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s1: props.shift[227].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s1: props.shift[228].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[229].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[230].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[231].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[232].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[233].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[234].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[235].until「s13:start+400」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[236].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[237].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[238].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[239].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s1: props.shift[240].at「s1:start-40」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s3: 旁白 28 字 > 26（一鏡 2–4 秒，建議拆開）
 ⚠ s3: 關鍵詞「原子層」不在字幕裡
 ⚠ s3: props.shot[15].at「s3:end+32」離觸發詞超過 30 幀（時間要跟著配音）
@@ -386,20 +374,25 @@ hook-gate：通過 ✓
 ⚠ s4: props.overlay[0].t.join.at「s3:end+250」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s5: 關鍵詞「自我限制」不在字幕裡
 ⚠ s5: 關鍵詞「前驅物」不在字幕裡
-⚠ s5: props.run[0].at「s5:stick-47」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s5: props.run[1].at「s5:stick-47」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s5: props.run[2].at「s5:stick-47」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s5: props.run[3].at「s5:stick-47」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s5: props.run[4].at「s5:stick-47」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s5: props.run[5].at「s5:stick-47」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s5: props.run[6].at「s5:stick-47」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s5: props.run[7].at「s5:stick-47」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s5: props.run[8].at「s5:stick-47」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s5: props.run[9].at「s5:stick-47」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s5: props.run[10].at「s5:stick-47」離觸發詞超過 30 幀（時間要跟著配音）
-⚠ s5: props.run[11].at「s5:stick-47」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[0].at「s5:stick-112」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[1].at「s5:stick-91」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[2].at「s5:stick-83」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[3].at「s5:stick-83」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[4].at「s5:stick-83」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[5].at「s5:stick-83」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[6].at「s5:stick-83」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[7].at「s5:stick-83」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[8].at「s5:stick-83」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[9].at「s5:stick-83」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[10].at「s5:stick-83」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[11].at「s5:stick-83」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[12].at「s5:stick-83」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[13].at「s5:stick-39」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s5: props.run[14].at「s5:stick-112」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s5: props.overlay[0].t.f1.at「s5:stick+35」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s6: 關鍵詞「吹淨」不在字幕裡
+⚠ s6: props.run[22].at「s6:purge+59」離觸發詞超過 30 幀（時間要跟著配音）
+⚠ s6: props.run[37].at「s6:gasB+63」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s6: props.labels[0].until「s6:start+67」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s6: props.labels[1].at「s6:start+71」離觸發詞超過 30 幀（時間要跟著配音）
 ⚠ s7: 關鍵詞「閥門時序」不在字幕裡
@@ -568,95 +561,106 @@ hook-gate：通過 ✓
 ⚠ 光點［flow-check］bDepRi2：8 個取樣點離所有零件外框 >0.2（例：[103.2, 7.6, 1.2]；lanes=1、laneGap=1）→ 光點會懸在半空
 ⚠ 光點［flow-check］bDepRi3：8 個取樣點離所有零件外框 >0.2（例：[103.6, 7.6, 1.2]；lanes=1、laneGap=1）→ 光點會懸在半空
 ⚠ 光點［flow-check］bDepRi4：6 個取樣點離所有零件外框 >0.2（例：[103.4, 7.6, 1.2]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］dGaS0：14 個取樣點離所有零件外框 >0.2（例：[497.95, 2.15, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］dGaS1：14 個取樣點離所有零件外框 >0.2（例：[497.95, 2.15, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］dGaS2：14 個取樣點離所有零件外框 >0.2（例：[497.95, 2.15, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］dGaS3：14 個取樣點離所有零件外框 >0.2（例：[497.95, 2.15, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］dGaS4：20 個取樣點離所有零件外框 >0.2（例：[501.96, 2.41, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］dGaS5：20 個取樣點離所有零件外框 >0.2（例：[501.96, 2.43, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］dGaS6：20 個取樣點離所有零件外框 >0.2（例：[501.96, 2.45, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］dGaS7：17 個取樣點離所有零件外框 >0.2（例：[502, 2.31, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］dIn0：5 個取樣點離所有零件外框 >0.2（例：[498.5, 8.5, -0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］dBo0：19 個取樣點離所有零件外框 >0.2（例：[498.2, 8.5, -0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］dIn1：5 個取樣點離所有零件外框 >0.2（例：[499.7, 8.5, 0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］dBo1：19 個取樣點離所有零件外框 >0.2（例：[499.4, 8.5, 0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］dIn2：5 個取樣點離所有零件外框 >0.2（例：[500.9, 8.5, -0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］dBo2：19 個取樣點離所有零件外框 >0.2（例：[500.6, 8.5, -0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］dIn3：5 個取樣點離所有零件外框 >0.2（例：[501.8, 8.5, 0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］dBo3：19 個取樣點離所有零件外框 >0.2（例：[501.5, 8.5, 0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］dIn4：5 個取樣點離所有零件外框 >0.2（例：[498, 8.5, 0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］dBo4：19 個取樣點離所有零件外框 >0.2（例：[497.7, 8.5, 0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］dIn5：5 個取樣點離所有零件外框 >0.2（例：[500.3, 8.5, -0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］dBo5：19 個取樣點離所有零件外框 >0.2（例：[500, 8.5, -0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eRa0：10 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.2]；lanes=2、laneGap=0.4）→ 光點會懸在半空
-⚠ 光點［flow-check］eRb0：6 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, 0.15]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eRa1：10 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.2]；lanes=2、laneGap=0.4）→ 光點會懸在半空
-⚠ 光點［flow-check］eRb1：6 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, 0.15]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eRa2：14 個取樣點離所有零件外框 >0.2（例：[601.96, 2.47, -0.2]；lanes=2、laneGap=0.4）→ 光點會懸在半空
-⚠ 光點［flow-check］eRb2：7 個取樣點離所有零件外框 >0.2（例：[602, 2.33, 0.15]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eRa3：12 個取樣點離所有零件外框 >0.2（例：[602, 2.33, -0.2]；lanes=2、laneGap=0.4）→ 光點會懸在半空
-⚠ 光點［flow-check］eRb3：7 個取樣點離所有零件外框 >0.2（例：[602, 2.34, 0.15]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］ePgS0：14 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］ePgS1：14 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］ePgS2：14 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］ePgS3：14 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］ePgS4：20 個取樣點離所有零件外框 >0.2（例：[601.96, 2.41, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］ePgS5：20 個取樣點離所有零件外框 >0.2（例：[601.96, 2.43, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］ePgS6：20 個取樣點離所有零件外框 >0.2（例：[601.96, 2.45, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］ePgS7：17 個取樣點離所有零件外框 >0.2（例：[602, 2.31, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］eGbS0：14 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］eGbS1：14 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］eGbS2：14 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］eGbS3：14 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］eGbS4：20 個取樣點離所有零件外框 >0.2（例：[601.96, 2.41, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］eGbS5：20 個取樣點離所有零件外框 >0.2（例：[601.96, 2.43, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］eGbS6：20 個取樣點離所有零件外框 >0.2（例：[601.96, 2.45, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］eGbS7：17 個取樣點離所有零件外框 >0.2（例：[602, 2.31, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］eBin0：6 個取樣點離所有零件外框 >0.2（例：[598.2, 8.5, 0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eBy0：11 個取樣點離所有零件外框 >0.2（例：[598.7, 7.88, -0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eBin1：6 個取樣點離所有零件外框 >0.2（例：[599.4, 8.5, -0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eBy1：11 個取樣點離所有零件外框 >0.2（例：[599.9, 7.88, 0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eBin2：6 個取樣點離所有零件外框 >0.2（例：[600.6, 8.5, 0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eBy2：11 個取樣點離所有零件外框 >0.2（例：[601.1, 7.88, -0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eBin3：6 個取樣點離所有零件外框 >0.2（例：[601.8, 8.5, -0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eBy3：11 個取樣點離所有零件外框 >0.2（例：[602.3, 7.88, 0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eBin4：6 個取樣點離所有零件外框 >0.2（例：[598.8, 8.5, -0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eBy4：11 個取樣點離所有零件外框 >0.2（例：[599.3, 7.88, 0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eBin5：6 個取樣點離所有零件外框 >0.2（例：[601.2, 8.5, 0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］eBy5：11 個取樣點離所有零件外框 >0.2（例：[601.7, 7.88, -0.35]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］fGa0：24 個取樣點離所有零件外框 >0.2（例：[697.37, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGa1：24 個取樣點離所有零件外框 >0.2（例：[697.94, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGa2：24 個取樣點離所有零件外框 >0.2（例：[699.09, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGa3：24 個取樣點離所有零件外框 >0.2（例：[699.66, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGa4：24 個取樣點離所有零件外框 >0.2（例：[700.34, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGa5：24 個取樣點離所有零件外框 >0.2（例：[700.91, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGa6：24 個取樣點離所有零件外框 >0.2（例：[702.06, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGa7：24 個取樣點離所有零件外框 >0.2（例：[702.63, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fPg0：24 個取樣點離所有零件外框 >0.2（例：[697.37, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fPg1：24 個取樣點離所有零件外框 >0.2（例：[697.94, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fPg2：24 個取樣點離所有零件外框 >0.2（例：[699.09, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fPg3：24 個取樣點離所有零件外框 >0.2（例：[699.66, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fPg4：24 個取樣點離所有零件外框 >0.2（例：[700.34, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fPg5：24 個取樣點離所有零件外框 >0.2（例：[700.91, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fPg6：24 個取樣點離所有零件外框 >0.2（例：[702.06, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fPg7：24 個取樣點離所有零件外框 >0.2（例：[702.63, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGb0：24 個取樣點離所有零件外框 >0.2（例：[697.37, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGb1：24 個取樣點離所有零件外框 >0.2（例：[697.94, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGb2：24 個取樣點離所有零件外框 >0.2（例：[699.09, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGb3：24 個取樣點離所有零件外框 >0.2（例：[699.66, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGb4：24 個取樣點離所有零件外框 >0.2（例：[700.34, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGb5：24 個取樣點離所有零件外框 >0.2（例：[700.91, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGb6：24 個取樣點離所有零件外框 >0.2（例：[702.06, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
-⚠ 光點［flow-check］fGb7：24 個取樣點離所有零件外框 >0.2（例：[702.63, 4.27, -0.25]；lanes=2、laneGap=0.5）→ 光點會懸在半空
+⚠ 光點［flow-check］dGaS0：20 個取樣點離所有零件外框 >0.2（例：[497.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］dGaS1：20 個取樣點離所有零件外框 >0.2（例：[497.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］dGaS2：20 個取樣點離所有零件外框 >0.2（例：[497.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］dGaS3：20 個取樣點離所有零件外框 >0.2（例：[497.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］dGaS4：20 個取樣點離所有零件外框 >0.2（例：[497.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］dGaS5：6 個取樣點離所有零件外框 >0.2（例：[500, 1.85, 0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］dGaS6：28 個取樣點離所有零件外框 >0.2（例：[501.96, 2.41, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］dGaS7：28 個取樣點離所有零件外框 >0.2（例：[501.96, 2.42, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］dGaS8：28 個取樣點離所有零件外框 >0.2（例：[501.96, 2.44, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］dGaS9：28 個取樣點離所有零件外框 >0.2（例：[501.96, 2.46, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］dGaS10：24 個取樣點離所有零件外框 >0.2（例：[502, 2.31, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］dIn0：5 個取樣點離所有零件外框 >0.2（例：[498.5, 8.5, -0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］dBo0：19 個取樣點離所有零件外框 >0.2（例：[498.2, 8.5, -0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］dIn1：5 個取樣點離所有零件外框 >0.2（例：[499.7, 8.5, 0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］dBo1：19 個取樣點離所有零件外框 >0.2（例：[499.4, 8.5, 0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］dIn2：5 個取樣點離所有零件外框 >0.2（例：[500.9, 8.5, -0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］dBo2：19 個取樣點離所有零件外框 >0.2（例：[500.6, 8.5, -0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］dIn3：5 個取樣點離所有零件外框 >0.2（例：[501.8, 8.5, 0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］dBo3：19 個取樣點離所有零件外框 >0.2（例：[501.5, 8.5, 0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］dIn4：5 個取樣點離所有零件外框 >0.2（例：[498, 8.5, 0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］dBo4：19 個取樣點離所有零件外框 >0.2（例：[497.7, 8.5, 0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］dIn5：5 個取樣點離所有零件外框 >0.2（例：[500.3, 8.5, -0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］dBo5：19 個取樣點離所有零件外框 >0.2（例：[500, 8.5, -0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］eRa0：14 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.3]；lanes=3、laneGap=0.3）→ 光點會懸在半空
+⚠ 光點［flow-check］eRb0：10 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, 0]；lanes=2、laneGap=0.3）→ 光點會懸在半空
+⚠ 光點［flow-check］eRa1：14 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.3]；lanes=3、laneGap=0.3）→ 光點會懸在半空
+⚠ 光點［flow-check］eRb1：10 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, 0]；lanes=2、laneGap=0.3）→ 光點會懸在半空
+⚠ 光點［flow-check］eRa2：20 個取樣點離所有零件外框 >0.2（例：[601.96, 2.47, -0.3]；lanes=3、laneGap=0.3）→ 光點會懸在半空
+⚠ 光點［flow-check］eRb2：12 個取樣點離所有零件外框 >0.2（例：[602, 2.33, 0]；lanes=2、laneGap=0.3）→ 光點會懸在半空
+⚠ 光點［flow-check］eRa3：17 個取樣點離所有零件外框 >0.2（例：[602, 2.33, -0.3]；lanes=3、laneGap=0.3）→ 光點會懸在半空
+⚠ 光點［flow-check］eRb3：12 個取樣點離所有零件外框 >0.2（例：[602, 2.34, 0]；lanes=2、laneGap=0.3）→ 光點會懸在半空
+⚠ 光點［flow-check］ePgS0：20 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］ePgS1：20 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］ePgS2：20 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］ePgS3：20 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］ePgS4：20 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］ePgS5：6 個取樣點離所有零件外框 >0.2（例：[600, 1.85, 0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］ePgS6：28 個取樣點離所有零件外框 >0.2（例：[601.96, 2.41, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］ePgS7：28 個取樣點離所有零件外框 >0.2（例：[601.96, 2.42, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］ePgS8：28 個取樣點離所有零件外框 >0.2（例：[601.96, 2.44, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］ePgS9：28 個取樣點離所有零件外框 >0.2（例：[601.96, 2.46, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］ePgS10：24 個取樣點離所有零件外框 >0.2（例：[602, 2.31, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］eGbS0：20 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］eGbS1：20 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］eGbS2：20 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］eGbS3：20 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］eGbS4：20 個取樣點離所有零件外框 >0.2（例：[597.95, 2.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］eGbS5：6 個取樣點離所有零件外框 >0.2（例：[600, 1.85, 0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］eGbS6：28 個取樣點離所有零件外框 >0.2（例：[601.96, 2.41, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］eGbS7：28 個取樣點離所有零件外框 >0.2（例：[601.96, 2.42, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］eGbS8：28 個取樣點離所有零件外框 >0.2（例：[601.96, 2.44, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］eGbS9：28 個取樣點離所有零件外框 >0.2（例：[601.96, 2.46, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］eGbS10：24 個取樣點離所有零件外框 >0.2（例：[602, 2.31, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］eBin0：6 個取樣點離所有零件外框 >0.2（例：[598.2, 8.5, 0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］eBy0：11 個取樣點離所有零件外框 >0.2（例：[598.7, 7.88, -0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］eBin1：6 個取樣點離所有零件外框 >0.2（例：[599.4, 8.5, -0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］eBy1：11 個取樣點離所有零件外框 >0.2（例：[599.9, 7.88, 0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］eBin2：6 個取樣點離所有零件外框 >0.2（例：[600.6, 8.5, 0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］eBy2：11 個取樣點離所有零件外框 >0.2（例：[601.1, 7.88, -0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］eBin3：6 個取樣點離所有零件外框 >0.2（例：[601.8, 8.5, -0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］eBy3：11 個取樣點離所有零件外框 >0.2（例：[602.3, 7.88, 0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］eBin4：6 個取樣點離所有零件外框 >0.2（例：[598.8, 8.5, -0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］eBy4：11 個取樣點離所有零件外框 >0.2（例：[599.3, 7.88, 0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］eBin5：6 個取樣點離所有零件外框 >0.2（例：[601.2, 8.5, 0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］eBy5：11 個取樣點離所有零件外框 >0.2（例：[601.7, 7.88, -0.2]；lanes=1、laneGap=1）→ 光點會懸在半空
+⚠ 光點［flow-check］fGa0：38 個取樣點離所有零件外框 >0.2（例：[697.37, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGa1：38 個取樣點離所有零件外框 >0.2（例：[697.94, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGa2：38 個取樣點離所有零件外框 >0.2（例：[699.09, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGa3：38 個取樣點離所有零件外框 >0.2（例：[699.66, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGa4：38 個取樣點離所有零件外框 >0.2（例：[700.34, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGa5：38 個取樣點離所有零件外框 >0.2（例：[700.91, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGa6：38 個取樣點離所有零件外框 >0.2（例：[702.06, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGa7：38 個取樣點離所有零件外框 >0.2（例：[702.63, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fPg0：38 個取樣點離所有零件外框 >0.2（例：[697.37, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fPg1：38 個取樣點離所有零件外框 >0.2（例：[697.94, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fPg2：38 個取樣點離所有零件外框 >0.2（例：[699.09, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fPg3：38 個取樣點離所有零件外框 >0.2（例：[699.66, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fPg4：38 個取樣點離所有零件外框 >0.2（例：[700.34, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fPg5：38 個取樣點離所有零件外框 >0.2（例：[700.91, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fPg6：38 個取樣點離所有零件外框 >0.2（例：[702.06, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fPg7：38 個取樣點離所有零件外框 >0.2（例：[702.63, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGb0：38 個取樣點離所有零件外框 >0.2（例：[697.37, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGb1：38 個取樣點離所有零件外框 >0.2（例：[697.94, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGb2：38 個取樣點離所有零件外框 >0.2（例：[699.09, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGb3：38 個取樣點離所有零件外框 >0.2（例：[699.66, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGb4：38 個取樣點離所有零件外框 >0.2（例：[700.34, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGb5：38 個取樣點離所有零件外框 >0.2（例：[700.91, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGb6：38 個取樣點離所有零件外框 >0.2（例：[702.06, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
+⚠ 光點［flow-check］fGb7：38 個取樣點離所有零件外框 >0.2（例：[702.63, 4.27, -0.4]；lanes=3、laneGap=0.4）→ 光點會懸在半空
 ⚠ 光點［flow-check］pGbI：2 個取樣點離所有零件外框 >0.2（例：[800, 6.8, 0.3]；lanes=1、laneGap=1）→ 光點會懸在半空
-⚠ 光點［flow-check］pGbS0：34 個取樣點離所有零件外框 >0.2（例：[798.75, 5.19, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］pGbS1：22 個取樣點離所有零件外框 >0.2（例：[798.09, 3.8, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］pGbS2：22 個取樣點離所有零件外框 >0.2（例：[798.09, 3.77, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］pGbS3：22 個取樣點離所有零件外框 >0.2（例：[798.09, 3.74, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］pGbS4：22 個取樣點離所有零件外框 >0.2（例：[801.91, 3.74, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］pGbS5：22 個取樣點離所有零件外框 >0.2（例：[801.91, 3.77, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］pGbS6：22 個取樣點離所有零件外框 >0.2（例：[801.91, 3.8, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
-⚠ 光點［flow-check］pGbS7：34 個取樣點離所有零件外框 >0.2（例：[801.25, 5.19, -0.34]；lanes=3、laneGap=0.34）→ 光點會懸在半空
+⚠ 光點［flow-check］pGbS0：38 個取樣點離所有零件外框 >0.2（例：[798.59, 5.19, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］pGbS1：38 個取樣點離所有零件外框 >0.2（例：[798.68, 5.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］pGbS2：30 個取樣點離所有零件外框 >0.2（例：[798.09, 3.79, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］pGbS3：30 個取樣點離所有零件外框 >0.2（例：[798.09, 3.76, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］pGbS4：30 個取樣點離所有零件外框 >0.2（例：[798.09, 3.74, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］pGbS6：30 個取樣點離所有零件外框 >0.2（例：[801.91, 3.74, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］pGbS7：30 個取樣點離所有零件外框 >0.2（例：[801.91, 3.76, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］pGbS8：30 個取樣點離所有零件外框 >0.2（例：[801.91, 3.79, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］pGbS9：38 個取樣點離所有零件外框 >0.2（例：[801.32, 5.15, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
+⚠ 光點［flow-check］pGbS10：38 個取樣點離所有零件外框 >0.2（例：[801.41, 5.19, -0.39]；lanes=4、laneGap=0.26）→ 光點會懸在半空
 ⚠ 光點［flow-check］gGas0：4 個取樣點離所有零件外框 >0.2（例：[995.25, 6.4, 0.9]；lanes=1、laneGap=1）→ 光點會懸在半空
 ⚠ 光點［flow-check］gGas1：4 個取樣點離所有零件外框 >0.2（例：[998.75, 6.4, 0.9]；lanes=1、laneGap=1）→ 光點會懸在半空
 ⚠ 光點［flow-check］gGas2：6 個取樣點離所有零件外框 >0.2（例：[997, 6.4, 0.9]；lanes=1、laneGap=1）→ 光點會懸在半空
@@ -664,8 +668,8 @@ hook-gate：通過 ✓
 ⚠ 光點［flow-check］gHgas1：6 個取樣點離所有零件外框 >0.2（例：[1001.8, 6.4, 0.9]；lanes=1、laneGap=1）→ 光點會懸在半空
 ⚠ 光點［flow-check］gHgas2：6 個取樣點離所有零件外框 >0.2（例：[1004.2, 6.4, 0.9]；lanes=1、laneGap=1）→ 光點會懸在半空
 ⚠ 相鄰畫面事件最長間隔 4.4 秒 > 4 秒（加 cue）
-0 error(s), 655 warning(s)，13 幕，配音版估 73 秒
------ validate 結構：✅ 通過（11 秒）
+0 error(s), 659 warning(s)，13 幕，配音版估 73 秒
+----- validate 結構：✅ 通過（20 秒）
 
 ===== layout-check 版面：node scripts/three/layout-check.mjs tech-asm
 ⚠ [IG 底部] 出處列在 y1716 起，IG 上會被底部漸層蓋住（規則允許，只放出處）
@@ -676,12 +680,12 @@ hook-gate：通過 ✓
 ⚠ [主素材邊緣] HUD 讀數（上帶：層級、倍率、FIELD） 蓋到主素材（3D 模型）邊緣（超過 5%，沒蓋到中央）（第 1910–2150 幀，63.67–71.67 秒）
 步調（鏡頭數／最短秒｜標籤數／最短秒）：s1 1／3.40｜0／0.00；s2 1／3.77｜0／0.00；s3 2／6.17｜2／2.20；s4 0／0.00｜0／0.00；s5 1／3.87｜1／3.80；s6 1／5.60｜2／2.10；s7 1／4.37｜2／2.07；s8 1／7.27｜2／3.03；s9 1／5.60｜2／2.53；s10 1／6.87｜0／0.00；s11 1／3.97｜1／3.70；s12 1／11.47｜0／0.00；s13 0／0.00｜0／0.00
 ✔ 版面檢查 tech-asm：0 error、6 warning（2162 幀、12 張標籤、12 個疊層；頂端空白 0px、底端空白 46px）
------ layout-check 版面：✅ 通過（8 秒）
+----- layout-check 版面：✅ 通過（13 秒）
 
 ===== card-overlap 示意卡重疊：node scripts/three/card-overlap.mjs tech-asm
 ⚠ [貼著標題] 疊層 #8 as-ef-use「用途」：內容圖形（path）和右上小字「示意」只差 6px（建議 ≥6px）（第 1453、1491 幀；框 [686,1166,986,1302]）
 ✔ 示意卡重疊檢查 tech-asm：0 error、1 warning（12 個疊層、70 個時間點；字型 Noto Sans TC／Inter）
------ card-overlap 示意卡重疊：✅ 通過（3 秒）
+----- card-overlap 示意卡重疊：✅ 通過（4 秒）
 
 ===== 自訂 label-object-check.mjs：node videos/tech-asm/label-object-check.mjs tech-asm
 ✔ 「口厚底薄」沒壓件、引線沒穿件
@@ -697,10 +701,10 @@ hook-gate：通過 ✓
 ✔ 「記憶體深孔」沒壓件、引線沒穿件
 ✔ 「加熱源瓶」沒壓件、引線沒穿件
 ✔ 標籤壓件 0 張、引線穿件 0 張、物件被遮 0 處（標籤 12 張，第 0–2162 幀）
------ 自訂 label-object-check.mjs：✅ 通過（9 秒）
+----- 自訂 label-object-check.mjs：✅ 通過（18 秒）
 
 ===== 自訂 gap-pipes-check.sh：bash videos/tech-asm/gap-pipes-check.sh tech-asm
 ✔ 頁首空白 0 段（第 0–2162 幀，每 3 幀，門檻 12%、連續 ≥15 幀）
 ✔ 管路閉合可見：0 條不過
------ 自訂 gap-pipes-check.sh：✅ 通過（16 秒）
+----- 自訂 gap-pipes-check.sh：✅ 通過（30 秒）
 

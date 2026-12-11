@@ -96,3 +96,4 @@ node scripts/three/frames-dump.mjs tech-asm <dir> 0,52,140 --scale 0.5          
 - 關卡（主工作樹含三段現況）：hook-gate 過、validate 0 error、layout-check 0 error（s5 1 鏡 3.87 秒／標籤 3.80；s6 1 鏡 5.60／2 張最短 2.10；s7 1 鏡 4.37／2.07；s8 1 鏡 7.27／3.03）、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0。
 - 抽幀：Actions tech-checks run 48879317894（#156，gates 全過）→ out-preview/tech-asm/CD/frames（52 幀＋sheet.png）。同 E／F 做法另推 `ci/tech-asm-cd`（ca61b16＋重產共用產出，sha 4d6e3d2）給抽幀用，不合回本分支（第一次 run 48878819574 讀到骨架舊 model.json，作廢）。
 - 待審疑點見 chk/CD.md（整站縮在 2D 卡之上、s8 加熱電路元件偏小、s7 快轉每步 2–3 幀、s6 新層停 1.53 秒貼下限）。
+- r2（84103d0）：審片 r1 七點修完（第一道氣體、粒子細而多、氣體分段到達、放大鏡 12 格、s8 電源溫控器放大；4.4 秒間隔在 s13 不在本段；s5 仍綁 ABEND）。抽幀 run 48881951786（#158，ci/tech-asm-cd2＝主工作樹現況＋script.md「第一道」、ab.py「主打」副本）→ out-preview/tech-asm/CD/frames（54 幀＋sheet）。注意：script.md 還是「第一種」、ab.py s1 還是「專做」，主分支 genscript 會擋到兩邊同步。
