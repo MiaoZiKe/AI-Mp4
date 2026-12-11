@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IC-9 交件報告</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#1d2330; --sub:#5a6475; --line:#e2e6ec;
+  --ok:#1f8a4c; --okbg:#e8f6ee; --warn:#b26a00; --warnbg:#fff4e0; --bad:#c0392b; --badbg:#fdecea;
+  --accent:#2c5fd6; --accentbg:#eaf0fd; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px 40px}
+.top{background:var(--okbg);border:1px solid #bfe5cf;border-radius:12px;padding:12px 14px;font-weight:700;color:var(--ok);font-size:15px;word-break:break-all}
+h1{font-size:21px;margin:16px 0 2px;line-height:1.35}
+.lead{color:var(--sub);font-size:13.5px;margin:0 0 6px}
+h2{font-size:17px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.35}
+h3{font-size:15px;margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:var(--sub);white-space:nowrap}
+.kv dd{margin:0;word-break:break-all}
+.quote{background:#fbfbfd;border-left:3px solid #c5cbd6;padding:8px 12px;margin:8px 0;color:#333b4a;font-size:14px;border-radius:0 8px 8px 0}
+.big{font-size:18px;font-weight:700;margin:4px 0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:340px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f0f2f6;font-weight:600;white-space:nowrap;color:#384152}
+tr:last-child td{border-bottom:0}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);font-weight:700}
+.warn{color:var(--warn);font-weight:700}
+.bad{color:var(--bad);font-weight:700}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-ok{background:var(--okbg);color:var(--ok)}
+.p-warn{background:var(--warnbg);color:var(--warn)}
+.p-bad{background:var(--badbg);color:var(--bad)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.stat b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--sub);font-size:12.5px}
+.note{background:var(--warnbg);border:1px solid #f3d7a6;border-radius:10px;padding:10px 12px;font-size:14px}
+code,.mono{font-family:var(--mono);font-size:12.5px;background:#eef1f5;padding:1px 5px;border-radius:5px;word-break:break-all}
+a{color:var(--accent);word-break:break-all}
+ul{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+.foot{color:var(--sub);font-size:12.5px;margin-top:28px;border-top:1px solid var(--line);padding-top:10px}
+@media (min-width:641px){ .grid{grid-template-columns:repeat(4,1fr)} body{font-size:15.5px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">✅ 最新版本 98732e4（12-11 15:13 台北）｜62.567 秒｜md5 752e3b1233b2b5289109d659bf136826</div>
+
+<h1>IC-9 放行量產：過關之後，怎麼大量生產？</h1>
+<p class="lead">IC 上游系列第 9 集（最後一集）｜配音試聽版 v2 交件報告｜分支 <span class="mono">claude/tech-ic-massprod</span></p>
+
+<div class="card">
+  <dl class="kv">
+    <dt>成片</dt><dd><span class="mono">out-preview/tech-ic-massprod-voiced-preview.mp4</span></dd>
+    <dt>規格</dt><dd>1080×1920｜30fps｜1877 幀｜AAC 48 kHz｜25 MB</dd>
+    <dt>配音</dt><dd>第 2 抽，金手指第三版（<span class="mono">take-20261211-064603-f0127.0.atempo1.12.wav</span>）</dd>
+    <dt>渲染</dt><dd>render-chunks run 48732947727（素材程式碼 1a9a890）</dd>
+    <dt>預定發文</dt><dd>2027-02-02（二）18:00</dd>
+    <dt>下一步</dt><dd>等 Andy 試聽；核准後做封面、入佇列</dd>
+  </dl>
+</div>
+
+<h2>開頭鉤子與封面</h2>
+<div class="card">
+  <h3>s1 旁白原句</h3>
+  <div class="big">「上一集晶片過關了，接著怎麼大量生產？」</div>
+  <p>提問句｜16 字｜念完 <b>3.13 秒</b> <span class="pill p-warn">⚠️ 略超 3 秒</span></p>
+  <p style="font-size:14px;color:var(--sub);margin:4px 0 0">第 0 幀就有上一集（IC-8）片尾那顆 A1 晶片＋過關門綠燈，kicker「接上集：改版過關」，整幕一鏡慢拉遠到整片晶圓。</p>
+</div>
+<div class="card">
+  <h3>封面原句</h3>
+  <div class="big">「過關之後怎麼大量生產？」</div>
+  <p>提問句｜10 字｜無小字 <span class="pill p-ok">✅ hook-gate 通過</span></p>
+</div>
+
+<h2>Andy 12-11 原話與六點對照</h2>
+<div class="quote">「影片幫我安排繼續做 做之前 詳細讀好規範 需要有人監督 做一個段落後 需要CHK 是否跟規範一樣製作 內容需要開頭接續上一篇 以及 鉤子式3S抓目光 最後 讓人更想看下去 以及 接續下篇 物件關於設備 硬體部分需要爆炸解析分析圖呈現 電路上會有化電路圖 這類加強讓觀眾更直觀明白 運作 以及 執行畫面需要更生動豐富 並且物理條件 水 空氣 電 電漿 光子都需要正常呈現」</div>
+<div class="tw"><table>
+<tr><th>#</th><th>要求</th><th>本片怎麼做</th><th>結果</th></tr>
+<tr><td class="n">〇</td><td>讀規範、有人監督、段落 CHK</td><td>每段完成由 animation-director、mechanical-engineer、reviewer 三方審，不過不進下一段；紀錄在 <span class="mono">chk/</span>（見下表）</td><td class="ok">✅</td></tr>
+<tr><td class="n">①</td><td>開頭接續上一篇＋3 秒鉤子</td><td>s1 念「上一集晶片過關了…」，第 0 幀接 IC-8 片尾晶片＋綠燈；全片審片 9 分</td><td class="warn">⚠️ s1 念 3.13 秒，略超 3 秒</td></tr>
+<tr><td class="n">②</td><td>結尾讓人想看＋接續下篇</td><td>s8 懸念「手機裡那顆，憑什麼管得動整支手機？」＋手機剖開；s9 留言「統包」＋「下一集，看手機的大腦」；片尾卡；8.5 分</td><td class="ok">✅</td></tr>
+<tr><td class="n">③</td><td>設備硬體爆炸解析圖</td><td>曝光機、蝕刻腔、探針卡、手機四組：沿軸拆開→分組標名→組回；8.5 分</td><td class="ok">✅</td></tr>
+<tr><td class="n">④</td><td>電路畫電路圖</td><td>s3 射頻簡圖（電源、匹配器、線圈、電極、接地）；s4 測試電路圖「沒碰到不通→碰到焊墊通了」、電流點流動、量測表、綠勾；8.5 分</td><td class="ok">✅</td></tr>
+<tr><td class="n">⑤</td><td>運作畫面生動豐富</td><td>每 2–4 秒一個跟旁白的事件：光錐掃描、換片、電漿、水柱、探針下壓、打包蓋章、LOGO、手機拆組；8 分</td><td class="ok">✅</td></tr>
+<tr><td class="n">⑥</td><td>水、空氣、電、電漿、光子</td><td>光子直線經鏡組收斂逐格曝光；電漿限腔內、離子直線下行；水受重力落下、旋轉甩出；空氣天花板濾網往下層流、地板回風；電流閉合迴路；8 分</td><td class="ok">✅</td></tr>
+</table></div>
+
+<h2>各段 CHK 輪數與分數</h2>
+<p class="lead">門檻：動畫導演加權 ≥8、機構工程師各項 ≥8、品管全項 ✅。機構分數依序列出各評分項。</p>
+<div class="tw"><table>
+<tr><th>段落</th><th>輪數</th><th>動畫導演</th><th>機構工程師</th><th>品管</th></tr>
+<tr><td>①②<br>s1–s2 鉤子、放行量產</td><td class="n">2 輪</td><td class="n">r1 6.8 <span class="bad">✖</span><br>r2 8.2 <span class="ok">✓</span></td><td class="n">r1 9／8／6 <span class="bad">✖</span><br>r2 9／9／8 <span class="ok">✓</span></td><td class="n">r1 <span class="bad">✖</span><br>r2 <span class="ok">✓</span></td></tr>
+<tr><td>③<br>s3 產線物理</td><td class="n">3 輪</td><td class="n">r1 7.3 <span class="bad">✖</span><br>r2 7.7 <span class="bad">✖</span><br>r3 8.0 <span class="ok">✓</span></td><td class="n">r1 7／8／8／7 <span class="bad">✖</span><br>r2 8／9／8／8 <span class="ok">✓</span></td><td class="n">r1 <span class="bad">✖</span><br>r2 <span class="bad">✖</span><br>r3 <span class="ok">✓</span></td></tr>
+<tr><td>④<br>s4 出貨前</td><td class="n">3 輪</td><td class="n">r1 7.5 <span class="bad">✖</span><br>r2 8.0 <span class="ok">✓</span><br>r3 8.3 <span class="ok">✓</span></td><td class="n">r1 8／7 <span class="bad">✖</span><br>r2 8／8 <span class="ok">✓</span></td><td class="n">r1 <span class="bad">✖</span><br>r2 <span class="bad">✖</span><br>r3 <span class="ok">✓</span></td></tr>
+<tr><td>⑤<br>s5–s7 統包</td><td class="n">2 輪</td><td class="n">r1 7.5 <span class="bad">✖</span><br>r2 8.2 <span class="ok">✓</span></td><td class="n">r1 7／8／9 <span class="bad">✖</span><br>r2 8／8 <span class="ok">✓</span></td><td class="n">r1 <span class="bad">✖</span><br>r2 <span class="ok">✓</span></td></tr>
+<tr><td>⑥<br>s8–s10 結尾</td><td class="n">2 輪</td><td class="n">r1 7.7 <span class="bad">✖</span><br>r2 8.3 <span class="ok">✓</span></td><td class="n">r1 8／8 <span class="bad">✖</span><br>r2 9／7 ※</td><td class="n">r1 <span class="bad">✖</span><br>r2 <span class="ok">✓</span></td></tr>
+<tr><td><b>全片審片</b></td><td class="n">1 輪</td><td class="n"><b>8.3</b> <span class="ok">✓</span></td><td colspan="2">條件：f1377、f1600 body-measure 修完（已在 b03f763 改成過渡幀 3D 頂全程 200–292）</td></tr>
+</table></div>
+<p style="font-size:13px;color:var(--sub)">※ 段落 ⑥ 機構 r2：手機結構與建議項全部達標（9 分）；7 分那項是 <span class="mono">objects.md</span> 三處文件與實作不符，審查註明「屬文件修正、不需重新渲染」，已在 b03f763 改好。</p>
+
+<h2>配音數字</h2>
+<div class="grid">
+  <div class="stat"><span>說明句</span><b>金手指第三版</b></div>
+  <div class="stat"><span>音高中位數</span><b>128.3 Hz</b></div>
+  <div class="stat"><span>音高起伏 IQR</span><b>6.63 半音</b></div>
+  <div class="stat"><span>捲舌念偏</span><b>7%（43 中 3）</b></div>
+  <div class="stat"><span>asr 辨識</span><b>9 幕全過</b></div>
+  <div class="stat"><span>加速倍率</span><b>atempo 1.12</b></div>
+  <div class="stat"><span>含停頓語速</span><b class="warn">4.31 字/秒</b></div>
+  <div class="stat"><span>s1 念完</span><b class="warn">3.13 秒</b></div>
+</div>
+<div class="card" style="font-size:14px">
+  <ul>
+    <li>含停頓 4.31 字/秒，低於舊下限 4.55；這是 Andy 判 T-2 太快後的放慢方向，照實記錄、<b>未加速</b>。</li>
+    <li>原檔音高 127.0 Hz，atempo 後 128.3 Hz，落在 126–136 範圍內；不用放寬音高參數。</li>
+    <li>voice-gate 只卡風險詞念偏 3 處：「產」兩處、「找」一處（「找統包」）。</li>
+    <li>配音請求 1 次遇到每日額度上限，等 10 分鐘後成功。</li>
+  </ul>
+  <div class="note">🎧 試聽請留意「產」（量產、生產）與「找」（找統包）兩個字的捲舌。</div>
+</div>
+
+<h2>成片檢查</h2>
+<div class="tw"><table>
+<tr><th>項目</th><th>結果</th><th>說明</th></tr>
+<tr><td>閃爍</td><td class="ok">✅</td><td>每幕亮度跳動平均 ≤1.6</td></tr>
+<tr><td>奇偶交替 O</td><td class="ok">✅</td><td>每幕平均 ≤8.0，最大 1</td></tr>
+<tr><td>撕裂</td><td class="ok">✅ 0 幀</td><td></td></tr>
+<tr><td>無聲 &gt;1 秒</td><td class="ok">✅ 0 段</td><td>−45 dB 與 −35 dB 兩種門檻都 0</td></tr>
+<tr><td>重疊（程式）</td><td class="ok">✅ 0 幀</td><td>全片 1877 幀逐幀量七類；碰邊 56 幀最大 282 像素，未達門檻</td></tr>
+<tr><td>重疊（人工）</td><td class="ok">✅ 0 筆</td><td>抽 12 格（f0366–f0421 每 5 幀）遮擋 0 筆</td></tr>
+<tr><td>換幕</td><td class="ok">✅</td><td>0.67–0.70 秒</td></tr>
+<tr><td>語速 pace v8</td><td class="warn">⚠️</td><td>含停頓 4.31 字/秒（照實記錄）</td></tr>
+<tr><td>渲染</td><td colspan="2">render-chunks run <span class="mono">48732947727</span></td></tr>
+<tr><td>成片檢查</td><td colspan="2">tech-checks run <span class="mono">48734216589</span>（stage=voiced）</td></tr>
+</table></div>
+
+<h2>出處（research.md）</h2>
+<div class="tw"><table>
+<tr><th>片中用法</th><th>事實（信心）</th><th>出處</th></tr>
+<tr><td>1．s4、s6 一手包下製造、封裝、測試</td><td>創意統包：台積電晶圓製造、封裝、測試與良率改善<br><span class="pill p-ok" style="background:#eef1f5;color:#384152">信心：中</span></td><td><a href="https://uptogo.com.tw/?p=779056">uptogo</a>、<a href="https://www.stockfeel.com.tw/?p=272027">股感</a></td></tr>
+<tr><td>2．s6 從規格或藍圖接手到量產</td><td>台積電 OIP 創意頁；創意官網「ONE-STOP SOC DEVELOPMENT」<br><span class="pill p-ok" style="background:#eef1f5;color:#384152">信心：中／高</span></td><td><a href="https://www.tsmc.com/english/dedicatedFoundry/oip/value-chain-alliance/guc">台積電 OIP</a>、<a href="https://www.guc-asic.com/en-global/about/company">創意官網</a></td></tr>
+<tr><td>3．s6、s7</td><td>世芯：從完整規格到量產各階段接單；晶片設計與量產服務<br><span class="pill p-ok" style="background:#eef1f5;color:#384152">信心：中</span></td><td><a href="https://www.tsmc.com/english/dedicatedFoundry/design-center-alliance/alchip-technologies">台積電設計中心聯盟</a></td></tr>
+<tr><td>4．s7 替客戶投片，一路管到量產</td><td>世芯同時承接委託設計與統包；可代客戶投片量產<br><span class="pill p-ok" style="background:#eef1f5;color:#384152">信心：中</span></td><td><a href="https://www.bnext.com.tw/article/79113/alchip-amazon-strength">數位時代 1</a>、<a href="https://www.bnext.com.tw/article/81362/asic-ic-design-service-trend-opening">數位時代 2</a></td></tr>
+<tr><td>5．s2 曝光光子</td><td>EUV 13.5 nm、DUV 193 nm（只畫不念）<br><span class="pill p-ok" style="background:#eef1f5;color:#384152">信心：高</span></td><td><a href="https://www.asml.com/technology/lithography-principles/light-and-lasers">ASML</a></td></tr>
+<tr><td>6．s3 電漿</td><td>乾式蝕刻：真空腔氣體成電漿，離子垂直轟擊<br><span class="pill p-ok" style="background:#eef1f5;color:#384152">信心：中高</span></td><td><a href="https://epsc.wustl.edu/imse/website/ti_rie.html">華盛頓大學</a></td></tr>
+<tr><td>7．s3 水</td><td>晶圓清洗用超純水<br><span class="pill p-ok" style="background:#eef1f5;color:#384152">信心：高</span></td><td><a href="https://www.xylem.com/en-tm/resources/faqs/ultrapure-water-for-microelectronics-faqs/">Xylem</a></td></tr>
+<tr><td>8．s3 空氣</td><td>無塵室天花板濾網，空氣由上往下單向流<br><span class="pill p-ok" style="background:#eef1f5;color:#384152">信心：高</span></td><td><a href="https://en.wikipedia.org/wiki/Fan_filter_unit">維基百科</a></td></tr>
+<tr><td>9．s4 電</td><td>探針卡針接觸晶粒接墊，測試機供電量測<br><span class="pill p-ok" style="background:#eef1f5;color:#384152">信心：中</span></td><td>美國專利（如 US10620236）</td></tr>
+</table></div>
+<p style="font-size:13px;color:var(--sub)">不主張：台積電持股、客戶名、幾奈米、良率、道數。台積電與數位時代原文本機抓不到，以搜尋摘要為準，發文前人工點開核對。</p>
+
+<h2>公司 LOGO 來源</h2>
+<div class="tw"><table>
+<tr><th>公司</th><th>檔案</th><th>來源</th></tr>
+<tr><td>創意電子</td><td class="mono">public/logos/guc.png</td><td>官網原檔 <a href="https://www.guc-asic.com/dist/assets/img/other/policy_logo_570x145.png">guc-asic.com</a>（未重畫、未改色，12-11 下載）</td></tr>
+<tr><td>世芯</td><td class="mono">public/logos/alchip.svg</td><td>官網原檔 <a href="https://www.alchip.com/dist/assets/img/logo.svg">alchip.com</a>（未重畫、未改色，12-11 下載）</td></tr>
+</table></div>
+<p style="font-size:13px;color:var(--sub)">念到才亮（各 ≥1.2 秒）；台積電不念、不放 LOGO。</p>
+
+<h2>已知問題</h2>
+<div class="tw"><table>
+<tr><th>問題</th><th>狀況</th><th>處置</th></tr>
+<tr><td>s1 念 3.13 秒</td><td class="warn">⚠️ 略超 3 秒鉤子</td><td>照實記錄；鉤子畫面第 0 幀即到位</td></tr>
+<tr><td>語速 4.31 字/秒</td><td class="warn">⚠️ 低於舊下限 4.55</td><td>依 Andy 判 T-2 太快後的放慢方向，未加速；請試聽判斷</td></tr>
+<tr><td>f1017 量測誤差</td><td class="ok">可接受</td><td>本機量 248、Actions 量 338，兩張畫面相同；②主控判量測誤差</td></tr>
+</table></div>
+
+<p class="foot">資料來源：out-preview/tech-ic-massprod-voiced-preview.md、storyboard_acceptance.md、script.md、HANDOFF.md、chk/*.md、docs/reviews/2026-12-11-tech-ic-massprod.md、chk/overlap-report.md、chk/overlap-manual.md、take/measure-20261211-take2.json、research.md、assets.md。報告產生：2026-12-11 台北。</p>
+</div>
+</body>
+</html>
