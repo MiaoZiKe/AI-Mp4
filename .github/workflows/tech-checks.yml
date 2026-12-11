@@ -4,11 +4,13 @@
 #         -f 'inputs[ref]=claude/tech-xxx' -f 'inputs[slug]=tech-xxx' -f 'inputs[stage]=silent' -f 'inputs[frames]=0 75 205'
 #       配音成片：stage=voiced、mp4_path=renders/<slug>.<ver>.mp4（在素材分支上）。
 # 產出 artifact：gates（gates.txt＋各檢查 json）、frames（寬 540 的單幀 PNG＋sheet.png 總覽拼圖）、video-<檢查>（voiced 才有）。
-# 容器下載不了 artifact（代理擋 blob 網域），所以 publish job 另把同一批輸出推到孤兒分支 ci/frames/<slug>-<run_number>：
-#   git fetch --depth 1 origin ci/frames/<slug>-<n> && git archive FETCH_HEAD | tar -x -C <資料夾>
+# 容器下載不了 artifact（代理擋 blob 網域），所以 publish job 另把同一批輸出推到孤兒分支 ci/frames/<slug>-<run_id>（run_id 全域唯一，各室對得回自己的 run）：
+#   git fetch --depth 1 origin ci/frames/<slug>-<run_id> && git archive FETCH_HEAD | tar -x -C <資料夾>
+# 找自己的 run_id（dispatch 之後）：gh api 'repos/MiaoZiKe/ai-mp4/actions/workflows/tech-checks.yml/runs?event=workflow_dispatch&per_page=20' \
+#   --jq '[.workflow_runs[] | select(.display_title | startswith("tech-checks <slug> @ <ref>")) | select(.created_at >= "<觸發前的 UTC 時間>")][-1].id'
 # 不送 TTS 請求、不用任何金鑰（只用內建 GITHUB_TOKEN 讀 repo）。
 name: tech-checks
-run-name: "關卡 ${{ inputs.slug }}｜${{ inputs.stage }}｜${{ inputs.ref }}"
+run-name: "tech-checks ${{ inputs.slug }} @ ${{ inputs.ref }}（${{ inputs.stage }}）"   # 各室用 display_title 找自己的 run
 on:
   workflow_dispatch:
     inputs:
@@ -22,7 +24,7 @@ on:
       per_job: { description: "抽幀每台幾幀（切成多台平行）", required: false, default: "4" }
 
 permissions:
-  contents: write   # publish job 要推 ci/frames/<slug>-<run_number> 孤兒分支
+  contents: write   # publish job 要推 ci/frames/<slug>-<run_id> 孤兒分支
 
 concurrency:
   group: tech-checks-${{ inputs.slug }}-${{ inputs.stage }}
@@ -39,6 +41,7 @@ jobs:
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
       frames: ${{ steps.m.outputs.frames }}
+      sha: ${{ steps.m.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,6 +50,7 @@ jobs:
       - id: m
         run: |
           set -e
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           [ -f videos/$S/script.json ] || { echo "::error::${{ inputs.ref }} 沒有 videos/$S/script.json"; exit 1; }
           python3 - "${{ inputs.frames }}" "${{ inputs.per_job }}" >> "$GITHUB_OUTPUT" <<'PY'
           import json, os, re, sys
@@ -348,7 +352,7 @@ jobs:
       - name: 結論
         run: '[ "$RC" = 0 ] || exit 1'
 
-  # 發佈：把這次的輸出（gates、frames、video-*）推到孤兒分支 ci/frames/<slug>-<run_number>，只放這次輸出；關卡失敗也照推
+  # 發佈：把這次的輸出（gates、frames、video-*）推到孤兒分支 ci/frames/<slug>-<run_id>，只放這次輸出；關卡失敗也照推
   publish:
     needs: [plan, gates, frames, sheet, video]
     if: always() && needs.plan.result == 'success'
@@ -361,18 +365,18 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: _dl
-      - name: 推到 ci/frames/${{ inputs.slug }}-${{ github.run_number }}
+      - name: 推到 ci/frames/${{ inputs.slug }}-${{ github.run_id }}
         run: |
           set -e
-          B=ci/frames/$S-${{ github.run_number }}
+          B=ci/frames/$S-${{ github.run_id }}
           rm -rf _dl/frames-part-*   # 分台的單幀已收進 frames，不重複放
           ls -R _dl | head -60
           git checkout -q --orphan "$B"; git rm -rq --cached --sparse . ; git config core.sparseCheckout false; git config --unset-all extensions.worktreeConfig || true; rm -f .git/info/sparse-checkout; find . -mindepth 1 -maxdepth 1 ! -name .git ! -name _dl -exec rm -rf {} +
           mv _dl/* . 2>/dev/null || true; rmdir _dl
-          { echo "# tech-checks $S run ${{ github.run_number }}"; echo; echo "- 製作分支：${{ inputs.ref }}"; echo "- stage：${{ inputs.stage }}"
+          { echo "run_id=${{ github.run_id }} run_number=${{ github.run_number }} ref=${{ inputs.ref }} sha=${{ needs.plan.outputs.sha }} frames=${{ needs.plan.outputs.frames }}"; echo; echo "- 製作分支：${{ inputs.ref }}"; echo "- stage：${{ inputs.stage }}"
             echo "- 抽幀：${{ needs.plan.outputs.frames }}"; echo "- 結果：gates=${{ needs.gates.result }} frames=${{ needs.frames.result }} sheet=${{ needs.sheet.result }} video=${{ needs.video.result }}"
             echo "- run：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > README.md
           git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -A; git commit -qm "tech-checks 輸出：$S run ${{ github.run_number }}（${{ inputs.ref }}，${{ inputs.stage }}）[skip ci]"
+          git add -A; git commit -qm "tech-checks 輸出：$S run_id ${{ github.run_id }}（${{ inputs.ref }}，${{ inputs.stage }}）[skip ci]"
           git push -q origin "HEAD:refs/heads/$B"
           echo "## 輸出已推到分支 \`$B\`：git fetch --depth 1 origin $B" >> "$GITHUB_STEP_SUMMARY"
