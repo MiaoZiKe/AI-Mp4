@@ -22,7 +22,7 @@
 | 4 | `python3 scripts/three/pace-check.py tech-type-mobile --profile=v8` | 含停頓字速 4.55–4.85；s1 念完 ≤3.0 秒 |
 | 5 | 依新時間軸重抽各段關鍵幀：`bash videos/tech-type-mobile/run-v8.sh chk <段落> <幀,...>`；另跑 `chk/static-check.py`、`chk/label-check.py`、`chk/frame-check.py` | 卡片／LOGO（s8：念到「聯」才亮、念完 ≥1 秒才換幕）、標籤時間都綁 cue，會跟著移；重核一次 |
 | 6 | `node scripts/three/tech-preflight.mjs tech-type-mobile --stage=render` | 要有 docs/reviews/<日期>-tech-type-mobile.md 獨立審片（≥8 分）與 tts-pitch.json 音高紀錄才會過 |
-| 7 | commit＋push（timeline.json、storyboard.json、script.json、tts-pitch.json）；`bash scripts/three/push-render-assets.sh tech-type-mobile v1` | src/、scripts/ 不能有沒 commit 的改動；HEAD 要已在遠端；素材推到 renders/series2 的 assets/tech-type-mobile/ |
+| 7 | commit＋push（timeline.json、storyboard.json、script.json、tts-pitch.json）；**渲染前一定先跑** `bash scripts/three/push-render-assets.sh tech-type-mobile <ver>`，把 public/audio/tech-type-mobile/ 推到素材分支（render-chunks 才找得到音檔；12-11 主控） | src/、scripts/ 不能有沒 commit 的改動；HEAD 要已在遠端；素材推到 renders/series2 的 assets/tech-type-mobile/ |
 | 8 | `gh api -X POST repos/MiaoZiKe/ai-mp4/actions/workflows/render-chunks.yml/dispatches -f ref=main -f 'inputs[slug]=tech-type-mobile' -f 'inputs[ver]=v1' -f 'inputs[audio]=cloud'` | 16 台分段渲染＋雲端混片尾音；成品在 artifact，<99MB 也推到 renders/series2 |
 | 9 | 下載成品，驗：md5、秒數、撕裂幀 0、無聲 >1 秒 0、奇偶、響度；抽格對照封面與 s1 原句 | 只交整支有旁白的影片＋HTML 報告 |
 

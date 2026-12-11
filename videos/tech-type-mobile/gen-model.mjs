@@ -384,7 +384,7 @@ const ids = (pre) => parts.filter((q) => q.layer === "dDie" && q.id.startsWith(p
 actions.dLitCpu = { type: "pulse", parts: [...ids("dBig"), ...ids("dLit")], color: "lampR", glow: 0.9, freq: 1.0, halo: 0 };
 actions.dLitArt = { type: "pulse", parts: [...ids("dGpu"), ...ids("dIsp")], color: "icScrC", glow: 0.9, freq: 1.0, halo: 0 };
 actions.dLitMdm = { type: "pulse", parts: [...ids("dMdm")], color: "lampG", glow: 0.9, freq: 1.0, halo: 0 };
-const hop = (pts, rate = 2.2) => ({ type: "flow", layer: "dDie", path: pts.map(([x, z]) => [R2(DX + x), R2(DT + 0.3), z]), n: 2, size: 0.26, shape: "dot", rate, color: "sigC", track: false, rim: "#FFFFFF", rimScale: 1.4 });   // 約 20px＋白框
+const hop = (pts, rate = 2.2) => ({ type: "flow", layer: "dDie", path: pts.map(([x, z]) => [R2(DX + x), R2(DT + 0.3), z]), n: 2, size: 0.45, shape: "dot", rate, color: "sigC", track: false, rim: "#FFFFFF", rimScale: 1.4 });   // 12-11 配音後 s3 末段 0.26 只有約 12px → 0.45（≥20px）＋白框
 actions.dHop1 = hop([[-3.0, -2.8], [-1.2, -2.8], [-1.2, -1.6]]);          // 大核 → 快取
 actions.dHop2 = hop([[0.4, -1.0], [2.2, -1.0]]);                          // 快取 → GPU
 actions.dHop3 = hop([[2.0, 1.6], [0.0, 0.9], [-0.6, 0.9]]);               // ISP → 快取
