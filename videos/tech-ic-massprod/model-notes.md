@@ -1,6 +1,6 @@
 # tech-ic-massprod model 速查（gen-model.mjs 產生，勿手改）
 
-零件 1500、層 200、動作 107、錨點 81。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
+零件 1500、層 200、動作 108、錨點 81。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
 鏡頭建議（info.<站>.CAM：x, y, z, d, elev）；rotate 角度型動作的移動時間＝run 的 ramp 幀數（預設 THEME_3D.ops.ramp），開車、飛檔案建議 ramp 24–45。
 
 ## k｜IC-9 鉤子晶圓（x 600）
@@ -35,9 +35,9 @@
 
 ## p｜IC-9 晶圓測試站（x 728）
 - layers：pFloor、pBase、pChuck、pFrame、pNeedle、pPCB、pStiff、pTester、pOkOff、pOk、pTHead
-- actions：pMeterSwing（轉到 -40° hold）、pScrBlink（閃 2Hz）、pNdlGlow（閃 1.5Hz）、pPogoGlow（閃 1.5Hz）、pOkGlow（穩亮）、pCurA（dot 流）、pCurB（dot 流）、pCurC（dot 流）
+- actions：pMeterSwing（轉到 -40° hold）、pScrBlink（閃 2Hz）、pStiffGlow（閃 1.5Hz）、pNdlGlow（閃 1.5Hz）、pPogoGlow（閃 1.5Hz）、pOkGlow（穩亮）、pCurA（dot 流）、pCurB（dot 流）、pCurC（dot 流）
 - anchors：pStiff、pPCB、pNeedle、pChuck
-- info.P：{"X":728,"NT":2.75,"PCY":2.26,"GAP":0.45,"EXPLODE":{"pStiff":3,"pPCB":2,"pNeedle":1}}
+- info.P：{"X":728,"NT":2.75,"PCY":2.26,"GAP":0.45,"EXPLODE":{"pStiff":3.5,"pPCB":2.5,"pNeedle":1}}
 
 ## j｜IC-8 測試板（x 540）
 - layers：jFloor、jBoard、jPogo、jBoardBot、jBoardTop、jSockLid、jChip、jPow、jLedOff、jLedOnA、jLedOnB、jScreen、jSim、jReal、jDiff、jPrZ、jPrO、jBga、jTopChip、jLine、jProbe、jSheet、jBack、jV0、jV1、jV2、jGate、jGateOk

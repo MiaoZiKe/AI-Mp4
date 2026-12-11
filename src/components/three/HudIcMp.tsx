@@ -195,8 +195,8 @@ const Test: React.FC<P> = ({ o, f, k }) => {
       {live ? [0, 0.2, 0.4, 0.6, 0.8].map((d, i) => { const [qx, qy] = along(PATH, ((ph + d) % 1 + 1) % 1); return <circle key={i} cx={qx} cy={qy} r={8} fill={H.amber} stroke={DARK} strokeWidth={2} />; }) : null}
     </g>
     <text x={110} y={CT + 116} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(ts)}>電源</text>
-    <text x={380} y={CT + 64} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(ts)}>探針</text>
-    <text x={380} y={CT + 132} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(ts)}>晶片</text>
+    <text x={380} y={CT + 78} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(ts)}>探針</text>
+    <text x={380} y={CT + 140} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(ts)}>晶片</text>
     <Lbl x={30} y={CT + 252} t={live ? "碰到焊墊：通了" : "還沒碰到：不通"} a={ts} anchor="start" />
     {/* 流程小字：3D 畫的是切割前的晶圓針測；封裝後還有成品測試 */}
     <text x={400} y={CT + 30} textAnchor="start" style={zh(20, H.text, 700)} opacity={al(ts)}>晶圓切割前先測、封裝後再測</text>

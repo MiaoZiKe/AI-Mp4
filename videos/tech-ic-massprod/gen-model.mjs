@@ -1487,21 +1487,22 @@ BOX("pCabA1", "pTester", PX + 4.4, PX + 5.0, 3.6, 3.8, -0.1, 0.1, "cabR"); BOX("
 BOX("pCabB1", "pTester", PX + 2.85, PX + 5.0, 1.95, 2.05, -0.1, 0.1, "cabK");
 actions.pMeterSwing = { type: "rotate", parts: ["pNeedleM"], axis: [0, 0, 1], pivot: [PX + 6.3, 3.0, 1.93], angle: -40, hold: true };
 actions.pScrBlink = { type: "pulse", parts: ["pScr"], color: "screen", glow: 1.4, freq: 2, halo: 1.2 };
+actions.pStiffGlow = { type: "pulse", parts: ["pStRing", "pStX", "pStZ"], color: "stiffC", glow: 1.5, freq: 1.5, halo: 1.4 };   // 標「補強框」時十字框亮邊
 actions.pNdlGlow = { type: "pulse", parts: ["pNdl", "pHead"], color: "needleG", glow: 1.8, freq: 1.5, halo: 1.6 };   // 拆開時探針單獨亮邊
 actions.pPogoGlow = { type: "pulse", parts: ["pPogo"], color: "padAu", glow: 1.4, freq: 1.5, halo: 1.2 };
 actions.pOkGlow = { type: "pulse", parts: ["pOkL"], color: "lampG", glow: 1.6, steady: true, halo: 1.6 };
 // 電流（只有針碰到焊墊才流）：測試機正極 → 紅線 → 頂板 → 探針卡 → 探針 → 焊墊 → 晶粒內部 → 吸盤接地 → 黑線 → 測試機負極
 // 電流點只走看得到的導線外側（不穿測試頭箱體）：測試機正極 → 紅色電纜（貼電纜前緣 z+0.14）→ 頂板接點；探針（沿針往下）→ 焊墊；吸盤接地 → 黑色電纜 → 測試機負極
-actions.pCurA = { type: "flow", layer: "pTester", path: [[PX + 5.0, 3.7, 0.14], [PX + 4.3, 3.7, 0.14], [PX + 4.3, 4.92, 0.14], [PX + 2.6, 4.92, 0.14]], n: 4, size: 0.16, shape: "dot", rate: 0.9, color: "curC", track: false };
-actions.pCurB = { type: "flow", layer: "pNeedle", path: [[PX + 0.18, NT + 0.8, 0.18], [PX + 0.18, NT, 0.18], [PX + 0.18, PCY + 0.04, 0.18]], n: 3, size: 0.12, shape: "dot", rate: 1.0, color: "curC", track: false };
-actions.pCurC = { type: "flow", layer: "pTester", path: [[PX + 2.85, 2.0, 0.14], [PX + 5.0, 2.0, 0.14]], n: 3, size: 0.16, shape: "dot", rate: 0.9, color: "curC", track: false };
+actions.pCurA = { type: "flow", layer: "pTester", path: [[PX + 5.0, 3.7, 0.14], [PX + 4.3, 3.7, 0.14], [PX + 4.3, 4.92, 0.14], [PX + 2.6, 4.92, 0.14]], n: 8, size: 0.11, shape: "dot", rate: 0.9, color: "curC", track: false };
+actions.pCurB = { type: "flow", layer: "pNeedle", path: [[PX + 0.18, NT + 0.8, 0.18], [PX + 0.18, NT, 0.18], [PX + 0.18, PCY + 0.04, 0.18]], n: 3, size: 0.09, shape: "dot", rate: 1.0, color: "curC", track: false };
+actions.pCurC = { type: "flow", layer: "pTester", path: [[PX + 2.85, 2.0, 0.14], [PX + 5.0, 2.0, 0.14]], n: 5, size: 0.11, shape: "dot", rate: 0.9, color: "curC", track: false };
 // 測試頭（組好時壓在探針卡上方，經彈簧針塔接電路板；拆解期間抬走淡出）＋機械臂接到測試機
 LAY("pTHead", [6.4, 5, PX, 0]);
 BOX("pTH", "pTHead", PX - 3.0, PX + 3.0, NT + 1.75, NT + 3.6, -2.4, 2.4, "machD"); EDGE("pTH", "pTHead", PX - 3.0, PX + 3.0, NT + 1.75, NT + 3.6, -2.4, 2.4);
 VC("pTower", "pTHead", 1.2, NT + 1.35, NT + 1.75, "steel2", { x: PX, z: 0 });
 PA("pTHFin", "pTHead", "box", [0.08, 1.4, 4.4], Array.from({ length: 7 }, (_, i) => [R2(PX - 2.4 + i * 0.8), R2(NT + 2.7), 0]), "steel");
 BOX("pArm", "pTHead", PX + 3.0, PX + 5.4, NT + 2.6, NT + 3.0, -0.4, 0.4, "steel2"); BOX("pArmV", "pTHead", PX + 5.1, PX + 5.5, 4.2, NT + 3.0, -0.4, 0.4, "steel2");
-info.P = { X: PX, NT, PCY, GAP, EXPLODE: { pStiff: 3.0, pPCB: 2.0, pNeedle: 1.0 } };
+info.P = { X: PX, NT, PCY, GAP, EXPLODE: { pStiff: 3.5, pPCB: 2.5, pNeedle: 1.0 } };   // seg4 r3：電路板多抬 0.5，標「探針」時針不被板擋
 Object.assign(anchors, {
   pStiff: A("pStiff", [PX - 3.0, NT + 1.2, 0], -60, 0), pPCB: A("pPCB", [PX - 3.3, NT + 0.95, 0], -60, 0), pNeedle: A("pNeedle", [PX - 0.9, NT + 0.4, 0], -60, 0), pChuck: A("pChuck", [PX - 1.6, PCY + 0.04, 1.4], -60, 0),
 });

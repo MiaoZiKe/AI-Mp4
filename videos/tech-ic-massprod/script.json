@@ -3853,24 +3853,28 @@
      {
       "layer": "pStiff",
       "at": "s4:start+94",
+      "until": "s4:start+184",
       "dur": 8,
-      "dy": 3
+      "dy": 3.5
      },
      {
       "layer": "pPCB",
       "at": "s4:start+94",
+      "until": "s4:start+184",
       "dur": 8,
-      "dy": 2
+      "dy": 2.5
      },
      {
       "layer": "pNeedle",
       "at": "s4:start+94",
+      "until": "s4:start+184",
       "dur": 8,
       "dy": 1
      },
      {
       "layer": "pFrame",
       "at": "s4:start+94",
+      "until": "s4:start+184",
       "dur": 8,
       "opacity": 0.12
      },
@@ -3900,6 +3904,13 @@
       "until": "s10:start+400",
       "dur": 6,
       "dy": -0.45
+     },
+     {
+      "layer": "pChuck",
+      "at": "s4:start+194",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": 0.45
      },
      {
       "layer": "pChuck",
@@ -4703,6 +4714,24 @@
       "until": "start+94"
      },
      {
+      "id": "pCurA",
+      "at": "start+200",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
+      "id": "pCurB",
+      "at": "start+200",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
+      "id": "pCurC",
+      "at": "start+200",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
       "id": "pMeterSwing",
       "at": "start+72",
       "ramp": 14,
@@ -4731,6 +4760,18 @@
       "at": "start+108",
       "ramp": 12,
       "until": "start+153"
+     },
+     {
+      "id": "pStiffGlow",
+      "at": "start+2",
+      "ramp": 12,
+      "until": "start+47"
+     },
+     {
+      "id": "pPogoGlow",
+      "at": "start+200",
+      "ramp": 12,
+      "until": "s5:start"
      }
     ],
     "labels": [
@@ -4744,7 +4785,7 @@
       "cut": true,
       "xy": [
        420,
-       226
+       218
       ]
      },
      {
@@ -4757,7 +4798,7 @@
       "cut": true,
       "xy": [
        420,
-       226
+       218
       ]
      },
      {
@@ -4830,7 +4871,7 @@
         "at": "bulb"
        },
        "touch": {
-        "at": "start+70"
+        "at": "start+72"
        },
        "ok": {
         "at": "start+84"

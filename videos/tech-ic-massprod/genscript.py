@@ -269,27 +269,29 @@ S4X2, S4Y2, S4D2, S4E2 = 726.0, 0.8, 41.0, 36  # 拆開全景
 #   62–70 吸盤上升、探針碰到焊墊（接觸前不通電）；72 起電流沿 紅色電纜→探針→焊墊→吸盤接地→黑色電纜 流動、量測表指針擺到綠區；84 合格綠燈（跟「每顆通電測過」同步）
 #   標籤「電路板」50–95（彈簧針圈亮）；92 測試頭抬走淡出、94 吸盤退下、探針卡沿軸拆開（補強框 +3.0、電路板 +2.0、探針頭 +1.0），鏡頭拉到全景
 #   標籤「探針」108–153（針單獨亮邊）、「晶粒焊墊」156–201（晶圓左側、引線短）；拆開後吸盤逐顆換位（每顆都測）
+#   184–192 探針卡三層沿軸組回（念「才能出貨」）；194–200 吸盤再頂上去、探針再壓一次，電流再流、彈簧針圈亮
 #   2D 卡：0–56 切割→封裝（一句帶過、示意）；56 起 測試電路圖（碰到才通；燈泡要接通後才亮）＋流程小字「切割前先在晶圓上測一次，封裝後再測」
 S4 = lambda n: f"s4:start{n:+d}"
 PI = I["P"]; PX = PI["X"]
-for l_, dy_ in PI["EXPLODE"].items(): VIS.append({"layer": l_, "at": S4(94), "dur": 8, "dy": dy_})
-VIS.append({"layer": "pFrame", "at": S4(94), "dur": 8, "opacity": 0.12})
+for l_, dy_ in PI["EXPLODE"].items(): VIS.append({"layer": l_, "at": S4(94), "until": S4(184), "dur": 8, "dy": dy_})
+VIS.append({"layer": "pFrame", "at": S4(94), "until": S4(184), "dur": 8, "opacity": 0.12})
 VIS.append({"layer": "pTHead", "at": S4(-2), "dur": 1, "opacity": 0.3})              # 通電那段測試頭半透明：看得到探針壓焊墊
 VIS.append({"layer": "pTHead", "at": S4(92), "dur": 8, "dy": 4.0, "opacity": 0.0})   # 測完抬走淡出，接著拆探針卡
 mv(["pChuck"], S4(62), 8, dy=PI["GAP"])                  # 吸盤上升，焊墊碰到針尖
 mv(["pChuck"], S4(94), 6, dy=-PI["GAP"])                 # 測完退下
+mv(["pChuck"], S4(194), 6, dy=PI["GAP"])                 # 組回後再頂上去壓一次（念「才能出貨」）
 # 拆開期間 XY 台帶吸盤逐顆換位（每 24 幀一格、最後回原點）：交代「每顆」都要測
 for t_, (dx_, dz_) in zip(range(108, 200, 24), [(0.66, 0), (0, 0.66), (-0.66, 0), (0, -0.66)]): mv(["pChuck"], S4(t_), 8, dx=dx_, dz=dz_)
 swap("pOk", T0, S4(84), 2); gone("pOkOff", S4(84), 2)
-PXY = {"pStiff": [420, 226], "pPCB": [420, 226], "pNeedle": [216, 700], "pChuck": [216, 860]}   # 推近時標籤放頁首下、機台上方空帶；拆開後放晶圓左側
+PXY = {"pStiff": [420, 218], "pPCB": [420, 218], "pNeedle": [216, 700], "pChuck": [216, 860]}   # 推近時標籤放頁首下、機台上方空帶；拆開後放晶圓左側
 P["s4"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
  "shot": [shot("start-1", S4X, S4Y, S4D, S4E, 1), shot("start+94", S4X2, S4Y2, S4D2, S4E2, 12)],
- "run": [run(a_, "start+72", "start+94") for a_ in ("pCurA", "pCurB", "pCurC")] + [run("pMeterSwing", "start+72", "s10:start+300", ramp=14), run("pOkGlow", "start+84", "s5:start"), run("pScrBlink", "start", "s5:start"),
-         run("pPogoGlow", "start+50", "start+95"), run("pNdlGlow", "start+108", "start+153")],
+ "run": [run(a_, "start+72", "start+94") for a_ in ("pCurA", "pCurB", "pCurC")] + [run(a_, "start+200", "s5:start") for a_ in ("pCurA", "pCurB", "pCurC")] + [run("pMeterSwing", "start+72", "s10:start+300", ramp=14), run("pOkGlow", "start+84", "s5:start"), run("pScrBlink", "start", "s5:start"),
+         run("pPogoGlow", "start+50", "start+95"), run("pNdlGlow", "start+108", "start+153"), run("pStiffGlow", "start+2", "start+47"), run("pPogoGlow", "start+200", "s5:start")],
  "labels": [lab("pStiff", "補強框", "Stiffener", "amber", "start+2", "start+47", xy=PXY["pStiff"]), lab("pPCB", "電路板", "Probe card PCB", "blue", "start+50", "start+95", xy=PXY["pPCB"]),
             lab("pNeedle", "探針", "Probe needles", "coral", "start+108", "start+153", xy=PXY["pNeedle"]), lab("pChuck", "晶粒焊墊", "Die pads", "blue", "start+156", "start+201", xy=PXY["pChuck"])],
  "overlay": [card("s4", "mp-dice", "切割、封裝", "示意", {"dice": "dice", "pkg": "pkg"}, at="start", until="start+56"),
-             card("s4", "mp-test", "通電測試：碰到才通", "示意", {"test": "test", "bulb": "bulb", "touch": "start+70", "ok": "start+84", "ship": "ship"}, at="start+56")]}
+             card("s4", "mp-test", "通電測試：碰到才通", "示意", {"test": "test", "bulb": "bulb", "touch": "start+72", "ok": "start+84", "ship": "ship"}, at="start+56")]}
 for sid_ in ["s5", "s6", "s8"]:   # 全景：曝光機＋左右晶圓盒
     P[sid_] = {"zoom": [{"to": next(s["beat"] for s in scenes if s["id"] == sid_), "at": CC, "dur": 1}],
                "shot": [shot("start", LX, 7.5, 62.0, 18, 1), shot("start+45", LX, 7.0, 56.0, 18, 90)], "run": [], "labels": [], "overlay": []}
