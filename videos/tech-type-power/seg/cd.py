@@ -39,8 +39,7 @@ DIM = float(os.environ.get("CD_DIM", "0.55"))   # r4（美編必改 4）：高�
 
 def groups(G, ALL):   # G＝[(動作, 描邊層, 本組層, 起, 迄)]：描邊只在本組時段出現；其他組的層同時段降透明
     rr = []
-    for act, ols, lays, a, b in G:
-        rr.append(run(act, a, b, ramp=4))
+    for act, ols, lays, a, b in G:   # r5：r4 抽幀發光仍把零件染黃 → 不跑發光動作，只留原色＋描邊＋其他組降透明
         for ol in ols: VIS.append(hid(ol, T0, a, 1)); VIS.append(hid(ol, b, FAR, 1))
         for l in ALL:
             if l not in lays: VIS.append(hid(l, a, b, 4, DIM))
