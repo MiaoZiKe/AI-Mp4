@@ -25,7 +25,7 @@ export type PartDef = {
   /** poly（2026/11/24 tech-mask2 地圖）：平面多邊形 [[u, v], …]（已置中），沿 z 擠出 size[2] 厚；size[0]／size[1]＝外接框（版面檢查用）。躺平用 rot [-90, 0, 0]（v＝−z） */
   pts?: number[][];
   size: number[]; r?: number; wall?: number; bevel?: number;
-  pos?: number[]; rot?: number[]; scale?: number[];
+  pos?: number[]; rot?: number[]; scale?: number[]; yaw?: number;
   /** 同一個零件複製到多個位置（[x, y] 或 [x, y, z]，加在 pos 上）；grid＝排成 nx×ny 的陣列 */
   at?: number[][]; grid?: { n: [number, number]; step: [number, number] };
   mat: string;
@@ -154,6 +154,8 @@ export const buildGeo = (p: PartDef): THREE.BufferGeometry => {
   let g = baseGeo(p);
   if (p.scale) { g.scale(p.scale[0], p.scale[1], p.scale[2]); g.computeVertexNormals(); }
   if (p.rot) { const d = Math.PI / 180; g.rotateX(p.rot[0] * d); g.rotateY(p.rot[1] * d); g.rotateZ(p.rot[2] * d); }
+  // 2026/12/11 tech-type-ai：yaw（度）＝在 rot 之後再繞世界 y 軸轉（整件斜擺成 3/4 視角；pos／at 由 gen-model 自己轉好）
+  if ((p as any).yaw) g.rotateY(((p as any).yaw * Math.PI) / 180);
   const copies: number[][] = [...(p.at ?? [])];
   if (p.grid) { const [nx, ny] = p.grid.n, [sx, sy] = p.grid.step; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) copies.push([(i - (nx - 1) / 2) * sx, (j - (ny - 1) / 2) * sy]); }
   if (copies.length) {

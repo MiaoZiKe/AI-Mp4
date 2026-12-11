@@ -12,3 +12,7 @@
     - 抽幀：out-preview/tech-type-ai/A（f0、15、30、50、75、100）、B（f125–f690 共 14 張）＋A_sheet.png、B_sheet.png。
     - 待改：s4 舉手在縮圖上不夠明顯（可放大手或降仰角）；s5 下方空、左排隊卡拉很長；HBM 依 objects.md 要畫「並排」在中介層上（s6）。
     - 重跑：`export NODE_USE_ENV_PROXY=1; python3 videos/tech-type-ai/genscript.py && node scripts/three/silent-timeline.mjs tech-type-ai && python3 videos/tech-type-ai/genscript.py`；抽幀 `node scripts/three/frames-dump.mjs tech-type-ai <dir> <幀> --scale 0.5`。
+  - 12-11 11:xx CHK r1 必改（chk/A.md、B.md）一次修完：
+    - A：顯示卡改 3/4 斜擺（gen-model YAW=48°，model.ts 新增零件欄位 yaw＝rot 之後再繞世界 y 軸轉）→ 放大且整張入鏡（x99–991）；手機晶片往鏡頭靠放大＋發光；f75 起冷風點展開到整個扇面（kAirFan）＋晶片白光脈衝（kSocBeat）；標籤移到右上空處、短引線接風扇上緣；扇葉加 −25° 迎風角（前緣朝 +z），轉向繞 −z 軸＝正面看順時針，每幀 13.2°（<半個葉距 20°，視覺轉向＝實際轉向），氣流朝 −z 進鰭片，一致。
+    - B：C 格＝4 拍（mPair 每拍亮 A(i,k)、B(k,j)；第 4 拍後才寫入 C；電路卡暫存器 4 格累加、寫入時歸零、資料點 Q→C 格）；回授分叉統一 x=760＋實心接點；背景格降成暗底淡灰閃；小學生 5 排前大後小、橘色手、每排晚 4 幀波浪舉手＝核心 5 組同步亮；s5 加光帶橫掃、排隊縮成 8 張、鏡頭放大；左上小標只留中文 34px（英文等寬字拿掉）；各幕鏡頭讓出上方 y≤395 標籤帶，標籤不壓物件。
+    - 新自動檢查：`node videos/tech-type-ai/label-object-check.mjs`（layout-check 的標籤框 × rect-probe 各層 3D 投影框，交疊 >3% 標籤面積＝error）。修前 6/10 張壓件，修後 0/10。

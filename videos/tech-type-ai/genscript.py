@@ -154,29 +154,38 @@ P = {}
 K, MM, N, PP, Q = INFO["K"], INFO["M"], INFO["N"], INFO["P"], INFO["Q"]
 
 # ═════ A 段 s1：第 0 幀就有主視覺＋大字；手機晶片從前方縮到左上、顯示卡從右滑入、風扇已在轉 ═════
-arrive("kPhone", "s1:start-12", 30, rebound=0, dx=4.6, dy=-5.2, dz=7.0)
+arrive("kPhone", "s1:start-12", 30, rebound=0, dx=3.6, dy=-4.6, dz=5.0)
 arrive("kCard", "s1:start-8", 30, dx=10.0)
 FAN = lambda at, until: [run("kFanSpinL", at, until, ramp=1), run("kFanSpinR", at, until, ramp=1), run("kAirInL", at, until, ramp=1), run("kAirInR", at, until, ramp=1), run("kAirOutL", at, until, ramp=1), run("kAirOutR", at, until, ramp=1)]
 KXc, KYc = K["CX"] - 1.0, K["CY"] + 2.4
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", KXc, KYc, 56.0, 8, 1), shot("start+20", KXc - 0.3, KYc - 0.1, 54.0, 9, 50), shot("gpu-6", KXc + 0.4, KYc - 0.3, 51.5, 11, 40)],
- "run": FAN("start-30", "s2:start") + [run("kSocGlow", "start-30", "s2:start", ramp=1)],
- "labels": [lab("kFan", "風扇把風吹進散熱鰭片", "Fans push air through the fins", "blue", "phone", "s1:end-2", xy=[540, 1290])],
+ "shot": [shot("start-30", KXc + 1.0, KYc - 0.6, 49.0, 10, 1), shot("start+20", KXc + 0.8, KYc - 0.6, 48.0, 11, 50), shot("gpu-6", KXc + 1.0, KYc - 0.7, 47.0, 12, 40)],
+ "run": FAN("start-30", "s2:start") + [run("kSocGlow", "start-30", "s2:start", ramp=1), run("kSocBeat", "gpu-8", "s2:start", ramp=3), run("kAirFanL", "gpu-10", "s2:start", ramp=8), run("kAirFanR", "gpu-10", "s2:start", ramp=8)],   # CHK r1：f75 起冷風展開到整個扇面＋晶片脈衝
+ "labels": [lab("kFan", "風扇吹過散熱鰭片", "Fans push air through the fins", "blue", "phone", "s1:end-2", xy=[660, 520])],
  "overlay": []}
 
 # ═════ B 段 s2：矩陣相乘，每拍亮 A 一列＋B 一行、C 一格；下方乘加單元電路圖同一拍跑一格；念到「成千上萬」拉遠成上萬格 ═════
-BEATS = [f"start+{4 + 14 * b}" for b in range(4)] + [f"start+{60 + 6 * b}" for b in range(12)]
+# CHK r1：一格 C＝A 一列×B 一行＝4 次乘加。C(0,0) 每拍 12 幀慢慢跑、C(0,1) 每拍 6 幀，其後每格 4 幀（每拍 1 幀，拉遠時快轉）；第 4 拍做完才寫入 C
+BEATS, WRITES = [], []
+for c in range(16):
+    st = 4 + 12 * 4 if c == 1 else 76 + 4 * (c - 2) if c >= 2 else 4
+    step = 12 if c == 0 else 6 if c == 1 else 1
+    BEATS += [f"start+{st + step * k}" for k in range(4)]; WRITES.append(f"start+{st + step * 4}")
 runs2 = []
-for b, at in enumerate(BEATS):
-    i, j = divmod(b, 4); nx = BEATS[b + 1] if b + 1 < len(BEATS) else at_off(at, 6)
-    runs2 += [run(f"mHit{i}{j}", at, nx, ramp=3), run(f"mC{i}{j}On", at_off(at, 2), "s3:start", ramp=4)]
+for c in range(16):
+    i, j = divmod(c, 4)
+    if c < 2:
+        for k in range(4):
+            b = 4 * c + k; runs2.append(run(f"mPair{i}{j}{k}", BEATS[b], BEATS[b + 1] if b + 1 < len(BEATS) else WRITES[c], ramp=2))
+    else: runs2.append(run(f"mHit{i}{j}", BEATS[4 * c], WRITES[c], ramp=1))
+    runs2.append(run(f"mC{i}{j}On", WRITES[c], "s3:start", ramp=3))
 pop("mGrid", "s2:tenk-6", 14)
 MX_, MY_ = MM["X"], MM["Y"]
 P["s2"] = {"zoom": [{"to": "mac", "at": C, "dur": 1}],
- "shot": [shot("start", MX_, MY_ - 2.0, 38.0, 4, 1), shot("start+22", MX_ + 0.2, MY_ - 2.0, 36.0, 6, 46), shot("tenk-6", MX_, MY_ - 3, 80.0, 8, 50), shot("s2:end-30", MX_ + 1.5, MY_ - 3, 76.0, 10, 30)],
+ "shot": [shot("start", MX_, MY_ - 1.1, 38.0, 4, 1), shot("start+22", MX_ + 0.2, MY_ - 1.1, 36.5, 6, 46), shot("tenk-6", MX_, MY_ - 2.5, 80.0, 8, 50), shot("s2:end-30", MX_ + 1.5, MY_ - 2.5, 76.0, 10, 30)],
  "run": runs2 + [run("mGridGlowA", "tenk", "s3:start"), run("mGridGlowB", "tenk+6", "s3:start")],
- "labels": [lab("mC", "每亮一格＝一次乘加", "One cell = one multiply-add", "amber", "start+8", "tenk-6", xy=[540, 330])],
- "overlay": [card("s2", "ta-mac", "乘加單元電路圖", "示意", dict({"t0": "start"}, **{f"b{k}": v for k, v in enumerate(BEATS)}, mul="mul", add="add", tenk="tenk"), at="start", until="s3:voice-3")]}
+ "labels": [lab("mC", "一格＝一串乘加", "One cell = a chain of multiply-adds", "amber", "start+8", "tenk-6", xy=[540, 330])],
+ "overlay": [card("s2", "ta-mac", "乘加單元電路圖", "示意", dict({"t0": "start"}, **{f"b{k}": v for k, v in enumerate(BEATS)}, **{f"w{k}": v for k, v in enumerate(WRITES)}, mul="mul", add="add", tenk="tenk"), at="start", until="s3:voice-3")]}
 
 # ═════ s3：CPU 晶粒，少數大核心；題目卡排隊一張張進，進一張亮一個核心 ═════
 NX_ = N["X"]; NB = [f"s3:start+{8 + 16 * b}" for b in range(N["NQ"])]   # 位移寫在 s1 的 props.shift，一律帶幕名
@@ -185,8 +194,9 @@ for q in range(N["NQ"]):
     for b in range(q + 1): move(f"nQ{q}", NB[b], 10, dz=-N["NQS"])
     swap(f"nQ{q}", at_off(NB[q], 9), FAR, 4)
     runs3.append(run(f"{N['CORES'][q % 8]}Glow", at_off(NB[q], 10), at_off(NB[q], 40), ramp=4))
+gone("nProfArmUp", T0)   # 教授不舉手（只有放下的手）
 P["s3"] = {"zoom": [{"to": "cpu", "at": C, "dur": 1}],
- "shot": [shot("start", NX_, 0.0, 46.0, 54, 1), shot("start+50", NX_ + 0.5, 0.0, 44.0, 53, 50), shot("start+100", NX_ + 0.8, 0.0, 45.0, 52, 60)],
+ "shot": [shot("start", NX_, 2.5, 47.0, 54, 1), shot("start+50", NX_ + 0.5, 2.5, 46.0, 53, 50), shot("start+100", NX_ + 0.8, 2.5, 46.5, 52, 60)],
  "run": runs3,
  "labels": [lab("nCore", "大核心：什麼都會", "Big cores: can do anything", "amber", "cpu", at_off("s3:cpu", 50), xy=[540, 330]), lab("nProf", "幾位教授", "A few professors", "blue", at_off("s3:cpu", 54), "few-8", xy=[540, 330]),
             lab("nQueue", "題目一張張排隊進", "Problems queue one by one", "coral", "few-3", "s3:end-1", xy=[540, 1280])],
@@ -195,16 +205,19 @@ P["s3"] = {"zoom": [{"to": "cpu", "at": C, "dur": 1}],
 # ═════ s4：GPU 晶粒，上千小核心；操場小學生舉手與核心同步亮 ═════
 PX_ = PP["X"]
 # 舉手：核心 pulse 1 Hz（run 起算第 7–22 幀最亮）→ 同一窗內 ArmUp 顯示、ArmDn 隱藏，其餘時間相反
-UPW = [(at_off("s4:all-10", 30 * k + 7), at_off("s4:all-10", 30 * k + 22)) for k in range(8)]
-prev = T0
-for a, b in UPW:
-    VIS.append(hid("pKidArmUp", prev, a, 2)); VIS.append(hid("pKidArmDn", a, b, 2)); prev = b
-VIS.append(hid("pKidArmUp", prev, FAR, 2))
+# CHK r1：波浪式——第 g 排（後→前）與第 g 組核心晚 g×4 幀；核心 pulse 1 Hz（run 起算第 7–22 幀最亮）＝該排舉手窗
+WAVE = 4
+for g in range(5):
+    g0 = at_off("s4:all-10", g * WAVE); prev = T0
+    for k in range(8):
+        a, b = at_off(g0, 30 * k + 7), at_off(g0, 30 * k + 22)
+        VIS.append(hid(f"pKid{g}ArmUp", prev, a, 2)); VIS.append(hid(f"pKid{g}ArmDn", a, b, 2)); prev = b
+    VIS.append(hid(f"pKid{g}ArmUp", prev, FAR, 2))
 P["s4"] = {"zoom": [{"to": "gpu", "at": C, "dur": 1}],
- "shot": [shot("start", PX_, -1.0, 44.0, 62, 1), shot("start+48", PX_, 0.0, 52.0, 62, 50), shot("all-14", PX_, 0.0, 54.0, 64, 50), shot("s4:end-20", PX_ + 0.6, 0.0, 52.0, 64, 30)],
- "run": [run("pCoreGlow", "all-10", "s5:start", ramp=1)],
+ "shot": [shot("start", PX_, 3.8, 56.0, 62, 1), shot("start+48", PX_, 3.8, 57.5, 62, 50), shot("all-14", PX_, 3.8, 58.0, 63, 50), shot("s4:end-20", PX_ + 0.6, 3.8, 57.0, 63, 30)],
+ "run": [run(f"pCoreGlow{g}", at_off("all-10", g * WAVE), "s5:start", ramp=1) for g in range(5)],
  "labels": [lab("pDie", "上千個小核心", "Thousands of small cores", "amber", "gpu+6", at_off("s4:gpu", 52), xy=[540, 330]), lab("pKid", "一操場小學生", "A playground of kids", "blue", "kids", "all-12", xy=[540, 330]),
-            lab("pKid", "同時舉手＝同時開工", "All hands up = all start at once", "coral", "all-10", "s4:end-1", xy=[540, 330])],
+            lab("pKid", "舉手＝同時開工", "All hands up = all start at once", "coral", "all-10", "s4:end-1", xy=[540, 330])],
  "overlay": []}
 
 # ═════ s5：同一批題目，左排隊慢慢做、右一次清空（無數字）═════
@@ -216,10 +229,11 @@ for q, at in enumerate(QB):
     runs5.append(run(f"qCore{q % 4}Glow", at_off(at, 8), at_off(at, 22), ramp=3))
     pop(f"qPL{q}", at_off(at, 9), 4)
 for q in range(7, 10): pop(f"qPL{q}", FAR, 1)
-swap("qPile", "s5:kids", FAR, 5)
+swap("qPile", "s5:kids+5", FAR, 4)
+pop("qSweep", "s5:kids-1", 2); move("qSweep", "s5:kids", 14, dx=7.6); gone("qSweep", "s5:kids+16", 3)   # CHK r1：一次清空＝光帶橫掃
 for s in range(10): pop(f"qPR{s}", at_off("s5:kids", 2 + s), 3)
 P["s5"] = {"zoom": [{"to": "par", "at": C, "dur": 1}],
- "shot": [shot("start", Q["X"], 0.8, 46.0, 58, 1), shot("start+60", Q["X"], 0.8, 44.0, 59, 60), shot("kids+10", Q["X"] + 0.3, 0.8, 43.0, 60, 45)],
+ "shot": [shot("start", Q["X"], 2.3, 43.5, 70, 1), shot("start+60", Q["X"], 2.3, 43.0, 71, 60), shot("kids+10", Q["X"] + 0.2, 2.3, 42.5, 72, 45)],
  "run": runs5 + [run("qCoreGlow", "kids", "s6:start", ramp=3)],
  "labels": [lab("qL", "排隊，一題一題做", "Queued, one at a time", "amber", "start+8", "kids-4", xy=[540, 330]), lab("qR", "一次全部做完", "All done at once", "coral", "kids", "s5:end-2", xy=[540, 330])],
  "overlay": []}
@@ -240,7 +254,8 @@ for sid_, v_ in P.items():
 for sc in scenes:
     if sc["id"] in P: sc["props"].update(P[sc["id"]])
 scenes[0]["props"]["shift"] = VIS
-lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": ""}
+lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": "",   # CHK r1：左上小標只留中文（34px），英文等寬小字拿掉
+     "_en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": ""}
 levels = [lv("hook", "顯示卡？", "GPU", "5 m", "1 m"), lv("mac", "乘加", "MULTIPLY-ADD", "3 m", "1 m"), lv("cpu", "教授", "CPU", "3 m", "1 m"), lv("gpu", "小學生", "GPU", "3 m", "1 m"),
           lv("par", "平行", "PARALLEL", "3 m", "1 m"), lv("pkg", "封裝", "PACKAGE", "3 m", "1 m"), lv("pwr", "供電散熱", "POWER + COOLING", "3 m", "1 m"), lv("asic", "訂製", "CUSTOM", "3 m", "1 m"),
           lv("tw", "設計服務", "DESIGN SERVICE", "3 m", "1 m"), lv("tease", "電壓？", "VOLTAGE", "3 m", "1 m"), lv("cta", "AI晶片", "NEXT", "3 m", "1 m"), lv("end", "AI晶片", "AI CHIP", "5 m", "1 m")]
