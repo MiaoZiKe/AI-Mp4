@@ -109,3 +109,13 @@
   - r3 抽幀：Actions run 48750534598（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48750534598，sha 09556a7 相符）→ out-preview/tech-type-power/ef/r11（含審查指定 f914、1064、1094、1124、1304、1334、1394、1454、1544、1574、1784、1814）。
 - 12-11 終審（拆開、組回各停 ≥1 秒）：s9 時序改為 wash−9 起 16 幀拆開（1491–1507）→ 拆開停 1.1 秒 → spin−12 起 16 幀組回（1540–1556）→ 組好停 1.03 秒 → who−8 問號彈出（1587，彈完 1597 到換幕 1643＝1.53 秒，不加新元素）。
   拆開提早後「電已送到」標籤放不滿 60 幀，拿掉（2D 卡「電源 已到 ✓」＋電源燈綠已交代）；「進水閥皮帶馬達」1491–1556（拆開到組好）。只改 seg/ef.py。
+
+## 合併與成片（12-11 主控合併，v1 有聲成片）
+- 合併：claude/tech-type-power 依序合併 `-ab`（ac90c49）、`-cd`（fb00b5c）、`-ef`（0c5b8c8）；HANDOFF 三小節全保留；產出檔衝突不手合，照 SEGMENTS.md 跑 `bash videos/tech-type-power/run-v8.sh gen` 重產（配音時間軸 65.50 秒＝1965 幀不動，未跑 silent）。A＋B 終審紀錄 r3（工作區未 commit 版）一併收進 chk/AB-art.md；CD／EF 的 chk 工作區版本與分支相同。合併 commit 7e46c31。
+- 寬度檢查升成全片：`seg/cd-width-check.mjs`＋`seg/cd-width-entry.ts` 搬成 `videos/tech-type-power/width-check.mjs`＋`width-entry.ts`，預設查 0～總幀數、第一個非 `--` 參數當 slug；放在 `videos/<slug>/*-check.mjs` ＝ tech-checks 的 gates 自動跑（同 subject-check）。全片 0 段（門檻 45%、連續 ≥15 幀），無需改畫面。
+- 全片關卡（7e46c31，配音時間軸）：hook-gate 過、validate 0 error（373 warning）、layout-check 0 error（含步調）、card-overlap 0（Actions）、label-object-check 全片 0／0／0、--gap 0 段、--pipes 0 條不過、subject-check 0、width-check 0、pace v9p 過（念完到換幕 1.10–1.17 秒，atempo 1.0）。
+- 抽幀自查：Actions run 48753799273（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48753799273，sha 7e46c31 相符，關卡全 ✅）→ out-preview/tech-type-power/merge/r1（每幕中間＋換幕前後各一幀，35 幀＋sheet.png）。f884、f493–f508 無骨架佔位殘留（無「段 C／D 估位卡」、無黃方塊）。
+- 渲染：素材 `push-render-assets.sh tech-type-power v1`（meta src 7e46c31、1965 幀）→ render-chunks run 48754408622（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48754408622，audio=cloud）→ renders/series2 分支 `renders/tech-type-power.v1.mp4`。
+  - 注意：本機 origin/renders/series2 追蹤 ref 曾被 `--depth 1` 抓過，push-render-assets.sh 的 fetch 會 non-fast-forward 靜默失敗（-q）；先 `git update-ref -d refs/remotes/origin/renders/series2` 再跑。誤觸的舊素材渲染 run 48754251742 已取消。
+- 有聲檢查：tech-checks voiced run 48755929804（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48755929804）全綠：gates 全 ✅、flicker 過、torn 撕裂 0 幀、meta md5 ad6e4c40671831b31d00b14c02e6f6ad／65.50 秒／1965 幀、pace v9p 過 → out-preview/tech-type-power/merge/voiced。
+- 本機成品：out-preview/tech-type-power/tech-type-power.v1.mp4（28 MB，h264＋aac 48k 雙聲道，平均音量 −19.4 dB）；代表幀同資料夾 tech-type-power.v1-{s1-f66,s3-f411,s4-explode-f630,s5-circuit-f800,s8-logo-f1400,endcard-f1930}.png。
