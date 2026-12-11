@@ -160,9 +160,11 @@ const Dice: React.FC<P> = ({ o, f, k }) => {
     {[0, 1, 2, 3].map((i) => <rect key={i} x={360 + (i % 2) * (60 + 20 * sep)} y={CT + 50 + Math.floor(i / 2) * (60 + 20 * sep)} width={52} height={52} fill="#8796B4" stroke={DARK} strokeWidth={2} opacity={al(d)} />)}
     <Lbl x={430} y={CT + 246} t="一顆顆晶粒" a={d} anchor="middle" />
     <Arr x1={540} y={CT + 105} x2={620} c={STEEL} w={6} />
-    <g opacity={al(pk)}><rect x={650} y={CT + 40} width={130} height={130} fill={NAVY} stroke={DARK} strokeWidth={3} />
-      {[0, 1, 2, 3, 4].map((i) => <g key={i}><rect x={662 + i * 24} y={CT + 26} width={10} height={14} fill={GOLD} /><rect x={662 + i * 24} y={CT + 170} width={10} height={14} fill={GOLD} /></g>)}
-      <circle cx={668} cy={CT + 58} r={6} fill="#FFFFFF" /></g>
+    {/* 封裝成一顆（側視）：黑色封膠＋綠色基板＋底部一排錫球（與 IC-8 A1 同款球腳封裝） */}
+    <g opacity={al(pk)}><rect x={650} y={CT + 62} width={130} height={56} fill={NAVY} stroke={DARK} strokeWidth={3} />
+      <rect x={642} y={CT + 118} width={146} height={16} fill="#2F7A4A" stroke={DARK} strokeWidth={2} />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => <circle key={i} cx={658 + i * 19} cy={CT + 144} r={8} fill="#C9CED6" stroke={DARK} strokeWidth={2} />)}
+      <circle cx={666} cy={CT + 78} r={6} fill="#FFFFFF" /></g>
     <Lbl x={715} y={CT + 246} t="封裝成一顆" a={pk} anchor="middle" />
   </Sv></Card>);
 };
@@ -196,6 +198,8 @@ const Test: React.FC<P> = ({ o, f, k }) => {
     <text x={380} y={CT + 64} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(ts)}>探針</text>
     <text x={380} y={CT + 132} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(ts)}>晶片</text>
     <Lbl x={30} y={CT + 252} t={live ? "碰到焊墊：通了" : "還沒碰到：不通"} a={ts} anchor="start" />
+    {/* 流程小字：3D 畫的是切割前的晶圓針測；封裝後還有成品測試 */}
+    <text x={400} y={CT + 30} textAnchor="start" style={zh(20, H.text, 700)} opacity={al(ts)}>晶圓切割前先測、封裝後再測</text>
     {/* 量測表 */}
     <g opacity={al(ts)}><path d={`M500,${CT + 150} A70,70 0 0 1 640,${CT + 150}`} fill="#FFFFFF" stroke={DARK} strokeWidth={4} />
       <path d={`M601,${CT + 96} A70,70 0 0 1 640,${CT + 150}`} fill="none" stroke={GREEN} strokeWidth={8} />
@@ -204,10 +208,10 @@ const Test: React.FC<P> = ({ o, f, k }) => {
     <Check x={570} y={CT + 196} a={okk} />
     <Lbl x={570} y={CT + 252} t="量測合格" a={okk} anchor="middle" />
     {/* 燈泡點一下 */}
-    <g opacity={al(bl)}><circle cx={820} cy={CT + 80} r={46} fill={bl > 0.5 ? "#FFE58A" : "#FFFFFF"} stroke={DARK} strokeWidth={4} />
-      {bl > 0.5 ? [0, 45, 90, 135, 180, 225, 270, 315].map((a) => <line key={a} x1={820 + 56 * Math.cos((a * Math.PI) / 180)} y1={CT + 80 + 56 * Math.sin((a * Math.PI) / 180)} x2={820 + 70 * Math.cos((a * Math.PI) / 180)} y2={CT + 80 + 70 * Math.sin((a * Math.PI) / 180)} stroke={GOLD} strokeWidth={5} />) : null}
-      <rect x={798} y={CT + 126} width={44} height={36} fill={STEEL} stroke={DARK} strokeWidth={3} /></g>
-    <Lbl x={820} y={CT + 252} t="燈泡點一下" a={bl} anchor="middle" />
+    <g opacity={al(bl)}><circle cx={850} cy={CT + 80} r={46} fill={bl > 0.5 && live ? "#FFE58A" : "#FFFFFF"} stroke={DARK} strokeWidth={4} />
+      {bl > 0.5 && live ? [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map((a) => <line key={a} x1={850 + 56 * Math.cos((a * Math.PI) / 180)} y1={CT + 80 + 56 * Math.sin((a * Math.PI) / 180)} x2={850 + 70 * Math.cos((a * Math.PI) / 180)} y2={CT + 80 + 70 * Math.sin((a * Math.PI) / 180)} stroke={GOLD} strokeWidth={5} />) : null}
+      <rect x={828} y={CT + 126} width={44} height={36} fill={STEEL} stroke={DARK} strokeWidth={3} /></g>
+    <Lbl x={850} y={CT + 252} t="燈泡點一下" a={bl} anchor="middle" />
   </Sv></Card>);
 };
 export const IcMpSection: React.FC<P> = (p) => {

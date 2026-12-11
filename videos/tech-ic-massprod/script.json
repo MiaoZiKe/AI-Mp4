@@ -3852,99 +3852,93 @@
      },
      {
       "layer": "pStiff",
-      "at": "s4:start+2",
-      "until": "s4:start+150",
+      "at": "s4:start+94",
       "dur": 8,
       "dy": 3
      },
      {
       "layer": "pPCB",
-      "at": "s4:start+2",
-      "until": "s4:start+150",
+      "at": "s4:start+94",
       "dur": 8,
       "dy": 2
      },
      {
       "layer": "pNeedle",
-      "at": "s4:start+2",
-      "until": "s4:start+150",
+      "at": "s4:start+94",
       "dur": 8,
       "dy": 1
      },
      {
       "layer": "pFrame",
-      "at": "s4:start+2",
-      "until": "s4:start+158",
+      "at": "s4:start+94",
       "dur": 8,
       "opacity": 0.12
      },
      {
       "layer": "pTHead",
       "at": "s4:start-2",
-      "until": "s4:start+156",
+      "dur": 1,
+      "opacity": 0.3
+     },
+     {
+      "layer": "pTHead",
+      "at": "s4:start+92",
       "dur": 8,
       "dy": 4.0,
       "opacity": 0.0
      },
      {
       "layer": "pChuck",
-      "at": "s4:start+20",
+      "at": "s4:start+62",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dy": 0.45
+     },
+     {
+      "layer": "pChuck",
+      "at": "s4:start+94",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.45
+     },
+     {
+      "layer": "pChuck",
+      "at": "s4:start+108",
       "until": "s10:start+400",
       "dur": 8,
       "dx": 0.66
      },
      {
       "layer": "pChuck",
-      "at": "s4:start+44",
+      "at": "s4:start+132",
       "until": "s10:start+400",
       "dur": 8,
       "dz": 0.66
      },
      {
       "layer": "pChuck",
-      "at": "s4:start+68",
+      "at": "s4:start+156",
       "until": "s10:start+400",
       "dur": 8,
       "dx": -0.66
      },
      {
       "layer": "pChuck",
-      "at": "s4:start+92",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": -0.66
-     },
-     {
-      "layer": "pChuck",
-      "at": "s4:start+116",
+      "at": "s4:start+180",
       "until": "s10:start+400",
       "dur": 8,
       "dz": -0.66
      },
      {
-      "layer": "pChuck",
-      "at": "s4:start+140",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dx": 0.66
-     },
-     {
-      "layer": "pChuck",
-      "at": "s4:start+166",
-      "until": "s10:start+400",
-      "dur": 8,
-      "dy": 0.45
-     },
-     {
       "layer": "pOk",
       "at": "s1:start-40",
-      "until": "s4:start+186",
+      "until": "s4:start+84",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "pOkOff",
-      "at": "s4:start+186",
+      "at": "s4:start+84",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 2
@@ -4175,7 +4169,7 @@
       "cut": true,
       "xy": [
        200,
-       290
+       302
       ]
      }
     ],
@@ -4476,6 +4470,12 @@
       "until": "s4:start"
      },
      {
+      "id": "oAir3",
+      "at": "start",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
       "id": "oAirF0",
       "at": "start",
       "ramp": 12,
@@ -4489,6 +4489,12 @@
      },
      {
       "id": "oAirF2",
+      "at": "start",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "oAirF3",
       "at": "start",
       "ramp": 12,
       "until": "s4:start"
@@ -4663,48 +4669,48 @@
      {
       "at": "start-1",
       "dur": 1,
+      "x": 730.0,
+      "y": 2.3,
+      "d": 32.0,
+      "elev": 8
+     },
+     {
+      "at": "start+94",
+      "dur": 12,
       "x": 726.0,
       "y": 0.8,
       "d": 41.0,
       "elev": 36
-     },
-     {
-      "at": "start+160",
-      "dur": 10,
-      "x": 729.5,
-      "y": 1.2,
-      "d": 30.0,
-      "elev": 12
      }
     ],
     "run": [
      {
       "id": "pCurA",
-      "at": "start+176",
+      "at": "start+72",
       "ramp": 12,
-      "until": "s5:start"
+      "until": "start+94"
      },
      {
       "id": "pCurB",
-      "at": "start+176",
+      "at": "start+72",
       "ramp": 12,
-      "until": "s5:start"
+      "until": "start+94"
      },
      {
       "id": "pCurC",
-      "at": "start+176",
+      "at": "start+72",
       "ramp": 12,
-      "until": "s5:start"
+      "until": "start+94"
      },
      {
       "id": "pMeterSwing",
-      "at": "start+176",
+      "at": "start+72",
       "ramp": 14,
       "until": "s10:start+300"
      },
      {
       "id": "pOkGlow",
-      "at": "start+186",
+      "at": "start+84",
       "ramp": 12,
       "until": "s5:start"
      },
@@ -4716,9 +4722,15 @@
      },
      {
       "id": "pPogoGlow",
-      "at": "start+64",
+      "at": "start+50",
       "ramp": 12,
-      "until": "start+109"
+      "until": "start+95"
+     },
+     {
+      "id": "pNdlGlow",
+      "at": "start+108",
+      "ramp": 12,
+      "until": "start+153"
      }
     ],
     "labels": [
@@ -4727,12 +4739,12 @@
       "text": "補強框",
       "en": "Stiffener",
       "color": "amber",
-      "at": "start+16",
-      "until": "start+61",
+      "at": "start+2",
+      "until": "start+47",
       "cut": true,
       "xy": [
-       216,
-       330
+       400,
+       250
       ]
      },
      {
@@ -4740,12 +4752,12 @@
       "text": "電路板",
       "en": "Probe card PCB",
       "color": "blue",
-      "at": "start+64",
-      "until": "start+109",
+      "at": "start+50",
+      "until": "start+95",
       "cut": true,
       "xy": [
-       230,
-       520
+       400,
+       250
       ]
      },
      {
@@ -4753,8 +4765,8 @@
       "text": "探針",
       "en": "Probe needles",
       "color": "coral",
-      "at": "start+112",
-      "until": "start+157",
+      "at": "start+108",
+      "until": "start+153",
       "cut": true,
       "xy": [
        216,
@@ -4770,8 +4782,8 @@
       "until": "start+201",
       "cut": true,
       "xy": [
-       350,
-       190
+       216,
+       860
       ]
      }
     ],
@@ -4780,7 +4792,7 @@
       "type": "section",
       "kind": "mp-dice",
       "at": "start",
-      "until": "start+78",
+      "until": "start+56",
       "x": 64,
       "y": 1096,
       "w": 952,
@@ -4801,7 +4813,7 @@
      {
       "type": "section",
       "kind": "mp-test",
-      "at": "start+78",
+      "at": "start+56",
       "until": "s5:voice-3",
       "x": 64,
       "y": 1096,
@@ -4818,10 +4830,10 @@
         "at": "bulb"
        },
        "touch": {
-        "at": "start+174"
+        "at": "start+70"
        },
        "ok": {
-        "at": "start+186"
+        "at": "start+84"
        },
        "ship": {
         "at": "ship"

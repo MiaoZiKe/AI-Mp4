@@ -2,7 +2,7 @@
 // 標籤／蓋章壓到模型、兩張卡同時出現又重疊、內容超出安全區、內容底部太高（下方空白太多）、小字太小、片尾卡太短。
 import { buildModel, stateAt } from "../../src/components/three/engine";
 import { endNextBox, endCommentTail, ENDNEXT, rulerLen, zoomAt, meters as metersOf, cardRect, centerOf, endcardGeom, endcardTimes, visibleMain, hit, area, hookRect, hudReserved, planHud, stampRect, textW, visible, zoomKeys, ENDCARD_SETTLED, ENDCARD, METER_H, type Rect } from "../../src/components/three/hudLayout";
-import { setHudLayout, setHudSkin, H } from "../../src/components/three/hudSkin";
+import { setHudLayout, setHudSkin, H, sm } from "../../src/components/three/hudSkin";
 import { cameraFor, projectPoint } from "../../src/components/three/engine";
 import { EASE, tween } from "../../src/components/anim";
 
@@ -120,6 +120,7 @@ export const check = (script: any) => {
   const bands = L.BAND_TOP ? hudReserved(L) : [];
   const HE = hud.layout === "fill" ? "E" : "W";
   const ymd = String(script.asOf ?? "").split(/[\/-]/).map(Number), LE = ymd.length === 3 && ymd[0] * 10000 + ymd[1] * 100 + ymd[2] >= 20261121 ? "E" : "W";
+  const CE = ymd.length === 3 && ymd[0] * 10000 + ymd[1] * 100 + ymd[2] >= 20261211 ? "E" : "W";
   let occl = 0;
   for (let f = 0; f < total; f++) {
     const s = stateAt(m, f); let main = visibleMain(plan.mainAt(f), L, !plan.is3D(f)), mr = plan.is3D(f) ? main : null;
@@ -133,9 +134,13 @@ export const check = (script: any) => {
     for (const [id, d] of meters) { const op = s.ops[id]; if (op && op.k > 0.15) items.push({ name: `儀表「${d.label}」`, r: { x0: d.x!, y0: d.y!, x1: d.x! + (d.w ?? 330), y1: d.y! + METER_H }, kind: "meter" }); }
     if (m.hook && f < hookOut + 8) items.push({ name: "鉤子大字", r: hookRect(m.hook as any, L), kind: "hook" });
     const hudItems = bands.map((r, i) => ({ name: i ? "HUD 讀數（下帶：尺標、示意圖標示）" : "HUD 讀數（上帶：層級、倍率、FIELD）", r, kind: "hud" }));
+    // 2026/12/11 IC-9 段落 4：3D 標籤壓到舞台左上的段名角標（「測試 TEST」）時 layout-check 沒抓到、靠看圖才發現 → 段名角標（含底板，照 Hud.tsx 同一套寬度算）列為障礙物；asOf 12/11 以後的片 error、舊片 warning
+    const chipLv = zoomAt(hud, keys, f).level ?? hud.levels[0], chipW = Math.max([...(chipLv.label ?? "")].length * H.font.px.label, (chipLv.en ?? "").length * sm(H.font.px.readout) * 0.62) + 44;
+    const chip = L.BAND_TOP ? { x0: L.X + 14, y0: L.STAGE_TOP + 12, x1: L.X + 14 + chipW, y1: L.STAGE_TOP + 104 } : { x0: L.X + 10, y0: L.STAGE_TOP + 24, x1: L.X + 350, y1: L.STAGE_TOP + 124 };
     for (const it of items) {
       if (it.r.x0 < SAFE.x0 - 1 || it.r.x1 > SAFE.x1 + 1 || it.r.y0 < SAFE.y0 || it.r.y1 > SAFE.y1) add(`E|安全區|${it.name} 超出安全區`, f);
       if (it.kind !== "card" && it.r.y1 > L.CAP_TOP + 2) add(`E|字幕|${it.name} 壓到字幕框`, f);
+      if (it.kind !== "card" && it.kind !== "hook" && hit(it.r, chip)) add(`${CE}|頁首段名|${it.name} 壓到舞台左上的段名角標「${chipLv.label ?? ""}」`, f);
       
     }
     // 主素材遮擋（2026/11/15 Andy：「避免中間重要的素材被遮擋」；v6 改兩級）：蓋到主素材「中央區域」（寬高各取中間一半）→ error；只蓋到外圈邊緣（>5%）→ warning。
