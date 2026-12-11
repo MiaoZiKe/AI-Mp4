@@ -6,7 +6,7 @@ ROWS：念稿列（念稿一字不改照 script.md）。STA：本段站別時間
   s1 第 0 幀＝剖開的反應腔正在噴 A 氣體（橙色細粒子層流）＋大字＋kicker＋五大 LOGO 列＋問號（as-ab-five）；鏡頭整幕不動（關鍵畫面 ≥1.5 秒）。
   s2 切到機台正面慢推向 ASM 銘板（LOGO 原檔貼圖＋荷蘭國旗）＋2D 名牌卡（LOGO＋荷蘭國旗＋先藝科技，as-ab-name）；不放 3D 標籤。
   s3 切到深溝剖面：small 起兩邊膜一步一步長（一般鍍膜：口厚底薄、溝口外凸｜原子層：處處一樣厚），粒子落下；
-     標籤「口厚底薄」small+30→trench、「處處一樣厚」trench+2→end+6；2D 卡 as-ab-trench 兩欄厚度條依拍點亮。
+     標籤「口厚底薄」small+6→atom+8、「處處一樣厚」atom+10→XC（12-12 配音版 trench 起只剩 50 幀，提前）；2D 卡 as-ab-trench 兩欄厚度條依拍點亮。
   r3（審片 r2）：拆開／分組／組回整段從 s5:gasA 往回推（見下方 SPLIT／JOIN／HOLD0）：XC 切回反應腔（機櫃淡出）→ X0 拆開 6 幀到位 → 停 30 幀 → 4 組各 60 幀
      （3D 高亮＋2D 零件表，一次一組：①上蓋與噴淋頭＋射頻（噴淋頭翻 65° 露孔）②晶座往前下拉出（加熱絲、升降銷）③氣體源與快速閥 ④抽氣與真空（晶座組先退回，露出腔底抽氣管→蝶閥→幫浦））
      → R＝gasA−6 組回 6 幀，gasA 到位起噴 A 氣體 → 停到 SW＝ABEND−12 → 12 幀剖切面掃過 → ABEND＝s5:stick+34 段 C／D 接。
@@ -93,8 +93,8 @@ for k in range(4):
 P["s3"] = {"zoom": [{"to": "why", "at": C, "dur": 1}, {"to": "explode", "at": XC, "dur": 1}],
  "shot": cut_drift("start", TR1, TR2, 150) + hold(XC, 200, WIDE) + [shot(at_off(R, -k), *WIDE, 1) for k in range(150, -1, -2)] + [shot(at_off(R, 1), *CLOSE, 14)],
  "run": [run(f, at_off("s3:small", -6), XC, ramp=6) for f in [a for a in MODEL["actions"] if a.startswith("bDep")]],
- "labels": [lab("bL", "口厚底薄", "Thick top, thin bottom", "amber", "small+30", "trench", xy=[380, 400]),
-            lab("bR", "處處一樣厚", "Equally thick everywhere", "amber", "trench+2", XC, xy=[750, 400])],
+ "labels": [lab("bL", "口厚底薄", "Thick top, thin bottom", "amber", "small+6", "atom+8", xy=[380, 400]),
+            lab("bR", "處處一樣厚", "Equally thick everywhere", "amber", "atom+10", XC, xy=[750, 400])],
  "overlay": [card("s3", "as-ab-trench", "深溝鍍膜比一比", "示意", {"g": "small-4", "l": "small+30", "r": "trench+2"}, at="start+2", until=XC, y=1150, h=216)]}
 
 # ═════ s4 爆炸四組 → 組回 → A 氣體噴下（跨進 s5 開頭，停到 ABEND）═════
