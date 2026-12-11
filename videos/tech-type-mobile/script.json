@@ -761,6 +761,62 @@
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 6
+     },
+     {
+      "layer": "hT0",
+      "at": "s1:start-40",
+      "until": "s6:hot+0",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "hT1",
+      "at": "s1:start-40",
+      "until": "s6:hot+6",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "hT2",
+      "at": "s1:start-40",
+      "until": "s6:hot+12",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "hT3",
+      "at": "s1:start-40",
+      "until": "s6:hot+18",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "hT4",
+      "at": "s1:start-40",
+      "until": "s6:hot+24",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "hT5",
+      "at": "s1:start-40",
+      "until": "s6:hot+30",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "hT5",
+      "at": "s6:slow+14",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "hT4",
+      "at": "s6:slow+22",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
      }
     ]
    },
@@ -1668,25 +1724,181 @@
     ],
     "shot": [
      {
-      "at": "start",
+      "at": "start-2",
       "dur": 1,
-      "x": 0.0,
-      "y": 1.6,
-      "d": 42.7,
-      "elev": 58
+      "x": 250,
+      "y": 2.0,
+      "d": 30,
+      "elev": 10
+     },
+     {
+      "at": "hot-8",
+      "dur": 1,
+      "x": 180,
+      "y": 3.6,
+      "d": 52.0,
+      "elev": 10.0
+     },
+     {
+      "at": "slow-4",
+      "dur": 40,
+      "x": 180,
+      "y": 3.6,
+      "d": 49.4,
+      "elev": 10.0
      }
     ],
     "run": [
      {
-      "id": "aSocGlow",
-      "at": "start",
-      "ramp": 12,
+      "id": "hHotSoc",
+      "at": "hot-6",
+      "ramp": 6,
+      "until": "slow"
+     },
+     {
+      "id": "hWarmSoc",
+      "at": "slow",
+      "ramp": 10,
+      "until": "s7:start"
+     },
+     {
+      "id": "hHotTim",
+      "at": "hot+4",
+      "ramp": 6,
+      "until": "slow+20"
+     },
+     {
+      "id": "hHotSh",
+      "at": "hot+8",
+      "ramp": 6,
+      "until": "slow+20"
+     },
+     {
+      "id": "hHotVc",
+      "at": "hot+12",
+      "ramp": 6,
+      "until": "slow+24"
+     },
+     {
+      "id": "hHotFr",
+      "at": "hot+18",
+      "ramp": 8,
+      "until": "slow+12"
+     },
+     {
+      "id": "hHotCase",
+      "at": "hot+24",
+      "ramp": 8,
+      "until": "slow+12"
+     },
+     {
+      "id": "hVapL",
+      "at": "hot+12",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "hVapR",
+      "at": "hot+12",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "hLiqL",
+      "at": "hot+18",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "hLiqR",
+      "at": "hot+18",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "hNeedleDown",
+      "at": "slow",
+      "ramp": 20
+     },
+     {
+      "id": "hAir0",
+      "at": "hot+28",
+      "ramp": 8,
+      "until": "s7:start"
+     },
+     {
+      "id": "hAir1",
+      "at": "hot+31",
+      "ramp": 8,
+      "until": "s7:start"
+     },
+     {
+      "id": "hAir2",
+      "at": "hot+34",
+      "ramp": 8,
+      "until": "s7:start"
+     },
+     {
+      "id": "hAir3",
+      "at": "hot+37",
+      "ramp": 8,
+      "until": "s7:start"
+     },
+     {
+      "id": "hAir4",
+      "at": "hot+40",
+      "ramp": 8,
       "until": "s7:start"
      }
     ],
-    "labels": [],
-    "overlay": [],
-    "_佔位": "段落 B–H 尚未製作"
+    "labels": [
+     {
+      "part": "hVc",
+      "text": "均溫板（示意）",
+      "en": "Vapor chamber",
+      "color": "amber",
+      "at": "hot+10",
+      "until": "hot+55",
+      "cut": true,
+      "xy": [
+       540,
+       450
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tm-circuit",
+      "at": "start",
+      "until": "hot-8",
+      "x": 64,
+      "y": 330,
+      "w": 952,
+      "h": 800,
+      "avoid": false,
+      "title": "電從電池進來，分成好幾路",
+      "tag": "示意電路圖",
+      "cut": true,
+      "t": {
+       "in": {
+        "at": "in"
+       },
+       "split": {
+        "at": "split"
+       },
+       "low": {
+        "at": "split+22"
+       },
+       "work": {
+        "at": "work"
+       },
+       "nf": {
+        "at": "work+30"
+       }
+      }
+     }
+    ]
    },
    "durationSec": 7.82,
    "holdSec": 0.55,

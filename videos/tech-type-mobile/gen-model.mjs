@@ -344,7 +344,7 @@ Object.assign(materials, { dieBase: M("std", "dieBase", { rough: 0.35, metal: 0.
   zMdm: M("std", "zoneMdm", { rough: 0.4, metal: 0.3 }), zMc: M("std", "zoneMc", { rough: 0.4, metal: 0.5 }), zOth: M("std", "zoneOth", { rough: 0.5, metal: 0.3 }), cellL: M("std", "steel2", { rough: 0.3, metal: 0.6 }) });
 LAY("dFloor", [40, 30, DX, 0], true);
 BOX("dFloorTop", "dFloor", DX - 30, DX + 30, -0.62, -0.56, -20, 20, "desk");
-for (let k = 0; k < 4; k++) SLAB(`dShadow${k}`, "dFloor", DX + 0.3, 0.3, 17 - k * 0.6, 17 - k * 0.6, -0.55 + k * 0.003, -0.548 + k * 0.003, 1.2 - k * 0.2, "shadow");
+for (let k = 0; k < 4; k++) SLAB(`dShadow${k}`, "dFloor", DX + 0.3, 0.3, (17 - k * 0.6) * 0.96, (17 - k * 0.6) * 0.96, -0.55 + k * 0.003, -0.548 + k * 0.003, 1.2 - k * 0.2, "shadow");
 LAY("dDie", [12, 12, DX, 0]);
 BOX("dSub", "dDie", DX - 6.7, DX + 6.7, -0.5, -0.05, -6.7, 6.7, "sub");                        // 封裝基板
 PA("dSubCap", "dDie", "box", [0.5, 0.18, 0.28], Array.from({ length: 10 }, (_, i) => [DX - 6.0 + (i % 5) * 0.55, 0.04, i < 5 ? -6.35 : 6.35]), "capB");   // 基板上的去耦電容
@@ -500,11 +500,59 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
   actions.dSwScroll = { type: "pulse", parts: ["dSwCard0", "dSwCard1", "dSwCard2"], color: "taskS", glow: 0.8, freq: 2.0, halo: 0 };
   actions.dBattWarn = { type: "pulse", parts: ["dBattCase", "dBattCap"], color: "lampR", glow: 1.0, freq: 3.0, halo: 0.8 };
   const trail = (pts, color) => ({ type: "flow", layer: "dDie", path: pts.map(([x, z]) => [R2(DX + x), R2(T + 0.6), z]), n: 4, size: 0.52, shape: "dot", rate: 1.6, color, track: false, rim: "#FFFFFF", rimScale: 1.3 });
-  actions.dTrailG = trail(PG, "taskG"); actions.dTrailS = trail(PS, "taskS");
+  actions.dTrailG = trail(PG, "taskG"); actions.dTrailS = { ...trail(PS, "taskS"), n: 2 };
   const segs = (pts) => pts.slice(1).map(([x, z], i) => [R2(z - pts[i][1]), R2(x - pts[i][0])]);
   info.D.TASK = { G: segs(PG), S: segs(PS) };   // 任務方塊分段位移 [dz, dx]
   info.D.PATH = { dTaskG: PG, dTaskS: PS };
   Object.assign(anchors, { dBig: A("dDie", [DX - 1.95, DT + 0.12, -3.4], 0, -110), dLit: A("dDie", [DX + 2.09, DT + 0.14, -4.92], 0, -110), dBatt: A("dBatt", [BX2 - 2.2, 0.7, BZ2], 60, 100) });
+}
+
+// ═════ 站 h：散熱堆疊剖面（x 180；s6 後半發燙→降速）：主晶片→導熱膏→屏蔽罩→均溫板（工質蒸發／冷凝／毛細回流）→中框→背蓋→空氣（自然對流上升）；溫度條、時脈錶 ═════
+{
+  const HX = 180, Z0 = -2, Z1 = 0;
+  Object.assign(palette, { vapC: "#E8F4FF", liqC2: "#3A7BD5", t0: "#3B8FE0", t1: "#2FBF71", t2: "#F2B632", t3: "#F08A2B", t4: "#E5602B", t5: "#D9363E", plumeL: "#F7C9A0" });
+  Object.assign(materials, { vapor: M("phys", "vapC", { rough: 0.1, metal: 0, opacity: 0.35, clearcoat: 1 }), wickM: M("std", "cuC", { rough: 0.8, metal: 0.4, tex: "wick", texScale: 0.6 }),
+    ...Object.fromEntries([0, 1, 2, 3, 4, 5].map((k) => [`tb${k}`, M("std", `t${k}`, { emissive: `t${k}`, ei: 0.6, rough: 0.5, metal: 0 })])) });
+  LAY("hFloor", [40, 14, HX, -1], true); BOX("hFloorTop", "hFloor", HX - 30, HX + 30, -1.6, -1.5, -10, 6, "desk");
+  LAY("hSoc", [4, 2, HX, -1]);
+  BOX("hPcb", "hSoc", HX - 6, HX + 6, -1.3, -0.8, Z0, Z1, "pcb"); BOX("hSub", "hSoc", HX - 2.4, HX + 2.4, -0.8, -0.4, Z0, Z1, "sub");
+  PA("hBga", "hSoc", "sphere", [0.12], Array.from({ length: 12 }, (_, i) => [HX - 2.2 + i * 0.4, -0.85, -0.1]), "solder");
+  BOX("hDie", "hSoc", HX - 1.5, HX + 1.5, -0.4, 0.2, Z0, Z1, "si");
+  BOX("hBigCore", "hSoc", HX - 1.3, HX - 0.2, 0.2, 0.24, Z0 + 0.2, Z1 - 0.01, "zCpu");   // 大核所在位置（熱點）
+  LAY("hTim", [4, 2, HX, -1]); BOX("hTimB", "hTim", HX - 1.6, HX + 1.6, 0.2, 0.4, Z0, Z1, "tim");
+  LAY("hShield", [7, 2, HX, -1]); BOX("hShTop", "hShield", HX - 3, HX + 3, 0.4, 0.55, Z0, Z1, "shield");
+  for (const sx of [-1, 1]) BOX(`hShWall${sx}`, "hShield", HX + sx * 3 - 0.08, HX + sx * 3 + 0.08, -0.8, 0.55, Z0, Z1, "shield");
+  LAY("hVc", [11, 2, HX, -1]);   // 均溫板：上下銅殼、內側毛細層、中間蒸氣腔
+  BOX("hVcBot", "hVc", HX - 5.5, HX + 5.5, 0.55, 0.65, Z0, Z1, "cu"); BOX("hVcTop", "hVc", HX - 5.5, HX + 5.5, 1.35, 1.45, Z0, Z1, "cu");
+  BOX("hVcWickB", "hVc", HX - 5.4, HX + 5.4, 0.65, 0.8, Z0, Z1, "wickM"); BOX("hVcWickT", "hVc", HX - 5.4, HX + 5.4, 1.2, 1.35, Z0, Z1, "wickM");
+  BOX("hVcCav", "hVc", HX - 5.4, HX + 5.4, 0.8, 1.2, Z0, Z1 - 0.02, "vapor");
+  for (const sx of [-1, 1]) BOX(`hVcEnd${sx}`, "hVc", HX + sx * 5.5 - 0.1, HX + sx * 5.5 + 0.1, 0.55, 1.45, Z0, Z1, "cu");
+  LAY("hFrame", [14, 2, HX, -1]); BOX("hFrameB", "hFrame", HX - 7, HX + 7, 1.45, 1.95, Z0, Z1, "alu");
+  LAY("hCase", [15, 2, HX, -1]); BOX("hCaseB", "hCase", HX - 7.5, HX + 7.5, 1.95, 2.15, Z0, Z1, "back");
+  // 均溫板內工質：熱端（中央）蒸發 → 蒸氣往兩端 → 冷端冷凝 → 毛細層帶回中央
+  const vf = (pts, color, size, rate) => ({ type: "flow", layer: "hVc", path: pts.map(([x, y]) => [R2(HX + x), y, 0.02]), n: 3, size, shape: "dot", rate, color, track: false, rim: "#FFFFFF", rimScale: 1.3 });
+  actions.hVapL = vf([[-0.3, 1.0], [-5.0, 1.0]], "vapC", 0.3, 0.8); actions.hVapR = vf([[0.3, 1.0], [5.0, 1.0]], "vapC", 0.3, 0.8);
+  actions.hLiqL = vf([[-5.0, 0.72], [-0.4, 0.72]], "liqC2", 0.28, 0.5); actions.hLiqR = vf([[5.0, 0.72], [0.4, 0.72]], "liqC2", 0.28, 0.5);
+  // 熱：由大核往外一層層（顏色由紅到黃，越外越淡）
+  const hp = (parts, color, glow) => ({ type: "pulse", parts, color, glow, freq: 0.02, halo: 0, steady: true });   // 穩定亮（熱圖），不閃
+  actions.hHotSoc = hp(["hDie", "hBigCore"], "t5", 1.0); actions.hWarmSoc = hp(["hDie", "hBigCore"], "t3", 0.45);
+  actions.hHotTim = hp(["hTimB"], "t4", 0.9); actions.hHotSh = hp(["hShTop"], "t4", 0.8); actions.hHotVc = hp(["hVcBot", "hVcTop", "hVcEnd-1", "hVcEnd1"], "t3", 0.8);
+  actions.hHotFr = hp(["hFrameB"], "t2", 0.7); actions.hHotCase = hp(["hCaseB"], "t2", 0.55);
+  // 機殼外熱空氣：細線緩慢上升（自然對流，不畫風扇）
+  for (let k = 0; k < 5; k++) actions[`hAir${k}`] = { type: "flow", layer: "hCase", path: [[R2(HX - 4.9 + k * 1.8), 2.3, -1], [R2(HX - 4.9 + k * 1.8 + (k % 2 ? 0.3 : -0.3)), 5.6, -1]], n: 2, size: 0.32, shape: "arrow", rate: 0.35, color: "plumeL", track: false };
+  // 溫度色階條（右）：六格由下往上依序亮
+  LAY("hTbar", [1.2, 1, HX + 6.8, -1]);
+  P({ id: "hTbarFrame", layer: "hTbar", shape: "ring", size: [1.0, 4.2, 0.2], r: 0.15, wall: 0.1, pos: [HX + 6.8, 4.75, -1], mat: "icInk" });
+  for (let k = 0; k < 6; k++) { LAY(`hT${k}`, [1, 1, HX + 6.8, -1]); BOX(`hTseg${k}`, `hT${k}`, HX + 6.45, HX + 7.15, 2.8 + k * 0.65, 3.35 + k * 0.65, -1.08, -0.92, `tb${k}`); }
+  // 時脈錶（左）：外圈＋刻度＋指針（轉到慢的那一側）
+  LAY("hClock", [3, 1, HX - 6.6, -1]);
+  P({ id: "hClkRing", layer: "hClock", shape: "tube", size: [1.6, 1.4, 0.2], pos: [HX - 6.6, 4.9, -1], mat: "icInk" });
+  P({ id: "hClkFace", layer: "hClock", shape: "cyl", size: [1.4, 0.1], pos: [HX - 6.6, 4.9, -1.05], mat: "paperW" });
+  for (let k = 0; k < 7; k++) { const a = (200 - k * 36.7) * D2R; P({ id: `hClkTick${k}`, layer: "hClock", shape: "box", size: [0.08, 0.3, 0.06], rot: [0, 0, R2(90 - (200 - k * 36.7))], pos: [R2(HX - 6.6 + Math.cos(a) * 1.15), R2(4.9 + Math.sin(a) * 1.15), -0.95], mat: k > 4 ? "taskG" : "icInk" }); }
+  P({ id: "hClkNeedle", layer: "hClock", shape: "box", size: [0.12, 1.1, 0.06], rot: [0, 0, -50], pos: [R2(HX - 6.6 + 0.42), R2(4.9 + 0.35), -0.9], mat: "taskG" });
+  actions.hNeedleDown = { type: "rotate", parts: ["hClkNeedle"], axis: [0, 0, 1], pivot: [HX - 6.6, 4.9, -0.9], angle: 110, hold: true };
+  info.H = { X: HX };
+  Object.assign(anchors, { hVc: A("hVc", [HX + 3.5, 1.0, 0], 60, 110), hSoc: A("hSoc", [HX - 0.75, 0.22, 0], -60, 110) });
 }
 // ═════ 輸出 ═════
 const model = {

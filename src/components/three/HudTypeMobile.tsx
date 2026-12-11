@@ -81,9 +81,56 @@ const Boss: React.FC<P> = ({ o, f, k }) => {
     </g>
   </Sv></Card>);
 };
+// s6 電路圖（佔滿舞台）：電池 → PMIC 降壓（上下兩開關交替、電感、輸出電容）→ 四路開關 → 負載 → 接地回負極。
+// 念到「只給工作中的那一塊」只有大核那一路閉合，電流點沿閉合迴路流；其他三路斷開不流。上下兩開關永遠只有一個導通。
+const Circuit: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 780, Y = CT + 10, a = on(f, T(o, "in")), sp = on(f, T(o, "split")), lo = on(f, T(o, "low")), wk = on(f, T(o, "work")), nf = on(f, T(o, "nf"));
+  const ph = Math.floor((f - T(o, "in")) / 6) % 2 === 0;   // 降壓開關：上管導通（true）／下管導通（false），交替
+  const SWC = (x1: number, y1: number, x2: number, y2: number, closed: boolean, c = DARK) => { const ang = closed ? 0 : -28, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), r = (Math.atan2(dy, dx) * 180) / Math.PI;
+    return <g><circle cx={x1} cy={y1} r={6} fill={c} /><circle cx={x2} cy={y2} r={6} fill="#FFFFFF" stroke={c} strokeWidth={3} />
+      <line x1={x1} y1={y1} x2={x1 + L} y2={y1} stroke={c} strokeWidth={5} transform={`rotate(${r + ang} ${x1} ${y1})`} /></g>; };
+  const wire = (pts: number[][], c = DARK, w = 5, op = 1) => <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={c} strokeWidth={w} opacity={op} strokeLinejoin="round" />;
+  const BR = [["大核", 150, RED], ["小核", 270, CYAN], ["GPU", 390, BLUE], ["數據機", 510, GREEN]] as [string, number, string][];
+  const loop = [[90, Y + 290], [90, Y + 120], [450, Y + 120], [560, Y + 120], [560, Y + 150], [700, Y + 150], [860, Y + 150], [900, Y + 150], [900, Y + 640], [90, Y + 640], [90, Y + 330]];
+  const segL = loop.slice(1).map((p, i) => Math.hypot(p[0] - loop[i][0], p[1] - loop[i][1])), tot = segL.reduce((x, y) => x + y, 0);
+  const at = (u: number) => { let d = (((u % 1) + 1) % 1) * tot; for (let i = 0; i < segL.length; i++) { if (d <= segL[i]) { const q = d / segL[i]; return [loop[i][0] + (loop[i + 1][0] - loop[i][0]) * q, loop[i][1] + (loop[i + 1][1] - loop[i][1]) * q]; } d -= segL[i]; } return loop[0]; };
+  const t0 = T(o, "work"), flowing = wk > 0.5;
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    {/* 電池（長線＝正極） */}
+    <g opacity={al(a)}><line x1={60} y1={Y + 290} x2={120} y2={Y + 290} stroke={DARK} strokeWidth={6} /><line x1={74} y1={Y + 330} x2={106} y2={Y + 330} stroke={DARK} strokeWidth={10} />
+      <text x={130} y={Y + 300} style={zh(36, RED, 900)}>＋</text><text x={130} y={Y + 350} style={zh(36, DARK, 900)}>－</text>
+      <text x={118} y={Y + 410} style={zh(32, H.text, 900)}>電池</text>
+      {wire([[90, Y + 290], [90, Y + 120], [220, Y + 120]])}{wire([[90, Y + 330], [90, Y + 640]])}</g>
+    {/* PMIC 降壓：上開關 S1、下開關 S2（交替）、電感、輸出電容 */}
+    <g opacity={al(a)}>
+      <rect x={200} y={Y + 40} width={290} height={480} fill="none" stroke={STEEL} strokeWidth={3} strokeDasharray="10 8" />
+      <text x={212} y={Y + 30} style={zh(32, H.text, 900)}>PMIC 降壓</text>
+      {SWC(230, Y + 120, 300, Y + 120, ph)}{wire([[300, Y + 120], [330, Y + 120]])}
+      {wire([[330, Y + 120], [330, Y + 330]])}{SWC(330, Y + 330, 330, Y + 400, !ph)}{wire([[330, Y + 400], [330, Y + 640]])}
+      <path d={`M330 ${Y + 120} ${[0, 1, 2, 3].map((j) => `a 15 15 0 0 1 30 0`).join(" ")}`} fill="none" stroke={DARK} strokeWidth={5} />
+      {wire([[450, Y + 120], [470, Y + 120]])}{wire([[450, Y + 120], [450, Y + 300]])}
+      <line x1={420} y1={Y + 300} x2={480} y2={Y + 300} stroke={DARK} strokeWidth={6} /><line x1={420} y1={Y + 318} x2={480} y2={Y + 318} stroke={DARK} strokeWidth={6} />{wire([[450, Y + 318], [450, Y + 640]])}
+      <text x={236} y={Y + 180} style={zh(32, STEEL, 800)}>開關</text><text x={350} y={Y + 100} style={zh(32, STEEL, 800)}>電感</text><text x={492} y={Y + 330} style={zh(32, STEEL, 800)}>電容</text>
+    </g>
+    <g opacity={al(lo)}><rect x={505} y={Y + 46} width={150} height={44} fill="#FFF4DC" stroke={H.amber} strokeWidth={3} /><text x={517} y={Y + 80} style={zh(32, H.text, 900)}>電壓變低</text></g>
+    {/* 四路：開關 → 負載 → 接地 */}
+    <g opacity={al(sp)}>{wire([[470, Y + 120], [560, Y + 120], [560, Y + 510]])}
+      {BR.map(([n, y, c], i) => (<g key={n}>
+        {wire([[560, Y + y], [600, Y + y]])}{SWC(600, Y + y, 660, Y + y, i === 0 && wk > 0.5, i === 0 && wk > 0.5 ? RED : DARK)}{wire([[660, Y + y], [700, Y + y]])}
+        <rect x={700} y={Y + y - 30} width={160} height={88} fill={i === 0 && wk > 0.5 ? "#FFE1E1" : "#FFFFFF"} stroke={c} strokeWidth={4} />
+        <text x={780} y={Y + y + 50} textAnchor="middle" style={zh(32, H.text, 900)}>{n}</text>
+        {wire([[860, Y + y], [900, Y + y]])}</g>))}
+      {wire([[900, Y + 150], [900, Y + 640], [90, Y + 640]])}
+      {[0, 1, 2].map((j) => <line key={j} x1={480 + j * 10} y1={Y + 660 + j * 12} x2={540 - j * 10} y2={Y + 660 + j * 12} stroke={DARK} strokeWidth={5} />)}{wire([[510, Y + 640], [510, Y + 660]])}
+      <text x={560} y={Y + 700} style={zh(32, H.text, 800)}>接地，回到負極</text></g>
+    <g opacity={al(nf)}><text x={100} y={Y + 714} style={zh(32, STEEL, 900)}>其他三路斷開：不流</text></g>
+    {/* 電流點：閉合迴路才流（正極 → 降壓 → 閉合那路 → 負載 → 接地 → 負極） */}
+    {flowing ? [0, 1, 2, 3, 4, 5, 6, 7].map((j) => { const [x, y] = at((f - t0) / 90 + j / 8); return <circle key={j} cx={x} cy={y} r={14} fill={GOLD} stroke="#FFFFFF" strokeWidth={4} />; }) : null}
+  </Sv></Card>);
+};
 const tween01 = (f: number, a: number, d: number) => Math.max(0, Math.min(1, (f - a) / d));
 export const TypeMobileSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
-  const M: Record<string, React.FC<P>> = { "tm-office": Office, "tm-shelf": Shelf, "tm-boss": Boss };
+  const M: Record<string, React.FC<P>> = { "tm-office": Office, "tm-shelf": Shelf, "tm-boss": Boss, "tm-circuit": Circuit };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };
