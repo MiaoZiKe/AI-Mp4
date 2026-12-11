@@ -35,3 +35,4 @@
   - s10 留言卡左上加圖例「青點＝指令、黃點＝電」。
   - 電源管理晶片（s6、s8、s10）發光降到 0.08，保持黑色封裝（與 C／D 段 s4 同為 soc 黑色材質）。
   - assets.md 補 Commons 檔頁網址、公有領域文字標誌與商標屬立錡說明。
+  - 立錡 LOGO 改用官網向量原檔 `public/logos/richtek.svg`（158×19，合併 claude/tech-type-power 93777c9），依新比例排版：LOGO 寬 449px（卡寬 47%）、白底琥珀框置中；png 不再引用；assets.md 出處改立錡官網。

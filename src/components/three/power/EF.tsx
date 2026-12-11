@@ -1,8 +1,8 @@
 // 2026/12/11 tech-type-power 段 E＋F（s6–s10）的 2D 卡（只准改本檔）。kind 一律 tpw-ef-*，在下方 EF 表登記。
 // tpw-ef-gate（s6）：晶粒 5 區狀態表（顏色與 3D 區塊相同）＋每區一個晶片內電源開關符號；busy 大核心、繪圖「忙」，rest 其餘「休息」，unused 相機影像、數據機描邊，off 這兩區開關掀開＝斷電（電流點同時停）。
 // tpw-ef-ana（s7）：左「數位：只有 0／1」方波、右「類比：連續變化」平滑曲線（都往左捲動）；node 起下排「多用最先進製程／不一定要」，exp 起右下換成「更看設計經驗」＋疊層圖示。
-// tpw-ef-co（s8）：立錡公司卡（#146）：官方 LOGO public/logos/richtek.png（目前 128×47 官方檔縮小版，之後同路徑同比例換 312×115 原檔），不改色、100% 不透明；
-//   念到「立錡」前 2 幀（t.rt）從右滑進 6 幀（只位移、不淡入），琥珀粗框＋微放大 3%，亮到卡片收起；LOGO 寬 436px（卡寬 46%），不加其他字；未念到前只有灰虛線空位。不放股票代號。
+// tpw-ef-co（s8）：立錡公司卡（#146）：官方 LOGO public/logos/richtek.svg（立錡官網導覽列向量原檔，158×19），不改色、100% 不透明；
+//   念到「立錡」前 2 幀（t.rt）從右滑進 6 幀（只位移、不淡入），琥珀粗框＋微放大 3%，亮到卡片收起；LOGO 寬 449px（卡寬 47%），不加其他字；未念到前只有灰虛線空位。不放股票代號。
 // tpw-ef-who（s9）：電源 已到 ✓（split）／進水閥 待命（wash）／馬達、滾筒 待命（spin）；who 起大問號彈出。
 // tpw-ef-chat（s10，照 T-2 ta-chat）：留言框打「電源晶片」→ 送出 →「完整解說已傳給你」✓ →「下一集：微控制器」橫條 → mcu 彈跳。
 import React from "react";
@@ -70,12 +70,12 @@ const Ana: React.FC<P> = ({ o, f, k }) => {
 };
 
 // ── s8 立錡公司卡 ──
-// LOGO 檔：logos/richtek.png（目前 128×47；原檔 312×115 同比例，同路徑換檔不用改程式）
-const RT_LOGO = { file: "logos/richtek.png", w: 128, h: 47 };
+// LOGO 檔：logos/richtek.svg（立錡官網導覽列向量原檔，158×19，深藍 #072B61；不改色、100% 不透明）
+const RT_LOGO = { file: "logos/richtek.svg", w: 158, h: 19 };
 const Co: React.FC<P> = ({ o, f, k }) => {
   // r1 審查：LOGO 放大到卡寬 ≥45%、置中；不加黑體「立錡」字樣與晶片列（官方原樣）
   const W = o.w ?? 952, Hh = o.h ?? 300, tr = tt(o, "rt");
-  const lh = 160, lw = Math.round((lh * RT_LOGO.w) / RT_LOGO.h), pw = lw + 120, ph = 204, px = (W - pw) / 2, py = CT + 10;
+  const lh = 54, lw = Math.round((lh * RT_LOGO.w) / RT_LOGO.h), pw = lw + 120, ph = 150, px = (W - pw) / 2, py = CT + 40;
   const u = ease((f - tr) / 6), dx = Math.round(40 * (1 - u)), sc = 1 + 0.03 * u, cx = px + pw / 2, cy = py + ph / 2;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     {f < tr ? <rect x={px} y={py} width={pw} height={ph} fill="none" stroke={STEEL} strokeWidth={2} strokeDasharray="10 8" />

@@ -79,7 +79,7 @@ P["s7"] = {"zoom": [{"to": "analog", "at": C, "dur": 1}],
 
 # ═════ s8 公司卡（rt「立錡」co＋hl、pm「電源管理晶片」）：全幕一鏡不換（第 40 條）═════
 #   3D：手機主機板，電源管理晶片亮（琥珀描邊 pm 起），電流點分三路到處理器、記憶體、相機排線座。
-#   2D 卡 tpw-ef-co：立錡官方 LOGO（public/logos/richtek.png，不改色、100% 不透明），rt 前 2 幀從右滑進（6 幀只位移）＝亮（琥珀粗框＋微放大 3%），亮到卡片收起。不放股票代號。
+#   2D 卡 tpw-ef-co：立錡官方 LOGO（public/logos/richtek.svg 官網向量原檔，不改色、100% 不透明），rt 前 2 幀從右滑進（6 幀只位移）＝亮（琥珀粗框＋微放大 3%），亮到卡片收起。不放股票代號。
 IS = (I_["X"], env("IY0", "-3.4"), env("ID0", "52"), int(env("IE0", "56"))); IS1 = (IS[0] + 0.2, IS[1] + 0.1, IS[2] - 1.0, IS[3] + 1)
 pop("iPmOl", "s8:pm", 4)
 P["s8"] = {"zoom": [{"to": "tw", "at": C, "dur": 1}],
@@ -87,7 +87,7 @@ P["s8"] = {"zoom": [{"to": "tw", "at": C, "dur": 1}],
  "run": [run("iPmOn", "start-2", "s9:start", ramp=4)] + [run(a, "start-2", "s9:start", ramp=3) for a in ["iToSoc", "iToMem", "iToCam", "iRet"]],
  # r1 審查：LOGO 卡亮時不要同時有 3D 標籤 → 本幕不放標籤（處理器／記憶體／相機座晶片面印 CPU／RAM／CAM，屬材質）
  "labels": [],
- "overlay": [card("s8", "tpw-ef-co", "立錡：電源管理晶片", "公司官網", {"rt": "rt-2", "pm": "pm"}, at="start+1", until="s9:start+1", logo="logos/richtek.png")]}
+ "overlay": [card("s8", "tpw-ef-co", "立錡：電源管理晶片", "公司官網", {"rt": "rt-2", "pm": "pm"}, at="start+1", until="s9:start+1", logo="logos/richtek.svg")]}
 
 # ═════ s9 懸念（split「電分好了」、wash「洗衣機」、spin「什麼時候轉」、who「誰在下指令」）═════
 #   3D：洗衣機剖面（正面、右側、頂板半透明）。split 起市電兩條線閃（交流不標方向）、電源燈亮（綠）；spin−32 起前板與滾筒往前滑出（爆炸）露出皮帶與馬達；spin−28 起進水閥、皮帶＋馬達描邊（馬達、滾筒不轉）。
