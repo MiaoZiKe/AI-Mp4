@@ -405,8 +405,8 @@ for (const L of ["iNet", "iCam"]) {
 
 // ═════ 站 p：PoP 堆疊剖面（x 120；s4 書架）：只建後半（z ≤ 0），剖面朝鏡頭；覆晶封裝示意（有機基板＋凸塊；InFO 另一種做法不在此畫）═════
 const PX = 120, PW2 = 7.0;   // 封裝半寬
-Object.assign(palette, { siC: "#5E6B82", moldP: "#3A3F4A", dramDie: "#7C8798", ufC: "#C9B98F", spacerC: "#B8BFC9", wireC: "#E0C068", readC: "#3FC6E0", writeC: "#F2B632" });
-Object.assign(materials, { si: M("std", "siC", { rough: 0.35, metal: 0.55, env: 0.7 }), moldP: M("std", "moldP", { rough: 0.7, metal: 0 }), dramDie: M("std", "dramDie", { rough: 0.35, metal: 0.5, env: 0.6 }), uf: M("std", "ufC", { rough: 0.6, metal: 0 }),
+Object.assign(palette, { siC: "#9AA8C2", moldP: "#4A5670", moldU: "#5A6A8A", dramDie: "#7C8798", ufC: "#C9B98F", spacerC: "#B8BFC9", wireC: "#E0C068", readC: "#3FC6E0", writeC: "#F2B632" });
+Object.assign(materials, { si: M("std", "siC", { rough: 0.35, metal: 0.55, env: 0.7 }), moldP: M("std", "moldP", { rough: 0.7, metal: 0 }), moldU: M("phys", "moldU", { rough: 0.6, metal: 0, opacity: 0.55 }), dramDie: M("std", "dramDie", { rough: 0.35, metal: 0.5, env: 0.6 }), uf: M("std", "ufC", { rough: 0.6, metal: 0 }),
   spacer: M("std", "spacerC", { rough: 0.5, metal: 0.1 }), wire: M("std", "wireC", { rough: 0.3, metal: 0.9, env: 0.8 }), mcGlow: glowM("readC", 0.9, 0.8) });
 LAY("pFloor", [40, 20, PX, -3], true);
 BOX("pFloorTop", "pFloor", PX - 30, PX + 30, -0.62, -0.56, -16, 6, "desk");
@@ -417,16 +417,16 @@ const subLayers = (id, L, x0, x1, y0, y1, z0, n) => {   // 多層有機基板：
 };
 // 主機板（最下）：PCB＋焊墊
 LAY("pPcb", [16, 8, PX, -3]);
-BOX("pPcbB", "pPcb", PX - 8, PX + 8, 0, 0.6, -6.5, 0, "pcb");
+BOX("pPcbB", "pPcb", PX - 7.3, PX + 7.3, 0, 0.6, -6.5, 0, "pcb");
 PA("pPcbPad", "pPcb", "box", [0.5, 0.05, 0.5], Array.from({ length: 9 }, (_, i) => [PX - 5.6 + i * 1.4, 0.62, -0.3]), "padAu");
 // 下層：SoC 封裝＝底部錫球（BGA）→ 有機基板（多層走線）→ 凸塊＋填膠 → 矽晶粒（電路面朝下）→ 中央封膠；邊緣留一圈給上層的錫球
 LAY("pSoc", [14, 7, PX, -3]);
 PA("pBga", "pSoc", "sphere", [0.3], Array.from({ length: 9 }, (_, i) => [PX - 5.6 + i * 1.4, 0.9, -0.3]).concat(Array.from({ length: 9 }, (_, i) => [PX - 5.6 + i * 1.4, 0.9, -1.8])), "solder");
 subLayers("pSs", "pSoc", PX - PW2, PX + PW2, 1.2, 1.9, -6.5, 4);
-PA("pBump", "pSoc", "sphere", [0.09], Array.from({ length: 22 }, (_, i) => [PX - 3.15 + i * 0.3, 2.0, -0.15]), "solder");          // 凸塊（晶粒與基板之間一排小球）
-BOX("pUf", "pSoc", PX - 3.4, PX + 3.4, 1.9, 2.1, -5.5, 0, "uf");                                                                    // 填膠
-BOX("pDie", "pSoc", PX - 3.3, PX + 3.3, 2.1, 2.65, -5.4, 0, "si");                                                                  // 矽晶粒
-BOX("pMc", "pSoc", PX - 3.2, PX - 1.8, 2.1, 2.22, -0.4, 0.02, "mcGlow");                                                            // 記憶體控制器（晶粒邊，示意）
+PA("pBump", "pSoc", "sphere", [0.15], Array.from({ length: 15 }, (_, i) => [PX - 3.0 + i * 0.43, 2.05, -0.15]), "solder");          // 凸塊（晶粒與基板之間一排小球，放大示意）
+BOX("pUf", "pSoc", PX - 3.4, PX + 3.4, 1.9, 2.2, -5.5, -0.32, "uf");   // 填膠（在凸塊後面一條帶，剖面前緣露出凸塊）                                                                    // 填膠
+BOX("pDie", "pSoc", PX - 3.3, PX + 3.3, 2.2, 2.65, -5.4, 0, "si");                                                                  // 矽晶粒
+BOX("pMc", "pSoc", PX - 3.2, PX - 1.8, 2.2, 2.32, -0.4, 0.02, "mcGlow");                                                            // 記憶體控制器（晶粒邊，示意）
 BOX("pMoldL", "pSoc", PX - 4.4, PX - 3.4, 1.9, 2.85, -6.0, 0, "moldP"); BOX("pMoldR", "pSoc", PX + 3.4, PX + 4.4, 1.9, 2.85, -6.0, 0, "moldP");
 BOX("pMoldT", "pSoc", PX - 3.4, PX + 3.4, 2.65, 2.85, -6.0, 0, "moldP");
 PA("pEdgePad", "pSoc", "box", [0.6, 0.05, 0.6], [-6.2, -5.1, 5.1, 6.2].map((x) => [PX + x, 1.93, -0.4]), "padAu");                  // 邊緣焊墊（接上層錫球）
@@ -437,20 +437,19 @@ PA("pPopBall", "pBall", "sphere", [0.48], [-6.2, -5.1, 5.1, 6.2].flatMap((x) => 
 LAY("pDram", [14, 7, PX, -3]);
 subLayers("pDs", "pDram", PX - PW2, PX + PW2, 2.9, 3.35, -6.5, 2);
 for (let k = 0; k < 3; k++) {
-  const y = 3.45 + k * 0.42, w = 4.6 - k * 0.5;
-  BOX(`pDd${k}`, "pDram", PX - w, PX + w, y, y + 0.26, -5.6, 0, "dramDie"); BOX(`pDsp${k}`, "pDram", PX - w + 0.3, PX + w - 0.3, y + 0.26, y + 0.42, -5.6, -0.05, "spacer");
-  for (const s2 of [-1, 1]) P({ id: `pWire${k}${s2 > 0 ? "R" : "L"}`, layer: "pDram", shape: "box", size: [0.06, R2(y + 0.2 - 3.35), 0.06], pos: [R2(PX + s2 * (w + 0.35)), R2((y + 0.2 + 3.35) / 2), -0.15], rot: [0, 0, R2(s2 * 18)], mat: "wire" });   // 打線（示意）
+  const y = 3.45 + k * 0.42, w = 4.4, ox = (k % 2 ? 0.35 : -0.35);   // 三片同寬、左右略錯位（露出打線墊）
+  BOX(`pDd${k}`, "pDram", PX - w + ox, PX + w + ox, y, y + 0.26, -5.6, 0, "dramDie"); BOX(`pDsp${k}`, "pDram", PX - w + 0.3, PX + w - 0.3, y + 0.26, y + 0.42, -5.6, -0.05, "spacer");
+  for (const s2 of [-1, 1]) P({ id: `pWire${k}${s2 > 0 ? "R" : "L"}`, layer: "pDram", shape: "box", size: [0.06, R2(y + 0.2 - 3.35), 0.06], pos: [R2(PX + ox + s2 * (w + 0.35)), R2((y + 0.2 + 3.35) / 2), -0.15], rot: [0, 0, R2(s2 * 18)], mat: "wire" });   // 打線（示意）
 }
-BOX("pDmold", "pDram", PX - 6.6, PX + 6.6, 3.35, 4.95, -6.3, -0.02, "mold");
-BOX("pDmoldCut", "pDram", PX - 6.6, PX + 6.6, 3.35, 4.95, -0.6, -0.02, "moldP");
-info.P = { X: PX, EXP: { pDram: 4.2, pBall: 2.0 } };
+BOX("pDmold", "pDram", PX - 6.6, PX + 6.6, 3.35, 4.95, -6.3, -0.02, "moldU");   // 上層封膠半透明（看得到裡面疊的晶粒）
+info.P = { X: PX, EXP: { pDram: 4.2, pBall: 4.2 } };   // 層間錫球長在上層封裝底部，跟著一起抬起、一起疊上
 // 資料：讀（記憶體→控制器，青）、寫（控制器→記憶體，金）；走線沿剖面：記憶體晶粒→上層基板→邊緣錫球→下層基板→凸塊→控制器
 const RD = [[PX - 2.5, 3.6, 0.05], [PX - 5.1, 3.15, 0.05], [PX - 5.1, 1.95, 0.05], [PX - 3.0, 1.95, 0.05], [PX - 2.6, 2.15, 0.05]];
-actions.pRead = { type: "flow", layer: "pSoc", path: RD, n: 3, size: 0.24, shape: "dot", rate: 1.2, color: "readC", track: false, rim: "#FFFFFF", rimScale: 1.4 };
-actions.pWrite = { type: "flow", layer: "pSoc", path: [...RD].reverse(), n: 3, size: 0.24, shape: "dot", rate: 1.2, color: "writeC", track: false, rim: "#FFFFFF", rimScale: 1.4 };
+actions.pRead = { type: "flow", layer: "pSoc", path: RD, n: 3, size: 0.4, shape: "dot", rate: 1.2, color: "readC", track: false, rim: "#FFFFFF", rimScale: 1.4 };
+actions.pWrite = { type: "flow", layer: "pSoc", path: [...RD].reverse(), n: 3, size: 0.4, shape: "dot", rate: 1.2, color: "writeC", track: false, rim: "#FFFFFF", rimScale: 1.4 };
 actions.pMcGlow = { type: "pulse", parts: ["pMc"], color: "readC", glow: 1.0, freq: 2.0, halo: 0.8 };
 actions.pDramGlow = { type: "pulse", parts: ["pDd0", "pDd1", "pDd2"], color: "readC", glow: 0.7, freq: 1.0, halo: 0 };
-Object.assign(anchors, { pSoc: A("pSoc", [PX + 1.5, 2.4, 0], 0, 120), pBall: A("pBall", [PX + 5.1, 2.4, -0.4], 60, 100), pDram: A("pDram", [PX + 1.0, 4.4, -0.3], 0, -110) });
+Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A("pSoc", [PX + 1.3, 2.05, -0.15], 0, 120), pBall: A("pBall", [PX + 5.1, 2.4, -0.4], 60, 100), pDram: A("pDram", [PX + 3.0, 3.15, 0], 0, -110) });
 
 // ═════ 輸出 ═════
 const model = {

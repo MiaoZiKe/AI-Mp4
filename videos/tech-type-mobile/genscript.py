@@ -200,20 +200,22 @@ P["s3"] = {"zoom": [{"to": "office", "at": CC, "dur": 1}],
 
 # ═════ 段落 C：s4 書架（SoC 封裝剖面 → PoP 爆炸、逐件標名 → 念到「疊在」時正好疊合 → 讀寫資料一拍一拍）═════
 PXS = INFO["P"]["X"]; PEXP = INFO["P"]["EXP"]
-for lay_, dy_ in PEXP.items(): move(lay_, T0, "s4:stack-22", 22, dy=dy_)   # 片頭就拆開；念到「疊在」前 22 幀開始落下、念到時剛好疊合
-CY, CD, CE = float(os.environ.get("CY4", "4.0")), float(os.environ.get("CD4", "44")), float(os.environ.get("CE4", "16"))
-RW = [run("pDramGlow", "mem", "stack", 6), run("pMcGlow", "stack+8", "s5:start", 4)]
+for lay_, dy_ in PEXP.items(): move(lay_, T0, "s4:stack-7", 7, dy=dy_)   # 片頭就拆開；念到「疊在」前 7 幀落下（緩起緩停）、念到時剛好疊合   # 片頭就拆開；念到「疊在」前 22 幀開始落下、念到時剛好疊合
+CY, CD, CE = float(os.environ.get("CY4", "4.0")), float(os.environ.get("CD4", "49")), float(os.environ.get("CE4", "16"))
+RW = [run("pDramGlow", "mem", "stack", 6), run("pMcGlow", "stack+8", "s5:start", 4), run("pDramGlow", "shelf", "s5:start", 6)]   # 念到「書架」記憶體晶粒再亮（拿書）
 for k_ in range(9):   # 讀寫交替，每拍 12 幀（跟時脈同步，一拍一拍）
     a_ = 545 - 537 + k_ * 12
     RW.append(run("pRead" if k_ % 2 == 0 else "pWrite", f"stack+{a_}", f"stack+{a_ + 12}", 2))
 LC1, LC2, LC3 = [int(v) for v in os.environ.get("LCS", "1060 1060 420").split()]
+CY2, CK2 = float(os.environ.get("CY24", "1.7")), float(os.environ.get("CK24", "0.86"))
 P["s4"] = {"zoom": [{"to": "shelf", "at": CC, "dur": 1}],
- "shot": [shot("start", PXS, CY, CD, CE, 18), shot("stack+4", PXS, CY - 1.9, CD * 0.97, CE + 6, 40)],
+ "shot": [shot("start-2", PXS, CY, CD, CE, 1), shot("stack+4", PXS, CY2, CD * CK2, CE + 6, 40)],   # s4 一開場直接切到 PoP 站（不留空過場）
  "run": RW,
- "labels": [lab("pSoc", "主晶片封裝（剖面）", "SoC package, cut view", "amber", "start+18", "start+63", xy=[540, LC1]),
-            lab("pBall", "邊緣一圈錫球", "Solder balls around the edge", "amber", "stack+13", "stack+58", xy=[700, LC2]),
-            lab("pDram", "記憶體封裝（上層）", "Memory package on top", "amber", "stack+64", "stack+109", xy=[540, LC3])],
- "overlay": [sec("tm-shelf", "mem", "s5:start", "書架＝記憶體疊在主晶片上", "比喻", y=1141, h=255, t={"mem": "mem", "stack": "stack", "shelf": "shelf"})]}
+ "labels": [lab("pDram", "記憶體封裝＋邊緣錫球", "Memory package + edge balls", "amber", "start", "stack-11", xy=[540, LC3]),
+            lab("pSoc", "主晶片封裝（剖面）", "SoC package, cut view", "amber", "start+51", "start+96", xy=[620, LC1]),
+            lab("pBump", "凸塊＋填膠（示意）", "Bumps + underfill", "amber", "start+102", "start+147", xy=[540, LC1])],
+ "overlay": [{"type": "legend", "at": "stack+8", "until": "s5:start-2", "avoid": False, "x": 70, "y": 360, "cols": 2, "colW": 110, "size": 30, "items": [{"text": "讀", "swatch": "readC"}, {"text": "寫", "swatch": "writeC"}]},
+             sec("tm-shelf", "mem", "s5:start", "書架＝記憶體疊在主晶片上", "比喻", y=1141, h=255, t={"mem": "mem", "stack": "stack", "shelf": "shelf"})]}
 
 # ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
 for sid_ in ["s5", "s6", "s7", "s8", "s9", "s10"]:

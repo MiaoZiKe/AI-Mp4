@@ -45,7 +45,7 @@ const Office: React.FC<P> = ({ o, f, k }) => {
 };
 // s4 書架：桌子（主晶片）＋書架（記憶體）從上方落下疊在桌上；念到「書架」時書架亮起、書本與桌面之間有往返的小點（拿書、放書）
 const Shelf: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 255, m = on(f, T(o, "mem")), st = tween01(f, T(o, "stack") - 22, 22), sh = on(f, T(o, "shelf"));
+  const W = o.w ?? 952, Hh = o.h ?? 255, m = on(f, T(o, "mem")), st = tween01(f, T(o, "stack") - 7, 7), sh = on(f, T(o, "shelf"));
   const dy = (1 - st) * -40, t0 = T(o, "shelf"), u = (((f - t0) / 24) % 1 + 1) % 1;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <g opacity={al(m)} transform={`translate(0 ${dy.toFixed(1)})`}>

@@ -8,5 +8,6 @@ const out = path.join(ROOT, "out", ".bundle", `lprobe-${process.pid}`); fs.mkdir
 await build({ entryPoints: [path.join(HERE, "label-probe-entry.ts")], bundle: true, platform: "node", format: "esm", outfile: path.join(out, "p.mjs"), logLevel: "error", jsx: "automatic", loader: { ".json": "json" },
   plugins: [{ name: "stub", setup(b) { b.onResolve({ filter: /^@remotion\/google-fonts\// }, () => ({ path: "f", namespace: "stub" })); b.onLoad({ filter: /.*/, namespace: "stub" }, () => ({ contents: "export const loadFont=()=>({fontFamily:'x',waitUntilDone:()=>Promise.resolve()});export const getInfo=()=>({fontFamily:'x'});", loader: "js" })); } }],
   banner: { js: "import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);" } });
-const { probeLabels } = await import(pathToFileURL(path.join(out, "p.mjs")).href);
-console.log(JSON.stringify(probeLabels(s, JSON.parse(fs.readFileSync(reqFile, "utf8")))));
+const { probeLabels, probeFrames } = await import(pathToFileURL(path.join(out, "p.mjs")).href);
+const req = JSON.parse(fs.readFileSync(reqFile, "utf8"));
+console.log(JSON.stringify(req.frames ? probeFrames(s, req.frames, req.flows) : probeLabels(s, req)));

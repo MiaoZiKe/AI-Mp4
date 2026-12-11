@@ -27,3 +27,17 @@ export const probeLabels = (script: any, reqs: { part: string; frames: number[] 
     return { f, x: Math.round(pt.x), y: Math.round(pt.y), rect, opacity: q.opacity ?? 1, moving, occ };
   }));
 };
+// frame-check 用（B、C 兩段資料點太小、空場、裁邊被退，#153）：主素材框（跟 layout-check 同一份 modelRect，乘 ART_FIT）＋流動點的螢幕直徑
+import { modelRect } from "../../../src/components/three/hudLayout";
+import { canvasBox, L as LAY } from "../../../src/components/three/hudSkin";
+export const probeFrames = (script: any, frames: number[], flows: [number, string][]) => {
+  setHudSkin(script.hudSkin, script.hud.smallPx); setHudLayout(script.hud.layout);
+  const m = buildModel(script.scenes, script.timeline, script.model), c = canvasBox(), cy = c.top + c.h / 2, k = (LAY as any).ART_FIT ?? 1;
+  const rects = frames.map((f) => { const r = modelRect(script.model, stateAt(m, f)); return [f, r && [540 + (r.x0 - 540) * k, cy + (r.y0 - cy) * k, 540 + (r.x1 - 540) * k, cy + (r.y1 - cy) * k].map(Math.round)]; });
+  const dots = flows.map(([f, id]) => {
+    const d = script.model.actions[id], s = stateAt(m, f), cam = cameraFor(s), p0 = d.path[0], p = Array.isArray(p0) ? p0 : p0.p, layer = Array.isArray(p0) ? d.layer : p0.layer;
+    const a = projectPoint(s, cam, layer, p), b = projectPoint(s, cam, layer, [p[0] + 3 * (d.size ?? 0.12), p[1], p[2]]);
+    return [f, id, Math.round(Math.hypot(b.x - a.x, b.y - a.y) * k)];
+  });
+  return { rects, dots };
+};

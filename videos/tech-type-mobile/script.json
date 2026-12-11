@@ -576,16 +576,16 @@
      {
       "layer": "pDram",
       "at": "s1:start-40",
-      "until": "s4:stack-22",
-      "dur": 22,
+      "until": "s4:stack-7",
+      "dur": 7,
       "dy": 4.2
      },
      {
       "layer": "pBall",
       "at": "s1:start-40",
-      "until": "s4:stack-22",
-      "dur": 22,
-      "dy": 2
+      "until": "s4:stack-7",
+      "dur": 7,
+      "dy": 4.2
      }
     ]
    },
@@ -1024,19 +1024,19 @@
     ],
     "shot": [
      {
-      "at": "start",
-      "dur": 18,
+      "at": "start-2",
+      "dur": 1,
       "x": 120,
       "y": 4.0,
-      "d": 44.0,
+      "d": 49.0,
       "elev": 16.0
      },
      {
       "at": "stack+4",
       "dur": 40,
       "x": 120,
-      "y": 2.1,
-      "d": 42.68,
+      "y": 1.7,
+      "d": 42.14,
       "elev": 22.0
      }
     ],
@@ -1051,6 +1051,12 @@
       "id": "pMcGlow",
       "at": "stack+8",
       "ramp": 4,
+      "until": "s5:start"
+     },
+     {
+      "id": "pDramGlow",
+      "at": "shelf",
+      "ramp": 6,
       "until": "s5:start"
      },
      {
@@ -1110,46 +1116,67 @@
     ],
     "labels": [
      {
-      "part": "pSoc",
-      "text": "主晶片封裝（剖面）",
-      "en": "SoC package, cut view",
-      "color": "amber",
-      "at": "start+18",
-      "until": "start+63",
-      "cut": true,
-      "xy": [
-       540,
-       1060
-      ]
-     },
-     {
-      "part": "pBall",
-      "text": "邊緣一圈錫球",
-      "en": "Solder balls around the edge",
-      "color": "amber",
-      "at": "stack+13",
-      "until": "stack+58",
-      "cut": true,
-      "xy": [
-       700,
-       1060
-      ]
-     },
-     {
       "part": "pDram",
-      "text": "記憶體封裝（上層）",
-      "en": "Memory package on top",
+      "text": "記憶體封裝＋邊緣錫球",
+      "en": "Memory package + edge balls",
       "color": "amber",
-      "at": "stack+64",
-      "until": "stack+109",
+      "at": "start",
+      "until": "stack-11",
       "cut": true,
       "xy": [
        540,
        420
       ]
+     },
+     {
+      "part": "pSoc",
+      "text": "主晶片封裝（剖面）",
+      "en": "SoC package, cut view",
+      "color": "amber",
+      "at": "start+51",
+      "until": "start+96",
+      "cut": true,
+      "xy": [
+       620,
+       1060
+      ]
+     },
+     {
+      "part": "pBump",
+      "text": "凸塊＋填膠（示意）",
+      "en": "Bumps + underfill",
+      "color": "amber",
+      "at": "start+102",
+      "until": "start+147",
+      "cut": true,
+      "xy": [
+       540,
+       1060
+      ]
      }
     ],
     "overlay": [
+     {
+      "type": "legend",
+      "at": "stack+8",
+      "until": "s5:start-2",
+      "avoid": false,
+      "x": 70,
+      "y": 360,
+      "cols": 2,
+      "colW": 110,
+      "size": 30,
+      "items": [
+       {
+        "text": "讀",
+        "swatch": "readC"
+       },
+       {
+        "text": "寫",
+        "swatch": "writeC"
+       }
+      ]
+     },
      {
       "type": "section",
       "kind": "tm-shelf",
