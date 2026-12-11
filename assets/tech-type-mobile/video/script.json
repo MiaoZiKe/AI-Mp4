@@ -1,0 +1,2848 @@
+{
+ "slug": "tech-type-mobile",
+ "title": "IC 種類第 1 集：手機晶片（科技透明圈）",
+ "asOf": "2026/12/11",
+ "stage": "three",
+ "styleVersion": 3,
+ "series": {
+  "episode": 1,
+  "prev": {
+   "title": "晶片量產",
+   "mention": "上一集"
+  },
+  "next": {
+   "title": "AI 晶片"
+  }
+ },
+ "_開場": "Andy 12-11 六點：s1 接上一集（IC-9 晶片量產），第一句是提問；第 0 幀剖開的手機＋主晶片發光＋封面大字",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "IC 種類：手機晶片",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "手機晶片",
+    "en": "PHONE SoC",
+    "field": "16 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "soc",
+    "label": "整合",
+    "en": "ALL-IN-ONE",
+    "field": "16 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "office",
+    "label": "分區",
+    "en": "FLOOR PLAN",
+    "field": "1 cm",
+    "ruler": "1 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "shelf",
+    "label": "疊記憶體",
+    "en": "PoP",
+    "field": "2 cm",
+    "ruler": "1 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "cores",
+    "label": "大小核",
+    "en": "BIG.LITTLE",
+    "field": "1 cm",
+    "ruler": "1 mm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "power",
+    "label": "供電",
+    "en": "POWER",
+    "field": "8 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "modem",
+    "label": "數據機",
+    "en": "MODEM",
+    "field": "16 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "mtk",
+    "label": "聯發科",
+    "en": "MEDIATEK",
+    "field": "16 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "gpu",
+    "label": "顯示卡",
+    "en": "GPU",
+    "field": "30 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "cta",
+    "label": "手機晶片",
+    "en": "NEXT",
+    "field": "16 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "手機晶片",
+    "en": "PHONE SoC",
+    "field": "16 cm",
+    "ruler": "1 cm",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意圖，非實物比例"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0,
+  "scanLines": 0
+ },
+ "cover": {
+  "title": [
+   "一顆晶片憑什麼",
+   "管整支手機？"
+  ],
+  "sub": "",
+  "frame": 0
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "上一集流程走完，手機那顆憑什麼管全部？",
+   "tts": "上一集流程走完，手機那顆憑什麼管全部？",
+   "subtitle": {
+    "zh": "上一集流程走完\n手機那顆\n憑什麼管全部？",
+    "en": "Last episode, the whole process was done. | That chip in your phone, | how does it run everything?"
+   },
+   "keywords": [
+    "上一集",
+    "手機"
+   ],
+   "cues": [
+    {
+     "id": "prev",
+     "text": "上一集",
+     "hl": true
+    },
+    {
+     "id": "done",
+     "text": "流程走完",
+     "hl": true
+    },
+    {
+     "id": "phone",
+     "text": "手機那顆",
+     "hl": true
+    },
+    {
+     "id": "all",
+     "text": "管全部",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "hook": {
+     "kicker": "接上集：晶片量產",
+     "title": "一顆晶片憑什麼\n管整支手機？",
+     "size": 120,
+     "top": 150
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 0.0,
+      "y": 1.6,
+      "d": 42.7,
+      "elev": 58
+     },
+     {
+      "at": "prev",
+      "dur": 100,
+      "x": 0.6,
+      "y": 1.6,
+      "d": 39.711,
+      "elev": 60
+     }
+    ],
+    "run": [
+     {
+      "id": "aSocGlow",
+      "at": "start-30",
+      "ramp": 12,
+      "until": "s2:start"
+     },
+     {
+      "id": "aSocWave",
+      "at": "phone",
+      "ramp": 10,
+      "until": "s2:start"
+     },
+     {
+      "id": "aSigDisp",
+      "at": "all-21",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "aSigCam",
+      "at": "all-12",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "aSigRf",
+      "at": "all-3",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "aSigUfs",
+      "at": "all+6",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "aHitDisp",
+      "at": "all+0",
+      "ramp": 4,
+      "until": "s2:start"
+     },
+     {
+      "id": "aHitCam",
+      "at": "all+9",
+      "ramp": 4,
+      "until": "s2:start"
+     },
+     {
+      "id": "aHitRf",
+      "at": "all+18",
+      "ramp": 4,
+      "until": "s2:start"
+     },
+     {
+      "id": "aHitUfs",
+      "at": "all+27",
+      "ramp": 4,
+      "until": "s2:start"
+     },
+     {
+      "id": "aPowBatt",
+      "at": "phone+14",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "aPowPmic",
+      "at": "phone+24",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "aHitPmic",
+      "at": "phone+32",
+      "ramp": 4,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "aSoc",
+      "text": "主晶片（示意）",
+      "en": "SoC + memory on top",
+      "color": "amber",
+      "at": "done-3",
+      "until": "s2:start-3",
+      "cut": true,
+      "xy": [
+       300,
+       1345
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "legend",
+      "at": "phone",
+      "until": "s2:start-6",
+      "avoid": false,
+      "x": 70,
+      "y": 570,
+      "cols": 1,
+      "colW": 110,
+      "size": 30,
+      "items": [
+       {
+        "text": "資料",
+        "swatch": "sigC"
+       },
+       {
+        "text": "電",
+        "swatch": "powC"
+       }
+      ]
+     }
+    ],
+    "shift": [
+     {
+      "layer": "aBack",
+      "at": "s1:start-40",
+      "until": "s2:start-2",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "aCoil",
+      "at": "s1:start-40",
+      "until": "s2:start-2",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "aShLid",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "dur": 1,
+      "dy": 2.2,
+      "dz": -2.4
+     },
+     {
+      "layer": "aShLid",
+      "at": "s1:start-6",
+      "until": "s2:start",
+      "dur": 22,
+      "dy": 3.0,
+      "dz": -2.2
+     },
+     {
+      "layer": "aShLid",
+      "at": "s1:start+6",
+      "until": "s3:office+16",
+      "opacity": 0,
+      "dur": 16
+     },
+     {
+      "layer": "aFrame",
+      "at": "s2:start",
+      "until": "s3:start+55",
+      "dur": 14,
+      "dy": 1.8,
+      "dz": -1.62
+     },
+     {
+      "layer": "aBoard",
+      "at": "s2:start",
+      "until": "s3:start+55",
+      "dur": 14,
+      "dy": 3.8,
+      "dz": -3.42
+     },
+     {
+      "layer": "aBatt",
+      "at": "s2:start",
+      "until": "s3:start+55",
+      "dur": 14,
+      "dy": 3.8,
+      "dz": -3.42
+     },
+     {
+      "layer": "aCam",
+      "at": "s2:start",
+      "until": "s3:start+55",
+      "dur": 14,
+      "dy": 3.8,
+      "dz": -3.42
+     },
+     {
+      "layer": "aSocHalo",
+      "at": "s2:start",
+      "until": "s3:start+55",
+      "dur": 14,
+      "dy": 3.8,
+      "dz": -3.42
+     },
+     {
+      "layer": "aCoil",
+      "at": "s1:start-40",
+      "until": "s3:start+55",
+      "dur": 26,
+      "dy": 5.9,
+      "dz": -5.31
+     },
+     {
+      "layer": "aBack",
+      "at": "s1:start-40",
+      "until": "s3:start+55",
+      "dur": 26,
+      "dy": 6.9,
+      "dz": -6.21
+     },
+     {
+      "layer": "aCam",
+      "at": "s2:start",
+      "until": "s3:start+55",
+      "dur": 14,
+      "dx": 2.2
+     },
+     {
+      "layer": "aBack",
+      "at": "s2:start+52",
+      "until": "s3:start+55",
+      "opacity": 0.12,
+      "dur": 8
+     },
+     {
+      "layer": "aCoil",
+      "at": "s2:start+52",
+      "until": "s3:start+55",
+      "opacity": 0.06,
+      "dur": 8
+     },
+     {
+      "layer": "iCalc",
+      "at": "s1:start-40",
+      "until": "s2:start+6",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "iScreen",
+      "at": "s1:start-40",
+      "until": "s2:start+6",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "iNet",
+      "at": "s1:start-40",
+      "until": "s2:start+6",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "iCam",
+      "at": "s1:start-40",
+      "until": "s2:start+6",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "iCalc",
+      "at": "s2:calc",
+      "until": "s11:start+400",
+      "dur": 14,
+      "dx": 4.55,
+      "dy": -0.9,
+      "dz": 1.6
+     },
+     {
+      "layer": "iCalc",
+      "at": "s2:calc+12",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iScreen",
+      "at": "s2:screen",
+      "until": "s11:start+400",
+      "dur": 14,
+      "dx": 4.55,
+      "dy": -0.9,
+      "dz": -1.8
+     },
+     {
+      "layer": "iScreen",
+      "at": "s2:screen+12",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iNet",
+      "at": "s2:net",
+      "until": "s11:start+400",
+      "dur": 14,
+      "dx": -5.25,
+      "dy": -0.9,
+      "dz": 1.6
+     },
+     {
+      "layer": "iNet",
+      "at": "s2:net+12",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iCam",
+      "at": "s2:cam",
+      "until": "s11:start+400",
+      "dur": 14,
+      "dx": -5.25,
+      "dy": -0.9,
+      "dz": -1.8
+     },
+     {
+      "layer": "iCam",
+      "at": "s2:cam+12",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "pDram",
+      "at": "s1:start-40",
+      "until": "s4:stack-7",
+      "dur": 7,
+      "dy": 4.2
+     },
+     {
+      "layer": "pBall",
+      "at": "s1:start-40",
+      "until": "s4:stack-7",
+      "dur": 7,
+      "dy": 4.2
+     },
+     {
+      "layer": "dTaskG",
+      "at": "s1:start-40",
+      "until": "s5:game",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dTaskS",
+      "at": "s1:start-40",
+      "until": "s5:social",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dHot",
+      "at": "s1:start-40",
+      "until": "s5:big+2",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBigDim",
+      "at": "s1:start-40",
+      "until": "s5:social+12",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dPad",
+      "at": "s1:start-40",
+      "until": "s5:game-4",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dSwipe",
+      "at": "s1:start-40",
+      "until": "s5:social-4",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBatt",
+      "at": "s1:start-40",
+      "until": "s5:batt-3",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dGrey",
+      "at": "s1:start-40",
+      "until": "s5:start+2",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat0",
+      "at": "s1:start-40",
+      "until": "s5:batt-3",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat1",
+      "at": "s1:start-40",
+      "until": "s5:batt-3",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat2",
+      "at": "s1:start-40",
+      "until": "s5:batt-3",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat3",
+      "at": "s1:start-40",
+      "until": "s5:batt-3",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat4",
+      "at": "s1:start-40",
+      "until": "s5:batt-3",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dTaskG",
+      "at": "s5:game+4",
+      "until": "s11:start+400",
+      "dur": 8,
+      "dx": 1.7
+     },
+     {
+      "layer": "dTaskG",
+      "at": "s5:game+12",
+      "until": "s11:start+400",
+      "dur": 8,
+      "dz": -1.98
+     },
+     {
+      "layer": "dTaskG",
+      "at": "s5:big+2",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dTaskS",
+      "at": "s5:social+0",
+      "until": "s11:start+400",
+      "dur": 4,
+      "dx": -6.55
+     },
+     {
+      "layer": "dTaskS",
+      "at": "s5:social+4",
+      "until": "s11:start+400",
+      "dur": 4,
+      "dz": -4.3
+     },
+     {
+      "layer": "dTaskS",
+      "at": "s5:social+8",
+      "until": "s11:start+400",
+      "dur": 4,
+      "dx": 2.69
+     },
+     {
+      "layer": "dTaskS",
+      "at": "s5:social+12",
+      "until": "s11:start+400",
+      "dur": 4,
+      "dz": -1.37
+     },
+     {
+      "layer": "dTaskS",
+      "at": "s5:social+17",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "dHot",
+      "at": "s5:social+12",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 10
+     },
+     {
+      "layer": "dBat0",
+      "at": "s5:big+8",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat1",
+      "at": "s5:big+24",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat2",
+      "at": "s5:aide+20",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "hT0",
+      "at": "s1:start-40",
+      "until": "s6:hot+0",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "hT1",
+      "at": "s1:start-40",
+      "until": "s6:hot+6",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "hT2",
+      "at": "s1:start-40",
+      "until": "s6:hot+12",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "hT3",
+      "at": "s1:start-40",
+      "until": "s6:hot+18",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "hT4",
+      "at": "s1:start-40",
+      "until": "s6:hot+24",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "hT5",
+      "at": "s1:start-40",
+      "until": "s6:hot+30",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "hT5",
+      "at": "s6:slow+14",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "hT4",
+      "at": "s6:slow+22",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "hHeat0",
+      "at": "s1:start-40",
+      "until": "s6:hot-6",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "hHeat1",
+      "at": "s1:start-40",
+      "until": "s6:hot+4",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "hHeat2",
+      "at": "s1:start-40",
+      "until": "s6:hot+8",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "hHeat3",
+      "at": "s1:start-40",
+      "until": "s6:hot+12",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "hHeat4",
+      "at": "s1:start-40",
+      "until": "s6:hot+18",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "hHeat5",
+      "at": "s1:start-40",
+      "until": "s6:hot+24",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "hHeat5",
+      "at": "s6:slow+12",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 10
+     },
+     {
+      "layer": "hHeat4",
+      "at": "s6:slow+18",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 10
+     },
+     {
+      "layer": "wIcCall",
+      "at": "s1:start-40",
+      "until": "s7:call-2",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "wIcNet",
+      "at": "s1:start-40",
+      "until": "s7:net-2",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "mChip",
+      "at": "s8:chip-4",
+      "until": "s11:start+400",
+      "dur": 14,
+      "dy": -2.6
+     },
+     {
+      "layer": "mLay",
+      "at": "s8:chip-4",
+      "until": "s11:start+400",
+      "dur": 14,
+      "dy": -2.6
+     },
+     {
+      "layer": "mLay",
+      "at": "s1:start-40",
+      "until": "s8:design-2",
+      "opacity": 0,
+      "dur": 10
+     },
+     {
+      "layer": "mHalo",
+      "at": "s1:start-40",
+      "until": "s8:chip+10",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "mHalo",
+      "at": "s8:chip+30",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "tmHGpu",
+      "at": "s1:start-40",
+      "until": "s9:why",
+      "opacity": 0.18,
+      "dur": 1
+     },
+     {
+      "layer": "tmHGSil",
+      "at": "s1:start-40",
+      "until": "s9:why",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tmHGSil",
+      "at": "s9:gpu-4",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "tmHS0",
+      "at": "s1:start-40",
+      "until": "s9:train+0",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHS1",
+      "at": "s1:start-40",
+      "until": "s9:train+3",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHS2",
+      "at": "s1:start-40",
+      "until": "s9:train+6",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHS3",
+      "at": "s1:start-40",
+      "until": "s9:train+9",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHS4",
+      "at": "s1:start-40",
+      "until": "s9:train+12",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHS5",
+      "at": "s1:start-40",
+      "until": "s9:train+15",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHBoom",
+      "at": "s1:start-40",
+      "until": "s9:train+18",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "tmHHeat0",
+      "at": "s1:start-40",
+      "until": "s9:train+4",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "tmHHeat1",
+      "at": "s1:start-40",
+      "until": "s9:train+10",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "tmHHeat2",
+      "at": "s1:start-40",
+      "until": "s9:train+16",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "tmHBoom",
+      "at": "s10:start+6",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 16
+     },
+     {
+      "layer": "tmHHeat2",
+      "at": "s10:start+6",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 16
+     },
+     {
+      "layer": "tmHHeat1",
+      "at": "s10:start+6",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 16
+     }
+    ]
+   },
+   "durationSec": 3.82,
+   "holdSec": 0.55,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s2",
+   "beat": "soc",
+   "para": 2,
+   "narration": "手機裡的運算、畫面、上網、拍照，多半擠在同一顆主晶片上。",
+   "tts": "手機裡的運算、畫面、上網、拍照，多半擠在同一顆主晶片上。",
+   "subtitle": {
+    "zh": "手機裡的運算 畫面\n上網 拍照\n多半擠在\n同一顆主晶片上。",
+    "en": "Computing and display in your phone, | internet and camera, | are mostly squeezed | onto one main chip."
+   },
+   "keywords": [
+    "主晶片",
+    "拍照"
+   ],
+   "cues": [
+    {
+     "id": "calc",
+     "text": "運算",
+     "hl": true
+    },
+    {
+     "id": "screen",
+     "text": "畫面",
+     "hl": true
+    },
+    {
+     "id": "net",
+     "text": "上網",
+     "hl": true
+    },
+    {
+     "id": "cam",
+     "text": "拍照",
+     "hl": true
+    },
+    {
+     "id": "one",
+     "text": "同一顆主晶片",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "聯發科、Arm 官網",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "soc",
+      "at": "start-10",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 20,
+      "x": 0.0,
+      "y": 2.6,
+      "d": 50.0,
+      "elev": 38
+     },
+     {
+      "at": "net-6",
+      "dur": 30,
+      "x": 0.0,
+      "y": 2.0,
+      "d": 42.5,
+      "elev": 46
+     },
+     {
+      "at": "one+8",
+      "dur": 30,
+      "x": 0.0,
+      "y": 2.6,
+      "d": 41.0,
+      "elev": 38
+     }
+    ],
+    "run": [
+     {
+      "id": "aSocGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "s3:desk"
+     },
+     {
+      "id": "aSocWave",
+      "at": "one",
+      "ramp": 10,
+      "until": "s3:start"
+     },
+     {
+      "id": "aHitDisp",
+      "at": "screen+14",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "aHitCam",
+      "at": "cam+14",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "aHitRf",
+      "at": "net+14",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "aHitUfs",
+      "at": "calc+14",
+      "ramp": 4,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "aBack",
+      "text": "背蓋",
+      "en": "Back cover",
+      "color": "amber",
+      "at": "start+4",
+      "until": "start+49",
+      "cut": true,
+      "xy": [
+       200,
+       700
+      ]
+     },
+     {
+      "part": "aBoard",
+      "text": "主機板＋電池",
+      "en": "Board + battery",
+      "color": "amber",
+      "at": "start+55",
+      "until": "start+100",
+      "cut": true,
+      "xy": [
+       252,
+       1180
+      ]
+     },
+     {
+      "part": "aFrame",
+      "text": "中框",
+      "en": "Mid-frame",
+      "color": "amber",
+      "at": "start+106",
+      "until": "s3:start+4",
+      "cut": true,
+      "xy": [
+       200,
+       1180
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 5.12,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s3",
+   "beat": "office",
+   "para": 3,
+   "narration": "像把整間辦公室塞進一張桌子，會計、美編、總機各坐一角，文件不用跑遠，快又省電。",
+   "tts": "像把整間辦公室塞進一張桌子，會計、美編、總機各坐一角，文件不用跑遠，快又省電。",
+   "subtitle": {
+    "zh": "像把整間辦公室\n塞進一張桌子\n會計 美編 總機\n各坐一角\n文件不用跑遠\n快又省電。",
+    "en": "Like squeezing a whole office | onto one desk: | accounting, design, reception | each take a corner, | files don't travel far, | fast and power-saving."
+   },
+   "keywords": [
+    "辦公室",
+    "省電"
+   ],
+   "cues": [
+    {
+     "id": "office",
+     "text": "整間辦公室",
+     "hl": true
+    },
+    {
+     "id": "desk",
+     "text": "一張桌子",
+     "hl": true
+    },
+    {
+     "id": "acct",
+     "text": "會計",
+     "hl": true
+    },
+    {
+     "id": "art",
+     "text": "美編",
+     "hl": true
+    },
+    {
+     "id": "op",
+     "text": "總機",
+     "hl": true
+    },
+    {
+     "id": "near",
+     "text": "不用跑遠",
+     "hl": true
+    },
+    {
+     "id": "fast",
+     "text": "快又省電",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意圖，非實際佈局"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "office",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 0.0,
+      "y": 2.6,
+      "d": 41.0,
+      "elev": 38
+     },
+     {
+      "at": "desk+12",
+      "dur": 14,
+      "x": 60.0,
+      "y": -4.6,
+      "d": 62.0,
+      "elev": 68
+     },
+     {
+      "at": "near",
+      "dur": 60,
+      "x": 60.0,
+      "y": -4.6,
+      "d": 58.28,
+      "elev": 70
+     }
+    ],
+    "run": [
+     {
+      "id": "dLitCpu",
+      "at": "acct",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "dLitArt",
+      "at": "art",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "dLitMdm",
+      "at": "op",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "dHop1",
+      "at": "near+0",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "dHop2",
+      "at": "near+3",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "dHop3",
+      "at": "near+6",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "dHop4",
+      "at": "near+9",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "dHop5",
+      "at": "near+12",
+      "ramp": 6,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "aScreen",
+      "text": "螢幕模組",
+      "en": "Display module",
+      "color": "amber",
+      "at": "start+10",
+      "until": "start+55",
+      "cut": true,
+      "xy": [
+       230,
+       1250
+      ]
+     },
+     {
+      "part": "dDie",
+      "text": "晶粒分區（示意）",
+      "en": "Die floor plan",
+      "color": "amber",
+      "at": "acct-2",
+      "until": "acct+43",
+      "cut": true,
+      "xy": [
+       540,
+       1040
+      ]
+     },
+     {
+      "part": "dSlc",
+      "text": "共用快取（示意）",
+      "en": "Shared cache",
+      "color": "amber",
+      "at": "near-4",
+      "until": "near+41",
+      "cut": true,
+      "xy": [
+       540,
+       1040
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tm-office",
+      "at": "acct-10",
+      "until": "s4:start",
+      "x": 64,
+      "y": 1141,
+      "w": 952,
+      "h": 255,
+      "avoid": false,
+      "title": "辦公室＝晶粒分區",
+      "tag": "示意",
+      "cut": true,
+      "t": {
+       "acct": {
+        "at": "acct"
+       },
+       "art": {
+        "at": "art"
+       },
+       "op": {
+        "at": "op"
+       },
+       "near": {
+        "at": "near"
+       },
+       "fast": {
+        "at": "fast"
+       }
+      }
+     }
+    ]
+   },
+   "durationSec": 7.05,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s4",
+   "beat": "shelf",
+   "para": 4,
+   "narration": "記憶體另做一顆，常常直接疊在主晶片上，像桌上加一層書架。",
+   "tts": "記憶體另做一顆，常常直接疊在主晶片上，像桌上加一層書架。",
+   "subtitle": {
+    "zh": "記憶體另做一顆\n常常直接疊在\n主晶片上\n像桌上加一層書架。",
+    "en": "Memory is made as a separate chip, | often stacked right on | top of the main chip, | like a shelf on the desk."
+   },
+   "keywords": [
+    "記憶體",
+    "書架"
+   ],
+   "cues": [
+    {
+     "id": "mem",
+     "text": "記憶體",
+     "hl": true
+    },
+    {
+     "id": "stack",
+     "text": "直接疊在",
+     "hl": true
+    },
+    {
+     "id": "shelf",
+     "text": "加一層書架",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "台積電 InFO 官網、專利",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "shelf",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-2",
+      "dur": 1,
+      "x": 120,
+      "y": 4.0,
+      "d": 49.0,
+      "elev": 16.0
+     },
+     {
+      "at": "stack-11",
+      "dur": 12,
+      "x": 120,
+      "y": 1.45,
+      "d": 42.63,
+      "elev": 22.0
+     }
+    ],
+    "run": [
+     {
+      "id": "pDramGlow",
+      "at": "mem",
+      "ramp": 6,
+      "until": "stack"
+     },
+     {
+      "id": "pMcGlow",
+      "at": "stack+8",
+      "ramp": 4,
+      "until": "s5:start"
+     },
+     {
+      "id": "pDramGlow",
+      "at": "shelf",
+      "ramp": 6,
+      "until": "s5:start"
+     },
+     {
+      "id": "pRead",
+      "at": "stack+8",
+      "ramp": 2,
+      "until": "stack+20"
+     },
+     {
+      "id": "pWrite",
+      "at": "stack+20",
+      "ramp": 2,
+      "until": "stack+32"
+     },
+     {
+      "id": "pRead",
+      "at": "stack+32",
+      "ramp": 2,
+      "until": "stack+44"
+     },
+     {
+      "id": "pWrite",
+      "at": "stack+44",
+      "ramp": 2,
+      "until": "stack+56"
+     },
+     {
+      "id": "pRead",
+      "at": "stack+56",
+      "ramp": 2,
+      "until": "stack+68"
+     },
+     {
+      "id": "pWrite",
+      "at": "stack+68",
+      "ramp": 2,
+      "until": "stack+80"
+     },
+     {
+      "id": "pRead",
+      "at": "stack+80",
+      "ramp": 2,
+      "until": "stack+92"
+     },
+     {
+      "id": "pWrite",
+      "at": "stack+92",
+      "ramp": 2,
+      "until": "stack+104"
+     }
+    ],
+    "labels": [
+     {
+      "part": "pDram",
+      "text": "記憶體封裝＋邊緣錫球",
+      "en": "Memory package + edge balls",
+      "color": "amber",
+      "at": "start",
+      "until": "stack-11",
+      "cut": true,
+      "xy": [
+       540,
+       420
+      ]
+     },
+     {
+      "part": "pSoc",
+      "text": "主晶片封裝（剖面）",
+      "en": "SoC package, cut view",
+      "color": "amber",
+      "at": "stack-5",
+      "until": "stack+40",
+      "cut": true,
+      "xy": [
+       620,
+       1060
+      ]
+     },
+     {
+      "part": "pBump",
+      "text": "凸塊＋填膠（示意）",
+      "en": "Bumps + underfill",
+      "color": "amber",
+      "at": "stack+46",
+      "until": "stack+91",
+      "cut": true,
+      "xy": [
+       540,
+       1060
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "legend",
+      "at": "stack+8",
+      "until": "s5:start-2",
+      "avoid": false,
+      "x": 70,
+      "y": 360,
+      "cols": 2,
+      "colW": 110,
+      "size": 30,
+      "items": [
+       {
+        "text": "讀",
+        "swatch": "readC"
+       },
+       {
+        "text": "寫",
+        "swatch": "writeC"
+       }
+      ]
+     },
+     {
+      "type": "section",
+      "kind": "tm-shelf",
+      "at": "mem",
+      "until": "s5:start",
+      "x": 64,
+      "y": 1141,
+      "w": 952,
+      "h": 255,
+      "avoid": false,
+      "title": "書架＝記憶體疊在主晶片上",
+      "tag": "比喻",
+      "cut": true,
+      "t": {
+       "mem": {
+        "at": "mem"
+       },
+       "stack": {
+        "at": "stack"
+       },
+       "shelf": {
+        "at": "shelf"
+       }
+      }
+     }
+    ]
+   },
+   "durationSec": 5.51,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s5",
+   "beat": "cores",
+   "para": 5,
+   "narration": "電池小，核心就分大小。打遊戲給大核心，滑社群給小核心，像大事找主管、雜事給助理。",
+   "tts": "電池小，核心就分大小。打遊戲給大核心，滑社群給小核心，像大事找主管、雜事給助理。",
+   "subtitle": {
+    "zh": "電池小\n核心就分大小。\n打遊戲給大核心\n滑社群給小核心\n像大事找主管\n雜事給助理。",
+    "en": "The battery is small, | so cores come big and small. | Gaming goes to big cores, | scrolling goes to small cores, | big jobs to the boss, | chores to the assistant."
+   },
+   "keywords": [
+    "大核心",
+    "小核心"
+   ],
+   "cues": [
+    {
+     "id": "batt",
+     "text": "電池小",
+     "hl": true
+    },
+    {
+     "id": "size",
+     "text": "分大小",
+     "hl": true
+    },
+    {
+     "id": "game",
+     "text": "打遊戲",
+     "hl": true
+    },
+    {
+     "id": "big",
+     "text": "給大核心",
+     "hl": true
+    },
+    {
+     "id": "social",
+     "text": "滑社群",
+     "hl": true
+    },
+    {
+     "id": "small",
+     "text": "給小核心",
+     "hl": true
+    },
+    {
+     "id": "boss",
+     "text": "大事找主管",
+     "hl": true
+    },
+    {
+     "id": "aide",
+     "text": "雜事給助理",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Arm 官網",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "cores",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-2",
+      "dur": 1,
+      "x": 60,
+      "y": -2.8,
+      "d": 56.0,
+      "elev": 44.0
+     },
+     {
+      "at": "game",
+      "dur": 60,
+      "x": 60,
+      "y": -2.8,
+      "d": 54.32,
+      "elev": 44.0
+     },
+     {
+      "at": "aide-10",
+      "dur": 50,
+      "x": 60,
+      "y": -2.8,
+      "d": 53.2,
+      "elev": 44.0
+     }
+    ],
+    "run": [
+     {
+      "id": "dBigHot",
+      "at": "big",
+      "ramp": 6,
+      "until": "social+12"
+     },
+     {
+      "id": "dHotPulse",
+      "at": "big+2",
+      "ramp": 4,
+      "until": "social+12"
+     },
+     {
+      "id": "dLitOn",
+      "at": "small",
+      "ramp": 6,
+      "until": "s6:start"
+     },
+     {
+      "id": "dSwipeFlow",
+      "at": "social",
+      "ramp": 4,
+      "until": "s6:start"
+     },
+     {
+      "id": "dTrailG",
+      "at": "game+4",
+      "ramp": 4,
+      "until": "big+2"
+     },
+     {
+      "id": "dTrailS",
+      "at": "social",
+      "ramp": 4,
+      "until": "social+17"
+     },
+     {
+      "id": "dSwScroll",
+      "at": "aide+6",
+      "ramp": 4,
+      "until": "s6:start"
+     },
+     {
+      "id": "dBattWarn",
+      "at": "big+8",
+      "ramp": 2,
+      "until": "big+20"
+     },
+     {
+      "id": "dBattWarn",
+      "at": "big+24",
+      "ramp": 2,
+      "until": "big+36"
+     },
+     {
+      "id": "dBattWarn",
+      "at": "aide+20",
+      "ramp": 2,
+      "until": "aide+32"
+     }
+    ],
+    "labels": [
+     {
+      "part": "dBig",
+      "text": "大核叢集（示意）",
+      "en": "Big cores: few, large",
+      "color": "amber",
+      "at": "size",
+      "until": "size+45",
+      "cut": true,
+      "xy": [
+       540,
+       1010
+      ]
+     },
+     {
+      "part": "dLit",
+      "text": "小核叢集（示意）",
+      "en": "Little cores: many, small",
+      "color": "amber",
+      "at": "social+44",
+      "until": "social+89",
+      "cut": true,
+      "xy": [
+       540,
+       1010
+      ]
+     },
+     {
+      "part": "dBatt",
+      "text": "電池（示意）",
+      "en": "Battery",
+      "color": "amber",
+      "at": "size+51",
+      "until": "size+96",
+      "cut": true,
+      "xy": [
+       260,
+       1110
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tm-boss",
+      "at": "game",
+      "until": "s6:start-3",
+      "x": 64,
+      "y": 1186,
+      "w": 952,
+      "h": 210,
+      "avoid": false,
+      "title": "大事找主管，雜事給助理",
+      "tag": "比喻",
+      "cut": true,
+      "t": {
+       "game": {
+        "at": "game"
+       },
+       "social": {
+        "at": "social"
+       },
+       "boss": {
+        "at": "boss"
+       },
+       "aide": {
+        "at": "aide"
+       }
+      }
+     }
+    ]
+   },
+   "durationSec": 7.24,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s6",
+   "beat": "power",
+   "para": 6,
+   "narration": "電從電池進來，分成好幾路，盡量只給工作中的那一塊；重活太久會發燙，手機就把晶片降速。",
+   "tts": "電從電池進來，分成好幾路，盡量只給工作中的那一塊；重活太久會發燙，手機就把晶片降速。",
+   "subtitle": {
+    "zh": "電從電池進來\n分成好幾路\n盡量只給\n工作中的那一塊；\n重活太久會發燙\n手機就把晶片降速。",
+    "en": "Power comes in from the battery, | splits into several rails, | and goes, as much as possible, | only to the block that's working; | heavy work for too long gets hot, | so the phone slows the chip down."
+   },
+   "keywords": [
+    "電池",
+    "降速"
+   ],
+   "cues": [
+    {
+     "id": "in",
+     "text": "電池進來",
+     "hl": true
+    },
+    {
+     "id": "split",
+     "text": "分成好幾路",
+     "hl": true
+    },
+    {
+     "id": "work",
+     "text": "工作中的那一塊",
+     "hl": true
+    },
+    {
+     "id": "hot",
+     "text": "發燙",
+     "hl": true
+    },
+    {
+     "id": "slow",
+     "text": "降速",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "降壓電路通識",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "power",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-2",
+      "dur": 1,
+      "x": 250,
+      "y": 2.0,
+      "d": 30,
+      "elev": 10
+     },
+     {
+      "at": "work+35",
+      "dur": 1,
+      "x": 180,
+      "y": 4.4,
+      "d": 46.0,
+      "elev": 8.0
+     },
+     {
+      "at": "slow-4",
+      "dur": 40,
+      "x": 180,
+      "y": 4.1,
+      "d": 46.0,
+      "elev": 11.0
+     }
+    ],
+    "run": [
+     {
+      "id": "hHotSoc",
+      "at": "hot-6",
+      "ramp": 6,
+      "until": "slow-8"
+     },
+     {
+      "id": "hWarmSoc",
+      "at": "slow-8",
+      "ramp": 10,
+      "until": "s7:start"
+     },
+     {
+      "id": "hHotTim",
+      "at": "hot+4",
+      "ramp": 6,
+      "until": "slow+2"
+     },
+     {
+      "id": "hHotSh",
+      "at": "hot+8",
+      "ramp": 6,
+      "until": "slow+2"
+     },
+     {
+      "id": "hHotVc",
+      "at": "hot+12",
+      "ramp": 6,
+      "until": "slow+2"
+     },
+     {
+      "id": "hHotFr",
+      "at": "hot+18",
+      "ramp": 8,
+      "until": "slow"
+     },
+     {
+      "id": "hHotCase",
+      "at": "hot+24",
+      "ramp": 8,
+      "until": "slow"
+     },
+     {
+      "id": "hVapL",
+      "at": "hot+12",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "hVapR",
+      "at": "hot+12",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "hLiqL",
+      "at": "hot+18",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "hLiqR",
+      "at": "hot+18",
+      "ramp": 6,
+      "until": "s7:start"
+     },
+     {
+      "id": "hNeedleDown",
+      "at": "slow-8",
+      "ramp": 14
+     },
+     {
+      "id": "hAir0",
+      "at": "hot+28",
+      "ramp": 8,
+      "until": "s7:start"
+     },
+     {
+      "id": "hAir1",
+      "at": "hot+31",
+      "ramp": 8,
+      "until": "s7:start"
+     },
+     {
+      "id": "hAir2",
+      "at": "hot+34",
+      "ramp": 8,
+      "until": "s7:start"
+     },
+     {
+      "id": "hAir3",
+      "at": "hot+37",
+      "ramp": 8,
+      "until": "s7:start"
+     },
+     {
+      "id": "hAir4",
+      "at": "hot+40",
+      "ramp": 8,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "hVc",
+      "text": "主晶片熱→均溫板（示意）",
+      "en": "Chip heat into vapor chamber",
+      "color": "amber",
+      "at": "work+36",
+      "until": "s7:start-3",
+      "cut": true,
+      "xy": [
+       540,
+       1180
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tm-circuit",
+      "at": "start-2",
+      "until": "work+36",
+      "x": 64,
+      "y": 330,
+      "w": 952,
+      "h": 800,
+      "avoid": false,
+      "title": "電從電池進來，分成好幾路",
+      "tag": "示意電路圖",
+      "cut": true,
+      "t": {
+       "in": {
+        "at": "in"
+       },
+       "split": {
+        "at": "split"
+       },
+       "low": {
+        "at": "split+22"
+       },
+       "work": {
+        "at": "work"
+       },
+       "nf": {
+        "at": "work+20"
+       }
+      }
+     },
+     {
+      "type": "legend",
+      "at": "hot+14",
+      "until": "s7:start-5",
+      "avoid": false,
+      "x": 70,
+      "y": 1260,
+      "cols": 3,
+      "colW": 150,
+      "size": 30,
+      "items": [
+       {
+        "text": "熱源",
+        "swatch": "h0"
+       },
+       {
+        "text": "蒸氣",
+        "swatch": "vapC"
+       },
+       {
+        "text": "液體",
+        "swatch": "liqC2"
+       }
+      ]
+     }
+    ]
+   },
+   "durationSec": 7.82,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s7",
+   "beat": "modem",
+   "para": 7,
+   "narration": "還有一塊專門跟基地台講話，把資料變成電波，才能打電話、上網。",
+   "tts": "還有一塊專門跟基地台講話，把資料變成電波，才能打電話、上網。",
+   "subtitle": {
+    "zh": "還有一塊\n專門跟基地台講話\n把資料變成電波\n才能打電話 上網。",
+    "en": "There's one more block | that talks to the cell tower, | turning data into radio waves, | so you can call and go online."
+   },
+   "keywords": [
+    "基地台",
+    "電波"
+   ],
+   "cues": [
+    {
+     "id": "modem",
+     "text": "還有一塊",
+     "hl": true
+    },
+    {
+     "id": "bs",
+     "text": "基地台",
+     "hl": true
+    },
+    {
+     "id": "wave",
+     "text": "變成電波",
+     "hl": true
+    },
+    {
+     "id": "call",
+     "text": "打電話",
+     "hl": true
+    },
+    {
+     "id": "net",
+     "text": "上網",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "傳播通識、專利",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "modem",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-2",
+      "dur": 1,
+      "x": 318.5,
+      "y": 5.6,
+      "d": 38.0,
+      "elev": 6
+     },
+     {
+      "at": "wave",
+      "dur": 60,
+      "x": 318.5,
+      "y": 5.9,
+      "d": 38.0,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "wLampOn",
+      "at": "bs",
+      "ramp": 4,
+      "until": "bs+20"
+     },
+     {
+      "id": "wLitMdm",
+      "at": "modem",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wData",
+      "at": "modem+6",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wLitRf",
+      "at": "modem+27",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wLitPa",
+      "at": "modem+57",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wLitAnt",
+      "at": "wave",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wWave",
+      "at": "wave",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wLampOn",
+      "at": "wave+26",
+      "ramp": 4,
+      "until": "s8:start"
+     },
+     {
+      "id": "wBack",
+      "at": "wave+30",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wIcons",
+      "at": "call",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wIconNet",
+      "at": "net",
+      "ramp": 6,
+      "until": "s8:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "wMdm",
+      "text": "數據機（示意）",
+      "en": "Modem (baseband)",
+      "color": "amber",
+      "at": "modem-4",
+      "until": "modem+41",
+      "cut": true,
+      "xy": [
+       280,
+       1335
+      ]
+     },
+     {
+      "part": "wRf",
+      "text": "射頻＋功率放大",
+      "en": "RF + power amp",
+      "color": "amber",
+      "at": "modem+47",
+      "until": "modem+92",
+      "cut": true,
+      "xy": [
+       300,
+       1335
+      ]
+     },
+     {
+      "part": "wAnt",
+      "text": "天線（示意）",
+      "en": "Antenna",
+      "color": "amber",
+      "at": "modem+98",
+      "until": "s8:start-3",
+      "cut": true,
+      "xy": [
+       700,
+       470
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "legend",
+      "at": "wave+30",
+      "until": "s8:start-2",
+      "avoid": false,
+      "x": 418,
+      "y": 1325,
+      "cols": 2,
+      "colW": 280,
+      "size": 30,
+      "cut": true,
+      "items": [
+       {
+        "text": "上傳（手機→塔）",
+        "swatch": "upC2"
+       },
+       {
+        "text": "下傳（塔→手機）",
+        "swatch": "downC2"
+       }
+      ]
+     },
+     {
+      "type": "section",
+      "kind": "tm-note",
+      "at": "modem",
+      "until": "s8:start-2",
+      "x": 262,
+      "y": 316,
+      "w": 430,
+      "h": 82,
+      "avoid": false,
+      "title": "",
+      "tag": "",
+      "cut": true,
+      "lines": [
+       "虛線框：多數整合在主晶片內，",
+       "此處獨立畫出（示意）"
+      ],
+      "px": 28
+     },
+     {
+      "type": "section",
+      "kind": "tm-note",
+      "at": "wave+30",
+      "until": "s8:start-2",
+      "x": 72,
+      "y": 1304,
+      "w": 270,
+      "h": 112,
+      "avoid": false,
+      "title": "",
+      "tag": "",
+      "cut": true,
+      "lines": [
+       "手機電波四面擴散，",
+       "此處只畫朝塔的",
+       "一段（示意）"
+      ],
+      "px": 28
+     }
+    ]
+   },
+   "durationSec": 5.7,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s8",
+   "beat": "mtk",
+   "para": 8,
+   "narration": "台灣的聯發科，就在設計這種手機主晶片。",
+   "tts": "台灣的聯發科，就在設計這種手機主晶片。",
+   "subtitle": {
+    "zh": "台灣的聯發科\n就在設計\n這種手機主晶片。",
+    "en": "Taiwan's MediaTek | designs exactly | this kind of phone chip."
+   },
+   "keywords": [
+    "聯發科",
+    "主晶片"
+   ],
+   "cues": [
+    {
+     "id": "mtk",
+     "text": "聯發科",
+     "hl": true
+    },
+    {
+     "id": "design",
+     "text": "設計",
+     "hl": true
+    },
+    {
+     "id": "chip",
+     "text": "手機主晶片",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "聯發科官網"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "mtk",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-2",
+      "dur": 1,
+      "x": 400.0,
+      "y": 0.08,
+      "d": 22.0,
+      "elev": 50
+     },
+     {
+      "at": "start",
+      "dur": 60,
+      "x": 400.0,
+      "y": -0.12,
+      "d": 20.68,
+      "elev": 50
+     },
+     {
+      "at": "chip-6",
+      "dur": 24,
+      "x": 400.0,
+      "y": -1.12,
+      "d": 22.88,
+      "elev": 54
+     }
+    ],
+    "run": [
+     {
+      "id": "mSpin",
+      "at": "start",
+      "ramp": 12,
+      "until": "chip-8"
+     },
+     {
+      "id": "mFlash",
+      "at": "chip+10",
+      "ramp": 4,
+      "until": "chip+24"
+     }
+    ],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "stamp",
+      "style": "tag",
+      "text": "電路佈局線條（示意，非實際分區）",
+      "at": "design",
+      "until": "s9:start-2",
+      "x": 600,
+      "y": 362,
+      "size": 32,
+      "color": "amber",
+      "cut": true,
+      "avoid": false
+     },
+     {
+      "type": "section",
+      "kind": "tm-mtk",
+      "at": "mtk-2",
+      "until": "s9:start",
+      "x": 64,
+      "y": 1146,
+      "w": 952,
+      "h": 250,
+      "avoid": false,
+      "title": "台灣的聯發科",
+      "tag": "公司官網",
+      "cut": true,
+      "biz": "IC 設計：設計手機主晶片（公司官網）"
+     }
+    ]
+   },
+   "durationSec": 4.27,
+   "holdSec": 0.85,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s9",
+   "beat": "gpu",
+   "para": 9,
+   "narration": "可是要訓練大型 AI，這顆扛不住。AI 為什麼要用顯示卡？",
+   "tts": "可是要訓練大型 A I，這顆扛不住。A I 為什麼要用顯示卡？",
+   "subtitle": {
+    "zh": "可是要訓練大型 AI\n這顆扛不住。\nAI 為什麼\n要用顯示卡？",
+    "en": "But to train large AI, | this chip can't handle it. | Why does AI | use graphics cards?"
+   },
+   "keywords": [
+    "AI",
+    "顯示卡"
+   ],
+   "cues": [
+    {
+     "id": "train",
+     "text": "訓練大型",
+     "hl": true
+    },
+    {
+     "id": "cant",
+     "text": "扛不住",
+     "hl": true
+    },
+    {
+     "id": "why",
+     "text": "為什麼",
+     "hl": true
+    },
+    {
+     "id": "gpu",
+     "text": "顯示卡",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "gpu",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-2",
+      "dur": 1,
+      "x": 497.3,
+      "y": 5.3,
+      "d": 32.0,
+      "elev": 4
+     },
+     {
+      "at": "start",
+      "dur": 90,
+      "x": 497.3,
+      "y": 5.3,
+      "d": 30.72,
+      "elev": 4
+     },
+     {
+      "at": "why",
+      "dur": 1,
+      "x": 499.7,
+      "y": 5.6,
+      "d": 48.0,
+      "elev": 4
+     },
+     {
+      "at": "why+1",
+      "dur": 60,
+      "x": 499.7,
+      "y": 5.6,
+      "d": 45.6,
+      "elev": 4
+     }
+    ],
+    "run": [
+     {
+      "id": "tmHChipHot",
+      "at": "train+2",
+      "ramp": 6,
+      "until": "s10:start+20"
+     },
+     {
+      "id": "tmHRipple",
+      "at": "train+6",
+      "ramp": 8,
+      "until": "s10:start+10"
+     },
+     {
+      "id": "tmHFlash",
+      "at": "train+18",
+      "ramp": 4,
+      "until": "s10:start"
+     },
+     {
+      "id": "tmHNeedle",
+      "at": "cant",
+      "ramp": 14
+     },
+     {
+      "id": "tmHShake",
+      "at": "cant",
+      "ramp": 4,
+      "until": "cant+18"
+     },
+     {
+      "id": "tmHFan",
+      "at": "gpu",
+      "ramp": 10
+     },
+     {
+      "id": "tmHGLit",
+      "at": "gpu",
+      "ramp": 6
+     }
+    ],
+    "labels": [
+     {
+      "part": "tmHChip",
+      "text": "主晶片（示意）",
+      "en": "Phone main chip",
+      "color": "amber",
+      "at": "start",
+      "until": "start+45",
+      "cut": true,
+      "xy": [
+       800,
+       1000
+      ]
+     },
+     {
+      "part": "tmHGauge",
+      "text": "時脈（示意）",
+      "en": "Clock speed",
+      "color": "amber",
+      "at": "cant-6",
+      "until": "cant+39",
+      "cut": true,
+      "xy": [
+       810,
+       520
+      ]
+     },
+     {
+      "part": "tmHGpu",
+      "text": "顯示卡（示意）",
+      "en": "Graphics card",
+      "color": "amber",
+      "at": "why+12",
+      "until": "s10:start+17",
+      "cut": true,
+      "xy": [
+       330,
+       395
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tm-q",
+      "at": "why+1",
+      "until": "s10:start-5",
+      "x": 430,
+      "y": 1150,
+      "w": 220,
+      "h": 220,
+      "avoid": false,
+      "title": "",
+      "tag": "",
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.32,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55,
+   "transition": "cut"
+  },
+  {
+   "id": "s10",
+   "beat": "cta",
+   "para": 10,
+   "narration": "留言「手機晶片」，我把完整解說傳給你。下一集，看 AI 晶片。",
+   "tts": "留言「手機晶片」，我把完整解說傳給你。下一集，看 A I 晶片。",
+   "subtitle": {
+    "zh": "留言「手機晶片」\n我把完整解說傳給你。\n下一集\n看 AI 晶片。",
+    "en": "Comment \"phone chip\" | and I'll send the full explainer. | Next episode: | AI chips."
+   },
+   "keywords": [
+    "手機晶片",
+    "AI 晶片"
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "手機晶片",
+     "hl": true
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    },
+    {
+     "id": "next",
+     "text": "下一集",
+     "hl": true
+    },
+    {
+     "id": "ai",
+     "text": "AI 晶片",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "cta",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start+22",
+      "dur": 120,
+      "x": 500.1,
+      "y": 2.5,
+      "d": 46.56,
+      "elev": 4
+     }
+    ],
+    "run": [],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tm-cta",
+      "at": "start-4",
+      "until": "next+5",
+      "x": 64,
+      "y": 1100,
+      "w": 952,
+      "h": 290,
+      "avoid": false,
+      "title": "留言關鍵字，拿完整解說",
+      "tag": "互動",
+      "cut": true,
+      "t": {
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       },
+       "next": {
+        "at": "next"
+       },
+       "ai": {
+        "at": "ai"
+       }
+      },
+      "half": "comment"
+     },
+     {
+      "type": "section",
+      "kind": "tm-cta",
+      "at": "next+5",
+      "until": "s11:start+6",
+      "x": 64,
+      "y": 1100,
+      "w": 952,
+      "h": 290,
+      "avoid": false,
+      "title": "下一集",
+      "tag": "預告",
+      "cut": true,
+      "t": {
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       },
+       "next": {
+        "at": "next"
+       },
+       "ai": {
+        "at": "ai"
+       }
+      },
+      "half": "next"
+     }
+    ]
+   },
+   "durationSec": 5.12,
+   "holdSec": 0.55,
+   "headSec": 0.15
+  },
+  {
+   "id": "s11",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.6,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "kicker": "下一集",
+     "next": "AI 晶片",
+     "trail": [
+      "主晶片、記憶體、大小核",
+      "供電、發燙降速、電波"
+     ],
+     "comment": "手機晶片",
+     "bubble": true,
+     "logoAnim": "transparent",
+     "at": "s10:end+8",
+     "commentTail": "完整解說",
+     "replyAlign": "center"
+    }
+   }
+  }
+ ]
+}
