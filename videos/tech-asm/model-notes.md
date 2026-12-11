@@ -1,6 +1,6 @@
 # tech-asm model 速查（gen-model.mjs 產生，勿手改）
 
-零件 427、層 61、動作 115、錨點 15。
+零件 842、層 95、動作 248、錨點 17。
 
 ## a｜單片 ALD 反應腔機台（s1、s2、s4）（段 ab）
 - layers：aFloor、aCab、aShell、aSusc、aWafer、aPins、aGv、aLid、aShw、aRf、aSrc、aPort、aPump、aGap
@@ -15,28 +15,28 @@
 - info.B：{"X":100,"CY":2.6,"XL":96.6,"XR":103.4}
 
 ## d｜A 脈衝自我限制（s5）（段 cd）
-- layers：dFloor、dBox
-- actions：dGlow
-- anchors：dBox
-- info.D：{"X":500,"CY":4}
+- layers：dFloor、dCh、dGas、dMg、dMgL、dS0、dS1、dS2、dS3、dS4、dS5、dS6、dS7、dS8、dS9、dS10、dS11、dS12、dS13、dS14、dS15
+- actions：dGaF、dGaI、dGaS0、dGaS1、dGaS2、dGaS3、dGaS4、dGaS5、dGaS6、dGaS7、dGaX、dGaLamp、dIn0、dBo0、dIn1、dBo1、dIn2、dBo2、dIn3、dBo3、dIn4、dBo4、dIn5、dBo5、dFullHi
+- anchors：dMag
+- info.D：{"X":500,"CY":4.6,"gas":["dGaF","dGaI","dGaS0","dGaS1","dGaS2","dGaS3","dGaS4","dGaS5","dGaS6","dGaS7","dGaX","dGaLamp"]}
 
 ## e｜吹淨＋B（s6）（段 cd）
-- layers：eFloor、eBox
-- actions：eGlow
-- anchors：eBox
-- info.E：{"X":600,"CY":4}
+- layers：eFloor、eCh、eGas、eMg、eMgL、eAll、eNew
+- actions：eRa0、eRb0、eRa1、eRb1、eRa2、eRb2、eRa3、eRb3、eRx、ePgF、ePgI、ePgS0、ePgS1、ePgS2、ePgS3、ePgS4、ePgS5、ePgS6、ePgS7、ePgX、ePgLamp、eGbF、eGbI、eGbS0、eGbS1、eGbS2、eGbS3、eGbS4、eGbS5、eGbS6、eGbS7、eGbX、eGbLamp、eBin0、eBy0、eBin1、eBy1、eBin2、eBy2、eBin3、eBy3、eBin4、eBy4、eBin5、eBy5、eNewHi、eAllHi
+- anchors：eMag
+- info.E：{"X":600,"CY":4.6,"res":["eRa0","eRb0","eRa1","eRb1","eRa2","eRb2","eRa3","eRb3","eRx"],"purge":["ePgF","ePgI","ePgS0","ePgS1","ePgS2","ePgS3","ePgS4","ePgS5","ePgS6","ePgS7","ePgX","ePgLamp"],"gasB":["eGbF","eGbI","eGbS0","eGbS1","eGbS2","eGbS3","eGbS4","eGbS5","eGbS6","eGbS7","eGbX","eGbLamp"]}
 
 ## f｜閥門時序循環（s7）（段 cd）
-- layers：fFloor、fBox
-- actions：fGlow
-- anchors：fBox
-- info.F：{"X":700,"CY":4}
+- layers：fFloor、fVlv、fRx、fL0、fL1、fL2、fL3、fL4
+- actions：fL0Hi、fL1Hi、fL2Hi、fL3Hi、fL4Hi、fGa0、fGa1、fGa2、fGa3、fGa4、fGa5、fGa6、fGa7、fPg0、fPg1、fPg2、fPg3、fPg4、fPg5、fPg6、fPg7、fGb0、fGb1、fGb2、fGb3、fGb4、fGb5、fGb6、fGb7、fLpA、fLpP、fLpB
+- anchors：fVlv、fFilm
+- info.F：{"X":700,"CY":4.6,"NL":5,"NS":8}
 
 ## p｜加熱與射頻電路（s8）（段 cd）
-- layers：pFloor、pBox
-- actions：pGlow
-- anchors：pBox
-- info.P：{"X":800,"CY":4}
+- layers：pFloor、pCh、pGas、pHt、pRf、pPl
+- actions：pHc、pHc2、pTcF、pZigHi、pWarm、pHot、pCtlHi、pAc1、pAc2、pWave、pGenOn、pMatchHi、pGlowHi、pPf0、pPf1、pPf2、pPf3、pPf4、pPf5、pPf6、pPf7、pPf8、pGbF、pGbI、pGbS0、pGbS1、pGbS2、pGbS3、pGbS4、pGbS5、pGbS6、pGbS7、pGbLamp
+- anchors：pSus、pPlas
+- info.P：{"X":800,"CY":4.4,"gasB":["pGbF","pGbI","pGbS0","pGbS1","pGbS2","pGbS3","pGbS4","pGbS5","pGbS6","pGbS7","pGbLamp"],"NP":9}
 
 ## g｜環繞式閘極＋記憶體深孔（s9）（段 ef）
 - layers：gFloor、gGaa、gF0、gF1、gF2、gF3、gF4、gHole、gL0、gL1、gL2、gL3、gL4
