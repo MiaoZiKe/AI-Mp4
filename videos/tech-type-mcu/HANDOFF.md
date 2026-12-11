@@ -102,3 +102,5 @@
   - 全停核對：STOP＝s6:stop+12＝822 幀（27.40 秒），「停」字 27.73 秒，差 0.33 秒 ≤0.5 ✅；開閥 748 早於水位第一階 760 ✅。
   - 成片候選 voice1：render-chunks run 48755839749（16 台，程式碼 8046be2）→ 1750 幀、58.333 秒、23 MB、md5 d1e112ca47caf7aadd5c75c6d5e263b9；檔案 renders/series2:renders/tech-type-mcu.voice1.mp4、claude/tech-type-mcu:out-preview/tech-type-mcu/tech-type-mcu.voice1.mp4。無聲 ≥1 秒 12 段＝每次換幕念完停 1.0 秒＋片尾 1.0 秒（規範要求）。
   - 未過：s5「ADC 轉數位」47 幀 <60（layout-check 1 error）。本室修 seg/cd.py 被權限擋下（任務規定也不動 cd.*）；建議段 C／D：eSens 結束改 at_off(SN,-16)、eAdc 起點改 at_off(SN,-14)（兩張各 61 幀，不疊、不跨進 s6），改完 genscript 重渲。
+  - 成片候選 voice1b（段 C／D 修 s5 標籤後重渲；同一抽配音，不重錄）：seg/cd.py 壓力式水位止於 sense−16、ADC 轉數位起於 sense−14（配音時間軸 61／76 幀）；layout-check 0 error、pace v9p 過（換幕 1.10–1.17 秒）、label-object-check 0／0／0、--gap 0、--pipes 0、card-overlap 0、hook-gate 過（e688b20）。
+    素材推 renders/series2（push-render-assets.sh voice1b）→ render-chunks run 48757685303（16 台）→ 1750 幀、58.333 秒、23 MB、md5 9d7d2b141627409405401147e9fc9ee4；檔案 renders/series2:renders/tech-type-mcu.voice1b.mp4、claude/tech-type-mcu:out-preview/tech-type-mcu/tech-type-mcu.voice1b.mp4。
