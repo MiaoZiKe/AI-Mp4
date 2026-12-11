@@ -9,7 +9,7 @@
 |---|---|---|
 | preflight `--stage=tts` | ✅ 通過（系列、上一集、片尾關鍵字 AI晶片、下一集、objects.md 12 列） | — |
 | preflight `--stage=render` | ⚠️ 1 項缺：`docs/reviews/` 沒有含「tech-type-ai」的獨立審片報告 | 見第五節：獨立子 agent 審片 ≥8 分後寫檔 |
-| 音高 f0 中位 | 137.1 Hz：preflight（110–150）✅；**make-tech `--take` 關卡是 115–135 → 會擋** | post 一律加 `--allow-pitch`（下方指令已含） |
+| 音高 f0 中位 | 137.1 Hz：preflight（110–150）✅；**make-tech `--take` 關卡是 115–135 → 會擋** | （12-11 起 --allow-pitch 已移除，音高 126–136 Hz 由 make-tech／preflight 擋）舊做法：post 加 `--allow-pitch`（下方指令已含） |
 | 起伏 #134 | IQR 8.27 半音（≥6.5 ✅）、10–90% 13.17 半音（≥12 ✅） | — |
 | 問句句尾高 ≥2 半音 | ⚠️ 程式量不準（見第一節 3），須人耳 | s1「顯示卡？」、s10「穩住？」聽句尾 |
 | 音色（voice-gate 第 2 關） | ✅ 95% 截止 7172 Hz（≥4500）、重心 1220 Hz（≥700）、4–8 kHz 10.0%（≥3.5%） | 捲舌第 3 關要 align 後才能量（post 之後跑） |

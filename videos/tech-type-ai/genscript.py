@@ -261,7 +261,9 @@ GC = "s7:start-60"     # 組三開始
 S6V = []   # 本幕位移（之後複製給描邊層）
 RD = {"rPcb": 4, "rPkg": 3, "rLid": 2, "rTim": 1, "rCold": 0}
 for lay, d_ in R_["RXP"].items():
-    S6V.append({"layer": lay, "at": f"s6:start+{2 + RD[lay]}", "until": at_off(RSW, 4), "dur": 12, "dy": d_})   # 切走後（看不到）才收回
+    # 12-11 r2（六點③ 組回要看得到）：start 起拆開（8 幀、每層晚 1 幀）→ RSW−32 起由下往上組回（10 幀）→ 約 RSW−18 實心合體，停 ≥0.5 秒才切封裝；
+    #   組回的同時鏡頭推向封裝模組（同一鏡，不另佔時間）
+    S6V.append({"layer": lay, "at": f"s6:start+{RD[lay]}", "until": at_off(RSW, -32 + (4 - RD[lay])), "dur": 8, "dy": d_})
 UXK = float(os.environ.get("UXK", "0.7"))   # 12-11 步調：封裝拆開距離 ×0.7（拆開與組回的鏡頭不用大幅升降）
 U_ = dict(U_, UXP={k: (v * UXK if isinstance(v, (int, float)) else v) for k, v in U_["UXP"].items()})
 S6V += [{"layer": "uDie", "at": RSW, "until": at_off(GC, 8), "dur": 14, "dy": U_["UXP"]["uDie"]},
@@ -293,7 +295,7 @@ runs6 += [run(fl, at_off(FLOW0, 4 * (n % 2)), "s7:start", ramp=4) for n, fl in e
 runs6 += [run(f"uCoreGlow{g}", at_off(FLOW0, 6), "s7:start", ramp=6) for g in range(4)] + [run("uRdlGlow", FLOW0, "s7:start", ramp=6)]
 XT = {f"{c}{r}": a for c, r, _, _, _, a, _ in XI}; XT.update({f"{c}{r}e": b for c, r, _, _, _, _, b in XI}); XT.update(ga=GA, gb=GB, gc=GC, leg=FLOW0)
 P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}], "pace": {"maxShots": 3, "shotMin": 60},
- "shot": cut_drift("start", (R_["X"], 2.2, 41.5, 28), (R_["X"], 2.0, 40.8, 30), 80) + cut_drift(RSW, (U_["X"], float(os.environ.get("UY0", "0.8")), 35.0, 28), (U_["X"], float(os.environ.get("UY1", "-0.7")), float(os.environ.get("UD1", "31.6")), int(os.environ.get("UE1", "64"))), int(os.environ.get("UDUR", "135"))),
+ "shot": cut_drift("start", (R_["X"], 2.2, 41.5, 28), (R_["X"], float(os.environ.get("RY1", "-0.8")), float(os.environ.get("RD1", "32.0")), int(os.environ.get("RE1", "52"))), int(os.environ.get("RDUR", "55"))) + cut_drift(RSW, (U_["X"], float(os.environ.get("UY0", "0.8")), 35.0, 28), (U_["X"], float(os.environ.get("UY1", "-0.7")), float(os.environ.get("UD1", "31.6")), int(os.environ.get("UE1", "64"))), int(os.environ.get("UDUR", "135"))),
  "run": runs6,
  "labels": [lab("uHbm", "晶粒＋HBM 並排", "Die with HBM beside it", "amber", RSW, at_off(GC, -2), xy=[540, 330]),
             lab("uInt", "底座：中介層＋載板", "Base: interposer and substrate", "amber", GC, "s7:start+14", xy=[540, 330])],

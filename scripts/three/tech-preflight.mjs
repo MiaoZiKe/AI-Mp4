@@ -27,7 +27,7 @@ if (stage === "render") {
   const rv = fs.existsSync("docs/reviews") ? fs.readdirSync("docs/reviews").filter((f) => f.includes(slug)) : [];
   need(rv.length > 0, `獨立審片報告 ${rv.join("、")}`, `docs/reviews/ 沒有含「${slug}」的獨立審片報告（渲染前要先審，≥8 分）`);
   let f0 = null; try { const d = JSON.parse(read(path.join(dir, "tts-pitch.json"))); const r = d.runs.at(-1); f0 = r.chosenF0 ?? r.attempts.at(-1)?.f0Median; } catch {}
-  need(f0 != null && f0 >= 110 && f0 <= 150, `音高 ${f0} Hz（110–150）`, `tts-pitch.json 沒有 110–150 Hz 的音高紀錄（${f0}）：配音要走 tts-pitch-take.sh`);
+  need(f0 != null && f0 >= 126 && f0 <= 136, `音高 ${f0} Hz（126–136）`, `tts-pitch.json 沒有 126–136 Hz 的音高紀錄（${f0}）：配音要走 tts-pitch-take.sh（12-11 Andy；舊範圍 110–150 作廢）`);
 }
 ok.forEach((m) => console.log("✔ " + m)); bad.forEach((m) => console.log("✖ " + m));
 if (bad.length) { console.log(`tech-preflight(${stage})：${bad.length} 項缺，照 docs/channels/tech-gate-card.md 補`); process.exit(warnOnly ? 0 : 1); }

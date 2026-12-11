@@ -6,6 +6,7 @@
 #   全過就收；最多抽 3 次，都不過選「不過項最少、捲舌念偏最低」那版並標 ⚠️。不准後製救（不移調、不等化）。
 # 用法：bash scripts/three/tts-gate-take.sh <slug> [--max=3]；結果寫 videos/<slug>/tts-gate.json，收下的原始錄音 out/<slug>-take.orig.wav
 set -u
+echo "✖ tts-gate-take.sh 已停用（12-11 Andy：旁白不合格）：它靠 make-tech --allow-pitch 對齊、音高門檻是舊的 115–135。配音唯一一條路：bash scripts/three/tts-pitch-take.sh <slug>"; exit 2
 backup_take() { # 2026-12-07：收下的錄音立刻備份進 git（環境重建會清掉 out/）
   local D=videos/$SLUG/take; mkdir -p "$D"; local B="$D/take-$(date +%Y%m%d-%H%M%S).orig.wav"
   cp "$1" "$B" && git add -f "$B" && git commit -q -m "$SLUG：配音原始錄音備份" -- "$B" \

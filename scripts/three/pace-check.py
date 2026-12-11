@@ -7,6 +7,9 @@ LIM = {"cps": (4.10, 4.45), "tail": (0.30, 0.80), "atempo_max": 1.12}  # 基準 
 PROFILE = next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--profile=")), "v6")
 if PROFILE == "v7": LIM = {"cps": (4.20, 4.45), "tail": (0.85, 1.00), "atempo_max": 1.10}  # 12-05 Andy（第 48 條）：語速可以快點，cps 3.95–4.15 → 4.20–4.45、atempo 上限 1.10、不准放慢；  # 12-04 乙案：tail 1.10–1.30 → 0.85–1.00（第 39 條換幕也 ≤1 秒）
 if PROFILE == "v8": LIM = {"cps": (4.55, 4.85), "tail": (0.60, 0.80), "atempo_max": 1.18}  # 12-06 tw-rotation lessons #134 第 4 點：含停頓 4.55–4.85、換幕只留 0.6–0.8 秒、整篇加速上限 1.18（不准放慢）；鏡頭停留檢查同 v7
+# v9（12-11 Andy：旁白不合格＋步調過快；tw-rotation video_rules.md「12-11 Andy：旁白不合格＋步調過快」）：atempo 固定 1.12（±0.01）；
+#   含停頓字速只記錄不擋（不為了字速改 atempo）；換幕 tail 同 v8；另跑 layout-check「步調」（鏡頭 ≥75 幀、每幕 ≤2 鏡、標籤 ≥60 幀、每幕 ≤2 張），不看 asOf、warning 也算不過
+if PROFILE == "v9": LIM = {"cps": (0.0, 99.0), "tail": (0.60, 0.80), "atempo_max": 1.13, "atempo_fix": (1.11, 1.13)}
 SHOT_MIN, SHOT_MIN_CO = 1.5, 2.0
 slug = sys.argv[1]; at = float(next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--atempo=")), 1.0))
 V = f"videos/{slug}/"; sb = json.load(open(V + "storyboard.json")); sc = json.load(open(V + "script.json")); fps = sb.get("fps", 30)
@@ -15,12 +18,14 @@ chars = sum(len(re.sub(r"[，。？！、；：\s]", "", s.get("narration") or "
 span = (S[-1]["voice"]["endFrame"] - S[0]["voice"]["startFrame"]) / fps; cps = chars / span
 tails = [(S[i + 1]["voice"]["startFrame"] - S[i]["voice"]["endFrame"]) / fps for i in range(len(S) - 1)]
 fails = []
+if PROFILE == "v9": print(f"  （v9 只記錄）含停頓 {cps:.2f} 字/秒")
+if "atempo_fix" in LIM and not LIM["atempo_fix"][0] - 1e-9 <= at <= LIM["atempo_fix"][1] + 1e-9: fails.append(f"atempo {at} 不是固定 1.12（±0.01）")
 if not LIM["cps"][0] <= cps <= LIM["cps"][1]: fails.append(f"含停頓 {cps:.2f} 字/秒不在 {LIM['cps'][0]}–{LIM['cps'][1]}")
 bad = [round(t, 2) for t in tails if not LIM["tail"][0] - 1e-6 <= t <= LIM["tail"][1] + 1e-6]
 if bad: fails.append(f"念完到下一幕開口不在 {LIM['tail'][0]}–{LIM['tail'][1]} 秒：{bad}")
 if at > LIM["atempo_max"]: fails.append(f"atempo {at} >{LIM['atempo_max']}")
-if PROFILE in ("v7", "v8") and at < 1.0: fails.append(f"atempo {at} <1.0（第 48 條：不准用 atempo 放慢）")
-if PROFILE in ("v7", "v8"):
+if PROFILE in ("v7", "v8", "v9") and at < 1.0: fails.append(f"atempo {at} <1.0（第 48 條：不准用 atempo 放慢）")
+if PROFILE in ("v7", "v8", "v9"):
     # 鏡頭＝cue 間距；cue 若 hl=true（同框高亮跟讀）不算換鏡；co=true 為公司卡。末段＝最後一個換鏡 cue 到幕尾（下一幕開口前 0 幀起算，含本幕 holdSec）
     short = []; nshot = 0
     for s0 in sb["scenes"]:
@@ -36,5 +41,15 @@ if PROFILE in ("v7", "v8"):
         nshot += len(ts)
     print(f"  鏡頭（非 hl 的 cue＋幕首）共 {nshot} 段")
     if short: fails.append(f"鏡頭停留不足（一般 ≥{SHOT_MIN}、公司卡 ≥{SHOT_MIN_CO} 秒）{len(short)} 處：{short[:12]}")
+if PROFILE == "v9":
+    import subprocess
+    r = subprocess.run(["node", "scripts/three/layout-check.mjs", slug, "--json"], capture_output=True, text=True)
+    try: lc = json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception: lc = None
+    if lc is None: fails.append(f"layout-check 跑不出結果（{(r.stderr or r.stdout)[-200:]}）")
+    else:
+        pc = [i["msg"] for i in lc["issues"] if i["kind"] == "步調"]
+        if pc: fails.append(f"步調（鏡頭 ≥75 幀、每幕 ≤2 鏡、標籤 ≥60 幀、每幕 ≤2 張）{len(pc)} 處：{pc[:8]}")
+        else: print("  步調：" + "；".join(f"{k} {v['shots']}鏡/{v['shotMin'] / 30:.2f}秒 {v['labels']}標/{v['labelMin'] / 30:.2f}秒" for k, v in lc["stats"].get("pace", {}).items() if v["shots"] or v["labels"]))
 print(("✔" if not fails else "✖") + f" 語速 {slug}：含停頓 {cps:.2f} 字/秒；念完到換幕 {min(tails):.2f}–{max(tails):.2f} 秒（中位 {sorted(tails)[len(tails)//2]:.2f}）；atempo {at}", *fails, sep="\n  " if fails else "")
 sys.exit(3 if fails else 0)

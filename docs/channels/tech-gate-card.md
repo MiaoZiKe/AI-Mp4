@@ -19,10 +19,9 @@
   - 每 2–4 秒一個事件只算細微動態（流動、輪流亮），不得壓過停留；推拉要慢、拿掉非必要閃爍與第二層動畫——**審片人工核**。
 ## 配音（只有一條路）
 - [ ] `bash scripts/three/tts-pitch-take.sh <slug>`（唯一）：Iapetus 男聲、說明 B；**音高 f0 中位 126–136 Hz**、**起伏 IQR ≥6.5 半音**、**捲舌 voice-gate 念偏 ≤10%**、**asr-gate 全過**——四項都由 tts-pitch-take.sh 每抽檢查，不過就存 reject 重抽、不挑一抽硬交。
-- [ ] **atempo ≤1.15**；語速 v8 含停頓 4.55–4.85 字/秒（pace-check）。
-- [ ] **禁用 `--allow-pitch`**（make-tech.sh 舊旗標，不准用來放行超出範圍的錄音）。
+- [ ] **atempo 固定 1.12（±0.01）**：pace-check `--profile=v9` 擋；字速只記錄不擋（v8 的 4.55–4.85 作廢）。v9 也跑 layout-check「步調」（不看 asOf）。
+- [ ] **`--allow-pitch` 已移除**：make-tech.sh 給了直接報錯；make-tech `--take` 音高 126–136 Hz、tech-preflight 音高 126–136 Hz 都會擋；舊 tts-gate-take.sh 已停用。
 - [ ] 不改共用關卡、不傳音檔片段。
-- 註（12-11）：make-tech.sh 自己的音高關卡仍是 115–135 Hz、pace-check v8 的 atempo 上限仍是 1.18，兩者尚未收緊到本頁數字；以本頁為準。
 ## 審查與交件
 - [ ] 渲染前獨立審片（`docs/reviews/<日期>-<slug>.md`，≥8 分）。
 - [ ] hook-gate、validate、版面、pace、asr、撕裂幀 0、無聲 >1s 0、奇偶 O。
