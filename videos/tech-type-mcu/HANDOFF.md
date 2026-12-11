@@ -1,0 +1,46 @@
+# tech-type-mcu（T-4 微控制器 MCU）交接
+- 分支：ai-mp4 `claude/tech-type-mcu`（從 `claude/tech-type-ai` 95088ca 開）。上級②頻道主控；本檔由第一位建模製作（段 A／B）寫。
+- 規範：tw-rotation video_rules.md「12-11 Andy 六點」「旁白不合格＋步調過快」、lessons #161／#164；本資料夾 storyboard_acceptance.md；查證 objects.md、research.md（另一位查證員寫）。
+- 框架：照 T-3 `tech-type-power` 分段框架（SEGMENTS.md 那套）＝T-2 工具鏈拆成共用＋三段檔，各段只改自己的檔、主檔擋越界：
+  | 檔 | 內容 | 誰改 |
+  |---|---|---|
+  | `gen-model.mjs`、`lib/kit.mjs` | 主檔（匯入三段 build()、越界檢查、寫 model.json）、共用積木（T-2 gen-model 共用段原樣） | 不改 |
+  | `genscript.py`、`seg/kit.py` | 主檔（念稿逐幕比對 script.md、組裝、標籤／公司卡檢查；MCU 念成 M C U）、工具 run／lab／shot／cut_drift／hid／card… | 不改 |
+  | `seg/ab.mjs`＋`seg/ab.py`＋`src/components/three/mcu/AB.tsx` | 段 A／B（s1–s3） | 段 A／B |
+  | `seg/cd.mjs`＋`seg/cd.py`＋`mcu/CD.tsx` | 段 C／D（s4–s6）：目前佔位 | 段 C／D |
+  | `seg/ef.mjs`＋`seg/ef.py`＋`mcu/EF.tsx` | 段 E／F（s7–s11＋片尾卡 s12）：目前佔位 | 段 E／F |
+  | `src/components/three/HudTypeMcu.tsx`、`mcu/common.tsx`、`Hud.tsx`（kind `mc-` 轉 HudTypeMcu） | 2D 卡組裝／共用 | 不改 |
+  | `run-v8.sh`、`label-object-check.mjs`＋`label-object-entry.ts`、`gap-pipes-check.sh`、`contact-sheet.py` | 照 T-3 | 不改 |
+- 2D 卡 kind：一律 `mc-<段>-*`（mc-ab-wsh、mc-ab-mcu、mc-cd-ph、mc-ef-co）；公司卡 kind 要以 `-co` 結尾（第 40 條檢查）。
+- 站別（層 id＝前綴＋大寫）：
+  | 段 | 前綴（x） | 備用 |
+  |---|---|---|
+  | A／B | a＝洗衣機（0）、b＝控制板特寫（100）、c＝MCU LQFP（100，疊在 b 上） | n（300）、o（400） |
+  | C／D | d＝s4 管家＋按鍵（500）、e＝s5 壓力式水位感測器（600）、f＝s6 進水閥＋馬達驅動（700） | p（800）、q（900） |
+  | E／F | g＝s7（1000）、h＝s8 汽車（1100）、i＝s9 新唐（1200）、j＝s10 螢幕像素（1300）、k＝s11＋片尾卡（1400） | r、s、t（1500–1700） |
+  - 段 C／D 留站照查證：水位感測器畫壓力式＋導氣管（不畫浮球）；進水閥＝交流線圈：MCU 腳→光耦合→TRIAC→線圈跨 L／N；馬達：PWM→閘極驅動→逆變橋→三相馬達＋電流回授，MCU 不直接推馬達。
+  - 站 a 洗衣機已建好可沿用的件：快洗鍵 `aBtnQ`（s4 按下）、壓力式氣室 `aAirCh`＋導氣管 `aAirTube`、進水閥 `aValve`（機背上方）、直驅馬達 `aMotor`、控制板 `aBoard`（光耦合 aOpto、TRIAC aTriac、繼電器 aRelay）；要用請在自己的段檔另建（前綴不同），或請段 A／B 開時間窗。
+- 介面（接口）：段 A／B 的 MCU（站 b／c）停到 **s4:start+40**（組回後停 ≥1.5 秒跨進 s4 開頭 1.33 秒）；段 C 的 s4 站別窗與第一鏡從 s4:start+40 起（cd.py 已改好）。
+- 進度：
+  - 12-11 骨架（9b7b1df）：念稿 11 幕照 script.md（含主控 12-11 改字：s3「輸入輸出」、s8「所以一輛車裡」、s10「那麼多小點」）、片尾卡 s12（comment MCU、下一集 驅動晶片）、series episode 4（prev 電源晶片、next 驅動晶片）；pace-check 帶入 T-3 的 v9p。
+  - 12-11 段 A／B 完成（6601aba）：
+    - 站 a 洗衣機（前開滾筒，yaw −28° 成 3/4）：側板、背板（進水閥）、半透明上蓋、前門（門框＋四角、門封、門圈、玻璃、把手、鉸鏈、踢腳板）、操作面板（洗劑盒、旋鈕、按鍵 3、小螢幕閃）、半透明外桶＋滾筒（舉升片、孔）、排水口、壓力式氣室＋導氣管、直驅馬達（外轉子、定子 12 齒、軸）、控制板（MCU、TRIAC＋散熱片、繼電器、光耦合、隔離槽、晶振、電容、小電源晶片、端子排、排線）、電源線（半透明外被＋棕 L＋藍 N，電流點 L 進、N 回）。
+    - 站 b 控制板特寫：綠板、MCU 焊墊＋放射走線、晶振、電容、小電源晶片、隔離槽右側高壓區（光耦合、TRIAC＋散熱片）、排線座。
+    - 站 c MCU（LQFP，4.4 見方、每邊 12 腳）：下塑封／導線架（晶粒座、48 支內腳、海鷗翼外接腳）／金線 48 條（晶粒焊墊拱起→內腳尖）／晶粒（運算核心、快閃、SRAM、GPIO、ADC／計時器／UART、匯流排、48 焊墊）／上塑封（第 1 腳圓點）；拆開 +y：0.7／1.4／2.15／2.9／6.2。
+    - 時間（無聲時間軸）：E0＝s1:start+45；洗衣機 3 組 49／109／169（各 60 幀）、229 組回、230 起推近 14 幀、停到 MC＝s3:start−24（263）；MCU 263 拆開、晶粒 3 組 267／327／387、447 組回＋推近 10 幀、停到 s4:start+40（518）。標籤：s2「指令來自控制板」199–261、s3「三合一：一顆晶片」455–518。2D 卡：mc-ab-wsh 48–230、mc-ab-mcu 265–448。
+    - 鏡頭量法：「停住的鏡頭」＝每 2 幀一個不動的切鏡關鍵格（seg/ab.py `hold()`），layout-check 算同一鏡；用來讓鏡頭先不動、到某一拍才推（s1 0–44 不動、s2 拆開中不動、s3 MCU 拆開中不動）。
+    - 鏡位可用環境變數試：AB_HOOK／AB_WIDE／AB_PUSH／AB_MCU1／AB_MCU2（"x,y,d,仰角"）、AB_CK（MCU 拆開倍數）；預設值即定案。注意：畫面會自動置中主素材，y 調大物件反而往下。
+    - 關卡（6601aba，無聲時間軸 57.67 秒）：hook-gate 過、validate 0 error、layout-check 0 error（步調：s1 1 鏡、s2 2 鏡最短 3.13 秒、標籤最短 2.07 秒）、card-overlap 0、label-object-check（--until 520）0／0／0、--gap 全片 0 段、--pipes 0 條不過。pace-check 要配音後才能跑（無聲時間軸沒有 voice 欄）。
+    - 抽幀：Actions tech-checks run #122（https://github.com/MiaoZiKe/ai-mp4/actions/runs/48746635896，README sha 6601aba 核對相符；Actions 端 gates 同樣全過）→ out-preview/tech-type-mcu/A（f0、20、44、60、90、120、150＋sheet.png）、B（f175–f515 共 15 張＋sheet.png）。
+    - 看 sheet 自查：無壓件、無空頁首、3D 不進 2D 卡；抽幀後順手修 s3 左上小標「MCU 拆開」提早到 MC（原本 263–284 還寫「洗衣機拆開」），只動 zoom 時間、關卡重跑全過。
+    - 待審疑點：①洗衣機拆開圖受 2D 零件表擠壓，3D 只用 y≈405–1176，拆開時洗衣機偏小；②晶粒頂面三組區塊在 1080 寬約 330px，高亮（琥珀淡亮）偏淡，CPU 組在縮圖上不夠跳；③MCU 組回停留跨進 s4 開頭 1.33 秒（左上小標已換「照表操課」、字幕已是 s4）；④s4 第一鏡（段 C）要從 s4:start+40 起。
+- 重跑：
+  ```bash
+  cd /home/user/ai-mp4; export NODE_USE_ENV_PROXY=1
+  bash videos/tech-type-mcu/run-v8.sh silent          # genscript → silent-timeline → genscript
+  node scripts/hook-gate.mjs tech-type-mcu; npm run -s validate tech-type-mcu; node scripts/three/layout-check.mjs tech-type-mcu
+  node scripts/three/card-overlap.mjs tech-type-mcu; node videos/tech-type-mcu/label-object-check.mjs --until 520; bash videos/tech-type-mcu/gap-pipes-check.sh
+  node scripts/three/frames-dump.mjs tech-type-mcu <dir> 0,52,140 --scale 0.5   # 本機有 chrome-headless-shell，可直接抽幾幀
+  ```
+- 抽幀走 Actions（方法同 T-3 SEGMENTS.md 第七節）：`gh api -X POST repos/MiaoZiKe/ai-mp4/actions/workflows/tech-checks.yml/dispatches -f ref=main -f 'inputs[ref]=claude/tech-type-mcu' -f 'inputs[slug]=tech-type-mcu' -f 'inputs[stage]=silent' -f 'inputs[frames]=…'`，取圖 `git fetch --depth 1 origin ci/frames/tech-type-mcu-<run_id> && git archive FETCH_HEAD | tar -x -C <dir>`。
+- 注意：工作目錄的 `public/logos/nuvoton.png` 被別人改過（582×76 RGBA，未 commit），段 E／F 做公司卡時請確認哪一版是官方原檔。

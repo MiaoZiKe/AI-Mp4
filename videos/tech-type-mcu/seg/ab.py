@@ -86,7 +86,7 @@ P["s2"] = {"zoom": [{"to": "mcu", "at": "start+2", "dur": 1}],
 for lay, dy in C_["EXP"].items():
     VIS.append({"layer": lay, "at": at_off(MC, 0), "until": at_off(MC, 184), "dur": 10, "dy": dy * float(os.environ.get("AB_CK", "1.0"))})
 H = [at_off(MC, 4 + 60 * k) for k in range(3)] + [at_off(MC, 184)]
-P["s3"] = {"zoom": [{"to": "soc", "at": C, "dur": 1}],
+P["s3"] = {"zoom": [{"to": "soc", "at": MC, "dur": 1}],
  "shot": [],
  "run": [run("cHiCore", H[0], H[1], ramp=4), run("cHiMem", H[1], H[2], ramp=4), run("cHiIo", H[2], H[3], ramp=4), run("cBusFlow", at_off(H[3], 12), CEND, ramp=6)],
  "labels": [lab("cMcu", "三合一：一顆晶片", "Three in one chip", "amber", at_off(H[3], 8), CEND, xy=[540, 330])],
