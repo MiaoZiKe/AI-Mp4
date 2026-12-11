@@ -13,7 +13,8 @@ export NODE_USE_ENV_PROXY=1
 export TECH_HOLD=0.55        # 換幕停頓 hold 0.55＋headSec 0.15＝0.70（#134）
 export TECH_RAMP=12          # 推鏡／動作 ramp 幀數
 export ALIGN_TRANS=15        # align 轉場幀數
-export ALIGN_SILENCE_MAX=0.8 # 換幕無聲上限 0.8（#134）
+export ALIGN_SILENCE_MAX=1.0 # 換幕無聲上限：#134 是 0.8；12-11 主控決定 s8 例外放寬到 1.0（公司卡 tech-andy-fixes 第 40 條＋#146「念完 ≥1 秒才換幕」優先，同時符合第 39 條旁白間無聲 ≤1.0）。
+                             # 其他幕不受影響：換幕間隔＝原始錄音間隔（上限 ALIGN_GAP_MAX 0.8）或 holdSec 0.55＋headSec 0.15＝0.70，都 <0.8；只有 s8 的 holdSec 0.85 會到 1.0
 export ALIGN_GAP_MAX=0.8
 export PACE_PROFILE=v8
 SLUG=tech-type-mobile

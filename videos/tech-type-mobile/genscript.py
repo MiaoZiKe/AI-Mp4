@@ -65,7 +65,7 @@ S = [
  [("kw", "手機晶片", "hl"), ("send", "完整解說", "hl"), ("next", "下一集", "hl"), ("ai", "AI 晶片", "hl")],
  ["手機晶片", "AI 晶片"], [], 0.15),
 ]
-HOLD = {"s8": 1.10}   # s8 LOGO 念完 ≥1 秒才換幕（#146）
+HOLD = {"s8": 0.85}   # s8 LOGO 念完 ≥1 秒才換幕（#146）：0.85＋s9 headSec 0.15＝念完到 s9 開口 1.0 秒（需 ALIGN_SILENCE_MAX=1.0，見 run-v8.sh）
 
 SUBST = json.load(open(os.path.join(HERE, "..", "..", "scripts", "three", "tts-subst.json")))["subst"]
 def tts_of(nar):
@@ -177,13 +177,13 @@ for lay_, c_ in ICUE.items():
     move(lay_, f"s2:{c_}", FAR, 14, dx=dx_, dy=dy_, dz=dz_)
     VIS.append(hid(lay_, f"s2:{c_}+12", FAR, 5))
 LBX, LB1, LB2, LB3, LB4, LDY = [int(v) for v in os.environ.get("LBS", "200 700 980 1180 1250 1060").split()]
-BX_, BY_, BD_ = float(os.environ.get("BX2", "0")), float(os.environ.get("BY2", "2.6")), float(os.environ.get("BD2", "56"))
+BX_, BY_, BD_ = float(os.environ.get("BX2", "0")), float(os.environ.get("BY2", "2.6")), float(os.environ.get("BD2", "50"))
 P["s2"] = {"zoom": [{"to": "soc", "at": "start-10", "dur": 1}],   # 鉤子大字在 s1 念完後（第 105 幀）就退場，爆炸一開場就看得清楚
  "shot": [shot("start", AX + BX_, BY_, BD_, 38, 20), shot("net-6", AX + BX_, 2.0, BD_ * 0.85, 46, 30), shot("one+8", AX + BX_, BY_, BD_ * 0.82, 38, 30)],
  "run": [run("aSocGlow", "start", "s3:desk"), run("aSocWave", "one", "s3:start", 10)]
         + [run(h_, f"{c_}+14", "s3:start", 4) for h_, c_ in [("aHitDisp", "screen"), ("aHitCam", "cam"), ("aHitRf", "net"), ("aHitUfs", "calc")]],
  "labels": [lab("aBack", "背蓋", "Back cover", "amber", "start+4", "start+49", xy=[LBX, LB1]),
-            lab("aBoard", "主機板＋電池", "Board + battery", "amber", "start+55", "start+100", xy=[LBX + 52, LB2]),
+            lab("aBoard", "主機板＋電池", "Board + battery", "amber", "start+55", "start+100", xy=[LBX + 52, LB3]),
             lab("aFrame", "中框", "Mid-frame", "amber", "start+106", "s3:start+4", xy=[LBX, LB3])],
  "overlay": []}
 DXS, DYS, DDS = float(os.environ.get("DX3", "0")), float(os.environ.get("DY3", "-4.6")), float(os.environ.get("DD3", "62"))
@@ -295,7 +295,7 @@ P["s8"] = {"zoom": [{"to": "mtk", "at": CC, "dur": 1}],
  "run": [run("mSpin", "start", "chip-8", ramp=12), run("mFlash", "chip+10", "chip+24", ramp=4)],
  "labels": [],
  "overlay": [{"type": "stamp", "style": "tag", "text": "電路佈局線條（示意，非實際分區）", "at": "design", "until": "s9:start-2", "x": 600, "y": 362, "size": 32, "color": "amber", "cut": True, "avoid": False},   # 晶片會降回主機板（零件在動），不用 3D 標籤
-             sec("tm-mtk", "mtk-2", "s9:start-2", "台灣的聯發科", "公司官網", y=1146, h=250, biz="IC 設計：設計手機主晶片（公司官網）")]}
+             sec("tm-mtk", "mtk-2", "s9:start+15", "台灣的聯發科", "公司官網", y=1146, h=250, biz="IC 設計：設計手機主晶片（公司官網）")]}
 
 # ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
 for sid_ in ["s9", "s10"]:

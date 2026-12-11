@@ -244,7 +244,7 @@ VC("aBkMic", "aBack", 0.05, 1.18, 1.19, "rubber", { x: AX + 6.95, z: -0.75 });
 const SY = BY + 0.42;
 actions.aSocGlow = { type: "pulse", parts: ["aSocHaloS"], color: "socGlowC", glow: 1.0, freq: 1.1, halo: 1.6, at: { layer: "aBoard", p: [SOC[0], BY + 0.1, SOC[1]] } };
 // 訊號點（資料）：每條走線 2 顆、點小（0.12），沿自己的走線到螢幕接頭／相機接頭／射頻收發器／UFS；電（金點）沿電池→PMIC→SoC 的銅線
-const flowOf = (k, color = "sigC", rate = 1.4, n = 2) => ({ type: "flow", layer: "aBoard", path: TR[k].map(([x, z]) => [R2(x), R2(BY + 0.05), R2(z)]), n, size: 0.12, shape: "dot", rate, color, track: false, rim: "#0B1026", rimScale: 1.35 });
+const flowOf = (k, color = "sigC", rate = 1.4, n = 2) => ({ type: "flow", layer: "aBoard", path: TR[k].map(([x, z]) => [R2(x), R2(BY + 0.05), R2(z)]), n, size: 0.34, shape: "dot", rate, color, track: false, rim: "#0B1026", rimScale: 1.35 });   // 12-11 配音後 frame-check ①：0.12 在 540 寬只有約 8px → 0.34（≥20px）
 actions.aSocWave = { type: "wave", from: { layer: "aBoard", p: [SOC[0], BY + 0.42, SOC[1]] }, dir: [0, 1, 0], reach: 0.1, count: 3, r0: 1.1, spread: 28, rate: 0.7, color: "flashC", width: 0.1 };   // 主晶片向外一圈圈亮環（示意；白金色，和銅走線區隔）
 actions.aSigUfs = flowOf("ufs"); actions.aSigRf = flowOf("rf"); actions.aSigDisp = flowOf("disp"); actions.aSigCam = flowOf("cam");
 actions.aPowBatt = flowOf("batt", "powC", 1.2, 2); actions.aPowPmic = flowOf("pmic", "powC", 1.2, 2);
