@@ -4,6 +4,8 @@
   ② 大片空場：舞台區（y 330–1440）內和背景色（最多的顏色）差不到 18 的像素 >60% → error（主體太小或空過場）
   ③ 裁邊：主素材框（layout-check 同一份 modelRect）左緣 ≤0 或右緣 ≥1080 → error（主體貼齊左右邊被裁）
   ④（D 段退件後加）移動中的小元素（任務方塊、飛行圖示等，正在位移的層）：投影框短邊換算到 540 寬抽幀 <20px → error
+  ⑥（E 段退件後加，C／D／E 連三段「主體太小、上方大片空白」）：舞台區 y 330–1250 裡主體外框（大張 2D 圖卡期間用圖卡外框）
+     上緣離舞台頂 >25%（230px）或面積 <45% 舞台 → error
   ⑤（D 段退件後加）晶粒上的流動終點：任務方塊路徑（model info.D.PATH）與 dDie 層的 flow 路徑，
      終點要落在某個區塊（dDie 裡 id 以 Base 結尾的零件）上；任務方塊的終點區塊在這一幕要有 pulse 讓它亮起；
      路徑中段不能穿過起點區塊、終點區塊、共用快取（SLC）以外的區塊 → error
@@ -73,6 +75,21 @@ for s_ in sc["scenes"]:
     for o in (s_.get("props") or {}).get("overlay", []):
         if o.get("type") == "section" and o.get("w", 0) * o.get("h", 0) >= 0.4 * 1080 * 1110:
             bigcards.append((fr(s_["id"], o["at"]), fr(s_["id"], o["until"])))
+ST0, ST1 = 330, 1250
+cardrect = {}
+for s_ in sc["scenes"]:
+    for o in (s_.get("props") or {}).get("overlay", []):
+        if o.get("type") == "section" and o.get("w", 0) * o.get("h", 0) >= 0.4 * 1080 * 1110:
+            cardrect[(fr(s_["id"], o["at"]), fr(s_["id"], o["until"]))] = [o["x"], o["y"], o["x"] + o["w"], o["y"] + o["h"]]
+for f, r in res["rects"]:
+    cr = next((v for (a0, u0), v in cardrect.items() if a0 <= f <= u0), None)
+    r = cr or r
+    if not r: continue
+    x0, y0, x1, y1 = max(0, r[0]), max(ST0, r[1]), min(1080, r[2]), min(ST1, r[3])
+    if y1 <= y0: err.append(f"f{f} 舞台區沒有主體"); continue
+    top = (y0 - ST0) / (ST1 - ST0); area = (x1 - x0) * (y1 - y0) / (1080 * (ST1 - ST0))
+    if top > 0.25: err.append(f"f{f} 主體上緣離舞台頂 {top:.0%}（>25%，上方大片空白）")
+    if area < 0.45: err.append(f"f{f} 主體只佔舞台 {area:.0%}（<45%）")
 for f, p in fs:
     if any(a0 <= f <= u0 for a0, u0 in bigcards): continue   # section 用 cut 進場（瞬間出現），進場那一幀就算
     im = Image.open(p).convert("RGB"); w, h = im.size; k = h / 1920

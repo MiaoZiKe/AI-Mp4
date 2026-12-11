@@ -180,17 +180,17 @@ for lay_, c_ in ICUE.items():
 LBX, LB1, LB2, LB3, LB4, LDY = [int(v) for v in os.environ.get("LBS", "200 700 980 1180 1250 1060").split()]
 BX_, BY_, BD_ = float(os.environ.get("BX2", "0")), float(os.environ.get("BY2", "2.6")), float(os.environ.get("BD2", "56"))
 P["s2"] = {"zoom": [{"to": "soc", "at": "start-10", "dur": 1}],   # 鉤子大字在 s1 念完後（第 105 幀）就退場，爆炸一開場就看得清楚
- "shot": [shot("start", AX + BX_, BY_, BD_, 38, 20), shot("net-6", AX + BX_, 2.0, BD_ * 0.85, 46, 30), shot("one+8", AX + BX_, BY_, BD_, 38, 30)],
+ "shot": [shot("start", AX + BX_, BY_, BD_, 38, 20), shot("net-6", AX + BX_, 2.0, BD_ * 0.85, 46, 30), shot("one+8", AX + BX_, BY_, BD_ * 0.93, 38, 30)],
  "run": [run("aSocGlow", "start", "s3:desk"), run("aSocWave", "one", "s3:start", 10)]
         + [run(h_, f"{c_}+14", "s3:start", 4) for h_, c_ in [("aHitDisp", "screen"), ("aHitCam", "cam"), ("aHitRf", "net"), ("aHitUfs", "calc")]],
  "labels": [lab("aBack", "背蓋", "Back cover", "amber", "start+11", "start+56", xy=[LBX, LB1]),
             lab("aBoard", "主機板＋電池", "Board + battery", "amber", "start+62", "start+107", xy=[LBX + 52, LB2]),
             lab("aFrame", "中框", "Mid-frame", "amber", "start+113", "s3:start+4", xy=[LBX, LB3])],
  "overlay": []}
-DXS, DYS, DDS = float(os.environ.get("DX3", "0")), float(os.environ.get("DY3", "-4.9")), float(os.environ.get("DD3", "68"))
+DXS, DYS, DDS = float(os.environ.get("DX3", "0")), float(os.environ.get("DY3", "-4.6")), float(os.environ.get("DD3", "62"))
 DIE = INFO["D"]["X"]
 P["s3"] = {"zoom": [{"to": "office", "at": CC, "dur": 1}],
- "shot": [shot("start", AX + BX_, BY_, BD_, 34, 1), shot("desk+12", DIE + DXS, DYS, DDS, 68, 14), shot("near", DIE + DXS, DYS, DDS * 0.94, 70, 60)],
+ "shot": [shot("start", AX + BX_, BY_, BD_ * 0.93, 38, 1), shot("desk+12", DIE + DXS, DYS, DDS, 68, 14), shot("near", DIE + DXS, DYS, DDS * 0.94, 70, 60)],
  "run": [run("dLitCpu", "acct", "s4:start"), run("dLitArt", "art", "s4:start"), run("dLitMdm", "op", "s4:start")]
         + [run(f"dHop{k}", f"near+{3 * (k - 1)}", "s4:start", 6) for k in range(1, 6)],
  "labels": [lab("aScreen", "螢幕模組", "Display module", "amber", "start+10", "start+55", xy=[LBX + 30, LB4]),
@@ -207,9 +207,9 @@ for k_ in range(8):   # 讀寫交替，每拍 12 幀（跟時脈同步，一拍�
     a_ = 545 - 537 + k_ * 12
     RW.append(run("pRead" if k_ % 2 == 0 else "pWrite", f"stack+{a_}", f"stack+{a_ + 12}", 2))
 LC1, LC2, LC3 = [int(v) for v in os.environ.get("LCS", "1060 1060 420").split()]
-CY2, CK2 = float(os.environ.get("CY24", "1.45")), float(os.environ.get("CK24", "0.91"))
+CY2, CK2 = float(os.environ.get("CY24", "1.45")), float(os.environ.get("CK24", "0.87"))
 P["s4"] = {"zoom": [{"to": "shelf", "at": CC, "dur": 1}],
- "shot": [shot("start-2", PXS, CY, CD, CE, 1), shot("stack+4", PXS, CY2, CD * CK2, CE + 6, 40)],   # s4 一開場直接切到 PoP 站（不留空過場）
+ "shot": [shot("start-2", PXS, CY, CD, CE, 1), shot("stack-11", PXS, CY2, CD * CK2, CE + 6, 12)],   # s4 一開場直接切到 PoP 站（不留空過場）
  "run": RW,
  "labels": [lab("pDram", "記憶體封裝＋邊緣錫球", "Memory package + edge balls", "amber", "start", "stack-11", xy=[540, LC3]),
             lab("pSoc", "主晶片封裝（剖面）", "SoC package, cut view", "amber", "start+51", "start+96", xy=[620, LC1]),
@@ -242,23 +242,31 @@ P["s5"] = {"zoom": [{"to": "cores", "at": CC, "dur": 1}],
  "labels": [lab("dBig", "大核叢集（示意）", "Big cores: few, large", "amber", "size", "size+45", xy=[540, LD5]),
             lab("dLit", "小核叢集（示意）", "Little cores: many, small", "amber", "social+44", "social+89", xy=[540, LD5]),
             lab("dBatt", "電池（示意）", "Battery", "amber", "size+51", "size+96", xy=[260, 1110])],
- "overlay": [sec("tm-boss", "game", "s6:start-2", "大事找主管，雜事給助理", "比喻", y=1186, h=210, t={"game": "game", "social": "social", "boss": "boss", "aide": "aide"})]}
+ "overlay": [sec("tm-boss", "game", "s6:start-3", "大事找主管，雜事給助理", "比喻", y=1186, h=210, t={"game": "game", "social": "social", "boss": "boss", "aide": "aide"})]}
 
-# ═════ 段落 E：s6 供電與發熱（前半電路圖卡佔滿舞台；後半散熱堆疊剖面：熱由大核往外、均溫板工質循環、機殼外熱空氣上升、溫度條上升、念到「降速」時脈錶指針下降）═════
+# ═════ 段落 E：s6 供電與發熱（前半電路圖卡佔滿舞台；後半散熱堆疊剖面：熱由主晶片往外、均溫板工質循環、機殼外熱空氣上升、溫度條上升、念到「降速」時脈錶指針下降）═════
+# 第 2 輪：散熱剖面提前到念到「工作中的那一塊」後 36 幀切入（先標「主晶片（熱源）」），念到「發燙」才開始熱擴散；熱色改成正面貼片（深紅→橘→黃，不透明 0.8）
 HXS = INFO["H"]["X"]
+CUT6 = "work+36"
 for k_ in range(6): VIS.append(hid(f"hT{k_}", T0, f"s6:hot+{k_ * 6}", 4))
 for k_, a_ in [(5, "s6:slow+14"), (4, "s6:slow+22")]: VIS.append(hid(f"hT{k_}", a_, FAR, 6))   # 降速後熱圖略退
-LE6 = int(os.environ.get("LE6", "450"))
-EY, ED, EE = float(os.environ.get("EY6", "4.2")), float(os.environ.get("ED6", "50")), float(os.environ.get("EE6", "30"))
+HEAT_AT = [("hHeat0", "hot-6"), ("hHeat1", "hot+4"), ("hHeat2", "hot+8"), ("hHeat3", "hot+12"), ("hHeat4", "hot+18"), ("hHeat5", "hot+24")]
+for lay_, a_ in HEAT_AT: VIS.append(hid(lay_, T0, f"s6:{a_}", 8))
+for lay_, a_ in [("hHeat5", "slow+12"), ("hHeat4", "slow+18")]: VIS.append(hid(lay_, f"s6:{a_}", FAR, 10))   # 降速後外層先退
+LE6, LG6 = [int(v) for v in os.environ.get("LE6S", "1120 1150").split()]
+EY, ED, EE = float(os.environ.get("EY6", "2.5")), float(os.environ.get("ED6", "52")), float(os.environ.get("EE6", "26"))
 P["s6"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
- "shot": [shot("start", HXS + 70, 2.0, 30, 10, 1), shot("hot-8", HXS, EY, ED, EE, 1), shot("slow-4", HXS, EY, ED * 0.95, EE, 40)],
+ "shot": [shot("start-2", HXS + 70, 2.0, 30, 10, 1), shot(CUT6, HXS, EY, ED, EE, 1), shot("slow-4", HXS, EY, ED * 0.96, EE, 40)],
  "run": [run("hHotSoc", "hot-6", "slow", 6), run("hWarmSoc", "slow", "s7:start", 10), run("hHotTim", "hot+4", "slow+20", 6), run("hHotSh", "hot+8", "slow+20", 6),
          run("hHotVc", "hot+12", "slow+24", 6), run("hHotFr", "hot+18", "slow+12", 8), run("hHotCase", "hot+24", "slow+12", 8),
          run("hVapL", "hot+12", "s7:start", 6), run("hVapR", "hot+12", "s7:start", 6), run("hLiqL", "hot+18", "s7:start", 6), run("hLiqR", "hot+18", "s7:start", 6),
          run("hNeedleDown", "slow", None, 20)] + [run(f"hAir{k_}", f"hot+{28 + 3 * k_}", "s7:start", 8) for k_ in range(5)],
- "labels": [lab("hVc", "均溫板（示意）", "Vapor chamber", "amber", "hot+10", "hot+55", xy=[540, LE6])],
- "overlay": [sec("tm-circuit", "start", "hot-8", "電從電池進來，分成好幾路", "示意電路圖", y=330, h=800,
-                 t={"in": "in", "split": "split", "low": "split+22", "work": "work", "nf": "work+30"})]}
+ "labels": [lab("hSoc", "主晶片（熱源）", "Main chip: heat source", "amber", "work+38", "work+83", xy=[540, LE6]),
+            lab("hVc", "均溫板（示意）", "Vapor chamber", "amber", "work+89", "work+134", xy=[540, LE6])],
+ "overlay": [sec("tm-circuit", "start-2", CUT6, "電從電池進來，分成好幾路", "示意電路圖", y=330, h=800,
+                 t={"in": "in", "split": "split", "low": "split+22", "work": "work", "nf": "work+20"}),
+             {"type": "legend", "at": "hot+14", "until": "s7:start-2", "avoid": False, "x": 70, "y": LG6, "cols": 3, "colW": 150, "size": 30,
+              "items": [{"text": "熱源", "swatch": "h0"}, {"text": "蒸氣", "swatch": "vapC"}, {"text": "液體", "swatch": "liqC2"}]}]}
 
 # ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
 for sid_ in ["s7", "s8", "s9", "s10"]:

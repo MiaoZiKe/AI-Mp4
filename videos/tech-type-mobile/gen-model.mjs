@@ -513,7 +513,7 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
   Object.assign(palette, { vapC: "#E8F4FF", liqC2: "#3A7BD5", t0: "#3B8FE0", t1: "#2FBF71", t2: "#F2B632", t3: "#F08A2B", t4: "#E5602B", t5: "#D9363E", plumeL: "#F7C9A0" });
   Object.assign(materials, { vapor: M("phys", "vapC", { rough: 0.1, metal: 0, opacity: 0.35, clearcoat: 1 }), wickM: M("std", "cuC", { rough: 0.8, metal: 0.4, tex: "wick", texScale: 0.6 }),
     ...Object.fromEntries([0, 1, 2, 3, 4, 5].map((k) => [`tb${k}`, M("std", `t${k}`, { emissive: `t${k}`, ei: 0.6, rough: 0.5, metal: 0 })])) });
-  LAY("hFloor", [40, 14, HX, -1], true); BOX("hFloorTop", "hFloor", HX - 30, HX + 30, -1.6, -1.5, -10, 6, "desk");
+  // （E 第 2 輪：拿掉灰地面帶，避免生硬邊）
   LAY("hSoc", [4, 2, HX, -1]);
   BOX("hPcb", "hSoc", HX - 6, HX + 6, -1.3, -0.8, Z0, Z1, "pcb"); BOX("hSub", "hSoc", HX - 2.4, HX + 2.4, -0.8, -0.4, Z0, Z1, "sub");
   PA("hBga", "hSoc", "sphere", [0.12], Array.from({ length: 12 }, (_, i) => [HX - 2.2 + i * 0.4, -0.85, -0.1]), "solder");
@@ -531,26 +531,34 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
   LAY("hCase", [15, 2, HX, -1]); BOX("hCaseB", "hCase", HX - 7.5, HX + 7.5, 1.95, 2.15, Z0, Z1, "back");
   // 均溫板內工質：熱端（中央）蒸發 → 蒸氣往兩端 → 冷端冷凝 → 毛細層帶回中央
   const vf = (pts, color, size, rate) => ({ type: "flow", layer: "hVc", path: pts.map(([x, y]) => [R2(HX + x), y, 0.02]), n: 3, size, shape: "dot", rate, color, track: false, rim: "#FFFFFF", rimScale: 1.3 });
-  actions.hVapL = vf([[-0.3, 1.0], [-5.0, 1.0]], "vapC", 0.4, 0.8); actions.hVapR = vf([[0.3, 1.0], [5.0, 1.0]], "vapC", 0.4, 0.8);
-  actions.hLiqL = vf([[-5.0, 0.72], [-0.4, 0.72]], "liqC2", 0.4, 0.5); actions.hLiqR = vf([[5.0, 0.72], [0.4, 0.72]], "liqC2", 0.4, 0.5);
+  actions.hVapL = vf([[-0.3, 1.08], [-5.0, 1.08]], "vapC", 0.4, 0.8); actions.hVapR = vf([[0.3, 1.08], [5.0, 1.08]], "vapC", 0.4, 0.8);   // 蒸氣：腔體上半
+  actions.hLiqL = vf([[-5.0, 0.7], [-0.4, 0.7]], "liqC2", 0.4, 0.5); actions.hLiqR = vf([[5.0, 0.7], [0.4, 0.7]], "liqC2", 0.4, 0.5);   // 液體：下方毛細層
   // 熱：由大核往外一層層（顏色由紅到黃，越外越淡）
   const hp = (parts, color, glow) => ({ type: "pulse", parts, color, glow, freq: 0.02, halo: 0, steady: true });   // 穩定亮（熱圖），不閃
   actions.hHotSoc = hp(["hDie", "hBigCore"], "t5", 1.0); actions.hWarmSoc = hp(["hDie", "hBigCore"], "t3", 0.45);
   actions.hHotTim = hp(["hTimB"], "t4", 0.9); actions.hHotSh = hp(["hShTop"], "t4", 0.8); actions.hHotVc = hp(["hVcBot", "hVcTop", "hVcEnd-1", "hVcEnd1"], "t3", 0.8);
   actions.hHotFr = hp(["hFrameB"], "t2", 0.7); actions.hHotCase = hp(["hCaseB"], "t2", 0.55);
+  // 熱色貼片：每層正面貼一片（不透明度 0.8），依熱傳順序出現：主晶片深紅 → 導熱膏紅橘 → 屏蔽罩橘 → 均溫板橘黃 → 中框黃 → 背蓋淺黃
+  Object.assign(palette, { h0: "#B3122A", h1: "#D9362B", h2: "#EE6A24", h3: "#F59A23", h4: "#F7C232", h5: "#F7DC6F" });
+  [["hHeat0", -1.5, 1.5, -0.4, 0.2, "h0"], ["hHeat1", -1.6, 1.6, 0.2, 0.4, "h1"], ["hHeat2", -3, 3, 0.4, 0.55, "h2"], ["hHeat3", -5.5, 5.5, 0.55, 1.45, "h3"], ["hHeat4", -7, 7, 1.45, 1.95, "h4"], ["hHeat5", -7.5, 7.5, 1.95, 2.15, "h5"]].forEach(([L, x0, x1, y0, y1, c]) => {
+    materials[`${L}M`] = M("std", c, { emissive: c, ei: 0.55, rough: 0.6, metal: 0, opacity: 0.8 });
+    LAY(L, [x1 - x0, 0.2, HX, 0.05]);
+    if (L === "hHeat3") { BOX(`${L}T`, L, HX + x0, HX + x1, y0, y0 + 0.12, 0.01, 0.06, `${L}M`); BOX(`${L}B`, L, HX + x0, HX + x1, y1 - 0.12, y1, 0.01, 0.06, `${L}M`); }   // 均溫板只貼上下殼（不擋住裡面的工質）
+    else BOX(`${L}P`, L, HX + x0, HX + x1, y0, y1, 0.01, 0.06, `${L}M`);
+  });
   // 機殼外熱空氣：細線緩慢上升（自然對流，不畫風扇）
-  for (let k = 0; k < 5; k++) actions[`hAir${k}`] = { type: "flow", layer: "hCase", path: [[R2(HX - 4.9 + k * 1.8), 2.3, -1], [R2(HX - 4.9 + k * 1.8 + (k % 2 ? 0.3 : -0.3)), 5.6, -1]], n: 2, size: 0.32, shape: "arrow", rate: 0.35, color: "plumeL", track: false };
+  for (let k = 0; k < 5; k++) actions[`hAir${k}`] = { type: "flow", layer: "hCase", path: [[R2(HX - 3.6 + k * 1.8), 2.3, -1], [R2(HX - 4.9 + k * 1.8 + (k % 2 ? 0.3 : -0.3)), 5.6, -1]], n: 2, size: 0.32, shape: "arrow", rate: 0.35, color: "plumeL", track: false };
   // 溫度色階條（右）：六格由下往上依序亮
-  LAY("hTbar", [1.2, 1, HX + 6.8, -1]);
-  P({ id: "hTbarFrame", layer: "hTbar", shape: "ring", size: [1.0, 4.2, 0.2], r: 0.15, wall: 0.1, pos: [HX + 6.8, 4.75, -1], mat: "icInk" });
-  for (let k = 0; k < 6; k++) { LAY(`hT${k}`, [1, 1, HX + 6.8, -1]); BOX(`hTseg${k}`, `hT${k}`, HX + 6.45, HX + 7.15, 2.8 + k * 0.65, 3.35 + k * 0.65, -1.08, -0.92, `tb${k}`); }
+  LAY("hTbar", [1.6, 1, HX + 5.8, -1]);
+  P({ id: "hTbarFrame", layer: "hTbar", shape: "ring", size: [1.6, 5.6, 0.3], r: 0.2, wall: 0.16, pos: [HX + 5.8, 5.6, -1], mat: "icInk" });
+  for (let k = 0; k < 6; k++) { LAY(`hT${k}`, [1.3, 1, HX + 5.8, -1]); BOX(`hTseg${k}`, `hT${k}`, HX + 5.2, HX + 6.4, 3.05 + k * 0.87, 3.8 + k * 0.87, -1.08, -0.92, `tb${k}`); }
   // 時脈錶（左）：外圈＋刻度＋指針（轉到慢的那一側）
-  LAY("hClock", [3, 1, HX - 6.6, -1]);
-  P({ id: "hClkRing", layer: "hClock", shape: "tube", size: [1.6, 1.4, 0.2], pos: [HX - 6.6, 4.9, -1], mat: "icInk" });
-  P({ id: "hClkFace", layer: "hClock", shape: "cyl", size: [1.4, 0.1], pos: [HX - 6.6, 4.9, -1.05], mat: "paperW" });
-  for (let k = 0; k < 7; k++) { const a = (200 - k * 36.7) * D2R; P({ id: `hClkTick${k}`, layer: "hClock", shape: "box", size: [0.08, 0.3, 0.06], rot: [0, 0, R2(90 - (200 - k * 36.7))], pos: [R2(HX - 6.6 + Math.cos(a) * 1.15), R2(4.9 + Math.sin(a) * 1.15), -0.95], mat: k > 4 ? "taskG" : "icInk" }); }
-  P({ id: "hClkNeedle", layer: "hClock", shape: "box", size: [0.12, 1.1, 0.06], rot: [0, 0, -50], pos: [R2(HX - 6.6 + 0.42), R2(4.9 + 0.35), -0.9], mat: "taskG" });
-  actions.hNeedleDown = { type: "rotate", parts: ["hClkNeedle"], axis: [0, 0, 1], pivot: [HX - 6.6, 4.9, -0.9], angle: 110, hold: true };
+  LAY("hClock", [5, 1, HX - 5.4, -1]);
+  P({ id: "hClkRing", layer: "hClock", shape: "tube", size: [2.6, 2.3, 0.3], pos: [HX - 5.4, 5.6, -1], mat: "icInk" });
+  P({ id: "hClkFace", layer: "hClock", shape: "cyl", size: [2.3, 0.1], pos: [HX - 5.4, 5.6, -1.05], mat: "paperW" });
+  for (let k = 0; k < 7; k++) { const a = (200 - k * 36.7) * D2R; P({ id: `hClkTick${k}`, layer: "hClock", shape: "box", size: [0.14, 0.5, 0.06], rot: [0, 0, R2(90 - (200 - k * 36.7))], pos: [R2(HX - 5.4 + Math.cos(a) * 1.9), R2(5.6 + Math.sin(a) * 1.9), -0.95], mat: k > 4 ? "taskG" : "icInk" }); }
+  P({ id: "hClkNeedle", layer: "hClock", shape: "box", size: [0.2, 1.8, 0.06], rot: [0, 0, -50], pos: [R2(HX - 5.4 + 0.69), R2(5.6 + 0.58), -0.9], mat: "taskG" });
+  actions.hNeedleDown = { type: "rotate", parts: ["hClkNeedle"], axis: [0, 0, 1], pivot: [HX - 5.4, 5.6, -0.9], angle: 110, hold: true };
   // 讓剖面更厚、更好看：除了地面以外，站 h 的零件沿 y 放大 1.6 倍（以 y=0 為基準）；流動路徑、錨點一起放大
   { const KY = 1.6, isH = (l) => /^h[A-Z]/.test(l) && l !== "hFloor" && l !== "hClock" && l !== "hTbar" && !/^hT\d/.test(l);
     for (const q of parts) if (isH(q.layer)) { q.pos = [q.pos[0], R2(q.pos[1] * KY), q.pos[2]]; if (q.shape === "box") q.size = [q.size[0], R2(q.size[1] * KY), q.size[2]]; if (q.at) q.at = q.at.map((p) => [p[0], R2((p[1] ?? 0) * KY), p[2] ?? 0]); }
@@ -558,7 +566,7 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
     for (const [k, a] of Object.entries(anchors)) if (isH(a.layer)) anchors[k] = { ...a, p: [a.p[0], R2(a.p[1] * KY), a.p[2]] };
   }
   info.H = { X: HX };
-  Object.assign(anchors, { hVc: A("hVc", [HX + 3.5, 1.0, 0], 60, 110), hSoc: A("hSoc", [HX - 0.75, 0.22, 0], -60, 110) });
+  Object.assign(anchors, { hVc: A("hVc", [HX + 3.5, 1.0, 0], 60, 110), hSoc: A("hSoc", [HX + 0.9, -0.1, 0], -60, 110) });
 }
 // ═════ 輸出 ═════
 const model = {

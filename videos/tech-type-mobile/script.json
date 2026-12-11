@@ -817,6 +817,62 @@
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 6
+     },
+     {
+      "layer": "hHeat0",
+      "at": "s1:start-40",
+      "until": "s6:hot-6",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "hHeat1",
+      "at": "s1:start-40",
+      "until": "s6:hot+4",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "hHeat2",
+      "at": "s1:start-40",
+      "until": "s6:hot+8",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "hHeat3",
+      "at": "s1:start-40",
+      "until": "s6:hot+12",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "hHeat4",
+      "at": "s1:start-40",
+      "until": "s6:hot+18",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "hHeat5",
+      "at": "s1:start-40",
+      "until": "s6:hot+24",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "hHeat5",
+      "at": "s6:slow+12",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 10
+     },
+     {
+      "layer": "hHeat4",
+      "at": "s6:slow+18",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 10
      }
     ]
    },
@@ -900,7 +956,7 @@
       "dur": 30,
       "x": 0.0,
       "y": 2.6,
-      "d": 56.0,
+      "d": 52.08,
       "elev": 38
      }
     ],
@@ -1059,23 +1115,23 @@
       "dur": 1,
       "x": 0.0,
       "y": 2.6,
-      "d": 56.0,
-      "elev": 34
+      "d": 52.08,
+      "elev": 38
      },
      {
       "at": "desk+12",
       "dur": 14,
       "x": 60.0,
-      "y": -4.9,
-      "d": 68.0,
+      "y": -4.6,
+      "d": 62.0,
       "elev": 68
      },
      {
       "at": "near",
       "dur": 60,
       "x": 60.0,
-      "y": -4.9,
-      "d": 63.92,
+      "y": -4.6,
+      "d": 58.28,
       "elev": 70
      }
     ],
@@ -1263,11 +1319,11 @@
       "elev": 16.0
      },
      {
-      "at": "stack+4",
-      "dur": 40,
+      "at": "stack-11",
+      "dur": 12,
       "x": 120,
       "y": 1.45,
-      "d": 44.59,
+      "d": 42.63,
       "elev": 22.0
      }
     ],
@@ -1637,7 +1693,7 @@
       "type": "section",
       "kind": "tm-boss",
       "at": "game",
-      "until": "s6:start-2",
+      "until": "s6:start-3",
       "x": 64,
       "y": 1186,
       "w": 952,
@@ -1724,7 +1780,7 @@
     ],
     "shot": [
      {
-      "at": "start",
+      "at": "start-2",
       "dur": 1,
       "x": 250,
       "y": 2.0,
@@ -1732,20 +1788,20 @@
       "elev": 10
      },
      {
-      "at": "hot-8",
+      "at": "work+36",
       "dur": 1,
       "x": 180,
-      "y": 4.2,
-      "d": 50.0,
-      "elev": 30.0
+      "y": 2.5,
+      "d": 52.0,
+      "elev": 26.0
      },
      {
       "at": "slow-4",
       "dur": 40,
       "x": 180,
-      "y": 4.2,
-      "d": 47.5,
-      "elev": 30.0
+      "y": 2.5,
+      "d": 49.92,
+      "elev": 26.0
      }
     ],
     "run": [
@@ -1853,16 +1909,29 @@
     ],
     "labels": [
      {
+      "part": "hSoc",
+      "text": "主晶片（熱源）",
+      "en": "Main chip: heat source",
+      "color": "amber",
+      "at": "work+38",
+      "until": "work+83",
+      "cut": true,
+      "xy": [
+       540,
+       1120
+      ]
+     },
+     {
       "part": "hVc",
       "text": "均溫板（示意）",
       "en": "Vapor chamber",
       "color": "amber",
-      "at": "hot+10",
-      "until": "hot+55",
+      "at": "work+89",
+      "until": "work+134",
       "cut": true,
       "xy": [
        540,
-       450
+       1120
       ]
      }
     ],
@@ -1870,8 +1939,8 @@
      {
       "type": "section",
       "kind": "tm-circuit",
-      "at": "start",
-      "until": "hot-8",
+      "at": "start-2",
+      "until": "work+36",
       "x": 64,
       "y": 330,
       "w": 952,
@@ -1894,9 +1963,34 @@
         "at": "work"
        },
        "nf": {
-        "at": "work+30"
+        "at": "work+20"
        }
       }
+     },
+     {
+      "type": "legend",
+      "at": "hot+14",
+      "until": "s7:start-2",
+      "avoid": false,
+      "x": 70,
+      "y": 1150,
+      "cols": 3,
+      "colW": 150,
+      "size": 30,
+      "items": [
+       {
+        "text": "熱源",
+        "swatch": "h0"
+       },
+       {
+        "text": "蒸氣",
+        "swatch": "vapC"
+       },
+       {
+        "text": "液體",
+        "swatch": "liqC2"
+       }
+      ]
      }
     ]
    },
