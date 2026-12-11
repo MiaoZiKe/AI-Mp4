@@ -163,6 +163,15 @@ def main():
         if long_runs: reasons.append(f"連續 {max(len(r) for r in long_runs)} 字念不對")
         if cer > CER_MAX: reasons.append(f"錯字率 {cer:.0%} > {CER_MAX:.0%}")
         if conf is not None and conf < FA_CONF: reasons.append(f"強制對齊信心 {conf} < {FA_CONF}")
+        # 句首稿外音（2026/12/11 T-1 手機晶片：Andy 聽到開頭多一聲「欸」）：第一個念稿字對到的時間點之前，自由解碼還有字母＝稿外的語助詞／雜音
+        #   （欸、呃、嗯、那個…）；在音檔開頭 0.5 秒內就判 error，之後的列警告
+        t_first = next((p["t"] for p in per if p["t"] is not None), None)
+        lead = [(c, t) for c, t in hyp if t_first is not None and t < t_first - 0.05]
+        if lead:
+            lead_s = "".join(c for c, _ in lead)
+            msg = f"句首稿外音「{lead_s}」（{lead[0][1]:.2f}–{t_first:.2f} 秒，第一個念稿字之前）"
+            if lead[0][1] <= 0.5: reasons.append(msg)   # 開頭 0.5 秒內：擋
+            else: print(f"⚠ {sid}：{msg}")
         row = dict(scene=sid, chars=n, wrong=len(wrong), cer=round(cer, 3), maxRun=max((len(r) for r in runs), default=0),
                    faConf=conf, faMin=mn, blocked=bool(reasons), reasons=reasons, decoded="".join(c for c, _ in hyp))
         row["spans"] = []

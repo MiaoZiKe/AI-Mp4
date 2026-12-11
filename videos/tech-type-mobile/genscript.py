@@ -348,7 +348,7 @@ out = {"slug": SLUG, "title": "IC 種類第 1 集：手機晶片（科技透明�
        "series": {"episode": 1, "prev": {"title": "晶片量產", "mention": "上一集"}, "next": {"title": "AI 晶片"}},
        "_開場": "Andy 12-11 六點：s1 接上一集（IC-9 晶片量產），第一句是提問；第 0 幀剖開的手機＋主晶片發光＋封面大字",
        "channel": {"name": "科技透明圈", "tag": "IC 種類：手機晶片", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
-       "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明句": "12-11 Andy 選定 take-20261211-045912-f0146.3（用 tech-b 說明句錄的那抽），所以設定照錄音當時的 tech-b（快取雜湊一致）", "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"},
+       "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明句": "12-11 主控：說明句用金手指第三版（tech-b 預設 delivery 已改 tech-b3）", "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"},
        "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意圖，非實物比例"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0, "scanLines": 0},
        "cover": {"title": ["一顆晶片憑什麼", "管整支手機？"], "sub": "", "frame": 0}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
