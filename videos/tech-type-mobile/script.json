@@ -586,6 +586,174 @@
       "until": "s4:stack-7",
       "dur": 7,
       "dy": 4.2
+     },
+     {
+      "layer": "dTaskG",
+      "at": "s1:start-40",
+      "until": "s5:game",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dTaskS",
+      "at": "s1:start-40",
+      "until": "s5:social",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dHot",
+      "at": "s1:start-40",
+      "until": "s5:big+2",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBigDim",
+      "at": "s1:start-40",
+      "until": "s5:social+12",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dPad",
+      "at": "s1:start-40",
+      "until": "s5:game-4",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dSwipe",
+      "at": "s1:start-40",
+      "until": "s5:social-4",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBatt",
+      "at": "s1:start-40",
+      "until": "s5:batt-3",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat0",
+      "at": "s1:start-40",
+      "until": "s5:batt-3",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat1",
+      "at": "s1:start-40",
+      "until": "s5:batt-3",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat2",
+      "at": "s1:start-40",
+      "until": "s5:batt-3",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat3",
+      "at": "s1:start-40",
+      "until": "s5:batt-3",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat4",
+      "at": "s1:start-40",
+      "until": "s5:batt-3",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dTaskG",
+      "at": "s5:game+4",
+      "until": "s11:start+400",
+      "dur": 8,
+      "dx": -1.7
+     },
+     {
+      "layer": "dTaskG",
+      "at": "s5:game+12",
+      "until": "s11:start+400",
+      "dur": 8,
+      "dz": -1.8
+     },
+     {
+      "layer": "dTaskG",
+      "at": "s5:game+20",
+      "until": "s11:start+400",
+      "dur": 8,
+      "dx": -1.9
+     },
+     {
+      "layer": "dTaskG",
+      "at": "s5:big+2",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dTaskS",
+      "at": "s5:social+4",
+      "until": "s11:start+400",
+      "dur": 8,
+      "dx": -2.7
+     },
+     {
+      "layer": "dTaskS",
+      "at": "s5:social+12",
+      "until": "s11:start+400",
+      "dur": 8,
+      "dz": 3.3
+     },
+     {
+      "layer": "dTaskS",
+      "at": "s5:social+20",
+      "until": "s11:start+400",
+      "dur": 8,
+      "dx": -1.5
+     },
+     {
+      "layer": "dTaskS",
+      "at": "s5:small+4",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dHot",
+      "at": "s5:social+12",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 10
+     },
+     {
+      "layer": "dBat0",
+      "at": "s5:big+8",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat1",
+      "at": "s5:big+24",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "dBat2",
+      "at": "s5:aide+20",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
      }
     ]
    },
@@ -1035,8 +1203,8 @@
       "at": "stack+4",
       "dur": 40,
       "x": 120,
-      "y": 1.7,
-      "d": 42.14,
+      "y": 1.45,
+      "d": 44.59,
       "elev": 22.0
      }
     ],
@@ -1241,7 +1409,7 @@
     },
     {
      "id": "big",
-     "text": "大核心",
+     "text": "給大核心",
      "hl": true
     },
     {
@@ -1251,7 +1419,7 @@
     },
     {
      "id": "small",
-     "text": "小核心",
+     "text": "給小核心",
      "hl": true
     },
     {
@@ -1280,25 +1448,127 @@
     ],
     "shot": [
      {
-      "at": "start",
+      "at": "start-2",
       "dur": 1,
-      "x": 0.0,
-      "y": 1.6,
-      "d": 42.7,
-      "elev": 58
+      "x": 60,
+      "y": -3.6,
+      "d": 72.0,
+      "elev": 62.0
+     },
+     {
+      "at": "game",
+      "dur": 60,
+      "x": 60,
+      "y": -3.6,
+      "d": 68.4,
+      "elev": 62.0
+     },
+     {
+      "at": "aide-10",
+      "dur": 50,
+      "x": 60,
+      "y": -3.6,
+      "d": 66.24,
+      "elev": 62.0
      }
     ],
     "run": [
      {
-      "id": "aSocGlow",
-      "at": "start",
-      "ramp": 12,
+      "id": "dBigHot",
+      "at": "big",
+      "ramp": 6,
+      "until": "social+12"
+     },
+     {
+      "id": "dHotPulse",
+      "at": "big+2",
+      "ramp": 4,
+      "until": "social+12"
+     },
+     {
+      "id": "dLitOn",
+      "at": "small",
+      "ramp": 6,
+      "until": "s6:start"
+     },
+     {
+      "id": "dSwipeFlow",
+      "at": "social",
+      "ramp": 4,
       "until": "s6:start"
      }
     ],
-    "labels": [],
-    "overlay": [],
-    "_佔位": "段落 B–H 尚未製作"
+    "labels": [
+     {
+      "part": "dBig",
+      "text": "大核叢集（示意）",
+      "en": "Big cores: few, large",
+      "color": "amber",
+      "at": "size",
+      "until": "size+45",
+      "cut": true,
+      "xy": [
+       540,
+       1060
+      ]
+     },
+     {
+      "part": "dLit",
+      "text": "小核叢集（示意）",
+      "en": "Little cores: many, small",
+      "color": "amber",
+      "at": "size+51",
+      "until": "size+96",
+      "cut": true,
+      "xy": [
+       540,
+       1060
+      ]
+     },
+     {
+      "part": "dBatt",
+      "text": "電池（示意）",
+      "en": "Battery",
+      "color": "amber",
+      "at": "size+102",
+      "until": "size+147",
+      "cut": true,
+      "xy": [
+       300,
+       1060
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tm-boss",
+      "at": "game",
+      "until": "s6:start",
+      "x": 64,
+      "y": 1141,
+      "w": 952,
+      "h": 255,
+      "avoid": false,
+      "title": "大事找主管，雜事給助理",
+      "tag": "比喻",
+      "cut": true,
+      "t": {
+       "game": {
+        "at": "game"
+       },
+       "social": {
+        "at": "social"
+       },
+       "boss": {
+        "at": "boss"
+       },
+       "aide": {
+        "at": "aide"
+       }
+      }
+     }
+    ]
    },
    "durationSec": 7.24,
    "holdSec": 0.55,

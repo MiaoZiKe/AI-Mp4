@@ -37,7 +37,7 @@ S = [
 ("s5", "cores", "電池小，核心就分大小。打遊戲給大核心，滑社群給小核心，像大事找主管、雜事給助理。",
  ["電池小", "核心就分大小。", "打遊戲給大核心", "滑社群給小核心", "像大事找主管", "雜事給助理。"],
  ["The battery is small,", "so cores come big and small.", "Gaming goes to big cores,", "scrolling goes to small cores,", "big jobs to the boss,", "chores to the assistant."],
- [("batt", "電池小", "hl"), ("size", "分大小", "hl"), ("game", "打遊戲", "hl"), ("big", "大核心", "hl"), ("social", "滑社群", "hl"), ("small", "小核心", "hl"), ("boss", "大事找主管", "hl"), ("aide", "雜事給助理", "hl")],
+ [("batt", "電池小", "hl"), ("size", "分大小", "hl"), ("game", "打遊戲", "hl"), ("big", "給大核心", "hl"), ("social", "滑社群", "hl"), ("small", "給小核心", "hl"), ("boss", "大事找主管", "hl"), ("aide", "雜事給助理", "hl")],
  ["大核心", "小核心"], ["Arm 官網", "示意動畫"], 0.15),
 ("s6", "power", "電從電池進來，分成好幾路，盡量只給工作中的那一塊；重活太久會發燙，手機就把晶片降速。",
  ["電從電池進來", "分成好幾路", "盡量只給", "工作中的那一塊；", "重活太久會發燙", "手機就把晶片降速。"],
@@ -207,7 +207,7 @@ for k_ in range(9):   # 讀寫交替，每拍 12 幀（跟時脈同步，一拍�
     a_ = 545 - 537 + k_ * 12
     RW.append(run("pRead" if k_ % 2 == 0 else "pWrite", f"stack+{a_}", f"stack+{a_ + 12}", 2))
 LC1, LC2, LC3 = [int(v) for v in os.environ.get("LCS", "1060 1060 420").split()]
-CY2, CK2 = float(os.environ.get("CY24", "1.7")), float(os.environ.get("CK24", "0.86"))
+CY2, CK2 = float(os.environ.get("CY24", "1.45")), float(os.environ.get("CK24", "0.91"))
 P["s4"] = {"zoom": [{"to": "shelf", "at": CC, "dur": 1}],
  "shot": [shot("start-2", PXS, CY, CD, CE, 1), shot("stack+4", PXS, CY2, CD * CK2, CE + 6, 40)],   # s4 一開場直接切到 PoP 站（不留空過場）
  "run": RW,
@@ -217,8 +217,33 @@ P["s4"] = {"zoom": [{"to": "shelf", "at": CC, "dur": 1}],
  "overlay": [{"type": "legend", "at": "stack+8", "until": "s5:start-2", "avoid": False, "x": 70, "y": 360, "cols": 2, "colW": 110, "size": 30, "items": [{"text": "讀", "swatch": "readC"}, {"text": "寫", "swatch": "writeC"}]},
              sec("tm-shelf", "mem", "s5:start", "書架＝記憶體疊在主晶片上", "比喻", y=1141, h=255, t={"mem": "mem", "stack": "stack", "shelf": "shelf"})]}
 
+# ═════ 段落 D：s5 大小核（遊戲任務→大核亮紅＋熱點；社群任務→小核亮青、大核熄燈；電池電量條大核降得快、小核降得慢；主管／助理卡）═════
+DIEX = INFO["D"]["X"]; TK = INFO["D"]["TASK"]
+NEWD = ["dTaskG", "dTaskS", "dHot", "dBigDim", "dPad", "dSwipe", "dBatt"] + [f"dBat{k}" for k in range(5)]
+APPEAR = {"dBatt": "s5:batt-3", "dPad": "s5:game-4", "dSwipe": "s5:social-4", "dTaskG": "s5:game", "dTaskS": "s5:social", "dHot": "s5:big+2", "dBigDim": "s5:social+12"}
+for k in range(5): APPEAR[f"dBat{k}"] = "s5:batt-3"
+for lay_ in NEWD: VIS.append(hid(lay_, T0, APPEAR[lay_], 6))
+def path_moves(lay_, at0, segs, step=8):
+    for j, (dz_, dx_) in enumerate(segs):
+        off = {k_: v_ for k_, v_ in (("dz", dz_), ("dx", dx_)) if v_}
+        move(lay_, at_off(at0, j * step), FAR, step, **off)
+path_moves("dTaskG", "s5:game+4", TK["G"]); VIS.append(hid("dTaskG", "s5:big+2", FAR, 6))        # 遊戲任務沿匯流排送進大核（約 24 幀，到「給大核心」時進去）
+path_moves("dTaskS", "s5:social+4", TK["S"]); VIS.append(hid("dTaskS", "s5:small+4", FAR, 6))    # 社群任務送進小核
+for lay_ in ("dHot",): VIS.append(hid(lay_, "s5:social+12", FAR, 10))                            # 大核熄燈，熱點退掉
+# 電池：大核工作時一下掉兩格，小核工作時很久才掉一格（不標數字）
+for k_, at_ in [(0, "s5:big+8"), (1, "s5:big+24"), (2, "s5:aide+20")]: VIS.append(hid(f"dBat{k_}", at_, FAR, 6))
+DY5, DD5, DE5 = float(os.environ.get("DY5", "-3.6")), float(os.environ.get("DD5", "72")), float(os.environ.get("DE5", "62"))
+LD5 = int(os.environ.get("LD5", "1060"))
+P["s5"] = {"zoom": [{"to": "cores", "at": CC, "dur": 1}],
+ "shot": [shot("start-2", DIEX, DY5, DD5, DE5, 1), shot("game", DIEX, DY5, DD5 * 0.95, DE5, 60), shot("aide-10", DIEX, DY5, DD5 * 0.92, DE5, 50)],
+ "run": [run("dBigHot", "big", "social+12", 6), run("dHotPulse", "big+2", "social+12", 4), run("dLitOn", "small", "s6:start", 6), run("dSwipeFlow", "social", "s6:start", 4)],
+ "labels": [lab("dBig", "大核叢集（示意）", "Big cores: few, large", "amber", "size", "size+45", xy=[540, LD5]),
+            lab("dLit", "小核叢集（示意）", "Little cores: many, small", "amber", "size+51", "size+96", xy=[540, LD5]),
+            lab("dBatt", "電池（示意）", "Battery", "amber", "size+102", "size+147", xy=[300, LD5])],
+ "overlay": [sec("tm-boss", "game", "s6:start", "大事找主管，雜事給助理", "比喻", y=1141, h=255, t={"game": "game", "social": "social", "boss": "boss", "aide": "aide"})]}
+
 # ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
-for sid_ in ["s5", "s6", "s7", "s8", "s9", "s10"]:
+for sid_ in ["s6", "s7", "s8", "s9", "s10"]:
     P[sid_] = {"zoom": [{"to": next(s["beat"] for s in scenes if s["id"] == sid_), "at": CC, "dur": 1}],
                "shot": [shot("start", AX + SX, SY, SD, 58, 1)], "run": [run("aSocGlow", "start", f"s{int(sid_[1:]) + 1}:start")], "labels": [], "overlay": [], "_佔位": "段落 B–H 尚未製作"}
 
