@@ -107,3 +107,8 @@
     - 修後幀自查：片尾卡「已傳給你 ✓」靠左壓到左下角框線 → endCard 新增 replyCenter（置中）。驗證 run 48717869178（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48717869178，sha 760d1bc 相符）→ out-preview/tech-type-ai/F/endcard（f1776、f1794：回覆置中、不壓框、無右下重複圈）。
     - 全片總覽 run 48717525824 實際 sha＝c7a900f（＝b2fb93a＋上級推的配音原始錄音備份，畫面同 b2fb93a）。
     - 待審疑點：s10 俯角下熱風上升點會疊在機櫃頂上方，冷熱方向在縮圖上要細看；地板大方塊斜擺後畫面左側露出地板邊；s11 冷板蓋住晶粒，供電區只在四周。
+  - 12-11 F r2（雙審 r1 皆過，主控指示＋審查小建議；6600ffd＋本 commit）：s10 仰角 38→22°、d 42→35、y 0.88（機櫃上移約 15px，地磚不碰電壓表卡），s10 標籤上移到 y314；
+    地板與新加的機房後牆不跟著 yaw（YAWST 排除 yDesk／yWall），不再露出斜地板邊；後牆深色橫帶會在頁首下形成黑線→拿掉；氣流光點 2 格拖尾；前片回風口加吊桿（後片吊桿會頂到標籤帶，不畫）；
+    ta-chat 橫條上移 4px；Hud.tsx endCard.headLogoFade（片尾卡開始 10 幀內頁首小 logo 淡出，預設不變）。s11 冷板維持原樣（審查判合理）。
+    - 關卡全 0（validate、layout、card-overlap、hook-gate、label-object-check --until 1800、--gap、--pipes）、preflight(tts) 通過。
+    - 靜止實測：Actions run 48718601791（1409–1795 每 5 幀，79 張）→ out-preview/tech-type-ai/F/still；本機算相鄰幀平均絕對差（0–255），＜0.5 視為沒動：s10、s11、片尾卡最長連續沒動 20 幀（1594–1614，<45 幀＝1.5 秒）。

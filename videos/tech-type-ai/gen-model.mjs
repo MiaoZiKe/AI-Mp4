@@ -1107,10 +1107,9 @@ Object.assign(materials, { yTile: M("std", "yTileC", { rough: 0.6, metal: 0.2 })
 const YX = 1000, NR = 5, RWY = 1.0, RHY = 3.4, RDY = 1.5;
 const ROWS = [{ z: 3.0, face: 1 }, { z: 0, face: -1 }, { z: -3.0, face: 1 }];   // face＝正面朝向（+1＝+z）
 FLOOR("y", YX);
-// F r2：機房後牆（淺灰面板＋直向接縫＋上方回風帶），放在 yFloor（背景層），不轉；畫面左右後方不再露出地板邊
+// F r2：機房後牆（淺灰面板＋直向接縫；深色橫帶拿掉，會在頁首下形成黑線），放在 yFloor（背景層），不轉；畫面左右後方不再露出地板邊
 BOX("yWall", "yFloor", YX - 24, YX + 24, -0.2, 12, -9.6, -9.3, "panel2");
 PA("yWallSeam", "yFloor", "box", [0.06, 12, 0.04], Array.from({ length: 33 }, (_, i) => [R2(YX - 24 + i * 1.5), 5.9, -9.28]), "seam");
-BOX("yWallBand", "yFloor", YX - 24, YX + 24, 6.2, 6.6, -9.28, -9.24, "band");
 // 冷通道開孔地磚（C1：z 3.9–5.1；C2：z −2.1～−0.9）
 const tiles = []; for (const zc of [4.5, -1.5]) for (let i = 0; i < 9; i++) for (const dz of [-0.3, 0.3]) tiles.push([R2(YX - 2.4 + i * 0.6), 0.0, R2(zc + dz)]);
 PA("yTile", "yFloor", "box", [0.54, 0.03, 0.54], tiles, "yTile");

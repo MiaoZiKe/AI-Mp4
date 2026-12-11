@@ -1,6 +1,6 @@
 # tech-type-ai model 速查（gen-model.mjs 產生，勿手改）
 
-零件 886、層 153、動作 215、錨點 33。
+零件 885、層 153、動作 215、錨點 33。
 
 ## k｜s1 開場
 - layers：kFloor、kCard、kPhone
