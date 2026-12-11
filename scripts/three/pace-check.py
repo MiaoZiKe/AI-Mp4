@@ -46,7 +46,9 @@ if PROFILE == "v9":
     r = subprocess.run(["node", "scripts/three/layout-check.mjs", slug, "--json"], capture_output=True, text=True)
     try: lc = json.loads(r.stdout.strip().splitlines()[-1])
     except Exception: lc = None
-    if lc is None: fails.append(f"layout-check 跑不出結果（{(r.stderr or r.stdout)[-200:]}）")
+    if lc is None and "ERR_MODULE_NOT_FOUND" in (r.stderr or "") + (r.stdout or ""):
+        print("  ⚠ 步調：這個環境沒裝 node_modules，layout-check 跑不了（tech-checks 的 meta job）→ 以同一 run 的 gates（layout-check「步調」）為準")
+    elif lc is None: fails.append(f"layout-check 跑不出結果（{(r.stderr or r.stdout)[-200:]}）")
     else:
         pc = [i["msg"] for i in lc["issues"] if i["kind"] == "步調"]
         if pc: fails.append(f"步調（鏡頭 ≥75 幀、每幕 ≤2 鏡、標籤 ≥60 幀、每幕 ≤2 張）{len(pc)} 處：{pc[:8]}")
