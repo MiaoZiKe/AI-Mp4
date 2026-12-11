@@ -336,7 +336,7 @@ P["s7"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
 TI = I["T"]; TX = TI["X"]
 S8 = lambda n: f"s8:start{n:+d}"; S9 = lambda n: f"s9:start{n:+d}"
 pop("tScrOn", "s9:start+108", 24)   # 組回後螢幕均勻漸亮
-for l_, off_ in TI["EXPLODE"].items(): VIS.append({"layer": l_, "at": "s8:diff-6", "until": S9(100), "dur": 12, **off_})   # 切到手機就沿軸拆開
+for l_, off_ in TI["EXPLODE"].items(): VIS.append({"layer": l_, "at": "s8:diff-8", "until": S9(100), "dur": 8, **off_})   # 切到手機就沿軸拆開
 SH8 = [(RX + 1.5, -4.4, 36.0, 44), (TX + 1.2, -1.0, 34.0, 30), (TX + 0.6, -1.0, 33.0, 34)]; SH9 = [(TX + 1.6, -0.9, 32.0, 28), (TX + 0.2, -2.8, 26.0, 50)]
 TXY = {"tScreen": [840, 330], "tSoC": [800, 880], "tBatt": [820, 880], "tBoard": [820, 880]}
 P["s8"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
