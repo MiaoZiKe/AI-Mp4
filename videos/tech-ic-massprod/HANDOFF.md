@@ -63,4 +63,5 @@
   - T-2 步調抽幀：Actions tech-checks run 48730360995（#95，README sha 553e874 相符）四關卡全過；chk/frames-pace/（43 張＋overview.png）。body-measure 放大後 42 幀 1 幀超標：f1017 Actions 量 338、本機同一幀量 248，兩張畫面肉眼完全相同（量測對旗子／屋頂邊界的門檻敏感），其餘 0 不合格。s6 第一鏡 y −3.6、s5 切鏡改開口前 3 幀（voice−3）。
   - 12-11 ②主控裁定處理：① s1 改整幕一鏡（start−30 切特寫、start−28 起 170 幀慢拉遠，同一鏡運鏡；拉遠途中鉤子卡不蓋主素材正中央，s1 末幀已見整片晶圓）；② s5 一鏡可；③ 幕首沿用上一幕鏡頭＝上一鏡延長；④ f1017 判量測誤差可接受（本機 248、Actions 338，畫面相同）。s7 切點由 start−1 移到 start（避免切點落在 s6 視窗被算成 s6 第 3 鏡）。
   - 步調檢查：照②主控指示移植 claude/tech-type-ai 43ef134 的 layout-check「步調」規則（原樣照抄進本分支 scripts/three/layout-check-entry.ts，與本分支的頁首段名規則並存；切鏡 dur≤2 後 3 幀內接的慢推算同一鏡、幕首延續段算上一鏡；鏡頭 ≥75、每幕 ≤2 鏡、標籤 ≥60、每幕 ≤2 張、不可同時兩張；asOf ≥12/11 判 error），已掛在 run-v8.sh 的 layout-check 裡。臨時寫的 pace-shots.mjs 已刪除（兩者擇一）。本片步調：s1 1 鏡 99｜s2 2 鏡最短 94、2 標最短 62｜s3 2 鏡 77、2 標 60｜s4 2 鏡 92、2 標 62｜s5 1 鏡 149｜s6 2 鏡 91｜s7 1 鏡 191｜s8 2 鏡 76、1 標 80｜s9 2 鏡 90、1 標 72；0 error。併 main 時這段與 tech-type-ai 的同一段重複，取其一。
-  - 下一步：等新配音→run-v8.sh post（不用 --allow-pitch）→重排微調→渲染。
+  - 12-11 第 2 次配音 take-20261211-064603-f0127.0.atempo1.12.wav（金手指第三版說明句，genscript voice 已寫回 styleText／styleMode prefix）：run-v8.sh post --atempo=1.0（無 --allow-pitch）。新時間軸 62.57 秒；pace v8 判含停頓 4.31 字/秒低於 4.55（Andy 判 T-2 太快後的新方向，照實記錄、不加速）；s1 3.13 秒略超 3 秒鉤子（記錄）。依新 cue：s1 拉遠 200 幀、s9 標籤改綁開口、s4 組回後測試頭 0.75。全部關卡 0 error；body-measure 全片每 10 幀 183 幀 0 不合格（s4 尾修後）。
+  - 下一步：v2 渲染＋成片檢查，給 Andy 試聽。

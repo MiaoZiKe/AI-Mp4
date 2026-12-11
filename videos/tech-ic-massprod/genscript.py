@@ -157,7 +157,7 @@ def mv(layers, at, dur, dx=0.0, dz=0.0, dy=0.0):   # 位移後停在那裡（累
 # 第 0 幀主視覺＝晶片＋綠燈（晶圓與晶圓架先半透明 0.2，鏡頭拉遠時才實心），鉤子大字只蓋上方空白
 for l_ in ("kWafer", "kStand"): VIS.append({"layer": l_, "at": T0, "until": "s1:mass+6", "dur": 1, "opacity": 0.1})
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", KX, 1.7, 27.0, 24, 1), shot("start-28", KX, 9.4, 84.0, 10, 170)],   # T-2 步調（②主控裁定）：整幕一鏡——切到特寫後立刻接 170 幀慢拉遠（同一鏡的運鏡），鉤子大字淡出後才拉到最遠
+ "shot": [shot("start-30", KX, 1.7, 27.0, 24, 1), shot("start-28", KX, 9.4, 84.0, 10, 200)],   # T-2 步調（②主控裁定）：整幕一鏡——切到特寫後立刻接 200 幀慢拉遠（同一鏡的運鏡），鉤子大字淡出後才拉到最遠
  "run": [run("kPassGlow", "start-30", "s2:start"), run("kScan", "mass+6", "s2:start"), run("kScan2", "mass+6", "s2:start")],
  "labels": [],   # r2：過關門入鏡後標籤沒有不壓件的位置；晶片頂面印 A1、2D 卡寫「上一集：過關」
  "overlay": [card("s1", "mp-hook", "過關之後", "示意", {"prev": "prev", "pass": "pass", "mass": "mass"}, at="start")]}
@@ -278,7 +278,7 @@ for l_, dy_ in PI["EXPLODE"].items(): VIS.append({"layer": l_, "at": T4(12), "un
 VIS.append({"layer": "pFrame", "at": T4(12), "until": SHP(0), "dur": 6, "opacity": 0.12})
 VIS.append({"layer": "pTHead", "at": "s4:voice-2", "dur": 1, "opacity": 0.3})              # 通電那段測試頭半透明：看得到探針壓焊墊
 VIS.append({"layer": "pTHead", "at": T4(10), "until": SHP(2), "dur": 8, "dy": 4.0, "opacity": 0.0})   # 測完抬走淡出；組回後壓回
-VIS.append({"layer": "pTHead", "at": SHP(2), "dur": 8, "opacity": 0.6})
+VIS.append({"layer": "pTHead", "at": SHP(2), "dur": 8, "opacity": 0.75})
 mv(["pChuck"], T4(-20), 8, dy=PI["GAP"])                 # 吸盤上升，焊墊碰到針尖
 mv(["pChuck"], T4(12), 6, dy=-PI["GAP"])                  # 測完退下
 mv(["pChuck"], SHP(8), 4, dy=PI["GAP"])                  # 組回後再頂上去壓一次（念「才能出貨」）
@@ -343,7 +343,7 @@ P["s8"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
  "overlay": [card("s8", "mp-q", "每種晶片做的事不一樣", "示意", {"diff": "diff", "phone": "phone", "why": "why"}, at="start")]}
 P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}], "shot": [shot("start", *SH9[0], 60), shot("start+90", *SH9[1], 6)],   # 鏡頭與組回同步（6 幀），3D 頂全程 200–292
  "run": [run("tDotGlow", "start+102", "s10:start+300")],
- "labels": [lab("tBatt", "螢幕＋電池", "Screen + battery", "coral", "start+8", "start+80", xy=TXY["tBatt"])],
+ "labels": [lab("tBatt", "螢幕＋電池", "Screen + battery", "coral", "voice", "voice+70", xy=TXY["tBatt"])],
  "overlay": [card("s9", "mp-chat", "留言「統包」", "下一集：手機的大腦", {"kw": "kw", "send": "send", "next": "next", "brain": "brain"}, at="start")]}
 
 _tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.path.exists(_tp) else {}
@@ -365,7 +365,8 @@ levels[0]["handoff3D"] = True
 out = {"slug": SLUG, "title": "IC 上游第 9 集：放行量產、設計服務統包（科技透明圈）", "asOf": "2026/12/11", "stage": "three", "styleVersion": 3, "series": {"episode": 9, "prev": {"title": "改版", "mention": "上一集"}, "next": {"title": "手機的大腦"}},
        "_開場": "Andy 12-11：s1 接續上一集（IC-8 改版過關）＋3 秒鉤子，第一句是提問",
        "channel": {"name": "科技透明圈", "tag": "IC 上游：量產", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
-       "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"},
+       "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求",
+                 "styleText": "用台灣人平常講話的口音，不兒化，但捲舌音（ㄓㄔㄕㄖ）一定要念清楚、不可念成ㄗㄘㄙ，語氣溫和親切，像在跟一個好奇的朋友解說，問句自然上揚，講到答案時肯定一點，語速稍快、不拖尾音，直接說：", "styleMode": "prefix"},   # 金手指第三版（第 2 次配音 take-20261211-064603）
        "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0.3, "scanLines": 0.3},
        "cover": {"title": ["過關之後", "怎麼大量生產？"], "sub": "", "frame": 20}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
