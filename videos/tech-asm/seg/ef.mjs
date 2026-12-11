@@ -10,15 +10,16 @@
 //     觀察窗裡晶圓依循環 A／B 交替亮（琥珀／青），左側兩瓶氣源經管路送氣（細粒子）；整組左右輕擺。
 //   i 前驅物源瓶放大（不鏽鋼瓶身半透明看得到液位、外罩橘紅加熱保溫套＝分段纏繞的帶、瓶頂雙閥）：載氣（氮氣，青）經入口閥、浸管打進液體冒泡，
 //     出口閥把前驅物蒸氣（橙色細粒子）沿保溫管路送進右邊的反應腔；大問號（立體）念「誰做的」才跳出。
-//   j 展示台上長了好幾層膜的晶圓慢轉（回顧）；A 版 next 起背後亮出顯示面板＋驅動晶片（下一集）；B 版 ask 起背後出現三支氣瓶（邀留言：氣體從哪來）。
+//   i 只給 B 版 s11（氣體懸念）；j 只給 B 版 s12（晶圓慢轉＋三支氣瓶）。
+//   k A 版 s11＋s12（12-12 主控核准：懸念改指向驅動晶片）：做好的晶圓→顯示面板像素一列列亮→問號指向面板底邊驅動晶片；s12 驅動晶片亮、訊號沿每行上送。
 import { R2, palette, materials, M, glowM, anchors, actions, info, P, LAY, BOX, VC, ZC, PA, PIPE, PED, FLOOR, A } from "../lib/kit.mjs";
 
 export const SEG = "ef";
 export const PREFIX = ["g", "h", "i", "j", "k", "r", "s", "t"];
-export const NAMES = { g: "環繞式閘極＋記憶體深孔（s9）", h: "公司：單片式 ALD 模組＋銘板（s10）", i: "懸念源瓶（s11）", j: "留言＋下一集（s12）" };
+export const NAMES = { g: "環繞式閘極＋記憶體深孔（s9）", h: "公司：單片式 ALD 模組＋銘板（s10）", i: "B 版懸念源瓶（s11）", j: "B 版留言＋氣瓶（s12）", k: "A 版晶片→螢幕像素→驅動晶片（s11＋s12）" };
 
 function efMaterials() {
-  Object.assign(palette, { efFaC: "#F2B632", efFbC: "#FFE7A3", efNitC: "#9AA6B8", efEpiC: "#6F93C2", efJackC: "#D9482E", efLiqC: "#9FD3F0", efQC: "#F2A200", efPanC: "#1D2433", efCyanC: "#1FD1C2", efGasAC: "#FF9F43" });
+  Object.assign(palette, { efFaC: "#F2B632", efFbC: "#FFE7A3", efNitC: "#9AA6B8", efEpiC: "#6F93C2", efJackC: "#D9482E", efLiqC: "#9FD3F0", efQC: "#F2A200", efPanC: "#1D2433", efCyanC: "#1FD1C2", efGasAC: "#FF9F43", efRdC: "#5A2626", efGdC: "#24502F", efBdC: "#26345E", efChipC: "#22262E" });
   Object.assign(materials, {
     efFa: M("std", "efFaC", { emissive: "efFaC", ei: 0.25, rough: 0.45, metal: 0.1 }),
     efFb: M("std", "efFbC", { emissive: "efFbC", ei: 0.15, rough: 0.45, metal: 0.1 }),
@@ -29,12 +30,25 @@ function efMaterials() {
     efQ: M("std", "efQC", { emissive: "efQC", ei: 0.2, rough: 0.4, metal: 0 }),
     efPan: M("std", "efPanC", { rough: 0.3, metal: 0.3, env: 0.6 }),
     efWafA: glowM("efGasAC", 0.95, 0.9), efWafB: glowM("efCyanC", 0.95, 0.9),
+    efRd: M("std", "efRdC", { rough: 0.5, metal: 0 }), efGd: M("std", "efGdC", { rough: 0.5, metal: 0 }), efBd: M("std", "efBdC", { rough: 0.5, metal: 0 }),
+    efChip: M("std", "efChipC", { rough: 0.35, metal: 0.2, env: 0.5 }),
     efSign: { kind: "unlit", color: "#FFFFFF", img: "tex/brand/sign-asm.png" },
     efFlag: { kind: "unlit", color: "#FFFFFF", img: "tex/brand/flag-NL.png" },
   });
 }
 const flow = (id, layer, pts, o = {}) => (actions[id] = { type: "flow", layer, path: pts.map((p) => p.map(R2)), n: 6, size: 0.08, shape: "dot", rate: 0.5, color: "#FFC24D", rim: "#1D2433", rimScale: 1.4, rimO: 0.4, trail: 1, trailGap: 0.04, track: false, ...o });
 const hi = (id, parts, color = "glowAC", o = {}) => (actions[id] = { type: "pulse", parts, color, glow: 1.0, freq: 0.02, halo: 0, steady: true, ...o });
+
+// 立體大問號（鉤＝環帶、直筆、點）；QX, QY＝鉤的圓心，s＝縮放（1＝鉤外半徑 0.85）
+function QMARK(pre, L, QX, QY, s = 1, z = 0.4) {
+  const R = 0.85 * s, r = 0.48 * s, arc = [];
+  for (let a = 160; a >= -90; a -= 10) arc.push([R2(R * Math.cos((a * Math.PI) / 180)), R2(R * Math.sin((a * Math.PI) / 180))]);
+  for (let a = -90; a <= 160; a += 10) arc.push([R2(r * Math.cos((a * Math.PI) / 180)), R2(r * Math.sin((a * Math.PI) / 180))]);
+  P({ id: `${pre}h`, layer: L, shape: "poly", pts: arc, size: [2, 2, R2(0.4 * s)], pos: [QX, QY, z], mat: "efQ" });
+  BOX(`${pre}s`, L, QX - 0.19 * s, QX + 0.19 * s, QY - 1.45 * s, QY - 0.62 * s, z - 0.2 * s, z + 0.2 * s, "efQ");
+  P({ id: `${pre}d`, layer: L, shape: "cyl", size: [R2(0.24 * s), R2(0.4 * s)], pos: [QX, R2(QY - 1.95 * s), z], mat: "efQ" });
+  return [`${pre}h`, `${pre}s`, `${pre}d`];
+}
 
 // ═════ 站 g：s9 環繞式閘極剖面＋記憶體深孔剖面 ═════
 const T = 0.07, K = 5;   // 每層膜厚（示意）、層數
@@ -70,7 +84,7 @@ function stationG() {
     BOX(`gLb${k}`, `gL${k}`, XR - 0.5 + a, XR + 0.5 - a, 0.7 + a, 0.7 + b, -Z, Z, mat);
     BOX(`gLt${k}`, `gL${k}`, XR - 1.9, XR - 0.5 + b, 5.0 + a, 5.0 + b, -Z, Z, mat);
     BOX(`gLu${k}`, `gL${k}`, XR + 0.5 - b, XR + 1.9, 5.0 + a, 5.0 + b, -Z, Z, mat);
-    hi(`gW${k}`, [`gR${k}`, `gRb${k}`, `gLl${k}`, `gLr${k}`, `gLb${k}`, `gLt${k}`, `gLu${k}`], "#FFFFFF", { glow: 0.55 });
+    hi(`gW${k}`, [`gR${k}`, `gRb${k}`, `gLl${k}`, `gLr${k}`, `gLb${k}`, `gLt${k}`, `gLu${k}`], "glowAC", { glow: 0.55 });
   }
   // 前驅物細粒子：從上往下落（GAA 兩側＋正上方；深孔正中一路到孔底）
   const g = { n: 8, size: 0.07, rate: 0.45, color: "#FFC24D", trail: 1 };
@@ -160,12 +174,7 @@ function stationI() {
   hi("iPipeHi", ["iPout0", "iPout1", "iPout2"], "#FF9F43", { glow: 0.9 });
   // 大問號（立體，琥珀發光）：鉤（環帶）＋直筆＋點
   LAY("iQ", [1.9, 3.4, X + 0.45, 1.6]);
-  const QX = X + 0.45, QY = 4.0, R = 0.85, r = 0.48, arc = [];
-  for (let a = 160; a >= -90; a -= 10) arc.push([R2(R * Math.cos((a * Math.PI) / 180)), R2(R * Math.sin((a * Math.PI) / 180))]);
-  for (let a = -90; a <= 160; a += 10) arc.push([R2(r * Math.cos((a * Math.PI) / 180)), R2(r * Math.sin((a * Math.PI) / 180))]);
-  P({ id: "iQh", layer: "iQ", shape: "poly", pts: arc, size: [2, 2, 0.4], pos: [QX, QY, 0.4], mat: "efQ" });
-  BOX("iQs", "iQ", QX - 0.19, QX + 0.19, QY - 1.45, QY - 0.62, 0.2, 0.6, "efQ");
-  P({ id: "iQd", layer: "iQ", shape: "cyl", size: [0.24, 0.4], pos: [QX, QY - 1.95, 0.4], mat: "efQ" });
+  QMARK("iQ", "iQ", X + 0.45, 4.0);
   hi("iQGlow", ["iQh", "iQs", "iQd"], "#F2A200", { glow: 0.9, steady: false, freq: 1.2 });
   anchors.iBottle = A("iBottle", [XB - 0.95, 2.4, 0.3], 0, -90);
   info.I = { X, XB, XC, CY: 2.9 };
@@ -202,10 +211,52 @@ function stationJ() {
   info.J = { X, CY: 2.4 };
 }
 
+// ═════ 站 k：A 版 s11＋s12「晶片做好了→螢幕小點→誰叫它們亮？」→ 下一集驅動晶片 ═════
+// 左＝展示台上做好的晶圓（一格格晶片亮）；右＝立著的顯示面板（6×4 像素，每像素紅綠藍三條子像素，暗→一列列亮）；
+// 面板底邊 COF 軟板＋驅動晶片（深色長條、金色接腳）；s11 問號在面板右下、指向驅動晶片；s12 next 起驅動晶片亮、訊號沿每行往上送。
+function stationK() {
+  const X = 1400, XW = X - 2.9, XP = X + 1.4, TOP = 0.92, U = 0.45;   // U＝面板整組抬高
+  FLOOR("k", X);
+  LAY("kChip", [2.8, 1.2, XW, 0]);
+  PED("kPd", "kChip", XW, 0, 2.6, 0.8);
+  VC("kWaf", "kChip", 1.1, TOP, TOP + 0.06, "si", { x: XW });
+  const dies = [];
+  for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) if (i * i + j * j <= 5) dies.push([R2(XW + i * 0.38), TOP + 0.08, R2(j * 0.38)]);
+  PA("kDie", "kChip", "box", [0.32, 0.04, 0.32], dies, "efFa");
+  hi("kDieOn", ["kDie"], "glowAC", { glow: 0.8, steady: false, freq: 0.6 });
+  // 顯示面板（立著、面向鏡頭）＋兩支腳
+  LAY("kScr", [5.4, 5.2, XP, 0]);
+  BOX("kBez", "kScr", XP - 2.6, XP + 2.6, 1.35 + U, 4.65 + U, -0.32, -0.12, "dark");
+  BOX("kPan", "kScr", XP - 2.45, XP + 2.45, 1.5 + U, 4.5 + U, -0.12, -0.1, "efPan");
+  BOX("kLeg0", "kScr", XP - 2.2, XP - 1.95, 0, 1.35 + U, -0.27, -0.17, "steel");
+  BOX("kLeg1", "kScr", XP + 1.95, XP + 2.2, 0, 1.35 + U, -0.27, -0.17, "steel");
+  PA("kFoot", "kScr", "box", [0.5, 0.08, 1.1], [[XP - 2.075, 0.04, -0.2], [XP + 2.075, 0.04, -0.2]], "steel");
+  const NC = 6, NR = 4, cx = (c) => XP + (c - 2.5) * 0.75, ry = (r) => 4.05 + U - r * 0.7, C3 = ["R", "G", "B"], COL = { R: "#FF3B3B", G: "#2FE36A", B: "#3B7BFF" };
+  for (let r = 0; r < NR; r++) C3.forEach((c, k) => {
+    PA(`kSp${c}${r}`, "kScr", "box", [0.17, 0.5, 0.03], Array.from({ length: NC }, (_, i) => [R2(cx(i) + (k - 1) * 0.21), R2(ry(r)), -0.08]), `ef${c}d`);
+    hi(`kRow${c}${r}`, [`kSp${c}${r}`], COL[c], { glow: 1.4 });
+  });
+  // COF 軟板＋驅動晶片（面板底邊正中）
+  LAY("kDrv", [1.6, 0.7, XP, 1.35]);
+  BOX("kCof", "kDrv", XP - 0.75, XP + 0.75, 0.9 + U, 1.5 + U, -0.1, -0.06, "cof");
+  BOX("kIc", "kDrv", XP - 0.6, XP + 0.6, 0.98 + U, 1.3 + U, -0.06, 0.1, "efChip");
+  PA("kPin", "kDrv", "box", [0.05, 0.08, 0.05], Array.from({ length: 10 }, (_, i) => [R2(XP - 0.54 + i * 0.12), 0.94 + U, 0.02]), "gold");
+  hi("kDrvQ", ["kIc"], "glowAC", { glow: 0.6, steady: false, freq: 1.4 });
+  hi("kDrvOn", ["kIc"], "glowAC", { glow: 1.3 });
+  Array.from({ length: NC }, (_, i) => flow(`kSig${i}`, "kDrv", [[XP, 1.3 + U, 0.12], [R2(cx(i)), 1.5 + U, -0.06], [R2(cx(i)), 4.3 + U, -0.06]], { n: 3, rate: 0.7, size: 0.09, color: "#FFD34D", trail: 1, phase: i * 0.15 }));
+  // 大問號（面板右下，指向驅動晶片）
+  LAY("kQ", [1.2, 2.2, XP + 2.95, 1.3]);
+  const q = QMARK("kQ", "kQ", XP + 2.95, 3.0, 0.62, 0.3);
+  hi("kQGlow", q, "#F2A200", { glow: 0.9, steady: false, freq: 1.2 });
+  Object.assign(anchors, { kScr: A("kScr", [R2(XP - 1.6), 4.65 + U, -0.1], 0, -90), kDrv: A("kDrv", [XP, 1.3 + U, 0.1], 0, -90) });
+  info.K = { X, XW, XP, CY: 2.4 };
+}
+
 export function build() {
   efMaterials();
   stationG();
   stationH();
   stationI();
   stationJ();
+  stationK();
 }

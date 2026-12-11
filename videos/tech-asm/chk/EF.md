@@ -39,3 +39,17 @@ hook-gate 過；validate 0 error；layout-check 0 error；card-overlap 0 error�
 5. 關卡先在獨立工作樹（HEAD＋本段檔）跑過；12-12 主工作樹（含三段現況）重跑：s9–s13 範圍 0 error，別段現有錯誤（不修）：label-object-check s3「口厚底薄」引線沒指到、s1–s4 物件伸進 2D 卡 8 處、--gap s3／s5 頁首空白 2 段。
 7. s9 stack 後的白色脈衝（gW0–4）讓膜色在結尾偏白（f1485），若審片覺得膜色不清楚，改成琥珀脈衝即可。
 6. Actions 抽幀需要已提交的 model.json／script.json／timeline.json（共用產出，本段不准 add）；本段把「本段 commit＋重產的共用產出」推到另一個分支 `ci/tech-asm-ef` 給 tech-checks 用，claude/tech-asm 只含本段檔案。
+
+## r2（12-12 第一輪審片修改，審查 chk/review-r1-*.md）
+| # | 審查意見 | 處理 |
+|---|---|---|
+| 1 | 主控核准 A／B 差 s11＋s12 | ef.py 讀 ASM_END 同時切 s11、s12 念稿（照 script.md「12-12 主控核准」，genscript.py 不用改）。A 版 s11 換站 k：做好的晶圓一格格亮（chip）→立著的顯示面板 6×4 像素一列列掃亮（dots，兩輪後全亮）→立體問號在面板右下、2D 卡虛線指向面板底邊小晶片（who−8）；A 版 s12 同一站 k，鏡頭推近面板底邊 COF＋驅動晶片（金色接腳），標籤「驅動晶片」，next−2 起晶片亮、訊號沿每行上送。B 版 s11＝源瓶氣體懸念、s12＝晶圓＋三支氣瓶（不變）。新 2D 卡 as-ef-q2（晶片做好了→螢幕上的小點→誰叫它們亮？） |
+| 2 | s10 出處 | 卡片右上改「ASM 2025 投資人日簡報（公司自行估計）」；出處列改「ASM 2025 投資人日簡報（公司估計）、ASM 官網、科技新報」（全文版出處列超過一行，layout-check 擋，縮兩字）；地圖註記改「台灣據點：ASM 官網新聞、科技新報」；中央社、經濟日報拿掉 |
+| 3 | s12 3D 主體看不出 | A 版改為同一站 k：亮著像素的顯示面板＋底邊驅動晶片（深色長條＋金色接腳），全幕標籤「驅動晶片」（label-object-check 0） |
+| 4 | s9 結尾白色脈衝 | gW0–4 改琥珀（glowAC） |
+| 5 | 右下「示意圖」碰角框 | ⚠️ 未修：這是共用 Hud.tsx 的 hud.schematic（右下文字 x1−24，全片每幕都一樣），不在本段可改檔案內；建議主控在 Hud.tsx 把 x1−24 改 x1−32（或 genscript 的 hud.schematic 加 lift）一次修全片 |
+| 6 | validate 事件間隔 4.4 秒 | 位置在 s13 片尾卡（silent、沒有 cue）。片尾卡 4.4→4.0 秒（120 幀＝門檻），bubbleAt 46→36：回覆完整出現第 72 幀、停 48 幀＝1.60 秒；A、B 版 validate 已無此警告 |
+
+- 步調實測（A）：s11 1 鏡 5.00 秒、標籤「螢幕小點」2.50 秒、問號 who−8 到換幕 2.0 秒；s12 1 鏡 9.40 秒、標籤「驅動晶片」5.33 秒。（B）：s11 1 鏡 3.97 秒、標籤 3.70 秒；s12 1 鏡 10.87 秒。全片 A 71.03 秒、B 71.47 秒。
+- 關卡（工作樹＝origin HEAD＋本段檔；s1 已照 script.md 改「主打」只為讓 genscript 能跑，那段沒提交）：A、B 都是 hook-gate 過、validate 0 error、layout-check 0 error、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0；最後回到 A 版。
+- 待審：A 版 s11 整組偏小（要容納晶圓、面板、問號三件，d 38）；s12 前段（start→next）面板已亮、驅動晶片未亮。

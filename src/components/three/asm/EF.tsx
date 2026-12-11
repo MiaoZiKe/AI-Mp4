@@ -3,8 +3,9 @@
 //   t.stack 起下排「一層一層」＋三個量尺（口／壁／底）一樣長打勾＝處處一樣厚。不寫數字。
 // as-ef-co（s10）：公司卡（第 40 條、#146）：ASM 官方 LOGO（public/logos/asm.svg，Commons 原檔，Brand.tsx 已登記，不改色不變淡）
 //   t.asm 前 2 幀從右滑入（6 幀，只位移不淡入）＋荷蘭國旗（Brand.tsx FLAGS 程式繪製）；t.ald「單片式原子層沉積」亮；t.half「市占 >55%」亮＋「（公司說法，2025）」；
-//   右邊台灣地圖（Brand.tsx twPath 真實輪廓），t.tw 起據點林口→新竹→台中→台南→高雄每 6 幀亮一個，標「媒體報導」。出處（卡片右上）＝ASM 2025 年第四季投資人簡報。
-// as-ef-q（s11）：源瓶（加熱保溫套）→保溫管路（橙色細粒子一路流）→反應腔；t.gas「噴進去的氣體」亮、t.who 源瓶上方大問號彈出＋「誰做的？」。
+//   右邊台灣地圖（Brand.tsx twPath 真實輪廓），t.tw 起據點林口→新竹→台中→台南→高雄每 6 幀亮一個，標「台灣據點：ASM 官網新聞、科技新報」。出處（卡片右上）＝ASM 2025 投資人日簡報（公司自行估計）（12-12 r1 更正）。
+// as-ef-q2（A 版 s11，12-12 主控核准）：晶片做好了（t.chip）→ 螢幕上的小點一列列亮（t.dots）→ 大問號「誰叫它們亮？」虛線指向面板底邊小晶片（t.who）。
+// as-ef-q（B 版 s11）：源瓶（加熱保溫套）→保溫管路（橙色細粒子一路流）→反應腔；t.gas「噴進去的氣體」亮、t.who 源瓶上方大問號彈出＋「誰做的？」。
 // as-ef-chat（s12，照 MCU mc-ef-chat）：留言框打「ASM」（每字 4 幀、游標閃）→打完彈跳→t.send 送出（紙飛機亮）→「完整解說已傳給你 ✓」；
 //   A 版（有 t.next）：t.next「下一集：驅動晶片」橫條、t.drv 彈跳；B 版（有 t.ask）：t.ask「想看氣體從哪來？」橫條、t.tell 彈跳＋「留言告訴我」。
 import React from "react";
@@ -91,7 +92,7 @@ const Co: React.FC<P> = ({ o, f, k }) => {
         <circle cx={px} cy={py} r={9 * s} fill={lit ? AMBER : "#C3CAD4"} stroke={DARK} strokeWidth={2} />
         <text x={798} y={ly2} style={zh(30, lit ? TXT : "#C3CAD4", 900)}>{n}</text></g>);
     })}
-    <text x={24} y={CT + 278} style={zh(26, STEEL, 800)} opacity={on(f, tw, 8)}>台灣據點：媒體報導</text>
+    <text x={24} y={CT + 278} style={zh(26, STEEL, 800)} opacity={on(f, tw, 8)}>台灣據點：ASM 官網新聞、科技新報</text>
   </Sv></Card>);
 };
 
@@ -126,6 +127,36 @@ const Q: React.FC<P> = ({ o, f, k }) => {
   </Sv></Card>);
 };
 
+// ── A 版 s11 懸念（12-12 主控核准）：晶片做好了 → 螢幕上的小點（一列列亮）→ 大問號「誰叫它們亮？」指向面板底邊的小晶片 ──
+const Q2: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 300, tc = tt(o, "chip"), td = tt(o, "dots"), tw = tt(o, "who");
+  const NY = CT + 8, NH = 132;
+  // 左：晶圓（一格格晶片亮）
+  const wx = 120, wy = NY + NH / 2, wa = on(f, tc - 2, 8);
+  // 中：螢幕 6×4 像素，dots 起一列一列亮（每列 6 幀），dots+48 全亮
+  const sx = 330, sw = 300, sy = NY, sh = 116;
+  const rowLit = (r: number) => f >= td + 48 || (f >= td && Math.floor((f - td) / 6) % 4 === r);
+  const qa = on(f, tw, 6), qs = bounce(f, tw, 12, 0.3);
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    <circle cx={wx} cy={wy} r={58} fill="#C9D1DC" stroke={STEEL} strokeWidth={3} />
+    {[-1, 0, 1].map((i) => [-1, 0, 1].map((j) => <rect key={`${i}${j}`} x={wx + i * 32 - 13} y={wy + j * 32 - 13} width={26} height={26} fill={f >= tc - 2 ? FA : "#E9EEF4"} opacity={0.4 + 0.6 * wa} />))}
+    <text x={wx} y={NY + NH + 40} textAnchor="middle" style={zh(30, f >= tc ? TXT : STEEL, 900)}>晶片做好了</text>
+    <path d={`M${wx + 74},${wy} l40,0 m-12,-12 l12,12 l-12,12`} stroke={STEEL} strokeWidth={4} fill="none" opacity={on(f, td - 4, 8)} />
+    <rect x={sx} y={sy} width={sw} height={sh} rx={8} fill="#1D2433" stroke={DARK} strokeWidth={3} />
+    {Array.from({ length: 4 }, (_, r) => Array.from({ length: 6 }, (_, c) => ["#FF3B3B", "#2FE36A", "#3B7BFF"].map((col, kk) =>
+      <rect key={`${r}${c}${kk}`} x={sx + 18 + c * 46 + kk * 12} y={sy + 10 + r * 26} width={9} height={18} fill={col} opacity={rowLit(r) ? 1 : 0.22} />)))}
+    {/* 面板底邊的小晶片（驅動晶片，名字留到下一集） */}
+    <rect x={sx + sw / 2 - 34} y={sy + sh} width={68} height={14} fill="#E8B84A" />
+    <rect x={sx + sw / 2 - 26} y={sy + sh + 2} width={52} height={10} fill={f >= tw && Math.floor((f - tw) / 8) % 2 === 0 ? AMBER : DARK} />
+    <text x={sx + sw / 2} y={NY + NH + 40} textAnchor="middle" style={zh(30, f >= td ? TXT : STEEL, 900)}>螢幕上的小點</text>
+    {qa > 0 ? <g opacity={qa}>
+      <path d={`M${sx + sw / 2 + 40},${sy + sh + 8} Q${sx + sw + 60},${sy + sh + 20} ${sx + sw + 104},${NY + 96}`} stroke={DAMBER} strokeWidth={4} fill="none" strokeDasharray="8 6" />
+      <g transform={sc(780, NY + 56, qs)}><circle cx={780} cy={NY + 56} r={52} fill={AMBER} stroke={DARK} strokeWidth={4} />
+        <text x={780} y={NY + 88} textAnchor="middle" style={zh(84, TXT, 900)}>?</text></g>
+      <text x={780} y={NY + NH + 40} textAnchor="middle" style={zh(32, DAMBER, 900)}>誰叫它們亮？</text></g> : null}
+  </Sv></Card>);
+};
+
 // ── s12 留言＋下一集（A）／邀留言（B）（照 MCU mc-ef-chat）──
 const Chat: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 300, isB = (o as any).t?.ask !== undefined;
@@ -152,4 +183,4 @@ const Chat: React.FC<P> = ({ o, f, k }) => {
   </Sv></Card>);
 };
 
-export const EF: Record<string, React.FC<P>> = { "as-ef-use": Use, "as-ef-co": Co, "as-ef-q": Q, "as-ef-chat": Chat };
+export const EF: Record<string, React.FC<P>> = { "as-ef-use": Use, "as-ef-co": Co, "as-ef-q": Q, "as-ef-q2": Q2, "as-ef-chat": Chat };
