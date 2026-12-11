@@ -25,3 +25,6 @@
   - 片尾卡：bubbleAt 10／typeStep 3＝第 52 幀回覆完整，停到片尾 2.07 秒。
   - 新增 assets.md（立錡 LOGO 出處）。電源管理晶片材質與 C／D 段相同（soc 黑＋glowAC 黃光）。
   - 這輪沒有同項連退兩輪，未新增自動檢查。
+  - 關卡（配音時間軸，313ce35）：hook-gate 過、validate 0 error、layout-check 0 error、card-overlap 0／0、label-object-check 全片 0／0／0、--gap 0 段、--pipes 0 條不過。
+  - 抽幀：r2 修正中間版 out-preview/tech-type-power/ef/r3–r7；定版 Actions run 48748481107（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48748481107，sha 313ce35 相符，884–1964 每 30 幀）→ out-preview/tech-type-power/ef/r8。
+  - 待審疑點：立錡 LOGO 仍是 128×47 暫用檔，放大到 436px 會糊（原檔到了同路徑換）；s9 爆炸時前板與滾筒往左前方滑，門圈離左緣約 70px。
