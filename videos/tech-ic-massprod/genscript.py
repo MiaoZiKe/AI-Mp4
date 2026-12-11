@@ -136,7 +136,7 @@ I = INFO
 KI, LI, MI = I["K"], I["L"], I["M"]
 KX, LX, MX, NX = KI["X"], LI["X"], MI["MX"], MI["NX"]
 # ── 站別：s1 用 k（鉤子晶圓）、s2 起用 l（曝光機）；舊站 a–j 全部隱藏 ──
-STA = {"k": [(T0, "s2:start")], "l": [("s2:start", FAR)], "m": [("s3:start", FAR)], "n": [("s3:start", FAR)], "o": [("s3:start", FAR)]}
+STA = {"k": [(T0, "s2:start")], "l": [("s2:start", FAR)], "m": [("s3:start-2", FAR)], "n": [("s3:start-2", FAR)], "o": [("s3:start-2", FAR)]}
 for p_ in "abcdefghij": STA[p_] = []
 def pop(lay, at, dur=6): VIS.append(hid(lay, T0, at, dur))
 def gone(lay, at, dur=1): VIS.append(hid(lay, at, FAR, dur))
@@ -234,7 +234,7 @@ def stamp(text, at, until, color="amber", size=44, rot=-4, **kw):
 # ═════ s3 產線（段落 3 r2：CHK 第 1 輪必改 1–8）═════
 # 單一構圖（直接切到產線：蝕刻腔＋角落小曝光機＋清洗站＋天花板 FFU＋右側回風道＋穿孔地板），時間表（相對 s3:start，無聲估算約 182 幀）：
 #   −14～−6（換幕前、畫面外）上蓋連石英窗先抬起 2.0；31–39 上蓋再上 2.6、石英窗再上 1.0（兩件分開）；76–84 腔體上移 1.6，露出靜電吸盤＋聚焦環；128–136 組回
-#   標籤一次一張、各 45 幀：上蓋＋射頻線圈 0–45、石英窗 45–90（停穩 +6）、靜電吸盤＋聚焦環 90–135（停穩 +6）、腔體 135–180（組回後、電漿在裡面；s4 前 10 幀沿用 s3 構圖讓標籤淡出）
+#   標籤一次一張、各 45 幀：上蓋＋射頻線圈 3–48、石英窗 48–93（停穩 +9）、靜電吸盤＋聚焦環 93–138（停穩 +9）、腔體 138–183（組回後、電漿在裡面；s4 前 10 幀沿用 s3 構圖讓標籤淡出）
 #   136 起射頻開、電漿點亮（念「電漿」約 138）；角落小曝光機 108–136 光錐逐格亮（念「靠光」約 121）；念「和水」時清洗站加強；氣流、回風、甩水、搬運車、計數燈全程在動
 #   抽氣泵、射頻電源用固定小名牌（不佔標籤時間）
 EXM = MI["EXPLODE"]
@@ -250,16 +250,16 @@ swap("mMiniBeam", prev_, FAR, 1)
 for i_, t_ in enumerate([10, 36, 62, 88, 114, 162]): pop(f"oCntOn{i_}", S3(t_), 3)   # 跑一趟亮一顆
 for i_, (x_, z_) in enumerate(MI["OHT"]["CARS"]): mv([f"oCar{i_}"], S3(0), 178, dx=14.0 if z_ > -7 else -14.0)   # 前軌往右、後軌往左（迴圈）
 # s3 起曝光機那一站淡出（直接切到產線構圖），s4 起回來（s4 以後鏡頭段落 4 再做）
-for l_ in [l for l in ALL_LAYERS if re.match(r"^l[A-Z0-9]", l)]: VIS.append({"layer": l_, "at": S3(0), "until": "s4:start+10", "dur": 1, "opacity": 0.0})
+for l_ in [l for l in ALL_LAYERS if re.match(r"^l[A-Z0-9]", l)]: VIS.append({"layer": l_, "at": S3(-1), "until": "s4:start+10", "dur": 1, "opacity": 0.0})
 MXY = {"mLid": [282, 300], "mQtz": [216, 560], "mChuck": [308, 1010], "mBody": [216, 720]}   # 上蓋標籤放在上蓋上方、吸盤標籤放在底座下方（左欄放不下時）
 MRUN = [f"mPJit{g}" for g in range(6)] + ["mPFlick"] + [f"mIon{i}" for i in range(8)]
 P["s3"] = {"zoom": [{"to": "loop", "at": CC, "dur": 1}],
- "shot": [shot("start", S3X, S3Y, S3D, 16, 1), shot("start+70", S3X, S3Y, S3D * 0.97, 16, 100)],
+ "shot": [shot("start-1", S3X, S3Y, S3D, 16, 1), shot("start+70", S3X, S3Y, S3D * 0.97, 16, 100)],   # 切鏡提前 1 幀：s3 第一幀就是新構圖
  "run": [run(a_, "start+136", "s4:start", ramp=3) for a_ in MRUN] + [run("mMiniGlow", "start+106", "start+138")]
         + [run("nRot", "start", "s4:start"), run("nStream", "start", "s4:start")] + [run(f"nFilm{k}", "start", "s4:start") for k in range(4)] + [run(f"nDrop{k}", "start", "s4:start") for k in range(4)]
         + [run(f"oAir{i}", "start", "s4:start") for i in range(3)] + [run(f"oAirF{i}", "start", "s4:start") for i in range(3)] + [run("oRet", "start", "s4:start"), run("nWaterGlow", "water", "s4:start")],
- "labels": [lab("mLid", "上蓋＋射頻線圈", "Lid + RF coil", "amber", "start", "start+45", xy=MXY["mLid"]), lab("mQtz", "石英窗", "Quartz window", "blue", "start+45", "start+90", xy=MXY["mQtz"]),
-            lab("mChuck", "靜電吸盤＋聚焦環", "E-chuck + focus ring", "coral", "start+90", "start+135", xy=MXY["mChuck"]), lab("mBody", "腔體", "Chamber", "blue", "start+135", "start+180", xy=MXY["mBody"])],
+ "labels": [lab("mLid", "上蓋＋射頻線圈", "Lid + RF coil", "amber", "start+3", "start+48", xy=MXY["mLid"]), lab("mQtz", "石英窗", "Quartz window", "blue", "start+48", "start+93", xy=MXY["mQtz"]),
+            lab("mChuck", "靜電吸盤＋聚焦環", "E-chuck + focus ring", "coral", "start+93", "start+138", xy=MXY["mChuck"]), lab("mBody", "腔體", "Chamber", "blue", "start+138", "start+183", xy=MXY["mBody"])],
  "overlay": [card("s3", "mp-fab", "射頻電漿：光、電漿、水", "示意", {"expo": "expo", "etch": "etch", "clean": "clean", "trip": "trip", "light": "light", "plasma": "plasma", "water": "water"}, at="start"),
              stamp("抽氣泵", "start", "s4:start", "blue", 32, style="tag", rot=0, x=TAGXY["pump"][0], y=TAGXY["pump"][1]),
              stamp("射頻電源", "start", "s4:start", "blue", 32, style="tag", rot=0, x=TAGXY["rf"][0], y=TAGXY["rf"][1])]}
