@@ -256,7 +256,7 @@ for lay_, a_ in [("hHeat5", "slow+12"), ("hHeat4", "slow+18")]: VIS.append(hid(l
 LE6, LG6 = [int(v) for v in os.environ.get("LE6S", "1180 1260").split()]
 EY, ED, EE = float(os.environ.get("EY6", "4.4")), float(os.environ.get("ED6", "46")), float(os.environ.get("EE6", "8"))
 P["s6"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
- "shot": [shot("start-2", HXS + 70, 2.0, 30, 10, 1), shot(CUT6, HXS, EY, ED, EE, 1), shot("slow-4", HXS, EY - 0.3, ED, EE + 3, 40)],
+ "shot": [shot("start-2", HXS + 70, 2.0, 30, 10, 1), shot("work+35", HXS, EY, ED, EE, 1), shot("slow-4", HXS, EY - 0.3, ED, EE + 3, 40)],
  "run": [run("hHotSoc", "hot-6", "slow", 6), run("hWarmSoc", "slow", "s7:start", 10), run("hHotTim", "hot+4", "slow+20", 6), run("hHotSh", "hot+8", "slow+20", 6),
          run("hHotVc", "hot+12", "slow+24", 6), run("hHotFr", "hot+18", "slow+12", 8), run("hHotCase", "hot+24", "slow+12", 8),
          run("hVapL", "hot+12", "s7:start", 6), run("hVapR", "hot+12", "s7:start", 6), run("hLiqL", "hot+18", "s7:start", 6), run("hLiqR", "hot+18", "s7:start", 6),

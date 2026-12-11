@@ -82,7 +82,7 @@ for s_ in sc["scenes"]:
         if o.get("type") == "section" and o.get("w", 0) * o.get("h", 0) >= 0.4 * 1080 * 1110:
             cardrect[(fr(s_["id"], o["at"]), fr(s_["id"], o["until"]))] = [o["x"], o["y"], o["x"] + o["w"], o["y"] + o["h"]]
 for f, r in res["rects"]:
-    cr = next((v for (a0, u0), v in cardrect.items() if a0 <= f <= u0), None)
+    cr = next((v for (a0, u0), v in cardrect.items() if a0 <= f < u0), None)
     r = cr or r
     if not r: continue
     x0, y0, x1, y1 = max(0, r[0]), max(ST0, r[1]), min(1080, r[2]), min(ST1, r[3])
@@ -91,7 +91,7 @@ for f, r in res["rects"]:
     if top > 0.25: err.append(f"f{f} 主體上緣離舞台頂 {top:.0%}（>25%，上方大片空白）")
     if area < 0.45: err.append(f"f{f} 主體只佔舞台 {area:.0%}（<45%）")
 for f, p in fs:
-    if any(a0 <= f <= u0 for a0, u0 in bigcards): continue   # section 用 cut 進場（瞬間出現），進場那一幀就算
+    if any(a0 <= f < u0 for a0, u0 in bigcards): continue   # section 用 cut 進場（瞬間出現），進場那一幀就算
     im = Image.open(p).convert("RGB"); w, h = im.size; k = h / 1920
     roi = im.crop((0, int(330 * k), w, int(1440 * k))).resize((216, 222)); px = list(roi.get_flattened_data()) if hasattr(roi, "get_flattened_data") else list(roi.getdata())
     q = {}; [q.__setitem__((c[0] // 8, c[1] // 8, c[2] // 8), q.get((c[0] // 8, c[1] // 8, c[2] // 8), 0) + 1) for c in px]
