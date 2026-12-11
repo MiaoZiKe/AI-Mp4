@@ -107,6 +107,6 @@ P["s4"] = {"zoom": [],
          run("aHi2", G[1], G[2], ramp=4), run("aHeatGlow", G[1], G[2], ramp=4),
          run("aHi3", G[2], G[3], ramp=4), run("aVlvBlink", G[2], G[3], ramp=4),
          run("aHi4", G[3], R, ramp=4)] + [run(f"aPumpFlow{j}", G[3], R, ramp=4) for j in range(3)]
-        + gas("s5:gasA", at_off(SW, 6), ramp=6) + [run("aVlvBlink", "s5:gasA", at_off(SW, 6), ramp=4)],
+        + gas(at_off(R, 10), at_off(SW, 6), ramp=6) + [run("aVlvBlink", at_off(R, 10), at_off(SW, 6), ramp=4)],   # r2：組回到位後才噴 A（爆炸中不噴）
  "labels": [],
  "overlay": [card("s4", "as-ab-xpl", "反應腔爆炸圖", "型式示意", {"g1": G[0], "g2": G[1], "g3": G[2], "g4": G[3], "join": R}, at=at_off(X0, 10), until=at_off(R, 1), y=1150, h=220)]}
