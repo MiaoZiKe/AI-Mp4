@@ -1,6 +1,6 @@
 # tech-type-power model 速查（gen-model.mjs 產生，勿手改）
 
-零件 214、層 36、動作 43、錨點 13。
+零件 217、層 36、動作 43、錨點 13。
 
 ## a｜s1 開場：機房一排排加速卡（接 T-2 片尾）（段 ab）
 - layers：aFloor、aRow1、aRow2、aRow3、aRet

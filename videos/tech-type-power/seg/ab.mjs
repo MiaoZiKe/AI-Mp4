@@ -75,8 +75,8 @@ const stationA = () => {
 // ═════ 站 b（x 100）：s2 手機透視（橫放、背蓋拆開、螢幕翻到前方平放；拆機圖常見擺法）═════
 // 電池一路電 → 電源管理晶片（旁邊有電感、電容）→ 分三路到處理器、螢幕、相機。每一路＝立在板上的發光帶：高度＝電壓、厚度＝電流（無數字）。
 //   高低不排「電池最高」（AB r1 結構審：螢幕常由電池升壓）：螢幕略高於電池、相機中、處理器最低但最粗（電流最大）。
-// 佈線（AB r1 結構審：接地線不得與正極交叉）：正極片在電池右側前段、負極片在後段；正極帶 電池→晶片 往右，三路各自往前／右／後；
-//   接地（藍線）全部走板子後緣匯流到負極片，螢幕接地從右側第二條排線繞外側回來，晶片接地從晶片後方直接往後——所有接地線都不跨過任何一道電壓帶。
+// 佈線（AB r1 結構審：接地線不得與正極交叉）：正極片在電池右側前段、負極片在後段；正極帶 電池→晶片 往右；處理器往右、相機繞前方到右後、螢幕往後接立起的螢幕排線。
+//   接地（藍線）全部走板子後緣 z=GZ 匯流到負極片，不碰正極帶；處理器、相機的接地要從螢幕那道帶下方穿過——該處電壓帶開口成跨線橋（電路板不同層），兩線不相接。
 const stationB = () => {
   const X = 100, Y0 = 0.42, GZ = -6.95;
   const p = (x, y, z) => [R2(X + x), R2(y), R2(z)];
@@ -93,8 +93,8 @@ const stationB = () => {
   // 電源管理晶片＋旁邊的電感（灰方塊）、電容（小金屬塊）
   BOX("bPmicS", "bPhone", X + 1.5, X + 2.6, Y0, Y0 + 0.08, -3.1, -2.0, "sm");
   BOX("bPmic", "bPhone", X + 1.6, X + 2.5, Y0 + 0.08, Y0 + 0.3, -3.0, -2.1, "soc");
-  PA("bInd", "bPhone", "box", [0.6, 0.42, 0.6], [p(0.45, Y0 + 0.21, -3.75), p(1.2, Y0 + 0.21, -3.75)], "ind");
-  PA("bCapP", "bPhone", "box", [0.26, 0.2, 0.18], [p(0.3, Y0 + 0.1, -4.55), p(0.75, Y0 + 0.1, -4.55), p(1.2, Y0 + 0.1, -4.55)], "cap");
+  PA("bInd", "bPhone", "box", [0.6, 0.42, 0.6], [p(0.35, Y0 + 0.21, -3.75), p(1.05, Y0 + 0.21, -3.75)], "ind");
+  PA("bCapP", "bPhone", "box", [0.26, 0.2, 0.18], [p(0.25, Y0 + 0.1, -4.55), p(0.7, Y0 + 0.1, -4.55), p(1.15, Y0 + 0.1, -4.55)], "cap");
   // 處理器（屏蔽罩打開：封裝＋晶粒）
   BOX("bCpuS", "bPhone", X + 2.5, X + 4.7, Y0, Y0 + 0.1, -5.7, -3.5, "sm");
   BOX("bCpu", "bPhone", X + 2.7, X + 4.5, Y0 + 0.1, Y0 + 0.34, -5.5, -3.7, "soc");
@@ -103,30 +103,33 @@ const stationB = () => {
   BOX("bCamB", "bPhone", X + 4.8, X + 6.1, Y0, Y0 + 0.45, -6.6, -5.6, "dark");
   VC("bCamL", "bPhone", 0.46, Y0 + 0.45, Y0 + 0.75, "glassDark", { x: R2(X + 5.45), z: -6.1 });
   VC("bCamR", "bPhone", 0.56, Y0 + 0.45, Y0 + 0.62, "steel2", { x: R2(X + 5.45), z: -6.1 });
-  // 螢幕（翻到前方平放）＋兩條排線（電源、接地）
-  LAY("bScreen", [14.4, 7.4, X, 4.0]);
-  P({ id: "bScr", layer: "bScreen", shape: "slab", size: [14.4, 7.2, 0.42], r: 0.7, rot: [-90, 0, 0], pos: p(0, 0.21, 4.0), mat: "abScr" });
-  BOX("bScrDrv", "bScreen", X + 1.3, X + 2.5, Y0, Y0 + 0.12, 1.4, 2.0, "soc");   // 螢幕驅動晶片
-  BOX("bFlex", "bScreen", X + 1.2, X + 2.6, 0.28, 0.34, -1.1, 1.4, "cof");
-  BOX("bFlexG", "bScreen", X + 5.8, X + 6.6, 0.28, 0.34, -1.1, 1.4, "cof");
-  LAY("bUi", [12, 5.6, X, 4.0]);
-  PA("bUiRow", "bUi", "box", [3.2, 0.02, 0.5], [[-4.6, 2.6], [-4.6, 3.5], [-4.6, 4.4], [-4.6, 5.3]].map(([x, z]) => p(x, 0.43, z)), "abUi");
-  BOX("bUiPic", "bUi", X + 3.0, X + 6.2, 0.425, 0.44, 2.6, 5.8, "abUi");
+  // 螢幕（AB r1 審：前方平放面積太大搶戲 → 改翻起立在機身後方，像拆機時把螢幕立起來；電壓帶以它為深色背景）＋兩條排線（電源、接地）
+  LAY("bScreen", [14.4, 1.2, X, -8.0]);
+  P({ id: "bScr", layer: "bScreen", shape: "slab", size: [14.4, 7.2, 0.3], r: 0.7, pos: p(0, 3.95, -8.05), mat: "abScr" });
+  BOX("bFlex", "bScreen", X + 1.4, X + 2.4, 0.3, 0.36, -7.9, -7.25, "cof");
+  BOX("bFlexG", "bScreen", X + 0.2, X + 1.0, 0.3, 0.36, -7.9, -7.25, "cof");
+  LAY("bUi", [12, 1, X, -7.85]);
+  PA("bUiRow", "bUi", "box", [3.2, 0.5, 0.02], [[-4.6, 6.1], [-4.6, 5.2], [-4.6, 4.3], [-4.6, 3.4]].map(([x, y]) => p(x, y, -7.88)), "abUi");
+  BOX("bUiPic", "bUi", X + 1.0, X + 6.0, 2.4, 6.4, -7.9, -7.87, "abUi");
   // 一道道電壓帶：高度 h（電壓）、厚度 w（電流）；沿 x／z 軸走的折線；頂上一條亮邊；電流小點沿頂邊跑
-  const RAIL = (L, key, pts, h, w) => {
+  const RAIL = (L, key, pts, h, w, gapZ) => {
     LAY(L, [14, 7, X, -2]);
     for (let i = 0; i < pts.length - 1; i++) {
       const [x0, z0] = pts[i], [x1, z1] = pts[i + 1];
       const xa = X + Math.min(x0, x1) - w / 2, xb = X + Math.max(x0, x1) + w / 2, za = Math.min(z0, z1) - w / 2, zb = Math.max(z0, z1) + w / 2;
+      if (gapZ !== undefined && x0 === x1 && gapZ > za && gapZ < zb) {   // 跨線橋：接地線從這道帶下方穿過（印刷電路板不同層），牆在此斷開、下緣留空
+        BOX(`${L}W${i}`, L, xa, xb, Y0, Y0 + h, za, gapZ - 0.3, "abRail"); BOX(`${L}V${i}`, L, xa, xb, Y0, Y0 + h, gapZ + 0.3, zb, "abRail");
+        BOX(`${L}B${i}`, L, xa, xb, Y0 + 0.45, Y0 + h, gapZ - 0.3, gapZ + 0.3, "abRail");
+      } else
       BOX(`${L}W${i}`, L, xa, xb, Y0, Y0 + h, za, zb, "abRail");
       BOX(`${L}C${i}`, L, xa, xb, Y0 + h, Y0 + h + 0.05, za, zb, "abRailCap");
     }
     actions[`b${key}`] = { type: "flow", layer: L, path: pts.map(([x, z]) => p(x, Y0 + h + 0.14, z)), n: 6, size: 0.17, shape: "dot", rate: 0.55, color: "powC", track: false, trail: 2, trailGap: 0.04, trailColor: "powC" };
   };
   RAIL("bRailBat", "BatFlow", [[-0.45, -2.55], [1.6, -2.55]], 2.3, 0.32);
-  RAIL("bRailScr", "ScrFlow", [[1.9, -2.0], [1.9, 1.7]], 2.6, 0.2);
-  RAIL("bRailCam", "CamFlow", [[2.5, -2.35], [5.45, -2.35], [5.45, -5.5]], 1.2, 0.14);
-  RAIL("bRailCpu", "CpuFlow", [[2.1, -3.0], [2.1, -4.6], [2.7, -4.6]], 0.5, 0.55);
+  RAIL("bRailScr", "ScrFlow", [[1.9, -3.0], [1.9, -7.4]], 2.6, 0.2, GZ);
+  RAIL("bRailCam", "CamFlow", [[2.2, -2.1], [2.2, -1.4], [5.45, -1.4], [5.45, -5.6]], 1.2, 0.14);
+  RAIL("bRailCpu", "CpuFlow", [[2.5, -2.55], [3.6, -2.55], [3.6, -3.7]], 0.5, 0.55);
   // 接地回路（板上藍線、貼板；小點流回電池負極）：全部沿板子後緣 z=GZ 匯流
   LAY("bGnd", [14, 10, X, -2]);
   const GND = (k, pts) => {
@@ -134,10 +137,10 @@ const stationB = () => {
       BOX(`bGnd${k}${i}`, "bGnd", X + Math.min(x0, x1) - 0.08, X + Math.max(x0, x1) + 0.08, Y0, Y0 + 0.04, Math.min(z0, z1) - 0.08, Math.max(z0, z1) + 0.08, "abGnd"); });
     actions[`bGnd${k}`] = { type: "flow", layer: "bGnd", path: pts.map(([x, z]) => p(x, Y0 + 0.12, z)), n: 5, size: 0.16, shape: "dot", rate: 0.45, color: "abGndDotC", track: false };
   };
-  GND("Pmic", [[1.65, -3.0], [1.65, GZ], [-0.45, GZ]]);
+  GND("Pmic", [[1.6, -3.0], [1.6, GZ], [-0.45, GZ]]);
   GND("Cpu", [[3.6, -5.5], [3.6, GZ], [-0.45, GZ]]);
   GND("Cam", [[4.8, -6.3], [4.6, -6.3], [4.6, GZ], [-0.45, GZ]]);
-  GND("Scr", [[6.2, 1.7], [6.2, GZ], [-0.45, GZ]]);
+  GND("Scr", [[0.6, -7.6], [0.6, GZ], [-0.45, GZ]]);
   // 零件通電發亮
   actions.bBattOn = { type: "pulse", parts: ["bTabP"], color: "glowAC", glow: 0.7, freq: 0.02, halo: 0, steady: true };
   actions.bPmicOn = { type: "pulse", parts: ["bPmic"], color: "glowAC", glow: 0.9, freq: 1.0, halo: 1.4 };

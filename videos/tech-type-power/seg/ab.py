@@ -46,7 +46,7 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
 
 # ═════ s2 多種電壓（站 b 手機透視）：batt 電池亮、電池那道電壓帶接到電源管理晶片（電流小點從電池往外）；
 #   cpu 起依念到的順序（處理器 cpu、螢幕 cpu+22、相機 cpu+42，照念稿字距）各長出一道（處理器最低最粗、螢幕略高於電池、相機中；不排「電池最高」），零件通電發亮；
-#   藍色接地線（全走板子後緣、不跨電壓帶）小點流回電池負極＝迴路閉合。
+#   藍色接地線（全走板子後緣、不碰正極；穿過螢幕那道帶時走跨線橋下方）小點流回電池負極＝迴路閉合。螢幕立在機身後方當深色背景；標籤放在手機下方（上方是螢幕）。
 B_ = INFO["B"]
 pop("bRailBat", "s2:batt-4", 6)
 pop("bRailCpu", "s2:cpu-2", 6)
@@ -54,13 +54,13 @@ pop("bRailScr", "s2:cpu+20", 6)
 pop("bRailCam", "s2:cpu+40", 6)
 pop("bUi", "s2:cpu+26", 8)
 P["s2"] = {"zoom": [{"to": "rails", "at": "start-20", "dur": 1}],   # 鉤子大字在換幕前就退（hookOut＝本 zoom；s1 念完 voice end 後 → 換幕前 0.3 秒以上淡完，AB r1 視覺審）
- "shot": cut_drift("start", (B_["X"] + E("BX0", 2.4), E("BY0", -2.1), E("BD0", 43), int(E("BE0", 26))), (B_["X"] + E("BX1", 2.4), E("BY1", -1.9), E("BD1", 42), int(E("BE1", 28))), 180),
+ "shot": cut_drift("start", (B_["X"] + E("BX0", 0), E("BY0", 1.5), E("BD0", 52), int(E("BE0", 34))), (B_["X"] + E("BX1", 0), E("BY1", 1.7), E("BD1", 50.5), int(E("BE1", 36))), 180),
  "run": [run("bBattOn", "batt-2", "s3:start", ramp=4), run("bBatFlow", "batt-2", "s3:start", ramp=2), run("bPmicOn", "batt+8", "s3:start", ramp=4), run("bGndPmic", "batt+6", "s3:start", ramp=4),
          run("bCpuFlow", "cpu", "s3:start", ramp=4), run("bGndCpu", "cpu+10", "s3:start", ramp=4), run("bCpuOn", "cpu+6", "s3:start", ramp=4),
          run("bScrFlow", "cpu+22", "s3:start", ramp=4), run("bGndScr", "cpu+32", "s3:start", ramp=4), run("bScrOn", "cpu+28", "s3:start", ramp=6),
          run("bCamFlow", "cpu+42", "s3:start", ramp=4), run("bGndCam", "cpu+52", "s3:start", ramp=4), run("bCamOn", "cpu+48", "s3:start", ramp=4)],
- "labels": [lab("bBat", "電池只有一種電壓", "The battery gives just one voltage", "amber", "start+10", "cpu+2", xy=[int(E("BL1X", 540)), int(E("BL1Y", 312))]),
-            lab("bCamR", "高度＝電壓各不同", "Height = voltage, each differs", "amber", "cpu+4", "s3:start", xy=[int(E("BL2X", 700)), int(E("BL2Y", 312))])],
+ "labels": [lab("bBat", "電池只有一種電壓", "The battery gives just one voltage", "amber", "start+10", "cpu+2", xy=[int(E("BL1X", 460)), int(E("BL1Y", 985))]),
+            lab("bCamR", "高度＝電壓各不同", "Height = voltage, each differs", "amber", "cpu+4", "s3:start-6", xy=[int(E("BL2X", 660)), int(E("BL2Y", 985))])],
  "overlay": [card("s2", "tpw-ab-rails", "各路電壓高低不同", "示意", {"batt": "batt", "cpu": "cpu", "scr": "cpu+22", "cam": "cpu+42"}, at="start+1", until="s3:start+1")]}
 
 # ═════ s3 水塔（站 c 大樓剖面）：tank 水塔水亮→水沿出水管、立管往下（重力）→各層橫管→減壓閥→水龍頭往下流；
