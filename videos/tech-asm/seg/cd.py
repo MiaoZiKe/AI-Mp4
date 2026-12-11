@@ -1,14 +1,14 @@
 """段 C＋D（s5–s8）genscript 每幕設定（只准改本檔；工具從 kit import，不准改 kit.py／genscript.py）。ROWS 念稿照 script.md 定稿，不改字。
 本段前綴：d（s5，x 500）、e（s6，x 600）、f（s7，x 700）、p（s8，x 800）；備用 q（x 900）。2D 卡 kind 一律 as-cd-*（src/components/three/asm/CD.tsx）。
-介面（和段 A／B）：s5 開頭到 s5:stick-2 是段 A／B 的反應腔（組回後停住＋A 氣體從噴淋頭層流噴下＝念「先噴第一種氣體」），
+介面（和段 A／B）：s5 開頭到 s5:stick-2 是段 A／B 的反應腔（組回後停住＋A 氣體從噴淋頭層流噴下＝念「先噴第一道氣體」），
   本段 s5 的站別窗與第一鏡從 ABEND＝"s5:stick-2" 起；s5 左上小標（zoom）照常在 voice-3 換。
 
 時間設計（12-11 Andy 步調：鏡頭 ≥75 幀、同幕 ≤2 鏡〔s8 電路幕 props.pace 放寬 ≤3 鏡、每鏡 ≥60〕、標籤一次一張 ≥60 幀、每幕 ≤2 張、≤8 字、
   關鍵畫面停 ≥1.5 秒；動畫一律綁幕首／cue，不手填秒數）。下面凡是「依時間軸算」的幀數（格點逐格佔滿、快轉循環、標籤起訖）都由 _fr() 讀 timeline.json
   現算、寫成「幕:cue±幀」，配音後重跑 genscript 就跟著念稿走（沒有 timeline 時用無聲預設）。
   s5（站 d，一鏡 ABEND 起慢推）：A 閥燈亮、橙色細粒子由閥→歧管→進氣管→擴散氣室→噴淋頭 8 道層流（×3 並排）→晶圓→徑向往外→抽氣環→集氣管→蝶閥→幫浦；
-     放大鏡：stick 起 16 個格點一格一格被 A 分子佔住（stick→full 平均分配），full 起整排亮一下、之後飄來的 A 分子碰到被佔的格子彈開、被往右帶走（＝自我限制）。
-     標籤「自我限制」（full 前起、到 s6:start）。2D 卡 as-cd-pulse：A 閥開→黏上表面→位置佔滿→多的被抽走＋格點計數 n／16。
+     放大鏡：stick 起 12 個格點一格一格被 A 分子佔住（stick→full 平均分配），full 起整排亮一下、之後飄來的 A 分子碰到被佔的格子彈開、被往右帶走（＝自我限制）。
+     標籤「自我限制」（full 前起、到 s6:start）。2D 卡 as-cd-pulse：A 閥開→黏上表面→位置佔滿→多的被抽走＋格點計數 n／12。
   s6（站 e，一鏡慢推）：start 起殘餘 A（橙）與副產物（淡黃）往兩側、往下被抽走；purge 起吹淨閥燈亮、灰藍層流把殘餘推出去（殘餘 purge+20 收完）；
      gasB 起 B 閥燈亮、青色層流（吹淨在 gasB−6 收掉：A、B 不同時在腔內，下面有檢查）；放大鏡 gasB+6 起青點落到 A 分子上，react 起 A 分子轉青、
      副產物往上被帶走，layer 起 A 分子消失、新的一層亮起＋上面重新長滿羥基。標籤「氮氣吹淨」→「水氣反應」。2D 卡 as-cd-purge。
@@ -24,10 +24,10 @@ from kit import *
 SEG = "cd"
 PREFIX = ["d", "e", "f", "p", "q"]
 ROWS = [
-("s5", "pulseA", "先噴第一種氣體，分子黏上表面，位置佔滿了，就再也黏不上。",
- ["先噴第一種氣體", "分子黏上表面", "位置佔滿了", "就再也黏不上。"],
+("s5", "pulseA", "先噴第一道氣體，分子黏上表面，位置佔滿了，就再也黏不上。",
+ ["先噴第一道氣體", "分子黏上表面", "位置佔滿了", "就再也黏不上。"],
  ["First, the first gas is pulsed in;", "molecules stick to the surface;", "once every site is taken,", "no more can stick."],
- [("gasA", "第一種氣體", "hl"), ("stick", "黏上表面", "hl"), ("full", "佔滿", "hl"), ("stop", "黏不上", "hl")],
+ [("gasA", "第一道氣體", "hl"), ("stick", "黏上表面", "hl"), ("full", "佔滿", "hl"), ("stop", "黏不上", "hl")],
  ["自我限制", "前驅物"], ["Puurunen, J. Appl. Phys. 2005", "示意動畫"], 0.15, "A 脈衝"),
 ("s6", "purgeB", "接著用氮氣吹乾淨，再噴水氣，和表面反應，長出薄薄一層。",
  ["接著用氮氣吹乾淨", "再噴水氣", "和表面反應", "長出薄薄一層。"],
@@ -81,12 +81,15 @@ P = {}
 # ═════ s5 A 脈衝（站 d）═════
 ST, FU, SP = "s5:stick", "s5:full", "s5:stop"
 D1, D2 = cam("CD_D1", (D_["X"] - 0.2, 4.45, 35.0, 5)), cam("CD_D2", (D_["X"] - 0.2, 4.45, 34.0, 5))
-nfill = max(16, gap(ST, FU, 37))
-FILL = [at_off(ST, 1 + round(i * (nfill - 3) / 15)) for i in range(16)]
-for i in range(16): pop(f"dS{i}", FILL[i], 2)
+NS = 12   # 放大鏡格點數（r2：一排 12 格，和 2D 卡計數一致）
+nfill = max(NS, gap(ST, FU, 37))
+FILL = [at_off(ST, 1 + round(i * (nfill - 3) / (NS - 1))) for i in range(NS)]
+for i in range(NS): pop(f"dS{i}", FILL[i], 2)
+# 氣體分段開跑（r2：每段等上一段第一顆到了才跑＝先經晶圓再到排氣）；info 裡是 [動作 id, 延遲幀]
+def gas(lst, at, until, ramp=4): return [run(i, at_off(at, d), until, ramp=ramp) for i, d in lst]
 n5 = gap(ABEND, "s6:start", 116)
 LA5 = 2   # 站 d 一出現就掛（頁首不空）；到 s6:start
-gasA = [run(i, at_off(ABEND, -45), "s6:start", ramp=3) for i in D_["gas"]]   # 提早 45 幀開跑（站 d 在畫面外）＝切進來時腔內已滿是層流，不是從空的開始
+gasA = gas(D_["gas"], at_off(ABEND, -110), "s6:start", ramp=3)   # 提早 110 幀開跑（站 d 在畫面外）＝切進來時整條氣路已滿是層流（A 從 gasA 起就在噴，接段 A／B）
 P["s5"] = {"zoom": [{"to": "pulseA", "at": C, "dur": 1}],
  "shot": cut_drift(ABEND, D1, D2, max(60, n5 - 6)),
  "run": gasA + [run(f"dIn{i}", ABEND, at_off(FU, 2), ramp=4) for i in range(6)]
@@ -108,8 +111,8 @@ pop("eNew", LY, 4); gone("eAll", at_off(LY, 3), 2)
 P["s6"] = {"zoom": [{"to": "purgeB", "at": C, "dur": 1}],
  "shot": cut_drift("start", E1, E2, max(60, n6 - 6)),
  "run": [run(i, "start-30", RES_END, ramp=8) for i in E_["res"]]
-        + [run(i, at_off(PU, -2), PG_END, ramp=4) for i in E_["purge"]]
-        + [run(i, GB, "s7:start", ramp=4) for i in E_["gasB"]]
+        + gas(E_["purge"], at_off(PU, -2), PG_END)
+        + gas(E_["gasB"], GB, "s7:start")
         + [run(f"eBin{i}", at_off(GB, 6), LY, ramp=4) for i in range(6)]
         + [run(f"eBy{i}", RE, "s7:start", ramp=6) for i in range(6)]
         + [run("eAllHi", at_off(RE, -2), at_off(LY, 3), ramp=4), run("eNewHi", LY, "s7:start", ramp=4)],
@@ -154,7 +157,7 @@ P["s8"] = {"zoom": [{"to": "heatRf", "at": C, "dur": 1}],
  "run": [run("pHc", at_off(HE, -4), "s9:start", ramp=6), run("pHc2", at_off(HE, -4), "s9:start", ramp=6), run("pZigHi", HE, "s9:start", ramp=8),
          run("pCtlHi", at_off(HE, -6), "s9:start", ramp=4), run("pWarm", at_off(HE, 6), at_off(HE, 44), ramp=14), run("pHot", at_off(HE, 34), "s9:start", ramp=16),
          run("pTcF", at_off(HE, 18), "s9:start", ramp=6)]
-        + [run(i, at_off(RF, -8), "s9:start", ramp=4) for i in P_["gasB"]]
+        + gas(P_["gasB"], at_off(RF, -8), "s9:start")
         + [run("pGenOn", RF, "s9:start", ramp=3), run("pWave", at_off(RF, 2), "s9:start", ramp=6), run("pAc1", at_off(RF, 2), "s9:start", ramp=6),
            run("pAc2", at_off(RF, 2), "s9:start", ramp=6), run("pMatchHi", at_off(RF, 4), "s9:start", ramp=6),
            run("pGlowHi", PL, "s9:start", ramp=6)] + [run(f"pPf{i}", PL, "s9:start", ramp=6) for i in range(P_["NP"])],

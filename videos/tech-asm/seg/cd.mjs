@@ -108,23 +108,29 @@ function CHAMBER(pre, X, o = {}) {
     SPH(`${pre}V${k}Lamp`, G, 0.08, x(vx), y(4.92), -0.02, "cdLampOff");
     WIRE(`${pre}F${k}`, G, [[x(vx), y(4.48), -0.3], [x(vx), y(FY[k]), -0.3], [x(-4.3), y(FY[k]), -0.3]], 0.06, k === "A" ? "cdTape" : "steel2");
   }
-  const pick = [1, 4, 6, 8, 10, 12, 14, 17].map((k) => holes[k]);
+  const pick = [0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 18].map((k) => holes[k]);
   return { pre, L, G, yb, X, wf: y(1.8), plen: y(3.2), mani: y(4.6), holes: pick, VX: Object.fromEntries(Object.entries(VX).map(([k, v]) => [k, x(v)])), exY: y(o.pump ? -0.75 : -0.45), pump: !!o.pump, Z0, Z1, y, x };
 }
 
-// 一種氣體從閥到幫浦的整套流動點（細粒子層流）：feed（閥→歧管）、進氣管、8 道噴淋頭流（3 道並排＝層流厚度）、抽氣（集氣管→幫浦）＋閥燈；回傳動作 id 清單
+// 一種氣體從閥到幫浦的整套流動點（細粒子層流）：feed（閥→歧管）→進氣管→12 道噴淋頭流（4 道並排＝層流厚度，細粒）→抽氣（集氣管→幫浦）＋閥燈。
+// r2：氣體要「先經晶圓再到排氣」：每一段的流動點從上一段的第一顆到達時才開跑（stages＝[動作 id, 延遲幀]，cd.py 照延遲 run）
 function GASFLOW(id, C, k, color, o = {}) {
-  const { L, G, X, wf, plen, mani, holes, VX, exY, y } = C, ids = [], rim = o.rim ?? "#5A3A1A", v = o.v ?? 1.5, sz = o.size ?? 0.075, vx = VX[k];
-  FLOW(`${id}F`, G, [[vx, y(4.9), -0.3], [vx, mani, -0.3], [X - 0.18, mani, -0.3]], color, { v: v * 1.4, size: sz, n: 6, rim }); ids.push(`${id}F`);
-  FLOW(`${id}I`, L, [[X, mani, 0.3], [X, plen, 0.3]], color, { v: v * 1.4, size: sz, n: 5, rim }); ids.push(`${id}I`);
+  const { L, G, X, wf, plen: pl, mani, holes, VX, exY, y } = C, rim = o.rim ?? "#5A3A1A", v = o.v ?? 3.0, sz = o.size ?? 0.045, vx = VX[k], st = [];
+  const fr = (len, vv) => Math.round((len / vv) * 30);
+  const pf = [[vx, y(4.9), -0.3], [vx, mani, -0.3], [X - 0.18, mani, -0.3]], pi = [[X, mani, 0.3], [X, pl, 0.3]];
+  FLOW(`${id}F`, G, pf, color, { v: 5, size: 0.06, n: 10, rim, trail: 0, x: { rimO: 0.3, jitter: 0.04 } }); st.push([`${id}F`, 0]);
+  const dI = fr(plen(pf), 5);
+  FLOW(`${id}I`, L, pi, color, { v: 5, size: 0.06, n: 7, rim, trail: 0, x: { rimO: 0.3, jitter: 0.05 } }); st.push([`${id}I`, dI]);
+  const dS = dI + fr(plen(pi), 5); let maxL = 0;
   holes.forEach((hx, i) => {
-    const s = Math.sign(hx), a = Math.abs(hx), ys = R2(wf + 0.1 + 0.26 * (a / 1.7)), ex = R2(X + s * 2.05);
-    const pts = [[X, plen, 0], [X + hx, R2(plen - 0.25), 0], [X + hx, ys, 0], [R2(X + s * 1.78), ys, 0], [ex, y(1.15), 0], [ex, R2(exY + 0.1), 0]];
-    FLOW(`${id}S${i}`, L, pts, color, { v, size: sz, n: o.n ?? 10, lanes: 3, gap: 0.34, rim, x: { phase: R2((i * 0.37) % 1), jitter: 0.03 } }); ids.push(`${id}S${i}`);
+    const s = Math.sign(hx), a = Math.abs(hx), ys = R2(wf + 0.08 + 0.26 * (a / 1.7)), ex = R2(X + s * 2.05);
+    const pts = [[X, pl, 0], [X + hx, R2(pl - 0.25), 0], [X + hx, ys, 0], [R2(X + s * 1.78), ys, 0], [ex, y(1.15), 0], [ex, R2(exY + 0.1), 0]];
+    maxL = Math.max(maxL, plen(pts));
+    FLOW(`${id}S${i}`, L, pts, color, { v, size: sz, n: o.n ?? 16, lanes: 4, gap: 0.26, rim, trail: 0, x: { rimO: 0.3, rimScale: 1.25, jitter: 0.06 } }); st.push([`${id}S${i}`, dS]);
   });
-  if (C.pump) { FLOW(`${id}X`, L, [[X - 2.05, exY, 0.05], [X + 3.35, exY, 0.05], [X + 3.7, R2(exY - 0.1), 0.42]], color, { v: v * 1.2, size: sz, n: 8, rim }); ids.push(`${id}X`); }
-  actions[`${id}Lamp`] = { type: "pulse", parts: [`${C.pre}V${k}Lamp`], color: "cdLampC", glow: 1.3, freq: 0.02, halo: 0.35, steady: true }; ids.push(`${id}Lamp`);
-  return ids;
+  if (C.pump) { FLOW(`${id}X`, L, [[X - 2.05, exY, 0.05], [X + 3.35, exY, 0.05], [X + 3.7, R2(exY - 0.1), 0.42]], color, { v: 4, size: 0.05, n: 16, rim, trail: 0, x: { rimO: 0.3, jitter: 0.08 } }); st.push([`${id}X`, dS + fr(maxL * 0.8, v)]); }
+  actions[`${id}Lamp`] = { type: "pulse", parts: [`${C.pre}V${k}Lamp`], color: "cdLampC", glow: 1.3, freq: 0.02, halo: 0.35, steady: true }; st.push([`${id}Lamp`, 0]);
+  return st;
 }
 
 // ═════ 放大鏡（晶圓表面特寫）：yc＝表面高度；格點 2 排 × 8 個（紅 O＋白 H＝羥基）；兩條引線連到晶圓上的一點 ═════
@@ -141,7 +147,7 @@ function MAGNIFIER(pre, X, yc, C) {
   ROD(`${pre}MgL0`, Ll, [fx0 + 0.4, fy0, 0.3], tgt, 0.03, "cdFrame"); ROD(`${pre}MgL1`, Ll, [fx1 - 0.4, fy0, 0.3], tgt, 0.03, "cdFrame");
   SPH(`${pre}MgDot`, Ll, 0.1, tgt[0], tgt[1], 0.3, "cdFrame");
   const site = [];
-  for (const zz of [-0.35, 0.35]) for (let i = 0; i < 8; i++) site.push([R2(X - 2.1 + i * 0.6 + (zz > 0 ? 0.12 : 0)), zz]);
+  for (let i = 0; i < 12; i++) site.push([R2(X - 2.09 + i * 0.38), 0]);   // r2：一排 12 格（2 排時後排被擋，看起來只有 8 格、和計數對不上）
   return { Lm, site, yc, fy1, fx0, fx1 };
 }
 const OH = (id, layer, site, yc) => {   // 羥基：紅 O＋白 H
@@ -160,13 +166,13 @@ function stationD() {
   const gas = GASFLOW("dGa", C, "A", "cdAC");
   const Mg = MAGNIFIER("d", X, 7.2, C);
   OH("dOh", Mg.Lm, Mg.site, Mg.yc);
-  const order = [5, 12, 2, 9, 14, 0, 7, 11, 3, 15, 6, 1, 10, 13, 4, 8];   // 佔位順序（散開，不是由左到右）
+  const order = [4, 9, 1, 7, 11, 2, 6, 0, 10, 5, 8, 3];   // 佔位順序（散開，不是由左到右）
   order.forEach((k, i) => { const [sx, sz] = Mg.site[k]; LAY(`dS${i}`, [0.5, 0.5, sx, sz]); AMOL(`dS${i}`, `dS${i}`, sx, sz, Mg.yc); });
-  [[-1.5, -0.35], [-0.3, 0.35], [0.9, -0.35], [1.8, 0.35], [-2.0, 0.35], [0.3, -0.35]].forEach(([dx, zz], i) => {
+  [[-1.5, -0.2], [-0.3, 0.2], [0.9, -0.2], [1.8, 0.2], [-2.0, 0.2], [0.3, -0.2]].forEach(([dx, zz], i) => {
     FLOW(`dIn${i}`, Mg.Lm, [[X + dx, Mg.fy1 - 0.15, zz], [X + dx, Mg.yc + 0.32, zz]], "cdAC", { v: 1.1, size: 0.1, n: 3, rim: "#5A3A1A", x: { phase: R2(i * 0.17) } });
     FLOW(`dBo${i}`, Mg.Lm, [[X + dx - 0.3, Mg.fy1 - 0.15, zz], [X + dx, Mg.yc + 0.5, zz], [X + dx + 0.55, Mg.yc + 1.05, zz], [R2(Math.min(X + 2.45, X + dx + 1.4)), Mg.yc + 1.2, zz]], "cdAC", { v: 1.5, size: 0.1, n: 3, rim: "#5A3A1A", x: { phase: R2(i * 0.21) } });
   });
-  HI("dFullHi", Array.from({ length: 16 }, (_, i) => `dS${i}Al`), { color: "cdAC", glow: 0.7 });
+  HI("dFullHi", Array.from({ length: 12 }, (_, i) => `dS${i}Al`), { color: "cdAC", glow: 0.7 });
   Object.assign(anchors, { dMag: A(Mg.Lm, [X - 0.2, Mg.fy1, -0.9], 0, -90) });
   info.D = { X, CY: 4.6, gas };
 }
@@ -178,17 +184,17 @@ function stationE() {
   const res = [];
   [-1.2, -0.4, 0.4, 1.2].forEach((hx, i) => {
     const s = Math.sign(hx), ys = R2(C.wf + 0.3 + 0.1 * (i % 2));
-    FLOW(`eRa${i}`, C.L, [[X + hx, ys, 0], [X + s * 1.78, ys, 0], [X + s * 2.05, C.y(1.15), 0], [X + s * 2.05, R2(C.exY + 0.1), 0]], "cdAC", { v: 1.6, size: 0.075, n: 4, lanes: 2, gap: 0.4, rim: "#5A3A1A", x: { phase: R2(i * 0.23) } });
-    FLOW(`eRb${i}`, C.L, [[X + hx * 0.8, R2(ys + 0.15), 0.15], [X + s * 1.78, R2(ys + 0.1), 0.15], [X + s * 2.05, C.y(1.15), 0.15], [X + s * 2.05, R2(C.exY + 0.1), 0.15]], "cdBpC", { v: 1.8, size: 0.06, n: 4, rim: "#6A5A10", x: { phase: R2(i * 0.31) } });
+    FLOW(`eRa${i}`, C.L, [[X + hx, ys, 0], [X + s * 1.78, ys, 0], [X + s * 2.05, C.y(1.15), 0], [X + s * 2.05, R2(C.exY + 0.1), 0]], "cdAC", { v: 2.2, size: 0.05, n: 8, lanes: 3, gap: 0.3, rim: "#5A3A1A", trail: 0, x: { phase: R2(i * 0.23), jitter: 0.06, rimO: 0.3 } });
+    FLOW(`eRb${i}`, C.L, [[X + hx * 0.8, R2(ys + 0.15), 0.15], [X + s * 1.78, R2(ys + 0.1), 0.15], [X + s * 2.05, C.y(1.15), 0.15], [X + s * 2.05, R2(C.exY + 0.1), 0.15]], "cdBpC", { v: 2.4, size: 0.045, n: 8, lanes: 2, gap: 0.3, rim: "#6A5A10", trail: 0, x: { phase: R2(i * 0.31), jitter: 0.06, rimO: 0.3 } });
     res.push(`eRa${i}`, `eRb${i}`);
   });
-  FLOW("eRx", C.L, [[X - 2.05, C.exY, 0.05], [X + 3.35, C.exY, 0.05], [X + 3.7, R2(C.exY - 0.1), 0.42]], "cdAC", { v: 1.8, size: 0.075, n: 6, rim: "#5A3A1A" }); res.push("eRx");
-  const purge = GASFLOW("ePg", C, "P", "cdPgC", { rim: "#2F4A73", v: 1.9, n: 9 });
+  FLOW("eRx", C.L, [[X - 2.05, C.exY, 0.05], [X + 3.35, C.exY, 0.05], [X + 3.7, R2(C.exY - 0.1), 0.42]], "cdAC", { v: 3, size: 0.05, n: 12, rim: "#5A3A1A", trail: 0, x: { jitter: 0.08, rimO: 0.3 } }); res.push("eRx");
+  const purge = GASFLOW("ePg", C, "P", "cdPgC", { rim: "#2F4A73", v: 3.6, n: 14 });
   const gasB = GASFLOW("eGb", C, "B", "cdBC", { rim: "#0F5A66" });
   const Mg = MAGNIFIER("e", X, 7.2, C);
   OH("eOh", Mg.Lm, Mg.site, Mg.yc);
   LAY("eAll", [5, 1, X, 0]); Mg.site.forEach(([sx, sz], i) => AMOL(`eA${i}`, "eAll", sx, sz, Mg.yc));
-  [[-1.8, 0.35], [-0.6, -0.35], [0.6, 0.35], [1.8, -0.35], [-1.2, -0.35], [1.2, 0.35]].forEach(([dx, zz], i) => {
+  [[-1.8, 0.2], [-0.6, -0.2], [0.6, 0.2], [1.8, -0.2], [-1.2, -0.2], [1.2, 0.2]].forEach(([dx, zz], i) => {
     FLOW(`eBin${i}`, Mg.Lm, [[X + dx, Mg.fy1 - 0.15, zz], [X + dx, Mg.yc + 0.45, zz]], "cdBC", { v: 1.1, size: 0.1, n: 3, rim: "#0F5A66", x: { phase: R2(i * 0.19) } });
     FLOW(`eBy${i}`, Mg.Lm, [[X + dx + 0.3, Mg.yc + 0.35, -zz], [X + dx + 0.7, Mg.yc + 1.0, -zz], [R2(Math.min(X + 2.45, X + dx + 1.5)), Mg.fy1 - 0.2, -zz]], "cdBpC", { v: 1.0, size: 0.07, n: 3, rim: "#6A5A10", x: { phase: R2(i * 0.27) } });
   });
@@ -223,8 +229,8 @@ function stationF() {
   for (let i = 0; i < NL; i++) HI(`fL${i}Hi`, [`fL${i}B`], { color: "cdNewC", glow: 0.8 });
   const top = R2(WY + NL * TH + 0.2), xs = [-2.875, -2.3, -1.15, -0.575, 0.575, 1.15, 2.3, 2.875].map((v) => R2(v + (v < 0 ? 0.24 : -0.24)));
   const stream = (id, color, rim, n, v) => xs.forEach((hx, i) => { const s = Math.sign(hx);
-    FLOW(`${id}${i}`, Lr, [[X + hx, SY - 0.05, 0], [X + hx, top, 0], [X + s * 3.4, top, 0]], color, { v, size: 0.1, n, lanes: 2, gap: 0.5, rim, x: { phase: R2((i * 0.29) % 1), jitter: 0.04 } }); });
-  stream("fGa", "cdAC", "#5A3A1A", 5, 1.8); stream("fPg", "cdPgC", "#2F4A73", 6, 2.6); stream("fGb", "cdBC", "#0F5A66", 5, 1.8);
+    FLOW(`${id}${i}`, Lr, [[X + hx, SY - 0.05, 0], [X + hx, top, 0], [X + s * 3.4, top, 0]], color, { v, size: 0.06, n, lanes: 3, gap: 0.4, rim, trail: 0, x: { phase: R2((i * 0.29) % 1), jitter: 0.07, rimO: 0.3 } }); });
+  stream("fGa", "cdAC", "#5A3A1A", 9, 2.2); stream("fPg", "cdPgC", "#2F4A73", 10, 3.0); stream("fGb", "cdBC", "#0F5A66", 9, 2.2);
   for (const k of ["A", "P", "B"]) actions[`fLp${k}`] = { type: "pulse", parts: [`fV${k}Lamp`], color: "cdLampC", glow: 1.4, freq: 0.02, halo: 0.45, steady: true };
   Object.assign(anchors, { fVlv: A(Lv, [X, VY + 1.42, -0.3], 0, -90), fFilm: A(Lr, [X + 3.25, R2(WY + NL * TH), 0.2], 0, -90) });
   info.F = { X, CY: 4.6, NL, NS: xs.length };
@@ -237,15 +243,16 @@ function stationP() {
   ZIG("pZig", C.L, x(-1.45), x(1.45), y(1.53), 0.09, 9, Z, 0.035, "cdHeat");
   // ── 加熱電路（pHt）：直流電源（＋紅、−黑端子）→溫控器（顯示窗）→加熱絲→回電源；熱電偶（晶座）→溫控器
   const Lh = "pHt"; LAY(Lh, [5, 1.3, X - 2, 0.2]);
-  const S0 = x(-4.3), S1 = x(-3.0), K0 = x(-2.05), K1 = x(-0.85);
-  BOX("pSup", Lh, S0, S1, 0.15, 1.3, -0.4, 0.25, "cdBox");
-  BOX("pSupP", Lh, S1, S1 + 0.12, 0.88, 1.02, -0.1, 0.2, "cdRed"); BOX("pSupN", Lh, S1, S1 + 0.12, 0.38, 0.52, -0.1, 0.2, "dark");
-  BOX("pSupF", Lh, S0 + 0.15, S1 - 0.15, 0.82, 1.18, 0.25, 0.28, "cdFace");
-  BOX("pSupPl", Lh, S0 + 0.3, S0 + 0.56, 0.97, 1.03, 0.28, 0.3, "cdRed"); BOX("pSupPv", Lh, S0 + 0.4, S0 + 0.46, 0.87, 1.13, 0.28, 0.3, "cdRed");
-  BOX("pSupMi", Lh, S0 + 0.74, S0 + 1.0, 0.97, 1.03, 0.28, 0.3, "dark");
-  BOX("pCtl", Lh, K0, K1, 0.72, 1.42, -0.4, 0.25, "cdBox");
-  BOX("pCtlD", Lh, K0 + 0.12, K1 - 0.12, 1.08, 1.32, 0.25, 0.28, "cdLcdG");
-  PA("pCtlK", Lh, "cyl", [0.07, 0.05], [[K0 + 0.3, 0.88, 0.27], [K0 + 0.6, 0.88, 0.27], [K0 + 0.9, 0.88, 0.27]], "steel2");
+  // r2：電源、溫控器放大（原本約 130px 寬，手機看不清）
+  const S0 = x(-4.65), S1 = x(-2.9), K0 = x(-2.55), K1 = x(-0.7);
+  BOX("pSup", Lh, S0, S1, 0.1, 1.55, -0.5, 0.25, "cdBox");
+  BOX("pSupP", Lh, S1, S1 + 0.14, 0.86, 1.04, -0.1, 0.2, "cdRed"); BOX("pSupN", Lh, S1, S1 + 0.14, 0.36, 0.54, -0.1, 0.2, "dark");
+  BOX("pSupF", Lh, S0 + 0.15, S1 - 0.15, 0.7, 1.4, 0.25, 0.28, "cdFace");
+  BOX("pSupPl", Lh, S0 + 0.3, S0 + 0.72, 1.02, 1.1, 0.28, 0.31, "cdRed"); BOX("pSupPv", Lh, S0 + 0.47, S0 + 0.55, 0.85, 1.27, 0.28, 0.31, "cdRed");
+  BOX("pSupMi", Lh, S0 + 0.95, S0 + 1.37, 1.02, 1.1, 0.28, 0.31, "dark");
+  BOX("pCtl", Lh, K0, K1, 0.6, 1.65, -0.5, 0.25, "cdBox");
+  BOX("pCtlD", Lh, K0 + 0.15, K1 - 0.15, 1.12, 1.5, 0.25, 0.28, "cdLcdG");
+  PA("pCtlK", Lh, "cyl", [0.1, 0.06], [[K0 + 0.4, 0.82, 0.28], [K0 + 0.92, 0.82, 0.28], [K0 + 1.44, 0.82, 0.28]], "steel2");
   const hp1 = [[S1 + 0.12, 0.95, Z], [K0, 0.95, Z]];
   const hp2 = [[K1, 0.95, Z], [x(-0.08), 0.95, Z], [x(-0.08), y(1.4), Z], [x(-1.5), y(1.4), Z], [x(-1.5), y(1.53), Z]];
   const hp3 = [[x(1.5), y(1.53), Z], [x(1.5), y(1.4), Z], [x(0.12), y(1.4), Z], [x(0.12), 0.45, Z], [S1 + 0.12, 0.45, Z]];
@@ -307,7 +314,7 @@ function stationP() {
   BLINK("pGlowHi", ["pGlow"], { color: "cdPlC", glow: 0.9, freq: 2.2 });
   for (let i = 0; i < 9; i++) { const px = R2(-1.45 + i * 0.36), up = i % 2;
     FLOW(`pPf${i}`, Lp, BACKFORTH([[x(px), y(up ? 1.97 : 2.38), 0.1], [x(px + 0.12), y(up ? 2.38 : 1.97), 0.1]]), "cdPlC", { v: 0.9, size: 0.06, n: 4, lanes: 3, gap: 0.45, rim: "#4A1A6A", trail: 0, x: { phase: R2((i * 0.41) % 1), jitter: 0.12 } }); }
-  const gasB = GASFLOW("pGb", C, "B", "cdBC", { rim: "#0F5A66", n: 7 });
+  const gasB = GASFLOW("pGb", C, "B", "cdBC", { rim: "#0F5A66", n: 12 });
   Object.assign(anchors, { pSus: A(C.L, [x(1.25), y(1.75), 0.3], 0, -90), pPlas: A(Lp, [x(1.4), y(2.2), 0.3], 0, -90) });
   info.P = { X, CY: 4.4, gasB, NP: 9 };
 }
