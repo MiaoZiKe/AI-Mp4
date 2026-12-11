@@ -256,19 +256,19 @@
      },
      {
       "id": "aSigCam",
-      "at": "all-15",
+      "at": "all-12",
       "ramp": 6,
       "until": "s2:start"
      },
      {
       "id": "aSigRf",
-      "at": "all-9",
+      "at": "all-3",
       "ramp": 6,
       "until": "s2:start"
      },
      {
       "id": "aSigUfs",
-      "at": "all-3",
+      "at": "all+6",
       "ramp": 6,
       "until": "s2:start"
      },
@@ -280,37 +280,37 @@
      },
      {
       "id": "aHitCam",
-      "at": "all+6",
+      "at": "all+9",
       "ramp": 4,
       "until": "s2:start"
      },
      {
       "id": "aHitRf",
-      "at": "all+12",
-      "ramp": 4,
-      "until": "s2:start"
-     },
-     {
-      "id": "aHitUfs",
       "at": "all+18",
       "ramp": 4,
       "until": "s2:start"
      },
      {
+      "id": "aHitUfs",
+      "at": "all+27",
+      "ramp": 4,
+      "until": "s2:start"
+     },
+     {
       "id": "aPowBatt",
-      "at": "phone+12",
+      "at": "phone+14",
       "ramp": 6,
       "until": "s2:start"
      },
      {
       "id": "aPowPmic",
-      "at": "phone+22",
+      "at": "phone+24",
       "ramp": 6,
       "until": "s2:start"
      },
      {
       "id": "aHitPmic",
-      "at": "phone+30",
+      "at": "phone+32",
       "ramp": 4,
       "until": "s2:start"
      }
@@ -321,8 +321,8 @@
       "text": "主晶片（示意）",
       "en": "SoC + memory on top",
       "color": "amber",
-      "at": "phone",
-      "until": "s1:end-3",
+      "at": "done-3",
+      "until": "phone+19",
       "cut": true,
       "xy": [
        300,
@@ -334,11 +334,11 @@
       "text": "PMIC（示意）",
       "en": "Power IC",
       "color": "amber",
-      "at": "phone+12",
-      "until": "s1:end-3",
+      "at": "phone+26",
+      "until": "s2:start-3",
       "cut": true,
       "xy": [
-       800,
+       300,
        1345
       ]
      }
@@ -346,8 +346,8 @@
     "overlay": [
      {
       "type": "legend",
-      "at": "phone+20",
-      "until": "s1:end-3",
+      "at": "phone",
+      "until": "s2:start-6",
       "avoid": false,
       "x": 70,
       "y": 570,
@@ -370,16 +370,16 @@
      {
       "layer": "aBack",
       "at": "s1:start-40",
-      "until": "s2:start",
+      "until": "s2:start+12",
       "opacity": 0,
-      "dur": 1
+      "dur": 10
      },
      {
       "layer": "aCoil",
       "at": "s1:start-40",
-      "until": "s2:start",
+      "until": "s2:start+12",
       "opacity": 0,
-      "dur": 1
+      "dur": 10
      },
      {
       "layer": "aShLid",
@@ -400,9 +400,171 @@
      {
       "layer": "aShLid",
       "at": "s1:start+6",
-      "until": "s2:start",
+      "until": "s3:office+16",
       "opacity": 0,
       "dur": 16
+     },
+     {
+      "layer": "aFrame",
+      "at": "s2:start+8",
+      "until": "s3:office",
+      "dur": 24,
+      "dy": 1.8,
+      "dz": -1.62
+     },
+     {
+      "layer": "aBoard",
+      "at": "s2:start+8",
+      "until": "s3:office",
+      "dur": 24,
+      "dy": 3.8,
+      "dz": -3.42
+     },
+     {
+      "layer": "aBatt",
+      "at": "s2:start+8",
+      "until": "s3:office",
+      "dur": 24,
+      "dy": 3.8,
+      "dz": -3.42
+     },
+     {
+      "layer": "aCam",
+      "at": "s2:start+8",
+      "until": "s3:office",
+      "dur": 24,
+      "dy": 3.8,
+      "dz": -3.42
+     },
+     {
+      "layer": "aSocHalo",
+      "at": "s2:start+8",
+      "until": "s3:office",
+      "dur": 24,
+      "dy": 3.8,
+      "dz": -3.42
+     },
+     {
+      "layer": "aCoil",
+      "at": "s1:start-40",
+      "until": "s3:office",
+      "dur": 26,
+      "dy": 5.9,
+      "dz": -5.31
+     },
+     {
+      "layer": "aBack",
+      "at": "s1:start-40",
+      "until": "s3:office",
+      "dur": 26,
+      "dy": 6.9,
+      "dz": -6.21
+     },
+     {
+      "layer": "aBack",
+      "at": "s2:start+54",
+      "until": "s3:office",
+      "opacity": 0.28,
+      "dur": 10
+     },
+     {
+      "layer": "aCoil",
+      "at": "s2:start+54",
+      "until": "s3:office",
+      "opacity": 0.15,
+      "dur": 10
+     },
+     {
+      "layer": "iCalc",
+      "at": "s1:start-40",
+      "until": "s2:start+6",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "iScreen",
+      "at": "s1:start-40",
+      "until": "s2:start+6",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "iNet",
+      "at": "s1:start-40",
+      "until": "s2:start+6",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "iCam",
+      "at": "s1:start-40",
+      "until": "s2:start+6",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "iCalc",
+      "at": "s2:calc",
+      "until": "s11:start+400",
+      "dur": 14,
+      "dx": 4.55,
+      "dy": -0.9,
+      "dz": 1.6
+     },
+     {
+      "layer": "iCalc",
+      "at": "s2:calc+12",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iScreen",
+      "at": "s2:screen",
+      "until": "s11:start+400",
+      "dur": 14,
+      "dx": 4.55,
+      "dy": -0.9,
+      "dz": -1.8
+     },
+     {
+      "layer": "iScreen",
+      "at": "s2:screen+12",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iNet",
+      "at": "s2:net",
+      "until": "s11:start+400",
+      "dur": 14,
+      "dx": -5.25,
+      "dy": -0.9,
+      "dz": 1.6
+     },
+     {
+      "layer": "iNet",
+      "at": "s2:net+12",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "iCam",
+      "at": "s2:cam",
+      "until": "s11:start+400",
+      "dur": 14,
+      "dx": -5.25,
+      "dy": -0.9,
+      "dz": -1.8
+     },
+     {
+      "layer": "iCam",
+      "at": "s2:cam+12",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 5
      }
     ]
    },
@@ -466,12 +628,28 @@
     ],
     "shot": [
      {
-      "at": "start",
-      "dur": 1,
+      "at": "start+8",
+      "dur": 24,
       "x": 0.0,
-      "y": 1.6,
-      "d": 42.7,
-      "elev": 58
+      "y": 3.4,
+      "d": 52.0,
+      "elev": 38
+     },
+     {
+      "at": "net-6",
+      "dur": 30,
+      "x": 0.0,
+      "y": 4.2,
+      "d": 37.44,
+      "elev": 46
+     },
+     {
+      "at": "one+8",
+      "dur": 30,
+      "x": 0.0,
+      "y": 3.4,
+      "d": 52.0,
+      "elev": 38
      }
     ],
     "run": [
@@ -479,12 +657,81 @@
       "id": "aSocGlow",
       "at": "start",
       "ramp": 12,
+      "until": "s3:desk"
+     },
+     {
+      "id": "aSocWave",
+      "at": "one",
+      "ramp": 10,
+      "until": "s3:start"
+     },
+     {
+      "id": "aHitDisp",
+      "at": "screen+14",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "aHitCam",
+      "at": "cam+14",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "aHitRf",
+      "at": "net+14",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "aHitUfs",
+      "at": "calc+14",
+      "ramp": 4,
       "until": "s3:start"
      }
     ],
-    "labels": [],
-    "overlay": [],
-    "_佔位": "段落 B–H 尚未製作"
+    "labels": [
+     {
+      "part": "aBack",
+      "text": "背蓋",
+      "en": "Back cover",
+      "color": "amber",
+      "at": "start+8",
+      "until": "start+53",
+      "cut": true,
+      "xy": [
+       300,
+       1345
+      ]
+     },
+     {
+      "part": "aBoard",
+      "text": "主機板＋電池",
+      "en": "Board + battery",
+      "color": "amber",
+      "at": "start+59",
+      "until": "start+104",
+      "cut": true,
+      "xy": [
+       300,
+       1345
+      ]
+     },
+     {
+      "part": "aFrame",
+      "text": "中框",
+      "en": "Mid-frame",
+      "color": "amber",
+      "at": "start+110",
+      "until": "s3:start+1",
+      "cut": true,
+      "xy": [
+       300,
+       1345
+      ]
+     }
+    ],
+    "overlay": []
    },
    "durationSec": 5.12,
    "holdSec": 0.55,
@@ -559,22 +806,151 @@
       "at": "start",
       "dur": 1,
       "x": 0.0,
-      "y": 1.6,
-      "d": 42.7,
-      "elev": 58
+      "y": 3.4,
+      "d": 52.0,
+      "elev": 34
+     },
+     {
+      "at": "desk-8",
+      "dur": 30,
+      "x": 60.0,
+      "y": -1.5,
+      "d": 40.0,
+      "elev": 68
+     },
+     {
+      "at": "near",
+      "dur": 60,
+      "x": 60.0,
+      "y": -1.5,
+      "d": 37.6,
+      "elev": 70
      }
     ],
     "run": [
      {
-      "id": "aSocGlow",
-      "at": "start",
+      "id": "dLitCpu",
+      "at": "acct",
       "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "dLitArt",
+      "at": "art",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "dLitMdm",
+      "at": "op",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "dHop1",
+      "at": "near+0",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "dHop2",
+      "at": "near+3",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "dHop3",
+      "at": "near+6",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "dHop4",
+      "at": "near+9",
+      "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "dHop5",
+      "at": "near+12",
+      "ramp": 6,
       "until": "s4:start"
      }
     ],
-    "labels": [],
-    "overlay": [],
-    "_佔位": "段落 B–H 尚未製作"
+    "labels": [
+     {
+      "part": "aScreen",
+      "text": "螢幕模組",
+      "en": "Display module",
+      "color": "amber",
+      "at": "start+8",
+      "until": "start+53",
+      "cut": true,
+      "xy": [
+       300,
+       1345
+      ]
+     },
+     {
+      "part": "dDie",
+      "text": "晶粒分區（示意）",
+      "en": "Die floor plan (illustrative)",
+      "color": "amber",
+      "at": "desk+14",
+      "until": "desk+59",
+      "cut": true,
+      "xy": [
+       540,
+       1000
+      ]
+     },
+     {
+      "part": "dSlc",
+      "text": "共用快取（示意）",
+      "en": "Shared cache",
+      "color": "amber",
+      "at": "near-4",
+      "until": "near+41",
+      "cut": true,
+      "xy": [
+       540,
+       1000
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tm-office",
+      "at": "acct-10",
+      "until": "s4:start",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "辦公室＝晶粒分區",
+      "tag": "示意",
+      "cut": true,
+      "t": {
+       "acct": {
+        "at": "acct"
+       },
+       "art": {
+        "at": "art"
+       },
+       "op": {
+        "at": "op"
+       },
+       "near": {
+        "at": "near"
+       },
+       "fast": {
+        "at": "fast"
+       }
+      }
+     }
+    ]
    },
    "durationSec": 7.05,
    "holdSec": 0.55,
