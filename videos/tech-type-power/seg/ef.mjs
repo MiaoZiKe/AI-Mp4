@@ -101,7 +101,7 @@ const buildG = () => {
   for (const n of ["Isp", "Mod"]) { const [, x0, x1] = GB.find((b) => b[0] === n), cx = R2((x0 + x1) / 2);
     const pts = [[996.3, 0.7, -1.3], [996.3, 0.7, -0.78], [R2(cx - 0.62), 0.7, -0.78], [R2(cx - 0.62), 0.7, 0.95]];
     TRACE(`g${n}CmdT`, "gDie", pts, 0.08, "cyanL"); actions[`g${n}Cmd`] = { type: "flow", layer: "gDie", path: pts, n: 4, size: 0.13, shape: "dot", rate: R2(3.0 / plen(pts)), color: "sig2C", rim: "#1D2433", rimScale: 1.4, rimO: 0.5, track: false }; }
-  actions.gPmOn = { type: "pulse", parts: ["gPmB"], color: "glowAC", glow: 0.08, freq: 0.02, halo: 0, steady: true };
+  actions.gPmOn = { type: "pulse", parts: ["gPmDot"], color: "glowAC", glow: 1.0, freq: 0.9, halo: 1.0 };   // 封裝保持黑色（與 C／D 段 s4 同），只閃一號腳標記點
   actions.gSig = { type: "flow", layer: "gDie", path: [[996.2, 0.12, -1.0], [993.2, 0.12, -1.0]], n: 3, size: 0.15, shape: "dot", rate: 0.7, color: "sig2C", rim: "#1D2433", rimScale: 1.4, rimO: 0.5, track: false };
   anchors.gBig = A("gDie", [998.2, GBT + 0.06, -4.2], 0, -60);
   info.G = { X: 998.8, CY: 0.4 };
@@ -158,7 +158,7 @@ const buildI = () => {
   BOX("iPmB", "iPmic", IX - 4.9, IX - 1.5, 0, 0.55, -2.3, 1.1, "soc");
   SPH("iPmDot", "iPmic", 0.13, IX - 4.6, 0.57, 0.8, "seam");
   OLBOX("iPmOl", "iPmic", [[IX - 4.9, IX - 1.5, 0, 0.55, -2.3, 1.1]], 0.1);
-  actions.iPmOn = { type: "pulse", parts: ["iPmB"], color: "glowAC", glow: 0.08, freq: 0.9, halo: 0.9 };
+  actions.iPmOn = { type: "pulse", parts: ["iPmDot"], color: "glowAC", glow: 1.0, freq: 0.9, halo: 1.0 };   // 封裝保持黑色（與 C／D 段 s4 同），只閃一號腳標記點
   // 往處理器那路先經電感（與 s5 降壓迴路一致）：電源管理晶片後緣 → 第 4 顆電感 → 處理器
   const ISOC = [[IX - 2.2, 0.12, -2.3], [IX - 2.2, 0.12, -3.8], [IX - 0.4, 0.12, -3.8], [IX - 0.4, 0.12, -2.6], [IX + 0.5, 0.12, -2.6]];
   TRACE("iToSocT", "iBoard", ISOC); CUR("iToSoc", "iBoard", ISOC, { n: 6, sp: 2.0 });
@@ -246,7 +246,7 @@ const buildK = () => {
   LAY("kPmic", [4, 4, KX - 4.6, -2.2]);
   BOX("kPmB", "kPmic", KX - 6.3, KX - 2.9, 0, 0.55, -3.8, -0.6, "soc");
   SPH("kPmDot", "kPmic", 0.13, KX - 6.0, 0.57, -0.9, "seam");
-  actions.kPmOn = { type: "pulse", parts: ["kPmB"], color: "glowAC", glow: 0.08, freq: 0.9, halo: 0.8 };
+  actions.kPmOn = { type: "pulse", parts: ["kPmDot"], color: "glowAC", glow: 1.0, freq: 0.9, halo: 1.0 };   // 封裝保持黑色（與 C／D 段 s4 同），只閃一號腳標記點
   LAY("kMcu", [4, 4, KX + 1.0, 0.2]);
   BOX("kMcuB", "kMcu", KX - 0.7, KX + 2.7, 0, 0.5, -1.5, 1.9, "efMcu");
   PA("kMcuPin", "kMcu", "box", [0.16, 0.08, 0.34], Array.from({ length: 8 }, (_, i) => [KX - 0.45 + i * 0.42, 0.04, 2.05]).concat(Array.from({ length: 8 }, (_, i) => [KX - 0.45 + i * 0.42, 0.04, -1.65])), "padAu");
