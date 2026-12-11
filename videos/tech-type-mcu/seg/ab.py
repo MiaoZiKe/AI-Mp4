@@ -80,7 +80,7 @@ P["s2"] = {"zoom": [{"to": "mcu", "at": "start+2", "dur": 1}],
  "pace": {"maxShots": 3, "shotMin": 60},
  "shot": HOLDCAM + [shot(at_off(G[3], 1), *PUSH, 6)] + hold(MC, 70, MCU1) + [shot(at_off(R, -k), *MCU1, 1) for k in range(70, 0, -2)] + [shot(at_off(R, 1), *MCU2, 10)],
  "run": [],
- "labels": [lab("aWasher", "指令來自控制板", "Orders come from the control board", "amber", at_off(G[2], 16), at_off(MC, -2), xy=[540, 330])],
+ "labels": [lab("aWasher", "指令來自控制板", "Orders come from the control board", "amber", at_off(G[2], 11), at_off(MC, -2), xy=[540, 330])],
  "overlay": []}
 
 # ═════ s3 三合一：MCU（LQFP）爆炸 → 晶粒三組 → 組回停 ≥1.5 秒 ═════
@@ -91,5 +91,5 @@ H = [at_off(MC, 2), "s3:mem", "s3:io", R]
 P["s3"] = {"zoom": [{"to": "soc", "at": MC, "dur": 1}],
  "shot": [],
  "run": [run("cHiWire", at_off(MC, 8), R, ramp=4), run("cHiCore", H[0], R, ramp=4), run("cHiMem", H[1], R, ramp=4), run("cHiIo", H[2], R, ramp=4), run("cBusFlow", at_off(R, 12), CEND, ramp=6)],
- "labels": [lab("cMcu", "三合一：一顆晶片", "Three in one chip", "amber", at_off(R, 8), "s4:start", xy=[540, 330])],
+ "labels": [lab("cMcu", "三合一：一顆晶片", "Three in one chip", "amber", at_off(R, 1), "s4:start", xy=[540, 330])],
  "overlay": [card("s3", "mc-ab-mcu", "MCU 爆炸圖", "示意", {"x": at_off(MC, 0), "h1": H[0], "h2": H[1], "h3": H[2], "join": H[3]}, at=at_off(MC, 2), until=at_off(H[3], 1), y=1136, h=260)]}
