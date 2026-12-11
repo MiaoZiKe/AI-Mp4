@@ -190,7 +190,7 @@ P["s2"] = {"zoom": [{"to": "soc", "at": "start-10", "dur": 1}],   # 鉤子大字
 DXS, DYS, DDS = float(os.environ.get("DX3", "0")), float(os.environ.get("DY3", "-4.6")), float(os.environ.get("DD3", "62"))
 DIE = INFO["D"]["X"]
 P["s3"] = {"zoom": [{"to": "office", "at": CC, "dur": 1}],
- "shot": [shot("start", AX + BX_, BY_, BD_ * 0.82, 38, 1), shot("start+75", DIE + DXS, DYS, DDS, 68, 14)],   # 12-11 步調
+ "shot": [shot("start", AX + BX_, BY_, BD_ * 0.82, 38, 1), shot("start+75", DIE + DXS, DYS, DDS, 68, 1)],   # 12-11 步調
  "run": [run("dLitCpu", "acct", "s4:start"), run("dLitArt", "art", "s4:start"), run("dLitMdm", "op", "s4:start")]
         + [run(f"dHop{k}", f"near+{3 * (k - 1)}", "s4:start", 6) for k in range(1, 6)],
  "labels": [lab("dDie", "晶粒分區（示意）", "Die floor plan", "amber", "acct+8", "acct+68", xy=[540, LDY - 20]),
@@ -199,7 +199,7 @@ P["s3"] = {"zoom": [{"to": "office", "at": CC, "dur": 1}],
 
 # ═════ 段落 C：s4 書架（SoC 封裝剖面 → PoP 爆炸、逐件標名 → 念到「疊在」時正好疊合 → 讀寫資料一拍一拍）═════
 PXS = INFO["P"]["X"]; PEXP = INFO["P"]["EXP"]
-for lay_, dy_ in PEXP.items(): move(lay_, T0, "s4:stack+12", 7, dy=dy_)   # 片頭就拆開；念到「疊在」前 7 幀落下（緩起緩停）、念到時剛好疊合   # 片頭就拆開；念到「疊在」前 22 幀開始落下、念到時剛好疊合
+for lay_, dy_ in PEXP.items(): move(lay_, T0, "s4:start+75", 7, dy=dy_)   # 片頭就拆開；念到「疊在」前 7 幀落下（緩起緩停）、念到時剛好疊合   # 片頭就拆開；念到「疊在」前 22 幀開始落下、念到時剛好疊合
 CY, CD, CE = float(os.environ.get("CY4", "4.0")), float(os.environ.get("CD4", "49")), float(os.environ.get("CE4", "16"))
 RW = [run("pDramGlow", "mem", "stack", 6), run("pMcGlow", "stack+8", "s5:start", 4), run("pDramGlow", "shelf", "s5:start", 6)]   # 念到「書架」記憶體晶粒再亮（拿書）
 for k_ in range(8):   # 讀寫交替，每拍 12 幀（跟時脈同步，一拍一拍）
