@@ -48,7 +48,7 @@ def env(k, d): return float(os.environ.get(k, d))
 # ═════ s6 晶粒分區（cpu「配合處理器」、busy「誰在忙」、rest「誰在休息」、unused「用不到的區塊」、off「斷電省電」）═════
 #   一鏡慢推。電源管理晶片送一條電源軌；處理器→電源管理晶片的指示（青點）cpu 起；busy 起大核心、繪圖急閃（忙）；小核心、相機影像、數據機柔和亮（休息）；
 #   unused 起相機影像、數據機描邊（琥珀）；off 起這兩區的「晶片內電源開關」刀片掀開（8 幀）＋轉紅，電流點同一拍停（ramp 3）、區塊蓋暗。
-GS = (G_["X"] + env("GX0", "0"), env("GY0", "-2.2"), env("GD0", "33.5"), int(env("GE0", "56"))); GS1 = (GS[0] + 0.3, GS[1] + 0.1, GS[2] - 1.6, GS[3] + 1)
+GS = (G_["X"] + env("GX0", "0"), env("GY0", "-3.3"), env("GD0", "56"), int(env("GE0", "60"))); GS1 = (GS[0] + 0.3, GS[1] + 0.1, GS[2] - 1.6, GS[3] + 1)
 runs6 = [run("gPmOn", "start-2", "s7:start", ramp=4), run("gSig", "cpu-2", "s7:start", ramp=4)]
 for n in ["Big", "Gpu", "Lit"]: runs6.append(run(f"g{n}Cur", "start-2", "s7:start", ramp=3))
 for n in ["Isp", "Mod"]: runs6 += [run(f"g{n}Cur", "start-2", "off+2", ramp=3), run(f"g{n}Hot", "start-2", "off+2", ramp=4), run(f"g{n}Open", "off", "s7:start+4", ramp=8), run(f"g{n}Red", "off+6", "s7:start", ramp=4)]
@@ -62,23 +62,25 @@ P["s6"] = {"zoom": [{"to": "gate", "at": C, "dur": 1}],
  "overlay": [card("s6", "tpw-ef-gate", "晶粒分區：忙、閒、斷電", "示意", {"cpu": "cpu", "busy": "busy", "rest": "rest", "unused": "unused", "off": "off"}, at="start", until="s7:start+1")]}
 
 # ═════ s7 類比（cont「連續變化的電壓」、ana「類比晶片」、node「最先進製程」、exp「設計經驗」）═════
-#   3D：電源管理晶片掀蓋（功率開關陣列＋控制區），後上方一條平滑行進的電壓曲線（cont 起）；exp−14 起設計稿 4 層一層層從上方落到晶粒上（每 5 幀一層）。
+#   3D：電源管理晶片掀蓋（功率開關陣列＋控制區），後上方一條平滑行進的電壓曲線（cont 起）；exp−38 起設計稿 4 層一層層從右邊滑進來、疊在晶粒上方（每 5 幀一層，exp−15 前疊好）；曲線 exp−20 收起。
 #   2D 卡 tpw-ef-ana：左「數位：只有 0／1」方波、右「類比：連續變化」平滑曲線；node 起左下「追最先進製程」、右下「不一定要」；exp 起右下換成「設計經驗」＋疊層圖示。
-HS = (H_["X"], env("HY0", "-0.6"), env("HD0", "27"), int(env("HE0", "30"))); HS1 = (HS[0] + 0.2, HS[1] + 0.1, HS[2] - 1.5, HS[3] + 2)
+HS = (H_["X"], env("HY0", "-0.3"), env("HD0", "44"), int(env("HE0", "34"))); HS1 = (HS[0] + 0.2, HS[1] + 0.1, HS[2] - 1.5, HS[3] + 2)
 for k in range(4):
-    at = f"s7:exp{-14 + 5 * k:+d}"
-    pop(f"hLay{k}", at, 4); arrive(f"hLay{k}", at, 10, rebound=0.04, dy=3.0)
+    at = f"s7:exp{-38 + 5 * k:+d}"
+    pop(f"hLay{k}", at, 4); arrive(f"hLay{k}", at, 12, rebound=0, dx=3.0)
+# 曲線（示波器底板）exp−20 收起：設計稿接手，「設計經驗」標籤引線不穿底板
+gone("hWave", "s7:exp-20", 6); pop("hPost", "s7:exp-40", 6)
 P["s7"] = {"zoom": [{"to": "analog", "at": C, "dur": 1}],
  "shot": cut_drift("start", HS, HS1, 240),
- "run": [run("hPwrOn", "start-2", "s8:start", ramp=4), run("hCurve", "cont-6", "s8:start", ramp=10)],
- "labels": [lab("hWave", "連續變化＝類比", "Continuous change = analog", "amber", "cont", "exp-16", xy=[540, 330]),
-            lab("hLay0", "設計經驗層層疊", "Layers of design experience", "amber", "exp-14", "s8:start+1", xy=[540, 330])],
+ "run": [run("hPwrOn", "start-2", "s8:start", ramp=4), run("hCurve", "cont-6", "exp-20", ramp=6)],
+ "labels": [lab("hWave", "連續變化＝類比", "Continuous change = analog", "amber", "cont", "exp-20", xy=[540, 330]),
+            lab("hLay3", "設計經驗層層疊", "Layers of design experience", "amber", "exp-18", "s8:start+1", xy=[540, 330])],
  "overlay": [card("s7", "tpw-ef-ana", "數位 0／1 vs 類比連續", "示意", {"cont": "cont", "ana": "ana", "node": "node", "exp": "exp"}, at="start", until="s8:start+1")]}
 
 # ═════ s8 公司卡（rt「立錡」co＋hl、pm「電源管理晶片」）：全幕一鏡不換（第 40 條）═════
 #   3D：手機主機板，電源管理晶片亮（琥珀描邊 pm 起），電流點分三路到處理器、記憶體、相機排線座。
 #   2D 卡 tpw-ef-co：立錡官方 LOGO（public/logos/richtek.png，不改色、100% 不透明），rt 前 2 幀從右滑進（6 幀只位移）＝亮（琥珀粗框＋微放大 3%），亮到卡片收起。不放股票代號。
-IS = (I_["X"], env("IY0", "-1.6"), env("ID0", "27"), int(env("IE0", "52"))); IS1 = (IS[0] + 0.2, IS[1] + 0.1, IS[2] - 1.0, IS[3] + 1)
+IS = (I_["X"], env("IY0", "-2.7"), env("ID0", "52"), int(env("IE0", "56"))); IS1 = (IS[0] + 0.2, IS[1] + 0.1, IS[2] - 1.0, IS[3] + 1)
 pop("iPmOl", "s8:pm", 4)
 P["s8"] = {"zoom": [{"to": "tw", "at": C, "dur": 1}],
  "shot": cut_drift("start", IS, IS1, 124),
@@ -87,10 +89,10 @@ P["s8"] = {"zoom": [{"to": "tw", "at": C, "dur": 1}],
  "overlay": [card("s8", "tpw-ef-co", "立錡：電源管理晶片", "公司官網", {"rt": "rt-2", "pm": "pm"}, at="start+1", until="s9:start+1", logo="logos/richtek.png")]}
 
 # ═════ s9 懸念（split「電分好了」、wash「洗衣機」、spin「什麼時候轉」、who「誰在下指令」）═════
-#   3D：洗衣機剖面（正面、右側、頂板半透明）。split 起電源線電流點流到控制板、電源燈亮（綠）；wash 起進水閥描邊（閥不開、沒有水）；spin 起馬達描邊（馬達、滾筒不轉）。
+#   3D：洗衣機剖面（正面、右側、頂板半透明）。split 起電源線電流點流到控制板、電源燈亮（綠）；spin−28 起進水閥描邊（閥不開、沒有水）；spin 起馬達描邊（馬達、滾筒不轉）。
 #   2D 卡 tpw-ef-who：電源 已到 ✓／進水閥 待命／馬達 待命（暫停符號），who 起大問號彈出（完整後到換幕停 ≥1.5 秒）。
-JS = (J_["X"] + 0.6, env("JY0", "1.2"), env("JD0", "27"), int(env("JE0", "24"))); JS1 = (J_["X"] + 0.4, JS[1] + 0.15, JS[2] - 1.6, JS[3] + 2)
-pop("jOlValve", "s9:wash", 4); gone("jOlValve", "s9:spin", 4); pop("jOlMotor", "s9:spin", 4)
+JS = (J_["X"] + 0.6, env("JY0", "3.3"), env("JD0", "47.5"), int(env("JE0", "22"))); JS1 = (J_["X"] + 0.4, JS[1] + 0.15, JS[2] - 1.6, JS[3] + 2)
+pop("jOlValve", "s9:spin-28", 4); pop("jOlMotor", "s9:spin", 4)
 P["s9"] = {"zoom": [{"to": "tease", "at": C, "dur": 1}],
  "shot": cut_drift("start", JS, JS1, 205),
  "run": [run("jPow", "split-8", "s10:start", ramp=4), run("jLedOn", "split", "s10:start", ramp=4)],
@@ -99,7 +101,7 @@ P["s9"] = {"zoom": [{"to": "tease", "at": C, "dur": 1}],
  "overlay": [card("s9", "tpw-ef-who", "電到了，誰下指令？", "示意", {"split": "split", "wash": "wash", "spin": "spin", "who": "who"}, at="start", until="s10:start+1")]}
 
 # ═════ s10 CTA（kw、send、next、mcu）：控制板上電源晶片已分好電（電流點到微控制器、繼電器），next 起微控制器描邊＋閃＝下一集 ═════
-KS = (K_["X"], env("KY0", "-1.6"), env("KD0", "27"), int(env("KE0", "52"))); KS1 = (KS[0] + 0.3, KS[1] + 0.1, KS[2] - 1.4, KS[3] + 1)
+KS = (K_["X"], env("KY0", "-2.8"), env("KD0", "53"), int(env("KE0", "56"))); KS1 = (KS[0] + 0.3, KS[1] + 0.1, KS[2] - 1.4, KS[3] + 1)
 pop("kMcuOl", "s10:next", 4)
 P["s10"] = {"zoom": [{"to": "cta", "at": C, "dur": 1}],
  "shot": cut_drift("start", KS, KS1, 180),

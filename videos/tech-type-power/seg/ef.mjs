@@ -22,6 +22,9 @@ Object.assign(materials, {
 });
 // 電流小點（黃點＋深色外圈＋短拖尾）；sp＝每秒走幾單位
 const CUR = (id, L, pts, o = {}) => { const c = o.color ?? "powC"; actions[id] = { type: "flow", layer: L, path: pts.map((p) => p.map(R2)), n: o.n ?? 6, size: o.size ?? 0.17, shape: "dot", rate: R2((o.sp ?? 3.2) / plen(pts)), color: c, rim: "#1D2433", rimScale: 1.45, rimO: 0.55, trail: 2, trailGap: 0.025, trailColor: c, track: false }; };
+// 板上銅走線（沿電流點路徑的水平段鋪一條細金線，點就不會像飄在板上）
+const TRACE = (id, L, pts, w = 0.16) => pts.slice(1).forEach((b, i) => { const q = pts[i]; if (Math.abs(q[1] - b[1]) > 1e-6) return;
+  BOX(`${id}${i}`, L, Math.min(q[0], b[0]) - w / 2, Math.max(q[0], b[0]) + w / 2, 0.0, 0.035, Math.min(q[2], b[2]) - w / 2, Math.max(q[2], b[2]) + w / 2, "padAu"); });
 const TILES = (id, L, x0, x1, z0, z1, y, nx, nz, mat = "efTile", gap = 0.18) => {
   const w = (x1 - x0) / nx, d = (z1 - z0) / nz;
   PA(id, L, "box", [w - gap, 0.05, d - gap], Array.from({ length: nx * nz }, (_, i) => [x0 + w * ((i % nx) + 0.5), y + 0.025, z0 + d * (Math.floor(i / nx) + 0.5)]), mat);
@@ -65,7 +68,7 @@ const buildG = () => {
     actions[`g${n}Open`] = { type: "rotate", parts: [`${L}Bl`], axis: [1, 0, 0], pivot: [cx, GY + 0.21, zh], angle: back ? -55 : 55 };
     actions[`g${n}Red`] = { type: "pulse", parts: [`${L}Bl`], color: "lampR", glow: 1.0, freq: 0.02, halo: 0, steady: true };
     anchors[L] = A(L, [cx, GY + 0.3, R2((zh + zr) / 2)], 0, -60);
-    CUR(`g${n}Cur`, "gDie", [[992.0, 0.62, 0], [993.6, 0.14, 0], [995.5, GY + 0.16, 0], [cx, GY + 0.16, 0], [cx, GY + 0.36, zr], [cx, GY + 0.36, zh], [cx, GBT + 0.16, R2(s * 1.6)], [cx, GBT + 0.16, zc]],
+    CUR(`g${n}Cur`, "gDie", [[992.3, 0.6, 0], [993.68, 0.6, 0], [993.68, 0.13, 0], [994.95, 0.13, 0], [994.95, 0.42, 0], [995.45, 0.42, 0], [995.45, GY + 0.16, 0], [cx, GY + 0.16, 0], [cx, GY + 0.36, zr], [cx, GY + 0.36, zh], [cx, GBT + 0.16, R2(s * 1.6)], [cx, GBT + 0.16, zc]],
       { n: back ? 9 : 6, sp: back ? 4.6 : 2.4 });
     actions[`g${n}Hot`] = { type: "pulse", parts: [`g${n}B`], color: `${m}C`, glow: back ? 0.95 : 0.45, freq: back ? 2.2 : 0.02, halo: back ? 1.6 : 0, steady: !back };
   });
@@ -96,10 +99,11 @@ const buildH = () => {
   BOX("hCtl3", "hChip", HX0 + 0.6, HX0 + 3.1, 0.6, 0.68, 0.5, 2.1, "efTile");
   PA("hCap", "hChip", "box", [0.5, 0.35, 0.3], [[HX0 - 5.6, 0.17, -2.6], [HX0 - 5.6, 0.17, 2.6], [HX0 + 5.6, 0.17, -2.6], [HX0 + 5.6, 0.17, 2.6]], "ceram");
   LAY("hWave", [12, 0.6, HX0, -2.0]);
-  BOX("hAxis", "hWave", HX0 - 5.6, HX0 + 5.6, 4.05, 4.1, -2.0, -1.95, "steel2");
-  actions.hCurve = { type: "trace", layer: "hWave", from: [HX0 - 5.6, 4.1, -2.0], to: [HX0 + 5.6, 4.1, -2.0], up: [0, 1, 0], amp: 1.25, cycles: 1.6, rate: 0.35, harmonics: [[1, 1], [2, 0.35]], radius: 0.09, color: "efWaveC", axisLine: false };
-  anchors.hWave = A("hWave", [HX0 - 2.4, 4.6, -2.0], 0, -60);
-  const LY = [1.0, 1.45, 1.9, 2.35], MT = ["efL1", "efL2", "efL3", "efL4"];
+  BOX("hScr", "hWave", HX0 - 6.0, HX0 + 6.0, 2.5, 4.7, -2.35, -2.25, "panelD");   // 示波器式深色底板（曲線在板前）
+  BOX("hAxis", "hWave", HX0 - 5.6, HX0 + 5.6, 3.55, 3.6, -2.0, -1.95, "steel2");
+  actions.hCurve = { type: "trace", layer: "hWave", from: [HX0 - 5.6, 3.6, -2.0], to: [HX0 + 5.6, 3.6, -2.0], up: [0, 1, 0], amp: 0.8, cycles: 1.6, rate: 0.35, harmonics: [[1, 1], [2, 0.35]], radius: 0.09, color: "efWaveC", axisLine: false };
+  anchors.hWave = A("hWave", [HX0 - 2.4, 3.62, -2.0], 0, -60);
+  const LY = [2.2, 2.7, 3.2, 3.7], MT = ["efL1", "efL2", "efL3", "efL4"];
   LY.forEach((y, k) => {
     const L = `hLay${k}`;
     LAY(L, [7, 5, HX0, 0]);
@@ -107,7 +111,10 @@ const buildH = () => {
     if (k % 2 === 0) PA(`${L}S`, L, "box", [6.2, 0.06, 0.22], Array.from({ length: 6 }, (_, i) => [HX0 + (k ? 0.2 : 0), y + 0.07, -2.0 + i * 0.8]), MT[k]);
     else PA(`${L}S`, L, "box", [0.22, 0.06, 4.4], Array.from({ length: 9 }, (_, i) => [HX0 - 3.0 + i * 0.75, y + 0.07, k === 3 ? 0.15 : 0]), MT[k]);
   });
-  anchors.hLay0 = A("hLay0", [HX0 - 2.0, 1.08, -2.3], 0, -60);
+  anchors.hLay3 = A("hLay3", [HX0 - 2.0, 3.78, -2.3], 0, -60);
+  // 設計稿懸在晶粒上方：4 根細支撐標出「疊在這顆晶片上」
+  LAY("hPost", [7, 5, HX0, 0]);
+  PA("hPostP", "hPost", "cyl", [0.05, 3.1], [[HX0 - 3.3, 2.15, -2.4], [HX0 + 3.3, 2.15, -2.4], [HX0 - 3.3, 2.15, 2.4], [HX0 + 3.3, 2.15, 2.4]], "steel2", { rot: V });
   actions.hPwrOn = { type: "pulse", parts: ["hPwr"], color: "cuBrightC", glow: 0.5, freq: 1.0, halo: 0 };
   info.H = { X: HX0, CY: 1.5 };
 };
@@ -128,9 +135,9 @@ const buildI = () => {
   SPH("iPmDot", "iPmic", 0.13, IX - 4.6, 0.57, 0.8, "seam");
   OLBOX("iPmOl", "iPmic", [[IX - 4.9, IX - 1.5, 0, 0.55, -2.3, 1.1]], 0.1);
   actions.iPmOn = { type: "pulse", parts: ["iPmB"], color: "glowAC", glow: 0.55, freq: 0.9, halo: 1.2 };
-  CUR("iToSoc", "iBoard", [[IX - 1.5, 0.3, -0.6], [IX + 0.5, 0.3, -0.6]], { n: 4, sp: 1.6 });
-  CUR("iToMem", "iBoard", [[IX - 2.2, 0.3, 1.1], [IX - 2.2, 0.08, 3.2], [IX + 0.5, 0.25, 3.2]], { n: 5, sp: 2.2, color: "sig2C" });
-  CUR("iToCam", "iBoard", [[IX - 4.4, 0.3, 1.1], [IX - 4.4, 0.08, 2.8], [IX - 5.2, 0.25, 2.8]], { n: 3, sp: 1.4, color: "airHC" });
+  TRACE("iToSocT", "iBoard", [[IX - 1.5, 0.12, -0.6], [IX + 0.5, 0.12, -0.6]]); CUR("iToSoc", "iBoard", [[IX - 1.5, 0.12, -0.6], [IX + 0.5, 0.12, -0.6]], { n: 4, sp: 1.6 });
+  TRACE("iToMemT", "iBoard", [[IX - 2.2, 0.12, 1.1], [IX - 2.2, 0.12, 3.2], [IX + 0.5, 0.12, 3.2]]); CUR("iToMem", "iBoard", [[IX - 2.2, 0.12, 1.1], [IX - 2.2, 0.12, 3.2], [IX + 0.5, 0.12, 3.2]], { n: 5, sp: 2.2, color: "sig2C" });
+  TRACE("iToCamT", "iBoard", [[IX - 4.4, 0.12, 1.1], [IX - 4.4, 0.12, 2.8], [IX - 5.2, 0.12, 2.8]]); CUR("iToCam", "iBoard", [[IX - 4.4, 0.12, 1.1], [IX - 4.4, 0.12, 2.8], [IX - 5.2, 0.12, 2.8]], { n: 3, sp: 1.4, color: "airHC" });
   anchors.iPmic = A("iPmic", [IX - 3.2, 0.6, -2.0], 0, -60);
   info.I = { X: IX, CY: 0.2 };
 };
@@ -205,8 +212,8 @@ const buildK = () => {
   SPH("kMcuDot", "kMcu", 0.13, KX - 0.4, 0.52, 1.6, "seam");
   OLBOX("kMcuOl", "kMcu", [[KX - 0.7, KX + 2.7, 0, 0.5, -1.5, 1.9]], 0.1);
   actions.kMcuQ = { type: "pulse", parts: ["kMcuB"], color: "glowAC", glow: 0.6, freq: 1.2, halo: 1.4 };
-  CUR("kToMcu", "kBoard", [[KX - 2.9, 0.3, -2.2], [KX - 1.8, 0.08, -2.2], [KX - 1.8, 0.08, 0.2], [KX - 0.7, 0.25, 0.2]], { n: 5, sp: 2.2 });
-  CUR("kToRly", "kBoard", [[KX - 4.6, 0.3, -3.8], [KX - 4.6, 0.08, -4.4], [KX + 5.0, 0.08, -4.4], [KX + 5.0, 0.4, -3.2]], { n: 8, sp: 3.0 });
+  TRACE("kToMcuT", "kBoard", [[KX - 2.9, 0.12, -2.2], [KX - 1.8, 0.12, -2.2], [KX - 1.8, 0.12, 0.2], [KX - 0.7, 0.12, 0.2]]); CUR("kToMcu", "kBoard", [[KX - 2.9, 0.12, -2.2], [KX - 1.8, 0.12, -2.2], [KX - 1.8, 0.12, 0.2], [KX - 0.7, 0.12, 0.2]], { n: 5, sp: 2.2 });
+  TRACE("kToRlyT", "kBoard", [[KX - 4.6, 0.12, -3.8], [KX - 4.6, 0.12, -4.4], [KX + 5.0, 0.12, -4.4], [KX + 5.0, 0.12, -3.8]]); CUR("kToRly", "kBoard", [[KX - 4.6, 0.12, -3.8], [KX - 4.6, 0.12, -4.4], [KX + 5.0, 0.12, -4.4], [KX + 5.0, 0.12, -3.8]], { n: 8, sp: 3.0 });
   anchors.kPmic = A("kPmic", [KX - 4.6, 0.6, -3.4], 0, -60);
   anchors.kMcu = A("kMcu", [KX + 1.0, 0.55, -1.2], 0, -60);
   info.K = { X: KX, CY: 0.2 };

@@ -1,6 +1,6 @@
 # tech-type-power model 速查（gen-model.mjs 產生，勿手改）
 
-零件 33、層 22、動作 11、錨點 11。
+零件 169、層 52、動作 40、錨點 19。
 
 ## a｜s1 開場（佔位）（段 ab）
 - layers：aFloor、aBox
@@ -38,33 +38,33 @@
 - anchors：fBox
 - info.F：{"X":700,"CY":4}
 
-## g｜s6 晶粒分區（佔位）（段 ef）
-- layers：gFloor、gBox
-- actions：gGlow
-- anchors：gBox
-- info.G：{"X":1000,"CY":4}
+## g｜s6 處理器晶粒分區＋晶片內電源開關（段 ef）
+- layers：gFloor、gBoard、gPmic、gDie、gSwBig、gSwGpu、gSwLit、gSwIsp、gSwMod、gOlIsp、gDimIsp、gOlMod、gDimMod
+- actions：gBigOpen、gBigRed、gBigCur、gBigHot、gGpuOpen、gGpuRed、gGpuCur、gGpuHot、gLitOpen、gLitRed、gLitCur、gLitHot、gIspOpen、gIspRed、gIspCur、gIspHot、gModOpen、gModRed、gModCur、gModHot、gPmOn、gSig
+- anchors：gSwBig、gSwGpu、gSwLit、gSwIsp、gSwMod、gBig
+- info.G：{"X":998.8,"CY":0.4}
 
-## h｜s7 類比（佔位）（段 ef）
-- layers：hFloor、hBox
-- actions：hGlow
-- anchors：hBox
-- info.H：{"X":1100,"CY":4}
+## h｜s7 類比晶片＋設計稿疊層（段 ef）
+- layers：hFloor、hChip、hWave、hLay0、hLay1、hLay2、hLay3、hPost
+- actions：hCurve、hPwrOn
+- anchors：hWave、hLay3
+- info.H：{"X":1100,"CY":1.5}
 
-## i｜s8 公司（佔位）（段 ef）
-- layers：iFloor、iBox
-- actions：iGlow
-- anchors：iBox
-- info.I：{"X":1200,"CY":4}
+## i｜s8 主機板上的電源管理晶片（立錡公司卡）（段 ef）
+- layers：iFloor、iBoard、iPmic、iPmOl
+- actions：iPmOn、iToSoc、iToMem、iToCam
+- anchors：iPmic
+- info.I：{"X":1200,"CY":0.2}
 
-## j｜s9 洗衣機（佔位）（段 ef）
-- layers：jFloor、jBox
-- actions：jGlow
-- anchors：jBox
-- info.J：{"X":1300,"CY":4}
+## j｜s9 洗衣機剖面（電已到、全部待命）（段 ef）
+- layers：jFloor、jBody、jDrum、jMotor、jValve、jOlValve、jOlMotor、jCtrl、jLed、jCord
+- actions：jLedOn、jPow
+- anchors：jLed、jValve
+- info.J：{"X":1300,"CY":4.2}
 
-## k｜s10 留言＋片尾卡（佔位）（段 ef）
-- layers：kFloor、kBox
-- actions：kGlow
-- anchors：kBox
-- info.K：{"X":1400,"CY":4}
+## k｜s10 控制板：電源晶片＋微控制器（下一集）（段 ef）
+- layers：kFloor、kBoard、kPmic、kMcu、kMcuOl
+- actions：kPmOn、kMcuQ、kToMcu、kToRly
+- anchors：kPmic、kMcu
+- info.K：{"X":1400,"CY":0.2}
 
