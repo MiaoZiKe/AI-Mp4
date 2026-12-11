@@ -211,21 +211,106 @@
       "at": "start-30",
       "dur": 1,
       "x": 0,
-      "y": 2.7,
-      "d": 41.5,
-      "elev": 8
+      "y": 0.88,
+      "d": 36.5,
+      "elev": 22
+     },
+     {
+      "at": "start-28",
+      "dur": 140,
+      "x": 0.3,
+      "y": 1.13,
+      "d": 33.8,
+      "elev": 23
      }
     ],
     "run": [
      {
-      "id": "aGlow",
-      "at": "start",
-      "ramp": 6,
+      "id": "aOn1",
+      "at": "start-30",
+      "ramp": 1,
+      "until": "s2:start"
+     },
+     {
+      "id": "aOn2",
+      "at": "start-30",
+      "ramp": 1,
+      "until": "s2:start"
+     },
+     {
+      "id": "aOn3",
+      "at": "start-30",
+      "ramp": 1,
+      "until": "s2:start"
+     },
+     {
+      "id": "aGrab1",
+      "at": "grab+0",
+      "ramp": 2,
+      "until": "grab+22"
+     },
+     {
+      "id": "aGrab2",
+      "at": "grab+2",
+      "ramp": 2,
+      "until": "grab+22"
+     },
+     {
+      "id": "aGrab3",
+      "at": "grab+4",
+      "ramp": 2,
+      "until": "grab+22"
+     },
+     {
+      "id": "aC1a",
+      "at": "start-30",
+      "ramp": 1,
+      "until": "s2:start"
+     },
+     {
+      "id": "aC1b",
+      "at": "start-30",
+      "ramp": 1,
+      "until": "s2:start"
+     },
+     {
+      "id": "aH1a",
+      "at": "start-30",
+      "ramp": 1,
+      "until": "s2:start"
+     },
+     {
+      "id": "aH2",
+      "at": "start-30",
+      "ramp": 1,
       "until": "s2:start"
      }
     ],
     "labels": [],
-    "overlay": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tpw-ab-volt",
+      "at": "start-30",
+      "until": "s2:start+1",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "同時搶電：電壓表",
+      "tag": "接上集",
+      "t": {
+       "grab": {
+        "at": "grab"
+       },
+       "volt": {
+        "at": "volt"
+       }
+      },
+      "cut": true
+     }
+    ],
     "hook": {
      "kicker": "接上集：AI 晶片",
      "title": "電壓怎麼穩住？",
@@ -234,6 +319,41 @@
     },
     "shift": [
      {
+      "layer": "bRailBat",
+      "at": "s1:start-40",
+      "until": "s2:batt-4",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bRailCpu",
+      "at": "s1:start-40",
+      "until": "s2:cpu-2",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bRailScr",
+      "at": "s1:start-40",
+      "until": "s2:cpu+20",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bRailCam",
+      "at": "s1:start-40",
+      "until": "s2:cpu+40",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "bUiBg",
+      "at": "s1:start-40",
+      "until": "s2:cpu+26",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
       "layer": "aFloor",
       "at": "s2:start",
       "until": "s11:start+400",
@@ -241,35 +361,154 @@
       "dur": 1
      },
      {
-      "layer": "aBox",
+      "layer": "aRow1",
       "at": "s2:start",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "bFloor",
+      "layer": "aRow2",
+      "at": "s2:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aRow3",
+      "at": "s2:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aRet",
+      "at": "s2:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPhone",
       "at": "s1:start-40",
       "until": "s2:start",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "bFloor",
+      "layer": "bPhone",
       "at": "s3:start",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "bBox",
+      "layer": "bMain",
       "at": "s1:start-40",
       "until": "s2:start",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "bBox",
+      "layer": "bMain",
+      "at": "s3:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bScrBg",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bScrBg",
+      "at": "s3:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bUiBg",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bUiBg",
+      "at": "s3:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bRailBat",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bRailBat",
+      "at": "s3:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bRailScr",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bRailScr",
+      "at": "s3:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bRailCam",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bRailCam",
+      "at": "s3:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bRailCpu",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bRailCpu",
+      "at": "s3:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGnd",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGnd",
       "at": "s3:start",
       "until": "s11:start+400",
       "opacity": 0,
@@ -290,14 +529,84 @@
       "dur": 1
      },
      {
-      "layer": "cBox",
+      "layer": "cBg",
       "at": "s1:start-40",
       "until": "s3:start",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "cBox",
+      "layer": "cBg",
+      "at": "s4:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cFl0",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cFl0",
+      "at": "s4:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cFl1",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cFl1",
+      "at": "s4:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cRoof",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cRoof",
+      "at": "s4:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTank",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTank",
+      "at": "s4:start",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cRiser",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cRiser",
       "at": "s4:start",
       "until": "s11:start+400",
       "opacity": 0,
@@ -543,13 +852,14 @@
    ],
    "component": "ThreeScene",
    "sources": [
+    "Analog Devices《MAX8588 智慧型手機 PMIC》",
     "示意動畫"
    ],
    "props": {
     "zoom": [
      {
       "to": "rails",
-      "at": "start+2",
+      "at": "start-20",
       "dur": 1
      }
     ],
@@ -557,57 +867,153 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 100,
+      "x": 103.8,
+      "y": 2.6,
+      "d": 27.0,
+      "elev": 41
+     },
+     {
+      "at": "start+2",
+      "dur": 180,
+      "x": 103.8,
       "y": 2.7,
-      "d": 41.5,
-      "elev": 8
+      "d": 26.2,
+      "elev": 43
      }
     ],
     "run": [
      {
-      "id": "bGlow",
-      "at": "start",
+      "id": "bBattOn",
+      "at": "batt-2",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "bBatFlow",
+      "at": "batt-2",
+      "ramp": 2,
+      "until": "s3:start"
+     },
+     {
+      "id": "bPmicOn",
+      "at": "batt+8",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "bGndPmic",
+      "at": "batt+6",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "bCpuFlow",
+      "at": "cpu",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "bGndCpu",
+      "at": "cpu+10",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "bCpuOn",
+      "at": "cpu+6",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "bScrFlow",
+      "at": "cpu+22",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "bGndScr",
+      "at": "cpu+32",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "bScrOn",
+      "at": "cpu+28",
       "ramp": 6,
+      "until": "s3:start"
+     },
+     {
+      "id": "bCamFlow",
+      "at": "cpu+42",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "bGndCam",
+      "at": "cpu+52",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "bCamOn",
+      "at": "cpu+48",
+      "ramp": 4,
       "until": "s3:start"
      }
     ],
     "labels": [
      {
-      "part": "bBox",
-      "text": "多種電壓",
-      "en": "Many voltages",
+      "part": "bBat",
+      "text": "電池只有一種電壓",
+      "en": "The battery gives just one voltage",
       "color": "amber",
       "at": "start+10",
-      "until": "s3:start",
+      "until": "cpu+2",
       "cut": true,
       "xy": [
-       540,
-       330
+       460,
+       312
+      ]
+     },
+     {
+      "part": "bCamR",
+      "text": "高度＝電壓各不同",
+      "en": "Height = voltage, each differs",
+      "color": "amber",
+      "at": "cpu+4",
+      "until": "s3:start-6",
+      "cut": true,
+      "xy": [
+       700,
+       312
       ]
      }
     ],
     "overlay": [
      {
       "type": "section",
-      "kind": "tpw-ab-ph",
-      "at": "start",
+      "kind": "tpw-ab-rails",
+      "at": "start+1",
       "until": "s3:start+1",
       "x": 64,
       "y": 1096,
       "w": 952,
       "h": 300,
       "avoid": false,
-      "title": "段 A／B 佔位卡",
+      "title": "各路電壓高低不同",
       "tag": "示意",
       "t": {
-       "on": {
-        "at": "start"
-       },
        "batt": {
         "at": "batt"
        },
-       "diff": {
-        "at": "diff"
+       "cpu": {
+        "at": "cpu"
+       },
+       "scr": {
+        "at": "cpu+22"
+       },
+       "cam": {
+        "at": "cpu+42"
        }
       },
       "cut": true
@@ -657,6 +1063,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
+    "美國 PNNL《Service Water Pressure》",
     "示意動畫"
    ],
    "props": {
@@ -671,27 +1078,114 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 200,
-      "y": 2.7,
-      "d": 41.5,
+      "x": 200.3,
+      "y": 4.7,
+      "d": 52.0,
       "elev": 8
+     },
+     {
+      "at": "start+2",
+      "dur": 160,
+      "x": 200.3,
+      "y": 4.6,
+      "d": 50.5,
+      "elev": 9
      }
     ],
     "run": [
      {
-      "id": "cGlow",
-      "at": "start",
+      "id": "cTankOn",
+      "at": "tank-4",
       "ramp": 6,
+      "until": "s4:start"
+     },
+     {
+      "id": "cRiserPipe",
+      "at": "start+6",
+      "ramp": 4,
+      "until": "s4:start"
+     },
+     {
+      "id": "cNdHi0",
+      "at": "bld+7",
+      "ramp": 8,
+      "until": "s11:start+400"
+     },
+     {
+      "id": "cBr0Pipe",
+      "at": "bld+7",
+      "ramp": 4,
+      "until": "s4:start"
+     },
+     {
+      "id": "cTapW0",
+      "at": "bld+13",
+      "ramp": 4,
+      "until": "s4:start"
+     },
+     {
+      "id": "cNdLo0",
+      "at": "bld+13",
+      "ramp": 8,
+      "until": "s11:start+400"
+     },
+     {
+      "id": "cPrvOn0",
+      "at": "down-2",
+      "ramp": 4,
+      "until": "s4:start"
+     },
+     {
+      "id": "cNdHi1",
+      "at": "bld+4",
+      "ramp": 8,
+      "until": "s11:start+400"
+     },
+     {
+      "id": "cBr1Pipe",
+      "at": "bld+4",
+      "ramp": 4,
+      "until": "s4:start"
+     },
+     {
+      "id": "cTapW1",
+      "at": "bld+10",
+      "ramp": 4,
+      "until": "s4:start"
+     },
+     {
+      "id": "cNdLo1",
+      "at": "bld+10",
+      "ramp": 8,
+      "until": "s11:start+400"
+     },
+     {
+      "id": "cPrvOn1",
+      "at": "down-4",
+      "ramp": 4,
       "until": "s4:start"
      }
     ],
     "labels": [
      {
-      "part": "cBox",
-      "text": "水塔減壓",
-      "en": "Water tank, pressure down",
+      "part": "cTank",
+      "text": "水塔水壓很大",
+      "en": "The rooftop tank: high pressure",
       "color": "amber",
-      "at": "start+2",
+      "at": "start+3",
+      "until": "home-4",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "cRis",
+      "text": "水靠重力往下流",
+      "en": "Water flows down by gravity",
+      "color": "amber",
+      "at": "home-2",
       "until": "s4:start",
       "cut": true,
       "xy": [
@@ -700,7 +1194,33 @@
       ]
      }
     ],
-    "overlay": []
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "tpw-ab-prv",
+      "at": "start+1",
+      "until": "s4:start+1",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "減壓閥：前高、後低",
+      "tag": "比喻",
+      "t": {
+       "hi": {
+        "at": "bld+4"
+       },
+       "lo": {
+        "at": "bld+10"
+       },
+       "down": {
+        "at": "down"
+       }
+      },
+      "cut": true
+     }
+    ]
    },
    "durationSec": 5.72,
    "holdSec": 1.0,
