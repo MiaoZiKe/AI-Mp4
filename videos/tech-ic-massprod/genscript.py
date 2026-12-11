@@ -136,7 +136,7 @@ I = INFO
 KI, LI, MI = I["K"], I["L"], I["M"]
 KX, LX, MX, NX = KI["X"], LI["X"], MI["MX"], MI["NX"]
 # ── 站別：s1 用 k（鉤子晶圓）、s2 起用 l（曝光機）；舊站 a–j 全部隱藏 ──
-STA = {"k": [(T0, "s2:start")], "l": [("s2:start", "s5:start")], "m": [("s3:voice-2", "s5:start")], "n": [("s3:voice-2", "s5:start")], "o": [("s3:voice-2", "s5:start")], "p": [("s4:voice-2", "s5:voice-4")], "r": [("s5:voice-8", "s8:diff-6")], "t": [("s8:diff-10", FAR)]}
+STA = {"k": [(T0, "s2:start")], "l": [("s2:start", "s5:start")], "m": [("s3:voice-2", "s5:start")], "n": [("s3:voice-2", "s5:start")], "o": [("s3:voice-2", "s5:start")], "p": [("s4:voice-2", "s5:voice-2")], "r": [("s5:voice-12", "s8:diff-6")], "t": [("s8:diff-10", FAR)]}
 for p_ in "abcdefghij": STA[p_] = []
 def pop(lay, at, dur=6): VIS.append(hid(lay, T0, at, dur))
 def gone(lay, at, dur=1): VIS.append(hid(lay, at, FAR, dur))
@@ -300,7 +300,7 @@ P["s4"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
 #     「設計服務公司」整箱沿前排滑到房子正面大門、進門；箭頭一路送進大門；招牌、窗亮、2D 標籤「設計服務公司」
 # s7：「替客戶投片」起晶片從大門右側出貨帶水平前進（和 2D 進度條同步）
 RI = I["R"]; RX = RI["X"]; RST = RI["STEP"]; RSV = RI["SVX"]; RP = RI["PADS"]; RDX = RI["DOORX"]
-SH5 = [(RX + 0.8, -3.0, 33.0, 46), (RX + 1.0, -3.4, 35.0, 44)]; SH6 = [(RX + 2.0, -3.5, 37.0, 42), (RX + 3.0, -3.4, 37.0, 38)]; SH7 = (RSV + 1.6, -3.0, 30.0, 44)   # 鏡頭（body-measure 調）
+SH5 = [(RX + 0.8, -3.0, 33.0, 46), (RX + 1.0, -3.4, 35.0, 44)]; SH6 = [(RX + 2.0, -3.5, 37.0, 42), (RX + 3.0, -4.6, 37.0, 38)]; SH7 = (RSV + 1.6, -3.0, 30.0, 44)   # 鏡頭（body-measure 調）
 pop("rLit", "s5:spec", 6); pop("rLitS", "s6:layout", 6)
 VIS.append({"layer": "rFoup", "at": "s5:not", "until": "s5:not+8", "dur": 5, "dy": 0.6})   # 「不是每家」：晶圓盒輕跳
 VIS.append(hid("rCrate", T0, "s6:pack", 2)); arrive("rCrate", "s6:pack", 10, dy=4.0)
@@ -315,7 +315,7 @@ for k_, (dx_, dz_) in enumerate([(RST, 0), (RST, 0), (0, RST), (-RST, 0), (-RST,
 gone("rFoupL", "s8:done+64", 4)
 RUN_R = [run("rConv", "s5:start", "s8:diff-6")]
 P["s5"] = {"zoom": [{"to": "split", "at": CC, "dur": 1}],
- "shot": [shot("voice-1", *SH5[1], 1)],   # T-2 步調：s5 開口到 s6 只有 147 幀，放不下兩個 ≥75 幀的鏡頭，改單一鏡頭   # 配音後：從開口才切到八關站
+ "shot": [shot("voice-3", *SH5[1], 1)],   # T-2 步調：s5 開口到 s6 只有 147 幀，放不下兩個 ≥75 幀的鏡頭，改單一鏡頭   # 配音後：從開口才切到八關站
  "run": RUN_R + [run("rRun", "all", "spec"), run("rLitGlow", "spec", "s6:start")], "labels": [],
  "overlay": [card("s5", "mp-flow", "晶片八關：誰來做？", "示意", {"not": "not", "all": "all", "spec": "spec", "blue": "blue"}, at="start")]}
 P["s6"] = {"zoom": [{"to": "turnkey", "at": CC, "dur": 1}],
