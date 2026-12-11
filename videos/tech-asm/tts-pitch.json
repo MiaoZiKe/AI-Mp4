@@ -7,16 +7,19 @@
     {
      "n": 1,
      "at": "2026-12-11T22:15:22.696085+00:00",
-     "f0Median": null,
+     "f0Median": 132.6,
      "sec": 70.21,
      "accepted": false,
      "file": "out/tech-asm-take-reject-1.wav",
-     "note": "不合格： f0  不在 120–155； IQR  <6.5 半音； align 失敗（out/tech-asm-pitch-align-1.log）；｜f0  Hz、IQR  半音、10–90%  半音、捲舌 —、念偏  ｜音色 None None None、asr —"
+     "note": "不合格： f0  不在 120–155； IQR  <6.5 半音； align 失敗（out/tech-asm-pitch-align-1.log）；｜f0  Hz、IQR  半音、10–90%  半音、捲舌 —、念偏  ｜音色 None None None、asr —",
+     "iqrSemi": 9.6,
+     "range1090Semi": 15.22,
+     "note_remeasure": "12-12 重量：原量測因本機缺 .venv（parselmouth）回傳空值，非聲音不合格；同一原始錄音重量，未送新請求。依配音規範第 6 條，自動關卡只當參考，不自判再抽。"
     }
    ],
    "closed": true,
-   "chosen": null,
-   "chosenF0": null,
+   "chosen": "out/tech-asm-take-reject-1.wav",
+   "chosenF0": 132.6,
    "status": "rejected-all"
   }
  ]
