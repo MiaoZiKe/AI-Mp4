@@ -28,6 +28,10 @@ for s in sc["scenes"]:
     shots = [max(f, t["startFrame"]) for f in shots] or [t["startFrame"]]
     if shots[0] > t["startFrame"] + 3: shots = [t["startFrame"]] + shots
     if len(shots) > SHOT_N: err.append(f"{sid} 鏡頭 {len(shots)} 個 > {SHOT_N}（起點 {shots}）")
+    # 最後一個鏡頭：下一幕若沒有自己的鏡頭（沿用同一個畫面），就延續到下一個換鏡為止
+    k2 = k + 1
+    while k2 < len(ids) and not next(x for x in sc["scenes"] if x["id"] == ids[k2]).get("props", {}).get("shot") and not next(x for x in sc["scenes"] if x["id"] == ids[k2]).get("silent"):
+        end = tl[ids[k2 + 1]]["startFrame"] if k2 + 1 < len(ids) else tl[ids[k2]]["startFrame"] + tl[ids[k2]]["durationFrames"]; k2 += 1
     ends = shots[1:] + [end]
     for a, b in zip(shots, ends):
         if b - a < SHOT_F: err.append(f"{sid} 鏡頭 {a}–{b} 只有 {b - a} 幀 < {SHOT_F}")

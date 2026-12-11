@@ -1,4 +1,5 @@
 """python3 videos/tech-type-mobile/chk/static-check.py <抽幀資料夾> [--from N] [--to N] [--max 1.5] [--thr 0.6]
+# 12-11 步調新規（Andy：停留優先、事件可少）：預設 --max 由 1.5 改 2.5 秒，與鏡頭 ≥2.5 秒一致
 靜止關卡（#153：同一項連兩輪被退→寫成自動檢查）：對抽幀（f<幀>.png，建議每 3–5 幀一張）算相鄰幀差，
 只看主素材區（y 330–1440，不含頁首與字幕卡），平均絕對差 > thr（0–255 灰階）算「有變化」；
 內容幀之間連續 > max 秒沒有任何一次有變化 → 報錯（結束碼 1）。抽幀間隔本身 > max 秒也報錯（抽得太疏判不準）。"""
@@ -7,7 +8,7 @@ from PIL import Image, ImageChops, ImageStat
 a = sys.argv[1:]
 src = a[0]
 opt = lambda k, d: float(a[a.index(k) + 1]) if k in a else d
-f0, f1, MAX, THR = opt("--from", 0), opt("--to", 1e9), opt("--max", 1.5), opt("--thr", 0.6)
+f0, f1, MAX, THR = opt("--from", 0), opt("--to", 1e9), opt("--max", 2.5), opt("--thr", 0.6)
 fs = sorted((int(re.search(r"f(\d+)", p).group(1)), p) for p in glob.glob(os.path.join(src, "f*.png")) + glob.glob(os.path.join(src, "f*.jpg")))
 fs = [x for x in fs if f0 <= x[0] <= f1]
 if len(fs) < 2: print("static-check：抽幀不足 2 張"); sys.exit(2)

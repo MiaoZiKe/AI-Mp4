@@ -26,7 +26,11 @@
   "voiceName": "Iapetus",
   "model": "gemini-2.5-flash-preview-tts",
   "mode": "take",
-  "profile": "tech-b",
+  "profile": {
+   "preset": "tech-b",
+   "delivery": "tech-b3"
+  },
+  "_說明句": "12-11 主控轉 Andy：改回金手指第三版原句（voice-profile.mjs TECH_B3_LINE）",
   "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
  },
  "hud": {
@@ -2451,17 +2455,33 @@
      {
       "at": "start-2",
       "dur": 1,
+      "x": 497.3,
+      "y": 5.3,
+      "d": 32.0,
+      "elev": 4
+     },
+     {
+      "at": "start",
+      "dur": 90,
+      "x": 497.3,
+      "y": 5.3,
+      "d": 30.72,
+      "elev": 4
+     },
+     {
+      "at": "why",
+      "dur": 1,
       "x": 499.7,
       "y": 5.6,
       "d": 48.0,
       "elev": 4
      },
      {
-      "at": "start",
-      "dur": 120,
+      "at": "why+1",
+      "dur": 60,
       "x": 499.7,
       "y": 5.6,
-      "d": 45.12,
+      "d": 45.6,
       "elev": 4
      }
     ],

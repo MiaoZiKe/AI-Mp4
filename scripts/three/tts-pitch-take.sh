@@ -9,7 +9,7 @@
 #   ③④ 要逐字時間軸：每抽配完先 align（ALIGN_PROVIDER=fa、ALIGN_SKIP_TRANSCRIBE=1，不呼叫其他 API）。每抽原始錄音（收或退）當下進 git。
 # 收下（或選中）的原始錄音複製到 out/<slug>-take.orig.wav，接著用 make-tech.sh --take=out/<slug>-take.orig.wav。
 # 每次結果寫進 videos/<slug>/tts-pitch.json。
-# 用法：bash scripts/three/tts-pitch-take.sh <slug> [--max=3] [--pitch-min=126] [--pitch-max=136]
+# 用法：bash scripts/three/tts-pitch-take.sh <slug> [--max=3] [--pitch-min=110] [--pitch-max=150]
 # 注意：tts-take.mjs 以「念稿＋音色＋提示」的雜湊快取原始錄音（public/audio/<slug>/.take-<hash>.raw.wav），
 #       而 make-tech.sh 會把那個檔換成 atempo 後的版本 → 一律帶 --force 才會真的重新生成；舊檔先備份到 out/old-<slug>-take/。
 set -u
@@ -17,10 +17,10 @@ set -u
 SLUG=${1:-}; shift || true
 [ -z "$SLUG" ] && { echo "用法：bash scripts/three/tts-pitch-take.sh <slug> [--max=3]"; exit 2; }
 MAX=3
-PMIN=${TTS_PITCH_MIN:-126}; PMAX=${TTS_PITCH_MAX:-136}   # 12-11：音高窗可調（--pitch-min／--pitch-max 或環境變數 TTS_PITCH_MIN／TTS_PITCH_MAX），預設 126–136（lessons #96）
+PMIN=${TTS_PITCH_MIN:-110}; PMAX=${TTS_PITCH_MAX:-150}   # 12-11：音高窗可調（--pitch-min／--pitch-max 或環境變數 TTS_PITCH_MIN／TTS_PITCH_MAX）；預設 110–150（Andy 12-11 更正：不卡 126–136，以 IC-8 核准片 147.7 Hz 為參考），要更嚴的室自己帶參數
 for a in "$@"; do case $a in --max=*) MAX=${a#*=};; --pitch-min=*) PMIN=${a#*=};; --pitch-max=*) PMAX=${a#*=};; *) echo "不認得的參數：$a"; exit 2;; esac; done
 cd "$(dirname "$0")/../.."
-LO=$PMIN; HI=$PMAX; IQRSEMI=6.5   # 12-11：lessons #96 金手指 126–136 Hz、#134 起伏 ≥6.5 半音。舊值：   # 2026-12-07 Andy 最後一次說明：男聲 110–150 Hz 都可以   # 2026-11-27 晚 Andy：「音高控制 115~135 先這樣」（封裝材料 117.6 Hz／起伏 38.8 OK）
+LO=$PMIN; HI=$PMAX; IQRSEMI=6.5   # 12-11：音高窗見上方 PMIN／PMAX；#134 起伏 ≥6.5 半音。舊值：   # 2026-12-07 Andy 最後一次說明：男聲 110–150 Hz 都可以   # 2026-11-27 晚 Andy：「音高控制 115~135 先這樣」（封裝材料 117.6 Hz／起伏 38.8 OK）
 V=videos/$SLUG; [ -f $V/script.json ] || { echo "找不到 $V/script.json"; exit 2; }
 PJ=$V/tts-pitch.json
 node scripts/three/tech-preflight.mjs "$SLUG" --stage=tts || { echo "✖ preflight 沒過，不送 TTS（照 docs/channels/tech-gate-card.md 補齊）"; exit 3; }

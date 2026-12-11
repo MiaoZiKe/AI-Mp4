@@ -308,7 +308,8 @@ for lay_ in ("tmHBoom", "tmHHeat2", "tmHHeat1"): VIS.append(hid(lay_, "s10:start
 ZX9, ZY9, ZD9 = float(os.environ.get("ZX9", "-2.7")), float(os.environ.get("ZY9", "5.3")), float(os.environ.get("ZD9", "32"))
 HX9, HY9, HD9, HE9 = float(os.environ.get("HX9", "-0.3")), float(os.environ.get("HY9", "5.6")), float(os.environ.get("HD9", "48")), int(os.environ.get("HE9", "4"))
 P["s9"] = {"zoom": [{"to": "gpu", "at": CC, "dur": 1}],
- "shot": [shot("start-2", HHX + HX9, HY9, HD9, HE9, 1), shot("start", HHX + HX9, HY9, HD9 * 0.94, HE9, 120)],   # 12-11 步調：s9 只有 130 幀，放不下兩個 ≥2.5 秒的鏡頭 → 一開場就是全景（主晶片＋右側顯示卡淡影），整幕慢推
+ "shot": [shot("start-2", HHX + ZX9, ZY9, ZD9, HE9, 1), shot("start", HHX + ZX9, ZY9, ZD9 * 0.96, HE9, 90),   # 前段只拍手機主晶片這一欄（填滿舞台）
+          shot("why", HHX + HX9, HY9, HD9, HE9, 1), shot("why+1", HHX + HX9, HY9, HD9 * 0.95, HE9, 60)],   # 念到「為什麼」切全景；這個鏡頭一路延續到 s10 結束（s10 不換鏡），停留 ≥2.5 秒
 
  "run": [run("tmHChipHot", "train+2", "s10:start+20", 6), run("tmHRipple", "train+6", "s10:start+10", 8), run("tmHFlash", "train+18", "s10:start", 4),
          run("tmHNeedle", "cant", None, 14), run("tmHShake", "cant", "cant+18", 4), run("tmHFan", "gpu", None, 10), run("tmHGLit", "gpu", None, 6)],
@@ -346,7 +347,7 @@ out = {"slug": SLUG, "title": "IC 種類第 1 集：手機晶片（科技透明�
        "series": {"episode": 1, "prev": {"title": "晶片量產", "mention": "上一集"}, "next": {"title": "AI 晶片"}},
        "_開場": "Andy 12-11 六點：s1 接上一集（IC-9 晶片量產），第一句是提問；第 0 幀剖開的手機＋主晶片發光＋封面大字",
        "channel": {"name": "科技透明圈", "tag": "IC 種類：手機晶片", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
-       "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"},
+       "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": {"preset": "tech-b", "delivery": "tech-b3"}, "_說明句": "12-11 主控轉 Andy：改回金手指第三版原句（voice-profile.mjs TECH_B3_LINE）", "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"},
        "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意圖，非實物比例"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0, "scanLines": 0},
        "cover": {"title": ["一顆晶片憑什麼", "管整支手機？"], "sub": "", "frame": 0}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
