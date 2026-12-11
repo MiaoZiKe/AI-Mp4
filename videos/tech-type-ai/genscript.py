@@ -184,10 +184,10 @@ for c in range(16):
     runs2.append(run(f"mC{i}{j}On", WRITES[c], "s3:start", ramp=3))
 pop("mGrid", "s2:tenk-6", 14)
 MX_, MY_ = MM["X"], MM["Y"]
-P["s2"] = {"zoom": [{"to": "mac", "at": C, "dur": 1}],
+P["s2"] = {"zoom": [{"to": "mac", "at": "start+2", "dur": 1}],   # 12-11：鉤子大字在轉場中先退（hookOut＝本 zoom），標籤接上不留頁首空白
  "shot": [shot("start", MX_, MY_ - 0.5, 44.5, 4, 1), shot("start+22", MX_ + 0.2, MY_ - 0.5, 43.5, 6, 46), shot("tenk-10", MX_, MY_ - 3.95, 69.6, 8, 22), shot("s2:end-30", MX_ + 1.5, MY_ - 3.95, 66.1, 10, 30)],
  "run": runs2 + [run("mGridGlowA", "tenk", "s3:start"), run("mGridGlowB", "tenk+6", "s3:start")],
- "labels": [lab("mC", "一格＝一串乘加", "One cell = a chain of multiply-adds", "amber", "start+16", "tenk-6", xy=[540, 330])],
+ "labels": [lab("mC", "一格＝一串乘加", "One cell = a chain of multiply-adds", "amber", "start+10", "tenk-6", xy=[540, 330])],
  "overlay": [card("s2", "ta-mac", "乘加單元電路圖", "示意", dict({"t0": "start"}, **{f"b{k}": v for k, v in enumerate(BEATS)}, **{f"w{k}": v for k, v in enumerate(WRITES)}, mul="mul", add="add", tenk="tenk"), at="start", until="s3:start+1")]}
 
 # ═════ s3：CPU 晶粒，少數大核心；題目卡排隊一張張進，進一張亮一個核心 ═════
@@ -201,8 +201,8 @@ gone("nProfArmUp", T0)   # 教授不舉手（只有放下的手）
 P["s3"] = {"zoom": [{"to": "cpu", "at": C, "dur": 1}],
  "shot": [shot("start", NX_, 2.1, 54.0, 44, 1), shot("start+50", NX_ + 0.4, 1.8, 53.0, 44, 50), shot("start+100", NX_ + 0.7, 1.4, 53.5, 43, 30)],
  "run": runs3,
- "labels": [lab("nCore", "大核心：什麼都會", "Big cores: can do anything", "amber", "cpu", at_off("s3:cpu", 46), xy=[540, 330]), lab("nProf", "幾位教授", "A few professors", "amber", at_off("s3:cpu", 48), "few-10", xy=[540, 330]),
-            lab("nQueue", "題目一張張排隊進", "Problems queue one by one", "amber", "few-8", "s4:start+13", xy=[540, 1280])],
+ "labels": [lab("nCore", "大核心：什麼都會", "Big cores: can do anything", "amber", "cpu-4", at_off("s3:cpu", 41), xy=[540, 330]), lab("nProf", "幾位教授", "A few professors", "amber", at_off("s3:cpu", 43), "few-18", xy=[540, 330]),
+            lab("nQueue", "題目一張張排隊進", "Problems queue one by one", "amber", "few-16", "s4:start+2", xy=[540, 1280])],
  "overlay": []}
 
 # ═════ s4：GPU 晶粒，上千小核心；操場小學生舉手與核心同步亮 ═════

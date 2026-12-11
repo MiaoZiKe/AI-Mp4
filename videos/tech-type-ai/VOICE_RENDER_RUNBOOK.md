@@ -176,3 +176,10 @@ voiced 會跑：gates（hook-gate、validate、layout-check、card-overlap、自
 - 渲染 run 48720112931（16 台，05:21–05:33 UTC，約 12 分鐘）：1787 幀、59.567 秒、32 MB、撕裂 0 幀、md5 28955a01e5bf8f0950017cd1a6b43248。
 - 有聲檢查 tech-checks run 48721640956（約 2 分鐘，README sha 021c4a4）：gates 全過、flicker E 各幕平均 ≤1.32（門檻 1.6）、奇偶 O 各幕平均 ≤1.22（門檻 8；s12 片尾卡最大 12，19/114 幀 ≥3 區塊）、torn 0、pace 4.63 字/秒；ffmpeg silencedetect（−45 dB、≥1 秒）沒有無聲段。
 - 檔案位置：`renders/series2:renders/tech-type-ai.v1.mp4`、`claude/tech-type-ai:out-preview/tech-type-ai/tech-type-ai.v1.mp4`。
+
+## 十一、v2（12-11 下午）
+- 7 張標籤 <45 幀已修（genscript）：s3 大核心（cpu-4 起）→幾位教授→題目排隊依序提前接棒，最後一張到 s4:start+2（再晚會在轉場壓到 s4 操場與小學生，label-object-check 第一版 v2 抓到，已重渲）；s4「舉手」延到 s5:start+7、s5「排隊」晚 2 幀進；s5「一次全部做完」延到 s6:start+10；s6 三張依序接棒，最後一張延到 s7:start+14，所以 s7「上千核心同時算」改成 start+16 才進、「粗壯供電」晚 5 幀進。念稿、時間軸、轉場都沒動。
+- 避免機制：layout-check-entry.ts 新增「標籤時長」檢查（實際播放 <45 幀，asOf ≥2026/12/11 判 error，舊片 warning），validate 與 tech-checks gates 都會跑到；genscript 的「標籤 <45 幀」也改成結束碼 1。用 021c4a4 的標籤設定驗過：layout-check／validate 7 error，genscript exit 1。
+- s12 奇偶 O 最大 12 的那幾幀（1680–1721，片尾卡進場）：大位移幀的隔幀差大多 ≥ 相鄰差，屬於合法運動；1681、1693 隔幀差略小於相鄰差（18.8 對 20.1、15.1 對 17.7），研判是進場回彈；1729–1730 灰階差 <1，是雜訊。不是閃爍。
+- s2：第一次修正（標籤 start+16）在轉場中留下 12 幀頁首空白（label-object-check --gap 第 111–123 幀 12.9%）。改成 s2 換層級 zoom 提早到 start+2（鉤子大字在轉場中先退），標籤改 start+10 接上，--gap 與 layout-check 都 0。
+- 更正：前兩次回報的「label-object-check（--gap --pipes）0 錯」，實際只跑了 --gap／--pipes 段，A／B 段（壓件、引線）沒跑到。v1 在 tech-checks gates 有跑 A／B 段且通過；之後三段（預設、--gap、--pipes）都要分開跑。
