@@ -258,8 +258,8 @@ Object.assign(anchors, {
   aSoc: A("aBoard", [SOC[0], BY + 0.4, SOC[1]], 0, -120), aDram: A("aBoard", [SOC[0] + 0.3, BY + 0.4, SOC[1] - 0.3], 0, -120), aPmic: A("aBoard", [AX + 1.35, BY + 0.12, -2.25], -60, 110), aRf: A("aBoard", [AX + 5.1, BY + 0.11, 2.25], 60, 110),
   aFem: A("aBoard", [AX + 2.2, BY + 0.14, 2.55], 0, 110), aUfs: A("aBoard", [AX + 5.2, BY + 0.15, 0.55], 80, -90), aShFrame: A("aBoard", [AX + 0.7, BY + 0.45, -0.75], -80, -90),
   aFeed: A("aBoard", [AX + 7.35, BY + 0.14, 2.75], 80, 90), aBoard: A("aBoard", [AX + 6.0, BY, 2.9], 80, 100),
-  aBatt: A("aBatt", [AX - 3.9, 0.87, 0], 0, -110), aFrame: A("aFrame", [AX - 7.0, 1.02, PW / 2], -60, 100), aScreen: A("aScreen", [AX - 5.0, 0.2, PW / 2 - 0.2], -60, 110),
-  aCam: A("aCam", [AX + 6.82, BY + 0.95, -1.8], 70, -110), aCoil: A("aCoil", [AX - 3.2, 1.06, 2.2], -60, -100), aBack: A("aBack", [AX - 5.0, 1.18, -1.0], -60, -110), aShLid: A("aShLid", [AX + 2.55, BY + 0.49, -0.75], 0, -110),
+  aBatt: A("aBatt", [AX - 3.9, 0.87, 0], 0, -110), aFrame: A("aFrame", [AX - 7.0, 1.02, PW / 2], -60, 100), aScreen: A("aScreen", [AX + 6.6, 0.22, 0.9], -60, 110),
+  aCam: A("aCam", [AX + 6.82, BY + 0.95, -1.8], 70, -110), aCoil: A("aCoil", [AX - 3.2, 1.06, 2.2], -60, -100), aBack: A("aBack", [AX + 3.5, 1.18, 1.2], -60, -110), aShLid: A("aShLid", [AX + 2.55, BY + 0.49, -0.75], 0, -110),
 });
 
 // ═════ 站 a 整體轉向：上面用「手機座標」寫（長邊沿 x），這裡繞 y 轉 −90°，讓長邊朝鏡頭（直式畫面放得下整支手機）═════
@@ -384,7 +384,7 @@ const ids = (pre) => parts.filter((q) => q.layer === "dDie" && q.id.startsWith(p
 actions.dLitCpu = { type: "pulse", parts: [...ids("dBig"), ...ids("dLit")], color: "lampR", glow: 0.9, freq: 1.0, halo: 0 };
 actions.dLitArt = { type: "pulse", parts: [...ids("dGpu"), ...ids("dIsp")], color: "icScrC", glow: 0.9, freq: 1.0, halo: 0 };
 actions.dLitMdm = { type: "pulse", parts: [...ids("dMdm")], color: "lampG", glow: 0.9, freq: 1.0, halo: 0 };
-const hop = (pts, rate = 2.2) => ({ type: "flow", layer: "dDie", path: pts.map(([x, z]) => [R2(DX + x), R2(DT + 0.25), z]), n: 2, size: 0.16, shape: "dot", rate, color: "sigC", track: false, rim: "#0B1026", rimScale: 1.35 });
+const hop = (pts, rate = 2.2) => ({ type: "flow", layer: "dDie", path: pts.map(([x, z]) => [R2(DX + x), R2(DT + 0.3), z]), n: 2, size: 0.26, shape: "dot", rate, color: "sigC", track: false, rim: "#FFFFFF", rimScale: 1.4 });   // 約 20px＋白框
 actions.dHop1 = hop([[-3.0, -2.8], [-1.2, -2.8], [-1.2, -1.6]]);          // 大核 → 快取
 actions.dHop2 = hop([[0.4, -1.0], [2.2, -1.0]]);                          // 快取 → GPU
 actions.dHop3 = hop([[2.0, 1.6], [0.0, 0.9], [-0.6, 0.9]]);               // ISP → 快取

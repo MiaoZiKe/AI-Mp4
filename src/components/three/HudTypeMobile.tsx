@@ -12,31 +12,35 @@ const Desk: React.FC<{ x: number; y: number; a: number; c: string }> = ({ x, y, 
   <rect x={x} y={y + 20} width={64} height={10} fill={a > 0.5 ? c : STEEL} stroke={DARK} strokeWidth={2} />
   <rect x={x + 6} y={y + 30} width={6} height={18} fill={DARK} /><rect x={x + 52} y={y + 30} width={6} height={18} fill={DARK} />
   <rect x={x + 20} y={y} width={26} height={18} fill={a > 0.5 ? c : "#C9D2DE"} stroke={DARK} strokeWidth={2} /></g>);
-// s3 辦公室：左＝三個座位對應晶粒分區；右＝晶片內短路徑 vs 板上長走線
+// s3 辦公室（卡高 255）：左＝三個座位對應晶粒分區；右＝晶片內短路徑 vs 板上長走線（點 20px 白框）＋其他區塊色塊（小核、NPU、快取）
 const Office: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 300, a = on(f, T(o, "acct")), b = on(f, T(o, "art")), c = on(f, T(o, "op")), n = on(f, T(o, "near")), q = on(f, T(o, "fast"));
+  const W = o.w ?? 952, Hh = o.h ?? 255, a = on(f, T(o, "acct")), b = on(f, T(o, "art")), c = on(f, T(o, "op")), n = on(f, T(o, "near")), q = on(f, T(o, "fast"));
   const rows: [string, string, number, string][] = [["會計", "CPU", a, RED], ["美編", "GPU／ISP", b, BLUE], ["總機", "數據機", c, GREEN]];
-  const t0 = T(o, "near"), u = (p: number) => (((f - t0) / p) % 1 + 1) % 1;
-  const xs = 560, xl = 560, ys = CT + 60, yl = CT + 150;
+  const t0 = T(o, "near"), u = (p: number) => (((f - t0) / p) % 1 + 1) % 1, RS = 58;
+  const xs = 560, ys = CT + 28, yl = CT + 92;
+  const dot = (x: number, y: number) => <circle cx={x} cy={y} r={10} fill={CYAN} stroke="#FFFFFF" strokeWidth={3} />;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     {rows.map(([z, e, v, col], i) => (<g key={i} opacity={al(v)}>
-      <Desk x={28} y={CT + 14 + i * 74} a={v} c={col} />
-      <text x={110} y={CT + 52 + i * 74} style={zh(34, H.text, 900)}>{z}</text>
-      <text x={196} y={CT + 52 + i * 74} style={zh(34, STEEL, 900)}>→</text>
-      <text x={244} y={CT + 52 + i * 74} style={zh(34, v > 0.5 ? col : H.text, 900)}>{e}</text>
+      <Desk x={28} y={CT + 4 + i * RS} a={v} c={col} />
+      <text x={110} y={CT + 40 + i * RS} style={zh(32, H.text, 900)}>{z}</text>
+      <text x={190} y={CT + 40 + i * RS} style={zh(32, STEEL, 900)}>→</text>
+      <text x={236} y={CT + 40 + i * RS} style={zh(32, v > 0.5 ? col : H.text, 900)}>{e}</text>
     </g>))}
-    <line x1={500} y1={CT + 10} x2={500} y2={Hh - 14} stroke={STEEL} strokeWidth={2} />
+    <line x1={490} y1={CT + 6} x2={490} y2={Hh - 10} stroke={STEEL} strokeWidth={2} />
     <g opacity={al(n)}>
-      <Lbl x={520} y={ys - 14} t="晶片內：短" a={n} px={32} />
-      <line x1={xs} y1={ys + 22} x2={xs + 120} y2={ys + 22} stroke={NAVY} strokeWidth={6} />
-      <rect x={xs - 22} y={ys + 10} width={22} height={24} fill={RED} stroke={DARK} strokeWidth={2} /><rect x={xs + 120} y={ys + 10} width={22} height={24} fill={BLUE} stroke={DARK} strokeWidth={2} />
-      {n > 0.5 ? <circle cx={xs + 120 * u(12)} cy={ys + 22} r={9} fill={CYAN} stroke={DARK} strokeWidth={2} /> : null}
-      <Lbl x={520} y={yl - 14} t="板上分開：長" a={n} px={32} />
-      <line x1={xl} y1={yl + 22} x2={xl + 330} y2={yl + 22} stroke={GOLD} strokeWidth={6} />
-      <rect x={xl - 22} y={yl + 10} width={22} height={24} fill={RED} stroke={DARK} strokeWidth={2} /><rect x={xl + 330} y={yl + 10} width={22} height={24} fill={BLUE} stroke={DARK} strokeWidth={2} />
-      {n > 0.5 ? <circle cx={xl + 330 * u(60)} cy={yl + 22} r={9} fill={CYAN} stroke={DARK} strokeWidth={2} /> : null}
+      <text x={506} y={ys + 12} style={zh(32, H.text, 900)}>內</text>
+      <line x1={xs} y1={ys} x2={xs + 110} y2={ys} stroke={NAVY} strokeWidth={8} />
+      {n > 0.5 ? dot(xs + 110 * u(12), ys) : null}
+      <text x={xs + 130} y={ys + 12} style={zh(32, H.text, 900)}>短</text>
+      <text x={506} y={yl + 12} style={zh(32, H.text, 900)}>板</text>
+      <line x1={xs} y1={yl} x2={xs + 300} y2={yl} stroke={GOLD} strokeWidth={8} />
+      {n > 0.5 ? dot(xs + 300 * u(60), yl) : null}
+      <text x={xs + 318} y={yl + 12} style={zh(32, H.text, 900)}>長</text>
     </g>
-    <Pill x={760} y={CT + 70} w={170} t="快又省電" a={q} px={32} />
+    {([["小核", "#E39AB0"], ["NPU", "#6A5A9C"], ["快取", "#7A8496"]] as [string, string][]).map(([t, cc], i) => (<g key={t}>
+      <rect x={506 + i * 140} y={CT + 132} width={26} height={26} fill={cc} stroke={DARK} strokeWidth={2} />
+      <text x={540 + i * 140} y={CT + 156} style={zh(32, H.text, 800)}>{t}</text></g>))}
+    <Pill x={770} y={CT + 2} w={160} t="快又省電" a={q} px={32} />
   </Sv></Card>);
 };
 export const TypeMobileSection: React.FC<P> = (p) => {

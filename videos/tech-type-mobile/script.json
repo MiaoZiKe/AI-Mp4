@@ -370,16 +370,16 @@
      {
       "layer": "aBack",
       "at": "s1:start-40",
-      "until": "s2:start+12",
+      "until": "s2:start-2",
       "opacity": 0,
-      "dur": 10
+      "dur": 8
      },
      {
       "layer": "aCoil",
       "at": "s1:start-40",
-      "until": "s2:start+12",
+      "until": "s2:start-2",
       "opacity": 0,
-      "dur": 10
+      "dur": 8
      },
      {
       "layer": "aShLid",
@@ -406,48 +406,48 @@
      },
      {
       "layer": "aFrame",
-      "at": "s2:start+8",
-      "until": "s3:office",
-      "dur": 24,
+      "at": "s2:start",
+      "until": "s3:start+55",
+      "dur": 14,
       "dy": 1.8,
       "dz": -1.62
      },
      {
       "layer": "aBoard",
-      "at": "s2:start+8",
-      "until": "s3:office",
-      "dur": 24,
+      "at": "s2:start",
+      "until": "s3:start+55",
+      "dur": 14,
       "dy": 3.8,
       "dz": -3.42
      },
      {
       "layer": "aBatt",
-      "at": "s2:start+8",
-      "until": "s3:office",
-      "dur": 24,
+      "at": "s2:start",
+      "until": "s3:start+55",
+      "dur": 14,
       "dy": 3.8,
       "dz": -3.42
      },
      {
       "layer": "aCam",
-      "at": "s2:start+8",
-      "until": "s3:office",
-      "dur": 24,
+      "at": "s2:start",
+      "until": "s3:start+55",
+      "dur": 14,
       "dy": 3.8,
       "dz": -3.42
      },
      {
       "layer": "aSocHalo",
-      "at": "s2:start+8",
-      "until": "s3:office",
-      "dur": 24,
+      "at": "s2:start",
+      "until": "s3:start+55",
+      "dur": 14,
       "dy": 3.8,
       "dz": -3.42
      },
      {
       "layer": "aCoil",
       "at": "s1:start-40",
-      "until": "s3:office",
+      "until": "s3:start+55",
       "dur": 26,
       "dy": 5.9,
       "dz": -5.31
@@ -455,23 +455,30 @@
      {
       "layer": "aBack",
       "at": "s1:start-40",
-      "until": "s3:office",
+      "until": "s3:start+55",
       "dur": 26,
       "dy": 6.9,
       "dz": -6.21
      },
      {
+      "layer": "aCam",
+      "at": "s2:start",
+      "until": "s3:start+55",
+      "dur": 14,
+      "dx": 2.2
+     },
+     {
       "layer": "aBack",
-      "at": "s2:start+54",
-      "until": "s3:office",
-      "opacity": 0.28,
+      "at": "s2:start+57",
+      "until": "s3:start+55",
+      "opacity": 0.12,
       "dur": 10
      },
      {
       "layer": "aCoil",
-      "at": "s2:start+54",
-      "until": "s3:office",
-      "opacity": 0.15,
+      "at": "s2:start+57",
+      "until": "s3:start+55",
+      "opacity": 0.06,
       "dur": 10
      },
      {
@@ -622,33 +629,33 @@
     "zoom": [
      {
       "to": "soc",
-      "at": "voice-4",
+      "at": "start-10",
       "dur": 1
      }
     ],
     "shot": [
      {
-      "at": "start+8",
-      "dur": 24,
+      "at": "start",
+      "dur": 20,
       "x": 0.0,
-      "y": 3.4,
-      "d": 52.0,
+      "y": 2.6,
+      "d": 56.0,
       "elev": 38
      },
      {
       "at": "net-6",
       "dur": 30,
       "x": 0.0,
-      "y": 4.2,
-      "d": 37.44,
+      "y": 2.0,
+      "d": 47.6,
       "elev": 46
      },
      {
       "at": "one+8",
       "dur": 30,
       "x": 0.0,
-      "y": 3.4,
-      "d": 52.0,
+      "y": 2.6,
+      "d": 56.0,
       "elev": 38
      }
     ],
@@ -696,12 +703,12 @@
       "text": "背蓋",
       "en": "Back cover",
       "color": "amber",
-      "at": "start+8",
-      "until": "start+53",
+      "at": "start+11",
+      "until": "start+56",
       "cut": true,
       "xy": [
-       300,
-       1345
+       200,
+       700
       ]
      },
      {
@@ -709,12 +716,12 @@
       "text": "主機板＋電池",
       "en": "Board + battery",
       "color": "amber",
-      "at": "start+59",
-      "until": "start+104",
+      "at": "start+62",
+      "until": "start+107",
       "cut": true,
       "xy": [
-       300,
-       1345
+       252,
+       980
       ]
      },
      {
@@ -722,12 +729,12 @@
       "text": "中框",
       "en": "Mid-frame",
       "color": "amber",
-      "at": "start+110",
-      "until": "s3:start+1",
+      "at": "start+113",
+      "until": "s3:start+4",
       "cut": true,
       "xy": [
-       300,
-       1345
+       200,
+       1180
       ]
      }
     ],
@@ -806,24 +813,24 @@
       "at": "start",
       "dur": 1,
       "x": 0.0,
-      "y": 3.4,
-      "d": 52.0,
+      "y": 2.6,
+      "d": 56.0,
       "elev": 34
      },
      {
-      "at": "desk-8",
-      "dur": 30,
+      "at": "desk+12",
+      "dur": 14,
       "x": 60.0,
-      "y": -1.5,
-      "d": 40.0,
+      "y": -4.4,
+      "d": 68.0,
       "elev": 68
      },
      {
       "at": "near",
       "dur": 60,
       "x": 60.0,
-      "y": -1.5,
-      "d": 37.6,
+      "y": -4.4,
+      "d": 63.92,
       "elev": 70
      }
     ],
@@ -883,25 +890,25 @@
       "text": "螢幕模組",
       "en": "Display module",
       "color": "amber",
-      "at": "start+8",
-      "until": "start+53",
+      "at": "start+10",
+      "until": "start+55",
       "cut": true,
       "xy": [
-       300,
-       1345
+       230,
+       1250
       ]
      },
      {
       "part": "dDie",
       "text": "晶粒分區（示意）",
-      "en": "Die floor plan (illustrative)",
+      "en": "Die floor plan",
       "color": "amber",
-      "at": "desk+14",
-      "until": "desk+59",
+      "at": "acct-2",
+      "until": "acct+43",
       "cut": true,
       "xy": [
        540,
-       1000
+       1060
       ]
      },
      {
@@ -914,7 +921,7 @@
       "cut": true,
       "xy": [
        540,
-       1000
+       1060
       ]
      }
     ],
@@ -925,9 +932,9 @@
       "at": "acct-10",
       "until": "s4:start",
       "x": 64,
-      "y": 1096,
+      "y": 1141,
       "w": 952,
-      "h": 300,
+      "h": 255,
       "avoid": false,
       "title": "辦公室＝晶粒分區",
       "tag": "示意",

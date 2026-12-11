@@ -138,7 +138,7 @@ AX = INFO["A"]["X"]
 # 第 0 幀：剖開的手機（背蓋連同內側石墨片、線圈已拿掉）、屏蔽罩上蓋已在往上往後飛離（f0 就在動，f22 前淡出完）；主晶片外框發光脈動（上層記憶體保持深色，看得出疊層）。
 # 念到「流程走完」標主晶片（1.5 秒）、「手機那顆」亮環往外擴＋圖例；資料點（青）分四條走線錯開 9 幀出發，到螢幕接頭／相機接頭／射頻收發器／UFS 時終點亮起；
 # +14 幀起電（金）從電池排線→電池接頭→PMIC→主晶片；主晶片標籤收掉後才標「PMIC（示意）」（一次一張）。第 2、3 輪（12-11 審查 A-art／A-mech）。
-for lay_ in ("aBack", "aCoil"): VIS.append(hid(lay_, T0, "s2:start+12", 10))   # s2 爆炸時才在拉開的高度淡入
+for lay_ in ("aBack", "aCoil"): VIS.append(hid(lay_, T0, "s2:start-2", 8))   # s2 爆炸時才在拉開的高度淡入
 move("aShLid", T0, "s2:start", 1, dy=2.2, dz=-2.4)              # 起始：已抬離框、退到後方（不擋主晶片）
 move("aShLid", "s1:start-6", "s2:start", 22, dy=3.0, dz=-2.2)   # 第 0 幀前 6 幀就開始往上往後飛
 VIS.append(hid("aShLid", "s1:start+6", "s3:office+16", 16))    # 到 s3 組回時才淡入蓋上          # f6–f22 淡出
@@ -161,14 +161,15 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
 
 # ═════ 段落 B：s2 整合（整機沿 Y 爆炸＋四功能飛進主晶片）、s3 辦公室（晶粒分區＝座位、短路徑 vs 長走線）═════
 EXP = INFO["A"]["EXP"]; ICON = INFO["A"]["ICON"]
-ASM = "s3:office"          # 組回的時間（念到「整間辦公室」）
+ASM = "s3:start+55"        # 組回的時間（「螢幕模組」標名收掉後才組回；組回期間不標名）
 # 爆炸：s2 一開始各層沿 Y（厚度方向）拉開 24 幀；背蓋與線圈石墨片在拉開的高度淡入；念到「整間辦公室」組回 26 幀（屏蔽罩上蓋組回時淡入蓋上）
 for lay_, (dy_, dz_) in EXP.items():
     if dy_ == 0: continue
     if lay_ in ("aBack", "aCoil"): move(lay_, T0, ASM, 26, dy=dy_, dz=dz_)
-    else: move(lay_, "s2:start+8", ASM, 24, dy=dy_, dz=dz_)   # 等鉤子大字退場（8 幀）才拉開
+    else: move(lay_, "s2:start", ASM, 14, dy=dy_, dz=dz_)   # 鉤子大字在 s1 尾就退場，s2 一開始就拉開（14 幀緩起緩停）
+move("aCam", "s2:start", ASM, 14, dx=2.2)   # 相機模組往右拉開，不跟電池疊在一起
 # 背蓋標完名後轉半透明（透視），露出下面同層並排的電池與主機板；組回時恢復
-for lay_ in ("aBack", "aCoil"): VIS.append(hid(lay_, "s2:start+54", ASM, 10, o=0.28 if lay_ == "aBack" else 0.15))
+for lay_ in ("aBack", "aCoil"): VIS.append(hid(lay_, "s2:start+57", ASM, 10, o=0.12 if lay_ == "aBack" else 0.06))   # 背蓋標完名淡到 12%
 # 四個功能圖示：s2 開頭在主機板兩側淡入，念到各自的詞就沿直線飛進主晶片（14 幀緩起緩停），到了淡出
 ICUE = {"iCalc": "calc", "iScreen": "screen", "iNet": "net", "iCam": "cam"}
 for lay_ in ICUE: VIS.append(hid(lay_, T0, "s2:start+6", 8))
@@ -176,25 +177,26 @@ for lay_, c_ in ICUE.items():
     dx_, dy_, dz_ = ICON[lay_]
     move(lay_, f"s2:{c_}", FAR, 14, dx=dx_, dy=dy_, dz=dz_)
     VIS.append(hid(lay_, f"s2:{c_}+12", FAR, 5))
-BX_, BY_, BD_ = float(os.environ.get("BX2", "0")), float(os.environ.get("BY2", "3.4")), float(os.environ.get("BD2", "52"))
-P["s2"] = {"zoom": [{"to": "soc", "at": CC, "dur": 1}],
- "shot": [shot("start+8", AX + BX_, BY_, BD_, 38, 24), shot("net-6", AX + BX_, 4.2, BD_ * 0.72, 46, 30), shot("one+8", AX + BX_, BY_, BD_, 38, 30)],
+LBX, LB1, LB2, LB3, LB4, LDY = [int(v) for v in os.environ.get("LBS", "200 700 980 1180 1250 1060").split()]
+BX_, BY_, BD_ = float(os.environ.get("BX2", "0")), float(os.environ.get("BY2", "2.6")), float(os.environ.get("BD2", "56"))
+P["s2"] = {"zoom": [{"to": "soc", "at": "start-10", "dur": 1}],   # 鉤子大字在 s1 念完後（第 105 幀）就退場，爆炸一開場就看得清楚
+ "shot": [shot("start", AX + BX_, BY_, BD_, 38, 20), shot("net-6", AX + BX_, 2.0, BD_ * 0.85, 46, 30), shot("one+8", AX + BX_, BY_, BD_, 38, 30)],
  "run": [run("aSocGlow", "start", "s3:desk"), run("aSocWave", "one", "s3:start", 10)]
         + [run(h_, f"{c_}+14", "s3:start", 4) for h_, c_ in [("aHitDisp", "screen"), ("aHitCam", "cam"), ("aHitRf", "net"), ("aHitUfs", "calc")]],
- "labels": [lab("aBack", "背蓋", "Back cover", "amber", "start+8", "start+53", xy=[300, 1345]),
-            lab("aBoard", "主機板＋電池", "Board + battery", "amber", "start+59", "start+104", xy=[300, 1345]),
-            lab("aFrame", "中框", "Mid-frame", "amber", "start+110", "s3:start+1", xy=[300, 1345])],
+ "labels": [lab("aBack", "背蓋", "Back cover", "amber", "start+11", "start+56", xy=[LBX, LB1]),
+            lab("aBoard", "主機板＋電池", "Board + battery", "amber", "start+62", "start+107", xy=[LBX + 52, LB2]),
+            lab("aFrame", "中框", "Mid-frame", "amber", "start+113", "s3:start+4", xy=[LBX, LB3])],
  "overlay": []}
-DXS, DYS, DDS = float(os.environ.get("DX3", "0")), float(os.environ.get("DY3", "-1.5")), float(os.environ.get("DD3", "40"))
+DXS, DYS, DDS = float(os.environ.get("DX3", "0")), float(os.environ.get("DY3", "-4.4")), float(os.environ.get("DD3", "68"))
 DIE = INFO["D"]["X"]
 P["s3"] = {"zoom": [{"to": "office", "at": CC, "dur": 1}],
- "shot": [shot("start", AX + BX_, BY_, BD_, 34, 1), shot("desk-8", DIE + DXS, DYS, DDS, 68, 30), shot("near", DIE + DXS, DYS, DDS * 0.94, 70, 60)],
+ "shot": [shot("start", AX + BX_, BY_, BD_, 34, 1), shot("desk+12", DIE + DXS, DYS, DDS, 68, 14), shot("near", DIE + DXS, DYS, DDS * 0.94, 70, 60)],
  "run": [run("dLitCpu", "acct", "s4:start"), run("dLitArt", "art", "s4:start"), run("dLitMdm", "op", "s4:start")]
         + [run(f"dHop{k}", f"near+{3 * (k - 1)}", "s4:start", 6) for k in range(1, 6)],
- "labels": [lab("aScreen", "螢幕模組", "Display module", "amber", "start+8", "start+53", xy=[300, 1345]),
-            lab("dDie", "晶粒分區（示意）", "Die floor plan (illustrative)", "amber", "desk+14", "desk+59", xy=[540, 1000]),
-            lab("dSlc", "共用快取（示意）", "Shared cache", "amber", "near-4", "near+41", xy=[540, 1000])],
- "overlay": [sec("tm-office", "acct-10", "s4:start", "辦公室＝晶粒分區", "示意", {"acct": "acct", "art": "art", "op": "op", "near": "near", "fast": "fast"})]}
+ "labels": [lab("aScreen", "螢幕模組", "Display module", "amber", "start+10", "start+55", xy=[LBX + 30, LB4]),
+            lab("dDie", "晶粒分區（示意）", "Die floor plan", "amber", "acct-2", "acct+43", xy=[540, LDY]),
+            lab("dSlc", "共用快取（示意）", "Shared cache", "amber", "near-4", "near+41", xy=[540, LDY])],
+ "overlay": [sec("tm-office", "acct-10", "s4:start", "辦公室＝晶粒分區", "示意", y=1141, h=255, t={"acct": "acct", "art": "art", "op": "op", "near": "near", "fast": "fast"})]}
 
 # ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
 for sid_ in ["s4", "s5", "s6", "s7", "s8", "s9", "s10"]:
