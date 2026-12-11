@@ -98,3 +98,7 @@
   - post：`make-tech.sh --dry --take=out/tech-type-mcu-take-reject-1.wav --atempo=1.00`（run-v8.sh post 第一步 genscript 因舊時間軸擋住，改直接跑 make-tech 再 genscript）→ 時間軸 58.33 秒、1750 幀（742cdf3）。
   - 關卡：pace v9p 換幕 1.10–1.17 秒（中位 1.13）、含停頓 3.51 字／秒（只記錄）；layout-check 步調最短鏡頭 2.53 秒（s6）、最短標籤 1.57 秒＝s5「ADC 轉數位」47 幀 ✖（1 error，seg/cd.py 標籤 SN→s6:start，配音後 sense 落在 s5 尾，屬段 C／D，本室不改；建議延到 s6:start+13 或提早起）；其餘標籤最短 2.00 秒。label-object-check 0／0／0、--gap 0、--pipes 0、card-overlap 0、hook-gate 過、公司卡 3.53 秒過。
   - s6 開閥早於水位上升：valve@748（24.93 秒）活塞 +2、落水 +4、水位第一階 +12（760）；s5 無水位上升動作（靜止低水位）。✅
+  - 12-11 主控通知畫面六段雙審過（8046be2）→ 拉最新重產（程式碼與 742cdf3 相同，時間軸不變），先前 742cdf3 的渲染 run 48755459549 已取消。
+  - 全停核對：STOP＝s6:stop+12＝822 幀（27.40 秒），「停」字 27.73 秒，差 0.33 秒 ≤0.5 ✅；開閥 748 早於水位第一階 760 ✅。
+  - 成片候選 voice1：render-chunks run 48755839749（16 台，程式碼 8046be2）→ 1750 幀、58.333 秒、23 MB、md5 d1e112ca47caf7aadd5c75c6d5e263b9；檔案 renders/series2:renders/tech-type-mcu.voice1.mp4、claude/tech-type-mcu:out-preview/tech-type-mcu/tech-type-mcu.voice1.mp4。無聲 ≥1 秒 12 段＝每次換幕念完停 1.0 秒＋片尾 1.0 秒（規範要求）。
+  - 未過：s5「ADC 轉數位」47 幀 <60（layout-check 1 error）。本室修 seg/cd.py 被權限擋下（任務規定也不動 cd.*）；建議段 C／D：eSens 結束改 at_off(SN,-16)、eAdc 起點改 at_off(SN,-14)（兩張各 61 幀，不疊、不跨進 s6），改完 genscript 重渲。
