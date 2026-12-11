@@ -14,7 +14,7 @@
    "title": "驅動晶片"
   }
  },
- "_開場": "Andy 12-11：系列片 s1 銜接上一集（T-3 電源晶片片尾懸念：電分好了，洗衣機誰在下指令？），第一句是提問",
+ "_開場": "Andy 12-11：系列片 s1 銜接上一集（T-3 電源晶片片尾懸念：電分好了，洗衣機誰在下指令？；12-11 CHK r1 改念「上一集電分好了，誰叫洗衣機動？」），第一句是提問",
  "channel": {
   "name": "科技透明圈",
   "tag": "IC 種類：微控制器",
@@ -167,8 +167,8 @@
  },
  "cover": {
   "title": [
-   "洗衣機是誰",
-   "在下指令？"
+   "誰叫",
+   "洗衣機動？"
   ],
   "sub": "",
   "frame": 20
@@ -179,11 +179,11 @@
    "id": "s1",
    "beat": "hook",
    "para": 1,
-   "narration": "上一集電源把電分好了，那洗衣機是誰在下指令？",
-   "tts": "上一集電源把電分好了，那洗衣機是誰在下指令？",
+   "narration": "上一集電分好了，誰叫洗衣機動？",
+   "tts": "上一集電分好了，誰叫洗衣機動？",
    "subtitle": {
-    "zh": "上一集電源把電分好了\n那洗衣機是誰在下指令？",
-    "en": "Last time, the power got sorted out. | So who gives the washing machine its orders?"
+    "zh": "上一集電分好了\n誰叫洗衣機動？",
+    "en": "Last time, the power got sorted out. | So who makes the washer move?"
    },
    "keywords": [
     "洗衣機",
@@ -196,13 +196,13 @@
      "hl": true
     },
     {
-     "id": "wash",
-     "text": "洗衣機",
+     "id": "who",
+     "text": "誰叫",
      "hl": true
     },
     {
-     "id": "who",
-     "text": "誰在下指令",
+     "id": "wash",
+     "text": "洗衣機",
      "hl": true
     }
    ],
@@ -523,7 +523,7 @@
      },
      {
       "at": "s1:start+45",
-      "dur": 10,
+      "dur": 8,
       "x": 0.2,
       "y": 4.5,
       "d": 61.0,
@@ -535,58 +535,58 @@
       "id": "aFlowL",
       "at": "start-30",
       "ramp": 1,
-      "until": "s3:start-24"
+      "until": "s3:calc+6"
      },
      {
       "id": "aFlowN",
       "at": "start-30",
       "ramp": 1,
-      "until": "s3:start-24"
+      "until": "s3:calc+6"
      },
      {
       "id": "aLcdBlink",
       "at": "start-30",
       "ramp": 1,
-      "until": "s3:start-24"
+      "until": "s3:calc+6"
      },
      {
       "id": "aHiShell",
-      "at": "s1:start+49",
+      "at": "s1:start+47",
       "ramp": 4,
-      "until": "s1:start+109"
+      "until": "s1:start+107"
      },
      {
       "id": "aHiDrum",
-      "at": "s1:start+109",
+      "at": "s1:start+107",
       "ramp": 4,
-      "until": "s1:start+169"
+      "until": "s1:start+167"
      },
      {
       "id": "aHiBoard",
-      "at": "s1:start+169",
+      "at": "s1:start+167",
       "ramp": 4,
-      "until": "s1:start+229"
+      "until": "s1:start+227"
      },
      {
       "id": "aMcuGlow",
-      "at": "s1:start+199",
+      "at": "s1:start+197",
       "ramp": 6,
-      "until": "s3:start-24"
+      "until": "s3:calc+6"
      }
     ],
     "labels": [],
     "hook": {
      "kicker": "接上集：電源晶片",
-     "title": "洗衣機是誰在下指令？",
-     "size": 84,
+     "title": "誰叫洗衣機動？",
+     "size": 96,
      "top": 150
     },
     "overlay": [
      {
       "type": "section",
       "kind": "mc-ab-wsh",
-      "at": "s1:start+48",
-      "until": "s1:start+230",
+      "at": "s1:start+47",
+      "until": "s1:start+228",
       "x": 64,
       "y": 1176,
       "w": 952,
@@ -596,19 +596,19 @@
       "tag": "示意",
       "t": {
        "g1": {
-        "at": "s1:start+49"
+        "at": "s1:start+47"
        },
        "g2": {
-        "at": "s1:start+109"
+        "at": "s1:start+107"
        },
        "g3": {
-        "at": "s1:start+169"
+        "at": "s1:start+167"
        },
        "join": {
-        "at": "s1:start+229"
+        "at": "s1:start+227"
        },
        "end": {
-        "at": "s3:start-24"
+        "at": "s3:calc+6"
        }
       },
       "cut": true
@@ -618,8 +618,8 @@
      {
       "layer": "aTop",
       "at": "s1:start+45",
-      "until": "s1:start+229",
-      "dur": 10,
+      "until": "s1:start+227",
+      "dur": 8,
       "dx": 0,
       "dy": 3.4,
       "dz": 0
@@ -627,8 +627,8 @@
      {
       "layer": "aSideL",
       "at": "s1:start+46",
-      "until": "s1:start+229",
-      "dur": 10,
+      "until": "s1:start+227",
+      "dur": 8,
       "dx": -2.296,
       "dy": 0,
       "dz": -1.221
@@ -636,8 +636,8 @@
      {
       "layer": "aSideR",
       "at": "s1:start+47",
-      "until": "s1:start+229",
-      "dur": 10,
+      "until": "s1:start+227",
+      "dur": 8,
       "dx": 2.296,
       "dy": 0,
       "dz": 1.221
@@ -645,8 +645,8 @@
      {
       "layer": "aBack",
       "at": "s1:start+48",
-      "until": "s1:start+229",
-      "dur": 10,
+      "until": "s1:start+227",
+      "dur": 8,
       "dx": 1.596,
       "dy": 0,
       "dz": -3.002
@@ -654,8 +654,8 @@
      {
       "layer": "aFront",
       "at": "s1:start+49",
-      "until": "s1:start+229",
-      "dur": 10,
+      "until": "s1:start+227",
+      "dur": 8,
       "dx": -1.596,
       "dy": 0,
       "dz": 3.002
@@ -663,8 +663,8 @@
      {
       "layer": "aMotor",
       "at": "s1:start+50",
-      "until": "s1:start+229",
-      "dur": 10,
+      "until": "s1:start+227",
+      "dur": 8,
       "dx": 0.939,
       "dy": 0,
       "dz": -1.766
@@ -672,120 +672,120 @@
      {
       "layer": "aBoard",
       "at": "s1:start+51",
-      "until": "s1:start+229",
-      "dur": 10,
+      "until": "s1:start+227",
+      "dur": 8,
       "dx": 0,
       "dy": 1.8,
       "dz": 0
      },
      {
       "layer": "cBot",
-      "at": "s3:start-24",
-      "until": "s3:start+160",
+      "at": "s3:calc+6",
+      "until": "s3:io+62",
       "dur": 10,
-      "dy": 0.7
+      "dy": 0.25
      },
      {
       "layer": "cLead",
-      "at": "s3:start-24",
-      "until": "s3:start+160",
+      "at": "s3:calc+6",
+      "until": "s3:io+62",
       "dur": 10,
-      "dy": 1.4
+      "dy": 1.55
      },
      {
       "layer": "cWire",
-      "at": "s3:start-24",
-      "until": "s3:start+160",
+      "at": "s3:calc+6",
+      "until": "s3:io+62",
       "dur": 10,
-      "dy": 2.15
+      "dy": 2.75
      },
      {
       "layer": "cDie",
-      "at": "s3:start-24",
-      "until": "s3:start+160",
+      "at": "s3:calc+6",
+      "until": "s3:io+62",
       "dur": 10,
-      "dy": 2.9
+      "dy": 3.95
      },
      {
       "layer": "cTop",
-      "at": "s3:start-24",
-      "until": "s3:start+160",
+      "at": "s3:calc+6",
+      "until": "s3:io+62",
       "dur": 10,
-      "dy": 6.2
+      "dy": 7.1
      },
      {
       "layer": "aFloor",
-      "at": "s3:start-24",
+      "at": "s3:calc+6",
       "until": "s12:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aBase",
-      "at": "s3:start-24",
+      "at": "s3:calc+6",
       "until": "s12:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aSideL",
-      "at": "s3:start-24",
+      "at": "s3:calc+6",
       "until": "s12:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aSideR",
-      "at": "s3:start-24",
+      "at": "s3:calc+6",
       "until": "s12:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aBack",
-      "at": "s3:start-24",
+      "at": "s3:calc+6",
       "until": "s12:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aTop",
-      "at": "s3:start-24",
+      "at": "s3:calc+6",
       "until": "s12:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aFront",
-      "at": "s3:start-24",
+      "at": "s3:calc+6",
       "until": "s12:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aTub",
-      "at": "s3:start-24",
+      "at": "s3:calc+6",
       "until": "s12:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aMotor",
-      "at": "s3:start-24",
+      "at": "s3:calc+6",
       "until": "s12:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aBoard",
-      "at": "s3:start-24",
+      "at": "s3:calc+6",
       "until": "s12:start+400",
       "opacity": 0,
       "dur": 1
      },
      {
       "layer": "aCord",
-      "at": "s3:start-24",
+      "at": "s3:calc+6",
       "until": "s12:start+400",
       "opacity": 0,
       "dur": 1
@@ -793,7 +793,7 @@
      {
       "layer": "bFloor",
       "at": "s1:start-40",
-      "until": "s3:start-24",
+      "until": "s3:calc+6",
       "opacity": 0,
       "dur": 1
      },
@@ -807,7 +807,7 @@
      {
       "layer": "bPcb",
       "at": "s1:start-40",
-      "until": "s3:start-24",
+      "until": "s3:calc+6",
       "opacity": 0,
       "dur": 1
      },
@@ -821,7 +821,7 @@
      {
       "layer": "cBot",
       "at": "s1:start-40",
-      "until": "s3:start-24",
+      "until": "s3:calc+6",
       "opacity": 0,
       "dur": 1
      },
@@ -835,7 +835,7 @@
      {
       "layer": "cLead",
       "at": "s1:start-40",
-      "until": "s3:start-24",
+      "until": "s3:calc+6",
       "opacity": 0,
       "dur": 1
      },
@@ -849,7 +849,7 @@
      {
       "layer": "cDie",
       "at": "s1:start-40",
-      "until": "s3:start-24",
+      "until": "s3:calc+6",
       "opacity": 0,
       "dur": 1
      },
@@ -863,7 +863,7 @@
      {
       "layer": "cWire",
       "at": "s1:start-40",
-      "until": "s3:start-24",
+      "until": "s3:calc+6",
       "opacity": 0,
       "dur": 1
      },
@@ -877,7 +877,7 @@
      {
       "layer": "cTop",
       "at": "s1:start-40",
-      "until": "s3:start-24",
+      "until": "s3:calc+6",
       "opacity": 0,
       "dur": 1
      },
@@ -1100,7 +1100,7 @@
      }
     ]
    },
-   "durationSec": 5.35,
+   "durationSec": 3.83,
    "holdSec": 1.0,
    "pauseAfter": 1.0
   },
@@ -1148,6 +1148,14 @@
      "shotMin": 60
     },
     "shot": [
+     {
+      "at": "s1:start+167",
+      "dur": 1,
+      "x": 0.2,
+      "y": 4.5,
+      "d": 61.0,
+      "elev": 18
+     },
      {
       "at": "s1:start+169",
       "dur": 1,
@@ -1389,23 +1397,15 @@
       "elev": 18
      },
      {
-      "at": "s1:start+229",
-      "dur": 1,
-      "x": 0.2,
-      "y": 4.5,
-      "d": 61.0,
-      "elev": 18
-     },
-     {
-      "at": "s1:start+230",
+      "at": "s1:start+228",
       "dur": 14,
       "x": -0.2,
-      "y": 5.75,
+      "y": 5.1,
       "d": 33.0,
       "elev": 24
      },
      {
-      "at": "s3:start-24",
+      "at": "s3:calc+6",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1413,7 +1413,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start-22",
+      "at": "s3:calc+8",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1421,7 +1421,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start-20",
+      "at": "s3:calc+10",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1429,7 +1429,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start-18",
+      "at": "s3:calc+12",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1437,7 +1437,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start-16",
+      "at": "s3:calc+14",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1445,7 +1445,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start-14",
+      "at": "s3:calc+16",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1453,7 +1453,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start-12",
+      "at": "s3:calc+18",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1461,7 +1461,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start-10",
+      "at": "s3:calc+20",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1469,7 +1469,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start-8",
+      "at": "s3:calc+22",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1477,7 +1477,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start-6",
+      "at": "s3:calc+24",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1485,7 +1485,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start-4",
+      "at": "s3:calc+26",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1493,7 +1493,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start-2",
+      "at": "s3:calc+28",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1501,7 +1501,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+0",
+      "at": "s3:calc+30",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1509,7 +1509,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+2",
+      "at": "s3:calc+32",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1517,7 +1517,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+4",
+      "at": "s3:calc+34",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1525,7 +1525,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+6",
+      "at": "s3:calc+36",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1533,7 +1533,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+8",
+      "at": "s3:calc+38",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1541,7 +1541,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+10",
+      "at": "s3:calc+40",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1549,7 +1549,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+12",
+      "at": "s3:calc+42",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1557,7 +1557,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+14",
+      "at": "s3:calc+44",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1565,7 +1565,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+16",
+      "at": "s3:calc+46",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1573,7 +1573,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+18",
+      "at": "s3:calc+48",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1581,7 +1581,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+20",
+      "at": "s3:calc+50",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1589,7 +1589,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+22",
+      "at": "s3:calc+52",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1597,7 +1597,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+24",
+      "at": "s3:calc+54",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1605,7 +1605,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+26",
+      "at": "s3:calc+56",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1613,7 +1613,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+28",
+      "at": "s3:calc+58",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1621,7 +1621,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+30",
+      "at": "s3:calc+60",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1629,7 +1629,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+32",
+      "at": "s3:calc+62",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1637,7 +1637,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+34",
+      "at": "s3:calc+64",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1645,7 +1645,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+36",
+      "at": "s3:calc+66",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1653,7 +1653,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+38",
+      "at": "s3:calc+68",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1661,7 +1661,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+40",
+      "at": "s3:calc+70",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1669,7 +1669,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+42",
+      "at": "s3:calc+72",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1677,7 +1677,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+44",
+      "at": "s3:calc+74",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1685,7 +1685,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+46",
+      "at": "s3:calc+76",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1693,7 +1693,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+48",
+      "at": "s3:io-8",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1701,7 +1701,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+50",
+      "at": "s3:io-6",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1709,7 +1709,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+52",
+      "at": "s3:io-4",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1717,7 +1717,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+54",
+      "at": "s3:io-2",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1725,7 +1725,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+56",
+      "at": "s3:io+0",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1733,7 +1733,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+58",
+      "at": "s3:io+2",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1741,7 +1741,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+60",
+      "at": "s3:io+4",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1749,7 +1749,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+62",
+      "at": "s3:io+6",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1757,7 +1757,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+64",
+      "at": "s3:io+8",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1765,7 +1765,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+66",
+      "at": "s3:io+10",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1773,7 +1773,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+68",
+      "at": "s3:io+12",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1781,7 +1781,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+70",
+      "at": "s3:io+14",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1789,7 +1789,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+72",
+      "at": "s3:io+16",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1797,7 +1797,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+74",
+      "at": "s3:io+18",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1805,7 +1805,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+76",
+      "at": "s3:io+20",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1813,7 +1813,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+78",
+      "at": "s3:io+22",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1821,7 +1821,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+80",
+      "at": "s3:io+24",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1829,7 +1829,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+82",
+      "at": "s3:io+26",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1837,7 +1837,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+84",
+      "at": "s3:io+28",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1845,7 +1845,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+86",
+      "at": "s3:io+30",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1853,7 +1853,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+88",
+      "at": "s3:io+32",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1861,7 +1861,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+90",
+      "at": "s3:io+34",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1869,7 +1869,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+92",
+      "at": "s3:io+36",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1877,7 +1877,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+94",
+      "at": "s3:io+38",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1885,7 +1885,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+96",
+      "at": "s3:io+40",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1893,7 +1893,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+98",
+      "at": "s3:io+42",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1901,7 +1901,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+100",
+      "at": "s3:io+44",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1909,7 +1909,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+102",
+      "at": "s3:io+46",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1917,7 +1917,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+104",
+      "at": "s3:io+48",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1925,7 +1925,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+106",
+      "at": "s3:io+50",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1933,7 +1933,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+108",
+      "at": "s3:io+52",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1941,7 +1941,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+110",
+      "at": "s3:io+54",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1949,7 +1949,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+112",
+      "at": "s3:io+56",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1957,7 +1957,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+114",
+      "at": "s3:io+58",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1965,7 +1965,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+116",
+      "at": "s3:io+60",
       "dur": 1,
       "x": 100,
       "y": 2.7,
@@ -1973,183 +1973,7 @@
       "elev": 40
      },
      {
-      "at": "s3:start+118",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+120",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+122",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+124",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+126",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+128",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+130",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+132",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+134",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+136",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+138",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+140",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+142",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+144",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+146",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+148",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+150",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+152",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+154",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+156",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+158",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+160",
-      "dur": 1,
-      "x": 100,
-      "y": 2.7,
-      "d": 38.8,
-      "elev": 40
-     },
-     {
-      "at": "s3:start+161",
+      "at": "s3:io+63",
       "dur": 10,
       "x": 100,
       "y": 0.5,
@@ -2164,8 +1988,8 @@
       "text": "指令來自控制板",
       "en": "Orders come from the control board",
       "color": "amber",
-      "at": "s1:start+199",
-      "until": "s3:start-26",
+      "at": "s1:start+197",
+      "until": "s3:calc+4",
       "cut": true,
       "xy": [
        540,
@@ -2231,33 +2055,39 @@
     "zoom": [
      {
       "to": "soc",
-      "at": "s3:start-24",
+      "at": "s3:calc+6",
       "dur": 1
      }
     ],
     "shot": [],
     "run": [
      {
-      "id": "cHiCore",
-      "at": "s3:start-20",
+      "id": "cHiWire",
+      "at": "s3:calc+14",
       "ramp": 4,
-      "until": "s3:start+40"
+      "until": "s3:io+62"
+     },
+     {
+      "id": "cHiCore",
+      "at": "s3:calc+8",
+      "ramp": 4,
+      "until": "s3:io+62"
      },
      {
       "id": "cHiMem",
-      "at": "s3:start+40",
+      "at": "s3:mem",
       "ramp": 4,
-      "until": "s3:start+100"
+      "until": "s3:io+62"
      },
      {
       "id": "cHiIo",
-      "at": "s3:start+100",
+      "at": "s3:io",
       "ramp": 4,
-      "until": "s3:start+160"
+      "until": "s3:io+62"
      },
      {
       "id": "cBusFlow",
-      "at": "s3:start+172",
+      "at": "s3:io+74",
       "ramp": 6,
       "until": "s4:start+40"
      }
@@ -2268,8 +2098,8 @@
       "text": "三合一：一顆晶片",
       "en": "Three in one chip",
       "color": "amber",
-      "at": "s3:start+168",
-      "until": "s4:start+40",
+      "at": "s3:io+70",
+      "until": "s4:start",
       "cut": true,
       "xy": [
        540,
@@ -2281,8 +2111,8 @@
      {
       "type": "section",
       "kind": "mc-ab-mcu",
-      "at": "s3:start-22",
-      "until": "s3:start+161",
+      "at": "s3:calc+8",
+      "until": "s3:io+63",
       "x": 64,
       "y": 1136,
       "w": 952,
@@ -2292,19 +2122,19 @@
       "tag": "示意",
       "t": {
        "x": {
-        "at": "s3:start-24"
+        "at": "s3:calc+6"
        },
        "h1": {
-        "at": "s3:start-20"
+        "at": "s3:calc+8"
        },
        "h2": {
-        "at": "s3:start+40"
+        "at": "s3:mem"
        },
        "h3": {
-        "at": "s3:start+100"
+        "at": "s3:io"
        },
        "join": {
-        "at": "s3:start+160"
+        "at": "s3:io+62"
        }
       },
       "cut": true

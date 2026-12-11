@@ -121,18 +121,20 @@ function stationA() {
   PA("aTerm", "aBoard", "box", [0.5, 0.3, 0.32], [-2.2, -1.5, 1.4, 2.1].map((x) => [AX + x, BY + 0.23, BZ0 + 0.18]), "pipeGreen");
   PA("aTrace", "aBoard", "box", [0.02, 0.01, 0.5], [-0.3, -0.1, 0.1, 0.3].map((x) => [AX + x, BY + 0.085, 1.15]), "cuB");
   BOX("aRibbon", "aBoard", AX - 0.6, AX + 0.6, BY + 0.1, BY + 0.12, BZ1, BZ1 + 0.2, "silk");
-  // ── 電源線（不拆，從右後下角進機身）：灰色半透明外被＋棕色火線（L）＋藍色中性線（N）；電流點：L 往機器流入、N 從機器流回插頭（通路閉合）
-  LAY("aCord", [4, 1, AX + 4.5, -1.6]);
-  const cord = (dz) => [[AX + 7.2, 0.16, -1.6 + dz], [AX + 4.2, 0.16, -1.6 + dz], [AX + 4.2, 0.9, -1.6 + dz], [AX + 3.0, 0.9, -1.6 + dz]];
-  PIPEA("aCordS", "aCord", cord(0), 0.2, "abSheath", { jmat: "abSheath" });
-  PIPEA("aCordL", "aCord", cord(-0.08), 0.06, "abL", { jmat: "abL" });
-  PIPEA("aCordN", "aCord", cord(0.08), 0.06, "abN", { jmat: "abN" });
-  BOX("aPlug", "aCord", AX + 7.2, AX + 7.8, 0.02, 0.5, -1.9, -1.3, "abBtn");
-  PA("aPlugPin", "aCord", "box", [0.4, 0.08, 0.04], [[AX + 8.0, 0.26, -1.68], [AX + 8.0, 0.26, -1.52]], "steel2");
-  BOX("aGrommet", "aCord", AX + 2.95, AX + 3.08, 0.65, 1.15, -1.85, -1.35, "rubber");
-  const fl = (id, pts, col) => { actions[id] = { type: "flow", layer: "aCord", path: pts, n: 6, size: 0.075, shape: "dot", rate: R2(plen(pts) / 70), color: col, rim: "#1D2433", rimScale: 1.4, rimO: 0.5, trail: 2, trailGap: 0.04, trailColor: col, track: false }; };
-  fl("aFlowL", cord(-0.08), "abLDotC");                       // 火線：插頭→機器
-  fl("aFlowN", cord(0.08).slice().reverse(), "abNDotC");      // 中性線：機器→插頭
+  // ── 電源線（不拆；CHK r1：放大、移到右前角靠鏡頭、棕藍兩線拉開）：右側板中下段的護線套→兩條線分開走在地上（棕色火線 L 在前、藍色中性線 N 在後，間距 0.6）→插頭
+  //    電流點：L 由插頭往機器流入（琥珀）、N 由機器往插頭流回（亮藍），迴路閉合（示意單一瞬間方向）；線端各一圈色環（棕 L／藍 N）
+  LAY("aCord", [4, 2, AX + 4.6, 0.9]);
+  const cord = (dz) => [[AX + 6.4, 0.16, 0.9 + dz], [AX + 3.8, 0.16, 0.9 + dz], [AX + 3.8, 0.7, 0.9 + dz], [AX + 3.0, 0.7, 0.9 + dz]];
+  PIPEA("aCordL", "aCord", cord(0.3), 0.11, "abL", { jmat: "abL" });
+  PIPEA("aCordN", "aCord", cord(-0.3), 0.11, "abN", { jmat: "abN" });
+  BOX("aPlug", "aCord", AX + 6.4, AX + 7.3, 0.02, 0.62, 0.2, 1.6, "abBtn");
+  PA("aPlugPin", "aCord", "box", [0.55, 0.1, 0.06], [[AX + 7.55, 0.32, 0.6], [AX + 7.55, 0.32, 1.2]], "steel2");
+  BOX("aGrommet", "aCord", AX + 2.95, AX + 3.1, 0.35, 1.05, 0.3, 1.5, "rubber");
+  PA("aCordTagL", "aCord", "cyl", [0.17, 0.14], [[AX + 6.1, 0.16, 1.2]], "abL", { rot: [0, 90, 0] });
+  PA("aCordTagN", "aCord", "cyl", [0.17, 0.14], [[AX + 6.1, 0.16, 0.6]], "abN", { rot: [0, 90, 0] });
+  const fl = (id, pts, col) => { actions[id] = { type: "flow", layer: "aCord", path: pts, n: 6, size: 0.15, shape: "dot", rate: R2(plen(pts) / 75), color: col, rim: "#1D2433", rimScale: 1.35, rimO: 0.6, trail: 3, trailGap: 0.07, trailColor: col, track: false }; };
+  fl("aFlowL", cord(0.3), "abLDotC");                       // 火線：插頭→機器
+  fl("aFlowN", cord(-0.3).slice().reverse(), "abNDotC");    // 中性線：機器→插頭
   // ── 動作：小螢幕閃、分組高亮（steady）、控制板 MCU 亮
   actions.aLcdBlink = { type: "pulse", parts: ["aLcd"], color: "abLcdC", glow: 0.5, freq: 1.0, halo: 0 };
   actions.aHiShell = { type: "pulse", parts: ["aSideLP", "aSideRP", "aBackP", "aTopP", "aFrL", "aFrR", "aFrT", "aFrB", "aFrC0", "aFrC1", "aFrC2", "aFrC3", "aKick", "aPanel", "aDoorRing", "aGasket"], color: "glowAC", glow: 0.55, freq: 0.02, halo: 0, steady: true };
@@ -243,14 +245,16 @@ function stationC() {
   BOX("cTopB", "cTop", X - HB, X + HB, yLf + 0.04, yLf + 0.62, -HB, HB, "abMold");
   P({ id: "cDot", layer: "cTop", shape: "cyl", size: [0.2, 0.02], rot: V, pos: [X - 1.6, R2(yLf + 0.63), 1.6], mat: "steel2" });
   // 動作：分組高亮（steady）＋匯流排資料閃
-  const hi = (id, ps, g = 0.9) => (actions[id] = { type: "pulse", parts: ps, color: "glowAC", glow: g, freq: 0.02, halo: 0, steady: true });
-  hi("cHiCore", ["cCore", "cCoreAlu"], 1.0);
-  hi("cHiMem", ["cFlash", "cFlashRow", "cSram", "cSramCell"], 0.9);
-  hi("cHiIo", ["cGpio", "cPeri", "cBondPad", ...BP.map((_, i) => `cWu${i}`), ...BP.map((_, i) => `cWd${i}`), "cOutHz", "cOutHx", "cOutV", "cFootZ", "cFootX"], 0.9);
+  // CHK r1：三組高亮各自深色（核心深藍、記憶體深青、周邊深橘），金線單獨一組（金色）
+  const hi = (id, ps, c, g) => (actions[id] = { type: "pulse", parts: ps, color: c, glow: g, freq: 0.02, halo: 0.5, steady: true });
+  hi("cHiCore", ["cCore", "cCoreAlu"], "#1E5FD0", 0.8);
+  hi("cHiMem", ["cFlash", "cFlashRow", "cSram", "cSramCell"], "#0E8F80", 0.8);
+  hi("cHiIo", ["cGpio", "cPeri", "cBondPad", "cOutHz", "cOutHx", "cOutV", "cFootZ", "cFootX"], "#D9620F", 0.8);
+  hi("cHiWire", [...BP.map((_, i) => `cWu${i}`), ...BP.map((_, i) => `cWd${i}`)], "#FFB000", 1.0);
   actions.cBusFlow = { type: "pulse", parts: ["cBus", "cBusX"], color: "#5FE3FF", glow: 1.0, freq: 1.6, halo: 0 };
   Object.assign(anchors, { cDie: A("cDie", [X + 1.15, yT, -1.15], 0, -90), cTop: A("cTop", [X + 2.2, yLf + 0.62, -2.2], 0, -90), cMcu: A("cTop", [X, yLf + 0.62, -2.2], 0, -90) });
-  // 拆開（往 +y）：下塑封 +0.7、導線架 +1.4、金線 +2.15、晶粒 +2.9、上塑封 +6.2（上塑封拉高，晶粒頂面三組區塊才看得到）
-  info.C = { X, CY: 0.8, YLF: yLf, EXP: { cBot: 0.7, cLead: 1.4, cWire: 2.15, cDie: 2.9, cTop: 6.2 } };
+  // 拆開（往 +y；CHK r1 中間三層間距拉大、下塑封明顯分開）：下塑封 +0.25、導線架 +1.55、金線 +2.75、晶粒 +3.95、上塑封 +7.1（上塑封拉高，晶粒頂面三組區塊才看得到）
+  info.C = { X, CY: 0.8, YLF: yLf, EXP: { cBot: 0.25, cLead: 1.55, cWire: 2.75, cDie: 3.95, cTop: 7.1 } };
 }
 
 export function build() {

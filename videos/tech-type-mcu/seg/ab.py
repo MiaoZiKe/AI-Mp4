@@ -17,10 +17,10 @@ from kit import *
 SEG = "ab"
 PREFIX = ["a", "b", "c", "n", "o"]
 ROWS = [
-("s1", "hook", "上一集電源把電分好了，那洗衣機是誰在下指令？",
- ["上一集電源把電分好了", "那洗衣機是誰在下指令？"],
- ["Last time, the power got sorted out.", "So who gives the washing machine its orders?"],
- [("prev", "上一集", "hl"), ("wash", "洗衣機", "hl"), ("who", "誰在下指令", "hl")],
+("s1", "hook", "上一集電分好了，誰叫洗衣機動？",
+ ["上一集電分好了", "誰叫洗衣機動？"],
+ ["Last time, the power got sorted out.", "So who makes the washer move?"],
+ [("prev", "上一集", "hl"), ("who", "誰叫", "hl"), ("wash", "洗衣機", "hl")],
  ["洗衣機", "指令"], [], 0.0, "誰下指令？"),
 ("s2", "mcu", "是一顆微控制器，家電裡的小電腦。",
  ["是一顆微控制器", "家電裡的小電腦。"],
@@ -36,8 +36,9 @@ ROWS = [
 
 # 時間錨點（綁幕首；配音後跟著走）
 E0 = "s1:start+45"
-MC = "s3:start-24"
+MC = "s3:calc+6"    # CHK r1：MCU 切入＝「運算」後 6 幀（洗衣機組回要先停滿 30 幀）；拆開 10 幀
 CEND = "s4:start+40"
+R = "s3:io+62"       # MCU 組回（＝第三組「輸入輸出」亮滿 62 幀）
 A_, B_, C_ = INFO["A"], INFO["B"], INFO["C"]
 
 # 站別時間窗：a 片頭→MC；b、c MC→s4:start+40
@@ -49,7 +50,7 @@ def cam(env, dflt):
     return tuple(float(x) for x in v.split(",")) if v else dflt
 HOOK = cam("AB_HOOK", (A_["X"] + 0.5, A_["CY"] - 1.05, 44.0, 12))
 WIDE = cam("AB_WIDE", (A_["X"] + 0.2, A_["CY"] + 0.3, 61.0, 18))
-PUSH = cam("AB_PUSH", (A_["X"] - 0.2, A_["CY"] + 1.55, 33.0, 24))
+PUSH = cam("AB_PUSH", (A_["X"] - 0.2, A_["CY"] + 0.9, 33.0, 24))
 MCU0 = cam("AB_MCU0", (C_["X"], C_["CY"] + 1.8, 39.0, 40))
 MCU1 = cam("AB_MCU1", (C_["X"], C_["CY"] + 1.9, 38.8, 40))
 MCU2 = cam("AB_MCU2", (C_["X"], C_["CY"] - 0.3, 20.0, 40))
@@ -60,16 +61,16 @@ def hold(at, n, c): return [shot(at_off(at, k), *c, 1) for k in range(0, n + 1, 
 P = {}
 # ═════ s1 鉤子：第 0 幀洗衣機＋封面大字；1.5 秒後拆開（組一 外殼＋前門）═════
 # 洗衣機拆開：全部層 E0 起分開（每層晚 1 幀、10 幀到位），E0+180 起組回（8 幀）
-G = [at_off(E0, 4 + 60 * k) for k in range(4)]
+G = [at_off(E0, 2 + 60 * k) for k in range(4)]
 for i, (lay, v) in enumerate(A_["EXP"].items()):
-    VIS.append({"layer": lay, "at": at_off(E0, i), "until": G[3], "dur": 10, "dx": v[0], "dy": v[1], "dz": v[2]})
+    VIS.append({"layer": lay, "at": at_off(E0, i), "until": G[3], "dur": 8, "dx": v[0], "dy": v[1], "dz": v[2]})
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": hold("start-30", 74, HOOK) + [shot(at_off(E0, 0), *WIDE, 10)],
+ "shot": hold("start-30", 74, HOOK) + [shot(at_off(E0, 0), *WIDE, 8)],
  "run": [run("aFlowL", "start-30", MC, ramp=1), run("aFlowN", "start-30", MC, ramp=1), run("aLcdBlink", "start-30", MC, ramp=1),
          run("aHiShell", G[0], G[1], ramp=4), run("aHiDrum", G[1], G[2], ramp=4), run("aHiBoard", G[2], G[3], ramp=4), run("aMcuGlow", at_off(G[2], 30), MC, ramp=6)],
  "labels": [],
- "hook": {"kicker": "接上集：電源晶片", "title": "洗衣機是誰在下指令？", "size": 84, "top": 150},
- "overlay": [card("s1", "mc-ab-wsh", "洗衣機爆炸圖", "示意", {"g1": G[0], "g2": G[1], "g3": G[2], "join": G[3], "end": MC}, at=at_off(E0, 3), until=at_off(G[3], 1), y=1176, h=220)]}
+ "hook": {"kicker": "接上集：電源晶片", "title": "誰叫洗衣機動？", "size": 96, "top": 150},
+ "overlay": [card("s1", "mc-ab-wsh", "洗衣機爆炸圖", "示意", {"g1": G[0], "g2": G[1], "g3": G[2], "join": G[3], "end": MC}, at=at_off(E0, 2), until=at_off(G[3], 1), y=1176, h=220)]}
 
 # ═════ s2 小電腦：組二、組三（鏡頭推向控制板上的 MCU）→ 組回停 1 秒 → MC 切到控制板特寫 ═════
 # 鏡頭：G3 起「停住」（每 2 幀一個不動的切鏡關鍵格＝同一鏡，layout-check 量法），拆開期間 3D 全在 2D 卡上方；
@@ -77,17 +78,18 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
 HOLDCAM = hold(G[2], 60, WIDE)
 P["s2"] = {"zoom": [{"to": "mcu", "at": "start+2", "dur": 1}],
  "pace": {"maxShots": 3, "shotMin": 60},
- "shot": HOLDCAM + [shot(at_off(G[3], 1), *PUSH, 14)] + hold(MC, 184, MCU1) + [shot(at_off(MC, 185), *MCU2, 10)],
+ "shot": HOLDCAM + [shot(at_off(G[3], 1), *PUSH, 14)] + hold(MC, 70, MCU1) + [shot(at_off(R, -k), *MCU1, 1) for k in range(70, 0, -2)] + [shot(at_off(R, 1), *MCU2, 10)],
  "run": [],
  "labels": [lab("aWasher", "指令來自控制板", "Orders come from the control board", "amber", at_off(G[2], 30), at_off(MC, -2), xy=[540, 330])],
  "overlay": []}
 
 # ═════ s3 三合一：MCU（LQFP）爆炸 → 晶粒三組 → 組回停 ≥1.5 秒 ═════
 for lay, dy in C_["EXP"].items():
-    VIS.append({"layer": lay, "at": at_off(MC, 0), "until": at_off(MC, 184), "dur": 10, "dy": dy * float(os.environ.get("AB_CK", "1.0"))})
-H = [at_off(MC, 4 + 60 * k) for k in range(3)] + [at_off(MC, 184)]
+    VIS.append({"layer": lay, "at": at_off(MC, 0), "until": R, "dur": 10, "dy": dy * float(os.environ.get("AB_CK", "1.0"))})
+# CHK r1：三組高亮對齊觸發詞（運算／記憶／輸入輸出），亮了就留著（各自深色）到組回 R＝「輸入輸出」+62（最後一組也 ≥2 秒）
+H = [at_off(MC, 2), "s3:mem", "s3:io", R]
 P["s3"] = {"zoom": [{"to": "soc", "at": MC, "dur": 1}],
  "shot": [],
- "run": [run("cHiCore", H[0], H[1], ramp=4), run("cHiMem", H[1], H[2], ramp=4), run("cHiIo", H[2], H[3], ramp=4), run("cBusFlow", at_off(H[3], 12), CEND, ramp=6)],
- "labels": [lab("cMcu", "三合一：一顆晶片", "Three in one chip", "amber", at_off(H[3], 8), CEND, xy=[540, 330])],
+ "run": [run("cHiWire", at_off(MC, 8), R, ramp=4), run("cHiCore", H[0], R, ramp=4), run("cHiMem", H[1], R, ramp=4), run("cHiIo", H[2], R, ramp=4), run("cBusFlow", at_off(R, 12), CEND, ramp=6)],
+ "labels": [lab("cMcu", "三合一：一顆晶片", "Three in one chip", "amber", at_off(R, 8), "s4:start", xy=[540, 330])],
  "overlay": [card("s3", "mc-ab-mcu", "MCU 爆炸圖", "示意", {"x": at_off(MC, 0), "h1": H[0], "h2": H[1], "h3": H[2], "join": H[3]}, at=at_off(MC, 2), until=at_off(H[3], 1), y=1136, h=260)]}

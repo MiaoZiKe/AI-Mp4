@@ -97,11 +97,11 @@ levels = [lv(r[1], r[9]) for r in S] + [lv("end", EF.END_LEVEL)]
 levels[0]["handoff3D"] = True
 out = {"slug": SLUG, "title": "IC 種類第 4 集：微控制器 MCU（科技透明圈）", "asOf": "2026/12/11", "stage": "three", "styleVersion": 3,
        "series": {"episode": 4, "prev": {"title": "電源晶片", "mention": "上一集"}, "next": {"title": "驅動晶片"}},
-       "_開場": "Andy 12-11：系列片 s1 銜接上一集（T-3 電源晶片片尾懸念：電分好了，洗衣機誰在下指令？），第一句是提問",
+       "_開場": "Andy 12-11：系列片 s1 銜接上一集（T-3 電源晶片片尾懸念：電分好了，洗衣機誰在下指令？；12-11 CHK r1 改念「上一集電分好了，誰叫洗衣機動？」），第一句是提問",
        "channel": {"name": "科技透明圈", "tag": "IC 種類：微控制器", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求；12-11 新規（#164）：原速 atempo 1.00、念完停 1.0 秒換幕"},
        "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0.3, "scanLines": 0.3},
-       "cover": {"title": ["洗衣機是誰", "在下指令？"], "sub": "", "frame": 20}, "sample": False, "scenes": scenes}
+       "cover": {"title": ["誰叫", "洗衣機動？"], "sub": "", "frame": 20}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
 
 bad = []

@@ -1,6 +1,6 @@
 # tech-type-mcu model 速查（gen-model.mjs 產生，勿手改）
 
-零件 293、層 34、動作 19、錨點 14。
+零件 290、層 34、動作 20、錨點 14。
 
 ## a｜洗衣機（s1 主視覺＋s2 爆炸）（段 ab）
 - layers：aFloor、aBase、aSideL、aSideR、aBack、aTop、aFront、aTub、aMotor、aBoard、aCord
@@ -16,9 +16,9 @@
 
 ## c｜MCU LQFP 爆炸（s3）（段 ab）
 - layers：cBot、cLead、cDie、cWire、cTop
-- actions：cHiCore、cHiMem、cHiIo、cBusFlow
+- actions：cHiCore、cHiMem、cHiIo、cHiWire、cBusFlow
 - anchors：cDie、cTop、cMcu
-- info.C：{"X":100,"CY":0.8,"YLF":0.84,"EXP":{"cBot":0.7,"cLead":1.4,"cWire":2.15,"cDie":2.9,"cTop":6.2}}
+- info.C：{"X":100,"CY":0.8,"YLF":0.84,"EXP":{"cBot":0.25,"cLead":1.55,"cWire":2.75,"cDie":3.95,"cTop":7.1}}
 
 ## d｜s4 管家（佔位）（段 cd）
 - layers：dFloor、dBox
