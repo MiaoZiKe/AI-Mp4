@@ -8,7 +8,7 @@
   | `genscript.py`、`seg/kit.py` | 主檔（念稿逐幕比對 script.md、組裝、標籤／公司卡檢查；MCU 念成 M C U）、工具 run／lab／shot／cut_drift／hid／card… | 不改 |
   | `seg/ab.mjs`＋`seg/ab.py`＋`src/components/three/mcu/AB.tsx` | 段 A／B（s1–s3） | 段 A／B |
   | `seg/cd.mjs`＋`seg/cd.py`＋`mcu/CD.tsx` | 段 C／D（s4–s6）：目前佔位 | 段 C／D |
-  | `seg/ef.mjs`＋`seg/ef.py`＋`mcu/EF.tsx` | 段 E／F（s7–s11＋片尾卡 s12）：目前佔位 | 段 E／F |
+  | `seg/ef.mjs`＋`seg/ef.py`＋`mcu/EF.tsx` | 段 E／F（s7–s11＋片尾卡 s12）：12-11 已建（見下方「段 E／F」） | 段 E／F |
   | `src/components/three/HudTypeMcu.tsx`、`mcu/common.tsx`、`Hud.tsx`（kind `mc-` 轉 HudTypeMcu） | 2D 卡組裝／共用 | 不改 |
   | `run-v8.sh`、`label-object-check.mjs`＋`label-object-entry.ts`、`gap-pipes-check.sh`、`contact-sheet.py` | 照 T-3 | 不改 |
 - 2D 卡 kind：一律 `mc-<段>-*`（mc-ab-wsh、mc-ab-mcu、mc-cd-ph、mc-ef-co）；公司卡 kind 要以 `-co` 結尾（第 40 條檢查）。
@@ -49,3 +49,12 @@
     - 仍為取捨：周邊與接腳高亮「亮了留著」（三組會同時亮，但各自顏色），MCU 切入比「運算」晚 6 幀（洗衣機組回要先停滿 1 秒）。
   - 12-11 r2（雙審過，chk/AB.md r2 段）順修：MCU 切入 MC＝s3:calc−2（比 r1 提早 8 幀；主控要 10–15 幀，但洗衣機上蓋要在 G2+60 才蓋好，再早蓋 --gap 會判頁首空白 15 幀，組回後又要停滿 30 幀，所以只能提早 8 幀）；洗衣機組三 G2+42 起組回、上蓋晚 10 幀最後蓋上；推近 6 幀；導線架＋外接腳改金屬銀（needle）與黑塑封拉開；「指令來自控制板」G2+16→MC−2。
     - ① 左上小標白底框：不是樣式不一致，是小標白底在背後換成灰色桌面（MCU 推近鏡頭時）才看得出來；s4:start–+40 是段 A／B 的 MCU 畫面，但 s4 小標（照表操課）屬段 C／D 的 zoom。共用 Hud 樣式不改；建議段 C／D 把 s4 zoom 放在 s4:start+40（自己的站出現時）或維持現狀。
+- 段 E／F（s7–s11＋片尾卡 s12，第三位建模；12-11，27cf1e1）：只改 seg/ef.*、mcu/EF.tsx。
+  - 時間（無聲時間軸 56.13 秒）：s7 862–1008（fast@887 cheap@926 stby@952）、s8 1008–1121（car@1026 many@1065）、s9 1121–1234（nvt@1146 mcu@1178）、s10 1234–1392（scr@1252 dots@1291 lit@1343）、s11 1392–1570（kw@1410 send@1443 next@1488 drv@1514）、片尾卡 s12 1570–1684。動畫全部綁幕首／cue。
+  - 站 g（s7，一鏡慢推）：左＝直立手機＋拆開主機板（BGA 應用處理器、銅散熱片；資料點一圈飛快、fast 起發熱脈衝＋熱空氣 3 道往上越高越淡），右＝小綠板 MCU（LQFP）＋鈕扣電池（cheap 起慢資料點、stby 起電池→MCU 一兩顆慢電流點＋呼吸亮）。無數字。標籤「手機晶片：快、熱」start+2→cheap、「MCU：慢、省電」cheap+2→s8。2D 卡 mc-ef-cmp：快／熱／散熱 vs 慢／省電／待機久＋耗電曲線（高、跳 vs 低、平偶爾醒一下，只寫高／低）。
+  - 站 h（s8，一鏡）：汽車側面透視（半透明車殼、車窗、擋風玻璃、輪胎）；車窗 car-2 → 雨刷 car+12 → 座椅 car+26 → 引擎 car+40 各一顆 MCU 亮＋訊號點流到執行件（車窗玻璃降、雨刷擺、座椅前滑、引擎震）。標籤「各處都有 MCU」car+8→s9（不出現顆數）。2D 卡 mc-ef-car 四格同拍亮。出處「Arm、Embedded World」「示意動畫」。
+  - 站 i（s9，一鏡、卡片期間不換鏡）：展示台 MCU 慢轉，mcu-2 起亮。公司卡 mc-ef-co：public/logos/nuvoton.png（committed 版 582×76 官方原檔，34b998d）100% 不透明不改色，nvt-2 從右滑入 6 幀（只位移）、琥珀框亮到卡片收起（1122–1235，3.77 秒；新唐念到→收起 2.97 秒）；下排「台灣・新竹總部」「做：微控制器」（mcu 亮）。出處「新唐官網」。註：Brand.tsx 的 nuvoton 尺寸仍寫舊 960×119，本卡自己用 582:76 算寬，沒改 Brand.tsx（主控要統一再改）。
+  - 站 j（s10，兩鏡）：鏡一 start 停在洗衣機面板小螢幕（閃）40 幀→拉到「小螢幕＋手機」（手機 start+56 淡入，拉鏡中途太近會伸進 2D 卡），手機底部排線上一顆小驅動晶片微亮（懸念）；鏡二 start+78 放大像素格（6×4 像素、每像素紅綠藍三條、閘極線橫＋源極線直），start+80 起一次只亮一列掃描（6 幀／列），lit 起四列一起亮＋光子從子像素直直往上、越遠越淡。標籤「洗衣機小螢幕」start+2→+66、「RGB 子像素」start+80→s11。2D 卡 mc-ef-q：小螢幕→手機螢幕→紅綠藍子像素，lit 大問號彈跳。
+  - 站 k（s11，一鏡）：顯示面板（左）＋底邊 COF 軟板驅動晶片，next-2 起驅動晶片亮、next+4 訊號沿源極線往上；標籤「下一集：驅動晶片」next→s12（放面板下方，引線不穿件）。2D 卡 mc-ef-chat：打「MCU」→送出→「完整解說已傳給你 ✓」→「下一集：驅動晶片」橫條（drv 彈跳）。片尾卡 s12 照 T-2 定案參數（骨架已設，沒改）。
+  - 鏡位可用環境變數試 EF_G1／G2／H1／H2／I1／I2／J1–J4／K1／K2（"x,y,d,仰角"），預設即定案。注意：y 調小＝物件往上（頁首空白靠這個修）。
+  - 關卡（27cf1e1）：hook-gate 過、validate 0 error、layout-check 0 error（步調：s7 1 鏡 4.87 秒／標籤 2 張最短 2.07 秒；s8 1 鏡；s9 1 鏡；s10 2 鏡最短 2.60 秒、標籤最短 2.13 秒；s11 1 鏡）、card-overlap 0、label-object-check 全片 0／0／0、--gap 0 段、--pipes 0 條、tech-preflight --stage=tts 通過；公司卡第 40 條過。
