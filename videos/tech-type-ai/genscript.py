@@ -295,7 +295,7 @@ runs6 += [run(fl, at_off(FLOW0, 4 * (n % 2)), "s7:start", ramp=4) for n, fl in e
 runs6 += [run(f"uCoreGlow{g}", at_off(FLOW0, 6), "s7:start", ramp=6) for g in range(4)] + [run("uRdlGlow", FLOW0, "s7:start", ramp=6)]
 XT = {f"{c}{r}": a for c, r, _, _, _, a, _ in XI}; XT.update({f"{c}{r}e": b for c, r, _, _, _, _, b in XI}); XT.update(ga=GA, gb=GB, gc=GC, leg=FLOW0)
 P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}], "pace": {"maxShots": 3, "shotMin": 60},
- "shot": cut_drift("start", (R_["X"], 2.2, 41.5, 28), (R_["X"], float(os.environ.get("RY1", "-0.8")), float(os.environ.get("RD1", "32.0")), int(os.environ.get("RE1", "52"))), int(os.environ.get("RDUR", "55"))) + cut_drift(RSW, (U_["X"], float(os.environ.get("UY0", "0.8")), 35.0, 28), (U_["X"], float(os.environ.get("UY1", "-0.7")), float(os.environ.get("UD1", "31.6")), int(os.environ.get("UE1", "64"))), int(os.environ.get("UDUR", "135"))),
+ "shot": cut_drift("start", (R_["X"], 2.2, 41.5, 28), (R_["X"], float(os.environ.get("RY1", "-1.0")), float(os.environ.get("RD1", "35.0")), int(os.environ.get("RE1", "52"))), int(os.environ.get("RDUR", "55"))) + cut_drift(RSW, (U_["X"], float(os.environ.get("UY0", "0.8")), 35.0, 28), (U_["X"], float(os.environ.get("UY1", "-0.7")), float(os.environ.get("UD1", "31.6")), int(os.environ.get("UE1", "64"))), int(os.environ.get("UDUR", "135"))),
  "run": runs6,
  "labels": [lab("uHbm", "晶粒＋HBM 並排", "Die with HBM beside it", "amber", RSW, at_off(GC, -2), xy=[540, 330]),
             lab("uInt", "底座：中介層＋載板", "Base: interposer and substrate", "amber", GC, "s7:start+14", xy=[540, 330])],

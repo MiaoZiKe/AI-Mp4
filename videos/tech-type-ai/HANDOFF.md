@@ -118,6 +118,6 @@
     - 關卡全 0：validate、layout-check（0 error／8 warning）、card-overlap、hook-gate、label-object-check（--until 1800、--gap、--pipes）。silent-timeline 沒跑（以 v2 timeline 為準）。
   - 12-11 r2（主控續做）：程式門檻落地——make-tech 音高 126–136 Hz、`--allow-pitch` 移除（給了直接報錯）、tech-preflight 音高 110–150→126–136、tts-gate-take.sh 停用；
     pace-check 新增 `--profile=v9`（atempo 固定 1.12±0.01、字速只記錄、另跑 layout-check「步調」不看 asOf）；run-v8.sh 改 PACE_PROFILE=v9、post 沒給 --atempo 自動帶 1.12。用 v2（4e731aa、atempo 1.17）校準：v9 判不過（atempo、步調 59 處）。
-    s6 加速卡組回看得到：start 起拆開（8 幀）→ RSW−32 起組回 → 約 RSW−18 實心合體停 ≥0.5 秒才切封裝；同一鏡從拆開側視一路推向封裝（RY1／RD1／RE1／RDUR 可試）。封裝組回停 1.27 秒不變。
+    s6 加速卡組回看得到：start 起拆開（8 幀）→ RSW−32 起組回 → 約 RSW−18 實心合體停 ≥0.5 秒才切封裝；同一鏡從拆開側視一路推向封裝（RY1／RD1／RE1／RDUR 可試；d 32 時加速卡左右出框，定案 d 35、y −1.0）。封裝組回停 1.27 秒不變。
     關卡（以 HEAD v2 時間軸在暫存 slug 跑，因工作目錄 timeline 是重配中的試抽）：layout-check 0 error、label-object-check 三段 0、card-overlap 0、validate 0、hook-gate 過、pace v9（1.12）過。重配 post 後要用新時間軸重跑 layout-check／label-object-check（s8 光纖鏡頭綁 custom+12，custom 離幕首 <63 幀就會 <75）。
 
