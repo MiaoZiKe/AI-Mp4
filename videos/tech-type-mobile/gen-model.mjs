@@ -47,6 +47,7 @@ const materials = {
   ind: M("std", "indC", { rough: 0.4, metal: 0.5, env: 0.5 }), cap: M("std", "capC", { rough: 0.3, metal: 0.8, env: 0.6 }), capB: M("std", "capB", { rough: 0.5, metal: 0.1 }),
   shield: M("std", "shieldC", { rough: 0.25, metal: 0.9, env: 0.8, tex: "brushed", texScale: 1 }), tim: M("phys", "timC", { rough: 0.6, metal: 0, opacity: 0.85 }),
   btb: M("std", "btbC", { rough: 0.5, metal: 0.2 }), plast: M("std", "plastC", { rough: 0.6, metal: 0 }), flash: M("std", "flashC", { rough: 0.3, metal: 0, emissive: "flashC", ei: 0.2 }),
+  vignette: M("std", "floorC", { rough: 0.9, metal: 0, opacity: 0.22 }), shadow: M("std", "dark", { rough: 1, metal: 0, opacity: 0.16 }),
   powDot: glowM("powC", 0.95, 1.0), sigDot: glowM("sigC", 0.95, 1.0), socGlow: glowM("socGlowC", 0.55, 1.2), sock: M("std", "sockC", { rough: 0.6, metal: 0.1 }),
 };
 
@@ -92,7 +93,9 @@ const BTB = (id, layer, cx, cz, w, d, y0) => {
 const AX = 0, PL = 16, PW = 7.6, PR = 0.95;
 // 桌面（背景層）
 LAY("aDesk", [40, 24, AX, 0], true);
-BOX("aDeskTop", "aDesk", AX - 22, AX + 22, -2.6, -2.5, -12, 10, "desk");
+BOX("aDeskTop", "aDesk", AX - 30, AX + 30, -0.16, -0.1, -20, 20, "desk");                    // 地面
+for (let k = 0; k < 6; k++) RINGF(`aDeskVig${k}`, "aDesk", AX, 0, 24 + k * 5, 18 + k * 4, -0.1 + k * 0.0005, -0.099 + k * 0.0005, 8 + k * 2, 30, "vignette");   // 地面微漸層：往外一圈圈略暗（同一灰階、低不透明度）
+for (let k = 0; k < 4; k++) SLAB(`aShadow${k}`, "aDesk", AX + 0.25, -0.25, PL + 1.6 - k * 0.5, PW + 1.6 - k * 0.5, -0.088 + k * 0.004, -0.086 + k * 0.004, PR + 0.6 - k * 0.15, "shadow");   // 落影：四層半透明疊出柔邊
 
 // ── 螢幕模組（最下層）：前玻璃、OLED 面板、折到背面的軟排線＋接頭、前鏡頭挖孔、聽筒開孔 ──
 LAY("aScreen", [16, 7.6, AX, 0]);
@@ -140,9 +143,10 @@ BOX("aSocMold", "aBoard", SOC[0] - 0.55, SOC[0] + 0.55, BY + 0.06, BY + 0.17, SO
   for (let i = 0; i < n; i++) { const u = -h + (2 * h * i) / (n - 1); pts.push([SOC[0] + u, BY + 0.115, SOC[1] - h], [SOC[0] + u, BY + 0.115, SOC[1] + h]); if (i > 0 && i < n - 1) pts.push([SOC[0] - h, BY + 0.115, SOC[1] + u], [SOC[0] + h, BY + 0.115, SOC[1] + u]); }
   PA("aPopBall", "aBoard", "sphere", [0.055], pts, "solder");
 }
-BOX("aDramSub", "aBoard", SOC[0] - SOCW / 2, SOC[0] + SOCW / 2, BY + 0.17, BY + 0.22, SOC[1] - SOCW / 2, SOC[1] + SOCW / 2, "sub");
-BOX("aDramTop", "aBoard", SOC[0] - SOCW / 2 + 0.05, SOC[0] + SOCW / 2 - 0.05, BY + 0.22, BY + 0.36, SOC[1] - SOCW / 2 + 0.05, SOC[1] + SOCW / 2 - 0.05, "dram");
-VC("aDramPin1", "aBoard", 0.07, BY + 0.36, BY + 0.37, "seam", { x: SOC[0] - 0.62, z: SOC[1] + 0.62 });
+const DW = SOCW - 0.18;   // 上層 LPDDR 封裝略小於下層 SoC 封裝，露出下層基板邊與層間錫球
+BOX("aDramSub", "aBoard", SOC[0] - DW / 2, SOC[0] + DW / 2, BY + 0.17, BY + 0.22, SOC[1] - DW / 2, SOC[1] + DW / 2, "sub");
+BOX("aDramTop", "aBoard", SOC[0] - DW / 2 + 0.05, SOC[0] + DW / 2 - 0.05, BY + 0.22, BY + 0.4, SOC[1] - DW / 2 + 0.05, SOC[1] + DW / 2 - 0.05, "dram");
+VC("aDramPin1", "aBoard", 0.07, BY + 0.4, BY + 0.41, "seam", { x: SOC[0] - 0.55, z: SOC[1] + 0.55 });
 // PMIC＋四顆電感＋輸出電容
 PKG("aPmic", "aBoard", AX + 1.35, -2.25, 0.95, 0.95, BY, 0.11);
 for (let i = 0; i < 4; i++) {
@@ -185,6 +189,7 @@ const TR = {
   disp: [[SOC[0] + 0.85, 0.05], [AX + 4.35, 0.05], [AX + 4.35, 1.3], [AX + 6.95, 1.3], [AX + 6.95, 1.35]],
   cam: [[SOC[0] + 0.3, SOC[1] - 0.85], [SOC[0] + 0.3, -1.3], [AX + 4.6, -1.3], [AX + 4.6, -1.55]],
   pmic: [[AX + 1.35, -1.77], [AX + 1.35, -0.6], [SOC[0] - 0.85, -0.6]],
+  batt: [[AX + 0.3, -0.45], [AX + 0.3, -2.25], [AX + 0.87, -2.25]],
 };
 for (const [k, pts] of Object.entries(TR)) pts.slice(1).forEach(([x1, z1], i) => {
   const [x0, z0] = pts[i];
@@ -192,7 +197,7 @@ for (const [k, pts] of Object.entries(TR)) pts.slice(1).forEach(([x1, z1], i) =>
 });
 // 主晶片發光（脈動）的光暈片：疊在 LPDDR 頂面上方一點
 LAY("aSocHalo", [2, 2, SOC[0], SOC[1]]);
-SLAB("aSocHaloS", "aSocHalo", SOC[0], SOC[1], SOCW + 0.5, SOCW + 0.5, BY + 0.37, BY + 0.38, 0.35, "socGlow");
+RINGF("aSocHaloS", "aSocHalo", SOC[0], SOC[1], SOCW + 0.36, SOCW + 0.36, BY + 0.04, BY + 0.16, 0.2, 0.16, "socGlow");   // 發光框：圍在下層 SoC 封裝外緣（上層記憶體保持深色看得出疊層）
 
 // ── 屏蔽罩上蓋＋導熱墊（先拆蓋才見晶片）──
 LAY("aShLid", [3.8, 4.5, AX + 2.55, -0.75]);
@@ -233,17 +238,20 @@ VC("aBkMic", "aBack", 0.05, 1.18, 1.19, "rubber", { x: AX + 6.95, z: -0.75 });
 
 // ── 動作 ──
 const SY = BY + 0.42;
-actions.aSocGlow = { type: "pulse", parts: ["aSocHaloS", "aDramTop"], color: "socGlowC", glow: 1.0, freq: 1.1, halo: 2.2, at: { layer: "aBoard", p: [SOC[0], SY, SOC[1]] } };
-const flowOf = (k, color = "sigC", rate = 0.7, n = 4) => ({ type: "flow", layer: "aBoard", path: TR[k].map(([x, z]) => [R2(x), R2(BY + 0.07), R2(z)]), n, size: 0.17, shape: "dot", rate, color, track: false, rim: "#0B1026", rimScale: 1.35 });
-actions.aSocWave = { type: "wave", from: { layer: "aBoard", p: [SOC[0], BY + 0.4, SOC[1]] }, dir: [0, 1, 0], reach: 0.1, count: 3, r0: 1.1, spread: 28, rate: 0.7, color: "socGlowC", width: 0.12 };   // 主晶片向外一圈圈亮環（示意「管全部」）
+actions.aSocGlow = { type: "pulse", parts: ["aSocHaloS"], color: "socGlowC", glow: 1.0, freq: 1.1, halo: 1.6, at: { layer: "aBoard", p: [SOC[0], BY + 0.1, SOC[1]] } };
+// 訊號點（資料）：每條走線 2 顆、點小（0.12），沿自己的走線到螢幕接頭／相機接頭／射頻收發器／UFS；電（金點）沿電池→PMIC→SoC 的銅線
+const flowOf = (k, color = "sigC", rate = 1.4, n = 2) => ({ type: "flow", layer: "aBoard", path: TR[k].map(([x, z]) => [R2(x), R2(BY + 0.05), R2(z)]), n, size: 0.12, shape: "dot", rate, color, track: false, rim: "#0B1026", rimScale: 1.35 });
+actions.aSocWave = { type: "wave", from: { layer: "aBoard", p: [SOC[0], BY + 0.42, SOC[1]] }, dir: [0, 1, 0], reach: 0.1, count: 3, r0: 1.1, spread: 28, rate: 0.7, color: "flashC", width: 0.1 };   // 主晶片向外一圈圈亮環（示意；白金色，和銅走線區隔）
 actions.aSigUfs = flowOf("ufs"); actions.aSigRf = flowOf("rf"); actions.aSigDisp = flowOf("disp"); actions.aSigCam = flowOf("cam");
-actions.aPowPmic = { ...flowOf("pmic", "powC", 0.6, 3) };
-actions.aPowBatt = { type: "flow", layer: "aBoard", path: [[AX - 0.3, 0.68, -0.2], [AX + 0.3, 0.68, -0.2], [AX + 0.3, BY + 0.07, -0.2], [AX + 0.3, BY + 0.07, -2.25], [AX + 0.85, BY + 0.07, -2.25]], n: 3, size: 0.13, shape: "dot", rate: 0.6, color: "powC", track: false, rim: "#0B1026", rimScale: 1.35 };   // 電池排線 → 電池接頭 → PMIC（s1 電池與主機板同層不動，放在 aBoard 層）
+actions.aPowBatt = flowOf("batt", "powC", 1.2, 2); actions.aPowPmic = flowOf("pmic", "powC", 1.2, 2);
+// 終點到達亮起
+const hit = (parts, color = "sigC") => ({ type: "pulse", parts, color, glow: 0.9, freq: 1.6, halo: 0.7 });
+actions.aHitDisp = hit(["aBtbDispB"]); actions.aHitCam = hit(["aBtbCamB"]); actions.aHitRf = hit(["aRfxTop"]); actions.aHitUfs = hit(["aUfsTop"]); actions.aHitPmic = hit(["aPmicTop"], "powC");
 
 info.A = { X: AX, SOC, BY, PHONE: { L: PL, W: PW }, CAM: cam(AX + 1, 0.6, 0, 30, 48),
   EXPLODE_ORDER: ["aBack", "aCoil", "aCam", "aShLid", "aBoard", "aBatt", "aFrame", "aScreen"], _說明: "沿 Y（厚度方向）由上到下：背蓋→石墨片與線圈→相機→（屏蔽罩上蓋）→主機板與電池（同層並排）→中框→螢幕" };
 Object.assign(anchors, {
-  aSoc: A("aBoard", [SOC[0], BY + 0.4, SOC[1]], 0, -120), aPmic: A("aBoard", [AX + 1.35, BY + 0.12, -2.25], -60, 110), aRf: A("aBoard", [AX + 5.1, BY + 0.11, 2.25], 60, 110),
+  aSoc: A("aBoard", [SOC[0], BY + 0.4, SOC[1]], 0, -120), aDram: A("aBoard", [SOC[0] + 0.3, BY + 0.4, SOC[1] - 0.3], 0, -120), aPmic: A("aBoard", [AX + 1.35, BY + 0.12, -2.25], -60, 110), aRf: A("aBoard", [AX + 5.1, BY + 0.11, 2.25], 60, 110),
   aFem: A("aBoard", [AX + 2.2, BY + 0.14, 2.55], 0, 110), aUfs: A("aBoard", [AX + 5.2, BY + 0.15, 0.55], 80, -90), aShFrame: A("aBoard", [AX + 0.7, BY + 0.45, -0.75], -80, -90),
   aFeed: A("aBoard", [AX + 7.35, BY + 0.14, 2.75], 80, 90), aBoard: A("aBoard", [AX + 6.0, BY, 2.9], 80, 100),
   aBatt: A("aBatt", [AX - 3.9, 0.87, 0], 0, -110), aFrame: A("aFrame", [AX - 7.0, 1.02, PW / 2], -60, 100), aScreen: A("aScreen", [AX - 5.0, 0.2, PW / 2 - 0.2], -60, 110),

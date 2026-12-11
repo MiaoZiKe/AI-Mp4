@@ -146,14 +146,14 @@
   "theme": "dark",
   "schematic": {
    "text": "",
-   "zh": "示意動畫"
+   "zh": "示意圖，非實物比例"
   },
   "maxLabels": 4,
   "smallPx": 30,
   "crosshair": false,
   "layout": "fill",
-  "scanBand": 0.3,
-  "scanLines": 0.3
+  "scanBand": 0,
+  "scanLines": 0
  },
  "cover": {
   "title": [
@@ -222,16 +222,16 @@
       "at": "start-30",
       "dur": 1,
       "x": 0.0,
-      "y": 1.0,
-      "d": 47.0,
+      "y": 1.6,
+      "d": 42.7,
       "elev": 58
      },
      {
       "at": "prev",
       "dur": 100,
       "x": 0.6,
-      "y": 1.0,
-      "d": 43.71,
+      "y": 1.6,
+      "d": 39.711,
       "elev": 60
      }
     ],
@@ -250,38 +250,68 @@
      },
      {
       "id": "aSigDisp",
-      "at": "all",
-      "ramp": 8,
+      "at": "all-21",
+      "ramp": 6,
       "until": "s2:start"
      },
      {
       "id": "aSigCam",
-      "at": "all",
-      "ramp": 8,
+      "at": "all-15",
+      "ramp": 6,
       "until": "s2:start"
      },
      {
       "id": "aSigRf",
-      "at": "all",
-      "ramp": 8,
+      "at": "all-9",
+      "ramp": 6,
       "until": "s2:start"
      },
      {
       "id": "aSigUfs",
-      "at": "all",
-      "ramp": 8,
+      "at": "all-3",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "aHitDisp",
+      "at": "all+0",
+      "ramp": 4,
+      "until": "s2:start"
+     },
+     {
+      "id": "aHitCam",
+      "at": "all+6",
+      "ramp": 4,
+      "until": "s2:start"
+     },
+     {
+      "id": "aHitRf",
+      "at": "all+12",
+      "ramp": 4,
+      "until": "s2:start"
+     },
+     {
+      "id": "aHitUfs",
+      "at": "all+18",
+      "ramp": 4,
       "until": "s2:start"
      },
      {
       "id": "aPowBatt",
-      "at": "all",
-      "ramp": 8,
+      "at": "phone+12",
+      "ramp": 6,
       "until": "s2:start"
      },
      {
       "id": "aPowPmic",
-      "at": "all",
-      "ramp": 8,
+      "at": "phone+22",
+      "ramp": 6,
+      "until": "s2:start"
+     },
+     {
+      "id": "aHitPmic",
+      "at": "phone+30",
+      "ramp": 4,
       "until": "s2:start"
      }
     ],
@@ -289,7 +319,7 @@
      {
       "part": "aSoc",
       "text": "主晶片（示意）",
-      "en": "Main chip (SoC)",
+      "en": "SoC + memory on top",
       "color": "amber",
       "at": "phone",
       "until": "s1:end-3",
@@ -298,9 +328,44 @@
        300,
        1345
       ]
+     },
+     {
+      "part": "aPmic",
+      "text": "PMIC（示意）",
+      "en": "Power IC",
+      "color": "amber",
+      "at": "phone+12",
+      "until": "s1:end-3",
+      "cut": true,
+      "xy": [
+       800,
+       1345
+      ]
      }
     ],
-    "overlay": [],
+    "overlay": [
+     {
+      "type": "legend",
+      "at": "phone+20",
+      "until": "s1:end-3",
+      "avoid": false,
+      "x": 70,
+      "y": 570,
+      "cols": 1,
+      "colW": 110,
+      "size": 30,
+      "items": [
+       {
+        "text": "資料",
+        "swatch": "sigC"
+       },
+       {
+        "text": "電",
+        "swatch": "powC"
+       }
+      ]
+     }
+    ],
     "shift": [
      {
       "layer": "aBack",
@@ -319,32 +384,25 @@
      {
       "layer": "aShLid",
       "at": "s1:start-40",
-      "until": "s1:done",
+      "until": "s2:start",
       "dur": 1,
-      "dy": 1.6,
+      "dy": 2.2,
       "dz": -2.4
      },
      {
       "layer": "aShLid",
-      "at": "s1:done",
+      "at": "s1:start-6",
       "until": "s2:start",
-      "dur": 1,
-      "dy": 1.6,
-      "dz": -2.4
+      "dur": 22,
+      "dy": 3.0,
+      "dz": -2.2
      },
      {
       "layer": "aShLid",
-      "at": "s1:done",
-      "until": "s2:start",
-      "dur": 20,
-      "dy": 2.4
-     },
-     {
-      "layer": "aShLid",
-      "at": "s1:done+6",
+      "at": "s1:start+6",
       "until": "s2:start",
       "opacity": 0,
-      "dur": 8
+      "dur": 16
      }
     ]
    },
@@ -410,10 +468,10 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 1.2,
-      "y": 0.2,
-      "d": 30.0,
-      "elev": 50
+      "x": 0.0,
+      "y": 1.6,
+      "d": 42.7,
+      "elev": 58
      }
     ],
     "run": [
@@ -500,10 +558,10 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 1.2,
-      "y": 0.2,
-      "d": 30.0,
-      "elev": 50
+      "x": 0.0,
+      "y": 1.6,
+      "d": 42.7,
+      "elev": 58
      }
     ],
     "run": [
@@ -571,10 +629,10 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 1.2,
-      "y": 0.2,
-      "d": 30.0,
-      "elev": 50
+      "x": 0.0,
+      "y": 1.6,
+      "d": 42.7,
+      "elev": 58
      }
     ],
     "run": [
@@ -667,10 +725,10 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 1.2,
-      "y": 0.2,
-      "d": 30.0,
-      "elev": 50
+      "x": 0.0,
+      "y": 1.6,
+      "d": 42.7,
+      "elev": 58
      }
     ],
     "run": [
@@ -748,10 +806,10 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 1.2,
-      "y": 0.2,
-      "d": 30.0,
-      "elev": 50
+      "x": 0.0,
+      "y": 1.6,
+      "d": 42.7,
+      "elev": 58
      }
     ],
     "run": [
@@ -829,10 +887,10 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 1.2,
-      "y": 0.2,
-      "d": 30.0,
-      "elev": 50
+      "x": 0.0,
+      "y": 1.6,
+      "d": 42.7,
+      "elev": 58
      }
     ],
     "run": [
@@ -899,10 +957,10 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 1.2,
-      "y": 0.2,
-      "d": 30.0,
-      "elev": 50
+      "x": 0.0,
+      "y": 1.6,
+      "d": 42.7,
+      "elev": 58
      }
     ],
     "run": [
@@ -974,10 +1032,10 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 1.2,
-      "y": 0.2,
-      "d": 30.0,
-      "elev": 50
+      "x": 0.0,
+      "y": 1.6,
+      "d": 42.7,
+      "elev": 58
      }
     ],
     "run": [
@@ -1047,10 +1105,10 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 1.2,
-      "y": 0.2,
-      "d": 30.0,
-      "elev": 50
+      "x": 0.0,
+      "y": 1.6,
+      "d": 42.7,
+      "elev": 58
      }
     ],
     "run": [

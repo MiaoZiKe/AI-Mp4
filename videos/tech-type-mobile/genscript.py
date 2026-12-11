@@ -131,28 +131,34 @@ P = {}
 AX = INFO["A"]["X"]
 
 # ═════ 段落 A：s1 鉤子（接上集＋3 秒抓目光）═════
-# 第 0 幀：手機背面朝上、背蓋與線圈石墨片已沿 Y 軸掀開（剖開）、屏蔽罩上蓋微抬露出主晶片；主晶片發光脈動＋亮環向外擴散；
-# 念到「流程走完」屏蔽罩上蓋再抬高（看清整顆主晶片）；念到「手機那顆」標主晶片；念到「管全部」訊號點從主晶片沿走線跑向螢幕、相機、射頻、儲存，電從電池經 PMIC 進來。
-# 剖開：背蓋（連同內側石墨片、線圈）已拿掉；屏蔽罩上蓋抬起退到後方，露出主晶片。念到「流程走完」上蓋再往上飛走淡出（揭開）。
+# 第 0 幀：剖開的手機（背蓋連同內側石墨片、線圈已拿掉）、屏蔽罩上蓋已在往上往後飛離（f0 就在動，f22 前淡出完）；主晶片外框發光脈動（上層記憶體保持深色，看得出疊層）。
+# 念到「手機那顆」標主晶片＋亮環往外擴；+20 幀起資料點（青）分四條走線錯開 6 幀出發，到螢幕接頭／相機接頭／射頻收發器／UFS 時終點亮起；
+# +12 幀起電（金）從電池排線→電池接頭→PMIC→主晶片，標「PMIC（示意）」；右下小圖例「資料／電」。第 2 輪（12-11 審查 A-art／A-mech 必改 1–6）。
 for lay_ in ("aBack", "aCoil"): VIS.append(hid(lay_, T0, "s2:start", 1))
-move("aShLid", T0, "s1:done", 1, dy=1.6, dz=-2.4)
-move("aShLid", "s1:done", "s2:start", 1, dy=1.6, dz=-2.4)
-move("aShLid", "s1:done", "s2:start", 20, dy=2.4)
-VIS.append(hid("aShLid", "s1:done+6", "s2:start", 8))
+move("aShLid", T0, "s2:start", 1, dy=2.2, dz=-2.4)              # 起始：已抬離框、退到後方（不擋主晶片）
+move("aShLid", "s1:start-6", "s2:start", 22, dy=3.0, dz=-2.2)   # 第 0 幀前 6 幀就開始往上往後飛
+VIS.append(hid("aShLid", "s1:start+6", "s2:start", 16))          # f6–f22 淡出
 LX, LY = int(os.environ.get("LX", "300")), int(os.environ.get("LY", "1345"))
-SX, SY, SD = float(os.environ.get("SX", "0")), float(os.environ.get("SY", "1.0")), float(os.environ.get("SD", "47"))
+PX, PY = int(os.environ.get("PX", "800")), int(os.environ.get("PY", "1345"))
+GX, GY = int(os.environ.get("GX", "70")), int(os.environ.get("GY", "570"))
+SX, SY, SD = float(os.environ.get("SX", "0")), float(os.environ.get("SY", "1.6")), float(os.environ.get("SD", "42.7"))
+SIG = [("aSigDisp", "aHitDisp"), ("aSigCam", "aHitCam"), ("aSigRf", "aHitRf"), ("aSigUfs", "aHitUfs")]
+TRAVEL = 21   # 走線一趟約 21 幀（rate 1.4）
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "shot": [shot("start-30", AX + SX, SY, SD, 58, 1), shot("prev", AX + SX + 0.6, SY, SD, 60, 100)],
- "run": [run("aSocGlow", "start-30", "s2:start"), run("aSocWave", "phone", "s2:start", 10),
-         run("aSigDisp", "all", "s2:start", 8), run("aSigCam", "all", "s2:start", 8), run("aSigRf", "all", "s2:start", 8), run("aSigUfs", "all", "s2:start", 8),
-         run("aPowBatt", "all", "s2:start", 8), run("aPowPmic", "all", "s2:start", 8)],
- "labels": [lab("aSoc", "主晶片（示意）", "Main chip (SoC)", "amber", "phone", "s1:end-3", xy=[LX, LY])],
- "overlay": []}
+ "run": [run("aSocGlow", "start-30", "s2:start"), run("aSocWave", "phone", "s2:start", 10)]
+        + [run(a_, f"all-{TRAVEL - 6 * k}", "s2:start", 6) for k, (a_, _) in enumerate(SIG)]
+        + [run(h_, f"all+{6 * k}", "s2:start", 4) for k, (_, h_) in enumerate(SIG)]
+        + [run("aPowBatt", "phone+12", "s2:start", 6), run("aPowPmic", "phone+22", "s2:start", 6), run("aHitPmic", "phone+30", "s2:start", 4)],
+ "labels": [lab("aSoc", "主晶片（示意）", "SoC + memory on top", "amber", "phone", "s1:end-3", xy=[LX, LY]),
+            lab("aPmic", "PMIC（示意）", "Power IC", "amber", "phone+12", "s1:end-3", xy=[PX, PY])],
+ "overlay": [{"type": "legend", "at": "phone+20", "until": "s1:end-3", "avoid": False, "x": GX, "y": GY, "cols": 1, "colW": 110, "size": 30,
+              "items": [{"text": "資料", "swatch": "sigC"}, {"text": "電", "swatch": "powC"}]}]}
 
 # ═════ 段落 B–H：佔位（只有鏡頭；送審過了才做）═════
 for sid_ in ["s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"]:
     P[sid_] = {"zoom": [{"to": next(s["beat"] for s in scenes if s["id"] == sid_), "at": CC, "dur": 1}],
-               "shot": [shot("start", AX + 1.2, 0.2, 30.0, 50, 1)], "run": [run("aSocGlow", "start", f"s{int(sid_[1:]) + 1}:start")], "labels": [], "overlay": [], "_佔位": "段落 B–H 尚未製作"}
+               "shot": [shot("start", AX + SX, SY, SD, 58, 1)], "run": [run("aSocGlow", "start", f"s{int(sid_[1:]) + 1}:start")], "labels": [], "overlay": [], "_佔位": "段落 B–H 尚未製作"}
 
 _tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.path.exists(_tp) else {}
 for sid_, v_ in P.items():
@@ -175,7 +181,7 @@ out = {"slug": SLUG, "title": "IC 種類第 1 集：手機晶片（科技透明�
        "_開場": "Andy 12-11 六點：s1 接上一集（IC-9 晶片量產），第一句是提問；第 0 幀剖開的手機＋主晶片發光＋封面大字",
        "channel": {"name": "科技透明圈", "tag": "IC 種類：手機晶片", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
        "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"},
-       "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0.3, "scanLines": 0.3},
+       "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意圖，非實物比例"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0, "scanLines": 0},
        "cover": {"title": ["一顆晶片憑什麼", "管整支手機？"], "sub": "", "frame": 0}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
 
