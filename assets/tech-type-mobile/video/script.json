@@ -27,6 +27,7 @@
   "model": "gemini-2.5-flash-preview-tts",
   "mode": "take",
   "profile": "tech-b",
+  "_說明句": "12-11 Andy 選定 take-20261211-045912-f0146.3（用 tech-b 說明句錄的那抽），所以設定照錄音當時的 tech-b（快取雜湊一致）",
   "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
  },
  "hud": {
@@ -456,14 +457,14 @@
      },
      {
       "layer": "aBack",
-      "at": "s2:start+52",
+      "at": "s2:start+78",
       "until": "s3:start+55",
       "opacity": 0.12,
       "dur": 8
      },
      {
       "layer": "aCoil",
-      "at": "s2:start+52",
+      "at": "s2:start+78",
       "until": "s3:start+55",
       "opacity": 0.06,
       "dur": 8
@@ -563,14 +564,14 @@
      {
       "layer": "pDram",
       "at": "s1:start-40",
-      "until": "s4:stack-7",
+      "until": "s4:start+75",
       "dur": 7,
       "dy": 4.2
      },
      {
       "layer": "pBall",
       "at": "s1:start-40",
-      "until": "s4:stack-7",
+      "until": "s4:start+75",
       "dur": 7,
       "dy": 4.2
      },
@@ -1024,9 +1025,9 @@
      }
     ]
    },
-   "durationSec": 3.82,
-   "holdSec": 0.55,
-   "pauseAfter": 0.55
+   "durationSec": 4.12,
+   "holdSec": 0.85,
+   "pauseAfter": 0.85
   },
   {
    "id": "s2",
@@ -1071,7 +1072,8 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "聯發科、Arm 官網",
+    "聯發科官網：天璣產品頁",
+    "Arm 官網：智慧型手機方案",
     "示意動畫"
    ],
    "props": {
@@ -1092,20 +1094,12 @@
       "elev": 38
      },
      {
-      "at": "net-6",
-      "dur": 30,
+      "at": "start+75",
+      "dur": 40,
       "x": 0.0,
       "y": 2.0,
       "d": 42.5,
       "elev": 46
-     },
-     {
-      "at": "one+8",
-      "dur": 30,
-      "x": 0.0,
-      "y": 2.6,
-      "d": 41.0,
-      "elev": 38
      }
     ],
     "run": [
@@ -1119,6 +1113,12 @@
       "id": "aSocWave",
       "at": "one",
       "ramp": 10,
+      "until": "s3:start"
+     },
+     {
+      "id": "aFloat",
+      "at": "start+20",
+      "ramp": 20,
       "until": "s3:start"
      },
      {
@@ -1149,50 +1149,38 @@
     "labels": [
      {
       "part": "aBack",
-      "text": "背蓋",
-      "en": "Back cover",
+      "text": "上組：背蓋（含線圈、石墨片）",
+      "en": "Top group: back cover",
       "color": "amber",
-      "at": "start+4",
-      "until": "start+49",
+      "at": "start+16",
+      "until": "start+76",
       "cut": true,
       "xy": [
-       200,
-       700
-      ]
-     },
-     {
-      "part": "aBoard",
-      "text": "主機板＋電池",
-      "en": "Board + battery",
-      "color": "amber",
-      "at": "start+55",
-      "until": "start+100",
-      "cut": true,
-      "xy": [
-       252,
+       500,
        1180
       ]
      },
      {
-      "part": "aFrame",
-      "text": "中框",
-      "en": "Mid-frame",
+      "part": "aBoard",
+      "text": "下組：主機板＋電池＋相機",
+      "en": "Bottom group: board layer",
       "color": "amber",
-      "at": "start+106",
+      "at": "start+82",
       "until": "s3:start+4",
       "cut": true,
       "xy": [
-       200,
+       500,
        1180
       ]
      }
     ],
     "overlay": []
    },
-   "durationSec": 5.12,
-   "holdSec": 0.55,
+   "durationSec": 5.42,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s3",
@@ -1267,20 +1255,12 @@
       "elev": 38
      },
      {
-      "at": "desk+12",
-      "dur": 14,
+      "at": "start+75",
+      "dur": 1,
       "x": 60.0,
       "y": -4.6,
       "d": 62.0,
       "elev": 68
-     },
-     {
-      "at": "near",
-      "dur": 60,
-      "x": 60.0,
-      "y": -4.6,
-      "d": 58.28,
-      "elev": 70
      }
     ],
     "run": [
@@ -1335,25 +1315,12 @@
     ],
     "labels": [
      {
-      "part": "aScreen",
-      "text": "螢幕模組",
-      "en": "Display module",
-      "color": "amber",
-      "at": "start+10",
-      "until": "start+55",
-      "cut": true,
-      "xy": [
-       230,
-       1250
-      ]
-     },
-     {
       "part": "dDie",
       "text": "晶粒分區（示意）",
       "en": "Die floor plan",
       "color": "amber",
-      "at": "acct-2",
-      "until": "acct+43",
+      "at": "acct+8",
+      "until": "acct+68",
       "cut": true,
       "xy": [
        540,
@@ -1365,8 +1332,8 @@
       "text": "共用快取（示意）",
       "en": "Shared cache",
       "color": "amber",
-      "at": "near-4",
-      "until": "near+41",
+      "at": "near-10",
+      "until": "s4:start-8",
       "cut": true,
       "xy": [
        540,
@@ -1408,10 +1375,11 @@
      }
     ]
    },
-   "durationSec": 7.05,
-   "holdSec": 0.55,
+   "durationSec": 7.35,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s4",
@@ -1446,7 +1414,8 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "台積電 InFO 官網、專利",
+    "NXP 官網部落格：PoP 封裝",
+    "美國專利 US8896126",
     "示意動畫"
    ],
    "props": {
@@ -1467,7 +1436,7 @@
       "elev": 16.0
      },
      {
-      "at": "stack-11",
+      "at": "start+75",
       "dur": 12,
       "x": 120,
       "y": 1.45,
@@ -1550,7 +1519,7 @@
       "en": "Memory package + edge balls",
       "color": "amber",
       "at": "start",
-      "until": "stack-11",
+      "until": "start+60",
       "cut": true,
       "xy": [
        540,
@@ -1559,27 +1528,14 @@
      },
      {
       "part": "pSoc",
-      "text": "主晶片封裝（剖面）",
-      "en": "SoC package, cut view",
+      "text": "主晶片封裝＋凸塊（剖面示意）",
+      "en": "SoC package + bumps, cut view",
       "color": "amber",
-      "at": "stack-5",
-      "until": "stack+40",
+      "at": "start+72",
+      "until": "s5:start-3",
       "cut": true,
       "xy": [
-       620,
-       1060
-      ]
-     },
-     {
-      "part": "pBump",
-      "text": "凸塊＋填膠（示意）",
-      "en": "Bumps + underfill",
-      "color": "amber",
-      "at": "stack+46",
-      "until": "stack+91",
-      "cut": true,
-      "xy": [
-       540,
+       600,
        1060
       ]
      }
@@ -1633,10 +1589,11 @@
      }
     ]
    },
-   "durationSec": 5.51,
-   "holdSec": 0.55,
+   "durationSec": 5.81,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s5",
@@ -1696,7 +1653,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "Arm 官網",
+    "Arm 官網：big.LITTLE 技術說明",
     "示意動畫"
    ],
    "props": {
@@ -1717,19 +1674,11 @@
       "elev": 44.0
      },
      {
-      "at": "game",
+      "at": "start+75",
       "dur": 60,
       "x": 60,
       "y": -2.8,
       "d": 54.32,
-      "elev": 44.0
-     },
-     {
-      "at": "aide-10",
-      "dur": 50,
-      "x": 60,
-      "y": -2.8,
-      "d": 53.2,
       "elev": 44.0
      }
     ],
@@ -1802,7 +1751,7 @@
       "en": "Big cores: few, large",
       "color": "amber",
       "at": "size",
-      "until": "size+45",
+      "until": "size+60",
       "cut": true,
       "xy": [
        540,
@@ -1814,25 +1763,12 @@
       "text": "小核叢集（示意）",
       "en": "Little cores: many, small",
       "color": "amber",
-      "at": "social+44",
-      "until": "social+89",
+      "at": "social+40",
+      "until": "social+100",
       "cut": true,
       "xy": [
        540,
        1010
-      ]
-     },
-     {
-      "part": "dBatt",
-      "text": "電池（示意）",
-      "en": "Battery",
-      "color": "amber",
-      "at": "size+51",
-      "until": "size+96",
-      "cut": true,
-      "xy": [
-       260,
-       1110
       ]
      }
     ],
@@ -1867,10 +1803,11 @@
      }
     ]
    },
-   "durationSec": 7.24,
-   "holdSec": 0.55,
+   "durationSec": 7.54,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s6",
@@ -1915,7 +1852,8 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "降壓電路通識",
+    "ADI：PMIC 技術文章",
+    "Android 文件：熱管理",
     "示意動畫"
    ],
    "props": {
@@ -1942,14 +1880,6 @@
       "y": 4.4,
       "d": 46.0,
       "elev": 8.0
-     },
-     {
-      "at": "slow-4",
-      "dur": 40,
-      "x": 180,
-      "y": 4.1,
-      "d": 46.0,
-      "elev": 11.0
      }
     ],
     "run": [
@@ -2062,7 +1992,7 @@
       "en": "Chip heat into vapor chamber",
       "color": "amber",
       "at": "work+36",
-      "until": "s7:start-3",
+      "until": "s7:start-6",
       "cut": true,
       "xy": [
        540,
@@ -2105,8 +2035,9 @@
      {
       "type": "legend",
       "at": "hot+14",
-      "until": "s7:start-5",
+      "until": "s7:start-8",
       "avoid": false,
+      "cut": true,
       "x": 70,
       "y": 1260,
       "cols": 3,
@@ -2129,10 +2060,11 @@
      }
     ]
    },
-   "durationSec": 7.82,
-   "holdSec": 0.55,
+   "durationSec": 8.12,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s7",
@@ -2177,7 +2109,8 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "傳播通識、專利",
+    "AnandTech：射頻前端",
+    "美國專利 US9246444",
     "示意動畫"
    ],
    "props": {
@@ -2198,7 +2131,7 @@
       "elev": 6
      },
      {
-      "at": "wave",
+      "at": "wave-5",
       "dur": 60,
       "x": 318.5,
       "y": 5.9,
@@ -2221,7 +2154,7 @@
      },
      {
       "id": "wData",
-      "at": "modem+6",
+      "at": "modem-10",
       "ramp": 6,
       "until": "s8:start"
      },
@@ -2239,25 +2172,25 @@
      },
      {
       "id": "wLitAnt",
-      "at": "wave",
+      "at": "wave-24",
       "ramp": 6,
       "until": "s8:start"
      },
      {
       "id": "wWave",
-      "at": "wave",
+      "at": "wave-24",
       "ramp": 6,
       "until": "s8:start"
      },
      {
       "id": "wLampOn",
-      "at": "wave+26",
+      "at": "wave+2",
       "ramp": 4,
       "until": "s8:start"
      },
      {
       "id": "wBack",
-      "at": "wave+30",
+      "at": "wave+6",
       "ramp": 6,
       "until": "s8:start"
      },
@@ -2277,27 +2210,14 @@
     "labels": [
      {
       "part": "wMdm",
-      "text": "數據機（示意）",
-      "en": "Modem (baseband)",
+      "text": "數據機→射頻→功放",
+      "en": "Modem → RF → PA",
       "color": "amber",
-      "at": "modem-4",
-      "until": "modem+41",
+      "at": "modem+6",
+      "until": "modem+66",
       "cut": true,
       "xy": [
-       280,
-       1335
-      ]
-     },
-     {
-      "part": "wRf",
-      "text": "射頻＋功率放大",
-      "en": "RF + power amp",
-      "color": "amber",
-      "at": "modem+47",
-      "until": "modem+92",
-      "cut": true,
-      "xy": [
-       300,
+       420,
        1335
       ]
      },
@@ -2306,7 +2226,7 @@
       "text": "天線（示意）",
       "en": "Antenna",
       "color": "amber",
-      "at": "modem+98",
+      "at": "modem+72",
       "until": "s8:start-3",
       "cut": true,
       "xy": [
@@ -2379,10 +2299,11 @@
      }
     ]
    },
-   "durationSec": 5.7,
-   "holdSec": 0.55,
+   "durationSec": 6.0,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s8",
@@ -2443,14 +2364,6 @@
       "y": -0.12,
       "d": 20.68,
       "elev": 50
-     },
-     {
-      "at": "chip-6",
-      "dur": 24,
-      "x": 400.0,
-      "y": -1.12,
-      "d": 22.88,
-      "elev": 54
      }
     ],
     "run": [
@@ -2502,7 +2415,8 @@
    "durationSec": 4.27,
    "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s9",
@@ -2629,25 +2543,12 @@
     ],
     "labels": [
      {
-      "part": "tmHChip",
-      "text": "主晶片（示意）",
-      "en": "Phone main chip",
-      "color": "amber",
-      "at": "start",
-      "until": "start+45",
-      "cut": true,
-      "xy": [
-       800,
-       1000
-      ]
-     },
-     {
       "part": "tmHGauge",
       "text": "時脈（示意）",
       "en": "Clock speed",
       "color": "amber",
-      "at": "cant-6",
-      "until": "cant+39",
+      "at": "cant-34",
+      "until": "cant+26",
       "cut": true,
       "xy": [
        810,
@@ -2659,8 +2560,8 @@
       "text": "顯示卡（示意）",
       "en": "Graphics card",
       "color": "amber",
-      "at": "why+12",
-      "until": "s10:start+17",
+      "at": "why+1",
+      "until": "s10:start+22",
       "cut": true,
       "xy": [
        330,
@@ -2685,10 +2586,10 @@
      }
     ]
    },
-   "durationSec": 5.32,
-   "holdSec": 0.55,
+   "durationSec": 5.62,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55,
+   "pauseAfter": 0.85,
    "transition": "cut"
   },
   {
@@ -2737,16 +2638,7 @@
       "dur": 1
      }
     ],
-    "shot": [
-     {
-      "at": "start+22",
-      "dur": 120,
-      "x": 500.1,
-      "y": 2.5,
-      "d": 46.56,
-      "elev": 4
-     }
-    ],
+    "shot": [],
     "run": [],
     "labels": [],
     "overlay": [
@@ -2810,9 +2702,10 @@
      }
     ]
    },
-   "durationSec": 5.12,
-   "holdSec": 0.55,
-   "headSec": 0.15
+   "durationSec": 5.42,
+   "holdSec": 0.85,
+   "headSec": 0.15,
+   "transition": "cut"
   },
   {
    "id": "s11",
