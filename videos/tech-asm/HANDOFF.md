@@ -85,3 +85,14 @@ node scripts/three/frames-dump.mjs tech-asm <dir> 0,52,140 --scale 0.5          
 - 關卡（A、B 兩版，最後回 A）：hook-gate 過、validate 0、layout-check 0、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0；s9–s13 步調：鏡頭最短 3.97 秒（s11）、標籤最短 2.53 秒、每幕 ≤2 張。
 - 抽幀：Actions tech-checks run 48878079490（#153，gates 全過）→ out-preview/tech-asm/EF/frames（22 幀＋sheet.png）。因 Actions 讀已提交的 model.json／script.json，本段另推 `ci/tech-asm-ef`（6360b09＋重產共用產出）給抽幀用，不合回本分支。
 - 待審疑點見 chk/EF.md（s12 無 3D 標籤、s11 問號提早 8 幀、s9 結尾白色脈衝讓膜色偏白）。
+
+## 段 C／D（s5–s8，第二位建模）
+- 12-11（ca61b16）：只改 seg/cd.mjs、seg/cd.py、asm/CD.tsx、chk/CD.md、out-preview/tech-asm/CD/。
+- 站 d／e：反應腔剖面（上蓋螺栓＋O 形環、噴淋頭擴散氣室＋阻流板＋段狀小孔、襯環、晶座加熱絲截面、升降銷、軸＋波紋管、抽氣口→集氣管→蝶閥→深藍幫浦）＋三顆快速閥（A 橙／吹淨 灰藍／B 青，綠燈開閥才亮）＋放大鏡（2 排 × 8 羥基格點）。
+  s5：ABEND 起 A 層流（8 道 × 3 並排 × 10 顆，提早 45 幀在畫面外開跑＝切入就滿），stick→full 16 格逐格佔滿、full 起彈開被帶走；s6：殘餘 A＋淡黃副產物 purge+20 收完、吹淨 gasB−6 收、B 在 gasB 進（A、B 不同時），layer 起新層亮起＋重新長羥基。
+- 站 f（s7）：閥組＋放大反應空間；start→cycle 第一圈最後一步吹淨，cycle+8 起快轉 4 圈（閥燈 A→吹淨→B→吹淨、每圈長一層，共 5 層），結束後停 ≥48 幀。2D 卡閥門時序圖、第 N 圈、約 0.1 奈米／循環（示意）。
+- 站 p（s8）：加熱電路（直流電源→溫控器→鋸齒加熱絲→回電源、熱電偶回授、晶座 灰→暗紅→橙）＋射頻電路（產生器→同軸→匹配箱 C1／L／C2→絕緣饋入→噴淋頭→電漿→接地→回產生器，電流點來回＋同軸正弦＝交流）；B 閥 rf−8 起、電漿 plasma 起只在兩極間。
+- 所有依時間軸算的幀（逐格佔滿、快轉圈長、標籤起訖）都由 cd.py `_fr()` 讀 timeline.json 現算；配音後照 run-v2.sh post 重跑即跟著走。鏡位環境變數 CD_D1／D2／E1／E2／F1／F2／P1／P1b。
+- 關卡（主工作樹含三段現況）：hook-gate 過、validate 0 error、layout-check 0 error（s5 1 鏡 3.87 秒／標籤 3.80；s6 1 鏡 5.60／2 張最短 2.10；s7 1 鏡 4.37／2.07；s8 1 鏡 7.27／3.03）、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0。
+- 抽幀：Actions tech-checks run 48879317894（#156，gates 全過）→ out-preview/tech-asm/CD/frames（52 幀＋sheet.png）。同 E／F 做法另推 `ci/tech-asm-cd`（ca61b16＋重產共用產出，sha 4d6e3d2）給抽幀用，不合回本分支（第一次 run 48878819574 讀到骨架舊 model.json，作廢）。
+- 待審疑點見 chk/CD.md（整站縮在 2D 卡之上、s8 加熱電路元件偏小、s7 快轉每步 2–3 幀、s6 新層停 1.53 秒貼下限）。
