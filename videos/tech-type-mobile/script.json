@@ -887,6 +887,41 @@
       "until": "s7:net-2",
       "opacity": 0,
       "dur": 6
+     },
+     {
+      "layer": "mChip",
+      "at": "s8:chip-4",
+      "until": "s11:start+400",
+      "dur": 14,
+      "dy": -2.6
+     },
+     {
+      "layer": "mLay",
+      "at": "s8:chip-4",
+      "until": "s11:start+400",
+      "dur": 14,
+      "dy": -2.6
+     },
+     {
+      "layer": "mLay",
+      "at": "s1:start-40",
+      "until": "s8:design-2",
+      "opacity": 0,
+      "dur": 10
+     },
+     {
+      "layer": "mHalo",
+      "at": "s1:start-40",
+      "until": "s8:chip+10",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "mHalo",
+      "at": "s8:chip+30",
+      "until": "s11:start+400",
+      "opacity": 0,
+      "dur": 6
      }
     ]
    },
@@ -2189,7 +2224,7 @@
       "until": "modem+148",
       "cut": true,
       "xy": [
-       720,
+       700,
        470
       ]
      }
@@ -2200,11 +2235,12 @@
       "at": "wave+30",
       "until": "s8:start-2",
       "avoid": false,
-      "x": 380,
+      "x": 418,
       "y": 1325,
       "cols": 2,
-      "colW": 300,
+      "colW": 280,
       "size": 30,
+      "cut": true,
       "items": [
        {
         "text": "上傳（手機→塔）",
@@ -2215,6 +2251,25 @@
         "swatch": "downC2"
        }
       ]
+     },
+     {
+      "type": "section",
+      "kind": "tm-note",
+      "at": "wave+30",
+      "until": "s8:start-2",
+      "x": 72,
+      "y": 1316,
+      "w": 344,
+      "h": 70,
+      "avoid": false,
+      "title": "",
+      "tag": "",
+      "cut": true,
+      "lines": [
+       "手機電波四面擴散，",
+       "此處只畫朝塔的一段（示意）"
+      ],
+      "px": 25
      }
     ]
    },
@@ -2268,25 +2323,75 @@
     ],
     "shot": [
      {
-      "at": "start",
+      "at": "start-2",
       "dur": 1,
-      "x": 0.0,
-      "y": 1.6,
-      "d": 42.7,
-      "elev": 58
+      "x": 400.0,
+      "y": 0.4,
+      "d": 22.0,
+      "elev": 50
+     },
+     {
+      "at": "start",
+      "dur": 60,
+      "x": 400.0,
+      "y": 0.2,
+      "d": 20.68,
+      "elev": 50
+     },
+     {
+      "at": "chip-6",
+      "dur": 24,
+      "x": 400.0,
+      "y": -0.8,
+      "d": 22.88,
+      "elev": 54
      }
     ],
     "run": [
      {
-      "id": "aSocGlow",
+      "id": "mSpin",
       "at": "start",
-      "ramp": 12,
+      "ramp": 66,
       "until": "s9:start"
+     },
+     {
+      "id": "mFlash",
+      "at": "chip+10",
+      "ramp": 4,
+      "until": "chip+24"
      }
     ],
     "labels": [],
-    "overlay": [],
-    "_佔位": "段落 B–H 尚未製作"
+    "overlay": [
+     {
+      "type": "stamp",
+      "style": "tag",
+      "text": "電路佈局線條（示意）",
+      "at": "design",
+      "until": "s9:start-2",
+      "x": 600,
+      "y": 362,
+      "size": 32,
+      "color": "amber",
+      "cut": true,
+      "avoid": false
+     },
+     {
+      "type": "section",
+      "kind": "tm-mtk",
+      "at": "mtk-2",
+      "until": "s9:start-2",
+      "x": 64,
+      "y": 1166,
+      "w": 952,
+      "h": 230,
+      "avoid": false,
+      "title": "台灣的聯發科",
+      "tag": "公司官網",
+      "cut": true,
+      "biz": "IC 設計：設計手機主晶片（公司官網）"
+     }
+    ]
    },
    "durationSec": 4.52,
    "holdSec": 1.1,

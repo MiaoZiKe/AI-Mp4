@@ -623,6 +623,50 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
   Object.assign(anchors, { wMdm: A("wBoard", [PX0 - 1.6, 1.55, 0.45], -60, 0), wRf: A("wBoard", [PX0 - 1.6, 5.9, 0.45], -60, 0), wAnt: A("wBoard", [PX0 - 0.6, 10.3, 0.2], -60, 0), wTower: A("wTower", [TX, 9.8, 0.6], 0, 110) });
 }
 
+// ═════ 站 m：s8 手機主晶片展示（x 400）：手機主機板（示意）上方，主晶片抬起慢慢轉一圈展示；念到「設計」時晶片表面浮現電路佈局線條（示意）；念到「手機主晶片」時降回主機板的焊墊位置、閃一下 ═════
+// 不照任何真實 die shot：佈局線條＝四個功能分區外框＋格狀繞線（示意）
+{
+  const MX = 400, CZ = 0.6, LIFT = 2.6, CW = 3.2, MW = 2.7, Y0 = 0, YS = 0.16, YT = 0.5;
+  Object.assign(palette, { layC: "#7FE3F5", layG: "#F2C14E", layR: "#F08A8A", layB: "#8FB6FF", layN: "#B6E39A" });
+  Object.assign(materials, { layM: glowM("layC", 0.95, 0.8), layGM: glowM("layG", 0.95, 0.8), layRM: glowM("layR", 0.95, 0.8), layBM: glowM("layB", 0.95, 0.8), layNM: glowM("layN", 0.95, 0.8) });
+  // 主機板：電路板＋焊墊陣列（主晶片位置）＋絲印框＋周邊小晶片（電源管理、記憶體、射頻示意）＋被動元件＋走線
+  LAY("mBoard", [6, 6.8, MX, 0.2]);
+  BOX("mPcb", "mBoard", MX - 3.0, MX + 3.0, -0.3, 0, -3.2, 3.6, "pcb");
+  PA("mPad", "mBoard", "cyl", [0.09, 0.02], Array.from({ length: 64 }, (_, i) => [MX - 1.26 + (i % 8) * 0.36, 0.01, CZ - 1.26 + Math.floor(i / 8) * 0.36]), "padAu", { rot: V });
+  RINGF("mSilk", "mBoard", MX, CZ, CW + 0.3, CW + 0.3, 0, 0.02, 0.05, 0.06, "paperW");
+  PKG("mPmic", "mBoard", MX - 2.25, -2.3, 0.9, 0.9, 0, 0.3);
+  PKG("mUfs", "mBoard", MX + 2.3, -2.3, 1.0, 0.9, 0, 0.32);
+  PKG("mRfic", "mBoard", MX + 2.3, 2.8, 0.9, 0.9, 0, 0.3);
+  PA("mCap", "mBoard", "box", [0.22, 0.14, 0.12], [[MX - 2.2, 0.07, -0.6], [MX - 2.2, 0.07, 0.0], [MX - 2.2, 0.07, 0.6], [MX - 2.2, 0.07, 1.2], [MX + 2.2, 0.07, 0.2], [MX + 2.2, 0.07, 0.8], [MX - 2.5, 0.07, 2.7], [MX - 2.1, 0.07, 2.7]], "capB");
+  for (const [i, [x0, x1, z0, z1]] of [[MX - 1.8, MX - 1.4, -2.35, -2.25], [MX + 1.4, MX + 1.8, -2.35, -2.25], [MX + 1.4, MX + 1.85, 2.75, 2.85], [MX - 0.05, MX + 0.05, -3.0, -1.1]].entries()) BOX(`mTr${i}`, "mBoard", x0, x1, 0, 0.015, z0, z1, "cu");
+  // 主晶片（抬起的那顆）：基板＋模封＋一號腳點；底下一排錫球
+  LAY("mChip", [CW, CW, MX, CZ]);
+  BOX("mChipSub", "mChip", MX - CW / 2, MX + CW / 2, Y0 + 0.06, Y0 + YS, CZ - CW / 2, CZ + CW / 2, "sub");
+  BOX("mChipTop", "mChip", MX - MW / 2, MX + MW / 2, YS, YT, CZ - MW / 2, CZ + MW / 2, "pkg");
+  P({ id: "mChipPin1", layer: "mChip", shape: "cyl", size: [0.12, 0.01], rot: V, pos: [R2(MX - MW / 2 + 0.25), R2(YT + 0.006), R2(CZ + MW / 2 - 0.25)], mat: "seam" });
+  // 底下錫球（一顆一個零件：轉動與位移是照零件原點算，不能用 at 複製）
+  for (let i = 0; i < 64; i++) SPH(`mBall${i}`, "mChip", 0.08, R2(MX - 1.26 + (i % 8) * 0.36), 0.05, R2(CZ - 1.26 + Math.floor(i / 8) * 0.36), "solder");
+  // 佈局線條（念到「設計」才浮現）：四個分區外框（大核、圖形、AI、數據機；示意配置）＋格狀繞線
+  LAY("mLay", [MW, MW, MX, CZ]);
+  const LY0 = YT + 0.005, LY1 = YT + 0.035, h = MW / 2 - 0.12;
+  for (const [id, cx, cz, w, d, mat] of [["mZoneA", -0.62, -0.62, 1.1, 1.1, "layRM"], ["mZoneB", 0.62, -0.62, 1.1, 1.1, "layBM"], ["mZoneC", -0.62, 0.62, 1.1, 1.1, "layNM"], ["mZoneD", 0.62, 0.62, 1.1, 1.1, "layGM"]])
+    RINGF(id, "mLay", MX + cx, CZ + cz, w, d, LY0, LY1, 0.04, 0.06, mat);
+  const g = [-1.0, -0.62, -0.24, 0.24, 0.62, 1.0];
+  g.forEach((z, i) => BOX(`mWireX${i}`, "mLay", MX - h, MX + h, LY0, LY0 + 0.02, CZ + z - 0.015, CZ + z + 0.015, "layM"));
+  g.forEach((x, i) => BOX(`mWireZ${i}`, "mLay", MX + x - 0.015, MX + x + 0.015, LY0, LY0 + 0.02, CZ - h, CZ + h, "layM"));
+  [[-0.8, -0.8], [-0.43, -0.8], [-0.8, -0.43], [0.43, -0.8], [0.8, -0.43], [-0.8, 0.43], [-0.43, 0.8], [0.43, 0.43], [0.8, 0.8], [0.8, 0.43]].forEach(([x, z], i) => BOX(`mCell${i}`, "mLay", MX + x - 0.07, MX + x + 0.07, LY0, LY1, CZ + z - 0.07, CZ + z + 0.07, "layM"));
+  // 抬起：在模型裡就放在主機板上方 LIFT（genscript 念到「手機主晶片」時用 shift 往下降 LIFT，回到焊墊位置）
+  for (const q of parts) if (q.layer === "mChip" || q.layer === "mLay") { q.pos = [q.pos[0], R2(q.pos[1] + LIFT), q.pos[2]]; if (q.at) q.at = q.at.map((p) => [p[0], R2(p[1] + LIFT), p[2]]); }
+  // 降回後閃一下：焊墊外圈發光框
+  LAY("mHalo", [CW + 0.8, CW + 0.8, MX, CZ]);
+  RINGF("mHaloS", "mHalo", MX, CZ, CW + 0.6, CW + 0.6, 0.02, 0.2, 0.25, 0.18, "socGlow");
+  const spinParts = parts.filter((q) => q.layer === "mChip" || q.layer === "mLay").map((q) => q.id);
+  actions.mSpin = { type: "rotate", parts: spinParts, axis: [0, 1, 0], pivot: [MX, LIFT + 0.3, CZ], angle: 180, hold: true };   // 慢慢轉半圈（hold：照 run 的 ramp 幀數緩起緩停轉到 180° 停住，方晶片停下時方正）
+  actions.mFlash = { type: "pulse", parts: ["mChipTop"], color: "flashC", glow: 1.1, steady: true, halo: 1.0 };
+  info.M = { X: MX, CZ, LIFT };
+  Object.assign(anchors, { mChip: A("mChip", [MX - MW / 2, LIFT + YT, CZ], -60, -60) });
+}
+
 // ═════ 輸出 ═════
 const model = {
   name: "示意 T-1 手機晶片：手機整機（螢幕模組、中框、電池與主機板並排、相機模組、石墨片與無線充電線圈、背蓋）；主機板上 SoC＋上疊 LPDDR、PMIC、射頻收發器與前端、UFS、屏蔽罩、天線饋點",

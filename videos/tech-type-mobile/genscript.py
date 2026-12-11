@@ -280,12 +280,27 @@ P["s7"] = {"zoom": [{"to": "modem", "at": CC, "dur": 1}],
          run("wIcons", "call", "s8:start", 6), run("wIconNet", "net", "s8:start", 6)],
  "labels": [lab("wMdm", "數據機（示意）", "Modem (baseband)", "amber", "modem+1", "modem+46", xy=[280, LF7]),
             lab("wRf", "射頻＋功率放大", "RF + power amp", "amber", "modem+52", "modem+97", xy=[300, LF7]),
-            lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+103", "modem+148", xy=[720, 470])],
- "overlay": [{"type": "legend", "at": "wave+30", "until": "s8:start-2", "avoid": False, "x": 380, "y": LF7 - 10, "cols": 2, "colW": 300, "size": 30,
-              "items": [{"text": "上傳（手機→塔）", "swatch": "upC2"}, {"text": "下傳（塔→手機）", "swatch": "downC2"}]}]}
+            lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+103", "modem+148", xy=[700, 470])],
+ "overlay": [{"type": "legend", "at": "wave+30", "until": "s8:start-2", "avoid": False, "x": 418, "y": LF7 - 10, "cols": 2, "colW": 280, "size": 30, "cut": True,
+              "items": [{"text": "上傳（手機→塔）", "swatch": "upC2"}, {"text": "下傳（塔→手機）", "swatch": "downC2"}]},
+             # G 前加註（F 第 3 輪結構審查）：電波其實四面擴散，畫面只畫朝塔的一段
+             sec("tm-note", "wave+30", "s8:start-2", "", "", x=72, y=LF7 - 19, w=344, h=70, lines=["手機電波四面擴散，", "此處只畫朝塔的一段（示意）"], px=25)]}
+
+# ═════ 段落 G：s8 聯發科（主晶片抬在主機板上方慢慢轉半圈展示；念到「聯發科」公司卡（國旗＋官方 LOGO＋業務一句）才亮、念完 ≥1 秒才收；念到「設計」晶片表面浮現佈局線條（示意）；念到「手機主晶片」降回主機板焊墊位置、閃一下）═════
+MXS = INFO["M"]["X"]; LIFT = INFO["M"]["LIFT"]
+for lay_ in ("mChip", "mLay"): move(lay_, "s8:chip-4", FAR, 14, dy=-LIFT)   # 念到「手機主晶片」前 4 幀開始降回焊墊（14 幀）
+VIS.append(hid("mLay", T0, "s8:design-2", 10))                              # 佈局線條：念到「設計」才浮現
+VIS.append(hid("mHalo", T0, "s8:chip+10", 3)); VIS.append(hid("mHalo", "s8:chip+30", FAR, 6))   # 落定後外框閃一下
+GX8, GY8, GD8, GE8 = float(os.environ.get("GX8", "0")), float(os.environ.get("GY8", "-0.8")), float(os.environ.get("GD8", "22")), int(os.environ.get("GE8", "50"))
+P["s8"] = {"zoom": [{"to": "mtk", "at": CC, "dur": 1}],
+ "shot": [shot("start-2", MXS + GX8, GY8 + 1.2, GD8, GE8, 1), shot("start", MXS + GX8, GY8 + 1.0, GD8 * 0.94, GE8, 60), shot("chip-6", MXS + GX8, GY8, GD8 * 1.04, GE8 + 4, 24)],
+ "run": [run("mSpin", "start", "s9:start", ramp=66), run("mFlash", "chip+10", "chip+24", ramp=4)],
+ "labels": [],
+ "overlay": [{"type": "stamp", "style": "tag", "text": "電路佈局線條（示意）", "at": "design", "until": "s9:start-2", "x": 600, "y": 362, "size": 32, "color": "amber", "cut": True, "avoid": False},   # 晶片會降回主機板（零件在動），不用 3D 標籤
+             sec("tm-mtk", "mtk-2", "s9:start-2", "台灣的聯發科", "公司官網", y=1166, h=230, biz="IC 設計：設計手機主晶片（公司官網）")]}
 
 # ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
-for sid_ in ["s8", "s9", "s10"]:
+for sid_ in ["s9", "s10"]:
     P[sid_] = {"zoom": [{"to": next(s["beat"] for s in scenes if s["id"] == sid_), "at": CC, "dur": 1}],
                "shot": [shot("start", AX + SX, SY, SD, 58, 1)], "run": [run("aSocGlow", "start", f"s{int(sid_[1:]) + 1}:start")], "labels": [], "overlay": [], "_佔位": "段落 B–H 尚未製作"}
 

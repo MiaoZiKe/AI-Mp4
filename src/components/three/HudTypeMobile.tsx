@@ -1,7 +1,9 @@
 // 2026/12/11 tech-type-mobile：IC 種類第 1 集（T-1）「手機晶片」的 2D 示意卡（overlay section 的 kind 以 "tm-" 開頭，Hud.tsx 轉過來）。
-// 不放公司名稱與 LOGO、不放數字；字級 ≥32px；元素之間留縫、不重疊。
+// 不放數字；字級 ≥32px（tm-note 小字註記 26px）；元素之間留縫、不重疊。公司名稱與 LOGO 只出現在 s8 的 tm-mtk 公司卡（官方原檔，不重畫、不改色、100% 不透明）。
 import React from "react";
 import { H } from "./hudSkin";
+import { Logo, Flag } from "./Brand";
+import { FONT_ZH } from "../../theme";
 import { Card, Sv, Lbl, Pill, on, al, T, CT, zh, BLUE, RED, GREEN, STEEL, DARK, NAVY } from "./HudIcTp";
 import type { Model3D, Overlay3D, State3D } from "./engine";
 
@@ -131,9 +133,26 @@ const Circuit: React.FC<P> = ({ o, f, k }) => {
     {flowing ? <g><rect x={670} y={Y + 46} width={270} height={46} fill="#FFF4DC" stroke={H.amber} strokeWidth={3} /><text x={684} y={Y + 81} style={zh(32, H.text, 900)}>平均電流（示意）</text></g> : null}
   </Sv></Card>);
 };
+// s7 小字註記（沒有卡片底）：o.lines 每行一列，字級 o.px（預設 26），靠左
+const Note: React.FC<P> = ({ o, k }) => {
+  const px = (o as any).px ?? 26, lines = ((o as any).lines ?? []) as string[];
+  return (<div style={{ position: "absolute", left: o.x, top: o.y, width: o.w, height: o.h, opacity: k, padding: "2px 6px", boxSizing: "border-box" }}>
+    {lines.map((t, i) => <div key={i} style={{ fontFamily: FONT_ZH, fontSize: px, lineHeight: `${Math.round(px * 1.25)}px`, fontWeight: 700, color: H.text2, whiteSpace: "nowrap" }}>{t}</div>)}
+  </div>);
+};
+// s8 公司卡：國旗＋官方 LOGO（Commons 原檔 SVG，100% 不透明，不跟著淡入）＋中文名；下一行一句業務說明（出處：公司官網），不寫市占、排名
+const Mtk: React.FC<P> = ({ o, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 230;
+  return (<Card o={o} k={k} W={W} Hh={Hh}>
+    <div style={{ position: "absolute", left: 28, top: CT + 14, display: "flex", alignItems: "center", gap: 24 }}>
+      <Flag code="TW" h={48} /><Logo id="mediatekSvg" h={72} /><span style={{ ...zh(40, H.text, 900) }}>聯發科</span>
+    </div>
+    <div style={{ position: "absolute", left: 28, top: CT + 104, ...zh(34, H.text, 900) }}>{(o as any).biz ?? "IC 設計：設計手機主晶片（公司官網）"}</div>
+  </Card>);
+};
 const tween01 = (f: number, a: number, d: number) => Math.max(0, Math.min(1, (f - a) / d));
 export const TypeMobileSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
-  const M: Record<string, React.FC<P>> = { "tm-office": Office, "tm-shelf": Shelf, "tm-boss": Boss, "tm-circuit": Circuit };
+  const M: Record<string, React.FC<P>> = { "tm-office": Office, "tm-shelf": Shelf, "tm-boss": Boss, "tm-circuit": Circuit, "tm-note": Note, "tm-mtk": Mtk };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };

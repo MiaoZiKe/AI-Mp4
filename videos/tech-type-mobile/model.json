@@ -106,7 +106,12 @@
   "antC": "#C8CED8",
   "upC2": "#3FC6E0",
   "downC2": "#2FBF71",
-  "towerS": "#8C96A6"
+  "towerS": "#8C96A6",
+  "layC": "#7FE3F5",
+  "layG": "#F2C14E",
+  "layR": "#F08A8A",
+  "layB": "#8FB6FF",
+  "layN": "#B6E39A"
  },
  "materials": {
   "desk": {
@@ -810,6 +815,51 @@
    "color": "seam",
    "rough": 0.4,
    "metal": 0.1
+  },
+  "layM": {
+   "kind": "std",
+   "color": "layC",
+   "emissive": "layC",
+   "ei": 0.8,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "layGM": {
+   "kind": "std",
+   "color": "layG",
+   "emissive": "layG",
+   "ei": 0.8,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "layRM": {
+   "kind": "std",
+   "color": "layR",
+   "emissive": "layR",
+   "ei": 0.8,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "layBM": {
+   "kind": "std",
+   "color": "layB",
+   "emissive": "layB",
+   "ei": 0.8,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
+  },
+  "layNM": {
+   "kind": "std",
+   "color": "layN",
+   "emissive": "layN",
+   "ei": 0.8,
+   "opacity": 0.95,
+   "rough": 1,
+   "metal": 0
   }
  },
  "partNames": {},
@@ -1465,6 +1515,50 @@
     1,
     320.6,
     0
+   ]
+  },
+  {
+   "id": "mBoard",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    6,
+    6.8,
+    400,
+    0.2
+   ]
+  },
+  {
+   "id": "mChip",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    3.2,
+    3.2,
+    400,
+    0.6
+   ]
+  },
+  {
+   "id": "mLay",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    2.7,
+    2.7,
+    400,
+    0.6
+   ]
+  },
+  {
+   "id": "mHalo",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    4,
+    4,
+    400,
+    0.6
    ]
   }
  ],
@@ -12012,6 +12106,2080 @@
     0.5
    ],
    "mat": "paperW"
+  },
+  {
+   "id": "mPcb",
+   "layer": "mBoard",
+   "shape": "box",
+   "size": [
+    6,
+    0.3,
+    6.8
+   ],
+   "pos": [
+    400,
+    -0.15,
+    0.2
+   ],
+   "mat": "pcb"
+  },
+  {
+   "id": "mPad",
+   "layer": "mBoard",
+   "shape": "cyl",
+   "size": [
+    0.09,
+    0.02
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     398.74,
+     0.01,
+     -0.66
+    ],
+    [
+     399.1,
+     0.01,
+     -0.66
+    ],
+    [
+     399.46,
+     0.01,
+     -0.66
+    ],
+    [
+     399.82,
+     0.01,
+     -0.66
+    ],
+    [
+     400.18,
+     0.01,
+     -0.66
+    ],
+    [
+     400.54,
+     0.01,
+     -0.66
+    ],
+    [
+     400.9,
+     0.01,
+     -0.66
+    ],
+    [
+     401.26,
+     0.01,
+     -0.66
+    ],
+    [
+     398.74,
+     0.01,
+     -0.3
+    ],
+    [
+     399.1,
+     0.01,
+     -0.3
+    ],
+    [
+     399.46,
+     0.01,
+     -0.3
+    ],
+    [
+     399.82,
+     0.01,
+     -0.3
+    ],
+    [
+     400.18,
+     0.01,
+     -0.3
+    ],
+    [
+     400.54,
+     0.01,
+     -0.3
+    ],
+    [
+     400.9,
+     0.01,
+     -0.3
+    ],
+    [
+     401.26,
+     0.01,
+     -0.3
+    ],
+    [
+     398.74,
+     0.01,
+     0.06
+    ],
+    [
+     399.1,
+     0.01,
+     0.06
+    ],
+    [
+     399.46,
+     0.01,
+     0.06
+    ],
+    [
+     399.82,
+     0.01,
+     0.06
+    ],
+    [
+     400.18,
+     0.01,
+     0.06
+    ],
+    [
+     400.54,
+     0.01,
+     0.06
+    ],
+    [
+     400.9,
+     0.01,
+     0.06
+    ],
+    [
+     401.26,
+     0.01,
+     0.06
+    ],
+    [
+     398.74,
+     0.01,
+     0.42
+    ],
+    [
+     399.1,
+     0.01,
+     0.42
+    ],
+    [
+     399.46,
+     0.01,
+     0.42
+    ],
+    [
+     399.82,
+     0.01,
+     0.42
+    ],
+    [
+     400.18,
+     0.01,
+     0.42
+    ],
+    [
+     400.54,
+     0.01,
+     0.42
+    ],
+    [
+     400.9,
+     0.01,
+     0.42
+    ],
+    [
+     401.26,
+     0.01,
+     0.42
+    ],
+    [
+     398.74,
+     0.01,
+     0.78
+    ],
+    [
+     399.1,
+     0.01,
+     0.78
+    ],
+    [
+     399.46,
+     0.01,
+     0.78
+    ],
+    [
+     399.82,
+     0.01,
+     0.78
+    ],
+    [
+     400.18,
+     0.01,
+     0.78
+    ],
+    [
+     400.54,
+     0.01,
+     0.78
+    ],
+    [
+     400.9,
+     0.01,
+     0.78
+    ],
+    [
+     401.26,
+     0.01,
+     0.78
+    ],
+    [
+     398.74,
+     0.01,
+     1.14
+    ],
+    [
+     399.1,
+     0.01,
+     1.14
+    ],
+    [
+     399.46,
+     0.01,
+     1.14
+    ],
+    [
+     399.82,
+     0.01,
+     1.14
+    ],
+    [
+     400.18,
+     0.01,
+     1.14
+    ],
+    [
+     400.54,
+     0.01,
+     1.14
+    ],
+    [
+     400.9,
+     0.01,
+     1.14
+    ],
+    [
+     401.26,
+     0.01,
+     1.14
+    ],
+    [
+     398.74,
+     0.01,
+     1.5
+    ],
+    [
+     399.1,
+     0.01,
+     1.5
+    ],
+    [
+     399.46,
+     0.01,
+     1.5
+    ],
+    [
+     399.82,
+     0.01,
+     1.5
+    ],
+    [
+     400.18,
+     0.01,
+     1.5
+    ],
+    [
+     400.54,
+     0.01,
+     1.5
+    ],
+    [
+     400.9,
+     0.01,
+     1.5
+    ],
+    [
+     401.26,
+     0.01,
+     1.5
+    ],
+    [
+     398.74,
+     0.01,
+     1.86
+    ],
+    [
+     399.1,
+     0.01,
+     1.86
+    ],
+    [
+     399.46,
+     0.01,
+     1.86
+    ],
+    [
+     399.82,
+     0.01,
+     1.86
+    ],
+    [
+     400.18,
+     0.01,
+     1.86
+    ],
+    [
+     400.54,
+     0.01,
+     1.86
+    ],
+    [
+     400.9,
+     0.01,
+     1.86
+    ],
+    [
+     401.26,
+     0.01,
+     1.86
+    ]
+   ],
+   "mat": "padAu",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "mSilk",
+   "layer": "mBoard",
+   "shape": "ring",
+   "size": [
+    3.5,
+    3.5,
+    0.02
+   ],
+   "r": 0.05,
+   "wall": 0.06,
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "pos": [
+    400,
+    0.01,
+    0.6
+   ],
+   "mat": "paperW"
+  },
+  {
+   "id": "mPmicSub",
+   "layer": "mBoard",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.05,
+    0.9
+   ],
+   "pos": [
+    397.75,
+    0.025,
+    -2.3
+   ],
+   "mat": "sub"
+  },
+  {
+   "id": "mPmicTop",
+   "layer": "mBoard",
+   "shape": "box",
+   "size": [
+    0.82,
+    0.25,
+    0.82
+   ],
+   "pos": [
+    397.75,
+    0.175,
+    -2.3
+   ],
+   "mat": "pkg"
+  },
+  {
+   "id": "mPmicPin1",
+   "layer": "mBoard",
+   "shape": "cyl",
+   "size": [
+    0.045000000000000005,
+    0.01
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    397.46,
+    0.306,
+    -2.01
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "mUfsSub",
+   "layer": "mBoard",
+   "shape": "box",
+   "size": [
+    1,
+    0.05,
+    0.9
+   ],
+   "pos": [
+    402.3,
+    0.025,
+    -2.3
+   ],
+   "mat": "sub"
+  },
+  {
+   "id": "mUfsTop",
+   "layer": "mBoard",
+   "shape": "box",
+   "size": [
+    0.92,
+    0.27,
+    0.82
+   ],
+   "pos": [
+    402.3,
+    0.185,
+    -2.3
+   ],
+   "mat": "pkg"
+  },
+  {
+   "id": "mUfsPin1",
+   "layer": "mBoard",
+   "shape": "cyl",
+   "size": [
+    0.045000000000000005,
+    0.01
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    401.96,
+    0.326,
+    -2.01
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "mRficSub",
+   "layer": "mBoard",
+   "shape": "box",
+   "size": [
+    0.9,
+    0.05,
+    0.9
+   ],
+   "pos": [
+    402.3,
+    0.025,
+    2.8
+   ],
+   "mat": "sub"
+  },
+  {
+   "id": "mRficTop",
+   "layer": "mBoard",
+   "shape": "box",
+   "size": [
+    0.82,
+    0.25,
+    0.82
+   ],
+   "pos": [
+    402.3,
+    0.175,
+    2.8
+   ],
+   "mat": "pkg"
+  },
+  {
+   "id": "mRficPin1",
+   "layer": "mBoard",
+   "shape": "cyl",
+   "size": [
+    0.045000000000000005,
+    0.01
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    402.01,
+    0.306,
+    3.09
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "mCap",
+   "layer": "mBoard",
+   "shape": "box",
+   "size": [
+    0.22,
+    0.14,
+    0.12
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     397.8,
+     0.07,
+     -0.6
+    ],
+    [
+     397.8,
+     0.07,
+     0
+    ],
+    [
+     397.8,
+     0.07,
+     0.6
+    ],
+    [
+     397.8,
+     0.07,
+     1.2
+    ],
+    [
+     402.2,
+     0.07,
+     0.2
+    ],
+    [
+     402.2,
+     0.07,
+     0.8
+    ],
+    [
+     397.5,
+     0.07,
+     2.7
+    ],
+    [
+     397.9,
+     0.07,
+     2.7
+    ]
+   ],
+   "mat": "capB"
+  },
+  {
+   "id": "mTr0",
+   "layer": "mBoard",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.015,
+    0.1
+   ],
+   "pos": [
+    398.4,
+    0.008,
+    -2.3
+   ],
+   "mat": "cu"
+  },
+  {
+   "id": "mTr1",
+   "layer": "mBoard",
+   "shape": "box",
+   "size": [
+    0.4,
+    0.015,
+    0.1
+   ],
+   "pos": [
+    401.6,
+    0.008,
+    -2.3
+   ],
+   "mat": "cu"
+  },
+  {
+   "id": "mTr2",
+   "layer": "mBoard",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.015,
+    0.1
+   ],
+   "pos": [
+    401.625,
+    0.008,
+    2.8
+   ],
+   "mat": "cu"
+  },
+  {
+   "id": "mTr3",
+   "layer": "mBoard",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.015,
+    1.9
+   ],
+   "pos": [
+    400,
+    0.008,
+    -2.05
+   ],
+   "mat": "cu"
+  },
+  {
+   "id": "mChipSub",
+   "layer": "mChip",
+   "shape": "box",
+   "size": [
+    3.2,
+    0.1,
+    3.2
+   ],
+   "pos": [
+    400,
+    2.71,
+    0.6
+   ],
+   "mat": "sub"
+  },
+  {
+   "id": "mChipTop",
+   "layer": "mChip",
+   "shape": "box",
+   "size": [
+    2.7,
+    0.34,
+    2.7
+   ],
+   "pos": [
+    400,
+    2.93,
+    0.6
+   ],
+   "mat": "pkg"
+  },
+  {
+   "id": "mChipPin1",
+   "layer": "mChip",
+   "shape": "cyl",
+   "size": [
+    0.12,
+    0.01
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    398.9,
+    3.106,
+    1.7
+   ],
+   "mat": "seam"
+  },
+  {
+   "id": "mBall0",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    398.74,
+    2.65,
+    -0.66
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall1",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.1,
+    2.65,
+    -0.66
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall2",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.46,
+    2.65,
+    -0.66
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall3",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.82,
+    2.65,
+    -0.66
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall4",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.18,
+    2.65,
+    -0.66
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall5",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.54,
+    2.65,
+    -0.66
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall6",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.9,
+    2.65,
+    -0.66
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall7",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    401.26,
+    2.65,
+    -0.66
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall8",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    398.74,
+    2.65,
+    -0.3
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall9",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.1,
+    2.65,
+    -0.3
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall10",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.46,
+    2.65,
+    -0.3
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall11",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.82,
+    2.65,
+    -0.3
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall12",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.18,
+    2.65,
+    -0.3
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall13",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.54,
+    2.65,
+    -0.3
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall14",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.9,
+    2.65,
+    -0.3
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall15",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    401.26,
+    2.65,
+    -0.3
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall16",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    398.74,
+    2.65,
+    0.06
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall17",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.1,
+    2.65,
+    0.06
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall18",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.46,
+    2.65,
+    0.06
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall19",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.82,
+    2.65,
+    0.06
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall20",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.18,
+    2.65,
+    0.06
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall21",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.54,
+    2.65,
+    0.06
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall22",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.9,
+    2.65,
+    0.06
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall23",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    401.26,
+    2.65,
+    0.06
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall24",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    398.74,
+    2.65,
+    0.42
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall25",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.1,
+    2.65,
+    0.42
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall26",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.46,
+    2.65,
+    0.42
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall27",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.82,
+    2.65,
+    0.42
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall28",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.18,
+    2.65,
+    0.42
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall29",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.54,
+    2.65,
+    0.42
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall30",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.9,
+    2.65,
+    0.42
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall31",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    401.26,
+    2.65,
+    0.42
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall32",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    398.74,
+    2.65,
+    0.78
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall33",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.1,
+    2.65,
+    0.78
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall34",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.46,
+    2.65,
+    0.78
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall35",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.82,
+    2.65,
+    0.78
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall36",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.18,
+    2.65,
+    0.78
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall37",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.54,
+    2.65,
+    0.78
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall38",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.9,
+    2.65,
+    0.78
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall39",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    401.26,
+    2.65,
+    0.78
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall40",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    398.74,
+    2.65,
+    1.14
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall41",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.1,
+    2.65,
+    1.14
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall42",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.46,
+    2.65,
+    1.14
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall43",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.82,
+    2.65,
+    1.14
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall44",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.18,
+    2.65,
+    1.14
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall45",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.54,
+    2.65,
+    1.14
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall46",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.9,
+    2.65,
+    1.14
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall47",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    401.26,
+    2.65,
+    1.14
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall48",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    398.74,
+    2.65,
+    1.5
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall49",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.1,
+    2.65,
+    1.5
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall50",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.46,
+    2.65,
+    1.5
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall51",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.82,
+    2.65,
+    1.5
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall52",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.18,
+    2.65,
+    1.5
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall53",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.54,
+    2.65,
+    1.5
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall54",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.9,
+    2.65,
+    1.5
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall55",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    401.26,
+    2.65,
+    1.5
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall56",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    398.74,
+    2.65,
+    1.86
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall57",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.1,
+    2.65,
+    1.86
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall58",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.46,
+    2.65,
+    1.86
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall59",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    399.82,
+    2.65,
+    1.86
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall60",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.18,
+    2.65,
+    1.86
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall61",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.54,
+    2.65,
+    1.86
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall62",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    400.9,
+    2.65,
+    1.86
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mBall63",
+   "layer": "mChip",
+   "shape": "sphere",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    401.26,
+    2.65,
+    1.86
+   ],
+   "mat": "solder"
+  },
+  {
+   "id": "mZoneA",
+   "layer": "mLay",
+   "shape": "ring",
+   "size": [
+    1.1,
+    1.1,
+    0.03
+   ],
+   "r": 0.04,
+   "wall": 0.06,
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "pos": [
+    399.38,
+    3.12,
+    -0.02
+   ],
+   "mat": "layRM"
+  },
+  {
+   "id": "mZoneB",
+   "layer": "mLay",
+   "shape": "ring",
+   "size": [
+    1.1,
+    1.1,
+    0.03
+   ],
+   "r": 0.04,
+   "wall": 0.06,
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "pos": [
+    400.62,
+    3.12,
+    -0.02
+   ],
+   "mat": "layBM"
+  },
+  {
+   "id": "mZoneC",
+   "layer": "mLay",
+   "shape": "ring",
+   "size": [
+    1.1,
+    1.1,
+    0.03
+   ],
+   "r": 0.04,
+   "wall": 0.06,
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "pos": [
+    399.38,
+    3.12,
+    1.22
+   ],
+   "mat": "layNM"
+  },
+  {
+   "id": "mZoneD",
+   "layer": "mLay",
+   "shape": "ring",
+   "size": [
+    1.1,
+    1.1,
+    0.03
+   ],
+   "r": 0.04,
+   "wall": 0.06,
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "pos": [
+    400.62,
+    3.12,
+    1.22
+   ],
+   "mat": "layGM"
+  },
+  {
+   "id": "mWireX0",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    2.46,
+    0.02,
+    0.03
+   ],
+   "pos": [
+    400,
+    3.115,
+    -0.4
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mWireX1",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    2.46,
+    0.02,
+    0.03
+   ],
+   "pos": [
+    400,
+    3.115,
+    -0.02
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mWireX2",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    2.46,
+    0.02,
+    0.03
+   ],
+   "pos": [
+    400,
+    3.115,
+    0.36
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mWireX3",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    2.46,
+    0.02,
+    0.03
+   ],
+   "pos": [
+    400,
+    3.115,
+    0.84
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mWireX4",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    2.46,
+    0.02,
+    0.03
+   ],
+   "pos": [
+    400,
+    3.115,
+    1.22
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mWireX5",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    2.46,
+    0.02,
+    0.03
+   ],
+   "pos": [
+    400,
+    3.115,
+    1.6
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mWireZ0",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.03,
+    0.02,
+    2.46
+   ],
+   "pos": [
+    399,
+    3.115,
+    0.6
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mWireZ1",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.03,
+    0.02,
+    2.46
+   ],
+   "pos": [
+    399.38,
+    3.115,
+    0.6
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mWireZ2",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.03,
+    0.02,
+    2.46
+   ],
+   "pos": [
+    399.76,
+    3.115,
+    0.6
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mWireZ3",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.03,
+    0.02,
+    2.46
+   ],
+   "pos": [
+    400.24,
+    3.115,
+    0.6
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mWireZ4",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.03,
+    0.02,
+    2.46
+   ],
+   "pos": [
+    400.62,
+    3.115,
+    0.6
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mWireZ5",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.03,
+    0.02,
+    2.46
+   ],
+   "pos": [
+    401,
+    3.115,
+    0.6
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mCell0",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.03,
+    0.14
+   ],
+   "pos": [
+    399.2,
+    3.12,
+    -0.2
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mCell1",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.03,
+    0.14
+   ],
+   "pos": [
+    399.57,
+    3.12,
+    -0.2
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mCell2",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.03,
+    0.14
+   ],
+   "pos": [
+    399.2,
+    3.12,
+    0.17
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mCell3",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.03,
+    0.14
+   ],
+   "pos": [
+    400.43,
+    3.12,
+    -0.2
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mCell4",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.03,
+    0.14
+   ],
+   "pos": [
+    400.8,
+    3.12,
+    0.17
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mCell5",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.03,
+    0.14
+   ],
+   "pos": [
+    399.2,
+    3.12,
+    1.03
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mCell6",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.03,
+    0.14
+   ],
+   "pos": [
+    399.57,
+    3.12,
+    1.4
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mCell7",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.03,
+    0.14
+   ],
+   "pos": [
+    400.43,
+    3.12,
+    1.03
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mCell8",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.03,
+    0.14
+   ],
+   "pos": [
+    400.8,
+    3.12,
+    1.4
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mCell9",
+   "layer": "mLay",
+   "shape": "box",
+   "size": [
+    0.14,
+    0.03,
+    0.14
+   ],
+   "pos": [
+    400.8,
+    3.12,
+    1.03
+   ],
+   "mat": "layM"
+  },
+  {
+   "id": "mHaloS",
+   "layer": "mHalo",
+   "shape": "ring",
+   "size": [
+    3.8,
+    3.8,
+    0.18
+   ],
+   "r": 0.25,
+   "wall": 0.18,
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "pos": [
+    400,
+    0.11,
+    0.6
+   ],
+   "mat": "socGlow"
   }
  ],
  "anchors": {
@@ -12324,6 +14492,16 @@
    ],
    "dx": 0,
    "dy": 110
+  },
+  "mChip": {
+   "layer": "mChip",
+   "p": [
+    398.65,
+    3.1,
+    0.6
+   ],
+   "dx": -60,
+   "dy": -60
   }
  },
  "actions": {
@@ -13496,6 +15674,126 @@
    "glow": 0.7,
    "freq": 1,
    "halo": 0.6
+  },
+  "mSpin": {
+   "type": "rotate",
+   "parts": [
+    "mChipSub",
+    "mChipTop",
+    "mChipPin1",
+    "mBall0",
+    "mBall1",
+    "mBall2",
+    "mBall3",
+    "mBall4",
+    "mBall5",
+    "mBall6",
+    "mBall7",
+    "mBall8",
+    "mBall9",
+    "mBall10",
+    "mBall11",
+    "mBall12",
+    "mBall13",
+    "mBall14",
+    "mBall15",
+    "mBall16",
+    "mBall17",
+    "mBall18",
+    "mBall19",
+    "mBall20",
+    "mBall21",
+    "mBall22",
+    "mBall23",
+    "mBall24",
+    "mBall25",
+    "mBall26",
+    "mBall27",
+    "mBall28",
+    "mBall29",
+    "mBall30",
+    "mBall31",
+    "mBall32",
+    "mBall33",
+    "mBall34",
+    "mBall35",
+    "mBall36",
+    "mBall37",
+    "mBall38",
+    "mBall39",
+    "mBall40",
+    "mBall41",
+    "mBall42",
+    "mBall43",
+    "mBall44",
+    "mBall45",
+    "mBall46",
+    "mBall47",
+    "mBall48",
+    "mBall49",
+    "mBall50",
+    "mBall51",
+    "mBall52",
+    "mBall53",
+    "mBall54",
+    "mBall55",
+    "mBall56",
+    "mBall57",
+    "mBall58",
+    "mBall59",
+    "mBall60",
+    "mBall61",
+    "mBall62",
+    "mBall63",
+    "mZoneA",
+    "mZoneB",
+    "mZoneC",
+    "mZoneD",
+    "mWireX0",
+    "mWireX1",
+    "mWireX2",
+    "mWireX3",
+    "mWireX4",
+    "mWireX5",
+    "mWireZ0",
+    "mWireZ1",
+    "mWireZ2",
+    "mWireZ3",
+    "mWireZ4",
+    "mWireZ5",
+    "mCell0",
+    "mCell1",
+    "mCell2",
+    "mCell3",
+    "mCell4",
+    "mCell5",
+    "mCell6",
+    "mCell7",
+    "mCell8",
+    "mCell9"
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "pivot": [
+    400,
+    2.9,
+    0.6
+   ],
+   "angle": 180,
+   "hold": true
+  },
+  "mFlash": {
+   "type": "pulse",
+   "parts": [
+    "mChipTop"
+   ],
+   "color": "flashC",
+   "glow": 1.1,
+   "steady": true,
+   "halo": 1
   }
  },
  "pose": {
@@ -13735,6 +16033,11 @@
    "X": 320,
    "PX0": 315.8,
    "TX": 323.2
+  },
+  "M": {
+   "X": 400,
+   "CZ": 0.6,
+   "LIFT": 2.6
   }
  }
 }
