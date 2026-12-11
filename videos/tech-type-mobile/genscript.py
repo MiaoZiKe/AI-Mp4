@@ -232,8 +232,8 @@ path_moves("dTaskS", "s5:social", TK["S"], 4); VIS.append(hid("dTaskS", "s5:soci
 for lay_ in ("dHot",): VIS.append(hid(lay_, "s5:social+12", FAR, 10))                            # 大核熄燈，熱點退掉
 # 電池：大核工作時一下掉兩格，小核工作時很久才掉一格（不標數字）
 for k_, at_ in [(0, "s5:big+8"), (1, "s5:big+24"), (2, "s5:aide+20")]: VIS.append(hid(f"dBat{k_}", at_, FAR, 6))
-DY5, DD5, DE5 = float(os.environ.get("DY5", "-2.0")), float(os.environ.get("DD5", "62")), float(os.environ.get("DE5", "62"))
-LD5 = int(os.environ.get("LD5", "1100"))
+DY5, DD5, DE5 = float(os.environ.get("DY5", "-2.8")), float(os.environ.get("DD5", "56")), float(os.environ.get("DE5", "44"))
+LD5 = int(os.environ.get("LD5", "1010"))
 P["s5"] = {"zoom": [{"to": "cores", "at": CC, "dur": 1}],
  "shot": [shot("start-2", DIEX, DY5, DD5, DE5, 1), shot("game", DIEX, DY5, DD5 * 0.97, DE5, 60), shot("aide-10", DIEX, DY5, DD5 * 0.95, DE5, 50)],
  "run": [run("dBigHot", "big", "social+12", 6), run("dHotPulse", "big+2", "social+12", 4), run("dLitOn", "small", "s6:start", 6), run("dSwipeFlow", "social", "s6:start", 4),
@@ -241,7 +241,7 @@ P["s5"] = {"zoom": [{"to": "cores", "at": CC, "dur": 1}],
         + [run("dBattWarn", a_, at_off(a_, 12), 2) for a_ in ("big+8", "big+24", "aide+20")],
  "labels": [lab("dBig", "大核叢集（示意）", "Big cores: few, large", "amber", "size", "size+45", xy=[540, LD5]),
             lab("dLit", "小核叢集（示意）", "Little cores: many, small", "amber", "social+44", "social+89", xy=[540, LD5]),
-            lab("dBatt", "電池（示意）", "Battery", "amber", "size+51", "size+96", xy=[300, LD5])],
+            lab("dBatt", "電池（示意）", "Battery", "amber", "size+51", "size+96", xy=[260, 1110])],
  "overlay": [sec("tm-boss", "game", "s6:start", "大事找主管，雜事給助理", "比喻", y=1186, h=210, t={"game": "game", "social": "social", "boss": "boss", "aide": "aide"})]}
 
 # ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
