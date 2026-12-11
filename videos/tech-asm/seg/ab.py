@@ -16,8 +16,8 @@ from kit import *
 SEG = "ab"
 PREFIX = ["a", "b", "c", "n", "o"]
 ROWS = [
-("s1", "hook", "上一集五大，還有誰專做原子層？",
- ["上一集五大", "還有誰專做原子層？"],
+("s1", "hook", "上一集五大，還有誰主打原子層？",
+ ["上一集五大", "還有誰主打原子層？"],
  ["Last time: the Big Five.", "Who else specializes in atomic layers?"],
  [("prev", "上一集", "hl"), ("five", "五大", "hl"), ("who", "還有誰", "hl"), ("ald", "原子層", "hl")],
  ["五大", "原子層"], [], 0.0, "還有誰？"),
@@ -68,7 +68,7 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
  "shot": [shot("start-30", *HOOK, 1)],
  "run": gas("start-30", "s3:start", ramp=1) + [run("aVlvBlink", "start-30", "s3:start", ramp=1)],
  "labels": [],
- "hook": {"kicker": "接上集：設備五大", "title": "還有誰專做原子層？", "size": 96, "top": 150},
+ "hook": {"kicker": "接上集：設備五大", "title": "還有誰主打原子層？", "size": 96, "top": 150},
  "overlay": [card("s1", "as-ab-five", "設備五大之後", "第 6 間", {"q": "who"}, at="start-30", until="s2:start+2", y=1180, h=216)]}
 
 # ═════ s2 公司：切到機台正面，慢推向 ASM 銘板；2D 名牌卡（LOGO＋荷蘭國旗＋先藝科技）═════

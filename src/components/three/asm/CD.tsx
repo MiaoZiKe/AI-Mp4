@@ -1,6 +1,6 @@
 // 2026/12/11 tech-asm 段 C＋D（s5–s8）的 2D 卡（只准改本檔）。kind 一律 as-cd-*，在下方 CD 表登記。共用小工具從 ./common 取，不准改 common.tsx、HudTypeAsm.tsx。
 // 拍點全部由 seg/cd.py 依 cue 傳進來（t.<名字>.at＝絕對幀），卡片和 3D 用同一份時間，配音後跟著走。
-// as-cd-pulse（s5）：A 閥開→黏上表面→位置佔滿→多的被抽走＋表面格點計數 n／16（f0→f1 一格一格亮，和 3D 放大鏡同拍）。
+// as-cd-pulse（s5）：A 閥開→黏上表面→位置佔滿→多的被抽走＋表面格點計數 n／12（f0→f1 一格一格亮，和 3D 放大鏡同拍）。
 // as-cd-purge（s6）：氮氣吹淨→水氣進來→表面反應→長出一層＋「腔內氣體」殘餘 A／吹淨／B 一次只亮一格（A、B 不同時）。
 // as-cd-cycle（s7）：閥門時序圖（A 閥／吹淨閥／B 閥 三列 × 四步：A→吹淨→B→吹淨），游標照 c0a..c0b（第一圈最後一步）、c1a..c4b（快轉）走；
 //   右側「第 N 圈」計數、「約 0.1 奈米／循環」、膜厚約 N×0.1 奈米；下方「示意：相對時間，非實際秒數」。
@@ -37,14 +37,14 @@ const lin = (f: number, a: number, b: number) => Math.min(1, Math.max(0, (f - a)
 // as-cd-pulse（s5）
 const Pulse: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 180, op = tAt(o, "open"), st = tAt(o, "stick"), f0 = tAt(o, "f0") ?? 0, f1 = tAt(o, "f1") ?? 1, fu = tAt(o, "full"), sp = tAt(o, "stop");
-  const n = f < f0 ? 0 : Math.min(16, 1 + Math.floor(15 * lin(f, f0, f1) + 1e-6)), y2 = CT + 62, full = n >= 16;
+  const NS = 12, n = f < f0 ? 0 : Math.min(NS, 1 + Math.floor((NS - 1) * lin(f, f0, f1) + 1e-6)), y2 = CT + 62, full = n >= NS;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <Chain x={18} y={CT + 2} items={["A 閥開", "黏上表面", "位置佔滿", "多的被抽走"]} beats={[op, st, fu, sp]} f={f} h={48} />
     <text x={18} y={y2 + 36} style={zh(32, DARK, 900)}>表面位置</text>
-    {Array.from({ length: 16 }, (_, i) => (
-      <rect key={i} x={170 + i * 36} y={y2 + 8} width={28} height={30} rx={5} fill={i < n ? ORANGE : "#FFFFFF"} stroke={i < n ? "#8A4A10" : STEEL} strokeWidth={2} />))}
-    <text x={752} y={y2 + 36} style={zh(32, full ? RED : DARK, 900)}>{`${n}／16`}</text>
-    {full ? <text x={900} y={y2 + 36} style={zh(32, RED, 900)} opacity={on(f, fu ?? f, 6)}>滿</text> : null}
+    {Array.from({ length: NS }, (_, i) => (
+      <rect key={i} x={170 + i * 44} y={y2 + 8} width={34} height={30} rx={5} fill={i < n ? ORANGE : "#FFFFFF"} stroke={i < n ? "#8A4A10" : STEEL} strokeWidth={2} />))}
+    <text x={720} y={y2 + 36} style={zh(32, full ? RED : DARK, 900)}>{`${n}／${NS}`}</text>
+    {full ? <text x={872} y={y2 + 36} style={zh(32, RED, 900)} opacity={on(f, fu ?? f, 6)}>滿</text> : null}
   </Sv></Card>);
 };
 
