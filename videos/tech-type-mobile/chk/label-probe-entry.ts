@@ -39,5 +39,17 @@ export const probeFrames = (script: any, frames: number[], flows: [number, strin
     const a = projectPoint(s, cam, layer, p), b = projectPoint(s, cam, layer, [p[0] + 3 * (d.size ?? 0.12), p[1], p[2]]);
     return [f, id, Math.round(Math.hypot(b.x - a.x, b.y - a.y) * k)];
   });
-  return { rects, dots };
+  // 移動中的小元素（任務方塊、飛行圖示…）：這一幀到 3 幀後位移 >0.03、不透明度 ≥0.5、非背景層 → 回報投影框
+  const boxes = layerBoxes(script.model) as any, bg = new Set(script.model.layers.filter((l: any) => l.bg).map((l: any) => l.id));
+  const moving = frames.map((f) => {
+    const s = stateAt(m, f), s2 = stateAt(m, f + 3), cam = cameraFor(s), out: any[] = [];
+    for (const [id, b] of Object.entries(boxes) as any) {
+      if (bg.has(id)) continue; const q = s.layers[id], q2 = s2.layers[id]; if (!q || (q.opacity ?? 1) < 0.5) continue;
+      if (Math.hypot((q2?.x ?? 0) - q.x, (q2?.y ?? 0) - q.y, (q2?.z ?? 0) - q.z) <= 0.03) continue;
+      const ps = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => projectPoint(s, cam, id, [i & 1 ? b.max[0] : b.min[0], i & 2 ? b.max[1] : b.min[1], i & 4 ? b.max[2] : b.min[2]]));
+      out.push([id, Math.round((Math.max(...ps.map((p) => p.x)) - Math.min(...ps.map((p) => p.x))) * k), Math.round((Math.max(...ps.map((p) => p.y)) - Math.min(...ps.map((p) => p.y))) * k)]);
+    }
+    return [f, out];
+  });
+  return { rects, dots, moving };
 };

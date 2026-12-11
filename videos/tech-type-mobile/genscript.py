@@ -219,28 +219,30 @@ P["s4"] = {"zoom": [{"to": "shelf", "at": CC, "dur": 1}],
 
 # ═════ 段落 D：s5 大小核（遊戲任務→大核亮紅＋熱點；社群任務→小核亮青、大核熄燈；電池電量條大核降得快、小核降得慢；主管／助理卡）═════
 DIEX = INFO["D"]["X"]; TK = INFO["D"]["TASK"]
-NEWD = ["dTaskG", "dTaskS", "dHot", "dBigDim", "dPad", "dSwipe", "dBatt"] + [f"dBat{k}" for k in range(5)]
-APPEAR = {"dBatt": "s5:batt-3", "dPad": "s5:game-4", "dSwipe": "s5:social-4", "dTaskG": "s5:game", "dTaskS": "s5:social", "dHot": "s5:big+2", "dBigDim": "s5:social+12"}
+NEWD = ["dTaskG", "dTaskS", "dHot", "dBigDim", "dPad", "dSwipe", "dBatt", "dGrey"] + [f"dBat{k}" for k in range(5)]
+APPEAR = {"dGrey": "s5:start+2", "dBatt": "s5:batt-3", "dPad": "s5:game-4", "dSwipe": "s5:social-4", "dTaskG": "s5:game", "dTaskS": "s5:social", "dHot": "s5:big+2", "dBigDim": "s5:social+12"}
 for k in range(5): APPEAR[f"dBat{k}"] = "s5:batt-3"
 for lay_ in NEWD: VIS.append(hid(lay_, T0, APPEAR[lay_], 6))
-def path_moves(lay_, at0, segs, step=8):
+def path_moves(lay_, at0, segs, step=8):   # segs＝[[dz, dx], …]，一段一段加上去（位移相加）
     for j, (dz_, dx_) in enumerate(segs):
         off = {k_: v_ for k_, v_ in (("dz", dz_), ("dx", dx_)) if v_}
         move(lay_, at_off(at0, j * step), FAR, step, **off)
-path_moves("dTaskG", "s5:game+4", TK["G"]); VIS.append(hid("dTaskG", "s5:big+2", FAR, 6))        # 遊戲任務沿匯流排送進大核（約 24 幀，到「給大核心」時進去）
-path_moves("dTaskS", "s5:social+4", TK["S"]); VIS.append(hid("dTaskS", "s5:small+4", FAR, 6))    # 社群任務送進小核
+path_moves("dTaskG", "s5:game+4", TK["G"]); VIS.append(hid("dTaskG", "s5:big+2", FAR, 6))        # 遊戲任務：左邊緣→通道→大核中央（16 幀）
+path_moves("dTaskS", "s5:social", TK["S"], 4); VIS.append(hid("dTaskS", "s5:social+17", FAR, 4))    # 社群任務：右邊緣→通道→共用快取→上方匯流排→小核（5 幀一段，念到「給小核心」時到）
 for lay_ in ("dHot",): VIS.append(hid(lay_, "s5:social+12", FAR, 10))                            # 大核熄燈，熱點退掉
 # 電池：大核工作時一下掉兩格，小核工作時很久才掉一格（不標數字）
 for k_, at_ in [(0, "s5:big+8"), (1, "s5:big+24"), (2, "s5:aide+20")]: VIS.append(hid(f"dBat{k_}", at_, FAR, 6))
-DY5, DD5, DE5 = float(os.environ.get("DY5", "-3.6")), float(os.environ.get("DD5", "72")), float(os.environ.get("DE5", "62"))
-LD5 = int(os.environ.get("LD5", "1060"))
+DY5, DD5, DE5 = float(os.environ.get("DY5", "-2.0")), float(os.environ.get("DD5", "62")), float(os.environ.get("DE5", "62"))
+LD5 = int(os.environ.get("LD5", "1100"))
 P["s5"] = {"zoom": [{"to": "cores", "at": CC, "dur": 1}],
- "shot": [shot("start-2", DIEX, DY5, DD5, DE5, 1), shot("game", DIEX, DY5, DD5 * 0.95, DE5, 60), shot("aide-10", DIEX, DY5, DD5 * 0.92, DE5, 50)],
- "run": [run("dBigHot", "big", "social+12", 6), run("dHotPulse", "big+2", "social+12", 4), run("dLitOn", "small", "s6:start", 6), run("dSwipeFlow", "social", "s6:start", 4)],
+ "shot": [shot("start-2", DIEX, DY5, DD5, DE5, 1), shot("game", DIEX, DY5, DD5 * 0.97, DE5, 60), shot("aide-10", DIEX, DY5, DD5 * 0.95, DE5, 50)],
+ "run": [run("dBigHot", "big", "social+12", 6), run("dHotPulse", "big+2", "social+12", 4), run("dLitOn", "small", "s6:start", 6), run("dSwipeFlow", "social", "s6:start", 4),
+         run("dTrailG", "game+4", "big+2", 4), run("dTrailS", "social", "social+17", 4), run("dSwScroll", "aide+6", "s6:start", 4)]
+        + [run("dBattWarn", a_, at_off(a_, 12), 2) for a_ in ("big+8", "big+24", "aide+20")],
  "labels": [lab("dBig", "大核叢集（示意）", "Big cores: few, large", "amber", "size", "size+45", xy=[540, LD5]),
-            lab("dLit", "小核叢集（示意）", "Little cores: many, small", "amber", "size+51", "size+96", xy=[540, LD5]),
-            lab("dBatt", "電池（示意）", "Battery", "amber", "size+102", "size+147", xy=[300, LD5])],
- "overlay": [sec("tm-boss", "game", "s6:start", "大事找主管，雜事給助理", "比喻", y=1141, h=255, t={"game": "game", "social": "social", "boss": "boss", "aide": "aide"})]}
+            lab("dLit", "小核叢集（示意）", "Little cores: many, small", "amber", "social+44", "social+89", xy=[540, LD5]),
+            lab("dBatt", "電池（示意）", "Battery", "amber", "size+51", "size+96", xy=[300, LD5])],
+ "overlay": [sec("tm-boss", "game", "s6:start", "大事找主管，雜事給助理", "比喻", y=1186, h=210, t={"game": "game", "social": "social", "boss": "boss", "aide": "aide"})]}
 
 # ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
 for sid_ in ["s6", "s7", "s8", "s9", "s10"]:

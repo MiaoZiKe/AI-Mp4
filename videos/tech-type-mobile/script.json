@@ -637,6 +637,13 @@
       "dur": 6
      },
      {
+      "layer": "dGrey",
+      "at": "s1:start-40",
+      "until": "s5:start+2",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
       "layer": "dBat0",
       "at": "s1:start-40",
       "until": "s5:batt-3",
@@ -676,21 +683,14 @@
       "at": "s5:game+4",
       "until": "s11:start+400",
       "dur": 8,
-      "dx": -1.7
+      "dx": 1.7
      },
      {
       "layer": "dTaskG",
       "at": "s5:game+12",
       "until": "s11:start+400",
       "dur": 8,
-      "dz": -1.8
-     },
-     {
-      "layer": "dTaskG",
-      "at": "s5:game+20",
-      "until": "s11:start+400",
-      "dur": 8,
-      "dx": -1.9
+      "dz": -1.98
      },
      {
       "layer": "dTaskG",
@@ -701,31 +701,38 @@
      },
      {
       "layer": "dTaskS",
+      "at": "s5:social+0",
+      "until": "s11:start+400",
+      "dur": 4,
+      "dx": -6.55
+     },
+     {
+      "layer": "dTaskS",
       "at": "s5:social+4",
       "until": "s11:start+400",
-      "dur": 8,
-      "dx": -2.7
+      "dur": 4,
+      "dz": -4.3
+     },
+     {
+      "layer": "dTaskS",
+      "at": "s5:social+8",
+      "until": "s11:start+400",
+      "dur": 4,
+      "dx": 2.69
      },
      {
       "layer": "dTaskS",
       "at": "s5:social+12",
       "until": "s11:start+400",
-      "dur": 8,
-      "dz": 3.3
+      "dur": 4,
+      "dz": -1.37
      },
      {
       "layer": "dTaskS",
-      "at": "s5:social+20",
-      "until": "s11:start+400",
-      "dur": 8,
-      "dx": -1.5
-     },
-     {
-      "layer": "dTaskS",
-      "at": "s5:small+4",
+      "at": "s5:social+17",
       "until": "s11:start+400",
       "opacity": 0,
-      "dur": 6
+      "dur": 4
      },
      {
       "layer": "dHot",
@@ -1445,24 +1452,24 @@
       "at": "start-2",
       "dur": 1,
       "x": 60,
-      "y": -3.6,
-      "d": 72.0,
+      "y": -2.0,
+      "d": 62.0,
       "elev": 62.0
      },
      {
       "at": "game",
       "dur": 60,
       "x": 60,
-      "y": -3.6,
-      "d": 68.4,
+      "y": -2.0,
+      "d": 60.14,
       "elev": 62.0
      },
      {
       "at": "aide-10",
       "dur": 50,
       "x": 60,
-      "y": -3.6,
-      "d": 66.24,
+      "y": -2.0,
+      "d": 58.9,
       "elev": 62.0
      }
     ],
@@ -1490,6 +1497,42 @@
       "at": "social",
       "ramp": 4,
       "until": "s6:start"
+     },
+     {
+      "id": "dTrailG",
+      "at": "game+4",
+      "ramp": 4,
+      "until": "big+2"
+     },
+     {
+      "id": "dTrailS",
+      "at": "social",
+      "ramp": 4,
+      "until": "social+17"
+     },
+     {
+      "id": "dSwScroll",
+      "at": "aide+6",
+      "ramp": 4,
+      "until": "s6:start"
+     },
+     {
+      "id": "dBattWarn",
+      "at": "big+8",
+      "ramp": 2,
+      "until": "big+20"
+     },
+     {
+      "id": "dBattWarn",
+      "at": "big+24",
+      "ramp": 2,
+      "until": "big+36"
+     },
+     {
+      "id": "dBattWarn",
+      "at": "aide+20",
+      "ramp": 2,
+      "until": "aide+32"
      }
     ],
     "labels": [
@@ -1503,7 +1546,7 @@
       "cut": true,
       "xy": [
        540,
-       1060
+       1100
       ]
      },
      {
@@ -1511,12 +1554,12 @@
       "text": "小核叢集（示意）",
       "en": "Little cores: many, small",
       "color": "amber",
-      "at": "size+51",
-      "until": "size+96",
+      "at": "social+44",
+      "until": "social+89",
       "cut": true,
       "xy": [
        540,
-       1060
+       1100
       ]
      },
      {
@@ -1524,12 +1567,12 @@
       "text": "電池（示意）",
       "en": "Battery",
       "color": "amber",
-      "at": "size+102",
-      "until": "size+147",
+      "at": "size+51",
+      "until": "size+96",
       "cut": true,
       "xy": [
        300,
-       1060
+       1100
       ]
      }
     ],
@@ -1540,9 +1583,9 @@
       "at": "game",
       "until": "s6:start",
       "x": 64,
-      "y": 1141,
+      "y": 1186,
       "w": 952,
-      "h": 255,
+      "h": 210,
       "avoid": false,
       "title": "大事找主管，雜事給助理",
       "tag": "比喻",

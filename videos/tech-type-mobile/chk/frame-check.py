@@ -3,6 +3,10 @@
      0.29 由 C 段第 1 輪 f575 校正：size 0.24 的點投影 52px，審查量到約 15px
   ② 大片空場：舞台區（y 330–1440）內和背景色（最多的顏色）差不到 18 的像素 >60% → error（主體太小或空過場）
   ③ 裁邊：主素材框（layout-check 同一份 modelRect）左緣 ≤0 或右緣 ≥1080 → error（主體貼齊左右邊被裁）
+  ④（D 段退件後加）移動中的小元素（任務方塊、飛行圖示等，正在位移的層）：投影框短邊換算到 540 寬抽幀 <20px → error
+  ⑤（D 段退件後加）晶粒上的流動終點：任務方塊路徑（model info.D.PATH）與 dDie 層的 flow 路徑，
+     終點要落在某個區塊（dDie 裡 id 以 Base 結尾的零件）上；任務方塊的終點區塊在這一幕要有 pulse 讓它亮起；
+     路徑中段不能穿過起點區塊、終點區塊、共用快取（SLC）以外的區塊 → error
 結束碼：有 error＝1。"""
 import glob, json, os, re, subprocess, sys, tempfile
 from PIL import Image
@@ -30,6 +34,39 @@ for f, i, raw in res["dots"]:
     if px < 20: err.append(f"f{f} 資料點 {i} 可見直徑約 {px}px（540 寬抽幀）< 20px")
 for f, r in res["rects"]:
     if r and (r[0] <= 0 or r[2] >= 1080): err.append(f"f{f} 主體被裁到左右邊（主素材框 {r}）")
+for f, lst in res.get("moving", []):
+    for lid, w, h in lst:
+        if min(w, h) * 0.5 < 20 and max(w, h) < 900: err.append(f"f{f} 移動中的 {lid} 只有約 {round(min(w, h) * 0.5)}px（540 寬抽幀）< 20px")
+# ⑤ 流動終點／穿越檢查（晶粒站）
+zones = {q["id"][:-4]: (q["pos"][0] - q["size"][0] / 2, q["pos"][0] + q["size"][0] / 2, q["pos"][2] - q["size"][2] / 2, q["pos"][2] + q["size"][2] / 2) for q in model["parts"] if q["layer"] == "dDie" and q["id"].endswith("Base")}
+DXm = model["info"]["D"]["X"]
+def zone_at(x, z):
+    for k_, (x0, x1, z0, z1) in zones.items():
+        if x0 <= x <= x1 and z0 <= z <= z1: return k_
+    return None
+lit_by_scene = {}
+for s in sc["scenes"]:
+    for r in (s.get("props") or {}).get("run", []):
+        d = model["actions"].get(r["id"], {})
+        if d.get("type") == "pulse": lit_by_scene.setdefault(s["id"], set()).update(d.get("parts", []))
+paths = [(k_, [(DXm + x, z) for x, z in v]) for k_, v in model["info"]["D"].get("PATH", {}).items()]
+paths += [(k_, [(p[0], p[2]) for p in d["path"]]) for k_, d in model["actions"].items() if d.get("type") == "flow" and d.get("layer") == "dDie" and all(isinstance(p, list) for p in d["path"])]
+used = {r["id"]: s["id"] for s in sc["scenes"] for r in (s.get("props") or {}).get("run", [])}
+for s in sc["scenes"]:
+    for v in (s.get("props") or {}).get("shift", []):
+        if v.get("layer") in model["info"]["D"].get("PATH", {}) and ("dx" in v or "dz" in v): used.setdefault(v["layer"], v["at"].split(":")[0] if ":" in v["at"] else s["id"])
+for k_, pts in paths:
+    if k_ not in used: continue
+    sid = used[k_]; z0n, z1n = zone_at(*pts[0]), zone_at(*pts[-1])
+    if not z1n: err.append(f"{k_} 終點 ({pts[-1][0] - DXm:.2f},{pts[-1][1]:.2f}) 不在任何區塊上")
+    elif k_ in model["info"]["D"].get("PATH", {}) and not any(pid.startswith(z1n) for pid in lit_by_scene.get(sid, set())): err.append(f"{k_} 終點在 {z1n}，但 {sid} 沒有讓它亮起")
+    for (xa, za), (xb, zb) in zip(pts, pts[1:]):
+        L = max(abs(xb - xa), abs(zb - za)); n = max(2, int(L / 0.1))
+        for t in range(1, n):
+            x, z = xa + (xb - xa) * t / n, za + (zb - za) * t / n; zn = zone_at(x, z)
+            if zn and zn not in (z0n, z1n, "dSlc"): err.append(f"{k_} 路徑穿過 {zn}（約 x {x - DXm:.1f}, z {z:.1f}）"); break
+        else: continue
+        break
 for f, p in fs:
     im = Image.open(p).convert("RGB"); w, h = im.size; k = h / 1920
     roi = im.crop((0, int(330 * k), w, int(1440 * k))).resize((216, 222)); px = list(roi.get_flattened_data()) if hasattr(roi, "get_flattened_data") else list(roi.getdata())

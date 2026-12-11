@@ -346,8 +346,8 @@ LAY("dFloor", [40, 30, DX, 0], true);
 BOX("dFloorTop", "dFloor", DX - 30, DX + 30, -0.62, -0.56, -20, 20, "desk");
 for (let k = 0; k < 4; k++) SLAB(`dShadow${k}`, "dFloor", DX + 0.3, 0.3, 17 - k * 0.6, 17 - k * 0.6, -0.55 + k * 0.003, -0.548 + k * 0.003, 1.2 - k * 0.2, "shadow");
 LAY("dDie", [12, 12, DX, 0]);
-BOX("dSub", "dDie", DX - 7.5, DX + 7.5, -0.5, -0.05, -7.5, 7.5, "sub");                        // 封裝基板
-PA("dSubCap", "dDie", "box", [0.5, 0.18, 0.28], Array.from({ length: 10 }, (_, i) => [DX - 6.6 + (i % 5) * 0.55, 0.04, i < 5 ? -7.0 : 7.0]), "capB");   // 基板上的去耦電容
+BOX("dSub", "dDie", DX - 6.7, DX + 6.7, -0.5, -0.05, -6.7, 6.7, "sub");                        // 封裝基板
+PA("dSubCap", "dDie", "box", [0.5, 0.18, 0.28], Array.from({ length: 10 }, (_, i) => [DX - 6.0 + (i % 5) * 0.55, 0.04, i < 5 ? -6.35 : 6.35]), "capB");   // 基板上的去耦電容
 BOX("dSi", "dDie", DX - DH, DX + DH, -0.05, DT, -DH, DH, "dieBase");                            // 矽晶粒（背面朝下的覆晶示意：這裡畫電路面朝上給觀眾看）
 { const pads = []; for (let k = 0; k < 22; k++) { const u = -5.6 + k * (11.2 / 21); pads.push([u, 0, -5.78], [u, 0, 5.78], [-5.78, 0, u], [5.78, 0, u]); }
   P({ id: "dIoPad", layer: "dDie", shape: "box", size: [0.26, 0.05, 0.26], pos: [DX, DT + 0.02, 0], at: pads, mat: "padAu" }); }   // 邊緣一圈 I/O 接墊
@@ -452,44 +452,59 @@ actions.pDramGlow = { type: "pulse", parts: ["pDd0", "pDd1", "pDd2"], color: "re
 Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A("pSoc", [PX + 1.3, 2.05, -0.15], 0, 120), pBall: A("pBall", [PX + 5.1, 2.4, -0.4], 60, 100), pDram: A("pDram", [PX + 3.0, 3.15, 0], 0, -110) });
 
 
-// ═════ s5 大小核（站 d 晶粒上加：匯流排、任務方塊、熱點、熄燈罩；晶粒兩側：遊戲手把、滑動手勢、電池電量條）═════
+// ═════ s5 大小核（站 d 晶粒上加：匯流排、任務方塊、核心分隔線、熱點、熄燈罩、其他區塊灰罩；晶粒外：遊戲手把、滑動手勢、電池）═════
 {
   const T = DT + 0.02;
-  // 匯流排（共用快取 → 大核、→ 小核）
-  for (const [i, [x0, z0, x1, z1]] of [[-1.2, -2.1, -1.2, -2.3], [-3.0, -2.3, -1.2, -2.3], [-0.6, -2.1, -0.6, -3.3], [-0.6, -3.3, 2.7, -3.3]].entries())
-    BOX(`dBus${i}`, "dDie", DX + Math.min(x0, x1) - 0.09, DX + Math.max(x0, x1) + 0.09, T, T + 0.05, Math.min(z0, z1) - 0.09, Math.max(z0, z1) + 0.09, "cu");
-  // 任務方塊（遊戲＝紅、社群＝青），起點在共用快取上方
-  Object.assign(palette, { taskG: "#E5484D", taskS: "#3FC6E0", hotC: "#FF7A2F", dimC: "#1B2030" });
+  Object.assign(palette, { taskG: "#E5484D", taskS: "#3FC6E0", hotC: "#FF7A2F", dimC: "#9AA8C0", greyC: "#8FA0B8", paperW: "#F7F9FC" });
   Object.assign(materials, { taskG: M("std", "taskG", { emissive: "taskG", ei: 0.5, rough: 0.4, metal: 0 }), taskS: M("std", "taskS", { emissive: "taskS", ei: 0.5, rough: 0.4, metal: 0 }),
-    hot: glowM("hotC", 0.8, 1.2), dim: M("std", "dimC", { rough: 1, metal: 0, opacity: 0.6 }) });
-  LAY("dTaskG", [1, 1, DX - 1.2, -0.6]); SLAB("dTaskGb", "dTaskG", DX - 1.2, -0.6, 0.8, 0.8, T + 0.2, T + 0.75, 0.1, "taskG");
-  LAY("dTaskS", [1, 1, DX - 0.6, -0.6]); SLAB("dTaskSb", "dTaskS", DX - 0.6, -0.6, 0.55, 0.55, T + 0.2, T + 0.6, 0.08, "taskS");
-  // 大核熱點（小、亮橘，示意）＋熄燈罩（大核轉暗）
-  LAY("dHot", [2, 2, DX - 3.1, -4.3]); for (const x of [-4.2, -1.9]) VC(`dHot${x < -3 ? "A" : "B"}`, "dHot", 0.55, T + 0.16, T + 0.18, "hot", { x: DX + x, z: -4.3 });
-  LAY("dBigDim", [5, 3, DX - 3.1, -4.0]); BOX("dBigDimS", "dBigDim", DX - 5.5, DX - 0.7, T + 0.15, T + 0.17, -5.5, -2.5, "dim");
-  // 遊戲手把（晶粒左側，平放）：本體＋兩個握把＋十字鍵＋四顆按鍵
-  const GX = DX - 9.0, GZ = -3.6; LAY("dPad", [4, 3, GX, GZ]);
-  SLAB("dPadBody", "dPad", GX, GZ, 3.0, 1.6, 0.2, 0.6, 0.6, "taskG");
-  for (const s2 of [-1, 1]) VC(`dPadGrip${s2 > 0 ? "R" : "L"}`, "dPad", 0.55, 0.2, 0.58, "taskG", { x: GX + s2 * 1.25, z: GZ + 0.55 });
-  BOX("dPadDx", "dPad", GX - 1.25, GX - 0.55, 0.6, 0.66, GZ - 0.1, GZ + 0.1, "icInk"); BOX("dPadDz", "dPad", GX - 1.0, GX - 0.8, 0.6, 0.66, GZ - 0.35, GZ + 0.35, "icInk");
-  for (const [dx, dz] of [[0.9, -0.25], [0.9, 0.25], [0.65, 0], [1.15, 0]]) VC(`dPadBtn${dx}${dz}`, "dPad", 0.11, 0.6, 0.68, "icInk", { x: GX + dx, z: GZ + dz });
-  // 滑社群（晶粒右側）：小手機外框＋螢幕＋往上滑的箭頭＋三張貼文卡
-  const SX2 = DX + 9.0, SZ2 = -3.6; LAY("dSwipe", [3, 4, SX2, SZ2]);
-  RINGF("dSwFrame", "dSwipe", SX2, SZ2, 1.9, 3.2, 0.2, 0.45, 0.3, 0.14, "icInk"); SLAB("dSwScr", "dSwipe", SX2, SZ2, 1.65, 2.95, 0.2, 0.4, 0.22, "taskS");
-  for (let k = 0; k < 3; k++) SLAB(`dSwCard${k}`, "dSwipe", SX2, SZ2 - 1.0 + k * 0.95, 1.3, 0.75, 0.4, 0.46, 0.08, "paperW");
-  P({ id: "dSwArrow", layer: "dSwipe", shape: "poly", pts: [[0, 0.5], [0.35, 0.1], [0.12, 0.1], [0.12, -0.5], [-0.12, -0.5], [-0.12, 0.1], [-0.35, 0.1]], size: [0.7, 1.0, 0.06], rot: FLAT, pos: [SX2 + 1.25, 0.5, SZ2], mat: "icInk" });
-  Object.assign(palette, { paperW: "#F7F9FC" }); Object.assign(materials, { paperW: M("std", "paperW", { rough: 0.8, metal: 0 }) });
-  // 電池（晶粒左下）：外殼框＋正極凸點＋五格電量（每格一層，依時間熄掉；不標數字）
-  const BX2 = DX - 9.0, BZ2 = 1.2; LAY("dBatt", [2, 4, BX2, BZ2]);
-  RINGF("dBattCase", "dBatt", BX2, BZ2, 1.6, 3.6, 0.2, 0.6, 0.2, 0.15, "icInk"); BOX("dBattCap", "dBatt", BX2 - 0.35, BX2 + 0.35, 0.2, 0.5, BZ2 - 2.05, BZ2 - 1.8, "icInk");
-  for (let k = 0; k < 5; k++) { LAY(`dBat${k}`, [1.2, 0.6, BX2, BZ2 + 1.3 - k * 0.65]); BOX(`dBatBar${k}`, `dBat${k}`, BX2 - 0.6, BX2 + 0.6, 0.2, 0.55, BZ2 + 1.05 - k * 0.65 - 0.25, BZ2 + 1.05 - k * 0.65 + 0.25, k < 2 ? "okGreen" : "okGreen"); }
-  Object.assign(materials, { okGreen: M("std", "lampG", { emissive: "lampG", ei: 0.4, rough: 0.5, metal: 0 }) });
-  actions.dBigHot = { type: "pulse", parts: [...parts.filter((q) => q.layer === "dDie" && q.id.startsWith("dBig")).map((q) => q.id)], color: "lampR", glow: 1.0, freq: 1.6, halo: 0 };
-  actions.dLitOn = { type: "pulse", parts: [...parts.filter((q) => q.layer === "dDie" && q.id.startsWith("dLit")).map((q) => q.id)], color: "taskS", glow: 1.0, freq: 1.0, halo: 0 };
+    hot: glowM("hotC", 0.85, 1.2), dim: M("std", "dimC", { rough: 1, metal: 0, opacity: 0.55 }), grey: M("std", "greyC", { rough: 1, metal: 0, opacity: 0.5 }),
+    paperW: M("std", "paperW", { rough: 0.8, metal: 0 }), white: M("std", "paperW", { rough: 0.6, metal: 0, emissive: "paperW", ei: 0.3 }),
+    okGreen: M("std", "lampG", { emissive: "lampG", ei: 0.4, rough: 0.5, metal: 0 }) });
+  // 任務路徑（晶粒座標 x,z；從晶粒邊進來，沿銅線匯流排走到核心中央）
+  const PG = [[-5.95, -2.3], [-4.25, -2.3], [-4.25, -4.28]];                         // 遊戲：左邊緣 → 大核與 NPU 之間的通道 → 大核 A 中央
+  const PS = [[5.95, 0.75], [-0.6, 0.75], [-0.6, -3.55], [2.09, -3.55], [2.09, -4.92]];  // 社群：右邊緣 → GPU 與 ISP 之間的通道 → 共用快取 → 上方匯流排 → 小核 2 中央
+  const busOf = (pts, pre, stop) => pts.slice(1).forEach(([x1, z1], i) => { const [x0, z0] = pts[i]; if (i === pts.length - 2 && stop) { z1 = z0 + Math.sign(z1 - z0) * stop; }
+    BOX(`${pre}${i}`, "dDie", DX + Math.min(x0, x1) - 0.1, DX + Math.max(x0, x1) + 0.1, T, T + 0.05, Math.min(z0, z1) - 0.1, Math.max(z0, z1) + 0.1, "cu"); });
+  busOf(PG, "dBusG", 0.3); busOf(PS, "dBusS", 0.2);
+  // 核心之間的分隔線（數得出 2 顆大核、4 顆小核）
+  BOX("dSepBig", "dDie", DX - 3.15, DX - 3.05, DT + 0.14, DT + 0.2, -5.45, -3.1, "icInk");
+  for (const x of [1.42, 2.75, 4.07]) BOX(`dSepLit${x}`, "dDie", DX + x - 0.05, DX + x + 0.05, DT + 0.12, DT + 0.18, -5.45, -4.4, "icInk");
+  // 任務方塊（白框＋本體，約 22px）
+  const TASK = (L, [x, z], mat, w) => { LAY(L, [w, w, DX + x, z]); SLAB(`${L}F`, L, DX + x, z, w + 0.24, w + 0.24, T + 0.3, T + 0.42, 0.14, "white"); SLAB(`${L}B`, L, DX + x, z, w, w, T + 0.3, T + 0.9, 0.12, mat); };
+  TASK("dTaskG", PG[0], "taskG", 1.1); TASK("dTaskS", PS[0], "taskS", 1.0);
+  // 熱點：兩顆大核各自中央
+  LAY("dHot", [5, 2, DX - 3.1, -4.28]); for (const [n, x] of [["A", -4.25], ["B", -1.95]]) VC(`dHot${n}`, "dHot", 0.5, T + 0.2, T + 0.22, "hot", { x: DX + x, z: -4.28 });
+  // 大核熄燈：淡灰藍半透明罩＋保留叢集細框線
+  LAY("dBigDim", [5, 3, DX - 3.1, -4.0]); BOX("dBigDimS", "dBigDim", DX - 5.5, DX - 0.7, T + 0.2, T + 0.22, -5.5, -2.5, "dim");
+  RINGF("dBigDimF", "dBigDim", DX - 3.1, -4.0, 4.9, 3.1, T + 0.22, T + 0.26, 0.05, 0.08, "icInk");
+  // 其他區塊（不在講的）灰藍罩
+  LAY("dGrey", [12, 8, DX, 1.8]); BOX("dGreyS", "dGrey", DX - 5.6, DX + 5.6, T + 0.16, T + 0.18, -2.45, 5.6, "grey");
+  // 遊戲手把（晶粒左上外側，放大 30%）、滑社群（右上外側）
+  const GX = DX - 4.6, GZ = -8.7, K = 1.3; LAY("dPad", [4, 3, GX, GZ]);
+  SLAB("dPadBody", "dPad", GX, GZ, 3.0 * K, 1.6 * K, 0.2, 0.7, 0.6 * K, "taskG");
+  for (const s2 of [-1, 1]) VC(`dPadGrip${s2 > 0 ? "R" : "L"}`, "dPad", 0.55 * K, 0.2, 0.68, "taskG", { x: GX + s2 * 1.25 * K, z: GZ + 0.55 * K });
+  BOX("dPadDx", "dPad", GX - 1.25 * K, GX - 0.55 * K, 0.7, 0.76, GZ - 0.13, GZ + 0.13, "icInk"); BOX("dPadDz", "dPad", GX - 1.03 * K, GX - 0.77 * K, 0.7, 0.76, GZ - 0.35 * K, GZ + 0.35 * K, "icInk");
+  for (const [dx, dz] of [[0.9, -0.25], [0.9, 0.25], [0.65, 0], [1.15, 0]]) VC(`dPadBtn${dx}${dz}`, "dPad", 0.14, 0.7, 0.78, "icInk", { x: GX + dx * K, z: GZ + dz * K });
+  const SX2 = DX + 4.2, SZ2 = -9.0; LAY("dSwipe", [3, 4, SX2, SZ2]);
+  RINGF("dSwFrame", "dSwipe", SX2, SZ2, 1.9 * K, 3.2 * K, 0.2, 0.45, 0.3, 0.16, "icInk"); SLAB("dSwScr", "dSwipe", SX2, SZ2, 1.65 * K, 2.95 * K, 0.2, 0.4, 0.22, "taskS");
+  for (let k = 0; k < 3; k++) SLAB(`dSwCard${k}`, "dSwipe", SX2, SZ2 - 1.25 + k * 1.22, 1.7, 0.95, 0.4, 0.47, 0.08, "paperW");
+  P({ id: "dSwArrow", layer: "dSwipe", shape: "poly", pts: [[0, 0.65], [0.45, 0.13], [0.16, 0.13], [0.16, -0.65], [-0.16, -0.65], [-0.16, 0.13], [-0.45, 0.13]], size: [0.9, 1.3, 0.06], rot: FLAT, pos: [SX2 + 1.75, 0.5, SZ2], mat: "icInk" });
+  // 電池（晶粒下方，放大 1.8 倍、橫放）：外殼框＋正極凸點＋五格電量（每格一層）
+  const BX2 = DX, BZ2 = 8.3; LAY("dBatt", [6, 3, BX2, BZ2]);
+  RINGF("dBattCase", "dBatt", BX2, BZ2, 6.4, 2.6, 0.2, 0.7, 0.3, 0.22, "icInk"); BOX("dBattCap", "dBatt", BX2 + 3.2, BX2 + 3.6, 0.2, 0.6, BZ2 - 0.6, BZ2 + 0.6, "icInk");
+  for (let k = 0; k < 5; k++) { LAY(`dBat${k}`, [1.1, 2, BX2 + 2.4 - k * 1.2, BZ2]); BOX(`dBatBar${k}`, `dBat${k}`, BX2 + 1.9 - k * 1.2, BX2 + 2.9 - k * 1.2, 0.2, 0.62, BZ2 - 0.95, BZ2 + 0.95, "okGreen"); }
+    actions.dBigHot = { type: "pulse", parts: parts.filter((q) => q.layer === "dDie" && q.id.startsWith("dBig")).map((q) => q.id), color: "lampR", glow: 1.0, freq: 1.6, halo: 0 };
+  actions.dLitOn = { type: "pulse", parts: parts.filter((q) => q.layer === "dDie" && q.id.startsWith("dLit")).map((q) => q.id), color: "taskS", glow: 1.0, freq: 1.0, halo: 0 };
   actions.dHotPulse = { type: "pulse", parts: ["dHotA", "dHotB"], color: "hotC", glow: 1.0, freq: 2.0, halo: 1.0 };
-  actions.dSwipeFlow = { type: "flow", layer: "dSwipe", path: [[SX2 + 1.25, 0.6, SZ2 + 0.8], [SX2 + 1.25, 0.6, SZ2 - 0.8]], n: 2, size: 0.12, shape: "arrow", rate: 1.2, color: "taskS", track: false };
-  info.D.TASK = { G: [[0, -1.7], [-1.8, 0], [0, -1.9]], S: [[0, -2.7], [3.3, 0], [0, -1.5]] };   // 任務方塊分段位移（dz、dx、dz）
-  Object.assign(anchors, { dBig: A("dDie", [DX - 4.8, DT + 0.1, -3.4], 0, -110), dLit: A("dDie", [DX + 2.7, DT + 0.1, -4.9], 0, -110), dBatt: A("dBatt", [BX2, 0.6, BZ2], 60, 100) });
+  actions.dSwipeFlow = { type: "flow", layer: "dSwipe", path: [[SX2 + 1.75, 0.6, SZ2 + 1.1], [SX2 + 1.75, 0.6, SZ2 - 1.1]], n: 2, size: 0.3, shape: "arrow", rate: 1.2, color: "taskS", track: false };
+  actions.dSwScroll = { type: "pulse", parts: ["dSwCard0", "dSwCard1", "dSwCard2"], color: "taskS", glow: 0.8, freq: 2.0, halo: 0 };
+  actions.dBattWarn = { type: "pulse", parts: ["dBattCase", "dBattCap"], color: "lampR", glow: 1.0, freq: 3.0, halo: 0.8 };
+  const trail = (pts, color) => ({ type: "flow", layer: "dDie", path: pts.map(([x, z]) => [R2(DX + x), R2(T + 0.6), z]), n: 4, size: 0.52, shape: "dot", rate: 1.6, color, track: false, rim: "#FFFFFF", rimScale: 1.3 });
+  actions.dTrailG = trail(PG, "taskG"); actions.dTrailS = trail(PS, "taskS");
+  const segs = (pts) => pts.slice(1).map(([x, z], i) => [R2(z - pts[i][1]), R2(x - pts[i][0])]);
+  info.D.TASK = { G: segs(PG), S: segs(PS) };   // 任務方塊分段位移 [dz, dx]
+  info.D.PATH = { dTaskG: PG, dTaskS: PS };
+  Object.assign(anchors, { dBig: A("dDie", [DX - 1.95, DT + 0.12, -3.4], 0, -110), dLit: A("dDie", [DX + 2.09, DT + 0.14, -4.92], 0, -110), dBatt: A("dBatt", [BX2 - 2.2, 0.7, BZ2], 60, 100) });
 }
 // ═════ 輸出 ═════
 const model = {

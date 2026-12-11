@@ -62,23 +62,22 @@ const Shelf: React.FC<P> = ({ o, f, k }) => {
 };
 // s5 主管／助理：左＝主管大桌（遊戲任務紅方塊），右＝助理小桌（社群任務青方塊）；念到「大事找主管」「雜事給助理」才亮
 const Boss: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 255, g = on(f, T(o, "game")), so = on(f, T(o, "social")), b = on(f, T(o, "boss")), a = on(f, T(o, "aide"));
+  const W = o.w ?? 952, Hh = o.h ?? 210, g = on(f, T(o, "game")), so = on(f, T(o, "social")), b = on(f, T(o, "boss")), a = on(f, T(o, "aide"));
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <g opacity={al(b)}>
-      <rect x={40} y={CT + 70} width={300} height={22} fill={b > 0.5 ? "#C9A77C" : STEEL} stroke={DARK} strokeWidth={3} />
-      <rect x={60} y={CT + 92} width={14} height={60} fill={DARK} /><rect x={306} y={CT + 92} width={14} height={60} fill={DARK} />
-      <rect x={150} y={CT + 22} width={70} height={46} fill={g > 0.5 ? RED : "#FFFFFF"} stroke={DARK} strokeWidth={3} />
-      <text x={360} y={CT + 64} style={zh(34, b > 0.5 ? RED : H.text, 900)}>大事找主管</text>
-      <text x={360} y={CT + 110} style={zh(32, STEEL, 800)}>＝大核心</text>
+      <rect x={30} y={CT + 70} width={250} height={18} fill={b > 0.5 ? "#C9A77C" : STEEL} stroke={DARK} strokeWidth={3} />
+      <rect x={46} y={CT + 88} width={12} height={44} fill={DARK} /><rect x={252} y={CT + 88} width={12} height={44} fill={DARK} />
+      <rect x={120} y={CT + 26} width={64} height={42} fill={g > 0.5 ? RED : "#FFFFFF"} stroke={DARK} strokeWidth={3} />
+      <text x={296} y={CT + 46} style={zh(34, b > 0.5 ? RED : H.text, 900)}>大事找主管</text>
+      <text x={296} y={CT + 96} style={zh(32, STEEL, 800)}>＝大核心</text>
     </g>
-    <line x1={600} y1={CT + 10} x2={600} y2={Hh - 12} stroke={STEEL} strokeWidth={2} />
+    <line x1={500} y1={CT + 8} x2={500} y2={Hh - 10} stroke={STEEL} strokeWidth={2} />
     <g opacity={al(a)}>
-      <rect x={630} y={CT + 80} width={150} height={18} fill={a > 0.5 ? "#C9A77C" : STEEL} stroke={DARK} strokeWidth={3} />
-      <rect x={642} y={CT + 98} width={12} height={50} fill={DARK} /><rect x={756} y={CT + 98} width={12} height={50} fill={DARK} />
-      <rect x={690} y={CT + 46} width={34} height={32} fill={so > 0.5 ? CYAN : "#FFFFFF"} stroke={DARK} strokeWidth={3} />
-      <text x={796} y={CT + 64} style={zh(34, a > 0.5 ? "#1C8FA8" : H.text, 900)}>雜事</text>
-      <text x={796} y={CT + 104} style={zh(34, a > 0.5 ? "#1C8FA8" : H.text, 900)}>給助理</text>
-      <text x={796} y={CT + 150} style={zh(32, STEEL, 800)}>＝小核心</text>
+      <rect x={520} y={CT + 78} width={140} height={16} fill={a > 0.5 ? "#C9A77C" : STEEL} stroke={DARK} strokeWidth={3} />
+      <rect x={532} y={CT + 94} width={10} height={38} fill={DARK} /><rect x={638} y={CT + 94} width={10} height={38} fill={DARK} />
+      <rect x={574} y={CT + 44} width={32} height={30} fill={so > 0.5 ? CYAN : "#FFFFFF"} stroke={DARK} strokeWidth={3} />
+      <text x={676} y={CT + 46} style={zh(34, a > 0.5 ? "#1C8FA8" : H.text, 900)}>雜事給助理</text>
+      <text x={676} y={CT + 96} style={zh(32, STEEL, 800)}>＝小核心</text>
     </g>
   </Sv></Card>);
 };
