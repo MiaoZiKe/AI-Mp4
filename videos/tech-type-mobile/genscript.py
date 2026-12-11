@@ -268,8 +268,24 @@ P["s6"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
              {"type": "legend", "at": "hot+14", "until": "s7:start-2", "avoid": False, "x": 70, "y": LG6, "cols": 3, "colW": 150, "size": 30,
               "items": [{"text": "熱源", "swatch": "h0"}, {"text": "蒸氣", "swatch": "vapC"}, {"text": "液體", "swatch": "liqC2"}]}]}
 
+# ═════ 段落 F：s7 數據機（方塊電路圖：數據機→射頻收發器→功率放大器→天線，念到才亮；電波同心圓直線往外、越遠越淡；基地台接收燈亮、回傳一道波；通話、上網圖示念到才亮）═════
+WXS = INFO["W"]["X"]
+for lay_, a_ in [("wIcCall", "s7:call-2"), ("wIcNet", "s7:net-2")]: VIS.append(hid(lay_, T0, a_, 6))
+FX7, FY7, FD7 = float(os.environ.get("FX7", "-2.2")), float(os.environ.get("FY7", "5.0")), float(os.environ.get("FD7", "52"))
+LF7 = int(os.environ.get("LF7", "1250"))
+P["s7"] = {"zoom": [{"to": "modem", "at": CC, "dur": 1}],
+ "shot": [shot("start-2", WXS + FX7, FY7, FD7, 6, 1), shot("wave", WXS + FX7, FY7 + 0.3, FD7, 8, 60)],
+ "run": [run("wLampOn", "bs", "bs+20", 4), run("wLitMdm", "modem", "s8:start", 6), run("wData", "modem+6", "s8:start", 6), run("wLitRf", "modem+27", "s8:start", 6), run("wLitPa", "modem+57", "s8:start", 6),
+         run("wLitAnt", "wave", "s8:start", 6), run("wWave", "wave", "s8:start", 6), run("wLampOn", "wave+26", "s8:start", 4), run("wBack", "wave+30", "s8:start", 6),
+         run("wIcons", "call", "s8:start", 6), run("wIconNet", "net", "s8:start", 6)],
+ "labels": [lab("wMdm", "數據機（示意）", "Modem (baseband)", "amber", "modem+1", "modem+46", xy=[300, LF7]),
+            lab("wRf", "射頻收發＋功率放大", "RF transceiver + PA", "amber", "modem+52", "modem+97", xy=[420, LF7]),
+            lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+103", "modem+148", xy=[420, LF7])],
+ "overlay": [{"type": "legend", "at": "wave+30", "until": "s8:start-2", "avoid": False, "x": 640, "y": LF7 + 70, "cols": 2, "colW": 150, "size": 30,
+              "items": [{"text": "下傳", "swatch": "downC"}, {"text": "上傳", "swatch": "upC"}]}]}
+
 # ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
-for sid_ in ["s7", "s8", "s9", "s10"]:
+for sid_ in ["s8", "s9", "s10"]:
     P[sid_] = {"zoom": [{"to": next(s["beat"] for s in scenes if s["id"] == sid_), "at": CC, "dur": 1}],
                "shot": [shot("start", AX + SX, SY, SD, 58, 1)], "run": [run("aSocGlow", "start", f"s{int(sid_[1:]) + 1}:start")], "labels": [], "overlay": [], "_佔位": "段落 B–H 尚未製作"}
 

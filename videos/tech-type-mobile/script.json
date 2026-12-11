@@ -873,6 +873,20 @@
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 10
+     },
+     {
+      "layer": "wIcCall",
+      "at": "s1:start-40",
+      "until": "s7:call-2",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "wIcNet",
+      "at": "s1:start-40",
+      "until": "s7:net-2",
+      "opacity": 0,
+      "dur": 6
      }
     ]
    },
@@ -2055,25 +2069,154 @@
     ],
     "shot": [
      {
-      "at": "start",
+      "at": "start-2",
       "dur": 1,
-      "x": 0.0,
-      "y": 1.6,
-      "d": 42.7,
-      "elev": 58
+      "x": 317.8,
+      "y": 5.0,
+      "d": 52.0,
+      "elev": 6
+     },
+     {
+      "at": "wave",
+      "dur": 60,
+      "x": 317.8,
+      "y": 5.3,
+      "d": 52.0,
+      "elev": 8
      }
     ],
     "run": [
      {
-      "id": "aSocGlow",
-      "at": "start",
-      "ramp": 12,
+      "id": "wLampOn",
+      "at": "bs",
+      "ramp": 4,
+      "until": "bs+20"
+     },
+     {
+      "id": "wLitMdm",
+      "at": "modem",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wData",
+      "at": "modem+6",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wLitRf",
+      "at": "modem+27",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wLitPa",
+      "at": "modem+57",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wLitAnt",
+      "at": "wave",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wWave",
+      "at": "wave",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wLampOn",
+      "at": "wave+26",
+      "ramp": 4,
+      "until": "s8:start"
+     },
+     {
+      "id": "wBack",
+      "at": "wave+30",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wIcons",
+      "at": "call",
+      "ramp": 6,
+      "until": "s8:start"
+     },
+     {
+      "id": "wIconNet",
+      "at": "net",
+      "ramp": 6,
       "until": "s8:start"
      }
     ],
-    "labels": [],
-    "overlay": [],
-    "_佔位": "段落 B–H 尚未製作"
+    "labels": [
+     {
+      "part": "wMdm",
+      "text": "數據機（示意）",
+      "en": "Modem (baseband)",
+      "color": "amber",
+      "at": "modem+1",
+      "until": "modem+46",
+      "cut": true,
+      "xy": [
+       300,
+       1250
+      ]
+     },
+     {
+      "part": "wRf",
+      "text": "射頻收發＋功率放大",
+      "en": "RF transceiver + PA",
+      "color": "amber",
+      "at": "modem+52",
+      "until": "modem+97",
+      "cut": true,
+      "xy": [
+       420,
+       1250
+      ]
+     },
+     {
+      "part": "wAnt",
+      "text": "天線（示意）",
+      "en": "Antenna",
+      "color": "amber",
+      "at": "modem+103",
+      "until": "modem+148",
+      "cut": true,
+      "xy": [
+       420,
+       1250
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "legend",
+      "at": "wave+30",
+      "until": "s8:start-2",
+      "avoid": false,
+      "x": 640,
+      "y": 1320,
+      "cols": 2,
+      "colW": 150,
+      "size": 30,
+      "items": [
+       {
+        "text": "下傳",
+        "swatch": "downC"
+       },
+       {
+        "text": "上傳",
+        "swatch": "upC"
+       }
+      ]
+     }
+    ]
    },
    "durationSec": 5.7,
    "holdSec": 0.55,
