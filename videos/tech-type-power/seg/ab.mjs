@@ -10,7 +10,7 @@ export const NAMES = { a: "s1 開場：機房一排排加速卡（接 T-2 片尾
 const abMats = () => {
   Object.assign(palette, {
     abRackC: "#2A303B", abRackFC: "#3A4254", abVentC: "#151922", abTileC: "#A9CBEB", abLedC: "#2B3446", abRetC: "#59606C",
-    abRailC: "#FFB020", abGndC: "#3D7BD9", abGndDotC: "#7FC8FF", abBattC: "#3A4150", abBattLC: "#5B6A86", abPlusC: "#E5484D", abScrC: "#34405A", abScrOnC: "#8FD0FF", abUiC: "#8FA8D0",
+    abRailC: "#FFB020", abGndC: "#3D7BD9", abGndDotC: "#7FC8FF", abBattC: "#3A4150", abBattLC: "#5B6A86", abPlusC: "#E5484D", abScrC: "#34405A", abScrOnC: "#8FD0FF", abUiC: "#5A6F94",
     abWallC: "#E9EEF4", abSlabC: "#C9D2DE", abTankC: "#7F93AD", abPipeC: "#6F86A6", abWaterC: "#3D8BFF", abBrassC: "#C9A24A", abDialC: "#FFFFFF", abNeedleC: "#D9484D", abSinkC: "#F4F6F8", abMarkC: "#FFFFFF", abSurfC: "#BFE4FF", abHiC: "#E5484D", abLoC: "#2FBF71",
   });
   Object.assign(materials, {
@@ -18,7 +18,7 @@ const abMats = () => {
     abTile: M("std", "abTileC", { rough: 0.6, metal: 0.2 }), abLed: M("std", "abLedC", { rough: 0.5, metal: 0.2 }), abRet: M("std", "abRetC", { rough: 0.6, metal: 0.4 }),
     abRail: glowM("abRailC", 0.42, 0.55), abRailCap: glowM("abRailC", 1, 1.1), abGnd: M("std", "abGndC", { rough: 0.5, metal: 0.2, emissive: "abGndC", ei: 0.25 }),
     abBatt: M("std", "abBattC", { rough: 0.55, metal: 0.25, env: 0.4 }), abBattL: M("std", "abBattLC", { rough: 0.6, metal: 0.1 }), abPlus: M("std", "abPlusC", { rough: 0.4, metal: 0.2, emissive: "abPlusC", ei: 0.3 }),
-    abScr: M("std", "abScrC", { rough: 0.15, metal: 0.3, env: 0.8 }), abUi: M("std", "abUiC", { emissive: "abUiC", ei: 0.3, rough: 0.5, metal: 0 }),
+    abScr: M("std", "abScrC", { rough: 0.15, metal: 0.3, env: 0.8 }), abUi: M("std", "abUiC", { emissive: "abUiC", ei: 0.12, rough: 0.6, metal: 0 }),
     abWall: M("std", "abWallC", { rough: 0.8, metal: 0 }), abSlab: M("std", "abSlabC", { rough: 0.7, metal: 0.05 }),
     abTank: M("phys", "abTankC", { rough: 0.2, metal: 0.2, clearcoat: 1, opacity: 0.45, env: 0.6 }), abWater: M("phys", "abWaterC", { rough: 0.05, metal: 0, clearcoat: 1, opacity: 0.9, env: 0.6 }),
     abPipe: M("phys", "abPipeC", { rough: 0.15, metal: 0.2, clearcoat: 1, opacity: 0.62, env: 0.6 }), abBrass: M("std", "abBrassC", { rough: 0.3, metal: 0.85, env: 0.7 }),
@@ -82,7 +82,8 @@ const stationB = () => {
   const p = (x, y, z) => [R2(X + x), R2(y), R2(z)];
   LAY("bPhone", [14.4, 7.4, X, -4.1]);
   P({ id: "bShell", layer: "bPhone", shape: "slab", size: [14.4, 7.4, 0.3], r: 0.7, rot: [-90, 0, 0], pos: p(0, 0.15, -4.1), mat: "phone" });
-  BOX("bBoard", "bPhone", X - 0.2, X + 6.5, 0.3, Y0, -7.3, -0.9, "pcbT");
+  LAY("bMain", [6.8, 6.5, X + 3.15, -4.1]);   // AB r2：主體（主板＋板上零件）獨立一層，subject-check 量佔比
+  BOX("bBoard", "bMain", X - 0.2, X + 6.5, 0.3, Y0, -7.3, -0.9, "pcbT");
   BOX("bBatt", "bPhone", X - 6.6, X - 0.7, 0.3, 0.98, -7.3, -0.9, "abBatt");
   BOX("bBattLbl", "bPhone", X - 5.6, X - 1.7, 0.98, 1.0, -6.2, -2.0, "abBattL");
   BOX("bTabP", "bPhone", X - 0.75, X - 0.15, 0.3, 0.5, -2.8, -2.3, "abPlus");   // 正極片（前段）
@@ -91,24 +92,27 @@ const stationB = () => {
   BOX("bPlusH", "bPhone", X - 1.45, X - 0.95, 1.0, 1.03, -2.6, -2.5, "abMark"); BOX("bPlusV", "bPhone", X - 1.25, X - 1.15, 1.0, 1.03, -2.8, -2.3, "abMark");
   BOX("bMinus", "bPhone", X - 1.45, X - 0.95, 1.0, 1.03, -7.0, -6.9, "abMark");
   // 電源管理晶片＋旁邊的電感（灰方塊）、電容（小金屬塊）
-  BOX("bPmicS", "bPhone", X + 1.5, X + 2.6, Y0, Y0 + 0.08, -3.1, -2.0, "sm");
-  BOX("bPmic", "bPhone", X + 1.6, X + 2.5, Y0 + 0.08, Y0 + 0.3, -3.0, -2.1, "soc");
-  PA("bInd", "bPhone", "box", [0.6, 0.42, 0.6], [p(0.35, Y0 + 0.21, -3.75), p(1.05, Y0 + 0.21, -3.75)], "ind");
-  PA("bCapP", "bPhone", "box", [0.26, 0.2, 0.18], [p(0.25, Y0 + 0.1, -4.55), p(0.7, Y0 + 0.1, -4.55), p(1.15, Y0 + 0.1, -4.55)], "cap");
+  BOX("bPmicS", "bMain", X + 1.5, X + 2.6, Y0, Y0 + 0.08, -3.1, -2.0, "sm");
+  BOX("bPmic", "bMain", X + 1.6, X + 2.5, Y0 + 0.08, Y0 + 0.3, -3.0, -2.1, "soc");
+  PA("bInd", "bMain", "box", [0.6, 0.42, 0.6], [p(0.35, Y0 + 0.21, -3.75), p(1.05, Y0 + 0.21, -3.75)], "ind");
+  PA("bCapP", "bMain", "box", [0.26, 0.2, 0.18], [p(0.25, Y0 + 0.1, -4.55), p(0.7, Y0 + 0.1, -4.55), p(1.15, Y0 + 0.1, -4.55)], "cap");
   // 處理器（屏蔽罩打開：封裝＋晶粒）
-  BOX("bCpuS", "bPhone", X + 2.5, X + 4.7, Y0, Y0 + 0.1, -5.7, -3.5, "sm");
-  BOX("bCpu", "bPhone", X + 2.7, X + 4.5, Y0 + 0.1, Y0 + 0.34, -5.5, -3.7, "soc");
-  BOX("bCpuDie", "bPhone", X + 3.2, X + 4.0, Y0 + 0.34, Y0 + 0.38, -5.0, -4.2, "si");
+  BOX("bCpuS", "bMain", X + 2.5, X + 4.7, Y0, Y0 + 0.1, -5.7, -3.5, "sm");
+  BOX("bCpu", "bMain", X + 2.7, X + 4.5, Y0 + 0.1, Y0 + 0.34, -5.5, -3.7, "soc");
+  BOX("bCpuDie", "bMain", X + 3.2, X + 4.0, Y0 + 0.34, Y0 + 0.38, -5.0, -4.2, "si");
   // 相機模組（方座＋鏡頭）
-  BOX("bCamB", "bPhone", X + 4.8, X + 6.1, Y0, Y0 + 0.45, -6.6, -5.6, "dark");
-  VC("bCamL", "bPhone", 0.46, Y0 + 0.45, Y0 + 0.75, "glassDark", { x: R2(X + 5.45), z: -6.1 });
-  VC("bCamR", "bPhone", 0.56, Y0 + 0.45, Y0 + 0.62, "steel2", { x: R2(X + 5.45), z: -6.1 });
+  BOX("bCamB", "bMain", X + 4.8, X + 6.1, Y0, Y0 + 0.45, -6.6, -5.6, "dark");
+  VC("bCamL", "bMain", 0.46, Y0 + 0.45, Y0 + 0.75, "glassDark", { x: R2(X + 5.45), z: -6.1 });
+  VC("bCamR", "bMain", 0.56, Y0 + 0.45, Y0 + 0.62, "steel2", { x: R2(X + 5.45), z: -6.1 });
   // 螢幕（AB r1 審：前方平放面積太大搶戲 → 改翻起立在機身後方，像拆機時把螢幕立起來；電壓帶以它為深色背景）＋兩條排線（電源、接地）
-  LAY("bScreen", [14.4, 1.2, X, -8.0]);
+  LAY("bScreen", [14.4, 1.2, X, -8.0], true);   // 背景層（深色背板，不算主素材框；AB r2 拉近後螢幕上緣伸進頁首）
   P({ id: "bScr", layer: "bScreen", shape: "slab", size: [14.4, 7.2, 0.3], r: 0.7, pos: p(0, 3.95, -8.05), mat: "abScr" });
+  // 亮起時只亮一圈細邊框（AB r2 視覺審：整面淡藍搶過主板）
+  BOX("bScrFT", "bScreen", X - 6.9, X + 6.9, 7.2, 7.3, -7.9, -7.86, "abScr"); BOX("bScrFB", "bScreen", X - 6.9, X + 6.9, 0.6, 0.7, -7.9, -7.86, "abScr");
+  BOX("bScrFL", "bScreen", X - 6.95, X - 6.85, 0.6, 7.3, -7.9, -7.86, "abScr"); BOX("bScrFR", "bScreen", X + 6.85, X + 6.95, 0.6, 7.3, -7.9, -7.86, "abScr");
   BOX("bFlex", "bScreen", X + 1.4, X + 2.4, 0.3, 0.36, -7.9, -7.25, "cof");
   BOX("bFlexG", "bScreen", X + 0.2, X + 1.0, 0.3, 0.36, -7.9, -7.25, "cof");
-  LAY("bUi", [12, 1, X, -7.85]);
+  LAY("bUi", [12, 1, X, -7.85], true);
   PA("bUiRow", "bUi", "box", [3.2, 0.5, 0.02], [[-4.6, 6.1], [-4.6, 5.2], [-4.6, 4.3], [-4.6, 3.4]].map(([x, y]) => p(x, y, -7.88)), "abUi");
   BOX("bUiPic", "bUi", X + 1.0, X + 6.0, 2.4, 6.4, -7.9, -7.87, "abUi");
   // 一道道電壓帶：高度 h（電壓）、厚度 w（電流）；沿 x／z 軸走的折線；頂上一條亮邊；電流小點沿頂邊跑
@@ -141,12 +145,14 @@ const stationB = () => {
   GND("Cpu", [[3.6, -5.5], [3.6, GZ], [-0.45, GZ]]);
   GND("Cam", [[4.8, -6.3], [4.6, -6.3], [4.6, GZ], [-0.45, GZ]]);
   GND("Scr", [[0.6, -7.6], [0.6, GZ], [-0.45, GZ]]);
+  // 跨線橋兩側貫孔（接地線在此換到下層、穿過螢幕那道帶下方）
+  PA("bVia", "bGnd", "sphere", [0.11], [p(1.45, Y0 + 0.06, GZ), p(2.35, Y0 + 0.06, GZ)], "padAu");
   // 零件通電發亮
   actions.bBattOn = { type: "pulse", parts: ["bTabP"], color: "glowAC", glow: 0.7, freq: 0.02, halo: 0, steady: true };
   actions.bPmicOn = { type: "pulse", parts: ["bPmic"], color: "glowAC", glow: 0.9, freq: 1.0, halo: 1.4 };
   actions.bCpuOn = { type: "pulse", parts: ["bCpuDie", "bCpu"], color: "#FFFFFF", glow: 1.0, freq: 1.6, halo: 1.6 };
   actions.bCamOn = { type: "pulse", parts: ["bCamR"], color: "#6FE3FF", glow: 1.2, freq: 0.02, halo: 1.0, steady: true };
-  actions.bScrOn = { type: "pulse", parts: ["bScr"], color: "#4E6A9C", glow: 0.22, freq: 0.02, halo: 0, steady: true };
+  actions.bScrOn = { type: "pulse", parts: ["bScrFT", "bScrFB", "bScrFL", "bScrFR"], color: "#6FA8FF", glow: 1.0, freq: 0.02, halo: 0, steady: true };
   info.B = { X, CY: 0.6 };
   Object.assign(anchors, {
     bBat: A("bRailBat", p(0.6, Y0 + 2.35, -2.55), 0, -90),

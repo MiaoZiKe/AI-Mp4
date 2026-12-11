@@ -57,7 +57,10 @@ const Rails: React.FC<P> = ({ o, f, k }) => {
   const cols: [string, string, number, number, number][] = [["電池", "batt", 120, 150, 70], ["處理器", "cpu", 470, 36, 112], ["螢幕", "scr", 660, 166, 44], ["相機", "cam", 830, 78, 30]];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
     <line x1={40} y1={BY} x2={W - 40} y2={BY} stroke={DARK} strokeWidth={3} />
-    <text x={186} y={CT + 40} style={zh(32, "#1F2A3D", 900)}>高＝電壓高　粗＝電流大</text>
+    <text x={186} y={CT + 40} style={zh(32, "#1F2A3D", 900)} opacity={on(f, tt(o, "batt"), 10)}>高＝電壓高　粗＝電流大</text>
+    {/* AB r2：開頭先有電池柱空位（虛線框＋柱名），念到電池才長柱；圖例與電池柱同時出現 */}
+    <rect x={120 - 35} y={BY - 150} width={70} height={150} fill="none" stroke={STEEL} strokeWidth={3} strokeDasharray="10 8" opacity={1 - on(f, tt(o, "batt"), 12)} />
+    {f < tt(o, "batt") ? <text x={120} y={Hh - 16} textAnchor="middle" style={zh(32, "#1F2A3D", 900)}>電池</text> : null}
     {cols.map(([name, key, cx, h, w]) => { const g = on(f, tt(o, key), 12), hh = Math.round(h * g);
       if (f < tt(o, key)) return null;   // AB r1 視覺審：還沒念到的柱，柱名也不先畫
       return (<g key={key}>

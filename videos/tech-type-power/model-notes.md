@@ -1,6 +1,6 @@
 # tech-type-power model 速查（gen-model.mjs 產生，勿手改）
 
-零件 217、層 36、動作 43、錨點 13。
+零件 222、層 37、動作 43、錨點 13。
 
 ## a｜s1 開場：機房一排排加速卡（接 T-2 片尾）（段 ab）
 - layers：aFloor、aRow1、aRow2、aRow3、aRet
@@ -9,7 +9,7 @@
 - info.A：{"X":0,"CY":2,"RH":3.4}
 
 ## b｜s2 手機透視：電池一路電→電源管理晶片→多路不同電壓（段 ab）
-- layers：bPhone、bScreen、bUi、bRailBat、bRailScr、bRailCam、bRailCpu、bGnd
+- layers：bPhone、bMain、bScreen、bUi、bRailBat、bRailScr、bRailCam、bRailCpu、bGnd
 - actions：bBatFlow、bScrFlow、bCamFlow、bCpuFlow、bGndPmic、bGndCpu、bGndCam、bGndScr、bBattOn、bPmicOn、bCpuOn、bCamOn、bScrOn
 - anchors：bBat、bCamR
 - info.B：{"X":100,"CY":0.6}

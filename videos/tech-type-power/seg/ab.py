@@ -46,7 +46,7 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
 
 # ═════ s2 多種電壓（站 b 手機透視）：batt 電池亮、電池那道電壓帶接到電源管理晶片（電流小點從電池往外）；
 #   cpu 起依念到的順序（處理器 cpu、螢幕 cpu+22、相機 cpu+42，照念稿字距）各長出一道（處理器最低最粗、螢幕略高於電池、相機中；不排「電池最高」），零件通電發亮；
-#   藍色接地線（全走板子後緣、不碰正極；穿過螢幕那道帶時走跨線橋下方）小點流回電池負極＝迴路閉合。螢幕立在機身後方當深色背景；標籤放在手機下方（上方是螢幕）。
+#   藍色接地線（全走板子後緣、不碰正極；穿過螢幕那道帶時走跨線橋下方）小點流回電池負極＝迴路閉合。螢幕立在機身後方當深色背景（亮起只亮邊框）；鏡頭拉近到主板（AB r2：主板＋電壓帶佔 3D 內容 ≥50%，subject-check 量）；標籤放在主板下方。
 B_ = INFO["B"]
 pop("bRailBat", "s2:batt-4", 6)
 pop("bRailCpu", "s2:cpu-2", 6)
@@ -54,7 +54,7 @@ pop("bRailScr", "s2:cpu+20", 6)
 pop("bRailCam", "s2:cpu+40", 6)
 pop("bUi", "s2:cpu+26", 8)
 P["s2"] = {"zoom": [{"to": "rails", "at": "start-20", "dur": 1}],   # 鉤子大字在換幕前就退（hookOut＝本 zoom；s1 念完 voice end 後 → 換幕前 0.3 秒以上淡完，AB r1 視覺審）
- "shot": cut_drift("start", (B_["X"] + E("BX0", 0), E("BY0", 1.5), E("BD0", 52), int(E("BE0", 34))), (B_["X"] + E("BX1", 0), E("BY1", 1.7), E("BD1", 50.5), int(E("BE1", 36))), 180),
+ "shot": cut_drift("start", (B_["X"] + E("BX0", 3.0), E("BY0", 0.45), E("BD0", 27), int(E("BE0", 41))), (B_["X"] + E("BX1", 3.0), E("BY1", 0.55), E("BD1", 26.2), int(E("BE1", 43))), 180),
  "run": [run("bBattOn", "batt-2", "s3:start", ramp=4), run("bBatFlow", "batt-2", "s3:start", ramp=2), run("bPmicOn", "batt+8", "s3:start", ramp=4), run("bGndPmic", "batt+6", "s3:start", ramp=4),
          run("bCpuFlow", "cpu", "s3:start", ramp=4), run("bGndCpu", "cpu+10", "s3:start", ramp=4), run("bCpuOn", "cpu+6", "s3:start", ramp=4),
          run("bScrFlow", "cpu+22", "s3:start", ramp=4), run("bGndScr", "cpu+32", "s3:start", ramp=4), run("bScrOn", "cpu+28", "s3:start", ramp=6),
