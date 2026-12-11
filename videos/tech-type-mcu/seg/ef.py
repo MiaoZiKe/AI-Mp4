@@ -45,8 +45,8 @@ ROWS = [
  ["MCU", "驅動晶片"], [], 0.15, "MCU"),
 ]
 
-# 站別時間窗（CHK r1：s7 小綠板組回後停 30 幀跨進 s8 開頭 24 幀；s10 像素格組回後停 30 幀跨進 s11 開頭 14 幀）
-GJ = "s8:start+24"
+# 站別時間窗（CHK r1：s7 小綠板組回後停到 s8 開頭 17 幀（v2 配音 atempo 1.05、換幕 0.7 秒：s8 鏡頭要 ≥75 幀）；s10 像素格組回後停 30 幀跨進 s11 開頭 14 幀）
+GJ = "s8:start+17"
 JK = "s11:start+14"
 STA = {"g": [("s7:start", GJ)], "h": [(GJ, "s9:start")], "i": [("s9:start", "s10:start")], "j": [("s10:start", JK)], "k": [(JK, FAR)]}
 
@@ -92,7 +92,7 @@ P["s8"] = {"zoom": [{"to": "car", "at": C, "dur": 1}],
  "shot": cut_drift(GJ, H1, H2, 88),
  "run": [run(f"hL{i + 1}", t, "s9:start", ramp=4) for i, t in enumerate(T8)] + [run(f"hS{i + 1}", at_off(t, 2), "s9:start", ramp=4) for i, t in enumerate(T8)]
         + [run("hWipe", at_off(T8[1], 4), "s9:start", ramp=6), run("hEngVib", at_off(T8[3], 4), "s9:start", ramp=4)],
- "labels": [lab("hCar", "各處都有 MCU", "MCUs all over the car", "amber", "car+10", "s9:start", xy=[540, 300])],
+ "labels": [lab("hCar", "各處都有 MCU", "MCUs all over the car", "amber", "car+8", "s9:start", xy=[540, 300])],
  "overlay": [card("s8", "mc-ef-car", "車上的 MCU（分層示意）", "示意", {"w1": T8[0], "w2": T8[1], "w3": T8[2], "w4": T8[3]}, at=at_off(GJ, 1), until="s9:start+1", **CARD)]}
 
 # ═════ s9 台灣的新唐：公司 LOGO 卡（念到前 2 幀滑入、亮到卡片收起；卡片期間不換鏡）═════
@@ -100,7 +100,7 @@ P["s9"] = {"zoom": [{"to": "tw", "at": C, "dur": 1}],
  "shot": cut_drift("start", I1, I2, 110),
  "run": [run("iSpin", "start", "s10:start", ramp=1), run("iGlow", "mcu-2", "s10:start", ramp=6)],
  "labels": [],
- "overlay": [card("s9", "mc-ef-co", "台灣的新唐", "新唐官網", {"nvt": "nvt", "mcu": "mcu"}, at="start+1", until="s10:start+1")]}
+ "overlay": [card("s9", "mc-ef-co", "台灣的新唐", "新唐官網", {"nvt": "nvt", "mcu": "mcu"}, at="start+1", until="s10:start+14")]}
 
 # ═════ s10 懸念：像素格拆一次（組一 玻璃蓋＋RGB 子像素、組二 TFT 驅動層＋背板）→ 列掃描 → 一起亮、光子直線往上；2D 卡：小螢幕→手機→子像素＋問號 ═════
 # 一鏡慢推（放大）；start+4 拆開（8 幀）→ 組一 start+12 → 組二 start+72 → start+134 組回（8 幀）→ 停到 s11:start+14
