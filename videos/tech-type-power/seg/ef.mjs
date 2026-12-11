@@ -2,7 +2,7 @@
 // 站別前綴：g＝s6 晶粒分區（x 1000）｜h＝s7 類比（x 1100）｜i＝s8 公司（x 1200）｜j＝s9 洗衣機（x 1300）｜k＝s10 控制板＋片尾卡（x 1400）
 //   備用 r（x 1500）、s（x 1600）、t（x 1700）（目前沒用）
 // 新材質一律 ef 開頭；不覆蓋既有材質／色票。
-import { R2, palette, materials, M, glowM, actions, anchors, info, P, LAY, V, BOX, ZC, SPH, A, PA, PIPE, OLBOX, FLOOR, plen } from "../lib/kit.mjs";
+import { R2, palette, materials, M, glowM, actions, anchors, info, P, LAY, V, BOX, ZC, SPH, A, PA, PIPE, OLBOX, FLOOR, plen, YAWST } from "../lib/kit.mjs";
 
 export const SEG = "ef";
 export const PREFIX = ["g", "h", "i", "j", "k", "r", "s", "t"];
@@ -59,13 +59,13 @@ const buildG = () => {
   GB.forEach(([n, x0, x1, z0, z1, m, back]) => {
     const cx = R2((x0 + x1) / 2), s = back ? -1 : 1, zh = 1.15 * s, zr = 0.42 * s, L = `gSw${n}`, zc = R2((z0 + z1) / 2);
     LAY(L, [1.2, 1.4, cx, R2(0.78 * s)]);
-    PA(`${L}C`, L, "cyl", [0.17, 0.14], [[cx, GY + 0.07, zh], [cx, GY + 0.07, zr]], "padAu", { rot: V });
+    PA(`${L}C`, L, "cyl", [0.22, 0.14], [[cx, GY + 0.07, zh], [cx, GY + 0.07, zr]], "padAu", { rot: V });
     BOX(`${L}F`, L, cx - 0.12, cx + 0.12, GY, GY + 0.06, Math.min(zh, s * 1.35), Math.max(zh, s * 1.35), "padAu");
     BOX(`${L}F2`, L, cx - 0.12, cx + 0.12, GY, GY + 0.06, Math.min(zr, s * 0.2), Math.max(zr, s * 0.2), "padAu");
-    BOX(`${L}Bl`, L, cx - 0.16, cx + 0.16, GY + 0.15, GY + 0.27, Math.min(zh, zr) - 0.12, Math.max(zh, zr) + 0.12, "efSw");
+    BOX(`${L}Bl`, L, cx - 0.24, cx + 0.24, GY + 0.14, GY + 0.3, Math.min(zh, zr) - 0.12, Math.max(zh, zr) + 0.12, "efSw");
     SPH(`${L}Hg`, L, 0.13, cx, GY + 0.21, zh, "steel");
     // 掀開：繞鉸鏈（x 軸）把尖端抬起 55°（後排尖端在 +z、前排在 −z，方向相反）
-    actions[`g${n}Open`] = { type: "rotate", parts: [`${L}Bl`], axis: [1, 0, 0], pivot: [cx, GY + 0.21, zh], angle: back ? -55 : 55 };
+    actions[`g${n}Open`] = { type: "rotate", parts: [`${L}Bl`], axis: [1, 0, 0], pivot: [cx, GY + 0.21, zh], angle: back ? -65 : 65 };
     actions[`g${n}Red`] = { type: "pulse", parts: [`${L}Bl`], color: "lampR", glow: 1.0, freq: 0.02, halo: 0, steady: true };
     anchors[L] = A(L, [cx, GY + 0.3, R2((zh + zr) / 2)], 0, -60);
     CUR(`g${n}Cur`, "gDie", [[992.3, 0.6, 0], [993.68, 0.6, 0], [993.68, 0.13, 0], [994.95, 0.13, 0], [994.95, 0.42, 0], [995.45, 0.42, 0], [995.45, GY + 0.16, 0], [cx, GY + 0.16, 0], [cx, GY + 0.36, zr], [cx, GY + 0.36, zh], [cx, GBT + 0.16, R2(s * 1.6)], [cx, GBT + 0.16, zc]],
@@ -78,7 +78,7 @@ const buildG = () => {
     LAY(`gDim${n}`, [R2(x1 - x0), R2(z1 - z0), R2((x0 + x1) / 2), R2((z0 + z1) / 2)]);
     BOX(`gDim${n}B`, `gDim${n}`, x0 - 0.02, x1 + 0.02, GBT + 0.06, GBT + 0.1, z0 - 0.02, z1 + 0.02, "efDim");
   }
-  actions.gPmOn = { type: "pulse", parts: ["gPmB"], color: "glowAC", glow: 0.45, freq: 0.02, halo: 0, steady: true };
+  actions.gPmOn = { type: "pulse", parts: ["gPmB"], color: "glowAC", glow: 0.25, freq: 0.02, halo: 0, steady: true };
   actions.gSig = { type: "flow", layer: "gDie", path: [[996.2, 0.12, -1.0], [993.2, 0.12, -1.0]], n: 3, size: 0.15, shape: "dot", rate: 0.7, color: "sig2C", rim: "#1D2433", rimScale: 1.4, rimO: 0.5, track: false };
   anchors.gBig = A("gDie", [998.2, GBT + 0.06, -4.2], 0, -60);
   info.G = { X: 998.8, CY: 0.4 };
@@ -134,7 +134,7 @@ const buildI = () => {
   BOX("iPmB", "iPmic", IX - 4.9, IX - 1.5, 0, 0.55, -2.3, 1.1, "soc");
   SPH("iPmDot", "iPmic", 0.13, IX - 4.6, 0.57, 0.8, "seam");
   OLBOX("iPmOl", "iPmic", [[IX - 4.9, IX - 1.5, 0, 0.55, -2.3, 1.1]], 0.1);
-  actions.iPmOn = { type: "pulse", parts: ["iPmB"], color: "glowAC", glow: 0.55, freq: 0.9, halo: 1.2 };
+  actions.iPmOn = { type: "pulse", parts: ["iPmB"], color: "glowAC", glow: 0.3, freq: 0.9, halo: 1.0 };
   TRACE("iToSocT", "iBoard", [[IX - 1.5, 0.12, -0.6], [IX + 0.5, 0.12, -0.6]]); CUR("iToSoc", "iBoard", [[IX - 1.5, 0.12, -0.6], [IX + 0.5, 0.12, -0.6]], { n: 4, sp: 1.6 });
   TRACE("iToMemT", "iBoard", [[IX - 2.2, 0.12, 1.1], [IX - 2.2, 0.12, 3.2], [IX + 0.5, 0.12, 3.2]]); CUR("iToMem", "iBoard", [[IX - 2.2, 0.12, 1.1], [IX - 2.2, 0.12, 3.2], [IX + 0.5, 0.12, 3.2]], { n: 5, sp: 2.2, color: "sig2C" });
   TRACE("iToCamT", "iBoard", [[IX - 4.4, 0.12, 1.1], [IX - 4.4, 0.12, 2.8], [IX - 5.2, 0.12, 2.8]]); CUR("iToCam", "iBoard", [[IX - 4.4, 0.12, 1.1], [IX - 4.4, 0.12, 2.8], [IX - 5.2, 0.12, 2.8]], { n: 3, sp: 1.4, color: "airHC" });
@@ -190,6 +190,8 @@ const buildJ = () => {
   CUR("jPow", "jCord", CORD, { n: 7, sp: 3.0 });
   anchors.jLed = A("jLed", [JX + 0.6, JH - 0.6, JD + 0.05], 0, -60);
   anchors.jValve = A("jValve", [JX + 2.0, JH - 0.8, -2.35], 0, -60);
+  // 整站繞中心轉 −35°：右側板（半透明）朝鏡頭，看得到後下方的馬達與皮帶、右上後方的進水閥
+  YAWST("j", [JX, 0, 0], -35, /^jDesk$/);
   info.J = { X: JX, CY: 4.2 };
 };
 
@@ -205,13 +207,13 @@ const buildK = () => {
   LAY("kPmic", [4, 4, KX - 4.6, -2.2]);
   BOX("kPmB", "kPmic", KX - 6.3, KX - 2.9, 0, 0.55, -3.8, -0.6, "soc");
   SPH("kPmDot", "kPmic", 0.13, KX - 6.0, 0.57, -0.9, "seam");
-  actions.kPmOn = { type: "pulse", parts: ["kPmB"], color: "glowAC", glow: 0.5, freq: 0.9, halo: 1.0 };
+  actions.kPmOn = { type: "pulse", parts: ["kPmB"], color: "glowAC", glow: 0.25, freq: 0.9, halo: 0.8 };
   LAY("kMcu", [4, 4, KX + 1.0, 0.2]);
   BOX("kMcuB", "kMcu", KX - 0.7, KX + 2.7, 0, 0.5, -1.5, 1.9, "efMcu");
   PA("kMcuPin", "kMcu", "box", [0.16, 0.08, 0.34], Array.from({ length: 8 }, (_, i) => [KX - 0.45 + i * 0.42, 0.04, 2.05]).concat(Array.from({ length: 8 }, (_, i) => [KX - 0.45 + i * 0.42, 0.04, -1.65])), "padAu");
   SPH("kMcuDot", "kMcu", 0.13, KX - 0.4, 0.52, 1.6, "seam");
   OLBOX("kMcuOl", "kMcu", [[KX - 0.7, KX + 2.7, 0, 0.5, -1.5, 1.9]], 0.1);
-  actions.kMcuQ = { type: "pulse", parts: ["kMcuB"], color: "glowAC", glow: 0.6, freq: 1.2, halo: 1.4 };
+  actions.kMcuQ = { type: "pulse", parts: ["kMcuB"], color: "sig2C", glow: 0.45, freq: 1.2, halo: 1.2 };
   TRACE("kToMcuT", "kBoard", [[KX - 2.9, 0.12, -2.2], [KX - 1.8, 0.12, -2.2], [KX - 1.8, 0.12, 0.2], [KX - 0.7, 0.12, 0.2]]); CUR("kToMcu", "kBoard", [[KX - 2.9, 0.12, -2.2], [KX - 1.8, 0.12, -2.2], [KX - 1.8, 0.12, 0.2], [KX - 0.7, 0.12, 0.2]], { n: 5, sp: 2.2 });
   TRACE("kToRlyT", "kBoard", [[KX - 4.6, 0.12, -3.8], [KX - 4.6, 0.12, -4.4], [KX + 5.0, 0.12, -4.4], [KX + 5.0, 0.12, -3.8]]); CUR("kToRly", "kBoard", [[KX - 4.6, 0.12, -3.8], [KX - 4.6, 0.12, -4.4], [KX + 5.0, 0.12, -4.4], [KX + 5.0, 0.12, -3.8]], { n: 8, sp: 3.0 });
   anchors.kPmic = A("kPmic", [KX - 4.6, 0.6, -3.4], 0, -60);
