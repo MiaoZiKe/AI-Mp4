@@ -708,7 +708,7 @@ Object.assign(anchors, { qL: A("qDie", [QL, 0.5, QZ - 5.2], 0, -90), qR: A("qDie
 //        →封裝模組（載板＋中介層＋運算晶粒＋左右各 2 疊 HBM＋錫球）→上蓋（均熱片）→導熱介面→冷板（銅底＋微流道鰭片＋入出水快接頭＋彈簧螺絲）；沿厚度方向（+y）拆開→逐件亮→組回
 // 站 u：2.5D 封裝放大（x 600）：錫球→載板（多層：增層＋銅＋核心）→C4 凸塊＋矽中介層（上表面走線、內部矽穿孔）→微凸塊＋運算晶粒（小核心陣列、L2 帶、兩側記憶體介面）
 //        與 4 疊 HBM（底層邏輯晶粒＋8 層 DRAM、每層有矽穿孔柱）「並排」在中介層上；拆開→HBM 逐層分開→組回→資料光點 HBM⇄中介層走線⇄運算晶粒，核心隨資料亮
-Object.assign(palette, { timC: "#B8BEC8", cpC: "#C8743A", dramC2: "#2A2F3A", baseLC: "#6F8FB5", bumpC: "#C9CDD4", rdlC: "#F0A060", readC: "#5FE3FF", writeC: "#FFC24D" });
+Object.assign(palette, { timC: "#DDE2EA", cpC: "#C8743A", dramC2: "#2A2F3A", baseLC: "#6F8FB5", bumpC: "#C9CDD4", rdlC: "#F0A060", readC: "#5FE3FF", writeC: "#FFC24D" });
 Object.assign(materials, {
   tim: M("std", "timC", { rough: 0.95, metal: 0 }), cp: M("std", "cpC", { rough: 0.3, metal: 0.9, env: 0.8, tex: "brushed", texScale: 1 }),
   cpCover: M("phys", "aluC", { rough: 0.2, metal: 0.4, opacity: 0.38, env: 0.6 }), dram2: M("std", "dramC2", { rough: 0.4, metal: 0.3, env: 0.4 }),
@@ -763,9 +763,9 @@ PA("rLidMk", "rLid", "box", [3.4, 0.01, 0.05], [[RX, PK0 + 0.625, -1.3], [RX, PK
 // 導熱介面（往上 3.4）：薄墊片
 const TI0 = PK0 + 0.62;
 LAY("rTim", [4, 4, RX, 0]);
-BOX("rTimP", "rTim", RX - 1.85, RX + 1.85, TI0, TI0 + 0.05, -1.55, 1.55, "tim");
+BOX("rTimP", "rTim", RX - 1.85, RX + 1.85, TI0, TI0 + 0.12, -1.55, 1.55, "tim");   // C r1：加厚到 0.12、淺灰
 // 冷板（往上 4.2）：銅底板、半透明上蓋看得到裡面微流道鰭片、入水（藍）出水（紅橘）快接頭、四角彈簧螺絲
-const CP0 = TI0 + 0.05;
+const CP0 = TI0 + 0.12;
 LAY("rCold", [7, 6, RX, 0]);
 BOX("rCpB", "rCold", RX - 2.6, RX + 2.6, CP0, CP0 + 0.28, -2.2, 2.2, "cp");
 PA("rCpFin", "rCold", "box", [0.05, 0.34, 3.2], Array.from({ length: 22 }, (_, i) => [RX - 1.9 + i * 0.18, CP0 + 0.45, 0]), "cu");
@@ -776,6 +776,7 @@ PA("rCpSpr", "rCold", "tube", [0.2, 0.15, 0.3], [[-2.9, -2.4], [2.9, -2.4], [-2.
 VC("rCpIn", "rCold", 0.26, CP0 + 0.66, CP0 + 1.2, "sup", { x: RX - 1.6, z: -0.6 }); VC("rCpOut", "rCold", 0.26, CP0 + 0.66, CP0 + 1.2, "ret", { x: RX + 1.6, z: -0.6 });
 VT("rCpInR", "rCold", 0.34, 0.26, CP0 + 1.05, CP0 + 1.15, "steel2", { x: RX - 1.6, z: -0.6 }); VT("rCpOutR", "rCold", 0.34, 0.26, CP0 + 1.05, CP0 + 1.15, "steel2", { x: RX + 1.6, z: -0.6 });
 const RXP = { rPcb: 0.9, rPkg: 1.8, rLid: 2.7, rTim: 3.4, rCold: 4.2 };
+actions.rHiCool = { type: "pulse", parts: ["rCpB", "rCpC", "rTimP", "rLidT", "rLidSx", "rLidSz"], color: "glowAC", glow: 0.7, freq: 0.02, halo: 0, steady: true };
 actions.rHiCold = { type: "pulse", parts: ["rCpB", "rCpC"], color: "glowAC", glow: 0.8, freq: 0.02, halo: 0, steady: true };
 actions.rHiTim = { type: "pulse", parts: ["rTimP"], color: "glowAC", glow: 0.9, freq: 0.02, halo: 0, steady: true };
 actions.rHiLid = { type: "pulse", parts: ["rLidT", "rLidSx", "rLidSz"], color: "glowAC", glow: 0.7, freq: 0.02, halo: 0, steady: true };
@@ -843,19 +844,47 @@ actions.uHiSub = { type: "pulse", parts: ["uSubL1", "uSubL4", "uSubL6"], color: 
 actions.uHiBall = { type: "pulse", parts: ["uBallS"], color: "glowAC", glow: 0.8, freq: 0.02, halo: 0, steady: true };
 actions.uHiDram = { type: "pulse", parts: Array.from({ length: 8 }, (_, k) => `uH${k + 1}D`), color: "#7FA8E0", glow: 0.22, freq: 0.02, halo: 0, steady: true };
 actions.uHiBase = { type: "pulse", parts: ["uH0B"], color: "glowAC", glow: 0.45, freq: 0.02, halo: 0, steady: true };
+actions.uHiHbm = { type: "pulse", parts: ["uH0B", ...Array.from({ length: 8 }, (_, k) => `uH${k + 1}D`)], color: "#7FA8E0", glow: 0.22, freq: 0.02, halo: 0, steady: true };
 for (let g = 0; g < 4; g++) actions[`uCoreGlow${g}`] = { type: "pulse", parts: [`uCore${g}`], color: "glowAC", glow: 1.4, freq: 1.5, halo: 0 };
 actions.uRdlGlow = { type: "pulse", parts: ["uRdl"], color: "readC", glow: 0.9, freq: 2.0, halo: 0 };
 // 資料光點：讀（HBM→晶粒，青）沿 HBM 內側面往下→中介層上表面走線→晶粒側面往上→晶粒頂面往中間；寫（晶粒→HBM，橘黃）同路反向、錯開一條線；成束（lanes）
+// C r1：資料光點起點＝HBM 底層邏輯晶粒（內側邊）→微凸塊→中介層上表面走線（RDL）→運算晶粒底邊（再往下就進晶粒）；讀（青，HBM→晶粒）、寫（橘黃，晶粒→HBM）錯開一條線、各成束 3 道
 HS.forEach(([hx, hz], i) => {
-  const s = Math.sign(hx), xi = UX + hx - s * 0.7, xd = UX + s * 1.5;
-  for (const [nm, dz, col, rev] of [["Rd", -0.28, "readC", false], ["Wr", 0.28, "writeC", true]]) {
-    const z = R2(hz + dz), pts = [[UX + hx, HTOP + 0.06, z], [xi, HTOP + 0.06, z], [xi, IP1 + 0.06, z], [xd, IP1 + 0.06, z], [xd, DI1 + 0.08, z], [R2(UX + s * 0.5), DI1 + 0.08, z]].map((p) => p.map(R2));
-    actions[`uFlow${nm}${i}`] = { type: "flow", layer: "uDie", path: rev ? pts.reverse() : pts, n: 6, size: 0.075, shape: "dot", rate: 0.75, color: col, rim: "#1D2433", rimScale: 1.5, rimO: 0.5, trail: 2, trailGap: 0.025, trailColor: col, track: false, lanes: 3, laneGap: 0.1, laneDir: [0, 0, 1] };
+  const s = Math.sign(hx), xb = UX + hx - s * 0.3, xe = UX + hx - s * 0.68, xd = UX + s * 1.42;
+  for (const [nm, dz, col, rev] of [["Rd", -0.3, "readC", false], ["Wr", 0.3, "writeC", true]]) {
+    const z = R2(hz + dz), pts = [[xb, HB0 + 0.05, z], [xe, HB0 + 0.05, z], [xe, IP1 + 0.04, z], [xd, IP1 + 0.04, z], [xd, DI0 + 0.04, z]].map((p) => p.map(R2));
+    actions[`uFlow${nm}${i}`] = { type: "flow", layer: "uDie", path: rev ? pts.reverse() : pts, n: 5, size: 0.07, shape: "dot", rate: 0.9, color: col, rim: "#1D2433", rimScale: 1.5, rimO: 0.5, trail: 2, trailGap: 0.03, trailColor: col, track: false, lanes: 3, laneGap: 0.09, laneDir: [0, 0, 1] };
   }
 });
 info.U = { X: UX, UXP, IP1, DI1, HTOP, CAM: cam(UX, 2.5, 0, 30, 30) };
-Object.assign(anchors, { uHbm: A("uH8", [UX + 2.6 + 0.6, HTOP, -1.1 - 0.82], 0, -90), uInt: A("uInt", [UX + 3.6, IP1, 0], 0, -90), uDie: A("uDie", [UX + 1.0, DI1, -1.75], 0, -90) });
+Object.assign(anchors, { uHbm: A("uH8", [UX + 2.6, HTOP, -1.1], 0, -90), uInt: A("uInt", [UX + 3.6, IP1, 0], 0, -90), uDie: A("uDie", [UX + 1.0, DI1, -1.75], 0, -90) });
 
+
+// C r1：零件表亮哪件，3D 該件同幀描邊（12 條亮邊的外框）。描邊各自一層（rOl…／uOl…），genscript 讓它跟著原本那層位移、只在亮件時出現
+Object.assign(palette, { olC: "#FFB020" }); Object.assign(materials, { ol: glowM("olC", 1, 1.4) });
+const OL = {};
+const OLBOX = (L, base, boxes, t) => {
+  LAY(L, layers.find((l) => l.id === base).outline); OL[L] = base;
+  boxes.forEach(([x0, x1, y0, y1, z0, z1], j) => {
+    const xm = R2((x0 + x1) / 2), ym = R2((y0 + y1) / 2), zm = R2((z0 + z1) / 2);
+    PA(`${L}X${j}`, L, "box", [x1 - x0 + t, t, t], [[xm, y0, z0], [xm, y0, z1], [xm, y1, z0], [xm, y1, z1]], "ol");
+    PA(`${L}Y${j}`, L, "box", [t, y1 - y0, t], [[x0, ym, z0], [x1, ym, z0], [x0, ym, z1], [x1, ym, z1]], "ol");
+    PA(`${L}Z${j}`, L, "box", [t, t, z1 - z0], [[x0, y0, zm], [x1, y0, zm], [x0, y1, zm], [x1, y1, zm]], "ol");
+  });
+};
+OLBOX("rOlCold", "rCold", [[RX - 2.65, RX + 2.65, CP0, CP0 + 0.7, -2.25, 2.25]], 0.05);
+OLBOX("rOlTim", "rTim", [[RX - 1.9, RX + 1.9, TI0, TI0 + 0.12, -1.6, 1.6]], 0.04);
+OLBOX("rOlLid", "rLid", [[RX - 2.05, RX + 2.05, PK0 + 0.18, PK0 + 0.64, -1.75, 1.75]], 0.045);
+OLBOX("rOlPkg", "rPkg", [[RX - 2.05, RX + 2.05, PCB1 + 0.0, PK0 + 0.46, -1.75, 1.75]], 0.045);
+OLBOX("rOlPcb", "rPcb", [[RX - 5.45, RX + 5.45, PCB0, PCB1 + 0.5, -3.45, 3.45]], 0.06);
+OLBOX("rOlBack", "rBack", [[RX - 5.45, RX + 5.45, 0, 0.24, -3.45, 3.45]], 0.06);
+OLBOX("uOlDie", "uDie", [[UX - 1.5, UX + 1.5, DI0 - 0.08, DI1 + 0.08, -1.8, 1.8]], 0.04);
+for (let k = 0; k <= 8; k++) { const y0 = k ? R2(HB0 + 0.1 + (k - 1) * HBT) : HB0 - 0.02, y1 = k ? R2(y0 + HBT) : HB0 + 0.1, w = k ? 0.62 : 0.67, d = k ? 0.84 : 0.88;
+  OLBOX(`uOlH${k}`, `uH${k}`, HS.map(([hx, hz]) => [UX + hx - w, UX + hx + w, y0, y1, hz - d, hz + d]), 0.025); }
+OLBOX("uOlInt", "uInt", [[UX - 3.65, UX + 3.65, IP0 - 0.2, IP1 + 0.02, -2.25, 2.25]], 0.05);
+OLBOX("uOlSub", "uSub", [[UX - 4.55, UX + 4.55, SB0, SB1 + 0.02, -3.05, 3.05]], 0.05);
+OLBOX("uOlBall", "uBall", [[UX - 4.15, UX + 4.15, 0, 0.36, -2.85, 2.85]], 0.05);
+info.OL = OL;
 // 整站沿 z 平移（鏡頭只給 x、y，看向 z≈0；n 站晶粒放後面、題目排隊在前面）
 const SHIFTZ = (pre, dz) => {
   const re = new RegExp(`^${pre}[A-Z0-9]`);

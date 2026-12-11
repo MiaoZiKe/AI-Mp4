@@ -74,27 +74,34 @@ const Mac: React.FC<P> = ({ o, f, k }) => {
   </g></Sv></Card>);
 };
 
-// ta-xpl（C 段 s6）：爆炸圖零件表。左欄＝AI 加速卡（由上到下 6 件），右欄＝晶片封裝 2.5D（6 件，切到封裝放大後才出現）。
-// 一次只出現一個名字（t.a0…a5、t.c0…c5，與 3D 那一件亮起同一幀）；剛出現的那一個 12 幀內琥珀底＋箭頭，之後留在表上到本幕結束（每個名字 ≥1.5 秒）。
-const XA = ["冷板（微流道）", "導熱介面", "上蓋（均熱片）", "封裝模組", "電路板＋供電元件", "背板"];
-const XB = ["運算晶粒", "矽中介層（走線＋矽穿孔）", "載板（多層銅線）", "錫球", "HBM：8 層 DRAM", "HBM 底層邏輯晶粒"];
+// ta-xpl（C 段 s6，C r1 改）：爆炸圖零件表，9 件分 3 組（三欄）：組一 加速卡、組二 封裝上層、組三 底座。
+// 一組出現時整組名字一起出現（t.ga／gb／gc），留到本幕結束；組內逐件亮（t.a0…、t.a0e…＝亮起／熄滅，與 3D 該件描邊＋亮光同幀），同一時間只亮一件。
+// 組二欄下方在資料開始流動時（t.leg）補圖例「青＝讀、橘＝寫」。
+const XG: [string, string, string[]][] = [["a", "組一　加速卡", ["散熱組", "封裝模組", "電路板＋供電", "背板"]], ["b", "組二　封裝上層", ["運算晶粒", "HBM 疊層"]], ["c", "組三　底座", ["矽中介層", "載板", "錫球"]]];
 const Xpl: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 300;
   const tt = (n: string) => (o as any).t?.[n]?.at as number | undefined;
-  // 左欄標題＝卡片標題（AI 加速卡）；右欄標題放在標題列同一高度（切到封裝放大才出現）；項目從 CT＋36 起每列 36px
-  const col = (x: number, items: string[], key: string) => items.map((t, i) => { const at = tt(`${key}${i}`); if (at === undefined || f < at) return null;
-    const nx = tt(`${key}${i + 1}`), a = on(f, at, 6), cur = f - at < 14 && (nx === undefined || f < nx), y = CT + 32 + 36 * i;   // 一次只亮一個：下一個出現就熄
-    return (<g key={`${key}${i}`} opacity={a}>
-      {cur ? <path d={`M${x},${y - 24} L${x + 18},${y - 13} L${x},${y - 2} Z`} fill={AMBER} /> : <circle cx={x + 8} cy={y - 12} r={6} fill={STEEL} />}
-      <text x={x + 30} y={y} style={zh(32, cur ? AMBER : H.text, 900)}>{t}</text>
-      {cur ? <line x1={x + 30} y1={y + 5} x2={x + 30 + t.length * 30} y2={y + 5} stroke={AMBER} strokeWidth={3} /> : null}
-    </g>); });
-  const sw = tt("sw");
+  const row = (i: number) => CT + 32 + 36 * i;
+  const cols = XG.map(([key, head, items], c) => {
+    const g = tt(`g${key}`), x = 24 + c * 316; if (g === undefined || f < g - 1) return null;
+    return (<g key={key} opacity={on(f, g, 6)}>
+      <text x={x} y={row(0)} style={zh(32, BLUE, 900)}>{head}</text>
+      {items.map((t, i) => { const a = tt(`${key}${i}`), e = tt(`${key}${i}e`); const cur = a !== undefined && f >= a && (e === undefined || f < e), y = row(i + 1);
+        return (<g key={i}>
+          {cur ? <path d={`M${x},${y - 24} L${x + 18},${y - 13} L${x},${y - 2} Z`} fill={AMBER} /> : <circle cx={x + 8} cy={y - 12} r={6} fill={STEEL} />}
+          <text x={x + 30} y={y} style={zh(32, cur ? AMBER : H.text, 900)}>{t}</text>
+          {cur ? <line x1={x + 30} y1={y + 5} x2={x + 30 + t.length * 30} y2={y + 5} stroke={AMBER} strokeWidth={3} /> : null}
+        </g>); })}
+    </g>);
+  });
+  const lg = tt("leg"), la = lg !== undefined ? on(f, lg, 8) : 0;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    {col(24, XA, "a")}
-    <line x1={470} y1={CT} x2={470} y2={Hh - 12} stroke={STEEL} strokeWidth={2} opacity={sw !== undefined && f >= sw ? 1 : 0.3} />
-    {sw !== undefined && f >= sw - 2 ? <text x={492} y={46} style={zh(32, BLUE, 900)} opacity={on(f, sw, 8)}>晶片封裝（2.5D）</text> : null}
-    {sw !== undefined && f >= sw - 2 ? col(492, XB, "c") : null}
+    {cols}
+    {[316, 632].map((x) => <line key={x} x1={x} y1={CT} x2={x} y2={Hh - 12} stroke={STEEL} strokeWidth={2} opacity={0.6} />)}
+    {la > 0 ? <g opacity={la}>
+      <circle cx={348} cy={row(3) - 12} r={10} fill="#5FE3FF" stroke={DARK} strokeWidth={3} /><text x={370} y={row(3)} style={zh(32, H.text, 900)}>青＝讀</text>
+      <circle cx={348} cy={row(4) - 12} r={10} fill="#FFC24D" stroke={DARK} strokeWidth={3} /><text x={370} y={row(4)} style={zh(32, H.text, 900)}>橘＝寫</text>
+    </g> : null}
   </Sv></Card>);
 };
 

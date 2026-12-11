@@ -142,7 +142,7 @@ def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind
 
 # ── 站別時間窗：k＝s1（與 s7–s11 佔位）、r／u＝s6、m＝s2、n＝s3、p＝s4、q＝s5 ──
 STA = {"k": [(T0, "s2:start"), ("s7:start", FAR)], "m": [("s2:start", "s3:start")], "n": [("s3:start", "s4:start")], "p": [("s4:start", "s5:start")], "q": [("s5:start", "s6:start")],
-       "r": [("s6:start", "s6:feed+27")], "u": [("s6:feed+27", "s7:start")]}
+       "r": [("s6:start", "s6:hbm-2")], "u": [("s6:hbm-2", "s7:start")]}
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
         if re.match(rf"^{pre}[A-Z0-9]", l):
@@ -239,39 +239,54 @@ P["s5"] = {"zoom": [{"to": "par", "at": C, "dur": 1}],
  "labels": [lab("qL", "排隊，一題一題做", "Queued, one at a time", "amber", "start+8", "kids-4", xy=[540, 330]), lab("qR", "一次全部做完", "All done at once", "coral", "kids", "s5:end-2", xy=[540, 330])],
  "overlay": []}
 
-# ═════ C 段 s6：加速卡爆炸（r）→ 2.5D 封裝爆炸（u）→ 組回 → 資料 HBM⇄中介層⇄運算晶粒 ═════
-# 時間（start＝s6 第 0 幀；feed／hbm／base＝念到「餵得進來／高頻寬記憶體／同一塊底座」）：
-#   r：start 整張卡已組好 → start+4 起由上往下逐層沿厚度方向（+y）拆開 → 每層亮一次（零件表同步出現名字）→ start+40 起組回（start+64 前到位）→ start+56 冷板／導熱介面／上蓋透明、封裝裡 HBM 與核心閃（餵資料）→ start+72 切到封裝放大
-#   u：start+72 組好 → start+74 起拆開（晶粒＋HBM→中介層→載板，錫球不動）→ 逐件亮 → hbm-6 HBM 8 層逐層分開 → hbm+22 HBM 收回、hbm+26 全部組回（base 前到位）→ base-2 資料光點成束雙向流、核心由兩側往中間亮
-R_, U_ = INFO["R"], INFO["U"]
-RSW = "s6:feed+27"   # r→u 切換（配音後跟著「餵得進來」走）
+# ═════ C 段 s6：加速卡爆炸（r）→ 2.5D 封裝爆炸（u）→ 組回 → 資料 HBM 底層邏輯晶粒⇄中介層走線⇄運算晶粒 ═════
+# C r1 改：標名 9 件分 3 組（組一 加速卡 4 件；組二 封裝上層 2 件；組三 底座 3 件）；每組名字出現後留到幕尾（≥1.5 秒），組內逐件亮、每件 ≥0.6 秒（18 幀）；
+#   零件表亮哪件，3D 該件同幀描邊（rOl／uOl 層）＋亮光；3 張 HUD 標籤各 ≥1.5 秒、一次一張、同一色（琥珀，照 B 段），標籤講的件＝當時亮的件。
+# 時間（start＝s6 第 0 幀 708；feed@753、hbm@811、base@857）：
+#   r：start+2 拆開 → 散熱組 start、封裝模組 start+18、背板 start+36、電路板＋供電 feed+9（＝供電標籤 feed+9～hbm-4，到切換）→ feed+17 組回、feed+28 推近、feed+38 起實心合體靜止 ≥0.5 秒 → hbm-2 切到封裝放大
+#   u：hbm-2 拆開 → 運算晶粒 hbm-2、HBM 疊層 hbm+16（hbm+14 起 8 層分開、base-12 收回）→（組二標籤 hbm-2～base-3）→ base-1 組回（base+13 起實心合體到幕尾）
+#      → 組三：矽中介層 base-3、載板 base+15、錫球 base+33（組三標籤 base-1～幕尾）；標籤之間空 2 幀（淡出淡入不重疊）→ base+16 起資料光點成束雙向、核心由兩側往中間亮
+R_, U_, OLM = INFO["R"], INFO["U"], INFO["OL"]
+RSW = "s6:hbm-2"   # r→u 切換
+S6V = []   # 本幕位移（之後複製給描邊層）
+RD = {"rPcb": 4, "rPkg": 3, "rLid": 2, "rTim": 1, "rCold": 0}
 for lay, d_ in R_["RXP"].items():
-    i_ = list(R_["RXP"]).index(lay)
-    VIS.append({"layer": lay, "at": f"s6:start+{4 + (4 - i_) * 3}", "until": f"s6:feed{-5 + i_ * 2:+d}", "dur": 16, "dy": d_})
-for lay in ["rCold", "rTim", "rLid"]: VIS.append(hid(lay, "s6:feed+11", FAR, 8, 0.12))
-for lay in ["rPcb", "rBack"]: VIS.append(hid(lay, "s6:feed+15", FAR, 6, 0.1))   # 推近時只留封裝模組（下一鏡切到封裝放大）
-VIS += [{"layer": "uDie", "at": "s6:feed+29", "until": "s6:hbm+26", "dur": 16, "dy": U_["UXP"]["uDie"]},
-        {"layer": "uInt", "at": "s6:feed+32", "until": "s6:hbm+29", "dur": 16, "dy": U_["UXP"]["uInt"]},
-        {"layer": "uSub", "at": "s6:feed+35", "until": "s6:hbm+32", "dur": 14, "dy": U_["UXP"]["uSub"]}]
+    S6V.append({"layer": lay, "at": f"s6:start+{2 + RD[lay]}", "until": f"s6:feed+{17 + (4 - RD[lay])}", "dur": 12, "dy": d_})
+S6V += [{"layer": "uDie", "at": "s6:hbm-2", "until": "s6:base-1", "dur": 14, "dy": U_["UXP"]["uDie"]},
+        {"layer": "uInt", "at": "s6:hbm+0", "until": "s6:base+1", "dur": 14, "dy": U_["UXP"]["uInt"]},
+        {"layer": "uSub", "at": "s6:hbm+2", "until": "s6:base+3", "dur": 12, "dy": U_["UXP"]["uSub"]}]
 for k in range(9):
-    VIS.append({"layer": f"uH{k}", "at": "s6:feed+29", "until": "s6:hbm+26", "dur": 16, "dy": U_["UXP"]["uH"]})
-    if k: VIS.append({"layer": f"uH{k}", "at": "s6:hbm-6", "until": "s6:hbm+20", "dur": 12, "dy": round(U_["UXP"]["uHk"] * k, 3)})
-# 零件表（2D 卡）：一次出現一個名字、同一幀 3D 那一件亮；名字出現後一直留到本幕結束（每個名字 ≥1.5 秒）
-XA = [("rHiCold", "start+8"), ("rHiTim", "start+14"), ("rHiLid", "start+20"), ("rHiPkg", "start+26"), ("rHiPcb", "start+32"), ("rHiBack", "start+38")]
-XB = [("uHiDie", "hbm-27"), ("uHiInt", "hbm-20"), ("uHiSub", "hbm-13"), ("uHiBall", "hbm-6"), ("uHiDram", "hbm+2"), ("uHiBase", "hbm+12")]
-runs6 = [run(a, t, at_off(t, 12), ramp=3) for a, t in XA + XB]
-runs6 += [run("rFeed", "feed+13", RSW, ramp=4)]
+    S6V.append({"layer": f"uH{k}", "at": "s6:hbm-2", "until": "s6:base-1", "dur": 14, "dy": U_["UXP"]["uH"]})
+    if k: S6V.append({"layer": f"uH{k}", "at": "s6:hbm+14", "until": "s6:base-12", "dur": 10, "dy": round(U_["UXP"]["uHk"] * k, 3)})
+VIS += S6V
+for ol, base_ in OLM.items():   # 描邊層跟著原層位移
+    VIS += [dict(v, layer=ol) for v in S6V if v["layer"] == base_]
+# 9 件：(零件表欄, 列, 名字, 亮件動作, 描邊層, 亮起, 熄滅)
+XI = [("a", 0, "散熱組", "rHiCool", ["rOlCold", "rOlTim", "rOlLid"], "start", "start+18"),
+      ("a", 1, "封裝模組", "rHiPkg", ["rOlPkg"], "start+18", "start+36"),
+      ("a", 3, "背板", "rHiBack", ["rOlBack"], "start+36", "feed+9"),
+      ("a", 2, "電路板＋供電", "rHiPcb", ["rOlPcb"], "feed+9", "hbm-2"),
+      ("b", 0, "運算晶粒", "uHiDie", ["uOlDie"], "hbm-2", "hbm+16"),
+      ("b", 1, "HBM 疊層", "uHiHbm", [f"uOlH{k}" for k in range(9)], "hbm+16", "base-3"),
+      ("c", 0, "矽中介層", "uHiInt", ["uOlInt"], "base-3", "base+15"),
+      ("c", 1, "載板", "uHiSub", ["uOlSub"], "base+15", "base+33"),
+      ("c", 2, "錫球", "uHiBall", ["uOlBall"], "base+33", "s7:start")]
+runs6 = []
+for col_, row_, nm_, act_, ols_, a_, b_ in XI:
+    runs6.append(run(act_, a_, b_, ramp=2))
+    for ol in ols_: VIS.append(hid(ol, T0, "s6:" + a_ if ":" not in a_ else a_, 1)); VIS.append(hid(ol, "s6:" + b_ if ":" not in b_ else b_, FAR, 1))
 FLOWS = [f"uFlow{d}{i}" for i in range(4) for d in ("Rd", "Wr")]
-runs6 += [run(fl, at_off("base-4", 6 * (n % 2)), "s7:start", ramp=4) for n, fl in enumerate(FLOWS)]
-runs6 += [run(f"uCoreGlow{g}", at_off("base", 4 + 5 * g), "s7:start", ramp=3) for g in range(4)] + [run("uRdlGlow", "base", "s7:start", ramp=4)]
+runs6 += [run(fl, at_off("base+16", 5 * (n % 2)), "s7:start", ramp=4) for n, fl in enumerate(FLOWS)]
+runs6 += [run(f"uCoreGlow{g}", at_off("base+22", 4 * g), "s7:start", ramp=3) for g in range(4)] + [run("uRdlGlow", "base+16", "s7:start", ramp=4)]
+XT = {f"{c}{r}": a for c, r, _, _, _, a, _ in XI}; XT.update({f"{c}{r}e": b for c, r, _, _, _, _, b in XI}); XT.update(ga="start", gb="hbm-2", gc="base-3", leg="base+16")
 P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}],
- "shot": [shot("start", R_["X"], 1.2, 33.5, 44, 1), shot("start+4", R_["X"], 2.5, 39.0, 28, 18), shot("feed+11", R_["X"], 1.2, 30.0, 38, 16),
-          shot(RSW, U_["X"], 2.4, 36.0, 26, 1), shot(at_off(RSW, 2), U_["X"], 2.4, 35.0, 26, 30), shot("hbm+26", U_["X"], 0.7, 28.5, 46, 24), shot("base+8", U_["X"] + 0.2, 0.7, 28.0, 48, 40)],
+ "shot": [shot("start", R_["X"], 0.6, 37.0, 58, 1), shot("start+2", R_["X"], 2.35, 41.5, 28, 14), shot("feed+28", R_["X"], 0.6, 37.0, 58, 10),
+          shot(RSW, U_["X"], 0.9, 31.5, 46, 1), shot(at_off(RSW, 2), U_["X"], 2.1, 35.0, 26, 14), shot("base-1", U_["X"], 0.9, 31.5, 46, 16), shot("base+16", U_["X"], 0.9, 31.0, 48, 30)],
  "run": runs6,
- "labels": [lab("rInd", "供電電感＋電容", "Power inductors and capacitors", "amber", "start+14", "start+60", xy=[540, 330]),
-            lab("uHbm", "HBM 並排兩側", "HBM sits beside the die", "blue", "hbm-6", "base-6", xy=[540, 330]),
-            lab("uInt", "底座＝矽中介層", "The base: a silicon interposer", "coral", "base", "s6:end-2", xy=[690, 330])],
- "overlay": [card("s6", "ta-xpl", "拆開：AI 加速卡", "示意", dict({f"a{i}": t for i, (_, t) in enumerate(XA)}, **{f"c{i}": t for i, (_, t) in enumerate(XB)}, sw=RSW[3:], base="base"), at="start", until="s7:start+1")]}
+ "labels": [lab("rInd", "供電電感＋電容", "Power inductors and capacitors", "amber", "feed+9", "hbm-4", xy=[540, 330]),
+            lab("uHbm", "晶粒＋HBM 並排", "Die with HBM beside it", "amber", "hbm-2", "base-3", xy=[540, 330]),
+            lab("uInt", "底座：中介層＋載板＋錫球", "Base: interposer, substrate, balls", "amber", "base-1", "s6:end", xy=[540, 330])],
+ "overlay": [card("s6", "ta-xpl", "爆炸圖零件表", "示意", XT, at="start", until="s7:start+1")]}
 
 # ═════ s7–s11：佔位（下一輪做）——站 k 顯示卡，風扇照轉，鏡頭慢推；不放標籤 ═════
 for n, sid in enumerate(["s7", "s8", "s9", "s10", "s11"]):
