@@ -13,3 +13,4 @@
   - 製作子 agent（同室背景）負責改；審查三方：animation-director、reviewer、mechanical-engineer。
   - 12-11 段落 1＋2 r2（CHK 第 1 輪三方不過後重做）：s2 拆開時就有細線光路＋光點；點到的零件在動（光源燈閃、光罩台掃描、透鏡逐片亮）；組回、A 片三格曝光、換片（頂升針→送片叉→A 片送出、B 片送入，各 1.0 秒）都在 s2 內；機架改兩支後柱＋懸臂托板；晶圓盒加寬開口；光罩圖案與護膜到底面；電纜拆層；暗描邊；英文 Reticle stage + mask；片頭加 IC-8 過關門；s1 拉遠構圖下移。
   - 新自動檢查 `scripts/three/motion-check.mjs`（機台靜止 >1.5 秒、標籤壓零件），已掛進 run-v8.sh silent（`MC_SCENES`，預設 s1,s2）；用 34e7c9e 版本驗證：s2 靜止 5.8 秒、「光罩台＋光罩」壓光罩台導軌都會擋。
+  - r2 抽幀改用共用 Actions（tech-checks.yml run 48702970926＝#19，分支 ci/frames/tech-ic-massprod-19），四關卡全過；540 寬放大量頁首下空白 28 幀 0 不合格；成品 `chk/frames-seg12-r2/`（28 張＋overview.png）。motion-check（新）目前不在 Actions 內，本機跑 0 error。
