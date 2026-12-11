@@ -3,15 +3,15 @@
  "styleVersion": 3,
  "fps": 30,
  "timeline": "v2",
- "totalFrames": 1944,
- "totalSec": 64.8,
+ "totalFrames": 1965,
+ "totalSec": 65.5,
  "scenes": [
   {
    "id": "s1",
    "startFrame": 0,
-   "durationFrames": 115,
+   "durationFrames": 133,
    "startSec": 0,
-   "durationSec": 3.83,
+   "durationSec": 4.43,
    "component": "ThreeScene",
    "beat": "hook",
    "transition": {
@@ -20,210 +20,240 @@
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 9,
+    "endFrame": 99,
+    "pauseAfterSec": 1
+   },
    "cues": [
     {
      "id": "prev",
      "text": "上一集",
-     "frame": 0,
-     "sceneFrame": 0
+     "hl": true,
+     "frame": 10,
+     "sceneFrame": 10
     },
     {
      "id": "grab",
      "text": "晶片搶電",
-     "frame": 20,
-     "sceneFrame": 20
+     "hl": true,
+     "frame": 27,
+     "sceneFrame": 27
     },
     {
      "id": "volt",
      "text": "電壓怎麼穩住",
-     "frame": 46,
-     "sceneFrame": 46
+     "hl": true,
+     "frame": 63,
+     "sceneFrame": 63
     }
    ],
-   "stillFrame": 114,
+   "stillFrame": 118,
    "subtitles": [
     {
      "zh": "上一集晶片搶電",
      "en": "Last time, chips fought for power.",
      "startFrame": 0,
-     "endFrame": 42
+     "endFrame": 60
     },
     {
      "zh": "電壓怎麼穩住？",
      "en": "How does the voltage stay steady?",
-     "startFrame": 42,
-     "endFrame": 117
+     "startFrame": 60,
+     "endFrame": 130
     }
    ],
    "narration": "上一集晶片搶電，電壓怎麼穩住？"
   },
   {
    "id": "s2",
-   "startFrame": 115,
-   "durationFrames": 191,
-   "startSec": 3.83,
-   "durationSec": 6.37,
+   "startFrame": 118,
+   "durationFrames": 211,
+   "startSec": 3.93,
+   "durationSec": 7.03,
    "component": "ThreeScene",
    "beat": "rails",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 133,
+    "endFrame": 294,
+    "pauseAfterSec": 1
+   },
    "cues": [
     {
      "id": "batt",
      "text": "手機電池",
-     "frame": 120,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 134,
+     "sceneFrame": 16
     },
     {
      "id": "one",
      "text": "一種電壓",
-     "frame": 159,
-     "sceneFrame": 44
+     "hl": true,
+     "frame": 169,
+     "sceneFrame": 51
     },
     {
      "id": "cpu",
      "text": "處理器",
-     "frame": 185,
-     "sceneFrame": 70
+     "hl": true,
+     "frame": 202,
+     "sceneFrame": 84
     },
     {
      "id": "diff",
      "text": "都不一樣",
-     "frame": 250,
-     "sceneFrame": 135
+     "hl": true,
+     "frame": 275,
+     "sceneFrame": 157
     }
    ],
-   "stillFrame": 305,
+   "stillFrame": 314,
    "subtitles": [
     {
      "zh": "手機電池只給一種電壓",
      "en": "A phone battery gives one voltage,",
-     "startFrame": 117,
-     "endFrame": 181
+     "startFrame": 130,
+     "endFrame": 198
     },
     {
      "zh": "處理器 螢幕 相機",
      "en": "but the processor, screen and camera",
-     "startFrame": 181,
-     "endFrame": 227
+     "startFrame": 198,
+     "endFrame": 256
     },
     {
      "zh": "要的卻都不一樣",
      "en": "each need a different one.",
-     "startFrame": 227,
-     "endFrame": 308
+     "startFrame": 256,
+     "endFrame": 326
     }
    ],
    "narration": "手機電池只給一種電壓，處理器、螢幕、相機要的卻都不一樣。"
   },
   {
    "id": "s3",
-   "startFrame": 306,
-   "durationFrames": 172,
-   "startSec": 10.2,
-   "durationSec": 5.73,
+   "startFrame": 314,
+   "durationFrames": 194,
+   "startSec": 10.47,
+   "durationSec": 6.47,
    "component": "ThreeScene",
    "beat": "water",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 329,
+    "endFrame": 474,
+    "pauseAfterSec": 1
+   },
    "cues": [
     {
      "id": "bld",
      "text": "大樓的水",
-     "frame": 318,
-     "sceneFrame": 12
+     "hl": true,
+     "frame": 336,
+     "sceneFrame": 22
     },
     {
      "id": "tank",
      "text": "水塔水壓很大",
-     "frame": 344,
-     "sceneFrame": 38
+     "hl": true,
+     "frame": 367,
+     "sceneFrame": 53
     },
     {
      "id": "home",
      "text": "每一戶",
-     "frame": 396,
-     "sceneFrame": 90
+     "hl": true,
+     "frame": 425,
+     "sceneFrame": 111
     },
     {
      "id": "down",
      "text": "要先減壓",
-     "frame": 422,
-     "sceneFrame": 116
+     "hl": true,
+     "frame": 447,
+     "sceneFrame": 133
     }
    ],
-   "stillFrame": 477,
+   "stillFrame": 493,
    "subtitles": [
     {
      "zh": "像大樓的水",
      "en": "Like water in a building:",
-     "startFrame": 308,
-     "endFrame": 340
+     "startFrame": 326,
+     "endFrame": 363
     },
     {
      "zh": "水塔水壓很大",
      "en": "the tank's pressure is high,",
-     "startFrame": 340,
-     "endFrame": 379
+     "startFrame": 363,
+     "endFrame": 408
     },
     {
      "zh": "送進每一戶前",
      "en": "so before it reaches each home,",
-     "startFrame": 379,
-     "endFrame": 418
+     "startFrame": 408,
+     "endFrame": 443
     },
     {
      "zh": "要先減壓",
      "en": "it has to be reduced.",
-     "startFrame": 418,
-     "endFrame": 480
+     "startFrame": 443,
+     "endFrame": 505
     }
    ],
    "narration": "像大樓的水：水塔水壓很大，送進每一戶前要先減壓。"
   },
   {
    "id": "s4",
-   "startFrame": 478,
-   "durationFrames": 172,
-   "startSec": 15.93,
-   "durationSec": 5.73,
+   "startFrame": 493,
+   "durationFrames": 171,
+   "startSec": 16.43,
+   "durationSec": 5.7,
    "component": "ThreeScene",
    "beat": "pmic",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 508,
+    "endFrame": 630,
+    "pauseAfterSec": 1
+   },
    "cues": [
     {
      "id": "pmic",
      "text": "電源管理晶片",
-     "frame": 483,
-     "sceneFrame": 5
+     "hl": true,
+     "frame": 508,
+     "sceneFrame": 15
     },
     {
      "id": "valve",
      "text": "減壓閥",
-     "frame": 548,
-     "sceneFrame": 70
+     "hl": true,
+     "frame": 558,
+     "sceneFrame": 65
     },
     {
      "id": "board",
      "text": "主機板",
-     "frame": 594,
+     "hl": true,
+     "frame": 609,
      "sceneFrame": 116
     }
    ],
@@ -232,443 +262,497 @@
     {
      "zh": "電源管理晶片",
      "en": "The power management chip",
-     "startFrame": 480,
-     "endFrame": 518
+     "startFrame": 505,
+     "endFrame": 537
     },
     {
      "zh": "就是那個減壓閥",
      "en": "is that pressure-reducing valve,",
-     "startFrame": 518,
-     "endFrame": 564
+     "startFrame": 537,
+     "endFrame": 581
     },
     {
      "zh": "就在手機主機板上",
      "en": "right on the phone's main board.",
-     "startFrame": 564,
-     "endFrame": 652
+     "startFrame": 581,
+     "endFrame": 661
     }
    ],
    "narration": "電源管理晶片就是那個減壓閥，就在手機主機板上。"
   },
   {
    "id": "s5",
-   "startFrame": 650,
-   "durationFrames": 230,
-   "startSec": 21.67,
-   "durationSec": 7.67,
+   "startFrame": 649,
+   "durationFrames": 250,
+   "startSec": 21.63,
+   "durationSec": 8.33,
    "component": "ThreeScene",
    "beat": "buck",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 664,
+    "endFrame": 865,
+    "pauseAfterSec": 1
+   },
    "cues": [
     {
      "id": "sw",
      "text": "開關",
-     "frame": 675,
-     "sceneFrame": 25
+     "hl": true,
+     "frame": 677,
+     "sceneFrame": 28
     },
     {
      "id": "mhz",
      "text": "上百萬次",
-     "frame": 714,
-     "sceneFrame": 64
+     "hl": true,
+     "frame": 718,
+     "sceneFrame": 69
     },
     {
      "id": "lc",
      "text": "電感和電容",
-     "frame": 753,
-     "sceneFrame": 103
+     "hl": true,
+     "frame": 764,
+     "sceneFrame": 115
     },
     {
      "id": "ok",
      "text": "剛好又穩住",
-     "frame": 818,
-     "sceneFrame": 168
+     "hl": true,
+     "frame": 834,
+     "sceneFrame": 185
     }
    ],
-   "stillFrame": 879,
+   "stillFrame": 884,
    "subtitles": [
     {
      "zh": "裡面的開關",
      "en": "Its switches inside",
-     "startFrame": 652,
-     "endFrame": 684
+     "startFrame": 661,
+     "endFrame": 690
     },
     {
      "zh": "一秒切換上百萬次",
      "en": "flip over a million times a second;",
-     "startFrame": 684,
-     "endFrame": 736
+     "startFrame": 690,
+     "endFrame": 746
     },
     {
      "zh": "再靠電感和電容",
      "en": "then an inductor and capacitor",
-     "startFrame": 736,
-     "endFrame": 781
+     "startFrame": 746,
+     "endFrame": 800
     },
     {
      "zh": "把電壓降到剛好",
      "en": "bring the voltage down just right",
-     "startFrame": 781,
-     "endFrame": 827
+     "startFrame": 800,
+     "endFrame": 845
     },
     {
      "zh": "又穩住",
      "en": "and hold it steady.",
-     "startFrame": 827,
-     "endFrame": 882
+     "startFrame": 845,
+     "endFrame": 896
     }
    ],
    "narration": "裡面的開關一秒切換上百萬次，再靠電感和電容，把電壓降到剛好又穩住。"
   },
   {
    "id": "s6",
-   "startFrame": 880,
-   "durationFrames": 178,
-   "startSec": 29.33,
-   "durationSec": 5.93,
+   "startFrame": 884,
+   "durationFrames": 220,
+   "startSec": 29.47,
+   "durationSec": 7.33,
    "component": "ThreeScene",
    "beat": "gate",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 899,
+    "endFrame": 1070,
+    "pauseAfterSec": 1
+   },
    "cues": [
+    {
+     "id": "cpu",
+     "text": "配合處理器",
+     "hl": true,
+     "frame": 915,
+     "sceneFrame": 31
+    },
     {
      "id": "busy",
      "text": "誰在忙",
-     "frame": 911,
-     "sceneFrame": 31
+     "hl": true,
+     "frame": 953,
+     "sceneFrame": 69
     },
     {
      "id": "rest",
      "text": "誰在休息",
-     "frame": 931,
-     "sceneFrame": 51
+     "hl": true,
+     "frame": 975,
+     "sceneFrame": 91
     },
     {
      "id": "unused",
      "text": "用不到的區塊",
-     "frame": 963,
-     "sceneFrame": 83
+     "hl": true,
+     "frame": 1013,
+     "sceneFrame": 129
     },
     {
      "id": "off",
-     "text": "關掉省電",
-     "frame": 1002,
-     "sceneFrame": 122
+     "text": "斷電省電",
+     "hl": true,
+     "frame": 1043,
+     "sceneFrame": 159
     }
    ],
-   "stillFrame": 1057,
+   "stillFrame": 1089,
    "subtitles": [
     {
-     "zh": "它還會看誰在忙",
-     "en": "It also watches who's busy",
-     "startFrame": 882,
-     "endFrame": 927
+     "zh": "它還會配合處理器",
+     "en": "It also works with the processor:",
+     "startFrame": 896,
+     "endFrame": 950
     },
     {
-     "zh": "誰在休息",
-     "en": "and who's resting,",
-     "startFrame": 927,
-     "endFrame": 953
+     "zh": "誰在忙 誰在休息",
+     "en": "who's busy, who's resting,",
+     "startFrame": 950,
+     "endFrame": 1003
     },
     {
      "zh": "把用不到的區塊",
-     "en": "and switches off unused blocks",
-     "startFrame": 953,
-     "endFrame": 998
+     "en": "and the unused blocks",
+     "startFrame": 1003,
+     "endFrame": 1039
     },
     {
-     "zh": "關掉省電",
-     "en": "to save power.",
-     "startFrame": 998,
-     "endFrame": 1060
+     "zh": "斷電省電",
+     "en": "get cut off to save power.",
+     "startFrame": 1039,
+     "endFrame": 1101
     }
    ],
-   "narration": "它還會看誰在忙、誰在休息，把用不到的區塊關掉省電。"
+   "narration": "它還會配合處理器，誰在忙、誰在休息，把用不到的區塊斷電省電。"
   },
   {
    "id": "s7",
-   "startFrame": 1058,
-   "durationFrames": 250,
-   "startSec": 35.27,
-   "durationSec": 8.33,
+   "startFrame": 1089,
+   "durationFrames": 252,
+   "startSec": 36.3,
+   "durationSec": 8.4,
    "component": "ThreeScene",
    "beat": "analog",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1104,
+    "endFrame": 1308,
+    "pauseAfterSec": 1
+   },
    "cues": [
     {
      "id": "cont",
      "text": "連續變化的電壓",
-     "frame": 1083,
-     "sceneFrame": 25
+     "hl": true,
+     "frame": 1119,
+     "sceneFrame": 30
     },
     {
      "id": "ana",
      "text": "類比晶片",
-     "frame": 1148,
-     "sceneFrame": 90
+     "hl": true,
+     "frame": 1184,
+     "sceneFrame": 95
     },
     {
      "id": "node",
      "text": "最先進製程",
-     "frame": 1200,
-     "sceneFrame": 142
+     "hl": true,
+     "frame": 1234,
+     "sceneFrame": 145
     },
     {
      "id": "exp",
      "text": "設計經驗",
-     "frame": 1252,
-     "sceneFrame": 194
+     "hl": true,
+     "frame": 1285,
+     "sceneFrame": 196
     }
    ],
-   "stillFrame": 1307,
+   "stillFrame": 1326,
    "subtitles": [
     {
      "zh": "它處理連續變化的電壓",
      "en": "It handles smoothly changing voltages,",
-     "startFrame": 1060,
-     "endFrame": 1124
+     "startFrame": 1101,
+     "endFrame": 1164
     },
     {
      "zh": "所以算類比晶片",
      "en": "so it counts as an analog chip;",
-     "startFrame": 1124,
-     "endFrame": 1170
+     "startFrame": 1164,
+     "endFrame": 1211
     },
     {
-     "zh": "不太需要最先進製程",
-     "en": "it doesn't need the newest process,",
-     "startFrame": 1170,
-     "endFrame": 1228
+     "zh": "不一定要最先進製程",
+     "en": "it doesn't always need the newest process,",
+     "startFrame": 1211,
+     "endFrame": 1267
     },
     {
-     "zh": "反而靠設計經驗",
-     "en": "it relies on design experience.",
-     "startFrame": 1228,
-     "endFrame": 1310
+     "zh": "更看設計經驗",
+     "en": "design experience matters more.",
+     "startFrame": 1267,
+     "endFrame": 1338
     }
    ],
-   "narration": "它處理連續變化的電壓，所以算類比晶片，不太需要最先進製程，反而靠設計經驗。"
+   "narration": "它處理連續變化的電壓，所以算類比晶片，不一定要最先進製程，更看設計經驗。"
   },
   {
    "id": "s8",
-   "startFrame": 1308,
-   "durationFrames": 126,
-   "startSec": 43.6,
-   "durationSec": 4.2,
+   "startFrame": 1326,
+   "durationFrames": 130,
+   "startSec": 44.2,
+   "durationSec": 4.33,
    "component": "ThreeScene",
    "beat": "tw",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1341,
+    "endFrame": 1422,
+    "pauseAfterSec": 1
+   },
    "cues": [
     {
      "id": "rt",
      "text": "立錡",
-     "frame": 1333,
-     "sceneFrame": 25
+     "hl": true,
+     "co": true,
+     "frame": 1354,
+     "sceneFrame": 28
     },
     {
      "id": "pm",
      "text": "電源管理晶片",
-     "frame": 1365,
-     "sceneFrame": 57
+     "hl": true,
+     "frame": 1390,
+     "sceneFrame": 64
     }
    ],
-   "stillFrame": 1433,
+   "stillFrame": 1441,
    "subtitles": [
     {
      "zh": "台灣的立錡",
      "en": "Taiwan's Richtek",
-     "startFrame": 1310,
-     "endFrame": 1342
+     "startFrame": 1338,
+     "endFrame": 1369
     },
     {
      "zh": "就在做電源管理晶片",
      "en": "makes power management chips.",
-     "startFrame": 1342,
-     "endFrame": 1436
+     "startFrame": 1369,
+     "endFrame": 1453
     }
    ],
    "narration": "台灣的立錡，就在做電源管理晶片。"
   },
   {
    "id": "s9",
-   "startFrame": 1434,
-   "durationFrames": 211,
-   "startSec": 47.8,
-   "durationSec": 7.03,
+   "startFrame": 1441,
+   "durationFrames": 217,
+   "startSec": 48.03,
+   "durationSec": 7.23,
    "component": "ThreeScene",
    "beat": "tease",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1456,
+    "endFrame": 1624,
+    "pauseAfterSec": 1
+   },
    "cues": [
     {
      "id": "split",
      "text": "電分好了",
-     "frame": 1452,
-     "sceneFrame": 18
+     "hl": true,
+     "frame": 1465,
+     "sceneFrame": 24
     },
     {
      "id": "wash",
      "text": "洗衣機",
-     "frame": 1478,
-     "sceneFrame": 44
+     "hl": true,
+     "frame": 1500,
+     "sceneFrame": 59
     },
     {
      "id": "spin",
      "text": "什麼時候轉",
-     "frame": 1537,
-     "sceneFrame": 103
+     "hl": true,
+     "frame": 1552,
+     "sceneFrame": 111
     },
     {
      "id": "who",
      "text": "誰在下指令",
-     "frame": 1582,
-     "sceneFrame": 148
+     "hl": true,
+     "frame": 1595,
+     "sceneFrame": 154
     }
    ],
-   "stillFrame": 1644,
+   "stillFrame": 1643,
    "subtitles": [
     {
      "zh": "可是電分好了",
      "en": "But once the power is split,",
-     "startFrame": 1436,
-     "endFrame": 1474
+     "startFrame": 1453,
+     "endFrame": 1496
     },
     {
      "zh": "洗衣機什麼時候進水",
      "en": "when does the washer fill with water,",
-     "startFrame": 1474,
-     "endFrame": 1533
+     "startFrame": 1496,
+     "endFrame": 1549
     },
     {
      "zh": "什麼時候轉",
      "en": "when does it spin,",
-     "startFrame": 1533,
-     "endFrame": 1565
+     "startFrame": 1549,
+     "endFrame": 1580
     },
     {
      "zh": "又是誰在下指令？",
      "en": "and who gives the orders?",
-     "startFrame": 1565,
-     "endFrame": 1647
+     "startFrame": 1580,
+     "endFrame": 1655
     }
    ],
    "narration": "可是電分好了，洗衣機什麼時候進水、什麼時候轉，又是誰在下指令？"
   },
   {
    "id": "s10",
-   "startFrame": 1645,
-   "durationFrames": 185,
-   "startSec": 54.83,
-   "durationSec": 6.17,
+   "startFrame": 1643,
+   "durationFrames": 223,
+   "startSec": 54.77,
+   "durationSec": 7.43,
    "component": "ThreeScene",
    "beat": "cta",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
-   "voice": null,
+   "voice": {
+    "startFrame": 1658,
+    "endFrame": 1821,
+    "pauseAfterSec": null
+   },
    "cues": [
     {
      "id": "kw",
      "text": "電源晶片",
-     "frame": 1663,
-     "sceneFrame": 18
+     "hl": true,
+     "frame": 1674,
+     "sceneFrame": 31
     },
     {
      "id": "send",
      "text": "完整解說",
-     "frame": 1702,
-     "sceneFrame": 57
+     "hl": true,
+     "frame": 1719,
+     "sceneFrame": 76
     },
     {
      "id": "next",
      "text": "下一集",
-     "frame": 1748,
-     "sceneFrame": 103
+     "hl": true,
+     "frame": 1768,
+     "sceneFrame": 125
     },
     {
      "id": "mcu",
      "text": "微控制器",
-     "frame": 1774,
-     "sceneFrame": 129
+     "hl": true,
+     "frame": 1796,
+     "sceneFrame": 153
     }
    ],
-   "stillFrame": 1829,
+   "stillFrame": 1851,
    "subtitles": [
     {
      "zh": "留言「電源晶片」",
      "en": "Comment \"power chip\"",
-     "startFrame": 1647,
-     "endFrame": 1685
+     "startFrame": 1655,
+     "endFrame": 1704
     },
     {
      "zh": "我把完整解說傳給你",
      "en": "and I'll send the full explainer.",
-     "startFrame": 1685,
-     "endFrame": 1744
+     "startFrame": 1704,
+     "endFrame": 1764
     },
     {
      "zh": "下一集",
      "en": "Next episode:",
-     "startFrame": 1744,
-     "endFrame": 1763
+     "startFrame": 1764,
+     "endFrame": 1784
     },
     {
      "zh": "看微控制器",
      "en": "microcontrollers.",
-     "startFrame": 1763,
-     "endFrame": 1831
+     "startFrame": 1784,
+     "endFrame": 1866
     }
    ],
    "narration": "留言「電源晶片」，我把完整解說傳給你。下一集，看微控制器。"
   },
   {
    "id": "s11",
-   "startFrame": 1830,
+   "startFrame": 1851,
    "durationFrames": 114,
-   "startSec": 61,
+   "startSec": 61.7,
    "durationSec": 3.8,
    "component": "ThreeScene",
    "beat": "end",
    "transition": {
-    "type": "none",
-    "frames": 0
+    "type": "fade",
+    "frames": 15
    },
    "camera": null,
    "cueEarly": [],
    "voice": null,
    "cues": [],
-   "stillFrame": 1932,
+   "stillFrame": 1953,
    "subtitles": []
   }
  ]
