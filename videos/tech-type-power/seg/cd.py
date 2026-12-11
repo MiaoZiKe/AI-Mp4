@@ -19,18 +19,18 @@ ROWS = [
  ["電源管理晶片", "就是那個減壓閥", "就在手機主機板上。"],
  ["The power management chip", "is that pressure-reducing valve,", "right on the phone's main board."],
  [("pmic", "電源管理晶片", "hl"), ("valve", "減壓閥", "hl"), ("board", "主機板", "hl")],
- ["電源管理晶片", "主機板"], ["Analog Devices《MAX8588》產品頁", "示意動畫"], 0.15, "減壓閥"),
+ ["電源管理晶片", "主機板"], ["Analog Devices《MAX8588 High-Efficiency PMIC》"], 0.15, "減壓閥"),
 ("s5", "buck", "裡面的開關一秒切換上百萬次，再靠電感和電容，把電壓降到剛好又穩住。",
  ["裡面的開關", "一秒切換上百萬次", "再靠電感和電容", "把電壓降到剛好", "又穩住。"],
  ["Its switches inside", "flip over a million times a second;", "then an inductor and capacitor", "bring the voltage down just right", "and hold it steady."],
  [("sw", "開關", "hl"), ("mhz", "上百萬次", "hl"), ("lc", "電感和電容", "hl"), ("ok", "剛好又穩住", "hl")],
- ["開關", "電感", "電容"], ["TI《SLUP432》《SLVAED3》", "示意動畫"], 0.15, "降壓電路"),
+ ["開關", "電感", "電容"], ["TI《Buck Converter Design Basics》（2026）", "示意動畫"], 0.15, "降壓電路"),
 ]
 
 D_, E_ = INFO["D"], INFO["E"]
 ev = lambda k, d: float(os.environ.get(k, d))
 PRE = "s4:start+184"     # 手機 3 組標完 → 組回（12 幀＋錯開 3 幀，約 15 幀）
-PSW = "s4:start+222"     # 手機合體停約 0.75 秒後切封裝（r6 主控裁示：每個硬體都要組回）
+PSW = "s4:start+214"     # 手機合體（約 f690）停約 0.55 秒後切封裝（r6 主控裁示：每個硬體都要組回）
 # 註解寫在上一行（T-2 教訓：STA 同一行行尾註解會吃掉後面的站別）
 STA = {"d": [("s4:start", PSW)], "e": [(PSW, "s6:start")], "f": []}
 
@@ -50,48 +50,48 @@ def groups(G, ALL):   # G＝[(動作, 描邊層, 本組層, 起, 迄)]：描邊�
 PG1, PG2, PG3 = "s4:start+4", "s4:start+64", "s4:start+124"
 DV = []
 for k, lay in enumerate(["dBack", "dBatt", "dBoard", "dScr"]):   # 以屏蔽罩為中心往前後拆開（每層晚 1 幀）
-    DV.append(dict({"layer": lay, "at": f"s4:start+{k}", "until": at_off(PRE, 3 - k), "dur": 12}, **xpl(D_, lay, D_["DXP"][lay])))
+    DV.append(dict({"layer": lay, "at": f"s4:start+{k}", "until": at_off(PRE, 3 - k), "dur": 10}, **xpl(D_, lay, D_["DXP"][lay])))
 VIS.extend(DV)
 for ol, base in D_["OL"].items():   # 描邊層跟原層位移
     VIS.extend(dict(v, layer=ol) for v in DV if v["layer"] == base)
 runs4 = groups([("dHiCase", ["dOlBack", "dOlScr"], ["dBack", "dScr"], PG1, PG2), ("dHiBatt", ["dOlBatt"], ["dBatt"], PG2, PG3),
                 ("dHiBoard", ["dOlBoard", "dOlShield"], ["dBoard", "dShield"], PG3, PRE)], ["dBack", "dScr", "dBatt", "dBoard", "dShield"])
 runs4.append(run("dPmicOn", "s4:pmic", PRE, ramp=6))   # 結構必改 4：念到「電源管理晶片」晶片就亮
-XT = {"ga": PG1, "gb": PG2, "gc": PG3, "ge": PRE}
+XT = {"ga": PG1, "gb": PG2, "gc": PG3, "ge": at_off(PRE, 13)}
 
 # ── s5 封裝：拆開→上層 60 幀→底座 60 幀→組回（10 幀）→合體停到換幕（≥2 秒）──
-EG1, EG2, ERE = at_off(PSW, 2), at_off(PSW, 64), at_off(PSW, 124)
+EG1, EG2, ERE = at_off(PSW, 2), at_off(PSW, 62), at_off(PSW, 122)   # r8：組回 8 幀＋錯開 3 幀，約 f840 合體（CD-art r2 E）
 EV = []
 for k, lay in enumerate(["eMold", "eDie", "eSub", "eBall"]):
-    EV.append(dict({"layer": lay, "at": at_off(PSW, k), "until": at_off(ERE, 3 - k), "dur": 10}, **xpl(E_, lay, E_["EXP"][lay])))
+    EV.append(dict({"layer": lay, "at": at_off(PSW, k), "until": at_off(ERE, 3 - k), "dur": 8}, **xpl(E_, lay, E_["EXP"][lay])))
 VIS.extend(EV)
 for ol, base in E_["OL"].items():
     VIS.extend(dict(v, layer=ol) for v in EV if v["layer"] == base)
 runs5 = groups([("eHiTop", ["eOlMold", "eOlDie"], ["eMold", "eDie"], EG1, EG2), ("eHiBase", ["eOlBump", "eOlSub", "eOlBall"], ["eBump", "eSub", "eBall"], EG2, ERE)],
                ["eMold", "eDie", "eBump", "eSub", "eBall"])
 runs5.append(run("eWarm", "s5:mhz+20", ERE, ramp=10))   # 開關切換→功率開關區微熱（與 2D 卡熱同一拍；組回後被封膠蓋住就停）
-ON5 = PSW   # r6：手機組回推近期間卡不進場（避免壓到手機），切封裝同幀淡入上滑（比「裡面的開關」晚）
+ON5 = at_off(PRE, 13)   # r8（CD-art r2 A）：零件表卡收起同幀，降壓電路卡 8 幀淡入上滑接手（約 f690），卡區不留白
 BT = {"on": ON5, "sw": "s5:sw", "mhz": "s5:mhz", "heat": "s5:mhz+20", "lc": "s5:lc", "ok": "s5:ok"}
 
 DX, EX = D_["X"], E_["X"]
 # r6 s4 第 2 鏡（pace 放寬 3 鏡／每鏡 ≥60 幀）：start+150 起鏡頭先停在拆開全景（每 2 幀一個同位置關鍵格＝同一鏡、不動），
 #   到 PRE（組回開始）才慢推到主機板晶片位置（組回中心），合體後停到 PSW；這樣手機零件表卡還在時物件不壓卡。
-D_B = (DX + ev("D_X1", 0.3), ev("D_Y1", 5.85), ev("D_D1", 70.0), ev("D_E1", 12))
-PUSH4 = [shot(f"s4:start+{150 + 2 * i}", *D_B, 2) for i in range(int(ev("D_PH", 14)))] + [shot(f"s4:start+{150 + 2 * int(ev("D_PH", 14))}", DX + ev("D_PX", -0.6), ev("D_PY", 8.1), ev("D_PD", 45.0), ev("D_PE", 12), int(ev("D_PDUR", 22)))]
+D_B = (DX + ev("D_X1", 0.0), ev("D_Y1", -1.8), ev("D_D1", 74.0), ev("D_E1", 12))
+PUSH4 = [shot(f"s4:start+{150 + 2 * i}", *D_B, 2) for i in range(int(ev("D_PH", 14)))] + [shot(f"s4:start+{150 + 2 * int(ev("D_PH", 14))}", DX + ev("D_PX", 0.0), ev("D_PY", 0.2), ev("D_PD", 55.0), ev("D_PE", 12), int(ev("D_PDUR", 22)))]
 P = {}
 P["s4"] = {"zoom": [{"to": "pmic", "at": C, "dur": 1}],
  "pace": {"maxShots": 3, "shotMin": 60},
- "shot": cut_drift("start", (DX + ev("D_X0", 0.3), ev("D_Y0", 5.85), ev("D_D0", 72.0), ev("D_E0", 10)), (DX + ev("D_X1", 0.3), ev("D_Y1", 5.85), ev("D_D1", 70.0), ev("D_E1", 12)), int(ev("D_DUR", 148))) + PUSH4,
+ "shot": cut_drift("start", (DX + ev("D_X0", 0.0), ev("D_Y0", -1.8), ev("D_D0", 76.0), ev("D_E0", 10)), (DX + ev("D_X1", 0.0), ev("D_Y1", -1.8), ev("D_D1", 74.0), ev("D_E1", 12)), int(ev("D_DUR", 148))) + PUSH4,
  "run": runs4,
- "labels": [lab("dPmic", "電源管理晶片", "Power management chip", "amber", "s4:pmic", PRE, xy=[int(ev("D_LX", 470)), 330])],
- "overlay": [card("s4", "tpw-cd-xpl", "手機爆炸圖：3 組", "示意", XT, at="s4:start", until=PRE)]}
+ "labels": [lab("dPmic", "電源管理晶片", "Power management chip", "amber", "s4:pmic", PRE, xy=[int(ev("D_LX", 330)), int(ev("D_LY", 930))])],
+ "overlay": [card("s4", "tpw-cd-xpl", "手機爆炸圖：3 組", "示意", XT, at="s4:start", until=at_off(PRE, 13))]}
 P["s5"] = {"zoom": [{"to": "buck", "at": C, "dur": 1}],
- "shot": cut_drift(PSW, (EX + ev("E_X0", 2.8), ev("E_Y0", 2.45), ev("E_D0", 44.5), ev("E_E0", 10)), (EX + ev("E_X1", 0.9), ev("E_Y1", 2.4), ev("E_D1", 37.5), ev("E_E1", 12)), int(ev("E_DUR", 205))),
+ "shot": cut_drift(PSW, (EX + ev("E_X0", 2.8), ev("E_Y0", 2.2), ev("E_D0", 48.0), ev("E_E0", 10)), (EX + ev("E_X1", 0.9), ev("E_Y1", 2.3), ev("E_D1", 35.5), ev("E_E1", 12)), int(ev("E_DUR", 205))),
  "run": runs5,
- "labels": [lab("eMold", "上層：封膠＋晶粒", "Top: mold and die", "amber", EG1, at_off(EG2, -2), xy=[int(ev("E_LX", 760)), 330]),
+ "labels": [lab("eMold", "上層：封膠＋晶粒", "Top: mold and die", "amber", PSW, at_off(PSW, 60), xy=[int(ev("E_LX", 760)), 330]),
             lab("eSub", "凸塊＋載板＋錫球", "Bumps, substrate, balls", "amber", EG2, ERE, xy=[int(ev("E_LX2", 420)), 330])],
  "overlay": [card("s5", "tpw-cd-buck", "降壓電路圖", "示意", BT, at=ON5, until="s6:start+1", y=1032, h=364)]}
 P["s5"]["overlay"][0]["cut"] = False   # 淡入（不硬切）
 # r6：上層「橘＝功率開關、藍＝控制」改用圖例（中文字型、色塊取 3D 同一份色票），跟上層標籤同時段
-P["s5"]["overlay"].append({"type": "legend", "at": EG1, "until": at_off(EG2, -2), "x": int(ev("E_LGX", 64)), "y": int(ev("E_LGY", 276)), "cols": 1, "colW": 190, "size": 28, "cut": True,
+P["s5"]["overlay"].append({"type": "legend", "at": EG1, "until": at_off(EG2, -2), "x": int(ev("E_LGX", 64)), "y": int(ev("E_LGY", 276)), "cols": 1, "colW": 210, "size": 34, "cut": True,
                            "items": [{"text": "功率開關", "swatch": "cdPswC"}, {"text": "控制", "swatch": "cdCtlC"}]})

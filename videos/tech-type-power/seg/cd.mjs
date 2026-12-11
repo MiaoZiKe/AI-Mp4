@@ -12,13 +12,14 @@ import { R2, palette, materials, parts, layers, anchors, actions, info, M, P, LA
 // 12-11 改直立（頁首空白 --gap 規則：3D 物件上緣要 ≤ y478，平躺的手機／封裝組回後太扁，一定判空）：
 //   零件先用「平躺」座標建（長邊 u＝x−X、厚度 t＝y、短邊 v＝z），再整站轉成「直立、厚度朝鏡頭」：y＝YC−u、z＝t、x＝X−v（正交旋轉，右手系不變）；
 //   之後 YAWST 斜擺 YAW 度＝3/4 視角，沿厚度軸拆開時各層往右前方錯開，不互相擋住。
-const STAND = (pre, X, YC) => {
+// land＝true（r8，手機）：長邊橫放（u→x、v→−y、t→+z），合體後寬度夠（直立合體寬只 32%，CD-art r1／r2 連兩輪退）
+const STAND = (pre, X, YC, land = false) => {
   const re = new RegExp(`^${pre}[A-Z0-9]`), skip = new RegExp(`^${pre}Floor$`);
-  const mp = ([x, y, z]) => [R2(X - z), R2(YC - (x - X)), R2(y)];
+  const mp = land ? ([x, y, z]) => [R2(x), R2(YC - z), R2(y)] : ([x, y, z]) => [R2(X - z), R2(YC - (x - X)), R2(y)];
   for (const q of parts) if (re.test(q.layer) && !skip.test(q.layer)) {
     const abs = q.at ? q.at.map((a) => [q.pos[0] + a[0], q.pos[1] + a[1], q.pos[2] + (a[2] ?? 0)]) : null;
-    if (q.shape === "box") q.size = [q.size[2], q.size[0], q.size[1]];
-    else if (q.shape === "cyl" || q.shape === "tube") { const vert = q.rot && q.rot[0] === 90; if (vert) delete q.rot; else q.rot = HX; }
+    if (q.shape === "box") q.size = land ? [q.size[0], q.size[2], q.size[1]] : [q.size[2], q.size[0], q.size[1]];
+    else if (q.shape === "cyl" || q.shape === "tube") { const vert = q.rot && q.rot[0] === 90; if (vert) delete q.rot; else q.rot = land ? V : HX; }
     if (abs) { q.at = abs.map(mp); q.pos = [0, 0, 0]; } else q.pos = mp(q.pos);
   }
   for (const a of Object.values(anchors)) if (re.test(a.layer)) a.p = mp(a.p);
@@ -30,7 +31,7 @@ export const SEG = "cd";
 export const PREFIX = ["d", "e", "f", "p", "q"];
 export const NAMES = { d: "s4 手機爆炸圖（3 組）", e: "s5 電源管理晶片封裝爆炸圖（2 組）" };
 
-const DYAW = Number(process.env.D_YAW ?? 50), EYAW = Number(process.env.E_YAW ?? 50);
+const DYAW = Number(process.env.D_YAW ?? 40), EYAW = Number(process.env.E_YAW ?? 35);
 export function build() {
   Object.assign(palette, { cdBackC: "#4C5A75", cdBattC: "#AFC2D6", cdBattL: "#E9EEF4", cdMoldC: "#23272F", cdSiC: "#7D8BA6", cdPswC: "#E08A2E", cdCtlC: "#4F86E8", cdWarmC: "#FFB070" });
   Object.assign(materials, {
@@ -61,11 +62,11 @@ export function build() {
   BOX("dPcb", "dBoard", X - 6.6, X - 0.3, B0, B1, -3.0, 3.0, "pcbT");
   BOX("dSoc", "dBoard", X - 5.0, X - 2.8, B1, B1 + 0.18, -1.5, 0.6, "soc");
   BOX("dSocT", "dBoard", X - 4.8, X - 3.0, B1 + 0.18, B1 + 0.22, -1.3, 0.4, "chrome");
-  BOX("dPmic", "dBoard", X - 2.3, X - 1.1, B1, B1 + 0.14, 0.9, 2.0, "soc");
-  P({ id: "dPmicPin1", layer: "dBoard", shape: "cyl", size: [0.07, 0.01], rot: V, pos: [X - 2.15, R2(B1 + 0.145), 1.85], mat: "seam" });
-  PA("dInd", "dBoard", "box", [0.42, 0.3, 0.42], [-2.5, -1.9, -1.3, -0.7].map((dx) => [X + dx, R2(B1 + 0.15), 2.55]), "ind");
-  PA("dIndT", "dBoard", "box", [0.28, 0.02, 0.28], [-2.5, -1.9, -1.3, -0.7].map((dx) => [X + dx, R2(B1 + 0.31), 2.55]), "steel2");
-  PA("dCapM", "dBoard", "box", [0.16, 0.1, 0.09], [...Array.from({ length: 8 }, (_, i) => [R2(X - 2.4 + i * 0.18), R2(B1 + 0.05), 0.65]), ...Array.from({ length: 6 }, (_, i) => [R2(X - 0.85), R2(B1 + 0.05), R2(0.9 + i * 0.2)]),
+  BOX("dPmic", "dBoard", X - 2.3, X - 1.1, B1, B1 + 0.14, 1.15, 2.25, "soc");
+  P({ id: "dPmicPin1", layer: "dBoard", shape: "cyl", size: [0.07, 0.01], rot: V, pos: [X - 2.15, R2(B1 + 0.145), 2.1], mat: "seam" });
+  PA("dInd", "dBoard", "box", [0.42, 0.3, 0.42], [-2.5, -1.9, -1.3, -0.7].map((dx) => [X + dx, R2(B1 + 0.15), 2.7]), "ind");
+  PA("dIndT", "dBoard", "box", [0.28, 0.02, 0.28], [-2.5, -1.9, -1.3, -0.7].map((dx) => [X + dx, R2(B1 + 0.31), 2.7]), "steel2");
+  PA("dCapM", "dBoard", "box", [0.16, 0.1, 0.09], [...Array.from({ length: 8 }, (_, i) => [R2(X - 2.4 + i * 0.18), R2(B1 + 0.05), 0.65]), ...Array.from({ length: 6 }, (_, i) => [R2(X - 0.85), R2(B1 + 0.05), R2(1.15 + i * 0.2)]),
     ...Array.from({ length: 10 }, (_, i) => [R2(X - 5.2 + i * 0.25), R2(B1 + 0.05), 0.95])], "ceram");
   PA("dCam", "dBoard", "cyl", [0.5, 0.5], [[X - 5.7, R2(B1 + 0.25), -2.1], [X - 5.7, R2(B1 + 0.25), -0.8]], "dark", { rot: V });
   PA("dCamL", "dBoard", "cyl", [0.3, 0.02], [[X - 5.7, R2(B1 + 0.51), -2.1], [X - 5.7, R2(B1 + 0.51), -0.8]], "glassDark", { rot: V });
@@ -90,8 +91,8 @@ export function build() {
   BOX("dBkBump", "dBack", X - 6.5, X - 4.9, 0.84, 0.96, -2.85, -0.05, "glassDark");
   P({ id: "dBkLens", layer: "dBack", shape: "tube", size: [0.42, 0.3, 0.04], rot: V, pos: [0, 0.98, 0], at: [[X - 5.7, 0, -2.1], [X - 5.7, 0, -0.8]], mat: "steel2" });
   P({ id: "dBkFl", layer: "dBack", shape: "cyl", size: [0.14, 0.02], rot: V, pos: [X - 5.2, 0.97, -0.3], mat: "cdBattL" });
-  anchors.dPmic = A("dBoard", [X - 1.4, R2(B1 + 0.14), 1.6], 0, -90);
-  const mb = STAND("d", X, 7.6);
+  anchors.dPmic = A("dBoard", [X - 1.4, R2(B1 + 0.14), 1.8], 0, -90);
+  const mb = STAND("d", X, 3.9, true);
   // 拆開：沿厚度軸（直立後＝朝鏡頭 +z，斜擺後＝右前方）每層 DG 單位 × 層序（genscript 換算成 dx／dz）
   const DXP = { dScr: -2, dBoard: -1, dShield: 0, dBatt: 1, dBack: 2 };   // 以屏蔽罩為中心往兩側拆開（組回與拆開時整體置中不漂移）
   actions.dHiCase = { type: "pulse", parts: ["dBk", "dBkBump", "dScrG", "dFrmX", "dFrmZ", "dMidP"], color: "olC", glow: 0.18, freq: 0.02, halo: 0, steady: true };
@@ -151,5 +152,5 @@ export function build() {
   OLBOX("eOlSub", "eSub", [mbe([EX - 3.3, EX + 3.3, SB0, SB1, -3.3, 3.3])], 0.045);
   OLBOX("eOlBall", "eBall", [mbe([EX - 2.8, EX + 2.8, 0, 0.52, -2.8, 2.8])], 0.045);
   YAWST("e", [EX, 0, 0], EYAW, /Desk$/);
-  info.E = { X: EX, EXP, DG: Number(process.env.E_DG ?? 1.5), YAW: EYAW, OL: { eOlMold: "eMold", eOlDie: "eDie", eOlBump: "eBump", eOlSub: "eSub", eOlBall: "eBall" } };
+  info.E = { X: EX, EXP, DG: Number(process.env.E_DG ?? 2.0), YAW: EYAW, OL: { eOlMold: "eMold", eOlDie: "eDie", eOlBump: "eBump", eOlSub: "eSub", eOlBall: "eBall" } };
 }

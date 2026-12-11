@@ -24,13 +24,13 @@
 - layers：dFloor、dScr、dBoard、dShield、dBatt、dBack、dOlBack、dOlScr、dOlBatt、dOlBoard、dOlShield
 - actions：dHiCase、dHiBatt、dHiBoard、dPmicOn
 - anchors：dPmic
-- info.D：{"X":500,"DXP":{"dScr":-2,"dBoard":-1,"dShield":0,"dBatt":1,"dBack":2},"DG":2.6,"YAW":50,"OL":{"dOlBack":"dBack","dOlScr":"dScr","dOlBatt":"dBatt","dOlBoard":"dBoard","dOlShield":"dShield"}}
+- info.D：{"X":500,"DXP":{"dScr":-2,"dBoard":-1,"dShield":0,"dBatt":1,"dBack":2},"DG":2.6,"YAW":40,"OL":{"dOlBack":"dBack","dOlScr":"dScr","dOlBatt":"dBatt","dOlBoard":"dBoard","dOlShield":"dShield"}}
 
 ## e｜s5 電源管理晶片封裝爆炸圖（2 組）（段 cd）
 - layers：eFloor、eBall、eSub、eBump、eDie、eMold、eOlMold、eOlDie、eOlBump、eOlSub、eOlBall
 - actions：eHiTop、eHiBase、eWarm
 - anchors：eMold、eSub
-- info.E：{"X":600,"EXP":{"eBall":-2,"eSub":-1,"eBump":0,"eDie":0.9,"eMold":2.9},"DG":1.5,"YAW":50,"OL":{"eOlMold":"eMold","eOlDie":"eDie","eOlBump":"eBump","eOlSub":"eSub","eOlBall":"eBall"}}
+- info.E：{"X":600,"EXP":{"eBall":-2,"eSub":-1,"eBump":0,"eDie":0.9,"eMold":2.9},"DG":2,"YAW":35,"OL":{"eOlMold":"eMold","eOlDie":"eDie","eOlBump":"eBump","eOlSub":"eSub","eOlBall":"eBall"}}
 
 ## g｜s6 晶粒分區（佔位）（段 ef）
 - layers：gFloor、gBox
