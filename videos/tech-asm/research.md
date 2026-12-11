@@ -56,6 +56,15 @@
 | 30 | Suntola 1987 年創辦 Microchemistry Ltd（芬蘭國家石油公司 Neste 子公司）；被 ASM 收購後成 ASM Microchemistry Oy | 【媒】 | Wikipedia「Tuomo Suntola」（搜尋摘要，原文開不了） |
 | 31 | 收購年份衝突：asm.com 歷史頁寫「1999 年收購 ASM Microchemistry」；Wikipedia Suntola 條目寫 1998 年出售。**片中用公司說法 1999，或只說「1990 年代末」** | 衝突，取公司說法 | asm.com 歷史頁；Wikipedia（搜尋摘要）；BCC Research 亦寫 1999 |
 
+### ALD 物理通則（physics-spec 引用，補列來源與狀態）
+| # | 內容 | 狀態 | 來源 |
+|---|---|---|---|
+| 32 | ALD 循環與自我限制：前驅物 A 脈衝化學吸附（TMA 與表面羥基反應放出甲烷）→吹淨→反應物 B 脈衝→吹淨；表面位置佔滿即停 | 【確】通則 | 來源 21（Puurunen 2005，僅 VTT 摘要頁、搜尋摘要）；自我限制成因（甲基立體阻礙）見 physics-spec S6 |
+| 33 | 每循環厚度：Al2O3（TMA/H2O）約 0.9 Å（80°C）至約 1.1 Å（150°C 以上），即約 0.1 奈米；升溫略降。畫面標「約、示意」 | 【確】通則（單一研究摘要，信心中） | 來源 21（搜尋摘要） |
+| 34 | 溫度窗：ALD 常見約 150～350°C；Al2O3 熱式常用約 200～300°C（原文未查到，標示意範圍） | 【確】通則（搜尋摘要） | 來源 21（講義摘要） |
+| 35 | 射頻（PEALD）：13.56 MHz 電容耦合電漿（CCP）＋阻抗匹配網路，直接電漿＝基板位於兩電極之間；缺點：離子轟擊可能損傷基板 | 【確】通則（搜尋摘要） | 來源 22（Jyväskylä 大學論文） |
+| 36 | ALD 反應腔、加熱器等結構通例（只作結構通例，不代表 ASM 特定機型） | 【廠】專利 | 來源 23（ASM 美國專利） |
+
 ## 四、台灣
 | # | 內容 | 狀態 | 來源 |
 |---|---|---|---|
@@ -116,3 +125,6 @@
 18. EPFL CMI，「Atomic Layer Deposition for Semiconductors」，https://www.epfl.ch/research/facilities/cmi/wp-content/uploads/2020/07/Atomic-Layer-Deposition-for-Semiconductors.pdf（搜尋摘要）
 19. Physics Today，「ASM International's innovative divisions」，https://physicstoday.aip.org/features/asm-internationals-innovative-divisions（搜尋摘要）
 20. Euronext，「ASM announces fourth quarter 2024 results」（2025/2/25），https://live.euronext.com/en/products/equities/company-news/2025-02-25-asm-announces-fourth-quarter-2024-results（搜尋摘要）
+21. Puurunen, R. L.，"Surface chemistry of atomic layer deposition: A case study for the trimethylaluminum/water process"，J. Appl. Phys. 97, 121301 (2005)（ALD 綜述），VTT 版 https://cris.vtt.fi/en/publications/surface-chemistry-of-atomic-layer-deposition-a-case-study-for-the/（搜尋摘要；支持第 32～34 項）
+22. Jyväskylä 大學論文（PEALD 硬體：Beneq TFS-200＋Advanced Energy CESAR 133，13.56 MHz CCP），https://jyx.jyu.fi/bitstreams/a0ddd34d-cf0b-477f-a490-ebe9eacff0a8/download（搜尋摘要；支持第 35 項。論文題名未於 physics-spec 載明）
+23. ASM International 美國專利 US11814715、US11342216 等（ALD 反應腔結構通例），https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11342216（【廠】專利；支持第 36 項）
