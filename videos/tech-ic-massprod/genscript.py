@@ -262,7 +262,7 @@ P["s3"] = {"zoom": [{"to": "loop", "at": CC, "dur": 1}],
             lab("mChuck", "靜電吸盤＋聚焦環", "E-chuck + focus ring", "coral", "start+86", "start+131", xy=MXY["mChuck"]), lab("mBody", "腔體", "Chamber", "blue", "start+131", "start+176", xy=MXY["mBody"])],
  "overlay": [card("s3", "mp-fab", "射頻電漿：光、電漿、水", "示意", {"expo": "expo", "etch": "etch", "clean": "clean", "trip": "trip", "light": "light", "plasma": "plasma", "water": "water"}, at="start")]}
 S4X, S4Y, S4D, S4E = 730.0, 0.8, 32.0, 8      # 推近：鎖探針尖與焊墊接觸點，右側量測表完整入鏡（body-measure 調）
-S4X2, S4Y2, S4D2, S4E2 = 726.0, 0.8, 41.0, 36  # 拆開全景
+S4X2, S4Y2, S4D2, S4E2 = 726.0, -0.5, 44.0, 34  # 拆開全景
 # ═════ s4 出貨前（段落 4）═════
 # 時間表（相對 s4:start，無聲估算約 206 幀；提示詞約 切割 45、封裝 57、通電測過 80、燈泡 109、出貨 178）：
 #   −1 切到晶圓測試站推近（測試頭半透明，看得到探針與焊墊）；標籤「補強框」2–47
@@ -276,7 +276,8 @@ PI = I["P"]; PX = PI["X"]
 for l_, dy_ in PI["EXPLODE"].items(): VIS.append({"layer": l_, "at": S4(94), "until": S4(184), "dur": 8, "dy": dy_})
 VIS.append({"layer": "pFrame", "at": S4(94), "until": S4(184), "dur": 8, "opacity": 0.12})
 VIS.append({"layer": "pTHead", "at": S4(-2), "dur": 1, "opacity": 0.3})              # 通電那段測試頭半透明：看得到探針壓焊墊
-VIS.append({"layer": "pTHead", "at": S4(92), "dur": 8, "dy": 4.0, "opacity": 0.0})   # 測完抬走淡出，接著拆探針卡
+VIS.append({"layer": "pTHead", "at": S4(92), "until": S4(186), "dur": 8, "dy": 4.0, "opacity": 0.0})   # 測完抬走淡出；探針卡組回後測試頭再壓回來（半透明）準備再測   # 測完抬走淡出，接著拆探針卡
+VIS.append({"layer": "pTHead", "at": S4(186), "dur": 8, "opacity": 0.75})   # 壓回時較實（全景看得出測試頭接回探針卡）
 mv(["pChuck"], S4(62), 8, dy=PI["GAP"])                  # 吸盤上升，焊墊碰到針尖
 mv(["pChuck"], S4(94), 6, dy=-PI["GAP"])                 # 測完退下
 mv(["pChuck"], S4(194), 6, dy=PI["GAP"])                 # 組回後再頂上去壓一次（念「才能出貨」）

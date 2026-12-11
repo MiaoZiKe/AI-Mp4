@@ -1502,7 +1502,7 @@ BOX("pTH", "pTHead", PX - 3.0, PX + 3.0, NT + 1.75, NT + 3.6, -2.4, 2.4, "machD"
 VC("pTower", "pTHead", 1.2, NT + 1.35, NT + 1.75, "steel2", { x: PX, z: 0 });
 PA("pTHFin", "pTHead", "box", [0.08, 1.4, 4.4], Array.from({ length: 7 }, (_, i) => [R2(PX - 2.4 + i * 0.8), R2(NT + 2.7), 0]), "steel");
 BOX("pArm", "pTHead", PX + 3.0, PX + 5.4, NT + 2.6, NT + 3.0, -0.4, 0.4, "steel2"); BOX("pArmV", "pTHead", PX + 5.1, PX + 5.5, 4.2, NT + 3.0, -0.4, 0.4, "steel2");
-info.P = { X: PX, NT, PCY, GAP, EXPLODE: { pStiff: 3.5, pPCB: 2.5, pNeedle: 1.0 } };   // seg4 r3：電路板多抬 0.5，標「探針」時針不被板擋
+info.P = { X: PX, NT, PCY, GAP, EXPLODE: { pStiff: 3.3, pPCB: 2.5, pNeedle: 1.0 } };   // seg4 r3：電路板多抬 0.5，標「探針」時針不被板擋
 Object.assign(anchors, {
   pStiff: A("pStiff", [PX - 3.0, NT + 1.2, 0], -60, 0), pPCB: A("pPCB", [PX - 3.3, NT + 0.95, 0], -60, 0), pNeedle: A("pNeedle", [PX - 0.9, NT + 0.4, 0], -60, 0), pChuck: A("pChuck", [PX - 1.6, PCY + 0.04, 1.4], -60, 0),
 });
