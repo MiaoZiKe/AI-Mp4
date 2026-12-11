@@ -1,6 +1,6 @@
 # tech-type-ai model 速查（gen-model.mjs 產生，勿手改）
 
-零件 358、層 73、動作 126、錨點 16。
+零件 452、層 94、動作 152、錨點 21。
 
 ## k｜s1 開場
 - layers：kFloor、kCard、kPhone
@@ -31,4 +31,16 @@
 - actions：qCore0Glow、qCore1Glow、qCore2Glow、qCore3Glow、qCoreGlow
 - anchors：qL、qR
 - info.Q：{"X":400,"QL":396.2,"QR":403.8,"QQ":8,"QQZ0":2.1,"QQS":0.68,"CAM":{"x":400,"y":0,"z":1,"d":34,"elev":55}}
+
+## r｜s6 加速卡爆炸
+- layers：rFloor、rBack、rPcb、rPkg、rLid、rTim、rCold
+- actions：rHiCold、rHiTim、rHiLid、rHiPkg、rHiPcb、rHiBack、rFeed
+- anchors：rInd、rCold
+- info.R：{"X":500,"RXP":{"rPcb":0.9,"rPkg":1.8,"rLid":2.7,"rTim":3.4,"rCold":4.2},"CAM":{"x":500,"y":2.5,"z":0,"d":34,"elev":30}}
+
+## u｜s6 2.5D 封裝爆炸
+- layers：uFloor、uBall、uSub、uInt、uDie、uH0、uH1、uH2、uH3、uH4、uH5、uH6、uH7、uH8
+- actions：uHiDie、uHiInt、uHiSub、uHiBall、uHiDram、uHiBase、uCoreGlow0、uCoreGlow1、uCoreGlow2、uCoreGlow3、uRdlGlow、uFlowRd0、uFlowWr0、uFlowRd1、uFlowWr1、uFlowRd2、uFlowWr2、uFlowRd3、uFlowWr3
+- anchors：uHbm、uInt、uDie
+- info.U：{"X":600,"UXP":{"uSub":0.5,"uInt":1.3,"uDie":2.3,"uH":2.3,"uHk":0.17},"IP1":1.5,"DI1":2.3,"HTOP":2.4,"CAM":{"x":600,"y":2.5,"z":0,"d":30,"elev":30}}
 

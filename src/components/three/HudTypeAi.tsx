@@ -1,4 +1,5 @@
 // 2026/12/11 tech-type-ai：科技透明圈 IC 種類第 2 集「AI 為什麼用顯示卡晶片」的 2D 示意卡（overlay section 的 kind 以 "ta-" 開頭，Hud.tsx 轉過來）。
+// ta-xpl：s6 爆炸圖零件表（見下方 Xpl）。
 // ta-mac：乘加單元電路圖（A、B 輸入→乘法器 ×→加法器 Σ→累加暫存器（D 正反器方框＋時脈三角）→回授到加法器；輸出到 C 格）。
 // 符號全部用幾何畫（× 兩條線、Σ 折線、時脈三角），資料小點每拍前進一格（拍點由 genscript 給 t.b0…b15，與 3D 矩陣 C 格亮起同一幀）。字級 ≥32px。
 import React from "react";
@@ -73,8 +74,32 @@ const Mac: React.FC<P> = ({ o, f, k }) => {
   </g></Sv></Card>);
 };
 
+// ta-xpl（C 段 s6）：爆炸圖零件表。左欄＝AI 加速卡（由上到下 6 件），右欄＝晶片封裝 2.5D（6 件，切到封裝放大後才出現）。
+// 一次只出現一個名字（t.a0…a5、t.c0…c5，與 3D 那一件亮起同一幀）；剛出現的那一個 12 幀內琥珀底＋箭頭，之後留在表上到本幕結束（每個名字 ≥1.5 秒）。
+const XA = ["冷板（微流道）", "導熱介面", "上蓋（均熱片）", "封裝模組", "電路板＋供電元件", "背板"];
+const XB = ["運算晶粒", "矽中介層（走線＋矽穿孔）", "載板（多層銅線）", "錫球", "HBM：8 層 DRAM", "HBM 底層邏輯晶粒"];
+const Xpl: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 300;
+  const tt = (n: string) => (o as any).t?.[n]?.at as number | undefined;
+  // 左欄標題＝卡片標題（AI 加速卡）；右欄標題放在標題列同一高度（切到封裝放大才出現）；項目從 CT＋36 起每列 36px
+  const col = (x: number, items: string[], key: string) => items.map((t, i) => { const at = tt(`${key}${i}`); if (at === undefined || f < at) return null;
+    const a = on(f, at, 6), cur = f - at < 14, y = CT + 32 + 36 * i;
+    return (<g key={`${key}${i}`} opacity={a}>
+      {cur ? <path d={`M${x},${y - 24} L${x + 18},${y - 13} L${x},${y - 2} Z`} fill={AMBER} /> : <circle cx={x + 8} cy={y - 12} r={6} fill={STEEL} />}
+      <text x={x + 30} y={y} style={zh(32, cur ? AMBER : H.text, 900)}>{t}</text>
+      {cur ? <line x1={x + 30} y1={y + 5} x2={x + 30 + t.length * 30} y2={y + 5} stroke={AMBER} strokeWidth={3} /> : null}
+    </g>); });
+  const sw = tt("sw");
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    {col(24, XA, "a")}
+    <line x1={470} y1={CT} x2={470} y2={Hh - 12} stroke={STEEL} strokeWidth={2} opacity={sw !== undefined && f >= sw ? 1 : 0.3} />
+    {sw !== undefined && f >= sw - 2 ? <text x={492} y={46} style={zh(32, BLUE, 900)} opacity={on(f, sw, 8)}>晶片封裝（2.5D）</text> : null}
+    {sw !== undefined && f >= sw - 2 ? col(492, XB, "c") : null}
+  </Sv></Card>);
+};
+
 export const TypeAiSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
-  const M: Record<string, React.FC<P>> = { "ta-mac": Mac };
+  const M: Record<string, React.FC<P>> = { "ta-mac": Mac, "ta-xpl": Xpl };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };

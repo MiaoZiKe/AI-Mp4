@@ -140,8 +140,9 @@ C = "voice-3"
 def nxt(sid): return f"s{int(sid[1:]) + 1}:voice-3"
 def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind, at, until or nxt(sid), title, tag, t, cut=True, **{"y": 1096, "h": 300, **kw})
 
-# ── 站別時間窗：k＝s1（與 s6–s11 佔位）、m＝s2、n＝s3、p＝s4、q＝s5 ──
-STA = {"k": [(T0, "s2:start"), ("s6:start", FAR)], "m": [("s2:start", "s3:start")], "n": [("s3:start", "s4:start")], "p": [("s4:start", "s5:start")], "q": [("s5:start", "s6:start")]}
+# ── 站別時間窗：k＝s1（與 s7–s11 佔位）、r／u＝s6、m＝s2、n＝s3、p＝s4、q＝s5 ──
+STA = {"k": [(T0, "s2:start"), ("s7:start", FAR)], "m": [("s2:start", "s3:start")], "n": [("s3:start", "s4:start")], "p": [("s4:start", "s5:start")], "q": [("s5:start", "s6:start")],
+       "r": [("s6:start", "s6:feed+27")], "u": [("s6:feed+27", "s7:start")]}
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
         if re.match(rf"^{pre}[A-Z0-9]", l):
@@ -233,13 +234,47 @@ swap("qPile", "s5:kids+5", FAR, 4)
 pop("qSweep", "s5:kids-1", 2); move("qSweep", "s5:kids", 14, dx=7.6); gone("qSweep", "s5:kids+16", 3)   # CHK r1：一次清空＝光帶橫掃
 for s in range(10): pop(f"qPR{s}", at_off("s5:kids", 2 + s), 3)
 P["s5"] = {"zoom": [{"to": "par", "at": C, "dur": 1}],
- "shot": [shot("start", Q["X"], 3.6, 39.5, 62, 1), shot("start+60", Q["X"], 3.6, 39.0, 62, 60), shot("kids+10", Q["X"] + 0.2, 3.6, 38.5, 63, 45)],
+ "shot": [shot("start", Q["X"], 3.6, 39.5, 62, 1), shot("start+60", Q["X"], 3.6, 39.0, 62, 60), shot("kids+10", Q["X"] + 0.05, 3.6, 39.6, 63, 45)],
  "run": runs5 + [run("qCoreGlow", "kids", "s6:start", ramp=3)],
  "labels": [lab("qL", "排隊，一題一題做", "Queued, one at a time", "amber", "start+8", "kids-4", xy=[540, 330]), lab("qR", "一次全部做完", "All done at once", "coral", "kids", "s5:end-2", xy=[540, 330])],
  "overlay": []}
 
-# ═════ s6–s11：佔位（下一輪做）——站 k 顯示卡，風扇照轉，鏡頭慢推；不放標籤 ═════
-for n, sid in enumerate(["s6", "s7", "s8", "s9", "s10", "s11"]):
+# ═════ C 段 s6：加速卡爆炸（r）→ 2.5D 封裝爆炸（u）→ 組回 → 資料 HBM⇄中介層⇄運算晶粒 ═════
+# 時間（start＝s6 第 0 幀；feed／hbm／base＝念到「餵得進來／高頻寬記憶體／同一塊底座」）：
+#   r：start 整張卡已組好 → start+4 起由上往下逐層沿厚度方向（+y）拆開 → 每層亮一次（零件表同步出現名字）→ start+40 起組回（start+64 前到位）→ start+56 冷板／導熱介面／上蓋透明、封裝裡 HBM 與核心閃（餵資料）→ start+72 切到封裝放大
+#   u：start+72 組好 → start+74 起拆開（晶粒＋HBM→中介層→載板，錫球不動）→ 逐件亮 → hbm-6 HBM 8 層逐層分開 → hbm+22 HBM 收回、hbm+26 全部組回（base 前到位）→ base-2 資料光點成束雙向流、核心由兩側往中間亮
+R_, U_ = INFO["R"], INFO["U"]
+RSW = "s6:feed+27"   # r→u 切換（配音後跟著「餵得進來」走）
+for lay, d_ in R_["RXP"].items():
+    i_ = list(R_["RXP"]).index(lay)
+    VIS.append({"layer": lay, "at": f"s6:start+{4 + (4 - i_) * 3}", "until": f"s6:feed{-5 + i_ * 2:+d}", "dur": 16, "dy": d_})
+for lay in ["rCold", "rTim", "rLid"]: VIS.append(hid(lay, "s6:feed+11", FAR, 8, 0.12))
+for lay in ["rPcb", "rBack"]: VIS.append(hid(lay, "s6:feed+15", FAR, 6, 0.1))   # 推近時只留封裝模組（下一鏡切到封裝放大）
+VIS += [{"layer": "uDie", "at": "s6:feed+29", "until": "s6:hbm+26", "dur": 16, "dy": U_["UXP"]["uDie"]},
+        {"layer": "uInt", "at": "s6:feed+32", "until": "s6:hbm+29", "dur": 16, "dy": U_["UXP"]["uInt"]},
+        {"layer": "uSub", "at": "s6:feed+35", "until": "s6:hbm+32", "dur": 14, "dy": U_["UXP"]["uSub"]}]
+for k in range(9):
+    VIS.append({"layer": f"uH{k}", "at": "s6:feed+29", "until": "s6:hbm+26", "dur": 16, "dy": U_["UXP"]["uH"]})
+    if k: VIS.append({"layer": f"uH{k}", "at": "s6:hbm-6", "until": "s6:hbm+20", "dur": 12, "dy": round(U_["UXP"]["uHk"] * k, 3)})
+# 零件表（2D 卡）：一次出現一個名字、同一幀 3D 那一件亮；名字出現後一直留到本幕結束（每個名字 ≥1.5 秒）
+XA = [("rHiCold", "start+8"), ("rHiTim", "start+14"), ("rHiLid", "start+20"), ("rHiPkg", "start+26"), ("rHiPcb", "start+32"), ("rHiBack", "start+38")]
+XB = [("uHiDie", "hbm-27"), ("uHiInt", "hbm-20"), ("uHiSub", "hbm-13"), ("uHiBall", "hbm-6"), ("uHiDram", "hbm+2"), ("uHiBase", "hbm+12")]
+runs6 = [run(a, t, at_off(t, 12), ramp=3) for a, t in XA + XB]
+runs6 += [run("rFeed", "feed+13", RSW, ramp=4)]
+FLOWS = [f"uFlow{d}{i}" for i in range(4) for d in ("Rd", "Wr")]
+runs6 += [run(fl, at_off("base-4", 6 * (n % 2)), "s7:start", ramp=4) for n, fl in enumerate(FLOWS)]
+runs6 += [run(f"uCoreGlow{g}", at_off("base", 4 + 5 * g), "s7:start", ramp=3) for g in range(4)] + [run("uRdlGlow", "base", "s7:start", ramp=4)]
+P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}],
+ "shot": [shot("start", R_["X"], 2.4, 40.0, 28, 1), shot("start+6", R_["X"], 2.5, 39.0, 28, 40), shot("feed+11", R_["X"], 1.2, 30.0, 38, 16),
+          shot(RSW, U_["X"], 2.4, 36.0, 26, 1), shot(at_off(RSW, 2), U_["X"], 2.4, 35.0, 26, 30), shot("hbm+26", U_["X"], 0.7, 28.5, 46, 24), shot("base+8", U_["X"] + 0.2, 0.7, 28.0, 48, 40)],
+ "run": runs6,
+ "labels": [lab("rInd", "供電電感＋電容", "Power inductors and capacitors", "amber", "start+14", "start+60", xy=[540, 330]),
+            lab("uHbm", "HBM 並排兩側", "HBM sits beside the die", "blue", "hbm-6", "base-6", xy=[540, 330]),
+            lab("uInt", "底座＝矽中介層", "The base: a silicon interposer", "coral", "base", "s6:end-2", xy=[690, 330])],
+ "overlay": [card("s6", "ta-xpl", "拆開：AI 加速卡", "示意", dict({f"a{i}": t for i, (_, t) in enumerate(XA)}, **{f"c{i}": t for i, (_, t) in enumerate(XB)}, sw=RSW[3:], base="base"), at="start", until="s7:start+1")]}
+
+# ═════ s7–s11：佔位（下一輪做）——站 k 顯示卡，風扇照轉，鏡頭慢推；不放標籤 ═════
+for n, sid in enumerate(["s7", "s8", "s9", "s10", "s11"]):
     nx_ = f"s{int(sid[1:]) + 1}:start"
     P[sid] = {"zoom": [{"to": S[int(sid[1:]) - 1][1], "at": C, "dur": 1}],
      "shot": [shot("start", K["CX"] + (n % 2) * 1.0 - 0.5, K["CY"] + 0.3, 54.0 + n, 10, 1), shot("start+50", K["CX"] + (n % 2) * 1.0, K["CY"] + 0.3, 50.0 + n, 12, 60)],
@@ -295,7 +330,7 @@ if os.path.exists(_tlp):
         ls = sorted((fr(sc["id"], l["at"]), fr(sc["id"], l["until"]), l["text"]) for l in sc["props"].get("labels", []))
         for (a1, b1, t1), (a2, b2, t2) in zip(ls, ls[1:]):
             if a2 < b1: print("✖ 標籤重疊：", sc["id"], t1, t2)
-    for sid in ["s1", "s2", "s3", "s4", "s5"]:
+    for sid in ["s1", "s2", "s3", "s4", "s5", "s6"]:
         t = _tl[sid]; print(f"{sid}：{t['startFrame']}–{t['startFrame'] + t['durationFrames']} 幀（{t['startFrame'] / 30:.2f}–{(t['startFrame'] + t['durationFrames']) / 30:.2f} 秒）cues " + " ".join(f"{c['id']}@{c['frame']}" for c in t["cues"]))
     tl_end = max(x["startFrame"] + x["durationFrames"] for x in _tl.values())
     print(f"時間軸總長 {tl_end / 30:.2f} 秒")

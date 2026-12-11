@@ -703,6 +703,159 @@ BOX("qSwG", "qSweep", QR - 4.2, QR - 3.75, 0.2, 0.7, QZ - 3.6, QZ + 7.9, "airC")
 info.Q = { X: QX, QL, QR, QQ, QQZ0, QQS, CAM: cam(QX, 0, 1, 34, 55) };
 Object.assign(anchors, { qL: A("qDie", [QL, 0.5, QZ - 5.2], 0, -90), qR: A("qDie", [QR, 0.5, QZ - 5.2], 0, -90) });
 
+// ═════ C 段 s6（12-11）═════
+// 站 r：AI 加速卡模組（x 500，通用方形模組、不貼品牌型號）：由下到上＝背板→電路板（四周供電電感、功率級、電容、板緣高密度連接器、四角螺絲孔、管理晶片）
+//        →封裝模組（載板＋中介層＋運算晶粒＋左右各 2 疊 HBM＋錫球）→上蓋（均熱片）→導熱介面→冷板（銅底＋微流道鰭片＋入出水快接頭＋彈簧螺絲）；沿厚度方向（+y）拆開→逐件亮→組回
+// 站 u：2.5D 封裝放大（x 600）：錫球→載板（多層：增層＋銅＋核心）→C4 凸塊＋矽中介層（上表面走線、內部矽穿孔）→微凸塊＋運算晶粒（小核心陣列、L2 帶、兩側記憶體介面）
+//        與 4 疊 HBM（底層邏輯晶粒＋8 層 DRAM、每層有矽穿孔柱）「並排」在中介層上；拆開→HBM 逐層分開→組回→資料光點 HBM⇄中介層走線⇄運算晶粒，核心隨資料亮
+Object.assign(palette, { timC: "#B8BEC8", cpC: "#C8743A", dramC2: "#2A2F3A", baseLC: "#6F8FB5", bumpC: "#C9CDD4", rdlC: "#F0A060", readC: "#5FE3FF", writeC: "#FFC24D" });
+Object.assign(materials, {
+  tim: M("std", "timC", { rough: 0.95, metal: 0 }), cp: M("std", "cpC", { rough: 0.3, metal: 0.9, env: 0.8, tex: "brushed", texScale: 1 }),
+  cpCover: M("phys", "aluC", { rough: 0.2, metal: 0.4, opacity: 0.38, env: 0.6 }), dram2: M("std", "dramC2", { rough: 0.4, metal: 0.3, env: 0.4 }),
+  baseL: M("std", "baseLC", { rough: 0.35, metal: 0.5, env: 0.5 }), bump: M("std", "bumpC", { rough: 0.25, metal: 0.95, env: 0.9 }),
+  interClr: M("phys", "interC", { rough: 0.2, metal: 0.3, clearcoat: 0.6, opacity: 0.62, env: 0.7 }), rdl: M("std", "rdlC", { rough: 0.3, metal: 0.8, env: 0.8, emissive: "rdlC", ei: 0.25 }),
+  readDot: glowM("readC", 0.95, 1.2), writeDot: glowM("writeC", 0.95, 1.2),
+});
+// ── 站 r：加速卡 ──
+const RX = 500;
+FLOOR("r", RX);
+// 背板（不動）：鋼板、四周加強框、中央補強板（對準封裝，讓冷板螺絲鎖得住）、4 根支柱
+LAY("rBack", [12, 8, RX, 0]);
+BOX("rBkPl", "rBack", RX - 5.4, RX + 5.4, 0, 0.1, -3.4, 3.4, "gunm");
+PA("rBkRx", "rBack", "box", [10.8, 0.12, 0.25], [[RX, 0.16, -3.25], [RX, 0.16, 3.25]], "steel");
+PA("rBkRz", "rBack", "box", [0.25, 0.12, 6.3], [[RX - 5.25, 0.16, 0], [RX + 5.25, 0.16, 0]], "steel");
+BOX("rBkBol", "rBack", RX - 2.4, RX + 2.4, 0.1, 0.22, -2.1, 2.1, "steel2");
+PA("rBkPost", "rBack", "cyl", [0.16, 0.2], [[-2.9, -2.4], [2.9, -2.4], [-2.9, 2.4], [2.9, 2.4], [-5.0, -3.0], [5.0, -3.0], [-5.0, 3.0], [5.0, 3.0]].map(([x, z]) => [RX + x, 0.2, z]), "steel", { rot: V });
+// 電路板（往上 0.9）：綠板＋走線紋、四周供電（電感一排排、功率級、電容）、板緣高密度連接器、四角螺絲孔、管理晶片
+const PCB0 = 0.3, PCB1 = 0.46;
+LAY("rPcb", [11, 7, RX, 0]);
+BOX("rPcbB", "rPcb", RX - 5.4, RX + 5.4, PCB0, PCB1, -3.4, 3.4, "pcbT");
+const IND = [];
+for (const sx of [-1, 1]) for (let c = 0; c < 3; c++) for (let r = 0; r < 5; r++) IND.push([RX + sx * (3.0 + c * 0.66), PCB1 + 0.22, -1.9 + r * 0.72]);
+for (let c = 0; c < 7; c++) IND.push([RX - 2.1 + c * 0.7, PCB1 + 0.22, -2.95]);
+PA("rInd", "rPcb", "box", [0.5, 0.44, 0.5], IND, "ind");
+PA("rIndT", "rPcb", "box", [0.36, 0.02, 0.2], IND.map(([x, y, z]) => [x, R2(y + 0.23), z]), "steel2");
+PA("rPstg", "rPcb", "box", [0.36, 0.08, 0.36], IND.map(([x, y, z]) => [R2(x + (x < RX - 2.5 ? 0.44 : x > RX + 2.5 ? -0.44 : 0)), PCB1 + 0.04, R2(z + (Math.abs(x - RX) <= 2.5 ? 0.45 : 0))]), "soc");
+PA("rCapM", "rPcb", "box", [0.12, 0.08, 0.2], Array.from({ length: 36 }, (_, i) => [RX + (i < 18 ? -1 : 1) * 2.42, PCB1 + 0.04, -2.0 + (i % 18) * 0.23]), "ceram");
+PA("rCapP", "rPcb", "cyl", [0.13, 0.3], Array.from({ length: 10 }, (_, i) => [RX - 4.6 + i * 1.02, PCB1 + 0.15, 2.0]), "cap", { rot: V });
+PA("rConn", "rPcb", "box", [3.6, 0.32, 0.5], [[RX - 2.6, PCB1 + 0.16, 2.85], [RX + 2.6, PCB1 + 0.16, 2.85]], "conn");
+PA("rConnP", "rPcb", "box", [0.06, 0.02, 0.3], Array.from({ length: 48 }, (_, i) => [RX + (i < 24 ? -2.6 : 2.6) - 1.65 + (i % 24) * 0.143, PCB1 + 0.33, 2.85]), "padAu");
+PA("rHole", "rPcb", "tube", [0.24, 0.13, 0.18], [[-5.0, -3.0], [5.0, -3.0], [-5.0, 3.0], [5.0, 3.0], [-2.9, -2.4], [2.9, -2.4], [-2.9, 2.4], [2.9, 2.4]].map(([x, z]) => [RX + x, PCB1 + 0.01, z]), "steel", { rot: V });
+PA("rMgmt", "rPcb", "box", [0.42, 0.06, 0.42], [[RX - 4.6, PCB1 + 0.03, 2.7], [RX + 4.6, PCB1 + 0.03, 2.7], [RX, PCB1 + 0.03, 2.2]], "soc");
+PA("rTrc", "rPcb", "box", [0.04, 0.01, 0.5], [[RX - 4.6, PCB1 + 0.005, 2.3], [RX + 4.6, PCB1 + 0.005, 2.3], [RX, PCB1 + 0.005, 2.55]], "cuB");
+BOX("rSite", "rPcb", RX - 2.1, RX + 2.1, PCB1, PCB1 + 0.01, -1.8, 1.8, "silk");
+// 封裝模組（往上 1.8）：載板、錫球（底面）、矽中介層、運算晶粒、左右各 2 疊 HBM、載板邊電容
+const PK0 = PCB1 + 0.06;
+LAY("rPkg", [5, 4, RX, 0]);
+PA("rPkBall", "rPkg", "sphere", [0.05], Array.from({ length: 14 * 12 }, (_, i) => [RX - 1.82 + (i % 14) * 0.28, PCB1 + 0.04, -1.54 + Math.floor(i / 14) * 0.28]), "solder");
+BOX("rPkSub", "rPkg", RX - 2.0, RX + 2.0, PK0, PK0 + 0.18, -1.7, 1.7, "sm");
+PA("rPkCap", "rPkg", "box", [0.14, 0.06, 0.08], Array.from({ length: 12 }, (_, i) => [RX - 1.65 + i * 0.3, PK0 + 0.21, 1.55]), "ceram");
+BOX("rPkInt", "rPkg", RX - 1.45, RX + 1.45, PK0 + 0.18, PK0 + 0.26, -1.1, 1.1, "inter");
+BOX("rPkDie", "rPkg", RX - 0.55, RX + 0.55, PK0 + 0.26, PK0 + 0.42, -0.75, 0.75, "die2");
+PA("rPkCore", "rPkg", "box", [0.13, 0.02, 0.13], Array.from({ length: 6 * 8 }, (_, i) => [RX - 0.4 + (i % 6) * 0.16, PK0 + 0.43, -0.6 + Math.floor(i / 6) * 0.17 + (i >= 24 ? 0.03 : 0)]), "tensor");
+PA("rPkHbm", "rPkg", "box", [0.42, 0.18, 0.6], [[-1.05, -0.4], [-1.05, 0.4], [1.05, -0.4], [1.05, 0.4]].map(([x, z]) => [RX + x, PK0 + 0.35, z]), "hbm");
+// 上蓋（均熱片，往上 2.7）：頂板＋四周裙邊（黏在載板上）
+LAY("rLid", [5, 4, RX, 0]);
+BOX("rLidT", "rLid", RX - 2.0, RX + 2.0, PK0 + 0.5, PK0 + 0.62, -1.7, 1.7, "lid");
+PA("rLidSx", "rLid", "box", [4.0, 0.32, 0.12], [[RX, PK0 + 0.34, -1.64], [RX, PK0 + 0.34, 1.64]], "lid");
+PA("rLidSz", "rLid", "box", [0.12, 0.32, 3.3], [[RX - 1.94, PK0 + 0.34, 0], [RX + 1.94, PK0 + 0.34, 0]], "lid");
+PA("rLidMk", "rLid", "box", [3.4, 0.01, 0.05], [[RX, PK0 + 0.625, -1.3], [RX, PK0 + 0.625, 1.3]], "seam");
+// 導熱介面（往上 3.4）：薄墊片
+const TI0 = PK0 + 0.62;
+LAY("rTim", [4, 4, RX, 0]);
+BOX("rTimP", "rTim", RX - 1.85, RX + 1.85, TI0, TI0 + 0.05, -1.55, 1.55, "tim");
+// 冷板（往上 4.2）：銅底板、半透明上蓋看得到裡面微流道鰭片、入水（藍）出水（紅橘）快接頭、四角彈簧螺絲
+const CP0 = TI0 + 0.05;
+LAY("rCold", [7, 6, RX, 0]);
+BOX("rCpB", "rCold", RX - 2.6, RX + 2.6, CP0, CP0 + 0.28, -2.2, 2.2, "cp");
+PA("rCpFin", "rCold", "box", [0.05, 0.34, 3.2], Array.from({ length: 22 }, (_, i) => [RX - 1.9 + i * 0.18, CP0 + 0.45, 0]), "cu");
+BOX("rCpC", "rCold", RX - 2.6, RX + 2.6, CP0 + 0.28, CP0 + 0.66, -2.2, 2.2, "cpCover");
+PA("rCpArm", "rCold", "box", [0.5, 0.1, 0.5], [[-2.9, -2.4], [2.9, -2.4], [-2.9, 2.4], [2.9, 2.4]].map(([x, z]) => [RX + x, CP0 + 0.1, z]), "steel");
+PA("rCpScr", "rCold", "cyl", [0.13, 0.5], [[-2.9, -2.4], [2.9, -2.4], [-2.9, 2.4], [2.9, 2.4]].map(([x, z]) => [RX + x, CP0 + 0.3, z]), "steel2", { rot: V });
+PA("rCpSpr", "rCold", "tube", [0.2, 0.15, 0.3], [[-2.9, -2.4], [2.9, -2.4], [-2.9, 2.4], [2.9, 2.4]].map(([x, z]) => [RX + x, CP0 + 0.32, z]), "cu", { rot: V });
+VC("rCpIn", "rCold", 0.26, CP0 + 0.66, CP0 + 1.2, "sup", { x: RX - 1.6, z: -0.6 }); VC("rCpOut", "rCold", 0.26, CP0 + 0.66, CP0 + 1.2, "ret", { x: RX + 1.6, z: -0.6 });
+VT("rCpInR", "rCold", 0.34, 0.26, CP0 + 1.05, CP0 + 1.15, "steel2", { x: RX - 1.6, z: -0.6 }); VT("rCpOutR", "rCold", 0.34, 0.26, CP0 + 1.05, CP0 + 1.15, "steel2", { x: RX + 1.6, z: -0.6 });
+const RXP = { rPcb: 0.9, rPkg: 1.8, rLid: 2.7, rTim: 3.4, rCold: 4.2 };
+actions.rHiCold = { type: "pulse", parts: ["rCpB", "rCpC"], color: "glowAC", glow: 0.8, freq: 0.02, halo: 0, steady: true };
+actions.rHiTim = { type: "pulse", parts: ["rTimP"], color: "glowAC", glow: 0.9, freq: 0.02, halo: 0, steady: true };
+actions.rHiLid = { type: "pulse", parts: ["rLidT", "rLidSx", "rLidSz"], color: "glowAC", glow: 0.7, freq: 0.02, halo: 0, steady: true };
+actions.rHiPkg = { type: "pulse", parts: ["rPkSub", "rPkInt", "rPkDie", "rPkHbm"], color: "glowAC", glow: 0.7, freq: 0.02, halo: 0, steady: true };
+actions.rHiPcb = { type: "pulse", parts: ["rInd", "rPstg", "rCapP", "rCapM"], color: "glowAC", glow: 0.9, freq: 0.02, halo: 0, steady: true };
+actions.rHiBack = { type: "pulse", parts: ["rBkPl", "rBkBol"], color: "glowAC", glow: 0.6, freq: 0.02, halo: 0, steady: true };
+actions.rFeed = { type: "pulse", parts: ["rPkHbm", "rPkCore"], color: "readC", glow: 1.2, freq: 2.0, halo: 0.8 };
+info.R = { X: RX, RXP, CAM: cam(RX, 2.5, 0, 34, 30) };
+Object.assign(anchors, { rInd: A("rPcb", [RX + 4.3, PCB1 + 0.45, -1.9], 0, -90), rCold: A("rCold", [RX + 2.6, CP0 + 0.66, -2.2], 0, -90) });
+
+// ── 站 u：2.5D 封裝放大 ──
+const UX = 600;
+FLOOR("u", UX);
+// 錫球（不動）：整面陣列，間距最大
+LAY("uBall", [10, 7, UX, 0]);
+PA("uBallS", "uBall", "sphere", [0.17], Array.from({ length: 13 * 9 }, (_, i) => [UX - 3.9 + (i % 13) * 0.65, 0.17, -2.6 + Math.floor(i / 13) * 0.65]), "solder");
+// 載板（往上 0.6）：多層有機板（增層、銅、玻纖核心），上表面防焊＋邊緣電容
+const SB0 = 0.34;
+LAY("uSub", [10, 7, UX, 0]);
+const SBL = [["abf", 0.1], ["cu", 0.03], ["abf", 0.1], ["fiber", 0.16], ["cu", 0.03], ["abf", 0.1], ["cu", 0.03]];
+let sy = SB0; SBL.forEach(([m, t], i) => { BOX(`uSubL${i}`, "uSub", UX - 4.5, UX + 4.5, sy, sy + t, -3.0, 3.0, m); sy += t; });
+BOX("uSubSm", "uSub", UX - 4.5, UX + 4.5, sy, sy + 0.05, -3.0, 3.0, "sm"); const SB1 = R2(sy + 0.05);
+PA("uSubCap", "uSub", "box", [0.3, 0.12, 0.16], [...Array.from({ length: 10 }, (_, i) => [UX - 3.6 + i * 0.8, SB1 + 0.06, -2.7]), ...Array.from({ length: 10 }, (_, i) => [UX - 3.6 + i * 0.8, SB1 + 0.06, 2.7])], "ceram");
+PA("uSubPad", "uSub", "box", [0.22, 0.02, 0.22], Array.from({ length: 16 * 10 }, (_, i) => [UX - 3.4 + (i % 16) * 0.453, SB1 + 0.01, -2.0 + Math.floor(i / 16) * 0.444]).filter(([x, , z]) => Math.abs(x - UX) > 3.0 || Math.abs(z) > 1.8), "padAu");
+// 矽中介層（往上 1.6）：C4 凸塊（底面）、半透明矽本體、內部矽穿孔、上表面走線（HBM↔晶粒）
+const IP0 = SB1 + 0.2, IP1 = IP0 + 0.36;
+LAY("uInt", [8, 5, UX, 0]);
+PA("uC4", "uInt", "sphere", [0.1], Array.from({ length: 16 * 10 }, (_, i) => [UX - 3.4 + (i % 16) * 0.453, IP0 - 0.09, -2.0 + Math.floor(i / 16) * 0.444]), "bump");
+BOX("uIp", "uInt", UX - 3.6, UX + 3.6, IP0, IP1, -2.2, 2.2, "interClr");
+PA("uTsv", "uInt", "cyl", [0.045, 0.36], Array.from({ length: 16 * 4 }, (_, i) => [UX - 3.4 + (i % 16) * 0.453, R2((IP0 + IP1) / 2), [-1.78, -0.45, 0.45, 1.78][Math.floor(i / 16)]]), "cu", { rot: V });
+const HS = [[-2.6, -1.1], [-2.6, 1.1], [2.6, -1.1], [2.6, 1.1]];
+const RDL = []; HS.forEach(([hx, hz]) => { for (let k = 0; k < 7; k++) RDL.push([UX + hx / 2 + Math.sign(hx) * 0.18, IP1 + 0.01, hz - 0.6 + k * 0.2]); });
+PA("uRdl", "uInt", "box", [1.25, 0.02, 0.07], RDL, "rdl");
+PA("uIpPad", "uInt", "box", [0.12, 0.015, 0.12], HS.flatMap(([hx, hz]) => Array.from({ length: 12 }, (_, i) => [UX + hx + (i % 4 - 1.5) * 0.24, IP1 + 0.008, hz + (Math.floor(i / 4) - 1) * 0.36])), "padAu");
+// 運算晶粒（往上 2.8）：微凸塊（底面）、晶粒本體、上表面小核心陣列（4 組，由兩側往中間）、中間 L2 帶、兩側記憶體介面、外圍 I/O
+const DI0 = IP1 + 0.08, DI1 = DI0 + 0.72;
+LAY("uDie", [4, 4, UX, 0]);
+PA("uDieUb", "uDie", "sphere", [0.045], Array.from({ length: 12 * 14 }, (_, i) => [UX - 1.3 + (i % 12) * 0.236, DI0 - 0.04, -1.6 + Math.floor(i / 12) * 0.246]), "bump");
+BOX("uDieB", "uDie", UX - 1.45, UX + 1.45, DI0, DI1, -1.75, 1.75, "die2");
+PA("uDiePhy", "uDie", "box", [0.2, 0.03, 3.2], [[UX - 1.3, DI1 + 0.015, 0], [UX + 1.3, DI1 + 0.015, 0]], "phy");
+BOX("uDieL2", "uDie", UX - 1.1, UX + 1.1, DI1, DI1 + 0.03, -0.17, 0.17, "l2");
+PA("uDieIo", "uDie", "box", [0.12, 0.02, 0.12], Array.from({ length: 18 }, (_, i) => [UX - 1.02 + i * 0.12, DI1 + 0.01, i % 2 ? -1.66 : 1.66]), "padAu");
+const UCOL = [];
+for (let c = 0; c < 8; c++) for (let r = 0; r < 10; r++) { const x = R2(UX - 0.98 + c * 0.28), z = R2(-1.5 + r * 0.3 + (r >= 5 ? 0.12 : -0.12) + 0.06); UCOL.push([x, DI1 + 0.03, z, Math.min(c, 7 - c)]); }
+PA("uDieSm", "uDie", "box", [0.25, 0.04, 0.25], UCOL.map((p) => p.slice(0, 3)), "smBlk");
+for (let g = 0; g < 4; g++) PA(`uCore${g}`, "uDie", "box", [0.09, 0.05, 0.09], UCOL.filter((p) => p[3] === g).flatMap(([x, y, z]) => [[-0.055, -0.055], [0.055, -0.055], [-0.055, 0.055], [0.055, 0.055]].map(([a, b]) => [R2(x + a), R2(y + 0.03), R2(z + b)])), "tensor");
+// HBM：4 疊（左右各 2），並排在中介層上（不疊在運算晶粒上）；底層邏輯晶粒（略寬）＋8 層 DRAM，層間微凸塊，每層有矽穿孔柱
+const HB0 = DI0, HBT = 0.09, DRT = 0.066;
+LAY("uH0", [7, 4, UX, 0]);
+PA("uH0Ub", "uH0", "sphere", [0.04], HS.flatMap(([hx, hz]) => Array.from({ length: 5 * 6 }, (_, i) => [UX + hx - 0.5 + (i % 5) * 0.25, HB0 - 0.04, hz - 0.65 + Math.floor(i / 5) * 0.26])), "bump");
+PA("uH0B", "uH0", "box", [1.3, 0.1, 1.72], HS.map(([hx, hz]) => [UX + hx, HB0 + 0.05, hz]), "baseL");
+const TSVP = (hx, hz) => Array.from({ length: 2 * 6 }, (_, i) => [UX + hx + (i % 2 ? 0.16 : -0.16), hz - 0.55 + Math.floor(i / 2) * 0.22]);
+PA("uH0Tsv", "uH0", "cyl", [0.035, 0.13], HS.flatMap(([hx, hz]) => TSVP(hx, hz).map(([x, z]) => [x, HB0 + 0.06, z])), "cu", { rot: V });
+for (let k = 1; k <= 8; k++) {
+  const L = `uH${k}`, y0 = R2(HB0 + 0.1 + (k - 1) * HBT); LAY(L, [7, 4, UX, 0]);
+  PA(`uH${k}Ub`, L, "box", [1.12, HBT - DRT, 1.55], HS.map(([hx, hz]) => [UX + hx, R2(y0 + (HBT - DRT) / 2), hz]), "bump");
+  PA(`uH${k}D`, L, "box", [1.2, DRT, 1.64], HS.map(([hx, hz]) => [UX + hx, R2(y0 + HBT - DRT / 2), hz]), "dram2");
+  PA(`uH${k}Tsv`, L, "cyl", [0.035, R2(HBT + 0.03)], HS.flatMap(([hx, hz]) => TSVP(hx, hz).map(([x, z]) => [x, R2(y0 + HBT / 2 + 0.01), z])), "cu", { rot: V });
+}
+const HTOP = R2(HB0 + 0.1 + 8 * HBT);
+const UXP = { uSub: 0.5, uInt: 1.3, uDie: 2.3, uH: 2.3, uHk: 0.17 };
+actions.uHiDie = { type: "pulse", parts: ["uDieB"], color: "glowAC", glow: 0.7, freq: 0.02, halo: 0, steady: true };
+actions.uHiInt = { type: "pulse", parts: ["uRdl", "uTsv"], color: "glowAC", glow: 1.0, freq: 0.02, halo: 0, steady: true };
+actions.uHiSub = { type: "pulse", parts: ["uSubL1", "uSubL4", "uSubL6"], color: "glowAC", glow: 1.0, freq: 0.02, halo: 0, steady: true };
+actions.uHiBall = { type: "pulse", parts: ["uBallS"], color: "glowAC", glow: 0.8, freq: 0.02, halo: 0, steady: true };
+actions.uHiDram = { type: "pulse", parts: Array.from({ length: 8 }, (_, k) => `uH${k + 1}D`), color: "glowAC", glow: 0.6, freq: 0.02, halo: 0, steady: true };
+actions.uHiBase = { type: "pulse", parts: ["uH0B"], color: "glowAC", glow: 0.9, freq: 0.02, halo: 0, steady: true };
+for (let g = 0; g < 4; g++) actions[`uCoreGlow${g}`] = { type: "pulse", parts: [`uCore${g}`], color: "glowAC", glow: 1.4, freq: 1.5, halo: 0 };
+actions.uRdlGlow = { type: "pulse", parts: ["uRdl"], color: "readC", glow: 0.9, freq: 2.0, halo: 0 };
+// 資料光點：讀（HBM→晶粒，青）沿 HBM 內側面往下→中介層上表面走線→晶粒側面往上→晶粒頂面往中間；寫（晶粒→HBM，橘黃）同路反向、錯開一條線；成束（lanes）
+HS.forEach(([hx, hz], i) => {
+  const s = Math.sign(hx), xi = UX + hx - s * 0.7, xd = UX + s * 1.5;
+  for (const [nm, dz, col, rev] of [["Rd", -0.28, "readC", false], ["Wr", 0.28, "writeC", true]]) {
+    const z = R2(hz + dz), pts = [[UX + hx, HTOP + 0.06, z], [xi, HTOP + 0.06, z], [xi, IP1 + 0.06, z], [xd, IP1 + 0.06, z], [xd, DI1 + 0.08, z], [R2(UX + s * 0.5), DI1 + 0.08, z]].map((p) => p.map(R2));
+    actions[`uFlow${nm}${i}`] = { type: "flow", layer: "uDie", path: rev ? pts.reverse() : pts, n: 6, size: 0.075, shape: "dot", rate: 0.75, color: col, rim: "#1D2433", rimScale: 1.5, rimO: 0.5, trail: 2, trailGap: 0.025, trailColor: col, track: false, lanes: 3, laneGap: 0.1, laneDir: [0, 0, 1] };
+  }
+});
+info.U = { X: UX, UXP, IP1, DI1, HTOP, CAM: cam(UX, 2.5, 0, 30, 30) };
+Object.assign(anchors, { uHbm: A("uH8", [UX + 2.6 + 0.6, HTOP, -1.1 - 0.82], 0, -90), uInt: A("uInt", [UX + 3.6, IP1, 0], 0, -90), uDie: A("uDie", [UX + 1.0, DI1, -1.75], 0, -90) });
+
 // 整站沿 z 平移（鏡頭只給 x、y，看向 z≈0；n 站晶粒放後面、題目排隊在前面）
 const SHIFTZ = (pre, dz) => {
   const re = new RegExp(`^${pre}[A-Z0-9]`);
@@ -723,7 +876,7 @@ const model = {
 fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model) + "\n");
 const byPre = (p) => layers.map((l) => l.id).filter((id) => new RegExp(`^${p}[A-Z0-9]`).test(id));
 const notes = ["# tech-type-ai model 速查（gen-model.mjs 產生，勿手改）", "", `零件 ${parts.length}、層 ${layers.length}、動作 ${Object.keys(actions).length}、錨點 ${Object.keys(anchors).length}。`, ""];
-for (const [p, name] of [["k", "s1 開場"], ["m", "s2 乘加"], ["n", "s3 CPU"], ["p", "s4 GPU＋操場"], ["q", "s5 對照"]]) {
+for (const [p, name] of [["k", "s1 開場"], ["m", "s2 乘加"], ["n", "s3 CPU"], ["p", "s4 GPU＋操場"], ["q", "s5 對照"], ["r", "s6 加速卡爆炸"], ["u", "s6 2.5D 封裝爆炸"]]) {
   notes.push(`## ${p}｜${name}`, `- layers：${byPre(p).join("、")}`, `- actions：${Object.keys(actions).filter((a) => a.startsWith(p)).join("、")}`, `- anchors：${Object.keys(anchors).filter((a) => a.startsWith(p)).join("、")}`, `- info.${p.toUpperCase()}：${JSON.stringify(model.info[p.toUpperCase()])}`, "");
 }
 fs.writeFileSync(path.join(HERE, "model-notes.md"), notes.join("\n") + "\n");
