@@ -1,6 +1,6 @@
 # tech-type-mcu model 速查（gen-model.mjs 產生，勿手改）
 
-零件 380、層 42、動作 69、錨點 16。
+零件 684、層 52、動作 105、錨點 20。
 
 ## a｜洗衣機（s1 主視覺＋s2 爆炸）（段 ab）
 - layers：aFloor、aBase、aSideL、aSideR、aBack、aTop、aFront、aTub、aMotor、aBoard、aCord
@@ -20,23 +20,23 @@
 - anchors：cDie、cTop、cMcu
 - info.C：{"X":100,"CY":0.8,"YLF":0.84,"EXP":{"cBot":0.25,"cLead":1.55,"cWire":2.75,"cDie":3.95,"cTop":7.1}}
 
-## d｜s4 管家（佔位）（段 cd）
-- layers：dFloor、dBox
-- actions：dGlow
-- anchors：dBox
-- info.D：{"X":500,"CY":4}
+## d｜s4 管家＋快洗鍵→MCU 接腳（段 cd）
+- layers：dFloor、dBut、dTick、dMain、dBtn
+- actions：dBreath、dSig、dPadHi、dPinHi、dMcuGlow、dRow0Hi、dLcdBlink
+- anchors：dButler、dMcu
+- info.D：{"X":500,"CY":3.1}
 
-## e｜s5 水位感測器（佔位）（段 cd）
-- layers：eFloor、eBox
-- actions：eGlow
-- anchors：eBox
-- info.E：{"X":600,"CY":4}
+## e｜s5 壓力式水位感測器→ADC→核心（段 cd）
+- layers：eFloor、eMain、eW0、eW1、eW2、eW3、eW4、eW5
+- actions：eWaterPipe、eAirPipe、eSig、eDig、eDiaHi、eAdcHi、eCoreHi
+- anchors：eSens、eAdc
+- info.E：{"X":600,"CY":5.6,"LV":6}
 
-## f｜s6 進水閥＋馬達（佔位）（段 cd）
-- layers：fFloor、fBox
-- actions：fGlow
-- anchors：fBox
-- info.F：{"X":700,"CY":4}
+## f｜s6 光耦合→TRIAC→進水閥、PWM→逆變橋→馬達（段 cd）
+- layers：fFloor、fMain、fPlg
+- actions：fLFlow、fCFlow、fNFlow、fGate、fLight、fGate2、fSpin、fPwm、fGH、fGL、fPhF0、fPhF1、fPhF2、fFb、fSwA、fSwB、fLedHi、fTriHi、fCoilHi、fTimer、fStopHi、fMcuGlow、fGdHi、fInPipe、fFallPipe
+- anchors：fTriac、fBridge、fMcu
+- info.F：{"X":700,"CY":6}
 
 ## g｜s7 不求快：手機晶片 vs MCU（段 ef）
 - layers：gFloor、gPhone、gMcu
