@@ -208,7 +208,7 @@ for k_ in range(9):   # 讀寫交替，每拍 12 幀（跟時脈同步，一拍�
     RW.append(run("pRead" if k_ % 2 == 0 else "pWrite", f"stack+{a_}", f"stack+{a_ + 12}", 2))
 LC1, LC2, LC3 = [int(v) for v in os.environ.get("LCS", "1060 1060 420").split()]
 P["s4"] = {"zoom": [{"to": "shelf", "at": CC, "dur": 1}],
- "shot": [shot("start", PXS, CY, CD, CE, 18), shot("stack+4", PXS, CY - 0.8, CD * 0.92, CE, 40)],
+ "shot": [shot("start", PXS, CY, CD, CE, 18), shot("stack+4", PXS, CY - 1.9, CD * 0.97, CE + 6, 40)],
  "run": RW,
  "labels": [lab("pSoc", "主晶片封裝（剖面）", "SoC package, cut view", "amber", "start+18", "start+63", xy=[540, LC1]),
             lab("pBall", "邊緣一圈錫球", "Solder balls around the edge", "amber", "stack+13", "stack+58", xy=[700, LC2]),
