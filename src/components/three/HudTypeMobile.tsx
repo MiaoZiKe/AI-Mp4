@@ -145,9 +145,9 @@ const Mtk: React.FC<P> = ({ o, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 230;
   return (<Card o={o} k={k} W={W} Hh={Hh}>
     <div style={{ position: "absolute", left: 28, top: CT + 14, display: "flex", alignItems: "center", gap: 24 }}>
-      <Flag code="TW" h={48} /><Logo id="mediatekSvg" h={72} /><span style={{ ...zh(40, H.text, 900) }}>聯發科</span>
+      <Flag code="TW" h={56} /><Logo id="mediatekSvg" h={94} /><span style={{ ...zh(40, H.text, 900) }}>聯發科</span>
     </div>
-    <div style={{ position: "absolute", left: 28, top: CT + 104, ...zh(34, H.text, 900) }}>{(o as any).biz ?? "IC 設計：設計手機主晶片（公司官網）"}</div>
+    <div style={{ position: "absolute", left: 28, top: CT + 128, ...zh(34, H.text, 900) }}>{(o as any).biz ?? "IC 設計：設計手機主晶片（公司官網）"}</div>
   </Card>);
 };
 const tween01 = (f: number, a: number, d: number) => Math.max(0, Math.min(1, (f - a) / d));

@@ -623,7 +623,7 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
   Object.assign(anchors, { wMdm: A("wBoard", [PX0 - 1.6, 1.55, 0.45], -60, 0), wRf: A("wBoard", [PX0 - 1.6, 5.9, 0.45], -60, 0), wAnt: A("wBoard", [PX0 - 0.6, 10.3, 0.2], -60, 0), wTower: A("wTower", [TX, 9.8, 0.6], 0, 110) });
 }
 
-// ═════ 站 m：s8 手機主晶片展示（x 400）：手機主機板（示意）上方，主晶片抬起慢慢轉一圈展示；念到「設計」時晶片表面浮現電路佈局線條（示意）；念到「手機主晶片」時降回主機板的焊墊位置、閃一下 ═════
+// ═════ 站 m：s8 手機主晶片展示（x 400）：手機主機板（示意）上方，主晶片抬起繞垂直軸左右慢擺展示；念到「設計」時晶片表面浮現電路佈局線條（示意）；念到「手機主晶片」時降回主機板的焊墊位置、閃一下 ═════
 // 不照任何真實 die shot：佈局線條＝四個功能分區外框＋格狀繞線（示意）
 {
   const MX = 400, CZ = 0.6, LIFT = 2.6, CW = 3.2, MW = 2.7, Y0 = 0, YS = 0.16, YT = 0.5;
@@ -661,7 +661,7 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
   LAY("mHalo", [CW + 0.8, CW + 0.8, MX, CZ]);
   RINGF("mHaloS", "mHalo", MX, CZ, CW + 0.6, CW + 0.6, 0.02, 0.2, 0.25, 0.18, "socGlow");
   const spinParts = parts.filter((q) => q.layer === "mChip" || q.layer === "mLay").map((q) => q.id);
-  actions.mSpin = { type: "rotate", parts: spinParts, axis: [0, 1, 0], pivot: [MX, LIFT + 0.3, CZ], angle: 180, hold: true };   // 慢慢轉半圈（hold：照 run 的 ramp 幀數緩起緩停轉到 180° 停住，方晶片停下時方正）
+  actions.mSpin = { type: "rotate", parts: spinParts, axis: [0, 1, 0], pivot: [MX, LIFT + 0.3, CZ], swing: 15, freq: 0.35 };   // 繞垂直軸左右慢擺 ±15°（G 審查建議：傾角 ≤15°，不壓到旁邊零件）；run 結束時跟著 ramp 回到 0°，降回時方正
   actions.mFlash = { type: "pulse", parts: ["mChipTop"], color: "flashC", glow: 1.1, steady: true, halo: 1.0 };
   info.M = { X: MX, CZ, LIFT };
   Object.assign(anchors, { mChip: A("mChip", [MX - MW / 2, LIFT + YT, CZ], -60, -60) });
