@@ -77,6 +77,6 @@ for k in range(2):
 P["s3"] = {"zoom": [{"to": "water", "at": C, "dur": 1}],
  "shot": cut_drift("start", (C_["X"] + E("CX0", 0.3), E("CY0", 4.7), E("CD0", 52), int(E("CE0", 8))), (C_["X"] + E("CX1", 0.3), E("CY1", 4.6), E("CD1", 50.5), int(E("CE1", 9))), 160),
  "run": runs3,
- "labels": [lab("cTank", "水塔水壓很大", "The rooftop tank: high pressure", "amber", "start+3", "home-4", xy=[int(E("CL1X", 540)), int(E("CL1Y", 330))]),
-            lab("cRis", "水靠重力往下流", "Water flows down by gravity", "amber", "home-2", "s4:start", xy=[int(E("CL2X", 540)), int(E("CL2Y", 330))])],
+ "labels": [lab("cTank", "水塔水壓很大", "The rooftop tank: high pressure", "amber", "start+3", "home-6", xy=[int(E("CL1X", 540)), int(E("CL1Y", 330))]),
+            lab("cRis", "水靠重力往下流", "Water flows down by gravity", "amber", "home-4", "s4:start", xy=[int(E("CL2X", 540)), int(E("CL2Y", 330))])],   # v2：home−2→−4、cTank 收 home−4→−6（標籤放滿 60 幀）
  "overlay": [card("s3", "tpw-ab-prv", "減壓閥：前高、後低", "比喻", {"hi": "bld+4", "lo": "bld+10", "down": "down"}, at="start+1", until="s4:start+1")]}

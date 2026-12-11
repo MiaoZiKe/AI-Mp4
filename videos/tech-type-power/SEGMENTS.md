@@ -52,6 +52,7 @@
 - 配音一律原速 **atempo 1.00**（pace 上限 ≤1.12 保留、不准 <1.0）；每幕**念完停 1.0 秒再換幕**（holdSec 1.0），換幕後 headSec 0.15 秒開口。
 - 無聲估算：`TECH_SPEED=4.60`（原速字速，T-2 v4 成品人聲段 5.16 字／秒 ÷ 1.12 反推）、`TECH_HOLD=1.0`；genscript 預設值就是這組，直接跑或 `run-v8.sh` 跑結果相同。
 - 語速關卡 `pace-check.py --profile=v9p`：v9 全部（atempo ≤1.12、字速只記錄、鏡頭停留、layout-check「步調」）＋念完到下一幕開口 1.00–1.20 秒。`run-v8.sh` 已設 `PACE_PROFILE=v9p`、`post` 沒給 `--atempo` 自動帶 1.00、`ALIGN_SILENCE_MAX／ALIGN_GAP_MAX=1.15`。
+- **v2（12-11 Andy 看 v1：「T-3 速度可以快點」）**：同一抽原始錄音整篇 atempo 1.05、念完停 0.7 秒（換幕無聲上限 0.83）、pace `--profile=v9q`（念完到下一幕開口 0.65–0.85 秒、atempo 固定 1.05）；`run-v8.sh` 預設 `RUN_PROFILE=v2`，`RUN_PROFILE=v1` 切回上面原速設定。見 HANDOFF「v2（加速）」。
 - 配音每錄一抽就做整支有聲片交件，自動關卡只當參考，不自行重抽（見 storyboard_acceptance.md）。
 
 ## 五、共用積木（三位都只用、不改）

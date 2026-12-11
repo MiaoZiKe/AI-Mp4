@@ -29,8 +29,11 @@ ROWS = [
 
 D_, E_ = INFO["D"], INFO["E"]
 ev = lambda k, d: float(os.environ.get(k, d))
-PRE = "s4:start+184"     # 手機 3 組標完 → 組回（12 幀＋錯開 3 幀，約 15 幀）
-PSW = "s4:start+227"     # 手機合體（約 f690）停 30 幀＝1.0 秒後切封裝（r11 主控：組回後停 ≥1.0 秒）（r6 主控裁示：每個硬體都要組回）
+# v2（12-11 Andy「T-3 速度可以快點」：atempo 1.05＋念完停 0.7 秒）：s4 起到 s6 起只剩 356 幀（v1 391 幀），
+#   手機 3 組＋組回停 1.0 秒＋封裝 2 組＋組回停 1.0 秒最少要 390 幀 → 有標籤的組（主機板、封裝上層、底座）維持 60 幀（標籤 ≥60 幀是關卡），
+#   沒標籤的外殼組、電池組各 60→44 幀（1.47 秒），其餘照舊。v1 數字：PG1 +4、PG2 +64、PG3 +124、PRE +184、PSW +227。
+PRE = "s4:start+150"     # 手機 3 組標完 → 組回（10 幀＋錯開 3 幀，約 13 幀）
+PSW = "s4:start+193"     # 手機合體（PRE+13）停 30 幀＝1.0 秒後切封裝（r11 主控：組回後停 ≥1.0 秒）（r6 主控裁示：每個硬體都要組回）
 # 註解寫在上一行（T-2 教訓：STA 同一行行尾註解會吃掉後面的站別）
 STA = {"d": [("s4:start", PSW)], "e": [(PSW, "s6:start")], "f": []}
 
@@ -47,7 +50,7 @@ def groups(G, ALL):   # G＝[(動作, 描邊層, 本組層, 起, 迄)]：描邊�
     return rr
 
 # ── s4 手機：拆開（10 幀）→3 組輪流亮（各 60 幀）→切封裝 ──
-PG1, PG2, PG3 = "s4:start+4", "s4:start+64", "s4:start+124"
+PG1, PG2, PG3 = "s4:start+2", "s4:start+46", "s4:start+90"   # v2：外殼 44、電池 44、主機板 60 幀
 DV = []
 for k, lay in enumerate(["dBack", "dBatt", "dBoard", "dScr"]):   # 以屏蔽罩為中心往前後拆開（每層晚 1 幀）
     DV.append(dict({"layer": lay, "at": f"s4:start+{k}", "until": at_off(PRE, 3 - k), "dur": 10}, **xpl(D_, lay, D_["DXP"][lay])))
@@ -71,13 +74,14 @@ runs5 = groups([("eHiTop", ["eOlMold", "eOlDie"], ["eMold", "eDie"], EG1, EG2), 
                ["eMold", "eDie", "eBump", "eSub", "eBall"])
 runs5.append(run("eWarm", "s5:mhz+20", ERE, ramp=10))   # 開關切換→功率開關區微熱（與 2D 卡熱同一拍；組回後被封膠蓋住就停）
 ON5 = at_off(PRE, 7)   # r10（CD-art r3）：零件表卡收起同幀（約 f684），降壓電路卡 8 幀淡入上滑接手，f690 不留空
-BT = {"on": ON5, "sw": "s5:sw", "mhz": "s5:mhz", "heat": "s5:mhz+20", "lc": "s5:lc", "ok": "s5:ok"}
+BT = {"on": ON5, "sw": "s5:sw", "mhz": "s5:mhz", "heat": "s5:mhz+20", "lc": "s5:lc", "ok": "s5:ok-15"}   # v2：打勾 8 幀淡入，畫齊（ok−7）到換幕 ≥1.5 秒
 
 DX, EX = D_["X"], E_["X"]
 # r6 s4 第 2 鏡（pace 放寬 3 鏡／每鏡 ≥60 幀）：start+150 起鏡頭先停在拆開全景（每 2 幀一個同位置關鍵格＝同一鏡、不動），
 #   到 PRE（組回開始）才慢推到主機板晶片位置（組回中心），合體後停到 PSW；這樣手機零件表卡還在時物件不壓卡。
 D_B = (DX + ev("D_X1", 0.0), ev("D_Y1", -1.8), ev("D_D1", 74.0), ev("D_E1", 12))
-PUSH4 = [shot(f"s4:start+{150 + 2 * i}", *D_B, 2) for i in range(int(ev("D_PH", 14)))] + [shot(f"s4:start+{150 + 2 * int(ev("D_PH", 14))}", DX + ev("D_PX", 0.0), ev("D_PY", 0.2), ev("D_PD", 55.0), ev("D_PE", 12), int(ev("D_PDUR", 22)))]
+P4 = 116   # 第 2 鏡起點＝PRE−34（v1 150）
+PUSH4 = [shot(f"s4:start+{P4 + 2 * i}", *D_B, 2) for i in range(int(ev("D_PH", 14)))] + [shot(f"s4:start+{P4 + 2 * int(ev("D_PH", 14))}", DX + ev("D_PX", 0.0), ev("D_PY", 0.2), ev("D_PD", 55.0), ev("D_PE", 12), int(ev("D_PDUR", 22)))]
 P = {}
 P["s4"] = {"zoom": [{"to": "pmic", "at": C, "dur": 1}],
  "pace": {"maxShots": 3, "shotMin": 60},

@@ -13,6 +13,9 @@ if PROFILE == "v9": LIM = {"cps": (0.0, 99.0), "tail": (0.60, 0.80), "atempo_max
 # v9p（12-11 Andy 新規，主控轉；T-3 tech-type-power 起）：配音原速 atempo 1.00（上限 1.12 保留、不准 <1.0）、每幕念完停 1.0 秒再換幕＋下一幕 headSec 0.15 開口
 #   → 念完到下一幕開口 1.00–1.20 秒；字速只記錄；其餘（鏡頭停留、layout-check「步調」）同 v9
 if PROFILE == "v9p": LIM = {"cps": (0.0, 99.0), "tail": (1.00, 1.20), "atempo_max": 1.12}
+# v9q（12-11 Andy 看 T-3 v1：「T-3 速度可以快點」，主控轉）：同一抽錄音整篇 atempo 1.05（只變速不移調）、念完停 0.7 秒再換幕＋下一幕 headSec 0.15 開口
+#   → 念完到下一幕開口 0.65–0.85 秒；atempo 固定 1.05（±0.01）；其餘（字速只記錄、鏡頭停留、layout-check「步調」）同 v9。v9p（原速、停 1.0 秒）保留可切回
+if PROFILE == "v9q": LIM = {"cps": (0.0, 99.0), "tail": (0.65, 0.85), "atempo_max": 1.12, "atempo_fix": (1.04, 1.06)}
 SHOT_MIN, SHOT_MIN_CO = 1.5, 2.0
 slug = sys.argv[1]; at = float(next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--atempo=")), 1.0))
 V = f"videos/{slug}/"; sb = json.load(open(V + "storyboard.json")); sc = json.load(open(V + "script.json")); fps = sb.get("fps", 30)
@@ -21,14 +24,14 @@ chars = sum(len(re.sub(r"[，。？！、；：\s]", "", s.get("narration") or "
 span = (S[-1]["voice"]["endFrame"] - S[0]["voice"]["startFrame"]) / fps; cps = chars / span
 tails = [(S[i + 1]["voice"]["startFrame"] - S[i]["voice"]["endFrame"]) / fps for i in range(len(S) - 1)]
 fails = []
-if PROFILE in ("v9", "v9p"): print(f"  （{PROFILE} 只記錄）含停頓 {cps:.2f} 字/秒")
-if "atempo_fix" in LIM and not LIM["atempo_fix"][0] - 1e-9 <= at <= LIM["atempo_fix"][1] + 1e-9: fails.append(f"atempo {at} 不是固定 1.12（±0.01）")
+if PROFILE in ("v9", "v9p", "v9q"): print(f"  （{PROFILE} 只記錄）含停頓 {cps:.2f} 字/秒")
+if "atempo_fix" in LIM and not LIM["atempo_fix"][0] - 1e-9 <= at <= LIM["atempo_fix"][1] + 1e-9: fails.append(f"atempo {at} 不是固定 {(LIM['atempo_fix'][0] + LIM['atempo_fix'][1]) / 2:.2f}（±0.01）")
 if not LIM["cps"][0] <= cps <= LIM["cps"][1]: fails.append(f"含停頓 {cps:.2f} 字/秒不在 {LIM['cps'][0]}–{LIM['cps'][1]}")
 bad = [round(t, 2) for t in tails if not LIM["tail"][0] - 1e-6 <= t <= LIM["tail"][1] + 1e-6]
 if bad: fails.append(f"念完到下一幕開口不在 {LIM['tail'][0]}–{LIM['tail'][1]} 秒：{bad}")
 if at > LIM["atempo_max"]: fails.append(f"atempo {at} >{LIM['atempo_max']}")
-if PROFILE in ("v7", "v8", "v9", "v9p") and at < 1.0: fails.append(f"atempo {at} <1.0（第 48 條：不准用 atempo 放慢）")
-if PROFILE in ("v7", "v8", "v9", "v9p"):
+if PROFILE in ("v7", "v8", "v9", "v9p", "v9q") and at < 1.0: fails.append(f"atempo {at} <1.0（第 48 條：不准用 atempo 放慢）")
+if PROFILE in ("v7", "v8", "v9", "v9p", "v9q"):
     # 鏡頭＝cue 間距；cue 若 hl=true（同框高亮跟讀）不算換鏡；co=true 為公司卡。末段＝最後一個換鏡 cue 到幕尾（下一幕開口前 0 幀起算，含本幕 holdSec）
     short = []; nshot = 0
     for s0 in sb["scenes"]:
@@ -44,7 +47,7 @@ if PROFILE in ("v7", "v8", "v9", "v9p"):
         nshot += len(ts)
     print(f"  鏡頭（非 hl 的 cue＋幕首）共 {nshot} 段")
     if short: fails.append(f"鏡頭停留不足（一般 ≥{SHOT_MIN}、公司卡 ≥{SHOT_MIN_CO} 秒）{len(short)} 處：{short[:12]}")
-if PROFILE in ("v9", "v9p"):
+if PROFILE in ("v9", "v9p", "v9q"):
     import subprocess
     r = subprocess.run(["node", "scripts/three/layout-check.mjs", slug, "--json"], capture_output=True, text=True)
     try: lc = json.loads(r.stdout.strip().splitlines()[-1])

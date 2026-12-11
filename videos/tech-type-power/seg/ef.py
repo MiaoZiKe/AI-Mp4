@@ -66,15 +66,15 @@ P["s6"] = {"zoom": [{"to": "gate", "at": C, "dur": 1}],
 #   2D 卡 tpw-ef-ana：左「數位：只有 0／1」方波、右「類比：連續變化」平滑曲線；node 起左下「追最先進製程」、右下「不一定要」；exp 起右下換成「設計經驗」＋疊層圖示。
 HS = (H_["X"], env("HY0", "-0.3"), env("HD0", "44"), int(env("HE0", "34"))); HS1 = (HS[0] + 0.2, HS[1] + 0.1, HS[2] - 1.5, HS[3] + 2)
 for k in range(4):
-    at = f"s7:exp{-38 + 5 * k:+d}"
+    at = f"s7:exp{-49 + 5 * k:+d}"   # v2：−38→−49（標籤「設計經驗層層疊」要放滿 60 幀）
     pop(f"hLay{k}", at, 4); arrive(f"hLay{k}", at, 12, rebound=0, dx=3.0)
 # 曲線（示波器底板）exp−20 收起：設計稿接手，「設計經驗」標籤引線不穿底板
-gone("hWave", "s7:exp-20", 6); pop("hPost", "s7:exp-40", 6)
+gone("hWave", "s7:exp-31", 6); pop("hPost", "s7:exp-51", 6)   # v2：exp−20／−40 → −31／−51
 P["s7"] = {"zoom": [{"to": "analog", "at": C, "dur": 1}],
  "shot": cut_drift("start", HS, HS1, 240),
- "run": [run("hPwrOn", "start-2", "s8:start", ramp=4), run("hCurve", "start-2", "exp-20", ramp=6)],
- "labels": [lab("hWave", "連續變化＝類比", "Continuous change = analog", "amber", "cont", "exp-20", xy=[540, 330]),
-            lab("hLay3", "設計經驗層層疊", "Layers of design experience", "amber", "exp-18", "s8:start+1", xy=[540, 330])],
+ "run": [run("hPwrOn", "start-2", "s8:start", ramp=4), run("hCurve", "start-2", "exp-31", ramp=6)],
+ "labels": [lab("hWave", "連續變化＝類比", "Continuous change = analog", "amber", "cont", "exp-31", xy=[540, 330]),
+            lab("hLay3", "設計經驗層層疊", "Layers of design experience", "amber", "exp-29", "s8:start+1", xy=[540, 330])],
  "overlay": [card("s7", "tpw-ef-ana", "數位 0／1 vs 類比連續", "示意", {"cont": "cont", "ana": "ana", "node": "node", "exp": "exp"}, at="start", until="s8:start+1")]}
 
 # ═════ s8 公司卡（rt「立錡」co＋hl、pm「電源管理晶片」）：全幕一鏡不換（第 40 條）═════
@@ -87,25 +87,26 @@ P["s8"] = {"zoom": [{"to": "tw", "at": C, "dur": 1}],
  "run": [run("iPmOn", "start-2", "s9:start", ramp=4)] + [run(a, "start-2", "s9:start", ramp=3) for a in ["iToSoc", "iToMem", "iToCam", "iRet"]],
  # r1 審查：LOGO 卡亮時不要同時有 3D 標籤 → 本幕不放標籤（處理器／記憶體／相機座晶片面印 CPU／RAM／CAM，屬材質）
  "labels": [],
- "overlay": [card("s8", "tpw-ef-co", "立錡：電源管理晶片", "公司官網", {"rt": "rt-2", "pm": "pm"}, at="start+1", until="s9:start+1", logo="logos/richtek.svg")]}
+ "overlay": [card("s8", "tpw-ef-co", "立錡：電源管理晶片", "公司官網", {"rt": "rt-2", "pm": "pm"}, at="start+1", until="s9:start+5", logo="logos/richtek.svg")]}
 
 # ═════ s9 懸念（split「電分好了」、wash「洗衣機」、spin「什麼時候轉」、who「誰在下指令」）═════
 #   3D：洗衣機剖面（正面、右側、頂板半透明）。split 起市電兩條線閃（交流不標方向）、電源燈亮（綠）；spin−32 起前板與滾筒往前滑出（爆炸）露出皮帶與馬達；spin−28 起進水閥、皮帶＋馬達描邊（馬達、滾筒不轉）。
 #   2D 卡 tpw-ef-who：電源 已到 ✓／進水閥 待命／馬達 待命（暫停符號），who 起大問號彈出（完整後到換幕停 ≥1.5 秒）。
 JS = (J_["X"] + 0.6, env("JY0", "3.0"), env("JD0", "51"), int(env("JE0", "22"))); JS1 = (J_["X"] + 0.4, JS[1] + 0.15, JS[2] - 1.6, JS[3] + 2)
-pop("jOlValve", "s9:wash-9", 4); pop("jOlMotor", "s9:wash-9", 4); gone("jOlMotor", "s9:spin-12", 4)
+pop("jOlValve", "s9:wash-23", 4); pop("jOlMotor", "s9:wash-23", 4); gone("jOlMotor", "s9:spin-26", 4)   # v2：wash−9／spin−12 → −23／−26
 # r1 爆炸（③）：拆、標、組回，前板＋門、滾筒沿滾筒軸（斜擺後＝世界方向 (−0.574, 0, 0.819)）往前滑出，露出後方皮帶輪、皮帶、馬達；同一鏡、不換鏡
 JAX = (-0.574, 0.819); JEX = env("JEX", "2.6"); JFX = env("JFX", "3.4")
+# v2（atempo 1.05＋停 0.7 秒，s9 變短）：拆開 wash−23、組回 spin−26、問號 who−19（拆開停 1.03、組好停 1.03、問號彈完到換幕 1.53 秒）；公司卡 s8 收到 s9:start+5（≥3.5 秒），s9 卡 start+4 接手
 # 終審（拆開、組回各停 ≥1 秒）：wash−9 起 16 幀拆開 → 停 1.1 秒（標「進水閥皮帶馬達」）→ spin−12 起 16 幀組回 → 組好停 1.0 秒 → who−8 問號彈出，彈完到換幕 1.5 秒不加新元素
 for lay, k in [("jDrum", JEX), ("jFrontL", JFX)]:
-    move(lay, "s9:wash-9", 16, dx=round(JAX[0] * k, 3), dz=round(JAX[1] * k, 3))
-    move(lay, "s9:spin-12", 16, dx=round(-JAX[0] * k, 3), dz=round(-JAX[1] * k, 3))
+    move(lay, "s9:wash-23", 16, dx=round(JAX[0] * k, 3), dz=round(JAX[1] * k, 3))
+    move(lay, "s9:spin-26", 16, dx=round(-JAX[0] * k, 3), dz=round(-JAX[1] * k, 3))
 P["s9"] = {"zoom": [{"to": "tease", "at": C, "dur": 1}],
  "shot": cut_drift("start", JS, JS1, 205),
  "run": [run("jWire", "split-8", "s10:start", ramp=4), run("jLedOn", "split", "s10:start", ramp=4)],
  # 終審：拆開提早到 wash−9 後，「電已送到」放不滿 60 幀 → 拿掉（2D 卡第一列「電源 已到 ✓」＋電源燈綠已交代）
- "labels": [lab("jMotor", "進水閥皮帶馬達", "Valve, belt, motor: standby", "amber", "wash-9", "spin+4", xy=[345, 330])],
- "overlay": [card("s9", "tpw-ef-who", "電到了，誰下指令？", "示意", {"split": "split", "wash": "wash", "spin": "spin", "who": "who-8"}, at="start", until="s10:start+1")]}
+ "labels": [lab("jMotor", "進水閥皮帶馬達", "Valve, belt, motor: standby", "amber", "wash-23", "spin-10", xy=[345, 330])],
+ "overlay": [card("s9", "tpw-ef-who", "電到了，誰下指令？", "示意", {"split": "split", "wash": "wash", "spin": "spin", "who": "who-19"}, at="start+4", until="s10:start+1")]}
 
 # ═════ s10 CTA（kw、send、next、mcu）：控制板上電源晶片已分好電（電流點到微控制器、繼電器），next 起微控制器描邊＋閃＝下一集 ═════
 KS = (K_["X"], env("KY0", "-2.8"), env("KD0", "53"), int(env("KE0", "56"))); KS1 = (KS[0] + 0.3, KS[1] + 0.1, KS[2] - 1.4, KS[3] + 1)

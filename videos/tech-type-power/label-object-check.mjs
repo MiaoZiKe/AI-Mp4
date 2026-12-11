@@ -65,7 +65,8 @@ if (args.includes("--gap")) {
     if (bad) { if (!cur) cur = { f0: f, f1: f, max: gap }; cur.f1 = f; cur.max = Math.max(cur.max, gap); } else if (cur) { runs.push(cur); cur = null; }
   }
   if (cur) runs.push(cur);
-  for (const r of runs) { const n = r.f1 - r.f0 + STEP; if (n >= GN) { nBad++; console.log(`✖ [頁首空白] 第 ${r.f0}–${r.f1} 幀（${(r.f0 / 30).toFixed(2)}–${(r.f1 / 30).toFixed(2)} 秒）：內容區頂端 y${GT} 到最高內容空白最多 ${r.max}px（${((r.max / H) * 100).toFixed(1)}%；門檻 全部內容 ${GM * 100}%／只看物件 ${OBJ_MAX * 100}%）`); } }
+  for (const r of runs) { const n = Math.min(r.f1 + STEP, F1) - r.f0; if (n >= GN)   // v2：最後一段不算到片尾之後（每 3 幀取樣時，片尾 13 幀會被算成 15 幀）
+    { nBad++; console.log(`✖ [頁首空白] 第 ${r.f0}–${r.f1} 幀（${(r.f0 / 30).toFixed(2)}–${(r.f1 / 30).toFixed(2)} 秒）：內容區頂端 y${GT} 到最高內容空白最多 ${r.max}px（${((r.max / H) * 100).toFixed(1)}%；門檻 全部內容 ${GM * 100}%／只看物件 ${OBJ_MAX * 100}%）`); } }
   console.log(`${nBad ? "✖" : "✔"} 頁首空白 ${nBad} 段（第 ${F0}–${F1} 幀，每 ${STEP} 幀，門檻 ${GM * 100}%、連續 ≥${GN} 幀）`);
   process.exit(nBad ? 1 : 0);
 }
