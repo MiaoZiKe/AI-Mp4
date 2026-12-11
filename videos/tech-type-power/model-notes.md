@@ -1,6 +1,6 @@
 # tech-type-power model 速查（gen-model.mjs 產生，勿手改）
 
-零件 33、層 22、動作 11、錨點 11。
+零件 107、層 38、動作 15、錨點 11。
 
 ## a｜s1 開場（佔位）（段 ab）
 - layers：aFloor、aBox
@@ -20,23 +20,17 @@
 - anchors：cBox
 - info.C：{"X":200,"CY":4}
 
-## d｜s4 手機爆炸（佔位）（段 cd）
-- layers：dFloor、dBox
-- actions：dGlow
-- anchors：dBox
-- info.D：{"X":500,"CY":4}
+## d｜s4 手機爆炸圖（3 組）（段 cd）
+- layers：dFloor、dScr、dBoard、dShield、dBatt、dBack、dOlBack、dOlScr、dOlBatt、dOlBoard、dOlShield
+- actions：dHiCase、dHiBatt、dHiBoard、dPmicOn
+- anchors：dPmic
+- info.D：{"X":500,"DXP":{"dScr":-2,"dBoard":-1,"dShield":0,"dBatt":1,"dBack":2},"DG":2.6,"YAW":50,"OL":{"dOlBack":"dBack","dOlScr":"dScr","dOlBatt":"dBatt","dOlBoard":"dBoard","dOlShield":"dShield"}}
 
-## e｜s4 封裝爆炸（佔位，尚未用）（段 cd）
-- layers：eFloor、eBox
-- actions：eGlow
-- anchors：eBox
-- info.E：{"X":600,"CY":4}
-
-## f｜s5 降壓電路（佔位）（段 cd）
-- layers：fFloor、fBox
-- actions：fGlow
-- anchors：fBox
-- info.F：{"X":700,"CY":4}
+## e｜s5 電源管理晶片封裝爆炸圖（2 組）（段 cd）
+- layers：eFloor、eBall、eSub、eBump、eDie、eMold、eOlMold、eOlDie、eOlBump、eOlSub、eOlBall
+- actions：eHiTop、eHiBase、eWarm
+- anchors：eMold、eSub
+- info.E：{"X":600,"EXP":{"eBall":-2,"eSub":-1,"eBump":0,"eDie":1,"eMold":2},"DG":1.1,"YAW":50,"OL":{"eOlMold":"eMold","eOlDie":"eDie","eOlBump":"eBump","eOlSub":"eSub","eOlBall":"eBall"}}
 
 ## g｜s6 晶粒分區（佔位）（段 ef）
 - layers：gFloor、gBox
