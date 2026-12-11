@@ -27,7 +27,9 @@
   "model": "gemini-2.5-flash-preview-tts",
   "mode": "take",
   "profile": "tech-b",
-  "_說明": "本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
+  "_說明": "本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求",
+  "styleText": "用台灣人平常講話的口音，不兒化，但捲舌音（ㄓㄔㄕㄖ）一定要念清楚、不可念成ㄗㄘㄙ，語氣溫和親切，像在跟一個好奇的朋友解說，問句自然上揚，講到答案時肯定一點，語速稍快、不拖尾音，直接說：",
+  "styleMode": "prefix"
  },
  "hud": {
   "levels": [
@@ -207,21 +209,13 @@
       "at": "start-30",
       "dur": 1,
       "x": 600,
-      "y": 1.6,
-      "d": 30.0,
-      "elev": 24
-     },
-     {
-      "at": "start",
-      "dur": 60,
-      "x": 600,
       "y": 1.7,
       "d": 27.0,
       "elev": 24
      },
      {
-      "at": "mass-6",
-      "dur": 20,
+      "at": "start-28",
+      "dur": 200,
       "x": 600,
       "y": 9.4,
       "d": 84.0,
@@ -1189,7 +1183,7 @@
      },
      {
       "layer": "pFloor",
-      "at": "s5:voice-4",
+      "at": "s5:voice-2",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 8
@@ -1203,7 +1197,7 @@
      },
      {
       "layer": "pBase",
-      "at": "s5:voice-4",
+      "at": "s5:voice-2",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 8
@@ -1217,7 +1211,7 @@
      },
      {
       "layer": "pChuck",
-      "at": "s5:voice-4",
+      "at": "s5:voice-2",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 8
@@ -1231,7 +1225,7 @@
      },
      {
       "layer": "pFrame",
-      "at": "s5:voice-4",
+      "at": "s5:voice-2",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 8
@@ -1245,7 +1239,7 @@
      },
      {
       "layer": "pNeedle",
-      "at": "s5:voice-4",
+      "at": "s5:voice-2",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 8
@@ -1259,7 +1253,7 @@
      },
      {
       "layer": "pPCB",
-      "at": "s5:voice-4",
+      "at": "s5:voice-2",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 8
@@ -1273,7 +1267,7 @@
      },
      {
       "layer": "pStiff",
-      "at": "s5:voice-4",
+      "at": "s5:voice-2",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 8
@@ -1287,7 +1281,7 @@
      },
      {
       "layer": "pTester",
-      "at": "s5:voice-4",
+      "at": "s5:voice-2",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 8
@@ -1301,7 +1295,7 @@
      },
      {
       "layer": "pOkOff",
-      "at": "s5:voice-4",
+      "at": "s5:voice-2",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 8
@@ -1315,7 +1309,7 @@
      },
      {
       "layer": "pOk",
-      "at": "s5:voice-4",
+      "at": "s5:voice-2",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 8
@@ -1329,7 +1323,7 @@
      },
      {
       "layer": "pTHead",
-      "at": "s5:voice-4",
+      "at": "s5:voice-2",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 8
@@ -1337,7 +1331,7 @@
      {
       "layer": "rFloor",
       "at": "s1:start-40",
-      "until": "s5:voice-8",
+      "until": "s5:voice-12",
       "opacity": 0,
       "dur": 8
      },
@@ -1351,7 +1345,7 @@
      {
       "layer": "rBase",
       "at": "s1:start-40",
-      "until": "s5:voice-8",
+      "until": "s5:voice-12",
       "opacity": 0,
       "dur": 8
      },
@@ -1365,7 +1359,7 @@
      {
       "layer": "rLit",
       "at": "s1:start-40",
-      "until": "s5:voice-8",
+      "until": "s5:voice-12",
       "opacity": 0,
       "dur": 8
      },
@@ -1379,7 +1373,7 @@
      {
       "layer": "rLitS",
       "at": "s1:start-40",
-      "until": "s5:voice-8",
+      "until": "s5:voice-12",
       "opacity": 0,
       "dur": 8
      },
@@ -1393,7 +1387,7 @@
      {
       "layer": "rFoupL",
       "at": "s1:start-40",
-      "until": "s5:voice-8",
+      "until": "s5:voice-12",
       "opacity": 0,
       "dur": 8
      },
@@ -1407,7 +1401,7 @@
      {
       "layer": "rFoup",
       "at": "s1:start-40",
-      "until": "s5:voice-8",
+      "until": "s5:voice-12",
       "opacity": 0,
       "dur": 8
      },
@@ -1421,7 +1415,7 @@
      {
       "layer": "rCrate",
       "at": "s1:start-40",
-      "until": "s5:voice-8",
+      "until": "s5:voice-12",
       "opacity": 0,
       "dur": 8
      },
@@ -1435,7 +1429,7 @@
      {
       "layer": "rSvc",
       "at": "s1:start-40",
-      "until": "s5:voice-8",
+      "until": "s5:voice-12",
       "opacity": 0,
       "dur": 8
      },
@@ -1449,7 +1443,7 @@
      {
       "layer": "rBelt",
       "at": "s1:start-40",
-      "until": "s5:voice-8",
+      "until": "s5:voice-12",
       "opacity": 0,
       "dur": 8
      },
@@ -3930,41 +3924,41 @@
      {
       "layer": "mLid",
       "at": "s3:voice-16",
-      "until": "s3:voice+120",
+      "until": "s3:voice+148",
       "dur": 8,
       "dy": 2
      },
      {
       "layer": "mQtz",
       "at": "s3:voice-16",
-      "until": "s3:voice+120",
+      "until": "s3:voice+148",
       "dur": 8,
       "dy": 2
      },
      {
       "layer": "mLid",
-      "at": "s3:voice+27",
-      "until": "s3:voice+120",
+      "at": "s3:voice+0",
+      "until": "s3:voice+148",
       "dur": 8,
       "dy": 2.6
      },
      {
       "layer": "mQtz",
-      "at": "s3:voice+27",
-      "until": "s3:voice+120",
+      "at": "s3:voice+0",
+      "until": "s3:voice+148",
       "dur": 8,
       "dy": 1
      },
      {
       "layer": "mBody",
-      "at": "s3:voice+72",
-      "until": "s3:voice+120",
+      "at": "s3:voice+74",
+      "until": "s3:voice+148",
       "dur": 8,
       "dy": 1.6
      },
      {
       "layer": "mRFx",
-      "at": "s3:voice+121",
+      "at": "s3:voice+149",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
@@ -3972,14 +3966,14 @@
      {
       "layer": "mPlasma",
       "at": "s1:start-40",
-      "until": "s3:plasma-4",
+      "until": "s3:plasma+4",
       "opacity": 0,
       "dur": 2
      },
      {
       "layer": "mIon",
       "at": "s1:start-40",
-      "until": "s3:plasma-4",
+      "until": "s3:plasma+4",
       "opacity": 0,
       "dur": 2
      },
@@ -4372,7 +4366,7 @@
       "layer": "pTHead",
       "at": "s4:ship+2",
       "dur": 8,
-      "opacity": 0.6
+      "opacity": 0.75
      },
      {
       "layer": "pChuck",
@@ -4636,14 +4630,14 @@
      {
       "layer": "tScrOn",
       "at": "s1:start-40",
-      "until": "s9:start+108",
+      "until": "s9:start+98",
       "opacity": 0,
       "dur": 24
      },
      {
       "layer": "tScreen",
       "at": "s8:diff-14",
-      "until": "s9:start+100",
+      "until": "s9:start+90",
       "dur": 6,
       "dy": 2.4,
       "dz": -3.4
@@ -4651,7 +4645,7 @@
      {
       "layer": "tScrOn",
       "at": "s8:diff-14",
-      "until": "s9:start+100",
+      "until": "s9:start+90",
       "dur": 6,
       "dy": 2.4,
       "dz": -3.4
@@ -4659,7 +4653,7 @@
      {
       "layer": "tBatt",
       "at": "s8:diff-14",
-      "until": "s9:start+100",
+      "until": "s9:start+90",
       "dur": 6,
       "dy": 0.9,
       "dx": 3.8
@@ -4667,14 +4661,14 @@
      {
       "layer": "tBoard",
       "at": "s8:diff-14",
-      "until": "s9:start+100",
+      "until": "s9:start+90",
       "dur": 6,
       "dy": 0.8
      },
      {
       "layer": "tSoC",
       "at": "s8:diff-14",
-      "until": "s9:start+100",
+      "until": "s9:start+90",
       "dur": 6,
       "dy": 0.8
      }
@@ -4856,25 +4850,12 @@
     ],
     "labels": [
      {
-      "part": "lSrc",
-      "text": "光源",
-      "en": "Light source",
+      "part": "lMask",
+      "text": "光源＋光罩台",
+      "en": "Source + reticle",
       "color": "amber",
       "at": "start+18",
-      "until": "start+63",
-      "cut": true,
-      "xy": [
-       250,
-       300
-      ]
-     },
-     {
-      "part": "lMask",
-      "text": "光罩台＋光罩",
-      "en": "Reticle stage + mask",
-      "color": "blue",
-      "at": "start+66",
-      "until": "start+111",
+      "until": "start+80",
       "cut": true,
       "xy": [
        289,
@@ -4882,28 +4863,15 @@
       ]
      },
      {
-      "part": "lLens",
-      "text": "投影鏡組",
-      "en": "Projection lens",
-      "color": "amber",
-      "at": "start+111",
-      "until": "start+156",
-      "cut": true,
-      "xy": [
-       250,
-       660
-      ]
-     },
-     {
       "part": "lStage",
-      "text": "晶圓台",
-      "en": "Wafer stage",
+      "text": "鏡組＋晶圓台",
+      "en": "Lens + wafer stage",
       "color": "coral",
-      "at": "start+168",
-      "until": "start+213",
+      "at": "start+86",
+      "until": "start+150",
       "cut": true,
       "xy": [
-       200,
+       290,
        302
       ]
      }
@@ -5021,7 +4989,7 @@
       "elev": 16
      },
      {
-      "at": "voice+70",
+      "at": "voice+76",
       "dur": 100,
       "x": 682.0,
       "y": 2.2,
@@ -5032,91 +5000,91 @@
     "run": [
      {
       "id": "mPJit0",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mPJit1",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mPJit2",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mPJit3",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mPJit4",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mPJit5",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mPFlick",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mIon0",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mIon1",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mIon2",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mIon3",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mIon4",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mIon5",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mIon6",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
      {
       "id": "mIon7",
-      "at": "plasma-4",
+      "at": "plasma+4",
       "ramp": 3,
       "until": "s4:start"
      },
@@ -5250,11 +5218,11 @@
     "labels": [
      {
       "part": "mLid",
-      "text": "上蓋＋射頻線圈",
-      "en": "Lid + RF coil",
+      "text": "上蓋＋石英窗",
+      "en": "Lid + quartz",
       "color": "amber",
-      "at": "voice-4",
-      "until": "voice+41",
+      "at": "voice+14",
+      "until": "voice+74",
       "cut": true,
       "xy": [
        282,
@@ -5262,42 +5230,16 @@
       ]
      },
      {
-      "part": "mQtz",
-      "text": "石英窗",
-      "en": "Quartz window",
-      "color": "blue",
-      "at": "voice+41",
-      "until": "voice+86",
-      "cut": true,
-      "xy": [
-       216,
-       560
-      ]
-     },
-     {
-      "part": "mChuck",
-      "text": "靜電吸盤＋聚焦環",
-      "en": "E-chuck + focus ring",
-      "color": "coral",
-      "at": "voice+86",
-      "until": "voice+131",
-      "cut": true,
-      "xy": [
-       308,
-       1010
-      ]
-     },
-     {
       "part": "mBody",
-      "text": "腔體",
-      "en": "Chamber",
+      "text": "腔體＋吸盤",
+      "en": "Chamber + chuck",
       "color": "blue",
-      "at": "voice+131",
-      "until": "voice+176",
+      "at": "voice+88",
+      "until": "voice+148",
       "cut": true,
       "xy": [
-       216,
-       720
+       300,
+       1010
       ]
      }
     ],
@@ -5475,21 +5417,21 @@
      },
      {
       "id": "pPogoGlow",
-      "at": "voice+48",
+      "at": "voice",
       "ramp": 12,
-      "until": "voice+93"
+      "until": "voice+75"
      },
      {
       "id": "pNdlGlow",
       "at": "test+24",
       "ramp": 12,
-      "until": "test+69"
+      "until": "test+86"
      },
      {
       "id": "pStiffGlow",
       "at": "voice",
       "ramp": 12,
-      "until": "voice+45"
+      "until": "voice+75"
      },
      {
       "id": "pPogoGlow",
@@ -5500,25 +5442,12 @@
     ],
     "labels": [
      {
-      "part": "pStiff",
-      "text": "補強框",
-      "en": "Stiffener",
-      "color": "amber",
-      "at": "voice",
-      "until": "voice+45",
-      "cut": true,
-      "xy": [
-       420,
-       218
-      ]
-     },
-     {
       "part": "pPCB",
-      "text": "電路板",
-      "en": "Probe card PCB",
+      "text": "補強框＋電路板",
+      "en": "Stiffener + PCB",
       "color": "blue",
-      "at": "voice+48",
-      "until": "voice+93",
+      "at": "voice",
+      "until": "voice+75",
       "cut": true,
       "xy": [
        420,
@@ -5527,28 +5456,15 @@
      },
      {
       "part": "pNeedle",
-      "text": "探針",
-      "en": "Probe needles",
+      "text": "探針＋焊墊",
+      "en": "Needles + pads",
       "color": "coral",
       "at": "test+24",
-      "until": "test+69",
+      "until": "test+86",
       "cut": true,
       "xy": [
-       216,
-       700
-      ]
-     },
-     {
-      "part": "pChuck",
-      "text": "晶粒焊墊",
-      "en": "Die pads",
-      "color": "blue",
-      "at": "test+72",
-      "until": "test+117",
-      "cut": true,
-      "xy": [
-       216,
-       860
+       230,
+       500
       ]
      }
     ],
@@ -5663,16 +5579,8 @@
     ],
     "shot": [
      {
-      "at": "voice-1",
+      "at": "voice-3",
       "dur": 1,
-      "x": 760.8,
-      "y": -3.0,
-      "d": 33.0,
-      "elev": 46
-     },
-     {
-      "at": "voice+50",
-      "dur": 60,
       "x": 761.0,
       "y": -3.4,
       "d": 35.0,
@@ -5794,7 +5702,7 @@
       "at": "start",
       "dur": 50,
       "x": 762.0,
-      "y": -3.5,
+      "y": -3.6,
       "d": 37.0,
       "elev": 42
      },
@@ -5802,7 +5710,7 @@
       "at": "svc-10",
       "dur": 30,
       "x": 763.0,
-      "y": -3.4,
+      "y": -4.6,
       "d": 37.0,
       "elev": 38
      }
@@ -5924,7 +5832,7 @@
     ],
     "shot": [
      {
-      "at": "start-1",
+      "at": "start",
       "dur": 1,
       "x": 767.4,
       "y": -3.0,
@@ -6027,7 +5935,7 @@
     ],
     "shot": [
      {
-      "at": "voice-1",
+      "at": "voice-3",
       "dur": 1,
       "x": 761.5,
       "y": -4.4,
@@ -6035,20 +5943,12 @@
       "elev": 44
      },
      {
-      "at": "diff-8",
+      "at": "diff-6",
       "dur": 1,
       "x": 801.2,
       "y": -1.0,
       "d": 34.0,
       "elev": 30
-     },
-     {
-      "at": "diff+37",
-      "dur": 120,
-      "x": 800.6,
-      "y": -1.0,
-      "d": 33.0,
-      "elev": 34
      }
     ],
     "run": [
@@ -6068,34 +5968,21 @@
       "id": "tSoCGlow",
       "at": "phone",
       "ramp": 12,
-      "until": "s9:start+100"
+      "until": "s9:start+90"
      }
     ],
     "labels": [
      {
-      "part": "tBoard",
-      "text": "主機板",
-      "en": "Mainboard",
-      "color": "blue",
-      "at": "diff+10",
-      "until": "diff+55",
-      "cut": true,
-      "xy": [
-       820,
-       880
-      ]
-     },
-     {
       "part": "tSoC",
-      "text": "手機主晶片",
-      "en": "Phone main chip",
+      "text": "主機板＋主晶片",
+      "en": "Board + main chip",
       "color": "amber",
-      "at": "diff+58",
-      "until": "diff+103",
+      "at": "diff-5",
+      "until": "diff+75",
       "cut": true,
       "xy": [
-       800,
-       880
+       740,
+       960
       ]
      }
     ],
@@ -6188,7 +6075,7 @@
       "elev": 28
      },
      {
-      "at": "start+100",
+      "at": "start+90",
       "dur": 6,
       "x": 800.2,
       "y": -2.8,
@@ -6199,32 +6086,19 @@
     "run": [
      {
       "id": "tDotGlow",
-      "at": "start+112",
+      "at": "start+102",
       "ramp": 12,
       "until": "s10:start+300"
      }
     ],
     "labels": [
      {
-      "part": "tScreen",
-      "text": "螢幕",
-      "en": "Screen",
-      "color": "blue",
-      "at": "start+2",
-      "until": "start+47",
-      "cut": true,
-      "xy": [
-       840,
-       330
-      ]
-     },
-     {
       "part": "tBatt",
-      "text": "電池",
-      "en": "Battery",
+      "text": "螢幕＋電池",
+      "en": "Screen + battery",
       "color": "coral",
-      "at": "start+50",
-      "until": "start+95",
+      "at": "voice",
+      "until": "voice+70",
       "cut": true,
       "xy": [
        820,
