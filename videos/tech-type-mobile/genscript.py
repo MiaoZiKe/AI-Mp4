@@ -154,8 +154,7 @@ P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
         + [run(a_, f"all-{TRAVEL - 9 * k}" if TRAVEL - 9 * k > 0 else f"all+{9 * k - TRAVEL}", "s2:start", 6) for k, (a_, _) in enumerate(SIG)]
         + [run(h_, f"all+{9 * k}", "s2:start", 4) for k, (_, h_) in enumerate(SIG)]
         + [run("aPowBatt", "phone+14", "s2:start", 6), run("aPowPmic", "phone+24", "s2:start", 6), run("aHitPmic", "phone+32", "s2:start", 4)],
- "labels": [lab("aSoc", "主晶片（示意）", "SoC + memory on top", "amber", "done-3", "phone+19", xy=[LX, LY]),
-            lab("aPmic", "PMIC（示意）", "Power IC", "amber", "phone+26", "s2:start-3", xy=[PX, PY])],
+ "labels": [lab("aSoc", "主晶片＋PMIC（示意）", "SoC + power IC (PMIC)", "amber", "done-3", "s2:start-3", xy=[LX + 80, LY])],   # 配音後 s1 只剩 98 幀，兩張各 ≥1.5 秒放不下 → 照 A 審查建議併成一張
  "overlay": [{"type": "legend", "at": "phone", "until": "s2:start-6", "avoid": False, "x": GX, "y": GY, "cols": 1, "colW": 110, "size": 30,
               "items": [{"text": "資料", "swatch": "sigC"}, {"text": "電", "swatch": "powC"}]}]}
 
@@ -183,9 +182,9 @@ P["s2"] = {"zoom": [{"to": "soc", "at": "start-10", "dur": 1}],   # 鉤子大字
  "shot": [shot("start", AX + BX_, BY_, BD_, 38, 20), shot("net-6", AX + BX_, 2.0, BD_ * 0.85, 46, 30), shot("one+8", AX + BX_, BY_, BD_ * 0.82, 38, 30)],
  "run": [run("aSocGlow", "start", "s3:desk"), run("aSocWave", "one", "s3:start", 10)]
         + [run(h_, f"{c_}+14", "s3:start", 4) for h_, c_ in [("aHitDisp", "screen"), ("aHitCam", "cam"), ("aHitRf", "net"), ("aHitUfs", "calc")]],
- "labels": [lab("aBack", "背蓋", "Back cover", "amber", "start+11", "start+56", xy=[LBX, LB1]),
-            lab("aBoard", "主機板＋電池", "Board + battery", "amber", "start+62", "start+107", xy=[LBX + 52, LB2]),
-            lab("aFrame", "中框", "Mid-frame", "amber", "start+113", "s3:start+4", xy=[LBX, LB3])],
+ "labels": [lab("aBack", "背蓋", "Back cover", "amber", "start+4", "start+49", xy=[LBX, LB1]),
+            lab("aBoard", "主機板＋電池", "Board + battery", "amber", "start+55", "start+100", xy=[LBX + 52, LB2]),
+            lab("aFrame", "中框", "Mid-frame", "amber", "start+106", "s3:start+4", xy=[LBX, LB3])],
  "overlay": []}
 DXS, DYS, DDS = float(os.environ.get("DX3", "0")), float(os.environ.get("DY3", "-4.6")), float(os.environ.get("DD3", "62"))
 DIE = INFO["D"]["X"]
@@ -212,8 +211,8 @@ P["s4"] = {"zoom": [{"to": "shelf", "at": CC, "dur": 1}],
  "shot": [shot("start-2", PXS, CY, CD, CE, 1), shot("stack-11", PXS, CY2, CD * CK2, CE + 6, 12)],   # s4 一開場直接切到 PoP 站（不留空過場）
  "run": RW,
  "labels": [lab("pDram", "記憶體封裝＋邊緣錫球", "Memory package + edge balls", "amber", "start", "stack-11", xy=[540, LC3]),
-            lab("pSoc", "主晶片封裝（剖面）", "SoC package, cut view", "amber", "start+51", "start+96", xy=[620, LC1]),
-            lab("pBump", "凸塊＋填膠（示意）", "Bumps + underfill", "amber", "start+102", "start+147", xy=[540, LC1])],
+            lab("pSoc", "主晶片封裝（剖面）", "SoC package, cut view", "amber", "stack-5", "stack+40", xy=[620, LC1]),
+            lab("pBump", "凸塊＋填膠（示意）", "Bumps + underfill", "amber", "stack+46", "stack+91", xy=[540, LC1])],
  "overlay": [{"type": "legend", "at": "stack+8", "until": "s5:start-2", "avoid": False, "x": 70, "y": 360, "cols": 2, "colW": 110, "size": 30, "items": [{"text": "讀", "swatch": "readC"}, {"text": "寫", "swatch": "writeC"}]},
              sec("tm-shelf", "mem", "s5:start", "書架＝記憶體疊在主晶片上", "比喻", y=1141, h=255, t={"mem": "mem", "stack": "stack", "shelf": "shelf"})]}
 
@@ -261,8 +260,7 @@ P["s6"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
          run("hHotVc", "hot+12", "slow+24", 6), run("hHotFr", "hot+18", "slow+12", 8), run("hHotCase", "hot+24", "slow+12", 8),
          run("hVapL", "hot+12", "s7:start", 6), run("hVapR", "hot+12", "s7:start", 6), run("hLiqL", "hot+18", "s7:start", 6), run("hLiqR", "hot+18", "s7:start", 6),
          run("hNeedleDown", "slow", None, 20)] + [run(f"hAir{k_}", f"hot+{28 + 3 * k_}", "s7:start", 8) for k_ in range(5)],
- "labels": [lab("hSoc", "主晶片（熱源）", "Main chip: heat source", "amber", "work+38", "work+83", xy=[540, LE6]),
-            lab("hVc", "均溫板（示意）", "Vapor chamber", "amber", "work+89", "work+134", xy=[540, LE6])],
+ "labels": [lab("hVc", "主晶片熱→均溫板（示意）", "Chip heat into vapor chamber", "amber", "work+36", "s7:start-3", xy=[540, LE6])],   # 配音後 s6 示意卡收掉到換幕只剩 86 幀，兩張各 ≥1.5 秒放不下 → 併成一張
  "overlay": [sec("tm-circuit", "start-2", CUT6, "電從電池進來，分成好幾路", "示意電路圖", y=330, h=800,
                  t={"in": "in", "split": "split", "low": "split+22", "work": "work", "nf": "work+20"}),
              {"type": "legend", "at": "hot+14", "until": "s7:start-5", "avoid": False, "x": 70, "y": LG6, "cols": 3, "colW": 150, "size": 30,
@@ -278,9 +276,9 @@ P["s7"] = {"zoom": [{"to": "modem", "at": CC, "dur": 1}],
  "run": [run("wLampOn", "bs", "bs+20", 4), run("wLitMdm", "modem", "s8:start", 6), run("wData", "modem+6", "s8:start", 6), run("wLitRf", "modem+27", "s8:start", 6), run("wLitPa", "modem+57", "s8:start", 6),
          run("wLitAnt", "wave", "s8:start", 6), run("wWave", "wave", "s8:start", 6), run("wLampOn", "wave+26", "s8:start", 4), run("wBack", "wave+30", "s8:start", 6),
          run("wIcons", "call", "s8:start", 6), run("wIconNet", "net", "s8:start", 6)],
- "labels": [lab("wMdm", "數據機（示意）", "Modem (baseband)", "amber", "modem+1", "modem+46", xy=[280, LF7]),
-            lab("wRf", "射頻＋功率放大", "RF + power amp", "amber", "modem+52", "modem+97", xy=[300, LF7]),
-            lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+103", "modem+148", xy=[700, 470])],
+ "labels": [lab("wMdm", "數據機（示意）", "Modem (baseband)", "amber", "modem-4", "modem+41", xy=[280, LF7]),
+            lab("wRf", "射頻＋功率放大", "RF + power amp", "amber", "modem+47", "modem+92", xy=[300, LF7]),
+            lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+98", "s8:start-3", xy=[700, 470])],
  "overlay": [{"type": "legend", "at": "wave+30", "until": "s8:start-2", "avoid": False, "x": 418, "y": LF7 - 10, "cols": 2, "colW": 280, "size": 30, "cut": True,
               "items": [{"text": "上傳（手機→塔）", "swatch": "upC2"}, {"text": "下傳（塔→手機）", "swatch": "downC2"}]},
              # G 前加註（F 第 3 輪結構審查）：電波其實四面擴散，畫面只畫朝塔的一段

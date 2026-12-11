@@ -318,27 +318,14 @@
     "labels": [
      {
       "part": "aSoc",
-      "text": "主晶片（示意）",
-      "en": "SoC + memory on top",
+      "text": "主晶片＋PMIC（示意）",
+      "en": "SoC + power IC (PMIC)",
       "color": "amber",
       "at": "done-3",
-      "until": "phone+19",
-      "cut": true,
-      "xy": [
-       300,
-       1345
-      ]
-     },
-     {
-      "part": "aPmic",
-      "text": "PMIC（示意）",
-      "en": "Power IC",
-      "color": "amber",
-      "at": "phone+26",
       "until": "s2:start-3",
       "cut": true,
       "xy": [
-       300,
+       380,
        1345
       ]
      }
@@ -1053,8 +1040,8 @@
       "text": "背蓋",
       "en": "Back cover",
       "color": "amber",
-      "at": "start+11",
-      "until": "start+56",
+      "at": "start+4",
+      "until": "start+49",
       "cut": true,
       "xy": [
        200,
@@ -1066,8 +1053,8 @@
       "text": "主機板＋電池",
       "en": "Board + battery",
       "color": "amber",
-      "at": "start+62",
-      "until": "start+107",
+      "at": "start+55",
+      "until": "start+100",
       "cut": true,
       "xy": [
        252,
@@ -1079,7 +1066,7 @@
       "text": "中框",
       "en": "Mid-frame",
       "color": "amber",
-      "at": "start+113",
+      "at": "start+106",
       "until": "s3:start+4",
       "cut": true,
       "xy": [
@@ -1463,8 +1450,8 @@
       "text": "主晶片封裝（剖面）",
       "en": "SoC package, cut view",
       "color": "amber",
-      "at": "start+51",
-      "until": "start+96",
+      "at": "stack-5",
+      "until": "stack+40",
       "cut": true,
       "xy": [
        620,
@@ -1476,8 +1463,8 @@
       "text": "凸塊＋填膠（示意）",
       "en": "Bumps + underfill",
       "color": "amber",
-      "at": "start+102",
-      "until": "start+147",
+      "at": "stack+46",
+      "until": "stack+91",
       "cut": true,
       "xy": [
        540,
@@ -1958,25 +1945,12 @@
     ],
     "labels": [
      {
-      "part": "hSoc",
-      "text": "主晶片（熱源）",
-      "en": "Main chip: heat source",
-      "color": "amber",
-      "at": "work+38",
-      "until": "work+83",
-      "cut": true,
-      "xy": [
-       540,
-       1180
-      ]
-     },
-     {
       "part": "hVc",
-      "text": "均溫板（示意）",
-      "en": "Vapor chamber",
+      "text": "主晶片熱→均溫板（示意）",
+      "en": "Chip heat into vapor chamber",
       "color": "amber",
-      "at": "work+89",
-      "until": "work+134",
+      "at": "work+36",
+      "until": "s7:start-3",
       "cut": true,
       "xy": [
        540,
@@ -2194,8 +2168,8 @@
       "text": "數據機（示意）",
       "en": "Modem (baseband)",
       "color": "amber",
-      "at": "modem+1",
-      "until": "modem+46",
+      "at": "modem-4",
+      "until": "modem+41",
       "cut": true,
       "xy": [
        280,
@@ -2207,8 +2181,8 @@
       "text": "射頻＋功率放大",
       "en": "RF + power amp",
       "color": "amber",
-      "at": "modem+52",
-      "until": "modem+97",
+      "at": "modem+47",
+      "until": "modem+92",
       "cut": true,
       "xy": [
        300,
@@ -2220,8 +2194,8 @@
       "text": "天線（示意）",
       "en": "Antenna",
       "color": "amber",
-      "at": "modem+103",
-      "until": "modem+148",
+      "at": "modem+98",
+      "until": "s8:start-3",
       "cut": true,
       "xy": [
        700,
