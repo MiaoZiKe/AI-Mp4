@@ -27,3 +27,13 @@
 | 9 | 下載成品，驗：md5、秒數、撕裂幀 0、無聲 >1 秒 0、奇偶、響度；抽格對照封面與 s1 原句 | 只交整支有旁白的影片＋HTML 報告 |
 
 注意：段落 H（s9–s11）在 claude/tech-type-mobile-h 平行製作；兩支合併時 script.json、timeline.json、storyboard.json 以「H 合進來後重跑 genscript＋步驟 2」為準，不手動合 JSON。
+
+## 12-11 配音紀錄（建模／製作工程師）
+- 台北 12:58 用 tts-pitch-take.sh 整支稿配音 1 次（HTTP 200）。額度：錄前這一輪已用 0、估計剩 10；錄後已用 1、估計剩 9。
+- 原始錄音已在 git：videos/tech-type-mobile/take/take-20261211-045912-f0146.3.orig.wav（commit 40eeb22）。f0 中位數 146.3 Hz、IQR 74.1，原長 56.29 秒。
+- 對齊用 atempo 1.10（`run-v8.sh post --take=out/tech-type-mobile-take.orig.wav --atempo=1.10 --allow-pitch`）。make-tech 的音高門檻還是舊的 115–135 Hz，Andy 12-07 已改成 110–150 Hz，所以加 --allow-pitch。
+- 加速後：含停頓 4.77 字/秒（v8 規定 4.55–4.85，合格）；念完到換幕 0.67–0.77 秒（合格）；全片 58.8 秒。
+- 沒過的項目：
+  1. s1 要念到 3.37 秒才念完，目標 ≤3.0 秒（s1 第一句 17 字）。
+  2. pace-check 的鏡頭停留項：s8 開頭到「聯發科」只有 0.90 秒，規定 ≥1.5 秒。公司卡規定念到才亮，兩條規則互相衝突，待定。
+  3. asr-gate 擋下 s4：錯字率 24%，上限 22%。自由解碼掉了幾個「yi」音（記憶、一顆、一層），疑似解碼器漏解，要人耳確認。依指示不重錄。
