@@ -23,6 +23,13 @@ cd "$(dirname "$0")/../.."
 LO=$PMIN; HI=$PMAX; IQRSEMI=6.5   # 12-11：音高窗見上方 PMIN／PMAX；#134 起伏 ≥6.5 半音。舊值：   # 2026-12-07 Andy 最後一次說明：男聲 110–150 Hz 都可以   # 2026-11-27 晚 Andy：「音高控制 115~135 先這樣」（封裝材料 117.6 Hz／起伏 38.8 OK）
 V=videos/$SLUG; [ -f $V/script.json ] || { echo "找不到 $V/script.json"; exit 2; }
 PJ=$V/tts-pitch.json
+# 配音規範確認（2026/12/11 Andy：「以後配音前都需要看規範」）：videos/<slug>/voice-ack.md 要寫「已讀配音規範 vN」（N＝docs/channels/tech-voice-rules.md 的版本）＋9 條逐條自查，否則不送請求
+RV=$(grep -m1 -oE '版本：v[0-9]+' docs/channels/tech-voice-rules.md | grep -oE '[0-9]+$')
+ACK=$V/voice-ack.md
+[ -n "$RV" ] || { echo "✖ 讀不到 docs/channels/tech-voice-rules.md 的版本號，不送 TTS"; exit 5; }
+[ -f "$ACK" ] || { echo "✖ 沒有 $ACK（先讀 docs/channels/tech-voice-rules.md v$RV，寫「已讀配音規範 v$RV」＋逐條自查），不送 TTS"; exit 5; }
+grep -q "已讀配音規範 v$RV" "$ACK" || { echo "✖ $ACK 沒寫「已讀配音規範 v$RV」（規範已更新到 v$RV），不送 TTS"; exit 5; }
+NCHK=$(grep -cE '^\s*[-*]?\s*\[x\]\s*[1-9]' "$ACK"); [ "$NCHK" -ge 9 ] || { echo "✖ $ACK 逐條自查只有 $NCHK 條打勾（要 1–9 條都 [x]），不送 TTS"; exit 5; }
 node scripts/three/tech-preflight.mjs "$SLUG" --stage=tts || { echo "✖ preflight 沒過，不送 TTS（照 docs/channels/tech-gate-card.md 補齊）"; exit 3; }
 python3 scripts/three/tts-budget.py --need "$MAX" || { echo "✖ 額度不夠 $MAX 次請求，不開錄"; exit 4; }   # 12-11：開錄前就確認 $MAX 次都夠   # 11-25 印額度；12-07 改成不夠就擋
 RAWREL=$(node scripts/tts-take.mjs "$SLUG" --hash) || exit 1
