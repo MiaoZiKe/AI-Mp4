@@ -104,3 +104,7 @@
   - 未過：s5「ADC 轉數位」47 幀 <60（layout-check 1 error）。本室修 seg/cd.py 被權限擋下（任務規定也不動 cd.*）；建議段 C／D：eSens 結束改 at_off(SN,-16)、eAdc 起點改 at_off(SN,-14)（兩張各 61 幀，不疊、不跨進 s6），改完 genscript 重渲。
   - 成片候選 voice1b（段 C／D 修 s5 標籤後重渲；同一抽配音，不重錄）：seg/cd.py 壓力式水位止於 sense−16、ADC 轉數位起於 sense−14（配音時間軸 61／76 幀）；layout-check 0 error、pace v9p 過（換幕 1.10–1.17 秒）、label-object-check 0／0／0、--gap 0、--pipes 0、card-overlap 0、hook-gate 過（e688b20）。
     素材推 renders/series2（push-render-assets.sh voice1b）→ render-chunks run 48757685303（16 台）→ 1750 幀、58.333 秒、23 MB、md5 9d7d2b141627409405401147e9fc9ee4；檔案 renders/series2:renders/tech-type-mcu.voice1b.mp4、claude/tech-type-mcu:out-preview/tech-type-mcu/tech-type-mcu.voice1b.mp4。
+- 12-11 v2 收尾（段 E／F 工程代收；cb6350b）：拉最新（A／B 9904258、C／D 1ca0789、E／F 9120fdc）→ run-v2.sh post 從頭重產（同一抽、atempo 1.05、換幕 0.7 秒；本機沒卡住，make-tech 對齊與音訊檢查正常跑完）。
+  - 關卡全 0：validate 0 error、layout-check 0 error（步調最短鏡頭 2.43 秒〔s2〕、最短標籤 2.00 秒）、pace-check v9q 過（念完到換幕 0.80–0.87 秒）、label-object-check 全片 0／0／0、--gap 0、--pipes 0、card-overlap 0、hook-gate 過、公司卡（s9 3.57 秒，新唐→收卡 2.70 秒）。
+  - 開閥 valve@676 → 活塞 678、落水 680、水位第一階 688 ✅；全停 STOP＝stop@735+12＝747（距「停」字 ≤0.5 秒）✅。
+  - 素材推 renders/series2（push-render-assets.sh tech-type-mcu v2）→ render-chunks run 48764482415（https://github.com/MiaoZiKe/ai-mp4/actions/runs/48764482415）→ 1590 幀、53.00 秒、21 MB、md5 dbe4ea86bf16c4348a1f5bea18f9cf71；檔案 renders/series2:renders/tech-type-mcu.v2.mp4、claude/tech-type-mcu:out-preview/tech-type-mcu/tech-type-mcu.v2.mp4。
