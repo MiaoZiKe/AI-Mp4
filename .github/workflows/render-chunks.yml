@@ -51,6 +51,12 @@ jobs:
           meta = json.load(open(sys.argv[1])); step = int(sys.argv[2]); n = int(meta["totalFrames"])
           sb = json.load(open(sys.argv[1].replace("meta.json", "video/storyboard.json")))
           assert sb["totalFrames"] == n, "meta.json 與 storyboard.json 幀數不同"
+          # 12-11：timeline 指到的配音檔要在素材分支 audio/ 裡（push-render-assets.sh 整包複製 public/audio/<slug>/）；在這裡先擋，免得 16 台都開了才失敗
+          import os
+          tp = sys.argv[1].replace("meta.json", "video/timeline.json"); ad = sys.argv[1].replace("meta.json", "audio")
+          if os.path.exists(tp):
+              miss = [sc["audio"] for sc in json.load(open(tp))["scenes"] if sc.get("audio") and not os.path.exists(os.path.join(ad, os.path.basename(sc["audio"])))]
+              assert not miss, f"素材分支缺配音檔（重跑 push-render-assets.sh）：{miss}"
           segs = [f"{a}-{min(a + step - 1, n - 1)}" for a in range(0, n, step)]
           if sys.argv[5].strip():   # range 模式：只切指定的幾段，n 改成這幾段的總幀數
               segs, n = [], 0

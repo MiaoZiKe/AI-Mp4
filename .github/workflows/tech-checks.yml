@@ -233,6 +233,23 @@ jobs:
             npm i --no-save --no-audit --no-fund playwright@$PW_VER
             PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright python3 videos/$S/genmodel.py
           else echo "貼圖：這支片不需要（或沒有產生器）"; fi
+      - name: 音檔補位（抽幀只要畫面；public/audio 不進 git，timeline 指到的配音檔缺了就補同長度的無聲 wav）
+        run: |
+          python3 - <<'PY'
+          import json, os, wave
+          S = os.environ["S"]; tp = f"videos/{S}/timeline.json"
+          if not os.path.exists(tp): print("沒有 timeline.json，不用補"); raise SystemExit
+          t = json.load(open(tp)); fps = t.get("fps", 30); n = 0
+          for sc in t["scenes"]:
+              a = sc.get("audio")
+              if not a or os.path.exists(f"public/{a}"): continue
+              sec = float(sc.get("audioSec") or sc["durationFrames"] / fps)
+              os.makedirs(os.path.dirname(f"public/{a}"), exist_ok=True)
+              with wave.open(f"public/{a}", "wb") as w:
+                  w.setnchannels(1); w.setsampwidth(2); w.setframerate(48000); w.writeframes(b"\0\0" * int(sec * 48000))
+              n += 1
+          print(f"補了 {n} 個無聲 wav（只影響抽幀，不代表配音）")
+          PY
       - name: 渲染第 ${{ matrix.list }} 幀
         run: |
           export DISABLE_FROM_SURFACE=1
