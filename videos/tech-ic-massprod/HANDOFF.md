@@ -65,3 +65,9 @@
   - 步調檢查：照②主控指示移植 claude/tech-type-ai 43ef134 的 layout-check「步調」規則（原樣照抄進本分支 scripts/three/layout-check-entry.ts，與本分支的頁首段名規則並存；切鏡 dur≤2 後 3 幀內接的慢推算同一鏡、幕首延續段算上一鏡；鏡頭 ≥75、每幕 ≤2 鏡、標籤 ≥60、每幕 ≤2 張、不可同時兩張；asOf ≥12/11 判 error），已掛在 run-v8.sh 的 layout-check 裡。臨時寫的 pace-shots.mjs 已刪除（兩者擇一）。本片步調：s1 1 鏡 99｜s2 2 鏡最短 94、2 標最短 62｜s3 2 鏡 77、2 標 60｜s4 2 鏡 92、2 標 62｜s5 1 鏡 149｜s6 2 鏡 91｜s7 1 鏡 191｜s8 2 鏡 76、1 標 80｜s9 2 鏡 90、1 標 72；0 error。併 main 時這段與 tech-type-ai 的同一段重複，取其一。
   - 12-11 第 2 次配音 take-20261211-064603-f0127.0.atempo1.12.wav（金手指第三版說明句，genscript voice 已寫回 styleText／styleMode prefix）：run-v8.sh post --atempo=1.0（無 --allow-pitch）。新時間軸 62.57 秒；pace v8 判含停頓 4.31 字/秒低於 4.55（Andy 判 T-2 太快後的新方向，照實記錄、不加速）；s1 3.13 秒略超 3 秒鉤子（記錄）。依新 cue：s1 拉遠 200 幀、s9 標籤改綁開口、s4 組回後測試頭 0.75。全部關卡 0 error；body-measure 全片每 10 幀 183 幀 0 不合格（s4 尾修後）。
   - 下一步：v2 渲染＋成片檢查，給 Andy 試聽。
+
+## 收室（12-11 15:5x 台北）
+- ✅ Andy 12-11「IC-9 核准可以準備發布」（主控室，②主控轉）：正式版＝98732e4 `out-preview/tech-ic-massprod-voiced-preview.mp4`，62.567 秒，md5 752e3b1233b2b5289109d659bf136826；交件報告 delivery-report.html。
+- 入佇列：tw-rotation main 9ab26eed（social/tc/queue/20270202_ic_massprod，2027-02-02 二 18:00，status draft）、ef0dc73b（待核准表）。待辦交②主控：三方獨立審（美編／內容／法遵）→必改→approved；發文前人工點開出處；發文後套 Meta「統包」私訊規則。
+- 共用檔 scripts/three/layout-check-entry.ts（頁首段名＋移植 T-2 步調）只在本分支，併 main 前先通知②主控。
+- 教訓：第 1 抽配音在 Andy 聽前就自判不合格重錄——依 lessons #163，每抽都先做整支有聲影片給 Andy，要他說「重配」才再抽。
