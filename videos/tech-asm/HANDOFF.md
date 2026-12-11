@@ -1,0 +1,61 @@
+骨架已就緒 <SKELETON>
+
+# tech-asm（設備大廠-6：ASM 先藝科技，原子層沉積）交接
+- 分支：ai-mp4 `claude/tech-asm`（自 `claude/tech-type-mcu` 開）。推送用 `git -c push.negotiate=true push`。上級②頻道主控；本檔由第一位建模製作（骨架＋段 A／B）寫。
+- 規範：tw-rotation `docs/marketing/channels/tc/video_rules.md`「★★ 12-11 總整理」＋「12-11 Andy 六點」＋步調表；本資料夾 BRIEF.md、script.md（念稿唯一來源）、research.md、physics-spec.md、visual-spec.md、storyboard_acceptance.md。
+- 框架＝照 `videos/tech-type-mcu`（HANDOFF.md 有完整說明）：三段各改自己的檔，主檔擋越界。
+
+## 檔案分工（★ 只改自己那一列）
+| 檔 | 內容 | 誰改 |
+|---|---|---|
+| `gen-model.mjs`、`lib/kit.mjs` | 主檔（匯入三段 build()、越界檢查、寫 model.json）、共用積木（MCU 原樣） | 不改 |
+| `genscript.py`、`seg/kit.py` | 主檔（念稿逐幕比對 script.md、組裝、標籤／公司卡檢查；ASM_END=A\|B 片尾兩版）、工具 run／lab／shot／cut_drift／hid／card…（END＝s13） | 不改 |
+| `seg/ab.mjs`＋`seg/ab.py`＋`src/components/three/asm/AB.tsx` | 段 A／B（s1–s4） | 段 A／B |
+| `seg/cd.mjs`＋`seg/cd.py`＋`src/components/three/asm/CD.tsx` | 段 C／D（s5–s8） | 段 C／D |
+| `seg/ef.mjs`＋`seg/ef.py`＋`src/components/three/asm/EF.tsx` | 段 E／F（s9–s12＋片尾卡 s13） | 段 E／F |
+| `src/components/three/HudTypeAsm.tsx`、`asm/common.tsx`、`Hud.tsx`（kind `as-` 轉 HudTypeAsm）、`Brand.tsx`（asm、tel LOGO 已登記） | 2D 卡組裝／共用 | 不改 |
+| `run-v2.sh`、`label-object-check.mjs`＋`label-object-entry.ts`、`gap-pipes-check.sh`、`contact-sheet.py`、`genmodel.py`（3D 貼圖 sign-asm／flag-NL） | 工具 | 不改 |
+- 2D 卡 kind 一律 `as-<段>-*`（as-ab-five、as-cd-…、as-ef-co）；公司卡 kind 要以 `-co` 結尾（genscript 第 40 條）。新材質名以段名開頭（ab*／cd*／ef*）。
+- 3D 貼圖：`tex/brand/sign-asm.png`（ASM LOGO 原檔白底置中）、`tex/brand/flag-NL.png`（荷蘭國旗）。本機 `node scripts/three/make-brand-tex.mjs tech-asm logo:asm flag:NL`；Actions 由 genmodel.py 自動產（public/tex 不進 git）。段 E／F 要別的 LOGO 貼圖，在自己的段檔註明、請主控補進 genmodel.py（本檔屬「不改」，避免三人同時改）。
+
+## 站別（層 id＝前綴＋大寫；x＝站中心）
+| 段 | 幕 | 前綴（x） | 備用 |
+|---|---|---|---|
+| A／B | s1–s4 | a＝單片 ALD 反應腔機台（0；s1、s2、s4）、b＝深溝剖面（100；s3） | c（200）、n（300）、o（400） |
+| C／D | s5–s8 | d＝s5 A 脈衝自我限制（500）、e＝s6 吹淨＋B（600）、f＝s7 閥門時序循環（700）、p＝s8 加熱與射頻電路（800） | q（900） |
+| E／F | s9–s12＋s13 | g＝s9 環繞式閘極＋記憶體深孔（1000）、h＝s10 公司卡＋台灣據點（1100）、i＝s11 懸念源瓶（1200）、j＝s12 留言＋下一集（1300） | k、r、s、t（1400–1700） |
+- 骨架：c／d／e／f／p／g／h／i／j 目前是 `STATION()` 方柱＋`placeholder()`（一鏡＋一張標題標籤）；各段做實際畫面時把自己的 build()／P 整段換掉（保留 SEG／PREFIX／NAMES／ROWS／STA，ROWS 念稿已照 script.md，不改字）。
+- 要用段 A／B 反應腔的零件（例如 s5–s8 要反應腔剖面、閥組、晶座、匹配箱），請在自己的段檔另建（前綴不同、x 不同），不要引用 a* 層（站別窗外會被藏）。反應腔尺寸照 visual-spec.md 第一節（單位 1＝10 cm，晶圓直徑 3）。
+
+## 介面時間（各段要接的點）
+- **A／B → C／D（s5 開頭）**：段 A／B 的反應腔爆炸「組回」後停在原畫面，並在 `s5:gasA` 起從噴淋頭噴 A 氣體（橙色細粒子層流＝念「先噴第一種氣體」），停到 **`s5:stick-2`**（＝念到「黏上表面」前 2 幀）。
+  段 C／D 的 s5 站別窗與第一鏡從 **`ABEND = "s5:stick-2"`** 起（cd.py 已寫好 `ABEND`、`STA["d"]`、s5 第一鏡、標籤起點）。s5 左上小標（zoom「A 脈衝」）照常在 voice-3 換（畫面正在噴 A 氣體，標題相符）。
+  原因：爆炸四組各 2 秒＋拆開／組回停留共約 9.4 秒，s4 念稿約 7 秒放不下（同 MCU 的做法：段 A／B 跨進下一幕開頭）。
+- **C／D → E／F**：s9:start 換站（無跨幕）。若段 C／D 要跨進 s9，請兩段自己在 HANDOFF 寫明並改 STA。
+- **片尾**：s12 念稿依 `ASM_END`（A＝預告驅動晶片｜B＝邀留言）；片尾卡 s13（ef.py END_SCENE，B 版拿掉 kicker／next）。`ASM_END=B bash videos/tech-asm/run-v2.sh silent` 產 B 版（記得再跑一次不帶變數回 A 版）。
+
+## 無聲時間軸（骨架 A 版，30 fps；配音後會變，動畫一律綁幕首／cue）
+| 幕 | 幀 | cues |
+|---|---|---|
+| s1 | 0–102 | prev@0 five@19 who@31 ald@62 |
+| s5 | 626–801 | gasA@643 stick@687 full@724 stop@761 |
+| s6–s8 | 801–1318 | 見 `python3 videos/tech-asm/genscript.py` 輸出 |
+| s9–s12 | 1318–2023 | 同上 |
+| s13 片尾卡 | 2023–2155 | — |
+
+## 重跑
+```bash
+cd /home/user/ai-mp4; export NODE_USE_ENV_PROXY=1   # node_modules 若不在：npm ci --no-audit --no-fund
+bash videos/tech-asm/run-v2.sh silent               # genscript → silent-timeline → genscript
+node scripts/hook-gate.mjs tech-asm; npm run -s validate tech-asm; node scripts/three/layout-check.mjs tech-asm
+node scripts/three/card-overlap.mjs tech-asm; node videos/tech-asm/label-object-check.mjs; bash videos/tech-asm/gap-pipes-check.sh
+node scripts/three/make-brand-tex.mjs tech-asm logo:asm flag:NL                       # 本機抽幀前產 3D 貼圖
+node scripts/three/frames-dump.mjs tech-asm <dir> 0,52,140 --scale 0.5               # 本機只准抽少量自查
+```
+- 抽幀走 Actions：`gh api -X POST repos/MiaoZiKe/ai-mp4/actions/workflows/tech-checks.yml/dispatches -f ref=main -f 'inputs[ref]=claude/tech-asm' -f 'inputs[slug]=tech-asm' -f 'inputs[stage]=silent' -f 'inputs[frames]=…'`；取圖 `git fetch --depth 1 origin ci/frames/tech-asm-<run_id> && git archive FETCH_HEAD | tar -x -C <dir>`；存 `out-preview/tech-asm/<段>/`（含 sheet.png）。
+- 段落做完寫 `chk/<段>.md`（自評六點＋步調實測值），之後另派審片。
+
+## 進度
+- 12-11 骨架：工具鏈照 MCU 複製（slug tech-asm、kind `as-`、END s13、ASM_END A／B）；念稿 12 幕照 script.md；series episode 6（prev 科磊 KLA、next 驅動晶片〔A 版〕）、留言關鍵字 ASM；LOGO：Brand.tsx 登記 asm（Commons ASM_Logo.svg 原檔）、補登記 tel（五大列要用）；荷蘭國旗 FLAGS 已有 NL（2:3、#AE1C28／白／#21468B）。
+  - s1 改字：validate「開場銜接」擋第一句沒有「上一集」＋kicker 要「接上集」開頭 → s1 改「上一集五大，還有誰專做原子層？」（13 字，估 2.8 秒念到問號；主控備案 15 字版估 3.2 秒超過 3 秒，不用），script.md 已同步；kicker「接上集：設備五大」。hook-gate 本身不擋「上一集」。
+  - 關卡（骨架）：hook-gate 過、validate 0 error、layout-check 0 error、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0。

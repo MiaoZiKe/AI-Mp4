@@ -72,6 +72,10 @@ export const LOGOS: Record<string, LogoSpec> = {
   // 2026/11/26 設備五大-3（tech-lam）：Commons 原檔 SVG（PD-textlogo），未重畫、未改色；來源同時記在 videos/tech-lam/assets.md
   lam: { file: "logos/lam.svg", w: 229.748, h: 77.524, name: "科林研發 Lam Research", source: "https://commons.wikimedia.org/wiki/File:Lam_Research_logo.svg" },
   kla: { file: "logos/kla.png", w: 960, h: 214, name: "KLA 科磊", source: "https://commons.wikimedia.org/wiki/File:KLA_Corp._logo.svg" },
+  // 2026/12/11 設備大廠-6（tech-asm）：Commons 原檔 SVG（File:ASM_Logo.svg），未重畫、未改色；來源同時記在 videos/tech-asm/assets.md
+  asm: { file: "logos/asm.svg", w: 283.29, h: 87.97, name: "ASM 先藝科技", source: "https://commons.wikimedia.org/wiki/File:ASM_Logo.svg" },
+  // 2026/12/11 tech-asm 鉤子五大 LOGO 列：tel.png 既有（Commons File:Tokyo_Electron_logo.svg 經 thumb.php 轉 PNG，tech-resist2／tech-tel assets.md），補登記，未重畫、未改色
+  tel: { file: "logos/tel.png", w: 800, h: 476, name: "東京威力科創 TEL", source: "https://commons.wikimedia.org/wiki/File:Tokyo_Electron_logo.svg" },
   gudeng: { file: "logos/gudeng.svg", w: 307.716, h: 87.038, name: "家登 Gudeng", source: "https://www.gudeng.com/img/logo.svg" },
   gptc: { file: "logos/gptc.svg", w: 357.292, h: 72.532, name: "弘塑科技 GPTC", source: "https://www.gptc.com.tw/images/logo.svg（官網原檔）", bg: "#FFFFFF" },
   scientech: { file: "logos/scientech.svg", w: 27.980648, h: 15.290625, labelH: 70, name: "辛耘 Scientech", source: "https://www.scientech.com.tw/sites/scientech.com.tw/files/logo.svg（官網原檔）", bg: "#FFFFFF" },

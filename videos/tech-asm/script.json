@@ -1,0 +1,1531 @@
+{
+ "slug": "tech-asm",
+ "title": "設備大廠-6：ASM 先藝科技，原子層沉積（科技透明圈）",
+ "asOf": "2026/12/11",
+ "stage": "three",
+ "styleVersion": 3,
+ "series": {
+  "episode": 6,
+  "prev": {
+   "title": "科磊 KLA",
+   "mention": "上一集"
+  },
+  "next": {
+   "title": "驅動晶片"
+  }
+ },
+ "end": "A",
+ "_開場": "設備五大（ASML、應用材料、科林、東京威力、科磊）之後第 6 間；s1 接「五大」且是問句、3 秒內念完（hook-gate）",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "設備大廠：ASM",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求；atempo 1.05、念完停 0.7 秒（pace v9q）"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "還有誰？",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "company",
+    "label": "ASM 先藝",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "why",
+    "label": "深溝保形",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "explode",
+    "label": "反應腔拆開",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "pulseA",
+    "label": "A 脈衝",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "purgeB",
+    "label": "吹淨＋B",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "cycle",
+    "label": "一個循環",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "heatRf",
+    "label": "加熱＋電漿",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "use",
+    "label": "用途",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "company",
+    "label": "公司說法",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "tease",
+    "label": "懸念",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "cta",
+    "label": "ASM",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "ASM",
+    "en": "",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意圖，非實物比例"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3,
+  "scanLines": 0.3
+ },
+ "cover": {
+  "title": [
+   "還有誰",
+   "專做原子層？"
+  ],
+  "sub": "",
+  "frame": 20
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "上一集五大，還有誰專做原子層？",
+   "tts": "上一集五大，還有誰專做原子層？",
+   "subtitle": {
+    "zh": "上一集五大\n還有誰專做原子層？",
+    "en": "Last time: the Big Five. | Who else specializes in atomic layers?"
+   },
+   "keywords": [
+    "五大",
+    "原子層"
+   ],
+   "cues": [
+    {
+     "id": "prev",
+     "text": "上一集",
+     "hl": true
+    },
+    {
+     "id": "five",
+     "text": "五大",
+     "hl": true
+    },
+    {
+     "id": "who",
+     "text": "還有誰",
+     "hl": true
+    },
+    {
+     "id": "ald",
+     "text": "原子層",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 0,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "aGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [],
+    "hook": {
+     "kicker": "接上集：設備五大",
+     "title": "還有誰專做原子層？",
+     "size": 96,
+     "top": 150
+    },
+    "shift": [
+     {
+      "layer": "aFloor",
+      "at": "s3:start",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aFloor",
+      "at": "s5:stick-2",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aBox",
+      "at": "s3:start",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aBox",
+      "at": "s5:stick-2",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bFloor",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bFloor",
+      "at": "s4:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBox",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bBox",
+      "at": "s4:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dFloor",
+      "at": "s1:start-40",
+      "until": "s5:stick-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dFloor",
+      "at": "s6:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBox",
+      "at": "s1:start-40",
+      "until": "s5:stick-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBox",
+      "at": "s6:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFloor",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFloor",
+      "at": "s7:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eBox",
+      "at": "s1:start-40",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eBox",
+      "at": "s7:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fFloor",
+      "at": "s1:start-40",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fFloor",
+      "at": "s8:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fBox",
+      "at": "s1:start-40",
+      "until": "s7:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fBox",
+      "at": "s8:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pFloor",
+      "at": "s1:start-40",
+      "until": "s8:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pFloor",
+      "at": "s9:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pBox",
+      "at": "s1:start-40",
+      "until": "s8:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pBox",
+      "at": "s9:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gFloor",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gFloor",
+      "at": "s10:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gBox",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gBox",
+      "at": "s10:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFloor",
+      "at": "s1:start-40",
+      "until": "s10:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFloor",
+      "at": "s11:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hBox",
+      "at": "s1:start-40",
+      "until": "s10:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hBox",
+      "at": "s11:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFloor",
+      "at": "s1:start-40",
+      "until": "s11:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFloor",
+      "at": "s12:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iBox",
+      "at": "s1:start-40",
+      "until": "s11:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iBox",
+      "at": "s12:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jFloor",
+      "at": "s1:start-40",
+      "until": "s12:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBox",
+      "at": "s1:start-40",
+      "until": "s12:start",
+      "opacity": 0,
+      "dur": 1
+     }
+    ]
+   },
+   "durationSec": 3.39,
+   "holdSec": 0.7,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s2",
+   "beat": "company",
+   "para": 2,
+   "narration": "荷蘭的 A S M，在台灣叫先藝科技。",
+   "tts": "荷蘭的 A S M，在台灣叫先藝科技。",
+   "subtitle": {
+    "zh": "荷蘭的 ASM\n在台灣叫先藝科技。",
+    "en": "The Netherlands' ASM, | known in Taiwan as ASM Taiwan."
+   },
+   "keywords": [
+    "ASM",
+    "先藝科技"
+   ],
+   "cues": [
+    {
+     "id": "nl",
+     "text": "荷蘭",
+     "hl": true
+    },
+    {
+     "id": "asm",
+     "text": "A S M",
+     "hl": true
+    },
+    {
+     "id": "tw",
+     "text": "先藝科技",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "ASM International 年報",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "company",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 0,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "aGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "aBox",
+      "text": "ASM 銘板（佔位）",
+      "en": "ASM plate",
+      "color": "amber",
+      "at": "start+10",
+      "until": "s3:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 3.75,
+   "holdSec": 0.7,
+   "headSec": 0.15,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s3",
+   "beat": "why",
+   "para": 3,
+   "narration": "晶片越做越小，有些膜只能薄到幾個原子，連深溝的角落都要一樣厚。",
+   "tts": "晶片越做越小，有些膜只能薄到幾個原子，連深溝的角落都要一樣厚。",
+   "subtitle": {
+    "zh": "晶片越做越小\n有些膜只能薄到幾個原子\n連深溝的角落\n都要一樣厚。",
+    "en": "Chips keep shrinking; | some films are only a few atoms thick, | and even the corners of deep trenches | must be equally thick."
+   },
+   "keywords": [
+    "原子層",
+    "深溝"
+   ],
+   "cues": [
+    {
+     "id": "small",
+     "text": "越做越小",
+     "hl": true
+    },
+    {
+     "id": "atom",
+     "text": "幾個原子",
+     "hl": true
+    },
+    {
+     "id": "trench",
+     "text": "深溝",
+     "hl": true
+    },
+    {
+     "id": "same",
+     "text": "一樣厚",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Puurunen, J. Appl. Phys. 2005",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "why",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 100,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "bGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "bBox",
+      "text": "深溝剖面（佔位）",
+      "en": "Trench",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s4:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 6.65,
+   "holdSec": 0.7,
+   "headSec": 0.15,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s4",
+   "beat": "explode",
+   "para": 4,
+   "narration": "打開它的反應腔：上面噴氣，下面加熱，旁邊是氣瓶和快速閥，後面一直抽真空。",
+   "tts": "打開它的反應腔：上面噴氣，下面加熱，旁邊是氣瓶和快速閥，後面一直抽真空。",
+   "subtitle": {
+    "zh": "打開它的反應腔\n上面噴氣\n下面加熱\n旁邊是氣瓶和快速閥\n後面一直抽真空。",
+    "en": "Open up its reaction chamber: | gas sprays from above, | heat comes from below, | gas bottles and fast valves sit beside it, | and a vacuum pumps from behind."
+   },
+   "keywords": [
+    "反應腔",
+    "爆炸圖"
+   ],
+   "cues": [
+    {
+     "id": "open",
+     "text": "打開",
+     "hl": true
+    },
+    {
+     "id": "top",
+     "text": "上面噴氣",
+     "hl": true
+    },
+    {
+     "id": "heat",
+     "text": "下面加熱",
+     "hl": true
+    },
+    {
+     "id": "src",
+     "text": "氣瓶",
+     "hl": true
+    },
+    {
+     "id": "vac",
+     "text": "抽真空",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "美國專利商標局 ALD 反應腔專利",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "explode",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 0,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "aGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "aBox",
+      "text": "反應腔爆炸（佔位）",
+      "en": "Explode",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s5:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 7.27,
+   "holdSec": 0.7,
+   "headSec": 0.15,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s5",
+   "beat": "pulseA",
+   "para": 5,
+   "narration": "先噴第一種氣體，分子黏上表面，位置佔滿了，就再也黏不上。",
+   "tts": "先噴第一種氣體，分子黏上表面，位置佔滿了，就再也黏不上。",
+   "subtitle": {
+    "zh": "先噴第一種氣體\n分子黏上表面\n位置佔滿了\n就再也黏不上。",
+    "en": "First, the first gas is pulsed in; | molecules stick to the surface; | once every site is taken, | no more can stick."
+   },
+   "keywords": [
+    "自我限制",
+    "前驅物"
+   ],
+   "cues": [
+    {
+     "id": "gasA",
+     "text": "第一種氣體",
+     "hl": true
+    },
+    {
+     "id": "stick",
+     "text": "黏上表面",
+     "hl": true
+    },
+    {
+     "id": "full",
+     "text": "佔滿",
+     "hl": true
+    },
+    {
+     "id": "stop",
+     "text": "黏不上",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Puurunen, J. Appl. Phys. 2005",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "pulseA",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "s5:stick-2",
+      "dur": 1,
+      "x": 500,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "dGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "dBox",
+      "text": "A 脈衝（佔位）",
+      "en": "Pulse A",
+      "color": "amber",
+      "at": "s5:stick+0",
+      "until": "s6:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 5.82,
+   "holdSec": 0.7,
+   "headSec": 0.15,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s6",
+   "beat": "purgeB",
+   "para": 6,
+   "narration": "接著用氮氣吹乾淨，再噴水氣，和表面反應，長出薄薄一層。",
+   "tts": "接著用氮氣吹乾淨，再噴水氣，和表面反應，長出薄薄一層。",
+   "subtitle": {
+    "zh": "接著用氮氣吹乾淨\n再噴水氣\n和表面反應\n長出薄薄一層。",
+    "en": "Then nitrogen purges it clean, | water vapor is pulsed in, | reacts with the surface, | and grows one thin layer."
+   },
+   "keywords": [
+    "吹淨",
+    "水氣"
+   ],
+   "cues": [
+    {
+     "id": "purge",
+     "text": "氮氣",
+     "hl": true
+    },
+    {
+     "id": "gasB",
+     "text": "水氣",
+     "hl": true
+    },
+    {
+     "id": "react",
+     "text": "反應",
+     "hl": true
+    },
+    {
+     "id": "layer",
+     "text": "薄薄一層",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Puurunen, J. Appl. Phys. 2005",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "purgeB",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 600,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "eGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "eBox",
+      "text": "吹淨＋B（佔位）",
+      "en": "Purge + B",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s7:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 5.61,
+   "holdSec": 0.7,
+   "headSec": 0.15,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s7",
+   "beat": "cycle",
+   "para": 7,
+   "narration": "再吹一次，算一個循環；要多厚，就重複幾遍。",
+   "tts": "再吹一次，算一個循環；要多厚，就重複幾遍。",
+   "subtitle": {
+    "zh": "再吹一次\n算一個循環\n要多厚\n就重複幾遍。",
+    "en": "Purge once more: | that's one cycle; | for more thickness, | just repeat it."
+   },
+   "keywords": [
+    "循環",
+    "閥門時序"
+   ],
+   "cues": [
+    {
+     "id": "purge2",
+     "text": "再吹一次",
+     "hl": true
+    },
+    {
+     "id": "cycle",
+     "text": "一個循環",
+     "hl": true
+    },
+    {
+     "id": "thick",
+     "text": "多厚",
+     "hl": true
+    },
+    {
+     "id": "rep",
+     "text": "重複",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Puurunen, J. Appl. Phys. 2005",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "cycle",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 700,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "fGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s8:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "fBox",
+      "text": "一個循環（佔位）",
+      "en": "One cycle",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s8:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 4.37,
+   "holdSec": 0.7,
+   "headSec": 0.15,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s8",
+   "beat": "heatRf",
+   "para": 8,
+   "narration": "晶座底下靠電熱撐住溫度；有些步驟還會打開射頻，點亮電漿，低溫也能反應。",
+   "tts": "晶座底下靠電熱撐住溫度；有些步驟還會打開射頻，點亮電漿，低溫也能反應。",
+   "subtitle": {
+    "zh": "晶座底下靠電熱\n撐住溫度\n有些步驟還會打開射頻\n點亮電漿\n低溫也能反應。",
+    "en": "Electric heaters under the susceptor | hold the temperature; | some steps also switch on RF | to light a plasma, | so it reacts even at low temperature."
+   },
+   "keywords": [
+    "加熱",
+    "電漿"
+   ],
+   "cues": [
+    {
+     "id": "heat",
+     "text": "電熱",
+     "hl": true
+    },
+    {
+     "id": "rf",
+     "text": "射頻",
+     "hl": true
+    },
+    {
+     "id": "plasma",
+     "text": "電漿",
+     "hl": true
+    },
+    {
+     "id": "low",
+     "text": "低溫",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "Jyväskylä 大學論文（電漿輔助原子層沉積）",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "heatRf",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 800,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "pGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s9:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "pBox",
+      "text": "加熱＋電漿（佔位）",
+      "en": "Heat + plasma",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s9:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 7.27,
+   "holdSec": 0.7,
+   "headSec": 0.15,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s9",
+   "beat": "use",
+   "para": 9,
+   "narration": "最新的環繞式閘極、記憶體的深孔，都靠這樣一層一層疊。",
+   "tts": "最新的環繞式閘極、記憶體的深孔，都靠這樣一層一層疊。",
+   "subtitle": {
+    "zh": "最新的環繞式閘極\n記憶體的深孔\n都靠這樣一層一層疊。",
+    "en": "The newest gate-all-around transistors | and deep holes in memory | are all built up layer by layer like this."
+   },
+   "keywords": [
+    "環繞式閘極",
+    "深孔"
+   ],
+   "cues": [
+    {
+     "id": "gaa",
+     "text": "環繞式閘極",
+     "hl": true
+    },
+    {
+     "id": "hole",
+     "text": "深孔",
+     "hl": true
+    },
+    {
+     "id": "stack",
+     "text": "一層一層",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "ASM International 年報",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "use",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1000,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "gGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s10:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "gBox",
+      "text": "用途（佔位）",
+      "en": "Uses",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s10:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 5.61,
+   "holdSec": 0.7,
+   "headSec": 0.15,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s10",
+   "beat": "company",
+   "para": 10,
+   "narration": "A S M 說，單片式原子層沉積，它拿下一半以上，在台灣也有好幾個據點。",
+   "tts": "A S M 說，單片式原子層沉積，它拿下一半以上，在台灣也有好幾個據點。",
+   "subtitle": {
+    "zh": "ASM 說\n單片式原子層沉積\n它拿下一半以上\n在台灣也有好幾個據點。",
+    "en": "ASM says | in single-wafer ALD | it holds more than half, | and it has several sites in Taiwan."
+   },
+   "keywords": [
+    "公司說法",
+    "台灣據點"
+   ],
+   "cues": [
+    {
+     "id": "asm",
+     "text": "A S M",
+     "hl": true,
+     "co": true
+    },
+    {
+     "id": "ald",
+     "text": "單片式",
+     "hl": true
+    },
+    {
+     "id": "half",
+     "text": "一半以上",
+     "hl": true
+    },
+    {
+     "id": "tw",
+     "text": "台灣",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "ASM 2025 年第四季投資人簡報",
+    "中央社、經濟日報"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "company",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1100,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "hGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s11:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "as-ef-co",
+      "at": "start+2",
+      "until": "s11:start",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "ASM 先藝科技",
+      "tag": "公司說法",
+      "t": {
+       "asm": {
+        "at": "asm"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.85,
+   "holdSec": 0.7,
+   "headSec": 0.15,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s11",
+   "beat": "tease",
+   "para": 11,
+   "narration": "可是噴進去的那些氣體，又是誰做的？",
+   "tts": "可是噴進去的那些氣體，又是誰做的？",
+   "subtitle": {
+    "zh": "可是噴進去的那些氣體\n又是誰做的？",
+    "en": "But the gases sprayed in— | who makes those?"
+   },
+   "keywords": [
+    "氣體",
+    "懸念"
+   ],
+   "cues": [
+    {
+     "id": "gas",
+     "text": "氣體",
+     "hl": true
+    },
+    {
+     "id": "who",
+     "text": "誰做的",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "tease",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1200,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "iGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s12:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "iBox",
+      "text": "懸念（佔位）",
+      "en": "Tease",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s12:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 3.96,
+   "holdSec": 0.7,
+   "headSec": 0.15,
+   "pauseAfter": 0.7
+  },
+  {
+   "id": "s12",
+   "beat": "cta",
+   "para": 12,
+   "narration": "留言「A S M」，我把完整解說傳給你。氣體的答案先留著，下一集，看驅動晶片。",
+   "tts": "留言「A S M」，我把完整解說傳給你。氣體的答案先留著，下一集，看驅動晶片。",
+   "subtitle": {
+    "zh": "留言「ASM」\n我把完整解說傳給你。\n氣體的答案先留著\n下一集\n看驅動晶片。",
+    "en": "Comment \"ASM\", | and I'll send you the full explainer. | The gas answer can wait; | next episode: | driver chips."
+   },
+   "keywords": [
+    "ASM",
+    "驅動晶片"
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "A S M",
+     "hl": true
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    },
+    {
+     "id": "next",
+     "text": "下一集",
+     "hl": true
+    },
+    {
+     "id": "drv",
+     "text": "驅動晶片",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "cta",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1300,
+      "y": 2.7,
+      "d": 41.5,
+      "elev": 8
+     }
+    ],
+    "run": [
+     {
+      "id": "jGlow",
+      "at": "start",
+      "ramp": 6,
+      "until": "s13:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "jBox",
+      "text": "留言＋下一集（佔位）",
+      "en": "CTA",
+      "color": "amber",
+      "at": "start+2",
+      "until": "s13:start",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 7.06,
+   "holdSec": 0.7,
+   "headSec": 0.15
+  },
+  {
+   "id": "s13",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 4.4,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "kicker": "下一集",
+     "next": "驅動晶片",
+     "trail": [
+      "原子層沉積",
+      "一層一層精準控厚"
+     ],
+     "comment": "ASM",
+     "bubble": true,
+     "bubbleAt": 46,
+     "typeStep": 2,
+     "noMark": true,
+     "replyCenter": true,
+     "headLogoFade": true,
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}
