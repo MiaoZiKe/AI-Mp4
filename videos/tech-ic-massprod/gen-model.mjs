@@ -1055,7 +1055,8 @@ Object.assign(anchors, {
 const KX = 600;
 Object.assign(palette, { beamC: "#6A3DF0", beamHC: "#9B7CFF", spotC: "#E9E1FF", expC: "#8A5CFF", orderC: "#FFFDF7", stampC: "#D9482B", wafC: "#56627A", dieAC: "#8796B4", dieBC: "#7484A6", machC: "#AFC0D8", machDC: "#8FA3C0" });
 Object.assign(materials, {
-  beamIn: glowM("beamC", 0.92, 2.0), beamOut: glowM("beamHC", 0.34, 1.0), beamFar: glowM("beamC", 0.62, 1.3), plateT: M("phys", "panel2", { rough: 0.4, metal: 0.1, opacity: 0.22, env: 0.4 }), spot: glowM("spotC", 0.95, 1.6), exp: glowM("expC", 0.95, 1.0),
+  beamIn: glowM("beamC", 0.95, 2.4), beamOut: glowM("beamHC", 0.42, 1.2), beamFar: glowM("beamC", 0.7, 1.5),   // 全片審片：組回後曝光光束略加亮
+  plateT: M("phys", "panel2", { rough: 0.4, metal: 0.1, opacity: 0.22, env: 0.4 }), spot: glowM("spotC", 0.95, 1.6), exp: glowM("expC", 0.95, 1.0),
   order: M("std", "orderC", { rough: 0.9, metal: 0 }), stampR: M("std", "stampC", { rough: 0.6, metal: 0, emissive: "stampC", ei: 0.2 }),
   mach: M("std", "machC", { rough: 0.45, metal: 0.2, env: 0.4 }), machD: M("std", "machDC", { rough: 0.45, metal: 0.25, env: 0.4 }),
   waf: M("std", "wafC", { rough: 0.18, metal: 0.75, env: 0.9 }), dieA: M("std", "dieAC", { rough: 0.25, metal: 0.6, env: 0.8 }), dieB: M("std", "dieBC", { rough: 0.25, metal: 0.6, env: 0.8 }),
@@ -1285,7 +1286,8 @@ const MX = 682, NX = 691.2;   // r2：清洗站靠近蝕刻腔（同一構圖看
 Object.assign(palette, { plasmaC: "#8A55FF", plasmaHC: "#A982FF", ionC3: "#4F8BFF", waterC2: "#3FA3F0", waterDC: "#8FD3FF", airC: "#0E8FA3", airLC: "#0A7486", airDC: "#076A7A", ionHC: "#F3EAFF", ceramC2: "#E9E4D8" });
 Object.assign(materials, {
   plasmaGlow: glowM("plasmaHC", 0.58, 1.9), plasmaDot: glowM("plasmaC", 1.0, 2.4), ionDot3: glowM("ionC3", 0.95, 1.4), ceram2: M("std", "ceramC2", { rough: 0.5, metal: 0 }),
-  airLine: M("std", "airLC", { rough: 0.6, metal: 0, opacity: 0.85 }), miniCone: glowM("beamC", 0.88, 0.55), miniHalo: glowM("beamC", 0.22, 0.4), ionHead: glowM("ionHC", 1.0, 2.2),
+  airLine: M("std", "airLC", { rough: 0.6, metal: 0, opacity: 0.84 }),   // 全片審片：再細淡一點（線寬 ±0.04→±0.038；再細 vis-check 會掉線）
+  miniCone: glowM("beamC", 0.88, 0.55), miniHalo: glowM("beamC", 0.22, 0.4), ionHead: glowM("ionHC", 1.0, 2.2),
   water2: M("phys", "waterC2", { rough: 0.05, metal: 0, clearcoat: 1, opacity: 0.55, env: 0.6 }),
 });
 // ── m 蝕刻腔（感應耦合電漿式，示意）：底座＋抽氣泵、靜電吸盤＋晶圓、腔體（半透明，看得到裡面的電漿）、上蓋（石英窗＋射頻線圈＋外罩＋進氣管）、射頻電源 ──
@@ -1390,7 +1392,7 @@ PA("oDuctG", "oDuct", "box", [1.2, 0.05, 0.05], Array.from({ length: 6 }, (_, k)
 // 下吹氣流（r2：沿畫面橫向排開）：三條走道各 5 道平行細線（等速、往下），到穿孔地板後化成往下的短箭頭（回風穿出地板）
 const LANES = [[672.2, 0.5, 5], [677.4, 0.42, 5], [686.85, 0.42, 5], [690.0, 0.4, 5]], LZ = [3.4, -4.6, -4.6, -4.6];   // seg4 r1：四條走道平均分布在畫面寬（左前、回風道右側、射頻電源後方、清洗站後方）   // r3 建議：左走道移到標籤左邊；中間走道移到射頻電源後方（不穿過電源盒與抽氣泵）   // 中間走道前方站了小曝光機、後方是射頻電源：氣流走 z −0.6
 LANES.forEach(([x0, g, n], i) => {   // r3：每道一條實線（深青色、0.07 粗）＋往下跑的點（放大 1.3 倍）＋地板處大回風箭頭
-  for (let k = 0; k < n; k++) BOX(`oAirL${i}_${k}`, "oFFU", R2(x0 + k * g - 0.04), R2(x0 + k * g + 0.04), 0.6, 11.85, R2(LZ[i] - 0.04), R2(LZ[i] + 0.04), "airLine");   // 線寬減約 30%
+  for (let k = 0; k < n; k++) BOX(`oAirL${i}_${k}`, "oFFU", R2(x0 + k * g - 0.038), R2(x0 + k * g + 0.038), 0.6, 11.85, R2(LZ[i] - 0.038), R2(LZ[i] + 0.038), "airLine");   // 線寬減約 30%
   actions[`oAir${i}`] = { type: "flow", layer: "oFFU", path: [[x0, 11.85, LZ[i]], [x0, 0.6, LZ[i]]], n: 4, size: 0.12, shape: "dot", rate: 0.55, color: "airDC", track: false, lanes: n, laneGap: g, laneDir: [1, 0, 0], phase: (i * 0.37) % 1 };
   actions[`oAirF${i}`] = { type: "flow", layer: "oFloor", path: [[x0, 0.7, LZ[i]], [x0, -0.15, LZ[i]]], n: 1, size: 0.42, shape: "arrow", rate: 0.9, color: "airDC", track: false, lanes: n, laneGap: g, laneDir: [1, 0, 0], phase: (i * 0.21) % 1 };
 });

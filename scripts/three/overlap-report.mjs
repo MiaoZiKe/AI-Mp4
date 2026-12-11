@@ -39,6 +39,8 @@ const ks = Object.keys(pairs).sort((x, y) => (x.includes("判定") === y.include
 if (!ks.length) L.push("（無）");
 else { L.push("| 類別 | 元素 A | 元素 B | 判定 | 幀區間 | 最大像素 |", "|---|---|---|---|---|---|");
   for (const k of ks) { const [c, a, b, j] = k.split("｜"), v = pairs[k]; L.push(`| ${c} | ${a} | ${b} | ${j} | ${ranges(v).map(([x, y]) => (x === y ? `${x}` : `${x}–${y}`)).join("、")} | ${Math.max(...v.map((x) => x[1]))} |`); } }
+const man = path.join(ROOT, "videos", slug, "chk", "overlap-manual.md");   // 人工抽格紀錄（CLAUDE.md 10-11：程式逐幀＋人工抽格）接在報表後面
+if (fs.existsSync(man)) L.push("", fs.readFileSync(man, "utf8").trim());
 const outp = path.join(ROOT, "videos", slug, "chk", "overlap-report.md"); fs.mkdirSync(path.dirname(outp), { recursive: true }); fs.writeFileSync(outp, L.join("\n") + "\n");
 console.log(`${hardTotal.size ? "✖" : "✔"} 逐幀重疊報表 ${slug}：判定重疊 ${hardTotal.size} 幀；碰邊 ${soft.size} 幀；報表 ${path.relative(ROOT, outp)}`);
 process.exit(hardTotal.size ? 1 : 0);

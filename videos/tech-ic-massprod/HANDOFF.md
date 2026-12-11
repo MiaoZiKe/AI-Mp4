@@ -57,4 +57,5 @@
   - 新自動檢查 scripts/three/overlap-report.mjs（掛進 run-v8.sh silent／post）：用 layout-check／motion-check 同一算法逐幀量 標籤×零件、標籤×標籤、標籤×頁首段名、標籤×2D 卡、2D 卡×2D 卡、字幕×卡片、標籤×字幕，輸出 chk/overlap-report.md（類別總表＋每秒摘要＋重疊幀區間）；用 c0fac07 舊版驗證會擋（判定 94 幀，含晶粒焊墊×頁首段名 686–732）。本版：判定 0 幀、碰邊 50 幀。
   - 招牌「設計服務」字樣：3D 引擎不支援文字零件，3D 標籤在直式構圖放不下（見上），未做。
   - 段落 6 r2 抽幀：Actions tech-checks run 48721913116（#84，README sha 764df71 相符，音檔已由 workflow 補位）四關卡全過；放大後 26 幀量 3D 頂，過渡幀 f1377（手機 8 幀拆開中）、f1600（組回＋推近中）與 s10 片尾卡 f1675 超出 292，其餘全過；成品 chk/frames-seg6-r2/（29 張＋overview.png）；chk/overlap-report.md 判定重疊 0 幀。
-  - 下一步：等段落 6 r2 CHK。
+  - 12-11 全片審片順手改＋body-measure：s8 手機改在切鏡前先拆好（切過去即拆開狀態）、s9 組回與推近同步 6 幀；s2 推鏡改與組回同步（start+154、10 幀，原 start+158 途中 3D 頂掉到 436）；s4／s5／s8 構圖改從開口（voice−1）才切（同 s3，幕首 15 幀仍是上一幕字幕時不先換畫面），s4 標籤改 voice／test 基準（補強框 voice–+45、電路板 +48–+93、探針 test+24–69、晶粒焊墊 test+72–117，拆開 test+12）；s4→s5 測試站 8 幀淡出、八關站 8 幀淡入；曝光光束略加亮；氣流線寬 ±0.038、不透明度 0.84（再細 vis-check 會掉線）；objects.md 依機構 O1–O3 修正。本機全片每 10 幀＋所有過渡幀共 210 幀 body-measure 0 不合格；validate 0、layout 0、motion s1–s10 0、hook-gate 過、vis-check 0、pace v8 過、overlap-report 判定 0 幀（人工抽格 12 格 0 筆遮擋，紀錄 chk/overlap-manual.md 併入報表）。
+  - 下一步：渲染（render-chunks）＋成片檢查。
