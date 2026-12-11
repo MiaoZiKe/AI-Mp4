@@ -43,3 +43,10 @@ hook-gate 過；validate 0 error；layout-check 0 error；card-overlap 0 error�
 6. 「相鄰事件最長間隔 4.4 秒」在 s13 片尾卡 2030–2162（沒有 cue，段 E／F），不在 s5–s8；s5–s8 最長 87 幀（s8 heat→rf）。
 7. s5 起點仍綁 ABEND 變數（STA、第一鏡、標籤、2D 卡、A 氣流提早量都從 ABEND 算），段 A／B 改值後只要改 cd.py 一行。
 - 關卡（暫存工作樹＝主工作樹現況＋script.md「第一道」、ab.py s1「主打」兩處同步）：validate 0 error、layout-check 0 error（步調同 r1：s5 3.87／3.80、s6 5.60／2.10、s7 4.37／2.07、s8 7.27／3.03）、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0、hook-gate 過。
+
+## r3（review-r2-mech：中央流線穿實體）
+1. 原因：r2 噴淋頭流線改取 11 個孔時含正中央的孔（hx＝0，Math.sign＝0），那道流線的「轉徑向」與「往抽氣口」都落在 x＝站中心，直直穿過晶圓、晶座、支撐軸到腔底（A、B、吹淨三種氣體，站 d／e／p 都有）。
+2. 修正：改取左右各 5 個孔（不取中央），且 cd.mjs 若取到 |hx|<0.05 直接報錯停止。副產物、殘餘、放大鏡、s7 放大空間的流線原本就停在表面上方再往外，未穿實體。
+3. 打散串珠：每道流線速度 ±15%、顆數 14／16／18 輪替、相位錯開（小於一個間距，不影響分段到達）、側向抖動 0.06→0.10。
+4. 新關卡 videos/tech-asm/particle-solid-check.mjs（Actions 會自動跑 *-check.*）：站 d／e／f／p 每個流動動作沿路徑取點（含並排偏移），不得落在晶圓、晶座、支撐軸、腔底板、側壁、噴淋頭底板各段、放大鏡基板／氧化層、新層、s7 基板與膜層內。拿舊 model.json 驗證能抓到 dGaS5、ePgS5、eGbS5、pGbS5 四道；修正後 122 個動作 0 不過。
+- 關卡（暫存工作樹＝主工作樹現況重產）：validate 0 error、layout-check 0 error（s5 1 鏡 2.67 秒／標籤 2.60 秒、s6 5.60／2.10、s7 4.37／2.07、s8 7.27／3.03）、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0、hook-gate 過、particle-solid-check 0。
