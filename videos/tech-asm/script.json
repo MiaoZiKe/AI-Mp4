@@ -124,7 +124,7 @@
     "note": ""
    },
    {
-    "id": "company",
+    "id": "claim",
     "label": "公司說法",
     "en": "",
     "field": "3 m",
@@ -260,6 +260,104 @@
     },
     "shift": [
      {
+      "layer": "gF0",
+      "at": "s1:start-40",
+      "until": "s9:gaa+2",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "gL0",
+      "at": "s1:start-40",
+      "until": "s9:hole+2",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "gF1",
+      "at": "s1:start-40",
+      "until": "s9:gaa+9",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "gL1",
+      "at": "s1:start-40",
+      "until": "s9:hole+9",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "gF2",
+      "at": "s1:start-40",
+      "until": "s9:gaa+16",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "gL2",
+      "at": "s1:start-40",
+      "until": "s9:hole+16",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "gF3",
+      "at": "s1:start-40",
+      "until": "s9:gaa+23",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "gL3",
+      "at": "s1:start-40",
+      "until": "s9:hole+23",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "gF4",
+      "at": "s1:start-40",
+      "until": "s9:gaa+30",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "gL4",
+      "at": "s1:start-40",
+      "until": "s9:hole+30",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "iQ",
+      "at": "s1:start-40",
+      "until": "s11:who-8",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "iQ",
+      "at": "s1:start-40",
+      "until": "s11:who-8",
+      "dur": 8,
+      "dy": 1.2
+     },
+     {
+      "layer": "iQ",
+      "at": "s11:who-1",
+      "until": "s11:who+2",
+      "dur": 3,
+      "dy": 0.06
+     },
+     {
+      "layer": "jBot",
+      "at": "s1:start-40",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
       "layer": "aFloor",
       "at": "s3:start",
       "until": "s4:start",
@@ -442,14 +540,168 @@
       "dur": 1
      },
      {
-      "layer": "gBox",
+      "layer": "gGaa",
       "at": "s1:start-40",
       "until": "s9:start",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "gBox",
+      "layer": "gGaa",
+      "at": "s10:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gF0",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gF0",
+      "at": "s10:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gF1",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gF1",
+      "at": "s10:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gF2",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gF2",
+      "at": "s10:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gF3",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gF3",
+      "at": "s10:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gF4",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gF4",
+      "at": "s10:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gHole",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gHole",
+      "at": "s10:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gL0",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gL0",
+      "at": "s10:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gL1",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gL1",
+      "at": "s10:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gL2",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gL2",
+      "at": "s10:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gL3",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gL3",
+      "at": "s10:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gL4",
+      "at": "s1:start-40",
+      "until": "s9:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gL4",
       "at": "s10:start",
       "until": "s13:start+400",
       "opacity": 0,
@@ -470,14 +722,42 @@
       "dur": 1
      },
      {
-      "layer": "hBox",
+      "layer": "hPed",
       "at": "s1:start-40",
       "until": "s10:start",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "hBox",
+      "layer": "hPed",
+      "at": "s11:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hMod",
+      "at": "s1:start-40",
+      "until": "s10:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hMod",
+      "at": "s11:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hSrc",
+      "at": "s1:start-40",
+      "until": "s10:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hSrc",
       "at": "s11:start",
       "until": "s13:start+400",
       "opacity": 0,
@@ -498,14 +778,56 @@
       "dur": 1
      },
      {
-      "layer": "iBox",
+      "layer": "iBottle",
       "at": "s1:start-40",
       "until": "s11:start",
       "opacity": 0,
       "dur": 1
      },
      {
-      "layer": "iBox",
+      "layer": "iBottle",
+      "at": "s12:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iLine",
+      "at": "s1:start-40",
+      "until": "s11:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iLine",
+      "at": "s12:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iCh",
+      "at": "s1:start-40",
+      "until": "s11:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iCh",
+      "at": "s12:start",
+      "until": "s13:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iQ",
+      "at": "s1:start-40",
+      "until": "s11:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iQ",
       "at": "s12:start",
       "until": "s13:start+400",
       "opacity": 0,
@@ -519,7 +841,28 @@
       "dur": 1
      },
      {
-      "layer": "jBox",
+      "layer": "jPed",
+      "at": "s1:start-40",
+      "until": "s12:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jWaf",
+      "at": "s1:start-40",
+      "until": "s12:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jDrv",
+      "at": "s1:start-40",
+      "until": "s12:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBot",
       "at": "s1:start-40",
       "until": "s12:start",
       "opacity": 0,
@@ -1187,7 +1530,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "ASM International 年報",
+    "ASM 官網技術文章（公司說法）",
     "示意動畫"
    ],
    "props": {
@@ -1203,35 +1546,172 @@
       "at": "start",
       "dur": 1,
       "x": 1000,
-      "y": 2.7,
-      "d": 41.5,
-      "elev": 8
+      "y": 0.5,
+      "d": 36.0,
+      "elev": 12
+     },
+     {
+      "at": "start+2",
+      "dur": 170,
+      "x": 1000,
+      "y": 0.5,
+      "d": 34.0,
+      "elev": 12
      }
     ],
     "run": [
      {
-      "id": "gGlow",
-      "at": "start",
+      "id": "gGas0",
+      "at": "gaa-8",
+      "ramp": 6,
+      "until": "s10:start"
+     },
+     {
+      "id": "gGas1",
+      "at": "gaa-8",
+      "ramp": 6,
+      "until": "s10:start"
+     },
+     {
+      "id": "gGas2",
+      "at": "gaa-8",
+      "ramp": 6,
+      "until": "s10:start"
+     },
+     {
+      "id": "gHgas0",
+      "at": "hole-8",
+      "ramp": 6,
+      "until": "s10:start"
+     },
+     {
+      "id": "gHgas1",
+      "at": "hole-8",
+      "ramp": 6,
+      "until": "s10:start"
+     },
+     {
+      "id": "gHgas2",
+      "at": "hole-8",
+      "ramp": 6,
+      "until": "s10:start"
+     },
+     {
+      "id": "gW0",
+      "at": "stack+0",
+      "ramp": 4,
+      "until": "stack+14"
+     },
+     {
+      "id": "gW1",
+      "at": "stack+6",
+      "ramp": 4,
+      "until": "stack+20"
+     },
+     {
+      "id": "gW2",
+      "at": "stack+12",
+      "ramp": 4,
+      "until": "stack+26"
+     },
+     {
+      "id": "gW3",
+      "at": "stack+18",
+      "ramp": 4,
+      "until": "stack+32"
+     },
+     {
+      "id": "gW4",
+      "at": "stack+24",
+      "ramp": 4,
+      "until": "stack+38"
+     },
+     {
+      "id": "gW0",
+      "at": "stack+34",
+      "ramp": 6,
+      "until": "s10:start"
+     },
+     {
+      "id": "gW1",
+      "at": "stack+34",
+      "ramp": 6,
+      "until": "s10:start"
+     },
+     {
+      "id": "gW2",
+      "at": "stack+34",
+      "ramp": 6,
+      "until": "s10:start"
+     },
+     {
+      "id": "gW3",
+      "at": "stack+34",
+      "ramp": 6,
+      "until": "s10:start"
+     },
+     {
+      "id": "gW4",
+      "at": "stack+34",
       "ramp": 6,
       "until": "s10:start"
      }
     ],
     "labels": [
      {
-      "part": "gBox",
-      "text": "用途（佔位）",
-      "en": "Uses",
+      "part": "gGaa",
+      "text": "環繞式閘極",
+      "en": "Gate-all-around",
       "color": "amber",
       "at": "start+2",
+      "until": "hole-1",
+      "cut": true,
+      "xy": [
+       300,
+       250
+      ]
+     },
+     {
+      "part": "gHole",
+      "text": "記憶體深孔",
+      "en": "Deep hole in memory",
+      "color": "amber",
+      "at": "hole+1",
       "until": "s10:start",
       "cut": true,
       "xy": [
-       540,
-       330
+       780,
+       250
       ]
      }
     ],
-    "overlay": []
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "as-ef-use",
+      "at": "start+1",
+      "until": "s10:start",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "用途",
+      "tag": "示意",
+      "t": {
+       "gaa": {
+        "at": "gaa"
+       },
+       "hole": {
+        "at": "hole"
+       },
+       "stack": {
+        "at": "stack"
+       }
+      },
+      "cut": true
+     }
+    ]
    },
    "durationSec": 5.61,
    "holdSec": 0.7,
@@ -1240,7 +1720,7 @@
   },
   {
    "id": "s10",
-   "beat": "company",
+   "beat": "claim",
    "para": 10,
    "narration": "A S M 說，單片式原子層沉積，它拿下一半以上，在台灣也有好幾個據點。",
    "tts": "A S M 說，單片式原子層沉積，它拿下一半以上，在台灣也有好幾個據點。",
@@ -1283,7 +1763,7 @@
    "props": {
     "zoom": [
      {
-      "to": "company",
+      "to": "claim",
       "at": "voice-3",
       "dur": 1
      }
@@ -1293,16 +1773,48 @@
       "at": "start",
       "dur": 1,
       "x": 1100,
-      "y": 2.7,
-      "d": 41.5,
-      "elev": 8
+      "y": 0.3,
+      "d": 29.0,
+      "elev": 14
+     },
+     {
+      "at": "start+2",
+      "dur": 210,
+      "x": 1100,
+      "y": 0.3,
+      "d": 27.5,
+      "elev": 14
      }
     ],
     "run": [
      {
-      "id": "hGlow",
+      "id": "hSwing",
       "at": "start",
-      "ramp": 6,
+      "ramp": 8,
+      "until": "s11:start"
+     },
+     {
+      "id": "hA",
+      "at": "start",
+      "ramp": 4,
+      "until": "s11:start"
+     },
+     {
+      "id": "hB",
+      "at": "start+30",
+      "ramp": 4,
+      "until": "s11:start"
+     },
+     {
+      "id": "hGa",
+      "at": "start",
+      "ramp": 4,
+      "until": "s11:start"
+     },
+     {
+      "id": "hGb",
+      "at": "start",
+      "ramp": 4,
       "until": "s11:start"
      }
     ],
@@ -1311,18 +1823,27 @@
      {
       "type": "section",
       "kind": "as-ef-co",
-      "at": "start+2",
+      "at": "start+1",
       "until": "s11:start",
       "x": 64,
-      "y": 1096,
+      "y": 1032,
       "w": 952,
-      "h": 300,
+      "h": 364,
       "avoid": false,
-      "title": "ASM 先藝科技",
-      "tag": "公司說法",
+      "title": "公司說法",
+      "tag": "ASM 2025 年第四季投資人簡報",
       "t": {
        "asm": {
         "at": "asm"
+       },
+       "ald": {
+        "at": "ald"
+       },
+       "half": {
+        "at": "half"
+       },
+       "tw": {
+        "at": "tw"
        }
       },
       "cut": true
@@ -1374,36 +1895,97 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 1200,
-      "y": 2.7,
-      "d": 41.5,
-      "elev": 8
+      "x": 1198.8,
+      "y": 2.2,
+      "d": 32.0,
+      "elev": 10
+     },
+     {
+      "at": "start+2",
+      "dur": 120,
+      "x": 1198.7,
+      "y": 2.2,
+      "d": 30.0,
+      "elev": 10
      }
     ],
     "run": [
      {
-      "id": "iGlow",
+      "id": "iN2",
+      "at": "start",
+      "ramp": 4,
+      "until": "s12:start"
+     },
+     {
+      "id": "iBub",
+      "at": "start+6",
+      "ramp": 4,
+      "until": "s12:start"
+     },
+     {
+      "id": "iOut",
+      "at": "start",
+      "ramp": 4,
+      "until": "s12:start"
+     },
+     {
+      "id": "iHot",
       "at": "start",
       "ramp": 6,
+      "until": "s12:start"
+     },
+     {
+      "id": "iPipeHi",
+      "at": "gas-2",
+      "ramp": 6,
+      "until": "s12:start"
+     },
+     {
+      "id": "iQGlow",
+      "at": "who-6",
+      "ramp": 4,
       "until": "s12:start"
      }
     ],
     "labels": [
      {
-      "part": "iBox",
-      "text": "懸念（佔位）",
-      "en": "Tease",
+      "part": "iBottle",
+      "text": "加熱源瓶",
+      "en": "Heated source",
       "color": "amber",
       "at": "start+2",
-      "until": "s12:start",
+      "until": "s12:start-6",
       "cut": true,
       "xy": [
-       540,
-       330
+       214,
+       640
       ]
      }
     ],
-    "overlay": []
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "as-ef-q",
+      "at": "start+1",
+      "until": "s12:start",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "氣體從哪來",
+      "tag": "示意",
+      "t": {
+       "gas": {
+        "at": "gas"
+       },
+       "who": {
+        "at": "who-8"
+       }
+      },
+      "cut": true
+     }
+    ]
    },
    "durationSec": 3.96,
    "holdSec": 0.7,
@@ -1461,35 +2043,124 @@
       "at": "start",
       "dur": 1,
       "x": 1300,
-      "y": 2.7,
-      "d": 41.5,
-      "elev": 8
+      "y": 0.6,
+      "d": 21.0,
+      "elev": 16
+     },
+     {
+      "at": "start+2",
+      "dur": 214,
+      "x": 1300,
+      "y": 0.6,
+      "d": 19.5,
+      "elev": 16
      }
     ],
     "run": [
      {
-      "id": "jGlow",
+      "id": "jSpin",
       "at": "start",
-      "ramp": 6,
-      "until": "s13:start"
-     }
-    ],
-    "labels": [
+      "ramp": 1,
+      "until": "s13:start+400"
+     },
      {
-      "part": "jBox",
-      "text": "留言＋下一集（佔位）",
-      "en": "CTA",
-      "color": "amber",
-      "at": "start+2",
-      "until": "s13:start",
-      "cut": true,
-      "xy": [
-       540,
-       330
-      ]
+      "id": "jW0",
+      "at": "start+4",
+      "ramp": 6,
+      "until": "s13:start+400"
+     },
+     {
+      "id": "jW1",
+      "at": "start+12",
+      "ramp": 6,
+      "until": "s13:start+400"
+     },
+     {
+      "id": "jW2",
+      "at": "start+20",
+      "ramp": 6,
+      "until": "s13:start+400"
+     },
+     {
+      "id": "jW3",
+      "at": "start+28",
+      "ramp": 6,
+      "until": "s13:start+400"
+     },
+     {
+      "id": "jW4",
+      "at": "start+36",
+      "ramp": 6,
+      "until": "s13:start+400"
+     },
+     {
+      "id": "jDrvOn",
+      "at": "next-2",
+      "ramp": 6,
+      "until": "s13:start+400"
+     },
+     {
+      "id": "jSig0",
+      "at": "next+4",
+      "ramp": 6,
+      "until": "s13:start+400"
+     },
+     {
+      "id": "jSig1",
+      "at": "next+4",
+      "ramp": 6,
+      "until": "s13:start+400"
+     },
+     {
+      "id": "jSig2",
+      "at": "next+4",
+      "ramp": 6,
+      "until": "s13:start+400"
+     },
+     {
+      "id": "jSig3",
+      "at": "next+4",
+      "ramp": 6,
+      "until": "s13:start+400"
+     },
+     {
+      "id": "jSig4",
+      "at": "next+4",
+      "ramp": 6,
+      "until": "s13:start+400"
      }
     ],
-    "overlay": []
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "as-ef-chat",
+      "at": "start+1",
+      "until": "s13:start",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "留言拿完整解說",
+      "tag": "示意",
+      "t": {
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       },
+       "next": {
+        "at": "next"
+       },
+       "drv": {
+        "at": "drv"
+       }
+      },
+      "cut": true
+     }
+    ]
    },
    "durationSec": 7.06,
    "holdSec": 0.7,
