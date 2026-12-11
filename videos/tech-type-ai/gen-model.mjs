@@ -969,14 +969,26 @@ PA("xLedS", "xLed", "box", [0.1, 0.07, 0.03], LED, "okGlow");
 actions.xLedBlink = { type: "pulse", parts: ["xLedS"], color: "rxC", glow: 1.2, freq: 1.4, halo: 0 };
 // 光纖：A 櫃模組前端 → 往前 → 往上 → 線槽 → 往右 → 往下 → 往後進 B 櫃模組
 const TXX = XA + 0.55, RXX = XB - 0.55;
-const FIB = [[TXX, SWY, RD + 0.36], [TXX, SWY, FZ], [TXX, TRY, FZ], [RXX, TRY, FZ], [RXX, SWY, FZ], [RXX, SWY, RD + 0.36]];
+// E r1：轉角改成有彎曲半徑的圓弧（光纖有最小彎曲半徑，直角不真實）；光子路徑＝同一條折線＋圓弧取樣，光沿弧走
+const ARC = (c, r, a0, a1, plane, n = 10) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + ((a1 - a0) * i) / n) * D2R, u = R2(r * Math.cos(a)), v = R2(r * Math.sin(a));
+  return plane === "xy" ? [R2(c[0] + u), R2(c[1] + v), c[2]] : [c[0], R2(c[1] + v), R2(c[2] + u)]; });
+const R1B = 0.32, R2B = 0.7, Z0F = RD + 0.36;
+const FIB = [[TXX, SWY, Z0F],
+  ...ARC([TXX, SWY + R1B, FZ - R1B], R1B, -90, 0, "yz"),            // 出模組往前 → 往上（y–z 平面）
+  ...ARC([TXX + R2B, TRY - R2B, FZ], R2B, 180, 90, "xy"),           // 往上 → 往右
+  ...ARC([RXX - R2B, TRY - R2B, FZ], R2B, 90, 0, "xy"),             // 往右 → 往下
+  ...ARC([RXX, SWY + R1B, FZ - R1B], R1B, 0, -90, "yz"),            // 往下 → 往後進模組
+  [RXX, SWY, Z0F]];
 LAY("xFib", [10, 3, XR, FZ]);
 // 光收發模組：A＝發射（雷射，紅）、B＝接收（綠）；模組本體（金屬）＋拉環
 for (const [k, x, m] of [["Tx", TXX, "txL"], ["Rx", RXX, "rxL"]]) {
   BOX(`x${k}B`, "xFib", x - 0.17, x + 0.17, SWY - 0.11, SWY + 0.11, RD - 0.1, RD + 0.3, "steel2");
   BOX(`x${k}E`, "xFib", x - 0.12, x + 0.12, SWY - 0.07, SWY + 0.07, RD + 0.3, RD + 0.36, m);
 }
-PIPE("xFibJ", "xFib", FIB, 0.075, "fibJ", { jmat: "fibJ" });
+// 光纖本體：軸向直段用圓柱，弧段用一串小球（間距 0.03）連成彎管
+FIB.slice(1).forEach((q, i) => { const p0 = FIB[i], d = [q[0] - p0[0], q[1] - p0[1], q[2] - p0[2]], L = Math.hypot(...d), ax = d.filter((v) => Math.abs(v) > 1e-6).length;
+  if (ax === 1 && L > 0.2) P({ id: `xFibJ${i}`, layer: "xFib", shape: "cyl", size: [0.075, R2(L)], rot: Math.abs(d[0]) > 1e-6 ? HX : Math.abs(d[1]) > 1e-6 ? V : [0, 0, 0], pos: [R2((p0[0] + q[0]) / 2), R2((p0[1] + q[1]) / 2), R2((p0[2] + q[2]) / 2)], mat: "fibJ" });
+  else { const n = Math.max(1, Math.ceil(L / 0.03)); PA(`xFibA${i}`, "xFib", "sphere", [0.078], Array.from({ length: n }, (_, k) => [R2(p0[0] + (d[0] * k) / n), R2(p0[1] + (d[1] * k) / n), R2(p0[2] + (d[2] * k) / n)]), "fibJ"); } });
 // 頂部線槽（鐵網）：兩條側軌＋橫檔，光纖放在橫檔上面；兩根吊桿
 LAY("xTray", [10, 1.4, XR, FZ]);
 const TX0 = XA - 1.6, TX1 = XB + 1.6;
@@ -1025,7 +1037,11 @@ PA("wDpPad", "wCutB", "box", [0.16, 0.03, 0.16], Array.from({ length: 22 }, (_, 
 for (const [sd, s] of [["L", -1], ["R", 1]]) { const L = `wCut${sd}`; LAY(L, [1.2, 4, CW + s * 4.2, -0.9]);
   WSI(`${L}Si`, L, s < 0 ? -GX : KX0, s < 0 ? -KX0 : GX, KZ0, KZ1);
   PA(`${L}U`, L, "box", [0.52, 0.06, 0.6], Array.from({ length: 4 }, (_, i) => [R2(CW + s * 4.2), DT + 0.03, R2(KZ0 + 0.55 + i * 0.78)]), "aluB"); }
-actions.wCutWarn = { type: "pulse", parts: ["wCutBSi", "wCutLSi", "wCutRSi", "wDisp", "wVid", "wGfx", "wCutLU", "wCutRU"], color: "#E8613C", glow: 1.1, freq: 2.0, halo: 0.4 };
+// E r1：珊瑚色只描邊要剪的區塊（各自一層，跟著區塊滑開淡出），不再整片矽底上色
+Object.assign(palette, { cutOlC: "#E8613C" }); Object.assign(materials, { cutOl: glowM("cutOlC", 1, 1.2) });
+LAY("wCutOB", [10, 2.4, CW, KZ0 - 1.0]); OUTLINE("wCutOBo", "wCutOB", CW - GX + 0.04, CW + GX - 0.04, GZ0 + 0.04, KZ0 - 0.06, DT + 0.06, 0.07, "cutOl");
+for (const [sd, s] of [["L", -1], ["R", 1]]) { LAY(`wCutO${sd}`, [1.2, 4, CW + s * 4.2, -0.9]); OUTLINE(`wCutO${sd}o`, `wCutO${sd}`, s < 0 ? CW - GX + 0.04 : CW + KX0 + 0.06, s < 0 ? CW - KX0 - 0.06 : CW + GX - 0.04, KZ0 + 0.04, KZ1 - 0.04, DT + 0.06, 0.07, "cutOl"); }
+actions.wCutWarn = { type: "pulse", parts: ["wCutOBoX", "wCutOBoZ", "wCutOLoX", "wCutOLoZ", "wCutORoX", "wCutORoZ"], color: "#E8613C", glow: 1.6, freq: 2.0, halo: 0.3 };
 // 剪裁線（琥珀虛線，沿留下區域的外緣）
 LAY("wCutLn", [8, 4, CW, -0.9]);
 const DASH = [];
@@ -1051,26 +1067,28 @@ for (const [sd, s] of [["L", -1], ["R", 1]]) { const L = `wHbm${sd}`; LAY(L, [2,
   const hs = WHS.filter(([x]) => Math.sign(x) === s);
   PA(`${L}B`, L, "box", [1.7, 0.1, 1.55], hs.map(([x, z]) => [CW + x, WPK + 0.05, z]), "baseL");
   for (let k = 0; k < 8; k++) PA(`${L}D${k}`, L, "box", [1.6, 0.075, 1.45], hs.map(([x, z]) => [CW + x, R2(WPK + 0.14 + k * 0.09), z]), "dram2"); }
-for (const [nm, dz, col, rev] of [["Rd", -0.25, "readC", false], ["Wr", 0.25, "writeC", true]]) WHS.forEach(([hx, hz], i) => {
+for (const [nm, dz, col, rev] of [["Rd", -0.3, "readC", false], ["Wr", 0.3, "writeC", true]]) WHS.forEach(([hx, hz], i) => {
   // 起點＝HBM 底層邏輯晶粒內側 → 沿中介層上表面 → 晶粒側邊往上 → 晶粒頂面記憶體介面（晶粒已抬到中介層上：底面 y＝WPK）
-  const s = Math.sign(hx), z = R2(hz + dz), pts = [[CW + s * 4.4, WPK + 0.06, z], [CW + s * 3.86, WPK + 0.06, z], [CW + s * 3.86, WPK + DT + 0.07, z], [CW + s * 3.25, WPK + DT + 0.07, z]].map((p) => p.map(R2));
-  actions[`wFlow${nm}${i}`] = { type: "flow", layer: "wPkg", path: rev ? pts.reverse() : pts, n: 4, size: 0.1, shape: "dot", rate: 1.0, color: col, rim: "#1D2433", rimScale: 1.5, rimO: 0.5, track: false, lanes: 2, laneGap: 0.18, laneDir: [0, 0, 1] };
+  // E r1：原本只走 0.5 單位、8 條在接縫擠成一團 → 延到晶粒頂面往中間（沿 SM 列之間的走道），每條 3 道成束、間距 0.12
+  const s = Math.sign(hx), z = R2(hz + dz), yt = WPK + DT + 0.1, pts = [[CW + s * 4.4, WPK + 0.06, z], [CW + s * 3.86, WPK + 0.06, z], [CW + s * 3.86, yt, z], [CW + s * 0.9, yt, z]].map((p) => p.map(R2));
+  actions[`wFlow${nm}${i}`] = { type: "flow", layer: "wPkg", path: rev ? pts.reverse() : pts, n: 6, size: 0.075, shape: "dot", rate: 0.45, color: col, rim: "#1D2433", rimScale: 1.4, rimO: 0.5, trail: 2, trailGap: 0.05, trailColor: col, track: false, lanes: 3, laneGap: 0.12, laneDir: [0, 0, 1] };
 });
 // 設計稿（s9）：晶粒上方浮著一張藍圖，3 批畫出（外框＋記憶體介面 → 核心上兩排 → 核心下兩排＋L2）
 const BPY = 1.9;
 LAY("wBp0", [8, 4, CW, -0.9]);
-BOX("wBpS", "wBp0", CW - KX0 - 0.1, CW + KX0 + 0.1, BPY - 0.02, BPY, KZ0 - 0.1, KZ1 + 0.1, "bpSoft");
-OUTLINE("wBpO", "wBp0", CW - KX0, CW + KX0, KZ0, KZ1, BPY + 0.01, 0.05, "bp");
-for (const s of [-1, 1]) OUTLINE(`wBpP${s > 0 ? "R" : "L"}`, "wBp0", CW + s * 3.0 - (s > 0 ? 0 : 0.8), CW + s * 3.0 + (s > 0 ? 0.8 : 0), KZ0 + 0.1, KZ1 - 0.1, BPY + 0.01, 0.04, "bp");
+Object.assign(palette, { bpNavyC: "#14306B", bpHiC: "#8FD3FF" }); Object.assign(materials, { bpNavy: M("std", "bpNavyC", { rough: 0.6, metal: 0, opacity: 0.82 }), bpHi: glowM("bpHiC", 1, 1.4) });   // E r1：設計稿對比提高
+BOX("wBpS", "wBp0", CW - KX0 - 0.1, CW + KX0 + 0.1, BPY - 0.02, BPY, KZ0 - 0.1, KZ1 + 0.1, "bpNavy");
+OUTLINE("wBpO", "wBp0", CW - KX0, CW + KX0, KZ0, KZ1, BPY + 0.01, 0.09, "bpHi");
+for (const s of [-1, 1]) OUTLINE(`wBpP${s > 0 ? "R" : "L"}`, "wBp0", CW + s * 3.0 - (s > 0 ? 0 : 0.8), CW + s * 3.0 + (s > 0 ? 0.8 : 0), KZ0 + 0.1, KZ1 - 0.1, BPY + 0.01, 0.07, "bpHi");
 const BPG = [[-2.2, -1.62], [-0.36, 0.22]];
 BPG.forEach((zs, g) => { const L = `wBp${g + 1}`; LAY(L, [7, 2, CW, -0.9]);
-  PA(`${L}Sm`, L, "box", [0.46, 0.02, 0.46], zs.flatMap((z) => Array.from({ length: 10 }, (_, c) => [R2(CW - 2.61 + c * 0.58), BPY + 0.015, z])), "bp");
-  PA(`${L}Hole`, L, "box", [0.36, 0.025, 0.36], zs.flatMap((z) => Array.from({ length: 10 }, (_, c) => [R2(CW - 2.61 + c * 0.58), BPY + 0.02, z])), "bpSoft"); });
+  PA(`${L}Sm`, L, "box", [0.48, 0.02, 0.48], zs.flatMap((z) => Array.from({ length: 10 }, (_, c) => [R2(CW - 2.61 + c * 0.58), BPY + 0.015, z])), "bpHi");
+  PA(`${L}Hole`, L, "box", [0.34, 0.025, 0.34], zs.flatMap((z) => Array.from({ length: 10 }, (_, c) => [R2(CW - 2.61 + c * 0.58), BPY + 0.02, z])), "bpNavy"); });
 LAY("wBp3", [7, 1, CW, -0.9]);
-OUTLINE("wBpL2", "wBp3", CW - 2.9, CW + 2.9, -1.22, -0.76, BPY + 0.015, 0.04, "bp");
-PA("wBpW", "wBp3", "box", [0.03, 0.02, 0.5], Array.from({ length: 9 }, (_, i) => [R2(CW - 2.32 + i * 0.58), BPY + 0.015, -0.99]), "bp");
+OUTLINE("wBpL2", "wBp3", CW - 2.9, CW + 2.9, -1.22, -0.76, BPY + 0.015, 0.07, "bpHi");
+PA("wBpW", "wBp3", "box", [0.03, 0.02, 0.5], Array.from({ length: 9 }, (_, i) => [R2(CW - 2.32 + i * 0.58), BPY + 0.015, -0.99]), "bpHi");
 info.W = { X: CW, KX0, KZ0, KZ1, GX, GZ0, WPK, BPY };
-Object.assign(anchors, { wCut: A("wCutLn", [CW + 1.95, DT + 0.05, KZ0], 0, -90), wCore: A("wCore", [CW + 1.2, DT + 0.1, -2.2], 0, -90), wBp: A("wBp0", [CW + 2.0, BPY, KZ0], 0, -90) });
+Object.assign(anchors, { wCut: A("wCutLn", [CW + 1.95, DT + 0.05, KZ0 - 0.2], 0, -90), wCore: A("wCore", [CW + 1.2, DT + 0.1, -2.2], 0, -90), wBp: A("wBp0", [CW + 2.0, BPY, KZ0], 0, -90) });
 }
 
 // C r1：零件表亮哪件，3D 該件同幀描邊（12 條亮邊的外框）。描邊各自一層（rOl…／uOl…），genscript 讓它跟著原本那層位移、只在亮件時出現

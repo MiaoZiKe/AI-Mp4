@@ -141,7 +141,8 @@ def nxt(sid): return f"s{int(sid[1:]) + 1}:voice-3"
 def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind, at, until or nxt(sid), title, tag, t, cut=True, **{"y": 1096, "h": 300, **kw})
 
 # ── 站別時間窗：k＝s1（與 s10–s11 佔位）、x＝s8 前段（機櫃間光纖）、w＝s8 後段＋s9（訂製晶粒→設計稿）、r／u＝s6、r＋v＝s7、m＝s2、n＝s3、p＝s4、q＝s5 ──
-STA = {"k": [(T0, "s2:start"), ("s10:start", FAR)], "x": [("s8:start", "s8:custom-2")], "w": [("s8:custom-2", "s10:start")], "m": [("s2:start", "s3:start")], "n": [("s3:start", "s4:start")], "p": [("s4:start", "s5:start")], "q": [("s5:start", "s6:start")],
+# E r1：x 光纖鏡頭到 custom+3（61 幀 ≥2.0 秒）；3D 在 custom+4 換站（hid 漸變 1 幀），2D 卡同幀換
+STA = {"k": [(T0, "s2:start"), ("s10:start", FAR)], "x": [("s8:start", "s8:custom+3")], "w": [("s8:custom+3", "s10:start")], "m": [("s2:start", "s3:start")], "n": [("s3:start", "s4:start")], "p": [("s4:start", "s5:start")], "q": [("s5:start", "s6:start")],
        "r": [("s6:start", "s6:hbm-2"), ("s7:start", "s7:water-13")], "u": [("s6:hbm-2", "s7:start")], "v": [("s7:water-13", "s8:start")]}
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
@@ -312,15 +313,16 @@ P["s7"] = {"zoom": [{"to": "pwr", "at": C, "dur": 1}],
 
 # ═════ E 段 s8–s9（12-11）：訂製晶片與設計服務（s8 start 1079；cloud@1095「雲端服務商」、custom@1136「量身訂做」、only@1158「只做 AI 的晶片」、own@1210「自己的用途」；
 #   s9 start 1267；guc@1289、alchip@1312、svc@1369）
-#   s8 前段（站 x，start→custom-2）：雲端機房兩座機櫃，機櫃間光纖光子 A→B 單向（雷射端→接收端）；下方 2D 卡 ta-fib 光纖剖面（外被／包層／纖芯＋全反射鋸齒，左發右收同方向）。
-#   s8 後段（站 w，custom-2→）：通用晶粒 → 用不到的區塊閃（custom）＋琥珀剪裁虛線 → custom+20 往外滑開淡出＝剪掉、留原本外框淡線 → only 起 AI 核心亮
+#   s8 前段（站 x，start→custom+3，61 幀）：雲端機房兩座機櫃，機櫃間光纖光子 A→B 單向（雷射端→接收端）；下方 2D 卡 ta-fib 光纖剖面（外被／包層／纖芯＋全反射鋸齒，左發右收同方向）。
+#   s8 後段（站 w，custom+3→（3D 在 custom+4 出現，2D 卡同幀換））：通用晶粒 → 用不到的區塊珊瑚色描邊閃（custom+4）＋琥珀剪裁虛線 → custom+20 往外滑開淡出＝剪掉、留原本外框淡線 → only 起 AI 核心亮
 #     → own-6 晶粒抬起、封裝出現、HBM 從兩側貼進來 → own+12 資料光點；下方 2D 卡 ta-fit「量身訂做」比喻（布料沿身形剪，剪的時間與 3D 同一拍）。
 #   s9（同一鏡位、全幕不換鏡，第 40 條）：2D 卡 ta-co：念到「創意電子」「世芯」各自 LOGO 卡滑進來亮（官方原檔、100% 不透明，亮到幕尾）；
 #     設計稿交棒：客戶需求（start+8）→設計服務（alchip+18）→設計稿交出（svc）；3D 晶粒上方設計稿分 3 批畫出，svc 往下貼到晶粒上＝交出、晶粒閃。
 X_, W_ = INFO["X"], INFO["W"]
-for lay in ["wCutB", "wCutL", "wCutR"]: VIS.append(hid(lay, "s8:custom+22", FAR, 12))
-move("wCutB", "s8:custom+20", 14, dx=3.0); move("wCutL", "s8:custom+20", 14, dx=-2.0); move("wCutR", "s8:custom+20", 14, dx=2.0)
-pop("wCutLn", "s8:custom-1", 4); gone("wCutLn", "s8:custom+44", 4)
+for lay in ["wCutB", "wCutL", "wCutR", "wCutOB", "wCutOL", "wCutOR"]: VIS.append(hid(lay, "s8:custom+22", FAR, 12))
+for lay in ["wCutOB", "wCutOL", "wCutOR"]: pop(lay, "s8:custom+4", 3)   # E r1：只描邊要剪的區塊（珊瑚色框），不再整片上色
+for a_, d_ in [("B", {"dx": 3.0}), ("L", {"dx": -2.0}), ("R", {"dx": 2.0})]: move(f"wCut{a_}", "s8:custom+20", 14, **d_); move(f"wCutO{a_}", "s8:custom+20", 14, **d_)
+pop("wCutLn", "s8:custom+4", 3); gone("wCutLn", "s8:custom+44", 4)
 pop("wGhost", "s8:custom+22", 6); gone("wGhost", "s8:own-6", 6)
 for lay in ["wCore", "wPhy"]: move(lay, "s8:own-6", 10, dy=W_["WPK"])
 pop("wPkg", "s8:own-5", 6)
@@ -333,20 +335,20 @@ WS = (W_["X"], -2.3, 37.6, 60)   # s8 後段（own 起）＋s9 鏡位（s9 全�
 WC = (W_["X"], 0.25, 30.0, 60)    # s8 剪裁段鏡位（晶粒還沒抬、HBM 還沒進來，整組放高一點）
 P["s8"] = {"zoom": [{"to": "asic", "at": C, "dur": 1}],
  "shot": [shot("start", X_["X"], 3.2, 41.0, 16, 1), shot("start+2", X_["X"], 3.3, 40.0, 17, 50),
-          shot("custom-2", WC[0], WC[1], WC[2] + 1.0, WC[3], 1), shot("custom+24", *WC, 30), shot("own-8", *WS, 20)],
- "run": [run("xLight", "start-12", "custom-2", ramp=1), run("xTxOn", "start-12", "custom-2", ramp=1), run("xRxOn", "start-12", "custom-2", ramp=1), run("xLedBlink", "cloud-2", "custom-2", ramp=3),
-         run("wCutWarn", "custom", "custom+22", ramp=3), run("wAiOn", "only", "s10:start", ramp=4), run("wPhyOn", "only+4", "s10:start", ramp=4)]
+          shot("custom+3", WC[0], WC[1], WC[2] + 1.0, WC[3], 1), shot("custom+24", *WC, 30), shot("own-8", *WS, 20)],
+ "run": [run("xLight", "start-12", "custom+4", ramp=1), run("xTxOn", "start-12", "custom+4", ramp=1), run("xRxOn", "start-12", "custom+4", ramp=1), run("xLedBlink", "cloud-2", "custom+4", ramp=3),
+         run("wCutWarn", "custom+4", "custom+22", ramp=3), run("wAiOn", "only", "s10:start", ramp=4), run("wPhyOn", "only+4", "s10:start", ramp=4)]
         + [run(a, at_off("own+12", 3 * (n % 2)), "s10:start", ramp=3) for n, a in enumerate(WFL)],
- "labels": [lab("xFib", "光纖：光在纖芯裡前進", "Light travels inside the fiber core", "amber", "start+2", "custom-4", xy=[540, 330]),
-            lab("wCut", "剪掉：繪圖輸出、影像編解碼", "Cut: display and video blocks", "amber", "custom", "custom+46", xy=[540, 330]),
-            lab("wCore", "只留 AI 運算＋記憶體介面", "Keep only AI compute and memory I/O", "amber", "custom+48", "s9:start", xy=[540, 330])],
- "overlay": [card("s8", "ta-fib", "光纖剖面：光在纖芯裡全反射", "示意", {"on": "start"}, at="start+1", until="custom-2"),
-             card("s8", "ta-fit", "比喻：量身訂做", "比喻", {"on": "custom-2", "cut": "custom+20", "fit": "custom+36", "own": "own"}, at="custom-2", until="s9:start+1")]}
+ "labels": [lab("xFib", "光纖：光在纖芯前進", "Light travels inside the fiber core", "amber", "start+2", "custom+2", xy=[540, 330]),
+            lab("wCut", "剪掉：繪圖、影音區塊", "Cut: display and video blocks", "amber", "custom+4", "custom+50", xy=[540, 330]),
+            lab("wCore", "只留 AI 與記憶體", "Keep only AI compute and memory I/O", "amber", "custom+52", "s9:start", xy=[540, 330])],
+ "overlay": [card("s8", "ta-fib", "光纖剖面：全反射", "示意", {"on": "start"}, at="start+1", until="custom+4"),
+             card("s8", "ta-fit", "比喻：量身訂做", "比喻", {"on": "custom+4", "cut": "custom+20", "fit": "custom+36", "own": "own"}, at="custom+4", until="s9:start+1")]}
 P["s9"] = {"zoom": [{"to": "tw", "at": C, "dur": 1}],
  "shot": [shot("start", WS[0], WS[1], WS[2], WS[3], 1)],
  "run": [run("wFlash", "svc+10", "svc+26", ramp=3)],
  "labels": [lab("wBp", "設計稿：電路布局", "Design drawing: the chip layout", "amber", "guc+14", "s10:start", xy=[540, 330])],
- "overlay": [card("s9", "ta-co", "設計服務：設計稿交棒", "公司官網", {"req": "start+8", "guc": "guc-2", "alchip": "alchip-2", "h1": "alchip+18", "h2": "svc"}, at="start+1", until="s10:start+1", y=1016, h=380)]}
+ "overlay": [card("s9", "ta-co", "設計稿交棒", "公司官網", {"req": "start+8", "guc": "guc-2", "alchip": "alchip-2", "h1": "alchip+18", "h2": "svc"}, at="start+1", until="s10:start+1", y=1016, h=380)]}
 
 # ═════ s10–s11：佔位（F 段做）——站 k 顯示卡，風扇照轉，鏡頭慢推；不放標籤 ═════
 for n, sid in enumerate(["s10", "s11"], start=1):
