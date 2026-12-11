@@ -30,7 +30,7 @@ export const probeLabels = (script: any, reqs: { part: string; frames: number[] 
 // frame-check 用（B、C 兩段資料點太小、空場、裁邊被退，#153）：主素材框（跟 layout-check 同一份 modelRect，乘 ART_FIT）＋流動點的螢幕直徑
 import { modelRect } from "../../../src/components/three/hudLayout";
 import { canvasBox, L as LAY } from "../../../src/components/three/hudSkin";
-export const probeFrames = (script: any, frames: number[], flows: [number, string][]) => {
+export const probeFrames = (script: any, frames: number[], flows: [number, string][], waves: [number, string][] = []) => {
   setHudSkin(script.hudSkin, script.hud.smallPx); setHudLayout(script.hud.layout);
   const m = buildModel(script.scenes, script.timeline, script.model), c = canvasBox(), cy = c.top + c.h / 2, k = (LAY as any).ART_FIT ?? 1;
   // 主體外框：跟 modelRect 同算法，但再排除「外殼／底板」類的層（model.layers[].shell＝true，例如 F 段的手機背板外框），只量有內容的零件（F 第 1 輪退件，#153）
@@ -67,5 +67,12 @@ export const probeFrames = (script: any, frames: number[], flows: [number, strin
       const ps = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => projectPoint(st, cam, l.id, [i & 1 ? b.max[0] : b.min[0], i & 2 ? b.max[1] : b.min[1], i & 4 ? b.max[2] : b.min[2]]));
       out.push([l.id, ...[Math.min(...ps.map((p) => p.x)), Math.min(...ps.map((p) => p.y)), Math.max(...ps.map((p) => p.x)), Math.max(...ps.map((p) => p.y))].map((v, i) => Math.round(i % 2 ? cy + (v - cy) * k : 540 + (v - 540) * k))]); }
     return [f, out]; });
-  return { rects, crects, dots, moving, shells };
+  // 波前（wave）最外圈的投影外框：在最大半徑的圓（或扇形弧）上取 48 點投影（frame-check ⑧：動態元素不能超出安全邊距）
+  const wavebox = waves.map(([f, id]) => {
+    const d = script.model.actions[id], st = stateAt(m, f), cam = cameraFor(st), fr0 = d.from, layer = Array.isArray(fr0) ? d.layer : fr0.layer, c = Array.isArray(fr0) ? fr0 : fr0.p;
+    const R = (d.r0 ?? 0.5) + (d.spread ?? 0.4) * (d.reach ?? 3), a0 = ((d.arcStart ?? 0) * Math.PI) / 180, al = ((d.arc ?? 360) * Math.PI) / 180;
+    const ps = Array.from({ length: 48 }, (_, i) => { const t = a0 + (al * i) / 47; return projectPoint(st, cam, layer, [c[0] + R * Math.cos(t), c[1] + R * Math.sin(t), c[2]]); });
+    return [f, id, ...[Math.min(...ps.map((p) => p.x)), Math.min(...ps.map((p) => p.y)), Math.max(...ps.map((p) => p.x)), Math.max(...ps.map((p) => p.y))].map((v, i) => Math.round(i % 2 ? cy + (v - cy) * k : 540 + (v - 540) * k))];
+  });
+  return { rects, crects, dots, moving, shells, wavebox };
 };

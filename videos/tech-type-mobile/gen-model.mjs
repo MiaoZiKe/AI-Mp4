@@ -608,13 +608,15 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
   SPH("wNetG", "wIcNet", 0.8, WX + 0.6, IY, 0.5, "rfB");
   P({ id: "wNetEq", layer: "wIcNet", shape: "tube", size: [0.83, 0.75, 0.1], rot: [90, 0, 0], pos: [WX + 0.6, IY, 0.5], mat: "paperW" });
   P({ id: "wNetMer", layer: "wIcNet", shape: "tube", size: [0.83, 0.75, 0.1], rot: [0, 90, 0], pos: [WX + 0.6, IY, 0.5], mat: "paperW" });
+  for (const L of ["wIcCall", "wIcNet"]) { const qs = parts.filter((q) => q.layer === L), cx = qs.reduce((a, q) => a + q.pos[0], 0) / qs.length, cyy = qs.reduce((a, q) => a + q.pos[1], 0) / qs.length;
+    for (const q of qs) { q.pos = [R2(cx + (q.pos[0] - cx) * 1.3), R2(cyy + (q.pos[1] - cyy) * 1.3), q.pos[2]]; q.size = q.size.map((v) => R2(v * 1.3)); } }   // 聽筒、地球放大 30%
   // 動作
   const lit = (parts, color) => ({ type: "pulse", parts, color, glow: 0.45, freq: 1.2, halo: 0.5, steady: true });   // 亮起保留原色（不洗白）
   actions.wLitMdm = lit(["wMdmB"], "mdmC"); actions.wLitRf = lit(["wRfB"], "rfC"); actions.wLitPa = lit(["wPaB"], "paC"); actions.wLitAnt = lit(["wAntRod", "wAntArm"], "upC2");
   actions.wData = { type: "flow", layer: "wBoard", path: [[PX0 - 0.6, 1.2, 0.6], [PX0 - 0.6, 4.2, 0.6], [PX0 - 0.6, 7.0, 0.6], [PX0, 8.6, 0.6], [PX0, 10.0, 0.6]], n: 4, size: 0.42, shape: "dot", rate: 0.8, color: "upC2", track: false, rim: "#FFFFFF", rimScale: 1.35 };
-  actions.wWave = { type: "wave", from: { layer: "wBoard", p: [PX0, 10.3, 0.6] }, dir: [0, 0, 1], reach: 0.1, count: 4, r0: 0.4, spread: 50, rate: 0.6, color: "upC2", width: 0.07 };   // 上傳：手機天線發出，最大半徑約 5.4（不進標題列）
+  actions.wWave = { type: "wave", from: { layer: "wBoard", p: [PX0, 10.3, 0.6] }, dir: [0, 0, 1], reach: 0.1, count: 4, r0: 0.4, spread: 62, rate: 0.6, color: "upC2", width: 0.07, arcStart: -45, arc: 55 };   // 上傳：朝基地台方向的扇形波前（示意），最外圈剛好碰到塔；不進標題列、不出左右邊
   actions.wLampOn = { type: "pulse", parts: ["wLamp"], color: "lampG", glow: 1.2, freq: 2.0, halo: 1.2 };
-  actions.wBack = { type: "wave", from: { layer: "wTower", p: [TX - 0.8, 9.8, 0.6] }, dir: [0, 0, 1], reach: 0.1, count: 3, r0: 0.4, spread: 60, rate: 0.5, color: "downC2", width: 0.07, arcStart: 150, arc: 80 };   // 下傳：只朝手機方向的扇形弧
+  actions.wBack = { type: "wave", from: { layer: "wTower", p: [TX - 0.8, 9.8, 0.6] }, dir: [0, 0, 1], reach: 0.1, count: 3, r0: 0.4, spread: 60, rate: 0.5, color: "downC2", width: 0.07, arcStart: 175, arc: 60 };   // 下傳：只朝手機方向的扇形弧
   actions.wIcons = { type: "pulse", parts: ["wCallMid", "wCallEnd-1", "wCallEnd1"], color: "mdmC", glow: 0.7, freq: 1.0, halo: 0.6 };
   actions.wIconNet = { type: "pulse", parts: ["wNetG"], color: "rfC", glow: 0.7, freq: 1.0, halo: 0.6 };
   info.W = { X: WX, PX0, TX };

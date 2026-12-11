@@ -10,4 +10,4 @@ await build({ entryPoints: [path.join(HERE, "label-probe-entry.ts")], bundle: tr
   banner: { js: "import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);" } });
 const { probeLabels, probeFrames } = await import(pathToFileURL(path.join(out, "p.mjs")).href);
 const req = JSON.parse(fs.readFileSync(reqFile, "utf8"));
-console.log(JSON.stringify(req.frames ? probeFrames(s, req.frames, req.flows) : probeLabels(s, req)));
+console.log(JSON.stringify(req.frames ? probeFrames(s, req.frames, req.flows, req.waves ?? []) : probeLabels(s, req)));

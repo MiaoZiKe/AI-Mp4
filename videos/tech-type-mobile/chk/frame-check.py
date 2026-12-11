@@ -8,6 +8,8 @@
      F 段退件後改成只量有內容的零件，排除 model.layers[].shell 標記的外殼／底板層與背景層）
      上緣離舞台頂 >25%（230px）或面積 <45% 舞台 → error
   ⑦（F 段退件後加）外殼層（model.layers[].shell）裡面：內縮 8% 後，最多的單一顏色（外殼背板色）佔 >55% → error（外殼大半是空的，內容只擠在一角）
+  ⑧（F 段連兩輪被退後加）動態元素（波前最外圈、資料點、移動中的層）的投影外框：超出左右安全邊距（x<64 或 >1016）、
+     進到標題列（y<310），或碰到左下／右下角框（x<130 或 >950 且 y 1360–1440）→ error
   ⑤（D 段退件後加）晶粒上的流動終點：任務方塊路徑（model info.D.PATH）與 dDie 層的 flow 路徑，
      終點要落在某個區塊（dDie 裡 id 以 Base 結尾的零件）上；任務方塊的終點區塊在這一幕要有 pulse 讓它亮起；
      路徑中段不能穿過起點區塊、終點區塊、共用快取（SLC）以外的區塊 → error
@@ -30,7 +32,12 @@ for s in sc["scenes"]:
         d = model["actions"].get(r["id"], {})
         if d.get("type") == "flow" and d.get("shape", "dot") == "dot": runs.append((fr(s["id"], r["at"]), fr(s["id"], r["until"]) if r.get("until") else 10**6, r["id"]))
 frames = [f for f, _ in fs]; flows = [[f, i] for f in frames for a0, u0, i in runs if a0 + 6 <= f < u0]
-tf = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False); json.dump({"frames": frames, "flows": flows}, tf); tf.close()
+wruns = []
+for s_ in sc["scenes"]:
+    for r in (s_.get("props") or {}).get("run", []):
+        if model["actions"].get(r["id"], {}).get("type") == "wave": wruns.append((fr(s_["id"], r["at"]), fr(s_["id"], r["until"]) if r.get("until") else 10**6, r["id"]))
+waves = [[f, i] for f in frames for a0, u0, i in wruns if a0 + 6 <= f < u0]
+tf = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False); json.dump({"frames": frames, "flows": flows, "waves": waves}, tf); tf.close()
 res = json.loads(subprocess.run(["node", os.path.join(HERE, "label-probe.mjs"), slug, tf.name], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
 err = []
 for f, i, raw in res["dots"]:
@@ -41,6 +48,16 @@ for f, r in res["rects"]:
 for f, lst in res.get("moving", []):
     for lid, w, h in lst:
         if min(w, h) * 0.5 < 20 and max(w, h) < 900: err.append(f"f{f} 移動中的 {lid} 只有約 {round(min(w, h) * 0.5)}px（540 寬抽幀）< 20px")
+# ⑧ 動態元素超出安全邊距
+def outside(x0, y0, x1, y1):
+    why = []
+    if x0 < 64 or x1 > 1016: why.append("超出左右安全邊距")
+    if y0 < 310: why.append("進到標題列")
+    if (x0 < 130 or x1 > 950) and y1 > 1360 and y0 < 1440: why.append("碰到下方角框")
+    return why
+for f, wid, x0, y0, x1, y1 in res.get("wavebox", []):
+    w = outside(x0, y0, x1, y1)
+    if w: err.append(f"f{f} 波前 {wid} 最外圈 ({x0},{y0},{x1},{y1}) " + "、".join(w))
 # ⑤ 流動終點／穿越檢查（晶粒站）
 zones = {q["id"][:-4]: (q["pos"][0] - q["size"][0] / 2, q["pos"][0] + q["size"][0] / 2, q["pos"][2] - q["size"][2] / 2, q["pos"][2] + q["size"][2] / 2) for q in model["parts"] if q["layer"] == "dDie" and q["id"].endswith("Base")}
 DXm = model["info"]["D"]["X"]

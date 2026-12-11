@@ -280,8 +280,8 @@ P["s7"] = {"zoom": [{"to": "modem", "at": CC, "dur": 1}],
          run("wIcons", "call", "s8:start", 6), run("wIconNet", "net", "s8:start", 6)],
  "labels": [lab("wMdm", "數據機（示意）", "Modem (baseband)", "amber", "modem+1", "modem+46", xy=[280, LF7]),
             lab("wRf", "射頻＋功率放大", "RF + power amp", "amber", "modem+52", "modem+97", xy=[300, LF7]),
-            lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+103", "modem+148", xy=[260, 440])],
- "overlay": [{"type": "legend", "at": "wave+30", "until": "s8:start-2", "avoid": False, "x": 640, "y": LF7 - 90, "cols": 1, "colW": 300, "size": 30,
+            lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+103", "modem+148", xy=[720, 470])],
+ "overlay": [{"type": "legend", "at": "wave+30", "until": "s8:start-2", "avoid": False, "x": 380, "y": LF7 - 10, "cols": 2, "colW": 300, "size": 30,
               "items": [{"text": "上傳（手機→塔）", "swatch": "upC2"}, {"text": "下傳（塔→手機）", "swatch": "downC2"}]}]}
 
 # ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
