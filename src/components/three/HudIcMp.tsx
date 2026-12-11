@@ -2,7 +2,7 @@
 // 只有 s7 公司卡放官方 LOGO（Brand.tsx：guc、alchip；念到才亮外框，LOGO 全程不透明、不淡化）；不放台積電、不放良率／奈米／持股數字；字級 ≥32px。
 import React from "react";
 import { H } from "./hudSkin";
-import { Card, Sv as Sv0, Lbl, Pill, Arr, Check, Factory, on, grow, al, T, CT, zh, BLUE, GREEN, STEEL, DARK, NAVY, PAPER } from "./HudIcTp";
+import { Card, Sv as Sv0, Lbl, Pill, Arr, Check, Factory, on, grow, al, T, CT, zh, BLUE, RED, GREEN, STEEL, DARK, NAVY, PAPER } from "./HudIcTp";
 import { LogoSvg, logoW } from "./Brand";
 import type { Model3D, Overlay3D, State3D } from "./engine";
 
@@ -108,7 +108,7 @@ const Chat: React.FC<P> = ({ o, f, k }) => {
 const Fab: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, et = on(f, T(o, "etch")), tr = on(f, T(o, "trip")), li = on(f, T(o, "light")), pl = on(f, T(o, "plasma")), wa = on(f, T(o, "water"));
   // 閉合迴路＝電源上端 → 匹配器 → 線圈 → 上電極 ⋯（穿過電漿：只畫虛線＋離子點，兩板間沒有導線）⋯ 下電極 → 接地 → 電源下端
-  const EX = 400;
+  const EX = 418;   // r3 建議：電漿框右移，「RF generator」與電漿框多留空
   const A_: [number, number][] = [[70, CT + 92], [70, CT + 30], [EX, CT + 30], [EX, CT + 66]];
   const C_: [number, number][] = [[EX, CT + 168], [EX, CT + 196], [70, CT + 196], [70, CT + 148]];
   const len = (pp: [number, number][]) => pp.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pp[i][0], p[1] - pp[i][1]), 0);
@@ -124,9 +124,9 @@ const Fab: React.FC<P> = ({ o, f, k }) => {
       <polyline points={C_.map((p) => p.join(",")).join(" ")} fill="none" stroke={DARK} strokeWidth={4} />
       <circle cx={70} cy={CT + 120} r={28} fill="#FFFFFF" stroke={DARK} strokeWidth={4} /><path d={`M53,${CT + 120} q8,-15 17,0 t17,0`} fill="none" stroke={DARK} strokeWidth={4} />
       <rect x={200} y={CT + 18} width={64} height={24} fill="#FFFFFF" stroke={DARK} strokeWidth={3} /><path d={`M208,${CT + 36} l10,-12 l10,12 l10,-12 l10,12 l10,-12`} fill="none" stroke={DARK} strokeWidth={2} />
-      <path d={`M292,${CT + 30} ${[0, 1, 2, 3].map(() => `a10,10 0 0 1 20,0`).join(" ")}`} fill="#FFFFFF" stroke={GOLD} strokeWidth={5} />
-      <rect x={326} y={CT + 70} width={148} height={98} fill={PV} opacity={0.15 + 0.3 * pl} />
-      <line x1={334} x2={466} y1={CT + 68} y2={CT + 68} stroke={GOLD} strokeWidth={6} /><line x1={334} x2={466} y1={CT + 168} y2={CT + 168} stroke={DARK} strokeWidth={6} />
+      <path d={`M300,${CT + 30} ${[0, 1, 2, 3].map(() => `a10,10 0 0 1 20,0`).join(" ")}`} fill="#FFFFFF" stroke={GOLD} strokeWidth={5} />
+      <rect x={344} y={CT + 70} width={148} height={98} fill={PV} opacity={0.15 + 0.3 * pl} />
+      <line x1={352} x2={484} y1={CT + 68} y2={CT + 68} stroke={GOLD} strokeWidth={6} /><line x1={352} x2={484} y1={CT + 168} y2={CT + 168} stroke={DARK} strokeWidth={6} />
       <line x1={EX} x2={EX} y1={CT + 74} y2={CT + 162} stroke={PV} strokeWidth={3} strokeDasharray="6 6" />
       <g stroke={DARK} strokeWidth={4}><line x1={70} x2={70} y1={CT + 196} y2={CT + 206} /><line x1={52} x2={88} y1={CT + 206} y2={CT + 206} /><line x1={58} x2={82} y1={CT + 214} y2={CT + 214} /><line x1={64} x2={76} y1={CT + 222} y2={CT + 222} /></g>
       {rf > 0.5 ? [0, 0.2, 0.4, 0.6, 0.8].map((d, i) => { const q = dot(ph + d); return <circle key={i} cx={q.p[0]} cy={q.p[1]} r={q.ion ? 6 : 8} fill={q.ion ? PV : H.amber} stroke={DARK} strokeWidth={2} />; }) : null}
@@ -134,7 +134,7 @@ const Fab: React.FC<P> = ({ o, f, k }) => {
     <text x={232} y={CT + 80} textAnchor="middle" style={zh(32, H.text, 900)} opacity={al(et)}>匹配器</text>
     <text x={110} y={CT + 122} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(et)}>射頻電源</text>
     <text x={110} y={CT + 160} textAnchor="start" style={zh(32, STEEL, 800)} opacity={al(et)}>RF generator</text>
-    <text x={358} y={CT + 126} textAnchor="middle" style={zh(32, PV, 900)} opacity={al(et)}>電漿</text>
+    <text x={376} y={CT + 126} textAnchor="middle" style={zh(32, PV, 900)} opacity={al(et)}>電漿</text>
     <text x={20} y={CT + 252} textAnchor="start" style={zh(32, STEEL, 800)} opacity={al(et)}>示意：實際為高頻交流</text>
     {/* 抽氣泵小圖示（3D 不另放名牌） */}
     <g opacity={al(et)}><circle cx={540} cy={CT + 56} r={34} fill="#FFFFFF" stroke={DARK} strokeWidth={4} />
@@ -149,8 +149,69 @@ const Fab: React.FC<P> = ({ o, f, k }) => {
     <Pill x={750} y={CT + 158} w={180} t="水" a={wa} px={36} />
   </Sv></Card>);
 };
+// s4：切割→封裝（一句帶過）
+const Dice: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 330, d = on(f, T(o, "dice")), cut = grow(f, T(o, "dice"), 20), pk = on(f, T(o, "pkg")), sep = grow(f, T(o, "dice") + 12, 18);
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    <Wafer cx={140} cy={CT + 105} r={95} a={1} />
+    {[-2, -1, 0, 1, 2].map((i) => <g key={i} opacity={cut}><line x1={140 + i * 24 - 2} x2={140 + i * 24 - 2} y1={CT + 10} y2={CT + 200} stroke={RED} strokeWidth={3} /><line x1={45} x2={235} y1={CT + 105 + i * 24 - 2} y2={CT + 105 + i * 24 - 2} stroke={RED} strokeWidth={3} /></g>)}
+    <Lbl x={140} y={CT + 246} t="切割" a={d} anchor="middle" />
+    <Arr x1={260} y={CT + 105} x2={340} c={STEEL} w={6} />
+    {[0, 1, 2, 3].map((i) => <rect key={i} x={360 + (i % 2) * (60 + 20 * sep)} y={CT + 50 + Math.floor(i / 2) * (60 + 20 * sep)} width={52} height={52} fill="#8796B4" stroke={DARK} strokeWidth={2} opacity={al(d)} />)}
+    <Lbl x={430} y={CT + 246} t="一顆顆晶粒" a={d} anchor="middle" />
+    <Arr x1={540} y={CT + 105} x2={620} c={STEEL} w={6} />
+    <g opacity={al(pk)}><rect x={650} y={CT + 40} width={130} height={130} fill={NAVY} stroke={DARK} strokeWidth={3} />
+      {[0, 1, 2, 3, 4].map((i) => <g key={i}><rect x={662 + i * 24} y={CT + 26} width={10} height={14} fill={GOLD} /><rect x={662 + i * 24} y={CT + 170} width={10} height={14} fill={GOLD} /></g>)}
+      <circle cx={668} cy={CT + 58} r={6} fill="#FFFFFF" /></g>
+    <Lbl x={715} y={CT + 246} t="封裝成一顆" a={pk} anchor="middle" />
+  </Sv></Card>);
+};
+// s4：測試電路圖（電源→探針→焊墊→晶片內部負載→接地→回電源）。探針碰到焊墊（touch）前斷開、不流；碰到後電流點同方向流、量測表指針擺到綠區、綠勾（ok）。右邊：燈泡點一下比喻
+const Test: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 330, ts = on(f, T(o, "test")), tc = T(o, "touch"), cl = grow(f, tc, 8), live = f >= tc + 2, okk = on(f, T(o, "ok")), bl = on(f, T(o, "bulb"));
+  const gapY = 26 * (1 - cl);   // 探針與焊墊之間的空隙
+  const L_: [number, number][] = [[80, CT + 70], [80, CT + 26], [300, CT + 26], [300, CT + 70]];          // 電源正極 → 探針
+  const R_: [number, number][] = [[300, CT + 150], [300, CT + 200], [80, CT + 200], [80, CT + 140]];       // 晶片負載 → 接地 → 電源負極
+  const len = (pp: [number, number][]) => pp.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pp[i][0], p[1] - pp[i][1]), 0);
+  const along = (pp: [number, number][], u: number): [number, number] => { let d = u * len(pp); for (let i = 1; i < pp.length; i++) { const L = Math.hypot(pp[i][0] - pp[i - 1][0], pp[i][1] - pp[i - 1][1]); if (d <= L) { const q = d / L; return [pp[i - 1][0] + (pp[i][0] - pp[i - 1][0]) * q, pp[i - 1][1] + (pp[i][1] - pp[i - 1][1]) * q]; } d -= L; } return pp[pp.length - 1]; };
+  const PATH = [...L_, [300, CT + 104] as [number, number], ...R_.slice(0)];
+  const ph = ((f - tc) * 0.012) % 1, ang = -60 + 80 * grow(f, tc + 2, 14);
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    <g opacity={al(ts)}>
+      <polyline points={L_.map((p) => p.join(",")).join(" ")} fill="none" stroke={RED} strokeWidth={4} />
+      <polyline points={R_.map((p) => p.join(",")).join(" ")} fill="none" stroke={DARK} strokeWidth={4} />
+      {/* 電源（長短兩槓：長＝正極） */}
+      <line x1={58} x2={102} y1={CT + 96} y2={CT + 96} stroke={DARK} strokeWidth={5} /><line x1={68} x2={92} y1={CT + 112} y2={CT + 112} stroke={DARK} strokeWidth={5} />
+      <line x1={80} x2={80} y1={CT + 70} y2={CT + 96} stroke={RED} strokeWidth={4} /><line x1={80} x2={80} y1={CT + 112} y2={CT + 140} stroke={DARK} strokeWidth={4} />
+      {/* 探針（往下的尖）＋焊墊＋晶片內部負載（鋸齒＝電阻） */}
+      <path d={`M292,${CT + 70} L308,${CT + 70} L300,${CT + 84 - gapY * 0} Z`} fill={GOLD} stroke={DARK} strokeWidth={2} transform={`translate(0,${-gapY})`} />
+      <rect x={286} y={CT + 86} width={28} height={8} fill={GOLD} stroke={DARK} strokeWidth={2} />
+      <rect x={230} y={CT + 94} width={140} height={56} fill="#E9F1FF" stroke={STEEL} strokeWidth={2} />
+      <path d={`M300,${CT + 94} l0,6 l-8,5 l16,10 l-16,10 l16,10 l-8,5 l0,4`} fill="none" stroke={DARK} strokeWidth={3} />
+      <line x1={300} x2={300} y1={CT + 144} y2={CT + 150} stroke={DARK} strokeWidth={3} />
+      <g stroke={DARK} strokeWidth={4}><line x1={290} x2={290} y1={CT + 200} y2={CT + 210} /><line x1={272} x2={308} y1={CT + 210} y2={CT + 210} /><line x1={278} x2={302} y1={CT + 218} y2={CT + 218} /><line x1={284} x2={296} y1={CT + 226} y2={CT + 226} /></g>
+      {live ? [0, 0.2, 0.4, 0.6, 0.8].map((d, i) => { const [qx, qy] = along(PATH, ((ph + d) % 1 + 1) % 1); return <circle key={i} cx={qx} cy={qy} r={8} fill={H.amber} stroke={DARK} strokeWidth={2} />; }) : null}
+    </g>
+    <text x={110} y={CT + 116} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(ts)}>電源</text>
+    <text x={380} y={CT + 64} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(ts)}>探針</text>
+    <text x={380} y={CT + 132} textAnchor="start" style={zh(32, H.text, 900)} opacity={al(ts)}>晶片</text>
+    <Lbl x={30} y={CT + 252} t={live ? "碰到焊墊：通了" : "還沒碰到：不通"} a={ts} anchor="start" />
+    {/* 量測表 */}
+    <g opacity={al(ts)}><path d={`M500,${CT + 150} A70,70 0 0 1 640,${CT + 150}`} fill="#FFFFFF" stroke={DARK} strokeWidth={4} />
+      <path d={`M601,${CT + 96} A70,70 0 0 1 640,${CT + 150}`} fill="none" stroke={GREEN} strokeWidth={8} />
+      <line x1={570} y1={CT + 150} x2={570 + 58 * Math.sin((ang * Math.PI) / 180)} y2={CT + 150 - 58 * Math.cos((ang * Math.PI) / 180)} stroke={RED} strokeWidth={5} />
+      <circle cx={570} cy={CT + 150} r={7} fill={DARK} /></g>
+    <Check x={570} y={CT + 196} a={okk} />
+    <Lbl x={570} y={CT + 252} t="量測合格" a={okk} anchor="middle" />
+    {/* 燈泡點一下 */}
+    <g opacity={al(bl)}><circle cx={820} cy={CT + 80} r={46} fill={bl > 0.5 ? "#FFE58A" : "#FFFFFF"} stroke={DARK} strokeWidth={4} />
+      {bl > 0.5 ? [0, 45, 90, 135, 180, 225, 270, 315].map((a) => <line key={a} x1={820 + 56 * Math.cos((a * Math.PI) / 180)} y1={CT + 80 + 56 * Math.sin((a * Math.PI) / 180)} x2={820 + 70 * Math.cos((a * Math.PI) / 180)} y2={CT + 80 + 70 * Math.sin((a * Math.PI) / 180)} stroke={GOLD} strokeWidth={5} />) : null}
+      <rect x={798} y={CT + 126} width={44} height={36} fill={STEEL} stroke={DARK} strokeWidth={3} /></g>
+    <Lbl x={820} y={CT + 252} t="燈泡點一下" a={bl} anchor="middle" />
+  </Sv></Card>);
+};
 export const IcMpSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind ?? "");
-  const M: Record<string, React.FC<P>> = { "mp-hook": Hook, "mp-print": Print, "mp-fab": Fab, "mp-co": Co, "mp-chat": Chat };
+  const M: Record<string, React.FC<P>> = { "mp-hook": Hook, "mp-print": Print, "mp-fab": Fab, "mp-dice": Dice, "mp-test": Test, "mp-co": Co, "mp-chat": Chat };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };

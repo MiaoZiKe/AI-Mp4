@@ -136,7 +136,7 @@ I = INFO
 KI, LI, MI = I["K"], I["L"], I["M"]
 KX, LX, MX, NX = KI["X"], LI["X"], MI["MX"], MI["NX"]
 # ── 站別：s1 用 k（鉤子晶圓）、s2 起用 l（曝光機）；舊站 a–j 全部隱藏 ──
-STA = {"k": [(T0, "s2:start")], "l": [("s2:start", FAR)], "m": [("s3:start-2", FAR)], "n": [("s3:start-2", FAR)], "o": [("s3:start-2", FAR)]}
+STA = {"k": [(T0, "s2:start")], "l": [("s2:start", FAR)], "m": [("s3:start-2", "s5:start")], "n": [("s3:start-2", "s5:start")], "o": [("s3:start-2", "s5:start")], "p": [("s4:start-2", FAR)]}
 for p_ in "abcdefghij": STA[p_] = []
 def pop(lay, at, dur=6): VIS.append(hid(lay, T0, at, dur))
 def gone(lay, at, dur=1): VIS.append(hid(lay, at, FAR, dur))
@@ -233,16 +233,16 @@ def stamp(text, at, until, color="amber", size=44, rot=-4, **kw):
     d.update(kw); return d
 # ═════ s3 產線（段落 3 r2：CHK 第 1 輪必改 1–8）═════
 # 單一構圖（直接切到產線：蝕刻腔＋角落小曝光機＋清洗站＋天花板 FFU＋右側回風道＋穿孔地板），時間表（相對 s3:start，無聲估算約 182 幀）：
-#   −14～−6（換幕前、畫面外）上蓋連石英窗先抬起 2.0；31–39 上蓋再上 2.6、石英窗再上 1.0（兩件分開）；76–84 腔體上移 1.6，露出靜電吸盤＋聚焦環；128–136 組回
-#   標籤一次一張、各 45 幀：上蓋＋射頻線圈 3–48、石英窗 48–93（停穩 +9）、靜電吸盤＋聚焦環 93–138（停穩 +9）、腔體 138–183（組回後、電漿在裡面；s4 前 10 幀沿用 s3 構圖讓標籤淡出）
-#   136 起射頻開、電漿點亮（念「電漿」約 138）；角落小曝光機 108–136 光錐逐格亮（念「靠光」約 121）；念「和水」時清洗站加強；氣流、回風、甩水、搬運車、計數燈全程在動
+#   −16～−8（換幕前、畫面外）上蓋連石英窗先抬起 2.0；27–35 上蓋再上 2.6、石英窗再上 1.0（兩件分開）；72–80 腔體上移 1.6，露出靜電吸盤＋聚焦環；120–128 組回
+#   標籤一次一張、各 45 幀：上蓋＋射頻線圈 −4–41（切鏡第一幀就亮）、石英窗 41–86（停穩 +6）、靜電吸盤＋聚焦環 86–131（停穩 +6）、腔體 131–176（組回停穩 +6；淡出在 s3 內結束，不延伸到 s4）（組回後、電漿在裡面；s4 前 10 幀沿用 s3 構圖讓標籤淡出）
+#   128 起射頻開、電漿點亮（念「電漿」約 138）；角落小曝光機 108–136 光錐逐格亮（念「靠光」約 121）；念「和水」時清洗站加強；氣流、回風、甩水、搬運車、計數燈全程在動
 #   抽氣泵、射頻電源的名字寫在 2D 卡（射頻簡圖與角落小圖示），3D 一次只有一張標籤（r3 品管必改）
 EXM = MI["EXPLODE"]
-VIS.append({"layer": "mLid", "at": S3(-14), "until": S3(128), "dur": 8, "dy": EXM["lidA"]}); VIS.append({"layer": "mQtz", "at": S3(-14), "until": S3(128), "dur": 8, "dy": EXM["lidA"]})
-VIS.append({"layer": "mLid", "at": S3(31), "until": S3(128), "dur": 8, "dy": EXM["lidB"]}); VIS.append({"layer": "mQtz", "at": S3(31), "until": S3(128), "dur": 8, "dy": EXM["qtzB"]})
-VIS.append({"layer": "mBody", "at": S3(76), "until": S3(128), "dur": 8, "dy": EXM["body"]})
-swap("mRFx", S3(129), FAR, 1)
-for l_ in ("mPlasma", "mIon"): swap(l_, T0, S3(136), 2)   # 拆開期間射頻關：電漿、離子組回後才點亮
+VIS.append({"layer": "mLid", "at": S3(-16), "until": S3(120), "dur": 8, "dy": EXM["lidA"]}); VIS.append({"layer": "mQtz", "at": S3(-16), "until": S3(120), "dur": 8, "dy": EXM["lidA"]})
+VIS.append({"layer": "mLid", "at": S3(27), "until": S3(120), "dur": 8, "dy": EXM["lidB"]}); VIS.append({"layer": "mQtz", "at": S3(27), "until": S3(120), "dur": 8, "dy": EXM["qtzB"]})
+VIS.append({"layer": "mBody", "at": S3(72), "until": S3(120), "dur": 8, "dy": EXM["body"]})
+swap("mRFx", S3(121), FAR, 1)
+for l_ in ("mPlasma", "mIon"): swap(l_, T0, S3(128), 2)   # 拆開期間射頻關：電漿、離子組回後才點亮
 QW = [(108 + i * 6, 112 + i * 6) for i in range(5)]   # 小曝光機光錐逐格亮滅
 prev_ = T0
 for a_, b_ in QW: swap("mMiniBeam", prev_, S3(a_), 1); prev_ = S3(b_)
@@ -250,21 +250,44 @@ swap("mMiniBeam", prev_, FAR, 1)
 for i_, t_ in enumerate([10, 36, 62, 88, 114, 162]): pop(f"oCntOn{i_}", S3(t_), 3)   # 跑一趟亮一顆
 for i_, (x_, z_) in enumerate(MI["OHT"]["CARS"]): mv([f"oCar{i_}"], S3(0), 178, dx=14.0 if z_ > -7 else -14.0)   # 前軌往右、後軌往左（迴圈）
 # s3 起曝光機那一站淡出（直接切到產線構圖），s4 起回來（s4 以後鏡頭段落 4 再做）
-for l_ in [l for l in ALL_LAYERS if re.match(r"^l[A-Z0-9]", l)]: VIS.append({"layer": l_, "at": S3(-1), "until": "s4:start+10", "dur": 1, "opacity": 0.0})
+for l_ in [l for l in ALL_LAYERS if re.match(r"^l[A-Z0-9]", l)]: VIS.append({"layer": l_, "at": S3(-1), "until": "s5:start", "dur": 1, "opacity": 0.0})
 MXY = {"mLid": [282, 300], "mQtz": [216, 560], "mChuck": [308, 1010], "mBody": [216, 720]}   # 上蓋標籤放在上蓋上方、吸盤標籤放在底座下方（左欄放不下時）
 MRUN = [f"mPJit{g}" for g in range(6)] + ["mPFlick"] + [f"mIon{i}" for i in range(8)]
 P["s3"] = {"zoom": [{"to": "loop", "at": CC, "dur": 1}],
  "shot": [shot("start-1", S3X, S3Y, S3D, 16, 1), shot("start+70", S3X, S3Y, S3D * 0.97, 16, 100)],   # 切鏡提前 1 幀：s3 第一幀就是新構圖
- "run": [run(a_, "start+136", "s4:start", ramp=3) for a_ in MRUN] + [run("mMiniGlow", "start+106", "start+138")]
+ "run": [run(a_, "start+128", "s4:start", ramp=3) for a_ in MRUN] + [run("mMiniGlow", "start+106", "start+138")]
         + [run("nRot", "start", "s4:start"), run("nStream", "start", "s4:start")] + [run(f"nFilm{k}", "start", "s4:start") for k in range(4)] + [run(f"nDrop{k}", "start", "s4:start") for k in range(4)]
         + [run(f"oAir{i}", "start", "s4:start") for i in range(3)] + [run(f"oAirF{i}", "start", "s4:start") for i in range(3)] + [run("oRet", "start", "s4:start"), run("nWaterGlow", "water", "s4:start")],
- "labels": [lab("mLid", "上蓋＋射頻線圈", "Lid + RF coil", "amber", "start+3", "start+48", xy=MXY["mLid"]), lab("mQtz", "石英窗", "Quartz window", "blue", "start+48", "start+93", xy=MXY["mQtz"]),
-            lab("mChuck", "靜電吸盤＋聚焦環", "E-chuck + focus ring", "coral", "start+93", "start+138", xy=MXY["mChuck"]), lab("mBody", "腔體", "Chamber", "blue", "start+138", "start+183", xy=MXY["mBody"])],
+ "labels": [lab("mLid", "上蓋＋射頻線圈", "Lid + RF coil", "amber", "start-4", "start+41", xy=MXY["mLid"]), lab("mQtz", "石英窗", "Quartz window", "blue", "start+41", "start+86", xy=MXY["mQtz"]),
+            lab("mChuck", "靜電吸盤＋聚焦環", "E-chuck + focus ring", "coral", "start+86", "start+131", xy=MXY["mChuck"]), lab("mBody", "腔體", "Chamber", "blue", "start+131", "start+176", xy=MXY["mBody"])],
  "overlay": [card("s3", "mp-fab", "射頻電漿：光、電漿、水", "示意", {"expo": "expo", "etch": "etch", "clean": "clean", "trip": "trip", "light": "light", "plasma": "plasma", "water": "water"}, at="start")]}
-for sid_ in ["s4", "s5", "s6", "s8"]:   # 全景：曝光機＋左右晶圓盒
+S4X, S4Y, S4D, S4E, S4X2, S4Y2, S4D2 = 726.0, 0.8, 41.0, 36, 729.5, 1.2, 30.0   # s4 構圖（body-measure 調）：拆開時全景、組回後推近（探針壓焊墊、量測表）
+# ═════ s4 出貨前（段落 4）═════
+# 時間表（相對 s4:start，無聲估算約 206 幀；提示詞約 切割 45、封裝 57、通電測過 80、燈泡 109、出貨 178）：
+#   −1 切到晶圓測試站；2–10 探針卡沿軸拆開（補強框 +3.0、電路板 +2.0、探針頭 +1.0，頂板框淡出）
+#   標籤一次一張、各 45 幀、停穩 +6：補強框 16–61、電路板 64–109、探針 112–157（150–158 組回）、晶粒焊墊 158–203
+#   166–174 吸盤上升、探針壓到焊墊（接觸前不通電）；176 起電流沿 測試機→探針→焊墊→晶粒→吸盤接地→測試機 流動、量測表指針擺到綠區；186 合格綠燈
+#   2D 卡：0–78 切割→封裝（一句帶過）；78 起 測試電路圖（探針碰到焊墊才閉合、電流點才流、指針動、綠勾）＋燈泡點一下小卡
+S4 = lambda n: f"s4:start{n:+d}"
+PI = I["P"]; PX = PI["X"]
+for l_, dy_ in PI["EXPLODE"].items(): VIS.append({"layer": l_, "at": S4(2), "until": S4(150), "dur": 8, "dy": dy_})
+VIS.append({"layer": "pFrame", "at": S4(2), "until": S4(158), "dur": 8, "opacity": 0.12})
+VIS.append({"layer": "pTHead", "at": S4(-2), "until": S4(156), "dur": 8, "dy": 4.0, "opacity": 0.0})   # 測試頭先抬走淡出（拆解期間），組回後壓下來接上探針卡
+# 拆解期間 XY 台帶吸盤逐顆換位（每 24 幀一格、最後回原點），測試機狀態列閃：畫面一直有事件，也交代「每顆」
+for t_, (dx_, dz_) in zip(range(20, 160, 24), [(0.66, 0), (0, 0.66), (-0.66, 0), (-0.66, 0), (0, -0.66), (0.66, 0)]): mv(["pChuck"], S4(t_), 8, dx=dx_, dz=dz_)
+mv(["pChuck"], S4(166), 8, dy=PI["GAP"])                 # 吸盤上升，焊墊碰到針尖
+swap("pOk", T0, S4(186), 2); gone("pOkOff", S4(186), 2)
+PXY = {"pStiff": [216, 330], "pPCB": [230, 520], "pNeedle": [216, 700], "pChuck": [260, 180]}
+P["s4"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
+ "shot": [shot("start-1", S4X, S4Y, S4D, S4E, 1), shot("start+160", S4X2, S4Y2, S4D2, 12, 10)],
+ "run": [run(a_, "start+176", "s5:start") for a_ in ("pCurA", "pCurB", "pCurC")] + [run("pMeterSwing", "start+176", "s10:start+300", ramp=14), run("pOkGlow", "start+186", "s5:start"), run("pScrBlink", "start", "s5:start"), run("pPogoGlow", "start+64", "start+109")],
+ "labels": [lab("pStiff", "補強框", "Stiffener", "amber", "start+16", "start+61", xy=PXY["pStiff"]), lab("pPCB", "電路板", "Probe card PCB", "blue", "start+64", "start+109", xy=PXY["pPCB"]),
+            lab("pNeedle", "探針", "Probe needles", "coral", "start+112", "start+157", xy=PXY["pNeedle"]), lab("pChuck", "晶粒焊墊", "Die pads", "blue", "start+156", "start+201", xy=PXY["pChuck"])],
+ "overlay": [card("s4", "mp-dice", "切割、封裝", "示意", {"dice": "dice", "pkg": "pkg"}, at="start", until="start+78"),
+             card("s4", "mp-test", "通電測試：碰到才通", "示意", {"test": "test", "bulb": "bulb", "touch": "start+174", "ok": "start+186", "ship": "ship"}, at="start+78")]}
+for sid_ in ["s5", "s6", "s8"]:   # 全景：曝光機＋左右晶圓盒
     P[sid_] = {"zoom": [{"to": next(s["beat"] for s in scenes if s["id"] == sid_), "at": CC, "dur": 1}],
                "shot": [shot("start", LX, 7.5, 62.0, 18, 1), shot("start+45", LX, 7.0, 56.0, 18, 90)], "run": [], "labels": [], "overlay": []}
-P["s4"]["shot"] = [shot("start", S3X, S3Y, S3D * 0.97, 16, 1), shot("start+45", LX, 7.0, 56.0, 18, 30)]   # s4（段落 4 再做）：前 1.5 秒沿用 s3 構圖，讓 s3 最後一張標籤淡出、曝光機站淡入
 P["s7"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}], "shot": [shot("start", LX, 7.5, 62.0, 18, 1)], "run": [], "labels": [],
  "overlay": [card("s7", "mp-co", "設計服務公司", "公司官網", {"guc": "guc", "alc": "alc", "tape": "tape", "mp": "mp"}, at="start")]}
 P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}], "shot": [shot("start", LX, 7.5, 62.0, 18, 1), shot("start+45", LX, 7.0, 58.0, 18, 80)], "run": [], "labels": [],

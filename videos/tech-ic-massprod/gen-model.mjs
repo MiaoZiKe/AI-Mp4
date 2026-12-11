@@ -1285,7 +1285,7 @@ const MX = 682, NX = 691.2;   // r2：清洗站靠近蝕刻腔（同一構圖看
 Object.assign(palette, { plasmaC: "#8A55FF", plasmaHC: "#A982FF", ionC3: "#4F8BFF", waterC2: "#3FA3F0", waterDC: "#8FD3FF", airC: "#0E8FA3", airLC: "#0A7486", airDC: "#076A7A", ionHC: "#F3EAFF", ceramC2: "#E9E4D8" });
 Object.assign(materials, {
   plasmaGlow: glowM("plasmaHC", 0.58, 1.9), plasmaDot: glowM("plasmaC", 1.0, 2.4), ionDot3: glowM("ionC3", 0.95, 1.4), ceram2: M("std", "ceramC2", { rough: 0.5, metal: 0 }),
-  airLine: M("std", "airLC", { rough: 0.6, metal: 0, opacity: 1 }), miniCone: glowM("beamC", 0.88, 0.55), miniHalo: glowM("beamC", 0.22, 0.4), ionHead: glowM("ionHC", 1.0, 2.2),
+  airLine: M("std", "airLC", { rough: 0.6, metal: 0, opacity: 0.85 }), miniCone: glowM("beamC", 0.88, 0.55), miniHalo: glowM("beamC", 0.22, 0.4), ionHead: glowM("ionHC", 1.0, 2.2),
   water2: M("phys", "waterC2", { rough: 0.05, metal: 0, clearcoat: 1, opacity: 0.55, env: 0.6 }),
 });
 // ── m 蝕刻腔（感應耦合電漿式，示意）：底座＋抽氣泵、靜電吸盤＋晶圓、腔體（半透明，看得到裡面的電漿）、上蓋（石英窗＋射頻線圈＋外罩＋進氣管）、射頻電源 ──
@@ -1388,9 +1388,9 @@ BOX("oDuctT", "oDuct", 674.9, OX0 + 0.2, 12.4, 12.6, -6.1, -4.7, "hous");
 PA("oDuctG", "oDuct", "box", [1.2, 0.05, 0.05], Array.from({ length: 6 }, (_, k) => [675.6, R2(0.3 + k * 0.14), -4.68]), "grate");   // 底部回風格柵
 // 下吹氣流只畫在機台之間的走道（x 677.3、687.9、699.0，各沿 z 排 6 道）：平行、等速、往下，碰到穿孔地板就往下穿出（不畫穿過機台）
 // 下吹氣流（r2：沿畫面橫向排開）：三條走道各 5 道平行細線（等速、往下），到穿孔地板後化成往下的短箭頭（回風穿出地板）
-const LANES = [[676.8, 0.5, 5], [685.6, 0.55, 5], [695.2, 0.9, 6]], LZ = [3.4, -0.6, 3.4];   // 中間走道前方站了小曝光機、後方是射頻電源：氣流走 z −0.6
+const LANES = [[672.2, 0.5, 5], [686.85, 0.42, 5], [695.2, 0.9, 6]], LZ = [3.4, -4.6, 3.4];   // r3 建議：左走道移到標籤左邊；中間走道移到射頻電源後方（不穿過電源盒與抽氣泵）   // 中間走道前方站了小曝光機、後方是射頻電源：氣流走 z −0.6
 LANES.forEach(([x0, g, n], i) => {   // r3：每道一條實線（深青色、0.07 粗）＋往下跑的點（放大 1.3 倍）＋地板處大回風箭頭
-  for (let k = 0; k < n; k++) BOX(`oAirL${i}_${k}`, "oFFU", R2(x0 + k * g - 0.055), R2(x0 + k * g + 0.055), 0.6, 11.85, R2(LZ[i] - 0.055), R2(LZ[i] + 0.055), "airLine");
+  for (let k = 0; k < n; k++) BOX(`oAirL${i}_${k}`, "oFFU", R2(x0 + k * g - 0.04), R2(x0 + k * g + 0.04), 0.6, 11.85, R2(LZ[i] - 0.04), R2(LZ[i] + 0.04), "airLine");   // 線寬減約 30%
   actions[`oAir${i}`] = { type: "flow", layer: "oFFU", path: [[x0, 11.85, LZ[i]], [x0, 0.6, LZ[i]]], n: 4, size: 0.12, shape: "dot", rate: 0.55, color: "airDC", track: false, lanes: n, laneGap: g, laneDir: [1, 0, 0], phase: (i * 0.37) % 1 };
   actions[`oAirF${i}`] = { type: "flow", layer: "oFloor", path: [[x0, 0.7, LZ[i]], [x0, -0.15, LZ[i]]], n: 1, size: 0.42, shape: "arrow", rate: 0.9, color: "airDC", track: false, lanes: n, laneGap: g, laneDir: [1, 0, 0], phase: (i * 0.21) % 1 };
 });
@@ -1412,7 +1412,7 @@ BOX("oCntP", "oCnt", MX - 1.7, MX + 1.7, TY - 1.3, TY - 0.6, TZ1 + 0.5, TZ1 + 0.
 BOX("oCntH", "oCnt", MX - 0.05, MX + 0.05, TY - 0.6, TY - 0.15, TZ1 + 0.2, TZ1 + 0.6, "steel");
 for (let i = 0; i < 6; i++) { SPH(`oCntOff${i}`, "oCnt", 0.17, R2(MX - 1.25 + i * 0.5), R2(TY - 0.95), TZ1 + 0.7, "lampOff"); LAY(`oCntOn${i}`, [0.4, 0.4, MX - 1.25 + i * 0.5, TZ1 + 0.7], true); SPH(`oCntL${i}`, `oCntOn${i}`, 0.19, R2(MX - 1.25 + i * 0.5), R2(TY - 0.95), TZ1 + 0.72, "lampG"); }
 // 角落小曝光機（蝕刻腔與清洗站之間的後方；示意同一條產線上的曝光站）：底座、立柱、光源盒、鏡筒、光錐（亮滅）、小晶圓
-const QX = 689.3, QZ = 4.7, QB = 0.3, QK = 1.5;   // r3：放大 1.5 倍（蝕刻腔與清洗站之間的前方）；光錐上寬 0.8、亮核＋外暈
+const QX = 690.6, QZ = 5.3, QB = 0.3, QK = 1.25;   // r3 建議：再往右前移、縮到 1.25 倍，少擋清洗站   // r3：放大 1.5 倍（蝕刻腔與清洗站之間的前方）；光錐上寬 0.8、亮核＋外暈
 LAY("mMini", [3, 3, QX, QZ]);
 BOX("mMiniB", "mMini", QX - 0.9 * QK, QX + 0.9 * QK, 0, QB, QZ - 0.8 * QK, QZ + 0.8 * QK, "edge"); BOX("mMiniC", "mMini", QX - 0.85 * QK, QX - 0.55 * QK, QB, QB + 4.8 * QK, QZ - 0.2 * QK, QZ + 0.2 * QK, "steel2");
 BOX("mMiniS", "mMini", QX - 0.8 * QK, QX + 0.8 * QK, QB + 3.8 * QK, QB + 4.8 * QK, QZ - 0.6 * QK, QZ + 0.6 * QK, "mach"); EDGE("mMiniS", "mMini", QX - 0.8 * QK, QX + 0.8 * QK, QB + 3.8 * QK, QB + 4.8 * QK, QZ - 0.6 * QK, QZ + 0.6 * QK, 0.05);
@@ -1429,6 +1429,79 @@ info.M = { MX, NX, EXPLODE: { lidA: 2.0, lidB: 2.6, qtzB: 1.0, body: 1.6 }, OHT:
 Object.assign(anchors, {
   mLid: A("mLid", [MX - 3.2, 5.4, 0], -60, 0), mQtz: A("mQtz", [MX - 3.1, 4.72, 0], -60, 0), mBody: A("mBody", [MX - 3.0, 3.6, 0], -60, 0), mPump: A("mPump", [MX + 4.3, 1.1, 1.5], 60, 0), mRF: A("mRF", [MX + 5.7, 1.8, -1.4], 60, 0), mChuck: A("mChuck", [MX - 2.4, 2.0, 0], -60, 0), mPlasma: A("mPlasma", [MX - 2.5, 3.4, 0], -60, 0),
   nSpin: A("nSpin", [NX + 2.0, 1.8, 0], 60, 0), oFFU: A("oFFU", [688, 11.9, 4.5], 0, -60),
+});
+
+// ═════ IC-9 段落 4（s4）：p 晶圓測試站（x 728）：針測台（底座、吸盤升降、晶圓＋晶粒焊墊）、探針卡（探針頭＋針、電路板、補強框）、頂板框（爆炸時淡出）、測試機（量測表、合格燈）＋電纜 ═════
+// 研調 research.md #9：探針卡的針接觸晶粒焊墊，測試機供電量測。尺寸示意（針與焊墊放大）。
+const PX = 728;
+Object.assign(palette, { pcbG: "#2F7A4A", stiffC: "#8E9BB0", needleG: "#D8B25A", padG: "#E2B44C", meterF: "#F6F8FB", okG: "#2FBF71", curC: "#FFC83D" });
+Object.assign(materials, { pcbG: M("std", "pcbG", { rough: 0.5, metal: 0.1, tex: "traces", texScale: 2 }), stiff: M("std", "stiffC", { rough: 0.35, metal: 0.85, env: 0.6 }),
+  needleG: M("std", "needleG", { rough: 0.25, metal: 0.9, env: 0.9 }), padG: M("std", "padG", { rough: 0.3, metal: 0.9, env: 0.8, emissive: "padG", ei: 0.15 }), meterF: M("std", "meterF", { rough: 0.6, metal: 0 }),
+  curDot: glowM("curC", 0.98, 1.4) });
+FLOOR("p", PX);
+LAY("pBase", [10, 8, PX, 0]);   // 針測台底座＋XY 台＋升降柱
+BOX("pBaseB", "pBase", PX - 4.2, PX + 4.2, 0, 1.0, -3.6, 3.6, "mach"); EDGE("pBaseB", "pBase", PX - 4.2, PX + 4.2, 0, 1.0, -3.6, 3.6);
+for (const z of [-2.0, 2.0]) BOX(`pRail${z}`, "pBase", PX - 3.6, PX + 3.6, 1.0, 1.2, z - 0.2, z + 0.2, "steel2");
+BOX("pXY", "pBase", PX - 2.6, PX + 2.6, 1.2, 1.5, -2.6, 2.6, "machD"); EDGE("pXY", "pBase", PX - 2.6, PX + 2.6, 1.2, 1.5, -2.6, 2.6);
+VC("pZcol", "pBase", 0.8, 1.5, 1.9, "steel2", { x: PX, z: 0 });
+const PCY = 2.26, GAP = 0.45;   // 晶圓上表面；探針尖在晶圓上方 GAP（吸盤上升 GAP 才接觸）
+LAY("pChuck", [6, 6, PX, 0]);   // 吸盤＋晶圓＋晶粒格＋每顆晶粒四個焊墊（升降一起動）
+VC("pChk", "pChuck", 2.7, 1.9, 2.2, "steel2", { x: PX, z: 0 }); VT("pChkE", "pChuck", 2.75, 2.65, 1.9, 2.22, "edge", { x: PX, z: 0 });
+VC("pWafD", "pChuck", 2.5, 2.2, PCY, "waf", { x: PX, z: 0 });
+{ const dies = [], pads = [];
+  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) { const x = i * 0.66, z = j * 0.66; if (Math.hypot(Math.abs(x) + 0.33, Math.abs(z) + 0.33) > 2.4) continue;
+    dies.push([R2(PX + x), R2(PCY + 0.015), R2(z)]); for (const [dx, dz] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) pads.push([R2(PX + x + dx), R2(PCY + 0.035), R2(z + dz)]); }
+  PA("pDie", "pChuck", "box", [0.58, 0.03, 0.58], dies, "dieA"); PA("pPad", "pChuck", "box", [0.13, 0.03, 0.13], pads, "padG"); }
+BOX("pGndW", "pChuck", PX + 2.65, PX + 2.85, 1.9, 2.1, -0.1, 0.1, "cu");   // 吸盤接地端
+// 頂板框（固定；爆炸時淡出）：四柱＋中間方孔的頂板
+LAY("pFrame", [9, 7, PX, 0]);
+PA("pPost", "pFrame", "box", [0.5, 3.6, 0.5], [[-3.8, -3.2], [3.8, -3.2], [-3.8, 3.2], [3.8, 3.2]].map(([x, z]) => [R2(PX + x), 2.8, z]), "steel2");
+for (const [a, b, c, d] of [[-4.0, 4.0, 2.0, 3.4], [-4.0, 4.0, -3.4, -2.0], [-4.0, -2.0, -2.0, 2.0], [2.0, 4.0, -2.0, 2.0]]) BOX(`pPlate${a}${c}`, "pFrame", PX + a, PX + b, 4.6, 4.85, c, d, "plateT");
+OUTLINE("pPlateE", "pFrame", PX - 4.0, PX + 4.0, -3.4, 3.4, 4.85, 0.06, "steel2");
+// 探針卡（幾何放在組好的位置）：探針頭（陶瓷塊＋針）、電路板（綠、走線、連接座、零件）、補強框（金屬圈＋十字＋螺絲）
+const NT = PCY + 0.04 + GAP;   // 針尖高度
+LAY("pNeedle", [2, 2, PX, 0]);
+BOX("pHead", "pNeedle", PX - 0.9, PX + 0.9, NT + 0.55, NT + 0.85, -0.9, 0.9, "ceram");
+{ const tips = []; for (const [dx, dz] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) for (const [cx, cz] of [[0, 0], [0.66, 0], [-0.66, 0], [0, 0.66], [0, -0.66]]) tips.push([R2(PX + cx + dx), R2(NT + 0.275), R2(cz + dz)]);
+  PA("pNdl", "pNeedle", "cyl", [0.03, 0.55], tips, "needleG", { rot: V }); }
+LAY("pPCB", [7, 7, PX, 0]);
+VC("pBoard", "pPCB", 3.3, NT + 0.85, NT + 1.05, "pcbG", { x: PX, z: 0 }); VT("pBoardE", "pPCB", 3.34, 3.26, NT + 0.84, NT + 1.06, "edge", { x: PX, z: 0 });
+PA("pPogo", "pPCB", "box", [0.16, 0.05, 0.16], RING(24, 2.9, 0, PX, 0).map(([x, , z]) => [x, R2(NT + 1.075), z]), "padAu");
+PA("pCap", "pPCB", "box", [0.22, 0.1, 0.12], RING(10, 1.6, 9, PX, 0).map(([x, , z]) => [x, R2(NT + 1.1), z]), "cap");
+BOX("pConn", "pPCB", PX + 2.2, PX + 2.9, NT + 1.05, NT + 1.3, -0.5, 0.5, "dark");
+LAY("pStiff", [7, 7, PX, 0]);
+VT("pStRing", "pStiff", 3.0, 2.6, NT + 1.05, NT + 1.35, "stiff", { x: PX, z: 0 });
+BOX("pStX", "pStiff", PX - 2.7, PX + 2.7, NT + 1.05, NT + 1.3, -0.18, 0.18, "stiff"); BOX("pStZ", "pStiff", PX - 0.18, PX + 0.18, NT + 1.05, NT + 1.3, -2.7, 2.7, "stiff");
+PA("pScrew", "pStiff", "cyl", [0.12, 0.08], RING(8, 2.8, 22.5, PX, 0).map(([x, , z]) => [x, R2(NT + 1.39), z]), "dark", { rot: V });
+// 測試機（右側）：機櫃、量測表（表面、刻度、指針會轉）、合格綠燈、電纜到頂板與吸盤
+LAY("pTester", [3, 4, PX + 6.3, 0]);
+BOX("pTB", "pTester", PX + 5.0, PX + 7.6, 0, 4.2, -1.8, 1.8, "machD"); EDGE("pTB", "pTester", PX + 5.0, PX + 7.6, 0, 4.2, -1.8, 1.8);
+ZC("pMeterF", "pTester", 0.85, 1.8, 1.9, PX + 6.3, 3.0, "meterF");
+for (let i = 0; i <= 6; i++) { const a = 150 - i * 20, [dx, dy] = pol(a, 0.7); P({ id: `pTick${i}`, layer: "pTester", shape: "box", size: [0.04, 0.16, 0.02], rot: [0, 0, R2(a - 90)], pos: [R2(PX + 6.3 + dx), R2(3.0 + dy), 1.91], mat: i >= 4 ? "okLamp" : "ink" }); }
+P({ id: "pNeedleM", layer: "pTester", shape: "box", size: [0.05, 0.62, 0.02], pos: [PX + 6.3, 3.29, 1.93], mat: "lampR" });
+SPH("pHub", "pTester", 0.08, PX + 6.3, 3.0, 1.94, "dark");
+LAY("pOkOff", [1, 1, PX + 6.3, 1.8]); SPH("pOkOffL", "pOkOff", 0.22, PX + 6.3, 1.4, 1.9, "lampOff");
+LAY("pOk", [1, 1, PX + 6.3, 1.8]); SPH("pOkL", "pOk", 0.24, PX + 6.3, 1.4, 1.92, "lampG");
+BOX("pScr", "pTester", PX + 5.4, PX + 7.2, 3.9, 4.1, 1.8, 1.84, "screen");   // 測試機狀態列（測試中閃）
+BOX("pCabA1", "pTester", PX + 4.4, PX + 5.0, 3.6, 3.8, -0.1, 0.1, "cabR"); BOX("pCabA2", "pTester", PX + 4.2, PX + 4.4, 3.6, 4.95, -0.1, 0.1, "cabR"); BOX("pCabA3", "pTester", PX + 2.6, PX + 4.4, 4.85, 5.0, -0.1, 0.1, "cabR");
+BOX("pCabB1", "pTester", PX + 2.85, PX + 5.0, 1.95, 2.05, -0.1, 0.1, "cabK");
+actions.pMeterSwing = { type: "rotate", parts: ["pNeedleM"], axis: [0, 0, 1], pivot: [PX + 6.3, 3.0, 1.93], angle: -40, hold: true };
+actions.pScrBlink = { type: "pulse", parts: ["pScr"], color: "screen", glow: 1.4, freq: 2, halo: 1.2 };
+actions.pPogoGlow = { type: "pulse", parts: ["pPogo"], color: "padAu", glow: 1.4, freq: 1.5, halo: 1.2 };
+actions.pOkGlow = { type: "pulse", parts: ["pOkL"], color: "lampG", glow: 1.6, steady: true, halo: 1.6 };
+// 電流（只有針碰到焊墊才流）：測試機正極 → 紅線 → 頂板 → 探針卡 → 探針 → 焊墊 → 晶粒內部 → 吸盤接地 → 黑線 → 測試機負極
+actions.pCurA = { type: "flow", layer: "pTester", path: [[PX + 5.3, 4.2, 0.5], [PX + 5.3, NT + 2.8, 0.5], [PX + 0.4, NT + 2.8, 0.5], [PX + 0.4, NT + 1.4, 0.5]], n: 4, size: 0.16, shape: "dot", rate: 0.9, color: "curC", track: false };
+actions.pCurB = { type: "flow", layer: "pNeedle", path: [[PX + 0.18, NT + 0.8, 0.18], [PX + 0.18, NT, 0.18], [PX + 0.18, PCY + 0.04, 0.18]], n: 3, size: 0.12, shape: "dot", rate: 1.0, color: "curC", track: false };
+actions.pCurC = { type: "flow", layer: "pTester", path: [[PX + 2.85, 2.0, 0], [PX + 5.0, 2.0, 0]], n: 3, size: 0.16, shape: "dot", rate: 0.9, color: "curC", track: false };
+// 測試頭（組好時壓在探針卡上方，經彈簧針塔接電路板；拆解期間抬走淡出）＋機械臂接到測試機
+LAY("pTHead", [6.4, 5, PX, 0]);
+BOX("pTH", "pTHead", PX - 3.0, PX + 3.0, NT + 1.75, NT + 3.6, -2.4, 2.4, "machD"); EDGE("pTH", "pTHead", PX - 3.0, PX + 3.0, NT + 1.75, NT + 3.6, -2.4, 2.4);
+VC("pTower", "pTHead", 1.2, NT + 1.35, NT + 1.75, "steel2", { x: PX, z: 0 });
+PA("pTHFin", "pTHead", "box", [0.08, 1.4, 4.4], Array.from({ length: 7 }, (_, i) => [R2(PX - 2.4 + i * 0.8), R2(NT + 2.7), 0]), "steel");
+BOX("pArm", "pTHead", PX + 3.0, PX + 5.4, NT + 2.6, NT + 3.0, -0.4, 0.4, "steel2"); BOX("pArmV", "pTHead", PX + 5.1, PX + 5.5, 4.2, NT + 3.0, -0.4, 0.4, "steel2");
+info.P = { X: PX, NT, PCY, GAP, EXPLODE: { pStiff: 3.0, pPCB: 2.0, pNeedle: 1.0 } };
+Object.assign(anchors, {
+  pStiff: A("pStiff", [PX - 3.0, NT + 1.2, 0], -60, 0), pPCB: A("pPCB", [PX - 3.3, NT + 0.95, 0], -60, 0), pNeedle: A("pNeedle", [PX - 0.9, NT + 0.4, 0], -60, 0), pChuck: A("pChuck", [PX - 1.6, PCY + 0.04, 1.4], -60, 0),
 });
 
 // ═════ 標註點（2D 標籤用）═════
@@ -1459,7 +1532,7 @@ fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model, null, 1) +
 const byPre = (p) => layers.map((l) => l.id).filter((id) => new RegExp(`^${p}[A-Z0-9]`).test(id));
 const actPre = (p) => Object.keys(actions).filter((id) => id.startsWith(p));
 const actLine = (id) => { const d = actions[id]; const x = d.type === "rotate" ? (d.level ? `平移 hold（SLIDE）` : d.angle !== undefined ? `轉到 ${d.angle}°${d.hold ? " hold" : "，until 後轉回"}` : d.swing ? `擺 ±${d.swing}°` : `轉 ${d.rps} rps`) : d.type === "pulse" ? (d.steady ? "穩亮" : `閃 ${d.freq}Hz`) : d.type === "flow" ? `${d.shape} 流${d.free ? "（free）" : ""}` : d.type; return `${id}（${x}）`; };
-const ST = [["k", "IC-9 鉤子晶圓", KX], ["l", "IC-9 曝光機", LX], ["m", "IC-9 蝕刻腔", MX], ["n", "IC-9 清洗站", NX], ["o", "IC-9 FFU／OHT", 688], ["j", "IC-8 測試板", JX], ["h", "s1/s4 花錢", QH], ["g", "s3 光罩", QG], ["i", "s5 拼團", QI], ["a", "s1 鉤子", AX], ["b", "s2 簽核四項", BX], ["c", "s3 驗屋", CX], ["d", "s4 檢修孔", DX], ["f", "s5 先後", FX], ["e", "s6 收尾", EX]];
+const ST = [["k", "IC-9 鉤子晶圓", KX], ["l", "IC-9 曝光機", LX], ["m", "IC-9 蝕刻腔", MX], ["n", "IC-9 清洗站", NX], ["o", "IC-9 FFU／OHT", 688], ["p", "IC-9 晶圓測試站", PX], ["j", "IC-8 測試板", JX], ["h", "s1/s4 花錢", QH], ["g", "s3 光罩", QG], ["i", "s5 拼團", QI], ["a", "s1 鉤子", AX], ["b", "s2 簽核四項", BX], ["c", "s3 驗屋", CX], ["d", "s4 檢修孔", DX], ["f", "s5 先後", FX], ["e", "s6 收尾", EX]];
 const NI = model.info;
 const notes = [
   "# tech-ic-massprod model 速查（gen-model.mjs 產生，勿手改）", "",
