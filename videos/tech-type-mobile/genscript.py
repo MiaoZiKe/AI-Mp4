@@ -65,7 +65,7 @@ S = [
  [("kw", "手機晶片", "hl"), ("send", "完整解說", "hl"), ("next", "下一集", "hl"), ("ai", "AI 晶片", "hl")],
  ["手機晶片", "AI 晶片"], [], 0.15),
 ]
-HOLD = {"s8": 0.85}   # s8 LOGO 念完 ≥1 秒才換幕（#146）：0.85＋s9 headSec 0.15＝念完到 s9 開口 1.0 秒（需 ALIGN_SILENCE_MAX=1.0，見 run-v8.sh）   # s9 照預設 0.55（念完到換幕 ≤0.8；主控 12-11）
+HOLD = {"s8": 0.85}   # 12-11 Andy：原速＋每幕念完停 1.0 秒（TECH_HOLD=0.85＋headSec 0.15）   # s8 LOGO 念完 ≥1 秒才換幕（#146）：0.85＋s9 headSec 0.15＝念完到 s9 開口 1.0 秒（需 ALIGN_SILENCE_MAX=1.0，見 run-v8.sh）   # s9 照預設 0.55（念完到換幕 ≤0.8；主控 12-11）
 
 SUBST = json.load(open(os.path.join(HERE, "..", "..", "scripts", "three", "tts-subst.json")))["subst"]
 def tts_of(nar):
@@ -97,7 +97,8 @@ for s in scenes: assert s["narration"] in md, ("念稿和 script.md 不一致", 
 scenes[0]["props"]["hook"] = {"kicker": "接上集：晶片量產", "title": "一顆晶片憑什麼\n管整支手機？", "size": 120, "top": 150}
 TRAIL = ["主晶片、記憶體、大小核", "供電、發燙降速、電波"]
 for b in BAN + ["下一集", "下一步", "接著看"]: assert all(b not in t for t in TRAIL), ("片尾禁用字", b)
-next(x for x in scenes if x["id"] == "s9")["transition"] = "cut"   # 12-11 全片審片：s8→s9 在 s9 開口那幀硬切，公司卡留到切點前一幀（align.mjs 的 transition: "cut"）
+for x_ in scenes:
+    if x_["id"] != "s1" and not x_.get("silent"): x_["transition"] = "cut"   # 12-11 Andy「太快、要停」：每幕念完畫面停滿 1.0 秒、下一幕開口那幀才切（原 s8→s9 才硬切）   # 12-11 全片審片：s8→s9 在 s9 開口那幀硬切，公司卡留到切點前一幀（align.mjs 的 transition: "cut"）
 scenes.append({"id": "s11", "beat": "end", "silent": True, "durationSec": 3.6, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
                "props": {"endCard": {"kicker": "下一集", "next": "AI 晶片", "trail": TRAIL, "comment": "手機晶片", "bubble": True, "logoAnim": "transparent"}}})
 
@@ -180,7 +181,7 @@ for lay_, c_ in ICUE.items():
 LBX, LB1, LB2, LB3, LB4, LDY = [int(v) for v in os.environ.get("LBS", "200 700 980 1180 1250 1060").split()]
 BX_, BY_, BD_ = float(os.environ.get("BX2", "0")), float(os.environ.get("BY2", "2.6")), float(os.environ.get("BD2", "50"))
 P["s2"] = {"zoom": [{"to": "soc", "at": "start-10", "dur": 1}],   # 鉤子大字在 s1 念完後（第 105 幀）就退場，爆炸一開場就看得清楚
- "shot": [shot("start", AX + BX_, BY_, BD_, 38, 20), shot("cam-2", AX + BX_, 2.0, BD_ * 0.85, 46, 40)],   # 12-11 步調：每幕 ≤2 鏡、各 ≥2.5 秒
+ "shot": [shot("start", AX + BX_, BY_, BD_, 38, 20), shot("start+75", AX + BX_, 2.0, BD_ * 0.85, 46, 40)],   # 12-11 步調：每幕 ≤2 鏡、各 ≥2.5 秒
  "run": [run("aSocGlow", "start", "s3:desk"), run("aSocWave", "one", "s3:start", 10), run("aFloat", "start+20", "s3:start", 20)]   # aFloat：爆炸停住時慢漂浮（12-11 審查建議）
         + [run(h_, f"{c_}+14", "s3:start", 4) for h_, c_ in [("aHitDisp", "screen"), ("aHitCam", "cam"), ("aHitRf", "net"), ("aHitUfs", "calc")]],
  "labels": [lab("aBack", "上組：背蓋（含線圈、石墨片）", "Top group: back cover", "amber", "start+16", "start+76", xy=[500, LB3]),
@@ -189,16 +190,16 @@ P["s2"] = {"zoom": [{"to": "soc", "at": "start-10", "dur": 1}],   # 鉤子大字
 DXS, DYS, DDS = float(os.environ.get("DX3", "0")), float(os.environ.get("DY3", "-4.6")), float(os.environ.get("DD3", "62"))
 DIE = INFO["D"]["X"]
 P["s3"] = {"zoom": [{"to": "office", "at": CC, "dur": 1}],
- "shot": [shot("start", AX + BX_, BY_, BD_ * 0.82, 38, 1), shot("desk+12", DIE + DXS, DYS, DDS, 68, 14)],   # 12-11 步調
+ "shot": [shot("start", AX + BX_, BY_, BD_ * 0.82, 38, 1), shot("start+75", DIE + DXS, DYS, DDS, 68, 14)],   # 12-11 步調
  "run": [run("dLitCpu", "acct", "s4:start"), run("dLitArt", "art", "s4:start"), run("dLitMdm", "op", "s4:start")]
         + [run(f"dHop{k}", f"near+{3 * (k - 1)}", "s4:start", 6) for k in range(1, 6)],
- "labels": [lab("dDie", "晶粒分區（示意）", "Die floor plan", "amber", "acct-2", "acct+58", xy=[540, LDY - 20]),
-            lab("dSlc", "共用快取（示意）", "Shared cache", "amber", "near-13", "s4:start-2", xy=[540, LDY - 20])],   # 12-11 步調：每幕 ≤2 張、各 ≥2 秒
+ "labels": [lab("dDie", "晶粒分區（示意）", "Die floor plan", "amber", "acct+8", "acct+68", xy=[540, LDY - 20]),
+            lab("dSlc", "共用快取（示意）", "Shared cache", "amber", "near-10", "s4:start-8", xy=[540, LDY - 20])],   # 12-11 步調：每幕 ≤2 張、各 ≥2 秒
  "overlay": [sec("tm-office", "acct-10", "s4:start", "辦公室＝晶粒分區", "示意", y=1141, h=255, t={"acct": "acct", "art": "art", "op": "op", "near": "near", "fast": "fast"})]}
 
 # ═════ 段落 C：s4 書架（SoC 封裝剖面 → PoP 爆炸、逐件標名 → 念到「疊在」時正好疊合 → 讀寫資料一拍一拍）═════
 PXS = INFO["P"]["X"]; PEXP = INFO["P"]["EXP"]
-for lay_, dy_ in PEXP.items(): move(lay_, T0, "s4:stack+6", 7, dy=dy_)   # 片頭就拆開；念到「疊在」前 7 幀落下（緩起緩停）、念到時剛好疊合   # 片頭就拆開；念到「疊在」前 22 幀開始落下、念到時剛好疊合
+for lay_, dy_ in PEXP.items(): move(lay_, T0, "s4:stack+12", 7, dy=dy_)   # 片頭就拆開；念到「疊在」前 7 幀落下（緩起緩停）、念到時剛好疊合   # 片頭就拆開；念到「疊在」前 22 幀開始落下、念到時剛好疊合
 CY, CD, CE = float(os.environ.get("CY4", "4.0")), float(os.environ.get("CD4", "49")), float(os.environ.get("CE4", "16"))
 RW = [run("pDramGlow", "mem", "stack", 6), run("pMcGlow", "stack+8", "s5:start", 4), run("pDramGlow", "shelf", "s5:start", 6)]   # 念到「書架」記憶體晶粒再亮（拿書）
 for k_ in range(8):   # 讀寫交替，每拍 12 幀（跟時脈同步，一拍一拍）
@@ -209,7 +210,7 @@ CY2, CK2 = float(os.environ.get("CY24", "1.45")), float(os.environ.get("CK24", "
 P["s4"] = {"zoom": [{"to": "shelf", "at": CC, "dur": 1}],
  "shot": [shot("start-2", PXS, CY, CD, CE, 1), shot("start+75", PXS, CY2, CD * CK2, CE + 6, 12)],   # s4 一開場直接切到 PoP 站（不留空過場）
  "run": RW,
- "labels": [lab("pDram", "記憶體封裝＋邊緣錫球", "Memory package + edge balls", "amber", "start+4", "start+64", xy=[540, LC3]),
+ "labels": [lab("pDram", "記憶體封裝＋邊緣錫球", "Memory package + edge balls", "amber", "start", "start+60", xy=[540, LC3]),
             lab("pSoc", "主晶片封裝＋凸塊（剖面示意）", "SoC package + bumps, cut view", "amber", "start+72", "s5:start-3", xy=[600, LC1])],   # 12-11 步調
  "overlay": [{"type": "legend", "at": "stack+8", "until": "s5:start-2", "avoid": False, "x": 70, "y": 360, "cols": 2, "colW": 110, "size": 30, "items": [{"text": "讀", "swatch": "readC"}, {"text": "寫", "swatch": "writeC"}]},
              sec("tm-shelf", "mem", "s5:start", "書架＝記憶體疊在主晶片上", "比喻", y=1141, h=255, t={"mem": "mem", "stack": "stack", "shelf": "shelf"})]}
@@ -232,7 +233,7 @@ for k_, at_ in [(0, "s5:big+8"), (1, "s5:big+24"), (2, "s5:aide+20")]: VIS.appen
 DY5, DD5, DE5 = float(os.environ.get("DY5", "-2.8")), float(os.environ.get("DD5", "56")), float(os.environ.get("DE5", "44"))
 LD5 = int(os.environ.get("LD5", "1010"))
 P["s5"] = {"zoom": [{"to": "cores", "at": CC, "dur": 1}],
- "shot": [shot("start-2", DIEX, DY5, DD5, DE5, 1), shot("game+2", DIEX, DY5, DD5 * 0.97, DE5, 60)],   # 12-11 步調
+ "shot": [shot("start-2", DIEX, DY5, DD5, DE5, 1), shot("start+75", DIEX, DY5, DD5 * 0.97, DE5, 60)],   # 12-11 步調
  "run": [run("dBigHot", "big", "social+12", 6), run("dHotPulse", "big+2", "social+12", 4), run("dLitOn", "small", "s6:start", 6), run("dSwipeFlow", "social", "s6:start", 4),
          run("dTrailG", "game+4", "big+2", 4), run("dTrailS", "social", "social+17", 4), run("dSwScroll", "aide+6", "s6:start", 4)]
         + [run("dBattWarn", a_, at_off(a_, 12), 2) for a_ in ("big+8", "big+24", "aide+20")],
@@ -257,7 +258,7 @@ P["s6"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
          run("hHotVc", "hot+12", "slow+2", 6), run("hHotFr", "hot+18", "slow", 8), run("hHotCase", "hot+24", "slow", 8),
          run("hVapL", "hot+12", "s7:start", 6), run("hVapR", "hot+12", "s7:start", 6), run("hLiqL", "hot+18", "s7:start", 6), run("hLiqR", "hot+18", "s7:start", 6),
          run("hNeedleDown", "slow-8", None, 14)] + [run(f"hAir{k_}", f"hot+{28 + 3 * k_}", "s7:start", 8) for k_ in range(5)],   # 12-11 全片審片：指針到位與降溫在 s7 淡入前停 ≥0.3 秒
- "labels": [lab("hVc", "主晶片熱→均溫板（示意）", "Chip heat into vapor chamber", "amber", "work+36", "s7:start-3", xy=[540, LE6])],   # 配音後 s6 示意卡收掉到換幕只剩 86 幀，兩張各 ≥1.5 秒放不下 → 併成一張
+ "labels": [lab("hVc", "主晶片熱→均溫板（示意）", "Chip heat into vapor chamber", "amber", "work+36", "s7:start-6", xy=[540, LE6])],   # 配音後 s6 示意卡收掉到換幕只剩 86 幀，兩張各 ≥1.5 秒放不下 → 併成一張
  "overlay": [sec("tm-circuit", "start-2", CUT6, "電從電池進來，分成好幾路", "示意電路圖", y=330, h=800,
                  t={"in": "in", "split": "split", "low": "split+22", "work": "work", "nf": "work+20"}),
              {"type": "legend", "at": "hot+14", "until": "s7:start-8", "avoid": False, "cut": True, "x": 70, "y": LG6, "cols": 3, "colW": 150, "size": 30,
@@ -273,8 +274,8 @@ P["s7"] = {"zoom": [{"to": "modem", "at": CC, "dur": 1}],
  "run": [run("wLampOn", "bs", "bs+20", 4), run("wLitMdm", "modem", "s8:start", 6), run("wData", "modem-10", "s8:start", 6), run("wLitRf", "modem+27", "s8:start", 6), run("wLitPa", "modem+57", "s8:start", 6),
          run("wLitAnt", "wave-24", "s8:start", 6), run("wWave", "wave-24", "s8:start", 6), run("wLampOn", "wave+2", "s8:start", 4), run("wBack", "wave+6", "s8:start", 6),   # 12-11 視覺補驗：電波提早 24 幀，擴散完整後停 ≥1.5 秒再換幕
          run("wIcons", "call", "s8:start", 6), run("wIconNet", "net", "s8:start", 6)],
- "labels": [lab("wMdm", "數據機→射頻→功放", "Modem → RF → PA", "amber", "modem-4", "modem+56", xy=[420, LF7]),
-            lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+62", "s8:start-3", xy=[700, 470])],   # 12-11 步調：每幕 ≤2 張、各 ≥2 秒
+ "labels": [lab("wMdm", "數據機→射頻→功放", "Modem → RF → PA", "amber", "modem+6", "modem+66", xy=[420, LF7]),
+            lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+72", "s8:start-3", xy=[700, 470])],   # 12-11 步調：每幕 ≤2 張、各 ≥2 秒
  "overlay": [{"type": "legend", "at": "wave+30", "until": "s8:start-2", "avoid": False, "x": 418, "y": LF7 - 10, "cols": 2, "colW": 280, "size": 30, "cut": True,
               "items": [{"text": "上傳（手機→塔）", "swatch": "upC2"}, {"text": "下傳（塔→手機）", "swatch": "downC2"}]},
              sec("tm-note", "modem", "s8:start-2", "", "", x=262, y=316, w=430, h=82, lines=["虛線框：多數整合在主晶片內，", "此處獨立畫出（示意）"], px=28),   # 12-11 全片審片：與 s3 一致
@@ -347,7 +348,7 @@ out = {"slug": SLUG, "title": "IC 種類第 1 集：手機晶片（科技透明�
        "series": {"episode": 1, "prev": {"title": "晶片量產", "mention": "上一集"}, "next": {"title": "AI 晶片"}},
        "_開場": "Andy 12-11 六點：s1 接上一集（IC-9 晶片量產），第一句是提問；第 0 幀剖開的手機＋主晶片發光＋封面大字",
        "channel": {"name": "科技透明圈", "tag": "IC 種類：手機晶片", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
-       "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": {"preset": "tech-b", "delivery": "tech-b3"}, "_說明句": "12-11 主控轉 Andy：改回金手指第三版原句（voice-profile.mjs TECH_B3_LINE）", "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"},
+       "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明句": "12-11 Andy 選定 take-20261211-045912-f0146.3（用 tech-b 說明句錄的那抽），所以設定照錄音當時的 tech-b（快取雜湊一致）", "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"},
        "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意圖，非實物比例"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0, "scanLines": 0},
        "cover": {"title": ["一顆晶片憑什麼", "管整支手機？"], "sub": "", "frame": 0}, "sample": False, "scenes": scenes}
 json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)

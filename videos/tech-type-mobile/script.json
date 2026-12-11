@@ -26,11 +26,8 @@
   "voiceName": "Iapetus",
   "model": "gemini-2.5-flash-preview-tts",
   "mode": "take",
-  "profile": {
-   "preset": "tech-b",
-   "delivery": "tech-b3"
-  },
-  "_說明句": "12-11 主控轉 Andy：改回金手指第三版原句（voice-profile.mjs TECH_B3_LINE）",
+  "profile": "tech-b",
+  "_說明句": "12-11 Andy 選定 take-20261211-045912-f0146.3（用 tech-b 說明句錄的那抽），所以設定照錄音當時的 tech-b（快取雜湊一致）",
   "_說明": "旁白金手指（#96）；本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
  },
  "hud": {
@@ -567,14 +564,14 @@
      {
       "layer": "pDram",
       "at": "s1:start-40",
-      "until": "s4:stack+6",
+      "until": "s4:stack+12",
       "dur": 7,
       "dy": 4.2
      },
      {
       "layer": "pBall",
       "at": "s1:start-40",
-      "until": "s4:stack+6",
+      "until": "s4:stack+12",
       "dur": 7,
       "dy": 4.2
      },
@@ -1028,9 +1025,9 @@
      }
     ]
    },
-   "durationSec": 3.82,
-   "holdSec": 0.55,
-   "pauseAfter": 0.55
+   "durationSec": 4.12,
+   "holdSec": 0.85,
+   "pauseAfter": 0.85
   },
   {
    "id": "s2",
@@ -1097,7 +1094,7 @@
       "elev": 38
      },
      {
-      "at": "cam-2",
+      "at": "start+75",
       "dur": 40,
       "x": 0.0,
       "y": 2.0,
@@ -1179,10 +1176,11 @@
     ],
     "overlay": []
    },
-   "durationSec": 5.12,
-   "holdSec": 0.55,
+   "durationSec": 5.42,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s3",
@@ -1257,7 +1255,7 @@
       "elev": 38
      },
      {
-      "at": "desk+12",
+      "at": "start+75",
       "dur": 14,
       "x": 60.0,
       "y": -4.6,
@@ -1321,8 +1319,8 @@
       "text": "晶粒分區（示意）",
       "en": "Die floor plan",
       "color": "amber",
-      "at": "acct-2",
-      "until": "acct+58",
+      "at": "acct+8",
+      "until": "acct+68",
       "cut": true,
       "xy": [
        540,
@@ -1334,8 +1332,8 @@
       "text": "共用快取（示意）",
       "en": "Shared cache",
       "color": "amber",
-      "at": "near-13",
-      "until": "s4:start-2",
+      "at": "near-10",
+      "until": "s4:start-8",
       "cut": true,
       "xy": [
        540,
@@ -1377,10 +1375,11 @@
      }
     ]
    },
-   "durationSec": 7.05,
-   "holdSec": 0.55,
+   "durationSec": 7.35,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s4",
@@ -1519,8 +1518,8 @@
       "text": "記憶體封裝＋邊緣錫球",
       "en": "Memory package + edge balls",
       "color": "amber",
-      "at": "start+4",
-      "until": "start+64",
+      "at": "start",
+      "until": "start+60",
       "cut": true,
       "xy": [
        540,
@@ -1590,10 +1589,11 @@
      }
     ]
    },
-   "durationSec": 5.51,
-   "holdSec": 0.55,
+   "durationSec": 5.81,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s5",
@@ -1674,7 +1674,7 @@
       "elev": 44.0
      },
      {
-      "at": "game+2",
+      "at": "start+75",
       "dur": 60,
       "x": 60,
       "y": -2.8,
@@ -1803,10 +1803,11 @@
      }
     ]
    },
-   "durationSec": 7.24,
-   "holdSec": 0.55,
+   "durationSec": 7.54,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s6",
@@ -1991,7 +1992,7 @@
       "en": "Chip heat into vapor chamber",
       "color": "amber",
       "at": "work+36",
-      "until": "s7:start-3",
+      "until": "s7:start-6",
       "cut": true,
       "xy": [
        540,
@@ -2059,10 +2060,11 @@
      }
     ]
    },
-   "durationSec": 7.82,
-   "holdSec": 0.55,
+   "durationSec": 8.12,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s7",
@@ -2211,8 +2213,8 @@
       "text": "數據機→射頻→功放",
       "en": "Modem → RF → PA",
       "color": "amber",
-      "at": "modem-4",
-      "until": "modem+56",
+      "at": "modem+6",
+      "until": "modem+66",
       "cut": true,
       "xy": [
        420,
@@ -2224,7 +2226,7 @@
       "text": "天線（示意）",
       "en": "Antenna",
       "color": "amber",
-      "at": "modem+62",
+      "at": "modem+72",
       "until": "s8:start-3",
       "cut": true,
       "xy": [
@@ -2297,10 +2299,11 @@
      }
     ]
    },
-   "durationSec": 5.7,
-   "holdSec": 0.55,
+   "durationSec": 6.0,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s8",
@@ -2412,7 +2415,8 @@
    "durationSec": 4.27,
    "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55
+   "pauseAfter": 0.85,
+   "transition": "cut"
   },
   {
    "id": "s9",
@@ -2582,10 +2586,10 @@
      }
     ]
    },
-   "durationSec": 5.32,
-   "holdSec": 0.55,
+   "durationSec": 5.62,
+   "holdSec": 0.85,
    "headSec": 0.15,
-   "pauseAfter": 0.55,
+   "pauseAfter": 0.85,
    "transition": "cut"
   },
   {
@@ -2698,9 +2702,10 @@
      }
     ]
    },
-   "durationSec": 5.12,
-   "holdSec": 0.55,
-   "headSec": 0.15
+   "durationSec": 5.42,
+   "holdSec": 0.85,
+   "headSec": 0.15,
+   "transition": "cut"
   },
   {
    "id": "s11",

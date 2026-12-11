@@ -7,15 +7,15 @@
 #   bash videos/tech-type-mobile/run-v8.sh pace     # 只跑語速＋鏡頭關卡
 #   bash videos/tech-type-mobile/run-v8.sh chk <段落> <幀,幀,...>   # 段落 CHK 抽幀＋總覽圖（out/chk/<段落>、chk/<段落>-sheet.jpg）
 # 整片渲染一律丟 GitHub Actions，不在本機渲染。
+# 12-11 Andy：「太快了 要停整整體速度 觀眾根本沒時間停留觀看」→ 原速（atempo 1.00，不跑 s1-tighten）＋每幕念完停 1.0 秒再換幕（硬切在下一幕開口那幀）。
 set -eu
 cd "$(dirname "$0")/../.."
 export NODE_USE_ENV_PROXY=1
-export TECH_HOLD=0.55        # 換幕停頓 hold 0.55＋headSec 0.15＝0.70（#134）
+export TECH_HOLD=0.85        # 12-11 Andy：原速＋換幕停 1.0 秒（hold 0.85＋headSec 0.15＝1.0；取代 #134 的 0.70）
 export TECH_RAMP=12          # 推鏡／動作 ramp 幀數
 export ALIGN_TRANS=15        # align 轉場幀數
-export ALIGN_SILENCE_MAX=1.0 # 換幕無聲上限：#134 是 0.8；12-11 主控決定 s8 例外放寬到 1.0（公司卡 tech-andy-fixes 第 40 條＋#146「念完 ≥1 秒才換幕」優先，同時符合第 39 條旁白間無聲 ≤1.0）。
-                             # 其他幕不受影響：換幕間隔＝原始錄音間隔（上限 ALIGN_GAP_MAX 0.8）或 holdSec 0.55＋headSec 0.15＝0.70，都 <0.8；只有 s8 的 holdSec 0.85 會到 1.0
-export ALIGN_GAP_MAX=0.8
+export ALIGN_SILENCE_MAX=1.0 # 換幕無聲上限 1.0（12-11 Andy：每幕念完停 1.0 秒；第 39 條 ≤1.0）
+export ALIGN_GAP_MAX=1.0     # 12-11 Andy：換幕停 1.0 秒
 export PACE_PROFILE=v8
 SLUG=tech-type-mobile
 case "${1:-}" in
