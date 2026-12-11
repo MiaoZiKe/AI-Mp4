@@ -28,3 +28,10 @@
   - 關卡（配音時間軸，313ce35）：hook-gate 過、validate 0 error、layout-check 0 error、card-overlap 0／0、label-object-check 全片 0／0／0、--gap 0 段、--pipes 0 條不過。
   - 抽幀：r2 修正中間版 out-preview/tech-type-power/ef/r3–r7；定版 Actions run 48748481107（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48748481107，sha 313ce35 相符，884–1964 每 30 幀）→ out-preview/tech-type-power/ef/r8。
   - 待審疑點：立錡 LOGO 仍是 128×47 暫用檔，放大到 436px 會糊（原檔到了同路徑換）；s9 爆炸時前板與滾筒往左前方滑，門圈離左緣約 70px。
+- 12-11 r3（視覺複審出處列不過＋結構複審過後主控追加）：
+  - 出處改「機構《標題》」、拿掉「示意動畫」（卡片已有示意章）：s6「Analog Devices《MAX8588 PMIC》」、s7「科技新報《數位類比一家親》」、s8「立錡科技《Company Profile》」（照 research.md 引用的那篇；出處列只能一行，全標題放不下所以縮寫）。
+  - s9 組回：wash+8 起 18 幀拆開 → 標「進水閥皮帶馬達」→ spin−3 起 18 幀組回 → 組好停約 0.5 秒 → who−12 問號，畫面是組好的洗衣機待命＋問號，問號彈完到換幕約 2.3 秒。
+  - s6 加處理器→相機影像、數據機晶片內開關的細青指令線（unused 到 off＋2 有青點＝誰下令斷電）。
+  - s10 留言卡左上加圖例「青點＝指令、黃點＝電」。
+  - 電源管理晶片（s6、s8、s10）發光降到 0.08，保持黑色封裝（與 C／D 段 s4 同為 soc 黑色材質）。
+  - assets.md 補 Commons 檔頁網址、公有領域文字標誌與商標屬立錡說明。

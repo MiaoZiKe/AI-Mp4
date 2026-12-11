@@ -1,6 +1,6 @@
 # tech-type-power model 速查（gen-model.mjs 產生，勿手改）
 
-零件 237、層 54、動作 44、錨點 20。
+零件 243、層 54、動作 46、錨點 20。
 
 ## a｜s1 開場（佔位）（段 ab）
 - layers：aFloor、aBox
@@ -40,7 +40,7 @@
 
 ## g｜s6 處理器晶粒分區＋晶片內電源開關（段 ef）
 - layers：gFloor、gBoard、gPmic、gDie、gSwBig、gSwGpu、gSwLit、gSwIsp、gSwMod、gOlIsp、gDimIsp、gOlMod、gDimMod
-- actions：gBigOpen、gBigRed、gBigCur、gBigHot、gGpuOpen、gGpuRed、gGpuCur、gGpuHot、gLitOpen、gLitRed、gLitCur、gLitHot、gIspOpen、gIspRed、gIspCur、gIspHot、gModOpen、gModRed、gModCur、gModHot、gBigRet、gGpuRet、gPmOn、gSig
+- actions：gBigOpen、gBigRed、gBigCur、gBigHot、gGpuOpen、gGpuRed、gGpuCur、gGpuHot、gLitOpen、gLitRed、gLitCur、gLitHot、gIspOpen、gIspRed、gIspCur、gIspHot、gModOpen、gModRed、gModCur、gModHot、gBigRet、gGpuRet、gIspCmd、gModCmd、gPmOn、gSig
 - anchors：gSwBig、gSwGpu、gSwLit、gSwIsp、gSwMod、gBig
 - info.G：{"X":998.8,"CY":0.4}
 

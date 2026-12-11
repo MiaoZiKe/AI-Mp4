@@ -355,32 +355,55 @@
      {
       "layer": "jOlValve",
       "at": "s1:start-40",
-      "until": "s9:spin-28",
+      "until": "s9:wash+8",
       "opacity": 0,
       "dur": 4
      },
      {
       "layer": "jOlMotor",
       "at": "s1:start-40",
-      "until": "s9:spin-28",
+      "until": "s9:wash+8",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "jOlMotor",
+      "at": "s9:spin-3",
+      "until": "s11:start+400",
       "opacity": 0,
       "dur": 4
      },
      {
       "layer": "jDrum",
-      "at": "s9:spin-32",
+      "at": "s9:wash+8",
       "until": "s11:start+400",
-      "dur": 20,
+      "dur": 18,
       "dx": -1.492,
       "dz": 2.129
      },
      {
-      "layer": "jFrontL",
-      "at": "s9:spin-32",
+      "layer": "jDrum",
+      "at": "s9:spin-3",
       "until": "s11:start+400",
-      "dur": 20,
+      "dur": 18,
+      "dx": 1.492,
+      "dz": -2.129
+     },
+     {
+      "layer": "jFrontL",
+      "at": "s9:wash+8",
+      "until": "s11:start+400",
+      "dur": 18,
       "dx": -1.952,
       "dz": 2.785
+     },
+     {
+      "layer": "jFrontL",
+      "at": "s9:spin-3",
+      "until": "s11:start+400",
+      "dur": 18,
+      "dx": 1.952,
+      "dz": -2.785
      },
      {
       "layer": "kMcuOl",
@@ -1531,8 +1554,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "來源：Analog Devices 產品文件",
-    "示意動畫"
+    "Analog Devices《MAX8588 PMIC》"
    ],
    "props": {
     "zoom": [
@@ -1628,6 +1650,12 @@
       "until": "s7:start"
      },
      {
+      "id": "gIspCmd",
+      "at": "unused",
+      "ramp": 3,
+      "until": "off+2"
+     },
+     {
       "id": "gModCur",
       "at": "start-2",
       "ramp": 3,
@@ -1650,6 +1678,12 @@
       "at": "off+6",
       "ramp": 4,
       "until": "s7:start"
+     },
+     {
+      "id": "gModCmd",
+      "at": "unused",
+      "ramp": 3,
+      "until": "off+2"
      },
      {
       "id": "gBigHot",
@@ -1775,8 +1809,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "來源：科技新報",
-    "示意動畫"
+    "科技新報《數位類比一家親》"
    ],
    "props": {
     "zoom": [
@@ -1910,7 +1943,7 @@
    ],
    "component": "ThreeScene",
    "sources": [
-    "立錡官網"
+    "立錡科技《Company Profile》"
    ],
    "props": {
     "zoom": [
@@ -2089,7 +2122,7 @@
       "en": "Power has arrived",
       "color": "amber",
       "at": "start+2",
-      "until": "spin-30",
+      "until": "wash+6",
       "cut": true,
       "xy": [
        540,
@@ -2101,8 +2134,8 @@
       "text": "進水閥皮帶馬達",
       "en": "Valve, belt, motor: standby",
       "color": "amber",
-      "at": "spin-28",
-      "until": "s10:start",
+      "at": "wash+8",
+      "until": "who-26",
       "cut": true,
       "xy": [
        345,

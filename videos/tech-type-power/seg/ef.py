@@ -11,17 +11,17 @@ ROWS = [
  ["它還會配合處理器", "誰在忙、誰在休息", "把用不到的區塊", "斷電省電。"],
  ["It also works with the processor:", "who's busy, who's resting,", "and the unused blocks", "get cut off to save power."],
  [("cpu", "配合處理器", "hl"), ("busy", "誰在忙", "hl"), ("rest", "誰在休息", "hl"), ("unused", "用不到的區塊", "hl"), ("off", "斷電省電", "hl")],
- ["斷電", "省電"], ["來源：Analog Devices 產品文件", "示意動畫"], 0.15, "關掉區塊"),
+ ["斷電", "省電"], ["Analog Devices《MAX8588 PMIC》"], 0.15, "關掉區塊"),
 ("s7", "analog", "它處理連續變化的電壓，所以算類比晶片，不一定要最先進製程，更看設計經驗。",
  ["它處理連續變化的電壓", "所以算類比晶片", "不一定要最先進製程", "更看設計經驗。"],
  ["It handles smoothly changing voltages,", "so it counts as an analog chip;", "it doesn't always need the newest process,", "design experience matters more."],
  [("cont", "連續變化的電壓", "hl"), ("ana", "類比晶片", "hl"), ("node", "最先進製程", "hl"), ("exp", "設計經驗", "hl")],
- ["類比", "設計經驗"], ["來源：科技新報", "示意動畫"], 0.15, "類比晶片"),
+ ["類比", "設計經驗"], ["科技新報《數位類比一家親》"], 0.15, "類比晶片"),
 ("s8", "tw", "台灣的立錡，就在做電源管理晶片。",
  ["台灣的立錡", "就在做電源管理晶片。"],
  ["Taiwan's Richtek", "makes power management chips."],
  [("rt", "立錡", "co+hl"), ("pm", "電源管理晶片", "hl")],
- ["立錡"], ["立錡官網"], 0.15, "立錡"),
+ ["立錡"], ["立錡科技《Company Profile》"], 0.15, "立錡"),
 ("s9", "tease", "可是電分好了，洗衣機什麼時候進水、什麼時候轉，又是誰在下指令？",
  ["可是電分好了", "洗衣機什麼時候進水", "什麼時候轉", "又是誰在下指令？"],
  ["But once the power is split,", "when does the washer fill with water,", "when does it spin,", "and who gives the orders?"],
@@ -51,7 +51,7 @@ def env(k, d): return float(os.environ.get(k, d))
 GS = (G_["X"] + env("GX0", "0"), env("GY0", "-3.3"), env("GD0", "56"), int(env("GE0", "60"))); GS1 = (GS[0] + 0.3, GS[1] + 0.1, GS[2] - 1.6, GS[3] + 1)
 runs6 = [run("gPmOn", "start-2", "s7:start", ramp=4), run("gSig", "cpu-2", "s7:start", ramp=4), run("gBigRet", "start-2", "s7:start", ramp=3), run("gGpuRet", "start-2", "s7:start", ramp=3)]
 for n in ["Big", "Gpu", "Lit"]: runs6.append(run(f"g{n}Cur", "start-2", "s7:start", ramp=3))
-for n in ["Isp", "Mod"]: runs6 += [run(f"g{n}Cur", "start-2", "off+2", ramp=3), run(f"g{n}Hot", "start-2", "off+2", ramp=4), run(f"g{n}Open", "off", "s7:start+4", ramp=8), run(f"g{n}Red", "off+6", "s7:start", ramp=4)]
+for n in ["Isp", "Mod"]: runs6 += [run(f"g{n}Cur", "start-2", "off+2", ramp=3), run(f"g{n}Hot", "start-2", "off+2", ramp=4), run(f"g{n}Open", "off", "s7:start+4", ramp=8), run(f"g{n}Red", "off+6", "s7:start", ramp=4), run(f"g{n}Cmd", "unused", "off+2", ramp=3)]
 runs6 += [run("gBigHot", "busy-2", "s7:start", ramp=4), run("gGpuHot", "busy", "s7:start", ramp=4), run("gLitHot", "rest-2", "s7:start", ramp=4)]
 for n in ["Isp", "Mod"]: pop(f"gOl{n}", "s6:unused", 4); gone(f"gOl{n}", "s6:off+12", 4); pop(f"gDim{n}", "s6:off+6", 8)
 P["s6"] = {"zoom": [{"to": "gate", "at": C, "dur": 1}],
@@ -93,16 +93,18 @@ P["s8"] = {"zoom": [{"to": "tw", "at": C, "dur": 1}],
 #   3D：洗衣機剖面（正面、右側、頂板半透明）。split 起市電兩條線閃（交流不標方向）、電源燈亮（綠）；spin−32 起前板與滾筒往前滑出（爆炸）露出皮帶與馬達；spin−28 起進水閥、皮帶＋馬達描邊（馬達、滾筒不轉）。
 #   2D 卡 tpw-ef-who：電源 已到 ✓／進水閥 待命／馬達 待命（暫停符號），who 起大問號彈出（完整後到換幕停 ≥1.5 秒）。
 JS = (J_["X"] + 0.6, env("JY0", "3.0"), env("JD0", "51"), int(env("JE0", "22"))); JS1 = (J_["X"] + 0.4, JS[1] + 0.15, JS[2] - 1.6, JS[3] + 2)
-pop("jOlValve", "s9:spin-28", 4); pop("jOlMotor", "s9:spin-28", 4)
-# r1 爆炸（③）：spin−32 起 20 幀，前板＋門、滾筒沿滾筒軸（斜擺後＝世界方向 (−0.574, 0, 0.819)）往前滑出，露出後方皮帶輪、皮帶、馬達；同一鏡、不換鏡
+pop("jOlValve", "s9:wash+8", 4); pop("jOlMotor", "s9:wash+8", 4); gone("jOlMotor", "s9:spin-3", 4)
+# r1 爆炸（③）：拆、標、組回，前板＋門、滾筒沿滾筒軸（斜擺後＝世界方向 (−0.574, 0, 0.819)）往前滑出，露出後方皮帶輪、皮帶、馬達；同一鏡、不換鏡
 JAX = (-0.574, 0.819); JEX = env("JEX", "2.6"); JFX = env("JFX", "3.4")
-move("jDrum", "s9:spin-32", 20, dx=round(JAX[0] * JEX, 3), dz=round(JAX[1] * JEX, 3))
-move("jFrontL", "s9:spin-32", 20, dx=round(JAX[0] * JFX, 3), dz=round(JAX[1] * JFX, 3))
+# 拆（wash+8 起 18 幀）→ 停在拆開（標「進水閥皮帶馬達」）→ spin−3 起 18 幀組回 → 組好停 ≥0.5 秒 → who−12 問號彈出（組好的洗衣機待命＋問號）
+for lay, k in [("jDrum", JEX), ("jFrontL", JFX)]:
+    move(lay, "s9:wash+8", 18, dx=round(JAX[0] * k, 3), dz=round(JAX[1] * k, 3))
+    move(lay, "s9:spin-3", 18, dx=round(-JAX[0] * k, 3), dz=round(-JAX[1] * k, 3))
 P["s9"] = {"zoom": [{"to": "tease", "at": C, "dur": 1}],
  "shot": cut_drift("start", JS, JS1, 205),
  "run": [run("jWire", "split-8", "s10:start", ramp=4), run("jLedOn", "split", "s10:start", ramp=4)],
- "labels": [lab("jLed", "電已送到", "Power has arrived", "amber", "start+2", "spin-30", xy=[540, 330]),
-            lab("jMotor", "進水閥皮帶馬達", "Valve, belt, motor: standby", "amber", "spin-28", "s10:start", xy=[345, 330])],
+ "labels": [lab("jLed", "電已送到", "Power has arrived", "amber", "start+2", "wash+6", xy=[540, 330]),
+            lab("jMotor", "進水閥皮帶馬達", "Valve, belt, motor: standby", "amber", "wash+8", "who-26", xy=[345, 330])],
  "overlay": [card("s9", "tpw-ef-who", "電到了，誰下指令？", "示意", {"split": "split", "wash": "wash", "spin": "spin", "who": "who-12"}, at="start", until="s10:start+1")]}
 
 # ═════ s10 CTA（kw、send、next、mcu）：控制板上電源晶片已分好電（電流點到微控制器、繼電器），next 起微控制器描邊＋閃＝下一集 ═════

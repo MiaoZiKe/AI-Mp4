@@ -125,6 +125,9 @@ const Chat: React.FC<P> = ({ o, f, k }) => {
         <text x={450} y={CT + 56} style={zh(40, TXT, 900)}>{typed}{f < tDone && Math.floor(f / 8) % 2 === 0 ? "▏" : ""}</text></g>
       <path d={`M820,${CT + 41} l40,-16 l-11,36 l-9,-13 z`} fill={sd > 0.3 ? AMBER : "#FFFFFF"} stroke={DARK} strokeWidth={2} />
     </g>
+    {/* 圖例（3D 控制板上的點）：青＝指令、黃＝電 */}
+    <circle cx={40} cy={CT + 30} r={11} fill="#4FD8F0" stroke={DARK} strokeWidth={2} /><text x={56} y={CT + 42} style={zh(32, TXT, 900)}>＝指令</text>
+    <circle cx={180} cy={CT + 30} r={11} fill="#FFD34D" stroke={DARK} strokeWidth={2} /><text x={196} y={CT + 42} style={zh(32, TXT, 900)}>＝電</text>
     <g opacity={rp} transform={`translate(0 ${Math.round(12 * (1 - rp))})`}>
       <rect x={40} y={CT + 86} width={560} height={64} rx={28} fill="#FFFFFF" stroke={DARK} strokeWidth={3} />
       <text x={74} y={CT + 131} style={zh(36, TXT, 900)}>完整解說已傳給你</text>
