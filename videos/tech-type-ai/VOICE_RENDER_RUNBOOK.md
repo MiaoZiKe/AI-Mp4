@@ -171,3 +171,8 @@ voiced 會跑：gates（hook-gate、validate、layout-check、card-overlap、自
 | 44.20 | s9 | 這（這類晶片） | ㄓ | 7216 |
 | 47.70 | s10 | 時（同時搶電） | ㄕ | 7084 |
 （時間是 voice-gate 依對齊後 timeline 給的秒數。）
+
+## 十、成品（v1）
+- 渲染 run 48720112931（16 台，05:21–05:33 UTC，約 12 分鐘）：1787 幀、59.567 秒、32 MB、撕裂 0 幀、md5 28955a01e5bf8f0950017cd1a6b43248。
+- 有聲檢查 tech-checks run 48721640956（約 2 分鐘，README sha 021c4a4）：gates 全過、flicker E 各幕平均 ≤1.32（門檻 1.6）、奇偶 O 各幕平均 ≤1.22（門檻 8；s12 片尾卡最大 12，19/114 幀 ≥3 區塊）、torn 0、pace 4.63 字/秒；ffmpeg silencedetect（−45 dB、≥1 秒）沒有無聲段。
+- 檔案位置：`renders/series2:renders/tech-type-ai.v1.mp4`、`claude/tech-type-ai:out-preview/tech-type-ai/tech-type-ai.v1.mp4`。
