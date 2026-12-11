@@ -97,9 +97,9 @@ scenes[0]["props"]["hook"] = {"kicker": "接上集：手機的大腦", "title": 
 TRAIL = ["乘加、平行、顯示卡", "小核心同時開工"]
 for b in BAN + ["下一集", "接著看"]: assert all(b not in t for t in TRAIL), ("片尾禁用字", b)
 END = f"s{len(S) + 1}"
-# F 段：片尾卡 3.2→3.8 秒＋打字每字 3 幀、第 52 幀開始（＝「下一集」橫條出現那幀）→ 第 94 幀「已傳給你 ✓」完整出現、停 0.67 秒；noMark＝拿掉右下重複的開口圈浮水印（IC-8 r3 退件：被泡泡壓邊）
+# F 段：片尾卡 3.2→3.8 秒＋打字每字 3 幀、第 52 幀開始（＝「下一集」橫條出現那幀）→ 第 94 幀「已傳給你 ✓」完整出現、停 0.67 秒；noMark＝拿掉右下重複的開口圈浮水印（IC-8 r3 退件：被泡泡壓邊）；replyCenter＝「已傳給你 ✓」置中（靠左會壓到左下角框線）
 scenes.append({"id": END, "beat": "end", "silent": True, "durationSec": 3.8, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
-               "props": {"endCard": {"kicker": "下一集", "next": "電源晶片", "trail": TRAIL, "comment": "AI晶片", "bubble": True, "bubbleAt": 52, "typeStep": 3, "noMark": True, "logoAnim": "transparent"}}})
+               "props": {"endCard": {"kicker": "下一集", "next": "電源晶片", "trail": TRAIL, "comment": "AI晶片", "bubble": True, "bubbleAt": 52, "typeStep": 3, "noMark": True, "replyCenter": True, "logoAnim": "transparent"}}})
 
 # ═════ 工具（照 tech-ic-bringup）═════
 FAR = f"{END}:start+400"

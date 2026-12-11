@@ -91,3 +91,18 @@
     - 注意：genscript 的 STA 字典在同一行，行尾加註解會把後面的站別吃掉（這輪踩到一次，m／n／p／q 時間窗不見→layout-check 報錯），註解一律寫在上一行。
     - 關卡全 0（validate、layout、card-overlap、hook-gate、label-object-check --until 1410、--gap、--pipes 含 xLight）；Actions run #60（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48715191357，sha c4eb541 相符）→ out-preview/tech-type-ai/E/r1/frames（同 14 幀）。
     - s6「底座：中介層＋載板＋錫球」11 字是 C 段已過審的標籤，這輪沒動。
+  - 12-11 F 段 s10–s11＋片尾卡（aa30ea4、b2fb93a；s10 1409–1528＝46.97–50.93 秒 cue k@1425、grab@1454、volt@1477；s11 1528–1682＝50.93–56.07 秒 cue kw@1544、send@1579、next@1619、pmic@1642；片尾卡 s12 1682–1796＝56.07–59.87 秒）：
+    - 新站 y（x 1000）機房：三排機櫃（每排 5 櫃×8 層卡匣），第 1、3 排正面朝鏡頭、第 2 排背面（排風扇）朝鏡頭；整站區域座標建好後 YAWST 繞中心 yaw −35°（gen-model 新輔助：pos／at／流動路徑／lanes 方向／錨點／層外框一起轉，零件幾何用 yaw 欄位）。
+      空氣（⑥）：冷通道（C1 前、C2 第 2／3 排之間）藍色開孔地磚冷風往上→水平吸進機櫃正面；背面排出橘色熱風→熱通道（H1、H2）往上→天花板回風口（yRet）。藍進紅出、不顛倒。
+      加速卡亮條（整層卡匣寬）一排接一排點亮：第 1 排 k-14、第 2 排 k-4、第 3 排 k+6，每櫃晚 2 幀；grab 起 20 幀三排急閃（同時搶電）；鏡頭 volt-6 慢推。
+    - 2D 卡 ta-volt「電壓穩得住嗎？」（HudTypeAi.tsx Volt）：類比電壓表幾何畫、無數字（低／高、綠區＝穩定），每排點亮＝負載跳升→指針往低掉再阻尼回擺、負載越大持續抖越兇；grab 大掉；volt 打上大問號（彈跳）；右側負載三格與 3D 同一組時間。
+    - s11：回站 r 加速卡（散熱組蓋著），電感＋功率級整排淡亮、作用相每 8 幀輪流（rPh）；標籤「加速卡的供電區」1530–1617、「下一集：電源晶片」1619–1682（皆指 rInd）。
+      2D 卡 ta-chat（照 IC-8 bu-chat）：留言框打「AI晶片」（每字 4 幀、游標閃）→打完與送出各彈跳一次→send 紙飛機亮→「完整解說已傳給你」✓→next「下一集：電源晶片」橫條→pmic 橫條彈跳。
+    - 片尾卡：comment AI晶片、bubble、kicker 下一集（橫條「下一集 ▸ 電源晶片」）。自查發現 3.2 秒內泡泡只打完字、「已傳給你 ✓」沒出現 → 片尾卡改 3.8 秒，Hud.tsx endCard 新增 bubbleAt／typeStep（預設不變；本片 52／3）＝第 94 幀回覆出現、停 0.67 秒；新增 noMark 拿掉右下淡色開口圈（與中間 LOGO 重複，IC-8 r3 退件項）。總片長 59.27→59.87 秒。
+    - 標籤（琥珀、一次一張）：加速卡一排排亮 1411–1459（指第 3 排正面）、冷通道進、熱通道出 1461–1528（指 H2 回風口）。
+    - E 段順手：剪完到抬起之間晶粒繞中心微轉 8°（wTurn，custom+44→own-14，HBM 進來前轉正）＋custom+40 鏡頭慢推；光纖兩端補接頭（半透明金屬殼，看得到發光端）＋護套；剪裁畫面右下小字 stamp「示意：位置非實際」（874,1043，custom+4→own-8）。C 段 s6 標籤縮成「底座：中介層＋載板」。
+    - genscript 新檢查：標籤 >8 字（不含標點）＝✖。鏡位參數可用環境變數試（YCX／YCY／YCD／YCE、YPY／YPD、RPY／RPD、TAG_X／TAG_Y），預設值即定案。
+    - 關卡（b2fb93a）：hook-gate 過、validate 0 error、layout-check 0 error／8 warning、card-overlap 0／0、label-object-check（--until 1800）0／0／0、--gap 0 段、--pipes 0 條不過、tech-preflight --stage=tts 通過。genscript 印的「含停頓字速 4.54 ✖」是念稿無聲估計（念稿沒動，A 段就有），配音後以 pace-check 為準。
+    - 抽幀：Actions run #64（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48717032883，sha aa30ea4）→ 自查出片尾卡問題；修後 run 48717474560（sha b2fb93a）→ out-preview/tech-type-ai/F/frames；全片每幕中間一幀 run 48717525824 → out-preview/tech-type-ai/ALL/frames。
+    - 修後幀自查：片尾卡「已傳給你 ✓」靠左壓到左下角框線 → endCard 新增 replyCenter（置中）。
+    - 待審疑點：s10 俯角下熱風上升點會疊在機櫃頂上方，冷熱方向在縮圖上要細看；地板大方塊斜擺後畫面左側露出地板邊；s11 冷板蓋住晶粒，供電區只在四周。
