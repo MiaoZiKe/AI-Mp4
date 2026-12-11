@@ -11,9 +11,9 @@ CHK r1（chk/CD.md）一次修完：
   s5 讀感測（閥還沒開，不准有水進來）：桶底靜止低水位、導氣管箭頭少而慢（壓力小）→壓力感測器→類比訊號→ADC→核心＝讀到「水位低」。
      2D 卡 mc-cd-sns：水位低→氣壓小→壓力感測器→ADC→核心（步驟 2／4）。
   s6 控制（兩鏡錯開）：鏡一（start，72 幀推近閥路）valve 前 MCU 腳→光耦合 LED→TRIAC 閘極→交流 L／N 迴路閉合、線圈亮、活塞吸起
-     →水由進水管經閥口往下落進桶、水位逐階上升（每 8 幀一階）→VCLOSE（valve+46）水位到了閥關（電流點停、活塞落回、水停）；
-     鏡二（SH2＝start+76）閥路收起、馬達路出現：PWM→閘極驅動→逆變橋開關輪流亮→三相電流→定子，滾筒（motor+4 起已在轉）＋外轉子轉，
-     綠色電流回授回 MCU；計時器 valve→STOP（strict+4）轉一圈、錶盤紅閃：全部停（滾筒 36 幀減速），之後鏡頭緩推收束到換幕。
+     →水由進水管經閥口往下落進桶、水位逐階上升（每 8 幀一階）→VCLOSE（valve+46）水位到了閥關；motor 起（鏡一內）滾筒開始轉、卡片下排 PWM→馬達亮、步驟 4／4，馬達路電流同時在跑（電流點停、活塞落回、水停）；
+     鏡二（SH2＝start+76）閥路收起、馬達路出現：PWM→閘極驅動→逆變橋開關輪流亮→三相電流→定子，滾筒（motor 起已在轉）＋外轉子轉、馬達路電流已在跑（stop 前後減速停住），
+     綠色電流回授回 MCU；計時器 valve→STOP（stop+12）轉一圈、錶盤紅閃：全部停（滾筒 36 幀減速），之後鏡頭緩推收束到換幕。
      標籤「TRIAC 開閥」（鏡一）→「逆變橋轉馬達」（鏡二，指馬達）。2D 卡 mc-cd-drv：兩條鏈依拍點亮＋電流回授＋「時間到 全停」。"""
 import json
 from kit import *
@@ -50,13 +50,13 @@ D1 = cam("CD_D1", (D_["X"], 3.25, 25.0, 14))
 D2 = cam("CD_D2", (D_["X"], 3.25, 24.0, 14))
 E1 = cam("CD_E1", (E_["X"] - 0.3, 5.3, 25.3, 10))
 E2 = cam("CD_E2", (E_["X"] - 0.3, 5.3, 24.6, 10))
-F1 = cam("CD_F1", (F_["X"] + 1.0, 7.25, 30.5, 10))
-F1b = cam("CD_F1b", (F_["X"] + 1.0, 7.25, 29.2, 10))
+F1 = cam("CD_F1", (F_["X"] + 0.05, 7.25, 30.5, 10))
+F1b = cam("CD_F1b", (F_["X"] + 0.05, 7.25, 29.2, 10))
 F2 = cam("CD_F2", (F_["X"] + 0.2, 3.6, 36.5, 14))
 F2b = cam("CD_F2b", (F_["X"] + 0.2, 3.6, 35.0, 14))
 
 # 計時器一圈＝valve→STOP（有 timeline 就照實際幀數算轉速，配音後跟著走）
-STOP = "s6:strict+4"     # 到點全停（鏡二看到馬達路轉過再停；停後到換幕 ≥2 秒：滾筒減速＋鏡頭緩推收束）
+STOP = "s6:stop+12"      # 到點全停：綁 stop cue（stop～stop+15 內）；之後滾筒 36 幀減速＋鏡頭緩推收束
 SH2 = "s6:start+76"      # 鏡二（馬達路）切入
 VCLOSE = "s6:valve+46"   # 水位到了：閥關（TRIAC 停、活塞落回、水停）
 def _fr(a):
@@ -119,14 +119,14 @@ P["s6"] = {"zoom": [{"to": "drive", "at": "start+2", "dur": 1}],
          run("fLFlow", VA, VCLOSE, ramp=6), run("fCFlow", VA, VCLOSE, ramp=6), run("fNFlow", VA, VCLOSE, ramp=6), run("fCoilHi", at_off(VA, 1), VCLOSE, ramp=4),
          run("fInPipe", at_off(VA, 6), VCLOSE, ramp=4), run("fFallPipe", at_off(VA, 10), VCLOSE, ramp=4),
          run("fTimer", VA, STOP, ramp=1, speed=TSPEED),
-         run("fSpin", at_off(MO, 4), STOP, ramp=36),
-         run("fPwm", SH2, STOP, ramp=4), run("fGdHi", at_off(SH2, 2), STOP, ramp=3),
-         run("fGH", at_off(SH2, 2), STOP, ramp=4), run("fGL", at_off(SH2, 2), STOP, ramp=4),
-         run("fSwA", at_off(SH2, 4), STOP, ramp=4), run("fSwB", at_off(SH2, 4), STOP, ramp=4),
-         run("fPhF0", at_off(SH2, 6), STOP, ramp=6), run("fPhF1", at_off(SH2, 6), STOP, ramp=6), run("fPhF2", at_off(SH2, 6), STOP, ramp=6),
-         run("fFb", at_off(SH2, 10), STOP, ramp=6), run("fFbHi", at_off(SH2, 10), STOP, ramp=6),
+         run("fSpin", MO, STOP, ramp=36),
+         run("fPwm", at_off(MO, -6), STOP, ramp=4), run("fGdHi", at_off(MO, -4), STOP, ramp=3),
+         run("fGH", at_off(MO, -4), STOP, ramp=4), run("fGL", at_off(MO, -4), STOP, ramp=4),
+         run("fSwA", at_off(MO, -2), STOP, ramp=4), run("fSwB", at_off(MO, -2), STOP, ramp=4),
+         run("fPhF0", MO, STOP, ramp=6), run("fPhF1", MO, STOP, ramp=6), run("fPhF2", MO, STOP, ramp=6),
+         run("fFb", at_off(MO, 8), STOP, ramp=6), run("fFbHi", at_off(MO, 8), STOP, ramp=6),
          run("fStopHi", STOP, "s7:start", ramp=3)],
  "labels": [lab("fTriac", "TRIAC 開閥", "TRIAC opens the valve", "amber", "start+4", at_off(SH2, -2), xy=[540, 330]),
             lab("fMotor", "逆變橋轉馬達", "Inverter bridge drives the motor", "amber", at_off(SH2, 2), "s7:start", xy=[620, 330])],
- "overlay": [card("s6", "mc-cd-drv", "控制輸出：電路圖", "示意", {"gate": at_off(VA, -14), "valve": VA, "close": VCLOSE, "pwm": SH2, "motor": at_off(SH2, 6), "fb": at_off(SH2, 10), "stop": STOP, "strict": "s6:strict"},
+ "overlay": [card("s6", "mc-cd-drv", "控制輸出：電路圖", "示意", {"gate": at_off(VA, -14), "valve": VA, "close": VCLOSE, "pwm": at_off(MO, -6), "motor": MO, "fb": at_off(MO, 8), "stop": STOP, "strict": "s6:strict"},
                   at="start+2", until="s7:start", y=1216, h=180)]}

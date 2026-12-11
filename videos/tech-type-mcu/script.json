@@ -3060,7 +3060,7 @@
      {
       "at": "start",
       "dur": 1,
-      "x": 701.0,
+      "x": 700.05,
       "y": 7.25,
       "d": 30.5,
       "elev": 10
@@ -3068,7 +3068,7 @@
      {
       "at": "start+2",
       "dur": 72,
-      "x": 701.0,
+      "x": 700.05,
       "y": 7.25,
       "d": 29.2,
       "elev": 10
@@ -3161,84 +3161,84 @@
       "id": "fTimer",
       "at": "s6:valve",
       "ramp": 1,
-      "until": "s6:strict+4",
-      "speed": 0.3659
+      "until": "s6:stop+12",
+      "speed": 0.5263
      },
      {
       "id": "fSpin",
-      "at": "s6:motor+4",
+      "at": "s6:motor",
       "ramp": 36,
-      "until": "s6:strict+4"
+      "until": "s6:stop+12"
      },
      {
       "id": "fPwm",
-      "at": "s6:start+76",
+      "at": "s6:motor-6",
       "ramp": 4,
-      "until": "s6:strict+4"
+      "until": "s6:stop+12"
      },
      {
       "id": "fGdHi",
-      "at": "s6:start+78",
+      "at": "s6:motor-4",
       "ramp": 3,
-      "until": "s6:strict+4"
+      "until": "s6:stop+12"
      },
      {
       "id": "fGH",
-      "at": "s6:start+78",
+      "at": "s6:motor-4",
       "ramp": 4,
-      "until": "s6:strict+4"
+      "until": "s6:stop+12"
      },
      {
       "id": "fGL",
-      "at": "s6:start+78",
+      "at": "s6:motor-4",
       "ramp": 4,
-      "until": "s6:strict+4"
+      "until": "s6:stop+12"
      },
      {
       "id": "fSwA",
-      "at": "s6:start+80",
+      "at": "s6:motor-2",
       "ramp": 4,
-      "until": "s6:strict+4"
+      "until": "s6:stop+12"
      },
      {
       "id": "fSwB",
-      "at": "s6:start+80",
+      "at": "s6:motor-2",
       "ramp": 4,
-      "until": "s6:strict+4"
+      "until": "s6:stop+12"
      },
      {
       "id": "fPhF0",
-      "at": "s6:start+82",
+      "at": "s6:motor",
       "ramp": 6,
-      "until": "s6:strict+4"
+      "until": "s6:stop+12"
      },
      {
       "id": "fPhF1",
-      "at": "s6:start+82",
+      "at": "s6:motor",
       "ramp": 6,
-      "until": "s6:strict+4"
+      "until": "s6:stop+12"
      },
      {
       "id": "fPhF2",
-      "at": "s6:start+82",
+      "at": "s6:motor",
       "ramp": 6,
-      "until": "s6:strict+4"
+      "until": "s6:stop+12"
      },
      {
       "id": "fFb",
-      "at": "s6:start+86",
+      "at": "s6:motor+8",
       "ramp": 6,
-      "until": "s6:strict+4"
+      "until": "s6:stop+12"
      },
      {
       "id": "fFbHi",
-      "at": "s6:start+86",
+      "at": "s6:motor+8",
       "ramp": 6,
-      "until": "s6:strict+4"
+      "until": "s6:stop+12"
      },
      {
       "id": "fStopHi",
-      "at": "s6:strict+4",
+      "at": "s6:stop+12",
       "ramp": 3,
       "until": "s7:start"
      }
@@ -3295,16 +3295,16 @@
         "at": "s6:valve+46"
        },
        "pwm": {
-        "at": "s6:start+76"
+        "at": "s6:motor-6"
        },
        "motor": {
-        "at": "s6:start+82"
+        "at": "s6:motor"
        },
        "fb": {
-        "at": "s6:start+86"
+        "at": "s6:motor+8"
        },
        "stop": {
-        "at": "s6:strict+4"
+        "at": "s6:stop+12"
        },
        "strict": {
         "at": "s6:strict"
