@@ -355,53 +355,53 @@
      {
       "layer": "jOlValve",
       "at": "s1:start-40",
-      "until": "s9:wash+8",
+      "until": "s9:wash-9",
       "opacity": 0,
       "dur": 4
      },
      {
       "layer": "jOlMotor",
       "at": "s1:start-40",
-      "until": "s9:wash+8",
+      "until": "s9:wash-9",
       "opacity": 0,
       "dur": 4
      },
      {
       "layer": "jOlMotor",
-      "at": "s9:spin-3",
+      "at": "s9:spin-12",
       "until": "s11:start+400",
       "opacity": 0,
       "dur": 4
      },
      {
       "layer": "jDrum",
-      "at": "s9:wash+8",
+      "at": "s9:wash-9",
       "until": "s11:start+400",
-      "dur": 18,
+      "dur": 16,
       "dx": -1.492,
       "dz": 2.129
      },
      {
       "layer": "jDrum",
-      "at": "s9:spin-3",
+      "at": "s9:spin-12",
       "until": "s11:start+400",
-      "dur": 18,
+      "dur": 16,
       "dx": 1.492,
       "dz": -2.129
      },
      {
       "layer": "jFrontL",
-      "at": "s9:wash+8",
+      "at": "s9:wash-9",
       "until": "s11:start+400",
-      "dur": 18,
+      "dur": 16,
       "dx": -1.952,
       "dz": 2.785
      },
      {
       "layer": "jFrontL",
-      "at": "s9:spin-3",
+      "at": "s9:spin-12",
       "until": "s11:start+400",
-      "dur": 18,
+      "dur": 16,
       "dx": 1.952,
       "dz": -2.785
      },
@@ -2117,25 +2117,12 @@
     ],
     "labels": [
      {
-      "part": "jLed",
-      "text": "電已送到",
-      "en": "Power has arrived",
-      "color": "amber",
-      "at": "start+2",
-      "until": "wash+6",
-      "cut": true,
-      "xy": [
-       540,
-       330
-      ]
-     },
-     {
       "part": "jMotor",
       "text": "進水閥皮帶馬達",
       "en": "Valve, belt, motor: standby",
       "color": "amber",
-      "at": "wash+8",
-      "until": "who-26",
+      "at": "wash-9",
+      "until": "spin+4",
       "cut": true,
       "xy": [
        345,
@@ -2167,7 +2154,7 @@
         "at": "spin"
        },
        "who": {
-        "at": "who-12"
+        "at": "who-8"
        }
       },
       "cut": true

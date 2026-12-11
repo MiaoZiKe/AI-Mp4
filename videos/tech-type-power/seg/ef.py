@@ -93,19 +93,19 @@ P["s8"] = {"zoom": [{"to": "tw", "at": C, "dur": 1}],
 #   3D：洗衣機剖面（正面、右側、頂板半透明）。split 起市電兩條線閃（交流不標方向）、電源燈亮（綠）；spin−32 起前板與滾筒往前滑出（爆炸）露出皮帶與馬達；spin−28 起進水閥、皮帶＋馬達描邊（馬達、滾筒不轉）。
 #   2D 卡 tpw-ef-who：電源 已到 ✓／進水閥 待命／馬達 待命（暫停符號），who 起大問號彈出（完整後到換幕停 ≥1.5 秒）。
 JS = (J_["X"] + 0.6, env("JY0", "3.0"), env("JD0", "51"), int(env("JE0", "22"))); JS1 = (J_["X"] + 0.4, JS[1] + 0.15, JS[2] - 1.6, JS[3] + 2)
-pop("jOlValve", "s9:wash+8", 4); pop("jOlMotor", "s9:wash+8", 4); gone("jOlMotor", "s9:spin-3", 4)
+pop("jOlValve", "s9:wash-9", 4); pop("jOlMotor", "s9:wash-9", 4); gone("jOlMotor", "s9:spin-12", 4)
 # r1 爆炸（③）：拆、標、組回，前板＋門、滾筒沿滾筒軸（斜擺後＝世界方向 (−0.574, 0, 0.819)）往前滑出，露出後方皮帶輪、皮帶、馬達；同一鏡、不換鏡
 JAX = (-0.574, 0.819); JEX = env("JEX", "2.6"); JFX = env("JFX", "3.4")
-# 拆（wash+8 起 18 幀）→ 停在拆開（標「進水閥皮帶馬達」）→ spin−3 起 18 幀組回 → 組好停 ≥0.5 秒 → who−12 問號彈出（組好的洗衣機待命＋問號）
+# 終審（拆開、組回各停 ≥1 秒）：wash−9 起 16 幀拆開 → 停 1.1 秒（標「進水閥皮帶馬達」）→ spin−12 起 16 幀組回 → 組好停 1.0 秒 → who−8 問號彈出，彈完到換幕 1.5 秒不加新元素
 for lay, k in [("jDrum", JEX), ("jFrontL", JFX)]:
-    move(lay, "s9:wash+8", 18, dx=round(JAX[0] * k, 3), dz=round(JAX[1] * k, 3))
-    move(lay, "s9:spin-3", 18, dx=round(-JAX[0] * k, 3), dz=round(-JAX[1] * k, 3))
+    move(lay, "s9:wash-9", 16, dx=round(JAX[0] * k, 3), dz=round(JAX[1] * k, 3))
+    move(lay, "s9:spin-12", 16, dx=round(-JAX[0] * k, 3), dz=round(-JAX[1] * k, 3))
 P["s9"] = {"zoom": [{"to": "tease", "at": C, "dur": 1}],
  "shot": cut_drift("start", JS, JS1, 205),
  "run": [run("jWire", "split-8", "s10:start", ramp=4), run("jLedOn", "split", "s10:start", ramp=4)],
- "labels": [lab("jLed", "電已送到", "Power has arrived", "amber", "start+2", "wash+6", xy=[540, 330]),
-            lab("jMotor", "進水閥皮帶馬達", "Valve, belt, motor: standby", "amber", "wash+8", "who-26", xy=[345, 330])],
- "overlay": [card("s9", "tpw-ef-who", "電到了，誰下指令？", "示意", {"split": "split", "wash": "wash", "spin": "spin", "who": "who-12"}, at="start", until="s10:start+1")]}
+ # 終審：拆開提早到 wash−9 後，「電已送到」放不滿 60 幀 → 拿掉（2D 卡第一列「電源 已到 ✓」＋電源燈綠已交代）
+ "labels": [lab("jMotor", "進水閥皮帶馬達", "Valve, belt, motor: standby", "amber", "wash-9", "spin+4", xy=[345, 330])],
+ "overlay": [card("s9", "tpw-ef-who", "電到了，誰下指令？", "示意", {"split": "split", "wash": "wash", "spin": "spin", "who": "who-8"}, at="start", until="s10:start+1")]}
 
 # ═════ s10 CTA（kw、send、next、mcu）：控制板上電源晶片已分好電（電流點到微控制器、繼電器），next 起微控制器描邊＋閃＝下一集 ═════
 KS = (K_["X"], env("KY0", "-2.8"), env("KD0", "53"), int(env("KE0", "56"))); KS1 = (KS[0] + 0.3, KS[1] + 0.1, KS[2] - 1.4, KS[3] + 1)

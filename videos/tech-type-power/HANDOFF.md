@@ -38,3 +38,5 @@
   - 立錡 LOGO 改用官網向量原檔 `public/logos/richtek.svg`（158×19，合併 claude/tech-type-power 93777c9），依新比例排版：LOGO 寬 449px（卡寬 47%）、白底琥珀框置中；png 不再引用；assets.md 出處改立錡官網。
   - r3 關卡（09556a7，配音時間軸）：hook-gate 過、validate 0 error、layout-check 0 error、card-overlap 0／0、label-object-check 全片 0／0／0、--gap 0 段、--pipes 0 條不過。
   - r3 抽幀：Actions run 48750534598（https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48750534598，sha 09556a7 相符）→ out-preview/tech-type-power/ef/r11（含審查指定 f914、1064、1094、1124、1304、1334、1394、1454、1544、1574、1784、1814）。
+- 12-11 終審（拆開、組回各停 ≥1 秒）：s9 時序改為 wash−9 起 16 幀拆開（1491–1507）→ 拆開停 1.1 秒 → spin−12 起 16 幀組回（1540–1556）→ 組好停 1.03 秒 → who−8 問號彈出（1587，彈完 1597 到換幕 1643＝1.53 秒，不加新元素）。
+  拆開提早後「電已送到」標籤放不滿 60 幀，拿掉（2D 卡「電源 已到 ✓」＋電源燈綠已交代）；「進水閥皮帶馬達」1491–1556（拆開到組好）。只改 seg/ef.py。
