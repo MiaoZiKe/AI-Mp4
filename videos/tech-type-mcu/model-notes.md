@@ -1,24 +1,24 @@
 # tech-type-mcu model 速查（gen-model.mjs 產生，勿手改）
 
-零件 33、層 22、動作 11、錨點 11。
+零件 293、層 34、動作 19、錨點 14。
 
-## a｜s1 開場（佔位）（段 ab）
-- layers：aFloor、aBox
-- actions：aGlow
-- anchors：aBox
-- info.A：{"X":0,"CY":4}
+## a｜洗衣機（s1 主視覺＋s2 爆炸）（段 ab）
+- layers：aFloor、aBase、aSideL、aSideR、aBack、aTop、aFront、aTub、aMotor、aBoard、aCord
+- actions：aFlowL、aFlowN、aLcdBlink、aHiShell、aHiDrum、aHiBoard、aMcuGlow
+- anchors：aMcu、aDoor、aWasher
+- info.A：{"X":0,"CY":4.2,"YAW":-28,"EXP":{"aTop":[0,3.4,0],"aSideL":[-2.296,0,-1.221],"aSideR":[2.296,0,1.221],"aBack":[1.596,0,-3.002],"aFront":[-1.596,0,3.002],"aMotor":[0.939,0,-1.766],"aBoard":[0,1.8,0]}}
 
-## b｜s2 多種電壓（佔位）（段 ab）
-- layers：bFloor、bBox
-- actions：bGlow
-- anchors：bBox
-- info.B：{"X":100,"CY":4}
+## b｜控制板特寫（s2 尾～s3）（段 ab）
+- layers：bFloor、bPcb
+- actions：
+- anchors：
+- info.B：{"X":100,"CY":0.5,"PCBT":0.22}
 
-## c｜s3 水塔（佔位）（段 ab）
-- layers：cFloor、cBox
-- actions：cGlow
-- anchors：cBox
-- info.C：{"X":200,"CY":4}
+## c｜MCU LQFP 爆炸（s3）（段 ab）
+- layers：cBot、cLead、cDie、cWire、cTop
+- actions：cHiCore、cHiMem、cHiIo、cBusFlow
+- anchors：cDie、cTop、cMcu
+- info.C：{"X":100,"CY":0.8,"YLF":0.84,"EXP":{"cBot":0.7,"cLead":1.4,"cWire":2.15,"cDie":2.9,"cTop":6.2}}
 
 ## d｜s4 管家（佔位）（段 cd）
 - layers：dFloor、dBox
