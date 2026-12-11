@@ -78,4 +78,5 @@
     - ⑤ 電路：mc-ef-cmp 右格畫待機電路符號：電池（長板正極）→穩壓→MCU→回負極，電流點順時針；MCU 休眠／喚醒每 36 幀交替（喚醒時電流點變多變快）。左格耗電曲線兩條合一格比較。卡片一出現就有骨架（不再空白）。
     - ⑥ Brand.tsx 新唐尺寸改成新檔 582×76（來源改寫新唐官網首頁 LOGO 原檔）。
     - 2D 卡 s7／s8／s10 加高到 y1032 h364（裝零件表／電路小圖／分層示意）。
+    - 抽幀：Actions tech-checks run #145（https://github.com/MiaoZiKe/ai-mp4/actions/runs/48753210145，sha 9eebc27 相符、gates 全過）→ out-preview/tech-type-mcu/EF/r1/frames（23 幀＋sheet.png）。自看：車整台入鏡、光子不碰頁首、片尾卡回覆 f1652 起完整停到 f1701。
     - 關卡：validate 0 error、layout-check 0 error（步調：s7 1 鏡 5.67 秒；s8 1 鏡 2.97 秒；s10 1 鏡 5.73 秒、標籤最短 2.00 秒）、card-overlap 0、label-object-check 0／0／0、--gap 0 段、--pipes 0、hook-gate 過、preflight(tts) 過。

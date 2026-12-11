@@ -1,0 +1,7 @@
+run_id=48753210145 run_number=145 ref=claude/tech-type-mcu sha=9eebc27c9e5610a91c0055892f1fe928b408f067 frames=864 900 960 1000 1030 1060 1100 1150 1180 1240 1260 1320 1345 1380 1400 1420 1500 1565 1580 1640 1652 1690 1701
+
+- 製作分支：claude/tech-type-mcu
+- stage：silent
+- 抽幀：864 900 960 1000 1030 1060 1100 1150 1180 1240 1260 1320 1345 1380 1400 1420 1500 1565 1580 1640 1652 1690 1701
+- 結果：gates=success frames=success sheet=success video=skipped
+- run：https://github.com/MiaoZiKe/AI-Mp4/actions/runs/48753210145
