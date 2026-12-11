@@ -18,9 +18,9 @@
   - 關鍵畫面（電路圖完整、管路全迴路、公司 LOGO、懸念問號）完整出現後停 ≥1.5 秒不換鏡、不加新元素——**沒有自動檢查**，genscript 時間要寫在註解裡、審片逐條核。
   - 每 2–4 秒一個事件只算細微動態（流動、輪流亮），不得壓過停留；推拉要慢、拿掉非必要閃爍與第二層動畫——**審片人工核**。
 ## 配音（只有一條路）
-- [ ] `bash scripts/three/tts-pitch-take.sh <slug>`（唯一）：Iapetus 男聲、說明 B；**音高 f0 中位 126–136 Hz**、**起伏 IQR ≥6.5 半音**、**捲舌 voice-gate 念偏 ≤10%**、**asr-gate 全過**——四項都由 tts-pitch-take.sh 每抽檢查，不過就存 reject 重抽、不挑一抽硬交。
-- [ ] **atempo 固定 1.12（±0.01）**：pace-check `--profile=v9` 擋；字速只記錄不擋（v8 的 4.55–4.85 作廢）。v9 也跑 layout-check「步調」（不看 asOf）。
-- [ ] **`--allow-pitch` 已移除**：make-tech.sh 給了直接報錯；make-tech `--take` 音高 126–136 Hz、tech-preflight 音高 126–136 Hz 都會擋；舊 tts-gate-take.sh 已停用。
+- [ ] `bash scripts/three/tts-pitch-take.sh <slug>`（唯一）：Iapetus 男聲，**說明句用金手指第三版**（TECH_B_LINE，一字不差）。**真正擋件**（tts-pitch-take.sh 每抽檢查，任一不過存 reject 重抽、不挑一抽硬交）：**捲舌 voice-gate 念偏 ≤10%（含「上」念偏即不收）**、**asr-gate 比稿全過**、**起伏 IQR ≥6.5 半音**、**音色三項**（95% 截止、重心、4–8 kHz）。音高 f0 中位只是寬窗 **PITCH_LO–PITCH_HI，預設 120–155 Hz**（參考 IC-8 核准片 147.7 Hz；12-11 主控更正：音高不是旁白不合格主因）。
+- [ ] **atempo ≤1.12**（不准 <1.0）：pace-check `--profile=v9` 擋；字速只記錄不擋（v8 的 4.55–4.85 作廢）。v9 也跑 layout-check「步調」（不看 asOf）。
+- [ ] **`--allow-pitch` 已移除**：make-tech.sh 給了直接報錯；make-tech `--take`、tech-preflight（render）、tts-pitch-take 都用同一組 PITCH_LO／PITCH_HI（預設 120–155 Hz）；舊 tts-gate-take.sh 已停用。
 - [ ] 不改共用關卡、不傳音檔片段。
 ## 審查與交件
 - [ ] 渲染前獨立審片（`docs/reviews/<日期>-<slug>.md`，≥8 分）。

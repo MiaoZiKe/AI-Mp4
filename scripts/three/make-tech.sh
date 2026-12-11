@@ -5,7 +5,8 @@
 #   --atempo 整篇加速倍數（只在有 --take 時用；預設 1.0）
 #   --ver    成片版本名（預設 v1），輸出 out/<slug>.<ver>.mp4
 #   --dry    只跑到 layout-check，跳過渲染與混音（驗證用）
-#   音高關卡：--take 的 f0 中位數不在 126–136 Hz 一律停下（12-11 Andy：旁白不合格；lessons #96 金手指）。--allow-pitch 已移除（給了直接報錯），配音只走 tts-pitch-take.sh
+#   音高關卡：--take 的 f0 中位數不在 PITCH_LO–PITCH_HI（預設 120–155 Hz，參考 IC-8 核准片 147.7 Hz）一律停下；--allow-pitch 已移除（給了直接報錯），配音只走 tts-pitch-take.sh。
+#   12-11 主控更正：音高不是 T-2 旁白不合格主因；真正擋件＝金手指第三版說明句、atempo ≤1.12、捲舌 ≤10%（含「上」）、比稿、IQR、音色三項（tts-pitch-take.sh／pace-check v9）。
 # 全程不送 TTS 請求（跑完比對 tts-requests.json 筆數）。任一步失敗就停，印出是哪一步與 log 路徑。
 set -u
 SLUG=${1:-}; shift || true
@@ -13,7 +14,7 @@ SLUG=${1:-}; shift || true
 ATEMPO=1.0; TAKE=""; VER=v1; DRY=0
 for a in "$@"; do case $a in
   --atempo=*) ATEMPO=${a#*=};; --take=*) TAKE=${a#*=};; --ver=*) VER=${a#*=};; --dry) DRY=1;;
-  --allow-pitch) echo "✖ --allow-pitch 已移除（12-11 Andy：旁白不合格＋避免再次發生）：音高不在 126–136 Hz 就用 tts-pitch-take.sh 重配"; exit 2;;
+  --allow-pitch) echo "✖ --allow-pitch 已移除（12-11 Andy：旁白不合格＋避免再次發生）：音高不在 PITCH_LO–PITCH_HI（預設 120–155 Hz）就用 tts-pitch-take.sh 重配"; exit 2;;
   *) echo "不認得的參數：$a"; exit 2;; esac; done
 cd "$(dirname "$0")/../.."
 V=videos/$SLUG; PUB=public/audio/$SLUG; LOGD=out/$SLUG-make; mkdir -p "$LOGD" out
@@ -30,8 +31,9 @@ REQ0=$(nreq)
 if [ -n "$TAKE" ]; then
   [ -f "$TAKE" ] || { echo "找不到 --take 檔：$TAKE"; exit 2; }
   F0=$(.venv/bin/python -I scripts/voice-measure.py "$TAKE" | python3 -c "import json,sys;print(json.load(sys.stdin)['f0Median'])")
-  if python3 -c "import sys;sys.exit(0 if 126<=$F0<=136 else 1)"; then echo "  音高關卡：$TAKE f0Median $F0 Hz（126–136）✔"
-  else echo "✖ 音高關卡：$TAKE f0Median $F0 Hz 不在 126–136 Hz（12-11 Andy；lessons #96）。請用 bash scripts/three/tts-pitch-take.sh $SLUG 重配（沒有覆寫選項）"; exit 2; fi
+  PLO=${PITCH_LO:-120}; PHI=${PITCH_HI:-155}
+  if python3 -c "import sys;sys.exit(0 if $PLO<=$F0<=$PHI else 1)"; then echo "  音高關卡：$TAKE f0Median $F0 Hz（$PLO–$PHI）✔"
+  else echo "✖ 音高關卡：$TAKE f0Median $F0 Hz 不在 $PLO–$PHI Hz（PITCH_LO／PITCH_HI）。請用 bash scripts/three/tts-pitch-take.sh $SLUG 重配（沒有覆寫選項）"; exit 2; fi
   STEP="1 找正式原始音檔"; LOG="$LOGD/hash.log"
   RAWREL=$(node scripts/tts-take.mjs "$SLUG" --hash 2>"$LOG") || fail
   RAW=public/$RAWREL; ORIG=${RAW%.raw.wav}.raw.orig.wav

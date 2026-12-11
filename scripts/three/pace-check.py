@@ -7,9 +7,9 @@ LIM = {"cps": (4.10, 4.45), "tail": (0.30, 0.80), "atempo_max": 1.12}  # 基準 
 PROFILE = next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--profile=")), "v6")
 if PROFILE == "v7": LIM = {"cps": (4.20, 4.45), "tail": (0.85, 1.00), "atempo_max": 1.10}  # 12-05 Andy（第 48 條）：語速可以快點，cps 3.95–4.15 → 4.20–4.45、atempo 上限 1.10、不准放慢；  # 12-04 乙案：tail 1.10–1.30 → 0.85–1.00（第 39 條換幕也 ≤1 秒）
 if PROFILE == "v8": LIM = {"cps": (4.55, 4.85), "tail": (0.60, 0.80), "atempo_max": 1.18}  # 12-06 tw-rotation lessons #134 第 4 點：含停頓 4.55–4.85、換幕只留 0.6–0.8 秒、整篇加速上限 1.18（不准放慢）；鏡頭停留檢查同 v7
-# v9（12-11 Andy：旁白不合格＋步調過快；tw-rotation video_rules.md「12-11 Andy：旁白不合格＋步調過快」）：atempo 固定 1.12（±0.01）；
+# v9（12-11 Andy：旁白不合格＋步調過快；tw-rotation video_rules.md「12-11 Andy：旁白不合格＋步調過快」）：atempo ≤1.12（不准 <1.0）；
 #   含停頓字速只記錄不擋（不為了字速改 atempo）；換幕 tail 同 v8；另跑 layout-check「步調」（鏡頭 ≥75 幀、每幕 ≤2 鏡、標籤 ≥60 幀、每幕 ≤2 張），不看 asOf、warning 也算不過
-if PROFILE == "v9": LIM = {"cps": (0.0, 99.0), "tail": (0.60, 0.80), "atempo_max": 1.13, "atempo_fix": (1.11, 1.13)}
+if PROFILE == "v9": LIM = {"cps": (0.0, 99.0), "tail": (0.60, 0.80), "atempo_max": 1.12}   # 12-11 主控更正：atempo ≤1.12（原「固定 1.12±0.01」）
 SHOT_MIN, SHOT_MIN_CO = 1.5, 2.0
 slug = sys.argv[1]; at = float(next((a.split("=")[1] for a in sys.argv[2:] if a.startswith("--atempo=")), 1.0))
 V = f"videos/{slug}/"; sb = json.load(open(V + "storyboard.json")); sc = json.load(open(V + "script.json")); fps = sb.get("fps", 30)

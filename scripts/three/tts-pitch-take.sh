@@ -4,7 +4,7 @@
 #   不合格就把這版存成 out/<slug>-take-reject-N.wav 再重配，最多共 3 次 TTS 請求；
 #   3 次都不合格 → 停（12-11 Andy 判 T-2 旁白不合格後改：不准挑一抽硬交，結束碼 3，不產 out/<slug>-take.orig.wav）。
 # 12-11 收件關卡（每抽都跑，任一不過＝reject 重抽）：
-#   ① 音高 f0 中位 126–136 Hz（lessons #96 金手指）② 起伏 IQR ≥6.5 半音（#134）
+#   ① 音高 f0 中位 PITCH_LO–PITCH_HI（預設 120–155 Hz）② 起伏 IQR ≥6.5 半音（#134）
 #   ③ 轉文字比稿 asr-gate 全幕過（#140）④ voice-gate：捲舌念偏 ≤10%、ㄔ 重心中位 ≤6500 Hz（音色第 2 關一起判）
 #   ③④ 要逐字時間軸：每抽配完先 align（ALIGN_PROVIDER=fa、ALIGN_SKIP_TRANSCRIBE=1，不呼叫其他 API）。每抽原始錄音（收或退）當下進 git。
 # 收下（或選中）的原始錄音複製到 out/<slug>-take.orig.wav，接著用 make-tech.sh --take=out/<slug>-take.orig.wav。
@@ -19,7 +19,7 @@ SLUG=${1:-}; shift || true
 MAX=3
 for a in "$@"; do case $a in --max=*) MAX=${a#*=};; *) echo "不認得的參數：$a"; exit 2;; esac; done
 cd "$(dirname "$0")/../.."
-LO=126; HI=136; IQRSEMI=6.5   # 12-11：lessons #96 金手指 126–136 Hz、#134 起伏 ≥6.5 半音。舊值：   # 2026-12-07 Andy 最後一次說明：男聲 110–150 Hz 都可以   # 2026-11-27 晚 Andy：「音高控制 115~135 先這樣」（封裝材料 117.6 Hz／起伏 38.8 OK）
+LO=${PITCH_LO:-120}; HI=${PITCH_HI:-155}; IQRSEMI=6.5   # 12-11 主控更正：音高改參數 PITCH_LO／PITCH_HI（預設 120–155，IC-8 核准片 147.7 Hz；與 make-tech、preflight 同一組），音高不是旁白不合格主因；#134 起伏 ≥6.5 半音。舊值：126–136（#96）；   # 2026-12-07 Andy 最後一次說明：男聲 110–150 Hz 都可以   # 2026-11-27 晚 Andy：「音高控制 115~135 先這樣」（封裝材料 117.6 Hz／起伏 38.8 OK）
 V=videos/$SLUG; [ -f $V/script.json ] || { echo "找不到 $V/script.json"; exit 2; }
 PJ=$V/tts-pitch.json
 node scripts/three/tech-preflight.mjs "$SLUG" --stage=tts || { echo "✖ preflight 沒過，不送 TTS（照 docs/channels/tech-gate-card.md 補齊）"; exit 3; }
