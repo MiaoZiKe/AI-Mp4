@@ -74,3 +74,12 @@ node scripts/three/frames-dump.mjs tech-asm <dir> 0,52,140 --scale 0.5          
 - 已完成：BRIEF、research（查證 2026/12/11）、physics-spec／visual-spec、念稿（A／B 片尾，主控 12-11 指示：配音先錄 A 整支）、骨架 a699ed9。
 - 進行中（子 agent 平行）：段 A／B（骨架作者，等 Actions 抽幀）、段 C／D、段 E／F、精選文章（tw-rotation 分支 claude/tech-asm-article，id 2027-02-07-tech-asm，三方審）。
 - 待辦：三段 CHK 審片（animation-director＋reviewer＋mechanical-engineer 物理）→ 合併全片關卡 → voice-ack.md＋配音 A 版一抽（run-v2.sh post，atempo 1.05、換幕 0.7、pace v9q）→ Actions 渲染 → 整支有聲片交主控（md5、文章網址、15 條對照表）。
+
+## 段 E／F（s9–s12＋片尾卡 s13，第三位建模）
+- 12-12 製作完成（6360b09，只改 seg/ef.*、asm/EF.tsx、chk/EF.md）：s9 環繞式閘極剖面（ALD 膜一圈一圈包住三片通道）＋記憶體深孔（口壁底同厚），出處「ASM 官網技術文章（公司說法）」；
+  s10 公司卡 as-ef-co（ASM LOGO 原檔只位移滑入＋荷蘭國旗＋「單片式原子層沉積」「市占 >55%（公司說法，2025）」＋台灣地圖林口／新竹／台中／台南／高雄 念到才亮、標媒體報導；出處 ASM 2025 年第四季投資人簡報），3D 單片式 ALD 模組＋銘板；
+  s11 加熱源瓶＋載氣冒泡＋前驅物細粒子沿保溫管路＋立體大問號；s12 A 面板＋驅動晶片／B 三支氣瓶，2D 留言卡照 MCU；片尾卡照 MCU 參數（B 拿掉 kicker／next）。
+- s10 beat 由 company 改 claim（與 s2 撞名，左上小標會顯示錯；念稿字不變）。鏡位可用環境變數 EF_G1／G2／H1／H2／I1／I2／J1／J2 試。
+- 關卡（A、B 兩版，最後回 A）：hook-gate 過、validate 0、layout-check 0、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0；s9–s13 步調：鏡頭最短 3.97 秒（s11）、標籤最短 2.53 秒、每幕 ≤2 張。
+- 抽幀：Actions tech-checks run 48878079490（#153，gates 全過）→ out-preview/tech-asm/EF/frames（22 幀＋sheet.png）。因 Actions 讀已提交的 model.json／script.json，本段另推 `ci/tech-asm-ef`（6360b09＋重產共用產出）給抽幀用，不合回本分支。
+- 待審疑點見 chk/EF.md（s12 無 3D 標籤、s11 問號提早 8 幀、s9 結尾白色脈衝讓膜色偏白）。

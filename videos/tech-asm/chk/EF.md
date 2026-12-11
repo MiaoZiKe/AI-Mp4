@@ -36,5 +36,6 @@ hook-gate 過；validate 0 error；layout-check 0 error；card-overlap 0 error�
 2. s12 不放 3D 標籤：面板佔上半部，放「下一集：驅動晶片」標籤會壓件；改由 2D 卡橫條＋3D 驅動晶片亮表達。若審片要 3D 標籤，需縮面板或改構圖。
 3. s11 大問號比「誰做的」早 8 幀（0.27 秒）跳出，為了到換幕停滿 1.5 秒；配音後若 s11 尾段變長可改回 who−2。
 4. s9 環繞式閘極最外圈之間只留細縫（閘極金屬之後填，示意不畫）；膜厚、層數、深寬比均為示意。
-5. 主工作樹目前 genscript 被段 C／D 未提交的改動擋下（cd.py 用到的 dGlow 等動作不在當下 model），本段關卡改在獨立工作樹（HEAD＋本段檔）跑；三段合併後要整片再跑一次。
+5. 關卡先在獨立工作樹（HEAD＋本段檔）跑過；12-12 主工作樹（含三段現況）重跑：s9–s13 範圍 0 error，別段現有錯誤（不修）：label-object-check s3「口厚底薄」引線沒指到、s1–s4 物件伸進 2D 卡 8 處、--gap s3／s5 頁首空白 2 段。
+7. s9 stack 後的白色脈衝（gW0–4）讓膜色在結尾偏白（f1485），若審片覺得膜色不清楚，改成琥珀脈衝即可。
 6. Actions 抽幀需要已提交的 model.json／script.json／timeline.json（共用產出，本段不准 add）；本段把「本段 commit＋重產的共用產出」推到另一個分支 `ci/tech-asm-ef` 給 tech-checks 用，claude/tech-asm 只含本段檔案。
