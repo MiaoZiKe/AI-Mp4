@@ -274,7 +274,8 @@ jobs:
           for i, (im, g) in enumerate(zip(ims, got)):
               x = pad + (i % cols) * (w + pad); y = pad + (i // cols) * (h + lab + pad)
               d.text((x + 4, y + 4), f"f{g}  {int(g) / 30:.2f}s", fill=(255, 220, 120), font=font); sheet.paste(im, (x, y + lab))
-              print(f"f{g}：平均亮度 {sum(im.convert('L').getdata()) / (w * h):.1f}")
+              from PIL import ImageStat; st = ImageStat.Stat(im.convert("L"))   # 容器下載不了 artifact，在這裡就擋空白幀
+              print(f"f{g}：平均亮度 {st.mean[0]:.1f}、標準差 {st.stddev[0]:.1f}"); assert st.stddev[0] > 3, f"f{g} 幾乎是單色（標準差 {st.stddev[0]:.1f}），疑似空白幀"
           sheet.save("frames/sheet.png"); print("sheet", sheet.size)
           PY
           echo "## 抽幀 $S：$(ls frames/f*.png | wc -l) 幀（寬 540）＋ sheet.png" >> "$GITHUB_STEP_SUMMARY"
