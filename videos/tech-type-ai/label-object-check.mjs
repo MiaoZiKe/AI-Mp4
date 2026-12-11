@@ -6,6 +6,7 @@
 //   B. 引線穿件：標籤框最近點→標註點的線段，穿過「不含標註點」的物件層投影框（框內縮 6px）
 //   C. 物件被遮：物件層投影框下緣伸進字幕卡（y ≥ CAP_TOP）或當時出現的 2D 卡超過 8px
 // --until <幀>（預設 709＝A、B 段）只查這之前。
+// D. 頁首空白（--gap，見下方）
 // 物件層＝所有層，排除：地板（*Floor）、背景格（mGrid）、掃光（qSweep）、整片核心層（pCores、qCores，已含在晶粒內）。
 // 限制：投影外接框比實際輪廓大（斜放的卡、梯形的晶粒四角是空的），所以這個檢查偏嚴；引線穿件另見 layout-check。
 import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url"; import { spawnSync } from "node:child_process"; import { build } from "esbuild";
@@ -29,6 +30,25 @@ const P = setup(s), CAP = P.L.CAP_TOP;
 const PART = Object.fromEntries(s.scenes.flatMap((sc) => (sc.props?.labels ?? []).map((x) => [x.text, x.part])));
 const objs = (f) => P.layers(f).filter((o) => !SKIP.test(o.id) && o.x1 > 0 && o.x0 < 1080 && o.y1 > 0 && o.y0 < 1920);
 if (args.includes("--boxes")) { for (const f of args[args.indexOf("--boxes") + 1].split(",").map(Number)) console.log(f, objs(f).filter((o) => !/Arm|^nQ[1-8]|^qQ[1-6]|^qP[LR]|^pKid[0-3]$/.test(o.id)).map((o) => `${o.id} ${[o.x0, o.y0, o.x1, o.y1].map(Math.round).join(",")}`).join(" | ")); console.log("CAP_TOP", CAP); process.exit(0); }
+// D. 頁首空白（C r2，#153：同一項連兩輪被退寫成檢查）：每 STEP 幀取「最高內容」＝當時看得到的 3D 物件層投影框上緣、標籤框上緣、2D 卡上緣中最小者；
+//    ①內容區頂端 GAP_TOP（預設 190，頁首安全框下）到最高內容之間的空白 > 畫面高 × GAP_MAX（預設 12%）且連續 ≥ GAP_MIN 幀（預設 15＝0.5 秒）→ error。
+//    用法：node videos/tech-type-ai/label-object-check.mjs --gap [--from 0] [--to 總幀數]（只跑這一項）
+if (args.includes("--gap")) {
+  const GT = opt("--gap-top", 190), GM = opt("--gap-max", 0.12), GN = opt("--gap-min", 15), F0 = opt("--from", 0), F1 = opt("--to", s.timeline.totalFrames ?? 1800), H = 1920, lim = H * GM;
+  const AL = LC.labels, runs = [], OBJ_MAX = opt("--obj-max", 0.15); let cur = null, nBad = 0;
+  for (let f = F0; f < F1; f += STEP) {
+    const lab = AL.filter((l) => l.at <= f && f < l.until).map((l) => l.rect.y0), ov = OV.filter((v) => v.at <= f && f < v.until).map((v) => v.rect.y0), ob = objs(f).map((o) => o.y0).filter((y) => y >= GT - 40);
+    // 兩條（任一條成立就算空）：①全部內容（3D 物件、標籤、2D 卡）最高處離 y190 > 12%；②只看 3D 物件 > OBJ_MAX（預設 15%）——標籤一閃一閃，
+    //   有標籤時頁首被標籤佔住，但標籤收走的空檔（r2 f808）物件整組放太低一樣看得出空，所以物件本身也要夠高
+    const mn = (a) => (a.length ? Math.min(...a) : 9999), gA = Math.max(0, Math.round(mn([...ob, ...lab, ...ov]) - GT)), gO = Math.max(0, Math.round(mn(ob) - GT));
+    const gap = Math.max(gA > lim ? gA : 0, gO > H * OBJ_MAX ? gO : 0), bad = gap > 0;
+    if (bad) { if (!cur) cur = { f0: f, f1: f, max: gap }; cur.f1 = f; cur.max = Math.max(cur.max, gap); } else if (cur) { runs.push(cur); cur = null; }
+  }
+  if (cur) runs.push(cur);
+  for (const r of runs) { const n = r.f1 - r.f0 + STEP; if (n >= GN) { nBad++; console.log(`✖ [頁首空白] 第 ${r.f0}–${r.f1} 幀（${(r.f0 / 30).toFixed(2)}–${(r.f1 / 30).toFixed(2)} 秒）：內容區頂端 y${GT} 到最高內容空白最多 ${r.max}px（${((r.max / H) * 100).toFixed(1)}%；門檻 全部內容 ${GM * 100}%／只看物件 ${OBJ_MAX * 100}%）`); } }
+  console.log(`${nBad ? "✖" : "✔"} 頁首空白 ${nBad} 段（第 ${F0}–${F1} 幀，每 ${STEP} 幀，門檻 ${GM * 100}%、連續 ≥${GN} 幀）`);
+  process.exit(0);
+}
 const segHit = (ax, ay, bx, by, r) => { // 線段與矩形相交（Liang–Barsky）
   let t0 = 0, t1 = 1; const dx = bx - ax, dy = by - ay;
   for (const [p, q] of [[-dx, ax - r.x0], [dx, r.x1 - ax], [-dy, ay - r.y0], [dy, r.y1 - ay]]) { if (p === 0) { if (q < 0) return false; continue; } const t = q / p; if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t); if (t0 > t1) return false; }

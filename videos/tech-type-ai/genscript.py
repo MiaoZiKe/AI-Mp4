@@ -280,12 +280,12 @@ runs6 += [run(fl, at_off("base+16", 5 * (n % 2)), "s7:start", ramp=4) for n, fl 
 runs6 += [run(f"uCoreGlow{g}", at_off("base+22", 4 * g), "s7:start", ramp=3) for g in range(4)] + [run("uRdlGlow", "base+16", "s7:start", ramp=4)]
 XT = {f"{c}{r}": a for c, r, _, _, _, a, _ in XI}; XT.update({f"{c}{r}e": b for c, r, _, _, _, _, b in XI}); XT.update(ga="start", gb="hbm-2", gc="base-3", leg="base+16")
 P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}],
- "shot": [shot("start", R_["X"], 0.6, 37.0, 58, 1), shot("start+2", R_["X"], 2.35, 41.5, 28, 14), shot("feed+28", R_["X"], 0.6, 37.0, 58, 10),
-          shot(RSW, U_["X"], 0.9, 31.5, 46, 1), shot(at_off(RSW, 2), U_["X"], 2.1, 35.0, 26, 14), shot("base-1", U_["X"], 0.9, 31.5, 46, 16), shot("base+16", U_["X"], 0.9, 31.0, 48, 30)],
+ "shot": [shot("start", R_["X"], -1.2, 37.5, 72, 1), shot("start+2", R_["X"], 2.2, 41.5, 28, 14), shot("feed+28", R_["X"], -1.2, 37.5, 72, 10),
+          shot(RSW, U_["X"], -0.5, 31.5, 66, 1), shot(at_off(RSW, 2), U_["X"], 1.95, 35.0, 28, 14), shot("base+1", U_["X"], -0.8, 31.6, 68, 10), shot("base+16", U_["X"], -0.7, 31.5, 68, 30)],
  "run": runs6,
  "labels": [lab("rInd", "供電電感＋電容", "Power inductors and capacitors", "amber", "feed+9", "hbm-4", xy=[540, 330]),
             lab("uHbm", "晶粒＋HBM 並排", "Die with HBM beside it", "amber", "hbm-2", "base-3", xy=[540, 330]),
-            lab("uInt", "底座：中介層＋載板＋錫球", "Base: interposer, substrate, balls", "amber", "base-1", "s6:end", xy=[540, 330])],
+            lab("uInt", "底座：中介層＋載板＋錫球", "Base: interposer, substrate, balls", "amber", "base-1", "s7:start", xy=[540, 330])],
  "overlay": [card("s6", "ta-xpl", "爆炸圖零件表", "示意", XT, at="start", until="s7:start+1")]}
 
 # ═════ s7–s11：佔位（下一輪做）——站 k 顯示卡，風扇照轉，鏡頭慢推；不放標籤 ═════
@@ -337,7 +337,7 @@ if os.path.exists(_tlp):
     def fr(sid, a):
         if ":" in a: sid, a = a.split(":")
         m = re.match(r"([a-z0-9]+?)([+-]\d+)*$", a); c = m.group(1); o = sum(int(x) for x in re.findall(r"[+-]\d+", a[len(c):])); t = _tl[sid]
-        b = {"start": t["startFrame"], "voice": t["voiceStartFrame"], "end": t["startFrame"] + t["durationFrames"]}.get(c)
+        b = {"start": t["startFrame"], "voice": t["voiceStartFrame"], "end": t["voiceEndFrame"]}.get(c)   # C r2：engine 的 end＝念完那一幀（voiceEndFrame），不是幕尾
         return (b if b is not None else next(x["frame"] for x in t["cues"] if x["id"] == c)) + o
     short = [(sc["id"], l["text"], fr(sc["id"], l["until"]) - fr(sc["id"], l["at"])) for sc in scenes for l in sc["props"].get("labels", [])]
     print("標籤 <45 幀：", [x for x in short if x[2] < 45])

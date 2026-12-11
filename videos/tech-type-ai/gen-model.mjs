@@ -837,7 +837,7 @@ for (let k = 1; k <= 8; k++) {
   PA(`uH${k}Tsv`, L, "cyl", [0.035, R2(HBT + 0.03)], HS.flatMap(([hx, hz]) => TSVP(hx, hz).map(([x, z]) => [x, R2(y0 + HBT / 2 + 0.01), z])), "cu", { rot: V });
 }
 const HTOP = R2(HB0 + 0.1 + 8 * HBT);
-const UXP = { uSub: 0.5, uInt: 1.3, uDie: 2.3, uH: 2.3, uHk: 0.17 };
+const UXP = { uSub: 0.5, uInt: 1.3, uDie: 2.3, uH: 2.3, uHk: 0.15 };
 actions.uHiDie = { type: "pulse", parts: ["uDieB"], color: "glowAC", glow: 0.7, freq: 0.02, halo: 0, steady: true };
 actions.uHiInt = { type: "pulse", parts: ["uRdl", "uTsv"], color: "glowAC", glow: 1.0, freq: 0.02, halo: 0, steady: true };
 actions.uHiSub = { type: "pulse", parts: ["uSubL1", "uSubL4", "uSubL6"], color: "glowAC", glow: 1.0, freq: 0.02, halo: 0, steady: true };

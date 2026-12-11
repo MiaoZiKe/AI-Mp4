@@ -42,5 +42,5 @@
 - layers：uFloor、uBall、uSub、uInt、uDie、uH0、uH1、uH2、uH3、uH4、uH5、uH6、uH7、uH8、uOlDie、uOlH0、uOlH1、uOlH2、uOlH3、uOlH4、uOlH5、uOlH6、uOlH7、uOlH8、uOlInt、uOlSub、uOlBall
 - actions：uHiDie、uHiInt、uHiSub、uHiBall、uHiDram、uHiBase、uHiHbm、uCoreGlow0、uCoreGlow1、uCoreGlow2、uCoreGlow3、uRdlGlow、uFlowRd0、uFlowWr0、uFlowRd1、uFlowWr1、uFlowRd2、uFlowWr2、uFlowRd3、uFlowWr3
 - anchors：uHbm、uInt、uDie
-- info.U：{"X":600,"UXP":{"uSub":0.5,"uInt":1.3,"uDie":2.3,"uH":2.3,"uHk":0.17},"IP1":1.5,"DI1":2.3,"HTOP":2.4,"CAM":{"x":600,"y":2.5,"z":0,"d":30,"elev":30}}
+- info.U：{"X":600,"UXP":{"uSub":0.5,"uInt":1.3,"uDie":2.3,"uH":2.3,"uHk":0.15},"IP1":1.5,"DI1":2.3,"HTOP":2.4,"CAM":{"x":600,"y":2.5,"z":0,"d":30,"elev":30}}
 
