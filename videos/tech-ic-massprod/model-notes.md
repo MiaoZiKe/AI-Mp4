@@ -1,6 +1,6 @@
 # tech-ic-massprod model 速查（gen-model.mjs 產生，勿手改）
 
-零件 1572、層 207、動作 114、錨點 83。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
+零件 1713、層 214、動作 118、錨點 87。站別前綴：a=s1 b=s2 c=s3 d=s4 f=s5 e=s6（STA 正則 ^{pre}[A-Z0-9]）。
 鏡頭建議（info.<站>.CAM：x, y, z, d, elev）；rotate 角度型動作的移動時間＝run 的 ramp 幀數（預設 THEME_3D.ops.ramp），開車、飛檔案建議 ramp 24–45。
 
 ## k｜IC-9 鉤子晶圓（x 600）
@@ -40,10 +40,16 @@
 - info.P：{"X":728,"NT":2.75,"PCY":2.26,"GAP":0.45,"EXPLODE":{"pStiff":3.3,"pPCB":2.5,"pNeedle":1}}
 
 ## r｜IC-9 九關流程軌道（x 760）
-- layers：rFloor、rBase、rLit、rLitS、rFoup、rCrate、rSvc
-- actions：rWinGlow（閃 1.2Hz）、rSignGlow（閃 1Hz）、rLitGlow（閃 1.2Hz）、rLitSGlow（閃 1.2Hz）、rConv（arrow 流）、rOut（dot 流）
+- layers：rFloor、rBase、rLit、rLitS、rFoupL、rFoup、rCrate、rSvc、rBelt
+- actions：rWinGlow（閃 1.2Hz）、rSignGlow（閃 1Hz）、rLitGlow（閃 1.2Hz）、rLitSGlow（閃 1.2Hz）、rConv（arrow 流）、rRun（dot 流）、rIn（arrow 流）、rOut（dot 流）
 - anchors：rSvc、rFoup
-- info.R：{"X":760,"PADS":[[757.4,-2.6],[760,-2.6],[762.6,-2.6],[762.6,0],[760,0],[757.4,0],[757.4,2.6],[760,2.6],[762.6,2.6]],"STEP":2.6,"SVX":767.4,"SVZ":1,"CAM":{"x":762,"y":2,"z":0,"d":34,"elev":40}}
+- info.R：{"X":760,"PADS":[[757.4,-2.6],[760,-2.6],[762.6,-2.6],[762.6,0],[760,0],[757.4,0],[757.4,2.6],[760,2.6]],"STEP":2.6,"SVX":765.8,"SVZ":0.2,"SVW":1.55,"DOORX":765.3,"CAM":{"x":762,"y":2,"z":0,"d":34,"elev":40}}
+
+## t｜IC-9 手機爆炸（x 800）
+- layers：tCase、tBoard、tSoC、tBatt、tScreen
+- actions：tSoCGlow（閃 1.6Hz）、tScrOn（閃 0.8Hz）
+- anchors：tScreen、tSoC、tBatt、tBoard
+- info.T：{"X":800,"EXPLODE":{"tScreen":3.4,"tBatt":2,"tBoard":1,"tSoC":1}}
 
 ## j｜IC-8 測試板（x 540）
 - layers：jFloor、jBoard、jPogo、jBoardBot、jBoardTop、jSockLid、jChip、jPow、jLedOff、jLedOnA、jLedOnB、jScreen、jSim、jReal、jDiff、jPrZ、jPrO、jBga、jTopChip、jLine、jProbe、jSheet、jBack、jV0、jV1、jV2、jGate、jGateOk

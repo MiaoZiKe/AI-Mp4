@@ -1035,7 +1035,7 @@
      },
      {
       "layer": "rFloor",
-      "at": "s8:start",
+      "at": "s8:start+80",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
@@ -1049,7 +1049,7 @@
      },
      {
       "layer": "rBase",
-      "at": "s8:start",
+      "at": "s8:start+80",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
@@ -1063,7 +1063,7 @@
      },
      {
       "layer": "rLit",
-      "at": "s8:start",
+      "at": "s8:start+80",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
@@ -1077,7 +1077,21 @@
      },
      {
       "layer": "rLitS",
-      "at": "s8:start",
+      "at": "s8:start+80",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s1:start-40",
+      "until": "s5:start-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:start+80",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
@@ -1091,7 +1105,7 @@
      },
      {
       "layer": "rFoup",
-      "at": "s8:start",
+      "at": "s8:start+80",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
@@ -1105,7 +1119,7 @@
      },
      {
       "layer": "rCrate",
-      "at": "s8:start",
+      "at": "s8:start+80",
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 1
@@ -1119,8 +1133,57 @@
      },
      {
       "layer": "rSvc",
-      "at": "s8:start",
+      "at": "s8:start+80",
       "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBelt",
+      "at": "s1:start-40",
+      "until": "s5:start-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBelt",
+      "at": "s8:start+80",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCase",
+      "at": "s1:start-40",
+      "until": "s8:start+76",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBoard",
+      "at": "s1:start-40",
+      "until": "s8:start+76",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSoC",
+      "at": "s1:start-40",
+      "until": "s8:start+76",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBatt",
+      "at": "s1:start-40",
+      "until": "s8:start+76",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tScreen",
+      "at": "s1:start-40",
+      "until": "s8:start+76",
       "opacity": 0,
       "dur": 1
      },
@@ -4074,6 +4137,13 @@
       "dur": 6
      },
      {
+      "layer": "rFoup",
+      "at": "s5:not",
+      "until": "s5:not+8",
+      "dur": 5,
+      "dy": 0.6
+     },
+     {
       "layer": "rCrate",
       "at": "s1:start-40",
       "until": "s6:pack",
@@ -4126,43 +4196,50 @@
       "layer": "rFoup",
       "at": "s6:tape+0",
       "until": "s10:start+400",
-      "dur": 6,
+      "dur": 8,
       "dx": -2.6
      },
      {
       "layer": "rFoup",
-      "at": "s6:tape+6",
+      "at": "s6:tape+8",
       "until": "s10:start+400",
-      "dur": 6,
+      "dur": 8,
       "dz": 2.6
      },
      {
       "layer": "rFoup",
-      "at": "s6:tape+12",
+      "at": "s6:tape+16",
       "until": "s10:start+400",
-      "dur": 6,
-      "dx": 2.6
-     },
-     {
-      "layer": "rFoup",
-      "at": "s6:tape+18",
-      "until": "s10:start+400",
-      "dur": 6,
+      "dur": 8,
       "dx": 2.6
      },
      {
       "layer": "rFoup",
       "at": "s6:svc",
       "until": "s10:start+400",
-      "dur": 16,
-      "dx": 2.3
+      "dur": 12,
+      "dx": 5.3
      },
      {
       "layer": "rCrate",
       "at": "s6:svc",
       "until": "s10:start+400",
-      "dur": 16,
-      "dx": 2.3
+      "dur": 12,
+      "dx": 5.3
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:svc+12",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dz": -0.8
+     },
+     {
+      "layer": "rCrate",
+      "at": "s6:svc+12",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dz": -0.8
      },
      {
       "layer": "rFoup",
@@ -4177,6 +4254,97 @@
       "until": "s10:start+400",
       "opacity": 0,
       "dur": 4
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s1:start-40",
+      "until": "s8:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+0",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": 2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+8",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": 2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+16",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dz": 2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+24",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": -2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+32",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": -2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+40",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dz": 2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+48",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": 2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+64",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "tScreen",
+      "at": "s8:start+80",
+      "until": "s9:start+100",
+      "dur": 12,
+      "dy": 3.4
+     },
+     {
+      "layer": "tBatt",
+      "at": "s8:start+80",
+      "until": "s9:start+100",
+      "dur": 12,
+      "dy": 2
+     },
+     {
+      "layer": "tBoard",
+      "at": "s8:start+80",
+      "until": "s9:start+100",
+      "dur": 12,
+      "dy": 1
+     },
+     {
+      "layer": "tSoC",
+      "at": "s8:start+80",
+      "until": "s9:start+100",
+      "dur": 12,
+      "dy": 1
      }
     ]
    },
@@ -5184,7 +5352,13 @@
       "id": "rConv",
       "at": "s5:start",
       "ramp": 12,
-      "until": "s8:start"
+      "until": "s8:start+80"
+     },
+     {
+      "id": "rRun",
+      "at": "all",
+      "ramp": 12,
+      "until": "spec"
      },
      {
       "id": "rLitGlow",
@@ -5205,7 +5379,7 @@
       "w": 952,
       "h": 300,
       "avoid": false,
-      "title": "晶片九關：誰來做？",
+      "title": "晶片八關：誰來做？",
       "tag": "示意",
       "t": {
        "not": {
@@ -5287,7 +5461,7 @@
      {
       "at": "start",
       "dur": 50,
-      "x": 762.2,
+      "x": 762.0,
       "y": -3.0,
       "d": 37.0,
       "elev": 42
@@ -5295,7 +5469,7 @@
      {
       "at": "svc-10",
       "dur": 30,
-      "x": 763.4,
+      "x": 763.0,
       "y": -2.8,
       "d": 37.0,
       "elev": 38
@@ -5309,19 +5483,39 @@
       "until": "s7:start"
      },
      {
+      "id": "rIn",
+      "at": "svc",
+      "ramp": 12,
+      "until": "s7:tape"
+     },
+     {
       "id": "rWinGlow",
       "at": "svc+16",
       "ramp": 12,
-      "until": "s8:start"
+      "until": "s8:start+80"
      },
      {
       "id": "rSignGlow",
       "at": "svc+16",
       "ramp": 12,
-      "until": "s8:start"
+      "until": "s8:start+80"
      }
     ],
-    "labels": [],
+    "labels": [
+     {
+      "part": "rSvc",
+      "text": "設計服務公司",
+      "en": "Design service company",
+      "color": "amber",
+      "at": "svc+22",
+      "until": "start+184",
+      "cut": true,
+      "xy": [
+       780,
+       262
+      ]
+     }
+    ],
     "overlay": [
      {
       "type": "section",
@@ -5414,9 +5608,9 @@
      {
       "at": "start-1",
       "dur": 1,
-      "x": 767.9,
-      "y": -1.8,
-      "d": 30.0,
+      "x": 767.4,
+      "y": -2.2,
+      "d": 34.0,
       "elev": 30
      }
     ],
@@ -5425,7 +5619,7 @@
       "id": "rOut",
       "at": "tape",
       "ramp": 12,
-      "until": "s8:start"
+      "until": "s8:start+80"
      }
     ],
     "labels": [],
@@ -5515,25 +5709,97 @@
     ],
     "shot": [
      {
-      "at": "start",
+      "at": "start-1",
       "dur": 1,
-      "x": 660,
-      "y": 7.5,
-      "d": 62.0,
-      "elev": 18
+      "x": 761.5,
+      "y": -3.0,
+      "d": 36.0,
+      "elev": 44
      },
      {
-      "at": "start+45",
-      "dur": 90,
-      "x": 660,
-      "y": 7.0,
-      "d": 56.0,
-      "elev": 18
+      "at": "start+78",
+      "dur": 1,
+      "x": 798.4,
+      "y": -1.0,
+      "d": 30.0,
+      "elev": 34
      }
     ],
-    "run": [],
-    "labels": [],
-    "overlay": []
+    "run": [
+     {
+      "id": "rLitGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "start+80"
+     },
+     {
+      "id": "rLitSGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "start+80"
+     },
+     {
+      "id": "tSoCGlow",
+      "at": "why",
+      "ramp": 12,
+      "until": "s10:start+300"
+     }
+    ],
+    "labels": [
+     {
+      "part": "tScreen",
+      "text": "螢幕",
+      "en": "Screen",
+      "color": "blue",
+      "at": "start+110",
+      "until": "start+155",
+      "cut": true,
+      "xy": [
+       240,
+       330
+      ]
+     },
+     {
+      "part": "tSoC",
+      "text": "手機主晶片",
+      "en": "Phone main chip",
+      "color": "amber",
+      "at": "start+158",
+      "until": "start+203",
+      "cut": true,
+      "xy": [
+       250,
+       640
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mp-q",
+      "at": "start",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "每種晶片做的事不一樣",
+      "tag": "示意",
+      "t": {
+       "diff": {
+        "at": "diff"
+       },
+       "phone": {
+        "at": "phone"
+       },
+       "why": {
+        "at": "why"
+       }
+      },
+      "cut": true
+     }
+    ]
    },
    "durationSec": 7.05,
    "holdSec": 0.55,
@@ -5589,23 +5855,57 @@
     "shot": [
      {
       "at": "start",
-      "dur": 1,
-      "x": 660,
-      "y": 7.5,
-      "d": 62.0,
-      "elev": 18
+      "dur": 40,
+      "x": 798.6,
+      "y": -1.0,
+      "d": 30.0,
+      "elev": 32
      },
      {
-      "at": "start+45",
-      "dur": 80,
-      "x": 660,
-      "y": 7.0,
-      "d": 58.0,
-      "elev": 18
+      "at": "start+100",
+      "dur": 14,
+      "x": 798.8,
+      "y": -1.6,
+      "d": 22.0,
+      "elev": 30
      }
     ],
-    "run": [],
-    "labels": [],
+    "run": [
+     {
+      "id": "tScrOn",
+      "at": "start+110",
+      "ramp": 12,
+      "until": "s10:start+300"
+     }
+    ],
+    "labels": [
+     {
+      "part": "tBatt",
+      "text": "電池",
+      "en": "Battery",
+      "color": "coral",
+      "at": "start+2",
+      "until": "start+47",
+      "cut": true,
+      "xy": [
+       240,
+       560
+      ]
+     },
+     {
+      "part": "tBoard",
+      "text": "主機板",
+      "en": "Mainboard",
+      "color": "blue",
+      "at": "start+50",
+      "until": "start+95",
+      "cut": true,
+      "xy": [
+       240,
+       760
+      ]
+     }
+    ],
     "overlay": [
      {
       "type": "section",

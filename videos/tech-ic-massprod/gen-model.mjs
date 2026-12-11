@@ -1508,47 +1508,89 @@ Object.assign(anchors, {
 });
 
 
-// ═════ IC-9 段落 5（s5–s7）：r 九關流程（x 760）：九個關卡座排成蛇形三排（後→前，直式畫面看得完整；規格…出貨，對 IC-2～IC-9），晶圓盒沿蛇形路線前進；
+// ═════ IC-9 段落 5（s5–s7）：r 八關流程（x 760）：八個關卡座排成蛇形三排（後→前；規格、藍圖、驗證、排電路、驗收、投片、點亮除錯、量產＝IC-2～IC-9；機構 N1 拿掉出貨），晶圓盒沿蛇形路線前進；
 // 前兩關客戶藍、後段由設計服務接手：紙箱罩下打包→滑進設計服務公司（統包），之後產線不斷送出晶片（一路管到量產）
 const RX = 760, RSTEP = 2.6, RZ = [-2.6, 0, 2.6];
 Object.assign(palette, { clientB: "#3B7BE0", svcA: "#F0A020", crateC: "#C8965A", crateD: "#9C6B36" });
 Object.assign(materials, { clientB: M("std", "clientB", { emissive: "clientB", ei: 0.35, rough: 0.5, metal: 0 }), svcA: M("std", "svcA", { emissive: "svcA", ei: 0.35, rough: 0.5, metal: 0 }),
   crateC: M("std", "crateC", { rough: 0.85, metal: 0 }), crateD: M("std", "crateD", { rough: 0.85, metal: 0 }) });
-const RPADS = Array.from({ length: 9 }, (_, i) => { const r = Math.floor(i / 3), c = i % 3, cc = r === 1 ? 2 - c : c; return [R2(RX - RSTEP + cc * RSTEP), RZ[r]]; });   // 蛇形：後排左→右、中排右→左、前排左→右
+const RPADS = Array.from({ length: 8 }, (_, i) => { const r = Math.floor(i / 3), c = i % 3, cc = r === 1 ? 2 - c : c; return [R2(RX - RSTEP + cc * RSTEP), RZ[r]]; });   // 蛇形：後排左→右、中排右→左、前排左→右
 FLOOR("r", RX + 2);
 LAY("rBase", [9, 8, RX, 0]);
 BOX("rBaseB", "rBase", RX - 4.0, RX + 4.0, 0, 0.35, -3.9, 3.9, "mach"); EDGE("rBaseB", "rBase", RX - 4.0, RX + 4.0, 0, 0.35, -3.9, 3.9);
 PA("rPad", "rBase", "box", [1.9, 0.3, 1.9], RPADS.map(([x, z]) => [x, 0.5, z]), "steel2");
 PA("rPost", "rBase", "box", [0.16, 1.3, 0.16], RPADS.map(([x, z]) => [R2(x - 0.85), 1.0, R2(z - 0.85)]), "steel2");   // 每關一支小立牌柱
-for (let i = 0; i < 8; i++) { const [x0, z0] = RPADS[i], [x1, z1] = RPADS[i + 1];   // 關與關之間的連接軌
+for (let i = 0; i < 7; i++) { const [x0, z0] = RPADS[i], [x1, z1] = RPADS[i + 1];   // 關與關之間的連接軌
   BOX(`rLink${i}`, "rBase", Math.min(x0, x1) - 0.15, Math.max(x0, x1) + 0.15, 0.36, 0.46, Math.min(z0, z1) - 0.15, Math.max(z0, z1) + 0.15, "machD"); }
 LAY("rLit", [6, 2, RX - 1.3, RZ[0]]);   // 前兩關（客戶）亮藍：座＋立牌
 PA("rLitP", "rLit", "box", [1.92, 0.32, 1.92], RPADS.slice(0, 2).map(([x, z]) => [x, 0.51, z]), "clientB");
 PA("rLitF", "rLit", "box", [0.9, 0.5, 0.06], RPADS.slice(0, 2).map(([x, z]) => [R2(x - 0.4), 1.75, R2(z - 0.85)]), "clientB");
-LAY("rLitS", [8, 8, RX, 0.6]);   // 後七關（設計服務）亮橘
-PA("rLitSP", "rLitS", "box", [1.92, 0.32, 1.92], RPADS.slice(2).map(([x, z]) => [x, 0.51, z]), "svcA");
-PA("rLitSF", "rLitS", "box", [0.9, 0.5, 0.06], RPADS.slice(2).map(([x, z]) => [R2(x - 0.4), 1.75, R2(z - 0.85)]), "svcA");
-const [RF0X, RF0Z] = RPADS[0], [RL8X, RL8Z] = RPADS[8];
+LAY("rLitS", [8, 8, RX, 0.6]);   // 排電路～量產五關（設計服務）亮橘；驗證維持中性灰（接手起點依客戶而定）
+PA("rLitSP", "rLitS", "box", [1.92, 0.32, 1.92], RPADS.slice(3).map(([x, z]) => [x, 0.51, z]), "svcA");
+PA("rLitSF", "rLitS", "box", [0.9, 0.5, 0.06], RPADS.slice(3).map(([x, z]) => [R2(x - 0.4), 1.75, R2(z - 0.85)]), "svcA");
+const [RF0X, RF0Z] = RPADS[0], [RL8X, RL8Z] = RPADS[7];
+LAY("rFoupL", [1, 1, RF0X, RF0Z]);   // s8「流程走完了」：第二個晶圓盒跑完一圈
+BOX("rFoupLB", "rFoupL", RF0X - 0.5, RF0X + 0.5, 0.65, 1.6, RF0Z - 0.5, RF0Z + 0.5, "clientB"); EDGE("rFoupLB", "rFoupL", RF0X - 0.5, RF0X + 0.5, 0.65, 1.6, RF0Z - 0.5, RF0Z + 0.5);
 LAY("rFoup", [1, 1, RF0X, RF0Z]);   // 晶圓盒（沿蛇形路線前進）
 BOX("rFoupB", "rFoup", RF0X - 0.5, RF0X + 0.5, 0.65, 1.6, RF0Z - 0.5, RF0Z + 0.5, "machD"); EDGE("rFoupB", "rFoup", RF0X - 0.5, RF0X + 0.5, 0.65, 1.6, RF0Z - 0.5, RF0Z + 0.5);
 BOX("rFoupH", "rFoup", RF0X - 0.28, RF0X + 0.28, 1.6, 1.75, RF0Z - 0.1, RF0Z + 0.1, "steel2");
 LAY("rCrate", [2, 2, RL8X, RL8Z]);   // 紙箱（從上方落下罩住晶圓盒；在最後一關）
 BOX("rCrateB", "rCrate", RL8X - 0.8, RL8X + 0.8, 0.65, 2.05, RL8Z - 0.8, RL8Z + 0.8, "crateC"); EDGE("rCrateB", "rCrate", RL8X - 0.8, RL8X + 0.8, 0.65, 2.05, RL8Z - 0.8, RL8Z + 0.8);
 BOX("rCrateT", "rCrate", RL8X - 0.82, RL8X + 0.82, 1.3, 1.4, RL8Z - 0.82, RL8Z + 0.82, "crateD");   // 膠帶
-const RSVX = RX + 7.4, RSVZ = 1.0;
-LAY("rSvc", [5, 6, RSVX, RSVZ]);   // 設計服務公司（統包）：建築＋大門＋招牌
-BOX("rSvcB", "rSvc", RSVX - 2.2, RSVX + 2.2, 0, 4.2, RSVZ - 2.6, RSVZ + 2.6, "mach"); EDGE("rSvcB", "rSvc", RSVX - 2.2, RSVX + 2.2, 0, 4.2, RSVZ - 2.6, RSVZ + 2.6);
-BOX("rSvcD", "rSvc", RSVX - 2.26, RSVX - 2.2, 0.3, 2.1, RL8Z - 0.9, RL8Z + 0.9, "machD");   // 大門（對著最後一關）
-BOX("rSvcS", "rSvc", RSVX - 1.8, RSVX + 1.8, 4.2, 5.0, RSVZ - 0.1, RSVZ + 0.1, "svcA");   // 招牌
-PA("rSvcW", "rSvc", "box", [0.04, 0.6, 0.8], [[-1.2, 3.1], [0, 3.1], [1.2, 3.1]].map(([dz, y]) => [R2(RSVX - 2.22), y, R2(RSVZ - 0.6 + dz)]), "screen");
-actions.rWinGlow = { type: "pulse", parts: ["rSvcW"], color: "screen", glow: 1.6, freq: 1.2, halo: 1.3 };
+// 關卡座編號（七段數字 1–9，平放在座面上，對上 2D 九關）
+const SEG = { a: [0, 1, 0.5, 0], b: [1, 0.5, 0, 0.5], c: [1, 0, 0, 0.5], d: [0, 0, 0.5, 0], e: [0, 0, 0, 0.5], f: [0, 0.5, 0, 0.5], g: [0, 0.5, 0.5, 0] };   // [x0, y0, 長 x, 長 y]（字寬 0.5、高 1）
+const DIG = { 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg" };
+RPADS.forEach(([x, z], i) => { const ox = x + 0.15, oz = z + 0.55, sc = 0.9;   // 數字放座面右下（不壓立牌）；畫面上 y→z（遠→近）
+  for (const k of DIG[i + 1]) { const [sx, sy, lx, ly] = SEG[k], x0 = ox + sx * 0.5 * sc, z0 = oz - sy * sc;
+    BOX(`rNum${i}${k}`, "rBase", R2(x0 - 0.05), R2(x0 + lx * sc + 0.05), 0.67, 0.71, R2(z0 - ly * sc - 0.05), R2(z0 + 0.05), "dark"); } });
+const RSVX = RX + 5.8, RSVZ = 0.2, RSW = 1.55, RSD = 1.8, RSH = 2.9, RDX = RSVX - 0.5;   // 縮小約 30%；屋形（斜屋頂）呼應「蓋房子找統包」；大門、招牌、出貨帶都在正面（+z，對著前排關卡）
+LAY("rSvc", [4, 4, RSVX, RSVZ]);   // 設計服務公司（統包）：房子＋大門＋招牌
+BOX("rSvcB", "rSvc", RSVX - RSW, RSVX + RSW, 0, RSH, RSVZ - RSD, RSVZ + RSD, "mach"); EDGE("rSvcB", "rSvc", RSVX - RSW, RSVX + RSW, 0, RSH, RSVZ - RSD, RSVZ + RSD);
+for (const sd of [-1, 1]) P({ id: `rSvcR${sd}`, layer: "rSvc", shape: "box", size: [R2(RSW * 1.22), 0.16, R2(RSD * 2 + 0.3)], rot: [0, 0, sd * -32], pos: [R2(RSVX + sd * RSW * 0.5), R2(RSH + RSW * 0.32), RSVZ], mat: "cabR" });   // 斜屋頂
+BOX("rSvcD", "rSvc", RDX - 0.6, RDX + 0.6, 0.3, 1.7, RSVZ + RSD, RSVZ + RSD + 0.06, "machD");   // 大門（正面）
+BOX("rSvcS", "rSvc", RSVX - 1.2, RSVX + 1.2, 1.95, 2.55, RSVZ + RSD, RSVZ + RSD + 0.08, "svcA");   // 正面招牌（設計服務，字用 2D 標籤）
+PA("rSvcW", "rSvc", "box", [0.5, 0.5, 0.04], [[0.85, 1.0]].map(([dx, y]) => [R2(RSVX + dx), y, R2(RSVZ + RSD + 0.03)]), "screen");
+PA("rSvcW2", "rSvc", "box", [0.04, 0.5, 0.6], [[-0.8, 1.0], [0.8, 1.0], [-0.8, 2.0], [0.8, 2.0]].map(([dz, y]) => [R2(RSVX + RSW + 0.03), y, R2(RSVZ + dz)]), "screen");   // 側面窗
+BOX("rSvcE", "rSvc", RDX - 0.8, RDX + 0.8, 1.72, 1.82, RSVZ + RSD, RSVZ + RSD + 0.45, "cabR");   // 門上雨遮
+BOX("rSvcF", "rSvc", RSVX - RSW - 0.1, RSVX + RSW + 0.1, 0, 0.15, RSVZ - RSD - 0.1, RSVZ + RSD + 0.1, "steel2");   // 地基
+// 出貨輸送帶（從大門往右）：量產晶片從有門的那面送出、沿帶子水平前進
+LAY("rBelt", [6, 1, RSVX + 3.5, RL8Z + 0.3], true);
+BOX("rBeltB", "rBelt", RDX + 0.7, RDX + 6.5, 0.3, 0.5, RL8Z - 0.2, RL8Z + 0.8, "machD"); EDGE("rBeltB", "rBelt", RDX + 0.7, RDX + 6.5, 0.3, 0.5, RL8Z - 0.2, RL8Z + 0.8);
+actions.rWinGlow = { type: "pulse", parts: ["rSvcW", "rSvcW2"], color: "screen", glow: 1.6, freq: 1.2, halo: 1.3 };
 actions.rSignGlow = { type: "pulse", parts: ["rSvcS"], color: "svcA", glow: 1.6, freq: 1.0, halo: 1.4 };
 actions.rLitGlow = { type: "pulse", parts: ["rLitF"], color: "clientB", glow: 1.5, freq: 1.2, halo: 1.3 };
 actions.rLitSGlow = { type: "pulse", parts: ["rLitSF"], color: "svcA", glow: 1.5, freq: 1.2, halo: 1.3 };
 actions.rConv = { type: "flow", layer: "rBase", path: RPADS.map(([x, z]) => [x, 0.75, z]), n: 9, size: 0.26, shape: "arrow", rate: 0.12, color: "seam", track: false };   // 路線箭頭一直在走
-actions.rOut = { type: "flow", layer: "rSvc", path: [[RSVX + 0.5, 0.6, RSVZ + 2.7], [RSVX + 0.5, 0.6, RSVZ + 7.0]], n: 6, size: 0.32, shape: "dot", rate: 0.6, color: "lampG", track: false };   // 量產：晶片一顆顆從前門送出
-info.R = { X: RX, PADS: RPADS, STEP: RSTEP, SVX: RSVX, SVZ: RSVZ, CAM: cam(RX + 2, 2.0, 0, 34, 40) };
-Object.assign(anchors, { rSvc: A("rSvc", [RSVX, 5.0, RSVZ], 0, -90), rFoup: A("rFoup", [RF0X, 1.8, RF0Z], 0, -90) });
+actions.rRun = { type: "flow", layer: "rBase", path: RPADS.map(([x, z]) => [x, 0.9, z]), n: 1, size: 0.42, shape: "dot", rate: 0.9, color: "svcA", track: false };   // 「走完全程」：一顆亮點跑完九關
+actions.rIn = { type: "flow", layer: "rBase", path: [[RL8X + 0.9, 0.8, RL8Z], [RDX - 0.3, 0.8, RL8Z]], n: 3, size: 0.42, shape: "arrow", rate: 0.7, color: "svcA", track: false };   // 交棒：箭頭一路送進大門
+actions.rOut = { type: "flow", layer: "rBelt", path: [[RDX + 0.4, 0.75, RL8Z + 0.3], [RDX + 6.3, 0.75, RL8Z + 0.3]], n: 5, size: 0.34, shape: "dot", rate: 0.35, color: "lampG", track: false };   // 量產：晶片沿出貨帶水平前進
+info.R = { X: RX, PADS: RPADS, STEP: RSTEP, SVX: RSVX, SVZ: RSVZ, SVW: RSW, DOORX: RDX, CAM: cam(RX + 2, 2.0, 0, 34, 40) };
+Object.assign(anchors, { rSvc: A("rSvc", [RSVX, 2.55, RSVZ + RSD], 0, -90), rFoup: A("rFoup", [RPADS[0][0], 1.8, RPADS[0][1]], 0, -90) });
+
+// ═════ IC-9 段落 6（s8–s9）：t 手機（x 800，平躺）：外殼、主機板（含手機主晶片）、電池、螢幕；沿 y 軸爆炸分解，主晶片發光
+const TX = 800, TW = 1.75, TL = 3.6;
+Object.assign(palette, { battC: "#3A4150", phoneC: "#C9D2DE", dispC: "#151B26" });
+Object.assign(materials, { battC: M("std", "battC", { rough: 0.6, metal: 0.2 }), phoneC: M("std", "phoneC", { rough: 0.35, metal: 0.7, env: 0.5 }), dispC: M("std", "dispC", { rough: 0.15, metal: 0.3, env: 0.8 }) });
+LAY("tCase", [4, 8, TX, 0]);
+BOX("tCaseB", "tCase", TX - TW, TX + TW, 0, 0.22, -TL, TL, "phoneC"); EDGE("tCaseB", "tCase", TX - TW, TX + TW, 0, 0.22, -TL, TL);
+for (const [x0, x1, z0, z1] of [[-TW, TW, -TL, -TL + 0.12], [-TW, TW, TL - 0.12, TL], [-TW, -TW + 0.12, -TL, TL], [TW - 0.12, TW, -TL, TL]]) BOX(`tRim${x0}${z0}`, "tCase", TX + x0, TX + x1, 0.22, 0.75, z0, z1, "phoneC");
+LAY("tBoard", [3.2, 3, TX, -2.0]);
+BOX("tBoardB", "tBoard", TX - 1.5, TX + 1.5, 0.3, 0.4, -3.3, -0.6, "pcbG"); EDGE("tBoardB", "tBoard", TX - 1.5, TX + 1.5, 0.3, 0.4, -3.3, -0.6);
+PA("tIc", "tBoard", "box", [0.45, 0.1, 0.35], [[TX - 0.95, 0.45, -1.1], [TX + 0.95, 0.45, -1.1], [TX + 0.95, 0.45, -2.9], [TX - 0.95, 0.45, -2.9]], "dark");
+VC("tCam", "tBoard", 0.32, 0.4, 0.62, "dark", { x: TX - 1.0, z: -3.0 });
+LAY("tSoC", [1, 1, TX, -2.0]);   // 手機主晶片（發光）
+BOX("tSoCB", "tSoC", TX - 0.55, TX + 0.55, 0.4, 0.58, -2.55, -1.45, "dark"); EDGE("tSoCB", "tSoC", TX - 0.55, TX + 0.55, 0.4, 0.58, -2.55, -1.45);
+BOX("tSoCT", "tSoC", TX - 0.38, TX + 0.38, 0.58, 0.6, -2.38, -1.62, "gold");
+LAY("tBatt", [3, 3.5, TX, 1.6]);
+BOX("tBattB", "tBatt", TX - 1.45, TX + 1.45, 0.3, 0.62, -0.3, 3.3, "battC"); EDGE("tBattB", "tBatt", TX - 1.45, TX + 1.45, 0.3, 0.62, -0.3, 3.3);
+BOX("tBattL", "tBatt", TX - 0.9, TX + 0.9, 0.62, 0.64, 0.6, 2.4, "svcA");
+LAY("tScreen", [4, 8, TX, 0]);
+BOX("tScrG", "tScreen", TX - TW, TX + TW, 0.75, 0.88, -TL, TL, "dispC"); EDGE("tScrG", "tScreen", TX - TW, TX + TW, 0.75, 0.88, -TL, TL);
+BOX("tScrD", "tScreen", TX - TW + 0.12, TX + TW - 0.12, 0.88, 0.9, -TL + 0.25, TL - 0.25, "screen");
+actions.tSoCGlow = { type: "pulse", parts: ["tSoCB", "tSoCT"], color: "lampY", glow: 2.0, freq: 1.6, halo: 2.2 };   // 主晶片發光
+actions.tScrOn = { type: "pulse", parts: ["tScrD"], color: "screen", glow: 1.4, freq: 0.8, halo: 1.2 };
+info.T = { X: TX, EXPLODE: { tScreen: 3.4, tBatt: 2.0, tBoard: 1.0, tSoC: 1.0 } };
+Object.assign(anchors, { tScreen: A("tScreen", [TX - TW, 0.9, 0], -60, 0), tSoC: A("tSoC", [TX - 0.55, 0.6, -2.0], -60, 0), tBatt: A("tBatt", [TX - 1.45, 0.6, 1.5], -60, 0), tBoard: A("tBoard", [TX - 1.5, 0.4, -0.9], -60, 0) });
 
 // ═════ 標註點（2D 標籤用）═════
 const BI = info.B;
@@ -1578,7 +1620,7 @@ fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model, null, 1) +
 const byPre = (p) => layers.map((l) => l.id).filter((id) => new RegExp(`^${p}[A-Z0-9]`).test(id));
 const actPre = (p) => Object.keys(actions).filter((id) => id.startsWith(p));
 const actLine = (id) => { const d = actions[id]; const x = d.type === "rotate" ? (d.level ? `平移 hold（SLIDE）` : d.angle !== undefined ? `轉到 ${d.angle}°${d.hold ? " hold" : "，until 後轉回"}` : d.swing ? `擺 ±${d.swing}°` : `轉 ${d.rps} rps`) : d.type === "pulse" ? (d.steady ? "穩亮" : `閃 ${d.freq}Hz`) : d.type === "flow" ? `${d.shape} 流${d.free ? "（free）" : ""}` : d.type; return `${id}（${x}）`; };
-const ST = [["k", "IC-9 鉤子晶圓", KX], ["l", "IC-9 曝光機", LX], ["m", "IC-9 蝕刻腔", MX], ["n", "IC-9 清洗站", NX], ["o", "IC-9 FFU／OHT", 688], ["p", "IC-9 晶圓測試站", PX], ["r", "IC-9 九關流程軌道", RX], ["j", "IC-8 測試板", JX], ["h", "s1/s4 花錢", QH], ["g", "s3 光罩", QG], ["i", "s5 拼團", QI], ["a", "s1 鉤子", AX], ["b", "s2 簽核四項", BX], ["c", "s3 驗屋", CX], ["d", "s4 檢修孔", DX], ["f", "s5 先後", FX], ["e", "s6 收尾", EX]];
+const ST = [["k", "IC-9 鉤子晶圓", KX], ["l", "IC-9 曝光機", LX], ["m", "IC-9 蝕刻腔", MX], ["n", "IC-9 清洗站", NX], ["o", "IC-9 FFU／OHT", 688], ["p", "IC-9 晶圓測試站", PX], ["r", "IC-9 九關流程軌道", RX], ["t", "IC-9 手機爆炸", TX], ["j", "IC-8 測試板", JX], ["h", "s1/s4 花錢", QH], ["g", "s3 光罩", QG], ["i", "s5 拼團", QI], ["a", "s1 鉤子", AX], ["b", "s2 簽核四項", BX], ["c", "s3 驗屋", CX], ["d", "s4 檢修孔", DX], ["f", "s5 先後", FX], ["e", "s6 收尾", EX]];
 const NI = model.info;
 const notes = [
   "# tech-ic-massprod model 速查（gen-model.mjs 產生，勿手改）", "",

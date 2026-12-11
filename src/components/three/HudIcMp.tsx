@@ -73,14 +73,16 @@ const Print: React.FC<P> = ({ o, f, k }) => {
 // s7 公司卡：兩家官方 LOGO（全程不透明），念到才亮外框；下方「投片 → 量產」進度條一路走完
 const Co: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, g = f >= T(o, "guc") ? 1 : 0, a2 = f >= T(o, "alc") ? 1 : 0, tp = on(f, T(o, "tape")), mp = grow(f, T(o, "tape"), Math.max(30, T(o, "mp") - T(o, "tape") + 24));
-  const box = (x: number, id: string, lit: number, nm: string, note: string) => (<g key={id}>   {/* LOGO 念到才出現、出現後全程 100% 不透明、不改色 */}
-    <rect x={x} y={CT + 14} width={300} height={120} fill="#FFFFFF" stroke={lit > 0.5 ? H.amber : "#9AA3B2"} strokeWidth={lit > 0.5 ? 6 : 1.5} />
-    {lit > 0 ? <LogoSvg id={id} x={x + (300 - logoW(id, 64)) / 2} y={CT + 42} h={64} /> : null}
+  const cur = f >= T(o, "tape") ? "" : f >= T(o, "alc") ? "alchip" : f >= T(o, "guc") ? "guc" : "";   // 念到哪家強調哪家（外框＋底色），另一家底色淡；LOGO 本身念到才出現、出現後全程 100% 不透明、不改色
+  const box = (x: number, id: string, lit: number, nm: string, note: string, lh: number) => (<g key={id}>
+    <rect x={x} y={CT + 14} width={300} height={120} fill={cur && cur !== id ? "#EEF1F5" : "#FFFFFF"} stroke={cur === id ? H.amber : "#9AA3B2"} strokeWidth={cur === id ? 6 : 1.5} />
+    {lit > 0 ? <rect x={x + 14} y={CT + 26} width={272} height={96} fill="#FFFFFF" /> : null}
+    {lit > 0 ? <LogoSvg id={id} x={x + (300 - logoW(id, lh)) / 2} y={CT + 74 - lh / 2} h={lh} /> : null}
     <text x={x + 150} y={CT + 178} textAnchor="middle" style={zh(34, H.text, 900)} opacity={al(lit)}>{nm}</text>
     <text x={x + 150} y={CT + 216} textAnchor="middle" style={zh(22, H.text, 700)} opacity={al(lit)}>{note}</text></g>);
   const steps = ["投片", "試產", "量產"], bx = 716, bw = 196;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    {box(30, "guc", g, "創意電子", "台灣 ASIC 設計服務")}{box(350, "alchip", a2, "世芯", "高效能 ASIC 設計服務")}
+    {box(30, "guc", g, "創意電子", "一站式晶片開發", 64)}{box(350, "alchip", a2, "世芯", "晶片設計與量產服務", 90)}
     <g opacity={al(tp)}>
       {steps.map((t, i) => <text key={t} x={bx + i * (bw / 2)} y={CT + 44} textAnchor="middle" style={zh(32, H.text, 900)}>{t}</text>)}
       <rect x={bx} y={CT + 112} width={bw} height={16} fill="#E2E8F0" stroke={DARK} strokeWidth={2} /><rect x={bx} y={CT + 112} width={bw * mp} height={16} fill={BLUE} />
@@ -90,17 +92,17 @@ const Co: React.FC<P> = ({ o, f, k }) => {
   </Sv></Card>);
 };
 // s5／s6：晶片九關流程長條（對 IC-2～IC-9 各集）。s5：念「走完全程」小點跑完九關；「規格」「藍圖」前兩關亮客戶藍、後段灰
-const STG = ["規格", "藍圖", "驗證", "排電路", "驗收", "投片", "點亮除錯", "量產", "出貨"], STG_EP = [2, 3, 4, 5, 6, 7, 8, 9, 9];
-const SGX = (i: number) => 14 + i * 104, SGW = 98, SGH = 76, SGY = CT + 46;
+const STG = ["規格", "藍圖", "驗證", "排電路", "驗收", "投片", "點亮除錯", "量產"], STG_EP = [2, 3, 4, 5, 6, 7, 8, 9];   // 八關＝IC-2～IC-9（量產是最後一關；出貨在 s4 已講）
+const SGX = (i: number) => 14 + i * 117, SGW = 108, SGH = 76, SGY = CT + 46;
 const Stage: React.FC<{ i: number; lit: number; c: string; x?: number; y?: number; sc?: number; op?: number }> = ({ i, lit, c, x = SGX(i), y = SGY, sc = 1, op = 1 }) => (
   <g opacity={op} transform={`translate(${x + SGW / 2},${y + SGH / 2}) scale(${sc}) translate(${-(x + SGW / 2)},${-(y + SGH / 2)})`}>
     <rect x={x} y={y} width={SGW} height={SGH} rx={10} fill={lit > 0.5 ? c : "#E2E8F0"} stroke={lit > 0.5 ? DARK : "#9AA3B2"} strokeWidth={lit > 0.5 ? 3 : 2} />
     {(STG[i].length > 3 ? [STG[i].slice(0, 2), STG[i].slice(2)] : [STG[i]]).map((t, j, a) => <text key={j} x={x + SGW / 2} y={y + (a.length > 1 ? 34 + j * 32 : 48)} textAnchor="middle" style={zh(28, lit > 0.5 ? "#FFFFFF" : H.text, 900)}>{t}</text>)}</g>);
 const Flow: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, nt = on(f, T(o, "not")), run_ = grow(f, T(o, "all"), 36), ra = on(f, T(o, "all")) * (1 - on(f, T(o, "spec"), 8)), s0 = on(f, T(o, "spec")), s1 = on(f, T(o, "blue"));
-  const rx = SGX(0) + SGW / 2 + (SGX(8) - SGX(0)) * run_;
+  const rx = SGX(0) + SGW / 2 + (SGX(7) - SGX(0)) * run_;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <line x1={SGX(0) + 20} x2={SGX(8) + SGW - 20} y1={SGY + SGH / 2} y2={SGY + SGH / 2} stroke="#9AA3B2" strokeWidth={4} />
+    <line x1={SGX(0) + 20} x2={SGX(7) + SGW - 20} y1={SGY + SGH / 2} y2={SGY + SGH / 2} stroke="#9AA3B2" strokeWidth={4} />
     {STG.map((_, i) => <Stage key={i} i={i} lit={i === 0 ? s0 : i === 1 ? s1 : 0} c={BLUE} />)}
     {STG.map((_, i) => <text key={`e${i}`} x={SGX(i) + SGW / 2} y={SGY + SGH + 30} textAnchor="middle" style={zh(22, H.text, 700)} opacity={al(nt)}>{`IC-${STG_EP[i]}`}</text>)}
     {ra > 0.02 ? <g opacity={ra}><line x1={SGX(0) + SGW / 2} x2={rx} y1={SGY + 128} y2={SGY + 128} stroke={H.amber} strokeWidth={6} /><circle cx={rx} cy={SGY + 128} r={12} fill={H.amber} stroke={DARK} strokeWidth={2} /></g> : null}
@@ -112,15 +114,16 @@ const Flow: React.FC<P> = ({ o, f, k }) => {
 // s6：後段七關依念到的詞一個個收進紙箱 →「整包」封箱、蓋「統包」章 →「設計服務公司」整箱交棒 →「統包」房子小卡（屋主只開需求、統包顧到交屋）
 const Turn: React.FC<P> = ({ o, f, k }) => {
   const W = o.w ?? 952, Hh = o.h ?? 330, tL = T(o, "layout"), tT = T(o, "tape"), tP = T(o, "pack"), tS = T(o, "svc"), hs = on(f, T(o, "turn"));
-  const when = [0, 0, tL, tL + 6, tL + 12, tT, tT + 6, tT + 12, tT + 18];
+  const when = [0, 0, -1, tL, tL + 8, tT, tT + 8, tT + 16];   // 驗證（i=2）不收：接手起點依客戶而定
   const BX = 230, BY = CT + 176, BW = 170, slide = grow(f, tS, 12), bx = BX + 180 * slide, bo = 1 - on(f, tS + 4, 6);
   const shut = on(f, tP, 6), stp = on(f, tP + 8, 6), sv = on(f, tS - 6), lit = on(f, tL);
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <line x1={SGX(0) + 20} x2={SGX(8) + SGW - 20} y1={SGY + SGH / 2} y2={SGY + SGH / 2} stroke="#9AA3B2" strokeWidth={4} />
-    {STG.map((_, i) => { if (i < 2) return <Stage key={i} i={i} lit={1} c={BLUE} />;
+    <line x1={SGX(0) + 20} x2={SGX(7) + SGW - 20} y1={SGY + SGH / 2} y2={SGY + SGH / 2} stroke="#9AA3B2" strokeWidth={4} />
+    {STG.map((_, i) => { if (i < 2) return <Stage key={i} i={i} lit={1} c={BLUE} />; if (i === 2) return <Stage key={i} i={i} lit={0} c={STEEL} />;
       const g = grow(f, when[i], 14); if (g >= 0.999) return null;
       const tx = SGX(i) + (bx + BW / 2 - SGW / 2 - SGX(i)) * g, ty = SGY + (BY + 4 - SGY) * g;
       return <Stage key={i} i={i} lit={lit} c={H.amber} x={tx} y={ty} sc={1 - 0.55 * g} />; })}
+    <text x={14} y={CT + 30} textAnchor="start" style={zh(22, H.text, 700)} opacity={al(lit)}>驗證：接手起點依客戶而定（示意）</text>
     <g opacity={al(1)}><rect x={20} y={CT + 176} width={170} height={70} rx={10} fill="#E9F1FF" stroke={BLUE} strokeWidth={3} />
       <text x={105} y={CT + 220} textAnchor="middle" style={zh(26, BLUE, 900)}>客戶</text></g>
     <g opacity={bo}>
@@ -135,6 +138,21 @@ const Turn: React.FC<P> = ({ o, f, k }) => {
     <g opacity={hs}><rect x={676} y={CT + 150} width={270} height={110} rx={12} fill="#FFFFFF" stroke={H.amber} strokeWidth={4} />
       <path d={`M686,${CT + 200} L710,${CT + 176} L734,${CT + 200} Z`} fill={RED} stroke={DARK} strokeWidth={2} /><rect x={692} y={CT + 200} width={36} height={34} fill="#F6E7C8" stroke={DARK} strokeWidth={2} />
       <text x={744} y={CT + 196} textAnchor="start" style={zh(24, H.text, 800)}>屋主開需求</text><text x={744} y={CT + 236} textAnchor="start" style={zh(24, H.text, 800)}>統包顧到交屋</text></g>
+  </Sv></Card>);
+};
+// s8：每種晶片做的事都不一樣（手機、汽車、AI 伺服器三種晶片）→「手機裡那顆」框起來 →「憑什麼」大問號彈跳
+const Q: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 330, d = on(f, T(o, "diff")), ph = on(f, T(o, "phone")), wy = on(f, T(o, "why"));
+  const bq = wy > 0.01 ? 1 + 0.15 * Math.max(0, Math.sin(((f - T(o, "why")) / 24) * Math.PI * 2)) * Math.exp(-(f - T(o, "why")) / 50) : 1;
+  const chip = (cx: number, nm: string, hl: number) => (<g key={nm} opacity={al(d)}>
+    {hl > 0.02 ? <rect x={cx - 110} y={CT + 6} width={220} height={208} rx={14} fill="#FFF4DC" stroke={H.amber} strokeWidth={5} opacity={hl} /> : null}
+    {[0, 1, 2, 3].map((i) => <g key={i}><rect x={cx - 36 + i * 22} y={CT + 26} width={8} height={14} fill={GOLD} /><rect x={cx - 36 + i * 22} y={CT + 130} width={8} height={14} fill={GOLD} /></g>)}
+    <rect x={cx - 50} y={CT + 40} width={100} height={90} rx={6} fill={NAVY} stroke={DARK} strokeWidth={3} /><rect x={cx - 26} y={CT + 62} width={52} height={46} fill={hl > 0.5 ? H.amber : "#56627A"} />
+    <text x={cx} y={CT + 192} textAnchor="middle" style={zh(30, H.text, 900)}>{nm}</text></g>);
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
+    {chip(160, "手機", ph)}{chip(476, "汽車", 0)}{chip(792, "AI 伺服器", 0)}
+    {wy > 0.01 ? <text x={322} y={CT + 140} textAnchor="middle" style={zh(84, H.amber, 900)} opacity={wy} transform={`translate(322,${CT + 110}) scale(${bq}) translate(-322,${-(CT + 110)})`}>？</text> : null}
+    <Lbl x={476} y={CT + 252} t="每種晶片做的事都不一樣" a={d} anchor="middle" />
   </Sv></Card>);
 };
 const Chat: React.FC<P> = ({ o, f, k }) => {
@@ -265,6 +283,6 @@ const Test: React.FC<P> = ({ o, f, k }) => {
 };
 export const IcMpSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind ?? "");
-  const M: Record<string, React.FC<P>> = { "mp-hook": Hook, "mp-print": Print, "mp-fab": Fab, "mp-dice": Dice, "mp-test": Test, "mp-co": Co, "mp-chat": Chat, "mp-flow": Flow, "mp-turn": Turn };
+  const M: Record<string, React.FC<P>> = { "mp-hook": Hook, "mp-print": Print, "mp-fab": Fab, "mp-dice": Dice, "mp-test": Test, "mp-co": Co, "mp-chat": Chat, "mp-flow": Flow, "mp-turn": Turn, "mp-q": Q };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };

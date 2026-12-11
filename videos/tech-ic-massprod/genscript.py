@@ -136,7 +136,7 @@ I = INFO
 KI, LI, MI = I["K"], I["L"], I["M"]
 KX, LX, MX, NX = KI["X"], LI["X"], MI["MX"], MI["NX"]
 # ── 站別：s1 用 k（鉤子晶圓）、s2 起用 l（曝光機）；舊站 a–j 全部隱藏 ──
-STA = {"k": [(T0, "s2:start")], "l": [("s2:start", FAR)], "m": [("s3:start-2", "s5:start")], "n": [("s3:start-2", "s5:start")], "o": [("s3:start-2", "s5:start")], "p": [("s4:start-2", FAR)], "r": [("s5:start-2", "s8:start")]}
+STA = {"k": [(T0, "s2:start")], "l": [("s2:start", FAR)], "m": [("s3:start-2", "s5:start")], "n": [("s3:start-2", "s5:start")], "o": [("s3:start-2", "s5:start")], "p": [("s4:start-2", FAR)], "r": [("s5:start-2", "s8:start+80")], "t": [("s8:start+76", FAR)]}
 for p_ in "abcdefghij": STA[p_] = []
 def pop(lay, at, dur=6): VIS.append(hid(lay, T0, at, dur))
 def gone(lay, at, dur=1): VIS.append(hid(lay, at, FAR, dur))
@@ -293,37 +293,55 @@ P["s4"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
             lab("pNeedle", "探針", "Probe needles", "coral", "start+106", "start+151", xy=PXY["pNeedle"]), lab("pChuck", "晶粒焊墊", "Die pads", "blue", "start+154", "start+199", xy=PXY["pChuck"])],
  "overlay": [card("s4", "mp-dice", "切割、封裝", "示意", {"dice": "dice", "pkg": "pkg"}, at="start", until="start+56"),
              card("s4", "mp-test", "通電測試：碰到才通", "示意", {"test": "test", "bulb": "bulb", "touch": "start+72", "ok": "start+84", "ship": "ship"}, at="start+56")]}
-# ═════ 段落 5（s5–s7 統包）：r 九關流程軌道（規格、藍圖、驗證、排電路、驗收、投片、點亮除錯、量產、出貨＝IC-2～IC-9）═════
-# s5：晶圓盒停在第 1 關，念「規格」前兩關亮客戶藍（「藍圖」時晶圓盒走到第 2 關）；軌道箭頭一直在走
-# s6：念「排電路、驗收」晶圓盒走到第 5 關、後七關亮橘（設計服務）；「投片到量產」走到第 9 關；「整包」紙箱從上方罩下；「設計服務公司」整箱滑進設計服務公司（統包），招牌、窗亮
-# s7：設計服務公司窗、招牌亮；「替客戶投片」起產線不斷送出晶片（一路管到量產）
-RI = I["R"]; RX = RI["X"]; RST = RI["STEP"]; RSV = RI["SVX"]; RP = RI["PADS"]
-SH5 = [(RX + 0.8, -3.0, 33.0, 46), (RX + 1.0, -3.0, 35.0, 44)]; SH6 = [(RX + 2.2, -3.0, 37.0, 42), (RX + 3.4, -2.8, 37.0, 38)]; SH7 = (RSV + 0.5, -1.8, 30.0, 30)   # 鏡頭（body-measure 調）
-S5 = lambda n: f"s5:start{n:+d}"; S6 = lambda n: f"s6:start{n:+d}"; S7 = lambda n: f"s7:start{n:+d}"
+# ═════ 段落 5（s5–s7 統包）：r 八關流程（規格、藍圖、驗證、排電路、驗收、投片、點亮除錯、量產＝IC-2～IC-9；座面有七段數字 1–8）═════
+# s5：念「不是每家」晶圓盒輕跳；「走完全程」亮點跑完八關；「規格」前兩關亮客戶藍、「藍圖」晶圓盒走到第 2 關
+# s6：「排電路」排電路～量產五關亮橘（驗證維持中性灰：接手起點依客戶而定）、晶圓盒走到第 5 關（經過驗證）；「投片到量產」走到第 8 關；「整包」紙箱從上方罩下；
+#     「設計服務公司」整箱沿前排滑到房子正面大門、進門；箭頭一路送進大門；招牌、窗亮、2D 標籤「設計服務公司」
+# s7：「替客戶投片」起晶片從大門右側出貨帶水平前進（和 2D 進度條同步）
+RI = I["R"]; RX = RI["X"]; RST = RI["STEP"]; RSV = RI["SVX"]; RP = RI["PADS"]; RDX = RI["DOORX"]
+SH5 = [(RX + 0.8, -3.0, 33.0, 46), (RX + 1.0, -3.0, 35.0, 44)]; SH6 = [(RX + 2.0, -3.0, 37.0, 42), (RX + 3.0, -2.8, 37.0, 38)]; SH7 = (RSV + 1.6, -2.2, 34.0, 30)   # 鏡頭（body-measure 調）
 pop("rLit", "s5:spec", 6); pop("rLitS", "s6:layout", 6)
+VIS.append({"layer": "rFoup", "at": "s5:not", "until": "s5:not+8", "dur": 5, "dy": 0.6})   # 「不是每家」：晶圓盒輕跳
 VIS.append(hid("rCrate", T0, "s6:pack", 2)); arrive("rCrate", "s6:pack", 10, dy=4.0)
 mv(["rFoup"], "s5:blue", 14, dx=RST)                                  # 第 1 關 → 第 2 關（藍圖）
-for k_, (dx_, dz_) in enumerate([(RST, 0), (0, RST), (-RST, 0)]): mv(["rFoup"], at_off("s6:layout", 8 * k_), 8, dx=dx_, dz=dz_)              # 排電路、驗收：走到第 5 關
-for k_, (dx_, dz_) in enumerate([(-RST, 0), (0, RST), (RST, 0), (RST, 0)]): mv(["rFoup"], at_off("s6:tape", 6 * k_), 6, dx=dx_, dz=dz_)   # 投片到量產：走到第 9 關
-mv(["rFoup", "rCrate"], "s6:svc", 16, dx=round(RSV - 2.2 - RP[8][0] - 0.3, 2))                                                         # 整箱滑進設計服務公司大門
+for k_, (dx_, dz_) in enumerate([(RST, 0), (0, RST), (-RST, 0)]): mv(["rFoup"], at_off("s6:layout", 8 * k_), 8, dx=dx_, dz=dz_)   # 排電路、驗收：經驗證走到第 5 關
+for k_, (dx_, dz_) in enumerate([(-RST, 0), (0, RST), (RST, 0)]): mv(["rFoup"], at_off("s6:tape", 8 * k_), 8, dx=dx_, dz=dz_)    # 投片到量產：走到第 8 關
+mv(["rFoup", "rCrate"], "s6:svc", 12, dx=round(RDX - RP[7][0], 2)); mv(["rFoup", "rCrate"], "s6:svc+12", 6, dz=-0.8)   # 沿前排滑到大門前、進門
 gone("rFoup", "s6:svc+16", 4); gone("rCrate", "s6:svc+16", 4)
-RUN_R = [run("rConv", "s5:start", "s8:start")]
+# s8「流程走完了」：八關全亮，第二個晶圓盒跑完一圈
+VIS.append(hid("rFoupL", T0, "s8:start", 1))
+for k_, (dx_, dz_) in enumerate([(RST, 0), (RST, 0), (0, RST), (-RST, 0), (-RST, 0), (0, RST), (RST, 0)]): mv(["rFoupL"], at_off("s8:done", 8 * k_), 8, dx=dx_, dz=dz_)
+gone("rFoupL", "s8:done+64", 4)
+RUN_R = [run("rConv", "s5:start", "s8:start+80")]
 P["s5"] = {"zoom": [{"to": "split", "at": CC, "dur": 1}],
  "shot": [shot("start-1", *SH5[0], 1), shot("start+50", *SH5[1], 60)],
- "run": RUN_R + [run("rLitGlow", "spec", "s6:start")], "labels": [],
- "overlay": [card("s5", "mp-flow", "晶片九關：誰來做？", "示意", {"not": "not", "all": "all", "spec": "spec", "blue": "blue"}, at="start")]}
+ "run": RUN_R + [run("rRun", "all", "spec"), run("rLitGlow", "spec", "s6:start")], "labels": [],
+ "overlay": [card("s5", "mp-flow", "晶片八關：誰來做？", "示意", {"not": "not", "all": "all", "spec": "spec", "blue": "blue"}, at="start")]}
 P["s6"] = {"zoom": [{"to": "turnkey", "at": CC, "dur": 1}],
  "shot": [shot("start", *SH6[0], 50), shot("svc-10", *SH6[1], 30)],
- "run": [run("rLitSGlow", "layout", "s7:start"), run("rWinGlow", "svc+16", "s8:start"), run("rSignGlow", "svc+16", "s8:start")], "labels": [],
+ "run": [run("rLitSGlow", "layout", "s7:start"), run("rIn", "svc", "s7:tape"), run("rWinGlow", "svc+16", "s8:start+80"), run("rSignGlow", "svc+16", "s8:start+80")],
+ "labels": [lab("rSvc", "設計服務公司", "Design service company", "amber", "svc+22", "start+184", xy=[780, 262])],
  "overlay": [card("s6", "mp-turn", "後段整包：統包", "示意", {"layout": "layout", "tape": "tape", "pack": "pack", "svc": "svc", "turn": "turn"}, at="start")]}
 P["s7"] = {"zoom": [{"to": "co", "at": CC, "dur": 1}],
  "shot": [shot("start-1", *SH7, 1)],   # 公司卡期間不換鏡
- "run": [run("rOut", "tape", "s8:start")], "labels": [],
+ "run": [run("rOut", "tape", "s8:start+80")], "labels": [],
  "overlay": [card("s7", "mp-co", "設計服務公司", "公司官網", {"guc": "guc", "alc": "alc", "tape": "tape", "mp": "mp"}, at="start")]}
-for sid_ in ["s8"]:   # 全景：曝光機＋左右晶圓盒（段落 6 再做）
-    P[sid_] = {"zoom": [{"to": next(s["beat"] for s in scenes if s["id"] == sid_), "at": CC, "dur": 1}],
-               "shot": [shot("start", LX, 7.5, 62.0, 18, 1), shot("start+45", LX, 7.0, 56.0, 18, 90)], "run": [], "labels": [], "overlay": []}
-P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}], "shot": [shot("start", LX, 7.5, 62.0, 18, 1), shot("start+45", LX, 7.0, 58.0, 18, 80)], "run": [], "labels": [],
+# ═════ 段落 6（s8–s9）：s8 先看八關全亮、晶圓盒跑完一圈 → +78 切到手機（t）；+96 沿 y 軸爆炸（螢幕 +3.4、電池 +2.0、主機板＋主晶片 +1.0）；
+#   標籤一次一張：螢幕 110–155、手機主晶片 158–203；「憑什麼」(why) 起主晶片發光；2D 卡：每種晶片做的事不一樣（手機、汽車、AI 伺服器）→ 手機那顆打問號
+# s9：標籤 電池 2–47、主機板 50–95；+100 沿軸組回；組回後螢幕亮（下一集：手機的大腦）
+TI = I["T"]; TX = TI["X"]
+S8 = lambda n: f"s8:start{n:+d}"; S9 = lambda n: f"s9:start{n:+d}"
+for l_, dy_ in TI["EXPLODE"].items(): VIS.append({"layer": l_, "at": S8(80), "until": S9(100), "dur": 12, "dy": dy_})   # 切到手機就沿軸拆開
+SH8 = [(RX + 1.5, -3.0, 36.0, 44), (TX - 1.6, -1.0, 30.0, 34)]; SH9 = [(TX - 1.4, -1.0, 30.0, 32), (TX - 1.2, -1.6, 22.0, 30)]
+TXY = {"tScreen": [240, 330], "tSoC": [250, 640], "tBatt": [240, 560], "tBoard": [240, 760]}
+P["s8"] = {"zoom": [{"to": "next", "at": CC, "dur": 1}],
+ "shot": [shot("start-1", *SH8[0], 1), shot("start+78", *SH8[1], 1)],
+ "run": [run("rLitGlow", "start", "start+80"), run("rLitSGlow", "start", "start+80"), run("tSoCGlow", "why", "s10:start+300")],
+ "labels": [lab("tScreen", "螢幕", "Screen", "blue", "start+110", "start+155", xy=TXY["tScreen"]), lab("tSoC", "手機主晶片", "Phone main chip", "amber", "start+158", "start+203", xy=TXY["tSoC"])],
+ "overlay": [card("s8", "mp-q", "每種晶片做的事不一樣", "示意", {"diff": "diff", "phone": "phone", "why": "why"}, at="start")]}
+P["s9"] = {"zoom": [{"to": "cta", "at": CC, "dur": 1}], "shot": [shot("start", *SH9[0], 40), shot("start+100", *SH9[1], 14)],
+ "run": [run("tScrOn", "start+110", "s10:start+300")],
+ "labels": [lab("tBatt", "電池", "Battery", "coral", "start+2", "start+47", xy=TXY["tBatt"]), lab("tBoard", "主機板", "Mainboard", "blue", "start+50", "start+95", xy=TXY["tBoard"])],
  "overlay": [card("s9", "mp-chat", "留言「統包」", "下一集：手機的大腦", {"kw": "kw", "send": "send", "next": "next", "brain": "brain"}, at="start")]}
 
 _tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.path.exists(_tp) else {}

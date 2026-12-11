@@ -46,7 +46,7 @@
   "gasPipe": "#D7DEE8",
   "cableO": "#E8862B",
   "powC": "#FFD34D",
-  "battC": "#2E3440",
+  "battC": "#3A4150",
   "battG": "#3FD07A",
   "porcC": "#8A4B2E",
   "transC": "#6F8197",
@@ -288,7 +288,7 @@
   "dipC": "#2B5FD0",
   "cabRC": "#D0382A",
   "cabKC": "#1E2430",
-  "dispC": "#1FA060",
+  "dispC": "#151B26",
   "resC": "#C9A27A",
   "ledD": "#1B4D33",
   "ch1C": "#F2C230",
@@ -324,7 +324,8 @@
   "okG": "#2FBF71",
   "clientB": "#3B7BE0",
   "svcA": "#F0A020",
-  "crateD": "#9C6B36"
+  "crateD": "#9C6B36",
+  "phoneC": "#C9D2DE"
  },
  "materials": {
   "floor": {
@@ -2873,6 +2874,26 @@
    "color": "crateD",
    "rough": 0.85,
    "metal": 0
+  },
+  "battC": {
+   "kind": "std",
+   "color": "battC",
+   "rough": 0.6,
+   "metal": 0.2
+  },
+  "phoneC": {
+   "kind": "std",
+   "color": "phoneC",
+   "rough": 0.35,
+   "metal": 0.7,
+   "env": 0.5
+  },
+  "dispC": {
+   "kind": "std",
+   "color": "dispC",
+   "rough": 0.15,
+   "metal": 0.3,
+   "env": 0.8
   }
  },
  "partNames": {},
@@ -5151,6 +5172,17 @@
    ]
   },
   {
+   "id": "rFoupL",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1,
+    1,
+    757.4,
+    -2.6
+   ]
+  },
+  {
    "id": "rFoup",
    "z": 0,
    "k": 0,
@@ -5168,7 +5200,7 @@
    "outline": [
     2,
     2,
-    762.6,
+    760,
     2.6
    ]
   },
@@ -5177,10 +5209,77 @@
    "z": 0,
    "k": 0,
    "outline": [
-    5,
+    4,
+    4,
+    765.8,
+    0.2
+   ]
+  },
+  {
+   "id": "rBelt",
+   "z": 0,
+   "k": 0,
+   "outline": [
     6,
-    767.4,
-    1
+    1,
+    769.3,
+    2.9
+   ],
+   "bg": true
+  },
+  {
+   "id": "tCase",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    4,
+    8,
+    800,
+    0
+   ]
+  },
+  {
+   "id": "tBoard",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    3.2,
+    3,
+    800,
+    -2
+   ]
+  },
+  {
+   "id": "tSoC",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    1,
+    1,
+    800,
+    -2
+   ]
+  },
+  {
+   "id": "tBatt",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    3,
+    3.5,
+    800,
+    1.6
+   ]
+  },
+  {
+   "id": "tScreen",
+   "z": 0,
+   "k": 0,
+   "outline": [
+    4,
+    8,
+    800,
+    0
    ]
   }
  ],
@@ -48952,11 +49051,6 @@
      760,
      0.5,
      2.6
-    ],
-    [
-     762.6,
-     0.5,
-     2.6
     ]
    ],
    "mat": "steel2"
@@ -49013,11 +49107,6 @@
     ],
     [
      759.15,
-     1,
-     1.75
-    ],
-    [
-     761.75,
      1,
      1.75
     ]
@@ -49137,22 +49226,6 @@
    "mat": "machD"
   },
   {
-   "id": "rLink7",
-   "layer": "rBase",
-   "shape": "box",
-   "size": [
-    2.9,
-    0.1,
-    0.3
-   ],
-   "pos": [
-    761.3,
-    0.41,
-    2.6
-   ],
-   "mat": "machD"
-  },
-  {
    "id": "rLitP",
    "layer": "rLit",
    "shape": "box",
@@ -49226,11 +49299,6 @@
     [
      762.6,
      0.51,
-     -2.6
-    ],
-    [
-     762.6,
-     0.51,
      0
     ],
     [
@@ -49250,11 +49318,6 @@
     ],
     [
      760,
-     0.51,
-     2.6
-    ],
-    [
-     762.6,
      0.51,
      2.6
     ]
@@ -49279,11 +49342,6 @@
     [
      762.2,
      1.75,
-     -3.45
-    ],
-    [
-     762.2,
-     1.75,
      -0.85
     ],
     [
@@ -49303,16 +49361,219 @@
     ],
     [
      759.6,
-     1.75,
-     1.75
-    ],
-    [
-     762.2,
      1.75,
      1.75
     ]
    ],
    "mat": "svcA"
+  },
+  {
+   "id": "rFoupLB",
+   "layer": "rFoupL",
+   "shape": "box",
+   "size": [
+    1,
+    0.95,
+    1
+   ],
+   "pos": [
+    757.4,
+    1.125,
+    -2.6
+   ],
+   "mat": "clientB"
+  },
+  {
+   "id": "rFoupLBEx0.65-3.1",
+   "layer": "rFoupL",
+   "shape": "box",
+   "size": [
+    1,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    757.4,
+    0.65,
+    -3.1
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rFoupLBEx0.65-2.1",
+   "layer": "rFoupL",
+   "shape": "box",
+   "size": [
+    1,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    757.4,
+    0.65,
+    -2.1
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rFoupLBEx1.6-3.1",
+   "layer": "rFoupL",
+   "shape": "box",
+   "size": [
+    1,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    757.4,
+    1.6,
+    -3.1
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rFoupLBEx1.6-2.1",
+   "layer": "rFoupL",
+   "shape": "box",
+   "size": [
+    1,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    757.4,
+    1.6,
+    -2.1
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rFoupLBEy756.9-3.1",
+   "layer": "rFoupL",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.95,
+    0.06
+   ],
+   "pos": [
+    756.9,
+    1.125,
+    -3.1
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rFoupLBEy756.9-2.1",
+   "layer": "rFoupL",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.95,
+    0.06
+   ],
+   "pos": [
+    756.9,
+    1.125,
+    -2.1
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rFoupLBEy757.9-3.1",
+   "layer": "rFoupL",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.95,
+    0.06
+   ],
+   "pos": [
+    757.9,
+    1.125,
+    -3.1
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rFoupLBEy757.9-2.1",
+   "layer": "rFoupL",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.95,
+    0.06
+   ],
+   "pos": [
+    757.9,
+    1.125,
+    -2.1
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rFoupLBEz756.90.65",
+   "layer": "rFoupL",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    1
+   ],
+   "pos": [
+    756.9,
+    0.65,
+    -2.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rFoupLBEz756.91.6",
+   "layer": "rFoupL",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    1
+   ],
+   "pos": [
+    756.9,
+    1.6,
+    -2.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rFoupLBEz757.90.65",
+   "layer": "rFoupL",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    1
+   ],
+   "pos": [
+    757.9,
+    0.65,
+    -2.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rFoupLBEz757.91.6",
+   "layer": "rFoupL",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    1
+   ],
+   "pos": [
+    757.9,
+    1.6,
+    -2.6
+   ],
+   "mat": "edge"
   },
   {
    "id": "rFoupB",
@@ -49548,7 +49809,7 @@
     1.6
    ],
    "pos": [
-    762.6,
+    760,
     1.35,
     2.6
    ],
@@ -49564,7 +49825,7 @@
     0.06
    ],
    "pos": [
-    762.6,
+    760,
     0.65,
     1.8
    ],
@@ -49580,7 +49841,7 @@
     0.06
    ],
    "pos": [
-    762.6,
+    760,
     0.65,
     3.4
    ],
@@ -49596,7 +49857,7 @@
     0.06
    ],
    "pos": [
-    762.6,
+    760,
     2.05,
     1.8
    ],
@@ -49612,14 +49873,14 @@
     0.06
    ],
    "pos": [
-    762.6,
+    760,
     2.05,
     3.4
    ],
    "mat": "edge"
   },
   {
-   "id": "rCrateBEy761.80000000000011.8",
+   "id": "rCrateBEy759.21.8",
    "layer": "rCrate",
    "shape": "box",
    "size": [
@@ -49628,14 +49889,14 @@
     0.06
    ],
    "pos": [
-    761.8,
+    759.2,
     1.35,
     1.8
    ],
    "mat": "edge"
   },
   {
-   "id": "rCrateBEy761.80000000000013.4000000000000004",
+   "id": "rCrateBEy759.23.4000000000000004",
    "layer": "rCrate",
    "shape": "box",
    "size": [
@@ -49644,14 +49905,14 @@
     0.06
    ],
    "pos": [
-    761.8,
+    759.2,
     1.35,
     3.4
    ],
    "mat": "edge"
   },
   {
-   "id": "rCrateBEy763.41.8",
+   "id": "rCrateBEy760.81.8",
    "layer": "rCrate",
    "shape": "box",
    "size": [
@@ -49660,14 +49921,14 @@
     0.06
    ],
    "pos": [
-    763.4,
+    760.8,
     1.35,
     1.8
    ],
    "mat": "edge"
   },
   {
-   "id": "rCrateBEy763.43.4000000000000004",
+   "id": "rCrateBEy760.83.4000000000000004",
    "layer": "rCrate",
    "shape": "box",
    "size": [
@@ -49676,14 +49937,14 @@
     0.06
    ],
    "pos": [
-    763.4,
+    760.8,
     1.35,
     3.4
    ],
    "mat": "edge"
   },
   {
-   "id": "rCrateBEz761.80000000000010.65",
+   "id": "rCrateBEz759.20.65",
    "layer": "rCrate",
    "shape": "box",
    "size": [
@@ -49692,14 +49953,14 @@
     1.6
    ],
    "pos": [
-    761.8,
+    759.2,
     0.65,
     2.6
    ],
    "mat": "edge"
   },
   {
-   "id": "rCrateBEz761.80000000000012.05",
+   "id": "rCrateBEz759.22.05",
    "layer": "rCrate",
    "shape": "box",
    "size": [
@@ -49708,14 +49969,14 @@
     1.6
    ],
    "pos": [
-    761.8,
+    759.2,
     2.05,
     2.6
    ],
    "mat": "edge"
   },
   {
-   "id": "rCrateBEz763.40.65",
+   "id": "rCrateBEz760.80.65",
    "layer": "rCrate",
    "shape": "box",
    "size": [
@@ -49724,14 +49985,14 @@
     1.6
    ],
    "pos": [
-    763.4,
+    760.8,
     0.65,
     2.6
    ],
    "mat": "edge"
   },
   {
-   "id": "rCrateBEz763.42.05",
+   "id": "rCrateBEz760.82.05",
    "layer": "rCrate",
    "shape": "box",
    "size": [
@@ -49740,7 +50001,7 @@
     1.6
    ],
    "pos": [
-    763.4,
+    760.8,
     2.05,
     2.6
    ],
@@ -49756,25 +50017,617 @@
     1.64
    ],
    "pos": [
-    762.6,
+    760,
     1.35,
     2.6
    ],
    "mat": "crateD"
   },
   {
+   "id": "rNum0b",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    758,
+    0.69,
+    -2.725
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum0c",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    758,
+    0.69,
+    -2.275
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum1a",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    760.375,
+    0.69,
+    -2.95
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum1b",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    760.6,
+    0.69,
+    -2.725
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum1g",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    760.375,
+    0.69,
+    -2.5
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum1e",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    760.15,
+    0.69,
+    -2.275
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum1d",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    760.375,
+    0.69,
+    -2.05
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum2a",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    762.975,
+    0.69,
+    -2.95
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum2b",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    763.2,
+    0.69,
+    -2.725
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum2g",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    762.975,
+    0.69,
+    -2.5
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum2c",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    763.2,
+    0.69,
+    -2.275
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum2d",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    762.975,
+    0.69,
+    -2.05
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum3f",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    762.75,
+    0.69,
+    -0.125
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum3g",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    762.975,
+    0.69,
+    0.1
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum3b",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    763.2,
+    0.69,
+    -0.125
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum3c",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    763.2,
+    0.69,
+    0.325
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum4a",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    760.375,
+    0.69,
+    -0.35
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum4f",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    760.15,
+    0.69,
+    -0.125
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum4g",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    760.375,
+    0.69,
+    0.1
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum4c",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    760.6,
+    0.69,
+    0.325
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum4d",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    760.375,
+    0.69,
+    0.55
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum5a",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    757.775,
+    0.69,
+    -0.35
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum5f",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    757.55,
+    0.69,
+    -0.125
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum5g",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    757.775,
+    0.69,
+    0.1
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum5e",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    757.55,
+    0.69,
+    0.325
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum5d",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    757.775,
+    0.69,
+    0.55
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum5c",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    758,
+    0.69,
+    0.325
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum6a",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    757.775,
+    0.69,
+    2.25
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum6b",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    758,
+    0.69,
+    2.475
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum6c",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    758,
+    0.69,
+    2.925
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum7a",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    760.375,
+    0.69,
+    2.25
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum7b",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    760.6,
+    0.69,
+    2.475
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum7c",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    760.6,
+    0.69,
+    2.925
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum7d",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    760.375,
+    0.69,
+    3.15
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum7e",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    760.15,
+    0.69,
+    2.925
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum7f",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.1,
+    0.04,
+    0.55
+   ],
+   "pos": [
+    760.15,
+    0.69,
+    2.475
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "rNum7g",
+   "layer": "rBase",
+   "shape": "box",
+   "size": [
+    0.55,
+    0.04,
+    0.1
+   ],
+   "pos": [
+    760.375,
+    0.69,
+    2.7
+   ],
+   "mat": "dark"
+  },
+  {
    "id": "rSvcB",
    "layer": "rSvc",
    "shape": "box",
    "size": [
-    4.4,
-    4.2,
-    5.2
+    3.1,
+    2.9,
+    3.6
    ],
    "pos": [
-    767.4,
-    2.1,
-    1
+    765.8,
+    1.45,
+    0.2
    ],
    "mat": "mach"
   },
@@ -49783,206 +50636,248 @@
    "layer": "rSvc",
    "shape": "box",
    "size": [
-    4.4,
+    3.1,
     0.06,
     0.06
    ],
    "pos": [
-    767.4,
+    765.8,
     0,
     -1.6
    ],
    "mat": "edge"
   },
   {
-   "id": "rSvcBEx03.6",
+   "id": "rSvcBEx02",
    "layer": "rSvc",
    "shape": "box",
    "size": [
-    4.4,
+    3.1,
     0.06,
     0.06
    ],
    "pos": [
-    767.4,
+    765.8,
     0,
-    3.6
+    2
    ],
    "mat": "edge"
   },
   {
-   "id": "rSvcBEx4.2-1.6",
+   "id": "rSvcBEx2.9-1.6",
    "layer": "rSvc",
    "shape": "box",
    "size": [
-    4.4,
+    3.1,
     0.06,
     0.06
    ],
    "pos": [
-    767.4,
-    4.2,
+    765.8,
+    2.9,
     -1.6
    ],
    "mat": "edge"
   },
   {
-   "id": "rSvcBEx4.23.6",
+   "id": "rSvcBEx2.92",
    "layer": "rSvc",
    "shape": "box",
    "size": [
-    4.4,
+    3.1,
     0.06,
     0.06
    ],
    "pos": [
-    767.4,
-    4.2,
-    3.6
+    765.8,
+    2.9,
+    2
    ],
    "mat": "edge"
   },
   {
-   "id": "rSvcBEy765.1999999999999-1.6",
+   "id": "rSvcBEy764.25-1.6",
    "layer": "rSvc",
    "shape": "box",
    "size": [
     0.06,
-    4.2,
+    2.9,
     0.06
    ],
    "pos": [
-    765.2,
-    2.1,
+    764.25,
+    1.45,
     -1.6
    ],
    "mat": "edge"
   },
   {
-   "id": "rSvcBEy765.19999999999993.6",
+   "id": "rSvcBEy764.252",
    "layer": "rSvc",
    "shape": "box",
    "size": [
     0.06,
-    4.2,
+    2.9,
     0.06
    ],
    "pos": [
-    765.2,
-    2.1,
-    3.6
+    764.25,
+    1.45,
+    2
    ],
    "mat": "edge"
   },
   {
-   "id": "rSvcBEy769.6-1.6",
+   "id": "rSvcBEy767.3499999999999-1.6",
    "layer": "rSvc",
    "shape": "box",
    "size": [
     0.06,
-    4.2,
+    2.9,
     0.06
    ],
    "pos": [
-    769.6,
-    2.1,
+    767.35,
+    1.45,
     -1.6
    ],
    "mat": "edge"
   },
   {
-   "id": "rSvcBEy769.63.6",
+   "id": "rSvcBEy767.34999999999992",
    "layer": "rSvc",
    "shape": "box",
    "size": [
     0.06,
-    4.2,
+    2.9,
     0.06
    ],
    "pos": [
-    769.6,
-    2.1,
+    767.35,
+    1.45,
+    2
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rSvcBEz764.250",
+   "layer": "rSvc",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
     3.6
    ],
-   "mat": "edge"
-  },
-  {
-   "id": "rSvcBEz765.19999999999990",
-   "layer": "rSvc",
-   "shape": "box",
-   "size": [
-    0.06,
-    0.06,
-    5.2
-   ],
    "pos": [
-    765.2,
+    764.25,
     0,
-    1
+    0.2
    ],
    "mat": "edge"
   },
   {
-   "id": "rSvcBEz765.19999999999994.2",
+   "id": "rSvcBEz764.252.9",
    "layer": "rSvc",
    "shape": "box",
    "size": [
     0.06,
     0.06,
-    5.2
+    3.6
    ],
    "pos": [
-    765.2,
-    4.2,
-    1
+    764.25,
+    2.9,
+    0.2
    ],
    "mat": "edge"
   },
   {
-   "id": "rSvcBEz769.60",
+   "id": "rSvcBEz767.34999999999990",
    "layer": "rSvc",
    "shape": "box",
    "size": [
     0.06,
     0.06,
-    5.2
+    3.6
    ],
    "pos": [
-    769.6,
+    767.35,
     0,
-    1
+    0.2
    ],
    "mat": "edge"
   },
   {
-   "id": "rSvcBEz769.64.2",
+   "id": "rSvcBEz767.34999999999992.9",
    "layer": "rSvc",
    "shape": "box",
    "size": [
     0.06,
     0.06,
-    5.2
+    3.6
    ],
    "pos": [
-    769.6,
-    4.2,
-    1
+    767.35,
+    2.9,
+    0.2
    ],
    "mat": "edge"
+  },
+  {
+   "id": "rSvcR-1",
+   "layer": "rSvc",
+   "shape": "box",
+   "size": [
+    1.891,
+    0.16,
+    3.9
+   ],
+   "rot": [
+    0,
+    0,
+    32
+   ],
+   "pos": [
+    765.025,
+    3.396,
+    0.2
+   ],
+   "mat": "cabR"
+  },
+  {
+   "id": "rSvcR1",
+   "layer": "rSvc",
+   "shape": "box",
+   "size": [
+    1.891,
+    0.16,
+    3.9
+   ],
+   "rot": [
+    0,
+    0,
+    -32
+   ],
+   "pos": [
+    766.575,
+    3.396,
+    0.2
+   ],
+   "mat": "cabR"
   },
   {
    "id": "rSvcD",
    "layer": "rSvc",
    "shape": "box",
    "size": [
-    0.06,
-    1.8,
-    1.8
+    1.2,
+    1.4,
+    0.06
    ],
    "pos": [
-    765.17,
-    1.2,
-    2.6
+    765.3,
+    1,
+    2.03
    ],
    "mat": "machD"
   },
@@ -49991,14 +50886,14 @@
    "layer": "rSvc",
    "shape": "box",
    "size": [
-    3.6,
-    0.8,
-    0.2
+    2.4,
+    0.6,
+    0.08
    ],
    "pos": [
-    767.4,
-    4.6,
-    1
+    765.8,
+    2.25,
+    2.04
    ],
    "mat": "svcA"
   },
@@ -50007,9 +50902,9 @@
    "layer": "rSvc",
    "shape": "box",
    "size": [
-    0.04,
-    0.6,
-    0.8
+    0.5,
+    0.5,
+    0.04
    ],
    "pos": [
     0,
@@ -50018,20 +50913,1498 @@
    ],
    "at": [
     [
-     765.18,
-     3.1,
-     -0.8
-    ],
-    [
-     765.18,
-     3.1,
-     0.4
-    ],
-    [
-     765.18,
-     3.1,
-     1.6
+     766.65,
+     1,
+     2.03
     ]
+   ],
+   "mat": "screen"
+  },
+  {
+   "id": "rSvcW2",
+   "layer": "rSvc",
+   "shape": "box",
+   "size": [
+    0.04,
+    0.5,
+    0.6
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     767.38,
+     1,
+     -0.6
+    ],
+    [
+     767.38,
+     1,
+     1
+    ],
+    [
+     767.38,
+     2,
+     -0.6
+    ],
+    [
+     767.38,
+     2,
+     1
+    ]
+   ],
+   "mat": "screen"
+  },
+  {
+   "id": "rSvcE",
+   "layer": "rSvc",
+   "shape": "box",
+   "size": [
+    1.6,
+    0.1,
+    0.45
+   ],
+   "pos": [
+    765.3,
+    1.77,
+    2.225
+   ],
+   "mat": "cabR"
+  },
+  {
+   "id": "rSvcF",
+   "layer": "rSvc",
+   "shape": "box",
+   "size": [
+    3.3,
+    0.15,
+    3.8
+   ],
+   "pos": [
+    765.8,
+    0.075,
+    0.2
+   ],
+   "mat": "steel2"
+  },
+  {
+   "id": "rBeltB",
+   "layer": "rBelt",
+   "shape": "box",
+   "size": [
+    5.8,
+    0.2,
+    1
+   ],
+   "pos": [
+    768.9,
+    0.4,
+    2.9
+   ],
+   "mat": "machD"
+  },
+  {
+   "id": "rBeltBEx0.32.4",
+   "layer": "rBelt",
+   "shape": "box",
+   "size": [
+    5.8,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    768.9,
+    0.3,
+    2.4
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rBeltBEx0.33.4000000000000004",
+   "layer": "rBelt",
+   "shape": "box",
+   "size": [
+    5.8,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    768.9,
+    0.3,
+    3.4
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rBeltBEx0.52.4",
+   "layer": "rBelt",
+   "shape": "box",
+   "size": [
+    5.8,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    768.9,
+    0.5,
+    2.4
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rBeltBEx0.53.4000000000000004",
+   "layer": "rBelt",
+   "shape": "box",
+   "size": [
+    5.8,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    768.9,
+    0.5,
+    3.4
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rBeltBEy7662.4",
+   "layer": "rBelt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.2,
+    0.06
+   ],
+   "pos": [
+    766,
+    0.4,
+    2.4
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rBeltBEy7663.4000000000000004",
+   "layer": "rBelt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.2,
+    0.06
+   ],
+   "pos": [
+    766,
+    0.4,
+    3.4
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rBeltBEy771.82.4",
+   "layer": "rBelt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.2,
+    0.06
+   ],
+   "pos": [
+    771.8,
+    0.4,
+    2.4
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rBeltBEy771.83.4000000000000004",
+   "layer": "rBelt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.2,
+    0.06
+   ],
+   "pos": [
+    771.8,
+    0.4,
+    3.4
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rBeltBEz7660.3",
+   "layer": "rBelt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    1
+   ],
+   "pos": [
+    766,
+    0.3,
+    2.9
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rBeltBEz7660.5",
+   "layer": "rBelt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    1
+   ],
+   "pos": [
+    766,
+    0.5,
+    2.9
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rBeltBEz771.80.3",
+   "layer": "rBelt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    1
+   ],
+   "pos": [
+    771.8,
+    0.3,
+    2.9
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "rBeltBEz771.80.5",
+   "layer": "rBelt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    1
+   ],
+   "pos": [
+    771.8,
+    0.5,
+    2.9
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tCaseB",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.22,
+    7.2
+   ],
+   "pos": [
+    800,
+    0.11,
+    0
+   ],
+   "mat": "phoneC"
+  },
+  {
+   "id": "tCaseBEx0-3.6",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0,
+    -3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tCaseBEx03.6",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0,
+    3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tCaseBEx0.22-3.6",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.22,
+    -3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tCaseBEx0.223.6",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.22,
+    3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tCaseBEy798.25-3.6",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.22,
+    0.06
+   ],
+   "pos": [
+    798.25,
+    0.11,
+    -3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tCaseBEy798.253.6",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.22,
+    0.06
+   ],
+   "pos": [
+    798.25,
+    0.11,
+    3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tCaseBEy801.75-3.6",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.22,
+    0.06
+   ],
+   "pos": [
+    801.75,
+    0.11,
+    -3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tCaseBEy801.753.6",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.22,
+    0.06
+   ],
+   "pos": [
+    801.75,
+    0.11,
+    3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tCaseBEz798.250",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    7.2
+   ],
+   "pos": [
+    798.25,
+    0,
+    0
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tCaseBEz798.250.22",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    7.2
+   ],
+   "pos": [
+    798.25,
+    0.22,
+    0
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tCaseBEz801.750",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    7.2
+   ],
+   "pos": [
+    801.75,
+    0,
+    0
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tCaseBEz801.750.22",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    7.2
+   ],
+   "pos": [
+    801.75,
+    0.22,
+    0
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tRim-1.75-3.6",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.53,
+    0.12
+   ],
+   "pos": [
+    800,
+    0.485,
+    -3.54
+   ],
+   "mat": "phoneC"
+  },
+  {
+   "id": "tRim-1.753.48",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.53,
+    0.12
+   ],
+   "pos": [
+    800,
+    0.485,
+    3.54
+   ],
+   "mat": "phoneC"
+  },
+  {
+   "id": "tRim-1.75-3.6",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.53,
+    7.2
+   ],
+   "pos": [
+    798.31,
+    0.485,
+    0
+   ],
+   "mat": "phoneC"
+  },
+  {
+   "id": "tRim1.63-3.6",
+   "layer": "tCase",
+   "shape": "box",
+   "size": [
+    0.12,
+    0.53,
+    7.2
+   ],
+   "pos": [
+    801.69,
+    0.485,
+    0
+   ],
+   "mat": "phoneC"
+  },
+  {
+   "id": "tBoardB",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    3,
+    0.1,
+    2.7
+   ],
+   "pos": [
+    800,
+    0.35,
+    -1.95
+   ],
+   "mat": "pcbG"
+  },
+  {
+   "id": "tBoardBEx0.3-3.3",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    3,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.3,
+    -3.3
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBoardBEx0.3-0.6",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    3,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.3,
+    -0.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBoardBEx0.4-3.3",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    3,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.4,
+    -3.3
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBoardBEx0.4-0.6",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    3,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.4,
+    -0.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBoardBEy798.5-3.3",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.1,
+    0.06
+   ],
+   "pos": [
+    798.5,
+    0.35,
+    -3.3
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBoardBEy798.5-0.6",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.1,
+    0.06
+   ],
+   "pos": [
+    798.5,
+    0.35,
+    -0.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBoardBEy801.5-3.3",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.1,
+    0.06
+   ],
+   "pos": [
+    801.5,
+    0.35,
+    -3.3
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBoardBEy801.5-0.6",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.1,
+    0.06
+   ],
+   "pos": [
+    801.5,
+    0.35,
+    -0.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBoardBEz798.50.3",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    2.7
+   ],
+   "pos": [
+    798.5,
+    0.3,
+    -1.95
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBoardBEz798.50.4",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    2.7
+   ],
+   "pos": [
+    798.5,
+    0.4,
+    -1.95
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBoardBEz801.50.3",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    2.7
+   ],
+   "pos": [
+    801.5,
+    0.3,
+    -1.95
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBoardBEz801.50.4",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    2.7
+   ],
+   "pos": [
+    801.5,
+    0.4,
+    -1.95
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tIc",
+   "layer": "tBoard",
+   "shape": "box",
+   "size": [
+    0.45,
+    0.1,
+    0.35
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "at": [
+    [
+     799.05,
+     0.45,
+     -1.1
+    ],
+    [
+     800.95,
+     0.45,
+     -1.1
+    ],
+    [
+     800.95,
+     0.45,
+     -2.9
+    ],
+    [
+     799.05,
+     0.45,
+     -2.9
+    ]
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tCam",
+   "layer": "tBoard",
+   "shape": "cyl",
+   "size": [
+    0.32,
+    0.22
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "pos": [
+    799,
+    0.51,
+    -3
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tSoCB",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.18,
+    1.1
+   ],
+   "pos": [
+    800,
+    0.49,
+    -2
+   ],
+   "mat": "dark"
+  },
+  {
+   "id": "tSoCBEx0.4-2.55",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.4,
+    -2.55
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tSoCBEx0.4-1.45",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.4,
+    -1.45
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tSoCBEx0.58-2.55",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.58,
+    -2.55
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tSoCBEx0.58-1.45",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    1.1,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.58,
+    -1.45
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tSoCBEy799.45-2.55",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.18,
+    0.06
+   ],
+   "pos": [
+    799.45,
+    0.49,
+    -2.55
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tSoCBEy799.45-1.45",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.18,
+    0.06
+   ],
+   "pos": [
+    799.45,
+    0.49,
+    -1.45
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tSoCBEy800.55-2.55",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.18,
+    0.06
+   ],
+   "pos": [
+    800.55,
+    0.49,
+    -2.55
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tSoCBEy800.55-1.45",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.18,
+    0.06
+   ],
+   "pos": [
+    800.55,
+    0.49,
+    -1.45
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tSoCBEz799.450.4",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    1.1
+   ],
+   "pos": [
+    799.45,
+    0.4,
+    -2
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tSoCBEz799.450.58",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    1.1
+   ],
+   "pos": [
+    799.45,
+    0.58,
+    -2
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tSoCBEz800.550.4",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    1.1
+   ],
+   "pos": [
+    800.55,
+    0.4,
+    -2
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tSoCBEz800.550.58",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    1.1
+   ],
+   "pos": [
+    800.55,
+    0.58,
+    -2
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tSoCT",
+   "layer": "tSoC",
+   "shape": "box",
+   "size": [
+    0.76,
+    0.02,
+    0.76
+   ],
+   "pos": [
+    800,
+    0.59,
+    -2
+   ],
+   "mat": "gold"
+  },
+  {
+   "id": "tBattB",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.32,
+    3.6
+   ],
+   "pos": [
+    800,
+    0.46,
+    1.5
+   ],
+   "mat": "battC"
+  },
+  {
+   "id": "tBattBEx0.3-0.3",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.3,
+    -0.3
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBattBEx0.33.3",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.3,
+    3.3
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBattBEx0.62-0.3",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.62,
+    -0.3
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBattBEx0.623.3",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    2.9,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.62,
+    3.3
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBattBEy798.55-0.3",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.32,
+    0.06
+   ],
+   "pos": [
+    798.55,
+    0.46,
+    -0.3
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBattBEy798.553.3",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.32,
+    0.06
+   ],
+   "pos": [
+    798.55,
+    0.46,
+    3.3
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBattBEy801.45-0.3",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.32,
+    0.06
+   ],
+   "pos": [
+    801.45,
+    0.46,
+    -0.3
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBattBEy801.453.3",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.32,
+    0.06
+   ],
+   "pos": [
+    801.45,
+    0.46,
+    3.3
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBattBEz798.550.3",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    3.6
+   ],
+   "pos": [
+    798.55,
+    0.3,
+    1.5
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBattBEz798.550.62",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    3.6
+   ],
+   "pos": [
+    798.55,
+    0.62,
+    1.5
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBattBEz801.450.3",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    3.6
+   ],
+   "pos": [
+    801.45,
+    0.3,
+    1.5
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBattBEz801.450.62",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    3.6
+   ],
+   "pos": [
+    801.45,
+    0.62,
+    1.5
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tBattL",
+   "layer": "tBatt",
+   "shape": "box",
+   "size": [
+    1.8,
+    0.02,
+    1.8
+   ],
+   "pos": [
+    800,
+    0.63,
+    1.5
+   ],
+   "mat": "svcA"
+  },
+  {
+   "id": "tScrG",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.13,
+    7.2
+   ],
+   "pos": [
+    800,
+    0.815,
+    0
+   ],
+   "mat": "dispC"
+  },
+  {
+   "id": "tScrGEx0.75-3.6",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.75,
+    -3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tScrGEx0.753.6",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.75,
+    3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tScrGEx0.88-3.6",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.88,
+    -3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tScrGEx0.883.6",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    3.5,
+    0.06,
+    0.06
+   ],
+   "pos": [
+    800,
+    0.88,
+    3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tScrGEy798.25-3.6",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.13,
+    0.06
+   ],
+   "pos": [
+    798.25,
+    0.815,
+    -3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tScrGEy798.253.6",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.13,
+    0.06
+   ],
+   "pos": [
+    798.25,
+    0.815,
+    3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tScrGEy801.75-3.6",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.13,
+    0.06
+   ],
+   "pos": [
+    801.75,
+    0.815,
+    -3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tScrGEy801.753.6",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.13,
+    0.06
+   ],
+   "pos": [
+    801.75,
+    0.815,
+    3.6
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tScrGEz798.250.75",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    7.2
+   ],
+   "pos": [
+    798.25,
+    0.75,
+    0
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tScrGEz798.250.88",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    7.2
+   ],
+   "pos": [
+    798.25,
+    0.88,
+    0
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tScrGEz801.750.75",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    7.2
+   ],
+   "pos": [
+    801.75,
+    0.75,
+    0
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tScrGEz801.750.88",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    0.06,
+    0.06,
+    7.2
+   ],
+   "pos": [
+    801.75,
+    0.88,
+    0
+   ],
+   "mat": "edge"
+  },
+  {
+   "id": "tScrD",
+   "layer": "tScreen",
+   "shape": "box",
+   "size": [
+    3.26,
+    0.02,
+    6.7
+   ],
+   "pos": [
+    800,
+    0.89,
+    0
    ],
    "mat": "screen"
   }
@@ -50560,9 +52933,9 @@
   "rSvc": {
    "layer": "rSvc",
    "p": [
-    767.4,
-    5,
-    1
+    765.8,
+    2.55,
+    2
    ],
    "dx": 0,
    "dy": -90
@@ -50576,6 +52949,46 @@
    ],
    "dx": 0,
    "dy": -90
+  },
+  "tScreen": {
+   "layer": "tScreen",
+   "p": [
+    798.25,
+    0.9,
+    0
+   ],
+   "dx": -60,
+   "dy": 0
+  },
+  "tSoC": {
+   "layer": "tSoC",
+   "p": [
+    799.45,
+    0.6,
+    -2
+   ],
+   "dx": -60,
+   "dy": 0
+  },
+  "tBatt": {
+   "layer": "tBatt",
+   "p": [
+    798.55,
+    0.6,
+    1.5
+   ],
+   "dx": -60,
+   "dy": 0
+  },
+  "tBoard": {
+   "layer": "tBoard",
+   "p": [
+    798.5,
+    0.4,
+    -0.9
+   ],
+   "dx": -60,
+   "dy": 0
   },
   "aChip": {
    "layer": "aChip",
@@ -53535,7 +55948,8 @@
   "rWinGlow": {
    "type": "pulse",
    "parts": [
-    "rSvcW"
+    "rSvcW",
+    "rSvcW2"
    ],
    "color": "screen",
    "glow": 1.6,
@@ -53615,11 +56029,6 @@
      760,
      0.75,
      2.6
-    ],
-    [
-     762.6,
-     0.75,
-     2.6
     ]
    ],
    "n": 9,
@@ -53629,27 +56038,122 @@
    "color": "seam",
    "track": false
   },
-  "rOut": {
+  "rRun": {
    "type": "flow",
-   "layer": "rSvc",
+   "layer": "rBase",
    "path": [
     [
-     767.9,
-     0.6,
-     3.7
+     757.4,
+     0.9,
+     -2.6
     ],
     [
-     767.9,
-     0.6,
-     8
+     760,
+     0.9,
+     -2.6
+    ],
+    [
+     762.6,
+     0.9,
+     -2.6
+    ],
+    [
+     762.6,
+     0.9,
+     0
+    ],
+    [
+     760,
+     0.9,
+     0
+    ],
+    [
+     757.4,
+     0.9,
+     0
+    ],
+    [
+     757.4,
+     0.9,
+     2.6
+    ],
+    [
+     760,
+     0.9,
+     2.6
     ]
    ],
-   "n": 6,
-   "size": 0.32,
+   "n": 1,
+   "size": 0.42,
    "shape": "dot",
-   "rate": 0.6,
+   "rate": 0.9,
+   "color": "svcA",
+   "track": false
+  },
+  "rIn": {
+   "type": "flow",
+   "layer": "rBase",
+   "path": [
+    [
+     760.9,
+     0.8,
+     2.6
+    ],
+    [
+     765,
+     0.8,
+     2.6
+    ]
+   ],
+   "n": 3,
+   "size": 0.42,
+   "shape": "arrow",
+   "rate": 0.7,
+   "color": "svcA",
+   "track": false
+  },
+  "rOut": {
+   "type": "flow",
+   "layer": "rBelt",
+   "path": [
+    [
+     765.6999999999999,
+     0.75,
+     2.9
+    ],
+    [
+     771.5999999999999,
+     0.75,
+     2.9
+    ]
+   ],
+   "n": 5,
+   "size": 0.34,
+   "shape": "dot",
+   "rate": 0.35,
    "color": "lampG",
    "track": false
+  },
+  "tSoCGlow": {
+   "type": "pulse",
+   "parts": [
+    "tSoCB",
+    "tSoCT"
+   ],
+   "color": "lampY",
+   "glow": 2,
+   "freq": 1.6,
+   "halo": 2.2
+  },
+  "tScrOn": {
+   "type": "pulse",
+   "parts": [
+    "tScrD"
+   ],
+   "color": "screen",
+   "glow": 1.4,
+   "freq": 0.8,
+   "halo": 1.2
   }
  },
  "pose": {
@@ -54201,21 +56705,28 @@
     [
      760,
      2.6
-    ],
-    [
-     762.6,
-     2.6
     ]
    ],
    "STEP": 2.6,
-   "SVX": 767.4,
-   "SVZ": 1,
+   "SVX": 765.8,
+   "SVZ": 0.2,
+   "SVW": 1.55,
+   "DOORX": 765.3,
    "CAM": {
     "x": 762,
     "y": 2,
     "z": 0,
     "d": 34,
     "elev": 40
+   }
+  },
+  "T": {
+   "X": 800,
+   "EXPLODE": {
+    "tScreen": 3.4,
+    "tBatt": 2,
+    "tBoard": 1,
+    "tSoC": 1
    }
   }
  }
