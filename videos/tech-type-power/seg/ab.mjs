@@ -209,7 +209,7 @@ const stationC = () => {
   PIPEA("cRis", "cRiser", [p(-2.0, RY + 1.1), p(-2.0, RY + 0.7), p(RX, RY + 0.7), p(RX, 2.2 - 0.25)], 0.22, "abPipe");
   actions.cRiserPipe = { type: "flow", layer: "cRiser", path: [p(-2.0, RY + 1.15), p(-2.0, RY + 0.7), p(RX, RY + 0.7), p(RX, 2.2)], n: 10, size: 0.16, shape: "dot", rate: 0.35, color: "abWaterC", track: false, trail: 2, trailGap: 0.02, trailColor: "abWaterC" };
   for (const [id, L, path] of pipes) actions[id] = { type: "flow", layer: L, path, n: 7, size: 0.16, shape: "dot", rate: 0.5, color: "abWaterC", track: false, trail: 2, trailGap: 0.03, trailColor: "abWaterC" };
-  actions.cTankOn = { type: "pulse", parts: ["cTankW"], color: "#8FD0FF", glow: 0.7, freq: 0.8, halo: 1.6 };
+  actions.cTankOn = { type: "pulse", parts: ["cTankSf"], color: "#8FD0FF", glow: 0.8, freq: 0.8, halo: 0.8 };   // r5 自查：整桶發亮會把水洗白，只讓水面線亮
   info.C = { X, CY: 7.0, RY };
   Object.assign(anchors, {
     cTank: A("cTank", p(-0.7, RY + 3.71, 1.2), 0, -90),
