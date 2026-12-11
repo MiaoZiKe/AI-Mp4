@@ -90,3 +90,11 @@
     - 2D 卡 s7／s8／s10 加高到 y1032 h364（裝零件表／電路小圖／分層示意）。
     - 抽幀：Actions tech-checks run #145（https://github.com/MiaoZiKe/ai-mp4/actions/runs/48753210145，sha 9eebc27 相符、gates 全過）→ out-preview/tech-type-mcu/EF/r1/frames（23 幀＋sheet.png）。自看：車整台入鏡、光子不碰頁首、片尾卡回覆 f1652 起完整停到 f1701。
     - 關卡：validate 0 error、layout-check 0 error（步調：s7 1 鏡 5.67 秒；s8 1 鏡 2.97 秒；s10 1 鏡 5.73 秒、標籤最短 2.00 秒）、card-overlap 0、label-object-check 0／0／0、--gap 0 段、--pipes 0、hook-gate 過、preflight(tts) 過。
+- 配音第 1 抽（12-11 17:29 台北，配音與有聲預覽工程；主控核准開錄一抽）：
+  - 自查：videos/tech-type-mcu/voice-ack.md（配音規範 v1 逐條）；說明句 profile tech-b（＝金手指第三版 TECH_B_LINE）、Iapetus、整支一次請求、`tts-pitch-take.sh --max=1`、錄前 tts-budget --need 1 過。
+  - 原檔：videos/tech-type-mcu/take/take-20261211-093108-f0137.9-reject1.orig.wav（48.53 秒；tts-pitch.json 記 reject1＝asr-gate 擋，照規範只記錄、不自判再抽，要重配等 Andy）。
+  - 參考數值（不擋）：f0 中位 137.9 Hz、IQR 7.14 半音、10–90% 13.97 半音；捲舌 1/18（5.6%）只有 s5「驟」21.27 秒念偏、「上」0 次念偏；ㄔ 重心 5222 Hz；音色 95% 截止 5848／重心 1044／4–8 kHz 9.16%。
+  - asr-gate（重切後）：s1 23%（「一」0.55 秒、「衣」2.73 秒解不出）、s8 25%（「一」36.19／37.87 秒）、s11 連續 3 字（「M C U」48.35–48.75 秒，解成 msyu）擋；s2 21% 貼線；其餘過。疑似模型對「一」與英文字母解碼弱，需人耳。數值檔 take/asr-gate-1.json、voice-gate-1.json、voice-measure-1.json。
+  - post：`make-tech.sh --dry --take=out/tech-type-mcu-take-reject-1.wav --atempo=1.00`（run-v8.sh post 第一步 genscript 因舊時間軸擋住，改直接跑 make-tech 再 genscript）→ 時間軸 58.33 秒、1750 幀（742cdf3）。
+  - 關卡：pace v9p 換幕 1.10–1.17 秒（中位 1.13）、含停頓 3.51 字／秒（只記錄）；layout-check 步調最短鏡頭 2.53 秒（s6）、最短標籤 1.57 秒＝s5「ADC 轉數位」47 幀 ✖（1 error，seg/cd.py 標籤 SN→s6:start，配音後 sense 落在 s5 尾，屬段 C／D，本室不改；建議延到 s6:start+13 或提早起）；其餘標籤最短 2.00 秒。label-object-check 0／0／0、--gap 0、--pipes 0、card-overlap 0、hook-gate 過、公司卡 3.53 秒過。
+  - s6 開閥早於水位上升：valve@748（24.93 秒）活塞 +2、落水 +4、水位第一階 +12（760）；s5 無水位上升動作（靜止低水位）。✅
