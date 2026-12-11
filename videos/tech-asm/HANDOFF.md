@@ -103,3 +103,4 @@ node scripts/three/frames-dump.mjs tech-asm <dir> 0,52,140 --scale 0.5          
   氣體粒子 depth（被實體擋住不穿畫）、內圈流線先貼晶圓再徑向往外、拿掉陶瓷襯環（粒子不穿實體）；噴淋頭翻 65° 後用反向轉動平滑翻回；外圈改白色陶瓷；爆炸鏡頭推近約 9%；2D 卡上移到 y1150（不碰角框）。
 - 12-12 r2（a688a88）：A／B 差 s11＋s12（ef.py 讀 ASM_END；A 新站 k：晶圓→面板像素→問號指向驅動晶片，s12 推近驅動晶片＋標籤）；s10 出處改「ASM 2025 投資人日簡報（公司自行估計）」、據點「ASM 官網新聞、科技新報」；s9 改琥珀脈衝；片尾卡 4.0 秒、bubbleAt 36（事件間隔 ≤4 秒）。A／B 關卡 0 error；抽幀 run 48882922081 → out-preview/tech-asm/EF/r2。右下「示意圖」碰角框屬共用 Hud.tsx（x1−24），本段不能改，請主控處理。
 - r3（662330d）：review-r2-mech 中央流線穿晶圓／晶座／軸已修（不取中央孔＋取到就報錯），粒子再打散；新關卡 videos/tech-asm/particle-solid-check.mjs（Actions 自動跑，0 不過）。抽幀 run 48885415130（#163，ci/tech-asm-cd3，gates 全過）→ out-preview/tech-asm/CD/frames（47 幀＋sheet）。
+- 12-12 CEO：無聲時間軸要「疊代到穩定」才是定版——run-v2.sh silent 只跑一輪會停在 71.03 秒且 s3 標籤不過；再跑 silent-timeline＋genscript 兩輪穩定在 77.53 秒，全部關卡＋explode-sync-check＋particle-solid-check 皆過。genscript.py 第 126 行 cue 名稱改可含大寫（gasA）。配音後以實錄時間軸為準，重跑兩支新檢查。

@@ -123,7 +123,7 @@ if os.path.exists(_tlp):
     _tl = {x["id"]: x for x in json.load(open(_tlp))["scenes"]}
     def fr(sid, a):
         if ":" in a: sid, a = a.split(":")
-        m = re.match(r"([a-z0-9]+?)([+-]\d+)*$", a); c = m.group(1); o = sum(int(x) for x in re.findall(r"[+-]\d+", a[len(c):])); t = _tl[sid]
+        m = re.match(r"([A-Za-z0-9_]+?)([+-]\d+)*$", a); c = m.group(1); o = sum(int(x) for x in re.findall(r"[+-]\d+", a[len(c):])); t = _tl[sid]
         b = {"start": t["startFrame"], "voice": t["voiceStartFrame"], "end": t["voiceEndFrame"]}.get(c)   # engine 的 end＝念完那一幀（voiceEndFrame），不是幕尾
         return (b if b is not None else next(x["frame"] for x in t["cues"] if x["id"] == c)) + o
     short = [(sc["id"], l["text"], fr(sc["id"], l["until"]) - fr(sc["id"], l["at"])) for sc in scenes for l in sc["props"].get("labels", [])]
