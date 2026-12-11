@@ -92,3 +92,12 @@
   - s1 念完 3.67 秒，原速沒有收緊。
   - asr：s4 錯字率 24%（MMS 擋，待人耳確認，見 asr-s4-note.md），其他 9 幕過。
   - 總覽 chk/final-sheet.jpg。
+
+## 12-11 試聽版 v3-preview（金手指第三版，待 Andy 確認）
+- 錄音：take/take-20261211-083621-f0122.4-reject1.orig.wav（檔名的 reject1 是腳本自動判的，只當參考）。
+  - 音高 122.4 Hz、IQR 6.47 半音（規定 ≥6.5）、捲舌念偏 5/25＝20%。
+  - voice-gate 標了音色和風險詞念偏：s4「主」21.9 秒、s5「找」31.7 秒、s5「主」31.9 秒。
+- asr 10 幕全過，沒有句首稿外音：s1「跑完」解成 paowan；s3「書桌」解成 shuzuo（桌的 zh 解成 z）。
+- 原速、每幕念完停 1.0 秒：全片 68.6 秒、2058 幀，s1 念完 3.63 秒。
+- render-chunks run 48746610914 → renders/series2:renders/tech-type-mobile.v3-preview.mp4，md5 f64c862754cfe6a19f4ff5ca9ac64dc4。
+- 撕裂幀 0；無聲 3 段各約 1.01–1.02 秒（24.6、48.4、58.1 秒，就是換幕停 1.0 秒那段）。
