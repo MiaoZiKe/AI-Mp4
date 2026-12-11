@@ -65,6 +65,8 @@
     - s4：管家整組放大下移；切入就有列游標一格一格往下掃；MCU→步驟表訊號線（按鍵後訊號點從 MCU 流到表、第 1 格打勾、游標停第 2 格）；新卡 mc-cd-btn「快洗鍵→輸入腳→MCU」＋步驟表 4 格。
     - 層：fCore（MCU＋桶／滾筒）、fValve、fPlg、fWtr（進水流，開閥那段才出現）、fW0–4（水位）、fDrv、fMot；fFallPipe 放 fCore（--pipes 不被滾筒外框擋）。
     - 關卡（ee87443，全片 56.73 秒）：hook-gate 過、validate 0 error、layout-check 0 error（s6 2 鏡最短 2.53 秒、標籤最短 2.33 秒）、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0；Actions run 48753887080（sha ee87443 相符，gates 0 個 ✖）→ out-preview/tech-type-mcu/CD（17 張＋sheet，已換新）。
+  - 12-11 CHK r2（chk/CD.md r2 段：s4 過；s6 兩項）修完（8b5b3ce＋2aa59be）：馬達路綁 motor cue（鏡一內滾筒開轉、卡片下排 PWM→馬達亮、步驟 4／4）；全停綁 STOP＝stop+12；鏡一左移讓 MCU 完整入鏡；
+    馬達路 3D 光點（fDrv）從鏡二 SH2 才跑、到 STOP 起 24 幀慢下來（flow 光點不受層隱藏影響，鏡一跑會在 MCU 下冒紫點）。關卡全 0；Actions run 48755223073（sha 2aa59be 相符，gates 0 個 ✖）→ out-preview/tech-type-mcu/CD 換新。
     - 仍為取捨：鏡一推近時 MCU 左半出畫（錶盤與上排腳在畫內）；鏡二「全停」比念「時間到就停」晚約 1.1 秒（要讓馬達路先轉過）。
 - 段 E／F（s7–s11＋片尾卡 s12，第三位建模；12-11，27cf1e1）：只改 seg/ef.*、mcu/EF.tsx。
   - 時間（無聲時間軸 56.13 秒）：s7 862–1008（fast@887 cheap@926 stby@952）、s8 1008–1121（car@1026 many@1065）、s9 1121–1234（nvt@1146 mcu@1178）、s10 1234–1392（scr@1252 dots@1291 lit@1343）、s11 1392–1570（kw@1410 send@1443 next@1488 drv@1514）、片尾卡 s12 1570–1684。動畫全部綁幕首／cue。
