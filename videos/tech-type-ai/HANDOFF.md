@@ -112,3 +112,8 @@
     ta-chat 橫條上移 4px；Hud.tsx endCard.headLogoFade（片尾卡開始 10 幀內頁首小 logo 淡出，預設不變）。s11 冷板維持原樣（審查判合理）。
     - 關卡全 0（validate、layout、card-overlap、hook-gate、label-object-check --until 1800、--gap、--pipes）、preflight(tts) 通過。
     - 靜止實測：Actions run 48718601791（1409–1795 每 5 幀，79 張）→ out-preview/tech-type-ai/F/still；本機算相鄰幀平均絕對差（0–255），＜0.5 視為沒動：s10、s11、片尾卡最長連續沒動 20 幀（1594–1614，<45 幀＝1.5 秒）。
+  - 12-11 Andy 步調（「步調過快 沒時間停留讓觀眾好好看」；#134 靠畫面停留、不放慢旁白、不改念稿）：規格與修前→修後表見 storyboard_acceptance.md「12-11 Andy 步調」。
+    - 新檢查：layout-check「步調」（鏡頭 <75 幀、每幕 >2 鏡、標籤 <60 幀、每幕 >2 張、同幕兩張同時＝error，asOf ≥2026/12/11；`props.pace` 可放寬到 ≤3 鏡／≥60 幀）；layout-check 末尾印每幕「鏡頭數／最短秒｜標籤數／最短秒」。v2 跑 59 error → 修後 0。genscript 標籤門檻 45→60 幀並加每幕 >2 張。
+    - genscript：新增 `cut_drift`（切鏡＋2 幀後長慢推＝同一鏡）；s6 拆開距離 UXK 0.7、鏡位 UY0／UY1／UD1／UE1／UDUR、s8 WDUR 可用環境變數試（預設即定案，s6 頁首空白與標籤壓件餘裕很小，改了要重跑 label-object-check 預設段與 --gap）。
+    - 關卡全 0：validate、layout-check（0 error／8 warning）、card-overlap、hook-gate、label-object-check（--until 1800、--gap、--pipes）。silent-timeline 沒跑（以 v2 timeline 為準）。
+

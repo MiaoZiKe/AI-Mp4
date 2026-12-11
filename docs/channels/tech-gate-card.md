@@ -1,5 +1,5 @@
 # 科技片門檻卡（一頁；每支開工必讀這頁，歷史細節才去翻 tech-andy-fixes.md）
-更新：2026/12/07（Andy 最後一次說明）。缺任一格，`node scripts/three/tech-preflight.mjs <slug> --stage=tts|render` 會擋。
+更新：2026/12/11（Andy：步調過快、配音修正並避免再次發生）。缺任一格，`node scripts/three/tech-preflight.mjs <slug> --stage=tts|render` 會擋。
 
 ## 開工前
 - [ ] 讀本頁；子聊天室只讀 `tech-child-brief.md`；上一支沒過的原因看 `tech-review-deductions.md` 最後 10 行。
@@ -12,9 +12,17 @@
 - [ ] 內容定案後，**先請人查證每個物件的細節**→`videos/<slug>/objects.md`（表：物件｜必畫細節｜出處；≥6 列），建模照表。
 - [ ] 設備、機械原理＝爆炸分解（沿軸拆開→逐件標名→組回）；電有電路線、風有葉片、水氣火聲有物理表現；運作動畫 ≥2 段同步旁白。
 - [ ] 片尾卡：留言關鍵字有互動效果＋想看下一集。
+- [ ] **步調（12-11 Andy：「步調過快 沒時間停留讓觀眾好好看」；靠畫面停留，不放慢旁白、不改念稿）**：
+  - 每個鏡頭 ≥2.5 秒、每幕 ≤2 鏡（爆炸圖、供電＋冷板這類三段畫面可在 `props.pace` 放寬到 ≤3 鏡、每鏡 ≥2.0 秒）——**layout-check「步調」擋**（asOf ≥2026/12/11 判 error；validate 與 tech-checks gates 都會跑到）。
+  - 標籤一次一張、每張實際播放 ≥2.0 秒、每幕 ≤2 張——**layout-check「步調」擋**（genscript 也印 ✖、結束碼 1）。
+  - 關鍵畫面（電路圖完整、管路全迴路、公司 LOGO、懸念問號）完整出現後停 ≥1.5 秒不換鏡、不加新元素——**沒有自動檢查**，genscript 時間要寫在註解裡、審片逐條核。
+  - 每 2–4 秒一個事件只算細微動態（流動、輪流亮），不得壓過停留；推拉要慢、拿掉非必要閃爍與第二層動畫——**審片人工核**。
 ## 配音（只有一條路）
-- [ ] `bash scripts/three/tts-pitch-take.sh <slug>`：Iapetus 男聲、說明 B、**110–150 Hz**、IQR ≥38、最多 3 次；語速快（v8：4.55–4.85 字/秒）。
-- [ ] asr-gate 全過；不改共用關卡、不傳音檔片段。
+- [ ] `bash scripts/three/tts-pitch-take.sh <slug>`（唯一）：Iapetus 男聲、說明 B；**音高 f0 中位 126–136 Hz**、**起伏 IQR ≥6.5 半音**、**捲舌 voice-gate 念偏 ≤10%**、**asr-gate 全過**——四項都由 tts-pitch-take.sh 每抽檢查，不過就存 reject 重抽、不挑一抽硬交。
+- [ ] **atempo ≤1.15**；語速 v8 含停頓 4.55–4.85 字/秒（pace-check）。
+- [ ] **禁用 `--allow-pitch`**（make-tech.sh 舊旗標，不准用來放行超出範圍的錄音）。
+- [ ] 不改共用關卡、不傳音檔片段。
+- 註（12-11）：make-tech.sh 自己的音高關卡仍是 115–135 Hz、pace-check v8 的 atempo 上限仍是 1.18，兩者尚未收緊到本頁數字；以本頁為準。
 ## 審查與交件
 - [ ] 渲染前獨立審片（`docs/reviews/<日期>-<slug>.md`，≥8 分）。
 - [ ] hook-gate、validate、版面、pace、asr、撕裂幀 0、無聲 >1s 0、奇偶 O。

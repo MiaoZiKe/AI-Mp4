@@ -37,6 +37,7 @@ if (asJson) console.log(JSON.stringify(res));
 else {
   const fr = (r) => (r ? `（第 ${r[0]}–${r[1]} 幀，${(r[0] / 30).toFixed(2)}–${(r[1] / 30).toFixed(2)} 秒）` : "");
   for (const i of res.issues) console.log(`${i.level === "error" ? "✖" : "⚠"} [${i.kind}] ${i.msg}${fr(i.frames)}`);
+  if (res.stats.pace) console.log("步調（鏡頭數／最短秒｜標籤數／最短秒）：" + Object.entries(res.stats.pace).map(([k, v]) => `${k} ${v.shots}／${(v.shotMin / 30).toFixed(2)}｜${v.labels}／${(v.labelMin / 30).toFixed(2)}`).join("；"));
   const ne = res.issues.filter((i) => i.level === "error").length;
   console.log(`${ne ? "✖" : "✔"} 版面檢查 ${slug}：${ne} error、${res.issues.length - ne} warning（${res.stats.frames} 幀、${res.stats.labels} 張標籤、${res.stats.overlays} 個疊層；頂端空白 ${res.stats.topBlank ?? "?"}px、底端空白 ${res.stats.bottomBlank ?? "?"}px）`);
 }

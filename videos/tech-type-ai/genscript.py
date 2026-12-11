@@ -104,6 +104,8 @@ scenes.append({"id": END, "beat": "end", "silent": True, "durationSec": 3.8, "su
 # ═════ 工具（照 tech-ic-bringup）═════
 FAR = f"{END}:start+400"
 T0 = "s1:start-40"
+def at_off(at, n):
+    m = re.match(r"^(.*?)([+-]\d+)?$", at); return f"{m.group(1)}{int(m.group(2) or 0) + n:+d}"
 def run(i, at, until=None, ramp=int(os.environ.get("TECH_RAMP", "12")), **kw):
     assert i in MODEL["actions"], ("沒有這個動作", i)
     d = {"id": i, "at": at, "ramp": ramp}
@@ -114,6 +116,9 @@ def lab(part, text, en, color, at, until, xy=None, **kw):
     d = {"part": part, "text": text, "en": en, "color": color, "at": at, "until": until, "cut": True}
     if xy: d["xy"] = xy
     d.update(kw); return d
+# 12-11 Andy 步調：一幕 ≤2 鏡、每鏡 ≥2.5 秒；切鏡（dur 1）＋2 幀後接一段長慢推＝同一鏡（layout-check「步調」量法）
+def cut_drift(at, a, b, dur):
+    return [shot(at, *a, 1), shot(at_off(at, 2), *b, dur)]
 def shot(at, x, y, d, elev, dur=30):
     return {"at": at, "dur": dur, "x": round(x, 3), "y": round(y, 3), "d": round(d, 3), "elev": elev}
 ALL_LAYERS = [l["id"] for l in MODEL["layers"]]
@@ -125,8 +130,6 @@ def sec(kind, at, until, title, tag, t=None, y=1066, h=330, **kw):
     if t is not None: d["t"] = {k: {"at": v} for k, v in t.items()}
     d.update(kw); return d
 VIS = []
-def at_off(at, n):
-    m = re.match(r"^(.*?)([+-]\d+)?$", at); return f"{m.group(1)}{int(m.group(2) or 0) + n:+d}"
 def arrive(lay, at, dur, rebound=0.06, **off):   # 片頭就在 off 位移處，沿直線移到定位（緩起緩停＋輕微回彈）
     assert lay in ALL_LAYERS, ("沒有這一層", lay)
     VIS.append(dict({"layer": lay, "at": T0, "until": at, "dur": dur}, **off))
@@ -142,9 +145,9 @@ def nxt(sid): return f"s{int(sid[1:]) + 1}:voice-3"
 def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind, at, until or nxt(sid), title, tag, t, cut=True, **{"y": 1096, "h": 300, **kw})
 
 # ── 站別時間窗：k＝s1、y＝s10（機房冷熱通道）、r 另含 s11（加速卡供電區＝下一集電源晶片）、x＝s8 前段（機櫃間光纖）、w＝s8 後段＋s9（訂製晶粒→設計稿）、r／u＝s6、r＋v＝s7、m＝s2、n＝s3、p＝s4、q＝s5 ──
-# E r1：x 光纖鏡頭到 custom+3（61 幀 ≥2.0 秒）；3D 在 custom+4 換站（hid 漸變 1 幀），2D 卡同幀換
-STA = {"k": [(T0, "s2:start")], "y": [("s10:start", "s11:start")], "x": [("s8:start", "s8:custom+3")], "w": [("s8:custom+3", "s10:start")], "m": [("s2:start", "s3:start")], "n": [("s3:start", "s4:start")], "p": [("s4:start", "s5:start")], "q": [("s5:start", "s6:start")],
-       "r": [("s6:start", "s6:hbm-2"), ("s7:start", "s7:water-13"), ("s11:start", FAR)], "u": [("s6:hbm-2", "s7:start")], "v": [("s7:water-13", "s8:start")]}
+# 12-11 步調：x 光纖鏡頭到 custom+12（≥2.5 秒）；3D 在 custom+13 換站（hid 漸變 1 幀），2D 卡同幀換；r→u 在 s7:start-122、r→v 在 s8:start-60
+STA = {"k": [(T0, "s2:start")], "y": [("s10:start", "s11:start")], "x": [("s8:start", "s8:custom+12")], "w": [("s8:custom+12", "s10:start")], "m": [("s2:start", "s3:start")], "n": [("s3:start", "s4:start")], "p": [("s4:start", "s5:start")], "q": [("s5:start", "s6:start")],
+       "r": [("s6:start", "s7:start-122"), ("s7:start", "s8:start-60"), ("s11:start", FAR)], "u": [("s7:start-122", "s7:start")], "v": [("s8:start-60", "s8:start")]}
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
         if re.match(rf"^{pre}[A-Z0-9]", l):
@@ -162,7 +165,7 @@ arrive("kCard", "s1:start-16", 30, dx=10.0)
 FAN = lambda at, until: [run("kFanSpinL", at, until, ramp=1), run("kFanSpinR", at, until, ramp=1), run("kAirInL", at, until, ramp=1), run("kAirInR", at, until, ramp=1), run("kAirOutL", at, until, ramp=1), run("kAirOutR", at, until, ramp=1)]
 KXc, KYc = K["CX"] - 1.0, K["CY"] + 2.4
 P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
- "shot": [shot("start-30", KXc + 1.0, KYc - 0.6, 49.0, 10, 1), shot("start+20", KXc + 0.8, KYc - 0.6, 48.0, 11, 50), shot("gpu-6", KXc + 1.0, KYc - 0.7, 47.0, 12, 40)],
+ "shot": cut_drift("start-30", (KXc + 1.0, KYc - 0.6, 49.0, 10), (KXc + 0.9, KYc - 0.65, 47.5, 12), 150),   # 12-11 步調：原 3 鏡（最短 0.67 秒）→ 1 鏡慢推
  "run": FAN("start-30", "s2:start") + [run("kSocGlow", "start-30", "s2:start", ramp=1), run("kSocBeat", "gpu-8", "s2:start", ramp=3), run("kAirFanL", "gpu-10", "s2:start", ramp=8), run("kAirFanR", "gpu-10", "s2:start", ramp=8)],   # CHK r1：f75 起冷風展開到整個扇面＋晶片脈衝
  "labels": [lab("kFan", "風扇吹過散熱鰭片", "Fans push air through the fins", "blue", "phone", "s1:end-2", xy=[660, 520])],
  "overlay": []}
@@ -185,7 +188,7 @@ for c in range(16):
 pop("mGrid", "s2:tenk-6", 14)
 MX_, MY_ = MM["X"], MM["Y"]
 P["s2"] = {"zoom": [{"to": "mac", "at": "start+2", "dur": 1}],   # 12-11：鉤子大字在轉場中先退（hookOut＝本 zoom），標籤接上不留頁首空白
- "shot": [shot("start", MX_, MY_ - 0.5, 44.5, 4, 1), shot("start+22", MX_ + 0.2, MY_ - 0.5, 43.5, 6, 46), shot("tenk-10", MX_, MY_ - 3.95, 69.6, 8, 22), shot("s2:end-30", MX_ + 1.5, MY_ - 3.95, 66.1, 10, 30)],
+ "shot": cut_drift("start", (MX_, MY_ - 0.5, 44.5, 4), (MX_ + 1.0, MY_ - 3.95, 67.5, 9), 130),   # 12-11 步調：原 4 鏡 → 1 鏡（近景切入，整幕慢拉遠到上萬格）
  "run": runs2 + [run("mGridGlowA", "tenk", "s3:start"), run("mGridGlowB", "tenk+6", "s3:start")],
  "labels": [lab("mC", "一格＝一串乘加", "One cell = a chain of multiply-adds", "amber", "start+10", "tenk-6", xy=[540, 330])],
  "overlay": [card("s2", "ta-mac", "乘加單元電路圖", "示意", dict({"t0": "start"}, **{f"b{k}": v for k, v in enumerate(BEATS)}, **{f"w{k}": v for k, v in enumerate(WRITES)}, mul="mul", add="add", tenk="tenk"), at="start", until="s3:start+1")]}
@@ -199,10 +202,10 @@ for q in range(N["NQ"]):
     runs3.append(run(f"{N['CORES'][q % 8]}Glow", at_off(NB[q], 10), at_off(NB[q], 40), ramp=4))
 gone("nProfArmUp", T0)   # 教授不舉手（只有放下的手）
 P["s3"] = {"zoom": [{"to": "cpu", "at": C, "dur": 1}],
- "shot": [shot("start", NX_, 2.1, 54.0, 44, 1), shot("start+50", NX_ + 0.4, 1.8, 53.0, 44, 50), shot("start+100", NX_ + 0.7, 1.4, 53.5, 43, 30)],
+ "shot": cut_drift("start", (NX_, 2.1, 54.0, 44), (NX_ + 0.5, 1.2, 53.3, 43), 140),
  "run": runs3,
- "labels": [lab("nCore", "大核心：什麼都會", "Big cores: can do anything", "amber", "cpu-4", at_off("s3:cpu", 41), xy=[540, 330]), lab("nProf", "幾位教授", "A few professors", "amber", at_off("s3:cpu", 43), "few-18", xy=[540, 330]),
-            lab("nQueue", "題目一張張排隊進", "Problems queue one by one", "amber", "few-16", "s4:start+2", xy=[540, 1280])],
+ "labels": [lab("nCore", "大核心＝幾位教授", "Big cores = a few professors", "amber", "cpu-4", "hard+2", xy=[540, 330]),   # 12-11 步調：每幕 ≤2 張、每張 ≥2 秒
+            lab("nQueue", "題目一張張排隊進", "Problems queue one by one", "amber", "hard+4", "s4:start+2", xy=[540, 1280])],
  "overlay": []}
 
 # ═════ s4：GPU 晶粒，上千小核心；操場小學生舉手與核心同步亮 ═════
@@ -217,10 +220,10 @@ for g in range(5):
         VIS.append(hid(f"pKid{g}ArmUp", prev, a, 2)); VIS.append(hid(f"pKid{g}ArmDn", a, b, 2)); prev = b
     VIS.append(hid(f"pKid{g}ArmUp", prev, FAR, 2))
 P["s4"] = {"zoom": [{"to": "gpu", "at": C, "dur": 1}],
- "shot": [shot("start", PX_, 1.2, 64.0, 44, 1), shot("start+48", PX_, 1.4, 63.0, 44, 50), shot("all-14", PX_, 1.4, 62.5, 45, 50), shot("s4:end-20", PX_ + 0.3, 1.3, 63.5, 45, 30)],
+ "shot": cut_drift("start", (PX_, 1.2, 64.0, 44), (PX_ + 0.1, 1.4, 62.8, 45), 150),
  "run": [run(f"pCoreGlow{g}", at_off("all-10", g * WAVE), "s5:start", ramp=1) for g in range(5)],
- "labels": [lab("pDie", "上千個小核心", "Thousands of small cores", "amber", "gpu+6", at_off("s4:gpu", 52), xy=[540, 330]), lab("pKidB", "一操場小學生", "A playground of kids", "amber", "kids+12", "all-12", xy=[800, 330]),
-            lab("pKidB", "舉手＝同時開工", "Hands up = all start", "amber", "all-10", "s5:start+7", xy=[700, 330])],
+ "labels": [lab("pDie", "上千核心＝小學生", "Thousands of cores = kids", "amber", "gpu+6", "all-24", xy=[540, 330]),
+            lab("pKidB", "舉手＝同時開工", "Hands up = all start", "amber", "all-22", "s5:start+10", xy=[700, 330])],
  "overlay": []}
 
 # ═════ s5：同一批題目，左排隊慢慢做、右一次清空（無數字）═════
@@ -236,9 +239,9 @@ swap("qPile", "s5:kids+5", FAR, 4)
 pop("qSweep", "s5:kids-1", 2); move("qSweep", "s5:kids", 14, dx=7.6); gone("qSweep", "s5:kids+16", 3)   # CHK r1：一次清空＝光帶橫掃
 for s in range(10): pop(f"qPR{s}", at_off("s5:kids", 2 + s), 3)
 P["s5"] = {"zoom": [{"to": "par", "at": C, "dur": 1}],
- "shot": [shot("start", Q["X"], 3.6, 39.5, 62, 1), shot("start+60", Q["X"], 3.6, 39.0, 62, 60), shot("kids+10", Q["X"] + 0.05, 3.6, 39.6, 63, 45)],
+ "shot": cut_drift("start", (Q["X"], 3.6, 39.5, 62), (Q["X"] + 0.05, 3.6, 39.2, 63), 120),
  "run": runs5 + [run("qCoreGlow", "kids", "s6:start", ramp=3)],
- "labels": [lab("qL", "排隊，一題一題做", "Queued, one at a time", "amber", "start+10", "kids-4", xy=[540, 330]), lab("qR", "一次全部做完", "All done at once", "amber", "kids", "s6:start+10", xy=[540, 330])],
+ "labels": [lab("qL", "排隊，一題一題做", "Queued, one at a time", "amber", "start+12", "kids-8", xy=[540, 330]), lab("qR", "一次全部做完", "All done at once", "amber", "kids-6", "s6:start+12", xy=[540, 330])],
  "overlay": []}
 
 # ═════ C 段 s6：加速卡爆炸（r）→ 2.5D 封裝爆炸（u）→ 組回 → 資料 HBM 底層邏輯晶粒⇄中介層走線⇄運算晶粒 ═════
@@ -249,45 +252,51 @@ P["s5"] = {"zoom": [{"to": "par", "at": C, "dur": 1}],
 #   u：hbm-2 拆開 → 運算晶粒 hbm-2、HBM 疊層 hbm+16（hbm+14 起 8 層分開、base-12 收回）→（組二標籤 hbm-2～base-3）→ base-1 組回（base+13 起實心合體到幕尾）
 #      → 組三：矽中介層 base-3、載板 base+15、錫球 base+33（組三標籤 base-1～幕尾）；標籤之間空 2 幀（淡出淡入不重疊）→ base+16 起資料光點成束雙向、核心由兩側往中間亮
 R_, U_, OLM = INFO["R"], INFO["U"], INFO["OL"]
-RSW = "s6:hbm-2"   # r→u 切換
+# 12-11 Andy 步調（「步調過快 沒時間停留讓觀眾好好看」）：s6 改成 3 組、每組名字＋3D 高亮 ≥2 秒、組內同時亮；2 鏡（每鏡 ≥2 秒）、2 張標籤；
+#   r（組一 加速卡）start→RSW：start+2 拆開、拆開後停到切換（不在畫面上組回，s7 回到同一張卡已是組好的）；
+#   u：RSW 拆開（組二 封裝上層：運算晶粒＋HBM 同時亮）→ GC（組三 底座：中介層＋載板＋錫球同時亮）→ GC+8 組回、完整合體停 ≥1 秒 → 資料光點。
+#   HBM 逐層分開（第二層動畫）拿掉。組二、組三各 60 幀，綁在 s7:start 往前算（換幕前一定放得下）。
+RSW = "s7:start-122"   # r→u 切換（＝組二開始）
+GC = "s7:start-60"     # 組三開始
 S6V = []   # 本幕位移（之後複製給描邊層）
 RD = {"rPcb": 4, "rPkg": 3, "rLid": 2, "rTim": 1, "rCold": 0}
 for lay, d_ in R_["RXP"].items():
-    S6V.append({"layer": lay, "at": f"s6:start+{2 + RD[lay]}", "until": f"s6:feed+{17 + (4 - RD[lay])}", "dur": 12, "dy": d_})
-S6V += [{"layer": "uDie", "at": "s6:hbm-2", "until": "s6:base-1", "dur": 14, "dy": U_["UXP"]["uDie"]},
-        {"layer": "uInt", "at": "s6:hbm+0", "until": "s6:base+1", "dur": 14, "dy": U_["UXP"]["uInt"]},
-        {"layer": "uSub", "at": "s6:hbm+2", "until": "s6:base+3", "dur": 12, "dy": U_["UXP"]["uSub"]}]
+    S6V.append({"layer": lay, "at": f"s6:start+{2 + RD[lay]}", "until": at_off(RSW, 4), "dur": 12, "dy": d_})   # 切走後（看不到）才收回
+UXK = float(os.environ.get("UXK", "0.7"))   # 12-11 步調：封裝拆開距離 ×0.7（拆開與組回的鏡頭不用大幅升降）
+U_ = dict(U_, UXP={k: (v * UXK if isinstance(v, (int, float)) else v) for k, v in U_["UXP"].items()})
+S6V += [{"layer": "uDie", "at": RSW, "until": at_off(GC, 8), "dur": 14, "dy": U_["UXP"]["uDie"]},
+        {"layer": "uInt", "at": at_off(RSW, 2), "until": at_off(GC, 9), "dur": 14, "dy": U_["UXP"]["uInt"]},
+        {"layer": "uSub", "at": at_off(RSW, 4), "until": at_off(GC, 10), "dur": 12, "dy": U_["UXP"]["uSub"]}]
 for k in range(9):
-    S6V.append({"layer": f"uH{k}", "at": "s6:hbm-2", "until": "s6:base-1", "dur": 14, "dy": U_["UXP"]["uH"]})
-    if k: S6V.append({"layer": f"uH{k}", "at": "s6:hbm+14", "until": "s6:base-12", "dur": 10, "dy": round(U_["UXP"]["uHk"] * k, 3)})
+    S6V.append({"layer": f"uH{k}", "at": RSW, "until": at_off(GC, 8), "dur": 14, "dy": U_["UXP"]["uH"]})
 VIS += S6V
 for ol, base_ in OLM.items():   # 描邊層跟著原層位移
     VIS += [dict(v, layer=ol) for v in S6V if v["layer"] == base_]
-# 9 件：(零件表欄, 列, 名字, 亮件動作, 描邊層, 亮起, 熄滅)
-XI = [("a", 0, "散熱組", "rHiCool", ["rOlCold", "rOlTim", "rOlLid"], "start", "start+18"),
-      ("a", 1, "封裝模組", "rHiPkg", ["rOlPkg"], "start+18", "start+36"),
-      ("a", 3, "背板", "rHiBack", ["rOlBack"], "start+36", "feed+9"),
-      ("a", 2, "電路板＋供電", "rHiPcb", ["rOlPcb"], "feed+9", "hbm-2"),
-      ("b", 0, "運算晶粒", "uHiDie", ["uOlDie"], "hbm-2", "hbm+16"),
-      ("b", 1, "HBM 疊層", "uHiHbm", [f"uOlH{k}" for k in range(9)], "hbm+16", "base-3"),
-      ("c", 0, "矽中介層", "uHiInt", ["uOlInt"], "base-3", "base+15"),
-      ("c", 1, "載板", "uHiSub", ["uOlSub"], "base+15", "base+33"),
-      ("c", 2, "錫球", "uHiBall", ["uOlBall"], "base+33", "s7:start")]
+# 9 件：(零件表欄, 列, 名字, 亮件動作, 描邊層, 亮起, 熄滅)——同組同時亮
+GA, GB, GE = "s6:start", RSW, "s7:start"
+XI = [("a", 0, "散熱組", "rHiCool", ["rOlCold", "rOlTim", "rOlLid"], GA, GB),
+      ("a", 1, "封裝模組", "rHiPkg", ["rOlPkg"], GA, GB),
+      ("a", 3, "背板", "rHiBack", ["rOlBack"], GA, GB),
+      ("a", 2, "電路板＋供電", "rHiPcb", ["rOlPcb"], GA, GB),
+      ("b", 0, "運算晶粒", "uHiDie", ["uOlDie"], GB, at_off(GC, -2)),
+      ("b", 1, "HBM 疊層", "uHiHbm", [f"uOlH{k}" for k in range(9)], GB, at_off(GC, -2)),
+      ("c", 0, "矽中介層", "uHiInt", ["uOlInt"], GC, GE),
+      ("c", 1, "載板", "uHiSub", ["uOlSub"], GC, GE),
+      ("c", 2, "錫球", "uHiBall", ["uOlBall"], GC, GE)]
 runs6 = []
 for col_, row_, nm_, act_, ols_, a_, b_ in XI:
-    runs6.append(run(act_, a_, b_, ramp=2))
-    for ol in ols_: VIS.append(hid(ol, T0, "s6:" + a_ if ":" not in a_ else a_, 1)); VIS.append(hid(ol, "s6:" + b_ if ":" not in b_ else b_, FAR, 1))
+    runs6.append(run(act_, a_, b_, ramp=4))
+    for ol in ols_: VIS.append(hid(ol, T0, a_, 1)); VIS.append(hid(ol, b_, FAR, 1))
+FLOW0 = at_off(GC, 28)   # 組回完成（約 GC+22）後才開始流
 FLOWS = [f"uFlow{d}{i}" for i in range(4) for d in ("Rd", "Wr")]
-runs6 += [run(fl, at_off("base+16", 5 * (n % 2)), "s7:start", ramp=4) for n, fl in enumerate(FLOWS)]
-runs6 += [run(f"uCoreGlow{g}", at_off("base+22", 4 * g), "s7:start", ramp=3) for g in range(4)] + [run("uRdlGlow", "base+16", "s7:start", ramp=4)]
-XT = {f"{c}{r}": a for c, r, _, _, _, a, _ in XI}; XT.update({f"{c}{r}e": b for c, r, _, _, _, _, b in XI}); XT.update(ga="start", gb="hbm-2", gc="base-3", leg="base+16")
-P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}],
- "shot": [shot("start", R_["X"], -1.2, 37.5, 72, 1), shot("start+2", R_["X"], 2.2, 41.5, 28, 14), shot("feed+28", R_["X"], -1.2, 37.5, 72, 10),
-          shot(RSW, U_["X"], -0.5, 31.5, 66, 1), shot(at_off(RSW, 2), U_["X"], 1.95, 35.0, 28, 14), shot("base+1", U_["X"], -0.8, 31.6, 68, 10), shot("base+16", U_["X"], -0.7, 31.5, 68, 30)],
+runs6 += [run(fl, at_off(FLOW0, 4 * (n % 2)), "s7:start", ramp=4) for n, fl in enumerate(FLOWS)]
+runs6 += [run(f"uCoreGlow{g}", at_off(FLOW0, 6), "s7:start", ramp=6) for g in range(4)] + [run("uRdlGlow", FLOW0, "s7:start", ramp=6)]
+XT = {f"{c}{r}": a for c, r, _, _, _, a, _ in XI}; XT.update({f"{c}{r}e": b for c, r, _, _, _, _, b in XI}); XT.update(ga=GA, gb=GB, gc=GC, leg=FLOW0)
+P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}], "pace": {"maxShots": 3, "shotMin": 60},
+ "shot": cut_drift("start", (R_["X"], 2.2, 41.5, 28), (R_["X"], 2.0, 40.8, 30), 80) + cut_drift(RSW, (U_["X"], float(os.environ.get("UY0", "0.8")), 35.0, 28), (U_["X"], float(os.environ.get("UY1", "-0.7")), float(os.environ.get("UD1", "31.6")), int(os.environ.get("UE1", "64"))), int(os.environ.get("UDUR", "135"))),
  "run": runs6,
- "labels": [lab("rInd", "供電電感＋電容", "Power inductors and capacitors", "amber", "feed", "hbm-6", xy=[540, 330]),
-            lab("uHbm", "晶粒＋HBM 並排", "Die with HBM beside it", "amber", "hbm-4", "base-3", xy=[540, 330]),
-            lab("uInt", "底座：中介層＋載板", "Base: interposer and substrate", "amber", "base-1", "s7:start+14", xy=[540, 330])],
+ "labels": [lab("uHbm", "晶粒＋HBM 並排", "Die with HBM beside it", "amber", RSW, at_off(GC, -2), xy=[540, 330]),
+            lab("uInt", "底座：中介層＋載板", "Base: interposer and substrate", "amber", GC, "s7:start+14", xy=[540, 330])],
  "overlay": [card("s6", "ta-xpl", "爆炸圖零件表", "示意", XT, at="start", until="s7:start+1")]}
 
 # ═════ D 段 s7：供電與液冷（start＝908；hot@953「吃電又燙」、power@982「粗壯的供電」、water@1022「用液體把熱帶走」）═════
@@ -295,22 +304,24 @@ P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}],
 #   → power 推近電感、2D 卡出相位時序圖與「低電壓、大電流」→ water-13 切到站 v 冷板剖面：冷卻液 CDU→入水口→流道（藍→紫→橘）→出水口→CDU，熱流箭頭由下往上
 #   D r2：切到站 v 與冷卻液標籤提早 9 幀（water-13／water-11），跟上旁白「液體」
 #   2D 卡 ta-pwr（多相降壓電路圖）start 出現、留到 s8:start+1；HUD 標籤 3 張（琥珀、一次一張、各 ≥45 幀、間隔 2 幀）。
+# 12-11 Andy 步調：s7 兩鏡（加速卡一路慢推到電感／切到冷板 ≥2 秒）、兩張標籤；切到站 v 綁在 s8:start-60；
+#   供電卡「相位時序圖＋低電壓大電流」提早到 hot+6，電路圖完整後到切鏡前停 ≥1.5 秒不加新東西；冷板管路 14 幀內畫完、停到換幕。
+VSW = "s8:start-60"
 V_, PSLOT = INFO["V"], 8
-NPH = 9   # hot→water-13 共 65 幀 → 9 格
-runs7 = [run("rBusy", "start", "hot+2", ramp=3), run("rDieHot", "hot", "water-13", ramp=6), run("rCapOn", "hot+2", "water-13", ramp=4), run("rIndAll", "hot+2", "water-13", ramp=4)]
+NPH = 9   # hot→VSW 約 61 幀 → 8 格（多 1 格被 until 截掉）
+runs7 = [run("rBusy", "start", "hot+2", ramp=3), run("rDieHot", "hot", VSW, ramp=6), run("rCapOn", "hot+2", VSW, ramp=4), run("rIndAll", "hot+2", VSW, ramp=4)]
 runs7 += [run(f"rPh{n % 4}", f"hot+{PSLOT * n}", f"hot+{PSLOT * (n + 1)}", ramp=2) for n in range(NPH)]
-for lay in ["rCold", "rTim", "rLid"]: VIS.append(hid(lay, "s7:start", "s7:water-13", 6))   # 散熱組拿掉，晶粒露出來
+for lay in ["rCold", "rTim", "rLid"]: VIS.append(hid(lay, "s7:start", "s8:start-60", 6))   # 散熱組拿掉，晶粒露出來
 VFL = ["vFlowSup", "vFlowDn", "vFlowCh0", "vFlowCh1", "vFlowCh2", "vFlowUp", "vFlowRet"]
-runs7 += [run(a, "water-15", "s8:start", ramp=4) for a in VFL + ["vHeat", "vHeatOut", "vDieHot", "vCduCool"]]
-for i in range(6): pop(f"vW{i}", at_off("s7:water-13", 2 * i), 6)   # 冷卻液由入口往出口依序出現（藍→紅）
+runs7 += [run(a, at_off(VSW, -2), "s8:start", ramp=4) for a in VFL + ["vHeat", "vHeatOut", "vDieHot", "vCduCool"]]
+for i in range(6): pop(f"vW{i}", at_off("s8:start-60", 2 * i), 4)   # 冷卻液由入口往出口依序出現（藍→紅）
 P["s7"] = {"zoom": [{"to": "pwr", "at": C, "dur": 1}],
- "shot": [shot("start", R_["X"], -3.0, 38.5, 72, 1), shot("start+6", R_["X"], -3.0, 38.2, 72, 40), shot("power-6", R_["X"], -2.9, 37.8, 70, 36),
-          shot("water-13", V_["X"] + 2.0, -2.3, 49.5, 38, 1), shot("water-3", V_["X"] + 2.0, -2.3, 49.0, 39, 50)],
+ "pace": {"maxShots": 3, "shotMin": 60},
+ "shot": cut_drift("start", (R_["X"], -3.0, 38.5, 72), (R_["X"], -2.9, 37.8, 70), 110) + cut_drift(VSW, (V_["X"] + 2.0, -2.3, 49.5, 38), (V_["X"] + 2.0, -2.3, 49.0, 39), 60),
  "run": runs7,
- "labels": [lab("rDie", "上千核心同時算", "Thousands of cores at once", "amber", "start+16", "hot+8", xy=[540, 330]),
-            lab("rInd", "粗壯供電：多相輪流", "Heavy power: phases take turns", "amber", "hot+10", "water-13", xy=[540, 330]),
-            lab("vRet", "冷卻液把熱帶走", "Coolant carries the heat away", "amber", "water-11", "s8:start", xy=[380, 330])],
- "overlay": [card("s7", "ta-pwr", "多相供電電路圖", "示意", {"on": "start", "hot": "hot", "power": "power", "water": "water"}, at="start", until="s8:start+1", y=1016, h=380)]}
+ "labels": [lab("rInd", "粗壯供電：多相輪流", "Heavy power: phases take turns", "amber", "hot-2", at_off(VSW, -2), xy=[540, 330]),
+            lab("vRet", "冷卻液把熱帶走", "Coolant carries the heat away", "amber", at_off(VSW, 4), "s8:start+6", xy=[380, 330])],
+ "overlay": [card("s7", "ta-pwr", "多相供電電路圖", "示意", {"on": "start", "hot": "hot", "power": "hot+6", "water": "water"}, at="start", until="s8:start+1", y=1016, h=380)]}
 
 # ═════ E 段 s8–s9（12-11）：訂製晶片與設計服務（s8 start 1079；cloud@1095「雲端服務商」、custom@1136「量身訂做」、only@1158「只做 AI 的晶片」、own@1210「自己的用途」；
 #   s9 start 1267；guc@1289、alchip@1312、svc@1369）
@@ -323,37 +334,36 @@ X_, W_ = INFO["X"], INFO["W"]
 # F 段順手（E 審查建議 1）：剪裁畫面角落小字「示意」（區塊位置不是實際晶片排法）
 TAG_XY = (int(os.environ.get("TAG_X", "874")), int(os.environ.get("TAG_Y", "1043")))
 def TAGNOTE(text, at, until): return {"type": "stamp", "style": "tag", "text": text, "at": at, "until": until, "color": "blue", "size": 28, "x": TAG_XY[0], "y": TAG_XY[1], "cut": True}
-for lay in ["wCutB", "wCutL", "wCutR", "wCutOB", "wCutOL", "wCutOR"]: VIS.append(hid(lay, "s8:custom+22", FAR, 12))
-for lay in ["wCutOB", "wCutOL", "wCutOR"]: pop(lay, "s8:custom+4", 3)   # E r1：只描邊要剪的區塊（珊瑚色框），不再整片上色
-for a_, d_ in [("B", {"dx": 3.0}), ("L", {"dx": -2.0}), ("R", {"dx": 2.0})]: move(f"wCut{a_}", "s8:custom+20", 14, **d_); move(f"wCutO{a_}", "s8:custom+20", 14, **d_)
-pop("wCutLn", "s8:custom+4", 3); gone("wCutLn", "s8:custom+44", 4)
-pop("wGhost", "s8:custom+22", 6); gone("wGhost", "s8:own-6", 6)
+for lay in ["wCutB", "wCutL", "wCutR", "wCutOB", "wCutOL", "wCutOR"]: VIS.append(hid(lay, "s8:custom+30", FAR, 12))
+for lay in ["wCutOB", "wCutOL", "wCutOR"]: pop(lay, "s8:custom+12", 3)   # E r1：只描邊要剪的區塊（珊瑚色框），不再整片上色
+for a_, d_ in [("B", {"dx": 3.0}), ("L", {"dx": -2.0}), ("R", {"dx": 2.0})]: move(f"wCut{a_}", "s8:custom+28", 14, **d_); move(f"wCutO{a_}", "s8:custom+28", 14, **d_)
+pop("wCutLn", "s8:custom+12", 3); gone("wCutLn", "s8:custom+52", 4)
+pop("wGhost", "s8:custom+30", 6); gone("wGhost", "s8:own-12", 6)
 for lay in ["wCore", "wPhy"]: move(lay, "s8:own-6", 10, dy=W_["WPK"])
 pop("wPkg", "s8:own-5", 6)
 for lay, dx in [("wHbmL", -4.0), ("wHbmR", 4.0)]: pop(lay, "s8:own-2", 4); arrive(lay, "s8:own-2", 12, **{"dx": dx})
 BPD = -round(W_["BPY"] - (W_["WPK"] + 0.32), 3)   # 設計稿往下貼到晶粒頂面
-for g, at in enumerate(["s9:start+4", "s9:guc+14", "s9:alchip+12", "s9:alchip+30"]):
+# 12-11 步調：兩張 LOGO 都完整（alchip+6）後停 ≥1.5 秒不加新東西 → 設計稿第 3、4 批改到 alchip+50 一起畫
+for g, at in enumerate(["s9:start+4", "s9:guc+10", "s9:alchip+50", "s9:alchip+50"]):
     pop(f"wBp{g}", at, 6); move(f"wBp{g}", "s9:svc", 14, dy=BPD); gone(f"wBp{g}", "s9:svc+12", 6)
 WFL = [f"wFlow{d}{i}" for i in range(4) for d in ("Rd", "Wr")]
 WS = (W_["X"], -2.3, 37.6, 60)   # s8 後段（own 起）＋s9 鏡位（s9 全幕不動）
 WC = (W_["X"], 0.25, 30.0, 60)    # s8 剪裁段鏡位（晶粒還沒抬、HBM 還沒進來，整組放高一點）
 P["s8"] = {"zoom": [{"to": "asic", "at": C, "dur": 1}],
- "shot": [shot("start", X_["X"], 3.2, 41.0, 16, 1), shot("start+2", X_["X"], 3.3, 40.0, 17, 50),
-          shot("custom+3", WC[0], WC[1], WC[2] + 1.0, WC[3], 1), shot("custom+24", *WC, 16), shot("custom+40", WC[0] + 0.3, WC[1] - 0.1, WC[2] - 1.4, WC[3] + 2, 26), shot("own-8", *WS, 20)],
- "run": [run("xLight", "start-12", "custom+4", ramp=1), run("xTxOn", "start-12", "custom+4", ramp=1), run("xRxOn", "start-12", "custom+4", ramp=1), run("xLedBlink", "cloud-2", "custom+4", ramp=3),
-         run("wCutWarn", "custom+4", "custom+22", ramp=3), run("wTurn", "custom+44", "own-14", ramp=12), run("wAiOn", "only", "s10:start", ramp=4), run("wPhyOn", "only+4", "s10:start", ramp=4)]
+ "shot": cut_drift("start", (X_["X"], 3.2, 41.0, 16), (X_["X"], 3.3, 40.0, 17), 70) + cut_drift("custom+12", WC, WS, int(os.environ.get("WDUR", "100"))),   # 12-11 步調：5 鏡 → 2 鏡（光纖 ≥2.5 秒；訂製段一鏡到底、構圖＝s9）
+ "run": [run("xLight", "start-12", "custom+13", ramp=1), run("xTxOn", "start-12", "custom+13", ramp=1), run("xRxOn", "start-12", "custom+13", ramp=1),   # 12-11：機櫃狀態燈閃（非必要閃爍）拿掉
+         run("wCutWarn", "custom+12", "custom+30", ramp=3), run("wTurn", "custom+52", "own-14", ramp=12), run("wAiOn", "only", "s10:start", ramp=6), run("wPhyOn", "only+4", "s10:start", ramp=6)]
         + [run(a, at_off("own+12", 3 * (n % 2)), "s10:start", ramp=3) for n, a in enumerate(WFL)],
- "labels": [lab("xFib", "光纖：光在纖芯前進", "Light travels inside the fiber core", "amber", "start+2", "custom+2", xy=[540, 330]),
-            lab("wCut", "剪掉：繪圖、影音區塊", "Cut: display and video blocks", "amber", "custom+4", "custom+50", xy=[540, 330]),
-            lab("wCore", "只留 AI 與記憶體", "Keep only AI compute and memory I/O", "amber", "custom+52", "s9:start", xy=[540, 330])],
- "overlay": [card("s8", "ta-fib", "光纖剖面：全反射", "示意", {"on": "start"}, at="start+1", until="custom+4"),
-             card("s8", "ta-fit", "比喻：量身訂做", "比喻", {"on": "custom+4", "cut": "custom+20", "fit": "custom+36", "own": "own"}, at="custom+4", until="s9:start+1"),
-             TAGNOTE("示意：位置非實際", "custom+4", "own-8")]}
+ "labels": [lab("xFib", "光纖：光在纖芯前進", "Light travels inside the fiber core", "amber", "start+8", "custom+10", xy=[540, 330]),
+            lab("wCore", "剪掉多餘，只留 AI", "Cut the extras, keep only AI", "amber", "custom+44", "s9:start", xy=[540, 330])],
+ "overlay": [card("s8", "ta-fib", "光纖剖面：全反射", "示意", {"on": "start"}, at="start+1", until="custom+13"),
+             card("s8", "ta-fit", "比喻：量身訂做", "比喻", {"on": "custom+13", "cut": "custom+28", "fit": "custom+44", "own": "own"}, at="custom+13", until="s9:start+1"),
+             TAGNOTE("示意：位置非實際", "custom+13", "own-8")]}
 P["s9"] = {"zoom": [{"to": "tw", "at": C, "dur": 1}],
  "shot": [shot("start", WS[0], WS[1], WS[2], WS[3], 1)],
  "run": [run("wFlash", "svc+10", "svc+26", ramp=3)],
  "labels": [lab("wBp", "設計稿：電路布局", "Design drawing: the chip layout", "amber", "guc+14", "s10:start", xy=[540, 330])],
- "overlay": [card("s9", "ta-co", "設計稿交棒", "公司官網", {"req": "start+8", "guc": "guc-2", "alchip": "alchip-2", "h1": "alchip+18", "h2": "svc"}, at="start+1", until="s10:start+1", y=1016, h=380)]}
+ "overlay": [card("s9", "ta-co", "設計稿交棒", "公司官網", {"req": "start+8", "guc": "guc-2", "alchip": "alchip-2", "h1": "alchip+50", "h2": "svc"}, at="start+1", until="s10:start+1", y=1016, h=380)]}
 
 # ═════ F 段 s10–s11＋片尾卡（12-11）：s10 start 1409（k@1425「幾千顆晶片」、grab@1454「同時搶電」、volt@1477「電壓怎麼穩住」）；s11 start 1528（kw@1544、send@1579、next@1619、pmic@1642）
 #   s10（站 y 機房，三排機櫃 3/4 視角）：冷熱通道氣流一進場就在流（冷藍：地板→上→吸進正面；熱橘：背面排出→熱通道往上→回風口）；
@@ -367,16 +377,17 @@ runs10 += [run(f"yGrab{r + 1}", at_off("grab", 2 * r), "grab+20", ramp=2) for r 
 runs10 += [run(a, "start-2", "s11:start", ramp=1) for a in ["yC1a", "yC1b", "yH1a", "yH1b", "yC2a", "yC2b", "yH2"]]
 YC = (Y_["X"] + float(os.environ.get("YCX", "0")), float(os.environ.get("YCY", "0.88")), float(os.environ.get("YCD", "35")), int(os.environ.get("YCE", "22")))
 P["s10"] = {"zoom": [{"to": "tease", "at": C, "dur": 1}],
- "shot": [shot("start", YC[0], YC[1], YC[2] + 1.5, YC[3], 1), shot("start+2", YC[0], YC[1], YC[2], YC[3], 50), shot("volt-6", YC[0] + 0.3, YC[1] + float(os.environ.get("YPY", "0.25")), YC[2] - float(os.environ.get("YPD", "1.2")), YC[3] + 1, 40)],
+ "shot": cut_drift("start", (YC[0], YC[1], YC[2] + 1.5, YC[3]), (YC[0] + 0.3, YC[1] + float(os.environ.get("YPY", "0.25")), YC[2] - float(os.environ.get("YPD", "1.2")), YC[3] + 1), 110),   # 12-11 步調：3 鏡 → 1 鏡慢推
  "run": runs10,
- "labels": [lab("yRow3", "加速卡一排排亮", "Accelerator rows light up", "amber", "start+2", "start+50", xy=[540, 314]),
-            lab("yRet", "冷通道進、熱通道出", "Cold aisle in, hot aisle out", "amber", "start+52", "s11:start", xy=[540, 314])],
- "overlay": [card("s10", "ta-volt", "電壓穩得住嗎？", "示意", {"r0": YROW[0], "r1": YROW[1], "r2": YROW[2], "grab": "grab", "volt": "volt"}, at="start", until="s11:start")]}
+ "labels": [lab("yRow3", "加速卡一排排亮", "Accelerator rows light up", "amber", "start+2", "start+62", xy=[540, 314]),
+            lab("yRet", "冷通道進、熱通道出", "Cold aisle in, hot aisle out", "amber", "start+64", "s11:start+8", xy=[540, 314])],
+ # 12-11 步調：問號提早到 grab+6（同時搶電→電壓大掉→問號），完整後到換幕停 ≥1.5 秒
+ "overlay": [card("s10", "ta-volt", "電壓穩得住嗎？", "示意", {"r0": YROW[0], "r1": YROW[1], "r2": YROW[2], "grab": "grab", "volt": "grab+6"}, at="start", until="s11:start")]}
 NPH11 = 20
 P["s11"] = {"zoom": [{"to": "cta", "at": C, "dur": 1}],
- "shot": [shot("start", R_["X"], -3.0, 38.5, 72, 1), shot("start+2", R_["X"], -3.0, 38.0, 72, 60), shot("next-6", R_["X"] + 0.4, -3.0 + float(os.environ.get("RPY", "0")), float(os.environ.get("RPD", "37.2")), 72, 40)],
+ "shot": cut_drift("start", (R_["X"], -3.0, 38.5, 72), (R_["X"], -3.0, 38.0, 72), 80) + [shot("next-6", R_["X"] + 0.4, -3.0 + float(os.environ.get("RPY", "0")), float(os.environ.get("RPD", "37.2")), 72, 60)],
  "run": [run("rIndAll", "start", "s12:start", ramp=2)] + [run(f"rPh{n % 4}", f"start+{PSLOT * n}", f"start+{PSLOT * (n + 1)}", ramp=2) for n in range(NPH11)],
- "labels": [lab("rInd", "加速卡的供電區", "The card's power area", "amber", "start+2", "next-2", xy=[540, 330]),
+ "labels": [lab("rInd", "加速卡的供電區", "The card's power area", "amber", "start+10", "next-2", xy=[540, 330]),
             lab("rInd", "下一集：電源晶片", "Next: power chips", "amber", "next", "s12:start", xy=[540, 330])],
  "overlay": [card("s11", "ta-chat", "留言「AI晶片」", "下一集", {"kw": "kw", "send": "send", "next": "next", "mp": "pmic"}, at="start")]}
 
@@ -425,8 +436,10 @@ if os.path.exists(_tlp):
         b = {"start": t["startFrame"], "voice": t["voiceStartFrame"], "end": t["voiceEndFrame"]}.get(c)   # C r2：engine 的 end＝念完那一幀（voiceEndFrame），不是幕尾
         return (b if b is not None else next(x["frame"] for x in t["cues"] if x["id"] == c)) + o
     short = [(sc["id"], l["text"], fr(sc["id"], l["until"]) - fr(sc["id"], l["at"])) for sc in scenes for l in sc["props"].get("labels", [])]
-    SHORT45 = [x for x in short if x[2] < 45]   # 12-11：標籤實際播放 <45 幀（1.5 秒）由提示升為 error（結束碼 1）
-    print("標籤 <45 幀：", SHORT45, "  ✖" if SHORT45 else "")
+    SHORT45 = [x for x in short if x[2] < 60]   # 12-11 Andy 步調：標籤實際播放 <60 幀（2.0 秒）＝error（結束碼 1；原 45）
+    print("標籤 <60 幀：", SHORT45, "  ✖" if SHORT45 else "")
+    for sc in scenes:
+        if len(sc["props"].get("labels", [])) > 2: print("✖ 標籤 >2 張：", sc["id"]); SHORT45.append((sc["id"], "每幕 >2 張", 0))
     longl = [(sc["id"], l["text"]) for sc in scenes for l in sc["props"].get("labels", []) if len(re.sub(r"[ ，。？；：、「」＋＝（）()]", "", l["text"])) > 8]
     print("標籤 >8 字：", longl, "  ✖" if longl else "")
     for sc in scenes:   # 同一幕標籤不得同時出現（一次一張）
@@ -450,4 +463,4 @@ if os.path.exists(_tlp):
     tl_end = max(x["startFrame"] + x["durationFrames"] for x in _tl.values())
     print(f"時間軸總長 {tl_end / 30:.2f} 秒")
 open(os.path.join(HERE, "_tts.txt"), "w").write("\n\n".join(s["tts"] for s in scenes if s.get("tts")))
-if os.path.exists(_tlp) and SHORT45: sys.exit(f"✖ 標籤實際播放 <45 幀：{SHORT45}")
+if os.path.exists(_tlp) and SHORT45: sys.exit(f"✖ 標籤實際播放 <60 幀或每幕 >2 張：{SHORT45}")
