@@ -3,12 +3,12 @@
 //   備用 r（x 1500）、s（x 1600）、t（x 1700）
 // 新材質一律 ef 開頭；gen-model.mjs 會擋「覆蓋既有材質／色票」。
 // 物件細節照 objects.md：
-//   g：左＝手機（直立機身＋螢幕）＋拆開的主機板（大顆 BGA 應用處理器、銅散熱片、熱空氣往上散＝快、熱），右＝小綠板上的 MCU（LQFP）＋鈕扣電池（待機：少量慢慢的電流點）；不標任何數字。
+//   g：左＝手機（直立機身＋螢幕）＋拆開的主機板（大顆 BGA 應用處理器、銅散熱片、熱空氣往上散＝快、熱），右＝小綠板（MCU、石英震盪器、接腳排、鈕扣電池、穩壓 IC；拆一次分兩組）；不標任何數字。
 //   h：汽車側面透視（半透明車殼、車窗、擋風玻璃、輪胎＋輪框）；車窗（車門）、雨刷（擋風玻璃下）、座椅、引擎（前艙）各一顆 MCU，
 //      依序亮＋訊號點流到執行件（車窗降、雨刷擺、座椅前移、引擎震）；不寫顆數、不放品牌。
 //   i：展示台上一顆 MCU（LQFP，第 1 腳圓點）慢慢轉；公司 LOGO 在 2D 卡（mc-ef-co）。
-//   j：洗衣機操作面板（小螢幕＋按鍵）→ 手機（螢幕＋底部排線上的小驅動晶片，懸念不展開）→ 放大的像素格：每像素紅綠藍三條子像素、閘極線（橫）＋源極線（直），
-//      列一條條掃過、再一起亮；光子＝從子像素直直往上、越遠越淡（keep＋bounces 衰減）。
+//   j：放大的像素格（背板／TFT 驅動層／RGB 子像素／玻璃蓋 四層，拆一次分兩組）：每像素紅綠藍三條子像素、閘極線（橫）＋源極線（直），
+//      列一條條掃過、再一起亮；光子＝從子像素直直往上、越遠越淡（keep＋bounces 衰減），限高。洗衣機小螢幕→手機的放大順序在 2D 卡。
 //   k：顯示面板（玻璃＋淡像素格）＋底邊 COF 軟板上的驅動晶片（下一集預告）；驅動晶片亮起、訊號沿源極線往上送。
 import { R2, palette, materials, M, glowM, anchors, actions, info, P, LAY, BOX, VC, PA, PED, FLOOR, A, V } from "../lib/kit.mjs";
 
@@ -66,20 +66,33 @@ function stationG() {
   // 熱：散熱片上方熱空氣往上（3 道，越高越淡）
   [-0.6, 0, 0.6].forEach((dx, i) => flow(`gHeat${i}`, "gPhone", [[XL + dx, 0.75, 0.2], [XL + dx, 1.7, 0.2], [XL + dx, 2.7, 0.2], [XL + dx, 3.7, 0.2]], { n: 4, rate: 0.55, size: 0.11, color: "#FF7A2F", rise: true, keep: 0.6, bounces: [1, 2], phase: i * 0.3, trail: 0 }));
   hi("gHot", ["gSoc", "gCu"], "#FF7A2F", { glow: 0.9, freq: 1.4, steady: false });
-  // 右：小綠板＋MCU（LQFP）＋鈕扣電池（待機）＋晶振
+  // 右：小綠板（CHK r1：拆一次、分兩組標名）。層：gMcu＝電路板（綠板、走線、鈕扣電池、穩壓 IC）｜gMChip＝MCU 晶片（LQFP）｜gMXt＝石英震盪器｜gMHdr＝接腳排（排針）
+  //   拆開方向（info.G.EXP）：晶片 +y 1.5、石英震盪器 +y 1.0（往後）、接腳排 +y 0.7（往前）；組一＝晶片＋石英震盪器、組二＝電路板＋接腳排
   LAY("gMcu", [4, 3, XR, 0]);
   BOX("gMPcb", "gMcu", XR - 1.8, XR + 1.8, 0, 0.12, -1.3, 1.3, "abPcb");
-  const mb = LQFP("gM", "gMcu", XR - 0.5, 0.12, 0, 0.62, 8);
   VC("gCell", "gMcu", 0.62, 0.12, 0.34, "efCell", { x: XR + 1.05, z: 0.2 });
   VC("gCellT", "gMcu", 0.5, 0.34, 0.37, "steel", { x: XR + 1.05, z: 0.2 });
-  BOX("gMXt", "gMcu", XR - 0.75, XR - 0.25, 0.12, 0.24, -1.15, -0.95, "steel2");
+  BOX("gLdo", "gMcu", XR + 0.25, XR + 0.55, 0.12, 0.22, -0.75, -0.5, "soc");
+  PA("gLdoP", "gMcu", "box", [0.05, 0.03, 0.08], [[XR + 0.3, 0.13, -0.45], [XR + 0.5, 0.13, -0.45], [XR + 0.4, 0.13, -0.8]], "steel2");
   PA("gMTr", "gMcu", "box", [0.9, 0.012, 0.05], [[XR + 0.4, 0.125, 0.0], [XR + 0.4, 0.125, 0.4]], "cuB");
-  // 慢：MCU 只有少量慢慢的資料點；待機：電池到 MCU 一兩顆很慢的電流點
-  flow("gSlow", "gMcu", [[XR - 1.4, 0.2, 1.05], [XR + 0.4, 0.2, 1.05], [XR + 0.4, 0.2, -1.05], [XR - 1.4, 0.2, -1.05], [XR - 1.4, 0.2, 1.05]], { n: 3, rate: 0.18 });
-  flow("gStby", "gMcu", [[XR + 1.05, 0.42, 0.2], [XR + 0.3, 0.42, 0.2], [XR - 0.05, 0.42, 0.1]], { n: 2, rate: 0.22, color: "#6FE3A0" });
+  PA("gMTrZ", "gMcu", "box", [0.05, 0.012, 0.8], [[XR + 0.4, 0.125, -0.3]], "cuB");
+  PA("gMPad", "gMcu", "box", [0.12, 0.01, 0.12], Array.from({ length: 8 }, (_, i) => [XR - 1.33 + i * 0.27, 0.125, 1.05]), "padAu");
+  LAY("gMChip", [1.6, 1.6, XR - 0.5, 0]);
+  const mb = LQFP("gM", "gMChip", XR - 0.5, 0.12, 0, 0.62, 8);
+  LAY("gMXt", [0.6, 0.4, XR - 0.5, -1.05]);
+  BOX("gMXtB", "gMXt", XR - 0.75, XR - 0.25, 0.12, 0.3, -1.18, -0.92, "steel2");
+  PA("gMXtL", "gMXt", "box", [0.04, 0.1, 0.04], [[XR - 0.65, 0.08, -1.05], [XR - 0.35, 0.08, -1.05]], "steel2");
+  LAY("gMHdr", [2.4, 0.3, XR - 0.4, 1.05]);
+  BOX("gMHdrB", "gMHdr", XR - 1.45, XR + 0.65, 0.12, 0.3, 0.95, 1.15, "dark");
+  PA("gMHdrP", "gMHdr", "box", [0.06, 0.6, 0.06], Array.from({ length: 8 }, (_, i) => [XR - 1.33 + i * 0.27, 0.32, 1.05]), "gold");
+  // 慢：MCU 只有少量慢慢的資料點；待機：電池 → 穩壓 → MCU 一兩顆很慢的電流點
+  flow("gSlow", "gMcu", [[XR - 1.4, 0.2, 0.75], [XR + 0.4, 0.2, 0.75], [XR + 0.4, 0.2, -1.05], [XR - 1.4, 0.2, -1.05], [XR - 1.4, 0.2, 0.75]], { n: 3, rate: 0.18 });
+  flow("gStby", "gMcu", [[XR + 1.05, 0.42, 0.2], [XR + 0.4, 0.42, 0.2], [XR + 0.4, 0.3, -0.6], [XR - 0.05, 0.3, -0.3]], { n: 2, rate: 0.22, color: "#6FE3A0" });
   hi("gMcuOn", [mb], "#6FE3A0", { glow: 0.55, freq: 0.35, steady: false });
-  Object.assign(anchors, { gSoc: A("gPhone", [XL, 0.7, 0.2], 0, -90), gMcu: A("gMcu", [XR - 0.5, 0.46, 0], 0, -90) });
-  info.G = { X, CY: 1.2, XL, XR };
+  hi("gHi1", [mb, "gMPz", "gMPx", "gMXtB"], "glowAC", { glow: 0.8 });
+  hi("gHi2", ["gMPcb", "gMHdrB", "gMHdrP", "gMPad"], "glowAC", { glow: 0.6 });
+  Object.assign(anchors, { gSoc: A("gPhone", [XL, 0.7, 0.2], 0, -90), gMcu: A("gMChip", [XR - 0.5, 0.46, 0], 0, -90) });
+  info.G = { X, CY: 1.2, XL, XR, EXP: { gMChip: [0, 1.5, 0], gMXt: [0, 1.0, -0.5], gMHdr: [0, 0.7, 0.6] } };
 }
 
 // ═════ 站 h：s8 汽車側面透視（車長沿 x、面向鏡頭 +z）═════
@@ -96,34 +109,40 @@ function stationH() {
   PA("hRim", "hCar", "cyl", [0.45, 0.64], [[X - 3.6, 0.78, 1.75], [X + 3.6, 0.78, 1.75]], "steel2");
   PA("hTireB", "hCar", "cyl", [0.78, 0.6], [[X - 3.6, 0.78, -1.75], [X + 3.6, 0.78, -1.75]], "rubber");
   BOX("hFloorP", "hCar", X - 5.2, X + 5.2, 0.85, 0.95, -1.8, 1.8, "dark");
-  // ① 車窗：可升降的車門玻璃（hWin 層，亮起後往下降）＋門內 MCU
-  LAY("hWin", [2, 1, X + 0.75, 2.0]);
+  // ① 車窗：車門內板（半透明）＋可升降玻璃（hWin 層，亮起後往下降）＋升降馬達＋導軌；MCU 貼在升降馬達旁（車門內）
+  BOX("hDoor", "hCar", X - 0.1, X + 1.7, 1.0, 2.5, 1.86, 1.9, "efShell");
+  LAY("hWin", [2, 1, X + 0.8, 2.0]);
   BOX("hWinG", "hWin", X - 0.05, X + 1.55, 2.55, 3.45, 2.0, 2.04, "window");
   BOX("hWinE", "hWin", X - 0.05, X + 1.55, 3.42, 3.48, 1.99, 2.05, "dark");
-  const m1 = LQFP("hM1", "hCar", X + 0.75, 1.35, 1.75, 0.22, 4, 0.12);
-  // ② 雨刷：擋風玻璃下緣（樞軸座＋雨刷臂，來回擺）＋MCU
+  BOX("hReg", "hCar", X + 0.95, X + 1.0, 1.35, 2.55, 1.93, 1.97, "steel2");
+  P({ id: "hWinM", layer: "hCar", shape: "cyl", size: [0.2, 0.16], pos: [X + 0.98, 1.4, 1.95], mat: "motor" });
+  const m1 = LQFP("hM1", "hCar", X + 0.45, 1.28, 1.92, 0.2, 4, 0.12);
+  // ② 雨刷：擋風玻璃下緣（樞軸座＋雨刷臂，來回擺）；MCU 貼在樞軸座下（前擋風玻璃下方）
   BOX("hWpB", "hCar", X + 3.05, X + 3.25, 2.45, 2.6, 0.6, 0.8, "dark");
   BOX("hWiper", "hCar", X + 2.15, X + 3.15, 2.62, 2.7, 0.66, 0.74, "dark", { rot: [0, 0, -38] });
-  const m2 = LQFP("hM2", "hCar", X + 3.7, 2.05, 0.7, 0.22, 4, 0.12);
-  // ③ 座椅（椅墊＋椅背＋頭枕；hSeat 層，亮起後往前滑）＋椅下滑軌＋MCU
+  P({ id: "hWpM", layer: "hCar", shape: "cyl", size: [0.16, 0.2], pos: [X + 3.15, 2.32, 0.7], mat: "motor" });
+  const m2 = LQFP("hM2", "hCar", X + 3.5, 2.12, 0.95, 0.2, 4, 0.12);
+  // ③ 座椅（椅墊＋椅背＋頭枕；hSeat 層，亮起後往前滑）＋椅下滑軌＋滑軌馬達；MCU 在椅墊正下方
   LAY("hSeat", [2, 2, X - 1.0, 0]);
-  BOX("hSeatC", "hSeat", X - 1.7, X - 0.4, 1.3, 1.6, -0.2, 1.2, "efSeat");
-  BOX("hSeatB", "hSeat", X - 1.9, X - 1.6, 1.6, 3.0, -0.2, 1.2, "efSeat", { rot: [0, 0, 12] });
+  BOX("hSeatC", "hSeat", X - 1.7, X - 0.4, 1.4, 1.65, -0.2, 1.2, "efSeat");
+  BOX("hSeatB", "hSeat", X - 1.9, X - 1.6, 1.65, 3.0, -0.2, 1.2, "efSeat", { rot: [0, 0, 12] });
   BOX("hSeatH", "hSeat", X - 2.15, X - 1.85, 3.05, 3.4, 0.2, 0.8, "efSeat");
   BOX("hRail", "hCar", X - 2.0, X - 0.1, 0.95, 1.02, 0.2, 0.8, "steel2");
-  const m3 = LQFP("hM3", "hCar", X - 0.95, 0.98, 1.4, 0.22, 4, 0.12);
-  // ④ 引擎（前艙）：本體＋汽缸蓋＋散熱鰭；引擎控制 MCU
+  P({ id: "hSeatM", layer: "hCar", shape: "cyl", size: [0.14, 0.3], pos: [X - 1.5, 1.12, 1.05], mat: "motor" });
+  const m3 = LQFP("hM3", "hCar", X - 1.0, 1.0, 1.05, 0.2, 4, 0.12);
+  // ④ 引擎艙：引擎本體＋汽缸蓋＋散熱鰭；引擎控制 MCU 貼在引擎艙內、引擎旁
   LAY("hEng", [2, 2, X + 4.3, 0]);
   BOX("hEngB", "hEng", X + 3.7, X + 5.0, 1.0, 1.9, -1.0, 1.0, "motor");
   BOX("hEngH", "hEng", X + 3.8, X + 4.9, 1.9, 2.15, -0.8, 0.8, "steel");
   PA("hEngF", "hEng", "box", [1.3, 0.05, 0.08], [0, 1, 2, 3].map((i) => [X + 4.35, 1.2 + i * 0.18, 1.02]), "steel2");
-  const m4 = LQFP("hM4", "hCar", X + 4.85, 2.2, 1.45, 0.22, 4, 0.12);
+  const m4 = LQFP("hM4", "hCar", X + 5.25, 1.55, 1.25, 0.2, 4, 0.12);
   hi("hL1", [m1], "glowAC", { glow: 1.3 }); hi("hL2", [m2], "glowAC", { glow: 1.3 }); hi("hL3", [m3], "glowAC", { glow: 1.3 }); hi("hL4", [m4], "glowAC", { glow: 1.3 });
-  const sig = { n: 3, rate: 1.0, size: 0.09, color: "#FFD34D" };
-  flow("hS1", "hCar", [[X + 0.75, 1.55, 1.85], [X + 0.75, 2.5, 1.95]], sig);
-  flow("hS2", "hCar", [[X + 3.7, 2.2, 0.7], [X + 3.15, 2.5, 0.7]], sig);
-  flow("hS3", "hCar", [[X - 0.95, 1.1, 1.4], [X - 0.95, 1.3, 0.8]], sig);
-  flow("hS4", "hCar", [[X + 4.85, 2.35, 1.45], [X + 4.85, 2.2, 1.05], [X + 4.6, 2.1, 0.6]], sig);
+  // 訊號（電）：MCU 輸出腳 → 執行件（馬達），走線畫出來（track）、點往執行件走
+  const sig = { n: 3, rate: 1.0, size: 0.09, color: "#FFD34D", track: true };
+  flow("hS1", "hCar", [[X + 0.65, 1.36, 1.95], [X + 0.85, 1.4, 1.95]], sig);
+  flow("hS2", "hCar", [[X + 3.5, 2.3, 0.95], [X + 3.5, 2.32, 0.7], [X + 3.25, 2.32, 0.7]], sig);
+  flow("hS3", "hCar", [[X - 1.2, 1.08, 1.05], [X - 1.38, 1.1, 1.05]], sig);
+  flow("hS4", "hCar", [[X + 5.25, 1.7, 1.25], [X + 5.25, 1.7, 1.02], [X + 4.95, 1.6, 1.02]], sig);
   actions.hWipe = { type: "rotate", parts: ["hWiper"], axis: [0, 0, 1], pivot: [X + 3.15, 2.66, 0.7], swing: 28, freq: 0.9 };
   actions.hEngVib = { type: "vibrate", parts: ["hEngB", "hEngH", "hEngF"], axis: [0, 1, 0], amp: 0.025, freq: 9 };
   Object.assign(anchors, { hCar: A("hCar", [X - 0.5, 3.8, 0], 0, -90) });
@@ -144,49 +163,40 @@ function stationI() {
   info.I = { X, CY: 1.3 };
 }
 
-// ═════ 站 j：s10 洗衣機小螢幕 → 手機螢幕 → 放大的 RGB 子像素格 ═════
+// ═════ 站 j：s10 放大的像素格（CHK r1：拆一次，四層兩組標名）═════
+// 「洗衣機小螢幕 → 手機螢幕 → 子像素」的放大順序改在 2D 卡（mc-ef-q）跟 cue 走；3D 整幕一鏡對著像素格慢推（放大），省下時間給爆炸。
+// 層（下→上，自發光面板示意）：jBack 背板｜jTft TFT 驅動層（每個子像素一顆薄膜電晶體＋閘極線橫、源極線直）｜jRgb RGB 子像素（黑色間隔＋紅綠藍三條）｜jGlass 玻璃蓋
+//   拆開 +y：TFT 0.45、RGB 0.95、玻璃 1.45（info.J.EXP）；組一＝玻璃蓋＋RGB 子像素、組二＝TFT 驅動層＋背板
 function stationJ() {
-  const X = 1300, XW = X - 4.5, XP = X + 1.6, XG = X + 16;
+  const X = 1300, XG = X;
   FLOOR("j", X);
-  // 洗衣機操作面板（直立，面向 +z）：面板、旋鈕、3 顆按鍵、小螢幕（綠色段碼）
-  LAY("jWash", [7, 2, XW, 0]);
-  BOX("jPan", "jWash", XW - 3.2, XW + 3.2, 2.4, 4.4, -0.3, 0, "panel2");
-  BOX("jLid", "jWash", XW - 3.2, XW + 3.2, 4.4, 5.6, -0.5, -0.05, "panel");
-  BOX("jLidE", "jWash", XW - 3.2, XW + 3.2, 4.4, 4.46, -0.05, 0.0, "seam");
-  BOX("jDraw", "jWash", XW - 3.0, XW - 1.6, 4.6, 5.4, -0.05, 0.0, "panel2");
-  BOX("jBody", "jWash", XW - 3.2, XW + 3.2, 1.7, 2.4, -0.5, -0.1, "panel");
-  P({ id: "jKnob", layer: "jWash", shape: "cyl", size: [0.5, 0.25], pos: [XW - 2.1, 3.4, 0.12], mat: "steel2" });
-  PA("jBtn", "jWash", "cyl", [0.2, 0.12], [[XW - 0.9, 3.4, 0.06], [XW - 0.3, 3.4, 0.06], [XW + 0.3, 3.4, 0.06]], "abBtn");
-  BOX("jLcdF", "jWash", XW + 0.9, XW + 2.9, 2.9, 3.9, 0, 0.05, "dark");
-  BOX("jLcd", "jWash", XW + 1.0, XW + 2.8, 3.0, 3.8, 0.05, 0.06, "abLcd");
-  PA("jSeg", "jWash", "box", [0.26, 0.5, 0.012], [0, 1, 2, 3].map((i) => [XW + 1.3 + i * 0.4, 3.4, 0.068]), "dark");
-  // 手機（直立）：機身、螢幕、底部排線＋小驅動晶片（懸念，不展開）
-  LAY("jPhone", [2.6, 1, XP, 0]);
-  BOX("jPhB", "jPhone", XP - 1.15, XP + 1.15, 1.0, 5.6, -0.25, 0, "efPhone");
-  BOX("jPhS", "jPhone", XP - 1.0, XP + 1.0, 1.35, 5.4, 0, 0.02, "scr");
-  BOX("jCof", "jPhone", XP - 0.5, XP + 0.5, 1.02, 1.3, 0.0, 0.03, "cof");
-  BOX("jDrv", "jPhone", XP - 0.35, XP + 0.35, 1.1, 1.22, 0.03, 0.07, "dark");
-  // 放大的像素格（平放、面朝上，光子往上走）：6 欄×4 列，每像素 R／G／B 三條子像素；黑色矩陣底、閘極線（橫，沿 x）＋源極線（直，沿 z）
-  LAY("jGrid", [9, 6, XG, 0]);
-  const NC = 6, NR = 4, PX = 1.3, W0 = XG - (NC * PX) / 2, Z0 = -(NR * PX) / 2, C3 = ["R", "G", "B"];
-  BOX("jBm", "jGrid", W0 - 0.3, W0 + NC * PX + 0.3, 0, 0.1, Z0 - 0.3, Z0 + NR * PX + 0.3, "efBm");
+  const NC = 6, NR = 4, PX = 1.3, W0 = XG - (NC * PX) / 2, Z0 = -(NR * PX) / 2, C3 = ["R", "G", "B"], WX = NC * PX + 0.6, WZ = NR * PX + 0.6;
   const sx = (cI, k) => R2(W0 + cI * PX + 0.27 + k * 0.38), sz = (r) => R2(Z0 + r * PX + PX / 2);
-  for (let r = 0; r < NR; r++) C3.forEach((c, k) => PA(`jSp${c}${r}`, "jGrid", "box", [0.28, 0.06, 0.95], Array.from({ length: NC }, (_, cI) => [sx(cI, k), 0.13, sz(r)]), `ef${c}`));
-  PA("jGate", "jGrid", "box", [NC * PX + 0.4, 0.03, 0.05], Array.from({ length: NR + 1 }, (_, r) => [XG, 0.12, Z0 + r * PX]), "efLine");
-  PA("jSrc", "jGrid", "box", [0.04, 0.03, NR * PX + 0.4], Array.from({ length: NC * 3 }, (_, i) => [W0 + Math.floor(i / 3) * PX + 0.08 + (i % 3) * 0.38, 0.12, Z0 + (NR * PX) / 2]), "efLine");
+  LAY("jBack", [9, 6, XG, 0]);
+  BOX("jBackB", "jBack", XG - WX / 2, XG + WX / 2, 0, 0.1, -WZ / 2, WZ / 2, "dark");
+  LAY("jTft", [9, 6, XG, 0]);
+  BOX("jTftF", "jTft", XG - WX / 2, XG + WX / 2, 0.1, 0.13, -WZ / 2, WZ / 2, "pet");
+  PA("jGate", "jTft", "box", [NC * PX + 0.4, 0.03, 0.05], Array.from({ length: NR + 1 }, (_, r) => [XG, 0.145, Z0 + r * PX]), "efLine");
+  PA("jSrc", "jTft", "box", [0.04, 0.03, NR * PX + 0.4], Array.from({ length: NC * 3 }, (_, i) => [W0 + Math.floor(i / 3) * PX + 0.08 + (i % 3) * 0.38, 0.145, Z0 + (NR * PX) / 2]), "efLine");
+  PA("jTfts", "jTft", "box", [0.14, 0.06, 0.14], Array.from({ length: NC * NR * 3 }, (_, i) => { const k = i % 3, cI = Math.floor(i / 3) % NC, r = Math.floor(i / (3 * NC)); return [sx(cI, k), 0.16, Z0 + r * PX + 0.2]; }), "padAu");
+  LAY("jRgb", [9, 6, XG, 0]);
+  BOX("jBm", "jRgb", XG - WX / 2 + 0.2, XG + WX / 2 - 0.2, 0.2, 0.24, -WZ / 2 + 0.2, WZ / 2 - 0.2, "efBm");
+  for (let r = 0; r < NR; r++) C3.forEach((c, k) => PA(`jSp${c}${r}`, "jRgb", "box", [0.28, 0.06, 0.95], Array.from({ length: NC }, (_, cI) => [sx(cI, k), 0.27, sz(r)]), `ef${c}`));
+  LAY("jGlass", [9, 6, XG, 0]);
+  BOX("jGl", "jGlass", XG - WX / 2, XG + WX / 2, 0.36, 0.42, -WZ / 2, WZ / 2, "window");
+  PA("jGlE", "jGlass", "box", [WX, 0.07, 0.06], [[XG, 0.39, -WZ / 2], [XG, 0.39, WZ / 2]], "seam");
   const COL = { R: "#FF3B3B", G: "#2FE36A", B: "#3B7BFF" };
   for (let r = 0; r < NR; r++) C3.forEach((c) => hi(`jRow${c}${r}`, [`jSp${c}${r}`], COL[c], { glow: 1.4 }));
-  // 光子：從子像素直直往上（越遠越淡＝衰減），每色 4 條
+  // 光子：從子像素直直往上、穿過玻璃蓋，越遠越淡（衰減）；限高（子像素上方 1.9，CHK r1：不得飛進頁首）
   const pick = [[1, 0], [4, 1], [2, 2], [5, 3]];
   C3.forEach((c, k) => pick.forEach(([cI, r], j) => {
     const x = sx(cI, k), z = sz(r);
-    flow(`jPh${c}${j}`, "jGrid", [[x, 0.2, z], [x, 1.3, z], [x, 2.4, z], [x, 3.5, z]], { n: 3, rate: 0.7, size: 0.12, color: COL[c], trail: 1, keep: 0.55, bounces: [1, 2], phase: (j + k) * 0.17 });
+    flow(`jPh${c}${j}`, "jRgb", [[x, 0.32, z], [x, 0.95, z], [x, 1.6, z], [x, 2.2, z]], { n: 3, rate: 0.8, size: 0.11, color: COL[c], trail: 1, keep: 0.5, bounces: [1, 2], lossFloor: 0.08, phase: (j + k) * 0.17 });
   }));
-  actions.jLcdBlink = { type: "pulse", parts: ["jLcd"], color: "abLcdC", glow: 0.6, freq: 1.0, halo: 0 };
-  hi("jPhOn", ["jPhS"], "#9FC2FF", { glow: 0.6 });
-  hi("jDrvT", ["jDrv"], "glowAC", { glow: 0.8, freq: 0.8, steady: false });
-  Object.assign(anchors, { jLcd: A("jWash", [XW + 1.9, 3.9, 0.06], 0, -90), jPix: A("jGrid", [XG, 0.2, Z0], 0, -90) });
-  info.J = { X, XW, XP, XG, CY: 3.2 };
+  hi("jHi1", ["jGl", "jBm"], "glowAC", { glow: 0.6 });
+  hi("jHi2", ["jTftF", "jTfts", "jGate", "jSrc", "jBackB"], "glowAC", { glow: 0.8 });
+  Object.assign(anchors, { jPix: A("jRgb", [XG, 0.3, Z0], 0, -90), jTft: A("jTft", [XG + 2.0, 0.16, Z0], 0, -90) });
+  info.J = { X, XG, CY: 0.6, EXP: { jTft: 0.45, jRgb: 0.95, jGlass: 1.45 } };
 }
 
 // ═════ 站 k：s11 顯示面板＋底邊 COF 驅動晶片（下一集：驅動晶片）═════

@@ -68,3 +68,14 @@
   - 鏡位可用環境變數試 EF_G1／G2／H1／H2／I1／I2／J1–J4／K1／K2（"x,y,d,仰角"），預設即定案。注意：y 調小＝物件往上（頁首空白靠這個修）。
   - 抽幀：Actions tech-checks run #137（https://github.com/MiaoZiKe/ai-mp4/actions/runs/48750665377，README sha 27cf1e1 相符、Actions 端 gates 全過）→ out-preview/tech-type-mcu/EF/frames（29 幀＋sheet.png）。自看：無壓件、無空頁首、3D 不進 2D 卡；片尾卡「已傳給你 ✓」置中不壓框，第 94 幀出現停 0.67 秒。待審疑點：①s8 車子在 3D 區偏中下、車與 2D 卡之間留白；②s10 光子點在俯角下看成往上飄的彩色點，直線方向要細看；③片尾卡開頭 logoAnim（transparent）那幾幀是共用片尾動畫；④s7 卡片在 fast 前只有標題（約 0.8 秒）。
   - 關卡（27cf1e1）：hook-gate 過、validate 0 error、layout-check 0 error（步調：s7 1 鏡 4.87 秒／標籤 2 張最短 2.07 秒；s8 1 鏡；s9 1 鏡；s10 2 鏡最短 2.60 秒、標籤最短 2.13 秒；s11 1 鏡）、card-overlap 0、label-object-check 全片 0／0／0、--gap 0 段、--pipes 0 條、tech-preflight --stage=tts 通過；公司卡第 40 條過。
+  - 12-11 E／F CHK r1（chk/EF.md：E ③7 ④7；F ③7＋版面＋片尾關鍵畫面）一次修完：
+    - ① s8：鏡頭仰角 22°、d 39→37.5、車置中整台入鏡，與 2D 卡間距縮；MCU 貼執行件：車窗 MCU 在車門內升降馬達旁（加車門內板、升降導軌、馬達）、雨刷 MCU 在擋風玻璃下樞軸馬達旁、座椅 MCU 在椅墊下滑軌馬達旁、引擎 MCU 在引擎艙引擎旁；MCU→馬達的訊號走線畫出來（flow track）。2D 卡 mc-ef-car 改「分層示意」：左車輪廓＋四處位置、右四層斜錯開板，同拍亮。
+    - ② s10 光子限高（子像素上方 1.9、衰減加大），不碰頁首；頁首左上小標白底是共用 Hud 的 zoom 樣式，本段不准改共用檔，沒動（若要收小請主控在 Hud.tsx 統一改）。
+    - ③ 片尾卡 3.8→4.4 秒、bubbleAt 52→46、typeStep 3→2：「已傳給你 ✓」第 82 幀完整出現、停 50 幀（1.67 秒）。總片長 56.73 秒。
+    - ④ 爆炸：s7 小綠板拆成 4 層（MCU 晶片／石英震盪器／接腳排／電路板＋電池＋穩壓 IC），start+2 拆開→組一 晶片＋石英震盪器 start+10→組二 電路板＋接腳排 start+70→start+130 組回→停 30 幀到 s8:start+24（站 g 跨進 s8 開頭 24 幀，s8 第一鏡從 s8:start+24 起）；
+      s10 改整幕一鏡對像素格：四層（背板／TFT 驅動層：每子像素一顆薄膜電晶體＋閘極線、源極線／RGB 子像素／玻璃蓋）start+4 拆開→組一 玻璃蓋＋RGB 子像素 start+12→組二 TFT 驅動層＋背板 start+72→start+134 組回→停到 s11:start+14（s11 第一鏡從那裡起）；拆開期間鏡頭停住、組回那拍 10 幀推近（放大）。
+      洗衣機小螢幕→手機→子像素的放大順序改由 2D 卡 mc-ef-q 跟 cue 走（3D 洗衣機面板、手機拿掉）。各組名在 2D 零件表（mc-ef-cmp／mc-ef-q 下排，組一／組二各 60 幀、組回打勾）；標籤 s10「RGB 子像素」（組一）、「TFT 驅動層」（組二）。
+    - ⑤ 電路：mc-ef-cmp 右格畫待機電路符號：電池（長板正極）→穩壓→MCU→回負極，電流點順時針；MCU 休眠／喚醒每 36 幀交替（喚醒時電流點變多變快）。左格耗電曲線兩條合一格比較。卡片一出現就有骨架（不再空白）。
+    - ⑥ Brand.tsx 新唐尺寸改成新檔 582×76（來源改寫新唐官網首頁 LOGO 原檔）。
+    - 2D 卡 s7／s8／s10 加高到 y1032 h364（裝零件表／電路小圖／分層示意）。
+    - 關卡：validate 0 error、layout-check 0 error（步調：s7 1 鏡 5.67 秒；s8 1 鏡 2.97 秒；s10 1 鏡 5.73 秒、標籤最短 2.00 秒）、card-overlap 0、label-object-check 0／0／0、--gap 0 段、--pipes 0、hook-gate 過、preflight(tts) 過。

@@ -45,46 +45,55 @@ ROWS = [
  ["MCU", "驅動晶片"], [], 0.15, "MCU"),
 ]
 
-STA = {"g": [("s7:start", "s8:start")], "h": [("s8:start", "s9:start")], "i": [("s9:start", "s10:start")], "j": [("s10:start", "s11:start")], "k": [("s11:start", FAR)]}
+# 站別時間窗（CHK r1：s7 小綠板組回後停 30 幀跨進 s8 開頭 24 幀；s10 像素格組回後停 30 幀跨進 s11 開頭 14 幀）
+GJ = "s8:start+24"
+JK = "s11:start+14"
+STA = {"g": [("s7:start", GJ)], "h": [(GJ, "s9:start")], "i": [("s9:start", "s10:start")], "j": [("s10:start", JK)], "k": [(JK, FAR)]}
 
-# 片尾卡（s12，silent）：沿用 T-2 定案參數（bubbleAt 52／typeStep 3、noMark、replyCenter、headLogoFade）
+# 片尾卡（s12，silent）：T-2 定案參數（noMark、replyCenter、headLogoFade）；CHK r1：「已傳給你 ✓」提早＋完整停 ≥1.5 秒
+#   Hud.tsx：回覆完整出現＝bubbleAt＋(8＋typeStep×3 字)＋22 幀 → 46＋14＋22＝第 82 幀；片尾卡 4.4 秒＝132 幀 → 完整停 50 幀（1.67 秒）
 TRAIL = ["運算、記憶、輸入輸出", "照步驟控制家電"]
-END_SCENE = {"id": END, "beat": "end", "silent": True, "durationSec": 3.8, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
-             "props": {"endCard": {"kicker": "下一集", "next": "驅動晶片", "trail": TRAIL, "comment": "MCU", "bubble": True, "bubbleAt": 52, "typeStep": 3, "noMark": True, "replyCenter": True, "headLogoFade": True, "logoAnim": "transparent"}}}
+END_SCENE = {"id": END, "beat": "end", "silent": True, "durationSec": 4.4, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
+             "props": {"endCard": {"kicker": "下一集", "next": "驅動晶片", "trail": TRAIL, "comment": "MCU", "bubble": True, "bubbleAt": 46, "typeStep": 2, "noMark": True, "replyCenter": True, "headLogoFade": True, "logoAnim": "transparent"}}}
 END_LEVEL = "MCU"
 
-# 鏡位（x, y, d, 仰角）；可用環境變數試（EF_<名>="x,y,d,仰角"），預設即定案
+# 鏡位（x, y, d, 仰角）；可用環境變數試（EF_<名>="x,y,d,仰角"），預設即定案。y 調小＝物件往上
 def cam(name, dflt):
     v = os.environ.get("EF_" + name)
     return tuple(float(x) for x in v.split(",")) if v else dflt
 G_, H_, I_, J_, K_ = INFO["G"], INFO["H"], INFO["I"], INFO["J"], INFO["K"]
-G1, G2 = cam("G1", (G_["X"], 0.5, 38.0, 24)), cam("G2", (G_["X"], 0.4, 34.0, 24))
-H1, H2 = cam("H1", (H_["X"] + 0.2, -0.9, 37.5, 12)), cam("H2", (H_["X"] + 0.4, -0.7, 35.0, 12))
+G1, G2 = cam("G1", (G_["X"], 0.3, 38.0, 24)), cam("G2", (G_["X"], 0.1, 35.0, 24))
+H1, H2 = cam("H1", (H_["X"], -0.3, 39.0, 22)), cam("H2", (H_["X"], -0.2, 37.5, 22))
 I1, I2 = cam("I1", (I_["X"], -0.3, 19.0, 26)), cam("I2", (I_["X"], -0.2, 16.5, 24))
-J1, J2 = cam("J1", (J_["XW"] + 1.9, 3.3, 17.0, 8)), cam("J2", (J_["XP"] - 2.6, 2.6, 26.0, 6))
-J3, J4 = cam("J3", (J_["XG"], -1.3, 24.0, 48)), cam("J4", (J_["XG"], -1.1, 21.0, 46))
+J3, J4 = cam("J3", (J_["XG"], -0.4, 30.0, 54)), cam("J4", (J_["XG"], -1.3, 25.0, 52))
 K1, K2 = cam("K1", (K_["X"] + 1.2, 1.9, 34.0, 10)), cam("K2", (K_["X"] + 1.2, 1.9, 31.5, 10))
+CARD = dict(y=1032, h=364)   # 加高的 2D 卡（零件表／電路小圖／分層示意）
 
 P = {}
-# ═════ s7 不求快：手機晶片（快、熱）vs MCU（慢、省電、待機）═════
+# ═════ s7 不求快：手機晶片（快、熱）vs MCU（慢、省電、待機）＋MCU 小綠板拆一次（兩組各 60 幀）═════
+# 幕只有 146 幀（無聲估），爆炸綁幕首才放得下：start+2 拆開（10 幀）→ 組一 晶片＋石英震盪器 start+10 → 組二 電路板＋接腳排 start+70 → start+130 組回（10 幀）→ 停到 s8:start+24
+S7 = ["s7:start+10", "s7:start+70", "s7:start+130"]
+for i, (lay, v) in enumerate(G_["EXP"].items()):
+    VIS.append({"layer": lay, "at": f"s7:start+{2 + i}", "until": S7[2], "dur": 10, "dx": v[0], "dy": v[1], "dz": v[2]})
 P["s7"] = {"zoom": [{"to": "slow", "at": C, "dur": 1}],
- "shot": cut_drift("start", G1, G2, 138),
- "run": [run("gFast", "start", "s8:start", ramp=4), run("gHot", "fast-4", "s8:start", ramp=8)] + [run(f"gHeat{i}", "fast", "s8:start", ramp=6) for i in range(3)]
-        + [run("gSlow", "cheap-4", "s8:start", ramp=6), run("gStby", "stby-4", "s8:start", ramp=6), run("gMcuOn", "stby", "s8:start", ramp=8)],
+ "shot": cut_drift("start", G1, G2, 160),
+ "run": [run("gFast", "start", GJ, ramp=4), run("gHot", "fast-4", GJ, ramp=8)] + [run(f"gHeat{i}", "fast", GJ, ramp=6) for i in range(3)]
+        + [run("gSlow", "cheap-4", GJ, ramp=6), run("gStby", "stby-4", GJ, ramp=6), run("gMcuOn", "stby", GJ, ramp=8),
+           run("gHi1", S7[0], S7[1], ramp=4), run("gHi2", S7[1], S7[2], ramp=4)],
  "labels": [lab("gSoc", "手機晶片：快、熱", "Phone chip: fast, hot", "amber", "start+2", "cheap", xy=[540, 300]),
             lab("gMcu", "MCU：慢、省電", "MCU: slow, frugal", "amber", "cheap+2", "s8:start", xy=[540, 300])],
- "overlay": [card("s7", "mc-ef-cmp", "手機晶片 vs MCU", "示意", {"fast": "fast", "cheap": "cheap", "stby": "stby"}, at="start+1", until="s8:start+1")]}
+ "overlay": [card("s7", "mc-ef-cmp", "手機晶片 vs MCU", "示意", {"fast": "fast", "cheap": "cheap", "stby": "stby", "g1": S7[0], "g2": S7[1], "join": S7[2]}, at="start+1", until=GJ, **CARD)]}
 
-# ═════ s8 一輛車：車窗→雨刷→座椅→引擎 各一顆 MCU 依序亮（不出現顆數）═════
-T8 = ["s8:car-2", "s8:car+12", "s8:car+26", "s8:car+40"]
+# ═════ s8 一輛車：車窗→雨刷→座椅→引擎 各一顆 MCU（貼在執行件旁）依序亮（不出現顆數）；2D 卡分層示意 ═════
+T8 = ["s8:car+8", "s8:car+20", "s8:car+32", "s8:car+44"]
 move("hWin", at_off(T8[0], 4), 24, dy=-0.7)
 move("hSeat", at_off(T8[2], 4), 18, dx=0.35)
 P["s8"] = {"zoom": [{"to": "car", "at": C, "dur": 1}],
- "shot": cut_drift("start", H1, H2, 110),
+ "shot": cut_drift(GJ, H1, H2, 88),
  "run": [run(f"hL{i + 1}", t, "s9:start", ramp=4) for i, t in enumerate(T8)] + [run(f"hS{i + 1}", at_off(t, 2), "s9:start", ramp=4) for i, t in enumerate(T8)]
         + [run("hWipe", at_off(T8[1], 4), "s9:start", ramp=6), run("hEngVib", at_off(T8[3], 4), "s9:start", ramp=4)],
- "labels": [lab("hCar", "各處都有 MCU", "MCUs all over the car", "amber", "car+8", "s9:start", xy=[540, 330])],
- "overlay": [card("s8", "mc-ef-car", "車上的 MCU", "示意", {"w1": T8[0], "w2": T8[1], "w3": T8[2], "w4": T8[3]}, at="start+1", until="s9:start+1", y=1176, h=220)]}
+ "labels": [lab("hCar", "各處都有 MCU", "MCUs all over the car", "amber", "car+10", "s9:start", xy=[540, 300])],
+ "overlay": [card("s8", "mc-ef-car", "車上的 MCU（分層示意）", "示意", {"w1": T8[0], "w2": T8[1], "w3": T8[2], "w4": T8[3]}, at=at_off(GJ, 1), until="s9:start+1", **CARD)]}
 
 # ═════ s9 台灣的新唐：公司 LOGO 卡（念到前 2 幀滑入、亮到卡片收起；卡片期間不換鏡）═════
 P["s9"] = {"zoom": [{"to": "tw", "at": C, "dur": 1}],
@@ -93,25 +102,26 @@ P["s9"] = {"zoom": [{"to": "tw", "at": C, "dur": 1}],
  "labels": [],
  "overlay": [card("s9", "mc-ef-co", "台灣的新唐", "新唐官網", {"nvt": "nvt", "mcu": "mcu"}, at="start+1", until="s10:start+1")]}
 
-# ═════ s10 懸念：洗衣機小螢幕 → 手機螢幕 → RGB 子像素（列掃描 → 一起亮、光子直線往上）＋問號 ═════
-SC = "start+80"
-# 手機在鏡頭拉開途中（start+56）才淡入（停在小螢幕那段畫面只有洗衣機面板；拉鏡中途手機太近會伸進 2D 卡）
-pop("jPhone", "s10:start+56", 8)
+# ═════ s10 懸念：像素格拆一次（組一 玻璃蓋＋RGB 子像素、組二 TFT 驅動層＋背板）→ 列掃描 → 一起亮、光子直線往上；2D 卡：小螢幕→手機→子像素＋問號 ═════
+# 一鏡慢推（放大）；start+4 拆開（8 幀）→ 組一 start+12 → 組二 start+72 → start+134 組回（8 幀）→ 停到 s11:start+14
+S10 = ["s10:start+12", "s10:start+72", "s10:start+134"]
+for i, (lay, dy) in enumerate(J_["EXP"].items()):
+    VIS.append({"layer": lay, "at": f"s10:start+{4 + i}", "until": S10[2], "dur": 8, "dy": dy})
 P["s10"] = {"zoom": [{"to": "tease", "at": C, "dur": 1}],
- # 鏡一：先停在洗衣機小螢幕 40 幀（每 2 幀一個不動的關鍵格＝同一鏡）→ 慢慢拉到「小螢幕＋手機」；鏡二：放大的像素格
- "shot": [shot(f"start+{k}", *J1, 1) for k in range(0, 41, 2)] + [shot("start+42", *J2, 34)] + cut_drift("start+78", J3, J4, 80),
- "run": [run("jLcdBlink", "start", "s11:start", ramp=4), run("jPhOn", "start+30", "s11:start", ramp=10), run("jDrvT", "start+40", "s11:start", ramp=6)]
+ # 鏡頭：拆開期間停在 J3（每 2 幀一個不動的關鍵格＝同一鏡，layout-check 量法），組回那一拍起 10 幀推近到 J4（放大）＝整幕一鏡
+ "shot": [shot(f"start+{k}", *J3, 1) for k in range(0, 135, 2)] + [shot("start+136", *J4, 10)],
+ "run": [run("jHi1", S10[0], S10[1], ramp=4), run("jHi2", S10[1], S10[2], ramp=4)]
         # 列掃描：一次只亮一列（每列 6 幀、24 幀一輪；閘極線一條條選列），lit 起四列一起亮（同一動作後面的 run 蓋前面）
-        + [run(f"jRow{c}{r}", at_off(SC, 6 * r + 24 * rep), at_off(SC, 6 * r + 24 * rep + 6), ramp=2) for rep in range(3) for r in range(4) for c in "RGB"]
-        + [run(f"jRow{c}{r}", "lit", "s11:start", ramp=3) for r in range(4) for c in "RGB"]
-        + [run(f"jPh{c}{j}", "lit", "s11:start", ramp=4) for c in "RGB" for j in range(4)],
- "labels": [lab("jLcd", "洗衣機小螢幕", "The washer's small screen", "amber", "start+2", "start+66", xy=[540, 284]),
-            lab("jPix", "RGB 子像素", "RGB subpixels", "amber", "start+80", "s11:start", xy=[540, 330])],
- "overlay": [card("s10", "mc-ef-q", "螢幕上的小點", "示意", {"scr": "scr", "dots": "dots", "lit": "lit"}, at="start+1", until="s11:start+1")]}
+        + [run(f"jRow{c}{r}", at_off("dots", 6 * r + 24 * rep), at_off("dots", 6 * r + 24 * rep + 6), ramp=2) for rep in range(3) for r in range(4) for c in "RGB"]
+        + [run(f"jRow{c}{r}", "lit", JK, ramp=3) for r in range(4) for c in "RGB"]
+        + [run(f"jPh{c}{j}", "lit", JK, ramp=4) for c in "RGB" for j in range(4)],
+ "labels": [lab("jPix", "RGB 子像素", "RGB subpixels", "amber", S10[0], S10[1], xy=[540, 290]),
+            lab("jTft", "TFT 驅動層", "TFT driving layer", "amber", at_off(S10[1], 2), at_off(S10[2], 2), xy=[540, 283])],
+ "overlay": [card("s10", "mc-ef-q", "螢幕上的小點", "示意", {"scr": "scr", "dots": "dots", "lit": "lit", "g1": S10[0], "g2": S10[1], "join": S10[2]}, at="start+1", until="s11:start+1", **CARD)]}
 
 # ═════ s11 留言＋下一集：驅動晶片 ═════
 P["s11"] = {"zoom": [{"to": "cta", "at": C, "dur": 1}],
- "shot": cut_drift("start", K1, K2, 176),
- "run": [run("kDim", "start", FAR, ramp=8), run("kDrvOn", "next-2", FAR, ramp=6)] + [run(f"kSig{j}", "next+4", FAR, ramp=6) for j in range(5)],
+ "shot": cut_drift(JK, K1, K2, 160),
+ "run": [run("kDim", JK, FAR, ramp=8), run("kDrvOn", "next-2", FAR, ramp=6)] + [run(f"kSig{j}", "next+4", FAR, ramp=6) for j in range(5)],
  "labels": [lab("kDrv", "下一集：驅動晶片", "Next: driver chips", "amber", "next", "s12:start", xy=[540, 1000])],
  "overlay": [card("s11", "mc-ef-chat", "留言拿完整解說", "示意", {"kw": "kw", "send": "send", "next": "next", "drv": "drv"}, at="start+1", until="s12:start")]}

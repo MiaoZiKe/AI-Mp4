@@ -33,7 +33,7 @@ export const LOGOS: Record<string, LogoSpec> = {
   siemens: { file: "logos/siemens.png", w: 960, h: 229, name: "西門子 Siemens", source: "https://commons.wikimedia.org/wiki/File:Siemens-logo.svg（Commons 960px PNG 轉檔）" },
   phison: { file: "logos/phison.png", w: 960, h: 167, name: "群聯 Phison", source: "https://commons.wikimedia.org/wiki/File:Phison_logo.svg（Commons 960px PNG 轉檔）" },
   siliconmotion: { file: "logos/siliconmotion.png", w: 960, h: 193, name: "慧榮 Silicon Motion", source: "https://commons.wikimedia.org/wiki/File:Silicon_Motion_logo.svg（Commons 960px PNG 轉檔）" },
-  nuvoton: { file: "logos/nuvoton.png", w: 960, h: 119, name: "新唐 Nuvoton", source: "https://commons.wikimedia.org/wiki/File:Nuvoton_Technology_logo.svg（Commons 960px PNG 轉檔）" },
+  nuvoton: { file: "logos/nuvoton.png", w: 582, h: 76, name: "新唐 Nuvoton", source: "新唐官網首頁 LOGO 原檔（只裁白邊；2026/12/11 T-4 換檔 34b998d）" },
   winbond: { file: "logos/winbond.png", w: 960, h: 135, name: "華邦電 Winbond", source: "https://commons.wikimedia.org/wiki/File:Winbond_Electronics_logo.svg（Commons 960px PNG 轉檔）" },
   // 2026/11/29 tech-tester（3-14 測試的三種機器）：Commons 原檔由 Wikimedia 自己轉出的 960px PNG（thumb.php；SVG 原檔被限流），未重畫、未改色
   advantest: { file: "logos/advantest.png", w: 960, h: 122, name: "愛德萬測試 Advantest", source: "https://commons.wikimedia.org/wiki/File:ADVANTEST_company_logos.svg（Commons 960px PNG 轉檔）" },

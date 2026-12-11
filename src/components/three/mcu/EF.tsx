@@ -1,14 +1,15 @@
 // 2026/12/11 tech-type-mcu 段 E＋F（s7–s11）的 2D 卡（只准改本檔）。kind 一律 mc-ef-*，在下方 EF 表登記。共用小工具從 ./common 取。
 // mc-ef-cmp（s7）：手機晶片 vs MCU。t.fast 起左欄「快／熱／要散熱」依序出現＋耗電曲線（高、上下跳）畫出；t.cheap 起右欄「慢／省電」；t.stby 起「待機很久」＋右邊耗電曲線（低、平，偶爾醒一下）畫出。不標任何數字。
-// mc-ef-car（s8）：車窗／雨刷／座椅／引擎 四格，t.w1–w4 依序亮（同幀 3D 該處 MCU 亮）；不寫顆數。
+// mc-ef-cmp 另有（CHK r1）：待機電路符號（電池→穩壓→MCU→回負極，電流點順時針、MCU 休眠／喚醒交替）、零件表「小板拆開」組一 晶片＋石英震盪器／組二 電路板＋接腳排（t.g1／g2／join）。
+// mc-ef-car（s8）：分層示意：左車子輪廓＋四處位置、右四層斜錯開板（車門：車窗／雨刷／座椅／引擎艙），t.w1–w4 依序亮（同幀 3D 該處 MCU 亮）；不寫顆數。
 // mc-ef-co（s9）：新唐公司卡（#146、第 40 條）：官方 LOGO（public/logos/nuvoton.png，582×76 原檔）100% 不透明、不改色；
 //   t.nvt 前 2 幀從右滑入（6 幀，只位移不淡入）、琥珀框亮到卡片收起；未念到前只有灰色虛線空位。下排「台灣・新竹總部」「做：微控制器」（t.mcu 亮）。
-//   註：Brand.tsx 的 nuvoton 尺寸還寫舊檔 960×119，本卡自己用原檔比例 582:76 算寬（不改 Brand.tsx）。
-// mc-ef-q（s10）：洗衣機小螢幕 → 手機螢幕 → 紅綠藍子像素（t.scr／t.dots 依序出現），t.lit 子像素一起亮＋大問號彈跳。
+//   註：Brand.tsx 的 nuvoton 尺寸 12-11 CHK r1 已改成新檔 582×76，本卡寬度同一比例。
+// mc-ef-q（s10）：洗衣機小螢幕 → 手機螢幕 → 紅綠藍子像素（t.scr／t.dots 依序出現），t.lit 子像素一起亮＋大問號彈跳；零件表「像素拆開」組一 玻璃蓋＋RGB 子像素／組二 TFT 驅動層＋背板。
 // mc-ef-chat（s11，照 T-2 ta-chat）：留言框打「MCU」（每字 4 幀、游標閃）→打完彈跳→t.send 送出（紙飛機亮）→「完整解說已傳給你 ✓」→t.next「下一集：驅動晶片」橫條→t.drv 橫條彈跳。
 import React from "react";
 import { staticFile } from "remotion";
-import { Card, Sv, on, CT, zh, DARK, NAVY, AMBER, TEAL, ABLUE, ease, type P } from "./common";
+import { Card, Sv, on, CT, zh, DARK, NAVY, AMBER, TEAL, ABLUE, DAMBER, ease, type P } from "./common";
 
 const STEEL = "#8E9BB0", TXT = "#1F2A3D", HOT = "#E8613C", OKG = "#2FBF71";
 const tt = (o: any, n: string) => (o?.t?.[n]?.at as number | undefined) ?? 1e9;
@@ -18,38 +19,70 @@ const Pill: React.FC<{ x: number; y: number; w: number; t: string; c: string; a:
   <g opacity={a} transform={`translate(0 ${Math.round(10 * (1 - a))})`}><rect x={x} y={y} width={w} height={46} rx={23} fill="#FFFFFF" stroke={c} strokeWidth={4} />
     <text x={x + w / 2} y={y + 35} textAnchor="middle" style={zh(32, c, 900)}>{t}</text></g>);
 
+// ── 零件表一列（CHK r1 爆炸補強）：列名＋組一／組二（目前亮的組＝琥珀三角＋深琥珀字，其餘灰點）＋組回打勾（青色圓勾）；t.g1／g2／join ──
+const Parts: React.FC<{ o: any; f: number; y: number; head: string; g: [string, string]; W: number }> = ({ o, f, y, head, g, W }) => {
+  const t1 = tt(o, "g1"), t2 = tt(o, "g2"), tj = tt(o, "join");
+  const col = (x: number, txt: string, a: number, e: number) => {
+    if (f < a - 1) return <text x={x + 28} y={y} style={zh(32, "#C3CAD4", 800)}>{txt}</text>;
+    const cur = f >= a && f < e;
+    return (<g opacity={on(f, a, 6)}>{cur ? <path d={`M${x},${y - 24} L${x + 18},${y - 13} L${x},${y - 2} Z`} fill={AMBER} /> : <circle cx={x + 8} cy={y - 12} r={6} fill={STEEL} />}
+      <text x={x + 28} y={y} style={zh(32, cur ? DAMBER : TXT, 900)}>{txt}</text></g>);
+  };
+  return (<g>
+    <line x1={24} y1={y - 46} x2={W - 24} y2={y - 46} stroke={STEEL} strokeWidth={2} opacity={0.5} />
+    <text x={24} y={y} style={zh(32, STEEL, 900)}>{head}</text>
+    {col(170, g[0], t1, t2)}{col(530, g[1], t2, tj)}
+    {f >= tj ? <g opacity={on(f, tj, 8)}><circle cx={W - 46} cy={y - 12} r={18} fill={TEAL} /><path d={`M${W - 55},${y - 12} l6,7 l12,-14`} stroke="#fff" strokeWidth={4} fill="none" />
+      </g> : null}
+  </g>);
+};
+
 // ── s7 手機晶片 vs MCU ──
 const Cmp: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 300, tf = tt(o, "fast"), tc = tt(o, "cheap"), ts = tt(o, "stby");
-  const PY = CT + 108, PH = 112;
-  // 耗電曲線（示意，無數字）：左＝高、上下跳；右＝低、平，偶爾醒一下（小尖峰）
-  const curve = (x0: number, hiF: boolean, t0: number) => {
-    const n = 40, u = ease((f - t0) / 30), m = Math.max(0, Math.round(n * u)), pts: string[] = [];
+  const W = o.w ?? 952, Hh = o.h ?? 364, tf = tt(o, "fast"), tc = tt(o, "cheap"), ts = tt(o, "stby");
+  const PY = CT + 58, PH = 112;
+  // 耗電曲線（示意，無數字）：手機＝高、上下跳（紅）；MCU＝低、平，偶爾醒一下（青）；兩條畫在同一格好比較
+  const curve = (hiF: boolean, t0: number) => {
+    const n = 36, u = ease((f - t0) / 30), m = Math.max(0, Math.round(n * u)), pts: string[] = [];
     for (let i = 0; i <= m; i++) {
-      const x = x0 + 70 + (i / n) * (hiF ? 300 : 340);
-      const y = hiF ? PY + 30 + 18 * Math.abs(Math.sin(i * 1.7)) + 10 * Math.sin(i * 0.6) : PY + PH - 22 - (i % 13 === 6 ? 26 : 0);
+      const x = 24 + 70 + (i / n) * 230;
+      const y = hiF ? PY + 22 + 16 * Math.abs(Math.sin(i * 1.7)) + 8 * Math.sin(i * 0.6) : PY + PH - 20 - (i % 12 === 6 ? 22 : 0);
       pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
     }
     return m > 0 ? <polyline points={pts.join(" ")} fill="none" stroke={hiF ? HOT : TEAL} strokeWidth={6} strokeLinejoin="round" /> : null;
   };
-  const panel = (x0: number, t0: number, cap: string, c: string) => (<g opacity={on(f, t0, 8)}>
-    <rect x={x0} y={PY} width={436} height={PH} rx={12} fill="#F4F6F9" stroke={STEEL} strokeWidth={2} />
-    <text x={x0 + 12} y={PY + 40} style={zh(32, STEEL, 800)}>耗</text><text x={x0 + 12} y={PY + 78} style={zh(32, STEEL, 800)}>電</text>
-    <line x1={x0 + 60} y1={PY + 12} x2={x0 + 60} y2={PY + PH - 10} stroke={STEEL} strokeWidth={3} />
-    <line x1={x0 + 60} y1={PY + PH - 10} x2={x0 + 424} y2={PY + PH - 10} stroke={STEEL} strokeWidth={3} />
-    <text x={x0 + 424} y={cap === "高" ? PY + PH - 22 : PY + 44} textAnchor="end" style={zh(32, c, 900)}>{cap}</text>
-  </g>);
+  // 待機電路（符號）：電池（長板＝正極在上）→ 穩壓 → MCU → 回到電池負極；電流點順時針（正極出、負極回）；MCU 休眠／喚醒交替
+  const cx0 = 520, cx1 = 900, wt = PY + 30, wb = PY + 110, ca = on(f, ts, 8);
+  const loop: [number, number][] = [[cx0, PY + 52], [cx0, wt], [cx1, wt], [cx1, wb], [cx0, wb], [cx0, PY + 66]];
+  const segL = loop.slice(1).map((q, i) => Math.hypot(q[0] - loop[i][0], q[1] - loop[i][1])), tot = segL.reduce((a, b) => a + b, 0);
+  const at = (u: number): [number, number] => { let d = u * tot, i = 0; while (i < segL.length - 1 && d > segL[i]) { d -= segL[i]; i++; } const p0 = loop[i], p1 = loop[i + 1], r = Math.min(1, d / segL[i]); return [p0[0] + (p1[0] - p0[0]) * r, p0[1] + (p1[1] - p0[1]) * r]; };
+  const awake = f >= ts && Math.floor((f - ts) / 36) % 2 === 1, sp = awake ? 0.018 : 0.006, nd = awake ? 4 : 2;
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    <text x={24} y={CT + 36} style={zh(36, TXT, 900)} opacity={on(f, tf - 20, 8)}>手機晶片</text>
-    <text x={492} y={CT + 36} style={zh(36, TXT, 900)} opacity={on(f, tc - 4, 8)}>MCU</text>
+    <text x={24} y={CT + 36} style={zh(36, TXT, 900)}>手機晶片</text>
+    <text x={492} y={CT + 36} style={zh(36, TXT, 900)}>MCU</text>
     <Pill x={190} y={CT + 2} w={74} t="快" c={HOT} a={on(f, tf, 8)} /><Pill x={272} y={CT + 2} w={74} t="熱" c={HOT} a={on(f, tf + 8, 8)} />
     <Pill x={354} y={CT + 2} w={106} t="散熱" c={HOT} a={on(f, tf + 16, 8)} />
     <Pill x={590} y={CT + 2} w={74} t="慢" c={TEAL} a={on(f, tc, 8)} /><Pill x={672} y={CT + 2} w={106} t="省電" c={TEAL} a={on(f, tc + 8, 8)} />
     <Pill x={786} y={CT + 2} w={142} t="待機久" c={TEAL} a={on(f, ts, 8)} />
-    <line x1={476} y1={CT + 104} x2={476} y2={Hh - 12} stroke={STEEL} strokeWidth={2} opacity={0.6} />
-    {panel(24, tf, "高", HOT)}{curve(24, true, tf + 4)}
-    {panel(492, tc, "低", TEAL)}{curve(492, false, ts)}
-    <text x={W / 2} y={CT + 92} textAnchor="middle" style={zh(32, STEEL, 900)} opacity={on(f, tc, 8)}>vs</text>
+    {/* 左：耗電比較格（骨架從卡片一出現就在） */}
+    <rect x={24} y={PY} width={436} height={PH} rx={12} fill="#F4F6F9" stroke={STEEL} strokeWidth={2} />
+    <text x={36} y={PY + 46} style={zh(32, STEEL, 800)}>耗</text><text x={36} y={PY + 84} style={zh(32, STEEL, 800)}>電</text>
+    <line x1={84} y1={PY + 12} x2={84} y2={PY + PH - 10} stroke={STEEL} strokeWidth={3} /><line x1={84} y1={PY + PH - 10} x2={330} y2={PY + PH - 10} stroke={STEEL} strokeWidth={3} />
+    {curve(true, tf + 4)}{curve(false, ts)}
+    <g opacity={on(f, tf + 4, 8)}><rect x={344} y={PY + 22} width={22} height={8} fill={HOT} /><text x={372} y={PY + 40} style={zh(32, HOT, 900)}>手機</text></g>
+    <g opacity={on(f, ts, 8)}><rect x={344} y={PY + 76} width={22} height={8} fill={TEAL} /><text x={372} y={PY + 94} style={zh(32, TEAL, 900)}>MCU</text></g>
+    {/* 右：待機電路符號 */}
+    <g opacity={ca}>
+      <polyline points={loop.map((q) => q.join(",")).join(" ")} fill="none" stroke={DARK} strokeWidth={3} />
+      <line x1={cx0 - 26} y1={PY + 52} x2={cx0 + 26} y2={PY + 52} stroke={DARK} strokeWidth={5} /><line x1={cx0 - 14} y1={PY + 66} x2={cx0 + 14} y2={PY + 66} stroke={DARK} strokeWidth={8} />
+      <rect x={590} y={PY + 8} width={96} height={46} rx={6} fill="#FFFFFF" stroke={DARK} strokeWidth={3} /><text x={638} y={PY + 44} textAnchor="middle" style={zh(32, TXT, 900)}>穩壓</text>
+      <rect x={746} y={PY + 8} width={100} height={46} rx={4} fill={awake ? AMBER : "#2B2F36"} />
+      {[0, 1, 2, 3].map((i) => <g key={i}><rect x={756 + i * 22} y={PY + 2} width={6} height={6} fill={STEEL} /><rect x={756 + i * 22} y={PY + 54} width={6} height={6} fill={STEEL} /></g>)}
+      <text x={796} y={PY + 44} textAnchor="middle" style={zh(32, awake ? TXT : "#FFFFFF", 900)}>MCU</text>
+      <text x={796} y={PY + 90} textAnchor="middle" style={zh(32, awake ? DAMBER : STEEL, 900)}>{awake ? "喚醒" : "休眠"}</text>
+      {Array.from({ length: nd }, (_, i) => { const [x, y] = at((((f - ts) * sp + i / nd) % 1 + 1) % 1); if (Math.abs(y - wt) < 1 && ((x > 580 && x < 696) || (x > 736 && x < 856))) return null; return <circle key={i} cx={x} cy={y} r={7} fill={awake ? AMBER : "#6FE3A0"} stroke={DARK} strokeWidth={2} />; })}
+    </g>
+    <Parts o={o} f={f} y={CT + 236} head="小板拆開" g={["晶片＋石英震盪器", "電路板＋接腳排"]} W={W} />
   </Sv></Card>);
 };
 
@@ -59,13 +92,24 @@ const Chip: React.FC<{ x: number; y: number; lit: boolean }> = ({ x, y, lit }) =
     <rect x={x - 6} y={y + 6 + i * 9} width={6} height={4} fill={STEEL} /><rect x={x + 40} y={y + 6 + i * 9} width={6} height={4} fill={STEEL} /></g>)}
   <rect x={x} y={y} width={40} height={40} rx={3} fill={lit ? AMBER : "#2B2F36"} /><circle cx={x + 9} cy={y + 9} r={3} fill={lit ? "#FFFFFF" : STEEL} /></g>);
 const Car: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 220, N = ["車窗", "雨刷", "座椅", "引擎"];
+  const W = o.w ?? 952, Hh = o.h ?? 364, N = ["車門：車窗", "雨刷", "座椅", "引擎艙"];
+  // 左：車子側面輪廓（示意）＋四處 MCU 位置；右：四層「分層示意」板（斜錯開＝拆開），每層一顆 MCU，t.w1–w4 依序亮（同幀 3D 亮）
+  const sx = (u: number) => 30 + (u + 5.7) * 25, sy = (v: number) => CT + 250 - v * 38;
+  const prof = [[-5.5, 0.75], [5.5, 0.75], [5.65, 1.6], [5.3, 2.25], [3.1, 2.5], [1.6, 3.75], [-2.7, 3.8], [-4.7, 2.7], [-5.6, 2.5], [-5.5, 0.75]];
+  const spot: [number, number][] = [[0.45, 1.4], [3.5, 2.2], [-1.0, 1.1], [5.2, 1.6]];
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    {N.map((n, i) => { const t = tt(o, `w${i + 1}`), lit = f >= t, x = 24 + i * 230, y = CT + 12, s = lit ? bounce(f, t, 10, 0.08) : 1;
-      return (<g key={n} transform={sc(x + 107, y + 60, s)}>
-        <rect x={x} y={y} width={214} height={120} rx={14} fill={lit ? "#FFF4DC" : "#FFFFFF"} stroke={lit ? AMBER : STEEL} strokeWidth={lit ? 5 : 2} strokeDasharray={lit ? undefined : "10 8"} />
-        <Chip x={x + 22} y={y + 40} lit={lit} />
-        <text x={x + 140} y={y + 74} textAnchor="middle" style={zh(36, lit ? TXT : STEEL, 900)}>{n}</text></g>); })}
+    <polyline points={prof.map(([u, v]) => `${sx(u).toFixed(1)},${sy(v).toFixed(1)}`).join(" ")} fill="#EEF3F9" stroke={STEEL} strokeWidth={3} />
+    {[-3.6, 3.6].map((u) => <circle key={u} cx={sx(u)} cy={sy(0.78)} r={18} fill="#2B2F36" />)}
+    {N.map((n, i) => { const t = tt(o, `w${i + 1}`), lit = f >= t, y = CT + 6 + i * 72, x = 400 + i * 18, s2 = lit ? bounce(f, t, 10, 0.06) : 1, [u, v] = spot[i];
+      return (<g key={n}>
+        <line x1={sx(u)} y1={sy(v)} x2={x} y2={y + 30} stroke={lit ? AMBER : STEEL} strokeWidth={lit ? 3 : 2} strokeDasharray="6 6" />
+        <circle cx={sx(u)} cy={sy(v)} r={8} fill={lit ? AMBER : "#2B2F36"} />
+        <g transform={sc(x + 240, y + 30, s2)}>
+          <path d={`M${x + 16},${y} L${x + 500},${y} L${x + 484},${y + 60} L${x},${y + 60} Z`} fill={lit ? "#FFF4DC" : "#FFFFFF"} stroke={lit ? AMBER : STEEL} strokeWidth={lit ? 5 : 2} strokeDasharray={lit ? undefined : "10 8"} />
+          <g transform={`translate(${x + 30} ${y + 12}) scale(0.8)`}><Chip x={0} y={0} lit={lit} /></g>
+          <text x={x + 100} y={y + 43} style={zh(34, lit ? TXT : STEEL, 900)}>{n}</text>
+          <text x={x + 470} y={y + 43} textAnchor="end" style={zh(32, lit ? DAMBER : "#C3CAD4", 900)}>MCU</text></g>
+      </g>); })}
   </Sv></Card>);
 };
 
@@ -88,24 +132,25 @@ const Co: React.FC<P> = ({ o, f, k }) => {
 
 // ── s10 螢幕上的小點（懸念）──
 const Q: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 300, t1 = tt(o, "scr"), t3 = tt(o, "dots"), t2 = Math.round((t1 + t3) / 2), tl = tt(o, "lit");
-  const NX = [24, 270, 516], NW = 216, NY = CT + 6, NH = 150;
+  const W = o.w ?? 952, Hh = o.h ?? 364, t1 = tt(o, "scr"), t3 = tt(o, "dots"), t2 = Math.round((t1 + t3) / 2), tl = tt(o, "lit");
+  const NX = [24, 270, 516], NW = 216, NY = CT + 4, NH = 104;
   const node = (i: number, t0: number, label: string, icon: React.ReactNode) => (<g opacity={on(f, t0, 8)} key={i}>
     <rect x={NX[i]} y={NY} width={NW} height={NH} rx={14} fill="#FFFFFF" stroke={f >= t0 && (i === 2 || f < [t2, t3, 1e9][i]) ? AMBER : STEEL} strokeWidth={f >= t0 && (i === 2 || f < [t2, t3, 1e9][i]) ? 5 : 2} />
-    {icon}<text x={NX[i] + NW / 2} y={NY + NH + 46} textAnchor="middle" style={zh(32, TXT, 900)}>{label}</text></g>);
+    {icon}<text x={NX[i] + NW / 2} y={NY + NH + 40} textAnchor="middle" style={zh(32, TXT, 900)}>{label}</text></g>);
   const lit = f >= tl, g = lit ? 1 : 0.35;
   const cx = NX[2] + NW / 2;
   const qa = on(f, tl, 6), qs = bounce(f, tl, 12, 0.3);
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}>
-    {node(0, t1, "洗衣機小螢幕", <g><rect x={NX[0] + 38} y={NY + 40} width={140} height={70} rx={6} fill="#2B2F36" /><rect x={NX[0] + 48} y={NY + 50} width={120} height={50} fill="#7FE3A0" />
-      {[0, 1, 2, 3].map((j) => <rect key={j} x={NX[0] + 58 + j * 28} y={NY + 58} width={16} height={34} fill="#2B2F36" opacity={0.75} />)}</g>)}
-    {node(1, t2, "手機螢幕", <g><rect x={NX[1] + 78} y={NY + 18} width={60} height={116} rx={10} fill="#1D2433" /><rect x={NX[1] + 84} y={NY + 28} width={48} height={92} fill="#5B8DEF" />
-      <rect x={NX[1] + 96} y={NY + 62} width={24} height={24} fill="none" stroke={AMBER} strokeWidth={4} /></g>)}
-    {node(2, t3, "紅綠藍子像素", <g>{["#FF3B3B", "#2FE36A", "#3B7BFF"].map((c, j) => <rect key={j} x={cx - 54 + j * 38} y={NY + 26} width={30} height={100} rx={4} fill={c} opacity={g} />)}
-      {lit ? ["#FF3B3B", "#2FE36A", "#3B7BFF"].map((c, j) => <line key={j} x1={cx - 39 + j * 38} y1={NY + 20} x2={cx - 39 + j * 38} y2={NY + 4} stroke={c} strokeWidth={5} />) : null}</g>)}
-    {[0, 1].map((i) => <path key={i} d={`M${NX[i] + NW + 6},${NY + 75} l20,0 m-8,-10 l10,10 l-10,10`} stroke={STEEL} strokeWidth={4} fill="none" opacity={on(f, i ? t3 : t2, 8)} />)}
-    {qa > 0 ? <g transform={sc(846, NY + 90, qs)} opacity={qa}><circle cx={846} cy={NY + 90} r={78} fill={AMBER} stroke={DARK} strokeWidth={5} />
-      <text x={846} y={NY + 134} textAnchor="middle" style={zh(120, TXT, 900)}>?</text></g> : null}
+    {node(0, t1, "洗衣機小螢幕", <g><rect x={NX[0] + 38} y={NY + 17} width={140} height={70} rx={6} fill="#2B2F36" /><rect x={NX[0] + 48} y={NY + 27} width={120} height={50} fill="#7FE3A0" />
+      {[0, 1, 2, 3].map((j) => <rect key={j} x={NX[0] + 58 + j * 28} y={NY + 35} width={16} height={34} fill="#2B2F36" opacity={0.75} />)}</g>)}
+    {node(1, t2, "手機螢幕", <g><rect x={NX[1] + 83} y={NY + 8} width={50} height={88} rx={8} fill="#1D2433" /><rect x={NX[1] + 88} y={NY + 16} width={40} height={70} fill="#5B8DEF" />
+      <rect x={NX[1] + 97} y={NY + 40} width={22} height={22} fill="none" stroke={AMBER} strokeWidth={4} /></g>)}
+    {node(2, t3, "紅綠藍子像素", <g>{["#FF3B3B", "#2FE36A", "#3B7BFF"].map((c, j) => <rect key={j} x={cx - 54 + j * 38} y={NY + 22} width={30} height={70} rx={4} fill={c} opacity={g} />)}
+      {lit ? ["#FF3B3B", "#2FE36A", "#3B7BFF"].map((c, j) => <line key={j} x1={cx - 39 + j * 38} y1={NY + 16} x2={cx - 39 + j * 38} y2={NY + 2} stroke={c} strokeWidth={5} />) : null}</g>)}
+    {[0, 1].map((i) => <path key={i} d={`M${NX[i] + NW + 6},${NY + 52} l20,0 m-8,-10 l10,10 l-10,10`} stroke={STEEL} strokeWidth={4} fill="none" opacity={on(f, i ? t3 : t2, 8)} />)}
+    {qa > 0 ? <g transform={sc(846, NY + 70, qs)} opacity={qa}><circle cx={846} cy={NY + 70} r={66} fill={AMBER} stroke={DARK} strokeWidth={5} />
+      <text x={846} y={NY + 108} textAnchor="middle" style={zh(100, TXT, 900)}>?</text></g> : null}
+    <Parts o={o} f={f} y={CT + 236} head="像素拆開" g={["玻璃蓋＋RGB 子像素", "TFT 驅動層＋背板"]} W={W} />
   </Sv></Card>);
 };
 
