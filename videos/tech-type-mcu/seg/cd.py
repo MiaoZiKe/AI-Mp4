@@ -96,8 +96,7 @@ P["s5"] = {"zoom": [{"to": "sense", "at": "start+2", "dur": 1}],
          run("eDiaHi", SN, "s6:start", ramp=4), run("eSig", at_off(SN, 2), "s6:start", ramp=4),
          run("eAdcHi", at_off(SN, 16), "s6:start", ramp=4), run("eDig", at_off(SN, 20), "s6:start", ramp=4),
          run("eCoreHi", at_off(SN, 32), "s6:start", ramp=4)],
- "labels": [lab("eSens", "壓力式水位", "Pressure-type level sensing", "amber", "start+4", at_off(SN, -16), xy=[540, 330]),
-            lab("eAdc", "ADC 轉數位", "ADC: analog to digital", "amber", at_off(SN, -14), "s6:start", xy=[540, 330])],
+ "labels": [lab("eSens", "壓力式水位", "Pressure-type level sensing", "amber", "start+4", "s6:start", xy=[540, 330])],   # v2：s5 只剩 4.3 秒，兩張各 ≥60 幀放不下，留一張（ADC 鏈在 2D 卡）
  "overlay": [card("s5", "mc-cd-sns", "讀水位：電路圖", "示意", {"lv": "s5:start+2", "air": "s5:start+8", "sens": SN, "adc": at_off(SN, 16), "core": at_off(SN, 32)},
                   at="start+2", until="s6:start", y=1216, h=180)]}
 
