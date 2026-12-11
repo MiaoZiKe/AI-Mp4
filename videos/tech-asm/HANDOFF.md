@@ -1,4 +1,4 @@
-骨架已就緒 <SKELETON>
+骨架已就緒 a699ed9
 
 # tech-asm（設備大廠-6：ASM 先藝科技，原子層沉積）交接
 - 分支：ai-mp4 `claude/tech-asm`（自 `claude/tech-type-mcu` 開）。推送用 `git -c push.negotiate=true push`。上級②頻道主控；本檔由第一位建模製作（骨架＋段 A／B）寫。
