@@ -1,0 +1,6299 @@
+{
+ "slug": "tech-ic-massprod",
+ "title": "IC 上游第 9 集：放行量產、設計服務統包（科技透明圈）",
+ "asOf": "2026/12/11",
+ "stage": "three",
+ "styleVersion": 3,
+ "series": {
+  "episode": 9,
+  "prev": {
+   "title": "改版",
+   "mention": "上一集"
+  },
+  "next": {
+   "title": "手機的大腦"
+  }
+ },
+ "_開場": "Andy 12-11：s1 接續上一集（IC-8 改版過關）＋3 秒鉤子，第一句是提問",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "IC 上游：量產",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "量產？",
+    "en": "MASS PRODUCTION",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "print",
+    "label": "曝光",
+    "en": "LITHOGRAPHY",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "loop",
+    "label": "產線",
+    "en": "FAB LOOP",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "test",
+    "label": "測試",
+    "en": "TEST",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "split",
+    "label": "分工",
+    "en": "SPLIT",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "turnkey",
+    "label": "統包",
+    "en": "TURNKEY",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "co",
+    "label": "設計服務",
+    "en": "DESIGN SERVICE",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "next",
+    "label": "下一集",
+    "en": "NEXT",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "cta",
+    "label": "統包",
+    "en": "TURNKEY",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "統包",
+    "en": "TURNKEY",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3,
+  "scanLines": 0.3
+ },
+ "cover": {
+  "title": [
+   "過關之後",
+   "怎麼大量生產？"
+  ],
+  "sub": "",
+  "frame": 20
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "上一集晶片過關了，接著怎麼大量生產？",
+   "tts": "上一集晶片過關了，接著怎麼大量生產？",
+   "subtitle": {
+    "zh": "上一集晶片過關了\n接著怎麼大量生產？",
+    "en": "Last episode, the chip passed. | How is it mass-produced?"
+   },
+   "keywords": [
+    "過關",
+    "量產"
+   ],
+   "cues": [
+    {
+     "id": "prev",
+     "text": "上一集",
+     "hl": true
+    },
+    {
+     "id": "pass",
+     "text": "過關",
+     "hl": true
+    },
+    {
+     "id": "mass",
+     "text": "大量生產",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "hook": {
+     "kicker": "接上集：改版過關",
+     "title": "怎麼大量生產？",
+     "size": 124,
+     "top": 150
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 600,
+      "y": 1.6,
+      "d": 30.0,
+      "elev": 24
+     },
+     {
+      "at": "start",
+      "dur": 60,
+      "x": 600,
+      "y": 1.7,
+      "d": 27.0,
+      "elev": 24
+     },
+     {
+      "at": "mass-6",
+      "dur": 20,
+      "x": 600,
+      "y": 9.4,
+      "d": 84.0,
+      "elev": 10
+     }
+    ],
+    "run": [
+     {
+      "id": "kPassGlow",
+      "at": "start-30",
+      "ramp": 12,
+      "until": "s2:start"
+     },
+     {
+      "id": "kScan",
+      "at": "mass+6",
+      "ramp": 12,
+      "until": "s2:start"
+     },
+     {
+      "id": "kScan2",
+      "at": "mass+6",
+      "ramp": 12,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mp-hook",
+      "at": "start",
+      "until": "s2:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "過關之後",
+      "tag": "示意",
+      "t": {
+       "prev": {
+        "at": "prev"
+       },
+       "pass": {
+        "at": "pass"
+       },
+       "mass": {
+        "at": "mass"
+       }
+      },
+      "cut": true
+     }
+    ],
+    "shift": [
+     {
+      "layer": "kFloor",
+      "at": "s2:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kWafer",
+      "at": "s2:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kStand",
+      "at": "s2:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kChip",
+      "at": "s2:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kPass",
+      "at": "s2:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lFloor",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lFloor",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBase",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBase",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lStage",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lStage",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lPins",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lPins",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lWafA",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lWafA",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpA3",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpA3",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpA4",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpA4",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpA5",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpA5",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lWafB",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lWafB",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lForkA",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lForkA",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lForkB",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lForkB",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lXfer",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lXfer",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lPodIn",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lPodIn",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lPodOut",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lPodOut",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lFrame",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lFrame",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lLens",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lLens",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lMask",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lMask",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSrc",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSrc",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCab",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCab",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCabX",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCabX",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lRayX",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lRayX",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lRaySpot",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lRaySpot",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mPed",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mPed",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mPump",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mPump",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mChuck",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mChuck",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mBody",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mBody",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mLid",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mLid",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mQtz",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mQtz",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mRF",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mRF",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mRFx",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mRFx",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mPlasma",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mPlasma",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mIon",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mIon",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mMini",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mMini",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mMiniBeam",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mMiniBeam",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nBase",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nBase",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nSpin",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nSpin",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oFFU",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oFFU",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oFloor",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oFloor",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oDuct",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oDuct",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oOHT",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oOHT",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCar0",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCar0",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCar1",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCar1",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCar2",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCar2",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCar3",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCar3",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCnt",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCnt",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCntOn0",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCntOn0",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCntOn1",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCntOn1",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCntOn2",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCntOn2",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCntOn3",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCntOn3",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCntOn4",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCntOn4",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCntOn5",
+      "at": "s1:start-40",
+      "until": "s3:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCntOn5",
+      "at": "s5:start",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pFloor",
+      "at": "s1:start-40",
+      "until": "s4:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pFloor",
+      "at": "s5:voice-4",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "pBase",
+      "at": "s1:start-40",
+      "until": "s4:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pBase",
+      "at": "s5:voice-4",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "pChuck",
+      "at": "s1:start-40",
+      "until": "s4:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pChuck",
+      "at": "s5:voice-4",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "pFrame",
+      "at": "s1:start-40",
+      "until": "s4:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pFrame",
+      "at": "s5:voice-4",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "pNeedle",
+      "at": "s1:start-40",
+      "until": "s4:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pNeedle",
+      "at": "s5:voice-4",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "pPCB",
+      "at": "s1:start-40",
+      "until": "s4:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pPCB",
+      "at": "s5:voice-4",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "pStiff",
+      "at": "s1:start-40",
+      "until": "s4:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pStiff",
+      "at": "s5:voice-4",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "pTester",
+      "at": "s1:start-40",
+      "until": "s4:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pTester",
+      "at": "s5:voice-4",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "pOkOff",
+      "at": "s1:start-40",
+      "until": "s4:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pOkOff",
+      "at": "s5:voice-4",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "pOk",
+      "at": "s1:start-40",
+      "until": "s4:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pOk",
+      "at": "s5:voice-4",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "pTHead",
+      "at": "s1:start-40",
+      "until": "s4:voice-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pTHead",
+      "at": "s5:voice-4",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "rFloor",
+      "at": "s1:start-40",
+      "until": "s5:voice-8",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "rFloor",
+      "at": "s8:diff-6",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBase",
+      "at": "s1:start-40",
+      "until": "s5:voice-8",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "rBase",
+      "at": "s8:diff-6",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rLit",
+      "at": "s1:start-40",
+      "until": "s5:voice-8",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "rLit",
+      "at": "s8:diff-6",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rLitS",
+      "at": "s1:start-40",
+      "until": "s5:voice-8",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "rLitS",
+      "at": "s8:diff-6",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s1:start-40",
+      "until": "s5:voice-8",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:diff-6",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rFoup",
+      "at": "s1:start-40",
+      "until": "s5:voice-8",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "rFoup",
+      "at": "s8:diff-6",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rCrate",
+      "at": "s1:start-40",
+      "until": "s5:voice-8",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "rCrate",
+      "at": "s8:diff-6",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rSvc",
+      "at": "s1:start-40",
+      "until": "s5:voice-8",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "rSvc",
+      "at": "s8:diff-6",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rBelt",
+      "at": "s1:start-40",
+      "until": "s5:voice-8",
+      "opacity": 0,
+      "dur": 8
+     },
+     {
+      "layer": "rBelt",
+      "at": "s8:diff-6",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tCase",
+      "at": "s1:start-40",
+      "until": "s8:diff-10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBoard",
+      "at": "s1:start-40",
+      "until": "s8:diff-10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tSoC",
+      "at": "s1:start-40",
+      "until": "s8:diff-10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tBatt",
+      "at": "s1:start-40",
+      "until": "s8:diff-10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tScreen",
+      "at": "s1:start-40",
+      "until": "s8:diff-10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "tScrOn",
+      "at": "s1:start-40",
+      "until": "s8:diff-10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aFloor",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aChip",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aCity",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aWire",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aStamp",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "aForm",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bFloor",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTime",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeOn",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeOk",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeLate",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bTimeCar",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPow",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPowOn",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bPowOk",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGap",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapOn",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapOk",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bGapRuler",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatch",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOn",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOk",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "bMatchOver",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cFloor",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cHouse",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBar",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cBoard",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick0",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick1",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick2",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick3",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cTick4",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cCross4",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "cSign",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dFloor",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dWall",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dHatchIn",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLid",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dProbe",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dBeam",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dChip",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTest",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dLead",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTap",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTapNeedle",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "dTapOk",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFloor",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eForm",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick0",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick1",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick2",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eTick3",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFormOk",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eSeal",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "ePad",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFile",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eChute",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFab",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "eFabLit",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fFloor",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fRoute",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt0",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt1",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt2",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fSt3",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest0",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest1",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "fTest2",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gFloor",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gTray",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP0",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP1",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP2",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP3",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP4",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "gP5",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hFloor",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hGhost",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin0",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin1",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin2",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin3",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "hCoin4",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFloor",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iPlate",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD0",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD1",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD2",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iD3",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iFull",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh0",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh1",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh2",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "iSh3",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jFloor",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBoard",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jPogo",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBoardBot",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBoardTop",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jSockLid",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jChip",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jPow",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jLedOff",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jLedOnA",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jLedOnB",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jScreen",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jSim",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jReal",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jDiff",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jPrZ",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jPrO",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBga",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jTopChip",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jLine",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jProbe",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jSheet",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jBack",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jV0",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jV1",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jV2",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jGate",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "jGateOk",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kWafer",
+      "at": "s1:start-40",
+      "until": "s1:mass+6",
+      "dur": 1,
+      "opacity": 0.1
+     },
+     {
+      "layer": "kStand",
+      "at": "s1:start-40",
+      "until": "s1:mass+6",
+      "dur": 1,
+      "opacity": 0.1
+     },
+     {
+      "layer": "lSrc",
+      "at": "s2:start+2",
+      "until": "s2:start+154",
+      "dur": 10,
+      "dy": 7.6
+     },
+     {
+      "layer": "lMask",
+      "at": "s2:start+2",
+      "until": "s2:start+154",
+      "dur": 10,
+      "dy": 3.6
+     },
+     {
+      "layer": "lLens",
+      "at": "s2:start+2",
+      "until": "s2:start+154",
+      "dur": 10,
+      "dy": 2.2
+     },
+     {
+      "layer": "lFrame",
+      "at": "s2:start+2",
+      "until": "s2:start+154",
+      "dur": 10,
+      "opacity": 0.12
+     },
+     {
+      "layer": "lCabX",
+      "at": "s1:start-40",
+      "until": "s2:start+3",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lCabX",
+      "at": "s2:start+155",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lRayX",
+      "at": "s1:start-40",
+      "until": "s2:start+12",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "lRayX",
+      "at": "s2:start+152",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "lRaySpot",
+      "at": "s1:start-40",
+      "until": "s2:start+12",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "lRaySpot",
+      "at": "s2:start+152",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "lPodIn",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lPodOut",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lXfer",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lForkA",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lForkB",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start",
+      "until": "s2:start+165",
+      "dur": 8,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lStage",
+      "at": "s2:start+162",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+162",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lWafA",
+      "at": "s2:start+162",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s2:start+162",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s2:start+162",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s2:start+162",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpA3",
+      "at": "s2:start+162",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpA4",
+      "at": "s2:start+162",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpA5",
+      "at": "s2:start+162",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s1:start-40",
+      "until": "s2:start+168",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "lStage",
+      "at": "s2:start+170",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+170",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lWafA",
+      "at": "s2:start+170",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s2:start+170",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s2:start+170",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s2:start+170",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA3",
+      "at": "s2:start+170",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA4",
+      "at": "s2:start+170",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA5",
+      "at": "s2:start+170",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s1:start-40",
+      "until": "s2:start+174",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "lStage",
+      "at": "s2:start+176",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+176",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lWafA",
+      "at": "s2:start+176",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s2:start+176",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s2:start+176",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s2:start+176",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA3",
+      "at": "s2:start+176",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA4",
+      "at": "s2:start+176",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA5",
+      "at": "s2:start+176",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s1:start-40",
+      "until": "s2:start+180",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "lStage",
+      "at": "s2:start+184",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": 0.6,
+      "dz": -0.3
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+184",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": 0.6,
+      "dz": -0.3
+     },
+     {
+      "layer": "lWafA",
+      "at": "s2:start+184",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": 0.6,
+      "dz": -0.3
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s2:start+184",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": 0.6,
+      "dz": -0.3
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s2:start+184",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": 0.6,
+      "dz": -0.3
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s2:start+184",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": 0.6,
+      "dz": -0.3
+     },
+     {
+      "layer": "lExpA3",
+      "at": "s2:start+184",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": 0.6,
+      "dz": -0.3
+     },
+     {
+      "layer": "lExpA4",
+      "at": "s2:start+184",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": 0.6,
+      "dz": -0.3
+     },
+     {
+      "layer": "lExpA5",
+      "at": "s2:start+184",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": 0.6,
+      "dz": -0.3
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.4
+     },
+     {
+      "layer": "lWafA",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
+     },
+     {
+      "layer": "lExpA3",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
+     },
+     {
+      "layer": "lExpA4",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
+     },
+     {
+      "layer": "lExpA5",
+      "at": "s2:start+188",
+      "until": "s10:start+400",
+      "dur": 5,
+      "dy": 0.36
+     },
+     {
+      "layer": "lForkA",
+      "at": "s1:start-40",
+      "until": "s2:start+189",
+      "dur": 10,
+      "dx": 10.2
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.4
+     },
+     {
+      "layer": "lWafA",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lExpA3",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lExpA4",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lExpA5",
+      "at": "s2:start+200",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": -0.06
+     },
+     {
+      "layer": "lForkA",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lWafA",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lExpA3",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lExpA4",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lExpA5",
+      "at": "s2:start+204",
+      "until": "s10:start+400",
+      "dur": 30,
+      "dx": 10.2
+     },
+     {
+      "layer": "lWafB",
+      "at": "s1:start-40",
+      "until": "s2:start+213",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s1:start-40",
+      "until": "s2:start+213",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s1:start-40",
+      "until": "s2:start+213",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s1:start-40",
+      "until": "s2:start+213",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s1:start-40",
+      "until": "s2:start+213",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s1:start-40",
+      "until": "s2:start+213",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s1:start-40",
+      "until": "s2:start+213",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lForkB",
+      "at": "s1:start-40",
+      "until": "s2:start+213",
+      "dur": 30,
+      "dx": -10.2
+     },
+     {
+      "layer": "lWafB",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s1:start-40",
+      "until": "s10:start+400",
+      "dur": 1,
+      "dy": 0.3
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+243",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.4
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start+243",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s2:start+243",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s2:start+243",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s2:start+243",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s2:start+243",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s2:start+243",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start+243",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.06
+     },
+     {
+      "layer": "lForkB",
+      "at": "s2:start+247",
+      "until": "s10:start+400",
+      "dur": 10,
+      "dx": -10.2
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+257",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.4
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start+257",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s2:start+257",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s2:start+257",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s2:start+257",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s2:start+257",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s2:start+257",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start+257",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.36
+     },
+     {
+      "layer": "lStage",
+      "at": "s2:start+263",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+263",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start+263",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s2:start+263",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s2:start+263",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s2:start+263",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s2:start+263",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s2:start+263",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start+263",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": 0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s1:start-40",
+      "until": "s2:start+269",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "lStage",
+      "at": "s2:start+271",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+271",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start+271",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s2:start+271",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s2:start+271",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s2:start+271",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s2:start+271",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s2:start+271",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start+271",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": -0.6
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s1:start-40",
+      "until": "s2:start+275",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "lStage",
+      "at": "s2:start+279",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dz": -0.3
+     },
+     {
+      "layer": "lPins",
+      "at": "s2:start+279",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dz": -0.3
+     },
+     {
+      "layer": "lWafB",
+      "at": "s2:start+279",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dz": -0.3
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s2:start+279",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dz": -0.3
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s2:start+279",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dz": -0.3
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s2:start+279",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dz": -0.3
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s2:start+279",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dz": -0.3
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s2:start+279",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dz": -0.3
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s2:start+279",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dz": -0.3
+     },
+     {
+      "layer": "lStage",
+      "at": "s3:voice+138",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lPins",
+      "at": "s3:voice+138",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lWafB",
+      "at": "s3:voice+138",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s3:voice+138",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s3:voice+138",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s3:voice+138",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s3:voice+138",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s3:voice+138",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s3:voice+138",
+      "until": "s10:start+400",
+      "dur": 3,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s1:start-40",
+      "until": "s3:voice+144",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "lStage",
+      "at": "s3:voice+146",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lPins",
+      "at": "s3:voice+146",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lWafB",
+      "at": "s3:voice+146",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s3:voice+146",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s3:voice+146",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s3:voice+146",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s3:voice+146",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s3:voice+146",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s3:voice+146",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dz": -0.6
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s1:start-40",
+      "until": "s3:voice+150",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "lStage",
+      "at": "s3:voice+152",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lPins",
+      "at": "s3:voice+152",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lWafB",
+      "at": "s3:voice+152",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s3:voice+152",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s3:voice+152",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s3:voice+152",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s3:voice+152",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s3:voice+152",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s3:voice+152",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s1:start-40",
+      "until": "s3:voice+156",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "lStage",
+      "at": "s3:voice+158",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lPins",
+      "at": "s3:voice+158",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lWafB",
+      "at": "s3:voice+158",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s3:voice+158",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s3:voice+158",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s3:voice+158",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s3:voice+158",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s3:voice+158",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s3:voice+158",
+      "until": "s10:start+400",
+      "dur": 2,
+      "dx": 0.6
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s1:start-40",
+      "until": "s3:voice+162",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "lStage",
+      "at": "s3:voice+166",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lPins",
+      "at": "s3:voice+166",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lWafB",
+      "at": "s3:voice+166",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s3:voice+166",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s3:voice+166",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s3:voice+166",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s3:voice+166",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s3:voice+166",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s3:voice+166",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dx": -0.6,
+      "dz": 0.3
+     },
+     {
+      "layer": "lBeam",
+      "at": "s1:start-40",
+      "until": "s2:start+166",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s1:start-40",
+      "until": "s2:start+166",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s2:start+170",
+      "until": "s2:start+172",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s2:start+170",
+      "until": "s2:start+172",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s2:start+176",
+      "until": "s2:start+178",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s2:start+176",
+      "until": "s2:start+178",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s2:start+182",
+      "until": "s2:start+267",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s2:start+182",
+      "until": "s2:start+267",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s2:start+271",
+      "until": "s2:start+273",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s2:start+271",
+      "until": "s2:start+273",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s2:start+277",
+      "until": "s3:voice+142",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s2:start+277",
+      "until": "s3:voice+142",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s3:voice+146",
+      "until": "s3:voice+148",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s3:voice+146",
+      "until": "s3:voice+148",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s3:voice+152",
+      "until": "s3:voice+154",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s3:voice+152",
+      "until": "s3:voice+154",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s3:voice+158",
+      "until": "s3:voice+160",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s3:voice+158",
+      "until": "s3:voice+160",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lBeam",
+      "at": "s3:voice+164",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "lSpot",
+      "at": "s3:voice+164",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mLid",
+      "at": "s3:voice-16",
+      "until": "s3:voice+120",
+      "dur": 8,
+      "dy": 2
+     },
+     {
+      "layer": "mQtz",
+      "at": "s3:voice-16",
+      "until": "s3:voice+120",
+      "dur": 8,
+      "dy": 2
+     },
+     {
+      "layer": "mLid",
+      "at": "s3:voice+27",
+      "until": "s3:voice+120",
+      "dur": 8,
+      "dy": 2.6
+     },
+     {
+      "layer": "mQtz",
+      "at": "s3:voice+27",
+      "until": "s3:voice+120",
+      "dur": 8,
+      "dy": 1
+     },
+     {
+      "layer": "mBody",
+      "at": "s3:voice+72",
+      "until": "s3:voice+120",
+      "dur": 8,
+      "dy": 1.6
+     },
+     {
+      "layer": "mRFx",
+      "at": "s3:voice+121",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mPlasma",
+      "at": "s1:start-40",
+      "until": "s3:plasma-4",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "mIon",
+      "at": "s1:start-40",
+      "until": "s3:plasma-4",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "mMiniBeam",
+      "at": "s1:start-40",
+      "until": "s3:light-2",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mMiniBeam",
+      "at": "s3:light+2",
+      "until": "s3:light+4",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mMiniBeam",
+      "at": "s3:light+8",
+      "until": "s3:light+10",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mMiniBeam",
+      "at": "s3:light+14",
+      "until": "s3:light+16",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mMiniBeam",
+      "at": "s3:light+20",
+      "until": "s3:light+22",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mMiniBeam",
+      "at": "s3:light+26",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "oCntOn0",
+      "at": "s1:start-40",
+      "until": "s3:voice+10",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "oCntOn1",
+      "at": "s1:start-40",
+      "until": "s3:voice+36",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "oCntOn2",
+      "at": "s1:start-40",
+      "until": "s3:voice+62",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "oCntOn3",
+      "at": "s1:start-40",
+      "until": "s3:voice+88",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "oCntOn4",
+      "at": "s1:start-40",
+      "until": "s3:voice+114",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "oCntOn5",
+      "at": "s1:start-40",
+      "until": "s3:voice+162",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "oCar0",
+      "at": "s3:voice+0",
+      "until": "s10:start+400",
+      "dur": 178,
+      "dx": 14.0
+     },
+     {
+      "layer": "oCar1",
+      "at": "s3:voice+0",
+      "until": "s10:start+400",
+      "dur": 178,
+      "dx": 14.0
+     },
+     {
+      "layer": "oCar2",
+      "at": "s3:voice+0",
+      "until": "s10:start+400",
+      "dur": 178,
+      "dx": -14.0
+     },
+     {
+      "layer": "oCar3",
+      "at": "s3:voice+0",
+      "until": "s10:start+400",
+      "dur": 178,
+      "dx": -14.0
+     },
+     {
+      "layer": "lFloor",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lBase",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lStage",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lPins",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lWafA",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpA0",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpA1",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpA2",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpA3",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpA4",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpA5",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lWafB",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpB0",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpB1",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpB2",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpB3",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpB4",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lExpB5",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lForkA",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lForkB",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lXfer",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lPodIn",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lPodOut",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lFrame",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lLens",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lMask",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lSrc",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lCab",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lCabX",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lBeam",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lSpot",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lRayX",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "lRaySpot",
+      "at": "s3:voice-1",
+      "until": "s5:start",
+      "dur": 1,
+      "opacity": 0.0
+     },
+     {
+      "layer": "pStiff",
+      "at": "s4:test+12",
+      "until": "s4:ship+0",
+      "dur": 6,
+      "dy": 3.3
+     },
+     {
+      "layer": "pPCB",
+      "at": "s4:test+12",
+      "until": "s4:ship+0",
+      "dur": 6,
+      "dy": 2.5
+     },
+     {
+      "layer": "pNeedle",
+      "at": "s4:test+12",
+      "until": "s4:ship+0",
+      "dur": 6,
+      "dy": 1
+     },
+     {
+      "layer": "pFrame",
+      "at": "s4:test+12",
+      "until": "s4:ship+0",
+      "dur": 6,
+      "opacity": 0.12
+     },
+     {
+      "layer": "pTHead",
+      "at": "s4:voice-2",
+      "dur": 1,
+      "opacity": 0.3
+     },
+     {
+      "layer": "pTHead",
+      "at": "s4:test+10",
+      "until": "s4:ship+2",
+      "dur": 8,
+      "dy": 4.0,
+      "opacity": 0.0
+     },
+     {
+      "layer": "pTHead",
+      "at": "s4:ship+2",
+      "dur": 8,
+      "opacity": 0.6
+     },
+     {
+      "layer": "pChuck",
+      "at": "s4:test-20",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dy": 0.45
+     },
+     {
+      "layer": "pChuck",
+      "at": "s4:test+12",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dy": -0.45
+     },
+     {
+      "layer": "pChuck",
+      "at": "s4:ship+8",
+      "until": "s10:start+400",
+      "dur": 4,
+      "dy": 0.45
+     },
+     {
+      "layer": "pChuck",
+      "at": "s4:test+26",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": 0.66
+     },
+     {
+      "layer": "pChuck",
+      "at": "s4:test+48",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dz": 0.66
+     },
+     {
+      "layer": "pChuck",
+      "at": "s4:test+70",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": -0.66
+     },
+     {
+      "layer": "pChuck",
+      "at": "s4:test+92",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dz": -0.66
+     },
+     {
+      "layer": "pOk",
+      "at": "s1:start-40",
+      "until": "s4:test+2",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pOkOff",
+      "at": "s4:test+2",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "rLit",
+      "at": "s1:start-40",
+      "until": "s5:spec",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "rLitS",
+      "at": "s1:start-40",
+      "until": "s6:layout",
+      "opacity": 0,
+      "dur": 6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s5:not",
+      "until": "s5:not+8",
+      "dur": 5,
+      "dy": 0.6
+     },
+     {
+      "layer": "rCrate",
+      "at": "s1:start-40",
+      "until": "s6:pack",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "rCrate",
+      "at": "s1:start-40",
+      "until": "s6:pack",
+      "dur": 10,
+      "dy": 4.0
+     },
+     {
+      "layer": "rCrate",
+      "at": "s6:pack+9",
+      "until": "s6:pack+12",
+      "dur": 3,
+      "dy": 0.06
+     },
+     {
+      "layer": "rFoup",
+      "at": "s5:blue",
+      "until": "s10:start+400",
+      "dur": 14,
+      "dx": 2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:layout+0",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": 2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:layout+8",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dz": 2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:layout+16",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": -2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:tape+0",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": -2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:tape+8",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dz": 2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:tape+16",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": 2.6
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:svc",
+      "until": "s10:start+400",
+      "dur": 12,
+      "dx": 5.3
+     },
+     {
+      "layer": "rCrate",
+      "at": "s6:svc",
+      "until": "s10:start+400",
+      "dur": 12,
+      "dx": 5.3
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:svc+12",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dz": -0.8
+     },
+     {
+      "layer": "rCrate",
+      "at": "s6:svc+12",
+      "until": "s10:start+400",
+      "dur": 6,
+      "dz": -0.8
+     },
+     {
+      "layer": "rFoup",
+      "at": "s6:svc+16",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "rCrate",
+      "at": "s6:svc+16",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s1:start-40",
+      "until": "s8:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+0",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": 2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+8",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": 2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+16",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dz": 2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+24",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": -2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+32",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": -2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+40",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dz": 2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+48",
+      "until": "s10:start+400",
+      "dur": 8,
+      "dx": 2.6
+     },
+     {
+      "layer": "rFoupL",
+      "at": "s8:done+64",
+      "until": "s10:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "tScrOn",
+      "at": "s1:start-40",
+      "until": "s9:start+108",
+      "opacity": 0,
+      "dur": 24
+     },
+     {
+      "layer": "tScreen",
+      "at": "s8:diff-14",
+      "until": "s9:start+100",
+      "dur": 6,
+      "dy": 2.4,
+      "dz": -3.4
+     },
+     {
+      "layer": "tScrOn",
+      "at": "s8:diff-14",
+      "until": "s9:start+100",
+      "dur": 6,
+      "dy": 2.4,
+      "dz": -3.4
+     },
+     {
+      "layer": "tBatt",
+      "at": "s8:diff-14",
+      "until": "s9:start+100",
+      "dur": 6,
+      "dy": 0.9,
+      "dx": 3.8
+     },
+     {
+      "layer": "tBoard",
+      "at": "s8:diff-14",
+      "until": "s9:start+100",
+      "dur": 6,
+      "dy": 0.8
+     },
+     {
+      "layer": "tSoC",
+      "at": "s8:diff-14",
+      "until": "s9:start+100",
+      "dur": 6,
+      "dy": 0.8
+     }
+    ]
+   },
+   "durationSec": 3.63,
+   "holdSec": 0.55,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s2",
+   "beat": "print",
+   "para": 2,
+   "narration": "晶片公司向晶圓廠下單，同一套光罩，一批接一批印在晶圓上，像印報紙，同一張底片一直印。",
+   "tts": "晶片公司向晶圓廠下單，同一套光照，一批接一批印在晶圓上，像印報紙，同一張底片一直印。",
+   "subtitle": {
+    "zh": "晶片公司向晶圓廠下單\n同一套光罩\n一批接一批印在晶圓上\n像印報紙\n同一張底片一直印。",
+    "en": "The chip company places an order with the fab. | The same set of photomasks | prints batch after batch onto wafers, | like printing newspapers: | one film, printed over and over."
+   },
+   "keywords": [
+    "光罩",
+    "曝光"
+   ],
+   "cues": [
+    {
+     "id": "order",
+     "text": "下單",
+     "hl": true
+    },
+    {
+     "id": "mask",
+     "text": "同一套光罩",
+     "hl": true
+    },
+    {
+     "id": "batch",
+     "text": "一批接一批",
+     "hl": true
+    },
+    {
+     "id": "paper",
+     "text": "印報紙",
+     "hl": true
+    },
+    {
+     "id": "film",
+     "text": "同一張底片",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "半導體製程公開資料",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "print",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 657.0,
+      "y": 7.6,
+      "d": 86,
+      "elev": 14
+     },
+     {
+      "at": "start+154",
+      "dur": 10,
+      "x": 660,
+      "y": 2.6,
+      "d": 80,
+      "elev": 16
+     }
+    ],
+    "run": [
+     {
+      "id": "lRayFlow",
+      "at": "s2:start+16",
+      "ramp": 12,
+      "until": "s2:start+155"
+     },
+     {
+      "id": "lRayFlowL",
+      "at": "s2:start+16",
+      "ramp": 12,
+      "until": "s2:start+155"
+     },
+     {
+      "id": "lRayFlowR",
+      "at": "s2:start+16",
+      "ramp": 12,
+      "until": "s2:start+155"
+     },
+     {
+      "id": "lSrcBlink",
+      "at": "s2:start+18",
+      "ramp": 12,
+      "until": "s2:start+63"
+     },
+     {
+      "id": "lMaskScan",
+      "at": "s2:start+66",
+      "ramp": 6,
+      "until": "s2:start+109"
+     },
+     {
+      "id": "lLensGlow",
+      "at": "s2:start+111",
+      "ramp": 12,
+      "until": "s2:start+156"
+     },
+     {
+      "id": "lSpotGlow",
+      "at": "s2:start+166",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+166",
+      "ramp": 1,
+      "until": "s2:start+170"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+172",
+      "ramp": 1,
+      "until": "s2:start+176"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+178",
+      "ramp": 1,
+      "until": "s2:start+182"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+267",
+      "ramp": 1,
+      "until": "s2:start+271"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s2:start+273",
+      "ramp": 1,
+      "until": "s2:start+277"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s3:voice+142",
+      "ramp": 1,
+      "until": "s3:voice+146"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s3:voice+148",
+      "ramp": 1,
+      "until": "s3:voice+152"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s3:voice+154",
+      "ramp": 1,
+      "until": "s3:voice+158"
+     },
+     {
+      "id": "lPhoton",
+      "at": "s3:voice+160",
+      "ramp": 1,
+      "until": "s3:voice+164"
+     }
+    ],
+    "labels": [
+     {
+      "part": "lSrc",
+      "text": "光源",
+      "en": "Light source",
+      "color": "amber",
+      "at": "start+18",
+      "until": "start+63",
+      "cut": true,
+      "xy": [
+       250,
+       300
+      ]
+     },
+     {
+      "part": "lMask",
+      "text": "光罩台＋光罩",
+      "en": "Reticle stage + mask",
+      "color": "blue",
+      "at": "start+66",
+      "until": "start+111",
+      "cut": true,
+      "xy": [
+       289,
+       296
+      ]
+     },
+     {
+      "part": "lLens",
+      "text": "投影鏡組",
+      "en": "Projection lens",
+      "color": "amber",
+      "at": "start+111",
+      "until": "start+156",
+      "cut": true,
+      "xy": [
+       250,
+       660
+      ]
+     },
+     {
+      "part": "lStage",
+      "text": "晶圓台",
+      "en": "Wafer stage",
+      "color": "coral",
+      "at": "start+168",
+      "until": "start+213",
+      "cut": true,
+      "xy": [
+       200,
+       302
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mp-print",
+      "at": "start",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "下單後一直印",
+      "tag": "示意",
+      "t": {
+       "order": {
+        "at": "order"
+       },
+       "mask": {
+        "at": "mask"
+       },
+       "batch": {
+        "at": "batch"
+       },
+       "paper": {
+        "at": "paper"
+       },
+       "film": {
+        "at": "film"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.82,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s3",
+   "beat": "loop",
+   "para": 3,
+   "narration": "晶圓在廠裡要曝光、蝕刻、清洗，來回跑很多趟，每一趟都靠光、電漿和水。",
+   "tts": "晶圓在廠裡要曝光、蝕刻、清洗，來回跑很多趟，每一趟都靠光、電漿和水。",
+   "subtitle": {
+    "zh": "晶圓在廠裡要曝光\n蝕刻 清洗\n來回跑很多趟\n每一趟都靠光\n電漿和水。",
+    "en": "In the fab, wafers are exposed, | etched and cleaned, | making many round trips; | every trip relies on light, | plasma and water."
+   },
+   "keywords": [
+    "蝕刻",
+    "清洗"
+   ],
+   "cues": [
+    {
+     "id": "expo",
+     "text": "曝光",
+     "hl": true
+    },
+    {
+     "id": "etch",
+     "text": "蝕刻",
+     "hl": true
+    },
+    {
+     "id": "clean",
+     "text": "清洗",
+     "hl": true
+    },
+    {
+     "id": "trip",
+     "text": "來回跑很多趟",
+     "hl": true
+    },
+    {
+     "id": "light",
+     "text": "靠光",
+     "hl": true
+    },
+    {
+     "id": "plasma",
+     "text": "電漿",
+     "hl": true
+    },
+    {
+     "id": "water",
+     "text": "和水",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "半導體製程公開資料",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "loop",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-1",
+      "dur": 1,
+      "x": 682.0,
+      "y": 2.2,
+      "d": 64,
+      "elev": 16
+     },
+     {
+      "at": "voice+70",
+      "dur": 100,
+      "x": 682.0,
+      "y": 2.2,
+      "d": 62.08,
+      "elev": 16
+     }
+    ],
+    "run": [
+     {
+      "id": "mPJit0",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mPJit1",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mPJit2",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mPJit3",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mPJit4",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mPJit5",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mPFlick",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mIon0",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mIon1",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mIon2",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mIon3",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mIon4",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mIon5",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mIon6",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mIon7",
+      "at": "plasma-4",
+      "ramp": 3,
+      "until": "s4:start"
+     },
+     {
+      "id": "mMiniGlow",
+      "at": "light-4",
+      "ramp": 12,
+      "until": "light+28"
+     },
+     {
+      "id": "nRot",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "nStream",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "nFilm0",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "nFilm1",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "nFilm2",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "nFilm3",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "nDrop0",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "nDrop1",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "nDrop2",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "nDrop3",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "oAir0",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "oAir1",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "oAir2",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "oAir3",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "oAirF0",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "oAirF1",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "oAirF2",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "oAirF3",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "oRet",
+      "at": "voice",
+      "ramp": 12,
+      "until": "s4:start"
+     },
+     {
+      "id": "nWaterGlow",
+      "at": "water",
+      "ramp": 12,
+      "until": "s4:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "mLid",
+      "text": "上蓋＋射頻線圈",
+      "en": "Lid + RF coil",
+      "color": "amber",
+      "at": "voice-4",
+      "until": "voice+41",
+      "cut": true,
+      "xy": [
+       282,
+       300
+      ]
+     },
+     {
+      "part": "mQtz",
+      "text": "石英窗",
+      "en": "Quartz window",
+      "color": "blue",
+      "at": "voice+41",
+      "until": "voice+86",
+      "cut": true,
+      "xy": [
+       216,
+       560
+      ]
+     },
+     {
+      "part": "mChuck",
+      "text": "靜電吸盤＋聚焦環",
+      "en": "E-chuck + focus ring",
+      "color": "coral",
+      "at": "voice+86",
+      "until": "voice+131",
+      "cut": true,
+      "xy": [
+       308,
+       1010
+      ]
+     },
+     {
+      "part": "mBody",
+      "text": "腔體",
+      "en": "Chamber",
+      "color": "blue",
+      "at": "voice+131",
+      "until": "voice+176",
+      "cut": true,
+      "xy": [
+       216,
+       720
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mp-fab",
+      "at": "voice",
+      "until": "s4:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "射頻電漿：光、電漿、水",
+      "tag": "示意",
+      "t": {
+       "expo": {
+        "at": "expo"
+       },
+       "etch": {
+        "at": "etch"
+       },
+       "clean": {
+        "at": "clean"
+       },
+       "trip": {
+        "at": "trip"
+       },
+       "light": {
+        "at": "light"
+       },
+       "plasma": {
+        "at": "plasma"
+       },
+       "water": {
+        "at": "water"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.08,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s4",
+   "beat": "test",
+   "para": 4,
+   "narration": "做好的晶圓，還要切割、封裝，每顆通電測過，像燈泡出廠前都要點一下，才能出貨。",
+   "tts": "做好的晶圓，還要切割、封裝，每顆通電測過，像燈泡出廠前都要點一下，才能出貨。",
+   "subtitle": {
+    "zh": "做好的晶圓\n還要切割 封裝\n每顆通電測過\n像燈泡出廠前\n都要點一下\n才能出貨。",
+    "en": "Finished wafers | still get diced and packaged; | every chip is powered and tested, | like light bulbs before leaving the factory, | each switched on once, | before shipping."
+   },
+   "keywords": [
+    "切割",
+    "通電"
+   ],
+   "cues": [
+    {
+     "id": "dice",
+     "text": "切割",
+     "hl": true
+    },
+    {
+     "id": "pkg",
+     "text": "封裝",
+     "hl": true
+    },
+    {
+     "id": "test",
+     "text": "通電測過",
+     "hl": true
+    },
+    {
+     "id": "bulb",
+     "text": "燈泡",
+     "hl": true
+    },
+    {
+     "id": "ship",
+     "text": "出貨",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "半導體測試公開資料",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "test",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-1",
+      "dur": 1,
+      "x": 730.0,
+      "y": 0.8,
+      "d": 32.0,
+      "elev": 8
+     },
+     {
+      "at": "test+10",
+      "dur": 12,
+      "x": 726.0,
+      "y": -0.5,
+      "d": 44.0,
+      "elev": 34
+     }
+    ],
+    "run": [
+     {
+      "id": "pCurA",
+      "at": "test-10",
+      "ramp": 12,
+      "until": "test+12"
+     },
+     {
+      "id": "pCurB",
+      "at": "test-10",
+      "ramp": 12,
+      "until": "test+12"
+     },
+     {
+      "id": "pCurC",
+      "at": "test-10",
+      "ramp": 12,
+      "until": "test+12"
+     },
+     {
+      "id": "pCurA",
+      "at": "ship+12",
+      "ramp": 2,
+      "until": "s5:start"
+     },
+     {
+      "id": "pCurB",
+      "at": "ship+12",
+      "ramp": 2,
+      "until": "s5:start"
+     },
+     {
+      "id": "pCurC",
+      "at": "ship+12",
+      "ramp": 2,
+      "until": "s5:start"
+     },
+     {
+      "id": "pMeterSwing",
+      "at": "test-10",
+      "ramp": 12,
+      "until": "s10:start+300"
+     },
+     {
+      "id": "pOkGlow",
+      "at": "test+2",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
+      "id": "pScrBlink",
+      "at": "start",
+      "ramp": 12,
+      "until": "s5:start"
+     },
+     {
+      "id": "pPogoGlow",
+      "at": "voice+48",
+      "ramp": 12,
+      "until": "voice+93"
+     },
+     {
+      "id": "pNdlGlow",
+      "at": "test+24",
+      "ramp": 12,
+      "until": "test+69"
+     },
+     {
+      "id": "pStiffGlow",
+      "at": "voice",
+      "ramp": 12,
+      "until": "voice+45"
+     },
+     {
+      "id": "pPogoGlow",
+      "at": "ship+12",
+      "ramp": 12,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "pStiff",
+      "text": "補強框",
+      "en": "Stiffener",
+      "color": "amber",
+      "at": "voice",
+      "until": "voice+45",
+      "cut": true,
+      "xy": [
+       420,
+       218
+      ]
+     },
+     {
+      "part": "pPCB",
+      "text": "電路板",
+      "en": "Probe card PCB",
+      "color": "blue",
+      "at": "voice+48",
+      "until": "voice+93",
+      "cut": true,
+      "xy": [
+       420,
+       218
+      ]
+     },
+     {
+      "part": "pNeedle",
+      "text": "探針",
+      "en": "Probe needles",
+      "color": "coral",
+      "at": "test+24",
+      "until": "test+69",
+      "cut": true,
+      "xy": [
+       216,
+       700
+      ]
+     },
+     {
+      "part": "pChuck",
+      "text": "晶粒焊墊",
+      "en": "Die pads",
+      "color": "blue",
+      "at": "test+72",
+      "until": "test+117",
+      "cut": true,
+      "xy": [
+       216,
+       860
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mp-dice",
+      "at": "start",
+      "until": "test-26",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "切割、封裝",
+      "tag": "示意",
+      "t": {
+       "dice": {
+        "at": "dice"
+       },
+       "pkg": {
+        "at": "pkg"
+       }
+      },
+      "cut": true
+     },
+     {
+      "type": "section",
+      "kind": "mp-test",
+      "at": "test-26",
+      "until": "s5:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "通電測試：碰到才通",
+      "tag": "示意",
+      "t": {
+       "test": {
+        "at": "test"
+       },
+       "bulb": {
+        "at": "bulb"
+       },
+       "touch": {
+        "at": "test-10"
+       },
+       "ok": {
+        "at": "test+2"
+       },
+       "ship": {
+        "at": "ship"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.85,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s5",
+   "beat": "split",
+   "para": 5,
+   "narration": "不過，不是每家都自己走完全程。有些公司只做前面的規格和藍圖，",
+   "tts": "不過，不是每家都自己走完全程。有些公司只做前面的規格和藍圖，",
+   "subtitle": {
+    "zh": "不過，不是每家\n都自己走完全程。\n有些公司只做前面的\n規格和藍圖，",
+    "en": "But not every company | walks the whole road itself. | Some only do the front part: | the spec and the blueprint,"
+   },
+   "keywords": [
+    "規格",
+    "藍圖"
+   ],
+   "cues": [
+    {
+     "id": "not",
+     "text": "不是每家",
+     "hl": true
+    },
+    {
+     "id": "all",
+     "text": "走完全程",
+     "hl": true
+    },
+    {
+     "id": "spec",
+     "text": "規格",
+     "hl": true
+    },
+    {
+     "id": "blue",
+     "text": "藍圖",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "split",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-1",
+      "dur": 1,
+      "x": 760.8,
+      "y": -3.0,
+      "d": 33.0,
+      "elev": 46
+     },
+     {
+      "at": "voice+50",
+      "dur": 60,
+      "x": 761.0,
+      "y": -3.4,
+      "d": 35.0,
+      "elev": 44
+     }
+    ],
+    "run": [
+     {
+      "id": "rConv",
+      "at": "s5:start",
+      "ramp": 12,
+      "until": "s8:diff-6"
+     },
+     {
+      "id": "rRun",
+      "at": "all",
+      "ramp": 12,
+      "until": "spec"
+     },
+     {
+      "id": "rLitGlow",
+      "at": "spec",
+      "ramp": 12,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mp-flow",
+      "at": "start",
+      "until": "s6:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "晶片八關：誰來做？",
+      "tag": "示意",
+      "t": {
+       "not": {
+        "at": "not"
+       },
+       "all": {
+        "at": "all"
+       },
+       "spec": {
+        "at": "spec"
+       },
+       "blue": {
+        "at": "blue"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.89,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s6",
+   "beat": "turnkey",
+   "para": 6,
+   "narration": "後面排電路、驗收、投片到量產，整包交給設計服務公司，像蓋房子找統包。",
+   "tts": "後面排電路、驗收、投片到量產，整包交給設計服務公司，像蓋房子找統包。",
+   "subtitle": {
+    "zh": "後面排電路 驗收\n投片到量產\n整包交給設計服務公司\n像蓋房子找統包。",
+    "en": "the later layout and sign-off, | tape-out through mass production, | all handed to a design-service company, | like hiring a general contractor for a house."
+   },
+   "keywords": [
+    "設計服務",
+    "統包"
+   ],
+   "cues": [
+    {
+     "id": "layout",
+     "text": "排電路",
+     "hl": true
+    },
+    {
+     "id": "tape",
+     "text": "投片",
+     "hl": true
+    },
+    {
+     "id": "pack",
+     "text": "整包",
+     "hl": true
+    },
+    {
+     "id": "svc",
+     "text": "設計服務公司",
+     "hl": true
+    },
+    {
+     "id": "turn",
+     "text": "統包",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "turnkey",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 50,
+      "x": 762.0,
+      "y": -3.5,
+      "d": 37.0,
+      "elev": 42
+     },
+     {
+      "at": "svc-10",
+      "dur": 30,
+      "x": 763.0,
+      "y": -3.4,
+      "d": 37.0,
+      "elev": 38
+     }
+    ],
+    "run": [
+     {
+      "id": "rLitSGlow",
+      "at": "layout",
+      "ramp": 12,
+      "until": "s7:start"
+     },
+     {
+      "id": "rIn",
+      "at": "svc",
+      "ramp": 12,
+      "until": "s7:tape"
+     },
+     {
+      "id": "rWinGlow",
+      "at": "svc+16",
+      "ramp": 12,
+      "until": "s8:diff-6"
+     },
+     {
+      "id": "rSignGlow",
+      "at": "svc+16",
+      "ramp": 12,
+      "until": "s8:diff-6"
+     }
+    ],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mp-turn",
+      "at": "start",
+      "until": "s7:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "後段整包：統包",
+      "tag": "示意",
+      "t": {
+       "layout": {
+        "at": "layout"
+       },
+       "tape": {
+        "at": "tape"
+       },
+       "pack": {
+        "at": "pack"
+       },
+       "svc": {
+        "at": "svc"
+       },
+       "turn": {
+        "at": "turn"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 6.28,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s7",
+   "beat": "co",
+   "para": 7,
+   "narration": "台灣的創意電子、世芯，就在做這件事，替客戶投片，一路管到量產。",
+   "tts": "台灣的創意電子、世芯，就在做這件事，替客戶投片，一路管到量產。",
+   "subtitle": {
+    "zh": "台灣的創意電子 世芯\n就在做這件事\n替客戶投片\n一路管到量產。",
+    "en": "In Taiwan, GUC and Alchip | do exactly this: | taping out for clients, | all the way to mass production."
+   },
+   "keywords": [
+    "創意電子",
+    "世芯"
+   ],
+   "cues": [
+    {
+     "id": "guc",
+     "text": "創意電子",
+     "hl": true
+    },
+    {
+     "id": "alc",
+     "text": "世芯",
+     "co": true
+    },
+    {
+     "id": "tape",
+     "text": "替客戶投片",
+     "hl": true
+    },
+    {
+     "id": "mp",
+     "text": "一路管到量產",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "公司官網",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "co",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-1",
+      "dur": 1,
+      "x": 767.4,
+      "y": -3.0,
+      "d": 30.0,
+      "elev": 44
+     }
+    ],
+    "run": [
+     {
+      "id": "rOut",
+      "at": "tape",
+      "ramp": 12,
+      "until": "s8:diff-6"
+     }
+    ],
+    "labels": [],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mp-co",
+      "at": "start",
+      "until": "s8:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "設計服務公司",
+      "tag": "公司官網",
+      "t": {
+       "guc": {
+        "at": "guc"
+       },
+       "alc": {
+        "at": "alc"
+       },
+       "tape": {
+        "at": "tape"
+       },
+       "mp": {
+        "at": "mp"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 5.7,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s8",
+   "beat": "next",
+   "para": 8,
+   "narration": "流程走完了，可是每種晶片做的事都不一樣。手機裡那顆，憑什麼管得動整支手機？",
+   "tts": "流程走完了，可是每種晶片做的事都不一樣。手機裡那顆，憑什麼管得動整支手機？",
+   "subtitle": {
+    "zh": "流程走完了\n可是每種晶片\n做的事都不一樣。\n手機裡那顆\n憑什麼管得動整支手機？",
+    "en": "The process is complete, | but every kind of chip | does a different job. | The one inside your phone: | how does it run the whole phone?"
+   },
+   "keywords": [
+    "手機",
+    "晶片"
+   ],
+   "cues": [
+    {
+     "id": "done",
+     "text": "流程走完了",
+     "hl": true
+    },
+    {
+     "id": "diff",
+     "text": "都不一樣",
+     "hl": true
+    },
+    {
+     "id": "phone",
+     "text": "手機裡那顆",
+     "hl": true
+    },
+    {
+     "id": "why",
+     "text": "憑什麼",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "next",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "voice-1",
+      "dur": 1,
+      "x": 761.5,
+      "y": -4.4,
+      "d": 36.0,
+      "elev": 44
+     },
+     {
+      "at": "diff-8",
+      "dur": 1,
+      "x": 801.2,
+      "y": -1.0,
+      "d": 34.0,
+      "elev": 30
+     },
+     {
+      "at": "diff+37",
+      "dur": 120,
+      "x": 800.6,
+      "y": -1.0,
+      "d": 33.0,
+      "elev": 34
+     }
+    ],
+    "run": [
+     {
+      "id": "rLitGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "diff-8"
+     },
+     {
+      "id": "rLitSGlow",
+      "at": "start",
+      "ramp": 12,
+      "until": "diff-8"
+     },
+     {
+      "id": "tSoCGlow",
+      "at": "phone",
+      "ramp": 12,
+      "until": "s9:start+100"
+     }
+    ],
+    "labels": [
+     {
+      "part": "tBoard",
+      "text": "主機板",
+      "en": "Mainboard",
+      "color": "blue",
+      "at": "diff+10",
+      "until": "diff+55",
+      "cut": true,
+      "xy": [
+       820,
+       880
+      ]
+     },
+     {
+      "part": "tSoC",
+      "text": "手機主晶片",
+      "en": "Phone main chip",
+      "color": "amber",
+      "at": "diff+58",
+      "until": "diff+103",
+      "cut": true,
+      "xy": [
+       800,
+       880
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mp-q",
+      "at": "start",
+      "until": "s9:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "每種晶片做的事不一樣",
+      "tag": "示意",
+      "t": {
+       "diff": {
+        "at": "diff"
+       },
+       "phone": {
+        "at": "phone"
+       },
+       "why": {
+        "at": "why"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 7.05,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s9",
+   "beat": "cta",
+   "para": 9,
+   "narration": "留言「統包」，我把完整解說傳給你。下一集，看手機的大腦。",
+   "tts": "留言「統包」，我把完整解說傳給你。下一集，看手機的大腦。",
+   "subtitle": {
+    "zh": "留言「統包」\n我把完整解說傳給你。\n下一集\n看手機的大腦。",
+    "en": "Comment \"turnkey\" | and I'll send the full explainer. | Next episode: | the phone's brain."
+   },
+   "keywords": [
+    "統包",
+    "下一集"
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "統包",
+     "hl": true
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    },
+    {
+     "id": "next",
+     "text": "下一集",
+     "hl": true
+    },
+    {
+     "id": "brain",
+     "text": "手機的大腦",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "cta",
+      "at": "voice-4",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 60,
+      "x": 801.6,
+      "y": -0.9,
+      "d": 32.0,
+      "elev": 28
+     },
+     {
+      "at": "start+100",
+      "dur": 6,
+      "x": 800.2,
+      "y": -2.8,
+      "d": 26.0,
+      "elev": 50
+     }
+    ],
+    "run": [
+     {
+      "id": "tDotGlow",
+      "at": "start+112",
+      "ramp": 12,
+      "until": "s10:start+300"
+     }
+    ],
+    "labels": [
+     {
+      "part": "tScreen",
+      "text": "螢幕",
+      "en": "Screen",
+      "color": "blue",
+      "at": "start+2",
+      "until": "start+47",
+      "cut": true,
+      "xy": [
+       840,
+       330
+      ]
+     },
+     {
+      "part": "tBatt",
+      "text": "電池",
+      "en": "Battery",
+      "color": "coral",
+      "at": "start+50",
+      "until": "start+95",
+      "cut": true,
+      "xy": [
+       820,
+       880
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "mp-chat",
+      "at": "start",
+      "until": "s10:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "留言「統包」",
+      "tag": "下一集：手機的大腦",
+      "t": {
+       "kw": {
+        "at": "kw"
+       },
+       "send": {
+        "at": "send"
+       },
+       "next": {
+        "at": "next"
+       },
+       "brain": {
+        "at": "brain"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.93,
+   "holdSec": 0.55,
+   "headSec": 0.15
+  },
+  {
+   "id": "s10",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "kicker": "下一集",
+     "next": "手機的大腦",
+     "trail": [
+      "放行量產",
+      "設計服務統包"
+     ],
+     "comment": "統包",
+     "bubble": true,
+     "replyAlign": "center",
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}
