@@ -46,7 +46,7 @@ ROWS = [
  ["加熱", "電漿"], ["Jyväskylä 大學論文（電漿輔助原子層沉積）", "示意動畫"], 0.15, "加熱＋電漿"),
 ]
 
-ABEND = "s5:stick+34"   # 段 A／B 的反應腔停到這一幀（見檔頭「介面」）
+ABEND = "s5:stick+20"   # 段 A／B 的反應腔停到這一幀（見檔頭「介面」）
 STA = {"d": [(ABEND, "s6:start")], "e": [("s6:start", "s7:start")], "f": [("s7:start", "s8:start")], "p": [("s8:start", "s9:start")]}
 D_, E_, F_, P_ = INFO["D"], INFO["E"], INFO["F"], INFO["P"]
 
