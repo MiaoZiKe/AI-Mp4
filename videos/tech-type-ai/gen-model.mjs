@@ -1107,6 +1107,10 @@ Object.assign(materials, { yTile: M("std", "yTileC", { rough: 0.6, metal: 0.2 })
 const YX = 1000, NR = 5, RWY = 1.0, RHY = 3.4, RDY = 1.5;
 const ROWS = [{ z: 3.0, face: 1 }, { z: 0, face: -1 }, { z: -3.0, face: 1 }];   // face＝正面朝向（+1＝+z）
 FLOOR("y", YX);
+// F r2：機房後牆（淺灰面板＋直向接縫＋上方回風帶），放在 yFloor（背景層），不轉；畫面左右後方不再露出地板邊
+BOX("yWall", "yFloor", YX - 24, YX + 24, -0.2, 12, -9.6, -9.3, "panel2");
+PA("yWallSeam", "yFloor", "box", [0.06, 12, 0.04], Array.from({ length: 33 }, (_, i) => [R2(YX - 24 + i * 1.5), 5.9, -9.28]), "seam");
+BOX("yWallBand", "yFloor", YX - 24, YX + 24, 6.2, 6.6, -9.28, -9.24, "band");
 // 冷通道開孔地磚（C1：z 3.9–5.1；C2：z −2.1～−0.9）
 const tiles = []; for (const zc of [4.5, -1.5]) for (let i = 0; i < 9; i++) for (const dz of [-0.3, 0.3]) tiles.push([R2(YX - 2.4 + i * 0.6), 0.0, R2(zc + dz)]);
 PA("yTile", "yFloor", "box", [0.54, 0.03, 0.54], tiles, "yTile");
@@ -1132,9 +1136,10 @@ ROWS.forEach((rw, r) => {
 // 天花板回風口（熱通道正上方，熱風往上進回風口）
 LAY("yRet", [NR * RWY + 0.8, 6.5, YX, -1.5]);
 for (const z of [1.5, -4.5]) BOX(`yRet${z > 0 ? "A" : "B"}`, "yRet", YX - 2.4, YX + 2.4, RHY + 0.62, RHY + 0.72, z - 0.42, z + 0.42, "yRet");
+PA("yRetH", "yRet", "cyl", [0.03, 0.22], [1.5].flatMap((z) => [-2.1, 2.1].flatMap((dx) => [[R2(YX + dx), R2(RHY + 0.83), R2(z - 0.3)], [R2(YX + dx), R2(RHY + 0.83), R2(z + 0.3)]])), "steel", { rot: V });   // F r2：回風口吊桿（往上接天花板；只畫前面那片，後面那片吊桿會頂到標籤帶）
 PA("yRetG", "yRet", "box", [0.05, 0.02, 0.74], [1.5, -4.5].flatMap((z) => Array.from({ length: 11 }, (_, i) => [R2(YX - 2.2 + i * 0.44), R2(RHY + 0.61), z])), "vent");
 // 氣流：冷（藍）地板→上→吸進正面；熱（橘）背面排出→上→回風口
-const AIR = (id, pts, col, o = {}) => { actions[id] = { type: "flow", layer: "yFloor", path: pts.map((p) => [R2(YX + p[0]), R2(p[1]), R2(p[2])]), n: 3, size: 0.14, shape: "dot", rate: 0.75, color: col, track: false, lanes: 5, laneGap: 1.0, laneDir: [1, 0, 0], ...o }; };
+const AIR = (id, pts, col, o = {}) => { actions[id] = { type: "flow", layer: "yFloor", path: pts.map((p) => [R2(YX + p[0]), R2(p[1]), R2(p[2])]), n: 3, size: 0.14, shape: "dot", rate: 0.75, color: col, track: false, trail: 2, trailGap: 0.05, trailColor: col, lanes: 5, laneGap: 1.0, laneDir: [1, 0, 0], ...o }; };   // F r2：短拖尾＝看得出方向
 const TOPY = RHY + 0.55;
 AIR("yC1a", [[0, 0.1, 4.4], [0, 1.1, 4.4], [0, 1.1, 3.8]], "airCC"); AIR("yC1b", [[0, 0.1, 4.8], [0, 2.4, 4.8], [0, 2.4, 3.8]], "airCC");
 AIR("yH1a", [[0, 1.1, 2.2], [0, 1.1, 1.65], [0, TOPY, 1.65]], "airHC"); AIR("yH1b", [[0, 2.4, 0.8], [0, 2.4, 1.35], [0, TOPY, 1.35]], "airHC");
@@ -1182,7 +1187,7 @@ const YAWST = (pre, c, deg) => {
   const re = new RegExp(`^${pre}[A-Z0-9]`), t = deg * D2R, cs = Math.cos(t), sn = Math.sin(t);
   const rp = (p) => [R2(c[0] + (p[0] - c[0]) * cs + (p[2] - c[2]) * sn), p[1], R2(c[2] - (p[0] - c[0]) * sn + (p[2] - c[2]) * cs)];
   const rv = (v) => [R2(v[0] * cs + v[2] * sn), v[1], R2(-v[0] * sn + v[2] * cs)];
-  for (const q of parts) if (re.test(q.layer)) {
+  for (const q of parts) if (re.test(q.layer) && !/^(yDesk|yWall)/.test(q.id)) {   // F r2：地板大方塊與牆面不轉（正對鏡頭，不露斜邊）
     if (q.at) { q.at = q.at.map((a) => rp([q.pos[0] + a[0], q.pos[1] + a[1], q.pos[2] + (a[2] ?? 0)])).map((w) => [w[0], R2(w[1] - q.pos[1]), w[2]]); q.pos = [0, q.pos[1], 0]; }
     else q.pos = rp(q.pos);
     q.yaw = (q.yaw ?? 0) + deg;

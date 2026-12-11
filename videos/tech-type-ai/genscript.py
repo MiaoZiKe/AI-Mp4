@@ -99,7 +99,7 @@ for b in BAN + ["下一集", "接著看"]: assert all(b not in t for t in TRAIL)
 END = f"s{len(S) + 1}"
 # F 段：片尾卡 3.2→3.8 秒＋打字每字 3 幀、第 52 幀開始（＝「下一集」橫條出現那幀）→ 第 94 幀「已傳給你 ✓」完整出現、停 0.67 秒；noMark＝拿掉右下重複的開口圈浮水印（IC-8 r3 退件：被泡泡壓邊）；replyCenter＝「已傳給你 ✓」置中（靠左會壓到左下角框線）
 scenes.append({"id": END, "beat": "end", "silent": True, "durationSec": 3.8, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
-               "props": {"endCard": {"kicker": "下一集", "next": "電源晶片", "trail": TRAIL, "comment": "AI晶片", "bubble": True, "bubbleAt": 52, "typeStep": 3, "noMark": True, "replyCenter": True, "logoAnim": "transparent"}}})
+               "props": {"endCard": {"kicker": "下一集", "next": "電源晶片", "trail": TRAIL, "comment": "AI晶片", "bubble": True, "bubbleAt": 52, "typeStep": 3, "noMark": True, "replyCenter": True, "headLogoFade": True, "logoAnim": "transparent"}}})
 
 # ═════ 工具（照 tech-ic-bringup）═════
 FAR = f"{END}:start+400"
@@ -365,12 +365,12 @@ Y_ = INFO["Y"]; YROW = ["k-14", "k-4", "k+6"]
 runs10 = [run(f"yOn{r + 1}{c}", at_off(YROW[r], 2 * c), "s11:start", ramp=3) for r in range(3) for c in range(5)]
 runs10 += [run(f"yGrab{r + 1}", at_off("grab", 2 * r), "grab+20", ramp=2) for r in range(3)]
 runs10 += [run(a, "start-2", "s11:start", ramp=1) for a in ["yC1a", "yC1b", "yH1a", "yH1b", "yC2a", "yC2b", "yH2"]]
-YC = (Y_["X"] + float(os.environ.get("YCX", "0")), float(os.environ.get("YCY", "1.1")), float(os.environ.get("YCD", "42")), int(os.environ.get("YCE", "38")))
+YC = (Y_["X"] + float(os.environ.get("YCX", "0")), float(os.environ.get("YCY", "0.88")), float(os.environ.get("YCD", "35")), int(os.environ.get("YCE", "22")))
 P["s10"] = {"zoom": [{"to": "tease", "at": C, "dur": 1}],
  "shot": [shot("start", YC[0], YC[1], YC[2] + 1.5, YC[3], 1), shot("start+2", YC[0], YC[1], YC[2], YC[3], 50), shot("volt-6", YC[0] + 0.3, YC[1] + float(os.environ.get("YPY", "0.25")), YC[2] - float(os.environ.get("YPD", "1.2")), YC[3] + 1, 40)],
  "run": runs10,
- "labels": [lab("yRow3", "加速卡一排排亮", "Accelerator rows light up", "amber", "start+2", "start+50", xy=[540, 330]),
-            lab("yRet", "冷通道進、熱通道出", "Cold aisle in, hot aisle out", "amber", "start+52", "s11:start", xy=[540, 330])],
+ "labels": [lab("yRow3", "加速卡一排排亮", "Accelerator rows light up", "amber", "start+2", "start+50", xy=[540, 314]),
+            lab("yRet", "冷通道進、熱通道出", "Cold aisle in, hot aisle out", "amber", "start+52", "s11:start", xy=[540, 314])],
  "overlay": [card("s10", "ta-volt", "電壓穩得住嗎？", "示意", {"r0": YROW[0], "r1": YROW[1], "r2": YROW[2], "grab": "grab", "volt": "volt"}, at="start", until="s11:start")]}
 NPH11 = 20
 P["s11"] = {"zoom": [{"to": "cta", "at": C, "dur": 1}],

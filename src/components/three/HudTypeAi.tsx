@@ -343,9 +343,9 @@ const Chat: React.FC<P> = ({ o, f, k }) => {
       <rect x={40} y={CT + 86} width={560} height={64} rx={28} fill="#FFFFFF" stroke={DARK} strokeWidth={3} />
       <text x={74} y={CT + 131} style={zh(36, "#1F2A3D", 900)}>完整解說已傳給你</text>
       <circle cx={560} cy={CT + 118} r={18} fill="#2FBF71" /><path d={`M551,${CT + 118} l6,7 l12,-14`} fill="none" stroke="#FFFFFF" strokeWidth={4} /></g>
-    <g opacity={nx} transform={`translate(476 ${CT + 194}) scale(${(mp * (0.85 + 0.15 * nx)).toFixed(3)}) translate(-476 ${-(CT + 194)})`}>
-      <rect x={40} y={CT + 164} width={872} height={62} rx={18} fill={NAVY} stroke={DARK} strokeWidth={3} />
-      <text x={476} y={CT + 208} textAnchor="middle" style={zh(40, "#FFFFFF", 900)}>下一集：電源晶片</text></g>
+    <g opacity={nx} transform={`translate(476 ${CT + 190}) scale(${(mp * (0.85 + 0.15 * nx)).toFixed(3)}) translate(-476 ${-(CT + 190)})`}>
+      <rect x={40} y={CT + 160} width={872} height={62} rx={18} fill={NAVY} stroke={DARK} strokeWidth={3} />
+      <text x={476} y={CT + 204} textAnchor="middle" style={zh(40, "#FFFFFF", 900)}>下一集：電源晶片</text></g>
   </Sv></Card>);
 };
 

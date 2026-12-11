@@ -1059,11 +1059,11 @@ const dotPath = (t: number, after: number) => {
 
 /** 頁首：左＝頻道標誌＋頻道名（每一幕、包括片尾卡都在同一個位置、同樣大小；大小在 L.LOGO_PX／LOGO_NAME_PX），右＝標籤，下面一條進度線 */
 /** corner＝"left"（預設，Andy 11-15 第一次指示：LOGO 固定左上）｜"right"（hud.logoCorner: "right"：LOGO 與頻道名換到右上、標籤換到左邊） */
-const HudHeader: React.FC<{ name: string; tag: string; total: number; f: number; progress?: boolean; corner?: string }> = ({ name, tag, total, f, progress = true, corner = "left" }) => (
+const HudHeader: React.FC<{ name: string; tag: string; total: number; f: number; progress?: boolean; corner?: string; markO?: number }> = ({ name, tag, total, f, progress = true, corner = "left", markO = 1 }) => (
   <>
     <div style={{ position: "absolute", left: L.X, right: L.X, top: L.HEADER_TOP, height: L.HEADER_H, display: "flex", flexDirection: corner === "right" ? "row-reverse" : "row", alignItems: "center", justifyContent: "space-between" }}>
       <div style={{ display: "flex", alignItems: "center", gap: Math.round(L.LOGO_PX * 0.3) }}>
-        <HudMark size={L.LOGO_PX} />
+        <div style={{ opacity: markO }}><HudMark size={L.LOGO_PX} /></div>
         <div style={{ ...zh(L.LOGO_NAME_PX, H.text), letterSpacing: "0.04em" }}>{(H as any).light ? <>{name.slice(0, -1)}<span style={{ color: H.line }}>{name.slice(-1)}</span></> : name}</div>
       </div>
       <div style={{ ...zh(L.TAG_PX, H.line, 700), ...((H as any).light ? { background: H.bg2, borderRadius: 14, padding: "8px 24px" } : { border: `2px solid ${H.line}`, padding: "6px 22px" }), letterSpacing: "0.08em" }}>{tag}</div>
@@ -1261,7 +1261,7 @@ export const VideoHud: React.FC<Script & { timeline: TimelineV2 }> = (props) => 
       <HudSource cues={srcCues} f={f} px={Math.max((m.product.fx as any)?.srcPx ?? 30, L.SRC_PX)} />
       {ecAt !== null ? <HudEndCard f={f} at={ecAt} nextAt={ecNext} spec={{ ...ec, _tail: endCommentTail(ec, scenes as any) }} channel={channel} /> : null}
       {/* 頁首（頻道 LOGO）畫在最上層：每一幕、包括片尾卡都在左上同一個位置 */}
-      <HudHeader name={channel?.name ?? "科技"} tag={channel?.tag ?? "放大來看"} total={timeline.totalFrames} f={f} corner={(hud as any).logoCorner} />
+      <HudHeader name={channel?.name ?? "科技"} tag={channel?.tag ?? "放大來看"} total={timeline.totalFrames} f={f} corner={(hud as any).logoCorner} markO={ec?.headLogoFade && ecAt !== null ? 1 - tween(f, ecAt, 10, EASE.exit) : 1} />
       <HudFooter name={channel?.name ?? "科技"} slogan={channel?.slogan} total={timeline.totalFrames} f={f} />
       {timeline.voice ? <Audio src={staticFile(timeline.voice.file)} /> : timeline.scenes.filter((t) => t.audio).map((t) => (
         <Sequence key={`${t.id}-audio`} from={t.audioFrame} durationInFrames={Math.ceil(t.audioSec * FPS) + 1} name={`${t.id}-audio`} layout="none"><Audio src={staticFile(t.audio as string)} /></Sequence>
