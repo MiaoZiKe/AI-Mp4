@@ -261,7 +261,7 @@ P["s3"] = {"zoom": [{"to": "loop", "at": CC, "dur": 1}],
  "labels": [lab("mLid", "上蓋＋射頻線圈", "Lid + RF coil", "amber", "start-4", "start+41", xy=MXY["mLid"]), lab("mQtz", "石英窗", "Quartz window", "blue", "start+41", "start+86", xy=MXY["mQtz"]),
             lab("mChuck", "靜電吸盤＋聚焦環", "E-chuck + focus ring", "coral", "start+86", "start+131", xy=MXY["mChuck"]), lab("mBody", "腔體", "Chamber", "blue", "start+131", "start+176", xy=MXY["mBody"])],
  "overlay": [card("s3", "mp-fab", "射頻電漿：光、電漿、水", "示意", {"expo": "expo", "etch": "etch", "clean": "clean", "trip": "trip", "light": "light", "plasma": "plasma", "water": "water"}, at="start")]}
-S4X, S4Y, S4D, S4E = 730.0, 2.3, 32.0, 8      # 推近：鎖探針尖與焊墊接觸點，右側量測表完整入鏡（body-measure 調）
+S4X, S4Y, S4D, S4E = 730.0, 0.8, 32.0, 8      # 推近：鎖探針尖與焊墊接觸點，右側量測表完整入鏡（body-measure 調）
 S4X2, S4Y2, S4D2, S4E2 = 726.0, 0.8, 41.0, 36  # 拆開全景
 # ═════ s4 出貨前（段落 4）═════
 # 時間表（相對 s4:start，無聲估算約 206 幀；提示詞約 切割 45、封裝 57、通電測過 80、燈泡 109、出貨 178）：
@@ -281,7 +281,7 @@ mv(["pChuck"], S4(94), 6, dy=-PI["GAP"])                 # 測完退下
 # 拆開期間 XY 台帶吸盤逐顆換位（每 24 幀一格、最後回原點）：交代「每顆」都要測
 for t_, (dx_, dz_) in zip(range(108, 200, 24), [(0.66, 0), (0, 0.66), (-0.66, 0), (0, -0.66)]): mv(["pChuck"], S4(t_), 8, dx=dx_, dz=dz_)
 swap("pOk", T0, S4(84), 2); gone("pOkOff", S4(84), 2)
-PXY = {"pStiff": [400, 250], "pPCB": [400, 250], "pNeedle": [216, 700], "pChuck": [216, 860]}   # 推近時標籤放頁首下、機台上方空帶；拆開後放晶圓左側
+PXY = {"pStiff": [420, 226], "pPCB": [420, 226], "pNeedle": [216, 700], "pChuck": [216, 860]}   # 推近時標籤放頁首下、機台上方空帶；拆開後放晶圓左側
 P["s4"] = {"zoom": [{"to": "test", "at": CC, "dur": 1}],
  "shot": [shot("start-1", S4X, S4Y, S4D, S4E, 1), shot("start+94", S4X2, S4Y2, S4D2, S4E2, 12)],
  "run": [run(a_, "start+72", "start+94") for a_ in ("pCurA", "pCurB", "pCurC")] + [run("pMeterSwing", "start+72", "s10:start+300", ramp=14), run("pOkGlow", "start+84", "s5:start"), run("pScrBlink", "start", "s5:start"),
