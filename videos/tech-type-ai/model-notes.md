@@ -1,6 +1,6 @@
 # tech-type-ai model 速查（gen-model.mjs 產生，勿手改）
 
-零件 590、層 113、動作 154、錨點 21。
+零件 630、層 124、動作 171、錨點 26。
 
 ## k｜s1 開場
 - layers：kFloor、kCard、kPhone
@@ -32,15 +32,21 @@
 - anchors：qL、qR
 - info.Q：{"X":400,"QL":396.2,"QR":403.8,"QQ":8,"QQZ0":2.1,"QQS":0.68,"CAM":{"x":400,"y":0,"z":1,"d":34,"elev":55}}
 
-## r｜s6 加速卡爆炸
+## r｜s6 加速卡爆炸＋s7 多相供電
 - layers：rFloor、rBack、rPcb、rPkg、rLid、rTim、rCold、rOlCold、rOlTim、rOlLid、rOlPkg、rOlPcb、rOlBack
-- actions：rHiCool、rHiCold、rHiTim、rHiLid、rHiPkg、rHiPcb、rHiBack、rFeed
-- anchors：rInd、rCold
-- info.R：{"X":500,"RXP":{"rPcb":0.9,"rPkg":1.8,"rLid":2.7,"rTim":3.4,"rCold":4.2},"CAM":{"x":500,"y":2.5,"z":0,"d":34,"elev":30}}
+- actions：rHiCool、rHiCold、rHiTim、rHiLid、rHiPkg、rHiPcb、rHiBack、rFeed、rPh0、rPh1、rPh2、rPh3、rCapOn、rBusy、rDieHot
+- anchors：rInd、rIndL、rDie、rCold
+- info.R：{"X":500,"RXP":{"rPcb":0.9,"rPkg":1.8,"rLid":2.7,"rTim":3.4,"rCold":4.2},"PK0":0.52,"CAM":{"x":500,"y":2.5,"z":0,"d":34,"elev":30}}
 
 ## u｜s6 2.5D 封裝爆炸
 - layers：uFloor、uBall、uSub、uInt、uDie、uH0、uH1、uH2、uH3、uH4、uH5、uH6、uH7、uH8、uOlDie、uOlH0、uOlH1、uOlH2、uOlH3、uOlH4、uOlH5、uOlH6、uOlH7、uOlH8、uOlInt、uOlSub、uOlBall
 - actions：uHiDie、uHiInt、uHiSub、uHiBall、uHiDram、uHiBase、uHiHbm、uCoreGlow0、uCoreGlow1、uCoreGlow2、uCoreGlow3、uRdlGlow、uFlowRd0、uFlowWr0、uFlowRd1、uFlowWr1、uFlowRd2、uFlowWr2、uFlowRd3、uFlowWr3
 - anchors：uHbm、uInt、uDie
 - info.U：{"X":600,"UXP":{"uSub":0.5,"uInt":1.3,"uDie":2.3,"uH":2.3,"uHk":0.15},"IP1":1.5,"DI1":2.3,"HTOP":2.4,"CAM":{"x":600,"y":2.5,"z":0,"d":30,"elev":30}}
+
+## v｜s7 液冷冷板剖面
+- layers：vFloor、vPkg、vCold、vW0、vW1、vW2、vW3、vW4、vW5、vPipe、vCdu
+- actions：vFlowSup、vFlowDn、vFlowCh0、vFlowCh1、vFlowCh2、vFlowUp、vFlowRet、vHeat、vDieHot、vCduCool
+- anchors：vRet、vCh、vCdu
+- info.V：{"X":700,"CDUZ":-6.5,"PY":3.6}
 

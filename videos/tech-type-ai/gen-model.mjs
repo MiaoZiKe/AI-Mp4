@@ -733,9 +733,15 @@ BOX("rPcbB", "rPcb", RX - 5.4, RX + 5.4, PCB0, PCB1, -3.4, 3.4, "pcbT");
 const IND = [];
 for (const sx of [-1, 1]) for (let c = 0; c < 3; c++) for (let r = 0; r < 5; r++) IND.push([RX + sx * (3.0 + c * 0.66), PCB1 + 0.22, -1.9 + r * 0.72]);
 for (let c = 0; c < 7; c++) IND.push([RX - 2.1 + c * 0.7, PCB1 + 0.22, -2.95]);
-PA("rInd", "rPcb", "box", [0.5, 0.44, 0.5], IND, "ind");
+// D 段 s7：電感＋功率級分 4 相（繞晶粒一圈依角度切 4 段，rInd0…3／rPstg0…3），與 2D 供電電路圖的 4 相同一拍輪流亮
+const PSTG = IND.map(([x, y, z]) => [R2(x + (x < RX - 2.5 ? 0.44 : x > RX + 2.5 ? -0.44 : 0)), PCB1 + 0.04, R2(z + (Math.abs(x - RX) <= 2.5 ? 0.45 : 0))]);
+const ANG = IND.map(([x, , z], i) => [((Math.atan2(z, x - RX) * 180) / Math.PI + 360 + 90) % 360, i]).sort((a, b) => a[0] - b[0]).map((q) => q[1]);   // 從左前方起，經左側→上排→右側
+const RPH = [0, 1, 2, 3].map((k) => ANG.slice(Math.round((k * IND.length) / 4), Math.round(((k + 1) * IND.length) / 4)));
+RPH.forEach((ix, k) => {
+  PA(`rInd${k}`, "rPcb", "box", [0.5, 0.44, 0.5], ix.map((i) => IND[i]), "ind");
+  PA(`rPstg${k}`, "rPcb", "box", [0.36, 0.08, 0.36], ix.map((i) => PSTG[i]), "soc");
+});
 PA("rIndT", "rPcb", "box", [0.36, 0.02, 0.2], IND.map(([x, y, z]) => [x, R2(y + 0.23), z]), "steel2");
-PA("rPstg", "rPcb", "box", [0.36, 0.08, 0.36], IND.map(([x, y, z]) => [R2(x + (x < RX - 2.5 ? 0.44 : x > RX + 2.5 ? -0.44 : 0)), PCB1 + 0.04, R2(z + (Math.abs(x - RX) <= 2.5 ? 0.45 : 0))]), "soc");
 PA("rCapM", "rPcb", "box", [0.12, 0.08, 0.2], Array.from({ length: 36 }, (_, i) => [RX + (i < 18 ? -1 : 1) * 2.42, PCB1 + 0.04, -2.0 + (i % 18) * 0.23]), "ceram");
 PA("rCapP", "rPcb", "cyl", [0.13, 0.3], Array.from({ length: 10 }, (_, i) => [RX - 4.6 + i * 1.02, PCB1 + 0.15, 2.0]), "cap", { rot: V });
 PA("rConn", "rPcb", "box", [3.6, 0.32, 0.5], [[RX - 2.6, PCB1 + 0.16, 2.85], [RX + 2.6, PCB1 + 0.16, 2.85]], "conn");
@@ -781,11 +787,16 @@ actions.rHiCold = { type: "pulse", parts: ["rCpB", "rCpC"], color: "glowAC", glo
 actions.rHiTim = { type: "pulse", parts: ["rTimP"], color: "glowAC", glow: 0.9, freq: 0.02, halo: 0, steady: true };
 actions.rHiLid = { type: "pulse", parts: ["rLidT", "rLidSx", "rLidSz"], color: "glowAC", glow: 0.7, freq: 0.02, halo: 0, steady: true };
 actions.rHiPkg = { type: "pulse", parts: ["rPkSub", "rPkInt", "rPkDie", "rPkHbm"], color: "glowAC", glow: 0.7, freq: 0.02, halo: 0, steady: true };
-actions.rHiPcb = { type: "pulse", parts: ["rInd", "rPstg", "rCapP", "rCapM"], color: "glowAC", glow: 0.9, freq: 0.02, halo: 0, steady: true };
+actions.rHiPcb = { type: "pulse", parts: [0, 1, 2, 3].flatMap((k) => [`rInd${k}`, `rPstg${k}`]).concat(["rCapP", "rCapM"]), color: "glowAC", glow: 0.9, freq: 0.02, halo: 0, steady: true };
 actions.rHiBack = { type: "pulse", parts: ["rBkPl", "rBkBol"], color: "glowAC", glow: 0.6, freq: 0.02, halo: 0, steady: true };
 actions.rFeed = { type: "pulse", parts: ["rPkHbm", "rPkCore"], color: "readC", glow: 1.2, freq: 2.0, halo: 0.8 };
-info.R = { X: RX, RXP, CAM: cam(RX, 2.5, 0, 34, 30) };
-Object.assign(anchors, { rInd: A("rPcb", [RX + 4.3, PCB1 + 0.45, -1.9], 0, -90), rCold: A("rCold", [RX + 2.6, CP0 + 0.66, -2.2], 0, -90) });
+// D 段 s7：上千核心同時算（核心閃）→ 晶片變熱色 → 4 相輪流（電感＋功率級亮琥珀）、輸出電容常亮
+for (let k = 0; k < 4; k++) actions[`rPh${k}`] = { type: "pulse", parts: [`rInd${k}`, `rPstg${k}`], color: "glowAC", glow: 1.5, freq: 0.02, halo: 0.6, steady: true };
+actions.rCapOn = { type: "pulse", parts: ["rCapM", "rCapP"], color: "#8FD0FF", glow: 0.8, freq: 0.02, halo: 0, steady: true };
+actions.rBusy = { type: "pulse", parts: ["rPkCore"], color: "glowAC", glow: 1.4, freq: 2.2, halo: 0 };
+actions.rDieHot = { type: "pulse", parts: ["rPkDie", "rPkCore"], color: "heatC", glow: 1.3, freq: 0.6, halo: 1.0 };
+info.R = { X: RX, RXP, PK0, CAM: cam(RX, 2.5, 0, 34, 30) };
+Object.assign(anchors, { rInd: A("rPcb", [RX + 4.3, PCB1 + 0.45, -1.9], 0, -90), rIndL: A("rPcb", [RX - 4.3, PCB1 + 0.45, -1.9], 0, -90), rDie: A("rPkg", [RX, PK0 + 0.42, -0.75], 0, -90), rCold: A("rCold", [RX + 2.6, CP0 + 0.66, -2.2], 0, -90) });
 
 // ── 站 u：2.5D 封裝放大 ──
 const UX = 600;
@@ -860,6 +871,66 @@ info.U = { X: UX, UXP, IP1, DI1, HTOP, CAM: cam(UX, 2.5, 0, 30, 30) };
 Object.assign(anchors, { uHbm: A("uH8", [UX + 2.6, HTOP, -1.1], 0, -90), uInt: A("uInt", [UX + 3.6, IP1, 0], 0, -90), uDie: A("uDie", [UX + 1.0, DI1, -1.75], 0, -90) });
 
 
+// ═════ D 段 s7（12-11）═════
+// 站 v：液冷冷板剖面（x 700，2.5D 剖切：前面切開、上蓋半透明）：由下到上＝載板→運算晶粒→導熱介面→冷板銅底→細鰭片微流道（鰭片沿 x，流道 12 條）→上蓋；
+//   左上入水口（藍）、右上出水口（紅），兩條半透明管往後接到冷卻分配單元（CDU：熱交換器＋泵），回路閉合。
+//   冷卻液：CDU→入水管→入水口往下→左側分流槽→12 條流道由左往右（單向）→右側集流槽→出水口往上→回水管→CDU；顏色沿流向 藍→紫→橘→紅（吸熱變熱）。
+//   熱：晶粒（熱色）→導熱介面→銅底→鰭片→冷卻液，前切面上的熱流箭頭一律由下往上。
+const VX = 700;
+FLOOR("v", VX);
+Object.assign(palette, { wInC: "#3B8FE0", wMidC: "#A77FD8", wWarmC: "#F08A3C", wOutC: "#E5484D", vSupPC: "#8FC4F5", vRetPC: "#F5A49A" });
+const WG = ["#3B8FE0", "#6A86DE", "#A77FD8", "#D486A8", "#F08A3C", "#E8603F"];
+WG.forEach((c, i) => { palette[`wS${i}C`] = c; materials[`wS${i}`] = glowM(`wS${i}C`, 0.34, 0.35); });
+Object.assign(materials, { vSupP: M("phys", "vSupPC", { rough: 0.1, metal: 0, clearcoat: 1, opacity: 0.32, env: 0.6 }), vRetP: M("phys", "vRetPC", { rough: 0.1, metal: 0, clearcoat: 1, opacity: 0.32, env: 0.6 }) });
+// 封裝（不動）：錫球、載板、晶粒、導熱介面
+const VB0 = 0.3, VS1 = 0.5, VD1 = 0.82, VT1 = 0.92, VC1 = 1.22, VF1 = 1.84, VCV = 1.94;
+LAY("vPkg", [9, 6, VX, 0]);
+PA("vBall", "vPkg", "sphere", [0.12], Array.from({ length: 13 * 4 }, (_, i) => [VX - 3.6 + (i % 13) * 0.6, 0.15, -1.8 + Math.floor(i / 13) * 1.2]), "solder");
+BOX("vSub", "vPkg", VX - 4.0, VX + 4.0, VB0, VS1, -2.6, 2.6, "sm");
+BOX("vDie", "vPkg", VX - 1.6, VX + 1.6, VS1, VD1, -2.0, 2.2, "die2");   // 前切面對齊 z 2.2
+BOX("vTim", "vPkg", VX - 1.7, VX + 1.7, VD1, VT1, -2.1, 2.2, "tim");
+// 冷板：銅底、13 片鰭片（沿 x）、後牆、左右分流／集流槽外牆、半透明上蓋、入出水口
+LAY("vCold", [8, 6, VX, 0]);
+BOX("vBase", "vCold", VX - 3.4, VX + 3.4, VT1, VC1, -2.3, 2.2, "cp");
+PA("vFin", "vCold", "box", [4.6, R2(VF1 - VC1), 0.05], Array.from({ length: 13 }, (_, i) => [VX, R2((VC1 + VF1) / 2), R2(-1.8 + i * 0.3)]), "cu");
+BOX("vWallB", "vCold", VX - 3.4, VX + 3.4, VC1, VF1, -2.3, -1.95, "cp");
+PA("vWallS", "vCold", "box", [0.12, R2(VF1 - VC1), 4.5], [[VX - 3.34, R2((VC1 + VF1) / 2), -0.05], [VX + 3.34, R2((VC1 + VF1) / 2), -0.05]], "cp");
+BOX("vCover", "vCold", VX - 3.4, VX + 3.4, VF1, VCV, -2.3, 2.2, "cpCover");
+VC("vPortIn", "vCold", 0.3, VCV, VCV + 0.4, "sup", { x: VX - 2.85, z: 0 }); VC("vPortOut", "vCold", 0.3, VCV, VCV + 0.4, "ret", { x: VX + 2.85, z: 0 });
+// 冷卻液（6 段，顏色沿流向 藍→紅；genscript 由左往右依序出現＝水從入口推進）
+const WX = [VX - 3.28, VX - 2.3, VX - 0.77, VX + 0.77, VX + 2.3, VX + 3.28, VX + 3.28];
+const WB = [[WX[0], VX - 1.53], [VX - 1.53, VX - 0.51], [VX - 0.51, VX + 0.51], [VX + 0.51, VX + 1.53], [VX + 1.53, VX + 2.3], [VX + 2.3, WX[5]]];
+WB.forEach(([a, b], i) => { LAY(`vW${i}`, [2, 4, R2((a + b) / 2), 0]); BOX(`vWat${i}`, `vW${i}`, a, b, VC1 + 0.02, VF1 - 0.02, -1.95, 1.95, `wS${i}`); });
+// 管路（半透明，看得到裡面的水）：入水管（藍）CDU→入水口；回水管（紅）出水口→CDU
+const CDUZ = -6.5, VPY = 3.6, CDUT = 2.6;
+const SUPP = [[VX - 2.85, CDUT, CDUZ], [VX - 2.85, VPY, CDUZ], [VX - 2.85, VPY, 0], [VX - 2.85, VCV + 0.4, 0]];
+const RETP = [[VX + 2.85, VCV + 0.4, 0], [VX + 2.85, VPY, 0], [VX + 2.85, VPY, CDUZ], [VX + 2.85, CDUT, CDUZ]];
+LAY("vPipe", [8, 4, VX, -3]);
+PIPE("vSup", "vPipe", SUPP, 0.26, "vSupP", { jmat: "sup" }); PIPE("vRet", "vPipe", RETP, 0.26, "vRetP", { jmat: "ret" });
+PA("vSupR", "vPipe", "tube", [0.33, 0.26, 0.12], [[VX - 2.85, VCV + 0.46, 0], [VX - 2.85, CDUT + 0.06, CDUZ]], "sup", { rot: V });
+PA("vRetR", "vPipe", "tube", [0.33, 0.26, 0.12], [[VX + 2.85, VCV + 0.46, 0], [VX + 2.85, CDUT + 0.06, CDUZ]], "ret", { rot: V });
+// CDU：機箱、熱交換器（板片）、泵、狀態燈
+LAY("vCdu", [9, 4, VX, CDUZ]);
+BOX("vCduB", "vCdu", VX - 3.8, VX + 3.8, 0, CDUT, CDUZ - 1.1, CDUZ + 1.1, "ups");
+PA("vCduHx", "vCdu", "box", [0.1, 1.6, 0.08], Array.from({ length: 16 }, (_, i) => [R2(VX - 3.2 + i * 0.22), 1.3, CDUZ + 1.14]), "fin");
+VC("vCduPump", "vCdu", 0.55, 0.1, 1.5, "motorB", { x: VX + 2.2, z: CDUZ + 1.3 });
+PA("vCduLed", "vCdu", "box", [0.2, 0.12, 0.05], [[VX + 0.6, 2.2, CDUZ + 1.14], [VX + 1.0, 2.2, CDUZ + 1.14]], "okLamp");
+// 流動：入水管（藍）、往下進分流槽、12 條流道（3 段變色）、集流槽往上、回水管（紅）；速度約 3 單位／秒（rate＝3／路徑長）
+const plen = (pts) => pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1], p[2] - pts[i][2]), 0);
+const WF = (id, L, pts, color, o = {}) => { actions[id] = { type: "flow", layer: L, path: pts.map((p) => p.map(R2)), n: 4, size: 0.17, shape: "liquid", band: 0.3, bandO: 0.32, rate: R2(3 / plen(pts)), phase: -1, color, track: false, ...o }; };
+const CHY = R2((VC1 + VF1) / 2);
+WF("vFlowSup", "vPipe", SUPP, "wInC", { n: 7 });
+WF("vFlowDn", "vPipe", [[VX - 2.85, VCV + 0.4, 0], [VX - 2.85, CHY, 0]], "wInC", { n: 2, band: 0 });
+const CHX = [VX - 2.85, VX - 1.0, VX + 0.9, VX + 2.85];
+["wInC", "wMidC", "wWarmC"].forEach((c, i) => WF(`vFlowCh${i}`, "vPipe", [[CHX[i], CHY, 0], [CHX[i + 1], CHY, 0]], c, { n: 2, size: 0.13, shape: "dot", lanes: 12, laneGap: 0.3, laneDir: [0, 0, 1] }));
+WF("vFlowUp", "vPipe", [[VX + 2.85, CHY, 0], [VX + 2.85, VCV + 0.4, 0]], "wOutC", { n: 2, band: 0 });
+WF("vFlowRet", "vPipe", RETP, "wOutC", { n: 7 });
+actions.vHeat = { type: "flow", layer: "vPkg", path: [[VX, VS1 + 0.1, 2.32], [VX, VF1 - 0.1, 2.32]], n: 2, size: 0.26, shape: "arrow", rate: 1.1, phase: -1, color: "heatC", track: false, lanes: 4, laneGap: 0.8, laneDir: [1, 0, 0] };
+actions.vDieHot = { type: "pulse", parts: ["vDie"], color: "heatC", glow: 1.4, freq: 0.6, halo: 1.0 };
+actions.vCduCool = { type: "pulse", parts: ["vCduHx"], color: "#8FD0FF", glow: 0.9, freq: 0.8, halo: 0 };
+info.V = { X: VX, CDUZ, PY: VPY };
+Object.assign(anchors, { vRet: A("vPipe", [VX + 2.85, VPY + 0.26, -3.25], 0, -90), vCh: A("vCold", [VX + 1.4, VCV, -1.2], 0, -90), vCdu: A("vCdu", [VX - 2.0, CDUT, CDUZ], 0, -90) });
+
 // C r1：零件表亮哪件，3D 該件同幀描邊（12 條亮邊的外框）。描邊各自一層（rOl…／uOl…），genscript 讓它跟著原本那層位移、只在亮件時出現
 Object.assign(palette, { olC: "#FFB020" }); Object.assign(materials, { ol: glowM("olC", 1, 1.4) });
 const OL = {};
@@ -894,6 +965,7 @@ const SHIFTZ = (pre, dz) => {
   for (const a of Object.values(anchors)) if (re.test(a.layer)) a.p = [a.p[0], a.p[1], R2(a.p[2] + dz)];
 };
 SHIFTZ("n", -4.5);
+SHIFTZ("v", 3.0);   // D 段：冷板在前（z≈3）、CDU 在後（z≈−3.5），鏡頭看向 z≈0
 const model = {
   name: "示意 科技透明圈 IC 種類第 2 集 AI 為什麼用顯示卡晶片：手機晶片與顯示卡（風扇、鰭片、熱管）、矩陣相乘與上萬格、CPU 大核心與題目排隊、GPU 小核心陣列與操場小學生、排隊與一次清空對照",
   unit: "示意", size: { w: 40, h: 24, r: 0.6, t: 30 }, palette, materials, partNames: {},
@@ -905,7 +977,7 @@ const model = {
 fs.writeFileSync(path.join(HERE, "model.json"), JSON.stringify(model) + "\n");
 const byPre = (p) => layers.map((l) => l.id).filter((id) => new RegExp(`^${p}[A-Z0-9]`).test(id));
 const notes = ["# tech-type-ai model 速查（gen-model.mjs 產生，勿手改）", "", `零件 ${parts.length}、層 ${layers.length}、動作 ${Object.keys(actions).length}、錨點 ${Object.keys(anchors).length}。`, ""];
-for (const [p, name] of [["k", "s1 開場"], ["m", "s2 乘加"], ["n", "s3 CPU"], ["p", "s4 GPU＋操場"], ["q", "s5 對照"], ["r", "s6 加速卡爆炸"], ["u", "s6 2.5D 封裝爆炸"]]) {
+for (const [p, name] of [["k", "s1 開場"], ["m", "s2 乘加"], ["n", "s3 CPU"], ["p", "s4 GPU＋操場"], ["q", "s5 對照"], ["r", "s6 加速卡爆炸＋s7 多相供電"], ["u", "s6 2.5D 封裝爆炸"], ["v", "s7 液冷冷板剖面"]]) {
   notes.push(`## ${p}｜${name}`, `- layers：${byPre(p).join("、")}`, `- actions：${Object.keys(actions).filter((a) => a.startsWith(p)).join("、")}`, `- anchors：${Object.keys(anchors).filter((a) => a.startsWith(p)).join("、")}`, `- info.${p.toUpperCase()}：${JSON.stringify(model.info[p.toUpperCase()])}`, "");
 }
 fs.writeFileSync(path.join(HERE, "model-notes.md"), notes.join("\n") + "\n");

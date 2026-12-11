@@ -1,5 +1,5 @@
 // 2026/12/11 tech-type-ai：科技透明圈 IC 種類第 2 集「AI 為什麼用顯示卡晶片」的 2D 示意卡（overlay section 的 kind 以 "ta-" 開頭，Hud.tsx 轉過來）。
-// ta-xpl：s6 爆炸圖零件表（見下方 Xpl）。
+// ta-xpl：s6 爆炸圖零件表（見下方 Xpl）。ta-pwr：s7 多相降壓供電電路圖（見下方 Pwr）。
 // ta-mac：乘加單元電路圖（A、B 輸入→乘法器 ×→加法器 Σ→累加暫存器（D 正反器方框＋時脈三角）→回授到加法器；輸出到 C 格）。
 // 符號全部用幾何畫（× 兩條線、Σ 折線、時脈三角），資料小點每拍前進一格（拍點由 genscript 給 t.b0…b15，與 3D 矩陣 C 格亮起同一幀）。字級 ≥32px。
 import React from "react";
@@ -105,8 +105,75 @@ const Xpl: React.FC<P> = ({ o, f, k }) => {
   </Sv></Card>);
 };
 
+// ta-pwr（D 段 s7）：多相降壓供電電路圖（全部幾何畫）：12V 電池（長板＋、短板−）→輸入匯流排→4 相並聯（每相：上開關 MOSFET（橫）→切換點→電感（4 個圈）；
+// 切換點下方接下開關 MOSFET（直）＋接地）→輸出匯流排→輸出電容 3 顆並聯→晶片核心（負載）→接地回電池負極，迴路閉合。
+// t.hot 起：4 相依序輪流導通（每相 SLOT 幀，同一時間只有 1 相的上開關接通＝琥珀實線，其他相虛線灰），電流小點沿「正極→上開關→電感→負載→接地→負極」前進；
+// 晶片核心轉熱色。t.power 起：右上相位時序圖（4 條，每條錯開一格）＋輸出電壓平穩小波形＋「低電壓、大電流」。拍點與 3D 電感 4 組（rPh0…3）同一組公式。
+const SLOT = 8;
+const Pwr: React.FC<P> = ({ o, f, k }) => {
+  const W = o.w ?? 952, Hh = o.h ?? 320;
+  const tt = (n: string) => (o as any).t?.[n]?.at as number | undefined;
+  const t0 = tt("on") ?? 0, th = tt("hot") ?? 1e9, tp = tt("power") ?? 1e9;
+  const live = f >= th, ph = live ? Math.floor((f - th) / SLOT) % 4 : -1;
+  const RY = [0, 1, 2, 3].map((i) => CT + 24 + 44 * i), YB = CT + 244, BX = 110, VB = 180, SW = 310, OB = 520, RAIL = RY[2], LX = 830, BY0 = CT + 132, BY1 = CT + 222;
+  const ln = { stroke: H.text, strokeWidth: 4, fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  const a0 = 0.35 + 0.65 * on(f, t0, 10), lb = on(f, th + 4, 8), lp = on(f, tp, 8), heat = live ? ease((f - th) / 14) : 0;
+  const mix = (a: string, b: string, u: number) => { const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16)); return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * u)).join(",")})`; };
+  const hs = (y: number, i: number) => { const onn = ph === i, c = onn ? AMBER : STEEL;
+    return (<g key={`h${i}`}>
+      <path d={`M${VB},${y} L214,${y} L214,${y - 10} M266,${y - 10} L266,${y} L${SW},${y}`} {...ln} />
+      {onn ? <path d={`M214,${y - 10} L266,${y - 10}`} stroke={AMBER} strokeWidth={7} strokeLinecap="round" /> : [214, 233, 252].map((x) => <path key={x} d={`M${x},${y - 10} L${x + 14},${y - 10}`} stroke={c} strokeWidth={5} />)}
+      <path d={`M218,${y - 19} L262,${y - 19} M240,${y - 19} L240,${y - 25}`} stroke={c} strokeWidth={4} fill="none" />
+    </g>); };
+  const lsw = (y: number, i: number) => (<g key={`l${i}`}>
+    <path d={`M${SW},${y} L${SW},${y + 5} L${SW + 10},${y + 5} M${SW + 10},${y + 25} L${SW},${y + 25} L${SW},${y + 30}`} {...ln} strokeWidth={3} />
+    {[5, 12, 19].map((d) => <path key={d} d={`M${SW + 10},${y + d} L${SW + 10},${y + d + 5}`} stroke={STEEL} strokeWidth={4} />)}
+    <path d={`M${SW + 17},${y + 7} L${SW + 17},${y + 23} M${SW + 17},${y + 15} L${SW + 24},${y + 15}`} stroke={STEEL} strokeWidth={3} fill="none" />
+    <path d={`M${SW - 10},${y + 30} L${SW + 10},${y + 30} M${SW - 6},${y + 34} L${SW + 6},${y + 34} M${SW - 2},${y + 38} L${SW + 2},${y + 38}`} stroke={H.text} strokeWidth={3} />
+  </g>);
+  const coil = (y: number, i: number) => { const c = ph === i ? AMBER : H.text; let d = `M${SW},${y} L330,${y}`; for (let j = 0; j < 4; j++) d += ` A12.5,12.5 0 0 1 ${355 + j * 25},${y}`; d += ` L${OB},${y}`;
+    return <path key={`c${i}`} d={d} stroke={c} strokeWidth={ph === i ? 5 : 4} fill="none" strokeLinejoin="round" />; };
+  // 電流小點：間距 44、每幀 4px；第 0–2 相的「匯流排長度」相同（88），第 3 相多 88＝2 個間距 → 換相時共用段的點不跳；穿過晶片核心方框內的點不畫（不壓字）
+  const dots: React.ReactNode[] = [];
+  if (live) {
+    const y = RY[ph], path: [number, number][] = [[BX, BY0 + 56], [BX, RY[0]], [VB, RY[0]], [VB, y], [SW, y], [OB, y], [OB, RAIL], [LX, RAIL], [LX, YB], [BX, YB], [BX, BY0 + 74]];
+    const segs = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1])), tot = segs.reduce((a, b) => a + b, 0), sp = 44, off = ((f - th) * 4) % sp;
+    for (let d = off; d < tot; d += sp) { let r = d, i = 0; while (i < segs.length - 1 && r > segs[i]) { r -= segs[i]; i++; }
+      const u = segs[i] ? r / segs[i] : 0, [x, yy] = lerp(path[i], path[i + 1], u); if (x === LX && yy > BY0 - 6 && yy < BY1 + 6) continue; dots.push(<circle key={d} cx={x} cy={yy} r={8} fill={AMBER} stroke={DARK} strokeWidth={2} />); }
+  }
+  // 相位時序圖（4 條，每條在自己那一格是高電位）＋游標；輸出電壓（平、只有很小的漣波）
+  const TX0 = 548, TW = 152, cur = live ? ((f - th) % (SLOT * 4)) / (SLOT * 4) : 0;
+  const tim = [0, 1, 2, 3].map((i) => { const y = CT + 22 + i * 24, x1 = TX0 + (TW / 4) * i, x2 = x1 + TW / 4;
+    return <path key={i} d={`M${TX0},${y} L${x1},${y} L${x1},${y - 14} L${x2},${y - 14} L${x2},${y} L${TX0 + TW},${y}`} stroke={ph === i ? AMBER : STEEL} strokeWidth={ph === i ? 5 : 3} fill="none" />; });
+  let wv = `M722,${CT + 40}`; for (let x = 722; x <= 930; x += 6) wv += ` L${x},${R1(CT + 40 + (live ? 1.6 * Math.sin(((x - 722) / 52) * 2 * Math.PI - (f - th) * 0.8) : 0))}`;
+  const boxC = mix("#2E3A55", "#E5602B", heat);
+  return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}><g opacity={a0}>
+    {/* 電池：長板＝正、短板＝負 */}
+    <path d={`M${BX},${BY0 + 56} L${BX},${RY[0]} L${VB},${RY[0]} M${BX},${BY0 + 74} L${BX},${YB} L${LX},${YB}`} {...ln} />
+    <path d={`M${BX - 24},${BY0 + 56} L${BX + 24},${BY0 + 56}`} stroke={H.text} strokeWidth={5} /><path d={`M${BX - 12},${BY0 + 74} L${BX + 12},${BY0 + 74}`} stroke={H.text} strokeWidth={9} />
+    <text x={14} y={BY0 + 78} style={zh(32, H.text, 900)}>12V</text>
+    <path d={`M${VB},${RY[0]} L${VB},${RY[3]}`} {...ln} />
+    {RY.map((y, i) => <g key={i}>{hs(y, i)}{lsw(y, i)}{coil(y, i)}<circle cx={SW} cy={y} r={5} fill={H.text} /><circle cx={VB} cy={y} r={i ? 5 : 0} fill={H.text} /><circle cx={OB} cy={y} r={5} fill={H.text} /></g>)}
+    <path d={`M${OB},${RY[0]} L${OB},${RY[3]} M${OB},${RAIL} L${LX},${RAIL} L${LX},${BY0}`} {...ln} />
+    {[570, 610, 650].map((x) => <g key={x}><path d={`M${x},${RAIL} L${x},${CT + 172} M${x},${CT + 182} L${x},${YB}`} {...ln} strokeWidth={3} />
+      <path d={`M${x - 15},${CT + 172} L${x + 15},${CT + 172} M${x - 15},${CT + 182} L${x + 15},${CT + 182}`} stroke={live ? "#8FD0FF" : H.text} strokeWidth={5} /><circle cx={x} cy={RAIL} r={4} fill={H.text} /><circle cx={x} cy={YB} r={4} fill={H.text} /></g>)}
+    <text x={672} y={CT + 190} style={zh(32, H.text, 900)} opacity={lb}>電容</text>
+    <rect x={744} y={BY0} width={172} height={BY1 - BY0} rx={6} fill={boxC} stroke={heat > 0.5 ? AMBER : H.text} strokeWidth={4} />
+    {Array.from({ length: 12 }, (_, i) => <rect key={i} x={758 + (i % 6) * 25} y={BY0 + 54 + Math.floor(i / 6) * 18} width={18} height={12} fill={heat > 0.5 ? "#FFD34D" : "#59606C"} opacity={0.85} />)}
+    <text x={830} y={BY0 + 40} textAnchor="middle" style={zh(32, "#FFFFFF", 900)}>晶片核心</text>
+    <path d={`M${LX},${BY1} L${LX},${YB}`} {...ln} />
+    <text x={236} y={CT + 226} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>上開關</text>
+    <text x={352} y={CT + 226} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>下開關</text>
+    <text x={446} y={CT + 226} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>電感</text>
+    <g opacity={lp}>{tim}{live ? <path d={`M${TX0 + TW * cur},${CT + 2} L${TX0 + TW * cur},${CT + 96}`} stroke={H.text} strokeWidth={2} /> : null}
+      <path d={wv} stroke="#8FD0FF" strokeWidth={5} fill="none" /><text x={716} y={CT + 92} style={zh(32, AMBER, 900)}>低電壓、大電流</text></g>
+    {dots}
+  </g></Sv></Card>);
+};
+const R1 = (x: number) => Math.round(x * 10) / 10;
+
 export const TypeAiSection: React.FC<P> = (p) => {
   const kd = String((p.o as any).kind);
-  const M: Record<string, React.FC<P>> = { "ta-mac": Mac, "ta-xpl": Xpl };
+  const M: Record<string, React.FC<P>> = { "ta-mac": Mac, "ta-xpl": Xpl, "ta-pwr": Pwr };
   const C2 = M[kd]; return C2 ? <C2 {...p} /> : null;
 };

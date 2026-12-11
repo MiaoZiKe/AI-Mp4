@@ -45,7 +45,7 @@ S = [
  ["這麼多人同時算", "吃電又燙", "要粗壯的供電", "還要用液體把熱帶走。"],
  ["So many working at once", "eat power and run hot:", "they need heavy power delivery", "and liquid to carry heat away."],
  [("hot", "吃電又燙", "hl"), ("power", "粗壯的供電", "hl"), ("water", "用液體把熱帶走", "hl")],
- ["供電", "液冷"], ["research.md", "示意動畫"], 0.15),
+ ["供電", "液體"], ["research.md", "示意動畫"], 0.15),
 ("s8", "asic", "有些雲端服務商乾脆量身訂做，只做 AI 的晶片，針對自己的用途設計。",
  ["有些雲端服務商", "乾脆量身訂做", "只做 AI 的晶片", "針對自己的用途設計。"],
  ["Some cloud providers", "simply go custom:", "chips only for AI,", "designed for their own use."],
@@ -140,9 +140,9 @@ C = "voice-3"
 def nxt(sid): return f"s{int(sid[1:]) + 1}:voice-3"
 def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind, at, until or nxt(sid), title, tag, t, cut=True, **{"y": 1096, "h": 300, **kw})
 
-# ── 站別時間窗：k＝s1（與 s7–s11 佔位）、r／u＝s6、m＝s2、n＝s3、p＝s4、q＝s5 ──
-STA = {"k": [(T0, "s2:start"), ("s7:start", FAR)], "m": [("s2:start", "s3:start")], "n": [("s3:start", "s4:start")], "p": [("s4:start", "s5:start")], "q": [("s5:start", "s6:start")],
-       "r": [("s6:start", "s6:hbm-2")], "u": [("s6:hbm-2", "s7:start")]}
+# ── 站別時間窗：k＝s1（與 s8–s11 佔位）、r／u＝s6、r＋v＝s7、m＝s2、n＝s3、p＝s4、q＝s5 ──
+STA = {"k": [(T0, "s2:start"), ("s8:start", FAR)], "m": [("s2:start", "s3:start")], "n": [("s3:start", "s4:start")], "p": [("s4:start", "s5:start")], "q": [("s5:start", "s6:start")],
+       "r": [("s6:start", "s6:hbm-2"), ("s7:start", "s7:water-4")], "u": [("s6:hbm-2", "s7:start")], "v": [("s7:water-4", "s8:start")]}
 for pre, wins in STA.items():
     for l in ALL_LAYERS:
         if re.match(rf"^{pre}[A-Z0-9]", l):
@@ -183,7 +183,7 @@ for c in range(16):
 pop("mGrid", "s2:tenk-6", 14)
 MX_, MY_ = MM["X"], MM["Y"]
 P["s2"] = {"zoom": [{"to": "mac", "at": C, "dur": 1}],
- "shot": [shot("start", MX_, MY_ - 0.5, 44.5, 4, 1), shot("start+22", MX_ + 0.2, MY_ - 0.5, 43.5, 6, 46), shot("tenk-10", MX_, MY_ - 5.4, 80.0, 8, 22), shot("s2:end-30", MX_ + 1.5, MY_ - 5.4, 76.0, 10, 30)],
+ "shot": [shot("start", MX_, MY_ - 0.5, 44.5, 4, 1), shot("start+22", MX_ + 0.2, MY_ - 0.5, 43.5, 6, 46), shot("tenk-10", MX_, MY_ - 3.95, 69.6, 8, 22), shot("s2:end-30", MX_ + 1.5, MY_ - 3.95, 66.1, 10, 30)],
  "run": runs2 + [run("mGridGlowA", "tenk", "s3:start"), run("mGridGlowB", "tenk+6", "s3:start")],
  "labels": [lab("mC", "一格＝一串乘加", "One cell = a chain of multiply-adds", "amber", "start+8", "tenk-6", xy=[540, 330])],
  "overlay": [card("s2", "ta-mac", "乘加單元電路圖", "示意", dict({"t0": "start"}, **{f"b{k}": v for k, v in enumerate(BEATS)}, **{f"w{k}": v for k, v in enumerate(WRITES)}, mul="mul", add="add", tenk="tenk"), at="start", until="s3:start+1")]}
@@ -199,8 +199,8 @@ gone("nProfArmUp", T0)   # 教授不舉手（只有放下的手）
 P["s3"] = {"zoom": [{"to": "cpu", "at": C, "dur": 1}],
  "shot": [shot("start", NX_, 2.1, 54.0, 44, 1), shot("start+50", NX_ + 0.4, 1.8, 53.0, 44, 50), shot("start+100", NX_ + 0.7, 1.4, 53.5, 43, 30)],
  "run": runs3,
- "labels": [lab("nCore", "大核心：什麼都會", "Big cores: can do anything", "amber", "cpu", at_off("s3:cpu", 50), xy=[540, 330]), lab("nProf", "幾位教授", "A few professors", "blue", at_off("s3:cpu", 54), "few-8", xy=[540, 330]),
-            lab("nQueue", "題目一張張排隊進", "Problems queue one by one", "coral", "few-3", "s4:start", xy=[540, 1280])],
+ "labels": [lab("nCore", "大核心：什麼都會", "Big cores: can do anything", "amber", "cpu", at_off("s3:cpu", 50), xy=[540, 330]), lab("nProf", "幾位教授", "A few professors", "amber", at_off("s3:cpu", 54), "few-8", xy=[540, 330]),
+            lab("nQueue", "題目一張張排隊進", "Problems queue one by one", "amber", "few-3", "s4:start", xy=[540, 1280])],
  "overlay": []}
 
 # ═════ s4：GPU 晶粒，上千小核心；操場小學生舉手與核心同步亮 ═════
@@ -217,8 +217,8 @@ for g in range(5):
 P["s4"] = {"zoom": [{"to": "gpu", "at": C, "dur": 1}],
  "shot": [shot("start", PX_, 1.2, 64.0, 44, 1), shot("start+48", PX_, 1.4, 63.0, 44, 50), shot("all-14", PX_, 1.4, 62.5, 45, 50), shot("s4:end-20", PX_ + 0.3, 1.3, 63.5, 45, 30)],
  "run": [run(f"pCoreGlow{g}", at_off("all-10", g * WAVE), "s5:start", ramp=1) for g in range(5)],
- "labels": [lab("pDie", "上千個小核心", "Thousands of small cores", "amber", "gpu+6", at_off("s4:gpu", 52), xy=[540, 330]), lab("pKidB", "一操場小學生", "A playground of kids", "blue", "kids", "all-12", xy=[800, 330]),
-            lab("pKidB", "舉手＝同時開工", "Hands up = all start", "coral", "all-10", "s5:start", xy=[700, 330])],
+ "labels": [lab("pDie", "上千個小核心", "Thousands of small cores", "amber", "gpu+6", at_off("s4:gpu", 52), xy=[540, 330]), lab("pKidB", "一操場小學生", "A playground of kids", "amber", "kids", "all-12", xy=[800, 330]),
+            lab("pKidB", "舉手＝同時開工", "Hands up = all start", "amber", "all-10", "s5:start", xy=[700, 330])],
  "overlay": []}
 
 # ═════ s5：同一批題目，左排隊慢慢做、右一次清空（無數字）═════
@@ -236,7 +236,7 @@ for s in range(10): pop(f"qPR{s}", at_off("s5:kids", 2 + s), 3)
 P["s5"] = {"zoom": [{"to": "par", "at": C, "dur": 1}],
  "shot": [shot("start", Q["X"], 3.6, 39.5, 62, 1), shot("start+60", Q["X"], 3.6, 39.0, 62, 60), shot("kids+10", Q["X"] + 0.05, 3.6, 39.6, 63, 45)],
  "run": runs5 + [run("qCoreGlow", "kids", "s6:start", ramp=3)],
- "labels": [lab("qL", "排隊，一題一題做", "Queued, one at a time", "amber", "start+8", "kids-4", xy=[540, 330]), lab("qR", "一次全部做完", "All done at once", "coral", "kids", "s6:start", xy=[540, 330])],
+ "labels": [lab("qL", "排隊，一題一題做", "Queued, one at a time", "amber", "start+8", "kids-4", xy=[540, 330]), lab("qR", "一次全部做完", "All done at once", "amber", "kids", "s6:start", xy=[540, 330])],
  "overlay": []}
 
 # ═════ C 段 s6：加速卡爆炸（r）→ 2.5D 封裝爆炸（u）→ 組回 → 資料 HBM 底層邏輯晶粒⇄中介層走線⇄運算晶粒 ═════
@@ -288,8 +288,29 @@ P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}],
             lab("uInt", "底座：中介層＋載板＋錫球", "Base: interposer, substrate, balls", "amber", "base-1", "s7:start", xy=[540, 330])],
  "overlay": [card("s6", "ta-xpl", "爆炸圖零件表", "示意", XT, at="start", until="s7:start+1")]}
 
-# ═════ s7–s11：佔位（下一輪做）——站 k 顯示卡，風扇照轉，鏡頭慢推；不放標籤 ═════
-for n, sid in enumerate(["s7", "s8", "s9", "s10", "s11"]):
+# ═════ D 段 s7：供電與液冷（start＝908；hot@953「吃電又燙」、power@982「粗壯的供電」、water@1022「用液體把熱帶走」）═════
+#   站 r（加速卡，散熱組拿掉、看得到晶粒與四周電感）：start 起核心閃（上千核心同時算）→ hot 晶粒轉熱色＋輸出電容亮＋4 相電感依序輪流亮（每相 8 幀，與 2D 卡同一公式）
+#   → power 推近電感、2D 卡出相位時序圖與「低電壓、大電流」→ water-4 切到站 v 冷板剖面：冷卻液 CDU→入水口→流道（藍→紫→橘）→出水口→CDU，熱流箭頭由下往上
+#   2D 卡 ta-pwr（多相降壓電路圖）start 出現、留到 s8:start+1；HUD 標籤 3 張（琥珀、一次一張、各 ≥45 幀、間隔 2 幀）。
+V_, PSLOT = INFO["V"], 8
+NPH = 9   # hot→water-4 共 65 幀 → 9 格
+runs7 = [run("rBusy", "start", "hot+2", ramp=3), run("rDieHot", "hot", "water-4", ramp=6), run("rCapOn", "hot+2", "water-4", ramp=4)]
+runs7 += [run(f"rPh{n % 4}", f"hot+{PSLOT * n}", f"hot+{PSLOT * (n + 1)}", ramp=2) for n in range(NPH)]
+for lay in ["rCold", "rTim", "rLid"]: VIS.append(hid(lay, "s7:start", "s7:water-4", 6))   # 散熱組拿掉，晶粒露出來
+VFL = ["vFlowSup", "vFlowDn", "vFlowCh0", "vFlowCh1", "vFlowCh2", "vFlowUp", "vFlowRet"]
+runs7 += [run(a, "water-6", "s8:start", ramp=4) for a in VFL + ["vHeat", "vDieHot", "vCduCool"]]
+for i in range(6): pop(f"vW{i}", at_off("s7:water-4", 2 * i), 6)   # 冷卻液由入口往出口依序出現（藍→紅）
+P["s7"] = {"zoom": [{"to": "pwr", "at": C, "dur": 1}],
+ "shot": [shot("start", R_["X"], -1.2, 37.5, 72, 1), shot("start+6", R_["X"], -1.2, 37.0, 72, 40), shot("power-6", R_["X"], -1.1, 35.8, 70, 36),
+          shot("water-4", V_["X"], 0.1, 41, 34, 1), shot("water+6", V_["X"], 0.1, 41.0, 35, 50)],
+ "run": runs7,
+ "labels": [lab("rDie", "上千核心同時算", "Thousands of cores at once", "amber", "start+2", "hot+3", xy=[540, 330]),
+            lab("rInd", "粗壯供電：多相輪流", "Heavy power: phases take turns", "amber", "hot+5", "water-4", xy=[540, 330]),
+            lab("vRet", "冷卻液把熱帶走", "Coolant carries the heat away", "amber", "water-2", "s8:start", xy=[700, 330])],
+ "overlay": [card("s7", "ta-pwr", "多相供電電路圖", "示意", {"on": "start", "hot": "hot", "power": "power", "water": "water"}, at="start", until="s8:start+1", y=1076, h=320)]}
+
+# ═════ s8–s11：佔位（下一輪做）——站 k 顯示卡，風扇照轉，鏡頭慢推；不放標籤 ═════
+for n, sid in enumerate(["s8", "s9", "s10", "s11"], start=1):
     nx_ = f"s{int(sid[1:]) + 1}:start"
     P[sid] = {"zoom": [{"to": S[int(sid[1:]) - 1][1], "at": C, "dur": 1}],
      "shot": [shot("start", K["CX"] + (n % 2) * 1.0 - 0.5, K["CY"] + 0.3, 54.0 + n, 10, 1), shot("start+50", K["CX"] + (n % 2) * 1.0, K["CY"] + 0.3, 50.0 + n, 12, 60)],
@@ -345,7 +366,7 @@ if os.path.exists(_tlp):
         ls = sorted((fr(sc["id"], l["at"]), fr(sc["id"], l["until"]), l["text"]) for l in sc["props"].get("labels", []))
         for (a1, b1, t1), (a2, b2, t2) in zip(ls, ls[1:]):
             if a2 < b1: print("✖ 標籤重疊：", sc["id"], t1, t2)
-    for sid in ["s1", "s2", "s3", "s4", "s5", "s6"]:
+    for sid in ["s1", "s2", "s3", "s4", "s5", "s6", "s7"]:
         t = _tl[sid]; print(f"{sid}：{t['startFrame']}–{t['startFrame'] + t['durationFrames']} 幀（{t['startFrame'] / 30:.2f}–{(t['startFrame'] + t['durationFrames']) / 30:.2f} 秒）cues " + " ".join(f"{c['id']}@{c['frame']}" for c in t["cues"]))
     tl_end = max(x["startFrame"] + x["durationFrames"] for x in _tl.values())
     print(f"時間軸總長 {tl_end / 30:.2f} 秒")
