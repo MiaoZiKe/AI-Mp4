@@ -547,26 +547,26 @@ Object.assign(anchors, { pSoc: A("pSoc", [PX + 5.6, 1.55, 0], 0, 120), pBump: A(
     else BOX(`${L}P`, L, HX + x0, HX + x1, y0, y1, 0.01, 0.06, `${L}M`);
   });
   // 機殼外熱空氣：細線緩慢上升（自然對流，不畫風扇）
-  for (let k = 0; k < 5; k++) actions[`hAir${k}`] = { type: "flow", layer: "hCase", path: [[R2(HX - 3.6 + k * 1.8), 2.3, -1], [R2(HX - 4.9 + k * 1.8 + (k % 2 ? 0.3 : -0.3)), 5.6, -1]], n: 2, size: 0.32, shape: "arrow", rate: 0.35, color: "plumeL", track: false };
+  for (let k = 0; k < 5; k++) actions[`hAir${k}`] = { type: "flow", layer: "hCase", path: [[R2(HX - 3.6 + k * 1.8), 2.3, -1], [R2(HX - 3.6 + k * 1.8 + (k % 2 ? 0.3 : -0.3)), 3.6, -1]], n: 2, size: 0.32, shape: "arrow", rate: 0.35, color: "plumeL", track: false };
   // 溫度色階條（右）：六格由下往上依序亮
   LAY("hTbar", [1.6, 1, HX + 5.8, -1]);
-  P({ id: "hTbarFrame", layer: "hTbar", shape: "ring", size: [1.6, 5.6, 0.3], r: 0.2, wall: 0.16, pos: [HX + 5.8, 5.6, -1], mat: "icInk" });
-  for (let k = 0; k < 6; k++) { LAY(`hT${k}`, [1.3, 1, HX + 5.8, -1]); BOX(`hTseg${k}`, `hT${k}`, HX + 5.2, HX + 6.4, 3.05 + k * 0.87, 3.8 + k * 0.87, -1.08, -0.92, `tb${k}`); }
+  P({ id: "hTbarFrame", layer: "hTbar", shape: "ring", size: [1.6, 5.0, 0.3], r: 0.2, wall: 0.16, pos: [HX + 5.4, 8.4, -1], mat: "icInk" });
+  for (let k = 0; k < 6; k++) { LAY(`hT${k}`, [1.3, 1, HX + 5.8, -1]); BOX(`hTseg${k}`, `hT${k}`, HX + 4.8, HX + 6.0, 6.1 + k * 0.77, 6.75 + k * 0.77, -1.08, -0.92, `tb${k}`); }
   // 時脈錶（左）：外圈＋刻度＋指針（轉到慢的那一側）
   LAY("hClock", [5, 1, HX - 5.4, -1]);
-  P({ id: "hClkRing", layer: "hClock", shape: "tube", size: [2.6, 2.3, 0.3], pos: [HX - 5.4, 5.6, -1], mat: "icInk" });
-  P({ id: "hClkFace", layer: "hClock", shape: "cyl", size: [2.3, 0.1], pos: [HX - 5.4, 5.6, -1.05], mat: "paperW" });
-  for (let k = 0; k < 7; k++) { const a = (200 - k * 36.7) * D2R; P({ id: `hClkTick${k}`, layer: "hClock", shape: "box", size: [0.14, 0.5, 0.06], rot: [0, 0, R2(90 - (200 - k * 36.7))], pos: [R2(HX - 5.4 + Math.cos(a) * 1.9), R2(5.6 + Math.sin(a) * 1.9), -0.95], mat: k > 4 ? "taskG" : "icInk" }); }
-  P({ id: "hClkNeedle", layer: "hClock", shape: "box", size: [0.2, 1.8, 0.06], rot: [0, 0, -50], pos: [R2(HX - 5.4 + 0.69), R2(5.6 + 0.58), -0.9], mat: "taskG" });
-  actions.hNeedleDown = { type: "rotate", parts: ["hClkNeedle"], axis: [0, 0, 1], pivot: [HX - 5.4, 5.6, -0.9], angle: 110, hold: true };
+  P({ id: "hClkRing", layer: "hClock", shape: "tube", size: [2.6, 2.3, 0.3], pos: [HX - 5.2, 8.0, -1], mat: "icInk" });
+  P({ id: "hClkFace", layer: "hClock", shape: "cyl", size: [2.3, 0.1], pos: [HX - 5.2, 8.0, -1.05], mat: "paperW" });
+  for (let k = 0; k < 7; k++) { const a = (200 - k * 36.7) * D2R; P({ id: `hClkTick${k}`, layer: "hClock", shape: "box", size: [0.14, 0.5, 0.06], rot: [0, 0, R2(90 - (200 - k * 36.7))], pos: [R2(HX - 5.2 + Math.cos(a) * 1.9), R2(8.0 + Math.sin(a) * 1.9), -0.95], mat: k > 4 ? "taskG" : "icInk" }); }
+  P({ id: "hClkNeedle", layer: "hClock", shape: "box", size: [0.2, 1.8, 0.06], rot: [0, 0, -50], pos: [R2(HX - 5.2 + 0.69), R2(8.0 + 0.58), -0.9], mat: "taskG" });
+  actions.hNeedleDown = { type: "rotate", parts: ["hClkNeedle"], axis: [0, 0, 1], pivot: [HX - 5.2, 8.0, -0.9], angle: 110, hold: true };
   // 讓剖面更厚、更好看：除了地面以外，站 h 的零件沿 y 放大 1.6 倍（以 y=0 為基準）；流動路徑、錨點一起放大
-  { const KY = 1.6, isH = (l) => /^h[A-Z]/.test(l) && l !== "hFloor" && l !== "hClock" && l !== "hTbar" && !/^hT\d/.test(l);
+  { const KY = 2.6, isH = (l) => /^h[A-Z]/.test(l) && l !== "hFloor" && l !== "hClock" && l !== "hTbar" && !/^hT\d/.test(l);
     for (const q of parts) if (isH(q.layer)) { q.pos = [q.pos[0], R2(q.pos[1] * KY), q.pos[2]]; if (q.shape === "box") q.size = [q.size[0], R2(q.size[1] * KY), q.size[2]]; if (q.at) q.at = q.at.map((p) => [p[0], R2((p[1] ?? 0) * KY), p[2] ?? 0]); }
     for (const [k, d] of Object.entries(actions)) if (/^h/.test(k) && d.path && isH(d.layer)) d.path = d.path.map((p) => [p[0], R2(p[1] * KY), p[2]]);
     for (const [k, a] of Object.entries(anchors)) if (isH(a.layer)) anchors[k] = { ...a, p: [a.p[0], R2(a.p[1] * KY), a.p[2]] };
   }
   info.H = { X: HX };
-  Object.assign(anchors, { hVc: A("hVc", [HX + 3.5, 1.0, 0], 60, 110), hSoc: A("hSoc", [HX + 0.9, -0.1, 0], -60, 110) });
+  Object.assign(anchors, { hVc: A("hVc", [HX + 3.5, 2.6, 0], 60, 110), hSoc: A("hSoc", [HX + 0.9, -0.26, 0], -60, 110) });
 }
 // ═════ 輸出 ═════
 const model = {

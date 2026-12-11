@@ -180,7 +180,7 @@ for lay_, c_ in ICUE.items():
 LBX, LB1, LB2, LB3, LB4, LDY = [int(v) for v in os.environ.get("LBS", "200 700 980 1180 1250 1060").split()]
 BX_, BY_, BD_ = float(os.environ.get("BX2", "0")), float(os.environ.get("BY2", "2.6")), float(os.environ.get("BD2", "56"))
 P["s2"] = {"zoom": [{"to": "soc", "at": "start-10", "dur": 1}],   # 鉤子大字在 s1 念完後（第 105 幀）就退場，爆炸一開場就看得清楚
- "shot": [shot("start", AX + BX_, BY_, BD_, 38, 20), shot("net-6", AX + BX_, 2.0, BD_ * 0.85, 46, 30), shot("one+8", AX + BX_, BY_, BD_ * 0.93, 38, 30)],
+ "shot": [shot("start", AX + BX_, BY_, BD_, 38, 20), shot("net-6", AX + BX_, 2.0, BD_ * 0.85, 46, 30), shot("one+8", AX + BX_, BY_, BD_ * 0.82, 38, 30)],
  "run": [run("aSocGlow", "start", "s3:desk"), run("aSocWave", "one", "s3:start", 10)]
         + [run(h_, f"{c_}+14", "s3:start", 4) for h_, c_ in [("aHitDisp", "screen"), ("aHitCam", "cam"), ("aHitRf", "net"), ("aHitUfs", "calc")]],
  "labels": [lab("aBack", "背蓋", "Back cover", "amber", "start+11", "start+56", xy=[LBX, LB1]),
@@ -190,7 +190,7 @@ P["s2"] = {"zoom": [{"to": "soc", "at": "start-10", "dur": 1}],   # 鉤子大字
 DXS, DYS, DDS = float(os.environ.get("DX3", "0")), float(os.environ.get("DY3", "-4.6")), float(os.environ.get("DD3", "62"))
 DIE = INFO["D"]["X"]
 P["s3"] = {"zoom": [{"to": "office", "at": CC, "dur": 1}],
- "shot": [shot("start", AX + BX_, BY_, BD_ * 0.93, 38, 1), shot("desk+12", DIE + DXS, DYS, DDS, 68, 14), shot("near", DIE + DXS, DYS, DDS * 0.94, 70, 60)],
+ "shot": [shot("start", AX + BX_, BY_, BD_ * 0.82, 38, 1), shot("desk+12", DIE + DXS, DYS, DDS, 68, 14), shot("near", DIE + DXS, DYS, DDS * 0.94, 70, 60)],
  "run": [run("dLitCpu", "acct", "s4:start"), run("dLitArt", "art", "s4:start"), run("dLitMdm", "op", "s4:start")]
         + [run(f"dHop{k}", f"near+{3 * (k - 1)}", "s4:start", 6) for k in range(1, 6)],
  "labels": [lab("aScreen", "螢幕模組", "Display module", "amber", "start+10", "start+55", xy=[LBX + 30, LB4]),
@@ -253,8 +253,8 @@ for k_, a_ in [(5, "s6:slow+14"), (4, "s6:slow+22")]: VIS.append(hid(f"hT{k_}", 
 HEAT_AT = [("hHeat0", "hot-6"), ("hHeat1", "hot+4"), ("hHeat2", "hot+8"), ("hHeat3", "hot+12"), ("hHeat4", "hot+18"), ("hHeat5", "hot+24")]
 for lay_, a_ in HEAT_AT: VIS.append(hid(lay_, T0, f"s6:{a_}", 8))
 for lay_, a_ in [("hHeat5", "slow+12"), ("hHeat4", "slow+18")]: VIS.append(hid(lay_, f"s6:{a_}", FAR, 10))   # 降速後外層先退
-LE6, LG6 = [int(v) for v in os.environ.get("LE6S", "1120 1150").split()]
-EY, ED, EE = float(os.environ.get("EY6", "2.5")), float(os.environ.get("ED6", "52")), float(os.environ.get("EE6", "26"))
+LE6, LG6 = [int(v) for v in os.environ.get("LE6S", "1180 1260").split()]
+EY, ED, EE = float(os.environ.get("EY6", "4.4")), float(os.environ.get("ED6", "46")), float(os.environ.get("EE6", "8"))
 P["s6"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
  "shot": [shot("start-2", HXS + 70, 2.0, 30, 10, 1), shot(CUT6, HXS, EY, ED, EE, 1), shot("slow-4", HXS, EY, ED * 0.96, EE, 40)],
  "run": [run("hHotSoc", "hot-6", "slow", 6), run("hWarmSoc", "slow", "s7:start", 10), run("hHotTim", "hot+4", "slow+20", 6), run("hHotSh", "hot+8", "slow+20", 6),
