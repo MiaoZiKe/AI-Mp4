@@ -49,5 +49,32 @@
    "retrySec": 5076,
    "daily": true
   }
+ },
+ {
+  "at": "2026-12-11T06:45:47.428Z",
+  "purpose": "take",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Iapetus",
+  "languageCode": "cmn-TW",
+  "status": 200,
+  "usage": {
+   "promptTokenCount": 324,
+   "candidatesTokenCount": 1604,
+   "totalTokenCount": 1928,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 324
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "AUDIO",
+     "tokenCount": 1604
+    }
+   ],
+   "serviceTier": "standard"
+  },
+  "audio": true
  }
 ]

@@ -1,0 +1,314 @@
+{
+ "slug": "tech-ic-massprod",
+ "take": 2,
+ "at": "2026-12-11 14:46 台北",
+ "styleText": "金手指第三版（docs/prompts/tech-旁白金手指.md 第三版、東京威力等五支同句）",
+ "languageCode": "cmn-TW",
+ "requests": "本次 1 次 429（每日額度）→ 等 10 分鐘 → 200",
+ "orig": "videos/tech-ic-massprod/take/take-20261211-064603-f0127.0.orig.wav",
+ "atempo": {
+  "factor": 1.12,
+  "file": "videos/tech-ic-massprod/take/take-20261211-064603-f0127.0.atempo1.12.wav"
+ },
+ "pitchOrig": {
+  "totalSec": 64.17,
+  "speechSec": 63.73,
+  "f0Median": 127.0,
+  "f0Iqr": 48.9,
+  "f0IqrSemi": 6.72,
+  "f0Range1090Semi": 12.7
+ },
+ "pitchAtempo": {
+  "totalSec": 57.31,
+  "speechSec": 56.9,
+  "f0Median": 128.3,
+  "f0Iqr": 48.5,
+  "f0IqrSemi": 6.63,
+  "f0Range1090Semi": 12.59
+ },
+ "pace": {
+  "chars": 252,
+  "speechSpanSecOrig": 63.66,
+  "cpsOrig": 3.96,
+  "cpsAtempo1.12": 4.43,
+  "note": "門檻 4.55–4.85；atempo 上限 1.12 下到不了"
+ },
+ "s1": {
+  "spokenSecOrig": 3.5,
+  "spokenSecAtempo": 3.12
+ },
+ "voiceGate": {
+  "slug": "tech-ic-massprod",
+  "pass": false,
+  "fails": [
+   "風險詞念偏：take 產@35.48s、take 找@38.82s、take 產@44.96s"
+  ],
+  "timbre": {
+   "rolloff95": 7031,
+   "centroid": 1372,
+   "band4_8k_pct": 13.04
+  },
+  "retroflex": {
+   "n": 43,
+   "bad": 3,
+   "badPct": 7.0,
+   "chMedian": 6064,
+   "riskBad": [
+    {
+     "scene": "take",
+     "ch": "產",
+     "ini": "ch",
+     "t": 35.48,
+     "cen": 6900
+    },
+    {
+     "scene": "take",
+     "ch": "找",
+     "ini": "zh",
+     "t": 38.82,
+     "cen": 7235
+    },
+    {
+     "scene": "take",
+     "ch": "產",
+     "ini": "ch",
+     "t": 44.96,
+     "cen": 7027
+    }
+   ],
+   "badList": [
+    {
+     "scene": "take",
+     "ch": "產",
+     "ini": "ch",
+     "t": 35.48,
+     "cen": 6900
+    },
+    {
+     "scene": "take",
+     "ch": "找",
+     "ini": "zh",
+     "t": 38.82,
+     "cen": 7235
+    },
+    {
+     "scene": "take",
+     "ch": "產",
+     "ini": "ch",
+     "t": 44.96,
+     "cen": 7027
+    }
+   ]
+  }
+ },
+ "asrGate": {
+  "orig": {
+   "pass": true,
+   "scenes": [
+    {
+     "scene": "s1",
+     "chars": 16,
+     "wrong": 2,
+     "cer": 0.125,
+     "maxRun": 1,
+     "faConf": 0.893,
+     "faMin": 0.077,
+     "blocked": false,
+     "decoded": "shangjijingpianguoguanlejiezhezenmedaliangshenchan"
+    },
+    {
+     "scene": "s2",
+     "chars": 37,
+     "wrong": 5,
+     "cer": 0.135,
+     "maxRun": 1,
+     "faConf": 0.863,
+     "faMin": 0.085,
+     "blocked": false,
+     "decoded": "jingpiangongsixiangjingyuanchangxiadantongtaoguangzhaopijiepiyinzaijingyuanshangxiangyinbaozhitongzhangdipianzhiyin"
+    },
+    {
+     "scene": "s3",
+     "chars": 28,
+     "wrong": 4,
+     "cer": 0.143,
+     "maxRun": 2,
+     "faConf": 0.894,
+     "faMin": 0.001,
+     "blocked": false,
+     "decoded": "jingyuanzaichangliyaopuguangshikeqingxilaihuipaohenduotangmeitangdoukaoguangdianjianghanshui"
+    },
+    {
+     "scene": "s4",
+     "chars": 32,
+     "wrong": 1,
+     "cer": 0.031,
+     "maxRun": 1,
+     "faConf": 0.955,
+     "faMin": 0.025,
+     "blocked": false,
+     "decoded": "zuohaodejinyuanhaiyaoqiegefengzhuangmeiketongdianceguoxiangdengpaochuchangqiandouyaodianxiacainengchuhuo"
+    },
+    {
+     "scene": "s5",
+     "chars": 27,
+     "wrong": 2,
+     "cer": 0.074,
+     "maxRun": 1,
+     "faConf": 0.915,
+     "faMin": 0,
+     "blocked": false,
+     "decoded": "buguobushimeijiadouzijizouwanquanyouxiegongsizhizuoqianmindeguigehanlantu"
+    },
+    {
+     "scene": "s6",
+     "chars": 29,
+     "wrong": 1,
+     "cer": 0.034,
+     "maxRun": 1,
+     "faConf": 0.948,
+     "faMin": 0.184,
+     "blocked": false,
+     "decoded": "houmianpaidianluyanshoutoupiandaoliangcanzhengbaojiaodieshejifuwugongsixianggaifangzizaotongbao"
+    },
+    {
+     "scene": "s7",
+     "chars": 26,
+     "wrong": 1,
+     "cer": 0.038,
+     "maxRun": 1,
+     "faConf": 0.948,
+     "faMin": 0.327,
+     "blocked": false,
+     "decoded": "taiwandechuangdianzishixingjiuzaizuozhejianshitikehutoupianyiluguandaoliangcan"
+    },
+    {
+     "scene": "s8",
+     "chars": 33,
+     "wrong": 2,
+     "cer": 0.061,
+     "maxRun": 1,
+     "faConf": 0.953,
+     "faMin": 0.535,
+     "blocked": false,
+     "decoded": "liuchengzouwanlekeshimeizhongjingpianzuodeshidoubuyyangshoujilineikepingshenmeguandedongzhengzhishouji"
+    },
+    {
+     "scene": "s9",
+     "chars": 22,
+     "wrong": 1,
+     "cer": 0.045,
+     "maxRun": 1,
+     "faConf": 0.965,
+     "faMin": 0.363,
+     "blocked": false,
+     "decoded": "liuyantongbaowobawanzhengjieshuochuangeinixiajikanshoujidedanao"
+    }
+   ]
+  },
+  "atempo1.12": {
+   "pass": true,
+   "scenes": [
+    {
+     "scene": "s1",
+     "chars": 16,
+     "wrong": 2,
+     "cer": 0.125,
+     "maxRun": 1,
+     "faConf": 0.893,
+     "faMin": 0.077,
+     "blocked": false,
+     "decoded": "shangjijingpianguoguanlejiezhezenmedaliangshenchan"
+    },
+    {
+     "scene": "s2",
+     "chars": 37,
+     "wrong": 5,
+     "cer": 0.135,
+     "maxRun": 1,
+     "faConf": 0.863,
+     "faMin": 0.085,
+     "blocked": false,
+     "decoded": "jingpiangongsixiangjingyuanchangxiadantongtaoguangzhaopijiepiyinzaijingyuanshangxiangyinbaozhitongzhangdipianzhiyin"
+    },
+    {
+     "scene": "s3",
+     "chars": 28,
+     "wrong": 4,
+     "cer": 0.143,
+     "maxRun": 2,
+     "faConf": 0.894,
+     "faMin": 0.001,
+     "blocked": false,
+     "decoded": "jingyuanzaichangliyaopuguangshikeqingxilaihuipaohenduotangmeitangdoukaoguangdianjianghanshui"
+    },
+    {
+     "scene": "s4",
+     "chars": 32,
+     "wrong": 1,
+     "cer": 0.031,
+     "maxRun": 1,
+     "faConf": 0.955,
+     "faMin": 0.025,
+     "blocked": false,
+     "decoded": "zuohaodejingyuanhaiyaoqiegefengzhuangmeiketongdianceguoxiangdengpaochuchangqiandouyaodianxiacainengchuhuo"
+    },
+    {
+     "scene": "s5",
+     "chars": 27,
+     "wrong": 3,
+     "cer": 0.111,
+     "maxRun": 1,
+     "faConf": 0.915,
+     "faMin": 0,
+     "blocked": false,
+     "decoded": "buguobushimeijiadouzijizowanquanyouxiegongsizhizuoqiamindeguigehanlantu"
+    },
+    {
+     "scene": "s6",
+     "chars": 29,
+     "wrong": 1,
+     "cer": 0.034,
+     "maxRun": 1,
+     "faConf": 0.948,
+     "faMin": 0.184,
+     "blocked": false,
+     "decoded": "houmianpaidianluyanshoutoupiandaoliangcanzhengbaojiaodieshejifuwugongsixianggaifangzizaotongbao"
+    },
+    {
+     "scene": "s7",
+     "chars": 26,
+     "wrong": 1,
+     "cer": 0.038,
+     "maxRun": 1,
+     "faConf": 0.948,
+     "faMin": 0.327,
+     "blocked": false,
+     "decoded": "taiwandechuangdianzishixingjiuzaizuozhejianshitikehutoupianyiluguandaoliangcan"
+    },
+    {
+     "scene": "s8",
+     "chars": 33,
+     "wrong": 2,
+     "cer": 0.061,
+     "maxRun": 1,
+     "faConf": 0.953,
+     "faMin": 0.535,
+     "blocked": false,
+     "decoded": "liuchengzouwanlekeshimeizhongjingpianzuodeshidoubuyyangshoujilineikepingshenmeguandedongzhengzhishouji"
+    },
+    {
+     "scene": "s9",
+     "chars": 22,
+     "wrong": 1,
+     "cer": 0.045,
+     "maxRun": 1,
+     "faConf": 0.965,
+     "faMin": 0.363,
+     "blocked": false,
+     "decoded": "liuyantongbaowobawanzhengjieshuochuangeinixiajikanshoujidedanao"
+    }
+   ]
+  }
+ }
+}
