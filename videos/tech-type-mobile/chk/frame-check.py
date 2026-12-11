@@ -67,7 +67,14 @@ for k_, pts in paths:
             if zn and zn not in (z0n, z1n, "dSlc"): err.append(f"{k_} 路徑穿過 {zn}（約 x {x - DXm:.1f}, z {z:.1f}）"); break
         else: continue
         break
+# 大張 2D 圖卡（section，面積 ≥ 舞台 40%）出現期間，內容就是那張卡（電路圖這類白底線稿），② 空場不判；①③④⑤ 照判
+bigcards = []
+for s_ in sc["scenes"]:
+    for o in (s_.get("props") or {}).get("overlay", []):
+        if o.get("type") == "section" and o.get("w", 0) * o.get("h", 0) >= 0.4 * 1080 * 1110:
+            bigcards.append((fr(s_["id"], o["at"]), fr(s_["id"], o["until"])))
 for f, p in fs:
+    if any(a0 + 8 <= f <= u0 for a0, u0 in bigcards): continue
     im = Image.open(p).convert("RGB"); w, h = im.size; k = h / 1920
     roi = im.crop((0, int(330 * k), w, int(1440 * k))).resize((216, 222)); px = list(roi.get_flattened_data()) if hasattr(roi, "get_flattened_data") else list(roi.getdata())
     q = {}; [q.__setitem__((c[0] // 8, c[1] // 8, c[2] // 8), q.get((c[0] // 8, c[1] // 8, c[2] // 8), 0) + 1) for c in px]

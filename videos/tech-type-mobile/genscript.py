@@ -242,7 +242,7 @@ P["s5"] = {"zoom": [{"to": "cores", "at": CC, "dur": 1}],
  "labels": [lab("dBig", "大核叢集（示意）", "Big cores: few, large", "amber", "size", "size+45", xy=[540, LD5]),
             lab("dLit", "小核叢集（示意）", "Little cores: many, small", "amber", "social+44", "social+89", xy=[540, LD5]),
             lab("dBatt", "電池（示意）", "Battery", "amber", "size+51", "size+96", xy=[260, 1110])],
- "overlay": [sec("tm-boss", "game", "s6:start", "大事找主管，雜事給助理", "比喻", y=1186, h=210, t={"game": "game", "social": "social", "boss": "boss", "aide": "aide"})]}
+ "overlay": [sec("tm-boss", "game", "s6:start-10", "大事找主管，雜事給助理", "比喻", y=1186, h=210, t={"game": "game", "social": "social", "boss": "boss", "aide": "aide"})]}
 
 # ═════ 段落 E：s6 供電與發熱（前半電路圖卡佔滿舞台；後半散熱堆疊剖面：熱由大核往外、均溫板工質循環、機殼外熱空氣上升、溫度條上升、念到「降速」時脈錶指針下降）═════
 HXS = INFO["H"]["X"]
@@ -251,13 +251,13 @@ for k_, a_ in [(5, "s6:slow+14"), (4, "s6:slow+22")]: VIS.append(hid(f"hT{k_}", 
 LE6 = int(os.environ.get("LE6", "450"))
 EY, ED, EE = float(os.environ.get("EY6", "4.2")), float(os.environ.get("ED6", "50")), float(os.environ.get("EE6", "30"))
 P["s6"] = {"zoom": [{"to": "power", "at": CC, "dur": 1}],
- "shot": [shot("start-2", HXS + 70, 2.0, 30, 10, 1), shot("hot-8", HXS, EY, ED, EE, 1), shot("slow-4", HXS, EY, ED * 0.95, EE, 40)],
+ "shot": [shot("start-9", HXS + 70, 2.0, 30, 10, 1), shot("hot-8", HXS, EY, ED, EE, 1), shot("slow-4", HXS, EY, ED * 0.95, EE, 40)],
  "run": [run("hHotSoc", "hot-6", "slow", 6), run("hWarmSoc", "slow", "s7:start", 10), run("hHotTim", "hot+4", "slow+20", 6), run("hHotSh", "hot+8", "slow+20", 6),
          run("hHotVc", "hot+12", "slow+24", 6), run("hHotFr", "hot+18", "slow+12", 8), run("hHotCase", "hot+24", "slow+12", 8),
          run("hVapL", "hot+12", "s7:start", 6), run("hVapR", "hot+12", "s7:start", 6), run("hLiqL", "hot+18", "s7:start", 6), run("hLiqR", "hot+18", "s7:start", 6),
          run("hNeedleDown", "slow", None, 20)] + [run(f"hAir{k_}", f"hot+{28 + 3 * k_}", "s7:start", 8) for k_ in range(5)],
  "labels": [lab("hVc", "均溫板（示意）", "Vapor chamber", "amber", "hot+10", "hot+55", xy=[540, LE6])],
- "overlay": [sec("tm-circuit", "start", "hot-8", "電從電池進來，分成好幾路", "示意電路圖", y=330, h=800,
+ "overlay": [sec("tm-circuit", "start-8", "hot-8", "電從電池進來，分成好幾路", "示意電路圖", y=330, h=800,
                  t={"in": "in", "split": "split", "low": "split+22", "work": "work", "nf": "work+30"})]}
 
 # ═════ 段落 C–H：佔位（只有鏡頭；送審過了才做）═════
