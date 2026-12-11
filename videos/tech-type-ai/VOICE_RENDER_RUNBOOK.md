@@ -190,3 +190,7 @@ voiced 會跑：gates（hook-gate、validate、layout-check、card-overlap、自
 - preflight render 預覽跳過（tts-pitch.json 沒有這抽的收件紀錄）。
 - 渲染 run 48731911277（16 台，06:53–07:06 UTC）：1824 幀、60.80 秒、35 MB、md5 80d2fcafd2d3e07a8199024a84392881；有聲檢查 tech-checks run 48733661487。
 - 檔案：`renders/series2:renders/tech-type-ai.v3-preview.mp4`、`claude/tech-type-ai:out-preview/tech-type-ai/tech-type-ai.v3-preview.mp4`。
+
+## 十三、v4（出處列修正版，供 Andy 與 v3 二選一）
+- 只改畫面下方出處列（research.md → 真實來源短名），配音、時間軸、念稿同 v3。渲染 run 48735467829：1824 幀、60.80 秒、md5 c41b0eb96b68ff31a57c6c95841f3ed7；有聲檢查 run 48737192979 全過（撕裂 0、語速 v9 過）。
+- 檔案：`renders/series2:renders/tech-type-ai.v4.mp4`、`claude/tech-type-ai:out-preview/tech-type-ai/tech-type-ai.v4.mp4`（抽幀總覽 out-preview/tech-type-ai/v4/sheet.png）。
