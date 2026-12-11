@@ -4,6 +4,8 @@
 #         -f 'inputs[ref]=claude/tech-xxx' -f 'inputs[slug]=tech-xxx' -f 'inputs[stage]=silent' -f 'inputs[frames]=0 75 205'
 #       配音成片：stage=voiced、mp4_path=renders/<slug>.<ver>.mp4（在素材分支上）。
 # 產出 artifact：gates（gates.txt＋各檢查 json）、frames（寬 540 的單幀 PNG＋sheet.png 總覽拼圖）、video-<檢查>（voiced 才有）。
+# 容器下載不了 artifact（代理擋 blob 網域），所以 publish job 另把同一批輸出推到孤兒分支 ci/frames/<slug>-<run_number>：
+#   git fetch --depth 1 origin ci/frames/<slug>-<n> && git archive FETCH_HEAD | tar -x -C <資料夾>
 # 不送 TTS 請求、不用任何金鑰（只用內建 GITHUB_TOKEN 讀 repo）。
 name: tech-checks
 run-name: "關卡 ${{ inputs.slug }}｜${{ inputs.stage }}｜${{ inputs.ref }}"
@@ -20,7 +22,7 @@ on:
       per_job: { description: "抽幀每台幾幀（切成多台平行）", required: false, default: "4" }
 
 permissions:
-  contents: read
+  contents: write   # publish job 要推 ci/frames/<slug>-<run_number> 孤兒分支
 
 concurrency:
   group: tech-checks-${{ inputs.slug }}-${{ inputs.stage }}
@@ -345,3 +347,32 @@ jobs:
           retention-days: 7
       - name: 結論
         run: '[ "$RC" = 0 ] || exit 1'
+
+  # 發佈：把這次的輸出（gates、frames、video-*）推到孤兒分支 ci/frames/<slug>-<run_number>，只放這次輸出；關卡失敗也照推
+  publish:
+    needs: [plan, gates, frames, sheet, video]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          path: _dl
+      - name: 推到 ci/frames/${{ inputs.slug }}-${{ github.run_number }}
+        run: |
+          set -e
+          B=ci/frames/$S-${{ github.run_number }}
+          rm -rf _dl/frames-part-*   # 分台的單幀已收進 frames，不重複放
+          ls -R _dl | head -60
+          git checkout -q --orphan "$B"; git rm -rq --cached . ; find . -mindepth 1 -maxdepth 1 ! -name .git ! -name _dl -exec rm -rf {} +
+          mv _dl/* . 2>/dev/null || true; rmdir _dl
+          { echo "# tech-checks $S run ${{ github.run_number }}"; echo; echo "- 製作分支：${{ inputs.ref }}"; echo "- stage：${{ inputs.stage }}"
+            echo "- 抽幀：${{ needs.plan.outputs.frames }}"; echo "- 結果：gates=${{ needs.gates.result }} frames=${{ needs.frames.result }} sheet=${{ needs.sheet.result }} video=${{ needs.video.result }}"
+            echo "- run：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > README.md
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -qm "tech-checks 輸出：$S run ${{ github.run_number }}（${{ inputs.ref }}，${{ inputs.stage }}）[skip ci]"
+          git push -q origin "HEAD:refs/heads/$B"
+          echo "## 輸出已推到分支 \`$B\`：git fetch --depth 1 origin $B" >> "$GITHUB_STEP_SUMMARY"
