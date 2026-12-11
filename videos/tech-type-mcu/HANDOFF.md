@@ -7,7 +7,7 @@
   | `gen-model.mjs`、`lib/kit.mjs` | 主檔（匯入三段 build()、越界檢查、寫 model.json）、共用積木（T-2 gen-model 共用段原樣） | 不改 |
   | `genscript.py`、`seg/kit.py` | 主檔（念稿逐幕比對 script.md、組裝、標籤／公司卡檢查；MCU 念成 M C U）、工具 run／lab／shot／cut_drift／hid／card… | 不改 |
   | `seg/ab.mjs`＋`seg/ab.py`＋`src/components/three/mcu/AB.tsx` | 段 A／B（s1–s3） | 段 A／B |
-  | `seg/cd.mjs`＋`seg/cd.py`＋`mcu/CD.tsx` | 段 C／D（s4–s6）：目前佔位 | 段 C／D |
+  | `seg/cd.mjs`＋`seg/cd.py`＋`mcu/CD.tsx` | 段 C／D（s4–s6）：12-11 已建模（6ce3dab） | 段 C／D |
   | `seg/ef.mjs`＋`seg/ef.py`＋`mcu/EF.tsx` | 段 E／F（s7–s11＋片尾卡 s12）：12-11 已建（見下方「段 E／F」） | 段 E／F |
   | `src/components/three/HudTypeMcu.tsx`、`mcu/common.tsx`、`Hud.tsx`（kind `mc-` 轉 HudTypeMcu） | 2D 卡組裝／共用 | 不改 |
   | `run-v8.sh`、`label-object-check.mjs`＋`label-object-entry.ts`、`gap-pipes-check.sh`、`contact-sheet.py` | 照 T-3 | 不改 |
@@ -49,6 +49,15 @@
     - 仍為取捨：周邊與接腳高亮「亮了留著」（三組會同時亮，但各自顏色），MCU 切入比「運算」晚 6 幀（洗衣機組回要先停滿 1 秒）。
   - 12-11 r2（雙審過，chk/AB.md r2 段）順修：MCU 切入 MC＝s3:calc−2（比 r1 提早 8 幀；主控要 10–15 幀，但洗衣機上蓋要在 G2+60 才蓋好，再早蓋 --gap 會判頁首空白 15 幀，組回後又要停滿 30 幀，所以只能提早 8 幀）；洗衣機組三 G2+42 起組回、上蓋晚 10 幀最後蓋上；推近 6 幀；導線架＋外接腳改金屬銀（needle）與黑塑封拉開；「指令來自控制板」G2+16→MC−2。
     - ① 左上小標白底框：不是樣式不一致，是小標白底在背後換成灰色桌面（MCU 推近鏡頭時）才看得出來；s4:start–+40 是段 A／B 的 MCU 畫面，但 s4 小標（照表操課）屬段 C／D 的 zoom。共用 Hud 樣式不改；建議段 C／D 把 s4 zoom 放在 s4:start+40（自己的站出現時）或維持現狀。
+- 段 C／D（s4–s6，第二位建模；12-11，6ce3dab／bc5ee39）：只改 seg/cd.*、mcu/CD.tsx。
+  - 時間（無聲時間軸 56.13 秒）：s4 432–558（butler@483 press@502；本段窗與第一鏡從 s4:start+40＝472 起，左上小標也改在 start+40 才換）、s5 558–690（step@582 sense@628）、s6 690–862（valve@715 motor@734 stop@760 strict@793；STOP＝stop+18＝778）。
+  - 站 d（s4，一鏡 472 起慢推）：管家（燕尾服、紅領結，輕微呼吸）右手拿步驟表（夾板＋4 列）；右上洗衣機操作面板（正面半透明：旋鈕、標準／脫水／快洗鍵、鍵帽→桿→導電橡膠→板上兩片金接點、小螢幕閃）；排線→直立小板上的 MCU（QFP）。press−3 快洗鍵往內按 0.2（8 幀回彈）→接點亮→訊號點沿排線、走線流進 MCU 上排第 5 腳（press+14 腳亮）→press+20 步驟表第一列亮、+26 打綠勾。標籤「照表操課的管家」start+42→s5:start。
+  - 站 e（s5，一鏡 120 幀慢推，電路圖）：正面外桶（半透明）＋上方進水管（水滴往下落、越落越快）；水位 6 階上升（每 20 幀一階，每階一層 eW0–5 接力）、桶底小氣室與頸管裡的水同步被擠高；導氣管（透明）裡白色箭頭往壓力感測器（空氣被壓縮）；感測器小板（金屬殼＋膜片＋進氣嘴＋3 腳）；MCU 上蓋半透明看得到晶粒（ADC 橘、核心藍、記憶體青、GPIO、匯流排）。sense 起膜片亮→黃色類比訊號點→MCU 上排第 2 腳→ADC（sense+16 亮）→青色數位箭頭沿匯流排→核心（sense+32 閃）。標籤「壓力式水位」start+4→sense−2、「ADC 轉數位」sense→s6:start。2D 卡 mc-cd-sns（y1216 h180）：水位↑→空氣被壓縮→壓力感測器→ADC→核心依拍點亮＋「壓力式：導氣管傳壓力，不用浮球」。
+  - 站 f（s6，一鏡 168 幀：慢推＋仰角 10→16，整張電路都在畫面裡，水管全程可見）：MCU 正面計時器錶盤（12 刻度、紅點、指針 valve→STOP 剛好轉一圈，轉速由 cd.py 依 timeline 算，配音後跟著走）；上排 MCU 腳→光耦合（半透明，LED 紅亮＋光點→光敏元件）→TRIAC（TO-220）閘極；交流迴路：端子台 L（棕）→TRIAC MT2→MT1→閥線圈→N（藍）回端子台，電流點棕進藍回、閉合；進水閥線圈剖面（軛鐵、左右各 3×9 銅線截面、骨架、固定鐵芯、彈簧、活塞＋橡膠墊、半透明閥體、閥座、進水口＋管內靜水），valve+2 活塞吸起 0.3、+6 水由進水管流過閥口、+10 從出水管往下落進桶（accel）。下排 PWM 腳→閘極驅動 IC→高／低側閘極線→逆變橋 3 臂 6 開關（對角輪流亮）、直流＋／−母線、直流電容、分流電阻→三相線 U／V／W（在前面跨過母線、不相接）→定子接點；滾筒（舉升片、三叉架）＋直驅馬達（軸、外轉子磁鐵 N 紅／S 藍、定子 12 齒＋銅繞線）整組 yaw −50° 成 3/4、馬達沿軸往後拆開；motor+4 滾筒與外轉子一起轉（rampSpin）、+12 綠色電流回授回 MCU 下排第 1 腳。STOP：所有流動點慢下來停住、滾筒 40 幀減速、活塞落回、水停、錶盤紅閃到換幕。標籤「TRIAC 開閥」start+4→+82、「逆變橋轉馬達」start+86→s7:start。2D 卡 mc-cd-drv（y1216 h180）：兩條鏈依拍點亮＋右側小錶「時間到 全停」＋strict 打勾。
+  - 鏡位環境變數：CD_D1／D2、CD_E1／E2、CD_F1／F2（"x,y,d,仰角"），預設即定案。2D 卡下緣要 ≤y1396（示意標籤），所以卡片放 y1216，3D 下緣要 ≤1216。
+  - 關卡（bc5ee39，合併 E／F 後全片）：hook-gate 過、validate 0 error、layout-check 0 error（步調：s4 1 鏡 2.87 秒／標籤 1 張 2.80 秒；s5 1 鏡 4.40 秒／2 張最短 2.07 秒；s6 1 鏡 5.73 秒／2 張最短 2.60 秒）、card-overlap 0、label-object-check 全片 0／0／0、--gap 0 段、--pipes 0 條不過（eWaterPipe、eAirPipe、fInPipe、fFallPipe 都 ≥60%）。
+  - 抽幀：Actions tech-checks run 48751094499（README sha fa7ec33＝bc5ee39＋E／F 抽幀檔，內容相符；gates 0 個 ✖）→ out-preview/tech-type-mcu/CD（f474–f860 共 17 張＋sheet.png）。
+  - 待審疑點：①s4 3D 只到 y≈1150，管家腳下到字幕卡約 300px 是桌面；②s6 整張電路一個畫面，TRIAC、光耦合在 1080 寬約 40–60px，偏小（為了水管全程可見沒推近）；③s5 水位上升先於 s6「打開進水閥」（storyboard 指定 s5 水位上升，進水管上方沒畫閥）；④STOP 後到換幕約 2.8 秒畫面只剩滾筒減速、錶盤紅閃、鏡頭慢推。
 - 段 E／F（s7–s11＋片尾卡 s12，第三位建模；12-11，27cf1e1）：只改 seg/ef.*、mcu/EF.tsx。
   - 時間（無聲時間軸 56.13 秒）：s7 862–1008（fast@887 cheap@926 stby@952）、s8 1008–1121（car@1026 many@1065）、s9 1121–1234（nvt@1146 mcu@1178）、s10 1234–1392（scr@1252 dots@1291 lit@1343）、s11 1392–1570（kw@1410 send@1443 next@1488 drv@1514）、片尾卡 s12 1570–1684。動畫全部綁幕首／cue。
   - 站 g（s7，一鏡慢推）：左＝直立手機＋拆開主機板（BGA 應用處理器、銅散熱片；資料點一圈飛快、fast 起發熱脈衝＋熱空氣 3 道往上越高越淡），右＝小綠板 MCU（LQFP）＋鈕扣電池（cheap 起慢資料點、stby 起電池→MCU 一兩顆慢電流點＋呼吸亮）。無數字。標籤「手機晶片：快、熱」start+2→cheap、「MCU：慢、省電」cheap+2→s8。2D 卡 mc-ef-cmp：快／熱／散熱 vs 慢／省電／待機久＋耗電曲線（高、跳 vs 低、平偶爾醒一下，只寫高／低）。
