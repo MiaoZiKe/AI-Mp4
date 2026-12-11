@@ -84,6 +84,7 @@ import { IcSoSection } from "./HudIcSo";
 import { IcTpSection } from "./HudIcTp";
 import { IcBuSection } from "./HudIcBu";
 import { TypeAiSection } from "./HudTypeAi";
+import { TypePowerSection } from "./HudTypePower";
 import { MatureSection } from "./HudMature";
 import { PartsSection } from "./HudParts";
 import { FanoutSection } from "./HudFanout";
@@ -803,6 +804,7 @@ const HudSection: React.FC<{ o: Overlay3D; f: number; k: number; m: Model3D; s: 
   if (String((o as any).kind ?? "").startsWith("tp-")) return <IcTpSection o={o} f={f} k={k} m={m} s={s} />; // 2026/12/06 tech-ic-tapeout（HudIcTp.tsx）
   if (String((o as any).kind ?? "").startsWith("bu-")) return <IcBuSection o={o} f={f} k={k} m={m} s={s} />; // 2026/12/07 tech-ic-bringup（HudIcBu.tsx）
   if (String((o as any).kind ?? "").startsWith("ta-")) return <TypeAiSection o={o} f={f} k={k} m={m} s={s} />; // 2026/12/11 tech-type-ai（HudTypeAi.tsx）
+  if (String((o as any).kind ?? "").startsWith("tpw-")) return <TypePowerSection o={o} f={f} k={k} m={m} s={s} />; // 2026/12/11 tech-type-power（HudTypePower.tsx＋power/*.tsx）
   if (String((o as any).kind ?? "").startsWith("so-")) return <IcSoSection o={o} f={f} k={k} m={m} s={s} />; // 2026/12/06 tech-ic-signoff（HudIcSo.tsx）
   if (String((o as any).kind ?? "").startsWith("ia-")) return <IcArchSection o={o} f={f} k={k} m={m} s={s} />; // 2026/12/05 tech-ic-arch（HudIcArch.tsx）
   if (String((o as any).kind ?? "").startsWith("vs-")) return <CompareSection o={o} f={f} k={k} m={m} s={s} />; // 2026/12/04 tech-system-compare（HudCompare.tsx）
