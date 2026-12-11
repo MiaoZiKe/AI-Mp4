@@ -107,8 +107,8 @@ function stationA() {
   VC("aWaferP", "aWafer", 1.5, SU.y1 + 0.005, WF, "abWafer");
   { const [x, z] = pol(270, 1.47); BOX("aNotch", "aWafer", x - 0.05, x + 0.05, SU.y1 + 0.004, WF + 0.002, z - 0.05, z + 0.05, "abHole"); }
   LAY("aPins", [3, 3, AX, 0]);
-  PA("aPin", "aPins", "cyl", [0.035, 1.0], RINGY(3, 1.0, SU.y1 - 0.5, 90), "porc", { rot: V });
-  VT("aPinRing", "aPins", 1.12, 0.95, 3.6, 3.68, "porc");
+  PA("aPin", "aPins", "cyl", [0.035, 1.0], RINGY(3, 1.0, SU.y1 - 0.5, 90), "abCer", { rot: V });
+  VT("aPinRing", "aPins", 1.12, 0.95, 3.6, 3.68, "abCer");
   LAY("aGv", [2, 4, AX + 3, 0]);
   BOX("aGvBody", "aGv", 2.7, 3.25, 4.45, 5.35, -1.85, 1.85, "abCabD");
   BOX("aGvSlit", "aGv", 3.24, 3.27, 4.75, 5.05, -1.6, 1.6, "abHole");
@@ -212,7 +212,7 @@ function stationA() {
   HI("aHi1", ["aLidP", "aShwP", "aPlenum", "aElecRing", "aFeed", "aMatch", "aRfGen", "aCoax0", "aCoax1", "aCoax2"], { glow: 0.5 });
   HI("aHi2", ["aSuscP", "aWaferP", "aPin", "aPinRing", "aGvBody", "aGvDoor"], { glow: 0.7 });
   HI("aHi3", ["aJacket", "aBottle", "aBottleB", "aMani", "aVlv", "aMfc", "aN2", "aPost"], { glow: 0.85 });
-  HI("aHi4", ["aPortP", "aThrot", "aPumpP", "aPortD0", "aIso", "aJbox"], { glow: 0.85 });
+  HI("aHi4", ["aPortP", "aThrot", "aPumpP", "aPortD0", "aIso", "aJbox"], { glow: 0.35, color: "abPumpDotC" });   // r3：淡藍微亮，不蓋掉深藍幫浦本色
   // 組① 標名時噴淋頭朝鏡頭翻 65°，讓底面密布小孔看得到（識別特徵 1），組② 前翻回；支點＝噴淋頭中心（3D 支點，跟著爆炸位移）
   actions.aShwTilt = { type: "rotate", parts: ["aShwP", "aPlenum", "aBaffle", "aInlet", "aHoles", "aElecRing", "aFeed"], axis: [1, 0, 0], angle: -65, pivot: [0, 5.62, 0] };
   actions.aShwBack = { ...actions.aShwTilt, angle: 65 };   // r2：翻回用反向轉動疊上去（進場 ramp 平滑翻回，不跳格）

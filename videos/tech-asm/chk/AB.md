@@ -40,3 +40,13 @@
 | 可改 | 翻面跳格／白陶瓷／推近／角框 | aShwBack 反向轉動 ramp 16 平滑翻回；aElecRing 白陶瓷 #F7F6F1；WIDE d 53→48.5；2D 卡 y1180→1150 | — |
 - 關卡（暫存 worktree，段 C／D ABEND 同步成 s5:stick+34）：hook-gate 過、validate 0 error、layout-check 0 error（s1 3.40／s2 3.77／s3 最短 6.10 秒；標籤最短 2.13 秒）、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0。
 - 抽幀：Actions tech-checks run #159（48882534390，驗證分支 ci/tech-asm-ab＝本段 r2＋段 C／D ABEND 同步＋重產檔；gates 全過）＋補抽 run 48883130052（f650–f716，A 氣體改組好後才噴）→ out-preview/tech-asm/A（f0–f390 9 張＋sheet）、B（f400–f728 17 張＋sheet）。疑點：組回後到轉場只約 28 幀有 A 氣體，粒子剛從噴淋頭出來、量少。
+
+## r3（12-12，審片 r2：導演 ③⑤、物理 ③⑥）
+| # | 退件點 | 修法 | 實測（合併後無聲時間軸：s4 458、s5 695、gasA 713、stick 759） |
+|---|---|---|---|
+| 1 | s5 念「先噴第一道氣體」時還在爆炸 | 整段從 s5:gasA 往回推：R＝gasA−6 組回 6 幀；四組各 60 幀；拆開 6 幀到位後停 30 幀才亮組①；切鏡 XC＝X0−2；A 氣體 gasA 起噴；全部綁 cue | 切鏡 429（s3 念完 428）、拆開到位 437、組 467／527／587／647（top 509／heat 535／src 580／vac 645）、組回到位 713＝gasA、停到轉場 781（68 幀）、ABEND＝s5:stick+34 不變（793） |
+| 2 | 組④ 晶座擋住幫浦、淡黃高亮 | 組④ 起晶座／銷／晶圓先退回腔體正下方（拿掉往前位移，只留 −Y）；組④ 不加高亮（深藍幫浦本色）＋抽氣粒子沿腔底管→蝶閥→幫浦 | 647–707 |
+| 3 | 時序連退兩輪 → 自動檢查 | videos/tech-asm/explode-sync-check.py：讀 timeline.json＋seg/ab.py 錨點，驗 ①組回到位 ≤ gasA ②每組 ≥60 ③拆開到位→組① ≥30 ④組回停留 ≥30 ⑤切鏡不早於 s3 念完；不過結束碼 1（Actions tech-checks 自動跑 *-check.py，配音後重跑） | 5／5 過 |
+| 可改 | 升降銷、英文字幕 | 升降銷與升降環改白陶瓷；s1 英文 focuses on | — |
+- 關卡（暫存 worktree，HEAD 662330d＋本段 r3）：hook-gate 過、validate 0 error、layout-check 0 error（s1 3.83／s2 4.20／s3 最短 6.27 秒；標籤最短 2.13 秒）、card-overlap 0、label-object-check 0／0／0、--gap 0、--pipes 0、explode-sync-check 5／5。
+- 注意：r2 的 chk 幀號是舊時間軸（審片已指出）；r3 起一律以 timeline.json 為準，幀號只當參考。

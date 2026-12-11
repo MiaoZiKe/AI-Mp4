@@ -7,10 +7,11 @@ ROWS：念稿列（念稿一字不改照 script.md）。STA：本段站別時間
   s2 切到機台正面慢推向 ASM 銘板（LOGO 原檔貼圖＋荷蘭國旗）＋2D 名牌卡（LOGO＋荷蘭國旗＋先藝科技，as-ab-name）；不放 3D 標籤。
   s3 切到深溝剖面：small 起兩邊膜一步一步長（一般鍍膜：口厚底薄、溝口外凸｜原子層：處處一樣厚），粒子落下；
      標籤「口厚底薄」small+30→trench、「處處一樣厚」trench+2→end+6；2D 卡 as-ab-trench 兩欄厚度條依拍點亮。
-  s3 念完 +6（XC）切回反應腔全景（機櫃淡出），X0＝XC+2 沿軸拆開（每層晚 1 幀、10 幀到位）→ 4 組各 60 幀（3D 高亮＋2D 零件表琥珀，一次一組）：
-     ①上蓋與噴淋頭＋射頻（X0+2；噴淋頭朝鏡頭翻 65° 露出底面小孔，組②前翻回）②反應空間與晶座（+62，加熱絲亮）③氣體源與快速閥（+122，閥燈閃）④抽氣與真空（+182，抽氣粒子流向幫浦）
-     → R＝X0+242 組回（8 幀）→ 完整停住；s5:gasA 起 A 氣體從噴淋頭噴下（念「先噴第一種氣體」），停到 ABEND＝s5:stick-2（段 C／D 從這裡接）。
-  s4 念稿（約 7 秒）放不下 4 組×2 秒＋拆開／組回停留（約 9.4 秒），所以拆開從 s3 念完就開始、組回停留跨進 s5 開頭（同 MCU 做法）；鏡頭從 XC 起一鏡：拆開到組回完全不動（hold），組回那拍起 14 幀推近反應腔，停到 ABEND。"""
+  r3（審片 r2）：拆開／分組／組回整段從 s5:gasA 往回推（見下方 SPLIT／JOIN／HOLD0）：XC 切回反應腔（機櫃淡出）→ X0 拆開 6 幀到位 → 停 30 幀 → 4 組各 60 幀
+     （3D 高亮＋2D 零件表，一次一組：①上蓋與噴淋頭＋射頻（噴淋頭翻 65° 露孔）②晶座往前下拉出（加熱絲、升降銷）③氣體源與快速閥 ④抽氣與真空（晶座組先退回，露出腔底抽氣管→蝶閥→幫浦））
+     → R＝gasA−6 組回 6 幀，gasA 到位起噴 A 氣體 → 停到 SW＝ABEND−12 → 12 幀剖切面掃過 → ABEND＝s5:stick+34 段 C／D 接。
+  s4 念稿（約 7 秒）放不下 4 組×2 秒＋停留，所以拆開從 s3 念完後幾幀就開始；鏡頭 XC 起一鏡（拆開到組回不動，組回起 14 幀推近）。videos/tech-asm/explode-sync-check.py 驗時序。
+"""
 from kit import *
 import re
 
@@ -19,7 +20,7 @@ PREFIX = ["a", "b", "c", "n", "o"]
 ROWS = [
 ("s1", "hook", "上一集五大，還有誰主打原子層？",
  ["上一集五大", "還有誰主打原子層？"],
- ["Last time: the Big Five.", "Who else specializes in atomic layers?"],
+ ["Last time: the Big Five.", "Who else focuses on atomic layers?"],
  [("prev", "上一集", "hl"), ("five", "五大", "hl"), ("who", "還有誰", "hl"), ("ald", "原子層", "hl")],
  ["五大", "原子層"], [], 0.0, "還有誰？"),
 ("s2", "company", "荷蘭的 A S M，在台灣叫先藝科技。",
@@ -40,12 +41,15 @@ ROWS = [
 ]
 
 # ── 時間錨點（綁幕首／cue；配音後跟著走）──
-XC = "s3:end+4"        # 切回反應腔
-X0 = at_off(XC, 2)     # 拆開（8 幀到位，不錯開）
+# r3：整段改成「從 s5:gasA 往回推」：組回到位＝gasA（念「先噴第一道氣體」時已組好），四組各 60 幀，拆開到位後停 30 幀才亮組①；
+#   拆開起點因此落在 s3 念完之後幾幀（無聲：s3 念完 428、切鏡 429、拆開 431）。全部時間綁 cue，explode-sync-check.py 逐項驗（配音後重跑）。
+SPLIT, JOIN, HOLD0 = 6, 6, 30          # 拆開幀數、組回幀數、拆開到位後停幾幀才亮組①
+R = at_off("s5:gasA", -JOIN)           # 組回開始（R+JOIN＝gasA 到位）
+G = [at_off(R, -60 * (4 - k)) for k in range(5)]   # 四組起點＋G[4]＝R
+X0 = at_off(G[0], -(HOLD0 + SPLIT))    # 拆開
+XC = at_off(X0, -2)                    # 切回反應腔
 # r2：拆開到位後停 ≥30 幀才亮第 1 組；第 1 組綁念稿 top（「上面噴氣」前 25 幀＝無聲 438，拆開 408 到位後停 30 幀），
 #   之後每組 60 幀接續（無聲：② 498／heat 488、③ 558／src 531、④ 618／vac 593）；若各組都對齊 cue，相鄰 cue 間距 25–62 幀放不下 60 幀。
-G = [at_off("s4:top", -25 + 60 * k) for k in range(5)]   # 四組起點＋G[4]＝組回 R
-R = G[4]
 ABEND = "s5:stick+34"  # r2 介面：組回（R+8 到位）→ 停 ≥30 幀 → 12 幀剖切面掃過 → 段 C／D 剖面從這幀接（無聲 728）
 SW = at_off(ABEND, -12)
 A_, B_ = INFO["A"], INFO["B"]
@@ -90,12 +94,14 @@ P["s3"] = {"zoom": [{"to": "why", "at": C, "dur": 1}, {"to": "explode", "at": XC
  "shot": cut_drift("start", TR1, TR2, 150) + hold(XC, 200, WIDE) + [shot(at_off(R, -k), *WIDE, 1) for k in range(150, -1, -2)] + [shot(at_off(R, 1), *CLOSE, 14)],
  "run": [run(f, at_off("s3:small", -6), XC, ramp=6) for f in [a for a in MODEL["actions"] if a.startswith("bDep")]],
  "labels": [lab("bL", "口厚底薄", "Thick top, thin bottom", "amber", "small+30", "trench", xy=[380, 400]),
-            lab("bR", "處處一樣厚", "Equally thick everywhere", "amber", "trench+2", "end+4", xy=[750, 400])],
+            lab("bR", "處處一樣厚", "Equally thick everywhere", "amber", "trench+2", XC, xy=[750, 400])],
  "overlay": [card("s3", "as-ab-trench", "深溝鍍膜比一比", "示意", {"g": "small-4", "l": "small+30", "r": "trench+2"}, at="start+2", until=XC, y=1150, h=216)]}
 
 # ═════ s4 爆炸四組 → 組回 → A 氣體噴下（跨進 s5 開頭，停到 ABEND）═════
 for i, (lay, v) in enumerate(A_["EXP"].items()):
-    VIS.append({"layer": lay, "at": X0, "until": R, "dur": 8, "dx": v[0], "dy": v[1], "dz": v[2]})
+    VIS.append({"layer": lay, "at": X0, "until": R, "dur": SPLIT, "dx": v[0], "dy": v[1], "dz": v[2]})
+    if lay in ("aSusc", "aPins", "aWafer"):   # r3：組④ 亮時晶座組先退回腔體正下方（只留 −Y），讓腔底抽氣管→蝶閥→幫浦整條看得見
+        VIS.append({"layer": lay, "at": G[3], "until": R, "dur": 8, "dx": -v[0], "dy": 0, "dz": -v[2]})
 VIS.append(hid("aCab", X0, at_off(R, 6), 6, 0))
 # r2 轉場：SW 起青色剖切面從腔體前方掃到後方（12 幀），同時整台淡出；段 C／D 剖面在 ABEND 接上
 pop("aSweep", SW, 2); move("aSweep", SW, 12, dz=-7.0)
@@ -106,7 +112,7 @@ P["s4"] = {"zoom": [],
  "run": [run("aHi1", G[0], G[1], ramp=4), run("aRfBlink", G[0], G[1], ramp=4), run("aShwTilt", at_off(G[0], 8), ABEND, ramp=14), run("aShwBack", at_off(G[1], -24), ABEND, ramp=16),
          run("aHi2", G[1], G[2], ramp=4), run("aHeatGlow", G[1], G[2], ramp=4),
          run("aHi3", G[2], G[3], ramp=4), run("aVlvBlink", G[2], G[3], ramp=4),
-         run("aHi4", G[3], R, ramp=4)] + [run(f"aPumpFlow{j}", G[3], R, ramp=4) for j in range(3)]
-        + gas(at_off(R, 10), at_off(SW, 6), ramp=6) + [run("aVlvBlink", at_off(R, 10), at_off(SW, 6), ramp=4)],   # r2：組回到位後才噴 A（爆炸中不噴）
+         ] + [run(f"aPumpFlow{j}", G[3], R, ramp=4) for j in range(3)]   # r3：組④ 不加淡色高亮（保留深藍幫浦本色），靠抽氣粒子＋零件表標名
+        + gas("s5:gasA", at_off(SW, 6), ramp=6) + [run("aVlvBlink", "s5:gasA", at_off(SW, 6), ramp=4)],   # r3：組回到位＝gasA，起噴
  "labels": [],
  "overlay": [card("s4", "as-ab-xpl", "反應腔爆炸圖", "型式示意", {"g1": G[0], "g2": G[1], "g3": G[2], "g4": G[3], "join": R}, at=at_off(X0, 10), until=at_off(R, 1), y=1150, h=220)]}
