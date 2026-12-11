@@ -169,7 +169,7 @@ for lay_, (dy_, dz_) in EXP.items():
     else: move(lay_, "s2:start", ASM, 14, dy=dy_, dz=dz_)   # 鉤子大字在 s1 尾就退場，s2 一開始就拉開（14 幀緩起緩停）
 move("aCam", "s2:start", ASM, 14, dx=2.2)   # 相機模組往右拉開，不跟電池疊在一起
 # 背蓋標完名後轉半透明（透視），露出下面同層並排的電池與主機板；組回時恢復
-for lay_ in ("aBack", "aCoil"): VIS.append(hid(lay_, "s2:start+52", ASM, 8, o=0.12 if lay_ == "aBack" else 0.06))   # 背蓋標完名淡到 12%
+for lay_ in ("aBack", "aCoil"): VIS.append(hid(lay_, "s2:start+78", ASM, 8, o=0.12 if lay_ == "aBack" else 0.06))   # 背蓋（上組）標完名淡到 12%（12-11 分組標：上組標 start+16–76）
 # 四個功能圖示：s2 開頭在主機板兩側淡入，念到各自的詞就沿直線飛進主晶片（14 幀緩起緩停），到了淡出
 ICUE = {"iCalc": "calc", "iScreen": "screen", "iNet": "net", "iCam": "cam"}
 for lay_ in ICUE: VIS.append(hid(lay_, T0, "s2:start+6", 8))
@@ -181,10 +181,10 @@ LBX, LB1, LB2, LB3, LB4, LDY = [int(v) for v in os.environ.get("LBS", "200 700 9
 BX_, BY_, BD_ = float(os.environ.get("BX2", "0")), float(os.environ.get("BY2", "2.6")), float(os.environ.get("BD2", "50"))
 P["s2"] = {"zoom": [{"to": "soc", "at": "start-10", "dur": 1}],   # 鉤子大字在 s1 念完後（第 105 幀）就退場，爆炸一開場就看得清楚
  "shot": [shot("start", AX + BX_, BY_, BD_, 38, 20), shot("cam-2", AX + BX_, 2.0, BD_ * 0.85, 46, 40)],   # 12-11 步調：每幕 ≤2 鏡、各 ≥2.5 秒
- "run": [run("aSocGlow", "start", "s3:desk"), run("aSocWave", "one", "s3:start", 10)]
+ "run": [run("aSocGlow", "start", "s3:desk"), run("aSocWave", "one", "s3:start", 10), run("aFloat", "start+20", "s3:start", 20)]   # aFloat：爆炸停住時慢漂浮（12-11 審查建議）
         + [run(h_, f"{c_}+14", "s3:start", 4) for h_, c_ in [("aHitDisp", "screen"), ("aHitCam", "cam"), ("aHitRf", "net"), ("aHitUfs", "calc")]],
- "labels": [lab("aCam", "上組：背蓋＋相機", "Top group", "amber", "start+16", "start+76", xy=[LBX + 160, LB3]),
-            lab("aBoard", "下組：主機板＋中框", "Bottom group", "amber", "start+82", "s3:start+4", xy=[LBX + 190, LB3])],   # 12-11 步調：爆炸改分組標（兩組、各 ≥2 秒）
+ "labels": [lab("aBack", "上組：背蓋（含線圈、石墨片）", "Top group: back cover", "amber", "start+16", "start+76", xy=[500, LB3]),
+            lab("aBoard", "下組：主機板＋電池＋相機", "Bottom group: board layer", "amber", "start+82", "s3:start+4", xy=[500, LB3])],   # 12-11 步調：爆炸改分組標（兩組、各 ≥2 秒）
  "overlay": []}
 DXS, DYS, DDS = float(os.environ.get("DX3", "0")), float(os.environ.get("DY3", "-4.6")), float(os.environ.get("DD3", "62"))
 DIE = INFO["D"]["X"]
@@ -270,10 +270,10 @@ FX7, FY7, FD7 = float(os.environ.get("FX7", "-1.5")), float(os.environ.get("FY7"
 LF7 = int(os.environ.get("LF7", "1335"))
 P["s7"] = {"zoom": [{"to": "modem", "at": CC, "dur": 1}],
  "shot": [shot("start-2", WXS + FX7, FY7, FD7, 6, 1), shot("wave-5", WXS + FX7, FY7 + 0.3, FD7, 8, 60)],
- "run": [run("wLampOn", "bs", "bs+20", 4), run("wLitMdm", "modem", "s8:start", 6), run("wData", "modem+6", "s8:start", 6), run("wLitRf", "modem+27", "s8:start", 6), run("wLitPa", "modem+57", "s8:start", 6),
+ "run": [run("wLampOn", "bs", "bs+20", 4), run("wLitMdm", "modem", "s8:start", 6), run("wData", "modem-10", "s8:start", 6), run("wLitRf", "modem+27", "s8:start", 6), run("wLitPa", "modem+57", "s8:start", 6),
          run("wLitAnt", "wave", "s8:start", 6), run("wWave", "wave", "s8:start", 6), run("wLampOn", "wave+26", "s8:start", 4), run("wBack", "wave+30", "s8:start", 6),
          run("wIcons", "call", "s8:start", 6), run("wIconNet", "net", "s8:start", 6)],
- "labels": [lab("wMdm", "數據機＋射頻（示意）", "Modem + RF", "amber", "modem-4", "modem+56", xy=[420, LF7]),
+ "labels": [lab("wMdm", "數據機→射頻→功放", "Modem → RF → PA", "amber", "modem-4", "modem+56", xy=[420, LF7]),
             lab("wAnt", "天線（示意）", "Antenna", "amber", "modem+62", "s8:start-3", xy=[700, 470])],   # 12-11 步調：每幕 ≤2 張、各 ≥2 秒
  "overlay": [{"type": "legend", "at": "wave+30", "until": "s8:start-2", "avoid": False, "x": 418, "y": LF7 - 10, "cols": 2, "colW": 280, "size": 30, "cut": True,
               "items": [{"text": "上傳（手機→塔）", "swatch": "upC2"}, {"text": "下傳（塔→手機）", "swatch": "downC2"}]},

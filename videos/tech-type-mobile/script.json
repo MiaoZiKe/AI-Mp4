@@ -460,14 +460,14 @@
      },
      {
       "layer": "aBack",
-      "at": "s2:start+52",
+      "at": "s2:start+78",
       "until": "s3:start+55",
       "opacity": 0.12,
       "dur": 8
      },
      {
       "layer": "aCoil",
-      "at": "s2:start+52",
+      "at": "s2:start+78",
       "until": "s3:start+55",
       "opacity": 0.06,
       "dur": 8
@@ -1118,6 +1118,12 @@
       "until": "s3:start"
      },
      {
+      "id": "aFloat",
+      "at": "start+20",
+      "ramp": 20,
+      "until": "s3:start"
+     },
+     {
       "id": "aHitDisp",
       "at": "screen+14",
       "ramp": 4,
@@ -1144,28 +1150,28 @@
     ],
     "labels": [
      {
-      "part": "aCam",
-      "text": "上組：背蓋＋相機",
-      "en": "Top group",
+      "part": "aBack",
+      "text": "上組：背蓋（含線圈、石墨片）",
+      "en": "Top group: back cover",
       "color": "amber",
       "at": "start+16",
       "until": "start+76",
       "cut": true,
       "xy": [
-       360,
+       500,
        1180
       ]
      },
      {
       "part": "aBoard",
-      "text": "下組：主機板＋中框",
-      "en": "Bottom group",
+      "text": "下組：主機板＋電池＋相機",
+      "en": "Bottom group: board layer",
       "color": "amber",
       "at": "start+82",
       "until": "s3:start+4",
       "cut": true,
       "xy": [
-       390,
+       500,
        1180
       ]
      }
@@ -2141,7 +2147,7 @@
      },
      {
       "id": "wData",
-      "at": "modem+6",
+      "at": "modem-10",
       "ramp": 6,
       "until": "s8:start"
      },
@@ -2197,8 +2203,8 @@
     "labels": [
      {
       "part": "wMdm",
-      "text": "數據機＋射頻（示意）",
-      "en": "Modem + RF",
+      "text": "數據機→射頻→功放",
+      "en": "Modem → RF → PA",
       "color": "amber",
       "at": "modem-4",
       "until": "modem+56",

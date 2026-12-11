@@ -301,6 +301,8 @@ Object.assign(anchors, {
   info.A.SOC_XZ = rp([SOC[0], 0, SOC[1]]).filter((_, i) => i !== 1);
 }
 
+// s2 爆炸停住時的慢漂浮（12-11 步調審查建議）：線圈層上下慢慢浮動（背蓋、主機板掛分組標，不動）
+actions.aFloat = { type: "vibrate", parts: parts.filter((q) => ["aCoil"].includes(q.layer)).map((q) => q.id), axis: [0, 1, 0], amp: 0.12, freq: 0.3 };
 // ═════ s2 四個功能圖示（世界座標、直立面向鏡頭；在轉向之後才建，不跟著轉）═════
 // 爆炸時主機板層抬高 EXP.board；圖示放在抬高後的主機板兩側，念到時沿直線飛進主晶片（info.A.ICON 給 genscript 位移量）
 // 爆炸位移 [dy, dz]：沿 Y（厚度方向）拉開，越上層同時往後退一點（階梯狀），斜上方看下去上層才不會擋住下層
