@@ -69,3 +69,8 @@ node scripts/three/frames-dump.mjs tech-asm <dir> 0,52,140 --scale 0.5          
   - 鏡位環境變數：AB_HOOK／AB_CAB1／AB_CAB2／AB_TR1／AB_TR2／AB_WIDE／AB_CLOSE（"x,y,d,仰角"），預設即定案；y 調小＝物件往上。
   - 2D 卡：as-ab-five（s1，五大 LOGO＋問號）、as-ab-name（s2，ASM LOGO＋荷蘭國旗＋先藝科技）、as-ab-trench（s3，厚度條）、as-ab-xpl（s3 尾～s5 頭，爆炸零件表 2×2）。
   - 共用工作樹注意：三段在同一個工作樹平行改，跑 genscript 時別段半成品會讓整支報錯。段 A／B 是在暫存 worktree（HEAD＋只換本段檔）跑關卡與抽幀、提交本段檔＋當時重產的 model／script／timeline，別段的未提交改動沒動到；各段提交前請自己重跑 run-v2.sh silent 重產再提交。
+
+## CEO（ASM 製作室）進度備忘（12-11 晚）
+- 已完成：BRIEF、research（查證 2026/12/11）、physics-spec／visual-spec、念稿（A／B 片尾，主控 12-11 指示：配音先錄 A 整支）、骨架 a699ed9。
+- 進行中（子 agent 平行）：段 A／B（骨架作者，等 Actions 抽幀）、段 C／D、段 E／F、精選文章（tw-rotation 分支 claude/tech-asm-article，id 2027-02-07-tech-asm，三方審）。
+- 待辦：三段 CHK 審片（animation-director＋reviewer＋mechanical-engineer 物理）→ 合併全片關卡 → voice-ack.md＋配音 A 版一抽（run-v2.sh post，atempo 1.05、換幕 0.7、pace v9q）→ Actions 渲染 → 整支有聲片交主控（md5、文章網址、15 條對照表）。
