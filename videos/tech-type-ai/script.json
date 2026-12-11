@@ -1,0 +1,3731 @@
+{
+ "slug": "tech-type-ai",
+ "title": "IC 種類第 2 集：AI 為什麼用顯示卡晶片（科技透明圈）",
+ "asOf": "2026/12/11",
+ "stage": "three",
+ "styleVersion": 3,
+ "series": {
+  "episode": 2,
+  "prev": {
+   "title": "手機的大腦",
+   "mention": "上一集"
+  },
+  "next": {
+   "title": "電源晶片"
+  }
+ },
+ "_開場": "Andy 12-11：系列片 s1 銜接上一集（T-1 手機的大腦），第一句是提問",
+ "channel": {
+  "name": "科技透明圈",
+  "tag": "IC 種類：AI 晶片",
+  "slogan": "一支講透一件事"
+ },
+ "hudSkin": "light",
+ "sourceFollowsCaption": true,
+ "voice": {
+  "voiceName": "Iapetus",
+  "model": "gemini-2.5-flash-preview-tts",
+  "mode": "take",
+  "profile": "tech-b",
+  "_說明": "本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"
+ },
+ "hud": {
+  "levels": [
+   {
+    "id": "hook",
+    "label": "顯示卡？",
+    "en": "GPU",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": "",
+    "handoff3D": true
+   },
+   {
+    "id": "mac",
+    "label": "乘加",
+    "en": "MULTIPLY-ADD",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "cpu",
+    "label": "教授",
+    "en": "CPU",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "gpu",
+    "label": "小學生",
+    "en": "GPU",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "par",
+    "label": "平行",
+    "en": "PARALLEL",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "pkg",
+    "label": "封裝",
+    "en": "PACKAGE",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "pwr",
+    "label": "供電散熱",
+    "en": "POWER + COOLING",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "asic",
+    "label": "訂製",
+    "en": "CUSTOM",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "tw",
+    "label": "設計服務",
+    "en": "DESIGN SERVICE",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "tease",
+    "label": "電壓？",
+    "en": "VOLTAGE",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "cta",
+    "label": "AI晶片",
+    "en": "NEXT",
+    "field": "3 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   },
+   {
+    "id": "end",
+    "label": "AI晶片",
+    "en": "AI CHIP",
+    "field": "5 m",
+    "ruler": "1 m",
+    "art": "none",
+    "readout": false,
+    "note": ""
+   }
+  ],
+  "theme": "dark",
+  "schematic": {
+   "text": "",
+   "zh": "示意動畫"
+  },
+  "maxLabels": 4,
+  "smallPx": 30,
+  "crosshair": false,
+  "layout": "fill",
+  "scanBand": 0.3,
+  "scanLines": 0.3
+ },
+ "cover": {
+  "title": [
+   "AI 為何",
+   "用顯示卡？"
+  ],
+  "sub": "",
+  "frame": 20
+ },
+ "sample": false,
+ "scenes": [
+  {
+   "id": "s1",
+   "beat": "hook",
+   "para": 1,
+   "narration": "上一集是手機大腦，AI 為何用顯示卡？",
+   "tts": "上一集是手機大腦，A I 為何用顯示卡？",
+   "subtitle": {
+    "zh": "上一集是手機大腦\nAI 為何用顯示卡？",
+    "en": "Last episode: the phone's brain. | Why does AI use graphics cards?"
+   },
+   "keywords": [
+    "顯示卡",
+    "AI"
+   ],
+   "cues": [
+    {
+     "id": "prev",
+     "text": "上一集",
+     "hl": true
+    },
+    {
+     "id": "phone",
+     "text": "手機大腦",
+     "hl": true
+    },
+    {
+     "id": "gpu",
+     "text": "顯示卡",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "hook": {
+     "kicker": "接上集：手機的大腦",
+     "title": "AI 為何用顯示卡？",
+     "size": 96,
+     "top": 150
+    },
+    "zoom": [
+     {
+      "to": "hook",
+      "at": "start-30",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start-30",
+      "dur": 1,
+      "x": 0.5,
+      "y": 7.6,
+      "d": 56.0,
+      "elev": 8
+     },
+     {
+      "at": "start+20",
+      "dur": 50,
+      "x": 0.2,
+      "y": 7.5,
+      "d": 54.0,
+      "elev": 9
+     },
+     {
+      "at": "gpu-6",
+      "dur": 40,
+      "x": 0.9,
+      "y": 7.3,
+      "d": 51.5,
+      "elev": 11
+     }
+    ],
+    "run": [
+     {
+      "id": "kFanSpinL",
+      "at": "start-30",
+      "ramp": 1,
+      "until": "s2:start"
+     },
+     {
+      "id": "kFanSpinR",
+      "at": "start-30",
+      "ramp": 1,
+      "until": "s2:start"
+     },
+     {
+      "id": "kAirInL",
+      "at": "start-30",
+      "ramp": 1,
+      "until": "s2:start"
+     },
+     {
+      "id": "kAirInR",
+      "at": "start-30",
+      "ramp": 1,
+      "until": "s2:start"
+     },
+     {
+      "id": "kAirOutL",
+      "at": "start-30",
+      "ramp": 1,
+      "until": "s2:start"
+     },
+     {
+      "id": "kAirOutR",
+      "at": "start-30",
+      "ramp": 1,
+      "until": "s2:start"
+     },
+     {
+      "id": "kSocGlow",
+      "at": "start-30",
+      "ramp": 1,
+      "until": "s2:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "kFan",
+      "text": "風扇把風吹進散熱鰭片",
+      "en": "Fans push air through the fins",
+      "color": "blue",
+      "at": "phone",
+      "until": "s1:end-2",
+      "cut": true,
+      "xy": [
+       540,
+       1290
+      ]
+     }
+    ],
+    "overlay": [],
+    "shift": [
+     {
+      "layer": "kFloor",
+      "at": "s2:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kCard",
+      "at": "s2:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kPhone",
+      "at": "s2:start",
+      "until": "s6:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mFloor",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mFloor",
+      "at": "s3:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mBoard",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mBoard",
+      "at": "s3:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mMat",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mMat",
+      "at": "s3:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mGrid",
+      "at": "s1:start-40",
+      "until": "s2:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "mGrid",
+      "at": "s3:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nFloor",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nFloor",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nDie",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nDie",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nProf",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nProf",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nProfArmDn",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nProfArmDn",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nProfArmUp",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nProfArmUp",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ0",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ0",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ1",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ1",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ2",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ2",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ3",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ3",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ4",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ4",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ5",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ5",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ6",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ6",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ7",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ7",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ8",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ8",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ9",
+      "at": "s1:start-40",
+      "until": "s3:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "nQ9",
+      "at": "s4:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pFloor",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pFloor",
+      "at": "s5:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pDie",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pDie",
+      "at": "s5:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pCores",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pCores",
+      "at": "s5:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pYard",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pYard",
+      "at": "s5:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pKid",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pKid",
+      "at": "s5:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pKidArmDn",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pKidArmDn",
+      "at": "s5:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pKidArmUp",
+      "at": "s1:start-40",
+      "until": "s4:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "pKidArmUp",
+      "at": "s5:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qFloor",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qFloor",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qDie",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qDie",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qCores",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qCores",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ0",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ1",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ2",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ3",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ3",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ4",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ4",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ5",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ5",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ6",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ6",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ7",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ7",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ8",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ8",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ9",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qQ9",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPile",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPile",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL0",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL1",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL2",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL3",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL3",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL4",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL4",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL5",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL5",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL6",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL6",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL7",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL7",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL8",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL8",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL9",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL9",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR0",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR0",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR1",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR1",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR2",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR2",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR3",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR3",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR4",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR4",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR5",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR5",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR6",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR6",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR7",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR7",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR8",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR8",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR9",
+      "at": "s1:start-40",
+      "until": "s5:start",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPR9",
+      "at": "s6:start",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "kPhone",
+      "at": "s1:start-40",
+      "until": "s1:start-12",
+      "dur": 30,
+      "dx": 4.6,
+      "dy": -5.2,
+      "dz": 7.0
+     },
+     {
+      "layer": "kCard",
+      "at": "s1:start-40",
+      "until": "s1:start-8",
+      "dur": 30,
+      "dx": 10.0
+     },
+     {
+      "layer": "kCard",
+      "at": "s1:start+21",
+      "until": "s1:start+24",
+      "dur": 3,
+      "dx": 0.06
+     },
+     {
+      "layer": "mGrid",
+      "at": "s1:start-40",
+      "until": "s2:tenk-6",
+      "opacity": 0,
+      "dur": 14
+     },
+     {
+      "layer": "nQ0",
+      "at": "s3:start+8",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ0",
+      "at": "s3:start+17",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "nQ1",
+      "at": "s3:start+8",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ1",
+      "at": "s3:start+24",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ1",
+      "at": "s3:start+33",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "nQ2",
+      "at": "s3:start+8",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ2",
+      "at": "s3:start+24",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ2",
+      "at": "s3:start+40",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ2",
+      "at": "s3:start+49",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "nQ3",
+      "at": "s3:start+8",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ3",
+      "at": "s3:start+24",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ3",
+      "at": "s3:start+40",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ3",
+      "at": "s3:start+56",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ3",
+      "at": "s3:start+65",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "nQ4",
+      "at": "s3:start+8",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ4",
+      "at": "s3:start+24",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ4",
+      "at": "s3:start+40",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ4",
+      "at": "s3:start+56",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ4",
+      "at": "s3:start+72",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ4",
+      "at": "s3:start+81",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "nQ5",
+      "at": "s3:start+8",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ5",
+      "at": "s3:start+24",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ5",
+      "at": "s3:start+40",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ5",
+      "at": "s3:start+56",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ5",
+      "at": "s3:start+72",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ5",
+      "at": "s3:start+88",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ5",
+      "at": "s3:start+97",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "nQ6",
+      "at": "s3:start+8",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ6",
+      "at": "s3:start+24",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ6",
+      "at": "s3:start+40",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ6",
+      "at": "s3:start+56",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ6",
+      "at": "s3:start+72",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ6",
+      "at": "s3:start+88",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ6",
+      "at": "s3:start+104",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ6",
+      "at": "s3:start+113",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "nQ7",
+      "at": "s3:start+8",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ7",
+      "at": "s3:start+24",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ7",
+      "at": "s3:start+40",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ7",
+      "at": "s3:start+56",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ7",
+      "at": "s3:start+72",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ7",
+      "at": "s3:start+88",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ7",
+      "at": "s3:start+104",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ7",
+      "at": "s3:start+120",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ7",
+      "at": "s3:start+129",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "nQ8",
+      "at": "s3:start+8",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ8",
+      "at": "s3:start+24",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ8",
+      "at": "s3:start+40",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ8",
+      "at": "s3:start+56",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ8",
+      "at": "s3:start+72",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ8",
+      "at": "s3:start+88",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ8",
+      "at": "s3:start+104",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ8",
+      "at": "s3:start+120",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ8",
+      "at": "s3:start+136",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ8",
+      "at": "s3:start+145",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "nQ9",
+      "at": "s3:start+8",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ9",
+      "at": "s3:start+24",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ9",
+      "at": "s3:start+40",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ9",
+      "at": "s3:start+56",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ9",
+      "at": "s3:start+72",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ9",
+      "at": "s3:start+88",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ9",
+      "at": "s3:start+104",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ9",
+      "at": "s3:start+120",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ9",
+      "at": "s3:start+136",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ9",
+      "at": "s3:start+152",
+      "until": "s12:start+400",
+      "dur": 10,
+      "dz": -1.15
+     },
+     {
+      "layer": "nQ9",
+      "at": "s3:start+161",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "pKidArmUp",
+      "at": "s1:start-40",
+      "until": "s4:all-3",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmDn",
+      "at": "s4:all-3",
+      "until": "s4:all+12",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmUp",
+      "at": "s4:all+12",
+      "until": "s4:all+27",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmDn",
+      "at": "s4:all+27",
+      "until": "s4:all+42",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmUp",
+      "at": "s4:all+42",
+      "until": "s4:all+57",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmDn",
+      "at": "s4:all+57",
+      "until": "s4:all+72",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmUp",
+      "at": "s4:all+72",
+      "until": "s4:all+87",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmDn",
+      "at": "s4:all+87",
+      "until": "s4:all+102",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmUp",
+      "at": "s4:all+102",
+      "until": "s4:all+117",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmDn",
+      "at": "s4:all+117",
+      "until": "s4:all+132",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmUp",
+      "at": "s4:all+132",
+      "until": "s4:all+147",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmDn",
+      "at": "s4:all+147",
+      "until": "s4:all+162",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmUp",
+      "at": "s4:all+162",
+      "until": "s4:all+177",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmDn",
+      "at": "s4:all+177",
+      "until": "s4:all+192",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmUp",
+      "at": "s4:all+192",
+      "until": "s4:all+207",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmDn",
+      "at": "s4:all+207",
+      "until": "s4:all+222",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "pKidArmUp",
+      "at": "s4:all+222",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 2
+     },
+     {
+      "layer": "qQ0",
+      "at": "s5:start+10",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ0",
+      "at": "s5:start+17",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPL0",
+      "at": "s1:start-40",
+      "until": "s5:start+19",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "qQ1",
+      "at": "s5:start+10",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ1",
+      "at": "s5:start+28",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ1",
+      "at": "s5:start+35",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPL1",
+      "at": "s1:start-40",
+      "until": "s5:start+37",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "qQ2",
+      "at": "s5:start+10",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ2",
+      "at": "s5:start+28",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ2",
+      "at": "s5:start+46",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ2",
+      "at": "s5:start+53",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPL2",
+      "at": "s1:start-40",
+      "until": "s5:start+55",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "qQ3",
+      "at": "s5:start+10",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ3",
+      "at": "s5:start+28",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ3",
+      "at": "s5:start+46",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ3",
+      "at": "s5:start+64",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ3",
+      "at": "s5:start+71",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPL3",
+      "at": "s1:start-40",
+      "until": "s5:start+73",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "qQ4",
+      "at": "s5:start+10",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ4",
+      "at": "s5:start+28",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ4",
+      "at": "s5:start+46",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ4",
+      "at": "s5:start+64",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ4",
+      "at": "s5:start+82",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ4",
+      "at": "s5:start+89",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPL4",
+      "at": "s1:start-40",
+      "until": "s5:start+91",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "qQ5",
+      "at": "s5:start+10",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ5",
+      "at": "s5:start+28",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ5",
+      "at": "s5:start+46",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ5",
+      "at": "s5:start+64",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ5",
+      "at": "s5:start+82",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ5",
+      "at": "s5:start+100",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ5",
+      "at": "s5:start+107",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPL5",
+      "at": "s1:start-40",
+      "until": "s5:start+109",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "qQ6",
+      "at": "s5:start+10",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ6",
+      "at": "s5:start+28",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ6",
+      "at": "s5:start+46",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ6",
+      "at": "s5:start+64",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ6",
+      "at": "s5:start+82",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ6",
+      "at": "s5:start+100",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ6",
+      "at": "s5:start+118",
+      "until": "s12:start+400",
+      "dur": 8,
+      "dz": -0.9
+     },
+     {
+      "layer": "qQ6",
+      "at": "s5:start+125",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPL6",
+      "at": "s1:start-40",
+      "until": "s5:start+127",
+      "opacity": 0,
+      "dur": 4
+     },
+     {
+      "layer": "qPL7",
+      "at": "s1:start-40",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL8",
+      "at": "s1:start-40",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPL9",
+      "at": "s1:start-40",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 1
+     },
+     {
+      "layer": "qPile",
+      "at": "s5:kids",
+      "until": "s12:start+400",
+      "opacity": 0,
+      "dur": 5
+     },
+     {
+      "layer": "qPR0",
+      "at": "s1:start-40",
+      "until": "s5:kids+2",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPR1",
+      "at": "s1:start-40",
+      "until": "s5:kids+3",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPR2",
+      "at": "s1:start-40",
+      "until": "s5:kids+4",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPR3",
+      "at": "s1:start-40",
+      "until": "s5:kids+5",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPR4",
+      "at": "s1:start-40",
+      "until": "s5:kids+6",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPR5",
+      "at": "s1:start-40",
+      "until": "s5:kids+7",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPR6",
+      "at": "s1:start-40",
+      "until": "s5:kids+8",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPR7",
+      "at": "s1:start-40",
+      "until": "s5:kids+9",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPR8",
+      "at": "s1:start-40",
+      "until": "s5:kids+10",
+      "opacity": 0,
+      "dur": 3
+     },
+     {
+      "layer": "qPR9",
+      "at": "s1:start-40",
+      "until": "s5:kids+11",
+      "opacity": 0,
+      "dur": 3
+     }
+    ]
+   },
+   "durationSec": 3.63,
+   "holdSec": 0.55,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s2",
+   "beat": "mac",
+   "para": 2,
+   "narration": "AI 算的不難，是多：一次要做成千上萬個乘法加法。",
+   "tts": "A I 算的不難，是多：一次要做成千上萬個乘法加法。",
+   "subtitle": {
+    "zh": "AI 算的不難\n是多：一次要做\n成千上萬個乘法加法。",
+    "en": "AI math isn't hard, | there's just a lot: at once, | tens of thousands of multiply-adds."
+   },
+   "keywords": [
+    "乘加",
+    "矩陣"
+   ],
+   "cues": [
+    {
+     "id": "easy",
+     "text": "不難",
+     "hl": true
+    },
+    {
+     "id": "many",
+     "text": "是多",
+     "hl": true
+    },
+    {
+     "id": "tenk",
+     "text": "成千上萬",
+     "hl": true
+    },
+    {
+     "id": "mul",
+     "text": "乘法",
+     "hl": true
+    },
+    {
+     "id": "add",
+     "text": "加法",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "research.md（乘加為主）",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "mac",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 100,
+      "y": 5.0,
+      "d": 38.0,
+      "elev": 4
+     },
+     {
+      "at": "start+22",
+      "dur": 46,
+      "x": 100.2,
+      "y": 5.0,
+      "d": 36.0,
+      "elev": 6
+     },
+     {
+      "at": "tenk-6",
+      "dur": 50,
+      "x": 100,
+      "y": 4,
+      "d": 80.0,
+      "elev": 8
+     },
+     {
+      "at": "s2:end-30",
+      "dur": 30,
+      "x": 101.5,
+      "y": 4,
+      "d": 76.0,
+      "elev": 10
+     }
+    ],
+    "run": [
+     {
+      "id": "mHit00",
+      "at": "start+4",
+      "ramp": 3,
+      "until": "start+18"
+     },
+     {
+      "id": "mC00On",
+      "at": "start+6",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit01",
+      "at": "start+18",
+      "ramp": 3,
+      "until": "start+32"
+     },
+     {
+      "id": "mC01On",
+      "at": "start+20",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit02",
+      "at": "start+32",
+      "ramp": 3,
+      "until": "start+46"
+     },
+     {
+      "id": "mC02On",
+      "at": "start+34",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit03",
+      "at": "start+46",
+      "ramp": 3,
+      "until": "start+60"
+     },
+     {
+      "id": "mC03On",
+      "at": "start+48",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit10",
+      "at": "start+60",
+      "ramp": 3,
+      "until": "start+66"
+     },
+     {
+      "id": "mC10On",
+      "at": "start+62",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit11",
+      "at": "start+66",
+      "ramp": 3,
+      "until": "start+72"
+     },
+     {
+      "id": "mC11On",
+      "at": "start+68",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit12",
+      "at": "start+72",
+      "ramp": 3,
+      "until": "start+78"
+     },
+     {
+      "id": "mC12On",
+      "at": "start+74",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit13",
+      "at": "start+78",
+      "ramp": 3,
+      "until": "start+84"
+     },
+     {
+      "id": "mC13On",
+      "at": "start+80",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit20",
+      "at": "start+84",
+      "ramp": 3,
+      "until": "start+90"
+     },
+     {
+      "id": "mC20On",
+      "at": "start+86",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit21",
+      "at": "start+90",
+      "ramp": 3,
+      "until": "start+96"
+     },
+     {
+      "id": "mC21On",
+      "at": "start+92",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit22",
+      "at": "start+96",
+      "ramp": 3,
+      "until": "start+102"
+     },
+     {
+      "id": "mC22On",
+      "at": "start+98",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit23",
+      "at": "start+102",
+      "ramp": 3,
+      "until": "start+108"
+     },
+     {
+      "id": "mC23On",
+      "at": "start+104",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit30",
+      "at": "start+108",
+      "ramp": 3,
+      "until": "start+114"
+     },
+     {
+      "id": "mC30On",
+      "at": "start+110",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit31",
+      "at": "start+114",
+      "ramp": 3,
+      "until": "start+120"
+     },
+     {
+      "id": "mC31On",
+      "at": "start+116",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit32",
+      "at": "start+120",
+      "ramp": 3,
+      "until": "start+126"
+     },
+     {
+      "id": "mC32On",
+      "at": "start+122",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mHit33",
+      "at": "start+126",
+      "ramp": 3,
+      "until": "start+132"
+     },
+     {
+      "id": "mC33On",
+      "at": "start+128",
+      "ramp": 4,
+      "until": "s3:start"
+     },
+     {
+      "id": "mGridGlowA",
+      "at": "tenk",
+      "ramp": 12,
+      "until": "s3:start"
+     },
+     {
+      "id": "mGridGlowB",
+      "at": "tenk+6",
+      "ramp": 12,
+      "until": "s3:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "mC",
+      "text": "每亮一格＝一次乘加",
+      "en": "One cell = one multiply-add",
+      "color": "amber",
+      "at": "start+8",
+      "until": "tenk-6",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": [
+     {
+      "type": "section",
+      "kind": "ta-mac",
+      "at": "start",
+      "until": "s3:voice-3",
+      "x": 64,
+      "y": 1096,
+      "w": 952,
+      "h": 300,
+      "avoid": false,
+      "title": "乘加單元電路圖",
+      "tag": "示意",
+      "t": {
+       "t0": {
+        "at": "start"
+       },
+       "b0": {
+        "at": "start+4"
+       },
+       "b1": {
+        "at": "start+18"
+       },
+       "b2": {
+        "at": "start+32"
+       },
+       "b3": {
+        "at": "start+46"
+       },
+       "b4": {
+        "at": "start+60"
+       },
+       "b5": {
+        "at": "start+66"
+       },
+       "b6": {
+        "at": "start+72"
+       },
+       "b7": {
+        "at": "start+78"
+       },
+       "b8": {
+        "at": "start+84"
+       },
+       "b9": {
+        "at": "start+90"
+       },
+       "b10": {
+        "at": "start+96"
+       },
+       "b11": {
+        "at": "start+102"
+       },
+       "b12": {
+        "at": "start+108"
+       },
+       "b13": {
+        "at": "start+114"
+       },
+       "b14": {
+        "at": "start+120"
+       },
+       "b15": {
+        "at": "start+126"
+       },
+       "mul": {
+        "at": "mul"
+       },
+       "add": {
+        "at": "add"
+       },
+       "tenk": {
+        "at": "tenk"
+       }
+      },
+      "cut": true
+     }
+    ]
+   },
+   "durationSec": 4.74,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s3",
+   "beat": "cpu",
+   "para": 3,
+   "narration": "一般處理器像幾位教授，什麼難題都會，但一次只能解幾題；",
+   "tts": "一般處理器像幾位教授，什麼難題都會，但一次只能解幾題；",
+   "subtitle": {
+    "zh": "一般處理器\n像幾位教授\n什麼難題都會\n但一次只能解幾題；",
+    "en": "A regular processor is like a few professors: | they can solve anything, | any hard problem, | but only a few at a time;"
+   },
+   "keywords": [
+    "處理器",
+    "教授"
+   ],
+   "cues": [
+    {
+     "id": "cpu",
+     "text": "一般處理器",
+     "hl": true
+    },
+    {
+     "id": "prof",
+     "text": "幾位教授",
+     "hl": true
+    },
+    {
+     "id": "hard",
+     "text": "難題都會",
+     "hl": true
+    },
+    {
+     "id": "few",
+     "text": "只能解幾題",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "research.md",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "cpu",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 200,
+      "y": 0.0,
+      "d": 46.0,
+      "elev": 54
+     },
+     {
+      "at": "start+50",
+      "dur": 50,
+      "x": 200.5,
+      "y": 0.0,
+      "d": 44.0,
+      "elev": 53
+     },
+     {
+      "at": "start+100",
+      "dur": 60,
+      "x": 200.8,
+      "y": 0.0,
+      "d": 45.0,
+      "elev": 52
+     }
+    ],
+    "run": [
+     {
+      "id": "nCore0Glow",
+      "at": "s3:start+18",
+      "ramp": 4,
+      "until": "s3:start+48"
+     },
+     {
+      "id": "nCore1Glow",
+      "at": "s3:start+34",
+      "ramp": 4,
+      "until": "s3:start+64"
+     },
+     {
+      "id": "nCore2Glow",
+      "at": "s3:start+50",
+      "ramp": 4,
+      "until": "s3:start+80"
+     },
+     {
+      "id": "nCore3Glow",
+      "at": "s3:start+66",
+      "ramp": 4,
+      "until": "s3:start+96"
+     },
+     {
+      "id": "nCore4Glow",
+      "at": "s3:start+82",
+      "ramp": 4,
+      "until": "s3:start+112"
+     },
+     {
+      "id": "nCore5Glow",
+      "at": "s3:start+98",
+      "ramp": 4,
+      "until": "s3:start+128"
+     },
+     {
+      "id": "nCore6Glow",
+      "at": "s3:start+114",
+      "ramp": 4,
+      "until": "s3:start+144"
+     },
+     {
+      "id": "nCore7Glow",
+      "at": "s3:start+130",
+      "ramp": 4,
+      "until": "s3:start+160"
+     },
+     {
+      "id": "nCore0Glow",
+      "at": "s3:start+146",
+      "ramp": 4,
+      "until": "s3:start+176"
+     },
+     {
+      "id": "nCore1Glow",
+      "at": "s3:start+162",
+      "ramp": 4,
+      "until": "s3:start+192"
+     }
+    ],
+    "labels": [
+     {
+      "part": "nCore",
+      "text": "大核心：什麼都會",
+      "en": "Big cores: can do anything",
+      "color": "amber",
+      "at": "cpu",
+      "until": "s3:cpu+50",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "nProf",
+      "text": "幾位教授",
+      "en": "A few professors",
+      "color": "blue",
+      "at": "s3:cpu+54",
+      "until": "few-8",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "nQueue",
+      "text": "題目一張張排隊進",
+      "en": "Problems queue one by one",
+      "color": "coral",
+      "at": "few-3",
+      "until": "s3:end-1",
+      "cut": true,
+      "xy": [
+       540,
+       1280
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 5.32,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s4",
+   "beat": "gpu",
+   "para": 4,
+   "narration": "顯示卡晶片像一操場的小學生，只會簡單算術，但同時開工。",
+   "tts": "顯示卡晶片像一操場的小學生，只會簡單算術，但同時開工。",
+   "subtitle": {
+    "zh": "顯示卡晶片\n像一操場的小學生\n只會簡單算術\n但同時開工。",
+    "en": "A graphics chip | is like a playground of kids: | they only know simple math, | but they all start at once."
+   },
+   "keywords": [
+    "小學生",
+    "同時"
+   ],
+   "cues": [
+    {
+     "id": "gpu",
+     "text": "顯示卡晶片",
+     "hl": true
+    },
+    {
+     "id": "kids",
+     "text": "小學生",
+     "hl": true
+    },
+    {
+     "id": "simple",
+     "text": "簡單算術",
+     "hl": true
+    },
+    {
+     "id": "all",
+     "text": "同時開工",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "research.md",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "gpu",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 300,
+      "y": -1.0,
+      "d": 44.0,
+      "elev": 62
+     },
+     {
+      "at": "start+48",
+      "dur": 50,
+      "x": 300,
+      "y": 0.0,
+      "d": 52.0,
+      "elev": 62
+     },
+     {
+      "at": "all-14",
+      "dur": 50,
+      "x": 300,
+      "y": 0.0,
+      "d": 54.0,
+      "elev": 64
+     },
+     {
+      "at": "s4:end-20",
+      "dur": 30,
+      "x": 300.6,
+      "y": 0.0,
+      "d": 52.0,
+      "elev": 64
+     }
+    ],
+    "run": [
+     {
+      "id": "pCoreGlow",
+      "at": "all-10",
+      "ramp": 1,
+      "until": "s5:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "pDie",
+      "text": "上千個小核心",
+      "en": "Thousands of small cores",
+      "color": "amber",
+      "at": "gpu+6",
+      "until": "s4:gpu+52",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "pKid",
+      "text": "一操場小學生",
+      "en": "A playground of kids",
+      "color": "blue",
+      "at": "kids",
+      "until": "all-12",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "pKid",
+      "text": "同時舉手＝同時開工",
+      "en": "All hands up = all start at once",
+      "color": "coral",
+      "at": "all-10",
+      "until": "s4:end-1",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 5.32,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s5",
+   "beat": "par",
+   "para": 5,
+   "narration": "AI 剛好就是大量簡單算術，交給小學生快得多。",
+   "tts": "A I 剛好就是大量簡單算術，交給小學生快得多。",
+   "subtitle": {
+    "zh": "AI 剛好就是\n大量簡單算術\n交給小學生\n快得多。",
+    "en": "AI happens to be | lots of simple math, | so hand it to the kids: | much faster."
+   },
+   "keywords": [
+    "平行",
+    "快"
+   ],
+   "cues": [
+    {
+     "id": "ai",
+     "text": "剛好就是",
+     "hl": true
+    },
+    {
+     "id": "lots",
+     "text": "大量簡單算術",
+     "hl": true
+    },
+    {
+     "id": "kids",
+     "text": "交給小學生",
+     "hl": true
+    },
+    {
+     "id": "fast",
+     "text": "快得多",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "par",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 400,
+      "y": 0.8,
+      "d": 46.0,
+      "elev": 58
+     },
+     {
+      "at": "start+60",
+      "dur": 60,
+      "x": 400,
+      "y": 0.8,
+      "d": 44.0,
+      "elev": 59
+     },
+     {
+      "at": "kids+10",
+      "dur": 45,
+      "x": 400.3,
+      "y": 0.8,
+      "d": 43.0,
+      "elev": 60
+     }
+    ],
+    "run": [
+     {
+      "id": "qCore0Glow",
+      "at": "s5:start+18",
+      "ramp": 3,
+      "until": "s5:start+32"
+     },
+     {
+      "id": "qCore1Glow",
+      "at": "s5:start+36",
+      "ramp": 3,
+      "until": "s5:start+50"
+     },
+     {
+      "id": "qCore2Glow",
+      "at": "s5:start+54",
+      "ramp": 3,
+      "until": "s5:start+68"
+     },
+     {
+      "id": "qCore3Glow",
+      "at": "s5:start+72",
+      "ramp": 3,
+      "until": "s5:start+86"
+     },
+     {
+      "id": "qCore0Glow",
+      "at": "s5:start+90",
+      "ramp": 3,
+      "until": "s5:start+104"
+     },
+     {
+      "id": "qCore1Glow",
+      "at": "s5:start+108",
+      "ramp": 3,
+      "until": "s5:start+122"
+     },
+     {
+      "id": "qCore2Glow",
+      "at": "s5:start+126",
+      "ramp": 3,
+      "until": "s5:start+140"
+     },
+     {
+      "id": "qCoreGlow",
+      "at": "kids",
+      "ramp": 3,
+      "until": "s6:start"
+     }
+    ],
+    "labels": [
+     {
+      "part": "qL",
+      "text": "排隊，一題一題做",
+      "en": "Queued, one at a time",
+      "color": "amber",
+      "at": "start+8",
+      "until": "kids-4",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     },
+     {
+      "part": "qR",
+      "text": "一次全部做完",
+      "en": "All done at once",
+      "color": "coral",
+      "at": "kids",
+      "until": "s5:end-2",
+      "cut": true,
+      "xy": [
+       540,
+       330
+      ]
+     }
+    ],
+    "overlay": []
+   },
+   "durationSec": 4.55,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s6",
+   "beat": "pkg",
+   "para": 6,
+   "narration": "算得快，資料也要餵得進來，所以旁邊疊著高頻寬記憶體，封在同一塊底座上。",
+   "tts": "算得快，資料也要餵得進來，所以旁邊疊著高頻寬記憶體，封在同一塊底座上。",
+   "subtitle": {
+    "zh": "算得快\n資料也要餵得進來\n所以旁邊疊著\n高頻寬記憶體\n封在同一塊底座上。",
+    "en": "Fast math | needs data fed in, | so beside it are stacks of | high-bandwidth memory, | sealed on the same base."
+   },
+   "keywords": [
+    "記憶體",
+    "封裝"
+   ],
+   "cues": [
+    {
+     "id": "feed",
+     "text": "餵得進來",
+     "hl": true
+    },
+    {
+     "id": "hbm",
+     "text": "高頻寬記憶體",
+     "hl": true
+    },
+    {
+     "id": "base",
+     "text": "同一塊底座",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "research.md",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "pkg",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1.0,
+      "y": 5.5,
+      "d": 54.0,
+      "elev": 10
+     },
+     {
+      "at": "start+50",
+      "dur": 60,
+      "x": 1.5,
+      "y": 5.5,
+      "d": 50.0,
+      "elev": 12
+     }
+    ],
+    "run": [
+     {
+      "id": "kFanSpinL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s7:start"
+     },
+     {
+      "id": "kFanSpinR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s7:start"
+     },
+     {
+      "id": "kAirInL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s7:start"
+     },
+     {
+      "id": "kAirInR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s7:start"
+     },
+     {
+      "id": "kAirOutL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s7:start"
+     },
+     {
+      "id": "kAirOutR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s7:start"
+     }
+    ],
+    "labels": [],
+    "overlay": []
+   },
+   "durationSec": 6.66,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s7",
+   "beat": "pwr",
+   "para": 7,
+   "narration": "這麼多人同時算，吃電又燙，要粗壯的供電，還要用液體把熱帶走。",
+   "tts": "這麼多人同時算，吃電又燙，要粗壯的供電，還要用液體把熱帶走。",
+   "subtitle": {
+    "zh": "這麼多人同時算\n吃電又燙\n要粗壯的供電\n還要用液體把熱帶走。",
+    "en": "So many working at once | eat power and run hot: | they need heavy power delivery | and liquid to carry heat away."
+   },
+   "keywords": [
+    "供電",
+    "液冷"
+   ],
+   "cues": [
+    {
+     "id": "hot",
+     "text": "吃電又燙",
+     "hl": true
+    },
+    {
+     "id": "power",
+     "text": "粗壯的供電",
+     "hl": true
+    },
+    {
+     "id": "water",
+     "text": "用液體把熱帶走",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "research.md",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "pwr",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 2.0,
+      "y": 5.5,
+      "d": 55.0,
+      "elev": 10
+     },
+     {
+      "at": "start+50",
+      "dur": 60,
+      "x": 2.5,
+      "y": 5.5,
+      "d": 51.0,
+      "elev": 12
+     }
+    ],
+    "run": [
+     {
+      "id": "kFanSpinL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s8:start"
+     },
+     {
+      "id": "kFanSpinR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s8:start"
+     },
+     {
+      "id": "kAirInL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s8:start"
+     },
+     {
+      "id": "kAirInR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s8:start"
+     },
+     {
+      "id": "kAirOutL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s8:start"
+     },
+     {
+      "id": "kAirOutR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s8:start"
+     }
+    ],
+    "labels": [],
+    "overlay": []
+   },
+   "durationSec": 5.7,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s8",
+   "beat": "asic",
+   "para": 8,
+   "narration": "有些雲端服務商乾脆量身訂做，只做 AI 的晶片，針對自己的用途設計。",
+   "tts": "有些雲端服務商乾脆量身訂做，只做 A I 的晶片，針對自己的用途設計。",
+   "subtitle": {
+    "zh": "有些雲端服務商\n乾脆量身訂做\n只做 AI 的晶片\n針對自己的用途設計。",
+    "en": "Some cloud providers | simply go custom: | chips only for AI, | designed for their own use."
+   },
+   "keywords": [
+    "量身訂做",
+    "雲端服務商"
+   ],
+   "cues": [
+    {
+     "id": "cloud",
+     "text": "雲端服務商",
+     "hl": true
+    },
+    {
+     "id": "custom",
+     "text": "量身訂做",
+     "hl": true
+    },
+    {
+     "id": "only",
+     "text": "只做 AI 的晶片",
+     "hl": true
+    },
+    {
+     "id": "own",
+     "text": "自己的用途",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "research.md",
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "asic",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1.0,
+      "y": 5.5,
+      "d": 56.0,
+      "elev": 10
+     },
+     {
+      "at": "start+50",
+      "dur": 60,
+      "x": 1.5,
+      "y": 5.5,
+      "d": 52.0,
+      "elev": 12
+     }
+    ],
+    "run": [
+     {
+      "id": "kFanSpinL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s9:start"
+     },
+     {
+      "id": "kFanSpinR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s9:start"
+     },
+     {
+      "id": "kAirInL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s9:start"
+     },
+     {
+      "id": "kAirInR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s9:start"
+     },
+     {
+      "id": "kAirOutL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s9:start"
+     },
+     {
+      "id": "kAirOutR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s9:start"
+     }
+    ],
+    "labels": [],
+    "overlay": []
+   },
+   "durationSec": 6.28,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s9",
+   "beat": "tw",
+   "para": 9,
+   "narration": "台灣的創意電子、世芯，就提供這類晶片的設計服務。",
+   "tts": "台灣的創意電子、世芯，就提供這類晶片的設計服務。",
+   "subtitle": {
+    "zh": "台灣的創意電子 世芯\n就提供這類晶片的\n設計服務。",
+    "en": "Taiwan's GUC and Alchip | offer design services | for chips like these."
+   },
+   "keywords": [
+    "設計服務"
+   ],
+   "cues": [
+    {
+     "id": "guc",
+     "text": "創意電子",
+     "hl": true
+    },
+    {
+     "id": "alchip",
+     "text": "世芯",
+     "hl": true
+    },
+    {
+     "id": "svc",
+     "text": "設計服務",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "公司官網",
+    "媒體報導"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "tw",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 2.0,
+      "y": 5.5,
+      "d": 57.0,
+      "elev": 10
+     },
+     {
+      "at": "start+50",
+      "dur": 60,
+      "x": 2.5,
+      "y": 5.5,
+      "d": 53.0,
+      "elev": 12
+     }
+    ],
+    "run": [
+     {
+      "id": "kFanSpinL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s10:start"
+     },
+     {
+      "id": "kFanSpinR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s10:start"
+     },
+     {
+      "id": "kAirInL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s10:start"
+     },
+     {
+      "id": "kAirInR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s10:start"
+     },
+     {
+      "id": "kAirOutL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s10:start"
+     },
+     {
+      "id": "kAirOutR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s10:start"
+     }
+    ],
+    "labels": [],
+    "overlay": []
+   },
+   "durationSec": 4.74,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s10",
+   "beat": "tease",
+   "para": 10,
+   "narration": "可是幾千顆晶片同時搶電，電壓怎麼穩住？",
+   "tts": "可是幾千顆晶片同時搶電，電壓怎麼穩住？",
+   "subtitle": {
+    "zh": "可是幾千顆晶片\n同時搶電\n電壓怎麼穩住？",
+    "en": "But with thousands of chips | grabbing power at once, | how does the voltage stay steady?"
+   },
+   "keywords": [
+    "電壓",
+    "穩壓"
+   ],
+   "cues": [
+    {
+     "id": "k",
+     "text": "幾千顆晶片",
+     "hl": true
+    },
+    {
+     "id": "grab",
+     "text": "同時搶電",
+     "hl": true
+    },
+    {
+     "id": "volt",
+     "text": "電壓怎麼穩住",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [
+    "示意動畫"
+   ],
+   "props": {
+    "zoom": [
+     {
+      "to": "tease",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 1.0,
+      "y": 5.5,
+      "d": 58.0,
+      "elev": 10
+     },
+     {
+      "at": "start+50",
+      "dur": 60,
+      "x": 1.5,
+      "y": 5.5,
+      "d": 54.0,
+      "elev": 12
+     }
+    ],
+    "run": [
+     {
+      "id": "kFanSpinL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s11:start"
+     },
+     {
+      "id": "kFanSpinR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s11:start"
+     },
+     {
+      "id": "kAirInL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s11:start"
+     },
+     {
+      "id": "kAirInR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s11:start"
+     },
+     {
+      "id": "kAirOutL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s11:start"
+     },
+     {
+      "id": "kAirOutR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s11:start"
+     }
+    ],
+    "labels": [],
+    "overlay": []
+   },
+   "durationSec": 3.97,
+   "holdSec": 0.55,
+   "headSec": 0.15,
+   "pauseAfter": 0.55
+  },
+  {
+   "id": "s11",
+   "beat": "cta",
+   "para": 11,
+   "narration": "留言「AI晶片」，我把完整解說傳給你。下一集，看電源晶片。",
+   "tts": "留言「A I晶片」，我把完整解說傳給你。下一集，看電源晶片。",
+   "subtitle": {
+    "zh": "留言「AI晶片」\n我把完整解說傳給你。\n下一集\n看電源晶片。",
+    "en": "Comment \"AI chip\" | and I'll send the full explainer. | Next episode: | power chips."
+   },
+   "keywords": [
+    "AI晶片",
+    "電源晶片"
+   ],
+   "cues": [
+    {
+     "id": "kw",
+     "text": "AI晶片",
+     "hl": true
+    },
+    {
+     "id": "send",
+     "text": "完整解說",
+     "hl": true
+    },
+    {
+     "id": "next",
+     "text": "下一集",
+     "hl": true
+    },
+    {
+     "id": "pmic",
+     "text": "電源晶片",
+     "hl": true
+    }
+   ],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "zoom": [
+     {
+      "to": "cta",
+      "at": "voice-3",
+      "dur": 1
+     }
+    ],
+    "shot": [
+     {
+      "at": "start",
+      "dur": 1,
+      "x": 2.0,
+      "y": 5.5,
+      "d": 59.0,
+      "elev": 10
+     },
+     {
+      "at": "start+50",
+      "dur": 60,
+      "x": 2.5,
+      "y": 5.5,
+      "d": 55.0,
+      "elev": 12
+     }
+    ],
+    "run": [
+     {
+      "id": "kFanSpinL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s12:start"
+     },
+     {
+      "id": "kFanSpinR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s12:start"
+     },
+     {
+      "id": "kAirInL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s12:start"
+     },
+     {
+      "id": "kAirInR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s12:start"
+     },
+     {
+      "id": "kAirOutL",
+      "at": "start",
+      "ramp": 1,
+      "until": "s12:start"
+     },
+     {
+      "id": "kAirOutR",
+      "at": "start",
+      "ramp": 1,
+      "until": "s12:start"
+     }
+    ],
+    "labels": [],
+    "overlay": []
+   },
+   "durationSec": 5.12,
+   "holdSec": 0.55,
+   "headSec": 0.15
+  },
+  {
+   "id": "s12",
+   "beat": "end",
+   "silent": true,
+   "durationSec": 3.2,
+   "subtitle": {
+    "zh": "",
+    "en": ""
+   },
+   "keywords": [],
+   "cues": [],
+   "component": "ThreeScene",
+   "sources": [],
+   "props": {
+    "endCard": {
+     "kicker": "下一集",
+     "next": "電源晶片",
+     "trail": [
+      "乘加、平行、顯示卡",
+      "小核心同時開工"
+     ],
+     "comment": "AI晶片",
+     "bubble": true,
+     "logoAnim": "transparent"
+    }
+   }
+  }
+ ]
+}

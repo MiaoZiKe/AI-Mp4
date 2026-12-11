@@ -1,0 +1,287 @@
+"""tech-type-ai 腳本產生器：python3 videos/tech-type-ai/genscript.py → script.json＋_tts.txt（自動先跑 gen-model.mjs 產 model.json）
+科技透明圈 IC 種類系列第 2 集「AI 為什麼用顯示卡晶片」。寫法照 tech-ic-bringup/genscript.py（IC-8）。
+念稿單一來源：script.md（一字不改）。步調 v8。本輪（12-11）做 A 段 s1＋B 段 s2–s5；s6–s11 先放可跑的佔位鏡頭（站 k 顯示卡），下一輪做。"""
+import json, re, os, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__))
+SLUG = "tech-type-ai"
+subprocess.run(["node", os.path.join(HERE, "gen-model.mjs")], check=True)
+MODEL = json.load(open(os.path.join(HERE, "model.json")))
+INFO = MODEL["info"]
+HOLD_SEC = float(os.environ.get("TECH_HOLD", "0.55"))
+SPEED = float(os.environ.get("TECH_SPEED", "5.20" if os.environ.get("PACE_PROFILE", "v8") == "v8" else "4.70"))
+FOREIGN = set()
+S = [
+("s1", "hook", "上一集是手機大腦，AI 為何用顯示卡？",
+ ["上一集是手機大腦", "AI 為何用顯示卡？"],
+ ["Last episode: the phone's brain.", "Why does AI use graphics cards?"],
+ [("prev", "上一集", "hl"), ("phone", "手機大腦", "hl"), ("gpu", "顯示卡", "hl")],
+ ["顯示卡", "AI"], [], 0.0),
+("s2", "mac", "AI 算的不難，是多：一次要做成千上萬個乘法加法。",
+ ["AI 算的不難", "是多：一次要做", "成千上萬個乘法加法。"],
+ ["AI math isn't hard,", "there's just a lot: at once,", "tens of thousands of multiply-adds."],
+ [("easy", "不難", "hl"), ("many", "是多", "hl"), ("tenk", "成千上萬", "hl"), ("mul", "乘法", "hl"), ("add", "加法", "hl")],
+ ["乘加", "矩陣"], ["research.md（乘加為主）", "示意動畫"], 0.15),
+("s3", "cpu", "一般處理器像幾位教授，什麼難題都會，但一次只能解幾題；",
+ ["一般處理器", "像幾位教授", "什麼難題都會", "但一次只能解幾題；"],
+ ["A regular processor is like a few professors:", "they can solve anything,", "any hard problem,", "but only a few at a time;"],
+ [("cpu", "一般處理器", "hl"), ("prof", "幾位教授", "hl"), ("hard", "難題都會", "hl"), ("few", "只能解幾題", "hl")],
+ ["處理器", "教授"], ["research.md", "示意動畫"], 0.15),
+("s4", "gpu", "顯示卡晶片像一操場的小學生，只會簡單算術，但同時開工。",
+ ["顯示卡晶片", "像一操場的小學生", "只會簡單算術", "但同時開工。"],
+ ["A graphics chip", "is like a playground of kids:", "they only know simple math,", "but they all start at once."],
+ [("gpu", "顯示卡晶片", "hl"), ("kids", "小學生", "hl"), ("simple", "簡單算術", "hl"), ("all", "同時開工", "hl")],
+ ["小學生", "同時"], ["research.md", "示意動畫"], 0.15),
+("s5", "par", "AI 剛好就是大量簡單算術，交給小學生快得多。",
+ ["AI 剛好就是", "大量簡單算術", "交給小學生", "快得多。"],
+ ["AI happens to be", "lots of simple math,", "so hand it to the kids:", "much faster."],
+ [("ai", "剛好就是", "hl"), ("lots", "大量簡單算術", "hl"), ("kids", "交給小學生", "hl"), ("fast", "快得多", "hl")],
+ ["平行", "快"], ["示意動畫"], 0.15),
+("s6", "pkg", "算得快，資料也要餵得進來，所以旁邊疊著高頻寬記憶體，封在同一塊底座上。",
+ ["算得快", "資料也要餵得進來", "所以旁邊疊著", "高頻寬記憶體", "封在同一塊底座上。"],
+ ["Fast math", "needs data fed in,", "so beside it are stacks of", "high-bandwidth memory,", "sealed on the same base."],
+ [("feed", "餵得進來", "hl"), ("hbm", "高頻寬記憶體", "hl"), ("base", "同一塊底座", "hl")],
+ ["記憶體", "封裝"], ["research.md", "示意動畫"], 0.15),
+("s7", "pwr", "這麼多人同時算，吃電又燙，要粗壯的供電，還要用液體把熱帶走。",
+ ["這麼多人同時算", "吃電又燙", "要粗壯的供電", "還要用液體把熱帶走。"],
+ ["So many working at once", "eat power and run hot:", "they need heavy power delivery", "and liquid to carry heat away."],
+ [("hot", "吃電又燙", "hl"), ("power", "粗壯的供電", "hl"), ("water", "用液體把熱帶走", "hl")],
+ ["供電", "液冷"], ["research.md", "示意動畫"], 0.15),
+("s8", "asic", "有些雲端服務商乾脆量身訂做，只做 AI 的晶片，針對自己的用途設計。",
+ ["有些雲端服務商", "乾脆量身訂做", "只做 AI 的晶片", "針對自己的用途設計。"],
+ ["Some cloud providers", "simply go custom:", "chips only for AI,", "designed for their own use."],
+ [("cloud", "雲端服務商", "hl"), ("custom", "量身訂做", "hl"), ("only", "只做 AI 的晶片", "hl"), ("own", "自己的用途", "hl")],
+ ["量身訂做", "雲端服務商"], ["research.md", "示意動畫"], 0.15),
+("s9", "tw", "台灣的創意電子、世芯，就提供這類晶片的設計服務。",
+ ["台灣的創意電子、世芯", "就提供這類晶片的", "設計服務。"],
+ ["Taiwan's GUC and Alchip", "offer design services", "for chips like these."],
+ [("guc", "創意電子", "hl"), ("alchip", "世芯", "hl"), ("svc", "設計服務", "hl")],
+ ["設計服務"], ["公司官網", "媒體報導"], 0.15),
+("s10", "tease", "可是幾千顆晶片同時搶電，電壓怎麼穩住？",
+ ["可是幾千顆晶片", "同時搶電", "電壓怎麼穩住？"],
+ ["But with thousands of chips", "grabbing power at once,", "how does the voltage stay steady?"],
+ [("k", "幾千顆晶片", "hl"), ("grab", "同時搶電", "hl"), ("volt", "電壓怎麼穩住", "hl")],
+ ["電壓", "穩壓"], ["示意動畫"], 0.15),
+("s11", "cta", "留言「AI晶片」，我把完整解說傳給你。下一集，看電源晶片。",
+ ["留言「AI晶片」", "我把完整解說傳給你。", "下一集", "看電源晶片。"],
+ ["Comment \"AI chip\"", "and I'll send the full explainer.", "Next episode:", "power chips."],
+ [("kw", "AI晶片", "hl"), ("send", "完整解說", "hl"), ("next", "下一集", "hl"), ("pmic", "電源晶片", "hl")],
+ ["AI晶片", "電源晶片"], [], 0.15),
+]
+
+SUBST = json.load(open(os.path.join(HERE, "..", "..", "scripts", "three", "tts-subst.json")))["subst"]
+def tts_of(nar):
+    t = nar.replace("AI", "A I")   # 大寫字母拆開念
+    for r in SUBST: t = t.replace(r["from"], r["to"])
+    return t
+BAN = ["大廠", "龍頭", "最大", "冠軍", "第一名", "市占", "排名", "倍", "最省電", "更省電", "輝達", "NVIDIA"]
+scenes = []
+for i, (sid, beat, nar, zh, en, cues, kws, src, head) in enumerate(S):
+    assert len(zh) == len(en), (sid, len(zh), len(en))
+    for z in zh: assert len(re.sub(r"[ ，。？；：「」、]", "", z)) <= 11, (sid, z)
+    for z in zh[:-1]: assert len(re.sub(r"[ ，。？；：「」、]", "", z)) >= 3, ("字幕短語 <3 字", sid, z)
+    assert re.sub(r"[ ，。？；：、「」]", "", "".join(zh)) == re.sub(r"[ ，。？；：、「」]", "", nar), ("字幕≠念稿", sid)
+    for c in cues: assert c[1] in nar and c[1].replace(" ", "") in "".join(zh).replace(" ", ""), (sid, c)
+    for b in BAN: assert b not in nar and b not in "".join(zh), ("禁用字", sid, b)
+    nch = len(re.sub(r"[，。？！、；：「」\s]", "", nar))
+    dur = round(head + nch / SPEED + HOLD_SEC, 2)
+    sc = {"id": sid, "beat": beat, "para": i + 1, "narration": nar, "tts": tts_of(nar),
+          "subtitle": {"zh": "\n".join(z.replace("、", " ") for z in zh), "en": " | ".join(en)},
+          "keywords": kws, "cues": [dict({"id": a, "text": b}, **({"hl": True} if f == "hl" else {"co": True} if f == "co" else {})) for a, b, f in cues],
+          "component": "ThreeScene", "sources": src, "props": {}, "durationSec": dur, "holdSec": HOLD_SEC}
+    if head > 0: sc["headSec"] = head
+    if i < len(S) - 1: sc["pauseAfter"] = HOLD_SEC
+    scenes.append(sc)
+md = open(os.path.join(HERE, "script.md")).read()
+for s in scenes: assert s["narration"] in md, ("念稿和 script.md 不一致", s["id"])
+scenes[0]["props"]["hook"] = {"kicker": "接上集：手機的大腦", "title": "AI 為何用顯示卡？", "size": 96, "top": 150}
+TRAIL = ["乘加、平行、顯示卡", "小核心同時開工"]
+for b in BAN + ["下一集", "接著看"]: assert all(b not in t for t in TRAIL), ("片尾禁用字", b)
+END = f"s{len(S) + 1}"
+scenes.append({"id": END, "beat": "end", "silent": True, "durationSec": 3.2, "subtitle": {"zh": "", "en": ""}, "keywords": [], "cues": [], "component": "ThreeScene", "sources": [],
+               "props": {"endCard": {"kicker": "下一集", "next": "電源晶片", "trail": TRAIL, "comment": "AI晶片", "bubble": True, "logoAnim": "transparent"}}})
+
+# ═════ 工具（照 tech-ic-bringup）═════
+FAR = f"{END}:start+400"
+T0 = "s1:start-40"
+def run(i, at, until=None, ramp=int(os.environ.get("TECH_RAMP", "12")), **kw):
+    assert i in MODEL["actions"], ("沒有這個動作", i)
+    d = {"id": i, "at": at, "ramp": ramp}
+    if until: d["until"] = until
+    d.update(kw); return d
+def lab(part, text, en, color, at, until, xy=None, **kw):
+    assert part in MODEL["anchors"], ("沒有這個錨點", part)
+    d = {"part": part, "text": text, "en": en, "color": color, "at": at, "until": until, "cut": True}
+    if xy: d["xy"] = xy
+    d.update(kw); return d
+def shot(at, x, y, d, elev, dur=30):
+    return {"at": at, "dur": dur, "x": round(x, 3), "y": round(y, 3), "d": round(d, 3), "elev": elev}
+ALL_LAYERS = [l["id"] for l in MODEL["layers"]]
+def hid(lay, a, b, dur=1, o=0):
+    assert lay in ALL_LAYERS, ("沒有這一層", lay)
+    return {"layer": lay, "at": a, "until": b, "opacity": o, "dur": dur}
+def sec(kind, at, until, title, tag, t=None, y=1066, h=330, **kw):
+    d = {"type": "section", "kind": kind, "at": at, "until": until, "x": 64, "y": y, "w": 952, "h": h, "avoid": False, "title": title, "tag": tag}
+    if t is not None: d["t"] = {k: {"at": v} for k, v in t.items()}
+    d.update(kw); return d
+VIS = []
+def at_off(at, n):
+    m = re.match(r"^(.*?)([+-]\d+)?$", at); return f"{m.group(1)}{int(m.group(2) or 0) + n:+d}"
+def arrive(lay, at, dur, rebound=0.06, **off):   # 片頭就在 off 位移處，沿直線移到定位（緩起緩停＋輕微回彈）
+    assert lay in ALL_LAYERS, ("沒有這一層", lay)
+    VIS.append(dict({"layer": lay, "at": T0, "until": at, "dur": dur}, **off))
+    if rebound:
+        k = {a: (rebound if v > 0 else -rebound) for a, v in off.items()}
+        VIS.append(dict({"layer": lay, "at": at_off(at, dur - 1), "until": at_off(at, dur + 2), "dur": 3}, **k))
+def move(lay, at, dur, **off): VIS.append(dict({"layer": lay, "at": at, "until": FAR, "dur": dur}, **off))   # 累加位移（停在新位置）
+def pop(lay, at, dur=6): VIS.append(hid(lay, T0, at, dur))
+def gone(lay, at, dur=1): VIS.append(hid(lay, at, FAR, dur))
+def swap(lay, at, until, dur=1): VIS.append(hid(lay, at, until, dur))
+C = "voice-3"
+def nxt(sid): return f"s{int(sid[1:]) + 1}:voice-3"
+def card(sid, kind, title, tag, t=None, at=C, until=None, **kw): return sec(kind, at, until or nxt(sid), title, tag, t, cut=True, **{"y": 1096, "h": 300, **kw})
+
+# ── 站別時間窗：k＝s1（與 s6–s11 佔位）、m＝s2、n＝s3、p＝s4、q＝s5 ──
+STA = {"k": [(T0, "s2:start"), ("s6:start", FAR)], "m": [("s2:start", "s3:start")], "n": [("s3:start", "s4:start")], "p": [("s4:start", "s5:start")], "q": [("s5:start", "s6:start")]}
+for pre, wins in STA.items():
+    for l in ALL_LAYERS:
+        if re.match(rf"^{pre}[A-Z0-9]", l):
+            prev = T0
+            for a_, b_ in wins:
+                if a_ != T0: VIS.append(hid(l, prev, a_, 1))
+                prev = b_
+            if prev != FAR: VIS.append(hid(l, prev, FAR, 1))
+P = {}
+K, MM, N, PP, Q = INFO["K"], INFO["M"], INFO["N"], INFO["P"], INFO["Q"]
+
+# ═════ A 段 s1：第 0 幀就有主視覺＋大字；手機晶片從前方縮到左上、顯示卡從右滑入、風扇已在轉 ═════
+arrive("kPhone", "s1:start-12", 30, rebound=0, dx=4.6, dy=-5.2, dz=7.0)
+arrive("kCard", "s1:start-8", 30, dx=10.0)
+FAN = lambda at, until: [run("kFanSpinL", at, until, ramp=1), run("kFanSpinR", at, until, ramp=1), run("kAirInL", at, until, ramp=1), run("kAirInR", at, until, ramp=1), run("kAirOutL", at, until, ramp=1), run("kAirOutR", at, until, ramp=1)]
+KXc, KYc = K["CX"] - 1.0, K["CY"] + 2.4
+P["s1"] = {"zoom": [{"to": "hook", "at": "start-30", "dur": 1}],
+ "shot": [shot("start-30", KXc, KYc, 56.0, 8, 1), shot("start+20", KXc - 0.3, KYc - 0.1, 54.0, 9, 50), shot("gpu-6", KXc + 0.4, KYc - 0.3, 51.5, 11, 40)],
+ "run": FAN("start-30", "s2:start") + [run("kSocGlow", "start-30", "s2:start", ramp=1)],
+ "labels": [lab("kFan", "風扇把風吹進散熱鰭片", "Fans push air through the fins", "blue", "phone", "s1:end-2", xy=[540, 1290])],
+ "overlay": []}
+
+# ═════ B 段 s2：矩陣相乘，每拍亮 A 一列＋B 一行、C 一格；下方乘加單元電路圖同一拍跑一格；念到「成千上萬」拉遠成上萬格 ═════
+BEATS = [f"start+{4 + 14 * b}" for b in range(4)] + [f"start+{60 + 6 * b}" for b in range(12)]
+runs2 = []
+for b, at in enumerate(BEATS):
+    i, j = divmod(b, 4); nx = BEATS[b + 1] if b + 1 < len(BEATS) else at_off(at, 6)
+    runs2 += [run(f"mHit{i}{j}", at, nx, ramp=3), run(f"mC{i}{j}On", at_off(at, 2), "s3:start", ramp=4)]
+pop("mGrid", "s2:tenk-6", 14)
+MX_, MY_ = MM["X"], MM["Y"]
+P["s2"] = {"zoom": [{"to": "mac", "at": C, "dur": 1}],
+ "shot": [shot("start", MX_, MY_ - 2.0, 38.0, 4, 1), shot("start+22", MX_ + 0.2, MY_ - 2.0, 36.0, 6, 46), shot("tenk-6", MX_, MY_ - 3, 80.0, 8, 50), shot("s2:end-30", MX_ + 1.5, MY_ - 3, 76.0, 10, 30)],
+ "run": runs2 + [run("mGridGlowA", "tenk", "s3:start"), run("mGridGlowB", "tenk+6", "s3:start")],
+ "labels": [lab("mC", "每亮一格＝一次乘加", "One cell = one multiply-add", "amber", "start+8", "tenk-6", xy=[540, 330])],
+ "overlay": [card("s2", "ta-mac", "乘加單元電路圖", "示意", dict({"t0": "start"}, **{f"b{k}": v for k, v in enumerate(BEATS)}, mul="mul", add="add", tenk="tenk"), at="start", until="s3:voice-3")]}
+
+# ═════ s3：CPU 晶粒，少數大核心；題目卡排隊一張張進，進一張亮一個核心 ═════
+NX_ = N["X"]; NB = [f"s3:start+{8 + 16 * b}" for b in range(N["NQ"])]   # 位移寫在 s1 的 props.shift，一律帶幕名
+runs3 = []
+for q in range(N["NQ"]):
+    for b in range(q + 1): move(f"nQ{q}", NB[b], 10, dz=-N["NQS"])
+    swap(f"nQ{q}", at_off(NB[q], 9), FAR, 4)
+    runs3.append(run(f"{N['CORES'][q % 8]}Glow", at_off(NB[q], 10), at_off(NB[q], 40), ramp=4))
+P["s3"] = {"zoom": [{"to": "cpu", "at": C, "dur": 1}],
+ "shot": [shot("start", NX_, 0.0, 46.0, 54, 1), shot("start+50", NX_ + 0.5, 0.0, 44.0, 53, 50), shot("start+100", NX_ + 0.8, 0.0, 45.0, 52, 60)],
+ "run": runs3,
+ "labels": [lab("nCore", "大核心：什麼都會", "Big cores: can do anything", "amber", "cpu", at_off("s3:cpu", 50), xy=[540, 330]), lab("nProf", "幾位教授", "A few professors", "blue", at_off("s3:cpu", 54), "few-8", xy=[540, 330]),
+            lab("nQueue", "題目一張張排隊進", "Problems queue one by one", "coral", "few-3", "s3:end-1", xy=[540, 1280])],
+ "overlay": []}
+
+# ═════ s4：GPU 晶粒，上千小核心；操場小學生舉手與核心同步亮 ═════
+PX_ = PP["X"]
+# 舉手：核心 pulse 1 Hz（run 起算第 7–22 幀最亮）→ 同一窗內 ArmUp 顯示、ArmDn 隱藏，其餘時間相反
+UPW = [(at_off("s4:all-10", 30 * k + 7), at_off("s4:all-10", 30 * k + 22)) for k in range(8)]
+prev = T0
+for a, b in UPW:
+    VIS.append(hid("pKidArmUp", prev, a, 2)); VIS.append(hid("pKidArmDn", a, b, 2)); prev = b
+VIS.append(hid("pKidArmUp", prev, FAR, 2))
+P["s4"] = {"zoom": [{"to": "gpu", "at": C, "dur": 1}],
+ "shot": [shot("start", PX_, -1.0, 44.0, 62, 1), shot("start+48", PX_, 0.0, 52.0, 62, 50), shot("all-14", PX_, 0.0, 54.0, 64, 50), shot("s4:end-20", PX_ + 0.6, 0.0, 52.0, 64, 30)],
+ "run": [run("pCoreGlow", "all-10", "s5:start", ramp=1)],
+ "labels": [lab("pDie", "上千個小核心", "Thousands of small cores", "amber", "gpu+6", at_off("s4:gpu", 52), xy=[540, 330]), lab("pKid", "一操場小學生", "A playground of kids", "blue", "kids", "all-12", xy=[540, 330]),
+            lab("pKid", "同時舉手＝同時開工", "All hands up = all start at once", "coral", "all-10", "s4:end-1", xy=[540, 330])],
+ "overlay": []}
+
+# ═════ s5：同一批題目，左排隊慢慢做、右一次清空（無數字）═════
+QL_ = Q["QL"]; QB = [f"s5:start+{10 + 18 * b}" for b in range(7)]
+runs5 = []
+for q, at in enumerate(QB):
+    for b in range(q + 1): move(f"qQ{q}", QB[b], 8, dz=-Q["QQS"])
+    swap(f"qQ{q}", at_off(at, 7), FAR, 3)
+    runs5.append(run(f"qCore{q % 4}Glow", at_off(at, 8), at_off(at, 22), ramp=3))
+    pop(f"qPL{q}", at_off(at, 9), 4)
+for q in range(7, 10): pop(f"qPL{q}", FAR, 1)
+swap("qPile", "s5:kids", FAR, 5)
+for s in range(10): pop(f"qPR{s}", at_off("s5:kids", 2 + s), 3)
+P["s5"] = {"zoom": [{"to": "par", "at": C, "dur": 1}],
+ "shot": [shot("start", Q["X"], 0.8, 46.0, 58, 1), shot("start+60", Q["X"], 0.8, 44.0, 59, 60), shot("kids+10", Q["X"] + 0.3, 0.8, 43.0, 60, 45)],
+ "run": runs5 + [run("qCoreGlow", "kids", "s6:start", ramp=3)],
+ "labels": [lab("qL", "排隊，一題一題做", "Queued, one at a time", "amber", "start+8", "kids-4", xy=[540, 330]), lab("qR", "一次全部做完", "All done at once", "coral", "kids", "s5:end-2", xy=[540, 330])],
+ "overlay": []}
+
+# ═════ s6–s11：佔位（下一輪做）——站 k 顯示卡，風扇照轉，鏡頭慢推；不放標籤 ═════
+for n, sid in enumerate(["s6", "s7", "s8", "s9", "s10", "s11"]):
+    nx_ = f"s{int(sid[1:]) + 1}:start"
+    P[sid] = {"zoom": [{"to": S[int(sid[1:]) - 1][1], "at": C, "dur": 1}],
+     "shot": [shot("start", K["CX"] + (n % 2) * 1.0 - 0.5, K["CY"] + 0.3, 54.0 + n, 10, 1), shot("start+50", K["CX"] + (n % 2) * 1.0, K["CY"] + 0.3, 50.0 + n, 12, 60)],
+     "run": FAN("start", nx_), "labels": [], "overlay": []}
+
+# shot_tune.json（scripts/three/shot-tune.mjs 解出的 {"s3#0": [y, d]}）：有寫的鏡頭才覆蓋；目前空（鏡位手調，已過 layout-check）
+_tp = os.path.join(HERE, "shot_tune.json"); TUNE = json.load(open(_tp)) if os.path.exists(_tp) else {}
+for sid_, v_ in P.items():
+    for i_, sh_ in enumerate(v_.get("shot", [])):
+        t_ = TUNE.get(f"{sid_}#{i_}")
+        if t_: sh_["y"], sh_["d"] = t_[0], t_[1]
+for sc in scenes:
+    if sc["id"] in P: sc["props"].update(P[sc["id"]])
+scenes[0]["props"]["shift"] = VIS
+lv = lambda i, l, e, f, r: {"id": i, "label": l, "en": e, "field": f, "ruler": r, "art": "none", "readout": False, "note": ""}
+levels = [lv("hook", "顯示卡？", "GPU", "5 m", "1 m"), lv("mac", "乘加", "MULTIPLY-ADD", "3 m", "1 m"), lv("cpu", "教授", "CPU", "3 m", "1 m"), lv("gpu", "小學生", "GPU", "3 m", "1 m"),
+          lv("par", "平行", "PARALLEL", "3 m", "1 m"), lv("pkg", "封裝", "PACKAGE", "3 m", "1 m"), lv("pwr", "供電散熱", "POWER + COOLING", "3 m", "1 m"), lv("asic", "訂製", "CUSTOM", "3 m", "1 m"),
+          lv("tw", "設計服務", "DESIGN SERVICE", "3 m", "1 m"), lv("tease", "電壓？", "VOLTAGE", "3 m", "1 m"), lv("cta", "AI晶片", "NEXT", "3 m", "1 m"), lv("end", "AI晶片", "AI CHIP", "5 m", "1 m")]
+levels[0]["handoff3D"] = True
+out = {"slug": SLUG, "title": "IC 種類第 2 集：AI 為什麼用顯示卡晶片（科技透明圈）", "asOf": "2026/12/11", "stage": "three", "styleVersion": 3,
+       "series": {"episode": 2, "prev": {"title": "手機的大腦", "mention": "上一集"}, "next": {"title": "電源晶片"}},
+       "_開場": "Andy 12-11：系列片 s1 銜接上一集（T-1 手機的大腦），第一句是提問",
+       "channel": {"name": "科技透明圈", "tag": "IC 種類：AI 晶片", "slogan": "一支講透一件事"}, "hudSkin": "light", "sourceFollowsCaption": True,
+       "voice": {"voiceName": "Iapetus", "model": "gemini-2.5-flash-preview-tts", "mode": "take", "profile": "tech-b", "_說明": "本檔只做無聲預覽，配音由上級處理，不送任何 TTS 請求"},
+       "hud": {"levels": levels, "theme": "dark", "schematic": {"text": "", "zh": "示意動畫"}, "maxLabels": 4, "smallPx": 30, "crosshair": False, "layout": "fill", "scanBand": 0.3, "scanLines": 0.3},
+       "cover": {"title": ["AI 為何", "用顯示卡？"], "sub": "", "frame": 20}, "sample": False, "scenes": scenes}
+json.dump(out, open(os.path.join(HERE, "script.json"), "w"), ensure_ascii=False, indent=1)
+
+bad = []
+for s in scenes:
+    t = s.get("tts") or ""
+    for r in SUBST:
+        if r["from"] in t: bad.append((s["id"], r["from"]))
+    if re.search(r"[0-9a-z]|[A-Z]{2}", t): bad.append((s["id"], "數字或英文（大寫字母要拆開念）"))
+n = sum(len(re.sub(r"[，。？！、；：「」\s]", "", s.get("narration") or "")) for s in scenes)
+nv = [s for s in scenes if s.get("narration")]
+speech = n / SPEED; tails = (len(nv) - 1) * (HOLD_SEC + 0.15)
+tot = sum(s["durationSec"] for s in scenes)
+cps = n / (speech + tails)
+print(f"念稿字數 {n}｜替身字問題 {bad}｜無聲估計片長 {tot:.1f} 秒（含片尾卡 3.2）｜含停頓字速 {cps:.2f} 字／秒（v8 目標 4.55–4.85）{'' if 4.55 <= cps <= 4.85 else '  ✖ 不在範圍'}")
+_tlp = os.path.join(HERE, "timeline.json")
+if os.path.exists(_tlp):
+    _tl = {x["id"]: x for x in json.load(open(_tlp))["scenes"]}
+    def fr(sid, a):
+        if ":" in a: sid, a = a.split(":")
+        m = re.match(r"([a-z0-9]+?)([+-]\d+)*$", a); c = m.group(1); o = sum(int(x) for x in re.findall(r"[+-]\d+", a[len(c):])); t = _tl[sid]
+        b = {"start": t["startFrame"], "voice": t["voiceStartFrame"], "end": t["startFrame"] + t["durationFrames"]}.get(c)
+        return (b if b is not None else next(x["frame"] for x in t["cues"] if x["id"] == c)) + o
+    short = [(sc["id"], l["text"], fr(sc["id"], l["until"]) - fr(sc["id"], l["at"])) for sc in scenes for l in sc["props"].get("labels", [])]
+    print("標籤 <45 幀：", [x for x in short if x[2] < 45])
+    for sc in scenes:   # 同一幕標籤不得同時出現（一次一張）
+        ls = sorted((fr(sc["id"], l["at"]), fr(sc["id"], l["until"]), l["text"]) for l in sc["props"].get("labels", []))
+        for (a1, b1, t1), (a2, b2, t2) in zip(ls, ls[1:]):
+            if a2 < b1: print("✖ 標籤重疊：", sc["id"], t1, t2)
+    for sid in ["s1", "s2", "s3", "s4", "s5"]:
+        t = _tl[sid]; print(f"{sid}：{t['startFrame']}–{t['startFrame'] + t['durationFrames']} 幀（{t['startFrame'] / 30:.2f}–{(t['startFrame'] + t['durationFrames']) / 30:.2f} 秒）cues " + " ".join(f"{c['id']}@{c['frame']}" for c in t["cues"]))
+    tl_end = max(x["startFrame"] + x["durationFrames"] for x in _tl.values())
+    print(f"時間軸總長 {tl_end / 30:.2f} 秒")
+open(os.path.join(HERE, "_tts.txt"), "w").write("\n\n".join(s["tts"] for s in scenes if s.get("tts")))

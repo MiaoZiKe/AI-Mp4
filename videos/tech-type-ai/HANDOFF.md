@@ -4,3 +4,11 @@
 - 規範：tw-rotation video_rules.md「12-11 Andy 六點」、lessons #161；本資料夾 storyboard_acceptance.md；段落 CHK 紀錄 chk/。
 - 進度：
   - 12-11 念稿 script.md（253 字、0 數字、3 比喻）、分鏡驗收表完成。
+  - 12-11 10:4x（製作室子代理）A 段 s1＋B 段 s2–s5＋整支骨架完成：
+    - 檔案：genscript.py（念稿照 script.md 新版一字不改，含 s7「液體」、s9「設計服務」）、gen-model.mjs（共用積木沿用 IC-8 前段＋新站 k/m/n/p/q）、run-v8.sh、shot_tune.json（空，鏡位手調）、contact-sheet.py；2D 卡 `src/components/three/HudTypeAi.tsx`（kind 前綴 ta-，Hud.tsx 已掛）。
+    - 站別：k＝s1 手機晶片＋顯示卡（九葉風扇第 0 幀在轉、冷風沿軸向進鰭片、熱風上緣排出）；m＝s2 矩陣 A×B＝C（每拍亮 A 列＋B 行、C 一格）＋念到「成千上萬」淡入 104×104 格、拉遠；下方 ta-mac 乘加電路圖卡（×、Σ、累加暫存器＋時脈三角、回授線，拍點與 3D 同一組 b0–b15）；n＝s3 CPU 晶粒 8 大核心＋L3＋教授＋題目卡排隊進、進一張亮一核心；p＝s4 GPU 晶粒 96 SM×16＝1536 小核心＋操場 50 個小學生，1 Hz 同步舉手（亮黃手）＋核心亮；q＝s5 左排隊慢（進度格一格格亮）vs 右一次清空（進度格全亮），無數字。
+    - s6–s11：佔位（站 k 顯示卡慢推、風扇照轉），下一輪做；s9 公司 cue 目前標 hl，下一輪改 co＋LOGO 卡（public/logos/guc.png、alchip.svg）。
+    - 關卡（無聲時間軸 59.27 秒）：hook-gate 通過、validate 0 error（478 warning，多為佔位幕與氣流點「懸空」＝空氣本來就在空中）、layout-check 0 error／9 warning、card-overlap 0 error；A/B 段每 0.5 秒抽幀相鄰差值，無連續 >1.5 秒靜止。
+    - 抽幀：out-preview/tech-type-ai/A（f0、15、30、50、75、100）、B（f125–f690 共 14 張）＋A_sheet.png、B_sheet.png。
+    - 待改：s4 舉手在縮圖上不夠明顯（可放大手或降仰角）；s5 下方空、左排隊卡拉很長；HBM 依 objects.md 要畫「並排」在中介層上（s6）。
+    - 重跑：`export NODE_USE_ENV_PROXY=1; python3 videos/tech-type-ai/genscript.py && node scripts/three/silent-timeline.mjs tech-type-ai && python3 videos/tech-type-ai/genscript.py`；抽幀 `node scripts/three/frames-dump.mjs tech-type-ai <dir> <幀> --scale 0.5`。
