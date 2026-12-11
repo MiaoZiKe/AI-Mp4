@@ -294,20 +294,20 @@ P["s6"] = {"zoom": [{"to": "pkg", "at": C, "dur": 1}],
 #   2D 卡 ta-pwr（多相降壓電路圖）start 出現、留到 s8:start+1；HUD 標籤 3 張（琥珀、一次一張、各 ≥45 幀、間隔 2 幀）。
 V_, PSLOT = INFO["V"], 8
 NPH = 9   # hot→water-4 共 65 幀 → 9 格
-runs7 = [run("rBusy", "start", "hot+2", ramp=3), run("rDieHot", "hot", "water-4", ramp=6), run("rCapOn", "hot+2", "water-4", ramp=4)]
+runs7 = [run("rBusy", "start", "hot+2", ramp=3), run("rDieHot", "hot", "water-4", ramp=6), run("rCapOn", "hot+2", "water-4", ramp=4), run("rIndAll", "hot+2", "water-4", ramp=4)]
 runs7 += [run(f"rPh{n % 4}", f"hot+{PSLOT * n}", f"hot+{PSLOT * (n + 1)}", ramp=2) for n in range(NPH)]
 for lay in ["rCold", "rTim", "rLid"]: VIS.append(hid(lay, "s7:start", "s7:water-4", 6))   # 散熱組拿掉，晶粒露出來
 VFL = ["vFlowSup", "vFlowDn", "vFlowCh0", "vFlowCh1", "vFlowCh2", "vFlowUp", "vFlowRet"]
-runs7 += [run(a, "water-6", "s8:start", ramp=4) for a in VFL + ["vHeat", "vDieHot", "vCduCool"]]
+runs7 += [run(a, "water-6", "s8:start", ramp=4) for a in VFL + ["vHeat", "vHeatOut", "vDieHot", "vCduCool"]]
 for i in range(6): pop(f"vW{i}", at_off("s7:water-4", 2 * i), 6)   # 冷卻液由入口往出口依序出現（藍→紅）
 P["s7"] = {"zoom": [{"to": "pwr", "at": C, "dur": 1}],
- "shot": [shot("start", R_["X"], -1.2, 37.5, 72, 1), shot("start+6", R_["X"], -1.2, 37.0, 72, 40), shot("power-6", R_["X"], -1.1, 35.8, 70, 36),
-          shot("water-4", V_["X"] + 2.3, -2.3, 45, 38, 1), shot("water+6", V_["X"] + 2.3, -2.3, 44.5, 39, 50)],
+ "shot": [shot("start", R_["X"], -3.0, 38.5, 72, 1), shot("start+6", R_["X"], -3.0, 38.2, 72, 40), shot("power-6", R_["X"], -2.9, 37.8, 70, 36),
+          shot("water-4", V_["X"] + 2.0, -2.3, 49.5, 38, 1), shot("water+6", V_["X"] + 2.0, -2.3, 49.0, 39, 50)],
  "run": runs7,
  "labels": [lab("rDie", "上千核心同時算", "Thousands of cores at once", "amber", "start+2", "hot+3", xy=[540, 330]),
             lab("rInd", "粗壯供電：多相輪流", "Heavy power: phases take turns", "amber", "hot+5", "water-4", xy=[540, 330]),
-            lab("vRet", "冷卻液把熱帶走", "Coolant carries the heat away", "amber", "water-2", "s8:start", xy=[700, 330])],
- "overlay": [card("s7", "ta-pwr", "多相供電電路圖", "示意", {"on": "start", "hot": "hot", "power": "power", "water": "water"}, at="start", until="s8:start+1", y=1076, h=320)]}
+            lab("vRet", "冷卻液把熱帶走", "Coolant carries the heat away", "amber", "water-2", "s8:start", xy=[380, 330])],
+ "overlay": [card("s7", "ta-pwr", "多相供電電路圖", "示意", {"on": "start", "hot": "hot", "power": "power", "water": "water"}, at="start", until="s8:start+1", y=1016, h=380)]}
 
 # ═════ s8–s11：佔位（下一輪做）——站 k 顯示卡，風扇照轉，鏡頭慢推；不放標籤 ═════
 for n, sid in enumerate(["s8", "s9", "s10", "s11"], start=1):

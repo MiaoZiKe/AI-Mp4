@@ -109,64 +109,67 @@ const Xpl: React.FC<P> = ({ o, f, k }) => {
 // 切換點下方接下開關 MOSFET（直）＋接地）→輸出匯流排→輸出電容 3 顆並聯→晶片核心（負載）→接地回電池負極，迴路閉合。
 // t.hot 起：4 相依序輪流導通（每相 SLOT 幀，同一時間只有 1 相的上開關接通＝琥珀實線，其他相虛線灰），電流小點沿「正極→上開關→電感→負載→接地→負極」前進；
 // 晶片核心轉熱色。t.power 起：右上相位時序圖（4 條，每條錯開一格）＋輸出電壓平穩小波形＋「低電壓、大電流」。拍點與 3D 電感 4 組（rPh0…3）同一組公式。
-const SLOT = 8;
+const SLOT = 8, DAMBER = "#B86E00";
+// D r1（視覺）：卡拉高到 380（y1016），元件放大：上開關 ≈56×34px、下開關 ≈30×52px、電感 4 圈各 32px、電池板 60px；波形線 7px；「低電壓、大電流」深琥珀；
+//   非作用相的下開關畫成續流導通（淡琥珀），作用相的上開關實線琥珀。
 const Pwr: React.FC<P> = ({ o, f, k }) => {
-  const W = o.w ?? 952, Hh = o.h ?? 320;
+  const W = o.w ?? 952, Hh = o.h ?? 380;
   const tt = (n: string) => (o as any).t?.[n]?.at as number | undefined;
   const t0 = tt("on") ?? 0, th = tt("hot") ?? 1e9, tp = tt("power") ?? 1e9;
   const live = f >= th, ph = live ? Math.floor((f - th) / SLOT) % 4 : -1;
-  const RY = [0, 1, 2, 3].map((i) => CT + 24 + 44 * i), YB = CT + 244, BX = 110, VB = 180, SW = 310, OB = 520, RAIL = RY[2], LX = 830, BY0 = CT + 132, BY1 = CT + 222;
+  const RY = [0, 1, 2, 3].map((i) => CT + 42 + 54 * i), YB = CT + 302, BX = 104, VB = 170, SW = 310, OB = 540, RAIL = RY[2], LX = 836, BY0 = CT + 176, BY1 = CT + 280;
   const ln = { stroke: H.text, strokeWidth: 4, fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   const a0 = 0.35 + 0.65 * on(f, t0, 10), lb = on(f, th + 4, 8), lp = on(f, tp, 8), heat = live ? ease((f - th) / 14) : 0;
   const mix = (a: string, b: string, u: number) => { const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16)); return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * u)).join(",")})`; };
   const hs = (y: number, i: number) => { const onn = ph === i, c = onn ? AMBER : STEEL;
     return (<g key={`h${i}`}>
-      <path d={`M${VB},${y} L214,${y} L214,${y - 10} M266,${y - 10} L266,${y} L${SW},${y}`} {...ln} />
-      {onn ? <path d={`M214,${y - 10} L266,${y - 10}`} stroke={AMBER} strokeWidth={7} strokeLinecap="round" /> : [214, 233, 252].map((x) => <path key={x} d={`M${x},${y - 10} L${x + 14},${y - 10}`} stroke={c} strokeWidth={5} />)}
-      <path d={`M218,${y - 19} L262,${y - 19} M240,${y - 19} L240,${y - 25}`} stroke={c} strokeWidth={4} fill="none" />
+      <path d={`M${VB},${y} L208,${y} L208,${y - 14} M272,${y - 14} L272,${y} L${SW},${y}`} {...ln} />
+      {onn ? <path d={`M208,${y - 14} L272,${y - 14}`} stroke={AMBER} strokeWidth={8} strokeLinecap="round" /> : [208, 231, 254].map((x) => <path key={x} d={`M${x},${y - 14} L${x + 18},${y - 14}`} stroke={c} strokeWidth={6} />)}
+      <path d={`M212,${y - 26} L268,${y - 26} M240,${y - 26} L240,${y - 34}`} stroke={c} strokeWidth={5} fill="none" />
     </g>); };
-  const lsw = (y: number, i: number) => (<g key={`l${i}`}>
-    <path d={`M${SW},${y} L${SW},${y + 5} L${SW + 10},${y + 5} M${SW + 10},${y + 25} L${SW},${y + 25} L${SW},${y + 30}`} {...ln} strokeWidth={3} />
-    {[5, 12, 19].map((d) => <path key={d} d={`M${SW + 10},${y + d} L${SW + 10},${y + d + 5}`} stroke={STEEL} strokeWidth={4} />)}
-    <path d={`M${SW + 17},${y + 7} L${SW + 17},${y + 23} M${SW + 17},${y + 15} L${SW + 24},${y + 15}`} stroke={STEEL} strokeWidth={3} fill="none" />
-    <path d={`M${SW - 10},${y + 30} L${SW + 10},${y + 30} M${SW - 6},${y + 34} L${SW + 6},${y + 34} M${SW - 2},${y + 38} L${SW + 2},${y + 38}`} stroke={H.text} strokeWidth={3} />
-  </g>);
-  const coil = (y: number, i: number) => { const c = ph === i ? AMBER : H.text; let d = `M${SW},${y} L330,${y}`; for (let j = 0; j < 4; j++) d += ` A12.5,12.5 0 0 1 ${355 + j * 25},${y}`; d += ` L${OB},${y}`;
-    return <path key={`c${i}`} d={d} stroke={c} strokeWidth={ph === i ? 5 : 4} fill="none" strokeLinejoin="round" />; };
-  // 電流小點：間距 44、每幀 4px；第 0–2 相的「匯流排長度」相同（88），第 3 相多 88＝2 個間距 → 換相時共用段的點不跳；穿過晶片核心方框內的點不畫（不壓字）
+  const lsw = (y: number, i: number) => { const fw = ph >= 0 && ph !== i, c = fw ? AMBER : STEEL;
+    return (<g key={`l${i}`}>
+      <path d={`M${SW},${y} L${SW},${y + 6} L${SW + 14},${y + 6} M${SW + 14},${y + 36} L${SW},${y + 36} L${SW},${y + 42}`} {...ln} strokeWidth={3} />
+      <g opacity={fw ? 0.55 : 1}>{fw ? <path d={`M${SW + 14},${y + 6} L${SW + 14},${y + 36}`} stroke={c} strokeWidth={6} /> : [6, 17, 28].map((d) => <path key={d} d={`M${SW + 14},${y + d} L${SW + 14},${y + d + 8}`} stroke={c} strokeWidth={5} />)}</g>
+      <path d={`M${SW + 24},${y + 9} L${SW + 24},${y + 33} M${SW + 24},${y + 21} L${SW + 32},${y + 21}`} stroke={STEEL} strokeWidth={4} fill="none" />
+      <path d={`M${SW - 12},${y + 42} L${SW + 12},${y + 42} M${SW - 7},${y + 47} L${SW + 7},${y + 47} M${SW - 2},${y + 52} L${SW + 2},${y + 52}`} stroke={H.text} strokeWidth={3} />
+    </g>); };
+  const coil = (y: number, i: number) => { const c = ph === i ? AMBER : H.text; let d = `M${SW},${y} L352,${y}`; for (let j = 0; j < 4; j++) d += ` A16,16 0 0 1 ${384 + j * 32},${y}`; d += ` L${OB},${y}`;
+    return <path key={`c${i}`} d={d} stroke={c} strokeWidth={ph === i ? 6 : 4} fill="none" strokeLinejoin="round" />; };
+  // 電流小點：間距 54、每幀 4px；第 0–2 相的「匯流排長度」相同（108），第 3 相多 108＝2 個間距 → 換相時共用段的點不跳；穿過晶片核心方框內的點不畫（不壓字）
   const dots: React.ReactNode[] = [];
   if (live) {
-    const y = RY[ph], path: [number, number][] = [[BX, BY0 + 56], [BX, RY[0]], [VB, RY[0]], [VB, y], [SW, y], [OB, y], [OB, RAIL], [LX, RAIL], [LX, YB], [BX, YB], [BX, BY0 + 74]];
-    const segs = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1])), tot = segs.reduce((a, b) => a + b, 0), sp = 44, off = ((f - th) * 4) % sp;
+    const y = RY[ph], path: [number, number][] = [[BX, BY0 + 30], [BX, RY[0]], [VB, RY[0]], [VB, y], [SW, y], [OB, y], [OB, RAIL], [LX, RAIL], [LX, YB], [BX, YB], [BX, BY0 + 52]];
+    const segs = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1])), tot = segs.reduce((a, b) => a + b, 0), sp = 54, off = ((f - th) * 4) % sp;
     for (let d = off; d < tot; d += sp) { let r = d, i = 0; while (i < segs.length - 1 && r > segs[i]) { r -= segs[i]; i++; }
-      const u = segs[i] ? r / segs[i] : 0, [x, yy] = lerp(path[i], path[i + 1], u); if (x === LX && yy > BY0 - 6 && yy < BY1 + 6) continue; dots.push(<circle key={d} cx={x} cy={yy} r={8} fill={AMBER} stroke={DARK} strokeWidth={2} />); }
+      const u = segs[i] ? r / segs[i] : 0, [x, yy] = lerp(path[i], path[i + 1], u); if (x === LX && yy > BY0 - 6 && yy < BY1 + 6) continue; dots.push(<circle key={d} cx={x} cy={yy} r={9} fill={AMBER} stroke={DARK} strokeWidth={2} />); }
   }
   // 相位時序圖（4 條，每條在自己那一格是高電位）＋游標；輸出電壓（平、只有很小的漣波）
-  const TX0 = 548, TW = 152, cur = live ? ((f - th) % (SLOT * 4)) / (SLOT * 4) : 0;
-  const tim = [0, 1, 2, 3].map((i) => { const y = CT + 22 + i * 24, x1 = TX0 + (TW / 4) * i, x2 = x1 + TW / 4;
-    return <path key={i} d={`M${TX0},${y} L${x1},${y} L${x1},${y - 14} L${x2},${y - 14} L${x2},${y} L${TX0 + TW},${y}`} stroke={ph === i ? AMBER : STEEL} strokeWidth={ph === i ? 5 : 3} fill="none" />; });
-  let wv = `M722,${CT + 40}`; for (let x = 722; x <= 930; x += 6) wv += ` L${x},${R1(CT + 40 + (live ? 1.6 * Math.sin(((x - 722) / 52) * 2 * Math.PI - (f - th) * 0.8) : 0))}`;
+  const TX0 = 564, TW = 140, cur = live ? ((f - th) % (SLOT * 4)) / (SLOT * 4) : 0;
+  const tim = [0, 1, 2, 3].map((i) => { const y = CT + 28 + i * 28, x1 = TX0 + (TW / 4) * i, x2 = x1 + TW / 4;
+    return <path key={i} d={`M${TX0},${y} L${x1},${y} L${x1},${y - 18} L${x2},${y - 18} L${x2},${y} L${TX0 + TW},${y}`} stroke={ph === i ? AMBER : STEEL} strokeWidth={ph === i ? 6 : 4} fill="none" />; });
+  let wv = `M748,${CT + 44}`; for (let x = 748; x <= 936; x += 6) wv += ` L${x},${R1(CT + 44 + (live ? 2 * Math.sin(((x - 748) / 47) * 2 * Math.PI - (f - th) * 0.8) : 0))}`;
   const boxC = mix("#2E3A55", "#E5602B", heat);
   return (<Card o={o} k={k} W={W} Hh={Hh}><Sv W={W} Hh={Hh}><g opacity={a0}>
     {/* 電池：長板＝正、短板＝負 */}
-    <path d={`M${BX},${BY0 + 56} L${BX},${RY[0]} L${VB},${RY[0]} M${BX},${BY0 + 74} L${BX},${YB} L${LX},${YB}`} {...ln} />
-    <path d={`M${BX - 24},${BY0 + 56} L${BX + 24},${BY0 + 56}`} stroke={H.text} strokeWidth={5} /><path d={`M${BX - 12},${BY0 + 74} L${BX + 12},${BY0 + 74}`} stroke={H.text} strokeWidth={9} />
-    <text x={14} y={BY0 + 78} style={zh(32, H.text, 900)}>12V</text>
+    <path d={`M${BX},${BY0 + 30} L${BX},${RY[0]} L${VB},${RY[0]} M${BX},${BY0 + 52} L${BX},${YB} L${LX},${YB}`} {...ln} />
+    <path d={`M${BX - 30},${BY0 + 30} L${BX + 30},${BY0 + 30}`} stroke={H.text} strokeWidth={6} /><path d={`M${BX - 15},${BY0 + 52} L${BX + 15},${BY0 + 52}`} stroke={H.text} strokeWidth={11} />
+    <text x={10} y={BY0 + 2} style={zh(32, H.text, 900)}>12V</text>
     <path d={`M${VB},${RY[0]} L${VB},${RY[3]}`} {...ln} />
-    {RY.map((y, i) => <g key={i}>{hs(y, i)}{lsw(y, i)}{coil(y, i)}<circle cx={SW} cy={y} r={5} fill={H.text} /><circle cx={VB} cy={y} r={i ? 5 : 0} fill={H.text} /><circle cx={OB} cy={y} r={5} fill={H.text} /></g>)}
+    {RY.map((y, i) => <g key={i}>{hs(y, i)}{lsw(y, i)}{coil(y, i)}<circle cx={SW} cy={y} r={6} fill={H.text} /><circle cx={VB} cy={y} r={i ? 6 : 0} fill={H.text} /><circle cx={OB} cy={y} r={6} fill={H.text} /></g>)}
     <path d={`M${OB},${RY[0]} L${OB},${RY[3]} M${OB},${RAIL} L${LX},${RAIL} L${LX},${BY0}`} {...ln} />
-    {[570, 610, 650].map((x) => <g key={x}><path d={`M${x},${RAIL} L${x},${CT + 172} M${x},${CT + 182} L${x},${YB}`} {...ln} strokeWidth={3} />
-      <path d={`M${x - 15},${CT + 172} L${x + 15},${CT + 172} M${x - 15},${CT + 182} L${x + 15},${CT + 182}`} stroke={live ? "#8FD0FF" : H.text} strokeWidth={5} /><circle cx={x} cy={RAIL} r={4} fill={H.text} /><circle cx={x} cy={YB} r={4} fill={H.text} /></g>)}
-    <text x={672} y={CT + 190} style={zh(32, H.text, 900)} opacity={lb}>電容</text>
-    <rect x={744} y={BY0} width={172} height={BY1 - BY0} rx={6} fill={boxC} stroke={heat > 0.5 ? AMBER : H.text} strokeWidth={4} />
-    {Array.from({ length: 12 }, (_, i) => <rect key={i} x={758 + (i % 6) * 25} y={BY0 + 54 + Math.floor(i / 6) * 18} width={18} height={12} fill={heat > 0.5 ? "#FFD34D" : "#59606C"} opacity={0.85} />)}
-    <text x={830} y={BY0 + 40} textAnchor="middle" style={zh(32, "#FFFFFF", 900)}>晶片核心</text>
+    {[590, 634, 678].map((x) => <g key={x}><path d={`M${x},${RAIL} L${x},${CT + 222} M${x},${CT + 236} L${x},${YB}`} {...ln} strokeWidth={3} />
+      <path d={`M${x - 18},${CT + 222} L${x + 18},${CT + 222} M${x - 18},${CT + 236} L${x + 18},${CT + 236}`} stroke={live ? "#3D8FE0" : H.text} strokeWidth={6} /><circle cx={x} cy={RAIL} r={5} fill={H.text} /><circle cx={x} cy={YB} r={5} fill={H.text} /></g>)}
+    <text x={582} y={CT + 290} textAnchor="end" style={zh(32, H.text, 900)} opacity={lb}>電容</text>
+    <rect x={744} y={BY0} width={184} height={BY1 - BY0} rx={6} fill={boxC} stroke={heat > 0.5 ? AMBER : H.text} strokeWidth={4} />
+    {Array.from({ length: 12 }, (_, i) => <rect key={i} x={762 + (i % 6) * 26} y={BY0 + 58 + Math.floor(i / 6) * 20} width={20} height={14} fill={heat > 0.5 ? "#FFD34D" : "#59606C"} opacity={0.85} />)}
+    <text x={LX} y={BY0 + 40} textAnchor="middle" style={zh(32, "#FFFFFF", 900)}>晶片核心</text>
     <path d={`M${LX},${BY1} L${LX},${YB}`} {...ln} />
-    <text x={222} y={CT + 226} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>上開關</text>
-    <text x={348} y={CT + 226} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>下開關</text>
-    <text x={474} y={CT + 226} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>電感</text>
-    <g opacity={lp}>{tim}{live ? <path d={`M${TX0 + TW * cur},${CT + 2} L${TX0 + TW * cur},${CT + 96}`} stroke={H.text} strokeWidth={2} /> : null}
-      <path d={wv} stroke="#8FD0FF" strokeWidth={5} fill="none" /><text x={716} y={CT + 92} style={zh(32, AMBER, 900)}>低電壓、大電流</text></g>
+    <text x={226} y={CT + 290} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>上開關</text>
+    <text x={352} y={CT + 290} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>下開關</text>
+    <text x={464} y={CT + 290} textAnchor="middle" style={zh(32, H.text, 900)} opacity={lb}>電感</text>
+    <g opacity={lp}>{tim}{live ? <path d={`M${TX0 + TW * cur},${CT + 2} L${TX0 + TW * cur},${CT + 118}`} stroke={H.text} strokeWidth={3} /> : null}
+      <path d={wv} stroke="#3D8FE0" strokeWidth={7} fill="none" strokeLinecap="round" /><text x={718} y={CT + 104} style={zh(32, DAMBER, 900)}>低電壓、大電流</text></g>
     {dots}
   </g></Sv></Card>);
 };

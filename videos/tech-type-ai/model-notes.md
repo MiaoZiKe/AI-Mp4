@@ -1,6 +1,6 @@
 # tech-type-ai model 速查（gen-model.mjs 產生，勿手改）
 
-零件 630、層 124、動作 171、錨點 26。
+零件 636、層 124、動作 173、錨點 26。
 
 ## k｜s1 開場
 - layers：kFloor、kCard、kPhone
@@ -34,7 +34,7 @@
 
 ## r｜s6 加速卡爆炸＋s7 多相供電
 - layers：rFloor、rBack、rPcb、rPkg、rLid、rTim、rCold、rOlCold、rOlTim、rOlLid、rOlPkg、rOlPcb、rOlBack
-- actions：rHiCool、rHiCold、rHiTim、rHiLid、rHiPkg、rHiPcb、rHiBack、rFeed、rPh0、rPh1、rPh2、rPh3、rCapOn、rBusy、rDieHot
+- actions：rHiCool、rHiCold、rHiTim、rHiLid、rHiPkg、rHiPcb、rHiBack、rFeed、rIndAll、rPh0、rPh1、rPh2、rPh3、rCapOn、rBusy、rDieHot
 - anchors：rInd、rIndL、rDie、rCold
 - info.R：{"X":500,"RXP":{"rPcb":0.9,"rPkg":1.8,"rLid":2.7,"rTim":3.4,"rCold":4.2},"PK0":0.52,"CAM":{"x":500,"y":2.5,"z":0,"d":34,"elev":30}}
 
@@ -46,7 +46,7 @@
 
 ## v｜s7 液冷冷板剖面
 - layers：vFloor、vPkg、vCold、vW0、vW1、vW2、vW3、vW4、vW5、vPipe、vCdu
-- actions：vFlowSup、vFlowDn、vFlowCh0、vFlowCh1、vFlowCh2、vFlowUp、vFlowRet、vHeat、vDieHot、vCduCool
+- actions：vFlowSup、vFlowDn、vFlowCh0、vFlowCh1、vFlowCh2、vFlowUp、vFlowRet、vHeat、vDieHot、vHeatOut、vCduCool
 - anchors：vRet、vCh、vCdu
 - info.V：{"X":700,"CDUX":705.6,"PY":2.9}
 

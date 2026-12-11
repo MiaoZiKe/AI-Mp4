@@ -3,7 +3,7 @@
 // 做法：先跑 layout-check（--json）拿每張標籤的畫面框、出現幀、2D 卡與字幕卡位置；再用 label-object-entry.ts 量每一層 3D 物件投影框
 // （8 個角投影取外接框，乘上 ART_FIT 換成畫面座標——r1 版漏乘，框比實際小約 1.3 倍，所以抓不到；已隱藏 opacity<0.3 的層不算）。三種判定：
 //   A. 標籤壓件：標籤框與任一物件層交疊 > 標籤面積 × max（預設 3%）
-//   B. 引線穿件：標籤框最近點→標註點的線段，穿過「不含標註點」的物件層投影框（框內縮 6px）
+//   B. 引線穿件：照實際畫法（錨點→拐點→標籤側邊，D r1 校準）兩段線段，穿過「不含標註點」的物件層投影框（框內縮 6px）；端點不在目標層框內＝沒指到
 //   C. 物件被遮：物件層投影框下緣伸進字幕卡（y ≥ CAP_TOP）或當時出現的 2D 卡超過 8px
 // --until <幀>（預設 709＝A、B 段）只查這之前。
 // D. 頁首空白（--gap，見下方）
@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../.
 const { expandModel, expandScript } = await import(pathToFileURL(path.join(ROOT, "scripts/three/parts/index.mjs")).href);
 const args = process.argv.slice(2), slug = args.find((a) => !a.startsWith("--") && !/^[\d.,]+$/.test(a)) ?? "tech-type-ai";
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? Number(args[i + 1]) : d; };
-const STEP = opt("--step", 3), MAX = opt("--max", 0.03), UNTIL = opt("--until", 709);
+const STEP = opt("--step", 3), MAX = opt("--max", 0.03), UNTIL = opt("--until", 709), LS = opt("--lead-shrink", 2);   // D r1：引線穿件的物件框內縮 6→2px（擦過角也算）
 const SKIP = /Floor$|^mGrid$|^qSweep$|^pCores$|^qCores$/;
 const lc = spawnSync("node", [path.join(ROOT, "scripts/three/layout-check.mjs"), slug, "--json"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
 const LC = JSON.parse(lc.stdout.trim().split("\n").filter((l) => l.startsWith("{")).pop()), L = LC.labels.filter((l) => l.at < UNTIL), OV = LC.overlays.filter((o) => o.type === "section");
@@ -64,9 +64,15 @@ for (const l of L) {
     const os = objs(f), an = P.anchor(f, PART[l.text] ?? "");
     for (const o of os) { const ov = Math.max(0, Math.min(r.x1, o.x1) - Math.max(r.x0, o.x0)) * Math.max(0, Math.min(r.y1, o.y1) - Math.max(r.y0, o.y0)); if (ov / A > MAX) note(hitA, o.id, f, Math.round((ov / A) * 100)); }
     if (an) {
-      const sx = Math.max(r.x0, Math.min(r.x1, an.x)), sy = Math.max(r.y0, Math.min(r.y1, an.y));
-      for (const o of os) { if (o.id === an.layer) continue; const q = { x0: o.x0 + 6, x1: o.x1 - 6, y0: o.y0 + 6, y1: o.y1 - 6 }; if (q.x0 >= q.x1 || q.y0 >= q.y1) continue;
-        const inside = an.x > q.x0 && an.x < q.x1 && an.y > q.y0 && an.y < q.y1; if (!inside && segHit(sx, sy, an.x, an.y, q)) note(hitB, o.id, f, "穿過"); }
+      // D r1 校準（#153）：引線照 Hud.tsx HudLabels 實際畫法——錨點→拐點（標籤側邊外 30px、標籤中心高度）→標籤側邊；左右照 hudLayout（標籤中心 < 錨點 x＝標籤在左）。
+      //   舊版用「標籤框最近點→錨點」的直線，實際引線從側邊斜拉下來穿過冷板時判不到（c06f2fe f1024–f1075）。
+      const cx = (r.x0 + r.x1) / 2, cy = (r.y0 + r.y1) / 2, left = cx < an.x, ex = left ? r.x1 : r.x0, kx = ex + (left ? 30 : -30);
+      const segs = [[an.x, an.y, kx, cy], [kx, cy, ex, cy]];
+      for (const o of os) { if (o.id === an.layer) continue; const q = { x0: o.x0 + LS, x1: o.x1 - LS, y0: o.y0 + LS, y1: o.y1 - LS }; if (q.x0 >= q.x1 || q.y0 >= q.y1) continue;
+        const inside = an.x > q.x0 && an.x < q.x1 && an.y > q.y0 && an.y < q.y1; if (!inside && segs.some(([a, b, c, d]) => segHit(a, b, c, d, q))) note(hitB, o.id, f, "穿過"); }
+      const tg = os.find((o) => o.id === an.layer);   // 端點要落在目標物件框內才算指到
+      if (tg && !(an.x >= tg.x0 - 20 && an.x <= tg.x1 + 20 && an.y >= tg.y0 - 20 && an.y <= tg.y1 + 20)) note(hitB, `${an.layer}（端點不在目標框內）`, f, "沒指到");
+      if (args.includes("--leader") && f === l.at + 4) console.log(`  引線 ${l.text}：錨點 (${Math.round(an.x)}, ${Math.round(an.y)}) 拐點 (${Math.round(kx)}, ${Math.round(cy)}) ${left ? "標籤在左" : "標籤在右"}`);
     }
   }
   if (hitA.size) { nA++; console.log(`✖ [標籤壓件] 「${l.text}」（${l.at}–${l.until} 幀，框 y${Math.round(r.y0)}–${Math.round(r.y1)}）壓到：${fmt(hitA)}（交疊佔標籤 %）`); }
