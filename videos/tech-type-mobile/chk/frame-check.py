@@ -74,7 +74,7 @@ for s_ in sc["scenes"]:
         if o.get("type") == "section" and o.get("w", 0) * o.get("h", 0) >= 0.4 * 1080 * 1110:
             bigcards.append((fr(s_["id"], o["at"]), fr(s_["id"], o["until"])))
 for f, p in fs:
-    if any(a0 + 8 <= f <= u0 for a0, u0 in bigcards): continue
+    if any(a0 <= f <= u0 for a0, u0 in bigcards): continue   # section 用 cut 進場（瞬間出現），進場那一幀就算
     im = Image.open(p).convert("RGB"); w, h = im.size; k = h / 1920
     roi = im.crop((0, int(330 * k), w, int(1440 * k))).resize((216, 222)); px = list(roi.get_flattened_data()) if hasattr(roi, "get_flattened_data") else list(roi.getdata())
     q = {}; [q.__setitem__((c[0] // 8, c[1] // 8, c[2] // 8), q.get((c[0] // 8, c[1] // 8, c[2] // 8), 0) + 1) for c in px]
