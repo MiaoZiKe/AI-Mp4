@@ -563,14 +563,14 @@
      {
       "layer": "pDram",
       "at": "s1:start-40",
-      "until": "s4:stack-7",
+      "until": "s4:stack+6",
       "dur": 7,
       "dy": 4.2
      },
      {
       "layer": "pBall",
       "at": "s1:start-40",
-      "until": "s4:stack-7",
+      "until": "s4:stack+6",
       "dur": 7,
       "dy": 4.2
      },
@@ -1092,20 +1092,12 @@
       "elev": 38
      },
      {
-      "at": "net-6",
-      "dur": 30,
+      "at": "cam-2",
+      "dur": 40,
       "x": 0.0,
       "y": 2.0,
       "d": 42.5,
       "elev": 46
-     },
-     {
-      "at": "one+8",
-      "dur": 30,
-      "x": 0.0,
-      "y": 2.6,
-      "d": 41.0,
-      "elev": 38
      }
     ],
     "run": [
@@ -1148,41 +1140,28 @@
     ],
     "labels": [
      {
-      "part": "aBack",
-      "text": "背蓋",
-      "en": "Back cover",
+      "part": "aCam",
+      "text": "上組：背蓋＋相機",
+      "en": "Top group",
       "color": "amber",
-      "at": "start+4",
-      "until": "start+49",
+      "at": "start+16",
+      "until": "start+76",
       "cut": true,
       "xy": [
-       200,
-       700
-      ]
-     },
-     {
-      "part": "aBoard",
-      "text": "主機板＋電池",
-      "en": "Board + battery",
-      "color": "amber",
-      "at": "start+55",
-      "until": "start+100",
-      "cut": true,
-      "xy": [
-       252,
+       360,
        1180
       ]
      },
      {
-      "part": "aFrame",
-      "text": "中框",
-      "en": "Mid-frame",
+      "part": "aBoard",
+      "text": "下組：主機板＋中框",
+      "en": "Bottom group",
       "color": "amber",
-      "at": "start+106",
+      "at": "start+82",
       "until": "s3:start+4",
       "cut": true,
       "xy": [
-       200,
+       390,
        1180
       ]
      }
@@ -1273,14 +1252,6 @@
       "y": -4.6,
       "d": 62.0,
       "elev": 68
-     },
-     {
-      "at": "near",
-      "dur": 60,
-      "x": 60.0,
-      "y": -4.6,
-      "d": 58.28,
-      "elev": 70
      }
     ],
     "run": [
@@ -1335,25 +1306,12 @@
     ],
     "labels": [
      {
-      "part": "aScreen",
-      "text": "螢幕模組",
-      "en": "Display module",
-      "color": "amber",
-      "at": "start+10",
-      "until": "start+55",
-      "cut": true,
-      "xy": [
-       230,
-       1250
-      ]
-     },
-     {
       "part": "dDie",
       "text": "晶粒分區（示意）",
       "en": "Die floor plan",
       "color": "amber",
       "at": "acct-2",
-      "until": "acct+43",
+      "until": "acct+58",
       "cut": true,
       "xy": [
        540,
@@ -1365,8 +1323,8 @@
       "text": "共用快取（示意）",
       "en": "Shared cache",
       "color": "amber",
-      "at": "near-4",
-      "until": "near+41",
+      "at": "near-13",
+      "until": "s4:start-2",
       "cut": true,
       "xy": [
        540,
@@ -1467,7 +1425,7 @@
       "elev": 16.0
      },
      {
-      "at": "stack-11",
+      "at": "start+75",
       "dur": 12,
       "x": 120,
       "y": 1.45,
@@ -1549,8 +1507,8 @@
       "text": "記憶體封裝＋邊緣錫球",
       "en": "Memory package + edge balls",
       "color": "amber",
-      "at": "start",
-      "until": "stack-11",
+      "at": "start+4",
+      "until": "start+64",
       "cut": true,
       "xy": [
        540,
@@ -1559,27 +1517,14 @@
      },
      {
       "part": "pSoc",
-      "text": "主晶片封裝（剖面）",
-      "en": "SoC package, cut view",
+      "text": "主晶片封裝＋凸塊（剖面示意）",
+      "en": "SoC package + bumps, cut view",
       "color": "amber",
-      "at": "stack-5",
-      "until": "stack+40",
+      "at": "start+72",
+      "until": "s5:start-3",
       "cut": true,
       "xy": [
-       620,
-       1060
-      ]
-     },
-     {
-      "part": "pBump",
-      "text": "凸塊＋填膠（示意）",
-      "en": "Bumps + underfill",
-      "color": "amber",
-      "at": "stack+46",
-      "until": "stack+91",
-      "cut": true,
-      "xy": [
-       540,
+       600,
        1060
       ]
      }
@@ -1717,19 +1662,11 @@
       "elev": 44.0
      },
      {
-      "at": "game",
+      "at": "game+2",
       "dur": 60,
       "x": 60,
       "y": -2.8,
       "d": 54.32,
-      "elev": 44.0
-     },
-     {
-      "at": "aide-10",
-      "dur": 50,
-      "x": 60,
-      "y": -2.8,
-      "d": 53.2,
       "elev": 44.0
      }
     ],
@@ -1802,7 +1739,7 @@
       "en": "Big cores: few, large",
       "color": "amber",
       "at": "size",
-      "until": "size+45",
+      "until": "size+60",
       "cut": true,
       "xy": [
        540,
@@ -1814,25 +1751,12 @@
       "text": "小核叢集（示意）",
       "en": "Little cores: many, small",
       "color": "amber",
-      "at": "social+44",
-      "until": "social+89",
+      "at": "social+40",
+      "until": "social+100",
       "cut": true,
       "xy": [
        540,
        1010
-      ]
-     },
-     {
-      "part": "dBatt",
-      "text": "電池（示意）",
-      "en": "Battery",
-      "color": "amber",
-      "at": "size+51",
-      "until": "size+96",
-      "cut": true,
-      "xy": [
-       260,
-       1110
       ]
      }
     ],
@@ -1942,14 +1866,6 @@
       "y": 4.4,
       "d": 46.0,
       "elev": 8.0
-     },
-     {
-      "at": "slow-4",
-      "dur": 40,
-      "x": 180,
-      "y": 4.1,
-      "d": 46.0,
-      "elev": 11.0
      }
     ],
     "run": [
@@ -2198,7 +2114,7 @@
       "elev": 6
      },
      {
-      "at": "wave",
+      "at": "wave-5",
       "dur": 60,
       "x": 318.5,
       "y": 5.9,
@@ -2277,27 +2193,14 @@
     "labels": [
      {
       "part": "wMdm",
-      "text": "數據機（示意）",
-      "en": "Modem (baseband)",
+      "text": "數據機＋射頻（示意）",
+      "en": "Modem + RF",
       "color": "amber",
       "at": "modem-4",
-      "until": "modem+41",
+      "until": "modem+56",
       "cut": true,
       "xy": [
-       280,
-       1335
-      ]
-     },
-     {
-      "part": "wRf",
-      "text": "射頻＋功率放大",
-      "en": "RF + power amp",
-      "color": "amber",
-      "at": "modem+47",
-      "until": "modem+92",
-      "cut": true,
-      "xy": [
-       300,
+       420,
        1335
       ]
      },
@@ -2306,7 +2209,7 @@
       "text": "天線（示意）",
       "en": "Antenna",
       "color": "amber",
-      "at": "modem+98",
+      "at": "modem+62",
       "until": "s8:start-3",
       "cut": true,
       "xy": [
@@ -2443,14 +2346,6 @@
       "y": -0.12,
       "d": 20.68,
       "elev": 50
-     },
-     {
-      "at": "chip-6",
-      "dur": 24,
-      "x": 400.0,
-      "y": -1.12,
-      "d": 22.88,
-      "elev": 54
      }
     ],
     "run": [
@@ -2556,33 +2451,17 @@
      {
       "at": "start-2",
       "dur": 1,
-      "x": 497.3,
-      "y": 5.3,
-      "d": 32.0,
-      "elev": 4
-     },
-     {
-      "at": "start",
-      "dur": 90,
-      "x": 497.3,
-      "y": 5.3,
-      "d": 30.72,
-      "elev": 4
-     },
-     {
-      "at": "why",
-      "dur": 1,
       "x": 499.7,
       "y": 5.6,
       "d": 48.0,
       "elev": 4
      },
      {
-      "at": "why+1",
-      "dur": 60,
+      "at": "start",
+      "dur": 120,
       "x": 499.7,
       "y": 5.6,
-      "d": 45.6,
+      "d": 45.12,
       "elev": 4
      }
     ],
@@ -2629,25 +2508,12 @@
     ],
     "labels": [
      {
-      "part": "tmHChip",
-      "text": "主晶片（示意）",
-      "en": "Phone main chip",
-      "color": "amber",
-      "at": "start",
-      "until": "start+45",
-      "cut": true,
-      "xy": [
-       800,
-       1000
-      ]
-     },
-     {
       "part": "tmHGauge",
       "text": "時脈（示意）",
       "en": "Clock speed",
       "color": "amber",
-      "at": "cant-6",
-      "until": "cant+39",
+      "at": "cant-34",
+      "until": "cant+26",
       "cut": true,
       "xy": [
        810,
@@ -2659,8 +2525,8 @@
       "text": "顯示卡（示意）",
       "en": "Graphics card",
       "color": "amber",
-      "at": "why+12",
-      "until": "s10:start+17",
+      "at": "why+1",
+      "until": "s10:start+22",
       "cut": true,
       "xy": [
        330,
@@ -2737,16 +2603,7 @@
       "dur": 1
      }
     ],
-    "shot": [
-     {
-      "at": "start+22",
-      "dur": 120,
-      "x": 500.1,
-      "y": 2.5,
-      "d": 46.56,
-      "elev": 4
-     }
-    ],
+    "shot": [],
     "run": [],
     "labels": [],
     "overlay": [
